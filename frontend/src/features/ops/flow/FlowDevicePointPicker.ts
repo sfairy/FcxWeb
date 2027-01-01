@@ -8,194 +8,194 @@ import * as monitorApi from "@/api/services/MonitorApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 export function openDevicePointSelector(this: DynamicValue) {
-  var componentInstanceOutgoing = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    var currentFieldValuePrepared: DynamicValue, currentFieldValuePrimary: DynamicValue, currentFieldValueQueued: DynamicValue, currentFieldValueReceived: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorAlternate?: DynamicValue) {
-      for (;;) switch (loopCursorAlternate.prev = loopCursorAlternate.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValuePrepared = componentInstanceOutgoing.nodeForm.configuration || {}, currentFieldValuePrimary = componentInstanceOutgoing.nodeForm.additionalInfo || {}, currentFieldValueQueued = currentFieldValuePrimary.deviceDataBinding || currentFieldValuePrimary.deviceOutputBinding || {}, currentFieldValueReceived = Array.isArray(currentFieldValuePrepared.dataUuids) ? currentFieldValuePrepared.dataUuids : currentFieldValuePrepared.dataUuid ? [currentFieldValuePrepared.dataUuid] : [], componentInstanceOutgoing.devicePointForm = {
-            deviceUuid: currentFieldValuePrepared.deviceUuid || "",
-            dataUuid: componentInstanceOutgoing.deviceDataMultiSelect ? "" : currentFieldValueReceived[0] || "",
-            dataUuids: componentInstanceOutgoing.deviceDataMultiSelect ? toArray(currentFieldValueReceived) : [],
-            deviceName: currentFieldValueQueued.deviceName || "",
-            dataName: currentFieldValueQueued.dataName || "",
-            unit: currentFieldValueQueued.unit || "",
-            dataPoints: Array.isArray(currentFieldValueQueued.dataPoints) ? toArray(currentFieldValueQueued.dataPoints) : []
-          }, componentInstanceOutgoing.devicePointVisible = true, componentInstanceOutgoing.outputDeviceTree.length) {
-            loopCursorAlternate.next = 9;
+          if (fieldValue = componentInstance.nodeForm.configuration || {}, fieldValue2 = componentInstance.nodeForm.additionalInfo || {}, fieldValue3 = fieldValue2.deviceDataBinding || fieldValue2.deviceOutputBinding || {}, fieldValue4 = Array.isArray(fieldValue.dataUuids) ? fieldValue.dataUuids : fieldValue.dataUuid ? [fieldValue.dataUuid] : [], componentInstance.devicePointForm = {
+            deviceUuid: fieldValue.deviceUuid || "",
+            dataUuid: componentInstance.deviceDataMultiSelect ? "" : fieldValue4[0] || "",
+            dataUuids: componentInstance.deviceDataMultiSelect ? toArray(fieldValue4) : [],
+            deviceName: fieldValue3.deviceName || "",
+            dataName: fieldValue3.dataName || "",
+            unit: fieldValue3.unit || "",
+            dataPoints: Array.isArray(fieldValue3.dataPoints) ? toArray(fieldValue3.dataPoints) : []
+          }, componentInstance.devicePointVisible = true, componentInstance.outputDeviceTree.length) {
+            loopCursor.next = 9;
             break;
           }
-          return loopCursorAlternate.next = 9, componentInstanceOutgoing.loadOutputDeviceTree();
+          return loopCursor.next = 9, componentInstance.loadOutputDeviceTree();
         case 9:
-          if (!componentInstanceOutgoing.devicePointForm.deviceUuid || componentInstanceOutgoing.deviceOnlyBindingNode) {
-            loopCursorAlternate.next = 12;
+          if (!componentInstance.devicePointForm.deviceUuid || componentInstance.deviceOnlyBindingNode) {
+            loopCursor.next = 12;
             break;
           }
-          return loopCursorAlternate.next = 12, componentInstanceOutgoing.loadOutputDataPoints(componentInstanceOutgoing.devicePointForm.deviceUuid);
+          return loopCursor.next = 12, componentInstance.loadOutputDataPoints(componentInstance.devicePointForm.deviceUuid);
         case 12:
         case "end":
-          return loopCursorAlternate.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCandidate);
+    }, resolveValue);
   }))();
 }
 export function loadOutputDeviceTree(this: DynamicValue) {
-  var componentInstancePending = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
-    var currentFieldValueResolved: DynamicValue, currentFieldValueSelected: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorBackup?: DynamicValue) {
-      for (;;) switch (loopCursorBackup.prev = loopCursorBackup.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValue, fieldValue2;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstancePending.deviceCatalogLoading = true, loopCursorBackup.prev = 1, loopCursorBackup.next = 4, monitorApi.monitorTree();
+          return componentInstance.deviceCatalogLoading = true, loopCursor.prev = 1, loopCursor.next = 4, monitorApi.monitorTree();
         case 4:
-          currentFieldValueResolved = loopCursorBackup.sent;
-          currentFieldValueSelected = currentFieldValueResolved.data && currentFieldValueResolved.data.code === 0 && currentFieldValueResolved.data.list || [];
-          componentInstancePending.outputDeviceTree = componentInstancePending.prepareOutputDeviceTree(currentFieldValueSelected);
+          fieldValue = loopCursor.sent;
+          fieldValue2 = fieldValue.data && fieldValue.data.code === 0 && fieldValue.data.list || [];
+          componentInstance.outputDeviceTree = componentInstance.prepareOutputDeviceTree(fieldValue2);
         case 7:
-          return loopCursorBackup.prev = 7, componentInstancePending.deviceCatalogLoading = false, loopCursorBackup.finish(7);
+          return loopCursor.prev = 7, componentInstance.deviceCatalogLoading = false, loopCursor.finish(7);
         case 10:
         case "end":
-          return loopCursorBackup.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCaptured, null, [[1,, 7, 10]]);
+    }, resolveValue, null, [[1,, 7, 10]]);
   }))();
 }
-export function prepareOutputDeviceTree(this: DynamicValue, fieldValuePrepared?: DynamicValue) {
-  var componentInstancePreferred = this;
-  return (fieldValuePrepared || []).map(function (this: DynamicValue, entryItemSecondaryCandidate?: DynamicValue) {
-    return mergeRecords(mergeRecords({}, entryItemSecondaryCandidate), {}, {
-      selectable: Boolean(entryItemSecondaryCandidate.value && entryItemSecondaryCandidate.value.type === 1),
-      children: componentInstancePreferred.prepareOutputDeviceTree(entryItemSecondaryCandidate.children || [])
+export function prepareOutputDeviceTree(this: DynamicValue, fieldValue) {
+  var componentInstance = this;
+  return (fieldValue || []).map(function (this: DynamicValue, entryItem) {
+    return mergeRecords(mergeRecords({}, entryItem), {}, {
+      selectable: Boolean(entryItem.value && entryItem.value.type === 1),
+      children: componentInstance.prepareOutputDeviceTree(entryItem.children || [])
     });
   });
 }
-export function findOutputDevice(this: DynamicValue, fieldValuePrimary?: DynamicValue, fieldValueQueued?: DynamicValue) {
-  var currentFieldValueShared: DynamicValue,
-    computedValueSeptenary = createIterator(fieldValuePrimary || []);
+export function findOutputDevice(this: DynamicValue, fieldValue3, fieldValue4) {
+  var fieldValue2,
+    computedValue = createIterator(fieldValue3 || []);
   try {
-    for (computedValueSeptenary.s(); !(currentFieldValueShared = computedValueSeptenary.n()).done;) {
-      var fieldValue = currentFieldValueShared.value;
-      if (fieldValue.key === fieldValueQueued) return fieldValue;
-      var findOutputDeviceValueTertiary = this.findOutputDevice(fieldValue.children || [], fieldValueQueued);
-      if (findOutputDeviceValueTertiary) return findOutputDeviceValueTertiary;
+    for (computedValue.s(); !(fieldValue2 = computedValue.n()).done;) {
+      var fieldValue = fieldValue2.value;
+      if (fieldValue.key === fieldValue4) return fieldValue;
+      var findOutputDeviceValue = this.findOutputDevice(fieldValue.children || [], fieldValue4);
+      if (findOutputDeviceValue) return findOutputDeviceValue;
     }
-  } catch (currentFieldValueSource: DynamicValue) {
-    computedValueSeptenary.e(currentFieldValueSource);
+  } catch (fieldValueSource) {
+    computedValue.e(fieldValueSource);
   } finally {
-    computedValueSeptenary.f();
+    computedValue.f();
   }
   return null;
 }
-export function selectOutputDevice(this: DynamicValue, fieldValueReceived?: DynamicValue) {
-  var componentInstancePrepared = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCombined(this: DynamicValue) {
-    var currentFieldValueStaged: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCached?: DynamicValue) {
-      for (;;) switch (loopCursorCached.prev = loopCursorCached.next) {
+export function selectOutputDevice(this: DynamicValue, fieldValue) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueStaged = componentInstancePrepared.findOutputDevice(componentInstancePrepared.outputDeviceTree, fieldValueReceived), componentInstancePrepared.devicePointForm = {
-            deviceUuid: fieldValueReceived || "",
+          if (fieldValue = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, fieldValue), componentInstance.devicePointForm = {
+            deviceUuid: fieldValue || "",
             dataUuid: "",
             dataUuids: [],
-            deviceName: currentFieldValueStaged ? currentFieldValueStaged.text : "",
+            deviceName: fieldValue ? fieldValue.text : "",
             dataName: "",
             unit: "",
             dataPoints: []
-          }, componentInstancePrepared.outputDataPoints = [], !fieldValueReceived || componentInstancePrepared.deviceOnlyBindingNode) {
-            loopCursorCached.next = 6;
+          }, componentInstance.outputDataPoints = [], !fieldValue || componentInstance.deviceOnlyBindingNode) {
+            loopCursor.next = 6;
             break;
           }
-          return loopCursorCached.next = 6, componentInstancePrepared.loadOutputDataPoints(fieldValueReceived);
+          return loopCursor.next = 6, componentInstance.loadOutputDataPoints(fieldValue);
         case 6:
         case "end":
-          return loopCursorCached.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCombined);
+    }, resolveValue);
   }))();
 }
-export function loadOutputDataPoints(this: DynamicValue, fieldValueResolved?: DynamicValue) {
-  var componentInstancePrimary = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
-    var currentFieldValueTarget: DynamicValue, currentFieldValueTemporary: DynamicValue, currentFieldValueUpdated: DynamicValue, currentFieldValueValidated: DynamicValue, currentFieldValueWorking: DynamicValue, currentFieldValueSecondaryEntry: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCandidate?: DynamicValue) {
-      for (;;) switch (loopCursorCandidate.prev = loopCursorCandidate.next) {
+export function loadOutputDataPoints(this: DynamicValue, fieldValue) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueTarget, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValueEntry;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueTarget = componentInstancePrimary.findOutputDevice(componentInstancePrimary.outputDeviceTree, fieldValueResolved)) {
-            loopCursorCandidate.next = 3;
+          if (fieldValueTarget = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, fieldValue)) {
+            loopCursor.next = 3;
             break;
           }
-          return loopCursorCandidate.abrupt("return");
+          return loopCursor.abrupt("return");
         case 3:
-          return currentFieldValueTemporary = componentInstancePrimary.deviceDataMultiSelect ? toArray(componentInstancePrimary.devicePointForm.dataUuids || []) : componentInstancePrimary.devicePointForm.dataUuid ? [componentInstancePrimary.devicePointForm.dataUuid] : [], componentInstancePrimary.deviceCatalogLoading = true, loopCursorCandidate.prev = 5, currentFieldValueUpdated = currentFieldValueTarget.value || {}, loopCursorCandidate.next = 9, monitorApi.fetchMonitorRealData({
-            uuid: fieldValueResolved,
-            IsRemoveGW: Boolean(currentFieldValueUpdated.IsRemoteGw),
-            ProjectUuid: currentFieldValueUpdated.ProjectUUID || ""
+          return fieldValue = componentInstance.deviceDataMultiSelect ? toArray(componentInstance.devicePointForm.dataUuids || []) : componentInstance.devicePointForm.dataUuid ? [componentInstance.devicePointForm.dataUuid] : [], componentInstance.deviceCatalogLoading = true, loopCursor.prev = 5, fieldValue2 = fieldValueTarget.value || {}, loopCursor.next = 9, monitorApi.fetchMonitorRealData({
+            uuid: fieldValue,
+            IsRemoveGW: Boolean(fieldValue2.IsRemoteGw),
+            ProjectUuid: fieldValue2.ProjectUUID || ""
           });
         case 9:
-          currentFieldValueValidated = loopCursorCandidate.sent;
-          currentFieldValueWorking = currentFieldValueValidated.data && currentFieldValueValidated.data.code === 0 && currentFieldValueValidated.data.realData || [];
-          componentInstancePrimary.outputDataPoints = currentFieldValueWorking.map(function (this: DynamicValue, entryItemSecondaryContext?: DynamicValue) {
+          fieldValue3 = loopCursor.sent;
+          fieldValue4 = fieldValue3.data && fieldValue3.data.code === 0 && fieldValue3.data.realData || [];
+          componentInstance.outputDataPoints = fieldValue4.map(function (this: DynamicValue, entryItemContext) {
             return {
-              dataUuid: entryItemSecondaryContext.mduid,
-              name: entryItemSecondaryContext.name,
-              value: entryItemSecondaryContext.value,
-              unit: entryItemSecondaryContext.unit || ""
+              dataUuid: entryItemContext.mduid,
+              name: entryItemContext.name,
+              value: entryItemContext.value,
+              unit: entryItemContext.unit || ""
             };
           });
-          currentFieldValueSecondaryEntry = componentInstancePrimary.outputDataPoints.filter(function (this: DynamicValue, entryItemSecondaryReference?: DynamicValue) {
-            return currentFieldValueTemporary.includes(entryItemSecondaryReference.dataUuid);
+          fieldValueEntry = componentInstance.outputDataPoints.filter(function (this: DynamicValue, entryItemReference) {
+            return fieldValue.includes(entryItemReference.dataUuid);
           });
-          componentInstancePrimary.devicePointForm = mergeRecords(mergeRecords({}, componentInstancePrimary.devicePointForm), {}, {
-            deviceName: currentFieldValueTarget.text,
-            dataUuid: componentInstancePrimary.deviceDataMultiSelect ? "" : currentFieldValueSecondaryEntry[0] ? currentFieldValueSecondaryEntry[0].dataUuid : "",
-            dataUuids: componentInstancePrimary.deviceDataMultiSelect ? currentFieldValueSecondaryEntry.map(function (this: DynamicValue, entryItemSecondarySummary?: DynamicValue) {
-              return entryItemSecondarySummary.dataUuid;
+          componentInstance.devicePointForm = mergeRecords(mergeRecords({}, componentInstance.devicePointForm), {}, {
+            deviceName: fieldValueTarget.text,
+            dataUuid: componentInstance.deviceDataMultiSelect ? "" : fieldValueEntry[0] ? fieldValueEntry[0].dataUuid : "",
+            dataUuids: componentInstance.deviceDataMultiSelect ? fieldValueEntry.map(function (this: DynamicValue, entryItemSummary) {
+              return entryItemSummary.dataUuid;
             }) : [],
-            dataName: currentFieldValueSecondaryEntry[0] ? currentFieldValueSecondaryEntry[0].name : "",
-            unit: currentFieldValueSecondaryEntry[0] ? currentFieldValueSecondaryEntry[0].unit : "",
-            dataPoints: currentFieldValueSecondaryEntry.map(function (this: DynamicValue, entryItemSecondaryDetail?: DynamicValue) {
+            dataName: fieldValueEntry[0] ? fieldValueEntry[0].name : "",
+            unit: fieldValueEntry[0] ? fieldValueEntry[0].unit : "",
+            dataPoints: fieldValueEntry.map(function (this: DynamicValue, entryItemDetail) {
               return {
-                dataUuid: entryItemSecondaryDetail.dataUuid,
-                dataName: entryItemSecondaryDetail.name,
-                unit: entryItemSecondaryDetail.unit
+                dataUuid: entryItemDetail.dataUuid,
+                dataName: entryItemDetail.name,
+                unit: entryItemDetail.unit
               };
             })
           });
         case 14:
-          return loopCursorCandidate.prev = 14, componentInstancePrimary.deviceCatalogLoading = false, loopCursorCandidate.finish(14);
+          return loopCursor.prev = 14, componentInstance.deviceCatalogLoading = false, loopCursor.finish(14);
         case 17:
         case "end":
-          return loopCursorCandidate.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCompact, null, [[5,, 14, 17]]);
+    }, resolveValue, null, [[5,, 14, 17]]);
   }))();
 }
-export function selectOutputPoint(this: DynamicValue, fieldValueSelected?: DynamicValue) {
-  var selectedValueSecondarySnapshot = this.deviceDataMultiSelect ? Array.isArray(fieldValueSelected) ? fieldValueSelected : [] : fieldValueSelected ? [fieldValueSelected] : [],
-    derivedListSeptenary = this.outputDataPoints.filter(function (this: DynamicValue, entryItemSecondaryPayload?: DynamicValue) {
-      return selectedValueSecondarySnapshot.includes(entryItemSecondaryPayload.dataUuid);
+export function selectOutputPoint(this: DynamicValue, fieldValue) {
+  var selectedValue = this.deviceDataMultiSelect ? Array.isArray(fieldValue) ? fieldValue : [] : fieldValue ? [fieldValue] : [],
+    derivedList = this.outputDataPoints.filter(function (this: DynamicValue, entryItemPayload) {
+      return selectedValue.includes(entryItemPayload.dataUuid);
     });
   this.devicePointForm = mergeRecords(mergeRecords({}, this.devicePointForm), {}, {
-    dataUuid: this.deviceDataMultiSelect ? "" : selectedValueSecondarySnapshot[0] || "",
-    dataUuids: this.deviceDataMultiSelect ? selectedValueSecondarySnapshot : [],
-    dataName: derivedListSeptenary[0] ? derivedListSeptenary[0].name : "",
-    unit: derivedListSeptenary[0] ? derivedListSeptenary[0].unit : "",
-    dataPoints: derivedListSeptenary.map(function (this: DynamicValue, entryItemSecondaryResponse?: DynamicValue) {
+    dataUuid: this.deviceDataMultiSelect ? "" : selectedValue[0] || "",
+    dataUuids: this.deviceDataMultiSelect ? selectedValue : [],
+    dataName: derivedList[0] ? derivedList[0].name : "",
+    unit: derivedList[0] ? derivedList[0].unit : "",
+    dataPoints: derivedList.map(function (this: DynamicValue, entryItemResponse) {
       return {
-        dataUuid: entryItemSecondaryResponse.dataUuid,
-        dataName: entryItemSecondaryResponse.name,
-        unit: entryItemSecondaryResponse.unit
+        dataUuid: entryItemResponse.dataUuid,
+        dataName: entryItemResponse.name,
+        unit: entryItemResponse.unit
       };
     })
   });
 }
 export function confirmDevicePoint(this: DynamicValue) {
   var devicePointFormValue = this.devicePointForm,
-    selectedValueSecondaryHandle = this.deviceDataMultiSelect ? devicePointFormValue.dataUuids || [] : devicePointFormValue.dataUuid ? [devicePointFormValue.dataUuid] : [];
-  if (!devicePointFormValue.deviceUuid || !this.deviceOnlyBindingNode && !selectedValueSecondaryHandle.length) return __message.warning(this.$t(this.deviceOnlyBindingNode ? "FlowManager.deviceRequired" : "FlowManager.dataPointRequired"));
+    selectedValueHandle = this.deviceDataMultiSelect ? devicePointFormValue.dataUuids || [] : devicePointFormValue.dataUuid ? [devicePointFormValue.dataUuid] : [];
+  if (!devicePointFormValue.deviceUuid || !this.deviceOnlyBindingNode && !selectedValueHandle.length) return __message.warning(this.$t(this.deviceOnlyBindingNode ? "FlowManager.deviceRequired" : "FlowManager.dataPointRequired"));
   __setProperty(this.nodeForm.configuration, "deviceUuid", devicePointFormValue.deviceUuid);
-  this.deviceOnlyBindingNode ? (__deleteProperty(this.nodeForm.configuration, "dataUuid"), __deleteProperty(this.nodeForm.configuration, "dataUuids")) : this.deviceDataMultiSelect ? (__setProperty(this.nodeForm.configuration, "dataUuids", toArray(selectedValueSecondaryHandle)), __deleteProperty(this.nodeForm.configuration, "dataUuid")) : (__setProperty(this.nodeForm.configuration, "dataUuid", selectedValueSecondaryHandle[0]), __deleteProperty(this.nodeForm.configuration, "dataUuids"));
+  this.deviceOnlyBindingNode ? (__deleteProperty(this.nodeForm.configuration, "dataUuid"), __deleteProperty(this.nodeForm.configuration, "dataUuids")) : this.deviceDataMultiSelect ? (__setProperty(this.nodeForm.configuration, "dataUuids", toArray(selectedValueHandle)), __deleteProperty(this.nodeForm.configuration, "dataUuid")) : (__setProperty(this.nodeForm.configuration, "dataUuid", selectedValueHandle[0]), __deleteProperty(this.nodeForm.configuration, "dataUuids"));
   this.nodeForm.additionalInfo || __setProperty(this.nodeForm, "additionalInfo", {});
   __setProperty(this.nodeForm.additionalInfo, "deviceDataBinding", {
     deviceName: devicePointFormValue.deviceName,

@@ -2,261 +2,261 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
-function systemRolesList(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function systemRolesList() {
   return request.request(ROUTES.SYSTEMROLESLIST, request.httpMethods.POST);
 }
 export { systemRolesList };
-function systemRoleAdd(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function systemRoleAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.SYSTEMROLEADD, request.httpMethods.POST, payloadData);
 }
 export { systemRoleAdd };
-function systemRoleEdit(payloadDataSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMROLEEDIT, request.httpMethods.POST, payloadDataSecondary);
+function systemRoleEdit(payloadData) {
+  return request.request(ROUTES.SYSTEMROLEEDIT, request.httpMethods.POST, payloadData);
 }
 export { systemRoleEdit };
-function systemRoleDel(payloadDataTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMROLEDEL, request.httpMethods.POST, payloadDataTertiary);
+function systemRoleDel(payloadData) {
+  return request.request(ROUTES.SYSTEMROLEDEL, request.httpMethods.POST, payloadData);
 }
 export { systemRoleDel };
-function systemRolePermissions(payloadDataQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMROLEPERMISSIONS, request.httpMethods.POST, payloadDataQuaternary);
+function systemRolePermissions(payloadData) {
+  return request.request(ROUTES.SYSTEMROLEPERMISSIONS, request.httpMethods.POST, payloadData);
 }
 export { systemRolePermissions };
-function systemRoleUpdatePermissions(payloadDataQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMROLEUPDATEPERMISSIONS, request.httpMethods.POST, payloadDataQuinary);
+function systemRoleUpdatePermissions(payloadData) {
+  return request.request(ROUTES.SYSTEMROLEUPDATEPERMISSIONS, request.httpMethods.POST, payloadData);
 }
 export { systemRoleUpdatePermissions };
-function projectMenuGet(payloadDataSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.PROJECTMENUGET, request.httpMethods.POST, payloadDataSenary);
+function projectMenuGet(payloadData) {
+  return request.request(ROUTES.PROJECTMENUGET, request.httpMethods.POST, payloadData);
 }
 export { projectMenuGet };
-function projectMenuSave(payloadDataSeptenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.PROJECTMENUSAVE, request.httpMethods.POST, payloadDataSeptenary);
+function projectMenuSave(payloadData) {
+  return request.request(ROUTES.PROJECTMENUSAVE, request.httpMethods.POST, payloadData);
 }
 export { projectMenuSave };
-function projectMenuGetPool(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function projectMenuGetPool() {
   return request.request(ROUTES.PROJECTMENUGETPOOL, request.httpMethods.POST);
 }
 export { projectMenuGetPool };
-function systemRoleUpdateDevicePermissions(payloadDataOctonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMROLEUPDATEDEVICEPERMISSIONS, request.httpMethods.POST, payloadDataOctonary);
+function systemRoleUpdateDevicePermissions(payloadData) {
+  return request.request(ROUTES.SYSTEMROLEUPDATEDEVICEPERMISSIONS, request.httpMethods.POST, payloadData);
 }
 export { systemRoleUpdateDevicePermissions };
-function getSystemFonts(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemFonts() {
   return request.request(ROUTES.SYSTEMFONTS, request.httpMethods.POST);
 }
 export { getSystemFonts };
-function getSystemDataModel(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemDataModel() {
   return request.request(ROUTES.GETSYSTEMDATAMODEL, request.httpMethods.POST);
 }
 export { getSystemDataModel };
-function getDataModelData(payloadDataNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETDATAMODELDATA, request.httpMethods.POST, payloadDataNonary);
+function getDataModelData(payloadData) {
+  return request.request(ROUTES.GETDATAMODELDATA, request.httpMethods.POST, payloadData);
 }
 export { getDataModelData };
-function onlineCheckUpgrade(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function onlineCheckUpgrade() {
   return request.request(ROUTES.ONLINECHECKUPGRADE, request.httpMethods.POST, {
     timeout: 12000000
   });
 }
 export { onlineCheckUpgrade };
-function beginUpgrade(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function beginUpgrade() {
   return request.request(ROUTES.BEGINUPGRADE, request.httpMethods.POST);
 }
 export { beginUpgrade };
-function displayLoginPage(payloadDataDenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.DISPLAYLOGINPAGE, request.httpMethods.POST, payloadDataDenary);
+function displayLoginPage(payloadData) {
+  return request.request(ROUTES.DISPLAYLOGINPAGE, request.httpMethods.POST, payloadData);
 }
 export { displayLoginPage };
-function execSysScript(payloadDataAuxiliary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.EXECSYSTEMSCRIPT, request.httpMethods.POST, payloadDataAuxiliary);
+function execSysScript(payloadData) {
+  return request.request(ROUTES.EXECSYSTEMSCRIPT, request.httpMethods.POST, payloadData);
 }
 export { execSysScript };
-function disableScript(payloadDataAlternate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.DISABLESYSTEMSCRIPT, request.httpMethods.POST, payloadDataAlternate);
+function disableScript(payloadData) {
+  return request.request(ROUTES.DISABLESYSTEMSCRIPT, request.httpMethods.POST, payloadData);
 }
 export { disableScript };
-function getCustomPel(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getCustomPel() {
   return request.request(ROUTES.GETCUSTOMPEL, request.httpMethods.POST);
 }
 export { getCustomPel };
-function getSystemDeviceInfo(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemDeviceInfo() {
   return request.request(ROUTES.GETDEVICEINFO, request.httpMethods.POST);
 }
 export { getSystemDeviceInfo };
-function getSystemAnalysis(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemAnalysis() {
   return request.request(ROUTES.GETSYSTEMANALYSIS, request.httpMethods.POST);
 }
 export { getSystemAnalysis };
-function getSystemParams(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemParams() {
   return request.request(ROUTES.SYSTEMPARAMS, request.httpMethods.POST);
 }
 export { getSystemParams };
-function writePhysicalId(payloadDataBackup?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTECODE, request.httpMethods.POST, payloadDataBackup);
+function writePhysicalId(payloadData) {
+  return request.request(ROUTES.SYSTECODE, request.httpMethods.POST, payloadData);
 }
 export { writePhysicalId };
-function witePhysicalId(payloadDataCached?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTECODEWRITE, request.httpMethods.POST, payloadDataCached);
+function witePhysicalId(payloadData) {
+  return request.request(ROUTES.SYSTECODEWRITE, request.httpMethods.POST, payloadData);
 }
 export { witePhysicalId };
-function getSystemNetworkInfo(payloadDataCandidate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMNETWORK, request.httpMethods.POST, payloadDataCandidate);
+function getSystemNetworkInfo(payloadData) {
+  return request.request(ROUTES.GETSYSTEMNETWORK, request.httpMethods.POST, payloadData);
 }
 export { getSystemNetworkInfo };
-function rebootSystem(payloadDataCaptured?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.REBOOTSYSTEM, request.httpMethods.POST, payloadDataCaptured);
+function rebootSystem(payloadData) {
+  return request.request(ROUTES.REBOOTSYSTEM, request.httpMethods.POST, payloadData);
 }
 export { rebootSystem };
-function saveSystemNetworkInfo(payloadDataCombined?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVENETWORKINFO, request.httpMethods.POST, payloadDataCombined);
+function saveSystemNetworkInfo(payloadData) {
+  return request.request(ROUTES.SAVENETWORKINFO, request.httpMethods.POST, payloadData);
 }
 export { saveSystemNetworkInfo };
-function getSystemWebData(payloadDataCompact?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMPARAMS, request.httpMethods.POST, payloadDataCompact);
+function getSystemWebData(payloadData) {
+  return request.request(ROUTES.GETSYSTEMPARAMS, request.httpMethods.POST, payloadData);
 }
 export { getSystemWebData };
-function saveSystemWebData(payloadDataComputed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSTEMPARAMS, request.httpMethods.POST, payloadDataComputed);
+function saveSystemWebData(payloadData) {
+  return request.request(ROUTES.SAVESYSTEMPARAMS, request.httpMethods.POST, payloadData);
 }
 export { saveSystemWebData };
-function rebootIsmSystem(payloadDataContextual?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.REBOOTISMSYSTEM, request.httpMethods.POST, payloadDataContextual);
+function rebootFcxWebSystem(payloadData) {
+  return request.request(ROUTES.REBOOTFCXWEBSYSTEM, request.httpMethods.POST, payloadData);
 }
-export { rebootIsmSystem };
-function getSystemMqttData(payloadDataCurrent?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMMQTTDATA, request.httpMethods.POST, payloadDataCurrent);
+export { rebootFcxWebSystem };
+function getSystemMqttData(payloadData) {
+  return request.request(ROUTES.GETSYSTEMMQTTDATA, request.httpMethods.POST, payloadData);
 }
 export { getSystemMqttData };
-function saveSystemMqttData(payloadDataDerived?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSTEMMQTTDATA, request.httpMethods.POST, payloadDataDerived);
+function saveSystemMqttData(payloadData) {
+  return request.request(ROUTES.SAVESYSTEMMQTTDATA, request.httpMethods.POST, payloadData);
 }
 export { saveSystemMqttData };
-function getSystemModbusData(payloadDataDetailed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMMODBUSDATA, request.httpMethods.POST, payloadDataDetailed);
+function getSystemModbusData(payloadData) {
+  return request.request(ROUTES.GETSYSTEMMODBUSDATA, request.httpMethods.POST, payloadData);
 }
 export { getSystemModbusData };
-function saveSystemModbusData(payloadDataEffective?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSTEMMODBUSDATA, request.httpMethods.POST, payloadDataEffective);
+function saveSystemModbusData(payloadData) {
+  return request.request(ROUTES.SAVESYSTEMMODBUSDATA, request.httpMethods.POST, payloadData);
 }
 export { saveSystemModbusData };
-function getSystemHistoryConfig(payloadDataExpanded?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMHISTORYCONFIG, request.httpMethods.POST, payloadDataExpanded);
+function getSystemHistoryConfig(payloadData) {
+  return request.request(ROUTES.GETSYSTEMHISTORYCONFIG, request.httpMethods.POST, payloadData);
 }
 export { getSystemHistoryConfig };
-function saveSystemHistoryConfig(payloadDataExtended?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSTEMHISTORYCONFIG, request.httpMethods.POST, payloadDataExtended);
+function saveSystemHistoryConfig(payloadData) {
+  return request.request(ROUTES.SAVESYSTEMHISTORYCONFIG, request.httpMethods.POST, payloadData);
 }
 export { saveSystemHistoryConfig };
-function systemExecSqlQuery(payloadDataFallback?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSEXECSQLQUERY, request.httpMethods.POST, payloadDataFallback);
+function systemExecSqlQuery(payloadData) {
+  return request.request(ROUTES.SAVESYSEXECSQLQUERY, request.httpMethods.POST, payloadData);
 }
 export { systemExecSqlQuery };
-function saveSystemTimeConfig(payloadDataFiltered?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESYSTIME, request.httpMethods.POST, payloadDataFiltered);
+function saveSystemTimeConfig(payloadData) {
+  return request.request(ROUTES.SAVESYSTIME, request.httpMethods.POST, payloadData);
 }
 export { saveSystemTimeConfig };
-function testNtpServer(payloadDataGrouped?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.TESTSYSNTPCONFIG, request.httpMethods.POST, payloadDataGrouped);
+function testNtpServer(payloadData) {
+  return request.request(ROUTES.TESTSYSNTPCONFIG, request.httpMethods.POST, payloadData);
 }
 export { testNtpServer };
-function opcuaServerConfig(payloadDataHandled?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETSYSTEMOPCUADATA, request.httpMethods.POST, payloadDataHandled);
+function opcuaServerConfig(payloadData) {
+  return request.request(ROUTES.GETSYSTEMOPCUADATA, request.httpMethods.POST, payloadData);
 }
 export { opcuaServerConfig };
-function opcuaServerConfigSet(payloadDataIncoming?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVESSYSTEMOPCUADATA, request.httpMethods.POST, payloadDataIncoming);
+function opcuaServerConfigSet(payloadData) {
+  return request.request(ROUTES.SAVESSYSTEMOPCUADATA, request.httpMethods.POST, payloadData);
 }
 export { opcuaServerConfigSet };
-function getGb28181Data(payloadDataIndexed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETGB28181DATA, request.httpMethods.POST, payloadDataIndexed);
+function getGb28181Data(payloadData) {
+  return request.request(ROUTES.GETGB28181DATA, request.httpMethods.POST, payloadData);
 }
 export { getGb28181Data };
-function saveGb28181Data(payloadDataJoined?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVEGB28181DATA, request.httpMethods.POST, payloadDataJoined);
+function saveGb28181Data(payloadData) {
+  return request.request(ROUTES.SAVEGB28181DATA, request.httpMethods.POST, payloadData);
 }
 export { saveGb28181Data };
-function getGb28181Status(payloadDataKeyed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETGB28181STATUS, request.httpMethods.POST, payloadDataKeyed);
+function getGb28181Status(payloadData) {
+  return request.request(ROUTES.GETGB28181STATUS, request.httpMethods.POST, payloadData);
 }
 export { getGb28181Status };
-function getGb28181ServerData(payloadDataLinked?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETGB28181SERVERDATA, request.httpMethods.POST, payloadDataLinked);
+function getGb28181ServerData(payloadData) {
+  return request.request(ROUTES.GETGB28181SERVERDATA, request.httpMethods.POST, payloadData);
 }
 export { getGb28181ServerData };
-function saveGb28181ServerData(payloadDataLocal?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVEGB28181SERVERDATA, request.httpMethods.POST, payloadDataLocal);
+function saveGb28181ServerData(payloadData) {
+  return request.request(ROUTES.SAVEGB28181SERVERDATA, request.httpMethods.POST, payloadData);
 }
 export { saveGb28181ServerData };
-function getGb28181ServerStatus(payloadDataMapped?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETGB28181SERVERSTATUS, request.httpMethods.POST, payloadDataMapped);
+function getGb28181ServerStatus(payloadData) {
+  return request.request(ROUTES.GETGB28181SERVERSTATUS, request.httpMethods.POST, payloadData);
 }
 export { getGb28181ServerStatus };
-function getGb28181ServerHealth(payloadDataMerged?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETGB28181SERVERHEALTH, request.httpMethods.POST, payloadDataMerged);
+function getGb28181ServerHealth(payloadData) {
+  return request.request(ROUTES.GETGB28181SERVERHEALTH, request.httpMethods.POST, payloadData);
 }
 export { getGb28181ServerHealth };
-function gb28181ServerUnregisterDevice(payloadDataNested?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERUNREGISTERDEVICE, request.httpMethods.POST, payloadDataNested);
+function gb28181ServerUnregisterDevice(payloadData) {
+  return request.request(ROUTES.GB28181SERVERUNREGISTERDEVICE, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerUnregisterDevice };
-function gb28181ServerImportDevice(payloadDataNormalized?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERIMPORTDEVICE, request.httpMethods.POST, payloadDataNormalized);
+function gb28181ServerImportDevice(payloadData) {
+  return request.request(ROUTES.GB28181SERVERIMPORTDEVICE, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerImportDevice };
-function gb28181ServerAlarmEvents(payloadDataOrdered?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERALARMEVENTS, request.httpMethods.POST, payloadDataOrdered);
+function gb28181ServerAlarmEvents(payloadData) {
+  return request.request(ROUTES.GB28181SERVERALARMEVENTS, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerAlarmEvents };
-function gb28181ServerPositions(payloadDataOutgoing?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPOSITIONS, request.httpMethods.POST, payloadDataOutgoing);
+function gb28181ServerPositions(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPOSITIONS, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPositions };
-function gb28181ServerSubscribeEvent(payloadDataPending?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERSUBSCRIBEEVENT, request.httpMethods.POST, payloadDataPending);
+function gb28181ServerSubscribeEvent(payloadData) {
+  return request.request(ROUTES.GB28181SERVERSUBSCRIBEEVENT, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerSubscribeEvent };
-function gb28181ServerPtzControl(payloadDataPreferred?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPTZCONTROL, request.httpMethods.POST, payloadDataPreferred);
+function gb28181ServerPtzControl(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPTZCONTROL, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPtzControl };
-function gb28181ServerPtzPreciseControl(payloadDataPrepared?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPTZPRECISECONTROL, request.httpMethods.POST, payloadDataPrepared);
+function gb28181ServerPtzPreciseControl(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPTZPRECISECONTROL, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPtzPreciseControl };
-function gb28181ServerPtzPositionQuery(payloadDataPrimary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPTZPOSITIONQUERY, request.httpMethods.POST, payloadDataPrimary);
+function gb28181ServerPtzPositionQuery(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPTZPOSITIONQUERY, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPtzPositionQuery };
-function gb28181ServerPtzPositionSubscribe(payloadDataQueued?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPTZPOSITIONSUBSCRIBE, request.httpMethods.POST, payloadDataQueued);
+function gb28181ServerPtzPositionSubscribe(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPTZPOSITIONSUBSCRIBE, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPtzPositionSubscribe };
-function gb28181ServerStartTalk(payloadDataReceived?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERSTARTTALK, request.httpMethods.POST, payloadDataReceived);
+function gb28181ServerStartTalk(payloadData) {
+  return request.request(ROUTES.GB28181SERVERSTARTTALK, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerStartTalk };
-function gb28181ServerStopTalk(payloadDataResolved?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERSTOPTALK, request.httpMethods.POST, payloadDataResolved);
+function gb28181ServerStopTalk(payloadData) {
+  return request.request(ROUTES.GB28181SERVERSTOPTALK, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerStopTalk };
-function gb28181ServerPushTalkAudio(payloadDataSelected?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181SERVERPUSHTALKAUDIO, request.httpMethods.POST, payloadDataSelected);
+function gb28181ServerPushTalkAudio(payloadData) {
+  return request.request(ROUTES.GB28181SERVERPUSHTALKAUDIO, request.httpMethods.POST, payloadData);
 }
 export { gb28181ServerPushTalkAudio };
-function gb28181ChannelAnalysisList(payloadDataShared?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181CHANNELANALYSISLIST, request.httpMethods.POST, payloadDataShared || {});
+function gb28181ChannelAnalysisList(payloadData) {
+  return request.request(ROUTES.GB28181CHANNELANALYSISLIST, request.httpMethods.POST, payloadData || {});
 }
 export { gb28181ChannelAnalysisList };
-function gb28181ChannelAnalysisSet(payloadDataSource?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function gb28181ChannelAnalysisSet(payloadDataSource?: DynamicValue) {
   return request.request(ROUTES.GB28181CHANNELANALYSISSET, request.httpMethods.POST, payloadDataSource);
 }
 export { gb28181ChannelAnalysisSet };
-function gb28181ChannelAnalysisDelete(payloadDataStaged?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GB28181CHANNELANALYSISDELETE, request.httpMethods.POST, payloadDataStaged);
+function gb28181ChannelAnalysisDelete(payloadData) {
+  return request.request(ROUTES.GB28181CHANNELANALYSISDELETE, request.httpMethods.POST, payloadData);
 }
 export { gb28181ChannelAnalysisDelete };
-function getAuthLicenseInfo(payloadDataTarget?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getAuthLicenseInfo(payloadDataTarget?: DynamicValue) {
   return request.request(ROUTES.SYSTEMAUTHINFO, request.httpMethods.GET, payloadDataTarget, {
     timeout: 12000000
   });
@@ -293,7 +293,7 @@ export default {
   saveSystemNetworkInfo,
   getSystemWebData,
   saveSystemWebData,
-  rebootIsmSystem,
+  rebootFcxWebSystem,
   getSystemMqttData,
   saveSystemMqttData,
   getSystemModbusData,

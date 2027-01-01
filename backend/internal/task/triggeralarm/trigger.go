@@ -1,4 +1,4 @@
-// Package triggerAlarm —— ISMServer 逆向还原（Trigger.go）。
+// Package triggerAlarm —— FcxWeb 逆向还原（Trigger.go）。
 // 报警触发任务：关闭通道、触发主任务、单轮判定与分组辅助。
 package triggeralarm
 

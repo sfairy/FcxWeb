@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（defaultLogger 实现）。
+// Package modbus —— FcxWeb 逆向还原（defaultLogger 实现）。
 // 标准库 log.Logger 的包装，满足 log.Logger 的输出接口。
 package modbus
 

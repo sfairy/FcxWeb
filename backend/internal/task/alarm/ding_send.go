@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（Ding.go 补充：钉钉机器人消息）。
+// Package alarm —— FcxWeb 逆向还原（Ding.go 补充：钉钉机器人消息）。
 package alarm
 
 import (

@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（DataRecipeCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（DataRecipeCtl.go）。
 // 数据配方辅助：配方服务、审批/版本人名填充。
 package controllers
 

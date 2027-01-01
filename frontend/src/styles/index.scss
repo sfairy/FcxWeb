@@ -67,7 +67,7 @@ a {
 
 /* 演示页壳层与 antd v4 token 对齐 */
 :root {
-  --ism-primary: #1890ff;
+  --fcxweb-primary: #1890ff;
 }
 
 body {
@@ -109,7 +109,7 @@ body {
 }
 
 .ant-btn-primary {
-  background: var(--ism-primary, #1890ff);
+  background: var(--fcxweb-primary, #1890ff);
   box-shadow: none;
 }
 

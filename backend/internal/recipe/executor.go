@@ -1,4 +1,4 @@
-// Package recipe —— ISMServer 逆向还原（Executor.go）。
+// Package recipe —— FcxWeb 逆向还原（Executor.go）。
 // 配方下发执行器：写入设备点位 → 等待 → 回读校验（含重试与失败即停）。
 package recipe
 

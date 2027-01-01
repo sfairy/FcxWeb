@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（DeviceRestFul.go）。
+// Package controllers —— FcxWeb 逆向还原（DeviceRestFul.go）。
 // RESTful/OPC UA 还原辅助：还原 SQL 归一化。
 package controllers
 

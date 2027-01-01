@@ -125,10 +125,10 @@ import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue(fieldValue) {
   return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(itemValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -139,12 +139,12 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueO
       case "end":
         return prevValue.stop();
     }
-  }, resolveValueOctonary);
+  }, resolveValue);
 }));
-function resolveValueSecondary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__state, arguments as DynamicValue);
+function resolveValue2(fieldValue) {
+  return aResult2.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(fieldValue?: DynamicValue) {
+var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -155,87 +155,87 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
       case "end":
         return loopCursor.stop();
     }
-  }, resolveValueNonary);
+  }, resolveValue);
 }));
-function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__state, arguments as DynamicValue);
+function resolveValue3(entryValue?: DynamicValue) {
+  return aResult3.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(dataValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSecondary.abrupt("return", request.request(routes.GETBACKUPLIST, request.httpMethods.POST, dataValue, {
+        return loopCursor.abrupt("return", request.request(routes.GETBACKUPLIST, request.httpMethods.POST, dataValue, {
           timeout: 600000
         }));
       case 1:
       case "end":
-        return loopCursorSecondary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueDenary);
+  }, resolveValue);
 }));
-function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__state, arguments as DynamicValue);
+function resolveValue4(optionValue?: DynamicValue) {
+  return aResult4.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAuxiliary(inputValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorTertiary.abrupt("return", request.request(routes.DBRESTORE, request.httpMethods.POST, inputValue, {
+        return loopCursor.abrupt("return", request.request(routes.DBRESTORE, request.httpMethods.POST, inputValue, {
           timeout: 3600000
         }));
       case 1:
       case "end":
-        return loopCursorTertiary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueAuxiliary);
+  }, resolveValue);
 }));
-function resolveValueQuinary(resultValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(__state, arguments as DynamicValue);
+function resolveValue5(resultValue?: DynamicValue) {
+  return aResult5.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAlternate(selectedValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-    for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(selectedValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorQuaternary.abrupt("return", request.request(routes.DBDOWN, request.httpMethods.POST, selectedValue, {
+        return loopCursor.abrupt("return", request.request(routes.DBDOWN, request.httpMethods.POST, selectedValue, {
           timeout: 3600000
         }));
       case 1:
       case "end":
-        return loopCursorQuaternary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueAlternate);
+  }, resolveValue);
 }));
-function resolveValueSenary(cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(__state, arguments as DynamicValue);
+function resolveValue6(cellValue?: DynamicValue) {
+  return aResult6.apply(__state, arguments as DynamicValue);
 }
-var aResultSenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueBackup(rowValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorQuinary?: DynamicValue) {
-    for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(rowValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorQuinary.abrupt("return", request.request(routes.GETDBCONFIG, request.httpMethods.POST, rowValue, {
+        return loopCursor.abrupt("return", request.request(routes.GETDBCONFIG, request.httpMethods.POST, rowValue, {
           timeout: 600000
         }));
       case 1:
       case "end":
-        return loopCursorQuinary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueBackup);
+  }, resolveValue);
 }));
-function resolveValueSeptenary(payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(__state, arguments as DynamicValue);
+function resolveValue7(payloadValue?: DynamicValue) {
+  return aResult7.apply(__state, arguments as DynamicValue);
 }
-var aResultSeptenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCached(fieldValueTertiary?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSenary?: DynamicValue) {
-    for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
+var aResult7 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSenary.abrupt("return", request.request(routes.SETDBCONFIG, request.httpMethods.POST, fieldValueTertiary, {
+        return loopCursor.abrupt("return", request.request(routes.SETDBCONFIG, request.httpMethods.POST, fieldValue, {
           timeout: 600000
         }));
       case 1:
       case "end":
-        return loopCursorSenary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueCached);
+  }, resolveValue);
 }));
 const __route = __useRoute();
 const __router = __useRouter();
@@ -255,8 +255,8 @@ const Configuring = __ref(undefined);
 const BackupList = __ref(undefined);
 const pagination = __ref(undefined);
 const columns = __ref(undefined);
-function chargeDb(fieldValueQuaternary) {
-  __state.DbType = fieldValueQuaternary;
+function chargeDb(fieldValue) {
+  __state.DbType = fieldValue;
 }
 function onCheckAllChange(event) {
   Object.assign(__state, {
@@ -284,79 +284,79 @@ function BackUp() {
   } else __message.error(componentInstance.$t("DbBack.BackupsTips"));
 }
 function GetDbConfig() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  resolveValueSenary({}).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 0 && (componentInstanceSecondary.DbConfig = responseSecondary.data.config, componentInstanceSecondary.DbType = componentInstanceSecondary.DbConfig.DbType, componentInstanceSecondary.form.setFieldsValue({
-      DbType: componentInstanceSecondary.DbConfig.DbType.toString()
-    }), componentInstanceSecondary.DbType == 0 || componentInstanceSecondary.DbType == 3 ? setTimeout(function () {
-      componentInstanceSecondary.form.setFieldsValue({
-        DbUserName: componentInstanceSecondary.DbConfig.Mysqluser.toString(),
-        DbPassword: componentInstanceSecondary.DbConfig.Mysqlpwd.toString(),
-        DbServer: componentInstanceSecondary.DbConfig.Mysqlhost.toString(),
-        DbServerPort: componentInstanceSecondary.DbConfig.Mysqlport.toString(),
-        DbName: componentInstanceSecondary.DbConfig.Mysqldbname.toString()
+  resolveValue6({}).then(function (response) {
+    response.data.code == 0 && (componentInstance.DbConfig = response.data.config, componentInstance.DbType = componentInstance.DbConfig.DbType, componentInstance.form.setFieldsValue({
+      DbType: componentInstance.DbConfig.DbType.toString()
+    }), componentInstance.DbType == 0 || componentInstance.DbType == 3 ? setTimeout(function () {
+      componentInstance.form.setFieldsValue({
+        DbUserName: componentInstance.DbConfig.Mysqluser.toString(),
+        DbPassword: componentInstance.DbConfig.Mysqlpwd.toString(),
+        DbServer: componentInstance.DbConfig.Mysqlhost.toString(),
+        DbServerPort: componentInstance.DbConfig.Mysqlport.toString(),
+        DbName: componentInstance.DbConfig.Mysqldbname.toString()
       });
-      componentInstanceSecondary.messageShowLoad = false;
-    }, 1000) : componentInstanceSecondary.messageShowLoad = false);
-  }).catch(function (fieldValueSenary?: DynamicValue) {
-    componentInstanceSecondary.messageShowLoad = false;
+      componentInstance.messageShowLoad = false;
+    }, 1000) : componentInstance.messageShowLoad = false);
+  }).catch(function (fieldValue) {
+    componentInstance.messageShowLoad = false;
   });
 }
 function SetDbConfig() {
-  var componentInstanceTertiary = __state,
-    componentInstanceQuaternary = __state;
-  __state.form.validateFields(function (fieldValueSeptenary?: DynamicValue) {
-    if (!fieldValueSeptenary) {
+  var componentInstance = __state,
+    componentInstance2 = __state;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var dbTypeRecord: Record<string, DynamicValue> = {
-        DbType: parseInt(componentInstanceTertiary.form.getFieldValue("DbType"))
+        DbType: parseInt(componentInstance.form.getFieldValue("DbType"))
       };
-      dbTypeRecord.DbType != 0 && dbTypeRecord.DbType != 3 || (dbTypeRecord.Mysqluser = componentInstanceTertiary.form.getFieldValue("DbUserName"), dbTypeRecord.Mysqlpwd = componentInstanceTertiary.form.getFieldValue("DbPassword"), dbTypeRecord.Mysqlhost = componentInstanceTertiary.form.getFieldValue("DbServer"), dbTypeRecord.Mysqlport = componentInstanceTertiary.form.getFieldValue("DbServerPort"), dbTypeRecord.Mysqldbname = componentInstanceTertiary.form.getFieldValue("DbName"));
-      componentInstanceTertiary.Configuring = true;
-      resolveValueSeptenary(dbTypeRecord).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 0 ? (__message.success(componentInstanceQuaternary.$t("DbBack.ConfigureSuccess")), componentInstanceQuaternary.$router.push("/login")) : -3 == responseTertiary.data.code ? __message.error(componentInstanceQuaternary.$t("DbBack.DbConnectError")) : __message.error(componentInstanceQuaternary.$t("DbBack.ConfigureFailed"));
+      dbTypeRecord.DbType != 0 && dbTypeRecord.DbType != 3 || (dbTypeRecord.Mysqluser = componentInstance.form.getFieldValue("DbUserName"), dbTypeRecord.Mysqlpwd = componentInstance.form.getFieldValue("DbPassword"), dbTypeRecord.Mysqlhost = componentInstance.form.getFieldValue("DbServer"), dbTypeRecord.Mysqlport = componentInstance.form.getFieldValue("DbServerPort"), dbTypeRecord.Mysqldbname = componentInstance.form.getFieldValue("DbName"));
+      componentInstance.Configuring = true;
+      resolveValue7(dbTypeRecord).then(function (response) {
+        response.data.code == 0 ? (__message.success(componentInstance2.$t("DbBack.ConfigureSuccess")), componentInstance2.$router.push("/login")) : -3 == response.data.code ? __message.error(componentInstance2.$t("DbBack.DbConnectError")) : __message.error(componentInstance2.$t("DbBack.ConfigureFailed"));
       }).finally(function () {
-        componentInstanceQuaternary.Configuring = false;
+        componentInstance2.Configuring = false;
       });
     }
   });
 }
-function callback(fieldValueNonary) {
-  "2" == fieldValueNonary ? __state.GetBackUpList() : "1" == fieldValueNonary ? __state.GetTablesList() : "3" == fieldValueNonary && __state.GetDbConfig();
+function callback(fieldValue) {
+  "2" == fieldValue ? __state.GetBackUpList() : "1" == fieldValue ? __state.GetTablesList() : "3" == fieldValue && __state.GetDbConfig();
 }
 function GetTablesList() {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  componentInstanceQuinary.SystemTables = [];
-  resolveValueSecondary().then(function (responseQuaternary?: DynamicValue) {
-    if (null == responseQuaternary.data.code) {
-      for (var numericValue = 0; numericValue < responseQuaternary.data.list.length; numericValue++) "" != responseQuaternary.data.list[numericValue] && componentInstanceQuinary.SystemTables.push(responseQuaternary.data.list[numericValue]);
-      componentInstanceQuinary.GetTables = componentInstanceQuinary.SystemTables;
-      componentInstanceQuinary.checkAll = true;
+  componentInstance.SystemTables = [];
+  resolveValue2().then(function (response) {
+    if (null == response.data.code) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) "" != response.data.list[numericValue] && componentInstance.SystemTables.push(response.data.list[numericValue]);
+      componentInstance.GetTables = componentInstance.SystemTables;
+      componentInstance.checkAll = true;
     }
   }).finally(function () {
-    componentInstanceQuinary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 function GetBackUpList() {
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  componentInstanceSenary.BackupList = [];
-  resolveValueTertiary().then(function (responseQuinary?: DynamicValue) {
-    responseQuinary.data.code == 0 && (componentInstanceSenary.BackupList = responseQuinary.data.list);
+  componentInstance.BackupList = [];
+  resolveValue3().then(function (response) {
+    response.data.code == 0 && (componentInstance.BackupList = response.data.list);
   }).finally(function () {
-    componentInstanceSenary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
-function DbRestore(fieldValueAlternate) {
-  var componentInstanceSeptenary = __state;
+function DbRestore(fieldValue) {
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  resolveValueQuaternary({
-    DbFilePath: fieldValueAlternate
-  }).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 0 ? (__message.success(componentInstanceSeptenary.$t("DbBack.RestoreSuccess")), componentInstanceSeptenary.$router.push("/login")) : __message.error(componentInstanceSeptenary.$t("DbBack.RestoreFailed"));
+  resolveValue4({
+    DbFilePath: fieldValue
+  }).then(function (response) {
+    response.data.code == 0 ? (__message.success(componentInstance.$t("DbBack.RestoreSuccess")), componentInstance.$router.push("/login")) : __message.error(componentInstance.$t("DbBack.RestoreFailed"));
   }).finally(function () {
-    componentInstanceSeptenary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 function beforeUpload() {
@@ -378,21 +378,21 @@ function localUpgradeCharge(fileValue) {
   }
   __state.messageShowLoad = false;
 }
-function DbDown(fieldValueCached) {
-  var componentInstanceOctonary = __state;
-  resolveValueQuinary({
-    DbFilePath: fieldValueCached
-  }).then(function (responseSeptenary?: DynamicValue) {
-    if (responseSeptenary.data.code == 0) {
+function DbDown(fieldValue) {
+  var componentInstance = __state;
+  resolveValue5({
+    DbFilePath: fieldValue
+  }).then(function (response) {
+    if (response.data.code == 0) {
       var createElementValue = document.createElement("a");
-      createElementValue.href = responseSeptenary.data.path;
+      createElementValue.href = response.data.path;
       createElementValue.target = "_blank";
       document.body.appendChild(createElementValue);
       createElementValue.click();
       document.body.removeChild(createElementValue);
-    } else __message.error(componentInstanceOctonary.$t("DbBack.RestoreFailed"));
+    } else __message.error(componentInstance.$t("DbBack.RestoreFailed"));
   }).finally(function () {
-    componentInstanceOctonary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

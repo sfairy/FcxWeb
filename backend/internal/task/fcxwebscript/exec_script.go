@@ -1,6 +1,6 @@
-// Package ISMScript —— ISMServer 逆向还原（ExecScript.go）。
+// Package FcxWebScript —— FcxWeb 逆向还原（ExecScript.go）。
 // 使用 anko 脚本引擎执行脚本并注入设备读写函数。
-package ismscript
+package fcxwebscript
 
 import (
 	"context"
@@ -13,7 +13,7 @@ import (
 	ankoenv "github.com/mattn/anko/env"
 	ankovm "github.com/mattn/anko/vm"
 
-	ismfunc "fcxweb/backend/internal/task/ismscript/ismfunc"
+	fcxwebfunc "fcxweb/backend/internal/task/fcxwebscript/fcxwebfunc"
 )
 
 type ScriptResult struct {
@@ -56,23 +56,23 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (sc
 	bind("println", func(args ...interface{}) { appendLog("%s", joinArgs(args)) })
 	bind("Println", func(args ...interface{}) { appendLog("%s", joinArgs(args)) })
 	bind("log", func(args ...interface{}) { appendLog("%s", joinArgs(args)) })
-	bind("GetDeviceData", ismfunc.GetDeviceData)
-	bind("GetDeviceDataForProject", ismfunc.GetDeviceDataForProject)
-	bind("GetDeviceRealData", ismfunc.GetDeviceRealData)
-	bind("GetDeviceRealDataForProject", ismfunc.GetDeviceRealDataForProject)
-	bind("SetDeviceData", ismfunc.SetDeviceData)
-	bind("SetDeviceDataForProject", ismfunc.SetDeviceDataForProject)
-	bind("SaveDeviceData", ismfunc.SaveDeviceData)
-	bind("BitGet", ismfunc.BitGet)
-	bind("BitSet", ismfunc.BitSet)
-	bind("GetModuleDeviceList", ismfunc.GetModuleDeviceList)
-	bind("GetLocalHistoryData", ismfunc.GetLocalHistoryData)
-	bind("ExecCommand", ismfunc.ExecCommand)
-	bind("RequestRESTApi", ismfunc.RequestRESTApi)
-	bind("ISMGoAppPage", ismfunc.ISMGoAppPage)
-	bind("ISMSpeeker", ismfunc.ISMSpeeker)
-	bind("RecordVideo", ismfunc.RecordVideo)
-	bind("SnapImage", ismfunc.SnapImage)
+	bind("GetDeviceData", fcxwebfunc.GetDeviceData)
+	bind("GetDeviceDataForProject", fcxwebfunc.GetDeviceDataForProject)
+	bind("GetDeviceRealData", fcxwebfunc.GetDeviceRealData)
+	bind("GetDeviceRealDataForProject", fcxwebfunc.GetDeviceRealDataForProject)
+	bind("SetDeviceData", fcxwebfunc.SetDeviceData)
+	bind("SetDeviceDataForProject", fcxwebfunc.SetDeviceDataForProject)
+	bind("SaveDeviceData", fcxwebfunc.SaveDeviceData)
+	bind("BitGet", fcxwebfunc.BitGet)
+	bind("BitSet", fcxwebfunc.BitSet)
+	bind("GetModuleDeviceList", fcxwebfunc.GetModuleDeviceList)
+	bind("GetLocalHistoryData", fcxwebfunc.GetLocalHistoryData)
+	bind("ExecCommand", fcxwebfunc.ExecCommand)
+	bind("RequestRESTApi", fcxwebfunc.RequestRESTApi)
+	bind("FcxWebGoAppPage", fcxwebfunc.FcxWebGoAppPage)
+	bind("FcxWebSpeeker", fcxwebfunc.FcxWebSpeeker)
+	bind("RecordVideo", fcxwebfunc.RecordVideo)
+	bind("SnapImage", fcxwebfunc.SnapImage)
 	for scriptKey, currentScriptValue := range extra {
 		bind(scriptKey, currentScriptValue)
 	}

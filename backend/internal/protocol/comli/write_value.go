@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（write_Value.go）。
+// Package comli —— FcxWeb 逆向还原（write_Value.go）。
 //
 // 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 protocol/comli.COMLICtl.*）：
 //

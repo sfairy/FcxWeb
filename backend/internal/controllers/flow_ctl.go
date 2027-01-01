@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（FlowCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（FlowCtl.go）。
 // 流程编排辅助：AI 流程生成调用、DSL 校验、组件分类。
 package controllers
 

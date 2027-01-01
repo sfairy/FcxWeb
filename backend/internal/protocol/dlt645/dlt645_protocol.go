@@ -1,4 +1,4 @@
-// Package dlt645 —— ISMServer 逆向还原（Dlt645Protocol.go）。
+// Package dlt645 —— FcxWeb 逆向还原（Dlt645Protocol.go）。
 //
 // 依据 legacy/analysis/symbols.json：DLT645Ctl 提供设备初始化、TCP 客户端连接、
 // 分组设备状态、点表采集与报警/历史数据处理。

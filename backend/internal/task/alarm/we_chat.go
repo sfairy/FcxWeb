@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（WeChat.go）。
+// Package alarm —— FcxWeb 逆向还原（WeChat.go）。
 // 企业微信通知：markdown 消息发送（应用消息 / webhook 降级）。
 package alarm
 
@@ -22,7 +22,7 @@ const weChatMsgEndpoint = "https://qyapi.weixin.qq.com/cgi-bin/message/send"
 var errWeChatNotConfigured = errors.New("alarm: 企业微信未配置")
 
 // defaultWeChatTemplate 内置企业微信 markdown 默认文案
-const defaultWeChatTemplate = "【ISMServer 报警】\n> 报警名称：<font color=\"warning\">{{alarm_name}}</font>\n> 设备：{{device_name}}\n> 当前值：{{value}}{{data_unit}}\n> 等级：{{alarm_level}}\n> 时间：{{happen_time}}"
+const defaultWeChatTemplate = "【FcxWeb 报警】\n> 报警名称：<font color=\"warning\">{{alarm_name}}</font>\n> 设备：{{device_name}}\n> 当前值：{{value}}{{data_unit}}\n> 等级：{{alarm_level}}\n> 时间：{{happen_time}}"
 
 // WeChatTempleteString 渲染企业微信 markdown 消息内容。
 func WeChatTempleteString(requestParams map[string]string) string {

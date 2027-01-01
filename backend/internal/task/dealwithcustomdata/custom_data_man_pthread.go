@@ -1,4 +1,4 @@
-// Package DealWithCustomData —— ISMServer 逆向还原（customDataManPthRead.go）。
+// Package DealWithCustomData —— FcxWeb 逆向还原（customDataManPthRead.go）。
 // 自定义数据管理协程：初始化控制块、按周期计算自定义数据、驱动自定义报警。
 package dealwithcustomdata
 

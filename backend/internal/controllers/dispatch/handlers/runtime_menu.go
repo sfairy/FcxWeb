@@ -48,7 +48,7 @@ func runtimeVersionString() string {
 			return strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "servername="))
 		}
 	}
-	return "ISM"
+	return "FcxWeb"
 }
 
 func runtimeNumCPU() int {

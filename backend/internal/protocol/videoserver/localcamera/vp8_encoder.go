@@ -1,4 +1,4 @@
-// Package localcamera —— ISMServer 逆向还原（Vp8Encoder.go）。
+// Package localcamera —— FcxWeb 逆向还原（Vp8Encoder.go）。
 package localcamera
 
 import (
@@ -42,7 +42,7 @@ func (vP8Encoder *VP8Encoder) Close() error {
 	return nil
 }
 
-func _Cfunc_ism_vp8_encoder_encode() {
+func _Cfunc_fcxweb_vp8_encoder_encode() {
 	// encode
 	// 按协议规范编码字节流
 	return
@@ -51,13 +51,13 @@ func _Cfunc_ism_vp8_encoder_encode() {
 var vp8HandleMu sync.Mutex
 var vp8Handles = map[uintptr]struct{}{}
 
-func _Cfunc_ism_vp8_encoder_free(handle uintptr) {
+func _Cfunc_fcxweb_vp8_encoder_free(handle uintptr) {
 	vp8HandleMu.Lock()
 	delete(vp8Handles, handle)
 	vp8HandleMu.Unlock()
 }
 
-func _Cfunc_ism_vp8_encoder_new() {
+func _Cfunc_fcxweb_vp8_encoder_new() {
 	// new
 	return
 }

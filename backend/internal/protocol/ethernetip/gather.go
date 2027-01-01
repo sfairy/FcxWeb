@@ -1,4 +1,4 @@
-// Package ethernetip —— ISMServer 逆向还原（Gather.go）。
+// Package ethernetip —— FcxWeb 逆向还原（Gather.go）。
 package ethernetip
 
 import (

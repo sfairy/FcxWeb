@@ -1,4 +1,4 @@
-package ismfunc
+package fcxwebfunc
 
 import (
 	"fmt"

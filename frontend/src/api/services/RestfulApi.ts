@@ -3,29 +3,29 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-function addrestfulModel(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function addrestfulModel(itemValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELADD, request.httpMethods.POST, itemValue);
 }
-function delrestfulModel(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function delrestfulModel(fieldValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDEL, request.httpMethods.POST, fieldValue);
 }
-function editrestfulModel(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function editrestfulModel(dataValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELEDIT, request.httpMethods.POST, dataValue);
 }
-function getrestfulModelList(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getrestfulModelList(inputValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELLIST, request.httpMethods.POST, inputValue);
 }
-function addrestfulData(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function addrestfulData(selectedValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDATAADD, request.httpMethods.POST, selectedValue);
 }
-function delrestfulData(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function delrestfulData(rowValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDATADEL, request.httpMethods.POST, rowValue);
 }
-function editrestfulData(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(routes.RESTFulMODELDATAEDIT, request.httpMethods.POST, fieldValueTertiary);
+function editrestfulData(fieldValue) {
+  return request.request(routes.RESTFulMODELDATAEDIT, request.httpMethods.POST, fieldValue);
 }
-function getrestfulDataList(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(routes.RESTFulMODELDATALIST, request.httpMethods.POST, fieldValueQuinary);
+function getrestfulDataList(fieldValue) {
+  return request.request(routes.RESTFulMODELDATALIST, request.httpMethods.POST, fieldValue);
 }
 export { addrestfulModel };
 export { delrestfulModel };

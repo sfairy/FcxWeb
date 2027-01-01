@@ -1,4 +1,4 @@
-// Package iec104 —— ISMServer 逆向还原（Iec104Helper.go）。
+// Package iec104 —— FcxWeb 逆向还原（Iec104Helper.go）。
 //
 // 依据 legacy/analysis/symbols.json（pclntab 符号）与 legacy/analysis/schema.sql。
 // 本文件为 IEC1045Ctl 的包内私有工具：权限编码、归一化系数解析、

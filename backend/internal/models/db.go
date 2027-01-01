@@ -1,8 +1,10 @@
-// Package models —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
+// Package models —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（fcxweb.db）
 package models
 
 import (
+	"os"
+	"path/filepath"
 	"sync"
 	"time"
 
@@ -13,10 +15,10 @@ import (
 	"gorm.io/gorm"
 )
 
-// DB 为全局 GORM 句柄（SQLite / ism.db）
+// DB 为全局 GORM 句柄（SQLite / fcxweb.db）
 var DB *gorm.DB
 
-// XORM 为历史数据/报表兼容层保留的 xormplus 引擎句柄（与 GORM 共用同一 ism.db）。
+// XORM 为历史数据/报表兼容层保留的 xormplus 引擎句柄（与 GORM 共用同一 fcxweb.db）。
 var XORM *xorm.Engine
 
 // OpenXorm 使用 xormplus/xorm 打开指定数据库文件（供历史库/报表兼容查询复用）。
@@ -29,7 +31,7 @@ func OpenXorm(path string) (*xorm.Engine, error) {
 
 var dbOnce sync.Once
 
-// DefaultDBPath 默认数据库文件路径（统一解析，支持 ISM_DB_PATH）。
+// DefaultDBPath 默认数据库文件路径（统一解析，支持 FCXWEB_DB_PATH）。
 var DefaultDBPath = config.DBPath
 
 // InitDB 初始化 SQLite 数据库连接（幂等，重复调用只初始化一次）。
@@ -39,6 +41,12 @@ func InitDB(path string) (*gorm.DB, error) {
 	dbOnce.Do(func() {
 		if path == "" {
 			path = DefaultDBPath()
+		}
+		if dir := filepath.Dir(path); dir != "." && dir != "" {
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				initErr = err
+				return
+			}
 		}
 		db, err := gorm.Open(sqlite.Open(config.SQLiteDSN(path)), &gorm.Config{})
 		if err != nil {

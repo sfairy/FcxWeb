@@ -29,14 +29,14 @@ import { getLocale as __getLocale } from "@/locales";
 export 
 type Value = ReturnType<typeof JSON.parse>;
 
-export function componentLabel(this: Value, recordItemOctonary: Value) {
+export function componentLabel(this: Value, recordItem) {
   const __viewContext: Value = this;
-    var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItemOctonary.type);
+    var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItem.type);
     if (getEndpointLabelValue) return getEndpointLabelValue;
-    if (recordItemOctonary.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItemOctonary.labelCn, recordItemOctonary.label);
-    var derivedListBackup = "FlowManager.components.".concat(recordItemOctonary.type),
-      $tValueSecondary = __viewContext.$t(derivedListBackup);
-    if ($tValueSecondary !== derivedListBackup) return $tValueSecondary;
+    if (recordItem.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItem.labelCn, recordItem.label);
+    var derivedList = "FlowManager.components.".concat(recordItem.type),
+      $tValue = __viewContext.$t(derivedList);
+    if ($tValue !== derivedList) return $tValue;
     var aiMcpClientRecord: Record<string, Value> = {
       "ai/mcpClient": "MCP Client",
       "ci/gitClone": "Git Clone",
@@ -53,52 +53,52 @@ export function componentLabel(this: Value, recordItemOctonary: Value) {
       "x/serialOut": "Serial Output",
       "x/serialRequest": "Serial Request"
     };
-    return aiMcpClientRecord[recordItemOctonary.type] ? aiMcpClientRecord[recordItemOctonary.type] : (String(recordItemOctonary.type || "").split("/").pop() || recordItemOctonary.label || recordItemOctonary.type || "").replace(/Node$/i, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\bopcua\b/gi, "OPC UA").replace(/\bmcp\b/gi, "MCP").replace(/\bmqtt\b/gi, "MQTT").replace(/\bhttp\b/gi, "HTTP").replace(/\bgrpc\b/gi, "gRPC").replace(/\bapi\b/gi, "API").replace(/^./, function (leftItemQuinary?: Value) {
-      return leftItemQuinary.toUpperCase();
+    return aiMcpClientRecord[recordItem.type] ? aiMcpClientRecord[recordItem.type] : (String(recordItem.type || "").split("/").pop() || recordItem.label || recordItem.type || "").replace(/Node$/i, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\bopcua\b/gi, "OPC UA").replace(/\bmcp\b/gi, "MCP").replace(/\bmqtt\b/gi, "MQTT").replace(/\bhttp\b/gi, "HTTP").replace(/\bgrpc\b/gi, "gRPC").replace(/\bapi\b/gi, "API").replace(/^./, function (leftItem) {
+      return leftItem.toUpperCase();
     });
   
 }
 
-export function componentCategory(this: Value, recordItemNonary: Value) {
+export function componentCategory(this: Value, recordItem) {
   const __viewContext: Value = this;
-    if ("ec" === recordItemNonary.componentKind) return "endpoint";
-    var normalizedTextQuaternary = String(recordItemNonary.type || "").toLowerCase(),
-      normalizedTextQuinary = String(recordItemNonary.category || "").toLowerCase(),
-      normalizedTextSenary = String(recordItemNonary.sourceCategory || normalizedTextQuinary).toLowerCase();
-    return normalizedTextQuaternary.indexOf("ism/") === 0 ? "ism" : normalizedTextQuaternary.indexOf("ai/") === 0 ? "ai" : normalizedTextQuaternary.indexOf("ci/") === 0 ? "ci" : normalizedTextSenary.indexOf("iot/") >= 0 || normalizedTextQuaternary.indexOf("iot/") === 0 ? "iot" : normalizedTextSenary.indexOf("stats/") === 0 ? "stats" : normalizedTextSenary.indexOf("storage/") === 0 ? "storage" : normalizedTextSenary.indexOf("file/") === 0 ? "file" : normalizedTextSenary.indexOf("knowledge/") === 0 ? "knowledge" : ["filter", "transform", "action", "external", "endpoint", "ism"].indexOf(normalizedTextQuinary) >= 0 ? normalizedTextQuinary : "flow" === normalizedTextQuinary || "common" === normalizedTextQuinary ? "flow" : "filter" === normalizedTextSenary || /(^|\/)filter(\/|$)/.test(normalizedTextSenary) ? "filter" : "transform" === normalizedTextSenary || /(^|\/)transform(\/|$)/.test(normalizedTextSenary) ? "transform" : "flow" === normalizedTextSenary || "common" === normalizedTextSenary || /(^|\/)(flow|common)(\/|$)/.test(normalizedTextSenary) ? "flow" : "action" === normalizedTextSenary || /(^|\/)action(\/|$)/.test(normalizedTextSenary) || normalizedTextQuaternary.indexOf("ci/") === 0 ? "action" : "endpoint" === normalizedTextSenary || /(^|\/)endpoint(\/|$)/.test(normalizedTextSenary) ? "endpoint" : "external" === normalizedTextSenary || /(^|\/)external(\/|$)/.test(normalizedTextSenary) || normalizedTextQuaternary.indexOf("x/") === 0 || normalizedTextQuaternary.indexOf("ai/") === 0 ? "external" : "other";
+    if ("ec" === recordItem.componentKind) return "endpoint";
+    var normalizedText = String(recordItem.type || "").toLowerCase(),
+      normalizedText2 = String(recordItem.category || "").toLowerCase(),
+      normalizedText3 = String(recordItem.sourceCategory || normalizedText2).toLowerCase();
+    return normalizedText.indexOf("fcxweb/") === 0 ? "fcxweb" : normalizedText.indexOf("ai/") === 0 ? "ai" : normalizedText.indexOf("ci/") === 0 ? "ci" : normalizedText3.indexOf("iot/") >= 0 || normalizedText.indexOf("iot/") === 0 ? "iot" : normalizedText3.indexOf("stats/") === 0 ? "stats" : normalizedText3.indexOf("storage/") === 0 ? "storage" : normalizedText3.indexOf("file/") === 0 ? "file" : normalizedText3.indexOf("knowledge/") === 0 ? "knowledge" : ["filter", "transform", "action", "external", "endpoint", "fcxweb"].indexOf(normalizedText2) >= 0 ? normalizedText2 : "flow" === normalizedText2 || "common" === normalizedText2 ? "flow" : "filter" === normalizedText3 || /(^|\/)filter(\/|$)/.test(normalizedText3) ? "filter" : "transform" === normalizedText3 || /(^|\/)transform(\/|$)/.test(normalizedText3) ? "transform" : "flow" === normalizedText3 || "common" === normalizedText3 || /(^|\/)(flow|common)(\/|$)/.test(normalizedText3) ? "flow" : "action" === normalizedText3 || /(^|\/)action(\/|$)/.test(normalizedText3) || normalizedText.indexOf("ci/") === 0 ? "action" : "endpoint" === normalizedText3 || /(^|\/)endpoint(\/|$)/.test(normalizedText3) ? "endpoint" : "external" === normalizedText3 || /(^|\/)external(\/|$)/.test(normalizedText3) || normalizedText.indexOf("x/") === 0 || normalizedText.indexOf("ai/") === 0 ? "external" : "other";
   
 }
 
-export function componentSourceLabel(this: Value, recordItemDenary: Value) {
+export function componentSourceLabel(this: Value, recordItem) {
   const __viewContext: Value = this;
-    return recordItemDenary.type || recordItemDenary.sourceCategory || "";
+    return recordItem.type || recordItem.sourceCategory || "";
   
 }
 
-export function componentIcon(this: Value, recordItemAuxiliary: Value) {
+export function componentIcon(this: Value, recordItem) {
   const __viewContext: Value = this;
-    var normalizedTextSeptenary = String(recordItemAuxiliary.type || "").toLowerCase();
-    return normalizedTextSeptenary.indexOf("ci/") === 0 ? "code" : normalizedTextSeptenary.indexOf("modbus") >= 0 || normalizedTextSeptenary.indexOf("opcua") >= 0 ? "deployment-unit" : normalizedTextSeptenary.indexOf("serial") >= 0 ? "usb" : __viewContext.categoryIcon(__viewContext.componentCategory(recordItemAuxiliary));
+    var normalizedText = String(recordItem.type || "").toLowerCase();
+    return normalizedText.indexOf("ci/") === 0 ? "code" : normalizedText.indexOf("modbus") >= 0 || normalizedText.indexOf("opcua") >= 0 ? "deployment-unit" : normalizedText.indexOf("serial") >= 0 ? "usb" : __viewContext.categoryIcon(__viewContext.componentCategory(recordItem));
   
 }
 
 export function fieldIsRequired(this: Value, requiredValue: Value) {
   const __viewContext: Value = this;
-    return Boolean(requiredValue && (requiredValue.required || (requiredValue.rules || []).some(function (entryItemTertiaryItem?: Value) {
-      return entryItemTertiaryItem && entryItemTertiaryItem.required;
+    return Boolean(requiredValue && (requiredValue.required || (requiredValue.rules || []).some(function (entryItemItem) {
+      return entryItemItem && entryItemItem.required;
     })));
   
 }
 
 export function fieldRulesValid(this: Value, rulesValue: Value, fieldValueSource: Value) {
   const __viewContext: Value = this;
-    return (rulesValue.rules || []).every(function (entryItemTertiaryCandidate?: Value) {
-      if (!entryItemTertiaryCandidate || entryItemTertiaryCandidate.required) return true;
-      if ("number" === entryItemTertiaryCandidate.type) return Number.isFinite(Number(fieldValueSource));
-      if ("integer" === entryItemTertiaryCandidate.type) return Number.isInteger(Number(fieldValueSource));
-      if (entryItemTertiaryCandidate.pattern) try {
-        return new RegExp(entryItemTertiaryCandidate.pattern).test(String(fieldValueSource));
-      } catch (currentFieldValueSecondaryResponse: Value) {
+    return (rulesValue.rules || []).every(function (entryItem) {
+      if (!entryItem || entryItem.required) return true;
+      if ("number" === entryItem.type) return Number.isFinite(Number(fieldValueSource));
+      if ("integer" === entryItem.type) return Number.isInteger(Number(fieldValueSource));
+      if (entryItem.pattern) try {
+        return new RegExp(entryItem.pattern).test(String(fieldValueSource));
+      } catch (fieldValueResponse) {
         return true;
       }
       return true;
@@ -106,45 +106,45 @@ export function fieldRulesValid(this: Value, rulesValue: Value, fieldValueSource
   
 }
 
-export function validJson(this: Value, fieldValueStaged: Value) {
+export function validJson(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    if (fieldValueStaged && "object" === typeOfValue(fieldValueStaged)) return true;
+    if (fieldValue && "object" === typeOfValue(fieldValue)) return true;
     try {
-      return JSON.parse(String(fieldValueStaged)), true;
-    } catch (currentFieldValueSecondaryRequest: Value) {
+      return JSON.parse(String(fieldValue)), true;
+    } catch (fieldValueRequest) {
       return false;
     }
   
 }
 
-export function fieldValidationIssue(this: Value, fieldValueTarget: Value, fieldValueTemporary: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function fieldValidationIssue(this: Value, fieldValueTarget: Value, fieldValue) {
   const __viewContext: Value = this;
-    var currentFieldValueSecondaryOption: Value,
-      selectedValueSecondaryStep = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : fieldValueTarget,
-      selectedValueSecondaryFrame = fieldValueTemporary && "object" === typeOfValue(fieldValueTemporary) ? fieldValueTemporary : {},
-      computedValueOctonary = createIterator(fieldValueTarget || []);
+    var fieldValueOption,
+      selectedValueStep = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : fieldValueTarget,
+      selectedValueFrame = fieldValue && "object" === typeOfValue(fieldValue) ? fieldValue : {},
+      computedValue = createIterator(fieldValueTarget || []);
     try {
-      for (computedValueOctonary.s(); !(currentFieldValueSecondaryOption = computedValueOctonary.n()).done;) {
-        var fieldValueUpdated = currentFieldValueSecondaryOption.value;
-        if (fieldValueUpdated && !fieldValueUpdated.hide && __viewContext.isFieldVisibleForConfiguration(fieldValueUpdated, selectedValueSecondaryFrame, selectedValueSecondaryStep)) {
-          var memberValueTertiary = selectedValueSecondaryFrame[fieldValueUpdated.name],
-            selectedValueSecondaryTab = null == memberValueTertiary || "" === memberValueTertiary || Array.isArray(memberValueTertiary) && !memberValueTertiary.length;
-          if (__viewContext.fieldIsRequired(fieldValueUpdated) && selectedValueSecondaryTab) return {
+      for (computedValue.s(); !(fieldValueOption = computedValue.n()).done;) {
+        var fieldValue2 = fieldValueOption.value;
+        if (fieldValue2 && !fieldValue2.hide && __viewContext.isFieldVisibleForConfiguration(fieldValue2, selectedValueFrame, selectedValueStep)) {
+          var memberValue = selectedValueFrame[fieldValue2.name],
+            selectedValueTab = null == memberValue || "" === memberValue || Array.isArray(memberValue) && !memberValue.length;
+          if (__viewContext.fieldIsRequired(fieldValue2) && selectedValueTab) return {
             kind: "required",
-            field: fieldValueUpdated
+            field: fieldValue2
           };
-          if (!selectedValueSecondaryTab && !__viewContext.fieldRulesValid(fieldValueUpdated, memberValueTertiary)) return {
+          if (!selectedValueTab && !__viewContext.fieldRulesValid(fieldValue2, memberValue)) return {
             kind: "invalid",
-            field: fieldValueUpdated
+            field: fieldValue2
           };
-          if (!selectedValueSecondaryTab) {
-            var selectedValueTertiaryEntry = fieldValueUpdated.component && fieldValueUpdated.component.type,
-              selectedValueTertiaryRecord = Array.isArray(fieldValueUpdated.fields) ? fieldValueUpdated.fields : [];
-            if (selectedValueTertiaryRecord.length && memberValueTertiary && "object" === typeOfValue(memberValueTertiary) && !Array.isArray(memberValueTertiary)) {
-              var fieldValidationIssueValue = __viewContext.fieldValidationIssue(selectedValueTertiaryRecord, memberValueTertiary, selectedValueSecondaryStep);
+          if (!selectedValueTab) {
+            var selectedValueEntry = fieldValue2.component && fieldValue2.component.type,
+              selectedValueRecord = Array.isArray(fieldValue2.fields) ? fieldValue2.fields : [];
+            if (selectedValueRecord.length && memberValue && "object" === typeOfValue(memberValue) && !Array.isArray(memberValue)) {
+              var fieldValidationIssueValue = __viewContext.fieldValidationIssue(selectedValueRecord, memberValue, selectedValueStep);
               if (fieldValidationIssueValue) return fieldValidationIssueValue;
             }
-            var selectedValueTertiaryValue = "switchNode" === selectedValueTertiaryEntry ? [{
+            var selectedValueValue = "switchNode" === selectedValueEntry ? [{
               name: "case",
               label: "Case",
               labelCn: "条件",
@@ -154,163 +154,163 @@ export function fieldValidationIssue(this: Value, fieldValueTarget: Value, field
               label: "Relation",
               labelCn: "输出关系",
               required: true
-            }] : "table" === selectedValueTertiaryEntry ? Array.isArray(fieldValueUpdated.component.options) && fieldValueUpdated.component.options.length ? fieldValueUpdated.component.options : selectedValueTertiaryRecord : [];
-            if (selectedValueTertiaryValue.length && Array.isArray(memberValueTertiary)) {
-              var currentFieldValueSecondaryState: Value,
-                computedValueNonary = createIterator(memberValueTertiary);
+            }] : "table" === selectedValueEntry ? Array.isArray(fieldValue2.component.options) && fieldValue2.component.options.length ? fieldValue2.component.options : selectedValueRecord : [];
+            if (selectedValueValue.length && Array.isArray(memberValue)) {
+              var fieldValueState,
+                computedValue2 = createIterator(memberValue);
               try {
-                for (computedValueNonary.s(); !(currentFieldValueSecondaryState = computedValueNonary.n()).done;) {
-                  var fieldValueValidated = currentFieldValueSecondaryState.value,
-                    fieldValidationIssueValueSecondary = __viewContext.fieldValidationIssue(selectedValueTertiaryValue, fieldValueValidated || {}, selectedValueSecondaryStep);
-                  if (fieldValidationIssueValueSecondary) return fieldValidationIssueValueSecondary;
+                for (computedValue2.s(); !(fieldValueState = computedValue2.n()).done;) {
+                  var fieldValue3 = fieldValueState.value,
+                    fieldValidationIssueValue2 = __viewContext.fieldValidationIssue(selectedValueValue, fieldValue3 || {}, selectedValueStep);
+                  if (fieldValidationIssueValue2) return fieldValidationIssueValue2;
                 }
-              } catch (currentFieldValueSecondarySnapshot: Value) {
-                computedValueNonary.e(currentFieldValueSecondarySnapshot);
+              } catch (fieldValue) {
+                computedValue2.e(fieldValue);
               } finally {
-                computedValueNonary.f();
+                computedValue2.f();
               }
             }
           }
         }
       }
-    } catch (currentFieldValueSecondaryHandle: Value) {
-      computedValueOctonary.e(currentFieldValueSecondaryHandle);
+    } catch (fieldValueHandle) {
+      computedValue.e(fieldValueHandle);
     } finally {
-      computedValueOctonary.f();
+      computedValue.f();
     }
     return null;
   
 }
 
-export function toolValidationIssue(this: Value, fieldsValueSecondary: Value, fieldValueWorking: Value) {
+export function toolValidationIssue(this: Value, fieldsValue, fieldValue) {
   const __viewContext: Value = this;
     var componentInstanceTarget = __viewContext,
-      findValueSecondary = (fieldsValueSecondary.fields || []).find(function (entryItemTertiaryContext?: Value) {
-        return entryItemTertiaryContext && entryItemTertiaryContext.component && ["tools", "subAgents"].includes(entryItemTertiaryContext.component.type);
+      findValue = (fieldsValue.fields || []).find(function (entryItemContext) {
+        return entryItemContext && entryItemContext.component && ["tools", "subAgents"].includes(entryItemContext.component.type);
       }),
-      selectedValueTertiaryResult = findValueSecondary && fieldValueWorking && fieldValueWorking[findValueSecondary.name];
-    if (!findValueSecondary || !Array.isArray(selectedValueTertiaryResult)) return null;
-    var currentFieldValueSecondaryBuffer: Value,
-      computedValueDenary = createIterator(selectedValueTertiaryResult);
+      selectedValueResult = findValue && fieldValue && fieldValue[findValue.name];
+    if (!findValue || !Array.isArray(selectedValueResult)) return null;
+    var fieldValueBuffer,
+      computedValue = createIterator(selectedValueResult);
     try {
-      var currentFieldValueSecondaryList: Value,
-        handleActionTertiary = function () {
-          var fieldValueSecondaryEntry = currentFieldValueSecondaryBuffer.value;
-          if (!fieldValueSecondaryEntry || !String(fieldValueSecondaryEntry.name || "").trim()) return {
+      var fieldValueList,
+        handleAction = function () {
+          var fieldValueEntry = fieldValueBuffer.value;
+          if (!fieldValueEntry || !String(fieldValueEntry.name || "").trim()) return {
             v: {
               kind: "required",
-              field: findValueSecondary
+              field: findValue
             }
           };
-          if ("rulechain" === fieldValueSecondaryEntry.type && !fieldValueSecondaryEntry.targetId) return {
+          if ("rulechain" === fieldValueEntry.type && !fieldValueEntry.targetId) return {
             v: {
               kind: "required",
-              field: findValueSecondary
+              field: findValue
             }
           };
-          if ("builtin" !== fieldValueSecondaryEntry.type && fieldValueSecondaryEntry.parameters) try {
-            JSON.parse(fieldValueSecondaryEntry.parameters);
-          } catch (currentFieldValueSecondaryMap: Value) {
+          if ("builtin" !== fieldValueEntry.type && fieldValueEntry.parameters) try {
+            JSON.parse(fieldValueEntry.parameters);
+          } catch (fieldValueMap) {
             return {
               v: {
                 kind: "invalid",
-                field: findValueSecondary
+                field: findValue
               }
             };
           }
-          if ("builtin" === fieldValueSecondaryEntry.type) {
-            var findValueTertiary = (fieldsValueSecondary.toolOptions || []).find(function (entryItemTertiaryReference?: Value) {
-                return String(entryItemTertiaryReference.type || entryItemTertiaryReference.name || "") === String(fieldValueSecondaryEntry.name);
+          if ("builtin" === fieldValueEntry.type) {
+            var findValue = (fieldsValue.toolOptions || []).find(function (entryItemReference) {
+                return String(entryItemReference.type || entryItemReference.name || "") === String(fieldValueEntry.name);
               }),
-              selectedValueTertiaryItem = findValueTertiary && componentInstanceTarget.fieldValidationIssue(findValueTertiary.fields || [], fieldValueSecondaryEntry.config || {}, findValueTertiary.fields || []);
-            if (selectedValueTertiaryItem) return {
-              v: selectedValueTertiaryItem
+              selectedValueItem = findValue && componentInstanceTarget.fieldValidationIssue(findValue.fields || [], fieldValueEntry.config || {}, findValue.fields || []);
+            if (selectedValueItem) return {
+              v: selectedValueItem
             };
           }
         };
-      for (computedValueDenary.s(); !(currentFieldValueSecondaryBuffer = computedValueDenary.n()).done;) if (currentFieldValueSecondaryList = handleActionTertiary()) return currentFieldValueSecondaryList.v;
-    } catch (currentFieldValueSecondaryGroup: Value) {
-      computedValueDenary.e(currentFieldValueSecondaryGroup);
+      for (computedValue.s(); !(fieldValueBuffer = computedValue.n()).done;) if (fieldValueList = handleAction()) return fieldValueList.v;
+    } catch (fieldValueGroup) {
+      computedValue.e(fieldValueGroup);
     } finally {
-      computedValueDenary.f();
+      computedValue.f();
     }
     return null;
   
 }
 
-export function isFieldVisible(this: Value, fieldValueSecondaryRecord: Value) {
+export function isFieldVisible(this: Value, fieldValueRecord) {
   const __viewContext: Value = this;
-    return __viewContext.isFieldVisibleForConfiguration(fieldValueSecondaryRecord, __viewContext.nodeForm.configuration || {});
+    return __viewContext.isFieldVisibleForConfiguration(fieldValueRecord, __viewContext.nodeForm.configuration || {});
   
 }
 
-export function isFieldVisibleForConfiguration(this: Value, showWhenRefValue: Value, fieldValueSecondaryValue: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function isFieldVisibleForConfiguration(this: Value, showWhenRefValue: Value, fieldValueValue) {
   const __viewContext: Value = this;
-    var findValueQuaternary = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : __viewContext.nodeForm.fields || []) || []).find(function (entryItemTertiarySummary?: Value) {
-        return entryItemTertiarySummary && "primary" === entryItemTertiarySummary.ref;
+    var findValue = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : __viewContext.nodeForm.fields || []) || []).find(function (entryItemSummary) {
+        return entryItemSummary && "primary" === entryItemSummary.ref;
       }),
-      selectedValueTertiaryCandidate = findValueQuaternary && (fieldValueSecondaryValue || {})[findValueQuaternary.name],
-      booleanValue = Boolean(findValueQuaternary && selectedValueTertiaryCandidate && String(selectedValueTertiaryCandidate).startsWith("ref://"));
+      selectedValue = findValue && (fieldValueValue || {})[findValue.name],
+      booleanValue = Boolean(findValue && selectedValue && String(selectedValue).startsWith("ref://"));
     if (showWhenRefValue && showWhenRefValue.showWhenRef && !booleanValue) return false;
     if (booleanValue && showWhenRefValue && ["primary", "shared"].includes(showWhenRefValue.ref)) return false;
-    var selectedValueTertiaryContext = showWhenRefValue && showWhenRefValue.dependsOn;
-    if (!selectedValueTertiaryContext) return true;
-    var memberValueQuaternary = (fieldValueSecondaryValue || {})[selectedValueTertiaryContext.field];
-    return !(selectedValueTertiaryContext.notEmpty && (null == memberValueQuaternary || "" === memberValueQuaternary || Array.isArray(memberValueQuaternary) && !memberValueQuaternary.length)) && !(selectedValueTertiaryContext.empty && null != memberValueQuaternary && "" !== memberValueQuaternary && (!Array.isArray(memberValueQuaternary) || memberValueQuaternary.length)) && (!Object.prototype.hasOwnProperty.call(selectedValueTertiaryContext, "eq") || memberValueQuaternary === selectedValueTertiaryContext.eq) && (!Object.prototype.hasOwnProperty.call(selectedValueTertiaryContext, "ne") || memberValueQuaternary !== selectedValueTertiaryContext.ne);
+    var selectedValueContext = showWhenRefValue && showWhenRefValue.dependsOn;
+    if (!selectedValueContext) return true;
+    var memberValue = (fieldValueValue || {})[selectedValueContext.field];
+    return !(selectedValueContext.notEmpty && (null == memberValue || "" === memberValue || Array.isArray(memberValue) && !memberValue.length)) && !(selectedValueContext.empty && null != memberValue && "" !== memberValue && (!Array.isArray(memberValue) || memberValue.length)) && (!Object.prototype.hasOwnProperty.call(selectedValueContext, "eq") || memberValue === selectedValueContext.eq) && (!Object.prototype.hasOwnProperty.call(selectedValueContext, "ne") || memberValue !== selectedValueContext.ne);
   
 }
 
-export function isPrimaryRefField(this: Value, recordItemAlternate: Value) {
+export function isPrimaryRefField(this: Value, recordItem) {
   const __viewContext: Value = this;
-    return Boolean(recordItemAlternate && __viewContext.nodePrimaryRefField && recordItemAlternate.name === __viewContext.nodePrimaryRefField.name);
+    return Boolean(recordItem && __viewContext.nodePrimaryRefField && recordItem.name === __viewContext.nodePrimaryRefField.name);
   
 }
 
-export function fieldText(this: Value, recordItemBackup: Value, fieldValueSecondaryResult: Value) {
+export function fieldText(this: Value, recordItem, fieldValueResult) {
   const __viewContext: Value = this;
-    var selectedValueTertiaryReference = "label" === fieldValueSecondaryResult ? recordItemBackup.labelCn : recordItemBackup.descCn;
-    if (selectedValueTertiaryReference) {
-      var selectedValueTertiarySummary = ("label" === fieldValueSecondaryResult ? recordItemBackup.label : recordItemBackup.desc) || endpointI18nMessages.localizeEndpointMessage("US", __viewContext.nodeForm.type, recordItemBackup, fieldValueSecondaryResult);
-      return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiaryReference, selectedValueTertiarySummary);
+    var selectedValueReference = "label" === fieldValueResult ? recordItem.labelCn : recordItem.descCn;
+    if (selectedValueReference) {
+      var selectedValueSummary = ("label" === fieldValueResult ? recordItem.label : recordItem.desc) || endpointI18nMessages.localizeEndpointMessage("US", __viewContext.nodeForm.type, recordItem, fieldValueResult);
+      return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueReference, selectedValueSummary);
     }
-    var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(__getLocale(), __viewContext.nodeForm.type, recordItemBackup, fieldValueSecondaryResult);
+    var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(__getLocale(), __viewContext.nodeForm.type, recordItem, fieldValueResult);
     if (localizeEndpointMessageValue) return localizeEndpointMessageValue;
-    var derivedListCached = "FlowManager.componentFields.".concat(String(__viewContext.nodeForm.type || "").replace(/\//g, "_"), ".").concat(recordItemBackup.name, ".").concat(fieldValueSecondaryResult),
-      $tValueTertiary = __viewContext.$t(derivedListCached);
-    if ($tValueTertiary !== derivedListCached) return $tValueTertiary;
-    var selectedValueTertiaryDetail = "label" === fieldValueSecondaryResult ? recordItemBackup.label || recordItemBackup.name : recordItemBackup.desc || "",
-      normalizedTextOctonary = String(selectedValueTertiaryDetail).replace(/<[^>]+>/g, "").trim();
-    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", normalizedTextOctonary, normalizedTextOctonary) : normalizedTextOctonary;
+    var derivedList = "FlowManager.componentFields.".concat(String(__viewContext.nodeForm.type || "").replace(/\//g, "_"), ".").concat(recordItem.name, ".").concat(fieldValueResult),
+      $tValue = __viewContext.$t(derivedList);
+    if ($tValue !== derivedList) return $tValue;
+    var selectedValueDetail = "label" === fieldValueResult ? recordItem.label || recordItem.name : recordItem.desc || "",
+      normalizedText = String(selectedValueDetail).replace(/<[^>]+>/g, "").trim();
+    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", normalizedText, normalizedText) : normalizedText;
   
 }
 
 export function fieldNodeOptions(this: Value, refCanvasEndpointsValue: Value) {
   const __viewContext: Value = this;
-    var componentInstanceTemporary = __viewContext,
+    var componentInstance = __viewContext,
       flowNodeOptionsValue = __viewContext.flowNodeOptions,
-      derivedListCandidate = flowNodeOptionsValue.filter(function (entryItemTertiaryDetail?: Value) {
-        var selectedValueTertiaryResponse = componentInstanceTemporary.graph && componentInstanceTemporary.graph.getCellById(entryItemTertiaryDetail.value);
-        return selectedValueTertiaryResponse && "ec" === (selectedValueTertiaryResponse.getData() || {}).componentKind;
+      derivedList = flowNodeOptionsValue.filter(function (entryItemDetail) {
+        var selectedValueResponse = componentInstance.graph && componentInstance.graph.getCellById(entryItemDetail.value);
+        return selectedValueResponse && "ec" === (selectedValueResponse.getData() || {}).componentKind;
       }),
-      selectedValueTertiaryPayload = refCanvasEndpointsValue && refCanvasEndpointsValue.refCanvasEndpoints;
+      selectedValuePayload = refCanvasEndpointsValue && refCanvasEndpointsValue.refCanvasEndpoints;
     if (refCanvasEndpointsValue && "primary" === refCanvasEndpointsValue.ref) {
       if (Array.isArray(refCanvasEndpointsValue.component && refCanvasEndpointsValue.component.options) && refCanvasEndpointsValue.component.options.length) return refCanvasEndpointsValue.component.options;
-      if (!Array.isArray(selectedValueTertiaryPayload) || !selectedValueTertiaryPayload.length || !__viewContext.graph) return [];
+      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !__viewContext.graph) return [];
     } else {
-      if (!Array.isArray(selectedValueTertiaryPayload) || !selectedValueTertiaryPayload.length || !__viewContext.graph) return flowNodeOptionsValue;
+      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !__viewContext.graph) return flowNodeOptionsValue;
     }
-    var valueSetQuaternary = new Set(selectedValueTertiaryPayload);
-    return derivedListCandidate.filter(function (entryItemTertiaryPayload?: Value) {
-      var getCellByIdValueDenary = componentInstanceTemporary.graph.getCellById(entryItemTertiaryPayload.value);
-      return getCellByIdValueDenary && valueSetQuaternary.has((getCellByIdValueDenary.getData() || {}).type);
+    var valueSet = new Set(selectedValuePayload);
+    return derivedList.filter(function (entryItemPayload) {
+      var getCellByIdValue = componentInstance.graph.getCellById(entryItemPayload.value);
+      return getCellByIdValue && valueSet.has((getCellByIdValue.getData() || {}).type);
     });
   
 }
 
-export function fieldOptionText(this: Value, recordItemCached: Value, recordItemCandidate: Value) {
+export function fieldOptionText(this: Value, recordItem, recordItem2) {
   const __viewContext: Value = this;
-    var selectedValueTertiaryRequest = recordItemCached && null != recordItemCached.value ? String(recordItemCached.value) : "",
-      selectedValueTertiaryOption = recordItemCached && null != recordItemCached.label ? String(recordItemCached.label) : selectedValueTertiaryRequest,
+    var selectedValueRequest = recordItem && null != recordItem.value ? String(recordItem.value) : "",
+      selectedValueOption = recordItem && null != recordItem.label ? String(recordItem.label) : selectedValueRequest,
       modeRecord: Record<string, Value> = {
         mode: {
           sliding: ["滑动窗口", "Sliding"],
@@ -322,10 +322,10 @@ export function fieldOptionText(this: Value, recordItemCached: Value, recordItem
           unshield: ["取消屏蔽", "Unshield"]
         }
       },
-      selectedValueTertiaryState = recordItemCandidate && modeRecord[recordItemCandidate.name] && modeRecord[recordItemCandidate.name][selectedValueTertiaryRequest];
-    if (selectedValueTertiaryState) return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiaryState[0], selectedValueTertiaryState[1]);
-    if ("US" === __getLocale() && /[\u3400-\u9fff]/.test(selectedValueTertiaryOption)) {
-      var modeRecordSecondary: Record<string, Value> = {
+      selectedValueState = recordItem2 && modeRecord[recordItem2.name] && modeRecord[recordItem2.name][selectedValueRequest];
+    if (selectedValueState) return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueState[0], selectedValueState[1]);
+    if ("US" === __getLocale() && /[\u3400-\u9fff]/.test(selectedValueOption)) {
+      var modeRecord2 = {
         mode: {
           0: "Synchronous (ignore result)",
           1: "Synchronous (merge result)",
@@ -353,7 +353,7 @@ export function fieldOptionText(this: Value, recordItemCached: Value, recordItem
           msg: "Message"
         }
       };
-      return recordItemCandidate && modeRecordSecondary[recordItemCandidate.name] && modeRecordSecondary[recordItemCandidate.name][selectedValueTertiaryRequest] || ({
+      return recordItem2 && modeRecord2[recordItem2.name] && modeRecord2[recordItem2.name][selectedValueRequest] || ({
         chain: "Rule chain",
         global: "Global",
         user: "User",
@@ -368,25 +368,25 @@ export function fieldOptionText(this: Value, recordItemCached: Value, recordItem
         PUT: "PUT",
         DELETE: "DELETE",
         PATCH: "PATCH"
-      } as Record<string, Value>)[selectedValueTertiaryRequest] || selectedValueTertiaryRequest || selectedValueTertiaryOption;
+      } as Record<string, Value>)[selectedValueRequest] || selectedValueRequest || selectedValueOption;
     }
-    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", selectedValueTertiaryOption, selectedValueTertiaryOption) : selectedValueTertiaryOption;
+    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", selectedValueOption, selectedValueOption) : selectedValueOption;
   
 }
 
-export function relationText(this: Value, fieldValueSecondaryItem: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function relationText(this: Value, fieldValueItem) {
   const __viewContext: Value = this;
-    var selectedValueTertiarySnapshot = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
-      selectedValueTertiaryHandle = selectedValueTertiarySnapshot ? __viewContext.graph && __viewContext.graph.getCellById(selectedValueTertiarySnapshot) : __viewContext.selectedEdge && __viewContext.graph && __viewContext.graph.getCellById(__viewContext.selectedEdge.getSourceCellId()),
-      selectedValueTertiaryBuffer = selectedValueTertiaryHandle && (selectedValueTertiaryHandle.getData() || {});
-    if (selectedValueTertiaryBuffer && "ec" === selectedValueTertiaryBuffer.componentKind) {
-      var findValueQuinary = (selectedValueTertiaryBuffer.routers || []).find(function (entryItemTertiaryResponse?: Value) {
-        return entryItemTertiaryResponse && entryItemTertiaryResponse.id === fieldValueSecondaryItem;
+    var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
+      selectedValueHandle = selectedValue ? __viewContext.graph && __viewContext.graph.getCellById(selectedValue) : __viewContext.selectedEdge && __viewContext.graph && __viewContext.graph.getCellById(__viewContext.selectedEdge.getSourceCellId()),
+      selectedValueBuffer = selectedValueHandle && (selectedValueHandle.getData() || {});
+    if (selectedValueBuffer && "ec" === selectedValueBuffer.componentKind) {
+      var findValue = (selectedValueBuffer.routers || []).find(function (entryItemResponse) {
+        return entryItemResponse && entryItemResponse.id === fieldValueItem;
       });
-      return __viewContext.endpointRouterLabel(findValueQuinary, selectedValueTertiaryBuffer.type);
+      return __viewContext.endpointRouterLabel(findValue, selectedValueBuffer.type);
     }
-    var selectedValueTertiaryList = selectedValueTertiaryBuffer && selectedValueTertiaryBuffer.relationTypeLabels,
-      selectedValueTertiaryMap = selectedValueTertiaryList && selectedValueTertiaryList[fieldValueSecondaryItem] ? selectedValueTertiaryList[fieldValueSecondaryItem] : ({
+    var selectedValueList = selectedValueBuffer && selectedValueBuffer.relationTypeLabels,
+      selectedValueMap = selectedValueList && selectedValueList[fieldValueItem] ? selectedValueList[fieldValueItem] : ({
         Success: "成功",
         Pending: "等待",
         Failure: "失败",
@@ -413,59 +413,59 @@ export function relationText(this: Value, fieldValueSecondaryItem: Value, _extra
         Empty: "无数据",
         window_event: "窗口事件",
         stream_event: "流事件"
-      } as Record<string, Value>)[fieldValueSecondaryItem] || fieldValueSecondaryItem;
-    return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiaryMap, fieldValueSecondaryItem);
+      } as Record<string, Value>)[fieldValueItem] || fieldValueItem;
+    return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueMap, fieldValueItem);
   
 }
 
-export function setNodeField(this: Value, fieldValueSecondaryCandidate: Value, fieldValueSecondaryContext: Value) {
+export function setNodeField(this: Value, fieldValue, fieldValueContext) {
   const __viewContext: Value = this;
-    if (__setProperty(__viewContext.nodeForm.configuration, fieldValueSecondaryCandidate, fieldValueSecondaryContext), "provider" === fieldValueSecondaryCandidate && fieldValueSecondaryContext && "custom" !== fieldValueSecondaryContext) {
-      var findValueSenary = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemTertiaryRequest?: Value) {
-        return entryItemTertiaryRequest.id === fieldValueSecondaryContext;
+    if (__setProperty(__viewContext.nodeForm.configuration, fieldValue, fieldValueContext), "provider" === fieldValue && fieldValueContext && "custom" !== fieldValueContext) {
+      var findValue = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemRequest) {
+        return entryItemRequest.id === fieldValueContext;
       });
-      if (findValueSenary) {
-        findValueSenary.url && __setProperty(__viewContext.nodeForm.configuration, "url", findValueSenary.url);
-        var derivedListCaptured = (Array.isArray(findValueSenary.models) ? findValueSenary.models : []).map(function (entryItemTertiaryOption?: Value) {
-          return entryItemTertiaryOption && null != entryItemTertiaryOption.value ? entryItemTertiaryOption.value : entryItemTertiaryOption;
+      if (findValue) {
+        findValue.url && __setProperty(__viewContext.nodeForm.configuration, "url", findValue.url);
+        var derivedList = (Array.isArray(findValue.models) ? findValue.models : []).map(function (entryItemOption) {
+          return entryItemOption && null != entryItemOption.value ? entryItemOption.value : entryItemOption;
         }).filter(Boolean);
-        findValueSenary.defaultModel ? __setProperty(__viewContext.nodeForm.configuration, "model", findValueSenary.defaultModel) : derivedListCaptured.includes(__viewContext.nodeForm.configuration.model) || __setProperty(__viewContext.nodeForm.configuration, "model", derivedListCaptured[0] || "");
+        findValue.defaultModel ? __setProperty(__viewContext.nodeForm.configuration, "model", findValue.defaultModel) : derivedList.includes(__viewContext.nodeForm.configuration.model) || __setProperty(__viewContext.nodeForm.configuration, "model", derivedList[0] || "");
       }
     }
-    "provider" === fieldValueSecondaryCandidate && __viewContext.syncProviderModelOptions(fieldValueSecondaryContext);
+    "provider" === fieldValue && __viewContext.syncProviderModelOptions(fieldValueContext);
     __viewContext.applyNodeForm();
   
 }
 
-export function setNodeRefMode(this: Value, fieldValueSecondaryReference: Value) {
+export function setNodeRefMode(this: Value, fieldValueReference) {
   const __viewContext: Value = this;
-    var nodePrimaryRefFieldValueQuaternary = __viewContext.nodePrimaryRefField;
-    nodePrimaryRefFieldValueQuaternary && "custom" === fieldValueSecondaryReference && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValueQuaternary.name, ""), __viewContext.applyNodeForm());
+    var nodePrimaryRefFieldValue = __viewContext.nodePrimaryRefField;
+    nodePrimaryRefFieldValue && "custom" === fieldValueReference && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValue.name, ""), __viewContext.applyNodeForm());
   
 }
 
-export function setSharedRef(this: Value, fieldValueSecondarySummary: Value) {
+export function setSharedRef(this: Value, fieldValueSummary) {
   const __viewContext: Value = this;
-    var nodePrimaryRefFieldValueQuinary = __viewContext.nodePrimaryRefField;
-    nodePrimaryRefFieldValueQuinary && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValueQuinary.name, fieldValueSecondarySummary ? "ref://".concat(fieldValueSecondarySummary) : ""), __viewContext.applyNodeForm());
+    var nodePrimaryRefFieldValue = __viewContext.nodePrimaryRefField;
+    nodePrimaryRefFieldValue && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValue.name, fieldValueSummary ? "ref://".concat(fieldValueSummary) : ""), __viewContext.applyNodeForm());
   
 }
 
-export function syncProviderModelOptions(this: Value, fieldValueSecondaryDetail: Value) {
+export function syncProviderModelOptions(this: Value, fieldValueDetail) {
   const __viewContext: Value = this;
-    if (fieldValueSecondaryDetail && "custom" !== fieldValueSecondaryDetail) {
-      var findValueSeptenary = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemTertiaryState?: Value) {
-          return entryItemTertiaryState.id === fieldValueSecondaryDetail;
+    if (fieldValueDetail && "custom" !== fieldValueDetail) {
+      var findValue = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemState) {
+          return entryItemState.id === fieldValueDetail;
         }),
-        findIndexValueSecondary = (__viewContext.nodeForm.fields || []).findIndex(function (entryItemTertiarySnapshot?: Value) {
-          return "model" === entryItemTertiarySnapshot.name;
+        findIndexValue = (__viewContext.nodeForm.fields || []).findIndex(function (entryItem) {
+          return "model" === entryItem.name;
         });
-      if (findValueSeptenary && !(findIndexValueSecondary < 0)) {
-        var findIndexValue2Value = __viewContext.nodeForm.fields[findIndexValueSecondary];
-        __setProperty(__viewContext.nodeForm.fields, findIndexValueSecondary, mergeRecords(mergeRecords({}, findIndexValue2Value), {}, {
+      if (findValue && !(findIndexValue < 0)) {
+        var findIndexValue2Value = __viewContext.nodeForm.fields[findIndexValue];
+        __setProperty(__viewContext.nodeForm.fields, findIndexValue, mergeRecords(mergeRecords({}, findIndexValue2Value), {}, {
           component: mergeRecords(mergeRecords({}, findIndexValue2Value.component || {}), {}, {
             type: "select",
-            options: findValueSeptenary.models || []
+            options: findValue.models || []
           })
         }));
       }
@@ -473,10 +473,10 @@ export function syncProviderModelOptions(this: Value, fieldValueSecondaryDetail:
   
 }
 
-export function setEndpointRouterField(this: Value, fieldValueSecondaryPayload: Value, fieldValueSecondaryResponse: Value) {
+export function setEndpointRouterField(this: Value, fieldValuePayload, fieldValueResponse) {
   const __viewContext: Value = this;
-    var selectedValueTertiaryGroup = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
-      selectedValueTertiaryNode = selectedValueTertiaryGroup[0] || {
+    var selectedValueGroup = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
+      selectedValueNode = selectedValueGroup[0] || {
         id: "".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-router"),
         params: [],
         from: {
@@ -490,20 +490,20 @@ export function setEndpointRouterField(this: Value, fieldValueSecondaryPayload: 
           processors: []
         }
       };
-    "path" === fieldValueSecondaryPayload ? (selectedValueTertiaryNode.from = selectedValueTertiaryNode.from || {
+    "path" === fieldValuePayload ? (selectedValueNode.from = selectedValueNode.from || {
       configuration: {},
       processors: []
-    }, selectedValueTertiaryNode.from.path = fieldValueSecondaryResponse) : selectedValueTertiaryNode[fieldValueSecondaryPayload] = fieldValueSecondaryResponse;
-    selectedValueTertiaryGroup[0] = selectedValueTertiaryNode;
-    __setProperty(__viewContext.nodeForm, "routers", selectedValueTertiaryGroup);
+    }, selectedValueNode.from.path = fieldValueResponse) : selectedValueNode[fieldValuePayload] = fieldValueResponse;
+    selectedValueGroup[0] = selectedValueNode;
+    __setProperty(__viewContext.nodeForm, "routers", selectedValueGroup);
     __viewContext.applyNodeForm();
   
 }
 
-export function setEndpointRouteProperty(this: Value, fieldValueSecondaryRequest: Value, fieldValueSecondaryOption: Value) {
+export function setEndpointRouteProperty(this: Value, fieldValueRequest, fieldValueOption) {
   const __viewContext: Value = this;
-    var selectedValueTertiaryField = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
-      selectedValueTertiaryFlag = selectedValueTertiaryField[0] || {
+    var selectedValueField = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
+      selectedValueFlag = selectedValueField[0] || {
         id: "".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-router"),
         params: [],
         from: {
@@ -517,48 +517,48 @@ export function setEndpointRouteProperty(this: Value, fieldValueSecondaryRequest
           processors: []
         }
       };
-    selectedValueTertiaryFlag.params = Array.isArray(selectedValueTertiaryFlag.params) ? selectedValueTertiaryFlag.params : [];
-    selectedValueTertiaryFlag.from = selectedValueTertiaryFlag.from || {
+    selectedValueFlag.params = Array.isArray(selectedValueFlag.params) ? selectedValueFlag.params : [];
+    selectedValueFlag.from = selectedValueFlag.from || {
       path: "",
       configuration: {},
       processors: []
     };
-    selectedValueTertiaryFlag.to = selectedValueTertiaryFlag.to || {
+    selectedValueFlag.to = selectedValueFlag.to || {
       path: "",
       configuration: {},
       processors: []
     };
-    selectedValueTertiaryFlag.from.configuration = selectedValueTertiaryFlag.from.configuration || {};
-    selectedValueTertiaryFlag.to.configuration = selectedValueTertiaryFlag.to.configuration || {};
-    "method" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.params[0] = fieldValueSecondaryOption : "fromProcessors" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.from.processors = Array.isArray(fieldValueSecondaryOption) ? fieldValueSecondaryOption : [] : "toProcessors" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.to.processors = Array.isArray(fieldValueSecondaryOption) ? fieldValueSecondaryOption : [] : "wait" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.to.wait = Boolean(fieldValueSecondaryOption) : "scheduleMessage" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.params[0] = fieldValueSecondaryOption : "scheduleType" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.params[1] = fieldValueSecondaryOption : "mcpDescription" === fieldValueSecondaryRequest ? selectedValueTertiaryFlag.params[0] = fieldValueSecondaryOption : "mcpInputSchema" === fieldValueSecondaryRequest && (selectedValueTertiaryFlag.params[1] = fieldValueSecondaryOption);
-    selectedValueTertiaryField[0] = selectedValueTertiaryFlag;
-    __setProperty(__viewContext.nodeForm, "routers", selectedValueTertiaryField);
+    selectedValueFlag.from.configuration = selectedValueFlag.from.configuration || {};
+    selectedValueFlag.to.configuration = selectedValueFlag.to.configuration || {};
+    "method" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "fromProcessors" === fieldValueRequest ? selectedValueFlag.from.processors = Array.isArray(fieldValueOption) ? fieldValueOption : [] : "toProcessors" === fieldValueRequest ? selectedValueFlag.to.processors = Array.isArray(fieldValueOption) ? fieldValueOption : [] : "wait" === fieldValueRequest ? selectedValueFlag.to.wait = Boolean(fieldValueOption) : "scheduleMessage" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "scheduleType" === fieldValueRequest ? selectedValueFlag.params[1] = fieldValueOption : "mcpDescription" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "mcpInputSchema" === fieldValueRequest && (selectedValueFlag.params[1] = fieldValueOption);
+    selectedValueField[0] = selectedValueFlag;
+    __setProperty(__viewContext.nodeForm, "routers", selectedValueField);
     __viewContext.applyNodeForm();
   
 }
 
-export function endpointProcessorOptions(this: Value, fieldValueSecondaryState: Value) {
+export function endpointProcessorOptions(this: Value, fieldValueState) {
   const __viewContext: Value = this;
-    var selectedValueTertiaryMessage = __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.options && __viewContext.nodeForm.routerForm.options[fieldValueSecondaryState];
-    return Array.isArray(selectedValueTertiaryMessage) ? selectedValueTertiaryMessage : [];
+    var selectedValueMessage = __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.options && __viewContext.nodeForm.routerForm.options[fieldValueState];
+    return Array.isArray(selectedValueMessage) ? selectedValueMessage : [];
   
 }
 
-export function endpointRouterShowProcessors(this: Value, fieldValueSecondarySnapshot: Value) {
+export function endpointRouterShowProcessors(this: Value, fieldValue) {
   const __viewContext: Value = this;
     if (!__viewContext.nodeForm.routerForm) return false;
-    var selectedValueTertiaryTask = __viewContext.nodeForm.routerForm["from" === fieldValueSecondarySnapshot ? "from" : "to"] && __viewContext.nodeForm.routerForm["from" === fieldValueSecondarySnapshot ? "from" : "to"].processors;
-    return !selectedValueTertiaryTask || true !== selectedValueTertiaryTask.hide;
+    var selectedValueTask = __viewContext.nodeForm.routerForm["from" === fieldValue ? "from" : "to"] && __viewContext.nodeForm.routerForm["from" === fieldValue ? "from" : "to"].processors;
+    return !selectedValueTask || true !== selectedValueTask.hide;
   
 }
 
 export function blankEndpointRouter(this: Value) {
   const __viewContext: Value = this;
-    var typeValueSecondary = __viewContext.nodeForm.type,
-      selectedValueTertiaryStep = "endpoint/http" === typeValueSecondary ? ["POST"] : "endpoint/schedule" === typeValueSecondary ? ["", ""] : [],
+    var typeValue = __viewContext.nodeForm.type,
+      selectedValueStep = "endpoint/http" === typeValue ? ["POST"] : "endpoint/schedule" === typeValue ? ["", ""] : [],
       requestRecord: Record<string, Value> = {
         id: "router-".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-").concat(Date.now()),
-        params: selectedValueTertiaryStep,
+        params: selectedValueStep,
         from: {
           path: "",
           desc: "",
@@ -586,15 +586,15 @@ export function addEndpointRouter(this: Value) {
   
 }
 
-export function editEndpointRouter(this: Value, recordItemCaptured: Value) {
+export function editEndpointRouter(this: Value, recordItem) {
   const __viewContext: Value = this;
-    if (__viewContext.endpointRouterForm = JSON.parse(JSON.stringify(recordItemCaptured || __viewContext.blankEndpointRouter())), __viewContext.endpointRouterForm.params = Array.isArray(__viewContext.endpointRouterForm.params) ? __viewContext.endpointRouterForm.params : [], "endpoint/mcpServer" === __viewContext.nodeForm.type) {
-      var selectedValueTertiaryFrame = __viewContext.endpointRouterForm.from || {},
-        selectedValueTertiaryTab = selectedValueTertiaryFrame.configuration || {};
-      __viewContext.endpointRouterForm.params = [__viewContext.endpointRouterForm.params[0] || selectedValueTertiaryFrame.desc || selectedValueTertiaryTab.description || "", __viewContext.endpointRouterForm.params[1] || selectedValueTertiaryFrame.inputSchema || ""];
-      delete selectedValueTertiaryFrame.desc;
-      delete selectedValueTertiaryFrame.inputSchema;
-      __viewContext.endpointRouterForm.from = selectedValueTertiaryFrame;
+    if (__viewContext.endpointRouterForm = JSON.parse(JSON.stringify(recordItem || __viewContext.blankEndpointRouter())), __viewContext.endpointRouterForm.params = Array.isArray(__viewContext.endpointRouterForm.params) ? __viewContext.endpointRouterForm.params : [], "endpoint/mcpServer" === __viewContext.nodeForm.type) {
+      var selectedValueFrame = __viewContext.endpointRouterForm.from || {},
+        selectedValueTab = selectedValueFrame.configuration || {};
+      __viewContext.endpointRouterForm.params = [__viewContext.endpointRouterForm.params[0] || selectedValueFrame.desc || selectedValueTab.description || "", __viewContext.endpointRouterForm.params[1] || selectedValueFrame.inputSchema || ""];
+      delete selectedValueFrame.desc;
+      delete selectedValueFrame.inputSchema;
+      __viewContext.endpointRouterForm.from = selectedValueFrame;
     }
     __viewContext.endpointRouterForm.from = mergeRecords(mergeRecords({}, __viewContext.endpointRouterForm.from || {}), {}, {
       processors: Array.isArray(__viewContext.endpointRouterForm.from && __viewContext.endpointRouterForm.from.processors) ? __viewContext.endpointRouterForm.from.processors : []
@@ -602,61 +602,61 @@ export function editEndpointRouter(this: Value, recordItemCaptured: Value) {
     __viewContext.endpointRouterForm.to = mergeRecords(mergeRecords({}, __viewContext.endpointRouterForm.to || {}), {}, {
       processors: Array.isArray(__viewContext.endpointRouterForm.to && __viewContext.endpointRouterForm.to.processors) ? __viewContext.endpointRouterForm.to.processors : []
     });
-    __viewContext.endpointRouterIndex = (__viewContext.nodeForm.routers || []).findIndex(function (entryItemTertiaryHandle?: Value) {
-      return entryItemTertiaryHandle && entryItemTertiaryHandle.id === recordItemCaptured.id;
+    __viewContext.endpointRouterIndex = (__viewContext.nodeForm.routers || []).findIndex(function (entryItemHandle) {
+      return entryItemHandle && entryItemHandle.id === recordItem.id;
     });
     __viewContext.endpointRouterEditing = true;
     __viewContext.endpointRouterVisible = true;
   
 }
 
-export function removeEndpointRouter(this: Value, recordItemCombined: Value) {
+export function removeEndpointRouter(this: Value, recordItem) {
   const __viewContext: Value = this;
-    var componentInstanceUpdated = __viewContext;
-    recordItemCombined && __viewContext.selectedNode && __viewContext.graph && __viewContext.graph.getEdges().filter(function (entryItemTertiaryBuffer?: Value) {
-      return entryItemTertiaryBuffer.getSourceCellId() === componentInstanceUpdated.selectedNode.id && (entryItemTertiaryBuffer.getData() || {}).routerId === recordItemCombined.id;
-    }).forEach(function (entryItemTertiaryList?: Value) {
-      return componentInstanceUpdated.graph.removeEdge(entryItemTertiaryList);
+    var componentInstance = __viewContext;
+    recordItem && __viewContext.selectedNode && __viewContext.graph && __viewContext.graph.getEdges().filter(function (entryItemBuffer) {
+      return entryItemBuffer.getSourceCellId() === componentInstance.selectedNode.id && (entryItemBuffer.getData() || {}).routerId === recordItem.id;
+    }).forEach(function (entryItemList) {
+      return componentInstance.graph.removeEdge(entryItemList);
     });
-    var derivedListCombined = (__viewContext.nodeForm.routers || []).filter(function (entryItemTertiaryMap?: Value) {
-      return !recordItemCombined || entryItemTertiaryMap.id !== recordItemCombined.id;
+    var derivedList = (__viewContext.nodeForm.routers || []).filter(function (entryItemMap) {
+      return !recordItem || entryItemMap.id !== recordItem.id;
     });
-    __setProperty(__viewContext.nodeForm, "routers", derivedListCombined);
+    __setProperty(__viewContext.nodeForm, "routers", derivedList);
     __viewContext.applyNodeForm();
-    __viewContext.endpointRouterIndex >= derivedListCombined.length && (__viewContext.endpointRouterIndex = -1);
+    __viewContext.endpointRouterIndex >= derivedList.length && (__viewContext.endpointRouterIndex = -1);
   
 }
 
 export function saveEndpointRouter(this: Value) {
   const __viewContext: Value = this;
-    var parsedDataSecondary = JSON.parse(JSON.stringify(__viewContext.endpointRouterForm || __viewContext.blankEndpointRouter()));
-    if (parsedDataSecondary.from = parsedDataSecondary.from || {
+    var parsedData = JSON.parse(JSON.stringify(__viewContext.endpointRouterForm || __viewContext.blankEndpointRouter()));
+    if (parsedData.from = parsedData.from || {
       path: "",
       configuration: {},
       processors: []
-    }, parsedDataSecondary.to = parsedDataSecondary.to || {
+    }, parsedData.to = parsedData.to || {
       path: "",
       configuration: {},
       processors: []
-    }, parsedDataSecondary.params = Array.isArray(parsedDataSecondary.params) ? parsedDataSecondary.params : [], delete parsedDataSecondary.from.desc, delete parsedDataSecondary.from.inputSchema, parsedDataSecondary.id || (parsedDataSecondary.id = "router-".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-").concat(Date.now())), !(parsedDataSecondary.from.path || __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.hide)) return __message.error(__viewContext.$t("FlowManager.requiredField", {
+    }, parsedData.params = Array.isArray(parsedData.params) ? parsedData.params : [], delete parsedData.from.desc, delete parsedData.from.inputSchema, parsedData.id || (parsedData.id = "router-".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-").concat(Date.now())), !(parsedData.from.path || __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.hide)) return __message.error(__viewContext.$t("FlowManager.requiredField", {
       node: __viewContext.nodeForm.name,
       field: __viewContext.endpointRoutePathLabel
     }));
-    if (["endpoint/schedule", "endpoint/mcpServer"].includes(__viewContext.nodeForm.type) && parsedDataSecondary.params.length < 2 && (parsedDataSecondary.params = ([] as Value[]).concat(toArray(parsedDataSecondary.params), toArray(Array(2 - parsedDataSecondary.params.length).fill("")))), "endpoint/mcpServer" === __viewContext.nodeForm.type && !String(parsedDataSecondary.params[0] || "").trim()) return __message.error(__viewContext.$t("FlowManager.requiredField", {
+    if (["endpoint/schedule", "endpoint/mcpServer"].includes(__viewContext.nodeForm.type) && parsedData.params.length < 2 && (parsedData.params = ([] as Value[]).concat(toArray(parsedData.params), toArray(Array(2 - parsedData.params.length).fill("")))), "endpoint/mcpServer" === __viewContext.nodeForm.type && !String(parsedData.params[0] || "").trim()) return __message.error(__viewContext.$t("FlowManager.requiredField", {
       node: __viewContext.nodeForm.name,
       field: __viewContext.$t("FlowManager.endpointMcpDescription")
     }));
-    "endpoint/http" !== __viewContext.nodeForm.type || parsedDataSecondary.params.length || (parsedDataSecondary.params = ["POST"]);
-    var derivedListCompact = (__viewContext.nodeForm.routers || []).map(function (entryItemTertiaryGroup?: Value) {
-      return JSON.parse(JSON.stringify(entryItemTertiaryGroup));
+    "endpoint/http" !== __viewContext.nodeForm.type || parsedData.params.length || (parsedData.params = ["POST"]);
+    var derivedList = (__viewContext.nodeForm.routers || []).map(function (entryItemGroup) {
+      return JSON.parse(JSON.stringify(entryItemGroup));
     });
-    if (__viewContext.endpointRouterEditing && __viewContext.endpointRouterIndex >= 0 ? derivedListCompact.splice(__viewContext.endpointRouterIndex, 1, parsedDataSecondary) : derivedListCompact.push(parsedDataSecondary), "endpoint/mcpServer" === __viewContext.nodeForm.type) {
-      var derivedListComputed = derivedListCompact.map(function (entryItemTertiaryNode?: Value) {
-        return entryItemTertiaryNode && entryItemTertiaryNode.from && entryItemTertiaryNode.from.path;
+    if (__viewContext.endpointRouterEditing && __viewContext.endpointRouterIndex >= 0 ? derivedList.splice(__viewContext.endpointRouterIndex, 1, parsedData) : derivedList.push(parsedData), "endpoint/mcpServer" === __viewContext.nodeForm.type) {
+      var derivedList2 = derivedList.map(function (entryItemNode) {
+        return entryItemNode && entryItemNode.from && entryItemNode.from.path;
       }).filter(Boolean);
-      if (new Set(derivedListComputed).size !== derivedListComputed.length) return __message.error(__viewContext.$t("FlowManager.duplicateRoute"));
+      if (new Set(derivedList2).size !== derivedList2.length) return __message.error(__viewContext.$t("FlowManager.duplicateRoute"));
     }
-    __setProperty(__viewContext.nodeForm, "routers", derivedListCompact);
+    __setProperty(__viewContext.nodeForm, "routers", derivedList);
     __viewContext.applyNodeForm();
     __viewContext.endpointRouterVisible = false;
   
@@ -664,100 +664,100 @@ export function saveEndpointRouter(this: Value) {
 
 export function validateRequiredFields(this: Value) {
   const __viewContext: Value = this;
-    var currentFieldValueSecondaryNode: Value,
-      componentInstanceValidated = __viewContext,
-      selectedValueQuaternaryEntry = __viewContext.graph ? __viewContext.graph.getNodes() : [],
-      computedValueAuxiliary = createIterator(selectedValueQuaternaryEntry);
+    var fieldValueNode,
+      componentInstance = __viewContext,
+      selectedValueEntry = __viewContext.graph ? __viewContext.graph.getNodes() : [],
+      computedValue = createIterator(selectedValueEntry);
     try {
-      var currentFieldValueSecondaryField: Value,
-        handleActionQuaternary = function () {
-          var fieldValueSecondaryHandle = currentFieldValueSecondaryNode.value,
-            selectedValueQuaternaryRecord = fieldValueSecondaryHandle.getData() || {},
-            selectedValueQuaternaryValue = selectedValueQuaternaryRecord.configuration || {},
-            isMultiDataPointTypeValue = componentInstanceValidated.isMultiDataPointType(selectedValueQuaternaryRecord.type),
-            computedValueAlternate = "ism/deviceStatusInput" === selectedValueQuaternaryRecord.type;
-          if ((isMultiDataPointTypeValue || ["ism/deviceOutput", "ism/writeAndConfirm", "ism/derivedDataOutput", "ism/alarmAction"].includes(selectedValueQuaternaryRecord.type)) && (!selectedValueQuaternaryValue.deviceUuid || (isMultiDataPointTypeValue ? !(Array.isArray(selectedValueQuaternaryValue.dataUuids) && selectedValueQuaternaryValue.dataUuids.length) : !selectedValueQuaternaryValue.dataUuid)) || computedValueAlternate && !selectedValueQuaternaryValue.deviceUuid) return componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t(computedValueAlternate ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
-            node: selectedValueQuaternaryRecord.name || selectedValueQuaternaryRecord.type
+      var fieldValueField,
+        handleAction = function () {
+          var fieldValueHandle = fieldValueNode.value,
+            selectedValueRecord = fieldValueHandle.getData() || {},
+            selectedValueValue = selectedValueRecord.configuration || {},
+            isMultiDataPointTypeValue = componentInstance.isMultiDataPointType(selectedValueRecord.type),
+            computedValue = "fcxweb/deviceStatusInput" === selectedValueRecord.type;
+          if ((isMultiDataPointTypeValue || ["fcxweb/deviceOutput", "fcxweb/writeAndConfirm", "fcxweb/derivedDataOutput", "fcxweb/alarmAction"].includes(selectedValueRecord.type)) && (!selectedValueValue.deviceUuid || (isMultiDataPointTypeValue ? !(Array.isArray(selectedValueValue.dataUuids) && selectedValueValue.dataUuids.length) : !selectedValueValue.dataUuid)) || computedValue && !selectedValueValue.deviceUuid) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t(computedValue ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
+            node: selectedValueRecord.name || selectedValueRecord.type
           })), __nextTick(function () {
-            return componentInstanceValidated.openDevicePointSelector();
+            return componentInstance.openDevicePointSelector();
           }), {
             v: false
           };
-          if ("ec" === selectedValueQuaternaryRecord.componentKind && selectedValueQuaternaryRecord.routerForm && !selectedValueQuaternaryRecord.routerForm.hide) {
-            var selectedValueQuaternaryResult = Array.isArray(selectedValueQuaternaryRecord.routers) ? selectedValueQuaternaryRecord.routers : [],
-              selectedValueQuaternaryItem = selectedValueQuaternaryRecord.routerForm.from && selectedValueQuaternaryRecord.routerForm.from.path,
-              paramsValue = selectedValueQuaternaryRecord.routerForm.params,
-              selectedValueQuaternaryCandidate = selectedValueQuaternaryRecord.routerForm.from && selectedValueQuaternaryRecord.routerForm.from.desc,
-              selectedValueQuaternaryContext = selectedValueQuaternaryRecord.routerForm.from && selectedValueQuaternaryRecord.routerForm.from.inputSchema,
-              selectedValueQuaternaryReference = selectedValueQuaternaryResult.length ? null : selectedValueQuaternaryItem || paramsValue || {
+          if ("ec" === selectedValueRecord.componentKind && selectedValueRecord.routerForm && !selectedValueRecord.routerForm.hide) {
+            var selectedValueResult = Array.isArray(selectedValueRecord.routers) ? selectedValueRecord.routers : [],
+              selectedValueItem = selectedValueRecord.routerForm.from && selectedValueRecord.routerForm.from.path,
+              paramsValue = selectedValueRecord.routerForm.params,
+              selectedValue = selectedValueRecord.routerForm.from && selectedValueRecord.routerForm.from.desc,
+              selectedValueContext = selectedValueRecord.routerForm.from && selectedValueRecord.routerForm.from.inputSchema,
+              selectedValueReference = selectedValueResult.length ? null : selectedValueItem || paramsValue || {
                 name: "path",
                 label: "Path",
                 required: true
               };
-            if (selectedValueQuaternaryResult.some(function (entryItemTertiaryField?: Value) {
-              var selectedValueQuaternaryDetail = entryItemTertiaryField && entryItemTertiaryField.from && entryItemTertiaryField.from.path;
-              return selectedValueQuaternaryItem && componentInstanceValidated.fieldIsRequired(selectedValueQuaternaryItem) && !selectedValueQuaternaryDetail ? (selectedValueQuaternaryReference = selectedValueQuaternaryItem, true) : !paramsValue || !componentInstanceValidated.fieldIsRequired(paramsValue) || "endpoint/schedule" !== selectedValueQuaternaryRecord.type || Array.isArray(entryItemTertiaryField && entryItemTertiaryField.params) && entryItemTertiaryField.params[0] ? !(!selectedValueQuaternaryCandidate || !componentInstanceValidated.fieldIsRequired(selectedValueQuaternaryCandidate) || "endpoint/mcpServer" !== selectedValueQuaternaryRecord.type || entryItemTertiaryField && String(Array.isArray(entryItemTertiaryField.params) && entryItemTertiaryField.params[0] || entryItemTertiaryField.from && entryItemTertiaryField.from.desc || "").trim()) && (selectedValueQuaternaryReference = mergeRecords(mergeRecords({}, selectedValueQuaternaryCandidate), {}, {
+            if (selectedValueResult.some(function (entryItemField) {
+              var selectedValueDetail = entryItemField && entryItemField.from && entryItemField.from.path;
+              return selectedValueItem && componentInstance.fieldIsRequired(selectedValueItem) && !selectedValueDetail ? (selectedValueReference = selectedValueItem, true) : !paramsValue || !componentInstance.fieldIsRequired(paramsValue) || "endpoint/schedule" !== selectedValueRecord.type || Array.isArray(entryItemField && entryItemField.params) && entryItemField.params[0] ? !(!selectedValue || !componentInstance.fieldIsRequired(selectedValue) || "endpoint/mcpServer" !== selectedValueRecord.type || entryItemField && String(Array.isArray(entryItemField.params) && entryItemField.params[0] || entryItemField.from && entryItemField.from.desc || "").trim()) && (selectedValueReference = mergeRecords(mergeRecords({}, selectedValue), {}, {
                 name: "desc"
-              }), true) : (selectedValueQuaternaryReference = paramsValue, true);
-            }), selectedValueQuaternaryReference) return componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t("FlowManager.requiredField", {
-              node: selectedValueQuaternaryRecord.name || selectedValueQuaternaryRecord.type,
-              field: componentInstanceValidated.fieldText(selectedValueQuaternaryReference, "label")
+              }), true) : (selectedValueReference = paramsValue, true);
+            }), selectedValueReference) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.requiredField", {
+              node: selectedValueRecord.name || selectedValueRecord.type,
+              field: componentInstance.fieldText(selectedValueReference, "label")
             })), {
               v: false
             };
-            if ("endpoint/mcpServer" === selectedValueQuaternaryRecord.type && selectedValueQuaternaryContext) {
-              if (selectedValueQuaternaryResult.find(function (entryItemTertiaryFlag?: Value) {
-                return entryItemTertiaryFlag && (Array.isArray(entryItemTertiaryFlag.params) && entryItemTertiaryFlag.params[1] || entryItemTertiaryFlag.from && entryItemTertiaryFlag.from.inputSchema) && !componentInstanceValidated.validJson(Array.isArray(entryItemTertiaryFlag.params) && entryItemTertiaryFlag.params[1] || entryItemTertiaryFlag.from && entryItemTertiaryFlag.from.inputSchema);
-              })) return componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t("FlowManager.invalidField", {
-                node: selectedValueQuaternaryRecord.name || selectedValueQuaternaryRecord.type,
-                field: componentInstanceValidated.fieldText(mergeRecords(mergeRecords({}, selectedValueQuaternaryContext), {}, {
+            if ("endpoint/mcpServer" === selectedValueRecord.type && selectedValueContext) {
+              if (selectedValueResult.find(function (entryItemFlag) {
+                return entryItemFlag && (Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema) && !componentInstance.validJson(Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema);
+              })) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.invalidField", {
+                node: selectedValueRecord.name || selectedValueRecord.type,
+                field: componentInstance.fieldText(mergeRecords(mergeRecords({}, selectedValueContext), {}, {
                   name: "inputSchema"
                 }), "label")
               })), {
                 v: false
               };
             }
-            if (selectedValueQuaternaryRecord.routerForm.from && selectedValueQuaternaryRecord.routerForm.from.path && selectedValueQuaternaryRecord.routerForm.from.path.unique) {
-              var derivedListContextual = selectedValueQuaternaryResult.map(function (entryItemTertiaryMessage?: Value) {
-                return entryItemTertiaryMessage && entryItemTertiaryMessage.from && entryItemTertiaryMessage.from.path;
+            if (selectedValueRecord.routerForm.from && selectedValueRecord.routerForm.from.path && selectedValueRecord.routerForm.from.path.unique) {
+              var derivedList = selectedValueResult.map(function (entryItemMessage) {
+                return entryItemMessage && entryItemMessage.from && entryItemMessage.from.path;
               }).filter(Boolean);
-              if (new Set(derivedListContextual).size !== derivedListContextual.length) return componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t("FlowManager.duplicateRoute")), {
+              if (new Set(derivedList).size !== derivedList.length) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.duplicateRoute")), {
                 v: false
               };
             }
           }
-          var selectedValueQuaternarySummary = componentInstanceValidated.fieldValidationIssue(selectedValueQuaternaryRecord.fields || [], selectedValueQuaternaryValue) || componentInstanceValidated.toolValidationIssue(selectedValueQuaternaryRecord, selectedValueQuaternaryValue);
-          return selectedValueQuaternarySummary && "required" === selectedValueQuaternarySummary.kind ? (componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t("FlowManager.requiredField", {
-            node: selectedValueQuaternaryRecord.name || selectedValueQuaternaryRecord.type,
-            field: componentInstanceValidated.fieldText(selectedValueQuaternarySummary.field, "label")
+          var selectedValueSummary = componentInstance.fieldValidationIssue(selectedValueRecord.fields || [], selectedValueValue) || componentInstance.toolValidationIssue(selectedValueRecord, selectedValueValue);
+          return selectedValueSummary && "required" === selectedValueSummary.kind ? (componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.requiredField", {
+            node: selectedValueRecord.name || selectedValueRecord.type,
+            field: componentInstance.fieldText(selectedValueSummary.field, "label")
           })), {
             v: false
-          }) : selectedValueQuaternarySummary && "invalid" === selectedValueQuaternarySummary.kind ? (componentInstanceValidated.selectNode(fieldValueSecondaryHandle), __message.error(componentInstanceValidated.$t("FlowManager.invalidField", {
-            node: selectedValueQuaternaryRecord.name || selectedValueQuaternaryRecord.type,
-            field: componentInstanceValidated.fieldText(selectedValueQuaternarySummary.field, "label")
+          }) : selectedValueSummary && "invalid" === selectedValueSummary.kind ? (componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.invalidField", {
+            node: selectedValueRecord.name || selectedValueRecord.type,
+            field: componentInstance.fieldText(selectedValueSummary.field, "label")
           })), {
             v: false
           }) : void 0;
         };
-      for (computedValueAuxiliary.s(); !(currentFieldValueSecondaryNode = computedValueAuxiliary.n()).done;) if (currentFieldValueSecondaryField = handleActionQuaternary()) return currentFieldValueSecondaryField.v;
-    } catch (currentFieldValueSecondaryFlag: Value) {
-      computedValueAuxiliary.e(currentFieldValueSecondaryFlag);
+      for (computedValue.s(); !(fieldValueNode = computedValue.n()).done;) if (fieldValueField = handleAction()) return fieldValueField.v;
+    } catch (fieldValueFlag) {
+      computedValue.e(fieldValueFlag);
     } finally {
-      computedValueAuxiliary.f();
+      computedValue.f();
     }
     return true;
   
 }
 
-export function categoryLabel(this: Value, fieldValueSecondaryBuffer: Value) {
+export function categoryLabel(this: Value, fieldValueBuffer) {
   const __viewContext: Value = this;
-    var derivedListCurrent = "FlowManager.categories.".concat(fieldValueSecondaryBuffer),
-      $tValueQuaternary = __viewContext.$t(derivedListCurrent);
-    return $tValueQuaternary === derivedListCurrent ? fieldValueSecondaryBuffer : $tValueQuaternary;
+    var derivedList = "FlowManager.categories.".concat(fieldValueBuffer),
+      $tValue = __viewContext.$t(derivedList);
+    return $tValue === derivedList ? fieldValueBuffer : $tValue;
   
 }
 
-export function categoryIcon(this: Value, fieldValueSecondaryList: Value) {
+export function categoryIcon(this: Value, fieldValueList) {
   const __viewContext: Value = this;
     return ({
       endpoint: "import",
@@ -774,29 +774,29 @@ export function categoryIcon(this: Value, fieldValueSecondaryList: Value) {
       knowledge: "book",
       flow: "branches",
       common: "branches",
-      ism: "export"
-    } as Record<string, Value>)[fieldValueSecondaryList] || "appstore";
+      fcxweb: "export"
+    } as Record<string, Value>)[fieldValueList] || "appstore";
   
 }
 
-export function categoryClass(this: Value, fieldValueSecondaryMap: Value) {
+export function categoryClass(this: Value, fieldValueMap) {
   const __viewContext: Value = this;
-    return "category-".concat(String(fieldValueSecondaryMap || "other").replace(/[^a-z0-9_-]/gi, "-"));
+    return "category-".concat(String(fieldValueMap || "other").replace(/[^a-z0-9_-]/gi, "-"));
   
 }
 
-export function nodeColor(this: Value, fieldValueSecondaryGroup: Value, fieldValueSecondaryNode: Value) {
+export function nodeColor(this: Value, fieldValueGroup, fieldValueNode) {
   const __viewContext: Value = this;
-    return ["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"].includes(fieldValueSecondaryNode) ? {
+    return ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/deviceStatusInput", "fcxweb/staleDetector"].includes(fieldValueNode) ? {
       fill: "#eef8f7",
       stroke: "#0f9d8c"
-    } : ["ism/historyData", "ism/historyAlarm", "ism/historyStats", "ism/changeFilter", "ism/dataQuality"].includes(fieldValueSecondaryNode) ? {
+    } : ["fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/historyStats", "fcxweb/changeFilter", "fcxweb/dataQuality"].includes(fieldValueNode) ? {
       fill: "#fff8e8",
       stroke: "#c58b18"
-    } : ["ism/dataAggregate", "ism/windowAggregate"].includes(fieldValueSecondaryNode) ? {
+    } : ["fcxweb/dataAggregate", "fcxweb/windowAggregate"].includes(fieldValueNode) ? {
       fill: "#eef7f3",
       stroke: "#3c8975"
-    } : ["ism/deviceOutput", "ism/deviceBatchOutput", "ism/derivedDataOutput", "ism/writeAndConfirm", "ism/alarmAction"].includes(fieldValueSecondaryNode) ? {
+    } : ["fcxweb/deviceOutput", "fcxweb/deviceBatchOutput", "fcxweb/derivedDataOutput", "fcxweb/writeAndConfirm", "fcxweb/alarmAction"].includes(fieldValueNode) ? {
       fill: "#f1f8ee",
       stroke: "#559c3b"
     } : ({
@@ -828,46 +828,46 @@ export function nodeColor(this: Value, fieldValueSecondaryGroup: Value, fieldVal
         fill: "#f3f0fa",
         stroke: "#7867a8"
       }
-    } as Record<string, Value>)[fieldValueSecondaryGroup] || {
+    } as Record<string, Value>)[fieldValueGroup] || {
       fill: "#f7f9fa",
       stroke: "#6f8190"
     };
   
 }
 
-export function defaultFieldValue(this: Value, recordItemCompact: Value) {
+export function defaultFieldValue(this: Value, recordItem) {
   const __viewContext: Value = this;
-    return "bool" !== recordItemCompact.type && (__viewContext.isNumberField(recordItemCompact) ? 0 : __viewContext.isComplexField(recordItemCompact) ? recordItemCompact.type && recordItemCompact.type.startsWith("map") ? {} : [] : "");
+    return "bool" !== recordItem.type && (__viewContext.isNumberField(recordItem) ? 0 : __viewContext.isComplexField(recordItem) ? recordItem.type && recordItem.type.startsWith("map") ? {} : [] : "");
   
 }
 
-export function hasOfficialDefault(this: Value, fieldValueSecondaryField: Value) {
+export function hasOfficialDefault(this: Value, fieldValueField) {
   const __viewContext: Value = this;
-    return Boolean(fieldValueSecondaryField) || fieldValueSecondaryField === 0;
+    return Boolean(fieldValueField) || fieldValueField === 0;
   
 }
 
-export function cloneFieldValue(this: Value, fieldValueSecondaryFlag: Value) {
+export function cloneFieldValue(this: Value, fieldValueFlag) {
   const __viewContext: Value = this;
-    if (null == fieldValueSecondaryFlag) return fieldValueSecondaryFlag;
-    if ("object" !== typeOfValue(fieldValueSecondaryFlag)) return fieldValueSecondaryFlag;
+    if (null == fieldValueFlag) return fieldValueFlag;
+    if ("object" !== typeOfValue(fieldValueFlag)) return fieldValueFlag;
     try {
-      return JSON.parse(JSON.stringify(fieldValueSecondaryFlag));
-    } catch (currentFieldValueSecondaryMessage: Value) {
-      return fieldValueSecondaryFlag;
+      return JSON.parse(JSON.stringify(fieldValueFlag));
+    } catch (fieldValueMessage) {
+      return fieldValueFlag;
     }
   
 }
 
-export function isNumberField(this: Value, recordItemComputed: Value) {
+export function isNumberField(this: Value, recordItem) {
   const __viewContext: Value = this;
-    return /^(u?int|float)/.test(recordItemComputed.type || "");
+    return /^(u?int|float)/.test(recordItem.type || "");
   
 }
 
-export function isComplexField(this: Value, recordItemContextual: Value) {
+export function isComplexField(this: Value, recordItem) {
   const __viewContext: Value = this;
-    return /^(\[|map|struct)/.test(recordItemContextual.type || "") || recordItemContextual.fields && recordItemContextual.fields.length;
+    return /^(\[|map|struct)/.test(recordItem.type || "") || recordItem.fields && recordItem.fields.length;
   
 }
 
@@ -877,46 +877,46 @@ export function isCodeField(this: Value, componentValue: Value) {
   
 }
 
-export function complexFieldValue(this: Value, recordItemCurrent: Value) {
+export function complexFieldValue(this: Value, recordItem) {
   const __viewContext: Value = this;
-    var memberValueQuinary = __viewContext.nodeForm.configuration[recordItemCurrent.name];
+    var memberValue = __viewContext.nodeForm.configuration[recordItem.name];
     try {
-      return JSON.stringify(memberValueQuinary, null, 2);
-    } catch (currentFieldValueSecondaryTask: Value) {
-      return String(null == memberValueQuinary ? "" : memberValueQuinary);
+      return JSON.stringify(memberValue, null, 2);
+    } catch (fieldValueTask) {
+      return String(null == memberValue ? "" : memberValue);
     }
   
 }
 
-export function setComplexField(this: Value, recordItemDerived: Value, fieldValueSecondaryMessage: Value) {
+export function setComplexField(this: Value, recordItem, fieldValueMessage) {
   const __viewContext: Value = this;
     try {
-      __setProperty(__viewContext.nodeForm.configuration, recordItemDerived.name, JSON.parse(fieldValueSecondaryMessage));
+      __setProperty(__viewContext.nodeForm.configuration, recordItem.name, JSON.parse(fieldValueMessage));
       __viewContext.applyNodeForm();
-    } catch (currentFieldValueSecondaryStep: Value) {
+    } catch (fieldValueStep) {
       return;
     }
   
 }
 
-export function endpointRouterLabel(this: Value, recordItemDetailed: Value, fieldValueSecondaryStep: Value) {
+export function endpointRouterLabel(this: Value, recordItem, fieldValueStep) {
   const __viewContext: Value = this;
-    if (!recordItemDetailed) return "";
-    if ("endpoint/mcpServer" === fieldValueSecondaryStep) return recordItemDetailed.from && recordItemDetailed.from.path || recordItemDetailed.id || "";
-    var selectedValueQuaternarySnapshot = Array.isArray(recordItemDetailed.params) ? recordItemDetailed.params.join(" ") : "",
-      selectedValueQuaternaryHandle = recordItemDetailed.from && recordItemDetailed.from.path || "";
-    return "".concat(selectedValueQuaternarySnapshot).concat(selectedValueQuaternarySnapshot && selectedValueQuaternaryHandle ? " " : "").concat(selectedValueQuaternaryHandle).trim() || recordItemDetailed.id || "";
+    if (!recordItem) return "";
+    if ("endpoint/mcpServer" === fieldValueStep) return recordItem.from && recordItem.from.path || recordItem.id || "";
+    var selectedValue = Array.isArray(recordItem.params) ? recordItem.params.join(" ") : "",
+      selectedValueHandle = recordItem.from && recordItem.from.path || "";
+    return "".concat(selectedValue).concat(selectedValue && selectedValueHandle ? " " : "").concat(selectedValueHandle).trim() || recordItem.id || "";
   
 }
 
-export function formatDateTime(this: Value, fieldValueTertiaryRecord: Value) {
+export function formatDateTime(this: Value, fieldValueRecord) {
   const __viewContext: Value = this;
-    if (!fieldValueTertiaryRecord) return "-";
-    var dateValue = new Date(fieldValueTertiaryRecord);
-    if (Number.isNaN(dateValue.getTime())) return String(fieldValueTertiaryRecord);
-    var handleActionQuinary = function (fieldValueTertiaryValue?: Value) {
-      return String(fieldValueTertiaryValue).padStart(2, "0");
+    if (!fieldValueRecord) return "-";
+    var dateValue = new Date(fieldValueRecord);
+    if (Number.isNaN(dateValue.getTime())) return String(fieldValueRecord);
+    var handleAction = function (fieldValueValue) {
+      return String(fieldValueValue).padStart(2, "0");
     };
-    return "".concat(dateValue.getFullYear(), "-").concat(handleActionQuinary(dateValue.getMonth() + 1), "-").concat(handleActionQuinary(dateValue.getDate()), " ").concat(handleActionQuinary(dateValue.getHours()), ":").concat(handleActionQuinary(dateValue.getMinutes()), ":").concat(handleActionQuinary(dateValue.getSeconds()));
+    return "".concat(dateValue.getFullYear(), "-").concat(handleAction(dateValue.getMonth() + 1), "-").concat(handleAction(dateValue.getDate()), " ").concat(handleAction(dateValue.getHours()), ":").concat(handleAction(dateValue.getMinutes()), ":").concat(handleAction(dateValue.getSeconds()));
   
 }

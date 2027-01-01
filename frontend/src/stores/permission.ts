@@ -122,7 +122,7 @@ export const usePermissionStore = defineStore("permission", {
         });
         return Promise.resolve(menus);
       }
-      const stored = localStorage.getItem("ism-menu");
+      const stored = localStorage.getItem("fcxweb-menu");
       if (stored) {
         try {
           const parsed = JSON.parse(stored);

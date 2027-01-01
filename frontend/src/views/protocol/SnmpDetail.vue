@@ -141,7 +141,7 @@
                                               </AppIcon>
                                               {{ $t('dataModel.modbusModel.Back') }}</a-button>
                                               <a-button type="link">
-                                                <a href="http://www.ismctl.com/ism/templete.zip">
+                                                <a href="http://www.fcxweb.com/fcxweb/templete.zip">
                                                   {{ $t('dataModel.SnmpTempleteFile') }}</a>
                                                 </a-button>
                                               </a-space>

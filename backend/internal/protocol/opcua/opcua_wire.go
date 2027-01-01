@@ -1,4 +1,4 @@
-// Package opcua —— ISMServer 逆向还原（OpcuaWire.go）。
+// Package opcua —— FcxWeb 逆向还原（OpcuaWire.go）。
 //
 // 依据 legacy/analysis/symbols.json 与 OPC UA 公开规范（Part 4 服务集 / Part 6 编码）：
 //

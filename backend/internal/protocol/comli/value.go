@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（Value.go）。
+// Package comli —— FcxWeb 逆向还原（Value.go）。
 package comli
 
 import (

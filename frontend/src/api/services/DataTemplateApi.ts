@@ -3,16 +3,16 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-function addSystemDataTemplete(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function addSystemDataTemplete(itemValue?: DynamicValue) {
   return request.request(routes.ADDTEMPLETEDATA, request.httpMethods.POST, itemValue);
 }
-function delSystemDataTemplete(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function delSystemDataTemplete(fieldValue?: DynamicValue) {
   return request.request(routes.DELTEMPLETEDATA, request.httpMethods.POST, fieldValue);
 }
-function editSystemDataTemplete(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function editSystemDataTemplete(dataValue?: DynamicValue) {
   return request.request(routes.EDITTEMPLETEDATA, request.httpMethods.POST, dataValue);
 }
-function getSystemDataTemplete(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getSystemDataTemplete() {
   return request.request(routes.TEMPLETEDATALIST, request.httpMethods.POST);
 }
 export { addSystemDataTemplete };

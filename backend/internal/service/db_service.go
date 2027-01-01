@@ -1,4 +1,4 @@
-// Package service —— ISMServer 业务编排层。
+// Package service —— FcxWeb 业务编排层。
 //
 // Task 5 分层：把控制器里的纯业务逻辑从 controllers 包下沉到本包。
 // 本文件承载备份/还原/导出文件编排与流读取工具（不含 HTTP 响应语义）。
@@ -19,10 +19,10 @@ import (
 // BackupDir 数据库备份文件目录
 const BackupDir = "data/db/backup"
 
-// BackupFileName 生成备份文件名：ism_backup_yyyyMMddHHmmss.db
+// BackupFileName 生成备份文件名：fcxweb_backup_yyyyMMddHHmmss.db
 func BackupFileName() string {
 	return filepath.Join(BackupDir,
-		fmt.Sprintf("ism_backup_%s.db", time.Now().Format("20060102150405")))
+		fmt.Sprintf("fcxweb_backup_%s.db", time.Now().Format("20060102150405")))
 }
 
 // LatestBackup 列出备份目录中按时间倒序的 .db 文件名（name 为空时的默认目标）
@@ -55,7 +55,7 @@ func ValidateBackupName(itemName string) error {
 // PreRestoreSnapshot 覆盖前把当前库另存为还原前备份，避免误操作不可恢复
 func PreRestoreSnapshot(current string) {
 	snapshot := filepath.Join(BackupDir,
-		fmt.Sprintf("ism_pre_restore_%s.db", time.Now().Format("20060102150405")))
+		fmt.Sprintf("fcxweb_pre_restore_%s.db", time.Now().Format("20060102150405")))
 	if in, err := os.Open(current); err == nil {
 		if out, snapshotError := os.Create(snapshot); snapshotError == nil {
 			_, _ = out.ReadFrom(in)

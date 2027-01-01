@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（PsEnc.go）。
+// Package media —— FcxWeb 逆向还原（PsEnc.go）。
 //
 // MPEG-2 PS（Program Stream）封装：将 ES 帧打包为 GB28181 摄像头侧
 // 常见的 PS 结构（pack header / PSM / PES），供 PS 转发与 TS 复用使用。

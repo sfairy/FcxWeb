@@ -191,90 +191,90 @@ function ExportReport(uuidValue) {
   });
 }
 function SQLAddTemplateAction() {
-  var componentInstanceSecondary = __state,
-    componentInstanceTertiary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstanceSecondary.AddForm.getFieldValue("Name"),
-        Describe: componentInstanceSecondary.textAreValue
+        Name: componentInstance.AddForm.getFieldValue("Name"),
+        Describe: componentInstance.textAreValue
       };
-      sqlReportApi.addSQLReportTemplete(nameRecord).then(function (responseSecondary?: DynamicValue) {
-        responseSecondary.data.code == 0 ? (componentInstanceTertiary.GetSQLReportTemplates(), componentInstanceTertiary.addVisible = false) : __message.success(componentInstanceTertiary.$t("alarm.trigger.AddFailed"));
+      sqlReportApi.addSQLReportTemplete(nameRecord).then(function (response) {
+        response.data.code == 0 ? (componentInstance2.GetSQLReportTemplates(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function EditSQLTemplateAction() {
-  var componentInstanceQuaternary = __state,
-    componentInstanceQuinary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   __state.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        uuid: componentInstanceQuinary.editUuid,
+      var uuidRecord = {
+        uuid: componentInstance2.editUuid,
         data: {
-          Name: componentInstanceQuaternary.EditForm.getFieldValue("Name"),
-          Describe: componentInstanceQuaternary.textAreValue
+          Name: componentInstance.EditForm.getFieldValue("Name"),
+          Describe: componentInstance.textAreValue
         }
       };
-      sqlReportApi.editSQLReportTemplete(uuidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 0 ? (componentInstanceQuinary.GetSQLReportTemplates(), __message.success(componentInstanceQuinary.$t("alarm.trigger.EditSuccess")), componentInstanceQuinary.editVisible = false) : __message.success(componentInstanceQuinary.$t("VideoManager.EditFailed"));
+      sqlReportApi.editSQLReportTemplete(uuidRecord).then(function (response) {
+        response.data.code == 0 ? (componentInstance2.GetSQLReportTemplates(), __message.success(componentInstance2.$t("alarm.trigger.EditSuccess")), componentInstance2.editVisible = false) : __message.success(componentInstance2.$t("VideoManager.EditFailed"));
       });
     }
   });
 }
-function goToEdit(uuidValueSecondary) {
-  __state.editUuid = uuidValueSecondary.Uuid;
-  __state.textAreValue = uuidValueSecondary.Describe;
-  var componentInstanceSenary = __state;
+function goToEdit(uuidValue) {
+  __state.editUuid = uuidValue.Uuid;
+  __state.textAreValue = uuidValue.Describe;
+  var componentInstance = __state;
   __state.editVisible = true;
   __message.loading(__state.$t("monitor.loading"), 0.5);
   setTimeout(function () {
-    componentInstanceSenary.EditForm.setFieldsValue({
-      Name: uuidValueSecondary.Name,
-      Describe: uuidValueSecondary.Describe
+    componentInstance.EditForm.setFieldsValue({
+      Name: uuidValue.Name,
+      Describe: uuidValue.Describe
     });
   }, 200);
 }
-function goToEditSql(uuidValueTertiary) {
-  __state.editUuid = uuidValueTertiary.Uuid;
-  __state.codePopUpValue = uuidValueTertiary.SqlScript;
+function goToEditSql(uuidValue) {
+  __state.editUuid = uuidValue.Uuid;
+  __state.codePopUpValue = uuidValue.SqlScript;
   __state.sqlVisible = true;
 }
 function DelSQLTemplateAction(dataValue) {
-  var componentInstanceSeptenary = __state,
-    uuidRecordTertiary: Record<string, DynamicValue> = {
+  var componentInstance = __state,
+    uuidRecord = {
       Uuid: dataValue
     };
-  sqlReportApi.delSQLReportTemplete(uuidRecordTertiary).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 0 ? (componentInstanceSeptenary.GetSQLReportTemplates(), __message.success(componentInstanceSeptenary.$t("component.systemImageModel.delImageSuccess")), componentInstanceSeptenary.addVisible = false) : __message.error(componentInstanceSeptenary.$t("component.systemImageModel.delImageFailed"));
+  sqlReportApi.delSQLReportTemplete(uuidRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.GetSQLReportTemplates(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess")), componentInstance.addVisible = false) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function GetSQLReportTemplates() {
-  var componentInstanceOctonary = __state;
-  componentInstanceOctonary.loading = true;
+  var componentInstance = __state;
+  componentInstance.loading = true;
   __state.dataSource = [];
-  sqlReportApi.getSQLReportTemplete().then(function (responseQuinary?: DynamicValue) {
-    componentInstanceOctonary.loading = false;
-    responseQuinary.data.code == 0 && (null == responseQuinary.data.list ? componentInstanceOctonary.dataSource = [] : componentInstanceOctonary.dataSource = responseQuinary.data.list);
+  sqlReportApi.getSQLReportTemplete().then(function (response) {
+    componentInstance.loading = false;
+    response.data.code == 0 && (null == response.data.list ? componentInstance.dataSource = [] : componentInstance.dataSource = response.data.list);
   }).finally(function () {
-    componentInstanceOctonary.loading = false;
+    componentInstance.loading = false;
   });
 }
 function EditSQLTemplateQuery() {
-  var componentInstanceNonary = __state,
-    uuidRecordQuaternary: Record<string, DynamicValue> = {
-      uuid: componentInstanceNonary.editUuid,
+  var componentInstance = __state,
+    uuidRecord = {
+      uuid: componentInstance.editUuid,
       data: {
         SqlScript: __state.codePopUpValue
       }
     };
-  sqlReportApi.editSQLReportTemplete(uuidRecordQuaternary).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 0 ? (componentInstanceNonary.GetSQLReportTemplates(), __message.success(componentInstanceNonary.$t("alarm.trigger.EditSuccess")), componentInstanceNonary.sqlVisible = false) : __message.success(componentInstanceNonary.$t("VideoManager.EditFailed"));
+  sqlReportApi.editSQLReportTemplete(uuidRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.GetSQLReportTemplates(), __message.success(componentInstance.$t("alarm.trigger.EditSuccess")), componentInstance.sqlVisible = false) : __message.success(componentInstance.$t("VideoManager.EditFailed"));
   });
 }
-function formatDate(fieldValueSecondary) {
-  return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+function formatDate(fieldValue) {
+  return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},

@@ -3,41 +3,41 @@
 
 import type { DynamicValue } from "@/types/dynamic";
 var valueSet: DynamicValue = new Set(["ABS", "AND", "AVG", "AVERAGE", "AVERAGEIF", "AVERAGEIFS", "CEILING", "CEILING.MATH", "CONCAT", "CONCATENATE", "COUNT", "COUNTA", "COUNTIF", "COUNTIFS", "DATE", "DAY", "DELTA", "FALSE", "FIRST", "FLOOR", "FLOOR.MATH", "IF", "IFERROR", "IFNA", "INDEX", "INT", "ISBLANK", "ISERROR", "ISNA", "ISNUMBER", "ISTEXT", "LAST", "LEFT", "LEN", "LOWER", "MATCH", "MAX", "MIN", "MOD", "MONTH", "NA", "NOT", "NOW", "NULL", "OR", "PI", "POWER", "RIGHT", "ROUND", "ROUNDDOWN", "ROUNDUP", "SIGN", "SQRT", "SUM", "SUMIF", "SUMIFS", "SWITCH", "TAG", "TAGTIME", "TEXT", "TODAY", "TRIM", "TRUE", "UPPER", "VALUE", "VLOOKUP", "YEAR"]);
-function isFiniteResult(fieldValueSecondary?: DynamicValue, itemValue?: DynamicValue) {
-  var numericValue: DynamicValue = Number(fieldValueSecondary);
+function isFiniteResult(fieldValue, itemValue?: DynamicValue) {
+  var numericValue: DynamicValue = Number(fieldValue);
   return Number.isFinite(numericValue) ? numericValue : itemValue;
 }
-function resolveValue(currentFieldValue?: DynamicValue) {
-  for (var textPayload: DynamicValue = "", combinedText = isFiniteResult(currentFieldValue, -1) + 1; combinedText > 0;) {
+function resolveValue(fieldValue) {
+  for (var textPayload: DynamicValue = "", combinedText = isFiniteResult(fieldValue, -1) + 1; combinedText > 0;) {
     var computedValue: DynamicValue = (combinedText - 1) % 26;
     textPayload = String.fromCharCode(65 + computedValue) + textPayload;
     combinedText = Math.floor((combinedText - 1) / 26);
   }
   return textPayload;
 }
-function resolveValueSecondary(fieldValue?: DynamicValue) {
+function resolveValue2(fieldValue?: DynamicValue) {
   return /^\$?[A-Z]{1,3}\$?\d+$/i.test(String(fieldValue || ""));
 }
-function resolveValueTertiary(entryValue?: DynamicValue) {
+function resolveValue3(entryValue?: DynamicValue) {
   var stringValue: DynamicValue = String(entryValue || "");
-  return /^[A-Za-z_\u0080-\uFFFF][A-Za-z0-9_\u0080-\uFFFF]*$/.test(stringValue) && !resolveValueSecondary(stringValue) && !valueSet.has(stringValue.toUpperCase());
+  return /^[A-Za-z_\u0080-\uFFFF][A-Za-z0-9_\u0080-\uFFFF]*$/.test(stringValue) && !resolveValue2(stringValue) && !valueSet.has(stringValue.toUpperCase());
 }
 function formattedText(dataValue?: DynamicValue) {
   var selectedValue: DynamicValue = String(dataValue || "").replace(/[^A-Za-z0-9_\u0080-\uFFFF]/g, "_").replace(/^_+/, "") || "value";
   return "field_".concat(selectedValue);
 }
-function resolveValueQuaternary(fieldsValue?: DynamicValue) {
+function resolveValue4(fieldsValue?: DynamicValue) {
   var valueMap: DynamicValue = new Map();
   return (fieldsValue && fieldsValue.fields || []).forEach(function (entryItem?: DynamicValue) {
-    var computedValueSecondary: DynamicValue = function (recordItem?: DynamicValue) {
+    var computedValue = function (recordItem?: DynamicValue) {
         return recordItem && (recordItem.field || recordItem.name || recordItem.key);
       }(entryItem),
-      computedValueTertiary: DynamicValue = isFiniteResult(entryItem && entryItem.column, -1);
-    if (computedValueSecondary && !(computedValueTertiary < 0)) {
+      computedValue2 = isFiniteResult(entryItem && entryItem.column, -1);
+    if (computedValue && !(computedValue2 < 0)) {
       var fieldRecord: DynamicValue = {
-        field: String(computedValueSecondary),
-        column: computedValueTertiary,
-        name: resolveValueTertiary(computedValueSecondary) ? String(computedValueSecondary) : formattedText(computedValueSecondary)
+        field: String(computedValue),
+        column: computedValue2,
+        name: resolveValue3(computedValue) ? String(computedValue) : formattedText(computedValue)
       };
       valueMap.set(fieldRecord.field, fieldRecord);
       valueMap.set(fieldRecord.field.toLowerCase(), fieldRecord);
@@ -49,92 +49,92 @@ function resolveValueQuaternary(fieldsValue?: DynamicValue) {
 function getResult(getValue?: DynamicValue, optionValue?: DynamicValue) {
   return getValue.get(optionValue) || getValue.get(String(optionValue).toLowerCase());
 }
-function formattedTextSecondary(columnValue?: DynamicValue, inputValue?: DynamicValue) {
+function formattedText2(columnValue?: DynamicValue, inputValue?: DynamicValue) {
   var maxValue: DynamicValue = Math.max(isFiniteResult(inputValue, 0), 0);
   return "".concat(resolveValue(columnValue.column)).concat(maxValue + 1);
 }
 function createFormulaFunctionDefinition(resultValue?: DynamicValue, detailRowValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueSecondary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-  return "string" == typeof resultValue && resultValue ? function (lengthValue?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue, itemIndexTertiary?: DynamicValue) {
-    for (var textPayloadSecondary: DynamicValue = "", numericValueSecondary = 0; numericValueSecondary < lengthValue.length;) {
-      var numericValue2Value: DynamicValue = lengthValue[numericValueSecondary];
+  var endpointMap = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+  return "string" == typeof resultValue && resultValue ? function (lengthValue?: DynamicValue, itemIndex?: DynamicValue, itemIndex2, itemIndex3) {
+    for (var textPayload = "", numericValue = 0; numericValue < lengthValue.length;) {
+      var numericValue2Value: DynamicValue = lengthValue[numericValue];
       if ("\"" !== numericValue2Value && "'" !== numericValue2Value) {
-        var matchValue: DynamicValue = lengthValue.slice(numericValueSecondary).match(/^\{\{\s*([^{}]+?)\s*\}\}/);
+        var matchValue: DynamicValue = lengthValue.slice(numericValue).match(/^\{\{\s*([^{}]+?)\s*\}\}/);
         if (matchValue) {
-          var computedValueQuaternary: DynamicValue = getResult(itemIndex, matchValue[1].trim());
-          textPayloadSecondary += computedValueQuaternary ? formattedTextSecondary(computedValueQuaternary, itemIndexSecondary) : matchValue[0];
-          numericValueSecondary += matchValue[0].length;
+          var computedValue = getResult(itemIndex, matchValue[1].trim());
+          textPayload += computedValue ? formattedText2(computedValue, itemIndex2) : matchValue[0];
+          numericValue += matchValue[0].length;
         } else {
           if (/[A-Za-z_\u0080-\uFFFF]/.test(numericValue2Value)) {
-            var matchValueSecondary: DynamicValue = lengthValue.slice(numericValueSecondary).match(/^[A-Za-z_\u0080-\uFFFF][A-Za-z0-9_.\u0080-\uFFFF]*/),
-              selectedValueTertiary: DynamicValue = matchValueSecondary ? matchValueSecondary[0] : numericValue2Value,
-              computedValueQuinary: DynamicValue = getResult(itemIndex, selectedValueTertiary),
-              trimStartValue: DynamicValue = lengthValue.slice(numericValueSecondary + selectedValueTertiary.length).trimStart(),
-              trimEndValue: DynamicValue = lengthValue.slice(0, numericValueSecondary).trimEnd();
-            !itemIndexTertiary || !computedValueQuinary || resolveValueSecondary(selectedValueTertiary) || valueSet.has(selectedValueTertiary.toUpperCase()) || trimStartValue.startsWith("(") || trimStartValue.startsWith("!") || trimEndValue.endsWith("!") || trimEndValue.endsWith("$") ? textPayloadSecondary += selectedValueTertiary : textPayloadSecondary += formattedTextSecondary(computedValueQuinary, itemIndexSecondary);
-            numericValueSecondary += selectedValueTertiary.length;
+            var matchValue2 = lengthValue.slice(numericValue).match(/^[A-Za-z_\u0080-\uFFFF][A-Za-z0-9_.\u0080-\uFFFF]*/),
+              selectedValue = matchValue2 ? matchValue2[0] : numericValue2Value,
+              computedValue2 = getResult(itemIndex, selectedValue),
+              trimStartValue: DynamicValue = lengthValue.slice(numericValue + selectedValue.length).trimStart(),
+              trimEndValue: DynamicValue = lengthValue.slice(0, numericValue).trimEnd();
+            !itemIndex3 || !computedValue2 || resolveValue2(selectedValue) || valueSet.has(selectedValue.toUpperCase()) || trimStartValue.startsWith("(") || trimStartValue.startsWith("!") || trimEndValue.endsWith("!") || trimEndValue.endsWith("$") ? textPayload += selectedValue : textPayload += formattedText2(computedValue2, itemIndex2);
+            numericValue += selectedValue.length;
           } else {
-            textPayloadSecondary += numericValue2Value;
-            numericValueSecondary += 1;
+            textPayload += numericValue2Value;
+            numericValue += 1;
           }
         }
       } else {
-        for (var localValue: DynamicValue = numericValue2Value, currentFieldValueSecondary = numericValueSecondary++; numericValueSecondary < lengthValue.length;) if (lengthValue[numericValueSecondary++] === localValue) {
-          if (lengthValue[numericValueSecondary] !== localValue) break;
-          numericValueSecondary += 1;
+        for (var localValue: DynamicValue = numericValue2Value, fieldValue = numericValue++; numericValue < lengthValue.length;) if (lengthValue[numericValue++] === localValue) {
+          if (lengthValue[numericValue] !== localValue) break;
+          numericValue += 1;
         }
-        textPayloadSecondary += lengthValue.slice(currentFieldValueSecondary, numericValueSecondary);
+        textPayload += lengthValue.slice(fieldValue, numericValue);
       }
     }
-    return textPayloadSecondary;
-  }(resultValue, resolveValueQuaternary(detailRowValue), isFiniteResult(selectedValueSecondary.row, isFiniteResult(detailRowValue && detailRowValue.detailRow, 0)), false !== selectedValueSecondary.replaceNames) : resultValue;
+    return textPayload;
+  }(resultValue, resolveValue4(detailRowValue), isFiniteResult(endpointMap.row, isFiniteResult(detailRowValue && detailRowValue.detailRow, 0)), false !== endpointMap.replaceNames) : resultValue;
 }
-function resolveValueQuinary(cellValue?: DynamicValue, rowValue?: DynamicValue) {
-  var computedValueSenary: DynamicValue = isFiniteResult(rowValue, cellValue);
-  return computedValueSenary >= cellValue ? computedValueSenary : cellValue;
+function resolveValue5(cellValue?: DynamicValue, rowValue?: DynamicValue) {
+  var computedValue = isFiniteResult(rowValue, cellValue);
+  return computedValue >= cellValue ? computedValue : cellValue;
 }
-function normalizeWorkbookFormulaRows(sheetsValue?: DynamicValue, detailRowValueSecondary?: DynamicValue) {
-  var maxValueSecondary: DynamicValue = Math.max(isFiniteResult(detailRowValueSecondary && detailRowValueSecondary.detailRow, 2), 0);
-  return Object.keys(sheetsValue && sheetsValue.sheets || {}).forEach(function (entryItemSecondary?: DynamicValue) {
-    var item2Value: DynamicValue = sheetsValue.sheets[entryItemSecondary];
-    Object.keys(item2Value && item2Value.cellData || {}).forEach(function (entryItemTertiary?: DynamicValue) {
-      var computedValueSeptenary: DynamicValue = isFiniteResult(entryItemTertiary, -1);
-      computedValueSeptenary < 0 || Object.keys(item2Value.cellData[computedValueSeptenary] || {}).forEach(function (entryItemQuaternary?: DynamicValue) {
-        var item4Value: DynamicValue = item2Value.cellData[computedValueSeptenary][entryItemQuaternary];
+function normalizeWorkbookFormulaRows(sheetsValue?: DynamicValue, detailRowValue) {
+  var maxValue = Math.max(isFiniteResult(detailRowValue && detailRowValue.detailRow, 2), 0);
+  return Object.keys(sheetsValue && sheetsValue.sheets || {}).forEach(function (entryItem) {
+    var item2Value: DynamicValue = sheetsValue.sheets[entryItem];
+    Object.keys(item2Value && item2Value.cellData || {}).forEach(function (entryItem) {
+      var computedValue = isFiniteResult(entryItem, -1);
+      computedValue < 0 || Object.keys(item2Value.cellData[computedValue] || {}).forEach(function (entryItem) {
+        var item4Value: DynamicValue = item2Value.cellData[computedValue][entryItem];
         if (item4Value) {
-          var selectedValueQuaternary: DynamicValue = "string" == typeof item4Value.f ? item4Value.f : "string" == typeof item4Value.v && item4Value.v.trim().startsWith("=") ? item4Value.v : "";
-          if (selectedValueQuaternary) {
-            var computedValueOctonary: DynamicValue = createFormulaFunctionDefinition(selectedValueQuaternary, detailRowValueSecondary, {
-              row: resolveValueQuinary(maxValueSecondary, computedValueSeptenary)
+          var selectedValue = "string" == typeof item4Value.f ? item4Value.f : "string" == typeof item4Value.v && item4Value.v.trim().startsWith("=") ? item4Value.v : "";
+          if (selectedValue) {
+            var computedValue = createFormulaFunctionDefinition(selectedValue, detailRowValue, {
+              row: resolveValue5(maxValue, computedValue)
             });
-            computedValueOctonary === selectedValueQuaternary && item4Value.f || (item4Value.f = computedValueOctonary, (!item4Value.v || item4Value.v === selectedValueQuaternary || "string" == typeof item4Value.v && item4Value.v.trim().startsWith("=")) && delete item4Value.v);
+            computedValue === selectedValue && item4Value.f || (item4Value.f = computedValue, (!item4Value.v || item4Value.v === selectedValue || "string" == typeof item4Value.v && item4Value.v.trim().startsWith("=")) && delete item4Value.v);
           }
         }
       });
     });
   }), sheetsValue;
 }
-function syncWorkbookFieldFormulas(getActiveSheetValue?: DynamicValue, fieldsValueSecondary?: DynamicValue) {
-  if (getActiveSheetValue && fieldsValueSecondary && Array.isArray(fieldsValueSecondary.fields)) {
-    var selectedValueQuinary: DynamicValue = "function" == typeof getActiveSheetValue.getActiveSheet ? getActiveSheetValue.getActiveSheet() : null;
-    if (selectedValueQuinary) {
-      var maxValueTertiary: DynamicValue = Math.max(isFiniteResult(fieldsValueSecondary.detailRow, 2), 0),
-        selectedValueSenary: DynamicValue = "function" == typeof selectedValueQuinary.getSheetName ? selectedValueQuinary.getSheetName() : "报表",
-        computedValueNonary: DynamicValue = resolveValueQuaternary(fieldsValueSecondary),
-        valueSetSecondary: DynamicValue = new Set();
-      computedValueNonary.forEach(function (entryItemQuinary?: DynamicValue) {
-        valueSetSecondary.has(entryItemQuinary.name.toLowerCase()) || (valueSetSecondary.add(entryItemQuinary.name.toLowerCase()), function (getDefinedNameValue?: DynamicValue, itemIndexQuaternary?: DynamicValue, itemIndexQuinary?: DynamicValue) {
-          if (getDefinedNameValue && itemIndexQuaternary && itemIndexQuinary) try {
-            var selectedValueSeptenary: DynamicValue = "function" == typeof getDefinedNameValue.getDefinedName ? getDefinedNameValue.getDefinedName(itemIndexQuaternary) : null;
-            if (!selectedValueSeptenary) return void ("function" == typeof getDefinedNameValue.insertDefinedName && getDefinedNameValue.insertDefinedName(itemIndexQuaternary, itemIndexQuinary));
-            var selectedValueOctonary: DynamicValue = "function" == typeof selectedValueSeptenary.getFormulaOrRefString ? selectedValueSeptenary.getFormulaOrRefString() : "";
-            if (selectedValueOctonary === itemIndexQuinary || selectedValueOctonary === "=".concat(itemIndexQuinary)) return;
-            "function" == typeof selectedValueSeptenary.toBuilder && "function" == typeof getDefinedNameValue.updateDefinedNameBuilder && getDefinedNameValue.updateDefinedNameBuilder(selectedValueSeptenary.toBuilder().setName(itemIndexQuaternary).setRef(itemIndexQuinary).build());
-          } catch (currentFieldValueTertiary: DynamicValue) {}
-        }(getActiveSheetValue, entryItemQuinary.name, function (payloadValue?: DynamicValue, itemIndexSenary?: DynamicValue, itemIndexSeptenary?: DynamicValue) {
+function syncWorkbookFieldFormulas(getActiveSheetValue?: DynamicValue, fieldsValue) {
+  if (getActiveSheetValue && fieldsValue && Array.isArray(fieldsValue.fields)) {
+    var selectedValue = "function" == typeof getActiveSheetValue.getActiveSheet ? getActiveSheetValue.getActiveSheet() : null;
+    if (selectedValue) {
+      var maxValue = Math.max(isFiniteResult(fieldsValue.detailRow, 2), 0),
+        selectedValue2 = "function" == typeof selectedValue.getSheetName ? selectedValue.getSheetName() : "报表",
+        computedValue = resolveValue4(fieldsValue),
+        valueSet = new Set();
+      computedValue.forEach(function (entryItem) {
+        valueSet.has(entryItem.name.toLowerCase()) || (valueSet.add(entryItem.name.toLowerCase()), function (getDefinedNameValue?: DynamicValue, itemIndex, itemIndex2) {
+          if (getDefinedNameValue && itemIndex && itemIndex2) try {
+            var selectedValue = "function" == typeof getDefinedNameValue.getDefinedName ? getDefinedNameValue.getDefinedName(itemIndex) : null;
+            if (!selectedValue) return void ("function" == typeof getDefinedNameValue.insertDefinedName && getDefinedNameValue.insertDefinedName(itemIndex, itemIndex2));
+            var selectedValue2 = "function" == typeof selectedValue.getFormulaOrRefString ? selectedValue.getFormulaOrRefString() : "";
+            if (selectedValue2 === itemIndex2 || selectedValue2 === "=".concat(itemIndex2)) return;
+            "function" == typeof selectedValue.toBuilder && "function" == typeof getDefinedNameValue.updateDefinedNameBuilder && getDefinedNameValue.updateDefinedNameBuilder(selectedValue.toBuilder().setName(itemIndex).setRef(itemIndex2).build());
+          } catch (fieldValue) {}
+        }(getActiveSheetValue, entryItem.name, function (payloadValue?: DynamicValue, itemIndex, itemIndex2) {
           var normalizedText: DynamicValue = String(payloadValue || "报表").replace(/'/g, "''");
-          return "'".concat(normalizedText, "'!$").concat(resolveValue(itemIndexSenary.column), "$").concat(itemIndexSeptenary + 1);
-        }(selectedValueSenary, entryItemQuinary, maxValueTertiary)));
+          return "'".concat(normalizedText, "'!$").concat(resolveValue(itemIndex.column), "$").concat(itemIndex2 + 1);
+        }(selectedValue2, entryItem, maxValue)));
       });
     }
   }

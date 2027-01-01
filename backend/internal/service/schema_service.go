@@ -1,4 +1,4 @@
-// Package service —— ISMServer 业务编排层。
+// Package service —— FcxWeb 业务编排层。
 //
 // Task 6 数据访问收口：把控制器分发链里的纯 SQLite 表结构辅助（不含 HTTP 语义）
 // 下沉到本包；调用点语义保持逐行一致（移动而非复制）。

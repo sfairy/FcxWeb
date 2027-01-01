@@ -25,22 +25,22 @@
     {"slot":"panelL1","shape":"dv-border-box8","name":"面板-设备运行","x":24,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL1Title","shape":"view-svg-text","name":"面板标题-设备运行","x":40,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"设备运行总览","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
     {"slot":"panelL1Dec","shape":"dv-decoration2","name":"面板角标","x":316,"y":116,"width":36,"height":36,"zIndex":3,"style":{}},
-    {"slot":"kpi1","shape":"ism-view-chart-gauge-1","name":"总功率仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#ffd666"}},
-    {"slot":"kpi2","shape":"ism-view-chart-gauge-2","name":"总能耗仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#ffd666"}},
-    {"slot":"kpi3","shape":"ism-view-chart-gauge-4","name":"运行设备仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#73f5c4"}},
-    {"slot":"kpi4","shape":"ism-view-chart-gauge-8","name":"平均效率仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#1ec8ff"}},
+    {"slot":"kpi1","shape":"fcxweb-view-chart-gauge-1","name":"总功率仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#ffd666"}},
+    {"slot":"kpi2","shape":"fcxweb-view-chart-gauge-2","name":"总能耗仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#ffd666"}},
+    {"slot":"kpi3","shape":"fcxweb-view-chart-gauge-4","name":"运行设备仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#73f5c4"}},
+    {"slot":"kpi4","shape":"fcxweb-view-chart-gauge-8","name":"平均效率仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#1ec8ff"}},
 
     {"slot":"panelL2","shape":"dv-border-box8","name":"面板-设备状态","x":24,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL2Title","shape":"view-svg-text","name":"面板标题-设备状态","x":40,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"设备状态分布","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"statusBar","shape":"ism-view-big-screen-capsule-bar","name":"设备状态胶囊柱","x":44,"y":616,"width":296,"height":150,"zIndex":8,"style":{}},
-    {"slot":"onlineRate","shape":"ism-view-big-screen-liquid-fill","name":"设备在线率","x":44,"y":780,"width":130,"height":130,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
+    {"slot":"statusBar","shape":"fcxweb-view-big-screen-capsule-bar","name":"设备状态胶囊柱","x":44,"y":616,"width":296,"height":150,"zIndex":8,"style":{}},
+    {"slot":"onlineRate","shape":"fcxweb-view-big-screen-liquid-fill","name":"设备在线率","x":44,"y":780,"width":130,"height":130,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
     {"slot":"onlineLabel","shape":"view-svg-text","name":"在线率说明","x":186,"y":806,"width":140,"height":110,"zIndex":8,"style":{"text":"在线设备\n98 / 102 台\n离线 3 · 告警 1","fontSize":14,"foreColor":"#d7ecff"}},
     {"slot":"panelL2Dec","shape":"dv-decoration1","name":"面板底部装饰","x":40,"y":952,"width":296,"height":20,"zIndex":3,"style":{}},
 
     {"slot":"panelM1","shape":"dv-border-box8","name":"面板-能耗趋势","x":372,"y":112,"width":1176,"height":560,"zIndex":1,"style":{}},
     {"slot":"panelM1Title","shape":"view-svg-text","name":"面板标题-能耗趋势","x":392,"y":126,"width":400,"height":30,"zIndex":7,"style":{"text":"总能耗趋势（近 24 小时）","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
     {"slot":"panelM1Dec","shape":"dv-decoration1","name":"面板右上装饰","x":1500,"y":120,"width":32,"height":32,"zIndex":3,"style":{}},
-    {"slot":"trendMain","shape":"ism-view-big-screen-gradient-area-line","name":"能耗趋势主图","x":392,"y":168,"width":1136,"height":484,"zIndex":8,"style":{"title":"能耗趋势"}},
+    {"slot":"trendMain","shape":"fcxweb-view-big-screen-gradient-area-line","name":"能耗趋势主图","x":392,"y":168,"width":1136,"height":484,"zIndex":8,"style":{"title":"能耗趋势"}},
 
     {"slot":"panelM2","shape":"dv-border-box8","name":"面板-实时告警","x":372,"y":688,"width":1176,"height":312,"zIndex":1,"style":{}},
     {"slot":"panelM2Title","shape":"view-svg-text","name":"面板标题-实时告警","x":392,"y":700,"width":400,"height":28,"zIndex":7,"style":{"text":"实时告警事件","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
@@ -48,12 +48,12 @@
 
     {"slot":"panelR1","shape":"dv-border-box8","name":"面板-设备占比","x":1564,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR1Title","shape":"view-svg-text","name":"面板标题-设备占比","x":1584,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"设备类型占比","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"typePie","shape":"ism-view-big-screen-ring-pie","name":"设备类型环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"设备类型"}},
+    {"slot":"typePie","shape":"fcxweb-view-big-screen-ring-pie","name":"设备类型环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"设备类型"}},
     {"slot":"typeLegend","shape":"view-svg-text","name":"设备占比图例","x":1584,"y":420,"width":292,"height":86,"zIndex":8,"style":{"text":"{{系列1名称}}  58%\n{{系列2名称}}  27%\n{{系列3名称}}  15%","fontSize":14,"foreColor":"#d7ecff"}},
 
     {"slot":"panelR2","shape":"dv-border-box8","name":"面板-能耗排行","x":1564,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR2Title","shape":"view-svg-text","name":"面板标题-能耗排行","x":1584,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"车间能耗 TOP5","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"energyRank","shape":"ism-view-big-screen-ranking-bar","name":"能耗排名条形图","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"能耗排行"}},
+    {"slot":"energyRank","shape":"fcxweb-view-big-screen-ranking-bar","name":"能耗排名条形图","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"能耗排行"}},
 
     {"slot":"decBottom","shape":"dv-decoration5","name":"底部装饰带","x":0,"y":1024,"width":1920,"height":32,"zIndex":2,"style":{}}
   ]}

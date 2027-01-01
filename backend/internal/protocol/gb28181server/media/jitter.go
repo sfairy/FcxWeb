@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Jitter.go）。
+// Package media —— FcxWeb 逆向还原（Jitter.go）。
 //
 // RTP 抖动缓冲：按序列号重排乱序报文、去重、超时排空。
 package media

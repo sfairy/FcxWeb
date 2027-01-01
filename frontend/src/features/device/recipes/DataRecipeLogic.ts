@@ -80,10 +80,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function loadRecipes() {
     return recipelifecycleMod.loadRecipes.apply(__state, arguments as Value);
   }
-  function normalizeRecipe(fieldValueSecondary: Value) {
+  function normalizeRecipe(fieldValue) {
     return recipemodelMod.normalizeRecipe.apply(__state, arguments as Value);
   }
-  function normalizeItem(fieldValueTertiary: Value, fieldValueQuaternary: Value) {
+  function normalizeItem(fieldValue, fieldValue2) {
     return recipemodelMod.normalizeItem.apply(__state, arguments as Value);
   }
   function openCreate() {
@@ -99,8 +99,8 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.feedbackTarget = null;
     __state.$refs.deviceDataModel.showDataModal();
   }
-  function pickFeedbackPoint(fieldValueQuinary: Value) {
-    __state.feedbackTarget = fieldValueQuinary;
+  function pickFeedbackPoint(fieldValue) {
+    __state.feedbackTarget = fieldValue;
     __state.$refs.deviceDataModel.showDataModal();
   }
   function clearFeedbackPoint(feedbackPointKeyValue: Value) {
@@ -113,8 +113,8 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
         var feedbackTargetValue = __state.feedbackTarget;
         return __state.feedbackTarget = null, recordInfo.DeviceSN !== feedbackTargetValue.deviceKey ? void __message.error(__state.$t("recipe.feedbackDeviceMismatch")) : (__setProperty(feedbackTargetValue, "feedbackPointKey", recordInfo.uuid), __setProperty(feedbackTargetValue, "feedbackName", recordInfo.name), void __message.success(__state.$t("recipe.feedbackPointSelected")));
       }
-      __state.draft.items.some(function (entryItemSecondary?: Value) {
-        return entryItemSecondary.deviceKey === recordInfo.DeviceSN && entryItemSecondary.pointKey === recordInfo.uuid;
+      __state.draft.items.some(function (entryItem) {
+        return entryItem.deviceKey === recordInfo.DeviceSN && entryItem.pointKey === recordInfo.uuid;
       }) ? __message.warning(__state.$t("recipe.parameterAlreadyAdded")) : __state.draft.items.push(__state.normalizeItem({
         parameterName: recordInfo.name,
         deviceName: recordInfo.DeviceName,
@@ -132,20 +132,20 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     } else __message.error(__state.$t("recipe.selectRealtimeVariable"));
   }
   function removeParameter(keyValue: Value) {
-    __state.draft.items = __state.draft.items.filter(function (entryItemTertiary?: Value) {
-      return entryItemTertiary._key !== keyValue._key;
+    __state.draft.items = __state.draft.items.filter(function (entryItem) {
+      return entryItem._key !== keyValue._key;
     });
-    __state.draft.items.forEach(function (entryItemQuaternary?: Value, itemIndex?: Value) {
-      entryItemQuaternary.order = itemIndex + 1;
+    __state.draft.items.forEach(function (entryItem, itemIndex?: Value) {
+      entryItem.order = itemIndex + 1;
     });
   }
   function validateDraft() {
     return recipemodelMod.validateDraft.apply(__state, arguments as Value);
   }
   function ensureSuccess(response: Value) {
-    var selectedValueDenary = response && response.data ? response.data : response;
-    if (!selectedValueDenary || selectedValueDenary.code !== 0 && selectedValueDenary.code !== 200) throw new Error(selectedValueDenary && selectedValueDenary.msg || __state.$t("recipe.operationFailed"));
-    return selectedValueDenary;
+    var selectedValue = response && response.data ? response.data : response;
+    if (!selectedValue || selectedValue.code !== 0 && selectedValue.code !== 200) throw new Error(selectedValue && selectedValue.msg || __state.$t("recipe.operationFailed"));
+    return selectedValue;
   }
   function saveRecipe() {
     return recipelifecycleMod.saveRecipe.apply(__state, arguments as Value);
@@ -159,97 +159,97 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.batchVisible = true;
   }
   function confirmDownload() {
-    var componentInstanceSeptenary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-      var currentFieldValueNonary: Value, currentFieldValueDenary: Value;
-      return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
-        for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue, fieldValue2;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceSeptenary.currentDownloadRecipe) {
-              loopCursorTertiary.next = 2;
+            if (componentInstance.currentDownloadRecipe) {
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorTertiary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return currentFieldValueNonary = componentInstanceSeptenary.currentDownloadRecipe, componentInstanceSeptenary.batchVisible = false, loopCursorTertiary.prev = 4, loopCursorTertiary.t0 = componentInstanceSeptenary, loopCursorTertiary.next = 8, dataRecipeApi.dataRecipeExecute(currentFieldValueNonary.uuid, componentInstanceSeptenary.downloadBatchNo);
+            return fieldValue = componentInstance.currentDownloadRecipe, componentInstance.batchVisible = false, loopCursor.prev = 4, loopCursor.t0 = componentInstance, loopCursor.next = 8, dataRecipeApi.dataRecipeExecute(fieldValue.uuid, componentInstance.downloadBatchNo);
           case 8:
-            return loopCursorTertiary.t1 = loopCursorTertiary.sent, currentFieldValueDenary = loopCursorTertiary.t0.ensureSuccess.call(loopCursorTertiary.t0, loopCursorTertiary.t1).data, __message[currentFieldValueDenary && currentFieldValueDenary.failed ? "warning" : "success"](currentFieldValueDenary && currentFieldValueDenary.failed ? componentInstanceSeptenary.$t("recipe.downloadFailed") : componentInstanceSeptenary.$t("recipe.downloaded")), loopCursorTertiary.next = 13, componentInstanceSeptenary.loadRecipes();
+            return loopCursor.t1 = loopCursor.sent, fieldValue2 = loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1).data, __message[fieldValue2 && fieldValue2.failed ? "warning" : "success"](fieldValue2 && fieldValue2.failed ? componentInstance.$t("recipe.downloadFailed") : componentInstance.$t("recipe.downloaded")), loopCursor.next = 13, componentInstance.loadRecipes();
           case 13:
-            loopCursorTertiary.next = 18;
+            loopCursor.next = 18;
             break;
           case 15:
-            loopCursorTertiary.prev = 15;
-            loopCursorTertiary.t2 = loopCursorTertiary.catch(4);
-            __message.error(loopCursorTertiary.t2.message || componentInstanceSeptenary.$t("recipe.downloadFailed"));
+            loopCursor.prev = 15;
+            loopCursor.t2 = loopCursor.catch(4);
+            __message.error(loopCursor.t2.message || componentInstance.$t("recipe.downloadFailed"));
           case 18:
           case "end":
-            return loopCursorTertiary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueQuaternary, null, [[4, 15]]);
+      }, resolveValue, null, [[4, 15]]);
     }))();
   }
   function showExecutions(entityRecord: Value) {
-    var componentInstanceOctonary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-      return getTaskRuntime().wrap(function (loopCursorQuaternary?: Value) {
-        for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return componentInstanceOctonary.currentExecutionRecipe = entityRecord, componentInstanceOctonary.executionVisible = true, componentInstanceOctonary.executionLoading = true, loopCursorQuaternary.prev = 3, loopCursorQuaternary.t1 = componentInstanceOctonary, loopCursorQuaternary.next = 7, dataRecipeApi.dataRecipeExecutions(entityRecord.uuid);
+            return componentInstance.currentExecutionRecipe = entityRecord, componentInstance.executionVisible = true, componentInstance.executionLoading = true, loopCursor.prev = 3, loopCursor.t1 = componentInstance, loopCursor.next = 7, dataRecipeApi.dataRecipeExecutions(entityRecord.uuid);
           case 7:
-            if (loopCursorQuaternary.t2 = loopCursorQuaternary.sent, loopCursorQuaternary.t0 = loopCursorQuaternary.t1.ensureSuccess.call(loopCursorQuaternary.t1, loopCursorQuaternary.t2).data, loopCursorQuaternary.t0) {
-              loopCursorQuaternary.next = 11;
+            if (loopCursor.t2 = loopCursor.sent, loopCursor.t0 = loopCursor.t1.ensureSuccess.call(loopCursor.t1, loopCursor.t2).data, loopCursor.t0) {
+              loopCursor.next = 11;
               break;
             }
-            loopCursorQuaternary.t0 = [];
+            loopCursor.t0 = [];
           case 11:
-            componentInstanceOctonary.executions = loopCursorQuaternary.t0;
-            loopCursorQuaternary.next = 17;
+            componentInstance.executions = loopCursor.t0;
+            loopCursor.next = 17;
             break;
           case 14:
-            loopCursorQuaternary.prev = 14;
-            loopCursorQuaternary.t3 = loopCursorQuaternary.catch(3);
-            __message.error(loopCursorQuaternary.t3.message || componentInstanceOctonary.$t("recipe.recordLoadFailed"));
+            loopCursor.prev = 14;
+            loopCursor.t3 = loopCursor.catch(3);
+            __message.error(loopCursor.t3.message || componentInstance.$t("recipe.recordLoadFailed"));
           case 17:
-            return loopCursorQuaternary.prev = 17, componentInstanceOctonary.executionLoading = false, loopCursorQuaternary.finish(17);
+            return loopCursor.prev = 17, componentInstance.executionLoading = false, loopCursor.finish(17);
           case 20:
           case "end":
-            return loopCursorQuaternary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueQuinary, null, [[3, 14, 17, 20]]);
+      }, resolveValue, null, [[3, 14, 17, 20]]);
     }))();
   }
   function showExecutionDetail(optionRecord: Value) {
-    var componentInstanceNonary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueSenary() {
-      var currentFieldValueAuxiliary: Value;
-      return getTaskRuntime().wrap(function (loopCursorQuinary?: Value) {
-        for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceNonary.currentExecutionRecipe) {
-              loopCursorQuinary.next = 2;
+            if (componentInstance.currentExecutionRecipe) {
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorQuinary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return componentInstanceNonary.detailVisible = true, componentInstanceNonary.detailLoading = true, loopCursorQuinary.prev = 4, loopCursorQuinary.t0 = componentInstanceNonary, loopCursorQuinary.next = 8, dataRecipeApi.dataRecipeGetExecution(componentInstanceNonary.currentExecutionRecipe.uuid, optionRecord.uuid);
+            return componentInstance.detailVisible = true, componentInstance.detailLoading = true, loopCursor.prev = 4, loopCursor.t0 = componentInstance, loopCursor.next = 8, dataRecipeApi.dataRecipeGetExecution(componentInstance.currentExecutionRecipe.uuid, optionRecord.uuid);
           case 8:
-            loopCursorQuinary.t1 = loopCursorQuinary.sent;
-            currentFieldValueAuxiliary = loopCursorQuinary.t0.ensureSuccess.call(loopCursorQuinary.t0, loopCursorQuinary.t1);
-            componentInstanceNonary.details = currentFieldValueAuxiliary.data && currentFieldValueAuxiliary.data.items ? currentFieldValueAuxiliary.data.items : [];
-            loopCursorQuinary.next = 17;
+            loopCursor.t1 = loopCursor.sent;
+            fieldValue = loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1);
+            componentInstance.details = fieldValue.data && fieldValue.data.items ? fieldValue.data.items : [];
+            loopCursor.next = 17;
             break;
           case 13:
-            loopCursorQuinary.prev = 13;
-            loopCursorQuinary.t2 = loopCursorQuinary.catch(4);
-            componentInstanceNonary.details = [];
-            __message.error(loopCursorQuinary.t2.message || componentInstanceNonary.$t("recipe.recordLoadFailed"));
+            loopCursor.prev = 13;
+            loopCursor.t2 = loopCursor.catch(4);
+            componentInstance.details = [];
+            __message.error(loopCursor.t2.message || componentInstance.$t("recipe.recordLoadFailed"));
           case 17:
-            return loopCursorQuinary.prev = 17, componentInstanceNonary.detailLoading = false, loopCursorQuinary.finish(17);
+            return loopCursor.prev = 17, componentInstance.detailLoading = false, loopCursor.finish(17);
           case 20:
           case "end":
-            return loopCursorQuinary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueSenary, null, [[4, 13, 17, 20]]);
+      }, resolveValue, null, [[4, 13, 17, 20]]);
     }))();
   }
   function showVersions(currentRecord: Value) {
@@ -258,40 +258,40 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function rollback(selectedRecord: Value) {
     return recipelifecycleMod.rollback.apply(__state, arguments as Value);
   }
-  function saveBlob(responseSecondary: Value, fieldValueSenary: Value) {
-    var selectedValueAuxiliary = responseSecondary && void 0 !== responseSecondary.data ? responseSecondary.data : responseSecondary,
-      selectedValueAlternate = selectedValueAuxiliary instanceof Blob ? selectedValueAuxiliary : new Blob([selectedValueAuxiliary]),
-      createObjectURLValue = URL.createObjectURL(selectedValueAlternate),
+  function saveBlob(response, fieldValue) {
+    var selectedValue = response && void 0 !== response.data ? response.data : response,
+      selectedValue2 = selectedValue instanceof Blob ? selectedValue : new Blob([selectedValue]),
+      createObjectURLValue = URL.createObjectURL(selectedValue2),
       createElementValue = document.createElement("a");
     createElementValue.href = createObjectURLValue;
-    createElementValue.download = fieldValueSenary;
+    createElementValue.download = fieldValue;
     document.body.appendChild(createElementValue);
     createElementValue.click();
     document.body.removeChild(createElementValue);
     URL.revokeObjectURL(createObjectURLValue);
   }
   function downloadTemplate() {
-    var componentInstanceAlternate = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueNonary() {
-      var currentFieldValueBackup: Value;
-      return getTaskRuntime().wrap(function (loopCursorOctonary?: Value) {
-        for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorOctonary.prev = 0, loopCursorOctonary.next = 3, dataRecipeApi.dataRecipeTemplate();
+            return loopCursor.prev = 0, loopCursor.next = 3, dataRecipeApi.dataRecipeTemplate();
           case 3:
-            currentFieldValueBackup = loopCursorOctonary.sent;
-            componentInstanceAlternate.saveBlob(currentFieldValueBackup, "recipe-template.xlsx");
-            loopCursorOctonary.next = 10;
+            fieldValue = loopCursor.sent;
+            componentInstance.saveBlob(fieldValue, "recipe-template.xlsx");
+            loopCursor.next = 10;
             break;
           case 7:
-            loopCursorOctonary.prev = 7;
-            loopCursorOctonary.t0 = loopCursorOctonary.catch(0);
-            __message.error(loopCursorOctonary.t0.message || componentInstanceAlternate.$t("recipe.operationFailed"));
+            loopCursor.prev = 7;
+            loopCursor.t0 = loopCursor.catch(0);
+            __message.error(loopCursor.t0.message || componentInstance.$t("recipe.operationFailed"));
           case 10:
           case "end":
-            return loopCursorOctonary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueNonary, null, [[0, 7]]);
+      }, resolveValue, null, [[0, 7]]);
     }))();
   }
   function openImport() {
@@ -299,27 +299,27 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.$refs.excelInput.click();
   }
   function onImportFile(event: Value) {
-    var componentInstanceBackup = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueDenary() {
-      var currentFieldValueCached: Value, currentFieldValueCandidate: Value, currentFieldValueCaptured: Value, currentFieldValueCombined: Value;
-      return getTaskRuntime().wrap(function (loopCursorNonary?: Value) {
-        for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue, fieldValue2, fieldValue3, fieldValue4;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (currentFieldValueCached = event.target.files && event.target.files[0]) {
-              loopCursorNonary.next = 3;
+            if (fieldValue = event.target.files && event.target.files[0]) {
+              loopCursor.next = 3;
               break;
             }
-            return loopCursorNonary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 3:
-            return loopCursorNonary.prev = 3, loopCursorNonary.t0 = componentInstanceBackup, loopCursorNonary.next = 7, dataRecipeApi.dataRecipeImport(currentFieldValueCached);
+            return loopCursor.prev = 3, loopCursor.t0 = componentInstance, loopCursor.next = 7, dataRecipeApi.dataRecipeImport(fieldValue);
           case 7:
-            loopCursorNonary.t1 = loopCursorNonary.sent;
-            currentFieldValueCandidate = loopCursorNonary.t0.ensureSuccess.call(loopCursorNonary.t0, loopCursorNonary.t1);
-            currentFieldValueCaptured = currentFieldValueCandidate.data || {};
-            currentFieldValueCombined = currentFieldValueCaptured.definition || {};
-            componentInstanceBackup.editing = false;
-            componentInstanceBackup.editingUuid = "";
-            componentInstanceBackup.draft = Object.assign({
+            loopCursor.t1 = loopCursor.sent;
+            fieldValue2 = loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1);
+            fieldValue3 = fieldValue2.data || {};
+            fieldValue4 = fieldValue3.definition || {};
+            componentInstance.editing = false;
+            componentInstance.editingUuid = "";
+            componentInstance.draft = Object.assign({
               name: "",
               recipeNo: "",
               description: "",
@@ -328,63 +328,63 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
               requireApproval: false,
               items: []
             }, {
-              name: currentFieldValueCombined.name || currentFieldValueCached.name.replace(/\.xlsx$/i, ""),
-              recipeNo: currentFieldValueCombined.recipeNo || "",
-              description: currentFieldValueCombined.description || "",
+              name: fieldValue4.name || fieldValue.name.replace(/\.xlsx$/i, ""),
+              recipeNo: fieldValue4.recipeNo || "",
+              description: fieldValue4.description || "",
               version: "",
               requireApproval: false,
-              batchNo: currentFieldValueCaptured.batchNo || "",
-              items: (currentFieldValueCombined.items || []).map(componentInstanceBackup.normalizeItem)
+              batchNo: fieldValue3.batchNo || "",
+              items: (fieldValue4.items || []).map(componentInstance.normalizeItem)
             });
-            componentInstanceBackup.editorVisible = true;
-            __message.success(componentInstanceBackup.$t("recipe.importSuccess"));
-            loopCursorNonary.next = 21;
+            componentInstance.editorVisible = true;
+            __message.success(componentInstance.$t("recipe.importSuccess"));
+            loopCursor.next = 21;
             break;
           case 18:
-            loopCursorNonary.prev = 18;
-            loopCursorNonary.t2 = loopCursorNonary.catch(3);
-            __message.error(loopCursorNonary.t2.message || componentInstanceBackup.$t("recipe.importFailed"));
+            loopCursor.prev = 18;
+            loopCursor.t2 = loopCursor.catch(3);
+            __message.error(loopCursor.t2.message || componentInstance.$t("recipe.importFailed"));
           case 21:
           case "end":
-            return loopCursorNonary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueDenary, null, [[3, 18]]);
+      }, resolveValue, null, [[3, 18]]);
     }))();
   }
-  function exportRecipe(recordItemTertiary: Value) {
+  function exportRecipe(recordItem) {
     var cachedComponentState = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueAuxiliary() {
-      var currentFieldValueCompact: Value;
-      return getTaskRuntime().wrap(function (loopCursorDenary?: Value) {
-        for (;;) switch (loopCursorDenary.prev = loopCursorDenary.next) {
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorDenary.prev = 0, loopCursorDenary.next = 3, dataRecipeApi.dataRecipeExport(recordItemTertiary.uuid);
+            return loopCursor.prev = 0, loopCursor.next = 3, dataRecipeApi.dataRecipeExport(recordItem.uuid);
           case 3:
-            currentFieldValueCompact = loopCursorDenary.sent;
-            cachedComponentState.saveBlob(currentFieldValueCompact, "recipe-" + recordItemTertiary.uuid + ".xlsx");
-            loopCursorDenary.next = 10;
+            fieldValue = loopCursor.sent;
+            cachedComponentState.saveBlob(fieldValue, "recipe-" + recordItem.uuid + ".xlsx");
+            loopCursor.next = 10;
             break;
           case 7:
-            loopCursorDenary.prev = 7;
-            loopCursorDenary.t0 = loopCursorDenary.catch(0);
-            __message.error(loopCursorDenary.t0.message || cachedComponentState.$t("recipe.operationFailed"));
+            loopCursor.prev = 7;
+            loopCursor.t0 = loopCursor.catch(0);
+            __message.error(loopCursor.t0.message || cachedComponentState.$t("recipe.operationFailed"));
           case 10:
           case "end":
-            return loopCursorDenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueAuxiliary, null, [[0, 7]]);
+      }, resolveValue, null, [[0, 7]]);
     }))();
   }
   function showChainReport() {
     return recipeapprovalsMod.showChainReport.apply(__state, arguments as Value);
   }
-  function showApprovals(recordItemQuaternary: Value) {
+  function showApprovals(recordItem) {
     return recipeapprovalsMod.showApprovals.apply(__state, arguments as Value);
   }
-  function decideApproval(versionUuidValue: Value, fieldValueSeptenary: Value) {
+  function decideApproval(versionUuidValue: Value, fieldValue) {
     return recipeapprovalsMod.decideApproval.apply(__state, arguments as Value);
   }
-  function showSchedules(fieldValueOctonary: Value) {
+  function showSchedules(fieldValue) {
     return recipeschedulesMod.showSchedules.apply(__state, arguments as Value);
   }
   function refreshSchedules() {
@@ -396,31 +396,31 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function saveSchedule() {
     return recipeschedulesMod.saveSchedule.apply(__state, arguments as Value);
   }
-  function toggleSchedule(recordItemQuinary: Value, fieldValueNonary: Value) {
+  function toggleSchedule(recordItem, fieldValue) {
     return recipeschedulesMod.toggleSchedule.apply(__state, arguments as Value);
   }
-  function removeSchedule(recordItemSenary: Value) {
+  function removeSchedule(recordItem) {
     return recipeschedulesMod.removeSchedule.apply(__state, arguments as Value);
   }
-  function recipeVerifyLabel(recordItemSeptenary: Value) {
-    return recordItemSeptenary.value ? recordItemSeptenary.verified ? __state.$t("recipe.verified") : __state.$t("recipe.verifyNo") : "-";
+  function recipeVerifyLabel(recordItem) {
+    return recordItem.value ? recordItem.verified ? __state.$t("recipe.verified") : __state.$t("recipe.verifyNo") : "-";
   }
-  function statusText(fieldValueDenary: Value) {
-    return fieldValueDenary === 1 ? __state.$t("recipe.published") : fieldValueDenary === 5 ? __state.$t("recipe.approvePending") : fieldValueDenary === 2 ? __state.$t("recipe.failed") : fieldValueDenary === 4 ? __state.$t("recipe.running") : __state.$t("recipe.draft");
+  function statusText(fieldValue) {
+    return fieldValue === 1 ? __state.$t("recipe.published") : fieldValue === 5 ? __state.$t("recipe.approvePending") : fieldValue === 2 ? __state.$t("recipe.failed") : fieldValue === 4 ? __state.$t("recipe.running") : __state.$t("recipe.draft");
   }
-  function statusColor(fieldValueAuxiliary: Value) {
-    return fieldValueAuxiliary === 1 ? "green" : fieldValueAuxiliary === 2 ? "red" : fieldValueAuxiliary === 5 ? "blue" : fieldValueAuxiliary === 4 ? "cyan" : "orange";
+  function statusColor(fieldValue) {
+    return fieldValue === 1 ? "green" : fieldValue === 2 ? "red" : fieldValue === 5 ? "blue" : fieldValue === 4 ? "cyan" : "orange";
   }
-  function executionStatus(fieldValueAlternate: Value) {
-    return fieldValueAlternate === 3 ? __state.$t("recipe.success") : fieldValueAlternate === 2 ? __state.$t("recipe.failed") : __state.$t("recipe.running");
+  function executionStatus(fieldValue) {
+    return fieldValue === 3 ? __state.$t("recipe.success") : fieldValue === 2 ? __state.$t("recipe.failed") : __state.$t("recipe.running");
   }
-  function formatDate(fieldValueBackup: Value) {
-    return fieldValueBackup ? dateUtils.formatDateTimeValue(fieldValueBackup, "yyyy-MM-dd hh:mm:ss") : "-";
+  function formatDate(fieldValue) {
+    return fieldValue ? dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss") : "-";
   }
-  function confirmRemove(fieldValueCached: Value) {
+  function confirmRemove(fieldValue) {
     return recipelifecycleMod.confirmRemove.apply(__state, arguments as Value);
   }
-  function remove(recordItemOctonary: Value) {
+  function remove(recordItem) {
     return recipelifecycleMod.remove.apply(__state, arguments as Value);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

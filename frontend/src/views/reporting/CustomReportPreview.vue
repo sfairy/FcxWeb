@@ -353,32 +353,32 @@ const queryStatus = __computed(function() {
 if (__state.loading) return __state.$t("customReport.previewQuerying");
 if (__state.queryError) return __state.$t("customReport.previewQueryFailed");
 if (!__state.dataLoaded) return __state.$t("customReport.previewNotQueried");
-var selectedValueCandidate = __state.queryTruncated ? __state.$t("customReport.previewLoadedPartial") : __state.$t("customReport.previewLoadedComplete"),
-  derivedList = "".concat(selectedValueCandidate, "：").concat(__state.tableRows.length, " ").concat(__state.$t("customReport.previewRows"));
+var selectedValue = __state.queryTruncated ? __state.$t("customReport.previewLoadedPartial") : __state.$t("customReport.previewLoadedComplete"),
+  derivedList = "".concat(selectedValue, "：").concat(__state.tableRows.length, " ").concat(__state.$t("customReport.previewRows"));
 return __state.sourceRows > __state.tableRows.length && (derivedList += "，".concat(__state.$t("customReport.previewFromSource"), " ").concat(__state.sourceRows, " ").concat(__state.$t("customReport.previewRecords"))), derivedList;
 });
 const numericFields = __computed(function() {
-return __state.fields.filter(function (entryItemSenary?: DynamicValue) {
-  return ["number", "numeric", "integer", "float"].includes(String(entryItemSenary.type).toLowerCase());
+return __state.fields.filter(function (entryItem) {
+  return ["number", "numeric", "integer", "float"].includes(String(entryItem.type).toLowerCase());
 });
 });
 const parameterDefinitions = __computed(function() {
 var componentInstance = __state,
-  selectedValueCaptured = __state.schema.parameters || __state.schema.parameterDefinitions || [];
-return Array.isArray(selectedValueCaptured) ? selectedValueCaptured.filter(function (entryItemSeptenary?: DynamicValue) {
-  return entryItemSeptenary && entryItemSeptenary.name;
-}).map(function (entryItemOctonary?: DynamicValue) {
-  return mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
-    options: componentInstance.normaliseParameterOptions(entryItemOctonary.options)
+  selectedValue = __state.schema.parameters || __state.schema.parameterDefinitions || [];
+return Array.isArray(selectedValue) ? selectedValue.filter(function (entryItem) {
+  return entryItem && entryItem.name;
+}).map(function (entryItem) {
+  return mergeRecords(mergeRecords({}, entryItem), {}, {
+    options: componentInstance.normaliseParameterOptions(entryItem.options)
   });
-}) : selectedValueCaptured && "object" === typeOfValue(selectedValueCaptured) ? Object.keys(selectedValueCaptured).map(function (entryItemNonary?: DynamicValue) {
-  var item9Value = selectedValueCaptured[entryItemNonary];
+}) : selectedValue && "object" === typeOfValue(selectedValue) ? Object.keys(selectedValue).map(function (entryItem) {
+  var item9Value = selectedValue[entryItem];
   return item9Value && "object" === typeOfValue(item9Value) && !Array.isArray(item9Value) ? mergeRecords(mergeRecords({}, item9Value), {}, {
-    name: entryItemNonary,
+    name: entryItem,
     options: componentInstance.normaliseParameterOptions(item9Value.options)
   }) : {
-    name: entryItemNonary,
-    label: entryItemNonary,
+    name: entryItem,
+    label: entryItem,
     default: item9Value,
     options: []
   };
@@ -400,7 +400,7 @@ const layoutDirty = __computed(function() {
 if (!__state.runtimeLayoutSnapshot || !__state.runtimeLayoutBaseline) return false;
 try {
   return JSON.stringify(__state.runtimeLayoutSnapshot) !== __state.runtimeLayoutBaseline;
-} catch (currentFieldValueSecondary: DynamicValue) {
+} catch (fieldValue) {
   return true;
 }
 });
@@ -422,27 +422,27 @@ const detailColumns = __computed(function() {
 return __state.isBandSchema && ((__state.schema.bands || {}).detail || {}).columns || [];
 });
 const staticCells = __computed(function() {
-return (__state.schema.cells || []).filter(function (entryItemDenary?: DynamicValue) {
-  return "field" !== entryItemDenary.type;
+return (__state.schema.cells || []).filter(function (entryItem) {
+  return "field" !== entryItem.type;
 });
 });
 const sheetStyle = __computed(function() {
-var selectedValueCombined = __state.schema.page || {};
+var selectedValue = __state.schema.page || {};
 return {
-  "--report-grid-cols": "repeat(".concat(selectedValueCombined.columns || 12, ", ").concat(selectedValueCombined.colWidth || 120, "px)"),
-  "--report-grid-rows": "repeat(".concat(selectedValueCombined.rows || 22, ", ").concat(selectedValueCombined.rowHeight || 28, "px)")
+  "--report-grid-cols": "repeat(".concat(selectedValue.columns || 12, ", ").concat(selectedValue.colWidth || 120, "px)"),
+  "--report-grid-rows": "repeat(".concat(selectedValue.rows || 22, ", ").concat(selectedValue.rowHeight || 28, "px)")
 };
 });
 const legacyColumns = __computed(function() {
-return (__state.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicValue) {
-  return "field" === entryItemAuxiliary.type && entryItemAuxiliary.field;
-}).sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
-  return leftItem.col - leftItemSecondary.col;
-}).map(function (entryItemAlternate?: DynamicValue) {
+return (__state.schema.cells || []).filter(function (entryItem) {
+  return "field" === entryItem.type && entryItem.field;
+}).sort(function (leftItem?: DynamicValue, leftItem2) {
+  return leftItem.col - leftItem2.col;
+}).map(function (entryItem) {
   return {
-    title: entryItemAlternate.field,
-    dataIndex: entryItemAlternate.field,
-    key: "".concat(entryItemAlternate.field, "-").concat(entryItemAlternate.col)
+    title: entryItem.field,
+    dataIndex: entryItem.field,
+    key: "".concat(entryItem.field, "-").concat(entryItem.col)
   };
 });
 });
@@ -453,18 +453,18 @@ return __state.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel
 };
 });
 const exportMatrix = __computed(function() {
-var componentInstanceSecondary = __state;
-return __state.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(__state.runtimeSchema(), __state.tableRows) : __state.isBandSchema ? [[__state.header.title || __state.report.name || ""], __state.detailColumns.map(function (entryItemBackup?: DynamicValue) {
-  return entryItemBackup.label || entryItemBackup.field;
-})].concat(toArray(__state.tableRows.map(function (entryItemCached?: DynamicValue) {
-  return componentInstanceSecondary.detailColumns.map(function (entryItemCandidate?: DynamicValue) {
-    return entryItemCached[entryItemCandidate.field];
+var componentInstance = __state;
+return __state.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(__state.runtimeSchema(), __state.tableRows) : __state.isBandSchema ? [[__state.header.title || __state.report.name || ""], __state.detailColumns.map(function (entryItem) {
+  return entryItem.label || entryItem.field;
+})].concat(toArray(__state.tableRows.map(function (entryItem) {
+  return componentInstance.detailColumns.map(function (entryItem) {
+    return entryItem[entryItem.field];
   });
-}))) : [[__state.report.name || ""], __state.legacyColumns.map(function (entryItemCaptured?: DynamicValue) {
-  return entryItemCaptured.title;
-})].concat(toArray(__state.tableRows.map(function (entryItemCombined?: DynamicValue) {
-  return componentInstanceSecondary.legacyColumns.map(function (entryItemCompact?: DynamicValue) {
-    return entryItemCombined[entryItemCompact.dataIndex];
+}))) : [[__state.report.name || ""], __state.legacyColumns.map(function (entryItem) {
+  return entryItem.title;
+})].concat(toArray(__state.tableRows.map(function (entryItem) {
+  return componentInstance.legacyColumns.map(function (entryItem) {
+    return entryItem[entryItem.dataIndex];
   });
 })));
 });
@@ -474,7 +474,7 @@ return reportRuntimeQuery.loadReport.apply(__state, arguments as DynamicValue);
 function normaliseParameterOptions(mapValue) {
 return reportqueryMod.normaliseParameterOptions.apply(__state, arguments as DynamicValue);
 }
-function initialiseParameters(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function initialiseParameters() {
 return reportqueryMod.initialiseParameters.apply(__state, arguments as DynamicValue);
 }
 function parameterizedQuery() {
@@ -509,23 +509,23 @@ return {
 function renderCell(recordItem) {
 return "formula" === recordItem.type ? __state.evaluate(recordItem.expression) : recordItem.text || "";
 }
-function evaluate(fieldValueSenary) {
-var componentInstanceSeptenary = __state;
-return fieldValueSenary ? formulaParser.evaluateFormulaExpression(fieldValueSenary, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(__state.tableRows, Number(__state.schema.bindings && __state.schema.bindings.detailRow) || 2, {
+function evaluate(fieldValue) {
+var componentInstance = __state;
+return fieldValue ? formulaParser.evaluateFormulaExpression(fieldValue, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(__state.tableRows, Number(__state.schema.bindings && __state.schema.bindings.detailRow) || 2, {
   identityFields: [(__state.schema.datasetOptions || {}).externalDataColumn]
 })), {}, {
-  getName: function (fieldValueSeptenary?: DynamicValue) {
-    var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(fieldValueSeptenary || ""));
+  getName: function (fieldValue) {
+    var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(fieldValue || ""));
     if (execValue) {
-      var findValue = Object.keys(componentInstanceSeptenary.parameters || {}).find(function (entryItemDerived?: DynamicValue) {
-        return entryItemDerived.toLowerCase() === ((execValue as RegExpExecArray)[1] || "").toLowerCase();
+      var findValue = Object.keys(componentInstance.parameters || {}).find(function (entryItem) {
+        return entryItem.toLowerCase() === ((execValue as RegExpExecArray)[1] || "").toLowerCase();
       });
-      return void 0 === findValue ? "#NAME?" : componentInstanceSeptenary.parameters[findValue];
+      return void 0 === findValue ? "#NAME?" : componentInstance.parameters[findValue];
     }
-    return componentInstanceSeptenary.tableRows.map(function (entryItemDetailed?: DynamicValue) {
-      return entryItemDetailed[fieldValueSeptenary];
-    }).filter(function (entryItemEffective?: DynamicValue) {
-      return null != entryItemEffective && "" !== entryItemEffective;
+    return componentInstance.tableRows.map(function (entryItem) {
+      return entryItem[fieldValue];
+    }).filter(function (entryItem) {
+      return null != entryItem && "" !== entryItem;
     });
   }
 })) : "";
@@ -549,11 +549,11 @@ function runtimeSchema() {
 if (!__state.isUniverSchema) return mergeRecords(mergeRecords({}, __state.schema), {}, {
   parameterValues: mergeRecords({}, __state.parameters)
 });
-var selectedValueContextual = __state.univerPreviewEditor && "function" == typeof __state.univerPreviewEditor.getWorkbook ? __state.univerPreviewEditor.getWorkbook() : null,
-  selectedValueCurrent = selectedValueContextual && "function" == typeof selectedValueContextual.save ? selectedValueContextual.save() : __state.runtimeWorkbook;
-return selectedValueCurrent ? mergeRecords(mergeRecords({}, __state.schema), {}, {
+var selectedValue = __state.univerPreviewEditor && "function" == typeof __state.univerPreviewEditor.getWorkbook ? __state.univerPreviewEditor.getWorkbook() : null,
+  selectedValue2 = selectedValue && "function" == typeof selectedValue.save ? selectedValue.save() : __state.runtimeWorkbook;
+return selectedValue2 ? mergeRecords(mergeRecords({}, __state.schema), {}, {
   parameterValues: mergeRecords({}, __state.parameters),
-  workbook: selectedValueCurrent,
+  workbook: selectedValue2,
   previewExpanded: true
 }) : mergeRecords(mergeRecords({}, __state.schema), {}, {
   parameterValues: mergeRecords({}, __state.parameters)
@@ -568,16 +568,16 @@ return reportRuntimeQuery.scheduleRefresh.apply(__state, arguments as DynamicVal
 function clearRefreshTimer() {
 return reportRuntimeQuery.clearRefreshTimer.apply(__state, arguments as DynamicValue);
 }
-function downloadText(fieldValueOctonary, fieldValueNonary, fieldValueDenary) {
+function downloadText(fieldValue, fieldValue2, fieldValue3) {
 return reportexportMod.downloadText.apply(__state, arguments as DynamicValue);
 }
 function exportMatrixForText() {
 return reportexportMod.exportMatrixForText.apply(__state, arguments as DynamicValue);
 }
-function exportReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function exportReport() {
 return reportexportMod.exportReport.apply(__state, arguments as DynamicValue);
 }
-function printReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function printReport() {
 return reportexportMod.printReport.apply(__state, arguments as DynamicValue);
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

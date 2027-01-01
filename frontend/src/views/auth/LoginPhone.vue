@@ -89,31 +89,31 @@ function setUser(...args: DynamicValue[]) {return __vuex.dispatch("account/setUs
 function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("account/setPermissions", ...args);}
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
-function autoLogin(itemValue, currentFieldValue) {
+function autoLogin(itemValue, fieldValue) {
   var componentInstance = __state,
     localValue = itemValue,
-    currentFieldValueSecondary = currentFieldValue;
-  userAuthApi.login(localValue, currentFieldValueSecondary).then(__state.afterLogin).catch(function () {
+    fieldValue2 = fieldValue;
+  userAuthApi.login(localValue, fieldValue2).then(__state.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   event.preventDefault();
   __state.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
-      componentInstanceSecondary.logging = true;
-      var currentFieldValueTertiary = componentInstanceSecondary,
-        getFieldValueValue = componentInstanceSecondary.form.getFieldValue("name"),
-        resolvedValue = computedValue(componentInstanceSecondary.form.getFieldValue("password"));
+      componentInstance.logging = true;
+      var fieldValue = componentInstance,
+        getFieldValueValue = componentInstance.form.getFieldValue("name"),
+        resolvedValue = computedValue(componentInstance.form.getFieldValue("password"));
       localStorage.setItem("phoneUser", getFieldValueValue);
       localStorage.setItem("phonePassword", resolvedValue);
-      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstanceSecondary.afterLogin).catch(function () {
-        currentFieldValueTertiary.logging = false;
+      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance.afterLogin).catch(function () {
+        fieldValue.logging = false;
         localStorage.removeItem("phoneUser");
         localStorage.removeItem("phonePassword");
-        __message.error(currentFieldValueTertiary.$t("loginPage.serverError"), 3);
+        __message.error(fieldValue.$t("loginPage.serverError"), 3);
       });
     }
   });
@@ -128,37 +128,37 @@ function hasBackendMenu(optionValue) {
   return handleAction(optionValue);
 }
 function getFirstMenuPath(inputValue) {
-  var handleActionSecondary = function (resultValue?: DynamicValue, cellValue?: DynamicValue): DynamicValue {
+  var handleAction = function (resultValue?: DynamicValue, cellValue?: DynamicValue): DynamicValue {
     if (!Array.isArray(resultValue)) return "";
-    var currentFieldValueQuaternary: DynamicValue,
-      computedValueSecondary = createIterator(resultValue);
+    var fieldValue2,
+      computedValue = createIterator(resultValue);
     try {
-      for (computedValueSecondary.s(); !(currentFieldValueQuaternary = computedValueSecondary.n()).done;) {
-        var fieldValue = currentFieldValueQuaternary.value;
+      for (computedValue.s(); !(fieldValue2 = computedValue.n()).done;) {
+        var fieldValue = fieldValue2.value;
         if (fieldValue && fieldValue.router) {
           var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
           if ("root" !== fieldValue.router) return selectedValue;
-          var computedValueTertiary: DynamicValue = handleActionSecondary(fieldValue.children, selectedValue);
-          if (computedValueTertiary) return computedValueTertiary;
+          var computedValue2 = handleAction(fieldValue.children, selectedValue);
+          if (computedValue2) return computedValue2;
         }
       }
-    } catch (currentFieldValueQuinary: DynamicValue) {
-      computedValueSecondary.e(currentFieldValueQuinary);
+    } catch (fieldValue) {
+      computedValue.e(fieldValue);
     } finally {
-      computedValueSecondary.f();
+      computedValue.f();
     }
     return "";
   };
-  return handleActionSecondary(inputValue, "") || "/dashboard";
+  return handleAction(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
   __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
-    var dataValueSecondary = dataValue.data,
-      userValue = dataValueSecondary.user,
-      rolesValue = dataValueSecondary.roles,
-      permissionsValue = dataValueSecondary.permissions,
+    var dataValue2 = dataValue.data,
+      userValue = dataValue2.user,
+      rolesValue = dataValue2.roles,
+      permissionsValue = dataValue2.permissions,
       hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
     __state.setUser(userValue);
     __state.setRoles(rolesValue);
@@ -208,8 +208,8 @@ error.value = "";
 (() => {
   if (__state.isMobile) {
     var cachedValue = localStorage.getItem("phoneUser"),
-      cachedValueSecondary = localStorage.getItem("phonePassword");
-    cachedValue && cachedValueSecondary && __state.autoLogin(cachedValue, cachedValueSecondary);
+      cachedValue2 = localStorage.getItem("phonePassword");
+    cachedValue && cachedValue2 && __state.autoLogin(cachedValue, cachedValue2);
   } else __state.$router.push("/login");
 })();
 defineExpose(__state);</script>

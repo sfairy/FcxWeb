@@ -343,7 +343,7 @@ func writeIdxHeader(path string, codec string, entries []indexEntry, totalBytes 
 		return errors.New("record: empty index path")
 	}
 	var writeBuffer bytes.Buffer
-	writeBuffer.WriteString("ISMIDX01")
+	writeBuffer.WriteString("FCXWEB01")
 	codecName := normalizeCodec(codec)
 	_ = binary.Write(&writeBuffer, binary.BigEndian, uint16(len(codecName)))
 	writeBuffer.WriteString(codecName)

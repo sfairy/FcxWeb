@@ -378,9 +378,9 @@ const editUuid = __ref(undefined);
 const editVisible = __ref(undefined);
 const textAreValue = __ref(undefined);
 const fieldValue = __ref(undefined);
-function handleSearch(currentFieldValue, fieldValue, entryValue) {
+function handleSearch(fieldValue2, fieldValue, entryValue) {
   fieldValue();
-  __state.searchText = currentFieldValue[0];
+  __state.searchText = fieldValue2[0];
   __state.searchedColumn = entryValue;
 }
 function handleReset(dataValue) {
@@ -397,10 +397,10 @@ function alarmCharge(resultValue) {
   __state.alarmStatus = parseInt(resultValue);
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
-    for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstanceSecondary.supportDeviceList.push(response.data.list[numericValue]);
-    componentInstanceSecondary.supportDeviceList.push({
+    for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
+    componentInstance.supportDeviceList.push({
       name: "dataModel.static.DataDevicePublic",
       type: "158"
     });
@@ -412,31 +412,31 @@ function refresh() {
 }
 function getModelList() {
   __state.dataSource = [];
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
   staticDataApi.getStaticDataList({
     DisplayType: 1
-  }).then(function (responseSecondary?: DynamicValue) {
+  }).then(function (response) {
     var resultRecord: DynamicValue = {};
-    if (componentInstanceTertiary.refIconLoading = false, componentInstanceTertiary.messageShowLoad = false, null != responseSecondary.data.list) {
-      for (var numericValueSecondary = 0; numericValueSecondary < responseSecondary.data.list.length; numericValueSecondary++) {
-        resultRecord.key = responseSecondary.data.list[numericValueSecondary].uuid;
-        resultRecord.no = responseSecondary.data.list[numericValueSecondary].ID;
-        resultRecord.Name = responseSecondary.data.list[numericValueSecondary].name;
-        resultRecord.DataType = responseSecondary.data.list[numericValueSecondary].DataType;
-        resultRecord.DataDeviceType = responseSecondary.data.list[numericValueSecondary].DataDeviceType.toString();
-        resultRecord.DataUnit = responseSecondary.data.list[numericValueSecondary].DataUnit;
-        resultRecord.DataDefaultValue = responseSecondary.data.list[numericValueSecondary].DataDefaultValue;
-        resultRecord.DataDescription = responseSecondary.data.list[numericValueSecondary].DataDescription;
-        resultRecord.dataAlarm = responseSecondary.data.list[numericValueSecondary].dataAlarm;
-        resultRecord.dataRecord = responseSecondary.data.list[numericValueSecondary].dataRecord;
-        resultRecord.RecordType = responseSecondary.data.list[numericValueSecondary].RecordType;
-        resultRecord.AlarmLevel = responseSecondary.data.list[numericValueSecondary].AlarmLevel;
-        resultRecord.AlarmMessage = responseSecondary.data.list[numericValueSecondary].AlarmMessage;
-        resultRecord.AlarmClearMessage = responseSecondary.data.list[numericValueSecondary].AlarmClearMessage;
-        resultRecord.recordInterval = responseSecondary.data.list[numericValueSecondary].recordInterval;
-        resultRecord.RecordDataCharge = responseSecondary.data.list[numericValueSecondary].RecordDataCharge;
-        componentInstanceTertiary.dataSource.push(resultRecord);
+    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.key = response.data.list[numericValue].uuid;
+        resultRecord.no = response.data.list[numericValue].ID;
+        resultRecord.Name = response.data.list[numericValue].name;
+        resultRecord.DataType = response.data.list[numericValue].DataType;
+        resultRecord.DataDeviceType = response.data.list[numericValue].DataDeviceType.toString();
+        resultRecord.DataUnit = response.data.list[numericValue].DataUnit;
+        resultRecord.DataDefaultValue = response.data.list[numericValue].DataDefaultValue;
+        resultRecord.DataDescription = response.data.list[numericValue].DataDescription;
+        resultRecord.dataAlarm = response.data.list[numericValue].dataAlarm;
+        resultRecord.dataRecord = response.data.list[numericValue].dataRecord;
+        resultRecord.RecordType = response.data.list[numericValue].RecordType;
+        resultRecord.AlarmLevel = response.data.list[numericValue].AlarmLevel;
+        resultRecord.AlarmMessage = response.data.list[numericValue].AlarmMessage;
+        resultRecord.AlarmClearMessage = response.data.list[numericValue].AlarmClearMessage;
+        resultRecord.recordInterval = response.data.list[numericValue].recordInterval;
+        resultRecord.RecordDataCharge = response.data.list[numericValue].RecordDataCharge;
+        componentInstance.dataSource.push(resultRecord);
         resultRecord = {};
       }
     }
@@ -446,65 +446,65 @@ function deleteRecord(selectedValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: selectedValue
     },
-    componentInstanceQuaternary = __state;
-  staticDataApi.delStaticData(uuidRecord).then(function (responseTertiary?: DynamicValue) {
-    responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
+    componentInstance = __state;
+  staticDataApi.delStaticData(uuidRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== selectedValue;
-    }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
-      return entryItemSecondary.key !== selectedValue;
-    })) : __message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
+    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+      return entryItem.key !== selectedValue;
+    })) : __message.error(componentInstance.$t("dataModel.modelBand"));
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   event.preventDefault();
   __state.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
-      componentInstanceQuinary.logging = true;
+      componentInstance.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceQuinary.form.getFieldValue("name"),
-        DataDeviceType: parseInt(componentInstanceQuinary.form.getFieldValue("DataDeviceType")),
-        DataType: parseInt(componentInstanceQuinary.form.getFieldValue("DataType")),
-        DataDefaultValue: componentInstanceQuinary.form.getFieldValue("DataDefaultValue"),
-        DataUnit: componentInstanceQuinary.form.getFieldValue("DataUnit"),
-        Count: parseInt(componentInstanceQuinary.form.getFieldValue("DataAddCount")),
-        DataDescription: componentInstanceQuinary.form.getFieldValue("description")
+        name: componentInstance.form.getFieldValue("name"),
+        DataDeviceType: parseInt(componentInstance.form.getFieldValue("DataDeviceType")),
+        DataType: parseInt(componentInstance.form.getFieldValue("DataType")),
+        DataDefaultValue: componentInstance.form.getFieldValue("DataDefaultValue"),
+        DataUnit: componentInstance.form.getFieldValue("DataUnit"),
+        Count: parseInt(componentInstance.form.getFieldValue("DataAddCount")),
+        DataDescription: componentInstance.form.getFieldValue("description")
       };
-      componentInstanceQuinary.alarmStatus == 1 ? (entityRecord.dataAlarm = parseInt(componentInstanceQuinary.form.getFieldValue("dataAlarm")), entityRecord.AlarmLevel = parseInt(componentInstanceQuinary.form.getFieldValue("AlarmLevel")), entityRecord.dataRecord = 0, entityRecord.AlarmMessage = componentInstanceQuinary.form.getFieldValue("AlarmMessage"), entityRecord.AlarmClearMessage = componentInstanceQuinary.form.getFieldValue("AlarmClearMessage")) : componentInstanceQuinary.recordStatus == 1 ? (entityRecord.dataAlarm = 0, entityRecord.DataRecord = parseInt(componentInstanceQuinary.form.getFieldValue("dataRecord")), entityRecord.RecordInterval = componentInstanceQuinary.form.getFieldValue("dataRecordTime") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordTime")) : 0, entityRecord.RecordType = componentInstanceQuinary.form.getFieldValue("dataRecordType") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordType")) : 0, entityRecord.RecordDataCharge = componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue") ? componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue").toString() : "0") : (entityRecord.dataRecord = 0, entityRecord.dataAlarm = 0);
-      staticDataApi.addStaticData(entityRecord).then(componentInstanceQuinary.addResponse);
+      componentInstance.alarmStatus == 1 ? (entityRecord.dataAlarm = parseInt(componentInstance.form.getFieldValue("dataAlarm")), entityRecord.AlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel")), entityRecord.dataRecord = 0, entityRecord.AlarmMessage = componentInstance.form.getFieldValue("AlarmMessage"), entityRecord.AlarmClearMessage = componentInstance.form.getFieldValue("AlarmClearMessage")) : componentInstance.recordStatus == 1 ? (entityRecord.dataAlarm = 0, entityRecord.DataRecord = parseInt(componentInstance.form.getFieldValue("dataRecord")), entityRecord.RecordInterval = componentInstance.form.getFieldValue("dataRecordTime") ? parseInt(componentInstance.form.getFieldValue("dataRecordTime")) : 0, entityRecord.RecordType = componentInstance.form.getFieldValue("dataRecordType") ? parseInt(componentInstance.form.getFieldValue("dataRecordType")) : 0, entityRecord.RecordDataCharge = componentInstance.form.getFieldValue("dataRecordChargeValue") ? componentInstance.form.getFieldValue("dataRecordChargeValue").toString() : "0") : (entityRecord.dataRecord = 0, entityRecord.dataAlarm = 0);
+      staticDataApi.addStaticData(entityRecord).then(componentInstance.addResponse);
     }
   });
 }
 function onEditSubmit(eventInfo) {
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   eventInfo.preventDefault();
-  var componentInstanceSeptenary = __state;
+  var componentInstance2 = __state;
   __state.editForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
-      componentInstanceSenary.logging = true;
-      var entityRecordSecondary: Record<string, DynamicValue> = {
-        name: componentInstanceSenary.editForm.getFieldValue("name"),
-        DataDeviceType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataDeviceType")),
-        DataType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataType")),
-        DataDefaultValue: componentInstanceSenary.editForm.getFieldValue("DataDefaultValue"),
-        DataUnit: componentInstanceSenary.editForm.getFieldValue("DataUnit"),
-        DataDescription: componentInstanceSenary.editForm.getFieldValue("description")
+      componentInstance.logging = true;
+      var entityRecord = {
+        name: componentInstance.editForm.getFieldValue("name"),
+        DataDeviceType: parseInt(componentInstance.editForm.getFieldValue("DataDeviceType")),
+        DataType: parseInt(componentInstance.editForm.getFieldValue("DataType")),
+        DataDefaultValue: componentInstance.editForm.getFieldValue("DataDefaultValue"),
+        DataUnit: componentInstance.editForm.getFieldValue("DataUnit"),
+        DataDescription: componentInstance.editForm.getFieldValue("description")
       };
-      componentInstanceSenary.alarmStatus == 1 ? (entityRecordSecondary.dataAlarm = parseInt(componentInstanceSenary.editForm.getFieldValue("dataAlarm")), entityRecordSecondary.AlarmLevel = parseInt(componentInstanceSenary.editForm.getFieldValue("AlarmLevel")), entityRecordSecondary.dataRecord = 0, entityRecordSecondary.AlarmMessage = componentInstanceSenary.editForm.getFieldValue("AlarmMessage"), entityRecordSecondary.AlarmClearMessage = componentInstanceSenary.editForm.getFieldValue("AlarmClearMessage")) : componentInstanceSenary.recordStatus == 1 ? (entityRecordSecondary.dataAlarm = 0, entityRecordSecondary.dataRecord = parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecord")), entityRecordSecondary.RecordInterval = componentInstanceSenary.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordTime")) : 0, entityRecordSecondary.RecordType = componentInstanceSenary.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordType")) : 0, entityRecordSecondary.RecordDataCharge = componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (entityRecordSecondary.dataRecord = 0, entityRecordSecondary.dataAlarm = 0);
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        uuid: componentInstanceSeptenary.editUuid,
-        Data: entityRecordSecondary
+      componentInstance.alarmStatus == 1 ? (entityRecord.dataAlarm = parseInt(componentInstance.editForm.getFieldValue("dataAlarm")), entityRecord.AlarmLevel = parseInt(componentInstance.editForm.getFieldValue("AlarmLevel")), entityRecord.dataRecord = 0, entityRecord.AlarmMessage = componentInstance.editForm.getFieldValue("AlarmMessage"), entityRecord.AlarmClearMessage = componentInstance.editForm.getFieldValue("AlarmClearMessage")) : componentInstance.recordStatus == 1 ? (entityRecord.dataAlarm = 0, entityRecord.dataRecord = parseInt(componentInstance.editForm.getFieldValue("dataRecord")), entityRecord.RecordInterval = componentInstance.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.editForm.getFieldValue("dataRecordTime")) : 0, entityRecord.RecordType = componentInstance.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.editForm.getFieldValue("dataRecordType")) : 0, entityRecord.RecordDataCharge = componentInstance.editForm.getFieldValue("dataRecordChargeValue") ? componentInstance.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (entityRecord.dataRecord = 0, entityRecord.dataAlarm = 0);
+      var uuidRecord = {
+        uuid: componentInstance2.editUuid,
+        Data: entityRecord
       };
-      staticDataApi.editStaticData(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
-        componentInstanceSeptenary.logging = false;
-        responseQuaternary.data.code == 0 ? (__message.success(componentInstanceSeptenary.$t("dataModel.static.EditSuccess"), 2), componentInstanceSeptenary.getModelList(), componentInstanceSeptenary.editVisible = false) : responseQuaternary.data.code == 3001 ? __message.error(componentInstanceSeptenary.$t("dataModel.modelNameRepeat"), 2) : __message.error(componentInstanceSeptenary.$t("dataModel.static.EditFailed"), 2);
+      staticDataApi.editStaticData(uuidRecord).then(function (response) {
+        componentInstance2.logging = false;
+        response.data.code == 0 ? (__message.success(componentInstance2.$t("dataModel.static.EditSuccess"), 2), componentInstance2.getModelList(), componentInstance2.editVisible = false) : response.data.code == 3001 ? __message.error(componentInstance2.$t("dataModel.modelNameRepeat"), 2) : __message.error(componentInstance2.$t("dataModel.static.EditFailed"), 2);
       });
     }
   });
 }
-function addResponse(responseQuinary) {
+function addResponse(response) {
   __state.logging = false;
-  responseQuinary.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.getModelList(), __state.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  response.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.getModelList(), __state.addVisible = false) : response.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
 }
 function handleMenuClick(recordItem) {
   "delete" === recordItem.key && __state.remove();
@@ -512,14 +512,14 @@ function handleMenuClick(recordItem) {
 function GoToEdit(recordData) {
   __state.editVisible = true;
   __state.editUuid = recordData.key;
-  var componentInstanceOctonary = __state;
+  var componentInstance = __state;
   __state.alarmStatus = recordData.dataAlarm;
   __state.recordStatus = recordData.dataRecord;
   __state.DataRecordType = recordData.RecordType ? recordData.RecordType : 0;
   __message.loading(__state.$t("monitor.loading"), 0.2);
   setTimeout(function () {
-    componentInstanceOctonary.textAreValue = recordData.DataDescription;
-    componentInstanceOctonary.editForm.setFieldsValue({
+    componentInstance.textAreValue = recordData.DataDescription;
+    componentInstance.editForm.setFieldsValue({
       name: recordData.Name,
       DataDeviceType: recordData.DataDeviceType.toString(),
       DataType: recordData.DataType.toString(),
@@ -533,19 +533,19 @@ function GoToEdit(recordData) {
       dataRecord: recordData.dataRecord.toString(),
       dataRecordTime: recordData.recordInterval
     });
-    recordData.dataAlarm == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
+    recordData.dataAlarm == 1 ? componentInstance.editForm.setFieldsValue({
       dataAlarm: recordData.dataAlarm.toString(),
       AlarmLevel: recordData.AlarmLevel.toString(),
       dataRecord: recordData.dataRecord.toString(),
       AlarmMessage: recordData.AlarmMessage,
       AlarmClearMessage: recordData.AlarmClearMessage
-    }) : recordData.dataRecord == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
+    }) : recordData.dataRecord == 1 ? componentInstance.editForm.setFieldsValue({
       dataAlarm: recordData.dataAlarm.toString(),
       dataRecord: recordData.dataRecord.toString(),
       dataRecordType: recordData.RecordType.toString(),
       dataRecordChargeValue: recordData.RecordDataCharge.toString(),
       dataRecordTime: recordData.recordInterval.toString()
-    }) : componentInstanceOctonary.editForm.setFieldsValue({
+    }) : componentInstance.editForm.setFieldsValue({
       dataRecord: recordData.dataRecord.toString(),
       dataAlarm: recordData.dataAlarm.toString()
     });

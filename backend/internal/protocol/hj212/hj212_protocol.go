@@ -1,4 +1,4 @@
-// Package HJ212 —— ISMServer 逆向还原（Hj212Protocol.go）。
+// Package HJ212 —— FcxWeb 逆向还原（Hj212Protocol.go）。
 //
 // HJ212 协议以 TCP 服务端方式接入：现场机主动连接并上报数据（QN=2011/2051/2061），
 // 本文件提供采集线程生命周期管理（启动/停止/重建通道）与运行事件处理。

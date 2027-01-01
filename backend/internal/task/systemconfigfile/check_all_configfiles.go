@@ -18,15 +18,15 @@ import (
 
 // defaultConfigFiles 启动必须存在的配置文件及缺省内容。
 var defaultConfigFiles = map[string]string{
-	"app.conf":           "appname = ISMServer\nrunmode = prod\nhttpport = 8081\n",
-	"historyData.conf":   "{\n  \"StorageType\": \"sqlite\"\n}\n",
-	"mqtt.conf":          "{\n  \"port\": 1883,\n  \"enabled\": false\n}\n",
-	"opcuaserver.conf":   "{\n  \"port\": 4841,\n  \"enabled\": false\n}\n",
-	"ai.conf":            "{\n  \"provider\": \"\",\n  \"enabled\": false\n}\n",
-	"gb28181Server.json": "{\n  \"sipPort\": 5060,\n  \"enabled\": false\n}\n",
-	"videoConfig.json":   "{\n  \"mode\": \"local\"\n}\n",
-	"MenuConfig.json":    "[]\n",
-	"ISMNodeConfig.conf": "[]\n",
+	"app.conf":              "appname = FcxWeb\nrunmode = prod\nhttpport = 8081\n",
+	"historyData.conf":      "{\n  \"StorageType\": \"sqlite\"\n}\n",
+	"mqtt.conf":             "{\n  \"port\": 1883,\n  \"enabled\": false\n}\n",
+	"opcuaserver.conf":      "{\n  \"port\": 4841,\n  \"enabled\": false\n}\n",
+	"ai.conf":               "{\n  \"provider\": \"\",\n  \"enabled\": false\n}\n",
+	"gb28181Server.json":    "{\n  \"sipPort\": 5060,\n  \"enabled\": false\n}\n",
+	"videoConfig.json":      "{\n  \"mode\": \"local\"\n}\n",
+	"MenuConfig.json":       "[]\n",
+	"FcxWebNodeConfig.conf": "[]\n",
 }
 
 // CheckAllConfigFiles 启动时检查全部关键配置文件：缺失则按默认内容创建，
@@ -108,9 +108,9 @@ func checkIntegrityManifest(confDir string) {
 	}
 }
 
-// configDir 返回配置目录（测试可通过 ISM_CONF_DIR 覆盖）。
+// configDir 返回配置目录（测试可通过 FCXWEB_CONF_DIR 覆盖）。
 func configDir() string {
-	if text := strings.TrimSpace(os.Getenv("ISM_CONF_DIR")); text != "" {
+	if text := strings.TrimSpace(os.Getenv("FCXWEB_CONF_DIR")); text != "" {
 		return text
 	}
 	return "conf"

@@ -104,5 +104,5 @@ func normalizeInfluxHistoryRow(dataRecord map[string]string) map[string]string {
 
 // gobFrameLayout 返回 gob 帧布局描述（远端同步帧头：magic + 版本 + 长度）
 func gobFrameLayout() string {
-	return "ism-history-gob:v1:bigendian"
+	return "fcxweb-history-gob:v1:bigendian"
 }

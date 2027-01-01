@@ -1,6 +1,6 @@
 <template>
   <a-layout-sider
-    class="ism-sider"
+    class="fcxweb-sider"
     :collapsed="collapsed"
     :trigger="null"
     collapsible
@@ -8,13 +8,13 @@
     :collapsed-width="80"
     theme="light"
   >
-    <div class="ism-logo" @click="goDashboard">
-      <img v-if="logo" :src="logo" alt="ISM" class="ism-logo__img" />
-      <span v-else class="ism-logo__text">ISM 组态监控软件</span>
+    <div class="fcxweb-logo" @click="goDashboard">
+      <img v-if="logo" :src="logo" alt="FcxWeb" class="fcxweb-logo__img" />
+      <span v-else class="fcxweb-logo__text">FcxWeb 组态监控软件</span>
     </div>
-    <div class="ism-menu-scroll">
+    <div class="fcxweb-menu-scroll">
       <a-menu
-        class="ism-menu"
+        class="fcxweb-menu"
         mode="inline"
         theme="light"
         :inline-collapsed="collapsed"
@@ -94,7 +94,7 @@ function goDashboard() {
 </script>
 
 <style lang="scss">
-.ism-sider {
+.fcxweb-sider {
   position: fixed !important;
   left: 0;
   top: 0;
@@ -113,7 +113,7 @@ function goDashboard() {
     background: #fff;
   }
 
-  .ism-logo {
+  .fcxweb-logo {
     height: 64px;
     flex: 0 0 64px;
     display: flex;
@@ -135,14 +135,14 @@ function goDashboard() {
     }
   }
 
-  .ism-menu-scroll {
+  .fcxweb-menu-scroll {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
     padding-bottom: 12px;
   }
 
-  .ism-menu {
+  .fcxweb-menu {
     border-inline-end: none !important;
     background: #fff !important;
     font-size: 14px;
@@ -173,7 +173,7 @@ function goDashboard() {
   }
 
   &::-webkit-scrollbar,
-  .ism-menu-scroll::-webkit-scrollbar {
+  .fcxweb-menu-scroll::-webkit-scrollbar {
     width: 6px;
   }
 }

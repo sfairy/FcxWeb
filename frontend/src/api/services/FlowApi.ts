@@ -15,63 +15,63 @@ function requireFlowComponentMeta(): FlowComponentMetaModule {
   if (!loadedFlowComponentMeta) throw new Error("Flow component metadata has not been loaded");
   return loadedFlowComponentMeta;
 }
-function entriesResult(itemValue?: Value, currentFieldValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-  if (!currentFieldValue || "object" !== typeOfValue(currentFieldValue) || Array.isArray(currentFieldValue)) return void 0 === currentFieldValue ? itemValue : currentFieldValue;
-  var computedValueSecondary: Value = mergeRecords({}, itemValue || {});
-  return Object.entries(currentFieldValue).forEach(function (entryItem?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    var computedValueTertiary: Value = toPair(entryItem, 2),
-      memberValue: Value = computedValueTertiary[0],
-      memberValueSecondary: Value = computedValueTertiary[1];
-    computedValueSecondary[memberValue] = memberValueSecondary && "object" === typeOfValue(memberValueSecondary) && !Array.isArray(memberValueSecondary) ? entriesResult(computedValueSecondary[memberValue], memberValueSecondary) : memberValueSecondary;
-  }), computedValueSecondary;
+function entriesResult(itemValue?: Value, fieldValue) {
+  if (!fieldValue || "object" !== typeOfValue(fieldValue) || Array.isArray(fieldValue)) return void 0 === fieldValue ? itemValue : fieldValue;
+  var computedValue = mergeRecords({}, itemValue || {});
+  return Object.entries(fieldValue).forEach(function (entryItem?: Value) {
+    var computedValue = toPair(entryItem, 2),
+      memberValue: Value = computedValue[0],
+      memberValue2 = computedValue[1];
+    computedValue[memberValue] = memberValue2 && "object" === typeOfValue(memberValue2) && !Array.isArray(memberValue2) ? entriesResult(computedValue[memberValue], memberValue2) : memberValue2;
+  }), computedValue;
 }
 function resolveValue(componentValue?: Value, ..._extraArgs: Value[]) {
-  var selectedValueTertiary: Value = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-    computedValueQuaternary: Value = mergeRecords({}, componentValue);
-  ["type", "widget", "ref", "tableColumn", "placeholder", "hide", "rows", "caseType", "refCanvasEndpoints", "showWhenRef", "strategy", "providerType", "unique"].forEach(function (entryItemSecondary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    void 0 !== selectedValueTertiary[entryItemSecondary] && (computedValueQuaternary[entryItemSecondary] = selectedValueTertiary[entryItemSecondary]);
+  var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+    computedValue = mergeRecords({}, componentValue);
+  ["type", "widget", "ref", "tableColumn", "placeholder", "hide", "rows", "caseType", "refCanvasEndpoints", "showWhenRef", "strategy", "providerType", "unique"].forEach(function (entryItem) {
+    void 0 !== selectedValue[entryItem] && (computedValue[entryItem] = selectedValue[entryItem]);
   });
-  selectedValueTertiary.label && (computedValueQuaternary.labelCn = selectedValueTertiary.label);
-  selectedValueTertiary.desc && (computedValueQuaternary.descCn = selectedValueTertiary.desc);
-  selectedValueTertiary.component && (computedValueQuaternary.component = entriesResult(componentValue.component, selectedValueTertiary.component));
-  selectedValueTertiary.rules && (computedValueQuaternary.rules = selectedValueTertiary.rules);
-  void 0 !== selectedValueTertiary.defaultValue && (computedValueQuaternary.defaultValue = selectedValueTertiary.defaultValue);
-  void 0 !== selectedValueTertiary.group && (computedValueQuaternary.group = selectedValueTertiary.group);
-  void 0 !== selectedValueTertiary.dependsOn && (computedValueQuaternary.dependsOn = selectedValueTertiary.dependsOn);
-  void 0 !== selectedValueTertiary.disabled && (computedValueQuaternary.disabled = selectedValueTertiary.disabled);
-  void 0 !== selectedValueTertiary.required && (computedValueQuaternary.required = selectedValueTertiary.required);
-  !computedValueQuaternary.rules && /int/i.test(computedValueQuaternary.type || "") && (computedValueQuaternary.rules = [{
+  selectedValue.label && (computedValue.labelCn = selectedValue.label);
+  selectedValue.desc && (computedValue.descCn = selectedValue.desc);
+  selectedValue.component && (computedValue.component = entriesResult(componentValue.component, selectedValue.component));
+  selectedValue.rules && (computedValue.rules = selectedValue.rules);
+  void 0 !== selectedValue.defaultValue && (computedValue.defaultValue = selectedValue.defaultValue);
+  void 0 !== selectedValue.group && (computedValue.group = selectedValue.group);
+  void 0 !== selectedValue.dependsOn && (computedValue.dependsOn = selectedValue.dependsOn);
+  void 0 !== selectedValue.disabled && (computedValue.disabled = selectedValue.disabled);
+  void 0 !== selectedValue.required && (computedValue.required = selectedValue.required);
+  !computedValue.rules && /int/i.test(computedValue.type || "") && (computedValue.rules = [{
     type: "number",
     message: "必须是数值类型"
   }]);
-  !computedValueQuaternary.rules && /float/i.test(computedValueQuaternary.type || "") && (computedValueQuaternary.rules = [{
+  !computedValue.rules && /float/i.test(computedValue.type || "") && (computedValue.rules = [{
     pattern: "^-?\\d+(\\.\\d+)?$",
     message: "必须是浮点类型"
   }]);
-  var selectedValueQuaternary: Value = Array.isArray(selectedValueTertiary.fields) ? selectedValueTertiary.fields : null;
-  if (componentValue.fields || selectedValueQuaternary) {
-    var selectedValueQuinary: Value = componentValue.fields && componentValue.fields.length ? componentValue.fields : selectedValueQuaternary;
-    computedValueQuaternary.fields = function (fieldValue?: Value, itemIndex?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return (fieldValue || []).map(function (entryItemTertiary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        return resolveValue(entryItemTertiary, itemIndex && itemIndex[entryItemTertiary.name]);
+  var selectedValue2 = Array.isArray(selectedValue.fields) ? selectedValue.fields : null;
+  if (componentValue.fields || selectedValue2) {
+    var selectedValue3 = componentValue.fields && componentValue.fields.length ? componentValue.fields : selectedValue2;
+    computedValue.fields = function (fieldValue?: Value, itemIndex?: Value) {
+      return (fieldValue || []).map(function (entryItem) {
+        return resolveValue(entryItem, itemIndex && itemIndex[entryItem.name]);
       });
-    }(selectedValueQuinary, selectedValueTertiary);
+    }(selectedValue3, selectedValue);
   }
-  return computedValueQuaternary;
+  return computedValue;
 }
-function entriesResultSecondary(entryValue?: Value, dataValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-  var derivedList: Value = (entryValue || []).map(function (entryItemQuaternary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return resolveValue(entryItemQuaternary, dataValue && dataValue[entryItemQuaternary.name]);
+function entriesResult2(entryValue?: Value, dataValue?: Value) {
+  var derivedList: Value = (entryValue || []).map(function (entryItem) {
+      return resolveValue(entryItem, dataValue && dataValue[entryItem.name]);
     }),
-    valueSetSecondary: Value = new Set(derivedList.map(function (entryItemQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return entryItemQuinary.name;
+    valueSet = new Set(derivedList.map(function (entryItem) {
+      return entryItem.name;
     }));
-  return Object.entries(dataValue || {}).forEach(function (entryItemSenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    var computedValueQuinary: Value = toPair(entryItemSenary, 2),
-      memberValueTertiary: Value = computedValueQuinary[0],
-      memberValueQuaternary: Value = computedValueQuinary[1];
-    if (!valueSetSecondary.has(memberValueTertiary)) {
-      var computedValueSenary: Value = function (optionValue?: Value, recordItem?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  return Object.entries(dataValue || {}).forEach(function (entryItem) {
+    var computedValue = toPair(entryItem, 2),
+      memberValue = computedValue[0],
+      memberValue2 = computedValue[1];
+    if (!valueSet.has(memberValue)) {
+      var computedValue2 = function (optionValue?: Value, recordItem?: Value) {
         if (!recordItem || "object" !== typeOfValue(recordItem) || Array.isArray(recordItem) || !recordItem.component) return null;
         var entityRecord: Value = {
           name: optionValue,
@@ -79,123 +79,123 @@ function entriesResultSecondary(entryValue?: Value, dataValue?: Value, _extraArg
           label: recordItem.label || optionValue,
           desc: recordItem.desc || ""
         };
-        return ["defaultValue", "rules", "required", "disabled", "group", "dependsOn", "fields", "component"].forEach(function (entryItemSeptenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          void 0 !== recordItem[entryItemSeptenary] && (entityRecord[entryItemSeptenary] = recordItem[entryItemSeptenary]);
+        return ["defaultValue", "rules", "required", "disabled", "group", "dependsOn", "fields", "component"].forEach(function (entryItem) {
+          void 0 !== recordItem[entryItem] && (entityRecord[entryItem] = recordItem[entryItem]);
         }), resolveValue(entityRecord, recordItem);
-      }(memberValueTertiary, memberValueQuaternary);
-      computedValueSenary && derivedList.push(computedValueSenary);
+      }(memberValue, memberValue2);
+      computedValue2 && derivedList.push(computedValue2);
     }
   }), derivedList;
 }
 function isArrayResult(inputValue?: Value, resultValue?: Value, ..._extraArgs: Value[]) {
   const meta = requireFlowComponentMeta();
-  var selectedValueSenary: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
-  return (resultValue || []).map(function (entryItemOctonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  var selectedValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
+  return (resultValue || []).map(function (entryItem) {
     var localValue: Value,
-      currentFieldValueSecondary: Value,
-      currentFieldValueTertiary: Value,
-      currentFieldValueQuaternary: Value,
-      selectedValueSeptenary: Value = selectedValueSenary ? "".concat(selectedValueSenary, ".").concat(entryItemOctonary.name) : entryItemOctonary.name,
-      currentFieldValueQuinary: Value = (localValue = inputValue, currentFieldValueSecondary = entryItemOctonary.name, currentFieldValueQuaternary = (currentFieldValueTertiary = meta.aiToolsRecord && meta.aiToolsRecord[localValue]) && currentFieldValueTertiary[currentFieldValueSecondary], (Array.isArray(currentFieldValueQuaternary) && currentFieldValueQuaternary.length ? currentFieldValueQuaternary.map(function (entryItemNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        return "object" === typeOfValue(entryItemNonary) ? entryItemNonary : {
-          label: entryItemNonary,
-          value: entryItemNonary
+      fieldValue,
+      fieldValue2,
+      fieldValue3,
+      selectedValue = selectedValue ? "".concat(selectedValue, ".").concat(entryItem.name) : entryItem.name,
+      fieldValue4 = (localValue = inputValue, fieldValue = entryItem.name, fieldValue3 = (fieldValue2 = meta.aiToolsRecord && meta.aiToolsRecord[localValue]) && fieldValue2[fieldValue], (Array.isArray(fieldValue3) && fieldValue3.length ? fieldValue3.map(function (entryItem) {
+        return "object" === typeOfValue(entryItem) ? entryItem : {
+          label: entryItem,
+          value: entryItem
         };
-      }) : null) || function (cellValue?: Value, itemIndexSecondary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        var selectedValueNonary: Value = meta.groupActionRecord[cellValue] && meta.groupActionRecord[cellValue][itemIndexSecondary];
-        return Array.isArray(selectedValueNonary) && selectedValueNonary.length ? selectedValueNonary.map(function (entryItemDenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          return "object" === typeOfValue(entryItemDenary) ? entryItemDenary : {
-            label: String(entryItemDenary),
-            value: entryItemDenary
+      }) : null) || function (cellValue?: Value, itemIndex) {
+        var selectedValue = meta.groupActionRecord[cellValue] && meta.groupActionRecord[cellValue][itemIndex];
+        return Array.isArray(selectedValue) && selectedValue.length ? selectedValue.map(function (entryItem) {
+          return "object" === typeOfValue(entryItem) ? entryItem : {
+            label: String(entryItem),
+            value: entryItem
           };
         }) : null;
-      }(inputValue, selectedValueSeptenary) || function (rowValue?: Value, itemIndexTertiary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+      }(inputValue, selectedValue) || function (rowValue?: Value, itemIndex) {
         if (!["x/opcuaRead", "x/opcuaWrite"].includes(rowValue)) return null;
-        var selectedValueDenary: Value = meta.selectedValueSecondary["endpoint/opcua"] && meta.selectedValueSecondary["endpoint/opcua"][itemIndexTertiary],
-          selectedValueAuxiliary: Value = selectedValueDenary && selectedValueDenary.component && selectedValueDenary.component.options;
-        return Array.isArray(selectedValueAuxiliary) && selectedValueAuxiliary.length ? selectedValueAuxiliary : null;
-      }(inputValue, selectedValueSeptenary)),
-      selectedValueOctonary: Value = currentFieldValueQuinary ? mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
-        component: entriesResult(entryItemOctonary.component, {
+        var selectedValue = meta.selectedValueSecondary["endpoint/opcua"] && meta.selectedValueSecondary["endpoint/opcua"][itemIndex],
+          selectedValue2 = selectedValue && selectedValue.component && selectedValue.component.options;
+        return Array.isArray(selectedValue2) && selectedValue2.length ? selectedValue2 : null;
+      }(inputValue, selectedValue)),
+      selectedValue2 = fieldValue4 ? mergeRecords(mergeRecords({}, entryItem), {}, {
+        component: entriesResult(entryItem.component, {
           type: "select",
           filterable: true,
-          allowCreate: meta.valueSet.has("".concat(inputValue, ".").concat(selectedValueSeptenary)),
+          allowCreate: meta.valueSet.has("".concat(inputValue, ".").concat(selectedValue)),
           multiple: false,
-          options: currentFieldValueQuinary
+          options: fieldValue4
         })
-      }) : entryItemOctonary;
-    return Array.isArray(selectedValueOctonary.fields) && selectedValueOctonary.fields.length && (selectedValueOctonary = mergeRecords(mergeRecords({}, selectedValueOctonary), {}, {
-      fields: isArrayResult(inputValue, selectedValueOctonary.fields, selectedValueSeptenary)
-    })), selectedValueOctonary;
+      }) : entryItem;
+    return Array.isArray(selectedValue2.fields) && selectedValue2.fields.length && (selectedValue2 = mergeRecords(mergeRecords({}, selectedValue2), {}, {
+      fields: isArrayResult(inputValue, selectedValue2.fields, selectedValue)
+    })), selectedValue2;
   });
 }
-function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+function extendsHelperResult(payloadValue?: Value) {
   const meta = requireFlowComponentMeta();
-  return (payloadValue || []).map(function (entryItemAuxiliary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    var getValue: Value = meta.valueMap.get(entryItemAuxiliary.type);
-    if (!getValue) return entryItemAuxiliary;
-    var currentFieldValueSenary: Value,
-      currentFieldValueSeptenary: Value,
-      currentFieldValueOctonary: Value,
-      selectedValueAlternate: Value = getValue.componentKind || entryItemAuxiliary.componentKind,
-      selectedValueBackup: Value = function (fieldValueSecondary?: Value, itemIndexQuaternary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        return "ec" === itemIndexQuaternary ? meta.selectedValueSecondary[fieldValueSecondary] : meta.selectedValue[fieldValueSecondary];
-      }(entryItemAuxiliary.type, selectedValueAlternate) || {},
-      currentFieldValueNonary: Value = (currentFieldValueSenary = getValue.router || entryItemAuxiliary.routerForm, currentFieldValueSeptenary = selectedValueBackup.router, currentFieldValueOctonary = entriesResult(currentFieldValueSenary || {}, currentFieldValueSeptenary || {}), ["from", "to"].forEach(function (entryItemAlternate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        var selectedValueCompact: Value = currentFieldValueSenary && currentFieldValueSenary[entryItemAlternate],
-          selectedValueComputed: Value = currentFieldValueSeptenary && currentFieldValueSeptenary[entryItemAlternate];
-        (selectedValueCompact || selectedValueComputed) && (currentFieldValueOctonary[entryItemAlternate] = currentFieldValueOctonary[entryItemAlternate] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItemBackup?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          var selectedValueContextual: Value = selectedValueCompact && selectedValueCompact[entryItemBackup],
-            selectedValueCurrent: Value = selectedValueComputed && selectedValueComputed[entryItemBackup];
-          if (selectedValueContextual || selectedValueCurrent) {
-            var item14Value: Value = ({ path: "Path", desc: "Description", inputSchema: "Input JSON Schema" } as Record<string, Value>)[entryItemBackup];
-            currentFieldValueOctonary[entryItemAlternate][entryItemBackup] = resolveValue(mergeRecords(mergeRecords({}, selectedValueContextual || {
-              name: entryItemBackup,
+  return (payloadValue || []).map(function (entryItem) {
+    var getValue: Value = meta.valueMap.get(entryItem.type);
+    if (!getValue) return entryItem;
+    var fieldValue,
+      fieldValue2,
+      fieldValue3,
+      selectedValue = getValue.componentKind || entryItem.componentKind,
+      selectedValue2 = function (fieldValue, itemIndex) {
+        return "ec" === itemIndex ? meta.selectedValueSecondary[fieldValue] : meta.selectedValue[fieldValue];
+      }(entryItem.type, selectedValue) || {},
+      fieldValue4 = (fieldValue = getValue.router || entryItem.routerForm, fieldValue2 = selectedValue2.router, fieldValue3 = entriesResult(fieldValue || {}, fieldValue2 || {}), ["from", "to"].forEach(function (entryItem) {
+        var selectedValue = fieldValue && fieldValue[entryItem],
+          selectedValue2 = fieldValue2 && fieldValue2[entryItem];
+        (selectedValue || selectedValue2) && (fieldValue3[entryItem] = fieldValue3[entryItem] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItem) {
+          var selectedValue = selectedValue && selectedValue[entryItem],
+            selectedValue2 = selectedValue2 && selectedValue2[entryItem];
+          if (selectedValue || selectedValue2) {
+            var item14Value: Value = ({ path: "Path", desc: "Description", inputSchema: "Input JSON Schema" } as Record<string, Value>)[entryItem];
+            fieldValue3[entryItem][entryItem] = resolveValue(mergeRecords(mergeRecords({}, selectedValue || {
+              name: entryItem,
               type: "string",
               label: item14Value,
               desc: ""
             }), {}, {
-              name: selectedValueContextual && selectedValueContextual.name || entryItemBackup
-            }), selectedValueCurrent || {});
+              name: selectedValue && selectedValue.name || entryItem
+            }), selectedValue2 || {});
           }
         }));
-      }), currentFieldValueSenary && currentFieldValueSenary.params && (currentFieldValueOctonary.params = resolveValue(mergeRecords(mergeRecords({}, currentFieldValueSenary.params), {}, {
-        name: currentFieldValueSenary.params.name || "params"
-      }), currentFieldValueSeptenary && currentFieldValueSeptenary.params || {})), currentFieldValueOctonary);
-    selectedValueBackup.router && selectedValueBackup.router.hide && (currentFieldValueNonary = entriesResult(currentFieldValueNonary, {
+      }), fieldValue && fieldValue.params && (fieldValue3.params = resolveValue(mergeRecords(mergeRecords({}, fieldValue.params), {}, {
+        name: fieldValue.params.name || "params"
+      }), fieldValue2 && fieldValue2.params || {})), fieldValue3);
+    selectedValue2.router && selectedValue2.router.hide && (fieldValue4 = entriesResult(fieldValue4, {
       hide: true
     }));
-    "ec" === selectedValueAlternate && meta.aiToolsRecord && meta.aiToolsRecord.endpoints && (currentFieldValueNonary = entriesResult(currentFieldValueNonary || {}, {
+    "ec" === selectedValue && meta.aiToolsRecord && meta.aiToolsRecord.endpoints && (fieldValue4 = entriesResult(fieldValue4 || {}, {
       options: meta.aiToolsRecord.endpoints
     }));
-    var selectedValueCached: Value = selectedValueBackup.relationTypes || getValue.relationTypes || entryItemAuxiliary.relationTypes,
-      selectedValueCandidate: Value = Array.isArray(selectedValueCached) ? selectedValueCached.map(function (entryItemCached?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        return "object" === typeOfValue(entryItemCached) ? entryItemCached.value : entryItemCached;
-      }).filter(Boolean) : selectedValueCached,
-      selectedValueCaptured: Value = Array.isArray(selectedValueCached) ? selectedValueCached.reduce(function (accumulator?: Value, currentItem?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    var selectedValue3 = selectedValue2.relationTypes || getValue.relationTypes || entryItem.relationTypes,
+      selectedValue4 = Array.isArray(selectedValue3) ? selectedValue3.map(function (entryItem) {
+        return "object" === typeOfValue(entryItem) ? entryItem.value : entryItem;
+      }).filter(Boolean) : selectedValue3,
+      selectedValue5 = Array.isArray(selectedValue3) ? selectedValue3.reduce(function (accumulator?: Value, currentItem?: Value) {
         return currentItem && "object" === typeOfValue(currentItem) && null != currentItem.value && null != currentItem.label && (accumulator[currentItem.value] = currentItem.label), accumulator;
       }, {}) : {},
-      reduceValue: Value = Object.entries(selectedValueBackup).reduce(function (accumulatorSecondary?: Value, currentItemSecondary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        var computedValueOctonary: Value = toPair(currentItemSecondary, 2),
-          memberValueQuinary: Value = computedValueOctonary[0],
-          memberValueSenary: Value = computedValueOctonary[1];
-        return ["fields", "relationTypes", "label", "desc"].includes(memberValueQuinary) || memberValueSenary && "object" === typeOfValue(memberValueSenary) && !Array.isArray(memberValueSenary) && memberValueQuinary in (getValue.fields || []).reduce(function (accumulatorTertiary?: Value, currentItemTertiary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          return accumulatorTertiary[currentItemTertiary.name] = true, accumulatorTertiary;
-        }, {}) || (accumulatorSecondary[memberValueQuinary] = memberValueSenary), accumulatorSecondary;
+      reduceValue: Value = Object.entries(selectedValue2).reduce(function (accumulator, currentItem) {
+        var computedValue = toPair(currentItem, 2),
+          memberValue = computedValue[0],
+          memberValue2 = computedValue[1];
+        return ["fields", "relationTypes", "label", "desc"].includes(memberValue) || memberValue2 && "object" === typeOfValue(memberValue2) && !Array.isArray(memberValue2) && memberValue in (getValue.fields || []).reduce(function (accumulator, currentItem) {
+          return accumulator[currentItem.name] = true, accumulator;
+        }, {}) || (accumulator[memberValue] = memberValue2), accumulator;
       }, {}),
-      computedValueSeptenary: Value = isArrayResult(entryItemAuxiliary.type, entriesResultSecondary(getValue.fields, selectedValueBackup));
-    if (!computedValueSeptenary.some(function (entryItemCandidate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return "provider" === entryItemCandidate.name;
-    }) && computedValueSeptenary.some(function (entryItemCaptured?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return "url" === entryItemCaptured.name;
-    }) && computedValueSeptenary.some(function (entryItemCombined?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return "model" === entryItemCombined.name;
+      computedValue = isArrayResult(entryItem.type, entriesResult2(getValue.fields, selectedValue2));
+    if (!computedValue.some(function (entryItem) {
+      return "provider" === entryItem.name;
+    }) && computedValue.some(function (entryItem) {
+      return "url" === entryItem.name;
+    }) && computedValue.some(function (entryItem) {
+      return "model" === entryItem.name;
     })) {
-      var findIndexValue: Value = computedValueSeptenary.findIndex(function (entryItemCompact?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          return "url" === entryItemCompact.name;
+      var findIndexValue: Value = computedValue.findIndex(function (entryItem) {
+          return "url" === entryItem.name;
         }),
-        selectedValueCombined: Value = "embedding" === (selectedValueBackup.provider && selectedValueBackup.provider.providerType) ? meta.itemListQuaternary : meta.itemListTertiary;
-      computedValueSeptenary.splice(findIndexValue, 0, {
+        selectedValue6 = "embedding" === (selectedValue2.provider && selectedValue2.provider.providerType) ? meta.itemListQuaternary : meta.itemListTertiary;
+      computedValue.splice(findIndexValue, 0, {
         name: "provider",
         type: "string",
         label: "Provider",
@@ -210,42 +210,42 @@ function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg
           options: [{
             label: "自定义",
             value: "custom"
-          }].concat(toArray((selectedValueCombined || []).map(function (entryItemComputed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+          }].concat(toArray((selectedValue6 || []).map(function (entryItem) {
             return {
-              label: entryItemComputed.label,
-              value: entryItemComputed.id
+              label: entryItem.label,
+              value: entryItem.id
             };
           })))
         }
       });
     }
-    return mergeRecords(mergeRecords(mergeRecords(mergeRecords({}, entryItemAuxiliary), getValue), reduceValue), {}, {
-      category: entryItemAuxiliary.category || getValue.category,
-      sourceCategory: entryItemAuxiliary.sourceCategory || getValue.category,
-      componentKind: selectedValueAlternate,
-      labelCn: selectedValueBackup.label || entryItemAuxiliary.labelCn,
-      descCn: selectedValueBackup.desc || entryItemAuxiliary.descCn,
-      routerForm: currentFieldValueNonary,
-      unsafe: entryItemAuxiliary.unsafe,
-      relationTypes: selectedValueCandidate,
-      relationTypeLabels: selectedValueCaptured,
+    return mergeRecords(mergeRecords(mergeRecords(mergeRecords({}, entryItem), getValue), reduceValue), {}, {
+      category: entryItem.category || getValue.category,
+      sourceCategory: entryItem.sourceCategory || getValue.category,
+      componentKind: selectedValue,
+      labelCn: selectedValue2.label || entryItem.labelCn,
+      descCn: selectedValue2.desc || entryItem.descCn,
+      routerForm: fieldValue4,
+      unsafe: entryItem.unsafe,
+      relationTypes: selectedValue4,
+      relationTypeLabels: selectedValue5,
       toolOptions: meta.aiToolsRecord && meta.aiToolsRecord["ai/tools"] && meta.aiToolsRecord["ai/tools"].tools || meta.secondaryUuidList || [],
       aiProviders: meta.itemListTertiary || [],
       aiEmbeddingProviders: meta.itemListQuaternary || [],
-      fields: computedValueSeptenary
+      fields: computedValue
     });
   });
 }
-var handleAction: Value = function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+var handleAction: Value = function () {
   return request.request(routes.FLOWLIST, request.httpMethods.POST);
 };
-async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-  var currentFieldValueAuxiliary: Value, currentFieldValueAlternate: Value, currentFieldValueBackup: Value, currentFieldValueCached: Value, currentFieldValueCandidate: Value, currentFieldValueCaptured: Value, currentFieldValueCombined: Value, currentFieldValueCompact: Value, currentFieldValueComputed: Value, currentFieldValueContextual: Value, currentFieldValueCurrent: Value, currentFieldValueDerived: Value;
-  const currentFieldValueDenary: Value = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
+async function flowComponents() {
+  var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12;
+  const fieldValue13 = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
   loadedFlowComponentMeta = await loadFlowComponentMeta();
-  return currentFieldValueAuxiliary = currentFieldValueDenary.data && Array.isArray(currentFieldValueDenary.data.data) ? currentFieldValueDenary.data.data : [], currentFieldValueAlternate = extendsHelperResult(currentFieldValueAuxiliary), currentFieldValueBackup = currentFieldValueAlternate.find(function (entryItemContextual?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return "ism/deviceOutput" === entryItemContextual.type;
-  }) || {}, currentFieldValueCached = (currentFieldValueBackup.fields || [{
+  return fieldValue = fieldValue13.data && Array.isArray(fieldValue13.data.data) ? fieldValue13.data.data : [], fieldValue2 = extendsHelperResult(fieldValue), fieldValue3 = fieldValue2.find(function (entryItem) {
+    return "fcxweb/deviceOutput" === entryItem.type;
+  }) || {}, fieldValue4 = (fieldValue3.fields || [{
     name: "deviceUuid",
     type: "string",
     label: "Device UUID",
@@ -255,23 +255,23 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "string",
     label: "Data point UUID",
     required: true
-  }]).filter(function (entryItemCurrent?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return ["deviceUuid", "dataUuid"].includes(entryItemCurrent.name);
-  }).map(function (entryItemDerived?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return mergeRecords({}, entryItemDerived);
-  }), currentFieldValueCandidate = currentFieldValueCached.find(function (entryItemDetailed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return "deviceUuid" === entryItemDetailed.name;
+  }]).filter(function (entryItem) {
+    return ["deviceUuid", "dataUuid"].includes(entryItem.name);
+  }).map(function (entryItem) {
+    return mergeRecords({}, entryItem);
+  }), fieldValue5 = fieldValue4.find(function (entryItem) {
+    return "deviceUuid" === entryItem.name;
   }) || {
     name: "deviceUuid",
     type: "string",
     label: "Device UUID",
     required: true
-  }, currentFieldValueCaptured = [mergeRecords({}, currentFieldValueCandidate), {
+  }, fieldValue6 = [mergeRecords({}, fieldValue5), {
     name: "dataUuids",
     type: "[]string",
     label: "Data point UUIDs",
     required: true
-  }], currentFieldValueCombined = [{
+  }], fieldValue7 = [{
     type: "exprFilter",
     category: "filter",
     label: "Condition",
@@ -289,22 +289,22 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }],
     relationTypes: ["True", "False", "Failure"]
   }, {
-    type: "ism/deviceInput",
+    type: "fcxweb/deviceInput",
     label: "Device data input",
-    desc: "Receive real-time data from selected ISM device data points",
-    fields: currentFieldValueCaptured,
+    desc: "Receive real-time data from selected FcxWeb device data points",
+    fields: fieldValue6,
     notInput: true
   }, {
-    type: "ism/realtimeAlarm",
+    type: "fcxweb/realtimeAlarm",
     label: "Real-time alarm input",
-    desc: "Receive real-time alarms from selected ISM device data points",
-    fields: currentFieldValueCaptured,
+    desc: "Receive real-time alarms from selected FcxWeb device data points",
+    fields: fieldValue6,
     notInput: true
   }, {
-    type: "ism/historyData",
+    type: "fcxweb/historyData",
     label: "History data",
-    desc: "Query historical values for selected ISM device data points",
-    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
+    desc: "Query historical values for selected FcxWeb device data points",
+    fields: ([] as Value[]).concat(fieldValue6, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -316,10 +316,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       defaultValue: 100
     }])
   }, {
-    type: "ism/historyAlarm",
+    type: "fcxweb/historyAlarm",
     label: "History alarm",
-    desc: "Query historical alarms for selected ISM device data points",
-    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
+    desc: "Query historical alarms for selected FcxWeb device data points",
+    fields: ([] as Value[]).concat(fieldValue6, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -331,15 +331,15 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       defaultValue: 100
     }])
   }, {
-    type: "ism/dataAggregate",
+    type: "fcxweb/dataAggregate",
     label: "Multi-point data aggregate",
     desc: "Cache selected input values and emit a complete latest-value snapshot",
     fields: [],
     relationTypes: ["Success", "Pending", "Failure"]
   }, {
-    type: "ism/deviceOutput",
+    type: "fcxweb/deviceOutput",
     label: "Device data output",
-    desc: "Write a static value or forward ${msg.value} to a selected ISM device data point",
+    desc: "Write a static value or forward ${msg.value} to a selected FcxWeb device data point",
     fields: [{
       name: "deviceUuid",
       type: "string",
@@ -358,7 +358,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       defaultValue: "${msg.value}"
     }]
   }, {
-    type: "ism/deviceBatchOutput",
+    type: "fcxweb/deviceBatchOutput",
     label: "Device batch output",
     desc: "Write values to multiple device data points",
     fields: [{
@@ -394,7 +394,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }],
     relationTypes: ["Success", "PartialFailure", "Failure"]
   }, {
-    type: "ism/changeFilter",
+    type: "fcxweb/changeFilter",
     label: "Data change filter",
     desc: "Pass meaningful changes using deadband and interval rules",
     fields: [{
@@ -420,7 +420,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }],
     relationTypes: ["Changed", "Unchanged", "Failure"]
   }, {
-    type: "ism/windowAggregate",
+    type: "fcxweb/windowAggregate",
     label: "Time window aggregate",
     desc: "Calculate numeric statistics over a time window",
     fields: [{
@@ -457,10 +457,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }],
     relationTypes: ["Ready", "Pending", "Failure"]
   }, {
-    type: "ism/writeAndConfirm",
+    type: "fcxweb/writeAndConfirm",
     label: "Write and confirm",
     desc: "Write a command and wait for feedback confirmation",
-    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
+    fields: ([] as Value[]).concat(toArray(fieldValue4), [{
       name: "value",
       type: "string",
       label: "Command value",
@@ -506,10 +506,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }]),
     relationTypes: ["Confirmed", "Timeout", "Failure"]
   }, {
-    type: "ism/deviceStatusInput",
+    type: "fcxweb/deviceStatusInput",
     label: "Device status input",
     desc: "Trigger when a device status changes",
-    fields: [mergeRecords({}, currentFieldValueCandidate), {
+    fields: [mergeRecords({}, fieldValue5), {
       name: "emitInitial",
       type: "bool",
       label: "Emit initial status",
@@ -518,10 +518,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     relationTypes: ["Online", "Offline", "Inactive", "Disabled", "Failure"],
     notInput: true
   }, {
-    type: "ism/staleDetector",
+    type: "fcxweb/staleDetector",
     label: "Data stale detector",
     desc: "Trigger when selected points stop updating or recover",
-    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
+    fields: ([] as Value[]).concat(fieldValue6, [{
       name: "timeoutSeconds",
       type: "int",
       label: "Stale timeout (seconds)",
@@ -531,10 +531,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     relationTypes: ["Stale", "Recovered", "Failure"],
     notInput: true
   }, {
-    type: "ism/derivedDataOutput",
+    type: "fcxweb/derivedDataOutput",
     label: "Derived data output",
     desc: "Write a calculated value to a device data point",
-    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
+    fields: ([] as Value[]).concat(toArray(fieldValue4), [{
       name: "value",
       type: "string",
       label: "Derived value",
@@ -542,7 +542,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       required: true
     }])
   }, {
-    type: "ism/dataQuality",
+    type: "fcxweb/dataQuality",
     label: "Data quality",
     desc: "Classify values by type, range, freshness and rate",
     fields: [{
@@ -576,10 +576,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }],
     relationTypes: ["Good", "Bad", "Uncertain", "Failure"]
   }, {
-    type: "ism/alarmAction",
+    type: "fcxweb/alarmAction",
     label: "Alarm action",
     desc: "Clear, shield or unshield an alarm data point",
-    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
+    fields: ([] as Value[]).concat(toArray(fieldValue4), [{
       name: "action",
       type: "string",
       label: "Action",
@@ -600,10 +600,10 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     }]),
     relationTypes: ["Success", "NotFound", "Failure"]
   }, {
-    type: "ism/historyStats",
+    type: "fcxweb/historyStats",
     label: "History statistics",
     desc: "Calculate numeric statistics from history data",
-    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
+    fields: ([] as Value[]).concat(fieldValue6, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -615,88 +615,88 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       defaultValue: 1000
     }]),
     relationTypes: ["Success", "Empty", "Failure"]
-  }], currentFieldValueCompact = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"]), currentFieldValueComputed = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"]), currentFieldValueContextual = new Set(["ism/deviceOutput", "ism/derivedDataOutput", "ism/writeAndConfirm"]), currentFieldValueCurrent = currentFieldValueAlternate.map(function (entryItemEffective?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    if (!currentFieldValueCompact.has(entryItemEffective.type)) {
-      var selectedValueDerived: Value = currentFieldValueComputed.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, entryItemEffective), {}, {
+  }], fieldValue8 = new Set(["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/staleDetector", "fcxweb/historyStats"]), fieldValue9 = new Set(["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/deviceStatusInput", "fcxweb/staleDetector"]), fieldValue10 = new Set(["fcxweb/deviceOutput", "fcxweb/derivedDataOutput", "fcxweb/writeAndConfirm"]), fieldValue11 = fieldValue2.map(function (entryItem) {
+    if (!fieldValue8.has(entryItem.type)) {
+      var selectedValue = fieldValue9.has(entryItem.type) ? mergeRecords(mergeRecords({}, entryItem), {}, {
         notInput: true
-      }) : entryItemEffective;
-      return currentFieldValueContextual.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, selectedValueDerived), {}, {
-        fields: (selectedValueDerived.fields || []).map(function (entryItemExpanded?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-          return "value" === entryItemExpanded.name ? mergeRecords(mergeRecords({}, entryItemExpanded), {}, {
+      }) : entryItem;
+      return fieldValue10.has(entryItem.type) ? mergeRecords(mergeRecords({}, selectedValue), {}, {
+        fields: (selectedValue.fields || []).map(function (entryItem) {
+          return "value" === entryItem.name ? mergeRecords(mergeRecords({}, entryItem), {}, {
             defaultValue: "${msg.value}",
-            desc: entryItemExpanded.desc || "Static value or ${msg.value} / ${metadata.key}; empty forwards the message payload"
-          }) : entryItemExpanded;
+            desc: entryItem.desc || "Static value or ${msg.value} / ${metadata.key}; empty forwards the message payload"
+          }) : entryItem;
         })
-      }) : selectedValueDerived;
+      }) : selectedValue;
     }
-    var derivedListSecondary: Value = (entryItemEffective.fields || []).filter(function (entryItemExtended?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItemExtended.name);
+    var derivedList = (entryItem.fields || []).filter(function (entryItem) {
+      return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItem.name);
     });
-    return mergeRecords(mergeRecords({}, entryItemEffective), {}, {
-      notInput: currentFieldValueComputed.has(entryItemEffective.type) || entryItemEffective.notInput,
-      fields: ([] as Value[]).concat(toArray(currentFieldValueCaptured.map(function (entryItemFallback?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        return mergeRecords({}, entryItemFallback);
-      })), toArray(derivedListSecondary))
+    return mergeRecords(mergeRecords({}, entryItem), {}, {
+      notInput: fieldValue9.has(entryItem.type) || entryItem.notInput,
+      fields: ([] as Value[]).concat(toArray(fieldValue6.map(function (entryItem) {
+        return mergeRecords({}, entryItem);
+      })), toArray(derivedList))
     });
-  }), currentFieldValueDerived = currentFieldValueCombined.filter(function (entryItemFiltered?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return !currentFieldValueCurrent.some(function (entryItemGrouped?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      return entryItemGrouped.type === entryItemFiltered.type;
+  }), fieldValue12 = fieldValue7.filter(function (entryItem) {
+    return !fieldValue11.some(function (entryItem) {
+      return entryItem.type === entryItem.type;
     });
-  }).map(function (entryItemHandled?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return mergeRecords(mergeRecords(mergeRecords({}, currentFieldValueBackup), entryItemHandled), {}, {
-      category: entryItemHandled.category || "ism",
-      sourceCategory: entryItemHandled.category || "ism",
+  }).map(function (entryItem) {
+    return mergeRecords(mergeRecords(mergeRecords({}, fieldValue3), entryItem), {}, {
+      category: entryItem.category || "fcxweb",
+      sourceCategory: entryItem.category || "fcxweb",
       componentKind: "nc",
       unsafe: false
     });
-  }), currentFieldValueDenary.data.data = ([] as Value[]).concat(toArray(currentFieldValueCurrent), toArray(currentFieldValueDerived)), currentFieldValueDenary;
+  }), fieldValue13.data.data = ([] as Value[]).concat(toArray(fieldValue11), toArray(fieldValue12)), fieldValue13;
 }
 
-var handleActionSecondary: Value = function (fieldValueTertiary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+var flowGet = function (fieldValue) {
     return request.request(routes.FLOWGET, request.httpMethods.POST, {
-      FlowUuid: fieldValueTertiary
+      FlowUuid: fieldValue
     });
   },
-  handleActionTertiary: Value = function (fieldValueQuaternary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return request.request(routes.FLOWSAVE, request.httpMethods.POST, fieldValueQuaternary);
+  flowSave = function (fieldValue) {
+    return request.request(routes.FLOWSAVE, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuaternary: Value = function (fieldValueQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  flowDelete = function (fieldValue) {
     return request.request(routes.FLOWDELETE, request.httpMethods.POST, {
-      FlowUuid: fieldValueQuinary
+      FlowUuid: fieldValue
     });
   },
-  handleActionQuinary: Value = function (fieldValueSenary?: Value, fieldValueSeptenary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  flowValidate = function (fieldValue, fieldValue2) {
     return request.request(routes.FLOWVALIDATE, request.httpMethods.POST, {
-      FlowUuid: fieldValueSenary,
-      Definition: fieldValueSeptenary
+      FlowUuid: fieldValue,
+      Definition: fieldValue2
     });
   },
-  handleActionSenary: Value = function (fieldValueOctonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  flowPublish = function (fieldValue) {
     return request.request(routes.FLOWPUBLISH, request.httpMethods.POST, {
-      FlowUuid: fieldValueOctonary
+      FlowUuid: fieldValue
     });
   },
-  handleActionSeptenary: Value = function (fieldValueNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  flowDisable = function (fieldValue) {
     return request.request(routes.FLOWDISABLE, request.httpMethods.POST, {
-      FlowUuid: fieldValueNonary
+      FlowUuid: fieldValue
     });
   },
-  handleActionOctonary: Value = function (fieldValueDenary?: Value, fieldValueAuxiliary?: Value, ..._extraArgs: Value[]) {
-    var selectedValueDetailed: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
-      selectedValueEffective: Value = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [];
+  flowTrigger = function (fieldValue, fieldValue2, ..._extraArgs: Value[]) {
+    var selectedValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
+      selectedValue2 = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [];
     return request.request(routes.FLOWTRIGGER, request.httpMethods.POST, {
-      FlowUuid: fieldValueDenary,
-      Input: fieldValueAuxiliary,
-      Definition: selectedValueDetailed,
-      Inputs: selectedValueEffective
+      FlowUuid: fieldValue,
+      Input: fieldValue2,
+      Definition: selectedValue,
+      Inputs: selectedValue2
     });
   };
 export { handleAction as flowList };
 export { flowComponents };
-export { handleActionSecondary as flowGet };
-export { handleActionTertiary as flowSave };
-export { handleActionQuaternary as flowDelete };
-export { handleActionQuinary as flowValidate };
-export { handleActionSenary as flowPublish };
-export { handleActionSeptenary as flowDisable };
-export { handleActionOctonary as flowTrigger };
+export { flowGet as flowGet };
+export { flowSave as flowSave };
+export { flowDelete as flowDelete };
+export { flowValidate as flowValidate };
+export { flowPublish as flowPublish };
+export { flowDisable as flowDisable };
+export { flowTrigger as flowTrigger };

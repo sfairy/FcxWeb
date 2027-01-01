@@ -1,5 +1,5 @@
-// Package models —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json、legacy/analysis/schema.sql（ism.db 完整 DDL）
+// Package models —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json、legacy/analysis/schema.sql（fcxweb.db 完整 DDL）
 package models
 
 import (

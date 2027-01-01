@@ -3,35 +3,35 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as routes from "@/constants/Routes";
-var handleAction: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.ETHERNETIP_MODEL_ADD, request.httpMethods.POST, fieldValueSecondary);
+var handleAction: DynamicValue = function (fieldValue) {
+    return request.request(routes.ETHERNETIP_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  handleActionSecondary: DynamicValue = function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getEthernetIPModelList = function (itemValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_MODEL_LIST, request.httpMethods.POST, itemValue);
   },
-  handleActionTertiary: DynamicValue = function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.ETHERNETIP_MODEL_DEL, request.httpMethods.POST, currentFieldValue);
+  delEthernetIPModel = function (fieldValue) {
+    return request.request(routes.ETHERNETIP_MODEL_DEL, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editEthernetIPModel = function (fieldValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  addEthernetIPData = function (entryValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  handleActionSenary: DynamicValue = function (dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  delEthernetIPData = function (dataValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  handleActionSeptenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editEthernetIPData = function (optionValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getEthernetIPDataList = function (inputValue?: DynamicValue) {
     return request.request(routes.ETHERNETIP_DATA_LIST, request.httpMethods.POST, inputValue);
   };
 export { handleAction as addEthernetIPModel };
-export { handleActionSecondary as getEthernetIPModelList };
-export { handleActionTertiary as delEthernetIPModel };
-export { handleActionQuaternary as editEthernetIPModel };
-export { handleActionQuinary as addEthernetIPData };
-export { handleActionSenary as delEthernetIPData };
-export { handleActionSeptenary as editEthernetIPData };
-export { handleActionOctonary as getEthernetIPDataList };
+export { getEthernetIPModelList as getEthernetIPModelList };
+export { delEthernetIPModel as delEthernetIPModel };
+export { editEthernetIPModel as editEthernetIPModel };
+export { addEthernetIPData as addEthernetIPData };
+export { delEthernetIPData as delEthernetIPData };
+export { editEthernetIPData as editEthernetIPData };
+export { getEthernetIPDataList as getEthernetIPDataList };

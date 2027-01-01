@@ -1,4 +1,4 @@
-// Package recipe —— ISMServer 逆向还原（ExecutorPoint.go）。
+// Package recipe —— FcxWeb 逆向还原（ExecutorPoint.go）。
 //
 // 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 `recipe.DeviceExecutor.*`）：
 //

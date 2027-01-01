@@ -38,29 +38,29 @@ export function loadFields(this: Value) {
 
 export function loadDatasets(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceAlternate = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueSenary() {
-      var currentFieldValueSecondaryItem: Value, currentFieldValueSecondaryCandidate: Value;
-      return getTaskRuntime().wrap(function (loopCursorQuinary?: Value) {
-        for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueItem, fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return componentInstanceAlternate.datasetsLoading = true, loopCursorQuinary.prev = 1, loopCursorQuinary.next = 4, customReportApi.customReportDatasets();
+            return componentInstance.datasetsLoading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDatasets();
           case 4:
-            currentFieldValueSecondaryItem = loopCursorQuinary.sent;
-            currentFieldValueSecondaryCandidate = currentFieldValueSecondaryItem.data && Array.isArray(currentFieldValueSecondaryItem.data.datasets) ? currentFieldValueSecondaryItem.data.datasets : [];
-            componentInstanceAlternate.datasets = currentFieldValueSecondaryCandidate.length ? currentFieldValueSecondaryCandidate : [{
+            fieldValueItem = loopCursor.sent;
+            fieldValue = fieldValueItem.data && Array.isArray(fieldValueItem.data.datasets) ? fieldValueItem.data.datasets : [];
+            componentInstance.datasets = fieldValue.length ? fieldValue : [{
               name: "history",
               label: "历史数据"
             }, {
               name: "alarm",
               label: "历史告警"
             }];
-            loopCursorQuinary.next = 12;
+            loopCursor.next = 12;
             break;
           case 9:
-            loopCursorQuinary.prev = 9;
-            loopCursorQuinary.t0 = loopCursorQuinary.catch(1);
-            componentInstanceAlternate.datasets = [{
+            loopCursor.prev = 9;
+            loopCursor.t0 = loopCursor.catch(1);
+            componentInstance.datasets = [{
               name: "history",
               label: "历史数据"
             }, {
@@ -68,40 +68,40 @@ export function loadDatasets(this: Value) {
               label: "历史告警"
             }];
           case 12:
-            return loopCursorQuinary.prev = 12, componentInstanceAlternate.datasetsLoading = false, loopCursorQuinary.finish(12);
+            return loopCursor.prev = 12, componentInstance.datasetsLoading = false, loopCursor.finish(12);
           case 15:
           case "end":
-            return loopCursorQuinary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueSenary, null, [[1, 9, 12, 15]]);
+      }, resolveValue, null, [[1, 9, 12, 15]]);
     }))();
   
 }
 
 export function loadGroups(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceBackup = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
-      var currentFieldValueSecondaryContext: Value, currentFieldValueSecondaryReference: Value;
-      return getTaskRuntime().wrap(function (loopCursorSenary?: Value) {
-        for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueContext, fieldValueReference;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorSenary.prev = 0, loopCursorSenary.next = 3, customReportApi.customReportGroups();
+            return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportGroups();
           case 3:
-            currentFieldValueSecondaryContext = loopCursorSenary.sent;
-            currentFieldValueSecondaryReference = currentFieldValueSecondaryContext && currentFieldValueSecondaryContext.data;
-            componentInstanceBackup.groups = currentFieldValueSecondaryReference && Number(currentFieldValueSecondaryReference.code) === 0 && Array.isArray(currentFieldValueSecondaryReference.list) ? currentFieldValueSecondaryReference.list : [];
-            loopCursorSenary.next = 11;
+            fieldValueContext = loopCursor.sent;
+            fieldValueReference = fieldValueContext && fieldValueContext.data;
+            componentInstance.groups = fieldValueReference && Number(fieldValueReference.code) === 0 && Array.isArray(fieldValueReference.list) ? fieldValueReference.list : [];
+            loopCursor.next = 11;
             break;
           case 8:
-            loopCursorSenary.prev = 8;
-            loopCursorSenary.t0 = loopCursorSenary.catch(0);
-            componentInstanceBackup.groups = [];
+            loopCursor.prev = 8;
+            loopCursor.t0 = loopCursor.catch(0);
+            componentInstance.groups = [];
           case 11:
           case "end":
-            return loopCursorSenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueSeptenary, null, [[0, 8]]);
+      }, resolveValue, null, [[0, 8]]);
     }))();
   
 }
@@ -109,69 +109,69 @@ export function loadGroups(this: Value) {
 export function loadSchemes(this: Value) {
   const __viewContext: Value = this;
     var cachedComponentState = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueOctonary() {
-      var currentFieldValueSecondarySummary: Value, currentFieldValueSecondaryDetail: Value;
-      return getTaskRuntime().wrap(function (loopCursorSeptenary?: Value) {
-        for (;;) switch (loopCursorSeptenary.prev = loopCursorSeptenary.next) {
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueSummary, fieldValueDetail;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (cachedComponentState.report.uuid) {
-              loopCursorSeptenary.next = 2;
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorSeptenary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return cachedComponentState.schemesLoading = true, loopCursorSeptenary.prev = 3, loopCursorSeptenary.next = 6, customReportApi.customReportSchemes(cachedComponentState.report.uuid);
+            return cachedComponentState.schemesLoading = true, loopCursor.prev = 3, loopCursor.next = 6, customReportApi.customReportSchemes(cachedComponentState.report.uuid);
           case 6:
-            currentFieldValueSecondarySummary = loopCursorSeptenary.sent;
-            currentFieldValueSecondaryDetail = currentFieldValueSecondarySummary && currentFieldValueSecondarySummary.data;
-            cachedComponentState.schemes = currentFieldValueSecondaryDetail && Number(currentFieldValueSecondaryDetail.code) === 0 && Array.isArray(currentFieldValueSecondaryDetail.list) ? currentFieldValueSecondaryDetail.list : [];
-            loopCursorSeptenary.next = 14;
+            fieldValueSummary = loopCursor.sent;
+            fieldValueDetail = fieldValueSummary && fieldValueSummary.data;
+            cachedComponentState.schemes = fieldValueDetail && Number(fieldValueDetail.code) === 0 && Array.isArray(fieldValueDetail.list) ? fieldValueDetail.list : [];
+            loopCursor.next = 14;
             break;
           case 11:
-            loopCursorSeptenary.prev = 11;
-            loopCursorSeptenary.t0 = loopCursorSeptenary.catch(3);
+            loopCursor.prev = 11;
+            loopCursor.t0 = loopCursor.catch(3);
             cachedComponentState.schemes = [];
           case 14:
-            return loopCursorSeptenary.prev = 14, cachedComponentState.schemesLoading = false, loopCursorSeptenary.finish(14);
+            return loopCursor.prev = 14, cachedComponentState.schemesLoading = false, loopCursor.finish(14);
           case 17:
           case "end":
-            return loopCursorSeptenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueOctonary, null, [[3, 11, 14, 17]]);
+      }, resolveValue, null, [[3, 11, 14, 17]]);
     }))();
   
 }
 
 export function applyScheme(this: Value, payloadValue: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCandidate = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueNonary() {
-      var currentFieldValueSecondaryPayload: Value, currentFieldValueSecondaryResponse: Value, currentFieldValueSecondaryRequest: Value, currentFieldValueSecondaryOption: Value;
-      return getTaskRuntime().wrap(function (loopCursorOctonary?: Value) {
-        for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValuePayload, fieldValueResponse, fieldValueRequest, fieldValueOption;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (currentFieldValueSecondaryPayload = componentInstanceCandidate.schemes.find(function (entryItemOutgoing?: Value) {
-              return entryItemOutgoing.uuid === payloadValue;
+            if (fieldValuePayload = componentInstance.schemes.find(function (entryItem) {
+              return entryItem.uuid === payloadValue;
             })) {
-              loopCursorOctonary.next = 3;
+              loopCursor.next = 3;
               break;
             }
-            return loopCursorOctonary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 3:
-            if (currentFieldValueSecondaryResponse = mergeRecords(mergeRecords({}, componentInstanceCandidate.datasetOptions), currentFieldValueSecondaryPayload.datasetOptions || {}), String(currentFieldValueSecondaryResponse.externalSql || "").trim() || (currentFieldValueSecondaryResponse.externalSql = componentInstanceCandidate.datasetOptions.externalSql || ""), currentFieldValueSecondaryRequest = String(currentFieldValueSecondaryResponse.dataset || "") || componentInstanceCandidate.dataset, currentFieldValueSecondaryOption = currentFieldValueSecondaryRequest !== componentInstanceCandidate.dataset, componentInstanceCandidate.dataset = currentFieldValueSecondaryRequest, componentInstanceCandidate.datasetOptions = currentFieldValueSecondaryResponse, componentInstanceCandidate.schemeParameterValues = mergeRecords({}, currentFieldValueSecondaryPayload.parameterValues || {}), !currentFieldValueSecondaryOption) {
-              loopCursorOctonary.next = 15;
+            if (fieldValueResponse = mergeRecords(mergeRecords({}, componentInstance.datasetOptions), fieldValuePayload.datasetOptions || {}), String(fieldValueResponse.externalSql || "").trim() || (fieldValueResponse.externalSql = componentInstance.datasetOptions.externalSql || ""), fieldValueRequest = String(fieldValueResponse.dataset || "") || componentInstance.dataset, fieldValueOption = fieldValueRequest !== componentInstance.dataset, componentInstance.dataset = fieldValueRequest, componentInstance.datasetOptions = fieldValueResponse, componentInstance.schemeParameterValues = mergeRecords({}, fieldValuePayload.parameterValues || {}), !fieldValueOption) {
+              loopCursor.next = 15;
               break;
             }
-            return componentInstanceCandidate.fieldSearch = "", loopCursorOctonary.next = 14, componentInstanceCandidate.loadFields();
+            return componentInstance.fieldSearch = "", loopCursor.next = 14, componentInstance.loadFields();
           case 14:
-            componentInstanceCandidate.editor && "function" == typeof componentInstanceCandidate.editor.setFields && componentInstanceCandidate.editor.setFields(componentInstanceCandidate.fields);
+            componentInstance.editor && "function" == typeof componentInstance.editor.setFields && componentInstance.editor.setFields(componentInstance.fields);
           case 15:
-            componentInstanceCandidate.loadPreviewRows();
+            componentInstance.loadPreviewRows();
           case 16:
           case "end":
-            return loopCursorOctonary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueNonary);
+      }, resolveValue);
     }))();
   
 }
@@ -185,134 +185,134 @@ export function openSchemeSave(this: Value) {
 
 export function saveScheme(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCaptured = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueDenary() {
-      var currentFieldValueSecondaryState: Value, currentFieldValueSecondarySnapshot: Value;
-      return getTaskRuntime().wrap(function (loopCursorNonary?: Value) {
-        for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueState, fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceCaptured.schemeName) {
-              loopCursorNonary.next = 3;
+            if (componentInstance.schemeName) {
+              loopCursor.next = 3;
               break;
             }
-            return __message.warning(componentInstanceCaptured.$t("customReport.designerSchemeNameRequired")), loopCursorNonary.abrupt("return");
+            return __message.warning(componentInstance.$t("customReport.designerSchemeNameRequired")), loopCursor.abrupt("return");
           case 3:
-            return componentInstanceCaptured.schemeSaving = true, loopCursorNonary.prev = 4, loopCursorNonary.next = 7, customReportApi.customReportScheme({
-              uuid: componentInstanceCaptured.selectedSchemeUuid,
-              templateUuid: componentInstanceCaptured.report.uuid,
-              name: componentInstanceCaptured.schemeName,
-              datasetOptions: mergeRecords(mergeRecords({}, componentInstanceCaptured.datasetOptions), {}, {
-                dataset: componentInstanceCaptured.dataset
+            return componentInstance.schemeSaving = true, loopCursor.prev = 4, loopCursor.next = 7, customReportApi.customReportScheme({
+              uuid: componentInstance.selectedSchemeUuid,
+              templateUuid: componentInstance.report.uuid,
+              name: componentInstance.schemeName,
+              datasetOptions: mergeRecords(mergeRecords({}, componentInstance.datasetOptions), {}, {
+                dataset: componentInstance.dataset
               }),
-              parameters: componentInstanceCaptured.parameters,
-              parameterValues: Object.keys(componentInstanceCaptured.schemeParameterValues || {}).length ? mergeRecords({}, componentInstanceCaptured.schemeParameterValues) : componentInstanceCaptured.parameters.reduce(function (accumulator?: Value, currentItem?: Value) {
+              parameters: componentInstance.parameters,
+              parameterValues: Object.keys(componentInstance.schemeParameterValues || {}).length ? mergeRecords({}, componentInstance.schemeParameterValues) : componentInstance.parameters.reduce(function (accumulator?: Value, currentItem?: Value) {
                 return accumulator[currentItem.name] = currentItem.defaultValue, accumulator;
               }, {})
             });
           case 7:
-            if (currentFieldValueSecondaryState = loopCursorNonary.sent, (currentFieldValueSecondarySnapshot = currentFieldValueSecondaryState && currentFieldValueSecondaryState.data) && Number(currentFieldValueSecondarySnapshot.code) === 0) {
-              loopCursorNonary.next = 11;
+            if (fieldValueState = loopCursor.sent, (fieldValue = fieldValueState && fieldValueState.data) && Number(fieldValue.code) === 0) {
+              loopCursor.next = 11;
               break;
             }
-            throw new Error(currentFieldValueSecondarySnapshot && currentFieldValueSecondarySnapshot.error ? currentFieldValueSecondarySnapshot.error : "方案保存失败");
+            throw new Error(fieldValue && fieldValue.error ? fieldValue.error : "方案保存失败");
           case 11:
-            return componentInstanceCaptured.schemeSaveVisible = false, loopCursorNonary.next = 14, componentInstanceCaptured.loadSchemes();
+            return componentInstance.schemeSaveVisible = false, loopCursor.next = 14, componentInstance.loadSchemes();
           case 14:
-            currentFieldValueSecondarySnapshot.data && currentFieldValueSecondarySnapshot.data.uuid && (componentInstanceCaptured.selectedSchemeUuid = currentFieldValueSecondarySnapshot.data.uuid);
-            __message.success(componentInstanceCaptured.$t("customReport.designerSchemeSaved"));
-            loopCursorNonary.next = 21;
+            fieldValue.data && fieldValue.data.uuid && (componentInstance.selectedSchemeUuid = fieldValue.data.uuid);
+            __message.success(componentInstance.$t("customReport.designerSchemeSaved"));
+            loopCursor.next = 21;
             break;
           case 18:
-            loopCursorNonary.prev = 18;
-            loopCursorNonary.t0 = loopCursorNonary.catch(4);
-            __message.error(loopCursorNonary.t0.message || componentInstanceCaptured.$t("customReport.designerSchemeSaveFailed"));
+            loopCursor.prev = 18;
+            loopCursor.t0 = loopCursor.catch(4);
+            __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerSchemeSaveFailed"));
           case 21:
-            return loopCursorNonary.prev = 21, componentInstanceCaptured.schemeSaving = false, loopCursorNonary.finish(21);
+            return loopCursor.prev = 21, componentInstance.schemeSaving = false, loopCursor.finish(21);
           case 24:
           case "end":
-            return loopCursorNonary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueDenary, null, [[4, 18, 21, 24]]);
+      }, resolveValue, null, [[4, 18, 21, 24]]);
     }))();
   
 }
 
-export function removeScheme(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function removeScheme(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCombined = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueAuxiliary(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      var currentFieldValueSecondaryHandle: Value;
-      return getTaskRuntime().wrap(function (loopCursorDenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        for (;;) switch (loopCursorDenary.prev = loopCursorDenary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueHandle;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (currentFieldValueSecondaryHandle = componentInstanceCombined.schemes.find(function (entryItemPending?: Value) {
-              return entryItemPending.uuid === componentInstanceCombined.selectedSchemeUuid;
+            if (fieldValueHandle = componentInstance.schemes.find(function (entryItem) {
+              return entryItem.uuid === componentInstance.selectedSchemeUuid;
             })) {
-              loopCursorDenary.next = 3;
+              loopCursor.next = 3;
               break;
             }
-            return loopCursorDenary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 3:
             __confirm({
-              title: "删除方案“".concat(currentFieldValueSecondaryHandle.name, "”？"),
+              title: "删除方案“".concat(fieldValueHandle.name, "”？"),
               content: "删除后不可恢复",
-              onOk: function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-                var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueAlternate() {
-                  var currentFieldValueSecondaryBuffer: Value, currentFieldValueSecondaryList: Value;
-                  return getTaskRuntime().wrap(function (loopCursorAuxiliary?: Value) {
-                    for (;;) switch (loopCursorAuxiliary.prev = loopCursorAuxiliary.next) {
+              onOk: function () {
+                var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue() {
+                  var fieldValueBuffer, fieldValueList;
+                  return getTaskRuntime().wrap(function (loopCursor) {
+                    for (;;) switch (loopCursor.prev = loopCursor.next) {
                       case 0:
-                        return loopCursorAuxiliary.prev = 0, loopCursorAuxiliary.next = 3, customReportApi.customReportSchemeDelete(currentFieldValueSecondaryHandle.uuid, componentInstanceCombined.report.uuid);
+                        return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportSchemeDelete(fieldValueHandle.uuid, componentInstance.report.uuid);
                       case 3:
-                        if (currentFieldValueSecondaryBuffer = loopCursorAuxiliary.sent, (currentFieldValueSecondaryList = currentFieldValueSecondaryBuffer && currentFieldValueSecondaryBuffer.data) && Number(currentFieldValueSecondaryList.code) === 0) {
-                          loopCursorAuxiliary.next = 7;
+                        if (fieldValueBuffer = loopCursor.sent, (fieldValueList = fieldValueBuffer && fieldValueBuffer.data) && Number(fieldValueList.code) === 0) {
+                          loopCursor.next = 7;
                           break;
                         }
-                        throw new Error(currentFieldValueSecondaryList && currentFieldValueSecondaryList.error ? currentFieldValueSecondaryList.error : "方案删除失败");
+                        throw new Error(fieldValueList && fieldValueList.error ? fieldValueList.error : "方案删除失败");
                       case 7:
-                        return componentInstanceCombined.selectedSchemeUuid = void 0, loopCursorAuxiliary.next = 10, componentInstanceCombined.loadSchemes();
+                        return componentInstance.selectedSchemeUuid = void 0, loopCursor.next = 10, componentInstance.loadSchemes();
                       case 10:
-                        loopCursorAuxiliary.next = 16;
+                        loopCursor.next = 16;
                         break;
                       case 12:
-                        throw loopCursorAuxiliary.prev = 12, loopCursorAuxiliary.t0 = loopCursorAuxiliary.catch(0), __message.error(loopCursorAuxiliary.t0.message || componentInstanceCombined.$t("customReport.designerSchemeDeleteFailed")), loopCursorAuxiliary.t0;
+                        throw loopCursor.prev = 12, loopCursor.t0 = loopCursor.catch(0), __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerSchemeDeleteFailed")), loopCursor.t0;
                       case 16:
                       case "end":
-                        return loopCursorAuxiliary.stop();
+                        return loopCursor.stop();
                     }
-                  }, resolveValueAlternate, null, [[0, 12]]);
+                  }, resolveValue, null, [[0, 12]]);
                 }));
-                return function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+                return function () {
                   return resolvedValue.apply(__viewContext, arguments as Value);
                 };
               }()
             });
           case 4:
           case "end":
-            return loopCursorDenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueAuxiliary);
+      }, resolveValue);
     }))();
   
 }
 
 export function onDataSourcesChanged(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCompact = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueBackup() {
-      var currentFieldValueSecondaryMap: Value;
-      return getTaskRuntime().wrap(function (loopCursorAlternate?: Value) {
-        for (;;) switch (loopCursorAlternate.prev = loopCursorAlternate.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueMap;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return currentFieldValueSecondaryMap = componentInstanceCompact.dataset, loopCursorAlternate.next = 3, componentInstanceCompact.loadDatasets();
+            return fieldValueMap = componentInstance.dataset, loopCursor.next = 3, componentInstance.loadDatasets();
           case 3:
-            if (componentInstanceCompact.datasets.some(function (entryItemPreferred?: Value) {
-              return entryItemPreferred.name === currentFieldValueSecondaryMap;
+            if (componentInstance.datasets.some(function (entryItem) {
+              return entryItem.name === fieldValueMap;
             })) {
-              loopCursorAlternate.next = 10;
+              loopCursor.next = 10;
               break;
             }
-            return componentInstanceCompact.dataset = componentInstanceCompact.datasets[0] ? componentInstanceCompact.datasets[0].name : "history", componentInstanceCompact.datasetOptions = mergeRecords(mergeRecords({}, componentInstanceCompact.datasetOptions), {}, {
+            return componentInstance.dataset = componentInstance.datasets[0] ? componentInstance.datasets[0].name : "history", componentInstance.datasetOptions = mergeRecords(mergeRecords({}, componentInstance.datasetOptions), {}, {
               externalTable: "",
               externalColumns: [],
               externalTimeColumn: "",
@@ -320,23 +320,23 @@ export function onDataSourcesChanged(this: Value) {
               externalDataColumn: "",
               deviceUuids: [],
               dataUuids: []
-            }), loopCursorAlternate.next = 8, componentInstanceCompact.changeDataset();
+            }), loopCursor.next = 8, componentInstance.changeDataset();
           case 8:
-            loopCursorAlternate.next = 15;
+            loopCursor.next = 15;
             break;
           case 10:
-            if (!String(currentFieldValueSecondaryMap).startsWith("external:")) {
-              loopCursorAlternate.next = 15;
+            if (!String(fieldValueMap).startsWith("external:")) {
+              loopCursor.next = 15;
               break;
             }
-            return loopCursorAlternate.next = 13, componentInstanceCompact.loadFields();
+            return loopCursor.next = 13, componentInstance.loadFields();
           case 13:
-            return loopCursorAlternate.next = 15, componentInstanceCompact.loadPreviewRows();
+            return loopCursor.next = 15, componentInstance.loadPreviewRows();
           case 15:
           case "end":
-            return loopCursorAlternate.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueBackup);
+      }, resolveValue);
     }))();
   
 }
@@ -347,53 +347,53 @@ export function pruneConditionRules(this: Value) {
   
 }
 
-export function applyExternalFields(this: Value, fieldValueSecondary: Value) {
+export function applyExternalFields(this: Value, fieldValue) {
   const __viewContext: Value = this;
     return reportfieldsMod.applyExternalFields.apply(__viewContext, arguments as Value);
   
 }
 
-export function mountEditor(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function mountEditor(this: Value) {
   const __viewContext: Value = this;
-    var currentFieldValueSecondaryGroup = arguments,
-      componentInstanceContextual = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueCached() {
-      var currentFieldValueSecondaryNode: Value, currentFieldValueSecondaryField: Value, currentFieldValueSecondaryFlag: Value;
-      return getTaskRuntime().wrap(function (loopCursorBackup?: Value) {
-        for (;;) switch (loopCursorBackup.prev = loopCursorBackup.next) {
+    var fieldValueGroup = arguments,
+      componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueNode, fieldValueField, fieldValueFlag;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return currentFieldValueSecondaryNode = currentFieldValueSecondaryGroup.length > 0 && void 0 !== currentFieldValueSecondaryGroup[0] ? currentFieldValueSecondaryGroup[0] : componentInstanceContextual.initializeGeneration, loopCursorBackup.next = 3, Promise.resolve(univerEditorModule);
+            return fieldValueNode = fieldValueGroup.length > 0 && void 0 !== fieldValueGroup[0] ? fieldValueGroup[0] : componentInstance.initializeGeneration, loopCursor.next = 3, Promise.resolve(univerEditorModule);
           case 3:
-            if (currentFieldValueSecondaryField = loopCursorBackup.sent, currentFieldValueSecondaryFlag = currentFieldValueSecondaryField.createReportEditor, currentFieldValueSecondaryNode === componentInstanceContextual.initializeGeneration && componentInstanceContextual.$refs.univerContainer) {
-              loopCursorBackup.next = 7;
+            if (fieldValueField = loopCursor.sent, fieldValueFlag = fieldValueField.createReportEditor, fieldValueNode === componentInstance.initializeGeneration && componentInstance.$refs.univerContainer) {
+              loopCursor.next = 7;
               break;
             }
-            return loopCursorBackup.abrupt("return");
+            return loopCursor.abrupt("return");
           case 7:
-            componentInstanceContextual.editor = currentFieldValueSecondaryFlag(componentInstanceContextual.$refs.univerContainer, componentInstanceContextual.schema, {
-              fields: componentInstanceContextual.fields,
-              title: componentInstanceContextual.report.name,
-              previewRows: componentInstanceContextual.previewRows,
-              overlayContainer: componentInstanceContextual.$refs.chartOverlayContainer,
-              onChartSelect: function (fieldValueTertiary?: Value) {
-                return componentInstanceContextual.selectChart(fieldValueTertiary);
+            componentInstance.editor = fieldValueFlag(componentInstance.$refs.univerContainer, componentInstance.schema, {
+              fields: componentInstance.fields,
+              title: componentInstance.report.name,
+              previewRows: componentInstance.previewRows,
+              overlayContainer: componentInstance.$refs.chartOverlayContainer,
+              onChartSelect: function (fieldValue) {
+                return componentInstance.selectChart(fieldValue);
               },
-              onChartsChange: function (fieldValueQuaternary?: Value) {
-                componentInstanceContextual.charts = fieldValueQuaternary;
+              onChartsChange: function (fieldValue) {
+                componentInstance.charts = fieldValue;
               },
-              onImagesChange: function (fieldValueQuinary?: Value) {
-                componentInstanceContextual.images = fieldValueQuinary;
+              onImagesChange: function (fieldValue) {
+                componentInstance.images = fieldValue;
               },
-              onWarn: function (fieldValueSenary?: Value) {
-                return __message.warning(String(fieldValueSenary || "").replace(/^\[Univer\] /, ""), 3);
+              onWarn: function (fieldValue) {
+                return __message.warning(String(fieldValue || "").replace(/^\[Univer\] /, ""), 3);
               }
             });
-            componentInstanceContextual.editorReady = true;
+            componentInstance.editorReady = true;
           case 9:
           case "end":
-            return loopCursorBackup.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueCached);
+      }, resolveValue);
     }))();
   
 }
@@ -412,36 +412,36 @@ export function loadPreviewRows(this: Value) {
 
 export function runDatasetQuery(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceDetailed = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueCombined() {
-      return getTaskRuntime().wrap(function (loopCursorCaptured?: Value) {
-        for (;;) switch (loopCursorCaptured.prev = loopCursorCaptured.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorCaptured.next = 2, componentInstanceDetailed.loadPreviewRows();
+            return loopCursor.next = 2, componentInstance.loadPreviewRows();
           case 2:
-            if (!loopCursorCaptured.sent) {
-              loopCursorCaptured.next = 4;
+            if (!loopCursor.sent) {
+              loopCursor.next = 4;
               break;
             }
-            componentInstanceDetailed.showDataSourcePanel = false;
+            componentInstance.showDataSourcePanel = false;
           case 4:
           case "end":
-            return loopCursorCaptured.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueCombined);
+      }, resolveValue);
     }))();
   
 }
 
-export function updatePreviewTransform(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function updatePreviewTransform(this: Value) {
   const __viewContext: Value = this;
-    var selectedValueSeptenary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : __viewContext.datasetOptions;
+    var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : __viewContext.datasetOptions;
     if (!__viewContext.previewAggregated && __viewContext.previewComplete) {
-      var reduceValue = __viewContext.parameters.reduce(function (accumulatorSecondary?: Value, currentItemSecondary?: Value) {
-        return void 0 !== currentItemSecondary.defaultValue && "" !== currentItemSecondary.defaultValue && (accumulatorSecondary[currentItemSecondary.name] = currentItemSecondary.defaultValue), accumulatorSecondary;
+      var reduceValue = __viewContext.parameters.reduce(function (accumulator, currentItem) {
+        return void 0 !== currentItem.defaultValue && "" !== currentItem.defaultValue && (accumulator[currentItem.name] = currentItem.defaultValue), accumulator;
       }, mergeRecords({}, __viewContext.schemeParameterValues));
-      __viewContext.previewRows = historyDataSeries.buildHistoryDataSeries(__viewContext.rawPreviewRows, selectedValueSeptenary).map(function (entryItemShared?: Value) {
-        return mergeRecords(mergeRecords({}, entryItemShared), {}, {
+      __viewContext.previewRows = historyDataSeries.buildHistoryDataSeries(__viewContext.rawPreviewRows, selectedValue).map(function (entryItem) {
+        return mergeRecords(mergeRecords({}, entryItem), {}, {
           param: reduceValue,
           parameters: reduceValue
         });
@@ -465,9 +465,9 @@ export function invalidatePreview(this: Value) {
   
 }
 
-export function insertField(this: Value, fieldValueSeptenary: Value) {
+export function insertField(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    __viewContext.editor && __viewContext.editor.insertField(fieldValueSeptenary);
+    __viewContext.editor && __viewContext.editor.insertField(fieldValue);
   
 }
 
@@ -477,19 +477,19 @@ export function insertFormula(this: Value) {
   
 }
 
-export function adaptFormulaRows(this: Value, fieldValueOctonary: Value) {
+export function adaptFormulaRows(this: Value, fieldValue) {
   const __viewContext: Value = this;
     var detailRowNumberValue = __viewContext.detailRowNumber;
-    return String(fieldValueOctonary || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem?: Value, leftItemSecondary?: Value) {
-      return "".concat(leftItemSecondary).concat(detailRowNumberValue);
+    return String(fieldValue || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem?: Value, leftItem2) {
+      return "".concat(leftItem2).concat(detailRowNumberValue);
     });
   
 }
 
-export function filterCatalogOption(this: Value, fieldValueNonary: Value, componentOptionsValue: Value) {
+export function filterCatalogOption(this: Value, fieldValue, componentOptionsValue: Value) {
   const __viewContext: Value = this;
-    var selectedValueOctonary = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
-    return (__viewContext.catalogTextMap[selectedValueOctonary] || "").includes(String(fieldValueNonary || "").trim().toLowerCase());
+    var selectedValue = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
+    return (__viewContext.catalogTextMap[selectedValue] || "").includes(String(fieldValue || "").trim().toLowerCase());
   
 }
 
@@ -515,11 +515,11 @@ export function insertChart(this: Value) {
   const __viewContext: Value = this;
     if (__viewContext.editor) try {
       var booleanValue = Boolean(__viewContext.selectedChartId),
-        selectedValueNonary = __viewContext.selectedChartId ? __viewContext.editor.updateChart(__viewContext.selectedChartId, mergeRecords({}, __viewContext.chartDraft)) : __viewContext.editor.insertChart(mergeRecords({}, __viewContext.chartDraft));
-      selectedValueNonary ? (__viewContext.charts = __viewContext.editor.getCharts(), __viewContext.selectedChartId = selectedValueNonary.id, __viewContext.chartDraft = mergeRecords(mergeRecords(mergeRecords({}, __viewContext.chartDraft), selectedValueNonary), {}, {
-        valueFields: selectedValueNonary.valueFields.slice()
+        selectedValue = __viewContext.selectedChartId ? __viewContext.editor.updateChart(__viewContext.selectedChartId, mergeRecords({}, __viewContext.chartDraft)) : __viewContext.editor.insertChart(mergeRecords({}, __viewContext.chartDraft));
+      selectedValue ? (__viewContext.charts = __viewContext.editor.getCharts(), __viewContext.selectedChartId = selectedValue.id, __viewContext.chartDraft = mergeRecords(mergeRecords(mergeRecords({}, __viewContext.chartDraft), selectedValue), {}, {
+        valueFields: selectedValue.valueFields.slice()
       }), __message.success(booleanValue ? __viewContext.$t("customReport.designerChartUpdated") : __viewContext.$t("customReport.designerChartInserted"))) : __message.warning(__viewContext.$t("customReport.designerSelectArea"));
-    } catch (currentFieldValueTertiaryEntry: Value) {
+    } catch (fieldValueEntry) {
       __message.error(__viewContext.$t("customReport.designerChartInsertFailed"));
     }
   
@@ -527,10 +527,10 @@ export function insertChart(this: Value) {
 
 export function openChartProperties(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceEffective = __viewContext;
+    var componentInstance = __viewContext;
     __viewContext.propertyTab = "charts";
     window.innerWidth <= 1180 && __nextTick(function () {
-      componentInstanceEffective.$refs.properties && componentInstanceEffective.$refs.properties.scrollIntoView({
+      componentInstance.$refs.properties && componentInstance.$refs.properties.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
       });
@@ -540,10 +540,10 @@ export function openChartProperties(this: Value) {
 
 export function openReportProperties(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceExpanded = __viewContext;
+    var componentInstance = __viewContext;
     __viewContext.propertyTab = "report";
     window.innerWidth <= 1180 && __nextTick(function () {
-      componentInstanceExpanded.$refs.properties && componentInstanceExpanded.$refs.properties.scrollIntoView({
+      componentInstance.$refs.properties && componentInstance.$refs.properties.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
       });

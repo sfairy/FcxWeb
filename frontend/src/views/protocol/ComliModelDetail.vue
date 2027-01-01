@@ -87,52 +87,52 @@ function load() {
     }, resolveValue, null, [[1, 9, 12, 15]]);
   }))();
 }
-function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceSecondary = __state;
+function submit(event) {
+  var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueSecondary(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
-      var currentFieldValueSecondary: DynamicValue;
+  __state.form.validateFields(function () {
+    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
+      var fieldValue2;
       return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (!fieldValue && !componentInstanceSecondary.submitting) {
+            if (!fieldValue && !componentInstance.submitting) {
               loopCursor.next = 2;
               break;
             }
             return loopCursor.abrupt("return");
           case 2:
-            return componentInstanceSecondary.submitting = true, loopCursor.prev = 3, loopCursor.next = 6, comliApi.editCOMLIModel({
-              uuid: componentInstanceSecondary.$route.params.uid,
+            return componentInstance.submitting = true, loopCursor.prev = 3, loopCursor.next = 6, comliApi.editCOMLIModel({
+              uuid: componentInstance.$route.params.uid,
               data: {
                 name: recordItem.name.trim(),
                 dec: recordItem.dec.trim()
               }
             });
           case 6:
-            if ((currentFieldValueSecondary = loopCursor.sent).data && currentFieldValueSecondary.data.code === 200) {
+            if ((fieldValue2 = loopCursor.sent).data && fieldValue2.data.code === 200) {
               loopCursor.next = 10;
               break;
             }
-            return __message.error(currentFieldValueSecondary.data && currentFieldValueSecondary.data.msg || componentInstanceSecondary.$t("comli.saveFailed")), loopCursor.abrupt("return");
+            return __message.error(fieldValue2.data && fieldValue2.data.msg || componentInstance.$t("comli.saveFailed")), loopCursor.abrupt("return");
           case 10:
-            __message.success(componentInstanceSecondary.$t("comli.saveSuccess"));
-            componentInstanceSecondary.back();
+            __message.success(componentInstance.$t("comli.saveSuccess"));
+            componentInstance.back();
             loopCursor.next = 17;
             break;
           case 14:
             loopCursor.prev = 14;
             loopCursor.t0 = loopCursor.catch(3);
-            __message.error(componentInstanceSecondary.$t("comli.saveFailed"));
+            __message.error(componentInstance.$t("comli.saveFailed"));
           case 17:
-            return loopCursor.prev = 17, componentInstanceSecondary.submitting = false, loopCursor.finish(17);
+            return loopCursor.prev = 17, componentInstance.submitting = false, loopCursor.finish(17);
           case 20:
           case "end":
             return loopCursor.stop();
         }
-      }, resolveValueSecondary, null, [[3, 14, 17, 20]]);
+      }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
-    return function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return function (itemValue?: DynamicValue, fieldValue) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());

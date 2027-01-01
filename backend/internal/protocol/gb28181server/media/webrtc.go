@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Webrtc.go）。
+// Package media —— FcxWeb 逆向还原（Webrtc.go）。
 //
 // WebRTC 会话管理（RFC7587 RTP/AVP 近似）：WebRTCManager 维护 SDP offer/answer
 // 交换与媒体泵（pump），WebRTCSession 生命周期与 Close/CloseAll。
@@ -226,7 +226,7 @@ func buildSDPOffer(recordID string) string {
 	var buffer bytes.Buffer
 	buffer.WriteString("v=0\r\n")
 	buffer.WriteString("o=- " + time.Now().Format("20060102150405") + " " + recordID + " IN IP4 0.0.0.0\r\n")
-	buffer.WriteString("s=ISMServer\r\n")
+	buffer.WriteString("s=FcxWeb\r\n")
 	buffer.WriteString("t=0 0\r\n")
 	buffer.WriteString("a=group:BUNDLE 0\r\n")
 	buffer.WriteString("m=video 9 UDP/TLS/RTP/SAVPF 96\r\n")

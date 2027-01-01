@@ -1,4 +1,4 @@
-// Package recipe —— ISMServer 逆向还原（AuditVerify.go）。
+// Package recipe —— FcxWeb 逆向还原（AuditVerify.go）。
 // 审计链哈希、cron 解析、模型↔领域对象转换、校验辅助。
 package recipe
 

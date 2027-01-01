@@ -137,32 +137,32 @@ func (FlowController *FlowController) Validate() {
 	dispatchControllerAction(&FlowController.Controller, "Flow", "Validate")
 }
 
-type ISMScriptController struct {
+type FcxWebScriptController struct {
 	web.Controller
 }
 
-func (ISMScriptController *ISMScriptController) AddScript() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "AddScript")
+func (FcxWebScriptController *FcxWebScriptController) AddScript() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "AddScript")
 }
 
-func (ISMScriptController *ISMScriptController) CheckScript() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "CheckScript")
+func (FcxWebScriptController *FcxWebScriptController) CheckScript() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "CheckScript")
 }
 
-func (ISMScriptController *ISMScriptController) DelScript() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "DelScript")
+func (FcxWebScriptController *FcxWebScriptController) DelScript() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "DelScript")
 }
 
-func (ISMScriptController *ISMScriptController) DisableScript() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "DisableScript")
+func (FcxWebScriptController *FcxWebScriptController) DisableScript() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "DisableScript")
 }
 
-func (ISMScriptController *ISMScriptController) EditScript() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "EditScript")
+func (FcxWebScriptController *FcxWebScriptController) EditScript() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "EditScript")
 }
 
-func (ISMScriptController *ISMScriptController) GetScriptList() {
-	dispatchControllerAction(&ISMScriptController.Controller, "ISMScript", "GetScriptList")
+func (FcxWebScriptController *FcxWebScriptController) GetScriptList() {
+	dispatchControllerAction(&FcxWebScriptController.Controller, "FcxWebScript", "GetScriptList")
 }
 
 type MaintenanceController struct {

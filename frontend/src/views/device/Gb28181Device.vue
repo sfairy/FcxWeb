@@ -235,8 +235,8 @@ const gbPagination = __computed(function () {
     }
   });
 });
-function formatDateTime(currentFieldValue) {
-  var dateValue = new Date(currentFieldValue),
+function formatDateTime(fieldValue) {
+  var dateValue = new Date(fieldValue),
     getFullYearValue = dateValue.getFullYear(),
     combinedText: DynamicValue = dateValue.getMonth() + 1;
   combinedText = combinedText < 10 ? "0" + combinedText : combinedText;
@@ -253,44 +253,44 @@ function onChangeGroup(event) {
   event.target.value == 1 ? __state.getSystemVideoList() : event.target.value == 3 ? (__state.gbPage = 1, __state.getGB28281VideoList()) : event.target.value == 4 && __state.getSystemLocalVideoList();
 }
 function AddVideoAction() {
-  var componentInstanceSecondary = __state,
-    componentInstanceTertiary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceSecondary.AddForm.getFieldValue("name"),
-        ip: componentInstanceSecondary.AddForm.getFieldValue("ip"),
-        port: parseInt(componentInstanceSecondary.AddForm.getFieldValue("port")),
-        user: componentInstanceSecondary.AddForm.getFieldValue("user"),
-        password: componentInstanceSecondary.AddForm.getFieldValue("password"),
-        url: componentInstanceSecondary.AddForm.getFieldValue("RtspUrl")
+        name: componentInstance.AddForm.getFieldValue("name"),
+        ip: componentInstance.AddForm.getFieldValue("ip"),
+        port: parseInt(componentInstance.AddForm.getFieldValue("port")),
+        user: componentInstance.AddForm.getFieldValue("user"),
+        password: componentInstance.AddForm.getFieldValue("password"),
+        url: componentInstance.AddForm.getFieldValue("RtspUrl")
       };
       videoApi.addVideo(entityRecord).then(function (response?: DynamicValue) {
-        response.data.code == 0 ? (componentInstanceTertiary.getSystemVideoList(), componentInstanceTertiary.addVisible = false) : __message.success(componentInstanceTertiary.$t("alarm.trigger.AddFailed"));
+        response.data.code == 0 ? (componentInstance2.getSystemVideoList(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function getSystemVideoList() {
-  var componentInstanceQuaternary = __state;
-  componentInstanceQuaternary.videoList = [];
-  componentInstanceQuaternary.messageShowLoad = true;
-  videoApi.getVideoList().then(function (responseSecondary?: DynamicValue) {
-    if (null != responseSecondary.data.list) {
-      for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
-        resultRecord.key = responseSecondary.data.list[numericValue].Uuid;
-        resultRecord.ip = responseSecondary.data.list[numericValue].Ip;
-        resultRecord.Name = responseSecondary.data.list[numericValue].Name;
-        resultRecord.port = responseSecondary.data.list[numericValue].Port;
-        resultRecord.password = responseSecondary.data.list[numericValue].Password;
-        resultRecord.user = responseSecondary.data.list[numericValue].User;
-        resultRecord.status = responseSecondary.data.list[numericValue].Status;
-        resultRecord.uuid = responseSecondary.data.list[numericValue].Uuid;
-        componentInstanceQuaternary.videoList.push(resultRecord);
+  var componentInstance = __state;
+  componentInstance.videoList = [];
+  componentInstance.messageShowLoad = true;
+  videoApi.getVideoList().then(function (response) {
+    if (null != response.data.list) {
+      for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.key = response.data.list[numericValue].Uuid;
+        resultRecord.ip = response.data.list[numericValue].Ip;
+        resultRecord.Name = response.data.list[numericValue].Name;
+        resultRecord.port = response.data.list[numericValue].Port;
+        resultRecord.password = response.data.list[numericValue].Password;
+        resultRecord.user = response.data.list[numericValue].User;
+        resultRecord.status = response.data.list[numericValue].Status;
+        resultRecord.uuid = response.data.list[numericValue].Uuid;
+        componentInstance.videoList.push(resultRecord);
         resultRecord = {};
       }
     }
-    componentInstanceQuaternary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 function onGBSearch() {
@@ -303,66 +303,66 @@ function onGBTableChange(pagination) {
   __state.getGB28281VideoList();
 }
 function getGB28281VideoList() {
-  var componentInstanceQuinary = __state;
-  componentInstanceQuinary.messageShowLoad = true;
-  componentInstanceQuinary.GBVideoList = [];
-  var normalizedText = String(componentInstanceQuinary.gbKeyword || "").trim(),
-    computedValueSecondary = (componentInstanceQuinary.gbPage - 1) * componentInstanceQuinary.gbPageSize;
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
+  componentInstance.GBVideoList = [];
+  var normalizedText = String(componentInstance.gbKeyword || "").trim(),
+    computedValue = (componentInstance.gbPage - 1) * componentInstance.gbPageSize;
   systemApi.getGb28181ServerStatus({
     channelKeyword: normalizedText,
-    channelOffset: computedValueSecondary,
-    channelLimit: componentInstanceQuinary.gbPageSize
-  }).then(function (responseTertiary?: DynamicValue) {
-    var selectedValue = responseTertiary && void 0 !== responseTertiary.data ? responseTertiary.data : responseTertiary,
-      selectedValueSecondary = selectedValue && selectedValue.result;
-    if (selectedValue && selectedValue.code === 0 && selectedValueSecondary && Array.isArray(selectedValueSecondary.channels)) {
-      componentInstanceQuinary.GB28181Server = "/gb28181";
-      var resultRecordSecondary: DynamicValue = {},
-        resultRecordTertiary: Record<string, DynamicValue> = {};
-      (selectedValueSecondary.devices || []).forEach(function (entryItem?: DynamicValue) {
-        resultRecordSecondary[entryItem.deviceId] = !!entryItem.online;
-        resultRecordTertiary[entryItem.deviceId] = entryItem.name || entryItem.deviceId;
+    channelOffset: computedValue,
+    channelLimit: componentInstance.gbPageSize
+  }).then(function (response) {
+    var selectedValue = response && void 0 !== response.data ? response.data : response,
+      endpointMap = selectedValue && selectedValue.result;
+    if (selectedValue && selectedValue.code === 0 && endpointMap && Array.isArray(endpointMap.channels)) {
+      componentInstance.GB28181Server = "/gb28181";
+      var resultRecord = {},
+        resultRecord2 = {};
+      (endpointMap.devices || []).forEach(function (entryItem?: DynamicValue) {
+        resultRecord[entryItem.deviceId] = !!entryItem.online;
+        resultRecord2[entryItem.deviceId] = entryItem.name || entryItem.deviceId;
       });
-      var channelsValue = selectedValueSecondary.channels;
-      componentInstanceQuinary.gbTotal = selectedValueSecondary.channelPaged ? selectedValueSecondary.totalChannels || 0 : channelsValue.length;
-      componentInstanceQuinary.gbPaged = !!selectedValueSecondary.channelPaged;
+      var channelsValue = endpointMap.channels;
+      componentInstance.gbTotal = endpointMap.channelPaged ? endpointMap.totalChannels || 0 : channelsValue.length;
+      componentInstance.gbPaged = !!endpointMap.channelPaged;
       var itemList: DynamicValue[] = [];
-      return channelsValue.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
-        var selectedValueTertiary = entryItemSecondary.parentId || entryItemSecondary.deviceId;
+      return channelsValue.forEach(function (entryItem, itemIndex?: DynamicValue) {
+        var selectedValue = entryItem.parentId || entryItem.deviceId;
         itemList.push({
-          TableVideoIndex: computedValueSecondary + itemIndex + 1,
-          Name: entryItemSecondary.name || entryItemSecondary.deviceId,
-          DeviceID: entryItemSecondary.deviceId,
-          ParentID: selectedValueTertiary,
-          DeviceName: resultRecordTertiary[selectedValueTertiary] || selectedValueTertiary,
-          Model: entryItemSecondary.codec || "",
-          Status: entryItemSecondary.status,
-          Online: void 0 === resultRecordSecondary[selectedValueTertiary] || resultRecordSecondary[selectedValueTertiary],
-          LiveSubSP: selectedValueTertiary + "/" + entryItemSecondary.deviceId
+          TableVideoIndex: computedValue + itemIndex + 1,
+          Name: entryItem.name || entryItem.deviceId,
+          DeviceID: entryItem.deviceId,
+          ParentID: selectedValue,
+          DeviceName: resultRecord2[selectedValue] || selectedValue,
+          Model: entryItem.codec || "",
+          Status: entryItem.status,
+          Online: void 0 === resultRecord[selectedValue] || resultRecord[selectedValue],
+          LiveSubSP: selectedValue + "/" + entryItem.deviceId
         });
-      }), componentInstanceQuinary.GBVideoList = itemList, void (componentInstanceQuinary.messageShowLoad = false);
+      }), componentInstance.GBVideoList = itemList, void (componentInstance.messageShowLoad = false);
     }
-    componentInstanceQuinary.getGB28281LegacyVideoList();
+    componentInstance.getGB28281LegacyVideoList();
   }).catch(function () {
-    componentInstanceQuinary.getGB28281LegacyVideoList();
+    componentInstance.getGB28281LegacyVideoList();
   });
 }
 function getGB28281LegacyVideoList() {
-  var componentInstanceSenary = __state;
-  videoApi.getGB28181VideoList().then(function (responseQuaternary?: DynamicValue) {
-    var selectedValueQuaternary = responseQuaternary && void 0 !== responseQuaternary.data ? responseQuaternary.data : responseQuaternary;
-    componentInstanceSenary.GB28181Server = selectedValueQuaternary && selectedValueQuaternary.GB28181Server || "/gb28181";
+  var componentInstance = __state;
+  videoApi.getGB28181VideoList().then(function (response) {
+    var selectedValue = response && void 0 !== response.data ? response.data : response;
+    componentInstance.GB28181Server = selectedValue && selectedValue.GB28181Server || "/gb28181";
     var secondaryUuidList: DynamicValue[] = [];
     try {
-      secondaryUuidList = "string" == typeof selectedValueQuaternary.data ? JSON.parse(selectedValueQuaternary.data) : selectedValueQuaternary.data || [];
+      secondaryUuidList = "string" == typeof selectedValue.data ? JSON.parse(selectedValue.data) : selectedValue.data || [];
     } catch (localValue: DynamicValue) {
       secondaryUuidList = [];
     }
-    for (var itemListTertiary: DynamicValue[] = [], numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < secondaryUuidList.length; numericValueTertiary++) for (var numericValue3Value = secondaryUuidList[numericValueTertiary], selectedValueQuinary = numericValue3Value.Channels || [], numericValueQuaternary = 0; numericValueQuaternary < selectedValueQuinary.length; numericValueQuaternary++) {
-      numericValueSecondary++;
-      var numericValue4Value = selectedValueQuinary[numericValueQuaternary];
-      itemListTertiary.push({
-        TableVideoIndex: numericValueSecondary,
+    for (var aiProviders = [], numericValue = 0, numericValue2 = 0; numericValue2 < secondaryUuidList.length; numericValue2++) for (var numericValue3Value = secondaryUuidList[numericValue2], selectedValue2 = numericValue3Value.Channels || [], numericValue3 = 0; numericValue3 < selectedValue2.length; numericValue3++) {
+      numericValue++;
+      var numericValue4Value = selectedValue2[numericValue3];
+      aiProviders.push({
+        TableVideoIndex: numericValue,
         Name: "" === numericValue4Value.Name || null == numericValue4Value.Name ? numericValue3Value.Name || numericValue3Value.ID : numericValue4Value.Name,
         Manufacturer: numericValue3Value.Manufacturer || "",
         Model: numericValue4Value.Model || "",
@@ -376,35 +376,35 @@ function getGB28281LegacyVideoList() {
         LiveSubSP: numericValue3Value.ID + "/" + numericValue4Value.DeviceID
       });
     }
-    var normalizedTextSecondary = String(componentInstanceSenary.gbKeyword || "").trim().toLowerCase(),
-      selectedValueSenary = normalizedTextSecondary ? itemListTertiary.filter(function (entryItemTertiary?: DynamicValue) {
-        return -1 !== String(entryItemTertiary.Name).toLowerCase().indexOf(normalizedTextSecondary) || -1 !== String(entryItemTertiary.DeviceID).toLowerCase().indexOf(normalizedTextSecondary) || -1 !== String(entryItemTertiary.ParentID).toLowerCase().indexOf(normalizedTextSecondary);
-      }) : itemListTertiary;
-    componentInstanceSenary.gbTotal = selectedValueSenary.length;
-    componentInstanceSenary.gbPaged = false;
-    var computedValueTertiary = (componentInstanceSenary.gbPage - 1) * componentInstanceSenary.gbPageSize;
-    componentInstanceSenary.GBVideoList = selectedValueSenary.slice(computedValueTertiary, computedValueTertiary + componentInstanceSenary.gbPageSize);
-    componentInstanceSenary.messageShowLoad = false;
+    var normalizedText = String(componentInstance.gbKeyword || "").trim().toLowerCase(),
+      selectedValue3 = normalizedText ? aiProviders.filter(function (entryItem) {
+        return -1 !== String(entryItem.Name).toLowerCase().indexOf(normalizedText) || -1 !== String(entryItem.DeviceID).toLowerCase().indexOf(normalizedText) || -1 !== String(entryItem.ParentID).toLowerCase().indexOf(normalizedText);
+      }) : aiProviders;
+    componentInstance.gbTotal = selectedValue3.length;
+    componentInstance.gbPaged = false;
+    var computedValue = (componentInstance.gbPage - 1) * componentInstance.gbPageSize;
+    componentInstance.GBVideoList = selectedValue3.slice(computedValue, computedValue + componentInstance.gbPageSize);
+    componentInstance.messageShowLoad = false;
   }).catch(function () {
-    componentInstanceSenary.GBVideoList = [];
-    componentInstanceSenary.gbTotal = 0;
-    componentInstanceSenary.messageShowLoad = false;
+    componentInstance.GBVideoList = [];
+    componentInstance.gbTotal = 0;
+    componentInstance.messageShowLoad = false;
   });
 }
 function getSystemLocalVideoList() {
-  var componentInstanceSeptenary = __state;
-  componentInstanceSeptenary.LocalVideoList = [];
-  systemImageApi.systemImageList().then(function (responseQuinary?: DynamicValue) {
-    if (null != responseQuinary.data.list) {
-      componentInstanceSeptenary.imageList = [];
-      componentInstanceSeptenary.model3DList = [];
-      for (var numericValueQuinary = 0; numericValueQuinary < responseQuinary.data.list.length; numericValueQuinary++) {
-        var resultRecordQuaternary: DynamicValue = {};
-        resultRecordQuaternary.imgurl = responseQuinary.data.list[numericValueQuinary].path;
-        resultRecordQuaternary.name = responseQuinary.data.list[numericValueQuinary].name;
-        resultRecordQuaternary.startAt = componentInstanceSeptenary.formatDateTime(responseQuinary.data.list[numericValueQuinary].UpdatedAt);
-        responseQuinary.data.list[numericValueQuinary].type == 4 && componentInstanceSeptenary.LocalVideoList.push(resultRecordQuaternary);
-        resultRecordQuaternary = {};
+  var componentInstance = __state;
+  componentInstance.LocalVideoList = [];
+  systemImageApi.systemImageList().then(function (response) {
+    if (null != response.data.list) {
+      componentInstance.imageList = [];
+      componentInstance.model3DList = [];
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        var resultRecord = {};
+        resultRecord.imgurl = response.data.list[numericValue].path;
+        resultRecord.name = response.data.list[numericValue].name;
+        resultRecord.startAt = componentInstance.formatDateTime(response.data.list[numericValue].UpdatedAt);
+        response.data.list[numericValue].type == 4 && componentInstance.LocalVideoList.push(resultRecord);
+        resultRecord = {};
       }
     }
   });
@@ -426,26 +426,26 @@ function selectVideo(entryValue, dataValue, optionValue) {
   __state.visible = false;
 }
 function delVideo(inputValue) {
-  var componentInstanceOctonary = __state,
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: inputValue
     };
-  videoApi.delVideo(uuidRecord).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 0 ? (componentInstanceOctonary.getSystemVideoList(), __message.success(componentInstanceOctonary.$t("component.systemImageModel.delImageSuccess"))) : __message.error(componentInstanceOctonary.$t("component.systemImageModel.delImageFailed"));
+  videoApi.delVideo(uuidRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess"))) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function handleCancel() {
   __state.visible = false;
 }
 function resetUploadProgress() {
-  var componentInstanceNonary = __state;
+  var componentInstance = __state;
   __state.uploadProgressTimer && clearTimeout(__state.uploadProgressTimer);
   __state.uploadProgressTimer = setTimeout(function () {
-    componentInstanceNonary.uploading = false;
-    componentInstanceNonary.uploadPercent = 0;
-    componentInstanceNonary.uploadStatus = "active";
-    componentInstanceNonary.uploadFileName = "";
-    componentInstanceNonary.uploadProgressTimer = null;
+    componentInstance.uploading = false;
+    componentInstance.uploadPercent = 0;
+    componentInstance.uploadStatus = "active";
+    componentInstance.uploadFileName = "";
+    componentInstance.uploadProgressTimer = null;
   }, 800);
 }
 function updateUploadProgress(recordItem) {
@@ -455,8 +455,8 @@ function updateUploadProgress(recordItem) {
   __state.uploadStatus = "active";
 }
 function hasUploadingFile(fileListValue) {
-  return !(!fileListValue.fileList || !fileListValue.fileList.some(function (entryItemQuaternary?: DynamicValue) {
-    return "uploading" === entryItemQuaternary.status;
+  return !(!fileListValue.fileList || !fileListValue.fileList.some(function (entryItem) {
+    return "uploading" === entryItem.status;
   }));
 }
 function afterUpload(fileValue) {
@@ -692,10 +692,10 @@ __onMounted(function () {
   __state.getSystemVideoList();
 });
 (() => {
-  var componentInstanceDenary = __state;
+  var componentInstance = __state;
   __state.$EventBus.$on("cell-vuex", function (pStoreValue?: DynamicValue) {
-    componentInstanceDenary.videoServer = pStoreValue.PStore.state.setting.videoServer;
-    componentInstanceDenary.isMobile = pStoreValue.PStore.state.setting.isMobile;
+    componentInstance.videoServer = pStoreValue.PStore.state.setting.videoServer;
+    componentInstance.isMobile = pStoreValue.PStore.state.setting.isMobile;
   });
 })();
 defineExpose(__state);</script>

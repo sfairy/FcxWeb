@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（DealWithVideoAlarm.go）。
+// Package alarm —— FcxWeb 逆向还原（DealWithVideoAlarm.go）。
 // 视频报警处理：视频分析产生的报警事件入库并分发通知。
 package alarm
 

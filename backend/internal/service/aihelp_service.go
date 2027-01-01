@@ -1,4 +1,4 @@
-// Package service —— ISMServer 业务编排层（AI 帮助助手数据查询与名称归一化）。
+// Package service —— FcxWeb 业务编排层（AI 帮助助手数据查询与名称归一化）。
 //
 // 分层重构推进（Task 6 续）：AiModels.go 的 AI 助手数据查询链下沉 service，
 // 控制器保留同名薄委托；逐符号委托 models/protocol/common，业务逻辑零改动。

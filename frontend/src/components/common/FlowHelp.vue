@@ -220,22 +220,22 @@ var delayRecord: Record<string, DynamicValue> = {
     restApiCall: ["调用外部 HTTP/REST 接口。", "配置 URL、方法、请求头、请求体和超时。", "敏感凭据应使用安全配置，不要直接写入流程定义。"],
     sendEmail: ["通过邮件服务器发送通知。", "配置收件人、主题、正文和邮件服务器资源。", "注意发送频率，防止告警风暴。"],
     ssh: ["通过 SSH 在远程主机执行命令。", "配置主机、认证信息、命令和超时。", "高风险组件。使用最小权限账号并限制可执行命令。"],
-    "ism/deviceInput": ["接收 ISM 设备数据点的实时更新并送入流程。", "选择一个设备下的一个或多个数据点，发布后任一所选数据点更新时自动触发流程。", "输入节点应放在流程起点，并连接后续过滤、转换或推送组件。"],
-    "ism/realtimeAlarm": ["接收 ISM 设备数据点的实时告警并送入流程。", "选择一个设备下的一个或多个告警数据点，任一所选数据点收到告警时自动触发流程。", "可连接文本模板、HTTP、MQTT 等组件推送告警。"],
-    "ism/historyData": ["查询 ISM 设备数据点的历史记录。", "可选择同一设备的多个数据点，并设置时间范围和记录数量。", "输出消息包含所有所选数据点的 records 数组和 count 数量。"],
-    "ism/historyAlarm": ["查询 ISM 设备数据点的历史告警。", "可选择同一设备的多个数据点，并设置时间范围和记录数量。", "输出消息包含所有所选数据点的 records 数组和 count 数量。"],
-    "ism/dataAggregate": ["汇总同一设备的多个实时数据点，输出一份包含各点最新值的完整快照。", "连接在多点设备输入之后；数据未齐时走 Pending，全部到齐后从 Success 输出。", "条件判断优先使用 values 中的数据点 UUID；byName 仅保留名称唯一的数据点。"],
-    "ism/deviceOutput": ["向 ISM 设备数据点写入值。", "选择目标设备、数据点和写入值。", "发布前确认设备和数据点存在，并验证写入权限。"],
-    "ism/deviceBatchOutput": ["一次向多个 ISM 设备数据点写入不同的值。", "在输出目标表中逐行填写设备 UUID、数据点 UUID 和值表达式；可选择单点失败后继续。", "全部成功走 Success，部分写入失败走 PartialFailure，无法继续时走 Failure。"],
-    "ism/changeFilter": ["过滤无意义的小幅波动和过密更新。", "按需要设置绝对死区、百分比死区、最小间隔和最长静默时间。", "首次数据走 Changed；每个设备数据点分别保存前值，不会互相影响。"],
-    "ism/windowAggregate": ["按时间窗口计算数值数据的最小值、最大值、总和、平均值、首值、末值和数量。", "选择滑动或滚动窗口，并设置窗口时长、最少和最多样本数。", "样本不足走 Pending；统计结果位于 msg.window 中并从 Ready 输出。"],
-    "ism/writeAndConfirm": ["写入命令后轮询反馈点，确认设备实际执行结果。", "选择命令点，填写命令值；反馈设备或点留空时复用命令点，并配置期望值、容差、超时和重试。", "确认成功走 Confirmed，反馈未在时限内满足走 Timeout，写入或读取失败走 Failure。"],
-    "ism/deviceStatusInput": ["监听设备在线、离线、未激活和禁用状态变化。", "只需选择设备；可开启“发送初始状态”，使流程发布后立即收到当前状态。", "这是流程起点，发布状态下由后台监测自动触发对应状态关系。"],
-    "ism/staleDetector": ["监测一个或多个数据点长时间未更新以及恢复更新。", "选择同一设备的多个数据点并设置超时秒数。", "超时只触发一次 Stale；后续收到新数据时触发一次 Recovered，然后重新计时。"],
-    "ism/derivedDataOutput": ["把计算、转换或聚合结果写入虚拟点或自定义数据点。", "选择目标点，并使用 ${msg.value}、${msg.window.average} 或多点聚合字段作为值表达式。", "该节点走标准 Success/Failure 关系，目标点必须支持写入。"],
-    "ism/dataQuality": ["按空值、数值类型、范围、数据年龄和变化速率判断数据质量。", "启用需要的检查规则，未启用的阈值保持为 0 或留空。", "结果写入 msg.quality，并分别走 Good、Bad、Uncertain 或 Failure。"],
-    "ism/alarmAction": ["对指定告警数据点执行清除、屏蔽或取消屏蔽。", "选择设备和告警数据点，再选择操作类型。", "目标不存在走 NotFound；数据库操作失败走 Failure，成功走 Success。"],
-    "ism/historyStats": ["直接计算多个数据点历史数值的统计结果。", "选择数据点并设置回看分钟数和最大记录数。", "每个点输出 count、min、max、sum、average、first、last；没有数值记录走 Empty。"]
+    "fcxweb/deviceInput": ["接收 FcxWeb 设备数据点的实时更新并送入流程。", "选择一个设备下的一个或多个数据点，发布后任一所选数据点更新时自动触发流程。", "输入节点应放在流程起点，并连接后续过滤、转换或推送组件。"],
+    "fcxweb/realtimeAlarm": ["接收 FcxWeb 设备数据点的实时告警并送入流程。", "选择一个设备下的一个或多个告警数据点，任一所选数据点收到告警时自动触发流程。", "可连接文本模板、HTTP、MQTT 等组件推送告警。"],
+    "fcxweb/historyData": ["查询 FcxWeb 设备数据点的历史记录。", "可选择同一设备的多个数据点，并设置时间范围和记录数量。", "输出消息包含所有所选数据点的 records 数组和 count 数量。"],
+    "fcxweb/historyAlarm": ["查询 FcxWeb 设备数据点的历史告警。", "可选择同一设备的多个数据点，并设置时间范围和记录数量。", "输出消息包含所有所选数据点的 records 数组和 count 数量。"],
+    "fcxweb/dataAggregate": ["汇总同一设备的多个实时数据点，输出一份包含各点最新值的完整快照。", "连接在多点设备输入之后；数据未齐时走 Pending，全部到齐后从 Success 输出。", "条件判断优先使用 values 中的数据点 UUID；byName 仅保留名称唯一的数据点。"],
+    "fcxweb/deviceOutput": ["向 FcxWeb 设备数据点写入值。", "选择目标设备、数据点和写入值。", "发布前确认设备和数据点存在，并验证写入权限。"],
+    "fcxweb/deviceBatchOutput": ["一次向多个 FcxWeb 设备数据点写入不同的值。", "在输出目标表中逐行填写设备 UUID、数据点 UUID 和值表达式；可选择单点失败后继续。", "全部成功走 Success，部分写入失败走 PartialFailure，无法继续时走 Failure。"],
+    "fcxweb/changeFilter": ["过滤无意义的小幅波动和过密更新。", "按需要设置绝对死区、百分比死区、最小间隔和最长静默时间。", "首次数据走 Changed；每个设备数据点分别保存前值，不会互相影响。"],
+    "fcxweb/windowAggregate": ["按时间窗口计算数值数据的最小值、最大值、总和、平均值、首值、末值和数量。", "选择滑动或滚动窗口，并设置窗口时长、最少和最多样本数。", "样本不足走 Pending；统计结果位于 msg.window 中并从 Ready 输出。"],
+    "fcxweb/writeAndConfirm": ["写入命令后轮询反馈点，确认设备实际执行结果。", "选择命令点，填写命令值；反馈设备或点留空时复用命令点，并配置期望值、容差、超时和重试。", "确认成功走 Confirmed，反馈未在时限内满足走 Timeout，写入或读取失败走 Failure。"],
+    "fcxweb/deviceStatusInput": ["监听设备在线、离线、未激活和禁用状态变化。", "只需选择设备；可开启“发送初始状态”，使流程发布后立即收到当前状态。", "这是流程起点，发布状态下由后台监测自动触发对应状态关系。"],
+    "fcxweb/staleDetector": ["监测一个或多个数据点长时间未更新以及恢复更新。", "选择同一设备的多个数据点并设置超时秒数。", "超时只触发一次 Stale；后续收到新数据时触发一次 Recovered，然后重新计时。"],
+    "fcxweb/derivedDataOutput": ["把计算、转换或聚合结果写入虚拟点或自定义数据点。", "选择目标点，并使用 ${msg.value}、${msg.window.average} 或多点聚合字段作为值表达式。", "该节点走标准 Success/Failure 关系，目标点必须支持写入。"],
+    "fcxweb/dataQuality": ["按空值、数值类型、范围、数据年龄和变化速率判断数据质量。", "启用需要的检查规则，未启用的阈值保持为 0 或留空。", "结果写入 msg.quality，并分别走 Good、Bad、Uncertain 或 Failure。"],
+    "fcxweb/alarmAction": ["对指定告警数据点执行清除、屏蔽或取消屏蔽。", "选择设备和告警数据点，再选择操作类型。", "目标不存在走 NotFound；数据库操作失败走 Failure，成功走 Success。"],
+    "fcxweb/historyStats": ["直接计算多个数据点历史数值的统计结果。", "选择数据点并设置回看分钟数和最大记录数。", "每个点输出 count、min、max、sum、average、first、last；没有数值记录走 Empty。"]
   },
   deviceUuidRecord: Record<string, DynamicValue> = {
     deviceUuid: "device-001",
@@ -450,12 +450,12 @@ const groups = __computed(function () {
     resultRecord: Record<string, DynamicValue> = {};
   return __state.components.filter(function (entryItem?: DynamicValue) {
     return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
-  }).forEach(function (entryItemSecondary?: DynamicValue) {
-    (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
-  }), Object.keys(resultRecord).map(function (entryItemTertiary?: DynamicValue) {
+  }).forEach(function (entryItem) {
+    (resultRecord[entryItem.category] || (resultRecord[entryItem.category] = [])).push(entryItem);
+  }), Object.keys(resultRecord).map(function (entryItem) {
     return {
-      category: entryItemTertiary,
-      components: resultRecord[entryItemTertiary]
+      category: entryItem,
+      components: resultRecord[entryItem]
     };
   });
 });
@@ -464,13 +464,13 @@ function closeHelp() {
     name: "FlowManager"
   }) : __state.$router.back();
 }
-function componentName(recordItemSecondary) {
-  var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItemSecondary.type);
+function componentName(recordItem) {
+  var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItem.type);
   if (getEndpointLabelValue) return getEndpointLabelValue;
-  if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItemSecondary.labelCn, recordItemSecondary.label);
-  var derivedList = "FlowManager.components.".concat(recordItemSecondary.type),
+  if (recordItem.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItem.labelCn, recordItem.label);
+  var derivedList = "FlowManager.components.".concat(recordItem.type),
     $tValue = __state.$t(derivedList);
-  return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
+  return $tValue === derivedList ? recordItem.label || recordItem.type : $tValue;
 }
 function componentDescription(descValue) {
   var docForValue = __state.docFor(descValue);
@@ -486,10 +486,10 @@ function fieldText(recordData, itemValue) {
   }
   return "label" === itemValue ? recordData.label || recordData.name : __state.plainHelpText(recordData.desc || "");
 }
-function categoryName(currentFieldValue) {
-  var derivedListSecondary = "FlowManager.categories.".concat(currentFieldValue),
-    $tValueSecondary = __state.$t(derivedListSecondary);
-  return $tValueSecondary === derivedListSecondary ? currentFieldValue : $tValueSecondary;
+function categoryName(fieldValue) {
+  var derivedList = "FlowManager.categories.".concat(fieldValue),
+    $tValue = __state.$t(derivedList);
+  return $tValue === derivedList ? fieldValue : $tValue;
 }
 function categoryColor(fieldValue) {
   return ({
@@ -506,25 +506,25 @@ function categoryColor(fieldValue) {
     storage: "cyan",
     file: "gold",
     knowledge: "purple",
-    ism: "cyan"
+    fcxweb: "cyan"
   } as Record<string, DynamicValue>)[fieldValue] || "default";
 }
 function guideFor(recordItem) {
-  if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
+  if (!recordItem || "fcxweb/dataAggregate" !== recordItem.type) return null;
   var guideLocale = String(__getLocale() || "").toLowerCase();
-  var selectedValueSecondary = guideLocale.startsWith("en") ? "US" : guideLocale.includes("hk") || guideLocale.includes("tw") ? "HK" : "CN";
-  return mergeRecords(mergeRecords({}, cNRecord[selectedValueSecondary]), {}, {
-    relations: itemList.map(function (entryItemQuinary?: DynamicValue) {
+  var endpointMap = guideLocale.startsWith("en") ? "US" : guideLocale.includes("hk") || guideLocale.includes("tw") ? "HK" : "CN";
+  return mergeRecords(mergeRecords({}, cNRecord[endpointMap]), {}, {
+    relations: itemList.map(function (entryItem) {
       return {
-        name: entryItemQuinary.name,
-        description: entryItemQuinary[selectedValueSecondary]
+        name: entryItem.name,
+        description: entryItem[endpointMap]
       };
     }),
-    fields: secondaryUuidList.map(function (entryItemSenary?: DynamicValue) {
+    fields: secondaryUuidList.map(function (entryItem) {
       return {
-        name: entryItemSenary.name,
-        type: entryItemSenary.type,
-        description: entryItemSenary[selectedValueSecondary]
+        name: entryItem.name,
+        type: entryItem.type,
+        description: entryItem[endpointMap]
       };
     })
   });
@@ -536,23 +536,23 @@ function docFor(recordInfo) {
     usage: guideForValue.usage,
     note: guideForValue.note
   };
-  var selectedValueTertiary = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
+  var selectedValue = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
   return String(__getLocale() || "").toLowerCase().startsWith("en") ? {
     purpose: __state.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
     usage: "Configure the parameters below, then connect the output relation to the next node.",
     note: "Validate the flow with representative input before publishing it."
   } : {
-    purpose: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[0], selectedValueTertiary[0]),
-    usage: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[1], selectedValueTertiary[1]),
-    note: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[2], selectedValueTertiary[2])
+    purpose: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue[0], selectedValue[0]),
+    usage: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue[1], selectedValue[1]),
+    note: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue[2], selectedValue[2])
   };
 }
 function relations(relationTypesValue) {
   return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
 }
 function relationText(relationTypeLabelsValue, entryValue) {
-  var selectedValueQuaternary = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
-  return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueQuaternary && selectedValueQuaternary[entryValue] || ({
+  var selectedValue = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
+  return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue && selectedValue[entryValue] || ({
     Success: "成功",
     Pending: "等待",
     Failure: "失败",
@@ -582,29 +582,29 @@ function displayValue(optionValue) {
   return null == optionValue || "" === optionValue ? "-" : "object" === typeOfValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
 }
 function exampleFor(recordEntry) {
-  if ("ism/dataAggregate" === recordEntry.type) return __state.aggregateDslExample();
-  var resultRecordSecondary: DynamicValue = {};
-  (recordEntry.fields || []).forEach(function (entryItemSeptenary?: DynamicValue) {
-    void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
+  if ("fcxweb/dataAggregate" === recordEntry.type) return __state.aggregateDslExample();
+  var resultRecord = {};
+  (recordEntry.fields || []).forEach(function (entryItem) {
+    void 0 === entryItem.defaultValue || null === entryItem.defaultValue ? entryItem.required && ("deviceUuid" === entryItem.name ? resultRecord[entryItem.name] = "device-uuid" : "dataUuid" === entryItem.name ? resultRecord[entryItem.name] = "data-point-uuid" : "dataUuids" === entryItem.name ? resultRecord[entryItem.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItem.name ? resultRecord[entryItem.name] = [{
       deviceUuid: "device-uuid",
       dataUuid: "data-point-uuid",
       value: "${msg.value}"
-    }] : resultRecordSecondary[entryItemSeptenary.name] = "array" === entryItemSeptenary.type || String(entryItemSeptenary.type).startsWith("[]") ? [] : "required-value") : resultRecordSecondary[entryItemSeptenary.name] = entryItemSeptenary.defaultValue;
+    }] : resultRecord[entryItem.name] = "array" === entryItem.type || String(entryItem.type).startsWith("[]") ? [] : "required-value") : resultRecord[entryItem.name] = entryItem.defaultValue;
   });
-  var derivedListTertiary = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
+  var derivedList = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
   return JSON.stringify({
     ruleChain: {
-      id: "".concat(derivedListTertiary, "_example"),
+      id: "".concat(derivedList, "_example"),
       name: "".concat(__state.componentName(recordEntry), " Example"),
       root: true
     },
     metadata: {
       nodes: [{
-        id: derivedListTertiary,
+        id: derivedList,
         type: recordEntry.type,
         name: __state.componentName(recordEntry),
         debugMode: true,
-        configuration: resultRecordSecondary,
+        configuration: resultRecord,
         x: 240,
         y: 180
       }],
@@ -622,7 +622,7 @@ function aggregateDslExample() {
     metadata: {
       nodes: [{
         id: "input",
-        type: "ism/deviceInput",
+        type: "fcxweb/deviceInput",
         name: "Device data input",
         configuration: {
           deviceUuid: "source-device-uuid",
@@ -632,7 +632,7 @@ function aggregateDslExample() {
         y: 220
       }, {
         id: "aggregate",
-        type: "ism/dataAggregate",
+        type: "fcxweb/dataAggregate",
         name: "Multi-point data aggregate",
         configuration: {},
         x: 380,
@@ -648,7 +648,7 @@ function aggregateDslExample() {
         y: 220
       }, {
         id: "high-output",
-        type: "ism/deviceOutput",
+        type: "fcxweb/deviceOutput",
         name: "High output",
         configuration: {
           deviceUuid: "target-device-uuid",
@@ -659,7 +659,7 @@ function aggregateDslExample() {
         y: 140
       }, {
         id: "normal-output",
-        type: "ism/deviceOutput",
+        type: "fcxweb/deviceOutput",
         name: "Normal output",
         configuration: {
           deviceUuid: "target-device-uuid",
@@ -728,20 +728,20 @@ components.value = [];
 selected.value = null;
 keyword.value = "";
 __onMounted(function () {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
+    var localValue: DynamicValue, fieldValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.next = 2, flowApi.flowComponents();
         case 2:
           localValue = prevValue.sent;
-          componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
-          currentFieldValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
-          componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function (entryItemQuaternary?: DynamicValue) {
-            return entryItemQuaternary.type === currentFieldValueSecondary;
-          }) || componentInstanceSecondary.components[0] || null;
+          componentInstance.components = localValue.data && localValue.data.data || [];
+          fieldValue = componentInstance.$route && componentInstance.$route.query && componentInstance.$route.query.component;
+          componentInstance.selected = componentInstance.components.find(function (entryItem) {
+            return entryItem.type === fieldValue;
+          }) || componentInstance.components[0] || null;
         case 6:
         case "end":
           return prevValue.stop();

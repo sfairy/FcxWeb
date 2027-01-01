@@ -3,7 +3,7 @@ import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
 
 function loadUser(): DynamicRecord | null {
   try {
-    return JSON.parse(localStorage.getItem("ism-user") || "null") as DynamicRecord | null;
+    return JSON.parse(localStorage.getItem("fcxweb-user") || "null") as DynamicRecord | null;
   } catch {
     return null;
   }
@@ -29,16 +29,16 @@ function saveList(key: string, value: DynamicValue[]): void {
 export const useAccountStore = defineStore("account", {
   state: () => ({
     user: loadUser(),
-    roles: loadList("ism-roles"),
-    permissions: loadList("ism-permissions"),
+    roles: loadList("fcxweb-roles"),
+    permissions: loadList("fcxweb-permissions"),
     routesConfig: [] as DynamicValue[]
   }),
   actions: {
     setUser(user: DynamicRecord | null) {
       this.user = user || null;
       try {
-        if (user) localStorage.setItem("ism-user", JSON.stringify(user));
-        else localStorage.removeItem("ism-user");
+        if (user) localStorage.setItem("fcxweb-user", JSON.stringify(user));
+        else localStorage.removeItem("fcxweb-user");
       } catch {
         // ignore storage failures
       }
@@ -46,12 +46,12 @@ export const useAccountStore = defineStore("account", {
     },
     setRoles(roles: DynamicValue[]) {
       this.roles = Array.isArray(roles) ? roles : [];
-      saveList("ism-roles", this.roles);
+      saveList("fcxweb-roles", this.roles);
       return roles;
     },
     setPermissions(permissions: DynamicValue[]) {
       this.permissions = Array.isArray(permissions) ? permissions : [];
-      saveList("ism-permissions", this.permissions);
+      saveList("fcxweb-permissions", this.permissions);
       return permissions;
     },
     setRoutesConfig(config: DynamicValue[]) {

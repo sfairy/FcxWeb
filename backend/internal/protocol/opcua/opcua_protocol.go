@@ -1,4 +1,4 @@
-// Package opcua —— ISMServer 逆向还原（OpcuaProtocol.go）。
+// Package opcua —— FcxWeb 逆向还原（OpcuaProtocol.go）。
 //
 // 依据 legacy/analysis/symbols.json：包级提供采集通道、证书工具（PathExists /
 // generate_cert / publicKey / pemBlockForKey）、端点配置校验与工程值换算。
@@ -210,7 +210,7 @@ func validateEndpointConfig(ep *opcuaEndpoint) error {
 		ep.Timeout = defaultTimeout
 	}
 	if ep.ApplicationURI == "" {
-		ep.ApplicationURI = "urn:ISM:client"
+		ep.ApplicationURI = "urn:FcxWeb:client"
 	}
 	return nil
 }

@@ -134,29 +134,29 @@ function setUser(...args: DynamicValue[]) {return __vuex.dispatch("account/setUs
 function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("account/setPermissions", ...args);}
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
-function autoLogin(itemValue, currentFieldValue) {
+function autoLogin(itemValue, fieldValue) {
   var componentInstance = __state,
     localValue = itemValue,
-    currentFieldValueSecondary = currentFieldValue;
-  userAuthApi.login(localValue, currentFieldValueSecondary).then(__state.afterLogin).catch(function () {
+    fieldValue2 = fieldValue;
+  userAuthApi.login(localValue, fieldValue2).then(__state.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   event.preventDefault();
   __state.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
-      componentInstanceSecondary.logging = true;
-      var currentFieldValueTertiary = componentInstanceSecondary,
-        getFieldValueValue = componentInstanceSecondary.form.getFieldValue("name"),
-        resolvedValue = computedValue(componentInstanceSecondary.form.getFieldValue("password")),
-        getFieldValueValueSecondary = componentInstanceSecondary.form.getFieldValue("autologin");
-      getFieldValueValueSecondary && (localStorage.setItem("autologin", getFieldValueValueSecondary), localStorage.setItem("User", getFieldValueValue), localStorage.setItem("Password", resolvedValue));
-      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstanceSecondary.afterLogin).catch(function () {
-        currentFieldValueTertiary.logging = false;
-        __message.error(currentFieldValueTertiary.$t("loginPage.serverError"), 3);
+      componentInstance.logging = true;
+      var fieldValue = componentInstance,
+        getFieldValueValue = componentInstance.form.getFieldValue("name"),
+        resolvedValue = computedValue(componentInstance.form.getFieldValue("password")),
+        getFieldValueValue2 = componentInstance.form.getFieldValue("autologin");
+      getFieldValueValue2 && (localStorage.setItem("autologin", getFieldValueValue2), localStorage.setItem("User", getFieldValueValue), localStorage.setItem("Password", resolvedValue));
+      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance.afterLogin).catch(function () {
+        fieldValue.logging = false;
+        __message.error(fieldValue.$t("loginPage.serverError"), 3);
       });
     }
   });
@@ -171,61 +171,61 @@ function hasBackendMenu(optionValue) {
   return handleAction(optionValue);
 }
 function getFirstMenuPath(inputValue) {
-  var handleActionSecondary = function (resultValue?: DynamicValue, cellValue?: DynamicValue): DynamicValue {
+  var handleAction = function (resultValue?: DynamicValue, cellValue?: DynamicValue): DynamicValue {
     if (!Array.isArray(resultValue)) return "";
-    var currentFieldValueQuaternary: DynamicValue,
-      computedValueSecondary = createIterator(resultValue);
+    var fieldValue2,
+      computedValue = createIterator(resultValue);
     try {
-      for (computedValueSecondary.s(); !(currentFieldValueQuaternary = computedValueSecondary.n()).done;) {
-        var fieldValue = currentFieldValueQuaternary.value;
+      for (computedValue.s(); !(fieldValue2 = computedValue.n()).done;) {
+        var fieldValue = fieldValue2.value;
         if (fieldValue && fieldValue.router) {
           var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
           if ("root" !== fieldValue.router) return selectedValue;
-          var computedValueTertiary: DynamicValue = handleActionSecondary(fieldValue.children, selectedValue);
-          if (computedValueTertiary) return computedValueTertiary;
+          var computedValue2 = handleAction(fieldValue.children, selectedValue);
+          if (computedValue2) return computedValue2;
         }
       }
-    } catch (currentFieldValueQuinary: DynamicValue) {
-      computedValueSecondary.e(currentFieldValueQuinary);
+    } catch (fieldValue) {
+      computedValue.e(fieldValue);
     } finally {
-      computedValueSecondary.f();
+      computedValue.f();
     }
     return "";
   };
-  return handleActionSecondary(inputValue, "") || "/dashboard";
+  return handleAction(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
   __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
-    var dataValueSecondary = dataValue.data,
-      userValue = dataValueSecondary.user,
-      rolesValue = dataValueSecondary.roles,
-      permissionsValue = dataValueSecondary.permissions,
-      selectedValueSecondary = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
+    var dataValue2 = dataValue.data,
+      userValue = dataValue2.user,
+      rolesValue = dataValue2.roles,
+      permissionsValue = dataValue2.permissions,
+      endpointMap = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
       hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
     if (__state.setUser(userValue), __state.setRoles(rolesValue), __state.setPermissions(permissionsValue || []), __state.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
       token: dataValue.data.token,
       expireAt: dataValue.data.expireAt
-    }), "Admin" === selectedValueSecondary) return request.clearAuthTokens(request.authModes.AUTH1), __state.$router.push("/project"), void __message.success(__state.$t("loginPage.logonSuccess"), 3);
-    "Admin" !== selectedValueSecondary && userValue.ProjectUUID && request.setAuthToken({
+    }), "Admin" === endpointMap) return request.clearAuthTokens(request.authModes.AUTH1), __state.$router.push("/project"), void __message.success(__state.$t("loginPage.logonSuccess"), 3);
+    "Admin" !== endpointMap && userValue.ProjectUUID && request.setAuthToken({
       token: userValue.ProjectUUID
     }, request.authModes.AUTH1);
-    hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? __state.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValueSecondary ? __state.$router.push("/dashboard") : __state.$router.push("/project");
+    hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? __state.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == endpointMap ? __state.$router.push("/dashboard") : __state.$router.push("/project");
     __message.success(__state.$t("loginPage.logonSuccess"), 3);
   } else __message.error(__state.$t("loginPage.logonFailed"), 3);
 }
 function GetSystemCas() {
-  var componentInstanceTertiary = __state;
-  systemApi.getSystemParams().then(function (responseSecondary?: DynamicValue) {
-    if (request.hasAuthToken() && null != responseSecondary.data.list.UserData) {
-      var userDataValue = responseSecondary.data.list.UserData,
-        userValueSecondary = userDataValue.user,
-        rolesValueSecondary = userDataValue.roles,
-        permissionsValueSecondary = userDataValue.permissions;
-      if (componentInstanceTertiary.setUser(userValueSecondary), componentInstanceTertiary.setRoles(rolesValueSecondary), componentInstanceTertiary.setPermissions(permissionsValueSecondary || []), componentInstanceTertiary.setRoutesConfig(userValueSecondary.Menu), menuStorage.saveMenuStorage(userValueSecondary.Menu), "Admin" == rolesValueSecondary[0].id) return request.clearAuthTokens(request.authModes.AUTH1), void componentInstanceTertiary.$router.push("/project");
-      "Admin" != rolesValueSecondary[0].id && userValueSecondary.ProjectUUID && request.setAuthToken({
-        token: userValueSecondary.ProjectUUID
+  var componentInstance = __state;
+  systemApi.getSystemParams().then(function (response) {
+    if (request.hasAuthToken() && null != response.data.list.UserData) {
+      var userDataValue = response.data.list.UserData,
+        userValue = userDataValue.user,
+        rolesValue = userDataValue.roles,
+        permissionsValue = userDataValue.permissions;
+      if (componentInstance.setUser(userValue), componentInstance.setRoles(rolesValue), componentInstance.setPermissions(permissionsValue || []), componentInstance.setRoutesConfig(userValue.Menu), menuStorage.saveMenuStorage(userValue.Menu), "Admin" == rolesValue[0].id) return request.clearAuthTokens(request.authModes.AUTH1), void componentInstance.$router.push("/project");
+      "Admin" != rolesValue[0].id && userValue.ProjectUUID && request.setAuthToken({
+        token: userValue.ProjectUUID
       }, request.authModes.AUTH1);
     }
   }).catch(function (rowValue?: DynamicValue) {});
@@ -268,9 +268,9 @@ __onMounted(function () {
   __state.isMobile && __state.$router.push("/loginPhone");
   __state.GetSystemCas();
   var cachedValue = localStorage.getItem("autologin"),
-    cachedValueSecondary = localStorage.getItem("User"),
-    cachedValueTertiary = localStorage.getItem("Password");
-  cachedValue && cachedValueSecondary && cachedValueTertiary && __state.autoLogin(cachedValueSecondary, cachedValueTertiary);
+    cachedValue2 = localStorage.getItem("User"),
+    cachedValue3 = localStorage.getItem("Password");
+  cachedValue && cachedValue2 && cachedValue3 && __state.autoLogin(cachedValue2, cachedValue3);
 })();
 defineExpose(__state);</script>
 <style src="@/styles/views/auth/Login.css"></style>

@@ -1,4 +1,4 @@
-// Package analysis —— ISMServer 逆向还原（码流处理工具）。
+// Package analysis —— FcxWeb 逆向还原（码流处理工具）。
 // 本文件依据 legacy/analysis/symbols.json 中 protocol/gb28281Server/analysis 包级符号
 // 还原 H.264/H.265 Annex-B 码流工具与视频分辨率解析；
 // 函数体为按 GB/T 28181 常见编解码惯例的推断实现（二进制确证函数名）。

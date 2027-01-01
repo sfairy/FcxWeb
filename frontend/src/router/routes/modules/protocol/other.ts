@@ -30,11 +30,11 @@ export const children: RouteRecordRaw[] = [
     }
     },
 {
-      path: "/Network/ISMNetwork",
+      path: "/Network/FcxWebNetwork",
       name: "组网",
-      component: () => import("@/views/protocol/IsmNetwork.vue"),
+      component: () => import("@/views/protocol/FcxWebNetwork.vue"),
       meta:     {
-      "name": "ISMNetwork",
+      "name": "FcxWebNetwork",
       "title": "组网",
       "parent": "Network",
       "hidden": false,

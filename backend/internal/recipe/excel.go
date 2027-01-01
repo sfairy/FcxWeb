@@ -1,4 +1,4 @@
-// Package recipe —— ISMServer 逆向还原（Excel.go）。
+// Package recipe —— FcxWeb 逆向还原（Excel.go）。
 // 配方 Excel 导入/导出与模板构建（不依赖第三方 xlsx 库，按 CSV 兼容的分隔文本行处理）。
 package recipe
 

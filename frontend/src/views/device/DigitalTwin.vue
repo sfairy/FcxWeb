@@ -126,7 +126,7 @@ import VueHoverMaskComponent from "@/components/common/VueHoverMask.vue";
 import * as routes from "@/constants/Routes";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import type { DynamicValue } from "@/types/dynamic";
-defineOptions({ name: "ISM3DAppList" });
+defineOptions({ name: "FcxWeb3DAppList" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const VueHoverMask = VueHoverMaskComponent;
@@ -150,13 +150,13 @@ const visible = __ref(undefined);
 const listIndex = __ref(undefined);
 const pagination = __ref(undefined);
 const modelList = __ref(undefined);
-function filterOption(fieldValueSecondary, descriptionValue) {
-  return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
+function filterOption(fieldValue, descriptionValue) {
+  return descriptionValue.description.indexOf(fieldValue) > -1;
 }
-function handleChange(itemValue, currentFieldValue, lengthValue) {
+function handleChange(itemValue, fieldValue, lengthValue) {
   __state.targetKeys = [];
-  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < __state.UserList.length; numericValueSecondary++) lengthValue[numericValue] == __state.UserList[numericValueSecondary].key && itemList.push(__state.UserList[numericValueSecondary]);
-  "right" == currentFieldValue ? __state.AddModelUser(itemList) : "left" == currentFieldValue && __state.DelModelUser(itemList);
+  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValue2 = 0; numericValue2 < __state.UserList.length; numericValue2++) lengthValue[numericValue] == __state.UserList[numericValue2].key && itemList.push(__state.UserList[numericValue2]);
+  "right" == fieldValue ? __state.AddModelUser(itemList) : "left" == fieldValue && __state.DelModelUser(itemList);
   __state.targetKeys = itemValue;
 }
 function ShowModelUser(fieldValue) {
@@ -183,12 +183,12 @@ function SystemUserList() {
   userAuthApi.systemDisplayUserList().then(function (response?: DynamicValue) {
     if (response.data.code == 0) {
       var localUserList = response.data.List || response.data.list || [];
-      for (var numericValueTertiary = 0; numericValueTertiary < localUserList.length; numericValueTertiary++) {
+      for (var numericValue = 0; numericValue < localUserList.length; numericValue++) {
         var entityRecord: Record<string, DynamicValue> = {
-          key: numericValueTertiary.toString(),
-          title: localUserList[numericValueTertiary].name,
-          uuid: localUserList[numericValueTertiary].uuid,
-          Username: localUserList[numericValueTertiary].Username,
+          key: numericValue.toString(),
+          title: localUserList[numericValue].name,
+          uuid: localUserList[numericValue].uuid,
+          Username: localUserList[numericValue].Username,
           chosen: 2 * Math.random() > 1
         };
         componentInstance.UserList.push(entityRecord);
@@ -222,18 +222,18 @@ function doWhat(resultValue) {
   __state.isEditStatus == 0 ? __state.addModel(resultValue) : __state.editModel();
 }
 function addModel(event) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   event.preventDefault();
   __state.AddModelForm.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
-      var entityRecordSecondary: Record<string, DynamicValue> = {
-          name: componentInstanceSecondary.AddModelForm.getFieldValue("name"),
-          description: componentInstanceSecondary.AddModelForm.getFieldValue("description"),
+      var entityRecord = {
+          name: componentInstance.AddModelForm.getFieldValue("name"),
+          description: componentInstance.AddModelForm.getFieldValue("description"),
           DisplayType: 2
         },
-        currentFieldValueSecondary = componentInstanceSecondary;
-      displayModelApi.displayModelAdd(entityRecordSecondary).then(function (responseSecondary?: DynamicValue) {
-        responseSecondary.data.code == 4002 ? (currentFieldValueSecondary.getModelList(), currentFieldValueSecondary.visible = false, __message.success(currentFieldValueSecondary.$t("displayModel3D.AddModelSuccess"), 3)) : responseSecondary.data.code == 4001 ? __message.error(currentFieldValueSecondary.$t("displayModel3D.ModelExist"), 3) : responseSecondary.data.code == 4003 ? __message.error(currentFieldValueSecondary.$t("displayModel3D.AddModelFailed"), 3) : responseSecondary.data.code == 4005 && __message.error(currentFieldValueSecondary.$t("displayModel3D.AppOutCount"), 3);
+        fieldValue = componentInstance;
+      displayModelApi.displayModelAdd(entityRecord).then(function (response) {
+        response.data.code == 4002 ? (fieldValue.getModelList(), fieldValue.visible = false, __message.success(fieldValue.$t("displayModel3D.AddModelSuccess"), 3)) : response.data.code == 4001 ? __message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 4003 ? __message.error(fieldValue.$t("displayModel3D.AddModelFailed"), 3) : response.data.code == 4005 && __message.error(fieldValue.$t("displayModel3D.AppOutCount"), 3);
       });
     }
   });
@@ -242,9 +242,9 @@ function showEditModel(recordItem, cellValue) {
   __state.visible = true;
   __state.isEditStatus = 1;
   __state.editIndex = cellValue;
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   setTimeout(function () {
-    componentInstanceTertiary.AddModelForm.setFieldsValue({
+    componentInstance.AddModelForm.setFieldsValue({
       name: recordItem.name,
       uuid: recordItem.uuid,
       description: recordItem.description
@@ -252,81 +252,81 @@ function showEditModel(recordItem, cellValue) {
   }, 300);
 }
 function editModel() {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-          uuid: componentInstanceQuaternary.AddModelForm.getFieldValue("uuid"),
+          uuid: componentInstance.AddModelForm.getFieldValue("uuid"),
           updateData: {
-            name: componentInstanceQuaternary.AddModelForm.getFieldValue("name"),
-            description: componentInstanceQuaternary.AddModelForm.getFieldValue("description")
+            name: componentInstance.AddModelForm.getFieldValue("name"),
+            description: componentInstance.AddModelForm.getFieldValue("description")
           }
         },
-        currentFieldValueTertiary = componentInstanceQuaternary;
-      displayModelApi.displayModelEdit(uuidRecord).then(function (responseTertiary?: DynamicValue) {
-        if (responseTertiary.data.code == 200) {
-          currentFieldValueTertiary.visible = false;
-          for (var numericValueQuaternary = 0; numericValueQuaternary < currentFieldValueTertiary.modelList.length; numericValueQuaternary++) if (currentFieldValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
-            currentFieldValueTertiary.modelList[numericValueQuaternary].name = uuidRecord.updateData.name;
-            currentFieldValueTertiary.modelList[numericValueQuaternary].description = uuidRecord.updateData.description;
+        fieldValue = componentInstance;
+      displayModelApi.displayModelEdit(uuidRecord).then(function (response) {
+        if (response.data.code == 200) {
+          fieldValue.visible = false;
+          for (var numericValue = 0; numericValue < fieldValue.modelList.length; numericValue++) if (fieldValue.modelList[numericValue].uuid == uuidRecord.uuid) {
+            fieldValue.modelList[numericValue].name = uuidRecord.updateData.name;
+            fieldValue.modelList[numericValue].description = uuidRecord.updateData.description;
             break;
           }
-          __message.success(currentFieldValueTertiary.$t("displayModel3D.EditModelSuccess"), 3);
-        } else responseTertiary.data.code == 4001 ? __message.error(currentFieldValueTertiary.$t("displayModel3D.ModelExist"), 3) : responseTertiary.data.code == 500 && __message.error(currentFieldValueTertiary.$t("displayModel3D.EditModelFailed"), 3);
+          __message.success(fieldValue.$t("displayModel3D.EditModelSuccess"), 3);
+        } else response.data.code == 4001 ? __message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 500 && __message.error(fieldValue.$t("displayModel3D.EditModelFailed"), 3);
       });
     }
   });
 }
-function DelModelUser(lengthValueSecondary) {
-  for (var componentInstanceQuinary = __state, secondaryUuidList: DynamicValue[] = [], numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) secondaryUuidList.push(lengthValueSecondary[numericValueQuinary].uuid);
+function DelModelUser(lengthValue) {
+  for (var componentInstance = __state, secondaryUuidList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) secondaryUuidList.push(lengthValue[numericValue].uuid);
   var displayuuidRecord: Record<string, DynamicValue> = {
     displayuuid: __state.selectDisplayUuid,
     users: secondaryUuidList
   };
   displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
-    componentInstanceQuinary.messageShowLoad = false;
-    componentInstanceQuinary.refIconLoading = false;
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
 function AddModelUser(payloadValue) {
-  var componentInstanceSenary = __state,
-    displayuuidRecordSecondary: Record<string, DynamicValue> = {
+  var componentInstance = __state,
+    displayuuidRecord = {
       displayuuid: __state.selectDisplayUuid,
       users: payloadValue
     };
-  displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function () {
-    componentInstanceSenary.messageShowLoad = false;
-    componentInstanceSenary.refIconLoading = false;
+  displayModelApi.modelAddUser(displayuuidRecord).finally(function () {
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
 function GetDisplayModelUser() {
-  var componentInstanceSeptenary = __state,
-    displayuuidRecordTertiary: Record<string, DynamicValue> = {
+  var componentInstance = __state,
+    displayuuidRecord = {
       displayuuid: __state.selectDisplayUuid
     };
-  displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuaternary?: DynamicValue) {
-    if (responseQuaternary.data.code == 200) {
-      for (var numericValueSenary = 0; numericValueSenary < (responseQuaternary.data.List || []).length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < componentInstanceSeptenary.UserList.length; numericValueSeptenary++) (responseQuaternary.data.List || [])[numericValueSenary].suuid == componentInstanceSeptenary.UserList[numericValueSeptenary].uuid && componentInstanceSeptenary.targetKeys.push(componentInstanceSeptenary.UserList[numericValueSeptenary].key);
+  displayModelApi.getModelUsers(displayuuidRecord).then(function (response) {
+    if (response.data.code == 200) {
+      for (var numericValue = 0; numericValue < (response.data.List || []).length; numericValue++) for (var numericValue2 = 0; numericValue2 < componentInstance.UserList.length; numericValue2++) (response.data.List || [])[numericValue].suuid == componentInstance.UserList[numericValue2].uuid && componentInstance.targetKeys.push(componentInstance.UserList[numericValue2].key);
     }
   }).finally(function () {
-    componentInstanceSeptenary.messageShowLoad = false;
-    componentInstanceSeptenary.refIconLoading = false;
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
-function delModel(fieldValueTertiary, fieldValueQuaternary) {
-  var componentInstanceOctonary = __state;
+function delModel(fieldValue, fieldValue2) {
+  var componentInstance = __state;
   __confirm({
-    title: componentInstanceOctonary.$t("displayModel3D.DelModelConfirm"),
-    okText: componentInstanceOctonary.$t("displayModel3D.ConfirmOk"),
+    title: componentInstance.$t("displayModel3D.DelModelConfirm"),
+    okText: componentInstance.$t("displayModel3D.ConfirmOk"),
     onOk: function () {
       var displayUidRecord: Record<string, DynamicValue> = {
-        displayUid: fieldValueTertiary
+        displayUid: fieldValue
       };
-      displayModelApi.displayModelDel(displayUidRecord).then(function (responseQuinary?: DynamicValue) {
-        responseQuinary.data.code == 200 ? (componentInstanceOctonary.getModelList(), __message.success(componentInstanceOctonary.$t("displayModel3D.DelModelSuccess"), 3)) : responseQuinary.data.code == 2004 ? __message.error(componentInstanceOctonary.$t("displayModel3D.modelHavedBind"), 3) : __message.error(componentInstanceOctonary.$t("displayModel3D.DelModelFailed"), 3);
+      displayModelApi.displayModelDel(displayUidRecord).then(function (response) {
+        response.data.code == 200 ? (componentInstance.getModelList(), __message.success(componentInstance.$t("displayModel3D.DelModelSuccess"), 3)) : response.data.code == 2004 ? __message.error(componentInstance.$t("displayModel3D.modelHavedBind"), 3) : __message.error(componentInstance.$t("displayModel3D.DelModelFailed"), 3);
       });
     },
-    cancelText: componentInstanceOctonary.$t("displayModel3D.ConfirmCancel"),
+    cancelText: componentInstance.$t("displayModel3D.ConfirmCancel"),
     onCancel: function () {}
   });
 }
@@ -335,21 +335,21 @@ function handleCancel() {
 }
 function getModelList() {
   __state.modelList = [];
-  var componentInstanceNonary = __state;
+  var componentInstance = __state;
   __state.loading = true;
   displayModelApi.displayModelList({
     DisplayType: 2
-  }).then(function (responseSenary?: DynamicValue) {
-    if (null != responseSenary.data.list) for (var numericValueOctonary = 0; numericValueOctonary < responseSenary.data.list.length; numericValueOctonary++) {
+  }).then(function (response) {
+    if (null != response.data.list) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
       var resultRecord: DynamicValue = {};
-      resultRecord.name = responseSenary.data.list[numericValueOctonary].name;
-      resultRecord.description = responseSenary.data.list[numericValueOctonary].description;
-      resultRecord.uuid = responseSenary.data.list[numericValueOctonary].displayUid;
-      "" == responseSenary.data.list[numericValueOctonary].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = responseSenary.data.list[numericValueOctonary].DisplayImage;
-      componentInstanceNonary.modelList.push(resultRecord);
+      resultRecord.name = response.data.list[numericValue].name;
+      resultRecord.description = response.data.list[numericValue].description;
+      resultRecord.uuid = response.data.list[numericValue].displayUid;
+      "" == response.data.list[numericValue].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = response.data.list[numericValue].DisplayImage;
+      componentInstance.modelList.push(resultRecord);
       resultRecord = {};
     }
-    componentInstanceNonary.loading = false;
+    componentInstance.loading = false;
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

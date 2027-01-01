@@ -15,7 +15,7 @@
 #include <sys/select.h>
 #include <unistd.h>
 
-typedef struct ism_v4l2_source {
+typedef struct fcxweb_v4l2_source {
     int fd;
     int width;
     int height;
@@ -25,9 +25,9 @@ typedef struct ism_v4l2_source {
         void *start;
         size_t length;
     } *bufs;
-} ism_v4l2_source;
+} fcxweb_v4l2_source;
 
-ism_v4l2_source *ism_v4l2_open(const char *dev, int width, int height, int fps) {
+fcxweb_v4l2_source *fcxweb_v4l2_open(const char *dev, int width, int height, int fps) {
     if (!dev) return NULL;
     int fd = open(dev, O_RDWR | O_NONBLOCK, 0);
     if (fd < 0) return NULL;
@@ -51,7 +51,7 @@ ism_v4l2_source *ism_v4l2_open(const char *dev, int width, int height, int fps) 
     req.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     req.memory = V4L2_MEMORY_MMAP;
     if (ioctl(fd, VIDIOC_REQBUFS, &req) < 0 || req.count < 1) { close(fd); return NULL; }
-    ism_v4l2_source *s = (ism_v4l2_source *)calloc(1, sizeof(*s));
+    fcxweb_v4l2_source *s = (fcxweb_v4l2_source *)calloc(1, sizeof(*s));
     if (!s) { close(fd); return NULL; }
     s->fd = fd;
     s->width = (int)fmt.fmt.pix.width;
@@ -76,7 +76,7 @@ ism_v4l2_source *ism_v4l2_open(const char *dev, int width, int height, int fps) 
     return s;
 }
 
-int ism_v4l2_read_frame(ism_v4l2_source *s, uint8_t *out, int cap) {
+int fcxweb_v4l2_read_frame(fcxweb_v4l2_source *s, uint8_t *out, int cap) {
     if (!s || !out || cap <= 0) return -1;
     fd_set fds;
     FD_ZERO(&fds);
@@ -96,7 +96,7 @@ int ism_v4l2_read_frame(ism_v4l2_source *s, uint8_t *out, int cap) {
     return n;
 }
 
-void ism_v4l2_close(ism_v4l2_source *s) {
+void fcxweb_v4l2_close(fcxweb_v4l2_source *s) {
     if (!s) return;
     int type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     ioctl(s->fd, VIDIOC_STREAMOFF, &type);

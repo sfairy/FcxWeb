@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AlarmCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（AlarmCtl.go）。
 // 报警查询辅助：HTTP 契约层，业务编排在 service 包（alarm_Service.go）。
 package controllers
 

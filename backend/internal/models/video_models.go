@@ -1,4 +1,4 @@
-// Package models —— ISMServer 逆向还原（视频扩展：国标码唯一性 / 启停 / 录像设置 / 分析模型）。
+// Package models —— FcxWeb 逆向还原（视频扩展：国标码唯一性 / 启停 / 录像设置 / 分析模型）。
 // 依据:
 //   - legacy/analysis/symbols.json（pclntab 确证 models.GBCodeExists、models.VideoStopOrStart、
 //     models.VideoRecordSettings、models.VideoUpdateAnalysisModels 四个包级符号）；

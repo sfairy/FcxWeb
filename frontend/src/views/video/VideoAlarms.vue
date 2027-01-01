@@ -85,17 +85,17 @@ const previewTitle = __ref(undefined);
 const pagination = __ref(undefined);
 const columnDefinitions = __ref(undefined);
 const columns = __computed(function () {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   return __state.columnDefinitions.map(function (entryItem?: DynamicValue) {
     return mergeRecords(mergeRecords({}, entryItem), {}, {
-      title: componentInstanceSecondary.$t(entryItem.titleKey)
+      title: componentInstance.$t(entryItem.titleKey)
     });
   });
 });
 function loadVideoDevices() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   videoApi.getVideoList().then(function (response?: DynamicValue) {
-    response.data && response.data.code === 0 && (componentInstanceTertiary.videoDevices = response.data.list || []);
+    response.data && response.data.code === 0 && (componentInstance.videoDevices = response.data.list || []);
   });
 }
 function getVideoUuid(recordItem) {
@@ -105,7 +105,7 @@ function getVideoName(recordData) {
   return recordData.Name || recordData.name || __state.getVideoUuid(recordData);
 }
 function queryAlarms() {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   if (__state.dateRange && __state.dateRange.length === 2) {
     __state.loading = true;
     var startTimeRecord: Record<string, DynamicValue> = {
@@ -113,13 +113,13 @@ function queryAlarms() {
       endTime: __state.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
       deviceList: __state.deviceList
     };
-    dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (responseSecondary?: DynamicValue) {
-      responseSecondary.data && responseSecondary.data.code === 0 ? componentInstanceQuaternary.dataSource = responseSecondary.data.list || [] : (componentInstanceQuaternary.dataSource = [], __message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed")));
+    dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (response) {
+      response.data && response.data.code === 0 ? componentInstance.dataSource = response.data.list || [] : (componentInstance.dataSource = [], __message.error(componentInstance.$t("VideoAlarm.queryFailed")));
     }).catch(function () {
-      componentInstanceQuaternary.dataSource = [];
-      __message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed"));
+      componentInstance.dataSource = [];
+      __message.error(componentInstance.$t("VideoAlarm.queryFailed"));
     }).finally(function () {
-      componentInstanceQuaternary.loading = false;
+      componentInstance.loading = false;
     });
   } else __message.warning(__state.$t("VideoAlarm.selectDate"));
 }
@@ -131,8 +131,8 @@ function resetQuery() {
 function formatTime(itemValue) {
   return itemValue ? computedValue(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
 }
-function translateClass(currentFieldValue) {
-  return i18nMessageUtils.translateLocalizedMessage(currentFieldValue, __getLocale());
+function translateClass(fieldValue) {
+  return i18nMessageUtils.translateLocalizedMessage(fieldValue, __getLocale());
 }
 function translateMessage(fieldValue) {
   return i18nMessageUtils.formatLocalizedMessage(fieldValue, __getLocale());
@@ -208,8 +208,8 @@ previewTitle.value = "";
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true,
-  showTotal: function (fieldValueSecondary?: DynamicValue) {
-    return "".concat(fieldValueSecondary, " ").concat(componentInstance.$t("VideoAlarm.records"));
+  showTotal: function (fieldValue) {
+    return "".concat(fieldValue, " ").concat(componentInstance.$t("VideoAlarm.records"));
   }
 };
 columnDefinitions.value = [{

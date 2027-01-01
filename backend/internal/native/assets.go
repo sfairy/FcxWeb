@@ -6,14 +6,14 @@ import (
 	"runtime"
 )
 
-// ResolveVendorBin 按优先级探测 vendorBin 资产：环境变量 ISM_VENDOR_BIN、
+// ResolveVendorBin 按优先级探测 vendorBin 资产：环境变量 FCXWEB_VENDOR_BIN、
 // 运行目录 vendorBin、仓库只读原项目 vendorBin（无软链耦合）。
 func ResolveVendorBin(baseDir, itemName string) string {
 	if baseDir == "" {
 		baseDir = "."
 	}
 	var candidates []string
-	if env := os.Getenv("ISM_VENDOR_BIN"); env != "" {
+	if env := os.Getenv("FCXWEB_VENDOR_BIN"); env != "" {
 		candidates = append(candidates, filepath.Join(env, itemName))
 	}
 	candidates = append(candidates,
@@ -29,14 +29,14 @@ func ResolveVendorBin(baseDir, itemName string) string {
 	return candidates[len(candidates)-1]
 }
 
-// ResolveYoloModelPath 按环境变量 ISM_YOLO_MODELS、运行目录 yolomodels 与
+// ResolveYoloModelPath 按环境变量 FCXWEB_YOLO_MODELS、运行目录 yolomodels 与
 // 原项目 yolomodels 顺序解析模型文件。
 func ResolveYoloModelPath(baseDir, itemName string) string {
 	if baseDir == "" {
 		baseDir = "."
 	}
 	var candidates []string
-	if env := os.Getenv("ISM_YOLO_MODELS"); env != "" {
+	if env := os.Getenv("FCXWEB_YOLO_MODELS"); env != "" {
 		candidates = append(candidates, filepath.Join(env, itemName))
 	}
 	candidates = append(candidates,

@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（ConnectionGuard.go）。
+// Package modbus —— FcxWeb 逆向还原（ConnectionGuard.go）。
 // Modbus 连接守卫（读写互斥 + 待写计数）与报文编解码工具。
 // CRC16 采用 Modbus 多项式 0xA001 查表实现，寄存器字节序为大端网络序。
 package modbus

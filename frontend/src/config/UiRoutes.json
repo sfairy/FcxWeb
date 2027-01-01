@@ -1704,10 +1704,10 @@
     ]
   },
   {
-    "router": "ISMScripts",
+    "router": "FcxWebScripts",
     "title": "系统脚本",
-    "path": "/ISMScripts",
-    "routePath": "/ISMScripts",
+    "path": "/FcxWebScripts",
+    "routePath": "/FcxWebScripts",
     "depth": 1,
     "parent": "root",
     "invisible": false,
@@ -2214,10 +2214,10 @@
     ]
   },
   {
-    "router": "ISMNetwork",
+    "router": "FcxWebNetwork",
     "title": "组网",
-    "path": "/Network/ISMNetwork",
-    "routePath": "/Network/ISMNetwork",
+    "path": "/Network/FcxWebNetwork",
+    "routePath": "/Network/FcxWebNetwork",
     "depth": 2,
     "parent": "Network",
     "invisible": false,

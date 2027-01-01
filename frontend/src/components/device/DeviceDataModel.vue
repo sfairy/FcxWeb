@@ -150,20 +150,20 @@ const DeviceSN = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const supportDeviceList = __ref(undefined);
 const selectionDataInfo = __ref(undefined);
-function setRowClassName(currentFieldValue, fieldValue) {
+function setRowClassName(fieldValue2, fieldValue) {
   return __state.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
 }
 function rowClick(entryValue, dataValue) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   return {
     on: {
       click: function () {
-        componentInstanceSecondary.selectionDataInfo = entryValue;
-        componentInstanceSecondary.selectedRowsIndex = dataValue;
+        componentInstance.selectionDataInfo = entryValue;
+        componentInstance.selectedRowsIndex = dataValue;
       },
       dblclick: function () {
-        componentInstanceSecondary.selectionDataInfo = entryValue;
-        componentInstanceSecondary.selectedRowsIndex = dataValue;
+        componentInstance.selectionDataInfo = entryValue;
+        componentInstance.selectedRowsIndex = dataValue;
       }
     }
   };
@@ -183,18 +183,18 @@ function onDataTableSelect(recordData, cellValue, rowValue) {
     -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
   }
 }
-function onDataTableSelectAll(payloadValue, lengthValue, lengthValueSecondary) {
+function onDataTableSelectAll(payloadValue, lengthValue, lengthValue2) {
   if (payloadValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
     -1 == __state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
-  } else for (var numericValueSecondary = 0; numericValueSecondary < lengthValueSecondary.length; numericValueSecondary++) {
-    var findDataTableSelectIndexValueSecondary = __state.findDataTableSelectIndex(lengthValueSecondary[numericValueSecondary].uuid);
-    -1 != findDataTableSelectIndexValueSecondary && __state.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
+  } else for (var numericValue2 = 0; numericValue2 < lengthValue2.length; numericValue2++) {
+    var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+    -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
   }
 }
-function getRealData(fieldValueSecondary) {
-  var componentInstanceTertiary = __state,
+function getRealData(fieldValue) {
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
-      uuid: fieldValueSecondary,
+      uuid: fieldValue,
       IsRemoveGW: __state.selectNodeInfo.IsRemoteGw,
       ProjectUuid: __state.selectNodeInfo.ProjectUUID
     };
@@ -202,147 +202,147 @@ function getRealData(fieldValueSecondary) {
   __state.messageShowLoad = true;
   __state.getReadDataResponse = false;
   monitorApi.fetchMonitorRealData(uuidRecord).then(function (response?: DynamicValue) {
-    if (componentInstanceTertiary.getReadDataResponse = true, componentInstanceTertiary.messageShowLoad = false, response.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < response.data.realData.length; numericValueTertiary++) {
+    if (componentInstance.getReadDataResponse = true, componentInstance.messageShowLoad = false, response.data.code == 0) for (var numericValue = 0; numericValue < response.data.realData.length; numericValue++) {
       var resultRecord: DynamicValue = {};
-      resultRecord.id = numericValueTertiary.toString();
-      resultRecord.name = response.data.realData[numericValueTertiary].name;
-      resultRecord.uuid = response.data.realData[numericValueTertiary].mduid;
-      resultRecord.unit = response.data.realData[numericValueTertiary].unit;
-      componentInstanceTertiary.dataSource.push(resultRecord);
+      resultRecord.id = numericValue.toString();
+      resultRecord.name = response.data.realData[numericValue].name;
+      resultRecord.uuid = response.data.realData[numericValue].mduid;
+      resultRecord.unit = response.data.realData[numericValue].unit;
+      componentInstance.dataSource.push(resultRecord);
       resultRecord = {};
     }
   });
 }
-function GetSystemData(fieldValueTertiary) {
-  var componentInstanceQuaternary = __state,
-    uuidRecordSecondary: Record<string, DynamicValue> = {
-      uuid: fieldValueTertiary
+function GetSystemData(fieldValue) {
+  var componentInstance = __state,
+    uuidRecord = {
+      uuid: fieldValue
     };
   __state.dataSource = [];
   __state.messageShowLoad = true;
   __state.getReadDataResponse = false;
-  systemApi.getSystemDataModel(uuidRecordSecondary).then(function (responseSecondary?: DynamicValue) {
-    if (componentInstanceQuaternary.getReadDataResponse = true, componentInstanceQuaternary.messageShowLoad = false, responseSecondary.data.code == 0) for (var numericValueQuaternary = 0; numericValueQuaternary < responseSecondary.data.list.length; numericValueQuaternary++) {
-      var resultRecordSecondary: DynamicValue = {};
-      resultRecordSecondary.id = numericValueQuaternary.toString();
-      resultRecordSecondary.name = responseSecondary.data.list[numericValueQuaternary].name;
-      resultRecordSecondary.uuid = responseSecondary.data.list[numericValueQuaternary].uuid;
-      resultRecordSecondary.unit = responseSecondary.data.list[numericValueQuaternary].unit;
-      componentInstanceQuaternary.dataSource.push(resultRecordSecondary);
-      resultRecordSecondary = {};
+  systemApi.getSystemDataModel(uuidRecord).then(function (response) {
+    if (componentInstance.getReadDataResponse = true, componentInstance.messageShowLoad = false, response.data.code == 0) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+      var resultRecord = {};
+      resultRecord.id = numericValue.toString();
+      resultRecord.name = response.data.list[numericValue].name;
+      resultRecord.uuid = response.data.list[numericValue].uuid;
+      resultRecord.unit = response.data.list[numericValue].unit;
+      componentInstance.dataSource.push(resultRecord);
+      resultRecord = {};
     }
   });
 }
-function GetDataModelData(fieldValueQuaternary) {
-  var componentInstanceQuinary = __state,
+function GetDataModelData(fieldValue) {
+  var componentInstance = __state,
     entityRecord: Record<string, DynamicValue> = {
-      type: fieldValueQuaternary
+      type: fieldValue
     };
   __state.dataSource = [];
   __state.messageShowLoad = true;
   __state.getReadDataResponse = false;
-  systemApi.getDataModelData(entityRecord).then(function (responseTertiary?: DynamicValue) {
-    if (componentInstanceQuinary.getReadDataResponse = true, componentInstanceQuinary.messageShowLoad = false, responseTertiary.data.code == 0) for (var numericValueQuinary = 0; numericValueQuinary < responseTertiary.data.list.length; numericValueQuinary++) {
-      var resultRecordTertiary: DynamicValue = {};
-      resultRecordTertiary.id = numericValueQuinary.toString();
-      resultRecordTertiary.name = responseTertiary.data.list[numericValueQuinary].name;
-      resultRecordTertiary.uuid = responseTertiary.data.list[numericValueQuinary].uuid;
-      resultRecordTertiary.unit = responseTertiary.data.list[numericValueQuinary].unit;
-      componentInstanceQuinary.dataSource.push(resultRecordTertiary);
-      resultRecordTertiary = {};
+  systemApi.getDataModelData(entityRecord).then(function (response) {
+    if (componentInstance.getReadDataResponse = true, componentInstance.messageShowLoad = false, response.data.code == 0) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+      var resultRecord = {};
+      resultRecord.id = numericValue.toString();
+      resultRecord.name = response.data.list[numericValue].name;
+      resultRecord.uuid = response.data.list[numericValue].uuid;
+      resultRecord.unit = response.data.list[numericValue].unit;
+      componentInstance.dataSource.push(resultRecord);
+      resultRecord = {};
     }
   });
 }
 function getMonitorTree() {
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   __state.deviceTreeData = [];
-  monitorApi.monitorTree().then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 0 && (componentInstanceSenary.deviceTreeData = null == responseQuaternary.data.list ? [] : responseQuaternary.data.list);
+  monitorApi.monitorTree().then(function (response) {
+    response.data.code == 0 && (componentInstance.deviceTreeData = null == response.data.list ? [] : response.data.list);
   });
 }
-function getDeviceDataModel(fieldValueQuinary) {
+function getDeviceDataModel(fieldValue) {
   var muidRecord: Record<string, DynamicValue> = {
-    muid: void 0 === fieldValueQuinary ? "" : fieldValueQuinary,
+    muid: void 0 === fieldValue ? "" : fieldValue,
     type: __state.DeviceType
   };
   __state.dataSource = [];
-  var componentInstanceSeptenary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (responseQuinary?: DynamicValue) {
-    if (componentInstanceSeptenary.messageShowLoad = false, null != responseQuinary.data.mibs && responseQuinary.data.mibs.length > 0) {
-      for (var resultRecordQuaternary: DynamicValue = {}, numericValueSenary = 0; numericValueSenary < responseQuinary.data.mibs.length; numericValueSenary++) {
-        resultRecordQuaternary.id = numericValueSenary.toString();
-        resultRecordQuaternary.name = responseQuinary.data.mibs[numericValueSenary].name;
-        resultRecordQuaternary.uuid = responseQuinary.data.mibs[numericValueSenary].uuid;
-        resultRecordQuaternary.unit = responseQuinary.data.mibs[numericValueSenary].unit;
-        componentInstanceSeptenary.dataSource.push(resultRecordQuaternary);
-        resultRecordQuaternary = {};
+  snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response) {
+    if (componentInstance.messageShowLoad = false, null != response.data.mibs && response.data.mibs.length > 0) {
+      for (var resultRecord = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
+        resultRecord.id = numericValue.toString();
+        resultRecord.name = response.data.mibs[numericValue].name;
+        resultRecord.uuid = response.data.mibs[numericValue].uuid;
+        resultRecord.unit = response.data.mibs[numericValue].unit;
+        componentInstance.dataSource.push(resultRecord);
+        resultRecord = {};
       }
     }
   });
 }
-function changeDataFromType(fieldValueSenary) {
+function changeDataFromType(fieldValue) {
   __state.dataSource = [];
-  __state.fromType = fieldValueSenary;
-  fieldValueSenary == 2 ? (__state.IsDevice = true, __state.getMonitorTree()) : fieldValueSenary == 1 ? __state.IsDevice = false : fieldValueSenary == 3 && __state.GetSystemData();
+  __state.fromType = fieldValue;
+  fieldValue == 2 ? (__state.IsDevice = true, __state.getMonitorTree()) : fieldValue == 1 ? __state.IsDevice = false : fieldValue == 3 && __state.GetSystemData();
 }
-function changeDeviceType(fieldValueSeptenary) {
+function changeDeviceType(fieldValue) {
   __state.dataSource = [];
   __state.IsDevice = false;
   __state.DeviceSN = "";
-  __state.DeviceType = fieldValueSeptenary;
-  fieldValueSeptenary != 6 && fieldValueSeptenary != 7 ? __state.getModelList() : __state.GetDataModelData(fieldValueSeptenary);
+  __state.DeviceType = fieldValue;
+  fieldValue != 6 && fieldValue != 7 ? __state.getModelList() : __state.GetDataModelData(fieldValue);
 }
 function getModelList() {
-  var componentInstanceOctonary = __state;
+  var componentInstance = __state;
   __state.modelList = [];
-  var entityRecordSecondary: Record<string, DynamicValue> = {
+  var entityRecord = {
     type: __state.DeviceType
   };
-  snmpApi.snmpmodellist(entityRecordSecondary).then(function (responseSenary?: DynamicValue) {
-    var resultRecordQuinary: DynamicValue = {};
-    if (null != responseSenary.data.list) {
-      for (var numericValueSeptenary = 0; numericValueSeptenary < responseSenary.data.list.length; numericValueSeptenary++) {
-        resultRecordQuinary.id = numericValueSeptenary;
-        resultRecordQuinary.uuid = responseSenary.data.list[numericValueSeptenary].uuid;
-        resultRecordQuinary.text = responseSenary.data.list[numericValueSeptenary].name;
-        componentInstanceOctonary.modelList.push(resultRecordQuinary);
-        resultRecordQuinary = {};
+  snmpApi.snmpmodellist(entityRecord).then(function (response) {
+    var resultRecord = {};
+    if (null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.id = numericValue;
+        resultRecord.uuid = response.data.list[numericValue].uuid;
+        resultRecord.text = response.data.list[numericValue].name;
+        componentInstance.modelList.push(resultRecord);
+        resultRecord = {};
       }
     }
   });
 }
 function getSupportDevice() {
-  var componentInstanceNonary = __state;
-  monitorApi.supportDevice().then(function (responseSeptenary?: DynamicValue) {
-    componentInstanceNonary.supportDeviceList = null == responseSeptenary.data.list ? [] : responseSeptenary.data.list;
-    var entityRecordTertiary: Record<string, DynamicValue> = {
+  var componentInstance = __state;
+  monitorApi.supportDevice().then(function (response) {
+    componentInstance.supportDeviceList = null == response.data.list ? [] : response.data.list;
+    var entityRecord = {
       type: 6,
-      name: componentInstanceNonary.$t("component.deviceDataModel.SystemVar")
+      name: componentInstance.$t("component.deviceDataModel.SystemVar")
     };
-    componentInstanceNonary.supportDeviceList.push(entityRecordTertiary);
-    var entityRecordQuaternary: Record<string, DynamicValue> = {
+    componentInstance.supportDeviceList.push(entityRecord);
+    var entityRecord2 = {
       type: 7,
-      name: componentInstanceNonary.$t("device.CustomDevice")
+      name: componentInstance.$t("device.CustomDevice")
     };
-    componentInstanceNonary.supportDeviceList.push(entityRecordQuaternary);
+    componentInstance.supportDeviceList.push(entityRecord2);
   });
 }
-function selectData(fieldValueOctonary) {
+function selectData(fieldValue) {
 
 }
-function SelectDevice(fieldValueNonary, $optionsValue) {
+function SelectDevice(fieldValue, $optionsValue) {
   __state.deviceName = $optionsValue.$options.propsData.title;
   __state.IsDevice = true;
   __state.dataSource = [];
-  __state.DeviceSN = fieldValueNonary;
+  __state.DeviceSN = fieldValue;
   __state.selectNodeInfo = $optionsValue.$options.propsData.dataRef.value;
-  __state.getRealData(fieldValueNonary);
+  __state.getRealData(fieldValue);
 }
-function changeDeviceModel(fieldValueDenary, fieldValueAuxiliary) {
+function changeDeviceModel(fieldValue, fieldValue2) {
   __state.dataSource = [];
-  __state.selectDataModelUUid = fieldValueDenary[0];
-  __state.getDeviceDataModel(fieldValueDenary[0]);
+  __state.selectDataModelUUid = fieldValue[0];
+  __state.getDeviceDataModel(fieldValue[0]);
 }
 function handleCancel() {
   __state.dataModelDialog = false;

@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（TransportTcp.go）。
+// Package fins —— FcxWeb 逆向还原（TransportTcp.go）。
 // 欧姆龙 FINS over TCP（Host Node 格式，8 字节头 + 载荷）。
 package fins
 

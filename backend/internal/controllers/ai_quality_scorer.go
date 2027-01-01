@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiQualityScorer.go）。
+// Package controllers —— FcxWeb 逆向还原（AiQualityScorer.go）。
 //
 // 依据 legacy/analysis/symbols.json：scoreAi2DPage / scoreAi2DLayout /
 // scoreAi2DColorAndFont / scoreAi2DVisualRichness / scoreAi2DTechnical /

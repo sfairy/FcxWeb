@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（MaintenanceCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（MaintenanceCtl.go）。
 // 工单/维修单/保养计划的 HTTP 契约层；状态机与规范化编排在 service 包。
 package controllers
 

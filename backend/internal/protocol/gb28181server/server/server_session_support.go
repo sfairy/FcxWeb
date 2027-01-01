@@ -99,7 +99,7 @@ func (server *Server) Records() *record.Store {
 	if store := serverRecords[server]; store != nil {
 		return store
 	}
-	dir := filepath.Join(os.TempDir(), "ismserver-gb28181-record-"+strconv.Itoa(server.cfg.SIPPort))
+	dir := filepath.Join(os.TempDir(), "fcxwebserver-gb28181-record-"+strconv.Itoa(server.cfg.SIPPort))
 	store, err := record.NewStore(dir, 7)
 	if err != nil {
 		return nil

@@ -159,22 +159,22 @@ const totalNodes = __computed(function () {
 function initCurrentProject() {
   var componentInstance = __state,
     selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
-    selectedValueSecondary = computedValue.get("ProjectName") || "";
+    endpointMap = computedValue.get("ProjectName") || "";
   componentInstance.projectUuid = selectedValue;
-  componentInstance.projectName = selectedValueSecondary;
+  componentInstance.projectName = endpointMap;
   projectApi.getProjectList().then(function (response?: DynamicValue) {
     var derivedList = (response.data && response.data.list ? response.data.list : []).map(function (entryItem?: DynamicValue) {
-      var selectedValueTertiary = entryItem.ProjectInfo || {};
+      var selectedValue = entryItem.ProjectInfo || {};
       return {
-        uuid: selectedValueTertiary.uuid || entryItem.uuid || "",
-        name: selectedValueTertiary.name || entryItem.name || ""
+        uuid: selectedValue.uuid || entryItem.uuid || "",
+        name: selectedValue.name || entryItem.name || ""
       };
-    }).filter(function (entryItemSecondary?: DynamicValue) {
-      return !!entryItemSecondary.uuid;
+    }).filter(function (entryItem) {
+      return !!entryItem.uuid;
     });
     componentInstance.projectUuid || derivedList.length !== 1 || (componentInstance.projectUuid = derivedList[0].uuid, componentInstance.projectName = derivedList[0].name);
-    var findValue = derivedList.find(function (entryItemTertiary?: DynamicValue) {
-      return entryItemTertiary.uuid === componentInstance.projectUuid;
+    var findValue = derivedList.find(function (entryItem) {
+      return entryItem.uuid === componentInstance.projectUuid;
     });
     findValue && findValue.name && (componentInstance.projectName = findValue.name);
     componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
@@ -189,47 +189,47 @@ function initCurrentProject() {
 function reload() {
   __state.initCurrentProject();
 }
-function loadConfig(fieldValueSecondary) {
-  var componentInstanceSecondary = __state;
-  componentInstanceSecondary.loading = true;
+function loadConfig(fieldValue) {
+  var componentInstance = __state;
+  componentInstance.loading = true;
   systemApi.projectMenuGet({
-    ProjectUuid: fieldValueSecondary
-  }).then(function (responseSecondary?: DynamicValue) {
-    var selectedValueQuaternary = responseSecondary.data || {};
-    if (selectedValueQuaternary.code == 0 || selectedValueQuaternary.code == 200) {
-      componentInstanceSecondary.configured = !!selectedValueQuaternary.configured;
-      var selectedValueQuinary = Array.isArray(selectedValueQuaternary.catalog) ? selectedValueQuaternary.catalog : [],
-        buildTreeValue = componentInstanceSecondary.buildTree(selectedValueQuinary, "");
-      componentInstanceSecondary.treeData = buildTreeValue.nodes;
-      componentInstanceSecondary.catalogNodes = buildTreeValue.count;
-      componentInstanceSecondary.configured && Array.isArray(selectedValueQuaternary.menus) ? componentInstanceSecondary.checkedKeys = selectedValueQuaternary.menus.slice() : componentInstanceSecondary.checkedKeys = componentInstanceSecondary.collectLeaves(buildTreeValue.nodes, []);
-      componentInstanceSecondary.halfKeys = [];
-      componentInstanceSecondary.dirty = false;
-    } else __message.error(componentInstanceSecondary.ui.loadFail);
+    ProjectUuid: fieldValue
+  }).then(function (response) {
+    var selectedValue = response.data || {};
+    if (selectedValue.code == 0 || selectedValue.code == 200) {
+      componentInstance.configured = !!selectedValue.configured;
+      var selectedValue2 = Array.isArray(selectedValue.catalog) ? selectedValue.catalog : [],
+        buildTreeValue = componentInstance.buildTree(selectedValue2, "");
+      componentInstance.treeData = buildTreeValue.nodes;
+      componentInstance.catalogNodes = buildTreeValue.count;
+      componentInstance.configured && Array.isArray(selectedValue.menus) ? componentInstance.checkedKeys = selectedValue.menus.slice() : componentInstance.checkedKeys = componentInstance.collectLeaves(buildTreeValue.nodes, []);
+      componentInstance.halfKeys = [];
+      componentInstance.dirty = false;
+    } else __message.error(componentInstance.ui.loadFail);
   }).catch(function () {
-    __message.error(componentInstanceSecondary.ui.loadFail);
+    __message.error(componentInstance.ui.loadFail);
   }).finally(function () {
-    componentInstanceSecondary.loading = false;
+    componentInstance.loading = false;
   });
 }
-function buildTree(itemValue, currentFieldValue) {
-  var componentInstanceTertiary = __state,
+function buildTree(itemValue, fieldValue) {
+  var componentInstance = __state,
     numericValue = 0,
     handleAction = function (fieldValue?: DynamicValue, entryValue?: DynamicValue) {
-      return (fieldValue || []).map(function (entryItemQuaternary?: DynamicValue) {
-        var selectedValueSenary = entryItemQuaternary.router || "",
-          selectedValueSeptenary = "root" === selectedValueSenary ? "" : entryValue ? entryValue + "/" + selectedValueSenary : "/" + selectedValueSenary,
-          computedValueTertiary = handleAction(entryItemQuaternary.children, selectedValueSeptenary);
-        return numericValue += selectedValueSeptenary ? 1 : 0, {
-          key: selectedValueSeptenary,
-          title: selectedValueSeptenary ? componentInstanceTertiary.menuLabel(selectedValueSeptenary, selectedValueSenary) : selectedValueSenary,
-          children: computedValueTertiary.length ? computedValueTertiary : void 0
+      return (fieldValue || []).map(function (entryItem) {
+        var selectedValue = entryItem.router || "",
+          selectedValue2 = "root" === selectedValue ? "" : entryValue ? entryValue + "/" + selectedValue : "/" + selectedValue,
+          computedValue = handleAction(entryItem.children, selectedValue2);
+        return numericValue += selectedValue2 ? 1 : 0, {
+          key: selectedValue2,
+          title: selectedValue2 ? componentInstance.menuLabel(selectedValue2, selectedValue) : selectedValue,
+          children: computedValue.length ? computedValue : void 0
         };
       });
     },
-    computedValueSecondary = handleAction(itemValue, currentFieldValue),
-    localValue = computedValueSecondary;
-  return computedValueSecondary.length === 1 && "" === computedValueSecondary[0].key && (localValue = computedValueSecondary[0].children || []), {
+    computedValue = handleAction(itemValue, fieldValue),
+    localValue = computedValue;
+  return computedValue.length === 1 && "" === computedValue[0].key && (localValue = computedValue[0].children || []), {
     nodes: localValue,
     count: numericValue
   };
@@ -239,7 +239,7 @@ function menuLabel(dataValue, optionValue) {
     textPayload = "";
   try {
     textPayload = __state.$t(loadMenuStorageValue);
-  } catch (currentFieldValueSecondary: DynamicValue) {
+  } catch (fieldValue) {
     textPayload = "";
   }
   return textPayload && textPayload !== loadMenuStorageValue ? textPayload : optionValue;
@@ -250,9 +250,9 @@ function onCheck(inputValue, halfCheckedKeysValue) {
   __state.dirty = true;
 }
 function collectLeaves(resultValue, pushValue) {
-  var componentInstanceQuaternary = __state;
-  return (resultValue || []).forEach(function (entryItemQuinary?: DynamicValue) {
-    entryItemQuinary.children && entryItemQuinary.children.length ? componentInstanceQuaternary.collectLeaves(entryItemQuinary.children, pushValue) : entryItemQuinary.key && pushValue.push(entryItemQuinary.key);
+  var componentInstance = __state;
+  return (resultValue || []).forEach(function (entryItem) {
+    entryItem.children && entryItem.children.length ? componentInstance.collectLeaves(entryItem.children, pushValue) : entryItem.key && pushValue.push(entryItem.key);
   }), pushValue;
 }
 function selectAll() {
@@ -266,34 +266,34 @@ function unselectAll() {
   __state.dirty = true;
 }
 function clearAll() {
-  var componentInstanceQuinary = __state;
-  componentInstanceQuinary.projectUuid && (componentInstanceQuinary.saving = true, systemApi.projectMenuSave({
-    ProjectUuid: componentInstanceQuinary.projectUuid,
+  var componentInstance = __state;
+  componentInstance.projectUuid && (componentInstance.saving = true, systemApi.projectMenuSave({
+    ProjectUuid: componentInstance.projectUuid,
     Menus: []
-  }).then(function (responseTertiary?: DynamicValue) {
-    !responseTertiary.data || responseTertiary.data.code != 0 && responseTertiary.data.code != 200 ? __message.error(componentInstanceQuinary.ui.saveFail) : (__message.success(componentInstanceQuinary.ui.clearOk), componentInstanceQuinary.loadConfig(componentInstanceQuinary.projectUuid));
+  }).then(function (response) {
+    !response.data || response.data.code != 0 && response.data.code != 200 ? __message.error(componentInstance.ui.saveFail) : (__message.success(componentInstance.ui.clearOk), componentInstance.loadConfig(componentInstance.projectUuid));
   }).catch(function () {
-    __message.error(componentInstanceQuinary.ui.saveFail);
+    __message.error(componentInstance.ui.saveFail);
   }).finally(function () {
-    componentInstanceQuinary.saving = false;
+    componentInstance.saving = false;
   }));
 }
 function save() {
-  var componentInstanceSenary = __state;
-  if (componentInstanceSenary.projectUuid) {
-    componentInstanceSenary.saving = true;
-    var derivedListSecondary = componentInstanceSenary.checkedKeys.concat(componentInstanceSenary.halfKeys).filter(function (entryItemSenary?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-      return !!entryItemSenary && itemIndexSecondary.indexOf(entryItemSenary) === itemIndex;
+  var componentInstance = __state;
+  if (componentInstance.projectUuid) {
+    componentInstance.saving = true;
+    var derivedList = componentInstance.checkedKeys.concat(componentInstance.halfKeys).filter(function (entryItem, itemIndex?: DynamicValue, itemIndex2) {
+      return !!entryItem && itemIndex2.indexOf(entryItem) === itemIndex;
     });
     systemApi.projectMenuSave({
-      ProjectUuid: componentInstanceSenary.projectUuid,
-      Menus: derivedListSecondary
-    }).then(function (responseQuaternary?: DynamicValue) {
-      !responseQuaternary.data || responseQuaternary.data.code != 0 && responseQuaternary.data.code != 200 ? __message.error(componentInstanceSenary.ui.saveFail) : (__message.success(componentInstanceSenary.ui.saveOk), componentInstanceSenary.dirty = false, componentInstanceSenary.configured = true);
+      ProjectUuid: componentInstance.projectUuid,
+      Menus: derivedList
+    }).then(function (response) {
+      !response.data || response.data.code != 0 && response.data.code != 200 ? __message.error(componentInstance.ui.saveFail) : (__message.success(componentInstance.ui.saveOk), componentInstance.dirty = false, componentInstance.configured = true);
     }).catch(function () {
-      __message.error(componentInstanceSenary.ui.saveFail);
+      __message.error(componentInstance.ui.saveFail);
     }).finally(function () {
-      componentInstanceSenary.saving = false;
+      componentInstance.saving = false;
     });
   }
 }

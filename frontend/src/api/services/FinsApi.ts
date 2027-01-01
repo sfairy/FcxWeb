@@ -3,42 +3,42 @@ import { mergeRecords } from "@/utils/common/collection"; // Recovered webpack m
 // Extracted shared module ea78
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-var handleAction: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.FINS_MODEL_ADD, request.httpMethods.POST, fieldValueSecondary);
+var handleAction: DynamicValue = function (fieldValue) {
+    return request.request(routes.FINS_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  handleActionSecondary: DynamicValue = function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  delFinsModel = function (itemValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_DEL, request.httpMethods.POST, itemValue);
   },
-  handleActionTertiary: DynamicValue = function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.FINS_MODEL_EDIT, request.httpMethods.POST, currentFieldValue);
+  editFinsModel = function (fieldValue) {
+    return request.request(routes.FINS_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getFinsModelList = function (fieldValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_LIST, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  addFinsData = function (entryValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  handleActionSenary: DynamicValue = function (dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  delFinsData = function (dataValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  handleActionSeptenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editFinsData = function (optionValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getFinsDataList = function (inputValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_LIST, request.httpMethods.POST, inputValue);
   },
-  handleActionNonary: DynamicValue = function (resultValue?: DynamicValue, cellValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  importFinsData = function (resultValue?: DynamicValue, cellValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
     var selectedValue: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     return request.request("".concat(routes.FINS_DATA_IMPORT, "/").concat(encodeURIComponent(resultValue)), request.httpMethods.POST, cellValue, mergeRecords({
       timeout: 120000
     }, selectedValue));
   };
 export { handleAction as addFinsModel };
-export { handleActionSecondary as delFinsModel };
-export { handleActionTertiary as editFinsModel };
-export { handleActionQuaternary as getFinsModelList };
-export { handleActionQuinary as addFinsData };
-export { handleActionSenary as delFinsData };
-export { handleActionSeptenary as editFinsData };
-export { handleActionOctonary as getFinsDataList };
-export { handleActionNonary as importFinsData };
+export { delFinsModel as delFinsModel };
+export { editFinsModel as editFinsModel };
+export { getFinsModelList as getFinsModelList };
+export { addFinsData as addFinsData };
+export { delFinsData as delFinsData };
+export { editFinsData as editFinsData };
+export { getFinsDataList as getFinsDataList };
+export { importFinsData as importFinsData };

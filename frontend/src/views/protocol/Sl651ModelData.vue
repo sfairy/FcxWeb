@@ -232,96 +232,96 @@ function close() {
   __state.visible = false;
 }
 function save() {
-  var componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if ((currentFieldValue = componentInstanceSecondary.form).name && /^[0-9A-Fa-f]{2}$/.test(currentFieldValue.identifier)) {
+          if ((fieldValue = componentInstance.form).name && /^[0-9A-Fa-f]{2}$/.test(fieldValue.identifier)) {
             loopCursor.next = 4;
             break;
           }
-          return __message.error(componentInstanceSecondary.$t("sl651.invalidPoint")), loopCursor.abrupt("return");
+          return __message.error(componentInstance.$t("sl651.invalidPoint")), loopCursor.abrupt("return");
         case 4:
-          if (componentInstanceSecondary.submitting = true, loopCursor.prev = 5, currentFieldValueSecondary = mergeRecords(mergeRecords({}, currentFieldValue), {}, {
-            muid: componentInstanceSecondary.$route.params.uid,
-            alarm: componentInstanceSecondary.alarmStatus,
-            record: componentInstanceSecondary.recordStatus,
-            identifier: currentFieldValue.identifier.toUpperCase(),
-            dataBytes: Number(currentFieldValue.dataBytes),
-            decimals: Number(currentFieldValue.decimals)
-          }), !componentInstanceSecondary.editing) {
+          if (componentInstance.submitting = true, loopCursor.prev = 5, fieldValue2 = mergeRecords(mergeRecords({}, fieldValue), {}, {
+            muid: componentInstance.$route.params.uid,
+            alarm: componentInstance.alarmStatus,
+            record: componentInstance.recordStatus,
+            identifier: fieldValue.identifier.toUpperCase(),
+            dataBytes: Number(fieldValue.dataBytes),
+            decimals: Number(fieldValue.decimals)
+          }), !componentInstance.editing) {
             loopCursor.next = 13;
             break;
           }
           return loopCursor.next = 10, sl651Api.editSL651Data({
-            muid: currentFieldValueSecondary.muid,
-            uuid: currentFieldValue.uuid,
-            data: currentFieldValueSecondary
+            muid: fieldValue2.muid,
+            uuid: fieldValue.uuid,
+            data: fieldValue2
           });
         case 10:
           loopCursor.t0 = loopCursor.sent;
           loopCursor.next = 16;
           break;
         case 13:
-          return loopCursor.next = 15, sl651Api.addSL651Data(currentFieldValueSecondary);
+          return loopCursor.next = 15, sl651Api.addSL651Data(fieldValue2);
         case 15:
           loopCursor.t0 = loopCursor.sent;
         case 16:
-          if (currentFieldValueTertiary = loopCursor.t0, (currentFieldValueQuaternary = currentFieldValueTertiary.data && currentFieldValueTertiary.data.code) === 200 || currentFieldValueQuaternary === 2002) {
+          if (fieldValue3 = loopCursor.t0, (fieldValue4 = fieldValue3.data && fieldValue3.data.code) === 200 || fieldValue4 === 2002) {
             loopCursor.next = 21;
             break;
           }
-          return __message.error(currentFieldValueTertiary.data && currentFieldValueTertiary.data.msg || componentInstanceSecondary.$t("sl651.saveFailed")), loopCursor.abrupt("return");
+          return __message.error(fieldValue3.data && fieldValue3.data.msg || componentInstance.$t("sl651.saveFailed")), loopCursor.abrupt("return");
         case 21:
-          return __message.success(componentInstanceSecondary.$t("sl651.saveSuccess")), componentInstanceSecondary.close(), loopCursor.next = 25, componentInstanceSecondary.load();
+          return __message.success(componentInstance.$t("sl651.saveSuccess")), componentInstance.close(), loopCursor.next = 25, componentInstance.load();
         case 25:
           loopCursor.next = 30;
           break;
         case 27:
           loopCursor.prev = 27;
           loopCursor.t1 = loopCursor.catch(5);
-          __message.error(componentInstanceSecondary.$t("sl651.saveFailed"));
+          __message.error(componentInstance.$t("sl651.saveFailed"));
         case 30:
-          return loopCursor.prev = 30, componentInstanceSecondary.submitting = false, loopCursor.finish(30);
+          return loopCursor.prev = 30, componentInstance.submitting = false, loopCursor.finish(30);
         case 33:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[5, 27, 30, 33]]);
+    }, resolveValue, null, [[5, 27, 30, 33]]);
   }))();
 }
 function remove(itemValue) {
-  var componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentFieldValueQuinary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorSecondary.prev = 0, loopCursorSecondary.next = 3, sl651Api.delSL651Data({
+          return loopCursor.prev = 0, loopCursor.next = 3, sl651Api.delSL651Data({
             uuid: itemValue
           });
         case 3:
-          if ((currentFieldValueQuinary = loopCursorSecondary.sent).data && currentFieldValueQuinary.data.code === 200) {
-            loopCursorSecondary.next = 7;
+          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+            loopCursor.next = 7;
             break;
           }
-          return __message.error(currentFieldValueQuinary.data && currentFieldValueQuinary.data.msg || componentInstanceTertiary.$t("sl651.deleteFailed")), loopCursorSecondary.abrupt("return");
+          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstanceTertiary.$t("sl651.deleteSuccess")), loopCursorSecondary.next = 10, componentInstanceTertiary.load();
+          return __message.success(componentInstance.$t("sl651.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
         case 10:
-          loopCursorSecondary.next = 15;
+          loopCursor.next = 15;
           break;
         case 12:
-          loopCursorSecondary.prev = 12;
-          loopCursorSecondary.t0 = loopCursorSecondary.catch(0);
-          __message.error(componentInstanceTertiary.$t("sl651.deleteFailed"));
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(0);
+          __message.error(componentInstance.$t("sl651.deleteFailed"));
         case 15:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueTertiary, null, [[0, 12]]);
+    }, resolveValue, null, [[0, 12]]);
   }))();
 }
 function back() {

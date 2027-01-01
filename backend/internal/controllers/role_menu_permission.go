@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（RoleMenuPermission.go）。
+// Package controllers —— FcxWeb 逆向还原（RoleMenuPermission.go）。
 // 角色-菜单-权限辅助：菜单目录读取、角色菜单过滤与权限展开。
 package controllers
 

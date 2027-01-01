@@ -1,7 +1,7 @@
 /*
- * h264_transcoder.c -- C ABI recovered from DWARF/symbol table of ISMServer/FcxServer.
+ * h264_transcoder.c -- C ABI recovered from DWARF/symbol table of FcxWeb/FcxServer.
  *
- * Production builds compile with -DISM_HAVE_X264 and link libx264 (pkg-config
+ * Production builds compile with -DFCXWEB_HAVE_X264 and link libx264 (pkg-config
  * x264 or 原项目/third_party/x264) to encode packed I420 frames into Annex-B
  * H.264 access units. Without libx264 the bridge validates parameters and
  * preserves already-coded Annex-B access units so local video still flows.
@@ -10,33 +10,33 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef ISM_HAVE_X264
+#ifdef FCXWEB_HAVE_X264
 #include <x264.h>
 #endif
 
-typedef struct ism_h264_transcoder {
+typedef struct fcxweb_h264_transcoder {
     int width;
     int height;
     int fps;
     int64_t frame_index;
-#ifdef ISM_HAVE_X264
+#ifdef FCXWEB_HAVE_X264
     x264_t *x264;
     x264_param_t param;
     x264_picture_t pic_in;
     x264_picture_t pic_out;
     int pic_ready;
 #endif
-} ism_h264_transcoder;
+} fcxweb_h264_transcoder;
 
-ism_h264_transcoder *ism_h264_transcoder_new(int width, int height, int fps) {
+fcxweb_h264_transcoder *fcxweb_h264_transcoder_new(int width, int height, int fps) {
     if (width <= 0 || height <= 0 || fps <= 0) return NULL;
     if ((width & 1) || (height & 1)) return NULL;
-    ism_h264_transcoder *t = (ism_h264_transcoder *)calloc(1, sizeof(*t));
+    fcxweb_h264_transcoder *t = (fcxweb_h264_transcoder *)calloc(1, sizeof(*t));
     if (!t) return NULL;
     t->width = width;
     t->height = height;
     t->fps = fps;
-#ifdef ISM_HAVE_X264
+#ifdef FCXWEB_HAVE_X264
     if (x264_param_default_preset(&t->param, "veryfast", "zerolatency") < 0) {
         free(t);
         return NULL;
@@ -65,8 +65,8 @@ ism_h264_transcoder *ism_h264_transcoder_new(int width, int height, int fps) {
     return t;
 }
 
-#ifdef ISM_HAVE_X264
-static int ism_h264_encode_x264(ism_h264_transcoder *t, const uint8_t *i420, int in_len,
+#ifdef FCXWEB_HAVE_X264
+static int fcxweb_h264_encode_x264(fcxweb_h264_transcoder *t, const uint8_t *i420, int in_len,
                                 uint8_t **out, int *out_len) {
     int ysize = t->width * t->height;
     int csize = (t->width / 2) * (t->height / 2);
@@ -103,7 +103,7 @@ static int ism_h264_encode_x264(ism_h264_transcoder *t, const uint8_t *i420, int
 }
 #endif
 
-int ism_h264_transcoder_transcode(ism_h264_transcoder *t,
+int fcxweb_h264_transcoder_transcode(fcxweb_h264_transcoder *t,
                                   const uint8_t *in, int in_len,
                                   uint8_t **out, int *out_len) {
     if (!t || !out || !out_len) return -1;
@@ -120,9 +120,9 @@ int ism_h264_transcoder_transcode(ism_h264_transcoder *t,
         t->frame_index++;
         return 0;
     }
-#ifdef ISM_HAVE_X264
+#ifdef FCXWEB_HAVE_X264
     if (t->x264) {
-        return ism_h264_encode_x264(t, in, in_len, out, out_len);
+        return fcxweb_h264_encode_x264(t, in, in_len, out, out_len);
     }
 #endif
     int payload = in_len;
@@ -136,9 +136,9 @@ int ism_h264_transcoder_transcode(ism_h264_transcoder *t,
     return 0;
 }
 
-void ism_h264_transcoder_free(ism_h264_transcoder *t) {
+void fcxweb_h264_transcoder_free(fcxweb_h264_transcoder *t) {
     if (!t) return;
-#ifdef ISM_HAVE_X264
+#ifdef FCXWEB_HAVE_X264
     if (t->pic_ready) x264_picture_clean(&t->pic_in);
     if (t->x264) x264_encoder_close(t->x264);
 #endif

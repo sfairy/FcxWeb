@@ -1,4 +1,4 @@
-// Package app —— ISMServer 启动装配（由原 main 包迁移，保留全部 init 语义）。
+// Package app —— FcxWeb 启动装配（由原 main 包迁移，保留全部 init 语义）。
 // 依据：
 //   - legacy/analysis/symbols.json：main.Open、main.main、main.debugServer、
 //     main.configureDeviceCertificateTLS、main.SoftAuthIsExpired；
@@ -125,10 +125,10 @@ func configureDeviceCertificateTLS() *tls.Config {
 	}
 }
 
-// debugServer 调试服务器：监听独立端口（ISM_DEBUG_PORT，默认 6060），
+// debugServer 调试服务器：监听独立端口（FCXWEB_DEBUG_PORT，默认 6060），
 // 提供健康检查与运行态探针。
 func debugServer() {
-	port := os.Getenv("ISM_DEBUG_PORT")
+	port := os.Getenv("FCXWEB_DEBUG_PORT")
 	if port == "" {
 		port = "6060"
 	}
@@ -175,7 +175,7 @@ func setupBeego() {
 	}
 	sessName := app.SessionName
 	if sessName == "" {
-		sessName = "ism_session"
+		sessName = "fcxweb_session"
 	}
 	newSess := func(prov string) bool {
 		beegoValue, err := session.GetProvider(prov)
@@ -202,10 +202,10 @@ func setupBeego() {
 	web.BConfig.WebConfig.Session.SessionProviderConfig = app.SessionProviderConfig
 
 	// 默认与前端构建产物/基线资源同进程托管（一体化部署，对齐原项目行为）：
-	//   ISM_STATIC_DIR  = 前端 static 目录（对外映射为 /static/**）；未设置时
+	//   FCXWEB_STATIC_DIR  = 前端 static 目录（对外映射为 /static/**）；未设置时
 	//                     依次探测 dist/frontend/static、frontend/static、static 等
-	//   ISM_ASSETS_DIR  = 可选，默认取 static 同级的 assets（映射 /assets/**）
-	//   ISM_FRONTEND_INDEX = 前端入口 HTML（SPA history 兜底）；未设置时按
+	//   FCXWEB_ASSETS_DIR  = 可选，默认取 static 同级的 assets（映射 /assets/**）
+	//   FCXWEB_FRONTEND_INDEX = 前端入口 HTML（SPA history 兜底）；未设置时按
 	//                     static 同级 index.html、views/index.html、index.html 探测
 	// 亦可通过 conf/app.conf 的 staticdir / assetsdir / frontendindex 显式覆盖。
 	staticDir := resolveStaticDir()
@@ -257,14 +257,14 @@ func Open(addr string, handler http.Handler) error {
 	return srv.ListenAndServe()
 }
 
-// Main 启动 ISMServer 主进程（由 cmd/ismserver 与根 main 调用）。
+// Main 启动 FcxWeb 主进程（由 cmd/fcxwebserver 与根 main 调用）。
 func Main() {
-	log.SetPrefix("[ISMServer] ")
+	log.SetPrefix("[FcxWeb] ")
 	log.SetFlags(log.LstdFlags | log.Lshortfile)
 	log.Printf("启动中…… compile=%s", compileDateTime)
 
 	// 配置目录可由环境变量覆盖（部署时也可直接使用 ./conf）
-	if mainValue := os.Getenv("ISM_CONF_DIR"); mainValue != "" {
+	if mainValue := os.Getenv("FCXWEB_CONF_DIR"); mainValue != "" {
 		config.SetConfDir(mainValue)
 	}
 	// 配置健康检查与 fsnotify 热加载

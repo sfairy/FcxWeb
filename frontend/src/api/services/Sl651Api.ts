@@ -3,35 +3,35 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as routes from "@/constants/Routes";
-var handleAction: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.SL651_MODEL_ADD, request.httpMethods.POST, fieldValueSecondary);
+var handleAction: DynamicValue = function (fieldValue) {
+    return request.request(routes.SL651_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  handleActionSecondary: DynamicValue = function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getSL651ModelList = function (itemValue?: DynamicValue) {
     return request.request(routes.SL651_MODEL_LIST, request.httpMethods.POST, itemValue);
   },
-  handleActionTertiary: DynamicValue = function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.SL651_MODEL_DEL, request.httpMethods.POST, currentFieldValue);
+  delSL651Model = function (fieldValue) {
+    return request.request(routes.SL651_MODEL_DEL, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editSL651Model = function (fieldValue?: DynamicValue) {
     return request.request(routes.SL651_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  addSL651Data = function (entryValue?: DynamicValue) {
     return request.request(routes.SL651_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  handleActionSenary: DynamicValue = function (dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  delSL651Data = function (dataValue?: DynamicValue) {
     return request.request(routes.SL651_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  handleActionSeptenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editSL651Data = function (optionValue?: DynamicValue) {
     return request.request(routes.SL651_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getSL651DataList = function (inputValue?: DynamicValue) {
     return request.request(routes.SL651_DATA_LIST, request.httpMethods.POST, inputValue);
   };
 export { handleAction as addSL651Model };
-export { handleActionSecondary as getSL651ModelList };
-export { handleActionTertiary as delSL651Model };
-export { handleActionQuaternary as editSL651Model };
-export { handleActionQuinary as addSL651Data };
-export { handleActionSenary as delSL651Data };
-export { handleActionSeptenary as editSL651Data };
-export { handleActionOctonary as getSL651DataList };
+export { getSL651ModelList as getSL651ModelList };
+export { delSL651Model as delSL651Model };
+export { editSL651Model as editSL651Model };
+export { addSL651Data as addSL651Data };
+export { delSL651Data as delSL651Data };
+export { editSL651Data as editSL651Data };
+export { getSL651DataList as getSL651DataList };

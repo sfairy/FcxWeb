@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiHelpCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（AiHelpCtl.go）。
 //
 // 依据 legacy/analysis/symbols.json：AI 帮助助手编排（知识库加载、两遍问答、
 // 数据查询执行入口）。本文件只含帮助聊天编排辅助；

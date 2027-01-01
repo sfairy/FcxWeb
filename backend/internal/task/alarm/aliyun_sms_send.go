@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（AliyunSms.go 补充：阿里云短信发送）。
+// Package alarm —— FcxWeb 逆向还原（AliyunSms.go 补充：阿里云短信发送）。
 // 阿里云短信按官方签名规则做 HMAC-SHA1 签名（此处仅使用标准库 crypto/hmac + sha1）。
 package alarm
 
@@ -103,7 +103,7 @@ func (aliyunSms *AliyunSms) SendAliyunSmsTest(phone string) (bool, string) {
 	if strings.TrimSpace(phone) == "" {
 		return false, "测试号码为空"
 	}
-	return aliyunSms.SendAliyunSms(phone, "测试短信", map[string]string{"content": "ISMServer 短信通道连通性测试"})
+	return aliyunSms.SendAliyunSms(phone, "测试短信", map[string]string{"content": "FcxWeb 短信通道连通性测试"})
 }
 
 // mergeTemplateParams 合并模板变量与正文，保证 JSON 可序列化。

@@ -25,8 +25,8 @@ var widthRecord: Record<string, DynamicValue> = {
 function cloneValue(this: DynamicValue, itemValue?: DynamicValue) {
   return itemValue ? JSON.parse(JSON.stringify(itemValue)) : itemValue;
 }
-function isFiniteResult(this: DynamicValue, currentFieldValue?: DynamicValue, fieldValue?: DynamicValue) {
-  var numericValue = Number(currentFieldValue);
+function isFiniteResult(this: DynamicValue, fieldValue2, fieldValue?: DynamicValue) {
+  var numericValue = Number(fieldValue2);
   return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
 function createResult(this: DynamicValue, anchorValue?: DynamicValue, getFreeformRectValue?: DynamicValue) {
@@ -58,9 +58,9 @@ function resolveValue(this: DynamicValue, rectValue?: DynamicValue, leftValue?: 
     return rectValue.rect[entryItem] === leftValue[entryItem];
   }) || (rectValue.rect = mergeRecords({}, leftValue), rectValue.element.style.left = "".concat(leftValue.left, "px"), rectValue.element.style.top = "".concat(leftValue.top, "px"), rectValue.element.style.width = "".concat(leftValue.width, "px"), rectValue.element.style.height = "".concat(leftValue.height, "px"));
 }
-function addEventListenerResult(this: DynamicValue, styleValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueSecondary = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
-    selectedValueTertiary = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
+function addEventListenerResult(this: DynamicValue, styleValue?: DynamicValue) {
+  var endpointMap = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
+    selectedValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
   if (!styleValue || "undefined" == typeof document) return {
     update: function (this: DynamicValue) {},
     resize: function (this: DynamicValue) {},
@@ -78,9 +78,9 @@ function addEventListenerResult(this: DynamicValue, styleValue?: DynamicValue, _
   styleValue.appendChild(createElementValue);
   var itemList: DynamicValue[] = [],
     literalValue: DynamicValue = null,
-    literalValueSecondary: DynamicValue = null,
+    literalValue2 = null,
     flagValue = false,
-    literalValueTertiary: DynamicValue = null,
+    literalValue3 = null,
     handleAction = function (this: DynamicValue, event?: DynamicValue, elementValue?: DynamicValue, entryValue?: DynamicValue) {
       literalValue && literalValue();
       event.preventDefault();
@@ -93,18 +93,18 @@ function addEventListenerResult(this: DynamicValue, styleValue?: DynamicValue, _
           width: parseFloat(elementValue.element.style.width) || widthRecord.width,
           height: parseFloat(elementValue.element.style.height) || widthRecord.height
         },
-        handleActionSenary = function (this: DynamicValue, eventInfo?: DynamicValue) {
+        handleAction = function (this: DynamicValue, eventInfo?: DynamicValue) {
           var computedValue = eventInfo.clientX - clientXValue,
-            computedValueSecondary = eventInfo.clientY - clientYValue,
-            selectedValueQuinary = "move" === entryValue ? mergeRecords(mergeRecords({}, leftRecord), {}, {
+            computedValue2 = eventInfo.clientY - clientYValue,
+            selectedValue = "move" === entryValue ? mergeRecords(mergeRecords({}, leftRecord), {}, {
               left: leftRecord.left + computedValue,
-              top: leftRecord.top + computedValueSecondary
+              top: leftRecord.top + computedValue2
             }) : mergeRecords(mergeRecords({}, leftRecord), {}, {
               width: Math.max(80, leftRecord.width + computedValue),
-              height: Math.max(80, leftRecord.height + computedValueSecondary)
+              height: Math.max(80, leftRecord.height + computedValue2)
             });
           void function (this: DynamicValue, imageValue?: DynamicValue, itemIndex?: DynamicValue) {
-            var computedValueTertiary = mergeRecords(mergeRecords({}, imageValue.image), {}, {
+            var computedValue = mergeRecords(mergeRecords({}, imageValue.image), {}, {
               anchor: mergeRecords(mergeRecords({}, imageValue.image.anchor), {}, {
                 freeform: true,
                 left: itemIndex.left,
@@ -113,239 +113,239 @@ function addEventListenerResult(this: DynamicValue, styleValue?: DynamicValue, _
                 height: itemIndex.height
               })
             });
-            imageValue.image = "function" == typeof selectedValueTertiary.onChange && selectedValueTertiary.onChange(cloneValue(computedValueTertiary), itemIndex) || computedValueTertiary;
+            imageValue.image = "function" == typeof selectedValue.onChange && selectedValue.onChange(cloneValue(computedValue), itemIndex) || computedValue;
             resolveValue(imageValue, itemIndex);
-          }(elementValue, selectedValueQuinary);
+          }(elementValue, selectedValue);
         },
-        handleActionSeptenary = function (this: DynamicValue) {
-          document.removeEventListener("pointermove", handleActionSenary);
-          document.removeEventListener("pointerup", handleActionSeptenary);
-          document.removeEventListener("pointercancel", handleActionSeptenary);
-          literalValue === handleActionSeptenary && (literalValue = null);
+        handleAction2 = function (this: DynamicValue) {
+          document.removeEventListener("pointermove", handleAction);
+          document.removeEventListener("pointerup", handleAction2);
+          document.removeEventListener("pointercancel", handleAction2);
+          literalValue === handleAction2 && (literalValue = null);
         };
-      document.addEventListener("pointermove", handleActionSenary);
-      document.addEventListener("pointerup", handleActionSeptenary, {
+      document.addEventListener("pointermove", handleAction);
+      document.addEventListener("pointerup", handleAction2, {
         once: true
       });
-      document.addEventListener("pointercancel", handleActionSeptenary, {
+      document.addEventListener("pointercancel", handleAction2, {
         once: true
       });
-      literalValue = handleActionSeptenary;
+      literalValue = handleAction2;
     },
-    handleActionSecondary = function (this: DynamicValue) {
+    handleAction2 = function (this: DynamicValue) {
       literalValue && literalValue();
       itemList = [];
       createElementValue.innerHTML = "";
     },
-    handleActionTertiary = function (this: DynamicValue) {
-      flagValue || (createElementValue.parentNode || styleValue.appendChild(createElementValue), itemList.forEach(function (this: DynamicValue, entryItemSecondary?: DynamicValue) {
-        return resolveValue(entryItemSecondary, createResult(entryItemSecondary.image, selectedValueTertiary));
+    handleAction3 = function (this: DynamicValue) {
+      flagValue || (createElementValue.parentNode || styleValue.appendChild(createElementValue), itemList.forEach(function (this: DynamicValue, entryItem) {
+        return resolveValue(entryItem, createResult(entryItem.image, selectedValue));
       }));
     },
-    handleActionQuaternary = function (this: DynamicValue, dataValue?: DynamicValue) {
-      flagValue || (handleActionSecondary(), itemList = (Array.isArray(dataValue) ? dataValue : []).filter(function (this: DynamicValue, entryItemTertiary?: DynamicValue) {
-        return entryItemTertiary && entryItemTertiary.dataUrl;
-      }).map(function (this: DynamicValue, entryItemQuaternary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-        return function (this: DynamicValue, recordItemSecondary?: DynamicValue, itemIndexTertiary?: DynamicValue) {
-          var selectedValueSenary = recordItemSecondary && recordItemSecondary.anchor ? recordItemSecondary.anchor : {};
-          return mergeRecords(mergeRecords({}, cloneValue(recordItemSecondary || {})), {}, {
-            id: recordItemSecondary && recordItemSecondary.id ? recordItemSecondary.id : "image-".concat(Date.now(), "-").concat(itemIndexTertiary),
-            dataUrl: recordItemSecondary && recordItemSecondary.dataUrl ? recordItemSecondary.dataUrl : "",
-            name: recordItemSecondary && recordItemSecondary.name ? recordItemSecondary.name : "图片 ".concat(itemIndexTertiary + 1),
+    handleAction4 = function (this: DynamicValue, dataValue?: DynamicValue) {
+      flagValue || (handleAction2(), itemList = (Array.isArray(dataValue) ? dataValue : []).filter(function (this: DynamicValue, entryItem) {
+        return entryItem && entryItem.dataUrl;
+      }).map(function (this: DynamicValue, entryItem, itemIndex) {
+        return function (this: DynamicValue, recordItem, itemIndex) {
+          var selectedValue = recordItem && recordItem.anchor ? recordItem.anchor : {};
+          return mergeRecords(mergeRecords({}, cloneValue(recordItem || {})), {}, {
+            id: recordItem && recordItem.id ? recordItem.id : "image-".concat(Date.now(), "-").concat(itemIndex),
+            dataUrl: recordItem && recordItem.dataUrl ? recordItem.dataUrl : "",
+            name: recordItem && recordItem.name ? recordItem.name : "图片 ".concat(itemIndex + 1),
             anchor: {
-              row: Math.max(isFiniteResult(selectedValueSenary.row, 4), 0),
-              column: Math.max(isFiniteResult(selectedValueSenary.column, 0), 0),
-              rowSpan: Math.max(isFiniteResult(selectedValueSenary.rowSpan, 6), 1),
-              columnSpan: Math.max(isFiniteResult(selectedValueSenary.columnSpan, 4), 1),
-              freeform: Boolean(selectedValueSenary.freeform),
-              left: isFiniteResult(selectedValueSenary.left, 16),
-              top: isFiniteResult(selectedValueSenary.top, 16),
-              width: Math.max(isFiniteResult(selectedValueSenary.width, widthRecord.width), 80),
-              height: Math.max(isFiniteResult(selectedValueSenary.height, widthRecord.height), 80)
+              row: Math.max(isFiniteResult(selectedValue.row, 4), 0),
+              column: Math.max(isFiniteResult(selectedValue.column, 0), 0),
+              rowSpan: Math.max(isFiniteResult(selectedValue.rowSpan, 6), 1),
+              columnSpan: Math.max(isFiniteResult(selectedValue.columnSpan, 4), 1),
+              freeform: Boolean(selectedValue.freeform),
+              left: isFiniteResult(selectedValue.left, 16),
+              top: isFiniteResult(selectedValue.top, 16),
+              width: Math.max(isFiniteResult(selectedValue.width, widthRecord.width), 80),
+              height: Math.max(isFiniteResult(selectedValue.height, widthRecord.height), 80)
             }
           });
-        }(entryItemQuaternary, itemIndexSecondary);
-      }).map(function (this: DynamicValue, entryItemQuinary?: DynamicValue) {
-        return function (this: DynamicValue, appendChildValue?: DynamicValue, recordData?: DynamicValue, itemIndexQuaternary?: DynamicValue, itemIndexQuinary?: DynamicValue, itemIndexSenary?: DynamicValue) {
-          var createElementValueSecondary = document.createElement("div");
-          createElementValueSecondary.className = "report-image-overlay-item";
-          createElementValueSecondary.dataset.imageId = recordData.id;
-          createElementValueSecondary.style.position = "absolute";
-          createElementValueSecondary.style.boxSizing = "border-box";
-          createElementValueSecondary.style.left = "".concat(itemIndexQuaternary.left, "px");
-          createElementValueSecondary.style.top = "".concat(itemIndexQuaternary.top, "px");
-          createElementValueSecondary.style.width = "".concat(itemIndexQuaternary.width, "px");
-          createElementValueSecondary.style.height = "".concat(itemIndexQuaternary.height, "px");
-          createElementValueSecondary.style.overflow = "hidden";
-          itemIndexQuinary && (createElementValueSecondary.style.background = "#fff", createElementValueSecondary.style.border = "1px solid #bcc8d0", createElementValueSecondary.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.08)");
-          var createElementValueTertiary = document.createElement("img");
-          createElementValueTertiary.src = recordData.dataUrl;
-          createElementValueTertiary.alt = recordData.name || "报表图片";
-          createElementValueTertiary.draggable = false;
-          createElementValueTertiary.style.display = "block";
-          createElementValueTertiary.style.width = "100%";
-          createElementValueTertiary.style.height = "100%";
-          createElementValueTertiary.style.objectFit = "contain";
-          createElementValueSecondary.appendChild(createElementValueTertiary);
+        }(entryItem, itemIndex);
+      }).map(function (this: DynamicValue, entryItem) {
+        return function (this: DynamicValue, appendChildValue?: DynamicValue, recordData?: DynamicValue, itemIndex, itemIndex2, itemIndex3) {
+          var createElementValue = document.createElement("div");
+          createElementValue.className = "report-image-overlay-item";
+          createElementValue.dataset.imageId = recordData.id;
+          createElementValue.style.position = "absolute";
+          createElementValue.style.boxSizing = "border-box";
+          createElementValue.style.left = "".concat(itemIndex.left, "px");
+          createElementValue.style.top = "".concat(itemIndex.top, "px");
+          createElementValue.style.width = "".concat(itemIndex.width, "px");
+          createElementValue.style.height = "".concat(itemIndex.height, "px");
+          createElementValue.style.overflow = "hidden";
+          itemIndex2 && (createElementValue.style.background = "#fff", createElementValue.style.border = "1px solid #bcc8d0", createElementValue.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.08)");
+          var createElementValue2 = document.createElement("img");
+          createElementValue2.src = recordData.dataUrl;
+          createElementValue2.alt = recordData.name || "报表图片";
+          createElementValue2.draggable = false;
+          createElementValue2.style.display = "block";
+          createElementValue2.style.width = "100%";
+          createElementValue2.style.height = "100%";
+          createElementValue2.style.objectFit = "contain";
+          createElementValue.appendChild(createElementValue2);
           var imageRecord: Record<string, DynamicValue> = {
             image: recordData,
-            element: createElementValueSecondary
+            element: createElementValue
           };
-          if (itemIndexQuinary) {
-            createElementValueSecondary.style.pointerEvents = "auto";
-            var createElementValueQuaternary = document.createElement("div");
-            createElementValueQuaternary.textContent = recordData.name || "图片";
-            createElementValueQuaternary.style.position = "absolute";
-            createElementValueQuaternary.style.zIndex = "2";
-            createElementValueQuaternary.style.top = "0";
-            createElementValueQuaternary.style.left = "0";
-            createElementValueQuaternary.style.right = "0";
-            createElementValueQuaternary.style.height = "25px";
-            createElementValueQuaternary.style.padding = "0 28px 0 7px";
-            createElementValueQuaternary.style.boxSizing = "border-box";
-            createElementValueQuaternary.style.overflow = "hidden";
-            createElementValueQuaternary.style.background = "rgba(255, 255, 255, 0.92)";
-            createElementValueQuaternary.style.borderBottom = "1px solid #e6eaf0";
-            createElementValueQuaternary.style.color = "#52606d";
-            createElementValueQuaternary.style.fontSize = "11px";
-            createElementValueQuaternary.style.lineHeight = "25px";
-            createElementValueQuaternary.style.cursor = "move";
-            createElementValueQuaternary.style.userSelect = "none";
-            createElementValueSecondary.appendChild(createElementValueQuaternary);
-            var createElementValueQuinary = document.createElement("button");
-            createElementValueQuinary.type = "button";
-            createElementValueQuinary.title = "删除图片";
-            createElementValueQuinary.textContent = "×";
-            createElementValueQuinary.style.position = "absolute";
-            createElementValueQuinary.style.zIndex = "4";
-            createElementValueQuinary.style.top = "1px";
-            createElementValueQuinary.style.right = "3px";
-            createElementValueQuinary.style.width = "21px";
-            createElementValueQuinary.style.height = "21px";
-            createElementValueQuinary.style.padding = "0";
-            createElementValueQuinary.style.border = "0";
-            createElementValueQuinary.style.background = "transparent";
-            createElementValueQuinary.style.color = "#8c8c8c";
-            createElementValueQuinary.style.fontSize = "17px";
-            createElementValueQuinary.style.cursor = "pointer";
-            createElementValueQuinary.addEventListener("pointerdown", function (this: DynamicValue, eventPayload?: DynamicValue) {
+          if (itemIndex2) {
+            createElementValue.style.pointerEvents = "auto";
+            var createElementValue3 = document.createElement("div");
+            createElementValue3.textContent = recordData.name || "图片";
+            createElementValue3.style.position = "absolute";
+            createElementValue3.style.zIndex = "2";
+            createElementValue3.style.top = "0";
+            createElementValue3.style.left = "0";
+            createElementValue3.style.right = "0";
+            createElementValue3.style.height = "25px";
+            createElementValue3.style.padding = "0 28px 0 7px";
+            createElementValue3.style.boxSizing = "border-box";
+            createElementValue3.style.overflow = "hidden";
+            createElementValue3.style.background = "rgba(255, 255, 255, 0.92)";
+            createElementValue3.style.borderBottom = "1px solid #e6eaf0";
+            createElementValue3.style.color = "#52606d";
+            createElementValue3.style.fontSize = "11px";
+            createElementValue3.style.lineHeight = "25px";
+            createElementValue3.style.cursor = "move";
+            createElementValue3.style.userSelect = "none";
+            createElementValue.appendChild(createElementValue3);
+            var createElementValue4 = document.createElement("button");
+            createElementValue4.type = "button";
+            createElementValue4.title = "删除图片";
+            createElementValue4.textContent = "×";
+            createElementValue4.style.position = "absolute";
+            createElementValue4.style.zIndex = "4";
+            createElementValue4.style.top = "1px";
+            createElementValue4.style.right = "3px";
+            createElementValue4.style.width = "21px";
+            createElementValue4.style.height = "21px";
+            createElementValue4.style.padding = "0";
+            createElementValue4.style.border = "0";
+            createElementValue4.style.background = "transparent";
+            createElementValue4.style.color = "#8c8c8c";
+            createElementValue4.style.fontSize = "17px";
+            createElementValue4.style.cursor = "pointer";
+            createElementValue4.addEventListener("pointerdown", function (this: DynamicValue, eventPayload?: DynamicValue) {
               eventPayload.preventDefault();
               eventPayload.stopPropagation();
-              itemIndexSenary.onRemove && itemIndexSenary.onRemove(imageRecord.image);
+              itemIndex3.onRemove && itemIndex3.onRemove(imageRecord.image);
             });
-            createElementValueSecondary.appendChild(createElementValueQuinary);
-            var createElementValueSenary = document.createElement("div");
-            createElementValueSenary.style.position = "absolute";
-            createElementValueSenary.style.zIndex = "3";
-            createElementValueSenary.style.right = "1px";
-            createElementValueSenary.style.bottom = "1px";
-            createElementValueSenary.style.width = "15px";
-            createElementValueSenary.style.height = "15px";
-            createElementValueSenary.style.background = "linear-gradient(135deg, transparent 48%, #1677ff 49%, #1677ff 58%, transparent 59%), linear-gradient(135deg, transparent 63%, #1677ff 64%, #1677ff 73%, transparent 74%)";
-            createElementValueSenary.style.cursor = "nwse-resize";
-            createElementValueSenary.style.userSelect = "none";
-            createElementValueSecondary.appendChild(createElementValueSenary);
+            createElementValue.appendChild(createElementValue4);
+            var createElementValue5 = document.createElement("div");
+            createElementValue5.style.position = "absolute";
+            createElementValue5.style.zIndex = "3";
+            createElementValue5.style.right = "1px";
+            createElementValue5.style.bottom = "1px";
+            createElementValue5.style.width = "15px";
+            createElementValue5.style.height = "15px";
+            createElementValue5.style.background = "linear-gradient(135deg, transparent 48%, #1677ff 49%, #1677ff 58%, transparent 59%), linear-gradient(135deg, transparent 63%, #1677ff 64%, #1677ff 73%, transparent 74%)";
+            createElementValue5.style.cursor = "nwse-resize";
+            createElementValue5.style.userSelect = "none";
+            createElementValue.appendChild(createElementValue5);
             imageRecord.interaction = {
-              toolbar: createElementValueQuaternary,
-              resizeHandle: createElementValueSenary,
-              removeButton: createElementValueQuinary
+              toolbar: createElementValue3,
+              resizeHandle: createElementValue5,
+              removeButton: createElementValue4
             };
           }
-          return createElementValueSecondary.addEventListener("pointerdown", function (this: DynamicValue, eventData?: DynamicValue) {
-            itemIndexSenary.onSelect && itemIndexSenary.onSelect(imageRecord.image);
-            itemIndexQuinary && eventData.target !== imageRecord.interaction.removeButton && eventData.target !== imageRecord.interaction.resizeHandle && itemIndexSenary.beginMove(eventData, imageRecord);
-          }), itemIndexQuinary && imageRecord.interaction.resizeHandle.addEventListener("pointerdown", function (this: DynamicValue, optionValue?: DynamicValue) {
-            return itemIndexSenary.beginResize(optionValue, imageRecord);
-          }), appendChildValue.appendChild(createElementValueSecondary), imageRecord;
-        }(createElementValue, entryItemQuinary, createResult(entryItemQuinary, selectedValueTertiary), selectedValueTertiary.editable, {
+          return createElementValue.addEventListener("pointerdown", function (this: DynamicValue, eventData?: DynamicValue) {
+            itemIndex3.onSelect && itemIndex3.onSelect(imageRecord.image);
+            itemIndex2 && eventData.target !== imageRecord.interaction.removeButton && eventData.target !== imageRecord.interaction.resizeHandle && itemIndex3.beginMove(eventData, imageRecord);
+          }), itemIndex2 && imageRecord.interaction.resizeHandle.addEventListener("pointerdown", function (this: DynamicValue, optionValue?: DynamicValue) {
+            return itemIndex3.beginResize(optionValue, imageRecord);
+          }), appendChildValue.appendChild(createElementValue), imageRecord;
+        }(createElementValue, entryItem, createResult(entryItem, selectedValue), selectedValue.editable, {
           beginMove: function (this: DynamicValue, inputValue?: DynamicValue, resultValue?: DynamicValue) {
             return handleAction(inputValue, resultValue, "move");
           },
           beginResize: function (this: DynamicValue, cellValue?: DynamicValue, rowValue?: DynamicValue) {
             return handleAction(cellValue, rowValue, "resize");
           },
-          onSelect: selectedValueTertiary.onSelect,
+          onSelect: selectedValue.onSelect,
           onRemove: function (this: DynamicValue, payloadValue?: DynamicValue) {
-            selectedValueTertiary.onRemove && selectedValueTertiary.onRemove(payloadValue);
+            selectedValue.onRemove && selectedValue.onRemove(payloadValue);
           }
         });
-      }), handleActionTertiary());
+      }), handleAction3());
     },
-    handleActionQuinary = function (this: DynamicValue) {
-      null === literalValueTertiary && (literalValueTertiary = window.requestAnimationFrame(function (this: DynamicValue) {
-        literalValueTertiary = null;
-        handleActionTertiary();
+    handleAction5 = function (this: DynamicValue) {
+      null === literalValue3 && (literalValue3 = window.requestAnimationFrame(function (this: DynamicValue) {
+        literalValue3 = null;
+        handleAction3();
       }));
     };
-  window.addEventListener("resize", handleActionQuinary);
-  styleValue.addEventListener("scroll", handleActionQuinary, true);
-  var selectedValueQuaternary = selectedValueTertiary.observeContainer || styleValue;
-  return "undefined" != typeof MutationObserver && (literalValueSecondary = new MutationObserver(handleActionTertiary)).observe(selectedValueQuaternary, {
+  window.addEventListener("resize", handleAction5);
+  styleValue.addEventListener("scroll", handleAction5, true);
+  var selectedValue2 = selectedValue.observeContainer || styleValue;
+  return "undefined" != typeof MutationObserver && (literalValue2 = new MutationObserver(handleAction3)).observe(selectedValue2, {
     childList: true,
     subtree: true
-  }), handleActionQuaternary(selectedValueSecondary), {
-    update: handleActionQuaternary,
-    resize: handleActionTertiary,
+  }), handleAction4(endpointMap), {
+    update: handleAction4,
+    resize: handleAction3,
     destroy: function (this: DynamicValue) {
-      flagValue || (flagValue = true, null !== literalValueTertiary && window.cancelAnimationFrame(literalValueTertiary), window.removeEventListener("resize", handleActionQuinary), styleValue.removeEventListener("scroll", handleActionQuinary, true), literalValueSecondary && literalValueSecondary.disconnect(), handleActionSecondary(), createElementValue.remove(), positionValue && "static" !== positionValue || (styleValue.style.position = positionValue));
+      flagValue || (flagValue = true, null !== literalValue3 && window.cancelAnimationFrame(literalValue3), window.removeEventListener("resize", handleAction5), styleValue.removeEventListener("scroll", handleAction5, true), literalValue2 && literalValue2.disconnect(), handleAction2(), createElementValue.remove(), positionValue && "static" !== positionValue || (styleValue.style.position = positionValue));
     }
   };
 }
 var textPayload = "1.0.2",
-  textPayloadSecondary = "report";
-function cloneValueSecondary(this: DynamicValue, fieldValueSecondary?: DynamicValue) {
-  return fieldValueSecondary ? JSON.parse(JSON.stringify(fieldValueSecondary)) : fieldValueSecondary;
+  textPayload2 = "report";
+function cloneValue2(this: DynamicValue, fieldValue) {
+  return fieldValue ? JSON.parse(JSON.stringify(fieldValue)) : fieldValue;
 }
-function resolveValueSecondary(this: DynamicValue, toUpperCaseValue?: DynamicValue) {
+function resolveValue2(this: DynamicValue, toUpperCaseValue?: DynamicValue) {
   if ("string" != typeof toUpperCaseValue || !/^[A-Za-z]{1,3}$/.test(toUpperCaseValue)) return -1;
-  for (var normalizedText = toUpperCaseValue.toUpperCase(), numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < normalizedText.length; numericValueTertiary++) numericValueSecondary = 26 * numericValueSecondary + (normalizedText.charCodeAt(numericValueTertiary) - 64);
-  return numericValueSecondary - 1;
+  for (var normalizedText = toUpperCaseValue.toUpperCase(), numericValue = 0, numericValue2 = 0; numericValue2 < normalizedText.length; numericValue2++) numericValue = 26 * numericValue + (normalizedText.charCodeAt(numericValue2) - 64);
+  return numericValue - 1;
 }
-function resolveValueTertiary(this: DynamicValue, trimValue?: DynamicValue) {
+function resolveValue3(this: DynamicValue, trimValue?: DynamicValue) {
   if ("string" != typeof trimValue) return null;
   var matchValue = trimValue.trim().toUpperCase().match(/^\$?([A-Z]{1,3})\$?(\d{1,7})$/);
   if (!matchValue) return null;
-  var computedValueQuaternary = resolveValueSecondary(matchValue[1]),
-    computedValueQuinary = Number(matchValue[2]) - 1;
-  return computedValueQuaternary < 0 || !Number.isFinite(computedValueQuinary) || computedValueQuinary < 0 ? null : {
-    row: computedValueQuinary,
-    column: computedValueQuaternary
+  var computedValue = resolveValue2(matchValue[1]),
+    computedValue2 = Number(matchValue[2]) - 1;
+  return computedValue < 0 || !Number.isFinite(computedValue2) || computedValue2 < 0 ? null : {
+    row: computedValue2,
+    column: computedValue
   };
 }
-function createResultSecondary(this: DynamicValue, editorValue?: DynamicValue, fieldValueTertiary?: DynamicValue, fieldValueQuaternary?: DynamicValue) {
-  return editorValue && "univer" === editorValue.editor && editorValue.workbook && editorValue.workbook.sheets ? cloneValueSecondary(editorValue.workbook) : function (this: DynamicValue, fieldValueQuinary?: DynamicValue, itemIndexSeptenary?: DynamicValue) {
-    var selectedValueSeptenary = Array.isArray(itemIndexSeptenary) && itemIndexSeptenary.length ? itemIndexSeptenary : [{
+function createResult2(this: DynamicValue, editorValue?: DynamicValue, fieldValue, fieldValue2) {
+  return editorValue && "univer" === editorValue.editor && editorValue.workbook && editorValue.workbook.sheets ? cloneValue2(editorValue.workbook) : function (this: DynamicValue, fieldValue, itemIndex) {
+    var selectedValue = Array.isArray(itemIndex) && itemIndex.length ? itemIndex : [{
         name: "dataValue",
         label: "数据值",
         type: "number"
       }],
-      maxValue = Math.max(selectedValueSeptenary.length, 8),
+      maxValue = Math.max(selectedValue.length, 8),
       resultRecord: Record<string, DynamicValue> = {
         0: {
           0: {
-            v: fieldValueQuinary || "未命名报表"
+            v: fieldValue || "未命名报表"
           }
         },
-        1: selectedValueSeptenary.reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue, currentItemSecondary?: DynamicValue) {
-          return accumulator[currentItemSecondary] = {
+        1: selectedValue.reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue, currentItem2) {
+          return accumulator[currentItem2] = {
             v: currentItem.label || currentItem.name
           }, accumulator;
         }, {}),
-        2: selectedValueSeptenary.reduce(function (this: DynamicValue, accumulatorSecondary?: DynamicValue, currentItemTertiary?: DynamicValue, currentItemQuaternary?: DynamicValue) {
-          return accumulatorSecondary[currentItemQuaternary] = {
-            v: "{{".concat(currentItemTertiary.name, "}}")
-          }, accumulatorSecondary;
+        2: selectedValue.reduce(function (this: DynamicValue, accumulator, currentItem, currentItem2) {
+          return accumulator[currentItem2] = {
+            v: "{{".concat(currentItem.name, "}}")
+          }, accumulator;
         }, {})
       };
     return {
       id: "report-".concat(Date.now()),
-      name: fieldValueQuinary || "自定义报表",
+      name: fieldValue || "自定义报表",
       appVersion: textPayload,
       locale: "zhCN",
       styles: {},
-      sheetOrder: [textPayloadSecondary],
-      sheets: copyProperties({}, textPayloadSecondary, {
-        id: textPayloadSecondary,
+      sheetOrder: [textPayload2],
+      sheets: copyProperties({}, textPayload2, {
+        id: textPayload2,
         name: "报表",
         tabColor: "",
         hidden: 0,
@@ -376,173 +376,173 @@ function createResultSecondary(this: DynamicValue, editorValue?: DynamicValue, f
         rightToLeft: 0
       })
     };
-  }(fieldValueTertiary, fieldValueQuaternary);
+  }(fieldValue, fieldValue2);
 }
-function keysResult(this: DynamicValue, getMaxColumnsValue?: DynamicValue, clientWidthValue?: DynamicValue, fieldValueSenary?: DynamicValue, fieldValueSeptenary?: DynamicValue) {
+function keysResult(this: DynamicValue, getMaxColumnsValue?: DynamicValue, clientWidthValue?: DynamicValue, fieldValue, fieldValue2) {
   if (getMaxColumnsValue && clientWidthValue && "function" == typeof getMaxColumnsValue.getMaxColumns && "function" == typeof getMaxColumnsValue.getColumnWidth && "function" == typeof getMaxColumnsValue.setColumnWidth) {
-    var clientWidthValueSecondary = clientWidthValue.clientWidth,
-      computedValueSenary = function (this: DynamicValue, sheetOrderValue?: DynamicValue, itemIndexOctonary?: DynamicValue) {
-        var selectedValueNonary = sheetOrderValue && Array.isArray(sheetOrderValue.sheetOrder) && sheetOrderValue.sheetOrder.length ? sheetOrderValue.sheetOrder[0] : sheetOrderValue && sheetOrderValue.sheets ? Object.keys(sheetOrderValue.sheets)[0] : null,
-          selectedValueDenary = selectedValueNonary && sheetOrderValue.sheets ? sheetOrderValue.sheets[selectedValueNonary] : null;
-        if (!selectedValueDenary) return itemIndexOctonary;
+    var clientWidthValue2 = clientWidthValue.clientWidth,
+      computedValue = function (this: DynamicValue, sheetOrderValue?: DynamicValue, itemIndex) {
+        var selectedValue = sheetOrderValue && Array.isArray(sheetOrderValue.sheetOrder) && sheetOrderValue.sheetOrder.length ? sheetOrderValue.sheetOrder[0] : sheetOrderValue && sheetOrderValue.sheets ? Object.keys(sheetOrderValue.sheets)[0] : null,
+          selectedValue2 = selectedValue && sheetOrderValue.sheets ? sheetOrderValue.sheets[selectedValue] : null;
+        if (!selectedValue2) return itemIndex;
         var localValue = -1;
-        return Object.keys(selectedValueDenary.cellData || {}).forEach(function (this: DynamicValue, entryItemSenary?: DynamicValue) {
-          Object.keys(selectedValueDenary.cellData[entryItemSenary] || {}).forEach(function (this: DynamicValue, entryItemSeptenary?: DynamicValue) {
-            localValue = Math.max(localValue, Number(entryItemSeptenary));
+        return Object.keys(selectedValue2.cellData || {}).forEach(function (this: DynamicValue, entryItem) {
+          Object.keys(selectedValue2.cellData[entryItem] || {}).forEach(function (this: DynamicValue, entryItem) {
+            localValue = Math.max(localValue, Number(entryItem));
           });
-        }), (selectedValueDenary.mergeData || []).forEach(function (this: DynamicValue, entryItemOctonary?: DynamicValue) {
-          localValue = Math.max(localValue, Number(entryItemOctonary.endColumn));
-        }), Object.keys(selectedValueDenary.columnData || {}).forEach(function (this: DynamicValue, entryItemNonary?: DynamicValue) {
-          localValue = Math.max(localValue, Number(entryItemNonary));
-        }), localValue >= 0 ? localValue + 1 : itemIndexOctonary;
-      }(fieldValueSenary, 0),
-      maxValueSecondary = Math.max(Number(fieldValueSeptenary) || 0, computedValueSenary),
-      minValue = Math.min(getMaxColumnsValue.getMaxColumns(), maxValueSecondary > 0 ? maxValueSecondary : getMaxColumnsValue.getMaxColumns());
-    if (clientWidthValueSecondary && minValue) {
+        }), (selectedValue2.mergeData || []).forEach(function (this: DynamicValue, entryItem) {
+          localValue = Math.max(localValue, Number(entryItem.endColumn));
+        }), Object.keys(selectedValue2.columnData || {}).forEach(function (this: DynamicValue, entryItem) {
+          localValue = Math.max(localValue, Number(entryItem));
+        }), localValue >= 0 ? localValue + 1 : itemIndex;
+      }(fieldValue, 0),
+      maxValue = Math.max(Number(fieldValue2) || 0, computedValue),
+      minValue = Math.min(getMaxColumnsValue.getMaxColumns(), maxValue > 0 ? maxValue : getMaxColumnsValue.getMaxColumns());
+    if (clientWidthValue2 && minValue) {
       var normalizedList = Array.from({
           length: minValue
-        }, function (this: DynamicValue, fieldValueOctonary?: DynamicValue, itemIndexNonary?: DynamicValue) {
-          var numericValueQuaternary = Number(getMaxColumnsValue.getColumnWidth(itemIndexNonary));
-          return Number.isFinite(numericValueQuaternary) && numericValueQuaternary > 0 ? numericValueQuaternary : 120;
+        }, function (this: DynamicValue, fieldValue, itemIndex) {
+          var numericValue = Number(getMaxColumnsValue.getColumnWidth(itemIndex));
+          return Number.isFinite(numericValue) && numericValue > 0 ? numericValue : 120;
         }),
-        reduceValue = normalizedList.reduce(function (this: DynamicValue, accumulatorTertiary?: DynamicValue, currentItemQuinary?: DynamicValue) {
-          return accumulatorTertiary + currentItemQuinary;
+        reduceValue = normalizedList.reduce(function (this: DynamicValue, accumulator, currentItem) {
+          return accumulator + currentItem;
         }, 0),
-        maxValueTertiary = Math.max(clientWidthValueSecondary - 52, 0);
-      if (reduceValue && maxValueTertiary) {
-        var computedValueSeptenary = maxValueTertiary / reduceValue,
-          selectedValueOctonary = computedValueSeptenary < 1 ? 56 : 72;
-        normalizedList.forEach(function (this: DynamicValue, entryItemDenary?: DynamicValue, itemIndexDenary?: DynamicValue) {
-          var minValueSecondary = Math.min(600, Math.max(selectedValueOctonary, Math.round(entryItemDenary * computedValueSeptenary)));
-          Math.abs(minValueSecondary - entryItemDenary) > 1 && getMaxColumnsValue.setColumnWidth(itemIndexDenary, minValueSecondary);
+        maxValue2 = Math.max(clientWidthValue2 - 52, 0);
+      if (reduceValue && maxValue2) {
+        var computedValue2 = maxValue2 / reduceValue,
+          selectedValue = computedValue2 < 1 ? 56 : 72;
+        normalizedList.forEach(function (this: DynamicValue, entryItem, itemIndex) {
+          var minValue = Math.min(600, Math.max(selectedValue, Math.round(entryItem * computedValue2)));
+          Math.abs(minValue - entryItem) > 1 && getMaxColumnsValue.setColumnWidth(itemIndex, minValue);
         });
       }
     }
   }
 }
-function isArrayResult(this: DynamicValue, fieldValueNonary?: DynamicValue, fieldValueDenary?: DynamicValue, fieldValueAuxiliary?: DynamicValue, pushValue?: DynamicValue) {
-  if (!fieldValueNonary || "function" != typeof fieldValueNonary[fieldValueDenary]) return false;
+function isArrayResult(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, pushValue?: DynamicValue) {
+  if (!fieldValue || "function" != typeof fieldValue[fieldValue2]) return false;
   try {
-    return fieldValueNonary[fieldValueDenary](fieldValueAuxiliary), true;
-  } catch (currentFieldValueSecondary: DynamicValue) {
-    return Array.isArray(pushValue) && pushValue.push("".concat(fieldValueDenary, ": ").concat(currentFieldValueSecondary && currentFieldValueSecondary.message ? currentFieldValueSecondary.message : currentFieldValueSecondary)), false;
+    return fieldValue[fieldValue2](fieldValue3), true;
+  } catch (fieldValue) {
+    return Array.isArray(pushValue) && pushValue.push("".concat(fieldValue2, ": ").concat(fieldValue && fieldValue.message ? fieldValue.message : fieldValue)), false;
   }
 }
-function resolveValueQuaternary(this: DynamicValue, querySelectorAllValue?: DynamicValue) {
-  return querySelectorAllValue && "function" == typeof querySelectorAllValue.querySelectorAll && Array.from(querySelectorAllValue.querySelectorAll("canvas")).filter(function (this: DynamicValue, entryItemAuxiliary?: DynamicValue) {
-    return entryItemAuxiliary && entryItemAuxiliary.parentElement;
-  }).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
-    var computedValueOctonary = (leftItem.clientWidth || 0) * (leftItem.clientHeight || 0);
-    return (leftItemSecondary.clientWidth || 0) * (leftItemSecondary.clientHeight || 0) - computedValueOctonary;
+function resolveValue4(this: DynamicValue, querySelectorAllValue?: DynamicValue) {
+  return querySelectorAllValue && "function" == typeof querySelectorAllValue.querySelectorAll && Array.from(querySelectorAllValue.querySelectorAll("canvas")).filter(function (this: DynamicValue, entryItem) {
+    return entryItem && entryItem.parentElement;
+  }).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2) {
+    var computedValue = (leftItem.clientWidth || 0) * (leftItem.clientHeight || 0);
+    return (leftItem2.clientWidth || 0) * (leftItem2.clientHeight || 0) - computedValue;
   })[0] || null;
 }
-function createResultTertiary(this: DynamicValue, getBoundingClientRectValue?: DynamicValue, getBoundingClientRectValueSecondary?: DynamicValue) {
-  if (!getBoundingClientRectValue || !getBoundingClientRectValueSecondary || "function" != typeof getBoundingClientRectValue.getBoundingClientRect || "function" != typeof getBoundingClientRectValueSecondary.getBoundingClientRect) return {
+function createResult3(this: DynamicValue, getBoundingClientRectValue?: DynamicValue, getBoundingClientRectValue2) {
+  if (!getBoundingClientRectValue || !getBoundingClientRectValue2 || "function" != typeof getBoundingClientRectValue.getBoundingClientRect || "function" != typeof getBoundingClientRectValue2.getBoundingClientRect) return {
     left: 0,
     top: 0
   };
-  var getBoundingClientRectValueTertiary = getBoundingClientRectValue.getBoundingClientRect(),
-    getBoundingClientRectValueQuaternary = getBoundingClientRectValueSecondary.getBoundingClientRect();
+  var getBoundingClientRectValue3 = getBoundingClientRectValue.getBoundingClientRect(),
+    getBoundingClientRectValue4 = getBoundingClientRectValue2.getBoundingClientRect();
   return {
-    left: getBoundingClientRectValueQuaternary.left - getBoundingClientRectValueTertiary.left,
-    top: getBoundingClientRectValueQuaternary.top - getBoundingClientRectValueTertiary.top
+    left: getBoundingClientRectValue4.left - getBoundingClientRectValue3.left,
+    top: getBoundingClientRectValue4.top - getBoundingClientRectValue3.top
   };
 }
-function isFiniteResultSecondary(this: DynamicValue, fieldValueAlternate?: DynamicValue, fieldValueBackup?: DynamicValue, fieldValueCached?: DynamicValue, fieldValueCandidate?: DynamicValue) {
-  if (!fieldValueAlternate || "function" != typeof fieldValueAlternate[fieldValueBackup]) return fieldValueCandidate;
+function isFiniteResult2(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4) {
+  if (!fieldValue || "function" != typeof fieldValue[fieldValue2]) return fieldValue4;
   try {
-    var numericValueQuinary = Number(fieldValueAlternate[fieldValueBackup](fieldValueCached));
-    return Number.isFinite(numericValueQuinary) && numericValueQuinary > 0 ? numericValueQuinary : fieldValueCandidate;
-  } catch (currentFieldValueTertiary: DynamicValue) {
-    return fieldValueCandidate;
+    var numericValue = Number(fieldValue[fieldValue2](fieldValue3));
+    return Number.isFinite(numericValue) && numericValue > 0 ? numericValue : fieldValue4;
+  } catch (fieldValue) {
+    return fieldValue4;
   }
 }
-function createResultQuaternary(this: DynamicValue, getScrollStateValue?: DynamicValue) {
+function createResult4(this: DynamicValue, getScrollStateValue?: DynamicValue) {
   if (!getScrollStateValue || "function" != typeof getScrollStateValue.getScrollState) return {
     x: 0,
     y: 0
   };
   try {
-    var selectedValueAuxiliary = getScrollStateValue.getScrollState() || {};
+    var selectedValue = getScrollStateValue.getScrollState() || {};
     return {
-      x: Number(selectedValueAuxiliary.offsetX) || 0,
-      y: Number(selectedValueAuxiliary.offsetY) || 0
+      x: Number(selectedValue.offsetX) || 0,
+      y: Number(selectedValue.offsetY) || 0
     };
-  } catch (currentFieldValueQuaternary: DynamicValue) {
+  } catch (fieldValue) {
     return {
       x: 0,
       y: 0
     };
   }
 }
-function createResultQuinary(this: DynamicValue, anchorValueSecondary?: DynamicValue, fieldValueCaptured?: DynamicValue, fieldValueCombined?: DynamicValue, fieldValueCompact?: DynamicValue, fieldValueComputed?: DynamicValue, fieldValueContextual?: DynamicValue) {
-  var selectedValueAlternate = anchorValueSecondary && anchorValueSecondary.anchor ? anchorValueSecondary.anchor : {},
-    maxValueQuaternary = Math.max(Number(selectedValueAlternate.row) || 0, 0),
-    maxValueQuinary = Math.max(Number(selectedValueAlternate.column) || 0, 0),
-    maxValueSenary = Math.max(Number(selectedValueAlternate.rowSpan) || 10, 1),
-    maxValueSeptenary = Math.max(Number(selectedValueAlternate.columnSpan) || 5, 1),
-    handleActionOctonary = function (this: DynamicValue, fieldValueCurrent?: DynamicValue) {
-      return isFiniteResultSecondary(fieldValueCaptured, "getColumnWidth", fieldValueCurrent, 120);
+function createResult5(this: DynamicValue, anchorValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5) {
+  var selectedValue = anchorValue && anchorValue.anchor ? anchorValue.anchor : {},
+    maxValue = Math.max(Number(selectedValue.row) || 0, 0),
+    maxValue2 = Math.max(Number(selectedValue.column) || 0, 0),
+    maxValue3 = Math.max(Number(selectedValue.rowSpan) || 10, 1),
+    maxValue4 = Math.max(Number(selectedValue.columnSpan) || 5, 1),
+    handleAction = function (this: DynamicValue, fieldValue) {
+      return isFiniteResult2(fieldValue, "getColumnWidth", fieldValue, 120);
     },
-    handleActionNonary = function (this: DynamicValue, fieldValueDerived?: DynamicValue) {
-      return isFiniteResultSecondary(fieldValueCaptured, "getRowHeight", fieldValueDerived, 28);
+    handleAction2 = function (this: DynamicValue, fieldValue) {
+      return isFiniteResult2(fieldValue, "getRowHeight", fieldValue, 28);
     },
-    reduceValueSecondary = Array.from({
-      length: maxValueQuinary
-    }, function (this: DynamicValue, fieldValueDetailed?: DynamicValue, itemIndexAuxiliary?: DynamicValue) {
-      return handleActionOctonary(itemIndexAuxiliary);
-    }).reduce(function (this: DynamicValue, accumulatorQuaternary?: DynamicValue, currentItemSenary?: DynamicValue) {
-      return accumulatorQuaternary + currentItemSenary;
+    reduceValue = Array.from({
+      length: maxValue2
+    }, function (this: DynamicValue, fieldValue, itemIndex) {
+      return handleAction(itemIndex);
+    }).reduce(function (this: DynamicValue, accumulator, currentItem) {
+      return accumulator + currentItem;
     }, 0),
-    reduceValueTertiary = Array.from({
-      length: maxValueQuaternary
-    }, function (this: DynamicValue, fieldValueEffective?: DynamicValue, itemIndexAlternate?: DynamicValue) {
-      return handleActionNonary(itemIndexAlternate);
-    }).reduce(function (this: DynamicValue, accumulatorQuinary?: DynamicValue, currentItemSeptenary?: DynamicValue) {
-      return accumulatorQuinary + currentItemSeptenary;
+    reduceValue2 = Array.from({
+      length: maxValue
+    }, function (this: DynamicValue, fieldValue, itemIndex) {
+      return handleAction2(itemIndex);
+    }).reduce(function (this: DynamicValue, accumulator, currentItem) {
+      return accumulator + currentItem;
     }, 0),
-    reduceValueQuaternary = Array.from({
-      length: maxValueSeptenary
-    }, function (this: DynamicValue, fieldValueExpanded?: DynamicValue, itemIndexBackup?: DynamicValue) {
-      return handleActionOctonary(maxValueQuinary + itemIndexBackup);
-    }).reduce(function (this: DynamicValue, accumulatorSenary?: DynamicValue, currentItemOctonary?: DynamicValue) {
-      return accumulatorSenary + currentItemOctonary;
+    reduceValue3 = Array.from({
+      length: maxValue4
+    }, function (this: DynamicValue, fieldValue, itemIndex) {
+      return handleAction(maxValue2 + itemIndex);
+    }).reduce(function (this: DynamicValue, accumulator, currentItem) {
+      return accumulator + currentItem;
     }, 0),
-    reduceValueQuinary = Array.from({
-      length: maxValueSenary
-    }, function (this: DynamicValue, fieldValueExtended?: DynamicValue, itemIndexCached?: DynamicValue) {
-      return handleActionNonary(maxValueQuaternary + itemIndexCached);
-    }).reduce(function (this: DynamicValue, accumulatorSeptenary?: DynamicValue, currentItemNonary?: DynamicValue) {
-      return accumulatorSeptenary + currentItemNonary;
+    reduceValue4 = Array.from({
+      length: maxValue3
+    }, function (this: DynamicValue, fieldValue, itemIndex) {
+      return handleAction2(maxValue + itemIndex);
+    }).reduce(function (this: DynamicValue, accumulator, currentItem) {
+      return accumulator + currentItem;
     }, 0),
-    computedValueNonary = createResultTertiary(fieldValueCompact || fieldValueCombined, fieldValueComputed || resolveValueQuaternary(fieldValueCombined)),
-    computedValueDenary = createResultQuaternary(fieldValueCaptured),
-    computedValueAuxiliary = function (this: DynamicValue, sheetOrderValueSecondary?: DynamicValue) {
-      var selectedValueBackup = sheetOrderValueSecondary && Array.isArray(sheetOrderValueSecondary.sheetOrder) && sheetOrderValueSecondary.sheetOrder.length ? sheetOrderValueSecondary.sheetOrder[0] : sheetOrderValueSecondary && sheetOrderValueSecondary.sheets ? Object.keys(sheetOrderValueSecondary.sheets)[0] : null,
-        selectedValueCached = selectedValueBackup && sheetOrderValueSecondary && sheetOrderValueSecondary.sheets ? sheetOrderValueSecondary.sheets[selectedValueBackup] : null;
+    computedValue = createResult3(fieldValue3 || fieldValue2, fieldValue4 || resolveValue4(fieldValue2)),
+    computedValue2 = createResult4(fieldValue),
+    computedValue3 = function (this: DynamicValue, sheetOrderValue) {
+      var selectedValue = sheetOrderValue && Array.isArray(sheetOrderValue.sheetOrder) && sheetOrderValue.sheetOrder.length ? sheetOrderValue.sheetOrder[0] : sheetOrderValue && sheetOrderValue.sheets ? Object.keys(sheetOrderValue.sheets)[0] : null,
+        selectedValue2 = selectedValue && sheetOrderValue && sheetOrderValue.sheets ? sheetOrderValue.sheets[selectedValue] : null;
       return {
-        rowHeaderWidth: Math.max(Number(selectedValueCached && selectedValueCached.rowHeader && selectedValueCached.rowHeader.width) || 46, 0),
-        columnHeaderHeight: Math.max(Number(selectedValueCached && selectedValueCached.columnHeader && selectedValueCached.columnHeader.height) || 20, 0)
+        rowHeaderWidth: Math.max(Number(selectedValue2 && selectedValue2.rowHeader && selectedValue2.rowHeader.width) || 46, 0),
+        columnHeaderHeight: Math.max(Number(selectedValue2 && selectedValue2.columnHeader && selectedValue2.columnHeader.height) || 20, 0)
       };
-    }(fieldValueContextual);
+    }(fieldValue5);
   return {
-    left: reduceValueSecondary - computedValueDenary.x + computedValueNonary.left + computedValueAuxiliary.rowHeaderWidth,
-    top: reduceValueTertiary - computedValueDenary.y + computedValueNonary.top + computedValueAuxiliary.columnHeaderHeight,
-    width: Math.max(reduceValueQuaternary, Number(selectedValueAlternate.width) || 160),
-    height: Math.max(reduceValueQuinary, Number(selectedValueAlternate.height) || 120)
+    left: reduceValue - computedValue2.x + computedValue.left + computedValue3.rowHeaderWidth,
+    top: reduceValue2 - computedValue2.y + computedValue.top + computedValue3.columnHeaderHeight,
+    width: Math.max(reduceValue3, Number(selectedValue.width) || 160),
+    height: Math.max(reduceValue4, Number(selectedValue.height) || 120)
   };
 }
-function resolveValueQuinary(this: DynamicValue, fieldValueFallback?: DynamicValue, fieldValueFiltered?: DynamicValue, fieldValueGrouped?: DynamicValue, fieldValueHandled?: DynamicValue, fieldValueIncoming?: DynamicValue, fieldValueIndexed?: DynamicValue) {
-  return createResultQuinary(fieldValueFallback, fieldValueFiltered, fieldValueGrouped, fieldValueHandled, fieldValueIncoming, fieldValueIndexed);
+function resolveValue5(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6) {
+  return createResult5(fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6);
 }
-function resolveValueSenary(this: DynamicValue, getActiveRangeValue?: DynamicValue) {
+function resolveValue6(this: DynamicValue, getActiveRangeValue?: DynamicValue) {
   if (!getActiveRangeValue) return null;
-  var selectedValueCandidate = "function" == typeof getActiveRangeValue.getActiveRange ? getActiveRangeValue.getActiveRange() : null,
-    selectedValueCaptured = selectedValueCandidate && "function" == typeof selectedValueCandidate.getRange ? selectedValueCandidate.getRange() : null;
-  if (selectedValueCaptured && Number.isFinite(Number(selectedValueCaptured.startRow)) && Number.isFinite(Number(selectedValueCaptured.startColumn))) return selectedValueCaptured;
-  var selectedValueCombined = "function" == typeof getActiveRangeValue.getActiveCell ? getActiveRangeValue.getActiveCell() : null,
-    selectedValueCompact = selectedValueCombined && "function" == typeof selectedValueCombined.getRange ? selectedValueCombined.getRange() : null;
-  return selectedValueCompact && Number.isFinite(Number(selectedValueCompact.startRow)) && Number.isFinite(Number(selectedValueCompact.startColumn)) ? selectedValueCompact : null;
+  var selectedValue = "function" == typeof getActiveRangeValue.getActiveRange ? getActiveRangeValue.getActiveRange() : null,
+    selectedValue2 = selectedValue && "function" == typeof selectedValue.getRange ? selectedValue.getRange() : null;
+  if (selectedValue2 && Number.isFinite(Number(selectedValue2.startRow)) && Number.isFinite(Number(selectedValue2.startColumn))) return selectedValue2;
+  var selectedValue3 = "function" == typeof getActiveRangeValue.getActiveCell ? getActiveRangeValue.getActiveCell() : null,
+    selectedValue4 = selectedValue3 && "function" == typeof selectedValue3.getRange ? selectedValue3.getRange() : null;
+  return selectedValue4 && Number.isFinite(Number(selectedValue4.startRow)) && Number.isFinite(Number(selectedValue4.startColumn)) ? selectedValue4 : null;
 }
 function createWorkbookResult(this: DynamicValue, createUniverSheetValue?: DynamicValue, createWorkbookValue?: DynamicValue, recordItem?: DynamicValue) {
   if (createWorkbookValue && "function" == typeof createWorkbookValue.createWorkbook) return createWorkbookValue.createWorkbook(recordItem);
@@ -553,41 +553,41 @@ function createWorkbookResult(this: DynamicValue, createUniverSheetValue?: Dynam
   }
   throw new Error("Univer Sheets facade is not available. Check the Univer facade aliases.");
 }
-function loadLocalesResult(this: DynamicValue, fieldValueJoined?: DynamicValue, fieldValueKeyed?: DynamicValue) {
-  var computedValueAlternate = createUniver({
+function loadLocalesResult(this: DynamicValue, fieldValue, fieldValue2) {
+  var computedValue = createUniver({
       locale: "zhCN",
       presets: [UniverSheetsCorePreset({
-        container: fieldValueJoined,
-        header: !fieldValueKeyed,
-        toolbar: !fieldValueKeyed,
-        footer: !fieldValueKeyed,
-        formulaBar: !fieldValueKeyed,
+        container: fieldValue,
+        header: !fieldValue2,
+        toolbar: !fieldValue2,
+        footer: !fieldValue2,
+        formulaBar: !fieldValue2,
         formula: {
           initialFormulaComputing: 0
         }
       })]
     }),
-    univerValue = computedValueAlternate.univer,
-    univerAPIValue = computedValueAlternate.univerAPI;
+    univerValue = computedValue.univer,
+    univerAPIValue = computedValue.univerAPI;
   return univerAPIValue.loadLocales("zhCN", univerZhCNLocale), univerAPIValue.setLocale("zhCN"), {
     univer: univerValue,
     univerAPI: univerAPIValue
   };
 }
-function formattedText(this: DynamicValue, fieldValueLinked?: DynamicValue) {
-  return "function" == typeof fieldValueLinked ? fieldValueLinked : function (this: DynamicValue, fieldValueLocal?: DynamicValue, fieldValueMapped?: DynamicValue) {};
+function formattedText(this: DynamicValue, fieldValue) {
+  return "function" == typeof fieldValue ? fieldValue : function (this: DynamicValue, fieldValue, fieldValue2) {};
 }
-function resolveValueSeptenary(this: DynamicValue, fieldValueMerged?: DynamicValue, fieldValueNested?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue7(this: DynamicValue, fieldValue, fieldValue2) {
   return aResult.apply(this, arguments);
 }
-var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult = runTask(getTaskRuntime().mark(function resolveValueNonary(this: DynamicValue, executeCommandValue?: DynamicValue, itemIndexCandidate?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var currentFieldValueQuinary: DynamicValue,
-      currentFieldValueSenary = arguments;
+var aResult: DynamicValue = function (this: DynamicValue) {
+  return aResult = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue, executeCommandValue?: DynamicValue, itemIndex) {
+    var fieldValue,
+      fieldValue2 = arguments;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          if (currentFieldValueQuinary = currentFieldValueSenary.length > 2 && void 0 !== currentFieldValueSenary[2] ? currentFieldValueSenary[2] : function (this: DynamicValue) {}, executeCommandValue && "function" == typeof executeCommandValue.executeCommand && itemIndexCandidate && "function" == typeof itemIndexCandidate.getId) {
+          if (fieldValue = fieldValue2.length > 2 && void 0 !== fieldValue2[2] ? fieldValue2[2] : function (this: DynamicValue) {}, executeCommandValue && "function" == typeof executeCommandValue.executeCommand && itemIndex && "function" == typeof itemIndex.getId) {
             prevValue.next = 3;
             break;
           }
@@ -595,7 +595,7 @@ var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicVa
         case 3:
           return prevValue.prev = 3, prevValue.next = 6, executeCommandValue.executeCommand("sheet.operation.set-cell-edit-visible", {
             visible: false,
-            unitId: itemIndexCandidate.getId()
+            unitId: itemIndex.getId()
           });
         case 6:
           prevValue.next = 11;
@@ -603,644 +603,644 @@ var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicVa
         case 8:
           prevValue.prev = 8;
           prevValue.t0 = prevValue.catch(3);
-          currentFieldValueQuinary("[Univer] failed to commit the active cell edit:", prevValue.t0);
+          fieldValue("[Univer] failed to commit the active cell edit:", prevValue.t0);
         case 11:
         case "end":
           return prevValue.stop();
       }
-    }, resolveValueNonary, null, [[3, 8]]);
+    }, resolveValue, null, [[3, 8]]);
   })), aResult.apply(this, arguments);
 };
-function resolveValueOctonary(this: DynamicValue, fieldValueNormalized?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(this, arguments);
+function resolveValue8(this: DynamicValue, fieldValue) {
+  return aResult2.apply(this, arguments);
 }
-var aResultSecondary: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary = runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue, getFormulaValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var currentFieldValueSeptenary: DynamicValue,
-      currentFieldValueOctonary: DynamicValue,
-      currentFieldValueNonary = arguments;
+var aResult2 = function (this: DynamicValue) {
+  return aResult2 = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue, getFormulaValue?: DynamicValue) {
+    var fieldValue,
+      fieldValue2,
+      fieldValue3 = arguments;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueSeptenary = currentFieldValueNonary.length > 1 && void 0 !== currentFieldValueNonary[1] ? currentFieldValueNonary[1] : function (this: DynamicValue) {}, (currentFieldValueOctonary = getFormulaValue && "function" == typeof getFormulaValue.getFormula ? getFormulaValue.getFormula() : null) && "function" == typeof currentFieldValueOctonary.executeCalculation) {
+          if (fieldValue = fieldValue3.length > 1 && void 0 !== fieldValue3[1] ? fieldValue3[1] : function (this: DynamicValue) {}, (fieldValue2 = getFormulaValue && "function" == typeof getFormulaValue.getFormula ? getFormulaValue.getFormula() : null) && "function" == typeof fieldValue2.executeCalculation) {
             loopCursor.next = 4;
             break;
           }
           return loopCursor.abrupt("return");
         case 4:
-          if (currentFieldValueOctonary.executeCalculation(), "function" != typeof currentFieldValueOctonary.onCalculationResultApplied) {
+          if (fieldValue2.executeCalculation(), "function" != typeof fieldValue2.onCalculationResultApplied) {
             loopCursor.next = 14;
             break;
           }
-          return loopCursor.prev = 6, loopCursor.next = 9, currentFieldValueOctonary.onCalculationResultApplied(1500);
+          return loopCursor.prev = 6, loopCursor.next = 9, fieldValue2.onCalculationResultApplied(1500);
         case 9:
           loopCursor.next = 14;
           break;
         case 11:
           loopCursor.prev = 11;
           loopCursor.t0 = loopCursor.catch(6);
-          currentFieldValueSeptenary("[Univer] formula calculation did not finish before snapshot:", loopCursor.t0);
+          fieldValue("[Univer] formula calculation did not finish before snapshot:", loopCursor.t0);
         case 14:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueDenary, null, [[6, 11]]);
-  })), aResultSecondary.apply(this, arguments);
+    }, resolveValue, null, [[6, 11]]);
+  })), aResult2.apply(this, arguments);
 };
-function createReportEditor(this: DynamicValue, fieldValueOrdered?: DynamicValue, editorValueSecondary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueComputed = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-    computedValueBackup = formattedText(selectedValueComputed.onWarn),
-    selectedValueContextual = Array.isArray(selectedValueComputed.fields) ? selectedValueComputed.fields : [],
-    selectedValueCurrent = Array.isArray(selectedValueComputed.previewRows) ? selectedValueComputed.previewRows : [],
-    computedValueCached = createResultSecondary(editorValueSecondary, selectedValueComputed.title, selectedValueContextual),
-    computedValueCandidate = function (this: DynamicValue, editorValueTertiary?: DynamicValue, itemIndexCaptured?: DynamicValue) {
-      return editorValueTertiary && "univer" === editorValueTertiary.editor && editorValueTertiary.bindings && Array.isArray(editorValueTertiary.bindings.fields) ? cloneValueSecondary(editorValueTertiary.bindings) : {
+function createReportEditor(this: DynamicValue, fieldValue3, editorValue) {
+  var selectedValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+    computedValue = formattedText(selectedValue.onWarn),
+    selectedValue2 = Array.isArray(selectedValue.fields) ? selectedValue.fields : [],
+    selectedValue3 = Array.isArray(selectedValue.previewRows) ? selectedValue.previewRows : [],
+    computedValue2 = createResult2(editorValue, selectedValue.title, selectedValue2),
+    computedValue3 = function (this: DynamicValue, editorValue, itemIndex) {
+      return editorValue && "univer" === editorValue.editor && editorValue.bindings && Array.isArray(editorValue.bindings.fields) ? cloneValue2(editorValue.bindings) : {
         detailRow: 2,
-        fields: (itemIndexCaptured || []).map(function (this: DynamicValue, entryItemAlternate?: DynamicValue, itemIndexCombined?: DynamicValue) {
+        fields: (itemIndex || []).map(function (this: DynamicValue, entryItem, itemIndex) {
           return {
-            field: entryItemAlternate.name,
-            label: entryItemAlternate.label || entryItemAlternate.name,
-            column: itemIndexCombined
+            field: entryItem.name,
+            label: entryItem.label || entryItem.name,
+            column: itemIndex
           };
         })
       };
-    }(editorValueSecondary, selectedValueContextual),
-    numericValueSenary = 0,
-    currentFieldValueDenary = !(editorValueSecondary && "univer" === editorValueSecondary.editor && editorValueSecondary.workbook),
-    computedValueCaptured = loadLocalesResult(fieldValueOrdered, false),
-    univerValueSecondary = computedValueCaptured.univer,
-    univerAPIValueSecondary = computedValueCaptured.univerAPI,
-    computedValueCombined = createWorkbookResult(univerValueSecondary, univerAPIValueSecondary, computedValueCached);
-  currentFieldValueDenary && function (this: DynamicValue, getActiveSheetValueSecondary?: DynamicValue, itemIndexCompact?: DynamicValue) {
-    var getActiveSheetValueTertiary = getActiveSheetValueSecondary.getActiveSheet();
-    if (getActiveSheetValueTertiary) {
-      var selectedValueExpanded = Array.isArray(itemIndexCompact) && itemIndexCompact.length ? itemIndexCompact : [],
-        maxValueOctonary = Math.max(selectedValueExpanded.length - 1, 0);
-      getActiveSheetValueTertiary.getRange(0, 0, 1, maxValueOctonary + 1).merge();
-      getActiveSheetValueTertiary.getRange(0, 0).setFontSize(16).setFontWeight("bold").setHorizontalAlignment("center");
-      getActiveSheetValueTertiary.getRange(1, 0, 1, maxValueOctonary + 1).setFontWeight("bold").setBackgroundColor("#eaf3fb");
-      getActiveSheetValueTertiary.getRange(0, 0, 3, maxValueOctonary + 1).setWrapStrategy("wrap");
-      maxValueOctonary >= 0 && getActiveSheetValueTertiary.setColumnWidths(0, maxValueOctonary + 1, 150);
-      getActiveSheetValueTertiary.setRowHeight(0, 34);
-      getActiveSheetValueTertiary.setRowHeight(1, 30);
-      getActiveSheetValueTertiary.setRowHeight(2, 30);
+    }(editorValue, selectedValue2),
+    numericValue = 0,
+    fieldValue = !(editorValue && "univer" === editorValue.editor && editorValue.workbook),
+    computedValue4 = loadLocalesResult(fieldValue3, false),
+    univerValue = computedValue4.univer,
+    univerAPIValue = computedValue4.univerAPI,
+    computedValue5 = createWorkbookResult(univerValue, univerAPIValue, computedValue2);
+  fieldValue && function (this: DynamicValue, getActiveSheetValue, itemIndex) {
+    var getActiveSheetValue2 = getActiveSheetValue.getActiveSheet();
+    if (getActiveSheetValue2) {
+      var selectedValue = Array.isArray(itemIndex) && itemIndex.length ? itemIndex : [],
+        maxValue = Math.max(selectedValue.length - 1, 0);
+      getActiveSheetValue2.getRange(0, 0, 1, maxValue + 1).merge();
+      getActiveSheetValue2.getRange(0, 0).setFontSize(16).setFontWeight("bold").setHorizontalAlignment("center");
+      getActiveSheetValue2.getRange(1, 0, 1, maxValue + 1).setFontWeight("bold").setBackgroundColor("#eaf3fb");
+      getActiveSheetValue2.getRange(0, 0, 3, maxValue + 1).setWrapStrategy("wrap");
+      maxValue >= 0 && getActiveSheetValue2.setColumnWidths(0, maxValue + 1, 150);
+      getActiveSheetValue2.setRowHeight(0, 34);
+      getActiveSheetValue2.setRowHeight(1, 30);
+      getActiveSheetValue2.setRowHeight(2, 30);
     }
-  }(computedValueCombined, selectedValueContextual);
-  spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValueCombined, computedValueCandidate);
-  var getActiveSheetValue = computedValueCombined.getActiveSheet(),
-    currentFieldValueAuxiliary = (resolveValueQuaternary(fieldValueOrdered), selectedValueComputed.overlayContainer || fieldValueOrdered),
-    selectedValueDerived = Array.isArray(editorValueSecondary && editorValueSecondary.charts) ? cloneValueSecondary(editorValueSecondary.charts) : [],
-    selectedValueDetailed = Array.isArray(editorValueSecondary && editorValueSecondary.images) ? cloneValueSecondary(editorValueSecondary.images) : [],
-    handleActionDenary = function (this: DynamicValue) {
-      return computedValueCombined.getActiveSheet() || getActiveSheetValue;
+  }(computedValue5, selectedValue2);
+  spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValue5, computedValue3);
+  var getActiveSheetValue = computedValue5.getActiveSheet(),
+    fieldValue2 = (resolveValue4(fieldValue3), selectedValue.overlayContainer || fieldValue3),
+    selectedValue4 = Array.isArray(editorValue && editorValue.charts) ? cloneValue2(editorValue.charts) : [],
+    selectedValue5 = Array.isArray(editorValue && editorValue.images) ? cloneValue2(editorValue.images) : [],
+    handleAction = function (this: DynamicValue) {
+      return computedValue5.getActiveSheet() || getActiveSheetValue;
     },
-    handleActionAuxiliary = function (this: DynamicValue) {
-      var computedValueContextual = handleActionDenary();
-      return computedValueContextual && "function" == typeof computedValueContextual.getSheetId ? computedValueContextual.getSheetId() : "";
+    handleAction2 = function (this: DynamicValue) {
+      var computedValue = handleAction();
+      return computedValue && "function" == typeof computedValue.getSheetId ? computedValue.getSheetId() : "";
     },
-    handleActionAlternate = function (this: DynamicValue, filterValue?: DynamicValue) {
-      return filterValue.filter(function (this: DynamicValue, entryItemBackup?: DynamicValue) {
-        return !entryItemBackup.sheetId || entryItemBackup.sheetId === handleActionAuxiliary();
+    handleAction3 = function (this: DynamicValue, filterValue?: DynamicValue) {
+      return filterValue.filter(function (this: DynamicValue, entryItem) {
+        return !entryItem.sheetId || entryItem.sheetId === handleAction2();
       });
     },
-    handleActionBackup = function (this: DynamicValue, fieldValueOutgoing?: DynamicValue) {
-      return resolveValueQuinary({
-        anchor: fieldValueOutgoing
-      }, handleActionDenary(), fieldValueOrdered, currentFieldValueAuxiliary, resolveValueQuaternary(fieldValueOrdered), computedValueCached);
+    handleAction4 = function (this: DynamicValue, fieldValue) {
+      return resolveValue5({
+        anchor: fieldValue
+      }, handleAction(), fieldValue3, fieldValue2, resolveValue4(fieldValue3), computedValue2);
     },
-    renderChartInstanceValue: DynamicValue = chartRenderer.renderChartInstance(currentFieldValueAuxiliary, handleActionAlternate(selectedValueDerived), selectedValueCurrent, {
-      fields: selectedValueContextual,
-      observeContainer: fieldValueOrdered,
+    renderChartInstanceValue: DynamicValue = chartRenderer.renderChartInstance(fieldValue2, handleAction3(selectedValue4), selectedValue3, {
+      fields: selectedValue2,
+      observeContainer: fieldValue3,
       editable: true,
-      onSelect: selectedValueComputed.onChartSelect,
+      onSelect: selectedValue.onChartSelect,
       onChange: function (this: DynamicValue, recordInfo?: DynamicValue) {
-        var findIndexValue = selectedValueDerived.findIndex(function (this: DynamicValue, entryItemCached?: DynamicValue) {
-          return entryItemCached && entryItemCached.id === recordInfo.id;
+        var findIndexValue = selectedValue4.findIndex(function (this: DynamicValue, entryItem) {
+          return entryItem && entryItem.id === recordInfo.id;
         });
-        return findIndexValue >= 0 && (selectedValueDerived[findIndexValue] = cloneValueSecondary(recordInfo)), "function" == typeof selectedValueComputed.onChartsChange && selectedValueComputed.onChartsChange(cloneValueSecondary(selectedValueDerived)), recordInfo;
+        return findIndexValue >= 0 && (selectedValue4[findIndexValue] = cloneValue2(recordInfo)), "function" == typeof selectedValue.onChartsChange && selectedValue.onChartsChange(cloneValue2(selectedValue4)), recordInfo;
       },
       onRemove: function (this: DynamicValue, recordEntry?: DynamicValue) {
-        var findIndexValueSecondary = selectedValueDerived.findIndex(function (this: DynamicValue, entryItemCandidate?: DynamicValue) {
-          return entryItemCandidate && entryItemCandidate.id === recordEntry.id;
+        var findIndexValue = selectedValue4.findIndex(function (this: DynamicValue, entryItem) {
+          return entryItem && entryItem.id === recordEntry.id;
         });
-        findIndexValueSecondary >= 0 && selectedValueDerived.splice(findIndexValueSecondary, 1);
-        renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual);
+        findIndexValue >= 0 && selectedValue4.splice(findIndexValue, 1);
+        renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2);
         renderChartInstanceValue.clearSelection();
-        "function" == typeof selectedValueComputed.onChartsChange && selectedValueComputed.onChartsChange(cloneValueSecondary(selectedValueDerived));
-        "function" == typeof selectedValueComputed.onChartSelect && selectedValueComputed.onChartSelect(null);
+        "function" == typeof selectedValue.onChartsChange && selectedValue.onChartsChange(cloneValue2(selectedValue4));
+        "function" == typeof selectedValue.onChartSelect && selectedValue.onChartSelect(null);
       },
-      getAnchorRect: handleActionBackup
+      getAnchorRect: handleAction4
     }),
-    computedValueCompact = addEventListenerResult(currentFieldValueAuxiliary, handleActionAlternate(selectedValueDetailed), {
-      fields: selectedValueContextual,
-      observeContainer: fieldValueOrdered,
+    computedValue6 = addEventListenerResult(fieldValue2, handleAction3(selectedValue5), {
+      fields: selectedValue2,
+      observeContainer: fieldValue3,
       editable: true,
-      getAnchorRect: handleActionBackup,
+      getAnchorRect: handleAction4,
       onChange: function (this: DynamicValue, optionRecord?: DynamicValue) {
-        var findIndexValueTertiary = selectedValueDetailed.findIndex(function (this: DynamicValue, entryItemCaptured?: DynamicValue) {
-          return entryItemCaptured && entryItemCaptured.id === optionRecord.id;
+        var findIndexValue = selectedValue5.findIndex(function (this: DynamicValue, entryItem) {
+          return entryItem && entryItem.id === optionRecord.id;
         });
-        return findIndexValueTertiary >= 0 && (selectedValueDetailed[findIndexValueTertiary] = cloneValueSecondary(optionRecord)), "function" == typeof selectedValueComputed.onImagesChange && selectedValueComputed.onImagesChange(cloneValueSecondary(selectedValueDetailed)), optionRecord;
+        return findIndexValue >= 0 && (selectedValue5[findIndexValue] = cloneValue2(optionRecord)), "function" == typeof selectedValue.onImagesChange && selectedValue.onImagesChange(cloneValue2(selectedValue5)), optionRecord;
       },
       onRemove: function (this: DynamicValue, currentRecord?: DynamicValue) {
-        var findIndexValueQuaternary = selectedValueDetailed.findIndex(function (this: DynamicValue, entryItemCombined?: DynamicValue) {
-          return entryItemCombined && entryItemCombined.id === currentRecord.id;
+        var findIndexValue = selectedValue5.findIndex(function (this: DynamicValue, entryItem) {
+          return entryItem && entryItem.id === currentRecord.id;
         });
-        findIndexValueQuaternary >= 0 && selectedValueDetailed.splice(findIndexValueQuaternary, 1);
-        computedValueCompact.update(handleActionAlternate(selectedValueDetailed));
-        "function" == typeof selectedValueComputed.onImagesChange && selectedValueComputed.onImagesChange(cloneValueSecondary(selectedValueDetailed));
+        findIndexValue >= 0 && selectedValue5.splice(findIndexValue, 1);
+        computedValue6.update(handleAction3(selectedValue5));
+        "function" == typeof selectedValue.onImagesChange && selectedValue.onImagesChange(cloneValue2(selectedValue5));
       }
     });
-  getActiveSheetValue && getActiveSheetValue.getRange(computedValueCandidate.detailRow, 0).activate();
-  var computedValueComputed = handleActionAuxiliary(),
-    selectedValueEffective = "undefined" == typeof MutationObserver ? null : new MutationObserver(function (this: DynamicValue) {
-      var computedValueCurrent = handleActionAuxiliary();
-      computedValueCurrent !== computedValueComputed && (computedValueComputed = computedValueCurrent, renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual), computedValueCompact.update(handleActionAlternate(selectedValueDetailed)), keysResult(handleActionDenary(), fieldValueOrdered, computedValueCached, numericValueSenary));
+  getActiveSheetValue && getActiveSheetValue.getRange(computedValue3.detailRow, 0).activate();
+  var computedValue7 = handleAction2(),
+    selectedValue6 = "undefined" == typeof MutationObserver ? null : new MutationObserver(function (this: DynamicValue) {
+      var computedValue = handleAction2();
+      computedValue !== computedValue7 && (computedValue7 = computedValue, renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2), computedValue6.update(handleAction3(selectedValue5)), keysResult(handleAction(), fieldValue3, computedValue2, numericValue));
     });
-  selectedValueEffective && selectedValueEffective.observe(fieldValueOrdered, {
+  selectedValue6 && selectedValue6.observe(fieldValue3, {
     childList: true,
     subtree: true
   });
-  var handleActionCached = function (this: DynamicValue) {
-    return keysResult(handleActionDenary(), fieldValueOrdered, computedValueCached, numericValueSenary);
+  var handleAction5 = function (this: DynamicValue) {
+    return keysResult(handleAction(), fieldValue3, computedValue2, numericValue);
   };
-  return handleActionCached(), "undefined" != typeof window && (window.addEventListener("resize", handleActionCached), "function" == typeof window.requestAnimationFrame && window.requestAnimationFrame(handleActionCached)), {
+  return handleAction5(), "undefined" != typeof window && (window.addEventListener("resize", handleAction5), "function" == typeof window.requestAnimationFrame && window.requestAnimationFrame(handleAction5)), {
     layoutVersion: 2,
     insertField: function (this: DynamicValue, selectedRecord?: DynamicValue) {
-      var getActiveSheetValueQuaternary = computedValueCombined.getActiveSheet();
-      if (getActiveSheetValueQuaternary) {
-        var getSelectionValue = getActiveSheetValueQuaternary.getSelection(),
-          selectedValueExtended = getSelectionValue && getSelectionValue.getCurrentCell(),
-          selectedValueFallback = selectedValueExtended && Number.isInteger(selectedValueExtended.actualRow) ? selectedValueExtended.actualRow : computedValueCandidate.detailRow,
-          maxValueNonary = Math.max(selectedValueFallback, computedValueCandidate.detailRow),
-          selectedValueFiltered = selectedValueExtended && Number.isInteger(selectedValueExtended.actualColumn) ? selectedValueExtended.actualColumn : 0;
-        getActiveSheetValueQuaternary.getRange(maxValueNonary, selectedValueFiltered).setValue("{{".concat(selectedRecord.name, "}}")).activate();
-        computedValueCandidate.fields.some(function (this: DynamicValue, entryItemCompact?: DynamicValue) {
-          return entryItemCompact.field === selectedRecord.name;
-        }) || computedValueCandidate.fields.push({
+      var getActiveSheetValue = computedValue5.getActiveSheet();
+      if (getActiveSheetValue) {
+        var getSelectionValue = getActiveSheetValue.getSelection(),
+          selectedValue = getSelectionValue && getSelectionValue.getCurrentCell(),
+          selectedValue2 = selectedValue && Number.isInteger(selectedValue.actualRow) ? selectedValue.actualRow : computedValue3.detailRow,
+          maxValue = Math.max(selectedValue2, computedValue3.detailRow),
+          selectedValue3 = selectedValue && Number.isInteger(selectedValue.actualColumn) ? selectedValue.actualColumn : 0;
+        getActiveSheetValue.getRange(maxValue, selectedValue3).setValue("{{".concat(selectedRecord.name, "}}")).activate();
+        computedValue3.fields.some(function (this: DynamicValue, entryItem) {
+          return entryItem.field === selectedRecord.name;
+        }) || computedValue3.fields.push({
           field: selectedRecord.name,
           label: selectedRecord.label || selectedRecord.name,
-          column: selectedValueFiltered
+          column: selectedValue3
         });
-        spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValueCombined, computedValueCandidate);
+        spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValue5, computedValue3);
       }
     },
-    insertFormula: function (this: DynamicValue, fieldValuePending?: DynamicValue) {
-      var getActiveSheetValueQuinary = computedValueCombined.getActiveSheet();
-      if (getActiveSheetValueQuinary && fieldValuePending) {
-        var getSelectionValueSecondary = getActiveSheetValueQuinary.getSelection(),
-          selectedValueGrouped = getSelectionValueSecondary && getSelectionValueSecondary.getCurrentCell(),
-          selectedValueHandled = selectedValueGrouped && Number.isInteger(selectedValueGrouped.actualRow) ? selectedValueGrouped.actualRow : computedValueCandidate.detailRow,
-          selectedValueIncoming = selectedValueGrouped && Number.isInteger(selectedValueGrouped.actualColumn) ? selectedValueGrouped.actualColumn : 0,
-          getRangeValue = getActiveSheetValueQuinary.getRange(selectedValueHandled, selectedValueIncoming);
-        "function" == typeof getRangeValue.setFormula ? getRangeValue.setFormula(fieldValuePending) : getRangeValue.setValue(fieldValuePending);
+    insertFormula: function (this: DynamicValue, fieldValue) {
+      var getActiveSheetValue = computedValue5.getActiveSheet();
+      if (getActiveSheetValue && fieldValue) {
+        var getSelectionValue = getActiveSheetValue.getSelection(),
+          selectedValue = getSelectionValue && getSelectionValue.getCurrentCell(),
+          selectedValue2 = selectedValue && Number.isInteger(selectedValue.actualRow) ? selectedValue.actualRow : computedValue3.detailRow,
+          selectedValue3 = selectedValue && Number.isInteger(selectedValue.actualColumn) ? selectedValue.actualColumn : 0,
+          getRangeValue = getActiveSheetValue.getRange(selectedValue2, selectedValue3);
+        "function" == typeof getRangeValue.setFormula ? getRangeValue.setFormula(fieldValue) : getRangeValue.setValue(fieldValue);
         getRangeValue.activate();
       }
     },
-    applyLayout: function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var selectedValueIndexed = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        getActiveSheetValueSenary = computedValueCombined.getActiveSheet();
-      if (!getActiveSheetValueSenary) return {
+    applyLayout: function (this: DynamicValue) {
+      var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        getActiveSheetValue = computedValue5.getActiveSheet();
+      if (!getActiveSheetValue) return {
         cells: 0,
         merges: 0,
         fields: 0,
         error: "工作表未就绪"
       };
-      var literalValueQuaternary: DynamicValue = null;
+      var literalValue = null;
       try {
-        literalValueQuaternary = reportBindingUtils.resolveReportBindingLayout(selectedValueIndexed);
-      } catch (currentFieldValueAlternate: DynamicValue) {
+        literalValue = reportBindingUtils.resolveReportBindingLayout(selectedValue);
+      } catch (fieldValue) {
         return {
           cells: 0,
           merges: 0,
           fields: 0,
-          error: "buildLayoutCells: ".concat(currentFieldValueAlternate && currentFieldValueAlternate.message ? currentFieldValueAlternate.message : currentFieldValueAlternate)
+          error: "buildLayoutCells: ".concat(fieldValue && fieldValue.message ? fieldValue.message : fieldValue)
         };
       }
       try {
-        var selectedValueJoined = "function" == typeof getActiveSheetValueSenary.getMaxColumns ? Number(getActiveSheetValueSenary.getMaxColumns()) : 0,
-          combinedText = (Number(literalValueQuaternary.lastColumn) || 0) + 1;
-        selectedValueJoined > 0 && combinedText > selectedValueJoined && "function" == typeof getActiveSheetValueSenary.setColumnCount && getActiveSheetValueSenary.setColumnCount(combinedText);
-        var selectedValueKeyed = "function" == typeof getActiveSheetValueSenary.getMaxRows ? Number(getActiveSheetValueSenary.getMaxRows()) : 0,
-          combinedTextSecondary = Object.keys(literalValueQuaternary.cellData || {}).reduce(function (this: DynamicValue, accumulatorOctonary?: DynamicValue, currentItemDenary?: DynamicValue) {
-            return Math.max(accumulatorOctonary, Number(currentItemDenary) || 0);
+        var selectedValue2 = "function" == typeof getActiveSheetValue.getMaxColumns ? Number(getActiveSheetValue.getMaxColumns()) : 0,
+          combinedText = (Number(literalValue.lastColumn) || 0) + 1;
+        selectedValue2 > 0 && combinedText > selectedValue2 && "function" == typeof getActiveSheetValue.setColumnCount && getActiveSheetValue.setColumnCount(combinedText);
+        var selectedValue3 = "function" == typeof getActiveSheetValue.getMaxRows ? Number(getActiveSheetValue.getMaxRows()) : 0,
+          combinedText2 = Object.keys(literalValue.cellData || {}).reduce(function (this: DynamicValue, accumulator, currentItem) {
+            return Math.max(accumulator, Number(currentItem) || 0);
           }, 0) + 1;
-        selectedValueKeyed > 0 && combinedTextSecondary > selectedValueKeyed && "function" == typeof getActiveSheetValueSenary.setRowCount && getActiveSheetValueSenary.setRowCount(combinedTextSecondary);
-      } catch (currentFieldValueBackup: DynamicValue) {}
-      void function (this: DynamicValue, getRangeValueTertiary?: DynamicValue) {
-        if (getRangeValueTertiary && "function" == typeof getRangeValueTertiary.getRange) {
-          var numericValueNonary = 300,
-            numericValueDenary = 40;
+        selectedValue3 > 0 && combinedText2 > selectedValue3 && "function" == typeof getActiveSheetValue.setRowCount && getActiveSheetValue.setRowCount(combinedText2);
+      } catch (fieldValue) {}
+      void function (this: DynamicValue, getRangeValue) {
+        if (getRangeValue && "function" == typeof getRangeValue.getRange) {
+          var numericValue = 300,
+            numericValue2 = 40;
           try {
-            if ("function" == typeof getRangeValueTertiary.getMaxRows) {
-              var numericValueAuxiliary = Number(getRangeValueTertiary.getMaxRows());
-              Number.isFinite(numericValueAuxiliary) && numericValueAuxiliary > 0 && (numericValueNonary = Math.min(numericValueAuxiliary, 400));
+            if ("function" == typeof getRangeValue.getMaxRows) {
+              var numericValue3 = Number(getRangeValue.getMaxRows());
+              Number.isFinite(numericValue3) && numericValue3 > 0 && (numericValue = Math.min(numericValue3, 400));
             }
-            if ("function" == typeof getRangeValueTertiary.getMaxColumns) {
-              var numericValueAlternate = Number(getRangeValueTertiary.getMaxColumns());
-              Number.isFinite(numericValueAlternate) && numericValueAlternate > 0 && (numericValueDenary = Math.min(numericValueAlternate, 40));
+            if ("function" == typeof getRangeValue.getMaxColumns) {
+              var numericValue4 = Number(getRangeValue.getMaxColumns());
+              Number.isFinite(numericValue4) && numericValue4 > 0 && (numericValue2 = Math.min(numericValue4, 40));
             }
-          } catch (currentFieldValueCached: DynamicValue) {}
-          var literalValueQuinary: DynamicValue = null;
+          } catch (fieldValue) {}
+          var literalValue = null;
           try {
-            literalValueQuinary = getRangeValueTertiary.getRange(0, 0, numericValueNonary, numericValueDenary);
-          } catch (currentFieldValueCandidate: DynamicValue) {
-            literalValueQuinary = null;
+            literalValue = getRangeValue.getRange(0, 0, numericValue, numericValue2);
+          } catch (fieldValue) {
+            literalValue = null;
           }
-          var flagValueSecondary = false;
+          var flagValue = false;
           try {
-            literalValueQuinary && "function" == typeof literalValueQuinary.clearContent && (literalValueQuinary.clearContent(), flagValueSecondary = true);
-          } catch (currentFieldValueCaptured: DynamicValue) {}
+            literalValue && "function" == typeof literalValue.clearContent && (literalValue.clearContent(), flagValue = true);
+          } catch (fieldValue) {}
           try {
-            literalValueQuinary && "function" == typeof literalValueQuinary.clear && (literalValueQuinary.clear(), flagValueSecondary = true);
-          } catch (currentFieldValueCombined: DynamicValue) {}
-          if (!flagValueSecondary) try {
-            for (var minValueTertiary = Math.min(numericValueNonary, 120), minValueQuaternary = Math.min(numericValueDenary, 30), numericValueBackup = 0; numericValueBackup < minValueTertiary; numericValueBackup++) for (var numericValueCached = 0; numericValueCached < minValueQuaternary; numericValueCached++) {
-              var getRangeValueQuaternary = getRangeValueTertiary.getRange(numericValueBackup, numericValueCached);
-              getRangeValueQuaternary && "function" == typeof getRangeValueQuaternary.setValue && getRangeValueQuaternary.setValue("");
+            literalValue && "function" == typeof literalValue.clear && (literalValue.clear(), flagValue = true);
+          } catch (fieldValue) {}
+          if (!flagValue) try {
+            for (var minValue = Math.min(numericValue, 120), minValue2 = Math.min(numericValue2, 30), numericValue5 = 0; numericValue5 < minValue; numericValue5++) for (var numericValue6 = 0; numericValue6 < minValue2; numericValue6++) {
+              var getRangeValue2 = getRangeValue.getRange(numericValue5, numericValue6);
+              getRangeValue2 && "function" == typeof getRangeValue2.setValue && getRangeValue2.setValue("");
             }
-          } catch (currentFieldValueCompact: DynamicValue) {}
+          } catch (fieldValue) {}
         }
-      }(getActiveSheetValueSenary);
+      }(getActiveSheetValue);
       var secondaryUuidList: DynamicValue[] = [],
-        textPayloadTertiary = "",
-        numericValueSeptenary = 0;
-      Object.keys(literalValueQuaternary.cellData || {}).forEach(function (this: DynamicValue, entryItemComputed?: DynamicValue) {
-        var numericValueCandidate = Number(entryItemComputed);
-        Object.keys(literalValueQuaternary.cellData[entryItemComputed] || {}).forEach(function (this: DynamicValue, entryItemContextual?: DynamicValue) {
-          var item20Value = literalValueQuaternary.cellData[entryItemComputed][entryItemContextual];
+        textPayload = "",
+        numericValue = 0;
+      Object.keys(literalValue.cellData || {}).forEach(function (this: DynamicValue, entryItem) {
+        var numericValue = Number(entryItem);
+        Object.keys(literalValue.cellData[entryItem] || {}).forEach(function (this: DynamicValue, entryItem) {
+          var item20Value = literalValue.cellData[entryItem][entryItem];
           if (item20Value) {
-            var literalValueSenary: DynamicValue = null;
+            var literalValue = null;
             try {
-              literalValueSenary = getActiveSheetValueSenary.getRange(numericValueCandidate, Number(entryItemContextual));
-            } catch (currentFieldValueComputed: DynamicValue) {
-              return void (textPayloadTertiary || (textPayloadTertiary = "getRange(".concat(numericValueCandidate, ",").concat(entryItemContextual, "): ").concat(currentFieldValueComputed && currentFieldValueComputed.message ? currentFieldValueComputed.message : currentFieldValueComputed)));
+              literalValue = getActiveSheetValue.getRange(numericValue, Number(entryItem));
+            } catch (fieldValue) {
+              return void (textPayload || (textPayload = "getRange(".concat(numericValue, ",").concat(entryItem, "): ").concat(fieldValue && fieldValue.message ? fieldValue.message : fieldValue)));
             }
-            if (literalValueSenary) {
+            if (literalValue) {
               try {
-                if ("string" == typeof item20Value.f && item20Value.f) "function" == typeof literalValueSenary.setFormula ? literalValueSenary.setFormula(item20Value.f) : literalValueSenary.setValue(item20Value.f);else {
+                if ("string" == typeof item20Value.f && item20Value.f) "function" == typeof literalValue.setFormula ? literalValue.setFormula(item20Value.f) : literalValue.setValue(item20Value.f);else {
                   if (void 0 === item20Value.v || null === item20Value.v || "" === item20Value.v) return;
-                  literalValueSenary.setValue(String(item20Value.v));
+                  literalValue.setValue(String(item20Value.v));
                 }
-                numericValueSeptenary++;
-              } catch (currentFieldValueContextual: DynamicValue) {
-                return void (textPayloadTertiary || (textPayloadTertiary = "setValue(".concat(numericValueCandidate, ",").concat(entryItemContextual, "): ").concat(currentFieldValueContextual && currentFieldValueContextual.message ? currentFieldValueContextual.message : currentFieldValueContextual)));
+                numericValue++;
+              } catch (fieldValue) {
+                return void (textPayload || (textPayload = "setValue(".concat(numericValue, ",").concat(entryItem, "): ").concat(fieldValue && fieldValue.message ? fieldValue.message : fieldValue)));
               }
-              item20Value.bold && isArrayResult(literalValueSenary, "setFontWeight", "bold", secondaryUuidList);
-              void 0 !== item20Value.fontSize && isArrayResult(literalValueSenary, "setFontSize", Number(item20Value.fontSize), secondaryUuidList);
-              item20Value.fontColor && (isArrayResult(literalValueSenary, "setFontColor", item20Value.fontColor, secondaryUuidList) || isArrayResult(literalValueSenary, "setForegroundColor", item20Value.fontColor, secondaryUuidList));
-              var selectedValueLinked = item20Value.backgroundColor || (item20Value.header ? "#EAF3FB" : "");
-              selectedValueLinked && isArrayResult(literalValueSenary, "setBackgroundColor", selectedValueLinked, secondaryUuidList);
-              item20Value.italic && isArrayResult(literalValueSenary, "setFontStyle", "italic", secondaryUuidList);
-              var selectedValueLocal = void 0 !== item20Value.align ? item20Value.align === 2 ? "center" : item20Value.align === 3 ? "right" : "left" : item20Value.header ? "center" : "";
-              selectedValueLocal && isArrayResult(literalValueSenary, "setHorizontalAlignment", selectedValueLocal, secondaryUuidList);
-              var selectedValueMapped = item20Value.numberFormat || (item20Value.numeric ? "0.00" : "");
-              selectedValueMapped && (isArrayResult(literalValueSenary, "setNumberFormat", selectedValueMapped, secondaryUuidList) || isArrayResult(literalValueSenary, "setNumberFormatString", selectedValueMapped, secondaryUuidList));
+              item20Value.bold && isArrayResult(literalValue, "setFontWeight", "bold", secondaryUuidList);
+              void 0 !== item20Value.fontSize && isArrayResult(literalValue, "setFontSize", Number(item20Value.fontSize), secondaryUuidList);
+              item20Value.fontColor && (isArrayResult(literalValue, "setFontColor", item20Value.fontColor, secondaryUuidList) || isArrayResult(literalValue, "setForegroundColor", item20Value.fontColor, secondaryUuidList));
+              var selectedValue = item20Value.backgroundColor || (item20Value.header ? "#EAF3FB" : "");
+              selectedValue && isArrayResult(literalValue, "setBackgroundColor", selectedValue, secondaryUuidList);
+              item20Value.italic && isArrayResult(literalValue, "setFontStyle", "italic", secondaryUuidList);
+              var selectedValue2 = void 0 !== item20Value.align ? item20Value.align === 2 ? "center" : item20Value.align === 3 ? "right" : "left" : item20Value.header ? "center" : "";
+              selectedValue2 && isArrayResult(literalValue, "setHorizontalAlignment", selectedValue2, secondaryUuidList);
+              var selectedValue3 = item20Value.numberFormat || (item20Value.numeric ? "0.00" : "");
+              selectedValue3 && (isArrayResult(literalValue, "setNumberFormat", selectedValue3, secondaryUuidList) || isArrayResult(literalValue, "setNumberFormatString", selectedValue3, secondaryUuidList));
             }
           }
         });
       });
-      var numericValueOctonary = 0;
-      if ((literalValueQuaternary.mergeData || []).forEach(function (this: DynamicValue, entryItemCurrent?: DynamicValue) {
+      var numericValue2 = 0;
+      if ((literalValue.mergeData || []).forEach(function (this: DynamicValue, entryItem) {
         try {
-          var getRangeValueQuinary = getActiveSheetValueSenary.getRange(entryItemCurrent.startRow, entryItemCurrent.startColumn, entryItemCurrent.endRow - entryItemCurrent.startRow + 1, entryItemCurrent.endColumn - entryItemCurrent.startColumn + 1);
-          if (getRangeValueQuinary && "function" == typeof getRangeValueQuinary.merge) {
+          var getRangeValue = getActiveSheetValue.getRange(entryItem.startRow, entryItem.startColumn, entryItem.endRow - entryItem.startRow + 1, entryItem.endColumn - entryItem.startColumn + 1);
+          if (getRangeValue && "function" == typeof getRangeValue.merge) {
             try {
-              getRangeValueQuinary.merge({
+              getRangeValue.merge({
                 isForceMerge: true
               });
-            } catch (currentFieldValueCurrent: DynamicValue) {
-              getRangeValueQuinary.merge();
+            } catch (fieldValue) {
+              getRangeValue.merge();
             }
-            numericValueOctonary++;
+            numericValue2++;
           }
-        } catch (currentFieldValueDerived: DynamicValue) {}
-      }), literalValueQuaternary.borderInfo && "function" == typeof getActiveSheetValueSenary.getRange) try {
-        var getRangeValueSecondary = getActiveSheetValueSenary.getRange(literalValueQuaternary.borderInfo.startRow, literalValueQuaternary.borderInfo.startColumn, literalValueQuaternary.borderInfo.endRow - literalValueQuaternary.borderInfo.startRow + 1, literalValueQuaternary.borderInfo.endColumn - literalValueQuaternary.borderInfo.startColumn + 1);
-        getRangeValueSecondary && "function" == typeof getRangeValueSecondary.setBorder && getRangeValueSecondary.setBorder("thin", "solid", "#d9d9d9");
-      } catch (currentFieldValueDetailed: DynamicValue) {}
-      (literalValueQuaternary.columnWidths || []).forEach(function (this: DynamicValue, entryItemDerived?: DynamicValue, itemIndexComputed?: DynamicValue) {
-        if ("function" == typeof getActiveSheetValueSenary.setColumnWidth) try {
-          getActiveSheetValueSenary.setColumnWidth(itemIndexComputed, Math.min(Math.max(Math.round(Number(entryItemDerived) || 100), 40), 600));
-        } catch (currentFieldValueEffective: DynamicValue) {}
+        } catch (fieldValue) {}
+      }), literalValue.borderInfo && "function" == typeof getActiveSheetValue.getRange) try {
+        var getRangeValue = getActiveSheetValue.getRange(literalValue.borderInfo.startRow, literalValue.borderInfo.startColumn, literalValue.borderInfo.endRow - literalValue.borderInfo.startRow + 1, literalValue.borderInfo.endColumn - literalValue.borderInfo.startColumn + 1);
+        getRangeValue && "function" == typeof getRangeValue.setBorder && getRangeValue.setBorder("thin", "solid", "#d9d9d9");
+      } catch (fieldValue) {}
+      (literalValue.columnWidths || []).forEach(function (this: DynamicValue, entryItem, itemIndex) {
+        if ("function" == typeof getActiveSheetValue.setColumnWidth) try {
+          getActiveSheetValue.setColumnWidth(itemIndex, Math.min(Math.max(Math.round(Number(entryItem) || 100), 40), 600));
+        } catch (fieldValue) {}
       });
-      numericValueSenary = Number(literalValueQuaternary.lastColumn) + 1;
+      numericValue = Number(literalValue.lastColumn) + 1;
       try {
-        keysResult(getActiveSheetValueSenary, fieldValueOrdered, computedValueCached, numericValueSenary);
-      } catch (currentFieldValueExpanded: DynamicValue) {}
-      computedValueCandidate.detailRow = literalValueQuaternary.detailRow;
-      computedValueCandidate.fields = (literalValueQuaternary.fields || []).map(function (this: DynamicValue, entryItemDetailed?: DynamicValue) {
-        return mergeRecords({}, entryItemDetailed);
+        keysResult(getActiveSheetValue, fieldValue3, computedValue2, numericValue);
+      } catch (fieldValue) {}
+      computedValue3.detailRow = literalValue.detailRow;
+      computedValue3.fields = (literalValue.fields || []).map(function (this: DynamicValue, entryItem) {
+        return mergeRecords({}, entryItem);
       });
       try {
-        spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValueCombined, computedValueCandidate);
-      } catch (currentFieldValueExtended: DynamicValue) {}
+        spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValue5, computedValue3);
+      } catch (fieldValue) {}
       return {
-        cells: numericValueSeptenary,
-        merges: numericValueOctonary,
-        fields: computedValueCandidate.fields.length,
-        layout: literalValueQuaternary.layout,
-        detailRow: literalValueQuaternary.detailRow,
-        error: textPayloadTertiary || (numericValueSeptenary ? "" : secondaryUuidList[0] || "")
+        cells: numericValue,
+        merges: numericValue2,
+        fields: computedValue3.fields.length,
+        layout: literalValue.layout,
+        detailRow: literalValue.detailRow,
+        error: textPayload || (numericValue ? "" : secondaryUuidList[0] || "")
       };
     },
-    applyAICells: function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var selectedValueMerged = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        getActiveSheetValueSeptenary = computedValueCombined.getActiveSheet();
-      if (!getActiveSheetValueSeptenary) return {
+    applyAICells: function (this: DynamicValue) {
+      var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        getActiveSheetValue = computedValue5.getActiveSheet();
+      if (!getActiveSheetValue) return {
         cells: 0,
         fields: 0
       };
-      var selectedValueNested = Array.isArray(selectedValueMerged.cells) ? selectedValueMerged.cells : [],
-        numericValueCaptured = 0,
-        numericValueCombined = 0;
-      selectedValueNested.forEach(function (this: DynamicValue, entryItemEffective?: DynamicValue) {
-        if (entryItemEffective && "object" === typeOfValue(entryItemEffective)) {
-          var computedValueDerived: DynamicValue = resolveValueTertiary(entryItemEffective.cell);
-          if (computedValueDerived) {
-            var getRangeValueSenary = getActiveSheetValueSeptenary.getRange(computedValueDerived.row, computedValueDerived.column);
-            if (getRangeValueSenary) {
-              var selectedValueOrdered = "string" == typeof entryItemEffective.formula ? entryItemEffective.formula.trim() : "";
-              if (selectedValueOrdered) "function" == typeof getRangeValueSenary.setFormula ? getRangeValueSenary.setFormula(selectedValueOrdered) : getRangeValueSenary.setValue(selectedValueOrdered);else {
-                if (void 0 === entryItemEffective.value || null === entryItemEffective.value) return;
-                var stringValue = String(entryItemEffective.value);
-                getRangeValueSenary.setValue(stringValue);
-                (stringValue.match(/\{\{[^{}]+\}\}/g) || []).forEach(function (this: DynamicValue, entryItemExpanded?: DynamicValue) {
-                  var normalizedTextSecondary = entryItemExpanded.replace(/[{}]/g, "").trim(),
-                    findValue = selectedValueContextual.find(function (this: DynamicValue, entryItemExtended?: DynamicValue) {
-                      return entryItemExtended && entryItemExtended.name === normalizedTextSecondary;
+      var selectedValue2 = Array.isArray(selectedValue.cells) ? selectedValue.cells : [],
+        numericValue = 0,
+        numericValue2 = 0;
+      selectedValue2.forEach(function (this: DynamicValue, entryItem) {
+        if (entryItem && "object" === typeOfValue(entryItem)) {
+          var computedValue = resolveValue3(entryItem.cell);
+          if (computedValue) {
+            var getRangeValue = getActiveSheetValue.getRange(computedValue.row, computedValue.column);
+            if (getRangeValue) {
+              var selectedValue = "string" == typeof entryItem.formula ? entryItem.formula.trim() : "";
+              if (selectedValue) "function" == typeof getRangeValue.setFormula ? getRangeValue.setFormula(selectedValue) : getRangeValue.setValue(selectedValue);else {
+                if (void 0 === entryItem.value || null === entryItem.value) return;
+                var stringValue = String(entryItem.value);
+                getRangeValue.setValue(stringValue);
+                (stringValue.match(/\{\{[^{}]+\}\}/g) || []).forEach(function (this: DynamicValue, entryItem) {
+                  var normalizedText = entryItem.replace(/[{}]/g, "").trim(),
+                    findValue = selectedValue2.find(function (this: DynamicValue, entryItem) {
+                      return entryItem && entryItem.name === normalizedText;
                     });
-                  findValue && !computedValueCandidate.fields.some(function (this: DynamicValue, entryItemFallback?: DynamicValue) {
-                    return entryItemFallback.field === normalizedTextSecondary;
-                  }) && (computedValueCandidate.fields.push({
-                    field: normalizedTextSecondary,
-                    label: findValue.label || normalizedTextSecondary,
-                    column: computedValueDerived.column
-                  }), numericValueCombined++);
+                  findValue && !computedValue3.fields.some(function (this: DynamicValue, entryItem) {
+                    return entryItem.field === normalizedText;
+                  }) && (computedValue3.fields.push({
+                    field: normalizedText,
+                    label: findValue.label || normalizedText,
+                    column: computedValue.column
+                  }), numericValue2++);
                 });
               }
-              numericValueCaptured++;
+              numericValue++;
             }
           }
         }
       });
-      var selectedValueNormalized = selectedValueMerged.columnWidths && "object" === typeOfValue(selectedValueMerged.columnWidths) ? selectedValueMerged.columnWidths : {};
-      return Object.keys(selectedValueNormalized).forEach(function (this: DynamicValue, entryItemFiltered?: DynamicValue) {
-        var computedValueDetailed = resolveValueSecondary(entryItemFiltered),
-          numericValueCompact = Number(selectedValueNormalized[entryItemFiltered]);
-        computedValueDetailed < 0 || !Number.isFinite(numericValueCompact) || "function" == typeof getActiveSheetValueSeptenary.setColumnWidth && getActiveSheetValueSeptenary.setColumnWidth(computedValueDetailed, Math.min(Math.max(Math.round(numericValueCompact), 40), 600));
-      }), (Array.isArray(selectedValueMerged.merges) ? selectedValueMerged.merges : []).forEach(function (this: DynamicValue, entryItemGrouped?: DynamicValue) {
-        var computedValueEffective = function (this: DynamicValue, indexOfValue?: DynamicValue) {
+      var selectedValue3 = selectedValue.columnWidths && "object" === typeOfValue(selectedValue.columnWidths) ? selectedValue.columnWidths : {};
+      return Object.keys(selectedValue3).forEach(function (this: DynamicValue, entryItem) {
+        var computedValue = resolveValue2(entryItem),
+          numericValue = Number(selectedValue3[entryItem]);
+        computedValue < 0 || !Number.isFinite(numericValue) || "function" == typeof getActiveSheetValue.setColumnWidth && getActiveSheetValue.setColumnWidth(computedValue, Math.min(Math.max(Math.round(numericValue), 40), 600));
+      }), (Array.isArray(selectedValue.merges) ? selectedValue.merges : []).forEach(function (this: DynamicValue, entryItem) {
+        var computedValue = function (this: DynamicValue, indexOfValue?: DynamicValue) {
           if ("string" != typeof indexOfValue || -1 === indexOfValue.indexOf(":")) return null;
           var derivedList = indexOfValue.split(":");
           if (derivedList.length !== 2) return null;
-          var computedValueExpanded = resolveValueTertiary(derivedList[0]),
-            computedValueExtended = resolveValueTertiary(derivedList[1]);
-          return computedValueExpanded && computedValueExtended ? {
-            startRow: Math.min(computedValueExpanded.row, computedValueExtended.row),
-            startColumn: Math.min(computedValueExpanded.column, computedValueExtended.column),
-            endRow: Math.max(computedValueExpanded.row, computedValueExtended.row),
-            endColumn: Math.max(computedValueExpanded.column, computedValueExtended.column)
+          var computedValue = resolveValue3(derivedList[0]),
+            computedValue2 = resolveValue3(derivedList[1]);
+          return computedValue && computedValue2 ? {
+            startRow: Math.min(computedValue.row, computedValue2.row),
+            startColumn: Math.min(computedValue.column, computedValue2.column),
+            endRow: Math.max(computedValue.row, computedValue2.row),
+            endColumn: Math.max(computedValue.column, computedValue2.column)
           } : null;
-        }(entryItemGrouped);
-        if (computedValueEffective) {
-          var getRangeValueSeptenary = getActiveSheetValueSeptenary.getRange(computedValueEffective.startRow, computedValueEffective.startColumn, computedValueEffective.endRow - computedValueEffective.startRow + 1, computedValueEffective.endColumn - computedValueEffective.startColumn + 1);
-          if (getRangeValueSeptenary && "function" == typeof getRangeValueSeptenary.merge) try {
-            getRangeValueSeptenary.merge();
-          } catch (currentFieldValueFallback: DynamicValue) {}
+        }(entryItem);
+        if (computedValue) {
+          var getRangeValue = getActiveSheetValue.getRange(computedValue.startRow, computedValue.startColumn, computedValue.endRow - computedValue.startRow + 1, computedValue.endColumn - computedValue.startColumn + 1);
+          if (getRangeValue && "function" == typeof getRangeValue.merge) try {
+            getRangeValue.merge();
+          } catch (fieldValue) {}
         }
-      }), (numericValueCaptured > 0 || numericValueCombined > 0) && spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValueCombined, computedValueCandidate), {
-        cells: numericValueCaptured,
-        fields: numericValueCombined
+      }), (numericValue > 0 || numericValue2 > 0) && spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValue5, computedValue3), {
+        cells: numericValue,
+        fields: numericValue2
       };
     },
     freezeRows: function (this: DynamicValue) {
-      var getActiveSheetValueOctonary = computedValueCombined.getActiveSheet(),
-        computedValueFallback = resolveValueSenary(getActiveSheetValueOctonary);
-      return !(!getActiveSheetValueOctonary || !computedValueFallback || "function" != typeof getActiveSheetValueOctonary.setFrozenRows) && (getActiveSheetValueOctonary.setFrozenRows(Math.max(Number(computedValueFallback.endRow) + 1, 1)), true);
+      var getActiveSheetValue = computedValue5.getActiveSheet(),
+        computedValue = resolveValue6(getActiveSheetValue);
+      return !(!getActiveSheetValue || !computedValue || "function" != typeof getActiveSheetValue.setFrozenRows) && (getActiveSheetValue.setFrozenRows(Math.max(Number(computedValue.endRow) + 1, 1)), true);
     },
     freezeColumns: function (this: DynamicValue) {
-      var getActiveSheetValueNonary = computedValueCombined.getActiveSheet(),
-        computedValueFiltered = resolveValueSenary(getActiveSheetValueNonary);
-      return !(!getActiveSheetValueNonary || !computedValueFiltered || "function" != typeof getActiveSheetValueNonary.setFrozenColumns) && (getActiveSheetValueNonary.setFrozenColumns(Math.max(Number(computedValueFiltered.endColumn) + 1, 1)), true);
+      var getActiveSheetValue = computedValue5.getActiveSheet(),
+        computedValue = resolveValue6(getActiveSheetValue);
+      return !(!getActiveSheetValue || !computedValue || "function" != typeof getActiveSheetValue.setFrozenColumns) && (getActiveSheetValue.setFrozenColumns(Math.max(Number(computedValue.endColumn) + 1, 1)), true);
     },
     cancelFreeze: function (this: DynamicValue) {
-      var getActiveSheetValueDenary = computedValueCombined.getActiveSheet();
-      return !(!getActiveSheetValueDenary || "function" != typeof getActiveSheetValueDenary.cancelFreeze) && (getActiveSheetValueDenary.cancelFreeze(), true);
+      var getActiveSheetValue = computedValue5.getActiveSheet();
+      return !(!getActiveSheetValue || "function" != typeof getActiveSheetValue.cancelFreeze) && (getActiveSheetValue.cancelFreeze(), true);
     },
-    insertChart: function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var selectedValueOutgoing = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        getActiveSheetValueAuxiliary = computedValueCombined.getActiveSheet(),
-        computedValueGrouped = resolveValueSenary(getActiveSheetValueAuxiliary),
+    insertChart: function (this: DynamicValue) {
+      var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        getActiveSheetValue = computedValue5.getActiveSheet(),
+        computedValue = resolveValue6(getActiveSheetValue),
         rowRecord: Record<string, DynamicValue> = {
-          row: computedValueGrouped && Number.isFinite(Number(computedValueGrouped.startRow)) ? computedValueGrouped.startRow : 4,
-          column: computedValueGrouped && Number.isFinite(Number(computedValueGrouped.startColumn)) ? computedValueGrouped.startColumn : 0,
-          rowSpan: Math.max(computedValueGrouped ? Number(computedValueGrouped.endRow) - Number(computedValueGrouped.startRow) + 1 : 10, 8),
-          columnSpan: Math.max(computedValueGrouped ? Number(computedValueGrouped.endColumn) - Number(computedValueGrouped.startColumn) + 1 : 5, 5)
+          row: computedValue && Number.isFinite(Number(computedValue.startRow)) ? computedValue.startRow : 4,
+          column: computedValue && Number.isFinite(Number(computedValue.startColumn)) ? computedValue.startColumn : 0,
+          rowSpan: Math.max(computedValue ? Number(computedValue.endRow) - Number(computedValue.startRow) + 1 : 10, 8),
+          columnSpan: Math.max(computedValue ? Number(computedValue.endColumn) - Number(computedValue.startColumn) + 1 : 5, 5)
         },
-        computedValueHandled = mergeRecords(mergeRecords({}, rowRecord), selectedValueOutgoing.anchor || {}),
-        computedValueIncoming = resolveValueQuinary({
-          anchor: computedValueHandled
-        }, getActiveSheetValueAuxiliary, fieldValueOrdered, currentFieldValueAuxiliary, resolveValueQuaternary(fieldValueOrdered), computedValueCached),
+        computedValue2 = mergeRecords(mergeRecords({}, rowRecord), selectedValue.anchor || {}),
+        computedValue3 = resolveValue5({
+          anchor: computedValue2
+        }, getActiveSheetValue, fieldValue3, fieldValue2, resolveValue4(fieldValue3), computedValue2),
         entityRecord: Record<string, DynamicValue> = {
-          id: selectedValueOutgoing.id || "chart-".concat(Date.now(), "-").concat(selectedValueDerived.length),
-          sheetId: getActiveSheetValueAuxiliary && "function" == typeof getActiveSheetValueAuxiliary.getSheetId ? getActiveSheetValueAuxiliary.getSheetId() : "",
-          type: selectedValueOutgoing.type || "line",
-          title: selectedValueOutgoing.title || "报表图表",
-          categoryField: selectedValueOutgoing.categoryField || "recordTime",
-          valueFields: Array.isArray(selectedValueOutgoing.valueFields) ? selectedValueOutgoing.valueFields : [],
-          anchor: mergeRecords(mergeRecords({}, computedValueHandled), {}, {
+          id: selectedValue.id || "chart-".concat(Date.now(), "-").concat(selectedValue4.length),
+          sheetId: getActiveSheetValue && "function" == typeof getActiveSheetValue.getSheetId ? getActiveSheetValue.getSheetId() : "",
+          type: selectedValue.type || "line",
+          title: selectedValue.title || "报表图表",
+          categoryField: selectedValue.categoryField || "recordTime",
+          valueFields: Array.isArray(selectedValue.valueFields) ? selectedValue.valueFields : [],
+          anchor: mergeRecords(mergeRecords({}, computedValue2), {}, {
             freeform: true,
-            left: computedValueIncoming.left,
-            top: computedValueIncoming.top,
-            width: computedValueIncoming.width,
-            height: computedValueIncoming.height
+            left: computedValue3.left,
+            top: computedValue3.top,
+            width: computedValue3.width,
+            height: computedValue3.height
           })
         };
-      return selectedValueDerived.push(entityRecord), renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual), "function" == typeof selectedValueComputed.onChartsChange && selectedValueComputed.onChartsChange(cloneValueSecondary(selectedValueDerived)), cloneValueSecondary(entityRecord);
+      return selectedValue4.push(entityRecord), renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2), "function" == typeof selectedValue.onChartsChange && selectedValue.onChartsChange(cloneValue2(selectedValue4)), cloneValue2(entityRecord);
     },
-    updateChart: function (this: DynamicValue, fieldValuePreferred?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var selectedValuePending = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        findIndexValueQuinary = selectedValueDerived.findIndex(function (this: DynamicValue, entryItemHandled?: DynamicValue) {
-          return entryItemHandled && entryItemHandled.id === fieldValuePreferred;
+    updateChart: function (this: DynamicValue, fieldValue) {
+      var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+        findIndexValue = selectedValue4.findIndex(function (this: DynamicValue, entryItem) {
+          return entryItem && entryItem.id === fieldValue;
         });
-      return findIndexValueQuinary < 0 ? null : (selectedValueDerived[findIndexValueQuinary] = mergeRecords(mergeRecords(mergeRecords({}, selectedValueDerived[findIndexValueQuinary]), cloneValueSecondary(selectedValuePending)), {}, {
-        id: fieldValuePreferred,
-        anchor: mergeRecords(mergeRecords({}, selectedValueDerived[findIndexValueQuinary].anchor), selectedValuePending.anchor || {})
-      }), renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual), renderChartInstanceValue.select(fieldValuePreferred), "function" == typeof selectedValueComputed.onChartsChange && selectedValueComputed.onChartsChange(cloneValueSecondary(selectedValueDerived)), cloneValueSecondary(selectedValueDerived[findIndexValueQuinary]));
+      return findIndexValue < 0 ? null : (selectedValue4[findIndexValue] = mergeRecords(mergeRecords(mergeRecords({}, selectedValue4[findIndexValue]), cloneValue2(selectedValue)), {}, {
+        id: fieldValue,
+        anchor: mergeRecords(mergeRecords({}, selectedValue4[findIndexValue].anchor), selectedValue.anchor || {})
+      }), renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2), renderChartInstanceValue.select(fieldValue), "function" == typeof selectedValue.onChartsChange && selectedValue.onChartsChange(cloneValue2(selectedValue4)), cloneValue2(selectedValue4[findIndexValue]));
     },
     getCharts: function (this: DynamicValue) {
-      return cloneValueSecondary(selectedValueDerived);
+      return cloneValue2(selectedValue4);
     },
-    insertImage: function (this: DynamicValue, fieldValuePrepared?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var selectedValuePreferred = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "图片";
-      if (!fieldValuePrepared) return null;
-      var getActiveSheetValueAlternate = computedValueCombined.getActiveSheet(),
-        computedValueIndexed = resolveValueSenary(getActiveSheetValueAlternate),
-        rowRecordSecondary: Record<string, DynamicValue> = {
-          row: computedValueIndexed && Number.isFinite(Number(computedValueIndexed.startRow)) ? computedValueIndexed.startRow : 4,
-          column: computedValueIndexed && Number.isFinite(Number(computedValueIndexed.startColumn)) ? computedValueIndexed.startColumn : 0,
+    insertImage: function (this: DynamicValue, fieldValue) {
+      var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "图片";
+      if (!fieldValue) return null;
+      var getActiveSheetValue = computedValue5.getActiveSheet(),
+        computedValue = resolveValue6(getActiveSheetValue),
+        rowRecord = {
+          row: computedValue && Number.isFinite(Number(computedValue.startRow)) ? computedValue.startRow : 4,
+          column: computedValue && Number.isFinite(Number(computedValue.startColumn)) ? computedValue.startColumn : 0,
           rowSpan: 6,
           columnSpan: 4
         },
-        computedValueJoined = resolveValueQuinary({
-          anchor: rowRecordSecondary
-        }, getActiveSheetValueAlternate, fieldValueOrdered, currentFieldValueAuxiliary, resolveValueQuaternary(fieldValueOrdered), computedValueCached),
-        handleActionCandidate = function (this: DynamicValue, fieldValuePrimary?: DynamicValue, fieldValueQueued?: DynamicValue) {
-          var entityRecordSecondary: Record<string, DynamicValue> = {
-            id: "image-".concat(Date.now(), "-").concat(selectedValueDetailed.length),
-            name: selectedValuePreferred,
-            dataUrl: fieldValuePrepared,
-            sheetId: getActiveSheetValueAlternate && "function" == typeof getActiveSheetValueAlternate.getSheetId ? getActiveSheetValueAlternate.getSheetId() : (computedValueCached.sheetOrder || [])[0],
-            anchor: mergeRecords(mergeRecords({}, rowRecordSecondary), {}, {
+        computedValue2 = resolveValue5({
+          anchor: rowRecord
+        }, getActiveSheetValue, fieldValue3, fieldValue2, resolveValue4(fieldValue3), computedValue2),
+        handleAction = function (this: DynamicValue, fieldValue, fieldValue2) {
+          var entityRecord = {
+            id: "image-".concat(Date.now(), "-").concat(selectedValue5.length),
+            name: selectedValue,
+            dataUrl: fieldValue,
+            sheetId: getActiveSheetValue && "function" == typeof getActiveSheetValue.getSheetId ? getActiveSheetValue.getSheetId() : (computedValue2.sheetOrder || [])[0],
+            anchor: mergeRecords(mergeRecords({}, rowRecord), {}, {
               freeform: true,
-              left: computedValueJoined.left,
-              top: computedValueJoined.top,
-              width: fieldValuePrimary,
-              height: fieldValueQueued
+              left: computedValue2.left,
+              top: computedValue2.top,
+              width: fieldValue,
+              height: fieldValue2
             })
           };
-          return selectedValueDetailed.push(entityRecordSecondary), computedValueCompact.update(handleActionAlternate(selectedValueDetailed)), "function" == typeof selectedValueComputed.onImagesChange && selectedValueComputed.onImagesChange(cloneValueSecondary(selectedValueDetailed)), cloneValueSecondary(entityRecordSecondary);
+          return selectedValue5.push(entityRecord), computedValue6.update(handleAction3(selectedValue5)), "function" == typeof selectedValue.onImagesChange && selectedValue.onImagesChange(cloneValue2(selectedValue5)), cloneValue2(entityRecord);
         },
         imageInstance = new window.Image();
       return imageInstance.onload = function (this: DynamicValue) {
-        var selectedValuePrepared = Number(imageInstance.naturalWidth) || 0,
-          selectedValuePrimary = Number(imageInstance.naturalHeight) || 0,
-          maxValueDenary = Math.max(computedValueJoined.width, 80),
-          selectedValueQueued = selectedValuePrepared > 0 && selectedValuePrimary > 0 ? Math.max(Math.round(maxValueDenary * selectedValuePrimary / selectedValuePrepared), 80) : Math.max(computedValueJoined.height, 80);
-        handleActionCandidate(maxValueDenary, selectedValueQueued);
+        var selectedValue = Number(imageInstance.naturalWidth) || 0,
+          selectedValue2 = Number(imageInstance.naturalHeight) || 0,
+          maxValue = Math.max(computedValue2.width, 80),
+          selectedValue3 = selectedValue > 0 && selectedValue2 > 0 ? Math.max(Math.round(maxValue * selectedValue2 / selectedValue), 80) : Math.max(computedValue2.height, 80);
+        handleAction(maxValue, selectedValue3);
       }, imageInstance.onerror = function (this: DynamicValue) {
-        return handleActionCandidate(Math.max(computedValueJoined.width, 80), Math.max(computedValueJoined.height, 80));
-      }, imageInstance.src = fieldValuePrepared, null;
+        return handleAction(Math.max(computedValue2.width, 80), Math.max(computedValue2.height, 80));
+      }, imageInstance.src = fieldValue, null;
     },
-    selectChart: function (this: DynamicValue, fieldValueReceived?: DynamicValue) {
-      renderChartInstanceValue.select(fieldValueReceived);
+    selectChart: function (this: DynamicValue, fieldValue) {
+      renderChartInstanceValue.select(fieldValue);
     },
     clearChartSelection: function (this: DynamicValue) {
       renderChartInstanceValue.clearSelection();
     },
-    setFields: function (this: DynamicValue, fieldValueResolved?: DynamicValue) {
-      selectedValueContextual = Array.isArray(fieldValueResolved) ? fieldValueResolved : [];
-      spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValueCombined, computedValueCandidate);
-      renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual);
-      computedValueCompact.resize();
+    setFields: function (this: DynamicValue, fieldValue) {
+      selectedValue2 = Array.isArray(fieldValue) ? fieldValue : [];
+      spreadsheetFormulaFunctions.syncWorkbookFieldFormulas(computedValue5, computedValue3);
+      renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2);
+      computedValue6.resize();
     },
-    updatePreviewRows: function (this: DynamicValue, fieldValueSelected?: DynamicValue) {
-      selectedValueCurrent = Array.isArray(fieldValueSelected) ? fieldValueSelected : [];
-      renderChartInstanceValue.update(handleActionAlternate(selectedValueDerived), selectedValueCurrent, selectedValueContextual);
+    updatePreviewRows: function (this: DynamicValue, fieldValue) {
+      selectedValue3 = Array.isArray(fieldValue) ? fieldValue : [];
+      renderChartInstanceValue.update(handleAction3(selectedValue4), selectedValue3, selectedValue2);
     },
-    save: function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      var currentFieldValueFiltered = arguments;
-      return runTask(getTaskRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
-        var currentFieldValueGrouped: DynamicValue, currentFieldValueHandled: DynamicValue, currentFieldValueIncoming: DynamicValue;
-        return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSecondary?: DynamicValue) {
-          for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+    save: function (this: DynamicValue) {
+      var fieldValue = arguments;
+      return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+        var fieldValue, fieldValue2, fieldValue3;
+        return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+          for (;;) switch (loopCursor.prev = loopCursor.next) {
             case 0:
-              return currentFieldValueGrouped = currentFieldValueFiltered.length > 0 && void 0 !== currentFieldValueFiltered[0] ? currentFieldValueFiltered[0] : {}, loopCursorSecondary.next = 3, resolveValueSeptenary(univerAPIValueSecondary, computedValueCombined, computedValueBackup);
+              return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : {}, loopCursor.next = 3, resolveValue7(univerAPIValue, computedValue5, computedValue);
             case 3:
-              return loopCursorSecondary.next = 5, resolveValueOctonary(univerAPIValueSecondary, computedValueBackup);
+              return loopCursor.next = 5, resolveValue8(univerAPIValue, computedValue);
             case 5:
-              return currentFieldValueHandled = computedValueCombined.save(), currentFieldValueGrouped.title && (currentFieldValueHandled.name = currentFieldValueGrouped.title), spreadsheetFormulaFunctions.normalizeWorkbookFormulaRows(currentFieldValueHandled, computedValueCandidate), formulaParser.createWorkbookReferenceResolver(currentFieldValueHandled, formulaParser.createFieldDisplayResolver(selectedValueCurrent, computedValueCandidate.detailRow, {
-                identityFields: [(currentFieldValueGrouped.datasetOptions || {}).externalDataColumn]
-              })), currentFieldValueIncoming = spreadsheetFormulaEngine.resolveCellFieldDetail(currentFieldValueHandled, editorValueSecondary, mergeRecords(mergeRecords({}, computedValueCandidate), {}, {
-                dataset: currentFieldValueGrouped.dataset || computedValueCandidate.dataset,
-                fields: computedValueCandidate.fields
-              })), loopCursorSecondary.abrupt("return", {
+              return fieldValue2 = computedValue5.save(), fieldValue.title && (fieldValue2.name = fieldValue.title), spreadsheetFormulaFunctions.normalizeWorkbookFormulaRows(fieldValue2, computedValue3), formulaParser.createWorkbookReferenceResolver(fieldValue2, formulaParser.createFieldDisplayResolver(selectedValue3, computedValue3.detailRow, {
+                identityFields: [(fieldValue.datasetOptions || {}).externalDataColumn]
+              })), fieldValue3 = spreadsheetFormulaEngine.resolveCellFieldDetail(fieldValue2, editorValue, mergeRecords(mergeRecords({}, computedValue3), {}, {
+                dataset: fieldValue.dataset || computedValue3.dataset,
+                fields: computedValue3.fields
+              })), loopCursor.abrupt("return", {
                 version: 3,
                 editor: "univer",
-                dataset: currentFieldValueGrouped.dataset || editorValueSecondary.dataset || "history",
-                datasetOptions: currentFieldValueGrouped.datasetOptions || editorValueSecondary.datasetOptions || {
+                dataset: fieldValue.dataset || editorValue.dataset || "history",
+                datasetOptions: fieldValue.datasetOptions || editorValue.datasetOptions || {
                   range: "last24h"
                 },
-                parameters: currentFieldValueGrouped.parameters || editorValueSecondary.parameters || [],
-                print: currentFieldValueGrouped.print || editorValueSecondary.print || {},
-                runtime: currentFieldValueGrouped.runtime || editorValueSecondary.runtime || {},
-                bindings: currentFieldValueIncoming,
-                charts: cloneValueSecondary(selectedValueDerived),
-                images: cloneValueSecondary(selectedValueDetailed),
-                workbook: currentFieldValueHandled
+                parameters: fieldValue.parameters || editorValue.parameters || [],
+                print: fieldValue.print || editorValue.print || {},
+                runtime: fieldValue.runtime || editorValue.runtime || {},
+                bindings: fieldValue3,
+                charts: cloneValue2(selectedValue4),
+                images: cloneValue2(selectedValue5),
+                workbook: fieldValue2
               });
             case 11:
             case "end":
-              return loopCursorSecondary.stop();
+              return loopCursor.stop();
           }
-        }, resolveValueAuxiliary);
+        }, resolveValue);
       }))();
     },
     destroy: function (this: DynamicValue) {
-      "undefined" != typeof window && window.removeEventListener("resize", handleActionCached);
-      selectedValueEffective && selectedValueEffective.disconnect();
+      "undefined" != typeof window && window.removeEventListener("resize", handleAction5);
+      selectedValue6 && selectedValue6.disconnect();
       renderChartInstanceValue.destroy();
-      computedValueCompact.destroy();
-      var getIdValue = computedValueCombined.getId();
-      getIdValue && univerAPIValueSecondary.disposeUnit(getIdValue);
-      univerValueSecondary.dispose();
+      computedValue6.destroy();
+      var getIdValue = computedValue5.getId();
+      getIdValue && univerAPIValue.disposeUnit(getIdValue);
+      univerValue.dispose();
     },
     getWorkbook: function (this: DynamicValue) {
-      return computedValueCombined;
+      return computedValue5;
     },
-    getColumnName: function (this: DynamicValue, fieldValueShared?: DynamicValue) {
+    getColumnName: function (this: DynamicValue, fieldValue) {
       return function (this: DynamicValue, fieldValueSource?: DynamicValue) {
-        for (var textPayloadQuaternary = "", combinedTextTertiary = fieldValueSource + 1; combinedTextTertiary > 0;) {
-          var computedValueKeyed = (combinedTextTertiary - 1) % 26;
-          textPayloadQuaternary = String.fromCharCode(65 + computedValueKeyed) + textPayloadQuaternary;
-          combinedTextTertiary = Math.floor((combinedTextTertiary - 1) / 26);
+        for (var textPayload = "", combinedText = fieldValueSource + 1; combinedText > 0;) {
+          var computedValue = (combinedText - 1) % 26;
+          textPayload = String.fromCharCode(65 + computedValue) + textPayload;
+          combinedText = Math.floor((combinedText - 1) / 26);
         }
-        return textPayloadQuaternary;
-      }(fieldValueShared);
+        return textPayload;
+      }(fieldValue);
     }
   };
 }
-function createReportPreview(this: DynamicValue, fieldValueStaged?: DynamicValue, fieldValueTarget?: DynamicValue, fieldValueTemporary?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function createReportPreview(this: DynamicValue, fieldValue, fieldValueTarget?: DynamicValue, fieldValue2) {
   return extendsHelperResult.apply(this, arguments);
 }
-var extendsHelperResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return extendsHelperResult = runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue, fieldValueUpdated?: DynamicValue, itemIndexContextual?: DynamicValue, itemIndexCurrent?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var currentFieldValueIndexed: DynamicValue,
-      currentFieldValueJoined: DynamicValue,
-      currentFieldValueKeyed: DynamicValue,
-      currentFieldValueLinked: DynamicValue,
-      currentFieldValueLocal: DynamicValue,
-      currentFieldValueMapped: DynamicValue,
-      currentFieldValueMerged: DynamicValue,
-      currentFieldValueNested: DynamicValue,
-      currentFieldValueNormalized: DynamicValue,
-      currentFieldValueOrdered: DynamicValue,
-      currentFieldValueOutgoing: DynamicValue,
-      currentFieldValuePending: DynamicValue,
-      currentFieldValuePreferred: DynamicValue,
-      currentFieldValuePrepared: DynamicValue,
-      currentFieldValuePrimary: DynamicValue,
-      currentFieldValueQueued: DynamicValue,
-      currentFieldValueReceived: DynamicValue,
-      currentFieldValueResolved: DynamicValue,
-      currentFieldValueSelected: DynamicValue,
-      currentFieldValueShared: DynamicValue,
-      currentFieldValueSource: DynamicValue,
-      currentFieldValueStaged: DynamicValue,
-      currentFieldValueTarget: DynamicValue,
-      currentFieldValueTemporary: DynamicValue,
-      currentFieldValueUpdated: DynamicValue,
-      currentFieldValueValidated: DynamicValue,
-      currentFieldValueWorking: DynamicValue,
-      currentFieldValueSecondaryEntry: DynamicValue,
-      currentFieldValueSecondaryRecord = arguments;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorTertiary?: DynamicValue) {
-      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+var extendsHelperResult: DynamicValue = function (this: DynamicValue) {
+  return extendsHelperResult = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue, fieldValue26, itemIndex, itemIndex2) {
+    var fieldValue,
+      fieldValue2,
+      fieldValue3,
+      fieldValue4,
+      fieldValue5,
+      fieldValue6,
+      fieldValue7,
+      fieldValue8,
+      fieldValue9,
+      fieldValue10,
+      fieldValue11,
+      fieldValue12,
+      fieldValue13,
+      fieldValue14,
+      fieldValue15,
+      fieldValue16,
+      fieldValue17,
+      fieldValue18,
+      fieldValue19,
+      fieldValue20,
+      fieldValueSource,
+      fieldValue21,
+      fieldValueTarget,
+      fieldValue22,
+      fieldValue23,
+      fieldValue24,
+      fieldValue25,
+      fieldValueEntry,
+      fieldValueRecord = arguments;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueIndexed = currentFieldValueSecondaryRecord.length > 3 && void 0 !== currentFieldValueSecondaryRecord[3] ? currentFieldValueSecondaryRecord[3] : {}, currentFieldValueJoined = spreadsheetFormulaEngine.buildSheetRenderState(itemIndexContextual, itemIndexCurrent)) {
-            loopCursorTertiary.next = 4;
+          if (fieldValue = fieldValueRecord.length > 3 && void 0 !== fieldValueRecord[3] ? fieldValueRecord[3] : {}, fieldValue2 = spreadsheetFormulaEngine.buildSheetRenderState(itemIndex, itemIndex2)) {
+            loopCursor.next = 4;
             break;
           }
           throw new Error("Univer workbook snapshot is empty.");
         case 4:
-          return currentFieldValueKeyed = Boolean(currentFieldValueIndexed.editable), currentFieldValueLinked = formattedText(currentFieldValueIndexed.onWarn), currentFieldValueLocal = loadLocalesResult(fieldValueUpdated, !currentFieldValueKeyed), currentFieldValueMapped = currentFieldValueLocal.univer, currentFieldValueMerged = currentFieldValueLocal.univerAPI, currentFieldValueNested = null, currentFieldValueNormalized = null, currentFieldValueOrdered = null, currentFieldValueOutgoing = null, loopCursorTertiary.prev = 11, currentFieldValueNested = createWorkbookResult(currentFieldValueMapped, currentFieldValueMerged, currentFieldValueJoined), currentFieldValuePending = spreadsheetFormulaEngine.buildSheetExportRows(itemIndexContextual, itemIndexCurrent), currentFieldValuePreferred = currentFieldValueNested.getActiveSheet(), currentFieldValuePrepared = currentFieldValueIndexed.overlayContainer || fieldValueUpdated, currentFieldValuePrimary = function (this: DynamicValue, anchorValueTertiary?: DynamicValue) {
-            var resolveSheetCellAtAnchorValue = spreadsheetFormulaEngine.resolveSheetCellAtAnchor(itemIndexContextual, anchorValueTertiary, itemIndexCurrent, currentFieldValueJoined);
-            if (!resolveSheetCellAtAnchorValue) return anchorValueTertiary;
-            var memberValue = currentFieldValueJoined.sheets[resolveSheetCellAtAnchorValue.sheetId];
-            return mergeRecords(mergeRecords({}, anchorValueTertiary), {}, {
+          return fieldValue3 = Boolean(fieldValue.editable), fieldValue4 = formattedText(fieldValue.onWarn), fieldValue5 = loadLocalesResult(fieldValue26, !fieldValue3), fieldValue6 = fieldValue5.univer, fieldValue7 = fieldValue5.univerAPI, fieldValue8 = null, fieldValue9 = null, fieldValue10 = null, fieldValue11 = null, loopCursor.prev = 11, fieldValue8 = createWorkbookResult(fieldValue6, fieldValue7, fieldValue2), fieldValue12 = spreadsheetFormulaEngine.buildSheetExportRows(itemIndex, itemIndex2), fieldValue13 = fieldValue8.getActiveSheet(), fieldValue14 = fieldValue.overlayContainer || fieldValue26, fieldValue15 = function (this: DynamicValue, anchorValue) {
+            var resolveSheetCellAtAnchorValue = spreadsheetFormulaEngine.resolveSheetCellAtAnchor(itemIndex, anchorValue, itemIndex2, fieldValue2);
+            if (!resolveSheetCellAtAnchorValue) return anchorValue;
+            var memberValue = fieldValue2.sheets[resolveSheetCellAtAnchorValue.sheetId];
+            return mergeRecords(mergeRecords({}, anchorValue), {}, {
               sheetId: resolveSheetCellAtAnchorValue.sheetId,
-              anchor: mergeRecords(mergeRecords({}, anchorValueTertiary.anchor), {}, {
+              anchor: mergeRecords(mergeRecords({}, anchorValue.anchor), {}, {
                 freeform: true,
                 left: resolveSheetCellAtAnchorValue.left + Number(memberValue.rowHeader && memberValue.rowHeader.width || 46),
                 top: resolveSheetCellAtAnchorValue.top + Number(memberValue.columnHeader && memberValue.columnHeader.height || 20),
@@ -1250,112 +1250,112 @@ var extendsHelperResult: DynamicValue = function (this: DynamicValue, _extraArg1
                 height: resolveSheetCellAtAnchorValue.height
               })
             });
-          }, currentFieldValueQueued = (Array.isArray(itemIndexContextual.charts) ? cloneValueSecondary(itemIndexContextual.charts) : []).map(currentFieldValuePrimary), currentFieldValueReceived = (Array.isArray(itemIndexContextual.images) ? cloneValueSecondary(itemIndexContextual.images) : []).map(currentFieldValuePrimary), currentFieldValueResolved = function (this: DynamicValue) {
-            return currentFieldValueNested.getActiveSheet() || currentFieldValuePreferred;
-          }, currentFieldValueSelected = function (this: DynamicValue) {
-            var computedValueLinked = currentFieldValueResolved();
-            return computedValueLinked && "function" == typeof computedValueLinked.getSheetId ? computedValueLinked.getSheetId() : "";
-          }, currentFieldValueShared = function (this: DynamicValue, filterValueSecondary?: DynamicValue) {
-            return filterValueSecondary.filter(function (this: DynamicValue, entryItemIncoming?: DynamicValue) {
-              return !entryItemIncoming.sheetId || entryItemIncoming.sheetId === currentFieldValueSelected();
+          }, fieldValue16 = (Array.isArray(itemIndex.charts) ? cloneValue2(itemIndex.charts) : []).map(fieldValue15), fieldValue17 = (Array.isArray(itemIndex.images) ? cloneValue2(itemIndex.images) : []).map(fieldValue15), fieldValue18 = function (this: DynamicValue) {
+            return fieldValue8.getActiveSheet() || fieldValue13;
+          }, fieldValue19 = function (this: DynamicValue) {
+            var computedValue = fieldValue18();
+            return computedValue && "function" == typeof computedValue.getSheetId ? computedValue.getSheetId() : "";
+          }, fieldValue20 = function (this: DynamicValue, filterValue) {
+            return filterValue.filter(function (this: DynamicValue, entryItem) {
+              return !entryItem.sheetId || entryItem.sheetId === fieldValue19();
             });
-          }, currentFieldValueSource = function (this: DynamicValue, fieldValueValidated?: DynamicValue) {
-            return resolveValueQuinary({
-              anchor: fieldValueValidated
-            }, currentFieldValueResolved(), fieldValueUpdated, currentFieldValuePrepared, resolveValueQuaternary(fieldValueUpdated), currentFieldValueJoined);
-          }, currentFieldValueStaged = function (this: DynamicValue, leftValueSecondary?: DynamicValue) {
-            var computedValueLocal = createResultQuaternary(currentFieldValueResolved()),
-              computedValueMapped = createResultTertiary(currentFieldValuePrepared, resolveValueQuaternary(fieldValueUpdated));
+          }, fieldValueSource = function (this: DynamicValue, fieldValue) {
+            return resolveValue5({
+              anchor: fieldValue
+            }, fieldValue18(), fieldValue26, fieldValue14, resolveValue4(fieldValue26), fieldValue2);
+          }, fieldValue21 = function (this: DynamicValue, leftValue) {
+            var computedValue = createResult4(fieldValue18()),
+              computedValue2 = createResult3(fieldValue14, resolveValue4(fieldValue26));
             return {
-              left: leftValueSecondary.left - computedValueLocal.x + computedValueMapped.left,
-              top: leftValueSecondary.top - computedValueLocal.y + computedValueMapped.top,
-              width: leftValueSecondary.width,
-              height: leftValueSecondary.height
+              left: leftValue.left - computedValue.x + computedValue2.left,
+              top: leftValue.top - computedValue.y + computedValue2.top,
+              width: leftValue.width,
+              height: leftValue.height
             };
-          }, currentFieldValueNormalized = chartRenderer.renderChartInstance(currentFieldValuePrepared, currentFieldValueShared(currentFieldValueQueued), itemIndexCurrent, {
-            fields: itemIndexContextual.bindings && itemIndexContextual.bindings.fields || [],
-            observeContainer: fieldValueUpdated,
-            getAnchorRect: currentFieldValueSource,
-            getFreeformRect: currentFieldValueStaged
-          }), currentFieldValueOrdered = addEventListenerResult(currentFieldValuePrepared, currentFieldValueShared(currentFieldValueReceived), {
-            observeContainer: fieldValueUpdated,
-            getAnchorRect: currentFieldValueSource,
-            getFreeformRect: currentFieldValueStaged
-          }), currentFieldValueTarget = currentFieldValueSelected(), (currentFieldValueOutgoing = "undefined" == typeof MutationObserver ? null : new MutationObserver(function (this: DynamicValue) {
-            var computedValueMerged = currentFieldValueSelected();
-            computedValueMerged !== currentFieldValueTarget && (currentFieldValueTarget = computedValueMerged, currentFieldValueNormalized.update(currentFieldValueShared(currentFieldValueQueued), itemIndexCurrent, itemIndexContextual.bindings && itemIndexContextual.bindings.fields || []), currentFieldValueOrdered.update(currentFieldValueShared(currentFieldValueReceived)));
-          })) && currentFieldValueOutgoing.observe(fieldValueUpdated, {
+          }, fieldValue9 = chartRenderer.renderChartInstance(fieldValue14, fieldValue20(fieldValue16), itemIndex2, {
+            fields: itemIndex.bindings && itemIndex.bindings.fields || [],
+            observeContainer: fieldValue26,
+            getAnchorRect: fieldValueSource,
+            getFreeformRect: fieldValue21
+          }), fieldValue10 = addEventListenerResult(fieldValue14, fieldValue20(fieldValue17), {
+            observeContainer: fieldValue26,
+            getAnchorRect: fieldValueSource,
+            getFreeformRect: fieldValue21
+          }), fieldValueTarget = fieldValue19(), (fieldValue11 = "undefined" == typeof MutationObserver ? null : new MutationObserver(function (this: DynamicValue) {
+            var computedValue = fieldValue19();
+            computedValue !== fieldValueTarget && (fieldValueTarget = computedValue, fieldValue9.update(fieldValue20(fieldValue16), itemIndex2, itemIndex.bindings && itemIndex.bindings.fields || []), fieldValue10.update(fieldValue20(fieldValue17)));
+          })) && fieldValue11.observe(fieldValue26, {
             childList: true,
             subtree: true
-          }), currentFieldValuePending.length && currentFieldValuePending.forEach(function (this: DynamicValue, entryItemIndexed?: DynamicValue) {
-            var selectedValueReceived = "function" == typeof currentFieldValueNested.getSheetBySheetId ? currentFieldValueNested.getSheetBySheetId(entryItemIndexed.sheetId) : currentFieldValuePreferred;
-            selectedValueReceived && selectedValueReceived.getRange(entryItemIndexed.row, entryItemIndexed.column).setValue(entryItemIndexed.cellData);
-          }), loopCursorTertiary.next = 32, resolveValueSeptenary(currentFieldValueMerged, currentFieldValueNested, currentFieldValueLinked);
+          }), fieldValue12.length && fieldValue12.forEach(function (this: DynamicValue, entryItem) {
+            var selectedValue = "function" == typeof fieldValue8.getSheetBySheetId ? fieldValue8.getSheetBySheetId(entryItem.sheetId) : fieldValue13;
+            selectedValue && selectedValue.getRange(entryItem.row, entryItem.column).setValue(entryItem.cellData);
+          }), loopCursor.next = 32, resolveValue7(fieldValue7, fieldValue8, fieldValue4);
         case 32:
-          return loopCursorTertiary.next = 34, resolveValueOctonary(currentFieldValueMerged, currentFieldValueLinked);
+          return loopCursor.next = 34, resolveValue8(fieldValue7, fieldValue4);
         case 34:
-          if ("function" == typeof currentFieldValueNested.setEditable && currentFieldValueNested.setEditable(currentFieldValueKeyed), !(currentFieldValueTemporary = "function" == typeof currentFieldValueNested.getWorkbookPermission ? currentFieldValueNested.getWorkbookPermission() : null) || !currentFieldValueKeyed || "function" != typeof currentFieldValueTemporary.setEditable) {
-            loopCursorTertiary.next = 47;
+          if ("function" == typeof fieldValue8.setEditable && fieldValue8.setEditable(fieldValue3), !(fieldValue22 = "function" == typeof fieldValue8.getWorkbookPermission ? fieldValue8.getWorkbookPermission() : null) || !fieldValue3 || "function" != typeof fieldValue22.setEditable) {
+            loopCursor.next = 47;
             break;
           }
-          return loopCursorTertiary.prev = 37, loopCursorTertiary.next = 40, currentFieldValueTemporary.setEditable();
+          return loopCursor.prev = 37, loopCursor.next = 40, fieldValue22.setEditable();
         case 40:
-          loopCursorTertiary.next = 45;
+          loopCursor.next = 45;
           break;
         case 42:
-          loopCursorTertiary.prev = 42;
-          loopCursorTertiary.t0 = loopCursorTertiary.catch(37);
-          currentFieldValueLinked("[Univer] failed to enable runtime layout editing:", loopCursorTertiary.t0);
+          loopCursor.prev = 42;
+          loopCursor.t0 = loopCursor.catch(37);
+          fieldValue4("[Univer] failed to enable runtime layout editing:", loopCursor.t0);
         case 45:
-          loopCursorTertiary.next = 56;
+          loopCursor.next = 56;
           break;
         case 47:
-          if (!currentFieldValueTemporary || "function" != typeof currentFieldValueTemporary.setReadOnly) {
-            loopCursorTertiary.next = 56;
+          if (!fieldValue22 || "function" != typeof fieldValue22.setReadOnly) {
+            loopCursor.next = 56;
             break;
           }
-          return loopCursorTertiary.prev = 48, loopCursorTertiary.next = 51, currentFieldValueTemporary.setReadOnly();
+          return loopCursor.prev = 48, loopCursor.next = 51, fieldValue22.setReadOnly();
         case 51:
-          loopCursorTertiary.next = 56;
+          loopCursor.next = 56;
           break;
         case 53:
-          loopCursorTertiary.prev = 53;
-          loopCursorTertiary.t1 = loopCursorTertiary.catch(48);
-          currentFieldValueLinked("[Univer] failed to apply viewer permission:", loopCursorTertiary.t1);
+          loopCursor.prev = 53;
+          loopCursor.t1 = loopCursor.catch(48);
+          fieldValue4("[Univer] failed to apply viewer permission:", loopCursor.t1);
         case 56:
-          return currentFieldValueUpdated = false, currentFieldValueValidated = null, currentFieldValueWorking = function (this: DynamicValue) {
-            currentFieldValueUpdated || (currentFieldValueNormalized.resize(), currentFieldValueOrdered.resize());
-          }, "undefined" != typeof window && (window.addEventListener("resize", currentFieldValueWorking), "function" == typeof window.requestAnimationFrame && (currentFieldValueValidated = window.requestAnimationFrame(currentFieldValueWorking))), loopCursorTertiary.abrupt("return", {
+          return fieldValue23 = false, fieldValue24 = null, fieldValue25 = function (this: DynamicValue) {
+            fieldValue23 || (fieldValue9.resize(), fieldValue10.resize());
+          }, "undefined" != typeof window && (window.addEventListener("resize", fieldValue25), "function" == typeof window.requestAnimationFrame && (fieldValue24 = window.requestAnimationFrame(fieldValue25))), loopCursor.abrupt("return", {
             getWorkbook: function (this: DynamicValue) {
-              return currentFieldValueNested;
+              return fieldValue8;
             },
             getChartImages: function (this: DynamicValue) {
-              return currentFieldValueNormalized.getImages();
+              return fieldValue9.getImages();
             },
             getImages: function (this: DynamicValue) {
-              return cloneValueSecondary(currentFieldValueReceived);
+              return cloneValue2(fieldValue17);
             },
             destroy: function (this: DynamicValue) {
-              if (!currentFieldValueUpdated) {
-                currentFieldValueUpdated = true;
-                null !== currentFieldValueValidated && window.cancelAnimationFrame(currentFieldValueValidated);
-                "undefined" != typeof window && window.removeEventListener("resize", currentFieldValueWorking);
-                currentFieldValueOutgoing && currentFieldValueOutgoing.disconnect();
-                currentFieldValueNormalized.destroy();
-                currentFieldValueOrdered.destroy();
-                var getIdValueSecondary = currentFieldValueNested.getId();
-                getIdValueSecondary && currentFieldValueMerged.disposeUnit(getIdValueSecondary);
-                currentFieldValueMapped.dispose();
+              if (!fieldValue23) {
+                fieldValue23 = true;
+                null !== fieldValue24 && window.cancelAnimationFrame(fieldValue24);
+                "undefined" != typeof window && window.removeEventListener("resize", fieldValue25);
+                fieldValue11 && fieldValue11.disconnect();
+                fieldValue9.destroy();
+                fieldValue10.destroy();
+                var getIdValue = fieldValue8.getId();
+                getIdValue && fieldValue7.disposeUnit(getIdValue);
+                fieldValue6.dispose();
               }
             }
           });
         case 63:
-          throw loopCursorTertiary.prev = 63, loopCursorTertiary.t2 = loopCursorTertiary.catch(11), currentFieldValueNormalized && currentFieldValueNormalized.destroy(), currentFieldValueOrdered && currentFieldValueOrdered.destroy(), currentFieldValueOutgoing && currentFieldValueOutgoing.disconnect(), currentFieldValueNested && "function" == typeof currentFieldValueNested.getId && (currentFieldValueSecondaryEntry = currentFieldValueNested.getId()) && currentFieldValueMerged.disposeUnit(currentFieldValueSecondaryEntry), currentFieldValueMapped.dispose(), loopCursorTertiary.t2;
+          throw loopCursor.prev = 63, loopCursor.t2 = loopCursor.catch(11), fieldValue9 && fieldValue9.destroy(), fieldValue10 && fieldValue10.destroy(), fieldValue11 && fieldValue11.disconnect(), fieldValue8 && "function" == typeof fieldValue8.getId && (fieldValueEntry = fieldValue8.getId()) && fieldValue7.disposeUnit(fieldValueEntry), fieldValue6.dispose(), loopCursor.t2;
         case 71:
         case "end":
-          return loopCursorTertiary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueAlternate, null, [[11, 63], [37, 42], [48, 53]]);
+    }, resolveValue, null, [[11, 63], [37, 42], [48, 53]]);
   })), extendsHelperResult.apply(this, arguments);
 };
 export default univerReportEditorModule;

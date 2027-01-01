@@ -1,4 +1,4 @@
-// Package plugs —— ISMServer 逆向还原（Gather.go）。
+// Package plugs —— FcxWeb 逆向还原（Gather.go）。
 package plugs
 
 import (

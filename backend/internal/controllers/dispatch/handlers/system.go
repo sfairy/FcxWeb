@@ -17,7 +17,7 @@ import (
 	"fcxweb/backend/internal/service"
 )
 
-func handleISMSystem(currentActionRequest *dispatch.Request) {
+func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 	db := currentActionRequest.DB()
 	text := strings.ToLower(currentActionRequest.Action)
 	switch {
@@ -216,16 +216,16 @@ func handleISMSystem(currentActionRequest *dispatch.Request) {
 	_ = db
 }
 
-// handleSysScriptExec 执行系统脚本（ISMSystem.ExecSysScript）。
-// 原 ELF 中该函数独立实现（controllers.(*ISMSystem).ExecSysScript）；此处复用
-// ISM 脚本引擎 ExecuteISMScript，脚本来源优先取请求参数，其次取
-// ism_script 表中已登记且未禁用的系统脚本。
+// handleSysScriptExec 执行系统脚本（FcxWebSystem.ExecSysScript）。
+// 原 ELF 中该函数独立实现（controllers.(*FcxWebSystem).ExecSysScript）；此处复用
+// FcxWeb 脚本引擎 ExecuteFcxWebScript，脚本来源优先取请求参数，其次取
+// fcxweb_script 表中已登记且未禁用的系统脚本。
 func handleSysScriptExec(currentActionRequest *dispatch.Request) {
 	script := currentActionRequest.Str("script", "script_content", "content", "script_name", "name")
 	if strings.TrimSpace(script) == "" {
 		if execName := currentActionRequest.Str("script_uuid", "uuid", "id"); execName != "" {
 			var execRow map[string]interface{}
-			_ = currentActionRequest.DB().From("ism_script").Filter("script_uuid = ?", execName).One(&execRow).Error
+			_ = currentActionRequest.DB().From("fcxweb_script").Filter("script_uuid = ?", execName).One(&execRow).Error
 			script = fmt.Sprint(execRow["script_content"])
 			if script == "" || script == "<nil>" {
 				script = fmt.Sprint(execRow["content"])
@@ -236,7 +236,7 @@ func handleSysScriptExec(currentActionRequest *dispatch.Request) {
 		dispatch.RespondErr(currentActionRequest.Controller, "缺少脚本内容")
 		return
 	}
-	execResult, err := ExecuteISMScript(currentActionRequest.ProjectUUID(), script, map[string]interface{}{
+	execResult, err := ExecuteFcxWebScript(currentActionRequest.ProjectUUID(), script, map[string]interface{}{
 		"controller": currentActionRequest.ControllerName,
 		"action":     currentActionRequest.Action,
 		"user_uuid":  currentActionRequest.UserUUID(),
@@ -251,7 +251,7 @@ func handleSysScriptExec(currentActionRequest *dispatch.Request) {
 	})
 }
 
-// handleSystemDataList 查询系统数据模型点表（ISMSystem.GetSystemData）。
+// handleSystemDataList 查询系统数据模型点表（FcxWebSystem.GetSystemData）。
 // 依据：模型层 GetSystemDataList / ListSystemDataModel（system_data_model 表）。
 func handleSystemDataList(currentActionRequest *dispatch.Request) {
 	page := currentActionRequest.IntVal(1, "page", "pageNo", "pageNum")
@@ -286,7 +286,7 @@ func handleSystemDataList(currentActionRequest *dispatch.Request) {
 	dispatch.RespondList(currentActionRequest.Controller, systemRows, total)
 }
 
-// handleSystemDataModelUpdate 批量更新系统数据模型（ISMSystem.UpdateDataModel）。
+// handleSystemDataModelUpdate 批量更新系统数据模型（FcxWebSystem.UpdateDataModel）。
 // 依据：models.SystemDataModel.Change()（按主键全量保存）与
 // controllers.(*ModbusTcpDataPushController).UpdateModbusTcpDataModel 同族实现模式。
 func handleSystemDataModelUpdate(currentActionRequest *dispatch.Request) {

@@ -5,13 +5,13 @@ import type { DynamicValue } from "@/types/dynamic";
 function formattedText() {
   return "undefined" != typeof window && "https:" === window.location.protocol;
 }
-function stringResult(fieldValueSecondary?: DynamicValue) {
-  return String(fieldValueSecondary || "").replace(/\/+$/, "");
+function stringResult(fieldValue) {
+  return String(fieldValue || "").replace(/\/+$/, "");
 }
-function buildWebrtcStreamUrl(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
+function buildWebrtcStreamUrl(itemValue?: DynamicValue, fieldValue) {
   var normalizedText: DynamicValue = stringResult(itemValue || window.location.host).replace(/^(?:webrtcs?|https?):\/\//i, ""),
     selectedValue: DynamicValue = formattedText() ? "webrtcs" : "webrtc";
-  return "".concat(selectedValue, "://").concat(normalizedText, "/webrtcstream/").concat(encodeURIComponent(currentFieldValue));
+  return "".concat(selectedValue, "://").concat(normalizedText, "/webrtcstream/").concat(encodeURIComponent(fieldValue));
 }
 function normalizeStreamHttpUrl(replaceValue?: DynamicValue) {
   if ("string" != typeof replaceValue || "" === replaceValue) return replaceValue;
@@ -27,9 +27,9 @@ function buildGb28181HdlFlvUrl(fieldValue?: DynamicValue, entryValue?: DynamicVa
 function upgradeFlvStreamUrl(dataValue?: DynamicValue) {
   if (!formattedText() || "string" != typeof dataValue || !/^http:\/\//i.test(dataValue)) return dataValue;
   try {
-    var urlValueSecondary: DynamicValue = new URL(dataValue),
-      matchValue: DynamicValue = urlValueSecondary.pathname.match(/\/hdl\/(.+?\.flv)$/i);
-    return matchValue ? "".concat(window.location.origin, "/gb28181/hdl/").concat(matchValue[1]).concat(urlValueSecondary.search) : dataValue;
+    var urlValue = new URL(dataValue),
+      matchValue: DynamicValue = urlValue.pathname.match(/\/hdl\/(.+?\.flv)$/i);
+    return matchValue ? "".concat(window.location.origin, "/gb28181/hdl/").concat(matchValue[1]).concat(urlValue.search) : dataValue;
   } catch (localValue: DynamicValue) {
     return dataValue;
   }

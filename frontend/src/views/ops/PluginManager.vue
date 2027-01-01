@@ -63,7 +63,7 @@
                             </a-table>
                           </a-card>
                           <a-modal :open="uploadVisible" title="上传插件" :width="640" :confirmLoading="uploading" okText="上传" cancelText="取消" @cancel="(event) => { uploadVisible=false; }" @ok="submitUpload">
-                            <a-alert class="u-margin-bottom-12px" message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。ISM 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="">
+                            <a-alert class="u-margin-bottom-12px" message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。FcxWeb 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="">
                             </a-alert>
                             <a-form :label-col="{span:4}" :wrapper-col="{span:19}">
                               <a-form-item label="插件 ID" required="">
@@ -119,10 +119,10 @@ import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "PluginManager" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-function resolveValue(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue() {
   return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary() {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -131,12 +131,12 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueS
       case "end":
         return prevValue.stop();
     }
-  }, resolveValueSenary);
+  }, resolveValue);
 }));
-function resolveValueSecondary(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__state, arguments as DynamicValue);
+function resolveValue2(fieldValue) {
+  return aResult2.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(itemValue?: DynamicValue) {
+var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -150,49 +150,49 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
       case "end":
         return loopCursor.stop();
     }
-  }, resolveValueSeptenary);
+  }, resolveValue);
 }));
-function resolveValueTertiary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__state, arguments as DynamicValue);
+function resolveValue3(fieldValue) {
+  return aResult3.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(fieldValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSecondary.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
+        return loopCursor.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
       case 1:
       case "end":
-        return loopCursorSecondary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueOctonary);
+  }, resolveValue);
 }));
-function resolveValueQuaternary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__state, arguments as DynamicValue);
+function resolveValue4(entryValue?: DynamicValue) {
+  return aResult4.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(dataValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorTertiary.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
+        return loopCursor.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
       case 1:
       case "end":
-        return loopCursorTertiary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueNonary);
+  }, resolveValue);
 }));
-function resolveValueQuinary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(__state, arguments as DynamicValue);
+function resolveValue5(optionValue?: DynamicValue) {
+  return aResult5.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(inputValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-    for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorQuaternary.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
+        return loopCursor.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
       case 1:
       case "end":
-        return loopCursorQuaternary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueDenary);
+  }, resolveValue);
 }));
 var literalValue = /^[A-Za-z0-9_-]{1,64}$/;
 const __route = __useRoute();
@@ -231,8 +231,8 @@ function baseName(cellValue) {
   var derivedList = String(cellValue).replace(/\\/g, "/").split("/");
   return derivedList[derivedList.length - 1];
 }
-function statusColor(recordItemSecondary) {
-  return "running" === recordItemSecondary.status && recordItemSecondary.enabled ? "green" : "error" === recordItemSecondary.status ? "red" : "default";
+function statusColor(recordItem) {
+  return "running" === recordItem.status && recordItem.enabled ? "green" : "error" === recordItem.status ? "red" : "default";
 }
 function statusText(recordData) {
   return "running" === recordData.status && recordData.enabled ? "运行中" : "error" === recordData.status ? "错误" : "已停用";
@@ -242,9 +242,9 @@ function formatSize(rowValue) {
 }
 function loadList() {
   var componentInstance = __state;
-  return __state.loading = true, resolveValue().then(function (responseSecondary?: DynamicValue) {
+  return __state.loading = true, resolveValue().then(function (response) {
     componentInstance.loading = false;
-    componentInstance.ok(responseSecondary) && (componentInstance.dataList = responseSecondary.data.data && responseSecondary.data.data.list || []);
+    componentInstance.ok(response) && (componentInstance.dataList = response.data.data && response.data.data.list || []);
   }).catch(function (payloadValue?: DynamicValue) {
     componentInstance.loading = false;
     componentInstance.fail(payloadValue);
@@ -259,16 +259,16 @@ function openUpload() {
   __state.uploadVisible = true;
 }
 function beforeUpload(recordItem) {
-  var selectedValueSecondary = recordItem && (recordItem.name || recordItem.originFileObj && recordItem.originFileObj.name) || "",
-    popValue: DynamicValue = String(selectedValueSecondary).replace(/\\/g, "/").split("/").pop(),
-    selectedValueTertiary = popValue.includes(".") ? popValue.split(".").pop().toLowerCase() : "";
-  return "dll" !== selectedValueTertiary && "so" !== selectedValueTertiary && "zip" !== selectedValueTertiary ? (__message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (__message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (__state.uploadFile = recordItem.originFileObj || recordItem, false);
+  var endpointMap = recordItem && (recordItem.name || recordItem.originFileObj && recordItem.originFileObj.name) || "",
+    popValue: DynamicValue = String(endpointMap).replace(/\\/g, "/").split("/").pop(),
+    selectedValue = popValue.includes(".") ? popValue.split(".").pop().toLowerCase() : "";
+  return "dll" !== selectedValue && "so" !== selectedValue && "zip" !== selectedValue ? (__message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (__message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (__state.uploadFile = recordItem.originFileObj || recordItem, false);
 }
 function removeUploadFile() {
   return __state.uploadFile = null, true;
 }
 function submitUpload() {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     normalizedText = (__state.uploadForm.id || "").trim();
   if (literalValue.test(normalizedText)) {
     if (__state.uploadFile) {
@@ -277,48 +277,48 @@ function submitUpload() {
       formData.append("name", (__state.uploadForm.name || "").trim());
       formData.append("file", __state.uploadFile, __state.uploadFile.name);
       __state.uploading = true;
-      resolveValueSecondary(formData).then(function (responseTertiary?: DynamicValue) {
-        if (componentInstanceSecondary.uploading = false, componentInstanceSecondary.ok(responseTertiary)) {
-          var selectedValueQuaternary = (responseTertiary.data.data || {}).hotLoaded ? "上传成功，已热加载新版本" : "上传成功（插件当前未启用）";
-          __message.success(selectedValueQuaternary);
-          componentInstanceSecondary.uploadVisible = false;
-          componentInstanceSecondary.loadList();
+      resolveValue2(formData).then(function (response) {
+        if (componentInstance.uploading = false, componentInstance.ok(response)) {
+          var selectedValue = (response.data.data || {}).hotLoaded ? "上传成功，已热加载新版本" : "上传成功（插件当前未启用）";
+          __message.success(selectedValue);
+          componentInstance.uploadVisible = false;
+          componentInstance.loadList();
         }
-      }).catch(function (fieldValueTertiary?: DynamicValue) {
-        componentInstanceSecondary.uploading = false;
-        componentInstanceSecondary.fail(fieldValueTertiary);
+      }).catch(function (fieldValue) {
+        componentInstance.uploading = false;
+        componentInstance.fail(fieldValue);
       });
     } else __message.error("请选择动态库文件");
   } else __message.error("插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）");
 }
 function handleEnable(recordInfo) {
-  var componentInstanceTertiary = __state;
-  resolveValueTertiary({
+  var componentInstance = __state;
+  resolveValue3({
     id: recordInfo.id
-  }).then(function (fieldValueQuaternary?: DynamicValue) {
-    componentInstanceTertiary.ok(fieldValueQuaternary, "已启用") && componentInstanceTertiary.loadList();
-  }).catch(function (fieldValueQuinary?: DynamicValue) {
-    return componentInstanceTertiary.fail(fieldValueQuinary);
+  }).then(function (fieldValue) {
+    componentInstance.ok(fieldValue, "已启用") && componentInstance.loadList();
+  }).catch(function (fieldValue) {
+    return componentInstance.fail(fieldValue);
   });
 }
 function handleDisable(recordEntry) {
-  var componentInstanceQuaternary = __state;
-  resolveValueQuaternary({
+  var componentInstance = __state;
+  resolveValue4({
     id: recordEntry.id
-  }).then(function (fieldValueSenary?: DynamicValue) {
-    componentInstanceQuaternary.ok(fieldValueSenary, "已停用") && componentInstanceQuaternary.loadList();
-  }).catch(function (fieldValueSeptenary?: DynamicValue) {
-    return componentInstanceQuaternary.fail(fieldValueSeptenary);
+  }).then(function (fieldValue) {
+    componentInstance.ok(fieldValue, "已停用") && componentInstance.loadList();
+  }).catch(function (fieldValue) {
+    return componentInstance.fail(fieldValue);
   });
 }
 function handleDelete(entityRecord) {
-  var componentInstanceQuinary = __state;
-  resolveValueQuinary({
+  var componentInstance = __state;
+  resolveValue5({
     id: entityRecord.id
-  }).then(function (fieldValueOctonary?: DynamicValue) {
-    componentInstanceQuinary.ok(fieldValueOctonary, "已删除") && componentInstanceQuinary.loadList();
-  }).catch(function (fieldValueNonary?: DynamicValue) {
-    return componentInstanceQuinary.fail(fieldValueNonary);
+  }).then(function (fieldValue) {
+    componentInstance.ok(fieldValue, "已删除") && componentInstance.loadList();
+  }).catch(function (fieldValue) {
+    return componentInstance.fail(fieldValue);
   });
 }
 function openVersions(versionsValue) {
@@ -327,14 +327,14 @@ function openVersions(versionsValue) {
   __state.versionVisible = true;
 }
 function enableVersion(fileValue) {
-  var componentInstanceSenary = __state;
-  resolveValueTertiary({
+  var componentInstance = __state;
+  resolveValue3({
     id: __state.activeVersionRecord.id,
     version: fileValue.file
-  }).then(function (fieldValueDenary?: DynamicValue) {
-    componentInstanceSenary.ok(fieldValueDenary, "已切换到版本 " + componentInstanceSenary.baseName(fileValue.file)) && (componentInstanceSenary.versionVisible = false, componentInstanceSenary.loadList());
-  }).catch(function (fieldValueAuxiliary?: DynamicValue) {
-    return componentInstanceSenary.fail(fieldValueAuxiliary);
+  }).then(function (fieldValue) {
+    componentInstance.ok(fieldValue, "已切换到版本 " + componentInstance.baseName(fileValue.file)) && (componentInstance.versionVisible = false, componentInstance.loadList());
+  }).catch(function (fieldValue) {
+    return componentInstance.fail(fieldValue);
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

@@ -1,4 +1,4 @@
-// Package cjt188 —— ISMServer 逆向还原（Cjt188TcpServer.go）。
+// Package cjt188 —— FcxWeb 逆向还原（Cjt188TcpServer.go）。
 //
 // CJ/T 188 over TCP 服务端接入：concentrator 主动连接，按表号维度维护链路。
 package cjt188

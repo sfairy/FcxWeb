@@ -1,7 +1,7 @@
-// Package ismtime —— 全局时区配置。
-// 逆向还原依据：legacy/analysis/symbols.json 中 utils/ismtime 只有 ConfigureLocal 与 init；
+// Package fcxwebtime —— 全局时区配置。
+// 逆向还原依据：legacy/analysis/symbols.json 中 utils/fcxwebtime 只有 ConfigureLocal 与 init；
 // conf/systimeconfig.conf 提供 timezone 键（默认 Asia/Shanghai）。
-package ismtime
+package fcxwebtime
 
 import (
 	"os"

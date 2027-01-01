@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（AdvancedTransform.go）。
+// Package poc —— FcxWeb 逆向还原（AdvancedTransform.go）。
 // 写入并回读确认节点。
 package poc
 

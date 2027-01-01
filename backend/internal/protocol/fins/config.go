@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（Config.go）。
+// Package fins —— FcxWeb 逆向还原（Config.go）。
 package fins
 
 import (

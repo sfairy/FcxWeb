@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiModels.go）。
+// Package controllers —— FcxWeb 逆向还原（AiModels.go）。
 //
 // 依据 legacy/analysis/symbols.json：Ai2D/Ai3D 生成入口、AI 帮助助手（提示词构建、
 // 数据查询执行、动作提取、名称/时间归一化）等包级函数。

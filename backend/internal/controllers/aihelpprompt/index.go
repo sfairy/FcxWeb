@@ -1,4 +1,4 @@
-// Package aihelpprompt —— ISMServer 逆向还原（Index.go）。
+// Package aihelpprompt —— FcxWeb 逆向还原（Index.go）。
 //
 // AI 助手提示词索引：从 conf/skill/ 下 Markdown 提示词文档构建条目索引
 // （按小节切分、编号解析、关键词抽取），支持按提问检索（Index.Select）

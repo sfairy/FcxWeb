@@ -5,28 +5,28 @@ import (
 	"github.com/beego/beego/v2/server/web"
 )
 
-type ISMJournal struct {
+type FcxWebJournal struct {
 	web.Controller
 }
 
-func (ISMJournal *ISMJournal) GetJournalList() {
-	dispatchControllerAction(&ISMJournal.Controller, "ISMJournal", "GetJournalList")
+func (FcxWebJournal *FcxWebJournal) GetJournalList() {
+	dispatchControllerAction(&FcxWebJournal.Controller, "FcxWebJournal", "GetJournalList")
 }
 
-func (ISMJournal *ISMJournal) GetRuntimeLogConfig() {
-	dispatchControllerAction(&ISMJournal.Controller, "ISMJournal", "GetRuntimeLogConfig")
+func (FcxWebJournal *FcxWebJournal) GetRuntimeLogConfig() {
+	dispatchControllerAction(&FcxWebJournal.Controller, "FcxWebJournal", "GetRuntimeLogConfig")
 }
 
-func (ISMJournal *ISMJournal) GetRuntimeLogEvents() {
-	dispatchControllerAction(&ISMJournal.Controller, "ISMJournal", "GetRuntimeLogEvents")
+func (FcxWebJournal *FcxWebJournal) GetRuntimeLogEvents() {
+	dispatchControllerAction(&FcxWebJournal.Controller, "FcxWebJournal", "GetRuntimeLogEvents")
 }
 
-func (ISMJournal *ISMJournal) GetRuntimeLogModules() {
-	dispatchControllerAction(&ISMJournal.Controller, "ISMJournal", "GetRuntimeLogModules")
+func (FcxWebJournal *FcxWebJournal) GetRuntimeLogModules() {
+	dispatchControllerAction(&FcxWebJournal.Controller, "FcxWebJournal", "GetRuntimeLogModules")
 }
 
-func (ISMJournal *ISMJournal) SaveRuntimeLogConfig() {
-	dispatchControllerAction(&ISMJournal.Controller, "ISMJournal", "SaveRuntimeLogConfig")
+func (FcxWebJournal *FcxWebJournal) SaveRuntimeLogConfig() {
+	dispatchControllerAction(&FcxWebJournal.Controller, "FcxWebJournal", "SaveRuntimeLogConfig")
 }
 
 type MainController struct {

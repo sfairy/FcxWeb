@@ -4,62 +4,62 @@ import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
 var optionsRecord: DynamicValue = {
-  options: function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  options: function () {
     return request.request(routes.MAINTENANCEOPTIONS, request.httpMethods.POST);
   },
-  stats: function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  stats: function () {
     return request.request(routes.MAINTENANCESTATS, request.httpMethods.POST);
   },
-  planList: function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEPLANLIST, request.httpMethods.POST, fieldValueSecondary);
+  planList: function (fieldValue) {
+    return request.request(routes.MAINTENANCEPLANLIST, request.httpMethods.POST, fieldValue);
   },
-  planAdd: function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  planAdd: function (itemValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANADD, request.httpMethods.POST, itemValue);
   },
-  planEdit: function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEPLANEDIT, request.httpMethods.POST, currentFieldValue);
+  planEdit: function (fieldValue) {
+    return request.request(routes.MAINTENANCEPLANEDIT, request.httpMethods.POST, fieldValue);
   },
-  planDelete: function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  planDelete: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANDELETE, request.httpMethods.POST, fieldValue);
   },
-  repairList: function (entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  repairList: function (entryValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEREPAIRLIST, request.httpMethods.POST, entryValue);
   },
-  repairAdd: function (dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  repairAdd: function (dataValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEREPAIRADD, request.httpMethods.POST, dataValue);
   },
-  repairDelete: function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  repairDelete: function (optionValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEREPAIRDELETE, request.httpMethods.POST, optionValue);
   },
-  repairCreateOrder: function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  repairCreateOrder: function (inputValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEREPAIRCREATEORDER, request.httpMethods.POST, inputValue);
   },
-  workOrderList: function (resultValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  workOrderList: function (resultValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEWORKORDERLIST, request.httpMethods.POST, resultValue);
   },
-  workOrderEdit: function (selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  workOrderEdit: function (selectedValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEWORKORDEREDIT, request.httpMethods.POST, selectedValue);
   },
-  workOrderDelete: function (cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  workOrderDelete: function (cellValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEWORKORDERDELETE, request.httpMethods.POST, cellValue);
   },
-  myWorkOrderList: function (rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  myWorkOrderList: function (rowValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEMYWORKORDERLIST, request.httpMethods.POST, rowValue);
   },
-  myWorkOrderEdit: function (payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  myWorkOrderEdit: function (payloadValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEMYWORKORDEREDIT, request.httpMethods.POST, payloadValue);
   },
-  archiveList: function (fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEARCHIVELIST, request.httpMethods.POST, fieldValueTertiary);
+  archiveList: function (fieldValue) {
+    return request.request(routes.MAINTENANCEARCHIVELIST, request.httpMethods.POST, fieldValue);
   },
-  archiveAdd: function (fieldValueQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEARCHIVEADD, request.httpMethods.POST, fieldValueQuaternary);
+  archiveAdd: function (fieldValue) {
+    return request.request(routes.MAINTENANCEARCHIVEADD, request.httpMethods.POST, fieldValue);
   },
-  archiveEdit: function (fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEARCHIVEEDIT, request.httpMethods.POST, fieldValueQuinary);
+  archiveEdit: function (fieldValue) {
+    return request.request(routes.MAINTENANCEARCHIVEEDIT, request.httpMethods.POST, fieldValue);
   },
-  archiveDelete: function (fieldValueSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEARCHIVEDELETE, request.httpMethods.POST, fieldValueSenary);
+  archiveDelete: function (fieldValue) {
+    return request.request(routes.MAINTENANCEARCHIVEDELETE, request.httpMethods.POST, fieldValue);
   }
 };
 export { optionsRecord as actiona };

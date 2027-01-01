@@ -1,31 +1,31 @@
 <template>
-  <div class="ism-assistant">
-    <transition name="ism-assistant-pop">
-      <div v-show="open" class="ism-assistant__panel">
-        <div class="ism-assistant__header">
-          <span class="ism-assistant__title">智能助手</span>
+  <div class="fcxweb-assistant">
+    <transition name="fcxweb-assistant-pop">
+      <div v-show="open" class="fcxweb-assistant__panel">
+        <div class="fcxweb-assistant__header">
+          <span class="fcxweb-assistant__title">智能助手</span>
           <a-button type="text" size="small" @click="open = false">
             <AppIcon name="close" />
           </a-button>
         </div>
-        <div class="ism-assistant__body">
-          <div class="ism-assistant__suggestions">
+        <div class="fcxweb-assistant__body">
+          <div class="fcxweb-assistant__suggestions">
             <button
               v-for="question in suggestions"
               :key="question"
               type="button"
-              class="ism-assistant__suggestion"
+              class="fcxweb-assistant__suggestion"
               @click="draft = question"
             >
               {{ question }}
             </button>
           </div>
           <textarea class="u-display-none" />
-          <div v-for="(item, index) in messages" :key="index" class="ism-assistant__message" :class="item.role">
+          <div v-for="(item, index) in messages" :key="index" class="fcxweb-assistant__message" :class="item.role">
             {{ item.content }}
           </div>
         </div>
-        <div class="ism-assistant__input">
+        <div class="fcxweb-assistant__input">
           <a-textarea
             v-model:value="draft"
             placeholder="输入问题，Enter 发送，可直接粘贴截图"
@@ -38,9 +38,9 @@
       </div>
     </transition>
 
-    <div class="ism-assistant__bubble">
-      <span class="ism-assistant__tip">你好，我是智能助手</span>
-      <div class="ism-assistant__trigger" @click="open = !open">
+    <div class="fcxweb-assistant__bubble">
+      <span class="fcxweb-assistant__tip">你好，我是智能助手</span>
+      <div class="fcxweb-assistant__trigger" @click="open = !open">
         <AppIcon name="robot" />
       </div>
     </div>
@@ -80,7 +80,7 @@ function send() {
 </script>
 
 <style lang="scss">
-.ism-assistant {
+.fcxweb-assistant {
   position: fixed;
   right: 24px;
   bottom: 56px;
@@ -184,12 +184,12 @@ function send() {
   }
 }
 
-.ism-assistant-pop-enter-active,
-.ism-assistant-pop-leave-active {
+.fcxweb-assistant-pop-enter-active,
+.fcxweb-assistant-pop-leave-active {
   transition: opacity 0.2s, transform 0.2s;
 }
-.ism-assistant-pop-enter-from,
-.ism-assistant-pop-leave-to {
+.fcxweb-assistant-pop-enter-from,
+.fcxweb-assistant-pop-leave-to {
   opacity: 0;
   transform: translateY(8px);
 }

@@ -112,25 +112,25 @@ const alarmCardAggregator = new AlarmCardAggregator(notification);
 function handleRealAlarm(localValue: DynamicValue) {
   if (!localValue) return;
   let textPayload = "";
-  let textPayloadSecondary = "";
-  let textPayloadTertiary = "";
-  let textPayloadQuaternary = "";
+  let textPayload2 = "";
+  let textPayload3 = "";
+  let textPayload4 = "";
   const formatDateTimeValue = dateUtils.formatDateTimeValue(localValue.HappenTime, "yyyy-MM-dd hh:mm:ss");
   const currentLocale = locale.value;
   if (String(localValue.Value) === "1") {
     textPayload = t("monitor.Notification.MessageAlarmTitle");
     const localized = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmMessage, currentLocale);
-    textPayloadSecondary = localized === localValue.AlarmMessage ? t(localValue.AlarmMessage) : localized;
-    textPayloadQuaternary = t("alarm.Speech.tips");
+    textPayload2 = localized === localValue.AlarmMessage ? t(localValue.AlarmMessage) : localized;
+    textPayload4 = t("alarm.Speech.tips");
   } else {
     textPayload = t("monitor.Notification.MessageClearAlarmTitle");
     const localized = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmClearMessage, currentLocale);
-    textPayloadSecondary = localized === localValue.AlarmClearMessage ? t(localValue.AlarmClearMessage) : localized;
+    textPayload2 = localized === localValue.AlarmClearMessage ? t(localValue.AlarmClearMessage) : localized;
   }
   if (localValue.DataUuid === "videoConnectStatusAlarm") {
     localValue.AlarmLevel = 3;
     localValue.DataName = t("monitor.Notification.public.videoDataName");
-    textPayloadSecondary = String(localValue.Value) === "1"
+    textPayload2 = String(localValue.Value) === "1"
       ? t("monitor.Notification.public.videoOffline")
       : t("monitor.Notification.public.videoOnline");
   }
@@ -142,17 +142,17 @@ function handleRealAlarm(localValue: DynamicValue) {
     3: t("dataModel.alarm.Urgency"),
     4: t("dataModel.alarm.Deadly")
   };
-  textPayloadTertiary = levelMap[Number(localValue.AlarmLevel)] || "";
-  textPayloadQuaternary += t("monitor.Notification.DeviceTitle");
-  textPayloadQuaternary += t(localValue.DeviceName);
-  textPayloadQuaternary += t("monitor.Notification.DataTitle");
-  textPayloadQuaternary += translateLocalizedMessageValue;
-  textPayloadQuaternary += t("dataModel.AlarmLevel");
-  textPayloadQuaternary += textPayloadTertiary;
-  textPayloadQuaternary += t("monitor.Notification.HappenTime");
-  textPayloadQuaternary += formatDateTimeValue;
-  textPayloadQuaternary += t("monitor.Notification.Message");
-  textPayloadQuaternary += textPayloadSecondary;
+  textPayload3 = levelMap[Number(localValue.AlarmLevel)] || "";
+  textPayload4 += t("monitor.Notification.DeviceTitle");
+  textPayload4 += t(localValue.DeviceName);
+  textPayload4 += t("monitor.Notification.DataTitle");
+  textPayload4 += translateLocalizedMessageValue;
+  textPayload4 += t("dataModel.AlarmLevel");
+  textPayload4 += textPayload3;
+  textPayload4 += t("monitor.Notification.HappenTime");
+  textPayload4 += formatDateTimeValue;
+  textPayload4 += t("monitor.Notification.Message");
+  textPayload4 += textPayload2;
 
   let cachedValue: DynamicValue = localStorage.getItem("AlarmWindow");
   if (cachedValue === "null" || cachedValue == null || cachedValue === "") {
@@ -168,7 +168,7 @@ function handleRealAlarm(localValue: DynamicValue) {
   }
   if (!flagValue) return;
   alarmCardAggregator.push({
-    groupKey: [textPayload, translateLocalizedMessageValue, textPayloadTertiary, textPayloadSecondary].join("|"),
+    groupKey: [textPayload, translateLocalizedMessageValue, textPayload3, textPayload2].join("|"),
     messageTitle: textPayload,
     record: { deviceName: t(localValue.DeviceName), happenTime: formatDateTimeValue },
     resetMs: cachedValue.isClose ? 5000 : 0,
@@ -188,13 +188,13 @@ function handleRealAlarm(localValue: DynamicValue) {
         h("span", [translateLocalizedMessageValue]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("dataModel.AlarmLevel"), ":"]),
-        h("span", [textPayloadTertiary]),
+        h("span", [textPayload3]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("monitor.Notification.HappenTime"), ":"]),
         h("span", [formatDateTimeValue]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("monitor.Notification.Message"), ":"]),
-        h("span", [textPayloadSecondary]),
+        h("span", [textPayload2]),
         h("br")
       ]),
       class: "fancy-notification",
@@ -207,12 +207,12 @@ function handleRealAlarm(localValue: DynamicValue) {
       style: { padding: "10px 5px" }
     }
   });
-  alarmSoundSpeech().start({ container: "#sppekContent", Lang: currentLocale, rate: 1 }, textPayloadQuaternary);
+  alarmSoundSpeech().start({ container: "#sppekContent", Lang: currentLocale, rate: 1 }, textPayload4);
 }
 
-function handlePlayVoice(currentFieldValue: DynamicValue) {
-  if (!currentFieldValue) return;
-  alarmSoundSpeech().start({ container: "#sppekContent", Lang: locale.value, rate: 1 }, currentFieldValue.VoiceString);
+function handlePlayVoice(fieldValue) {
+  if (!fieldValue) return;
+  alarmSoundSpeech().start({ container: "#sppekContent", Lang: locale.value, rate: 1 }, fieldValue.VoiceString);
 }
 
 eventBus.off("RealAlarm");

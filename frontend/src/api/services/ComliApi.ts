@@ -3,35 +3,35 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as routes from "@/constants/Routes";
-var handleAction: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.COMLI_MODEL_ADD, request.httpMethods.POST, fieldValueSecondary);
+var handleAction: DynamicValue = function (fieldValue) {
+    return request.request(routes.COMLI_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  handleActionSecondary: DynamicValue = function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getCOMLIModelList = function (itemValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_LIST, request.httpMethods.POST, itemValue);
   },
-  handleActionTertiary: DynamicValue = function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.COMLI_MODEL_DEL, request.httpMethods.POST, currentFieldValue);
+  delCOMLIModel = function (fieldValue) {
+    return request.request(routes.COMLI_MODEL_DEL, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editCOMLIModel = function (fieldValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  addCOMLIData = function (entryValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  handleActionSenary: DynamicValue = function (dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  delCOMLIData = function (dataValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  handleActionSeptenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  editCOMLIData = function (optionValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  getCOMLIDataList = function (inputValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_LIST, request.httpMethods.POST, inputValue);
   };
 export { handleAction as addCOMLIModel };
-export { handleActionSecondary as getCOMLIModelList };
-export { handleActionTertiary as delCOMLIModel };
-export { handleActionQuaternary as editCOMLIModel };
-export { handleActionQuinary as addCOMLIData };
-export { handleActionSenary as delCOMLIData };
-export { handleActionSeptenary as editCOMLIData };
-export { handleActionOctonary as getCOMLIDataList };
+export { getCOMLIModelList as getCOMLIModelList };
+export { delCOMLIModel as delCOMLIModel };
+export { editCOMLIModel as editCOMLIModel };
+export { addCOMLIData as addCOMLIData };
+export { delCOMLIData as delCOMLIData };
+export { editCOMLIData as editCOMLIData };
+export { getCOMLIDataList as getCOMLIDataList };

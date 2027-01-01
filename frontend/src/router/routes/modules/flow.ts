@@ -98,11 +98,11 @@ export const children: RouteRecordRaw[] = [
     }
     },
 {
-      path: "/ISMScripts",
+      path: "/FcxWebScripts",
       name: "系统脚本",
-      component: () => import("@/views/ops/IsmScripts.vue"),
+      component: () => import("@/views/ops/FcxWebScripts.vue"),
       meta:     {
-      "name": "ISMScripts",
+      "name": "FcxWebScripts",
       "title": "系统脚本",
       "parent": "root",
       "hidden": false,
@@ -122,7 +122,7 @@ export const children: RouteRecordRaw[] = [
 {
       path: "/ScriptCompare",
       name: "比较脚本工作台",
-      component: () => import("@/views/ops/IsmScripts.vue"),
+      component: () => import("@/views/ops/FcxWebScripts.vue"),
       meta:     {
       "name": "ScriptCompare",
       "title": "比较脚本工作台",

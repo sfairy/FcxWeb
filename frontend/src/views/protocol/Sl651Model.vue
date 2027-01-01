@@ -93,9 +93,9 @@ function load() {
   }))();
 }
 function remove(fieldValue) {
-  var componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValue: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
@@ -103,25 +103,25 @@ function remove(fieldValue) {
             uuid: fieldValue
           });
         case 3:
-          if ((currentFieldValue = loopCursor.sent).data && currentFieldValue.data.code === 200) {
+          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
             loopCursor.next = 7;
             break;
           }
-          return __message.error(currentFieldValue.data && currentFieldValue.data.msg || componentInstanceSecondary.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
+          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstanceSecondary.$t("sl651.deleteSuccess")), loopCursor.next = 10, componentInstanceSecondary.load();
+          return __message.success(componentInstance.$t("sl651.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
         case 10:
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(componentInstanceSecondary.$t("sl651.deleteFailed"));
+          __message.error(componentInstance.$t("sl651.deleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[0, 12]]);
+    }, resolveValue, null, [[0, 12]]);
   }))();
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

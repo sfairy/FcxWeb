@@ -114,28 +114,28 @@ function SystemRolesList() {
   });
 }
 function AddUser() {
-  var componentInstanceSecondary = __state,
-    componentInstanceTertiary = __state;
-  __state.EditForm.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
+  var componentInstance = __state,
+    componentInstance2 = __state;
+  __state.EditForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var usernameRecord: Record<string, DynamicValue> = {
-        Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
-        password: computedValue(componentInstanceSecondary.EditForm.getFieldValue("NewPassword")),
-        name: componentInstanceSecondary.EditForm.getFieldValue("name"),
-        phone: componentInstanceSecondary.EditForm.getFieldValue("phone"),
-        email: componentInstanceSecondary.EditForm.getFieldValue("email"),
-        job: componentInstanceSecondary.EditForm.getFieldValue("job"),
-        profile: componentInstanceSecondary.EditForm.getFieldValue("profile"),
-        role: componentInstanceSecondary.EditForm.getFieldValue("Role")
+        Username: componentInstance.EditForm.getFieldValue("UserName"),
+        password: computedValue(componentInstance.EditForm.getFieldValue("NewPassword")),
+        name: componentInstance.EditForm.getFieldValue("name"),
+        phone: componentInstance.EditForm.getFieldValue("phone"),
+        email: componentInstance.EditForm.getFieldValue("email"),
+        job: componentInstance.EditForm.getFieldValue("job"),
+        profile: componentInstance.EditForm.getFieldValue("profile"),
+        role: componentInstance.EditForm.getFieldValue("Role")
       };
-      componentInstanceTertiary.messageShowLoad = true;
-      userAuthApi.systemUserAdd(usernameRecord).then(function (responseSecondary?: DynamicValue) {
-        responseSecondary.data.code == 200 ? (__message.success(componentInstanceTertiary.$t("account.settings.UserAdd.AddSuccess")), componentInstanceTertiary.$router.push("/Setting/UserManager")) : responseSecondary.data.code == 1009 ? __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddUserExist")) : __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
+      componentInstance2.messageShowLoad = true;
+      userAuthApi.systemUserAdd(usernameRecord).then(function (response) {
+        response.data.code == 200 ? (__message.success(componentInstance2.$t("account.settings.UserAdd.AddSuccess")), componentInstance2.$router.push("/Setting/UserManager")) : response.data.code == 1009 ? __message.error(componentInstance2.$t("account.settings.UserAdd.AddUserExist")) : __message.error(componentInstance2.$t("account.settings.UserAdd.AddFailed"));
       }).catch(function (entryValue?: DynamicValue) {
-        componentInstanceTertiary.messageShowLoad = false;
-        __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("account.settings.UserAdd.AddFailed"));
       }).finally(function () {
-        componentInstanceTertiary.messageShowLoad = false;
+        componentInstance2.messageShowLoad = false;
       });
     }
   });
@@ -149,14 +149,14 @@ function compareToFirstPassword(optionValue, inputValue, resultValue) {
   inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(__state.$t("account.settings.security.PasswordNotSame")) : resultValue();
 }
 function validateToNextPassword(selectedValue, cellValue, rowValue) {
-  var editFormValueSecondary = __state.EditForm;
-  cellValue && __state.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
+  var editFormValue = __state.EditForm;
+  cellValue && __state.confirmDirty && editFormValue.validateFields(["ConfirmPassword"], {
     force: true
   });
   rowValue();
 }
-function validatePasswordComplexityRule(payloadValue, fieldValueSecondary, fieldValueTertiary) {
-  fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(__state.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
+function validatePasswordComplexityRule(payloadValue, fieldValue, fieldValue2) {
+  fieldValue && !passwordPolicy.isValidStrongPassword(fieldValue) ? fieldValue2(__state.$t("account.settings.security.password-complexity")) : fieldValue2();
 }
 function Back() {
   __state.$router.push("/Setting/UserManager");

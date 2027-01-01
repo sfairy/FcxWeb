@@ -59,25 +59,25 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
   const registerGroupDataSource = __ref<Value>(undefined);
   const selectedRows = __ref<Value>(undefined);
   function handleExport() {
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return localValue = componentInstanceSecondary.dataSource.map(function (entryItem?: Value) {
+            return localValue = componentInstance.dataSource.map(function (entryItem?: Value) {
               var resultRecord: Value = {};
-              for (var currentFieldValueSecondary in componentInstanceSecondary.json_fields_cn) {
-                var localValue2Value = componentInstanceSecondary.json_fields_cn[currentFieldValueSecondary];
-                if ("string" == typeof localValue2Value) resultRecord[currentFieldValueSecondary] = entryItem[localValue2Value];else {
+              for (var fieldValue in componentInstance.json_fields_cn) {
+                var localValue2Value = componentInstance.json_fields_cn[fieldValue];
+                if ("string" == typeof localValue2Value) resultRecord[fieldValue] = entryItem[localValue2Value];else {
                   if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
                     var memberValue = entryItem[localValue2Value.field];
-                    localValue2Value.callback ? resultRecord[currentFieldValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentFieldValueSecondary] = memberValue;
+                    localValue2Value.callback ? resultRecord[fieldValue] = localValue2Value.callback(memberValue) : resultRecord[fieldValue] = memberValue;
                   }
                 }
               }
               return resultRecord;
-            }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstanceSecondary.json_fields_cn, componentInstanceSecondary.exportName, "", false);
+            }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance.json_fields_cn, componentInstance.exportName, "", false);
           case 3:
           case "end":
             return prevValue.stop();
@@ -90,8 +90,8 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
   }
   function isValidateTxtNonSpec(inputValue: Value, charAtValue: Value, resultValue: Value) {
     if (null != charAtValue && "" !== charAtValue) {
-      var charAtValueSecondary = charAtValue.charAt(0);
-      __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? resultValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : resultValue();
+      var charAtValue2 = charAtValue.charAt(0);
+      __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : resultValue();
     } else resultValue();
   }
   function handleSearch(selectedValue: Value, cellValue: Value, rowValue: Value) {
@@ -128,40 +128,40 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
         recordInterval: recordItem.recordInterval,
         RecordDataCharge: recordItem.RecordDataCharge
       },
-      componentInstanceTertiary = __state;
+      componentInstance = __state;
     modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response?: Value) {
       if (response.data.code == 200) {
-        var computedValue: Value[] = toArray<Value>(componentInstanceTertiary.dataSource),
-          memberValueSecondary = computedValue.filter(function (entryItemSecondary?: Value) {
-            return componentInstanceTertiary.editingKey === entryItemSecondary.uuid;
+        var computedValue: Value[] = toArray<Value>(componentInstance.dataSource),
+          memberValue = computedValue.filter(function (entryItem) {
+            return componentInstance.editingKey === entryItem.uuid;
           })[0];
-        memberValueSecondary && (memberValueSecondary.name = event.target.value, memberValueSecondary.auth = recordItem.auth, memberValueSecondary.type = recordItem.type, memberValueSecondary.ByteOrder = recordItem.ByteOrder, memberValueSecondary.unit = recordItem.unit, memberValueSecondary.conversionExpression = recordItem.conversionExpression, memberValueSecondary.alarm = recordItem.alarm, memberValueSecondary.alarmLevel = recordItem.alarmLevel, memberValueSecondary.AlarmMessage = recordItem.AlarmMessage, memberValueSecondary.AlarmClearMessage = recordItem.AlarmClearMessage, memberValueSecondary.record = recordItem.record, memberValueSecondary.RecordType = recordItem.RecordType, memberValueSecondary.recordInterval = recordItem.recordInterval, memberValueSecondary.RecordDataCharge = recordItem.RecordDataCharge, componentInstanceTertiary.dataSource = computedValue);
-        componentInstanceTertiary.editVisible = false;
-      } else __message.error(componentInstanceTertiary.$t("dataModel.saveFailed"));
+        memberValue && (memberValue.name = event.target.value, memberValue.auth = recordItem.auth, memberValue.type = recordItem.type, memberValue.ByteOrder = recordItem.ByteOrder, memberValue.unit = recordItem.unit, memberValue.conversionExpression = recordItem.conversionExpression, memberValue.alarm = recordItem.alarm, memberValue.alarmLevel = recordItem.alarmLevel, memberValue.AlarmMessage = recordItem.AlarmMessage, memberValue.AlarmClearMessage = recordItem.AlarmClearMessage, memberValue.record = recordItem.record, memberValue.RecordType = recordItem.RecordType, memberValue.recordInterval = recordItem.recordInterval, memberValue.RecordDataCharge = recordItem.RecordDataCharge, componentInstance.dataSource = computedValue);
+        componentInstance.editVisible = false;
+      } else __message.error(componentInstance.$t("dataModel.saveFailed"));
     });
   }
-  function changeDataType(fieldValueSecondary: Value) {
-    __state.dataType = fieldValueSecondary;
+  function changeDataType(fieldValue) {
+    __state.dataType = fieldValue;
   }
   function onClose() {
     __state.editVisible = false;
   }
-  function findDataTableSelectIndex(fieldValueTertiary: Value) {
-    for (var numericValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == fieldValueTertiary) return numericValue;
+  function findDataTableSelectIndex(fieldValue) {
+    for (var numericValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == fieldValue) return numericValue;
     return -1;
   }
-  function onDataTableSelect(recordInfo: Value, fieldValueQuaternary: Value, fieldValueQuinary: Value) {
-    if (fieldValueQuaternary) __state.selectDataTableUuid.push(recordInfo.uuid);else {
+  function onDataTableSelect(recordInfo: Value, fieldValue, fieldValue2) {
+    if (fieldValue) __state.selectDataTableUuid.push(recordInfo.uuid);else {
       var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(recordInfo.uuid);
       -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
-  function onDataTableSelectAll(fieldValueSenary: Value, lengthValue: Value, lengthValueSecondary: Value) {
-    if (fieldValueSenary) for (var numericValueSecondary = 0; numericValueSecondary < lengthValue.length; numericValueSecondary++) {
-      -1 == __state.findDataTableSelectIndex(lengthValue[numericValueSecondary].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValueSecondary].uuid);
-    } else for (var numericValueTertiary = 0; numericValueTertiary < lengthValueSecondary.length; numericValueTertiary++) {
-      var findDataTableSelectIndexValueSecondary = __state.findDataTableSelectIndex(lengthValueSecondary[numericValueTertiary].uuid);
-      -1 != findDataTableSelectIndexValueSecondary && __state.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
+  function onDataTableSelectAll(fieldValue, lengthValue: Value, lengthValue2) {
+    if (fieldValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
+      -1 == __state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
+    } else for (var numericValue2 = 0; numericValue2 < lengthValue2.length; numericValue2++) {
+      var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+      -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
   function addRegister() {
@@ -169,7 +169,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     __state.editVisible = true;
   }
   function edit(recordEntry: Value) {
-    var componentInstanceQuaternary = __state;
+    var componentInstance = __state;
     __state.isEditRegisterTrue = true;
     __state.editingKey = recordEntry.uuid;
     __state.alarmStatus = recordEntry.alarm;
@@ -179,7 +179,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     recordEntry.recordInterval == 0 && (recordEntry.recordInterval = 1);
     __state.dataType = recordEntry.type;
     setTimeout(function () {
-      componentInstanceQuaternary.EditForm.setFieldsValue({
+      componentInstance.EditForm.setFieldsValue({
         name: recordEntry.name,
         registerAddress: recordEntry.registerAddress.toString(),
         dataType: recordEntry.type,
@@ -189,188 +189,188 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
         FloatAccuracy: recordEntry.FloatAccuracy,
         ConversionExpression: recordEntry.conversionExpression
       });
-      "Long" != recordEntry.type && "Float" != recordEntry.type && "Float64" != recordEntry.type && "Long64" != recordEntry.type || componentInstanceQuaternary.EditForm.setFieldsValue({
+      "Long" != recordEntry.type && "Float" != recordEntry.type && "Float64" != recordEntry.type && "Long64" != recordEntry.type || componentInstance.EditForm.setFieldsValue({
         ByteOrder: recordEntry.ByteOrder
       });
-      recordEntry.alarm == 1 ? componentInstanceQuaternary.EditForm.setFieldsValue({
+      recordEntry.alarm == 1 ? componentInstance.EditForm.setFieldsValue({
         dataAlarm: recordEntry.alarm.toString(),
         AlarmLevel: recordEntry.alarmLevel.toString(),
         dataRecord: recordEntry.record.toString(),
         AlarmMessage: recordEntry.AlarmMessage,
         AlarmClearMessage: recordEntry.AlarmClearMessage
-      }) : recordEntry.record == 1 ? componentInstanceQuaternary.EditForm.setFieldsValue({
+      }) : recordEntry.record == 1 ? componentInstance.EditForm.setFieldsValue({
         dataAlarm: recordEntry.alarm.toString(),
         dataRecord: recordEntry.record.toString(),
         dataRecordType: recordEntry.RecordType.toString(),
         dataRecordChargeValue: recordEntry.RecordDataCharge.toString(),
         dataRecordExactlyInterval: void 0 !== recordEntry.RecordDataTimely ? recordEntry.RecordDataTimely.toString() : "",
         dataRecordTime: recordEntry.recordInterval.toString()
-      }) : componentInstanceQuaternary.EditForm.setFieldsValue({
+      }) : componentInstance.EditForm.setFieldsValue({
         dataRecord: recordEntry.record.toString(),
         dataAlarm: recordEntry.alarm.toString()
       });
-      componentInstanceQuaternary.ShowRegisterLoading = false;
+      componentInstance.ShowRegisterLoading = false;
     }, 1000);
     __state.editVisible = true;
   }
   function save() {
-    var componentInstanceQuinary = __state;
-    if (__state.isEditRegisterTrue) __state.EditForm.validateFields(function (fieldValueSeptenary?: Value) {
-      if (!fieldValueSeptenary) {
-        var entityRecordSecondary: Record<string, Value> = {
-            uuid: componentInstanceQuinary.editingKey,
-            name: componentInstanceQuinary.EditForm.getFieldValue("name"),
-            registerAddress: parseInt(componentInstanceQuinary.EditForm.getFieldValue("registerAddress")),
-            auth: componentInstanceQuinary.EditForm.getFieldValue("dataAuth"),
-            type: componentInstanceQuinary.EditForm.getFieldValue("dataType"),
-            ByteOrder: componentInstanceQuinary.EditForm.getFieldValue("ByteOrder"),
-            unit: componentInstanceQuinary.EditForm.getFieldValue("dataUnit"),
-            conversionExpression: componentInstanceQuinary.EditForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataAlarm")),
-            alarmLevel: parseInt(componentInstanceQuinary.EditForm.getFieldValue("AlarmLevel")),
-            AlarmMessage: componentInstanceQuinary.EditForm.getFieldValue("AlarmMessage"),
-            AlarmClearMessage: componentInstanceQuinary.EditForm.getFieldValue("AlarmClearMessage"),
-            record: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecord")),
-            RecordType: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecordType")),
-            recordInterval: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecordTime")),
-            FloatAccuracy: componentInstanceQuinary.EditForm.getFieldValue("FloatAccuracy"),
-            RecordDataCharge: componentInstanceQuinary.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuinary.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
-            RecordDataTimely: componentInstanceQuinary.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstanceQuinary.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
+    var componentInstance = __state;
+    if (__state.isEditRegisterTrue) __state.EditForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        var entityRecord = {
+            uuid: componentInstance.editingKey,
+            name: componentInstance.EditForm.getFieldValue("name"),
+            registerAddress: parseInt(componentInstance.EditForm.getFieldValue("registerAddress")),
+            auth: componentInstance.EditForm.getFieldValue("dataAuth"),
+            type: componentInstance.EditForm.getFieldValue("dataType"),
+            ByteOrder: componentInstance.EditForm.getFieldValue("ByteOrder"),
+            unit: componentInstance.EditForm.getFieldValue("dataUnit"),
+            conversionExpression: componentInstance.EditForm.getFieldValue("ConversionExpression"),
+            alarm: parseInt(componentInstance.EditForm.getFieldValue("dataAlarm")),
+            alarmLevel: parseInt(componentInstance.EditForm.getFieldValue("AlarmLevel")),
+            AlarmMessage: componentInstance.EditForm.getFieldValue("AlarmMessage"),
+            AlarmClearMessage: componentInstance.EditForm.getFieldValue("AlarmClearMessage"),
+            record: parseInt(componentInstance.EditForm.getFieldValue("dataRecord")),
+            RecordType: parseInt(componentInstance.EditForm.getFieldValue("dataRecordType")),
+            recordInterval: parseInt(componentInstance.EditForm.getFieldValue("dataRecordTime")),
+            FloatAccuracy: componentInstance.EditForm.getFieldValue("FloatAccuracy"),
+            RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
+            RecordDataTimely: componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
           },
-          currentFieldValueTertiary = componentInstanceQuinary;
-        modbusApi.modbusModelRegisterEdit(entityRecordSecondary).then(function (responseSecondary?: Value) {
-          if (responseSecondary.data.code == 200) {
-            var computedValueSecondary: Value[] = toArray<Value>(currentFieldValueTertiary.dataSource),
-              memberValueTertiary = computedValueSecondary.filter(function (entryItemTertiary?: Value) {
-                return currentFieldValueTertiary.editingKey === entryItemTertiary.uuid;
+          fieldValue2 = componentInstance;
+        modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response) {
+          if (response.data.code == 200) {
+            var computedValue = toArray<Value>(fieldValue2.dataSource),
+              memberValue = computedValue.filter(function (entryItem) {
+                return fieldValue2.editingKey === entryItem.uuid;
               })[0];
-            memberValueTertiary && (memberValueTertiary.name = currentFieldValueTertiary.EditForm.getFieldValue("name"), memberValueTertiary.registerAddress = currentFieldValueTertiary.EditForm.getFieldValue("registerAddress"), memberValueTertiary.auth = currentFieldValueTertiary.EditForm.getFieldValue("dataAuth"), memberValueTertiary.type = currentFieldValueTertiary.EditForm.getFieldValue("dataType"), memberValueTertiary.ByteOrder = currentFieldValueTertiary.EditForm.getFieldValue("ByteOrder"), memberValueTertiary.unit = currentFieldValueTertiary.EditForm.getFieldValue("dataUnit"), memberValueTertiary.conversionExpression = currentFieldValueTertiary.EditForm.getFieldValue("ConversionExpression"), memberValueTertiary.alarm = parseInt(currentFieldValueTertiary.EditForm.getFieldValue("dataAlarm")), memberValueTertiary.alarmLevel = parseInt(currentFieldValueTertiary.EditForm.getFieldValue("AlarmLevel")), memberValueTertiary.AlarmMessage = currentFieldValueTertiary.EditForm.getFieldValue("AlarmMessage"), memberValueTertiary.AlarmClearMessage = currentFieldValueTertiary.EditForm.getFieldValue("AlarmClearMessage"), memberValueTertiary.record = parseInt(currentFieldValueTertiary.EditForm.getFieldValue("dataRecord")), memberValueTertiary.RecordType = parseInt(currentFieldValueTertiary.EditForm.getFieldValue("dataRecordType")), memberValueTertiary.recordInterval = parseInt(currentFieldValueTertiary.EditForm.getFieldValue("dataRecordTime")), memberValueTertiary.FloatAccuracy = currentFieldValueTertiary.EditForm.getFieldValue("FloatAccuracy"), memberValueTertiary.RecordDataCharge = currentFieldValueTertiary.EditForm.getFieldValue("dataRecordChargeValue") ? currentFieldValueTertiary.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", memberValueTertiary.RecordDataTimely = currentFieldValueTertiary.EditForm.getFieldValue("dataRecordExactlyInterval") ? currentFieldValueTertiary.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : "", currentFieldValueTertiary.dataSource = computedValueSecondary);
-            __message.success(currentFieldValueTertiary.$t("dataModel.saveSuccess"));
-            currentFieldValueTertiary.editVisible = false;
-          } else __message.error(currentFieldValueTertiary.$t("dataModel.saveFailed"));
+            memberValue && (memberValue.name = fieldValue2.EditForm.getFieldValue("name"), memberValue.registerAddress = fieldValue2.EditForm.getFieldValue("registerAddress"), memberValue.auth = fieldValue2.EditForm.getFieldValue("dataAuth"), memberValue.type = fieldValue2.EditForm.getFieldValue("dataType"), memberValue.ByteOrder = fieldValue2.EditForm.getFieldValue("ByteOrder"), memberValue.unit = fieldValue2.EditForm.getFieldValue("dataUnit"), memberValue.conversionExpression = fieldValue2.EditForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(fieldValue2.EditForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(fieldValue2.EditForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = fieldValue2.EditForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = fieldValue2.EditForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(fieldValue2.EditForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(fieldValue2.EditForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(fieldValue2.EditForm.getFieldValue("dataRecordTime")), memberValue.FloatAccuracy = fieldValue2.EditForm.getFieldValue("FloatAccuracy"), memberValue.RecordDataCharge = fieldValue2.EditForm.getFieldValue("dataRecordChargeValue") ? fieldValue2.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", memberValue.RecordDataTimely = fieldValue2.EditForm.getFieldValue("dataRecordExactlyInterval") ? fieldValue2.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : "", fieldValue2.dataSource = computedValue);
+            __message.success(fieldValue2.$t("dataModel.saveSuccess"));
+            fieldValue2.editVisible = false;
+          } else __message.error(fieldValue2.$t("dataModel.saveFailed"));
         });
       }
     });else {
-      var componentInstanceSenary = __state;
-      __state.EditForm.validateFields(function (fieldValueOctonary?: Value) {
-        if (!fieldValueOctonary) {
+      var componentInstance2 = __state;
+      __state.EditForm.validateFields(function (fieldValue) {
+        if (!fieldValue) {
           var registerGroupUuidRecord: Record<string, Value> = {
-            registerGroupUuid: componentInstanceQuinary.registerUUID,
-            muid: componentInstanceQuinary.$route.params.uid,
-            name: componentInstanceQuinary.EditForm.getFieldValue("name"),
-            registerAddress: parseInt(componentInstanceQuinary.EditForm.getFieldValue("registerAddress")),
-            auth: componentInstanceQuinary.EditForm.getFieldValue("dataAuth"),
-            type: componentInstanceQuinary.EditForm.getFieldValue("dataType"),
-            ByteOrder: componentInstanceQuinary.EditForm.getFieldValue("ByteOrder"),
-            unit: componentInstanceQuinary.EditForm.getFieldValue("dataUnit"),
-            conversionExpression: componentInstanceQuinary.EditForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataAlarm")),
-            alarmLevel: parseInt(componentInstanceQuinary.EditForm.getFieldValue("AlarmLevel")),
-            AlarmMessage: componentInstanceQuinary.EditForm.getFieldValue("AlarmMessage"),
-            AlarmClearMessage: componentInstanceQuinary.EditForm.getFieldValue("AlarmClearMessage"),
-            record: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecord")),
-            RecordType: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecordType")),
-            recordInterval: parseInt(componentInstanceQuinary.EditForm.getFieldValue("dataRecordTime")),
-            FloatAccuracy: componentInstanceQuinary.EditForm.getFieldValue("FloatAccuracy"),
-            RecordDataCharge: componentInstanceQuinary.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuinary.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
-            RecordDataTimely: componentInstanceQuinary.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstanceQuinary.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
+            registerGroupUuid: componentInstance.registerUUID,
+            muid: componentInstance.$route.params.uid,
+            name: componentInstance.EditForm.getFieldValue("name"),
+            registerAddress: parseInt(componentInstance.EditForm.getFieldValue("registerAddress")),
+            auth: componentInstance.EditForm.getFieldValue("dataAuth"),
+            type: componentInstance.EditForm.getFieldValue("dataType"),
+            ByteOrder: componentInstance.EditForm.getFieldValue("ByteOrder"),
+            unit: componentInstance.EditForm.getFieldValue("dataUnit"),
+            conversionExpression: componentInstance.EditForm.getFieldValue("ConversionExpression"),
+            alarm: parseInt(componentInstance.EditForm.getFieldValue("dataAlarm")),
+            alarmLevel: parseInt(componentInstance.EditForm.getFieldValue("AlarmLevel")),
+            AlarmMessage: componentInstance.EditForm.getFieldValue("AlarmMessage"),
+            AlarmClearMessage: componentInstance.EditForm.getFieldValue("AlarmClearMessage"),
+            record: parseInt(componentInstance.EditForm.getFieldValue("dataRecord")),
+            RecordType: parseInt(componentInstance.EditForm.getFieldValue("dataRecordType")),
+            recordInterval: parseInt(componentInstance.EditForm.getFieldValue("dataRecordTime")),
+            FloatAccuracy: componentInstance.EditForm.getFieldValue("FloatAccuracy"),
+            RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
+            RecordDataTimely: componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
           };
-          modbusApi.modbusModelRegisterAdd(registerGroupUuidRecord).then(function (responseTertiary?: Value) {
-            responseTertiary.data.code == 200 ? (componentInstanceSenary.registerAddressList(componentInstanceSenary.registerUUID), __message.success(componentInstanceSenary.$t("dataModel.saveSuccess")), componentInstanceSenary.editVisible = false) : __message.error(componentInstanceSenary.$t("dataModel.saveFailed"));
+          modbusApi.modbusModelRegisterAdd(registerGroupUuidRecord).then(function (response) {
+            response.data.code == 200 ? (componentInstance2.registerAddressList(componentInstance2.registerUUID), __message.success(componentInstance2.$t("dataModel.saveSuccess")), componentInstance2.editVisible = false) : __message.error(componentInstance2.$t("dataModel.saveFailed"));
           });
         }
       });
     }
   }
   function addRegisterGroup() {
-    var componentInstanceSeptenary = __state;
-    __state.isEditTrue ? __state.RegisterForm.validateFields(function (fieldValueNonary?: Value) {
-      if (!fieldValueNonary) {
-        var entityRecordTertiary: Record<string, Value> = {
-            uuid: componentInstanceSeptenary.registerUUID,
-            name: componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterGroupName"),
-            function: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterFunction")),
-            registerStart: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterStartAddress")),
-            registerCount: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterCount"))
+    var componentInstance = __state;
+    __state.isEditTrue ? __state.RegisterForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        var entityRecord = {
+            uuid: componentInstance.registerUUID,
+            name: componentInstance.RegisterForm.getFieldValue("RegisterGroupName"),
+            function: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterFunction")),
+            registerStart: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterStartAddress")),
+            registerCount: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterCount"))
           },
           patternValue = new RegExp(/^[0-9]*$/);
-        if (!patternValue.test(entityRecordTertiary.registerCount) || !patternValue.test(entityRecordTertiary.registerStart)) return void __message.error(componentInstanceSeptenary.$t("dataModel.modbusModel.MustBeNumber"));
-        if (entityRecordTertiary.registerCount > 125 || entityRecordTertiary.registerCount <= 0 || !patternValue.test(entityRecordTertiary.registerCount) || !patternValue.test(entityRecordTertiary.registerStart)) return void __message.error(componentInstanceSeptenary.$t("dataModel.modbusModel.RegisterQuantityError"));
-        componentInstanceSeptenary.RegisterVisible = false;
-        var currentFieldValueQuaternary = componentInstanceSeptenary;
-        componentInstanceSeptenary.messageShowLoad = true;
-        modbusApi.modbusModelRegisterGroupEdit(entityRecordTertiary).then(function (responseQuaternary?: Value) {
-          currentFieldValueQuaternary.messageShowLoad = false;
-          responseQuaternary.data.code == 2002 ? (currentFieldValueQuaternary.registerGroupList(), __message.success(currentFieldValueQuaternary.$t("dataModel.saveSuccess"))) : responseQuaternary.data.code == 2001 ? __message.error(currentFieldValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentFieldValueQuaternary.$t("dataModel.saveFailed"));
+        if (!patternValue.test(entityRecord.registerCount) || !patternValue.test(entityRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.MustBeNumber"));
+        if (entityRecord.registerCount > 125 || entityRecord.registerCount <= 0 || !patternValue.test(entityRecord.registerCount) || !patternValue.test(entityRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.RegisterQuantityError"));
+        componentInstance.RegisterVisible = false;
+        var fieldValue2 = componentInstance;
+        componentInstance.messageShowLoad = true;
+        modbusApi.modbusModelRegisterGroupEdit(entityRecord).then(function (response) {
+          fieldValue2.messageShowLoad = false;
+          response.data.code == 2002 ? (fieldValue2.registerGroupList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
-          currentFieldValueQuaternary.messageShowLoad = false;
-          __message.error(currentFieldValueQuaternary.$t("loginPage.serverError"), 3);
+          fieldValue2.messageShowLoad = false;
+          __message.error(fieldValue2.$t("loginPage.serverError"), 3);
         });
       }
-    }) : __state.RegisterForm.validateFields(function (fieldValueDenary?: Value) {
-      if (!fieldValueDenary) {
+    }) : __state.RegisterForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
         var muidRecord: Record<string, Value> = {
-            muid: componentInstanceSeptenary.$route.params.uid,
-            name: componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterGroupName"),
-            function: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterFunction")),
-            registerStart: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterStartAddress")),
-            registerCount: parseInt(componentInstanceSeptenary.RegisterForm.getFieldValue("RegisterCount"))
+            muid: componentInstance.$route.params.uid,
+            name: componentInstance.RegisterForm.getFieldValue("RegisterGroupName"),
+            function: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterFunction")),
+            registerStart: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterStartAddress")),
+            registerCount: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterCount"))
           },
-          patternValueSecondary = new RegExp(/^[0-9]*$/);
-        if (!patternValueSecondary.test(muidRecord.registerCount) || !patternValueSecondary.test(muidRecord.registerStart)) return void __message.error(componentInstanceSeptenary.$t("dataModel.modbusModel.MustBeNumber"));
-        if (muidRecord.registerCount > 125 || muidRecord.registerCount <= 0 || !patternValueSecondary.test(muidRecord.registerCount) || !patternValueSecondary.test(muidRecord.registerStart)) return void __message.error(componentInstanceSeptenary.$t("dataModel.modbusModel.RegisterQuantityError"));
-        componentInstanceSeptenary.RegisterVisible = false;
-        var currentFieldValueQuinary = componentInstanceSeptenary;
-        componentInstanceSeptenary.messageShowLoad = true;
-        modbusApi.modbusModelRegisterGroupAdd(muidRecord).then(function (responseQuinary?: Value) {
-          currentFieldValueQuinary.messageShowLoad = false;
-          responseQuinary.data.code == 2002 ? (currentFieldValueQuinary.registerGroupList(), __message.success(currentFieldValueQuinary.$t("dataModel.saveSuccess"))) : responseQuinary.data.code == 2001 ? __message.error(currentFieldValueQuinary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentFieldValueQuinary.$t("dataModel.saveFailed"));
+          patternValue = new RegExp(/^[0-9]*$/);
+        if (!patternValue.test(muidRecord.registerCount) || !patternValue.test(muidRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.MustBeNumber"));
+        if (muidRecord.registerCount > 125 || muidRecord.registerCount <= 0 || !patternValue.test(muidRecord.registerCount) || !patternValue.test(muidRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.RegisterQuantityError"));
+        componentInstance.RegisterVisible = false;
+        var fieldValue2 = componentInstance;
+        componentInstance.messageShowLoad = true;
+        modbusApi.modbusModelRegisterGroupAdd(muidRecord).then(function (response) {
+          fieldValue2.messageShowLoad = false;
+          response.data.code == 2002 ? (fieldValue2.registerGroupList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
-          currentFieldValueQuinary.messageShowLoad = false;
-          __message.error(currentFieldValueQuinary.$t("loginPage.serverError"), 3);
+          fieldValue2.messageShowLoad = false;
+          __message.error(fieldValue2.$t("loginPage.serverError"), 3);
         });
       }
     });
   }
   function registerGroupList() {
-    var componentInstanceOctonary = __state;
+    var componentInstance = __state;
     __state.messageShowLoad = true;
-    componentInstanceOctonary.registerGroupDataSource = [];
-    var muidRecordSecondary: Record<string, Value> = {
+    componentInstance.registerGroupDataSource = [];
+    var muidRecord = {
       muid: __state.$route.params.uid
     };
-    modbusApi.modbusModelRegisterGroupList(muidRecordSecondary).then(function (responseSenary?: Value) {
-      componentInstanceOctonary.messageShowLoad = false;
-      componentInstanceOctonary.registerGroupDataSource = null == responseSenary.data.list ? [] : responseSenary.data.list;
+    modbusApi.modbusModelRegisterGroupList(muidRecord).then(function (response) {
+      componentInstance.messageShowLoad = false;
+      componentInstance.registerGroupDataSource = null == response.data.list ? [] : response.data.list;
     });
   }
-  function deleteRegisterGroupRecord(fieldValueAuxiliary: Value) {
-    var componentInstanceNonary = __state,
+  function deleteRegisterGroupRecord(fieldValue) {
+    var componentInstance = __state,
       uuidRecord: Record<string, Value> = {
-        uuid: fieldValueAuxiliary
+        uuid: fieldValue
       };
     __state.messageShowLoad = true;
-    modbusApi.modbusModelRegisterGroupDel(uuidRecord).then(function (responseSeptenary?: Value) {
-      responseSeptenary.data.code == 0 ? (componentInstanceNonary.registerGroupDataSource = componentInstanceNonary.registerGroupDataSource.filter(function (entryItemQuaternary?: Value) {
-        return entryItemQuaternary.uuid !== fieldValueAuxiliary;
-      }), componentInstanceNonary.selectedRows = componentInstanceNonary.selectedRows.filter(function (entryItemQuinary?: Value) {
-        return entryItemQuinary.uuid !== fieldValueAuxiliary;
-      }), __message.success(componentInstanceNonary.$t("dataModel.modbusModel.RegisterDeLSuccess"))) : responseSeptenary.data.code == 2002 && __message.success(componentInstanceNonary.$t("dataModel.modbusModel.RegisterDeLFailed"));
-      componentInstanceNonary.messageShowLoad = false;
+    modbusApi.modbusModelRegisterGroupDel(uuidRecord).then(function (response) {
+      response.data.code == 0 ? (componentInstance.registerGroupDataSource = componentInstance.registerGroupDataSource.filter(function (entryItem) {
+        return entryItem.uuid !== fieldValue;
+      }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+        return entryItem.uuid !== fieldValue;
+      }), __message.success(componentInstance.$t("dataModel.modbusModel.RegisterDeLSuccess"))) : response.data.code == 2002 && __message.success(componentInstance.$t("dataModel.modbusModel.RegisterDeLFailed"));
+      componentInstance.messageShowLoad = false;
     });
   }
-  function registerConfig(fieldValueAlternate: Value) {
+  function registerConfig(fieldValue) {
     __state.registerGroupListTable = false;
-    __state.registerUUID = fieldValueAlternate;
-    __state.registerAddressList(fieldValueAlternate);
+    __state.registerUUID = fieldValue;
+    __state.registerAddressList(fieldValue);
   }
   function editRegisterConfig(optionRecord: Value) {
     __state.isEditTrue = true;
     __state.registerUUID = optionRecord.uuid;
     __state.RegisterVisible = true;
-    var componentInstanceDenary = __state;
+    var componentInstance = __state;
     setTimeout(function () {
-      componentInstanceDenary.RegisterForm.setFieldsValue({
+      componentInstance.RegisterForm.setFieldsValue({
         RegisterGroupName: optionRecord.name,
         RegisterFunction: optionRecord.function.toString(),
         RegisterStartAddress: optionRecord.registerStart.toString(),
@@ -378,65 +378,65 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
       });
     }, 100);
   }
-  function registerAddressList(fieldValueBackup: Value) {
+  function registerAddressList(fieldValue) {
     __state.messageShowLoad = true;
-    var componentInstanceAuxiliary = __state;
-    componentInstanceAuxiliary.dataSource = [];
-    var uuidRecordSecondary: Record<string, Value> = {
-      uuid: fieldValueBackup
+    var componentInstance = __state;
+    componentInstance.dataSource = [];
+    var uuidRecord = {
+      uuid: fieldValue
     };
-    modbusApi.modbusModelRegisterList(uuidRecordSecondary).then(function (responseOctonary?: Value) {
-      componentInstanceAuxiliary.dataSource = null == responseOctonary.data.list ? [] : responseOctonary.data.list;
-      componentInstanceAuxiliary.messageShowLoad = false;
+    modbusApi.modbusModelRegisterList(uuidRecord).then(function (response) {
+      componentInstance.dataSource = null == response.data.list ? [] : response.data.list;
+      componentInstance.messageShowLoad = false;
     });
   }
   function deleteRecord() {
-    var componentInstanceAlternate = __state;
+    var componentInstance = __state;
     __confirm({
-      content: componentInstanceAlternate.$t("dataModel.deleteConfirm"),
-      okText: componentInstanceAlternate.$t("displayModel.ConfirmOk"),
+      content: componentInstance.$t("dataModel.deleteConfirm"),
+      okText: componentInstance.$t("displayModel.ConfirmOk"),
       onOk: function () {
-        if (componentInstanceAlternate.selectDataTableUuid.length != 0) {
-          var uuidRecordTertiary: Record<string, Value> = {
-            uuid: componentInstanceAlternate.selectDataTableUuid
+        if (componentInstance.selectDataTableUuid.length != 0) {
+          var uuidRecord = {
+            uuid: componentInstance.selectDataTableUuid
           };
-          modbusApi.modbusModelRegisterDel(uuidRecordTertiary).then(function (responseNonary?: Value) {
-            if (responseNonary.data.code == 0) {
-              __message.success(componentInstanceAlternate.$t("dataModel.deleteSuccess"));
-              for (var handleAction = function (fieldValueCached?: Value) {
-                  componentInstanceAlternate.dataSource = componentInstanceAlternate.dataSource.filter(function (entryItemSenary?: Value) {
-                    return entryItemSenary.uuid !== componentInstanceAlternate.selectDataTableUuid[fieldValueCached];
+          modbusApi.modbusModelRegisterDel(uuidRecord).then(function (response) {
+            if (response.data.code == 0) {
+              __message.success(componentInstance.$t("dataModel.deleteSuccess"));
+              for (var handleAction = function (fieldValue) {
+                  componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem) {
+                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                  componentInstanceAlternate.selectedRows = componentInstanceAlternate.selectedRows.filter(function (entryItemSeptenary?: Value) {
-                    return entryItemSeptenary.uuid !== componentInstanceAlternate.selectDataTableUuid[fieldValueCached];
+                  componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                }, numericValueQuaternary = 0; numericValueQuaternary < componentInstanceAlternate.selectDataTableUuid.length; numericValueQuaternary++) handleAction(numericValueQuaternary);
-              componentInstanceAlternate.selectDataTableUuid = [];
-            } else __message.error(componentInstanceAlternate.$t("dataModel.deleteFailed"));
+                }, numericValue = 0; numericValue < componentInstance.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
+              componentInstance.selectDataTableUuid = [];
+            } else __message.error(componentInstance.$t("dataModel.deleteFailed"));
           });
         }
       },
-      cancelText: componentInstanceAlternate.$t("displayModel.ConfirmCancel"),
+      cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
       onCancel: function () {}
     });
   }
   function onBlackCLK() {
     __state.$router.push("/DeviceModel/ModbusModel");
   }
-  function alarmCharge(fieldValueCandidate: Value) {
-    __state.alarmStatus = parseInt(fieldValueCandidate);
-    var componentInstanceBackup = __state;
+  function alarmCharge(fieldValue) {
+    __state.alarmStatus = parseInt(fieldValue);
+    var componentInstance = __state;
     __nextTick(function () {
-      componentInstanceBackup.EditForm.setFieldsValue({
+      componentInstance.EditForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
-  function recordCharge(fieldValueCaptured: Value) {
-    __state.recordStatus = parseInt(fieldValueCaptured);
+  function recordCharge(fieldValue) {
+    __state.recordStatus = parseInt(fieldValue);
   }
-  function chargeDataRecordType(fieldValueCombined: Value) {
-    __state.DataRecordType = parseInt(fieldValueCombined);
+  function chargeDataRecordType(fieldValue) {
+    __state.DataRecordType = parseInt(fieldValue);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
     get isEditRegisterTrue() {return isEditRegisterTrue.value;},
@@ -579,8 +579,8 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     },
     "告警等级(提示、次要、重要、紧急、致命)": {
       field: "alarmLevel",
-      callback: function (currentFieldValue?: Value) {
-        switch (currentFieldValue) {
+      callback: function (fieldValue) {
+        switch (fieldValue) {
           case 0:
             return "提示";
           case 1:

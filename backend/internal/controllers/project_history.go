@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（ProjectHistory.go）。
+// Package controllers —— FcxWeb 逆向还原（ProjectHistory.go）。
 // 项目历史数据导出/还原辅助：关系表历史收集与主记录写入。
 // 数据访问全部委托 service/repository，控制器仅保留流程编排。
 package controllers

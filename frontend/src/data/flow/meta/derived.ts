@@ -11,4 +11,4 @@ export const valueMap: Value = new Map(itemList.map(function (entryItem?: Value)
   return [entryItem.type, entryItem];
 }));
 export const selectedValue: Value = categoryRecord.component && categoryRecord.component.nodes || {};
-export const selectedValueSecondary: Value = categoryRecord.component && categoryRecord.component.endpoints || {};
+export const endpointMap = categoryRecord.component && categoryRecord.component.endpoints || {};

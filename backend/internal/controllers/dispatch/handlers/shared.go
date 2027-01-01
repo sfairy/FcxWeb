@@ -16,7 +16,7 @@ import (
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
 	"fcxweb/backend/internal/service"
-	ismscript "fcxweb/backend/internal/task/ismscript"
+	fcxwebscript "fcxweb/backend/internal/task/fcxwebscript"
 )
 
 // tableColumns 表结构列映射委托 service（Task 6 数据访问收口，语义一致）。
@@ -450,16 +450,16 @@ var (
 		case "flow":
 			return "你是流程编排助手，请输出合法的流程 DSL JSON。"
 		case "script":
-			return "你是脚本生成助手，请生成安全的 ISM 数据脚本。"
+			return "你是脚本生成助手，请生成安全的 FcxWeb 数据脚本。"
 		default:
-			return "你是工业监控平台（ISM）的智能助手，请简洁、准确地用中文回答平台使用问题。"
+			return "你是工业监控平台（FcxWeb）的智能助手，请简洁、准确地用中文回答平台使用问题。"
 		}
 	}
 	// ReadMenuCatalog 由 controllers 包在初始化时接线到全局菜单目录读取器。
 	ReadMenuCatalog = func() interface{} { return nil }
-	// ExecuteISMScript 由 controllers 包在初始化时接线到 ISM 脚本引擎。
-	ExecuteISMScript = func(projectUUID, script string, extra map[string]interface{}) (ismscript.ScriptResult, error) {
-		return ismscript.ScriptResult{}, errors.New("ISM 脚本引擎未初始化")
+	// ExecuteFcxWebScript 由 controllers 包在初始化时接线到 FcxWeb 脚本引擎。
+	ExecuteFcxWebScript = func(projectUUID, script string, extra map[string]interface{}) (fcxwebscript.ScriptResult, error) {
+		return fcxwebscript.ScriptResult{}, errors.New("FcxWeb 脚本引擎未初始化")
 	}
 	// CallAi2DGenerateAPIWithMeta 由 controllers 包接线到 2D 大屏生成入口。
 	CallAi2DGenerateAPIWithMeta = func(prompt string, canvasW, canvasH int) (map[string]interface{}, interface{}, error) {

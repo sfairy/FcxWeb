@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（AdvancedData.go）。
+// Package poc —— FcxWeb 逆向还原（AdvancedData.go）。
 // 高级数据节点：报警、历史、聚合、质量、状态、写确认等。
 package poc
 

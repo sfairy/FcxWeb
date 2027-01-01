@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiTemplateLoader.go）。
+// Package controllers —— FcxWeb 逆向还原（AiTemplateLoader.go）。
 //
 // 依据 legacy/analysis/symbols.json：loadAi2DTemplates / readAi2DTemplates /
 // findAi2DTemplateByID / replaceAi2DTemplateValues / filterAi2DTemplateCells /

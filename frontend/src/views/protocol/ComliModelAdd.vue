@@ -43,10 +43,10 @@ const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const submitting = __ref(undefined);
-function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function submit(event) {
   var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  __state.form.validateFields(function () {
     var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
       var localValue: DynamicValue;
       return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -85,7 +85,7 @@ function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg
         }
       }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
-    return function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return function (itemValue?: DynamicValue, fieldValue) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());

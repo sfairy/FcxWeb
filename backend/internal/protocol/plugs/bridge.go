@@ -1,4 +1,4 @@
-// Package plugs —— ISMServer 逆向还原（Bridge.go）。
+// Package plugs —— FcxWeb 逆向还原（Bridge.go）。
 // 插件 cgo 边界的 Go 侧桥接：查询/写值走实时总线，日志降级到标准输出。
 package plugs
 

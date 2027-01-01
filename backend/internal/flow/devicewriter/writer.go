@@ -1,4 +1,4 @@
-// Package devicewriter —— ISMServer 逆向还原（Writer.go）。
+// Package devicewriter —— FcxWeb 逆向还原（Writer.go）。
 // 设备写入通道：写点位、回读当前值、写入后回读确认（联动反馈）。
 package devicewriter
 

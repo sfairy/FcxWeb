@@ -4,56 +4,56 @@ import { mergeRecords } from "@/utils/common/collection";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function buildDSL(this: DynamicValue): string {
   var getNodesValue = this.graph.getNodes(),
-    selectedValueSecondaryList = this.current.FlowUuid || "draft-".concat(Date.now()),
-    derivedListOctonary = getNodesValue.filter(function (this: DynamicValue, entryItemSecondaryRequest?: DynamicValue) {
-      return "ec" !== (entryItemSecondaryRequest.getData() || {}).componentKind;
-    }).map(function (this: DynamicValue, entryItemSecondaryOption?: DynamicValue) {
-      var getDataValueQuinary = entryItemSecondaryOption.getData(),
-        positionValue = entryItemSecondaryOption.position();
+    selectedValueList = this.current.FlowUuid || "draft-".concat(Date.now()),
+    derivedList = getNodesValue.filter(function (this: DynamicValue, entryItemRequest) {
+      return "ec" !== (entryItemRequest.getData() || {}).componentKind;
+    }).map(function (this: DynamicValue, entryItemOption) {
+      var getDataValue = entryItemOption.getData(),
+        positionValue = entryItemOption.position();
       return {
-        id: entryItemSecondaryOption.id,
-        type: getDataValueQuinary.type,
-        name: getDataValueQuinary.name,
+        id: entryItemOption.id,
+        type: getDataValue.type,
+        name: getDataValue.name,
         debugMode: true,
-        configuration: getDataValueQuinary.configuration,
-        additionalInfo: mergeRecords(mergeRecords({}, getDataValueQuinary.additionalInfo || {}), {}, {
+        configuration: getDataValue.configuration,
+        additionalInfo: mergeRecords(mergeRecords({}, getDataValue.additionalInfo || {}), {}, {
           layoutX: positionValue.x,
           layoutY: positionValue.y
         })
       };
     }),
-    valueSetSecondary = new Set(getNodesValue.filter(function (this: DynamicValue, entryItemSecondaryState?: DynamicValue) {
-      return "ec" === (entryItemSecondaryState.getData() || {}).componentKind;
-    }).map(function (this: DynamicValue, entryItemSecondarySnapshot?: DynamicValue) {
-      return entryItemSecondarySnapshot.id;
+    valueSet = new Set(getNodesValue.filter(function (this: DynamicValue, entryItemState) {
+      return "ec" === (entryItemState.getData() || {}).componentKind;
+    }).map(function (this: DynamicValue, entryItem) {
+      return entryItem.id;
     })),
     getEdgesValue = this.graph.getEdges(),
-    derivedListNonary = getEdgesValue.filter(function (this: DynamicValue, entryItemSecondaryHandle?: DynamicValue) {
-      return !valueSetSecondary.has(entryItemSecondaryHandle.getSourceCellId()) && !valueSetSecondary.has(entryItemSecondaryHandle.getTargetCellId());
-    }).map(function (this: DynamicValue, entryItemSecondaryBuffer?: DynamicValue) {
+    derivedList2 = getEdgesValue.filter(function (this: DynamicValue, entryItemHandle) {
+      return !valueSet.has(entryItemHandle.getSourceCellId()) && !valueSet.has(entryItemHandle.getTargetCellId());
+    }).map(function (this: DynamicValue, entryItemBuffer) {
       return {
-        fromId: entryItemSecondaryBuffer.getSourceCellId(),
-        toId: entryItemSecondaryBuffer.getTargetCellId(),
-        type: (entryItemSecondaryBuffer.getData() || {}).relation || "Success"
+        fromId: entryItemBuffer.getSourceCellId(),
+        toId: entryItemBuffer.getTargetCellId(),
+        type: (entryItemBuffer.getData() || {}).relation || "Success"
       };
     }),
-    derivedListDenary = getNodesValue.filter(function (this: DynamicValue, entryItemSecondaryList?: DynamicValue) {
-      return valueSetSecondary.has(entryItemSecondaryList.id);
-    }).map(function (this: DynamicValue, entryItemSecondaryMap?: DynamicValue) {
-      var getDataValueSenary = entryItemSecondaryMap.getData(),
-        positionValueSecondary = entryItemSecondaryMap.position(),
-        derivedListAuxiliary = getEdgesValue.filter(function (this: DynamicValue, entryItemSecondaryGroup?: DynamicValue) {
-          return entryItemSecondaryGroup.getSourceCellId() === entryItemSecondaryMap.id;
+    derivedList3 = getNodesValue.filter(function (this: DynamicValue, entryItemList) {
+      return valueSet.has(entryItemList.id);
+    }).map(function (this: DynamicValue, entryItemMap) {
+      var getDataValue = entryItemMap.getData(),
+        positionValue = entryItemMap.position(),
+        derivedList = getEdgesValue.filter(function (this: DynamicValue, entryItemGroup) {
+          return entryItemGroup.getSourceCellId() === entryItemMap.id;
         }),
-        derivedListAlternate = (getDataValueSenary.routers || []).map(function (this: DynamicValue, entryItemSecondaryNode?: DynamicValue) {
-          return JSON.parse(JSON.stringify(entryItemSecondaryNode));
+        derivedList2 = (getDataValue.routers || []).map(function (this: DynamicValue, entryItemNode) {
+          return JSON.parse(JSON.stringify(entryItemNode));
         });
-      !derivedListAlternate.length && getDataValueSenary.routerForm && Array.isArray(getDataValueSenary.routerForm.defaultValue) && (derivedListAlternate = JSON.parse(JSON.stringify(getDataValueSenary.routerForm.defaultValue)));
-      derivedListAlternate.length || (derivedListAlternate = [{
-        id: "".concat(entryItemSecondaryMap.id, "-router"),
+      !derivedList2.length && getDataValue.routerForm && Array.isArray(getDataValue.routerForm.defaultValue) && (derivedList2 = JSON.parse(JSON.stringify(getDataValue.routerForm.defaultValue)));
+      derivedList2.length || (derivedList2 = [{
+        id: "".concat(entryItemMap.id, "-router"),
         params: [],
         from: {
-          path: getDataValueSenary.routerForm && getDataValueSenary.routerForm.hide ? "*" : "",
+          path: getDataValue.routerForm && getDataValue.routerForm.hide ? "*" : "",
           configuration: {},
           processors: []
         },
@@ -63,93 +63,93 @@ export function buildDSL(this: DynamicValue): string {
           processors: []
         }
       }]);
-      "endpoint/http" !== getDataValueSenary.type || Array.isArray(derivedListAlternate[0].params) && derivedListAlternate[0].params.length || (derivedListAlternate[0].params = ["POST"]);
-      "endpoint/schedule" === getDataValueSenary.type && (!Array.isArray(derivedListAlternate[0].params) || derivedListAlternate[0].params.length < 2) && (derivedListAlternate[0].params = ["", ""]);
-      var valueSetTertiary = new Set();
-      return derivedListAuxiliary.forEach(function (this: DynamicValue, entryItemSecondaryField?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
-        var selectedValueSecondaryMap = entryItemSecondaryField.getData() || {},
-          selectedValueSecondaryGroup = selectedValueSecondaryMap.routerId || (derivedListAlternate.some(function (this: DynamicValue, entryItemSecondaryFlag?: DynamicValue) {
-            return entryItemSecondaryFlag && entryItemSecondaryFlag.id === selectedValueSecondaryMap.relation;
-          }) ? selectedValueSecondaryMap.relation : ""),
-          selectedValueSecondaryNode = derivedListAlternate.find(function (this: DynamicValue, entryItemSecondaryMessage?: DynamicValue) {
-            return entryItemSecondaryMessage && entryItemSecondaryMessage.id === selectedValueSecondaryGroup;
-          }) || derivedListAlternate[itemIndexQuaternary] || JSON.parse(JSON.stringify(derivedListAlternate[0]));
-        selectedValueSecondaryNode.id = selectedValueSecondaryNode.id || "".concat(entryItemSecondaryMap.id, "-router-").concat(itemIndexQuaternary + 1);
-        selectedValueSecondaryNode.from = selectedValueSecondaryNode.from || {
+      "endpoint/http" !== getDataValue.type || Array.isArray(derivedList2[0].params) && derivedList2[0].params.length || (derivedList2[0].params = ["POST"]);
+      "endpoint/schedule" === getDataValue.type && (!Array.isArray(derivedList2[0].params) || derivedList2[0].params.length < 2) && (derivedList2[0].params = ["", ""]);
+      var valueSet = new Set();
+      return derivedList.forEach(function (this: DynamicValue, entryItemField, itemIndex) {
+        var selectedValueMap = entryItemField.getData() || {},
+          selectedValueGroup = selectedValueMap.routerId || (derivedList2.some(function (this: DynamicValue, entryItemFlag) {
+            return entryItemFlag && entryItemFlag.id === selectedValueMap.relation;
+          }) ? selectedValueMap.relation : ""),
+          selectedValueNode = derivedList2.find(function (this: DynamicValue, entryItemMessage) {
+            return entryItemMessage && entryItemMessage.id === selectedValueGroup;
+          }) || derivedList2[itemIndex] || JSON.parse(JSON.stringify(derivedList2[0]));
+        selectedValueNode.id = selectedValueNode.id || "".concat(entryItemMap.id, "-router-").concat(itemIndex + 1);
+        selectedValueNode.from = selectedValueNode.from || {
           path: "",
           configuration: {},
           processors: []
         };
-        selectedValueSecondaryNode.to = selectedValueSecondaryNode.to || {
+        selectedValueNode.to = selectedValueNode.to || {
           configuration: {},
           processors: []
         };
-        "endpoint/mcpServer" === getDataValueSenary.type && (selectedValueSecondaryNode.params = Array.isArray(selectedValueSecondaryNode.params) ? selectedValueSecondaryNode.params : [], selectedValueSecondaryNode.params[0] || (selectedValueSecondaryNode.params[0] = selectedValueSecondaryNode.from.desc || selectedValueSecondaryNode.from.configuration && selectedValueSecondaryNode.from.configuration.description || ""), selectedValueSecondaryNode.params[1] || (selectedValueSecondaryNode.params[1] = selectedValueSecondaryNode.from.inputSchema || ""), delete selectedValueSecondaryNode.from.desc, delete selectedValueSecondaryNode.from.inputSchema);
-        selectedValueSecondaryNode.to.path = "".concat(selectedValueSecondaryList, ":").concat(entryItemSecondaryField.getTargetCellId());
-        var findIndexValue = derivedListAlternate.findIndex(function (this: DynamicValue, entryItemSecondaryTask?: DynamicValue) {
-          return entryItemSecondaryTask && entryItemSecondaryTask.id === selectedValueSecondaryNode.id;
+        "endpoint/mcpServer" === getDataValue.type && (selectedValueNode.params = Array.isArray(selectedValueNode.params) ? selectedValueNode.params : [], selectedValueNode.params[0] || (selectedValueNode.params[0] = selectedValueNode.from.desc || selectedValueNode.from.configuration && selectedValueNode.from.configuration.description || ""), selectedValueNode.params[1] || (selectedValueNode.params[1] = selectedValueNode.from.inputSchema || ""), delete selectedValueNode.from.desc, delete selectedValueNode.from.inputSchema);
+        selectedValueNode.to.path = "".concat(selectedValueList, ":").concat(entryItemField.getTargetCellId());
+        var findIndexValue = derivedList2.findIndex(function (this: DynamicValue, entryItemTask) {
+          return entryItemTask && entryItemTask.id === selectedValueNode.id;
         });
-        findIndexValue >= 0 ? derivedListAlternate[findIndexValue] = selectedValueSecondaryNode : derivedListAlternate.push(selectedValueSecondaryNode);
-        valueSetTertiary.add(selectedValueSecondaryNode.id);
-      }), derivedListAlternate = derivedListAlternate.filter(function (this: DynamicValue, entryItemSecondaryStep?: DynamicValue) {
-        if (valueSetTertiary.has(entryItemSecondaryStep && entryItemSecondaryStep.id)) return true;
-        var selectedValueSecondaryField = entryItemSecondaryStep && entryItemSecondaryStep.to && (entryItemSecondaryStep.to.path || entryItemSecondaryStep.to.to);
-        return Boolean(selectedValueSecondaryField && !/^node:/.test(selectedValueSecondaryField) && !String(selectedValueSecondaryField).startsWith("".concat(selectedValueSecondaryList, ":")));
+        findIndexValue >= 0 ? derivedList2[findIndexValue] = selectedValueNode : derivedList2.push(selectedValueNode);
+        valueSet.add(selectedValueNode.id);
+      }), derivedList2 = derivedList2.filter(function (this: DynamicValue, entryItemStep) {
+        if (valueSet.has(entryItemStep && entryItemStep.id)) return true;
+        var selectedValueField = entryItemStep && entryItemStep.to && (entryItemStep.to.path || entryItemStep.to.to);
+        return Boolean(selectedValueField && !/^node:/.test(selectedValueField) && !String(selectedValueField).startsWith("".concat(selectedValueList, ":")));
       }), {
-        id: entryItemSecondaryMap.id,
-        type: getDataValueSenary.type,
-        name: getDataValueSenary.name,
+        id: entryItemMap.id,
+        type: getDataValue.type,
+        name: getDataValue.name,
         debugMode: true,
-        configuration: getDataValueSenary.configuration,
-        additionalInfo: mergeRecords(mergeRecords({}, getDataValueSenary.additionalInfo || {}), {}, {
-          layoutX: positionValueSecondary.x,
-          layoutY: positionValueSecondary.y
+        configuration: getDataValue.configuration,
+        additionalInfo: mergeRecords(mergeRecords({}, getDataValue.additionalInfo || {}), {}, {
+          layoutX: positionValue.x,
+          layoutY: positionValue.y
         }),
         processors: [],
-        routers: derivedListAlternate
+        routers: derivedList2
       };
     });
   return JSON.stringify({
     ruleChain: {
-      id: selectedValueSecondaryList,
+      id: selectedValueList,
       name: this.current.Name,
       root: true
     },
     metadata: {
-      nodes: derivedListOctonary,
-      connections: derivedListNonary,
-      endpoints: derivedListDenary
+      nodes: derivedList,
+      connections: derivedList2,
+      endpoints: derivedList3
     }
   }, null, 2);
 }
-export function loadDSL(this: DynamicValue, fieldValueShared?: string): void {
-  var componentInstanceQueued = this;
-  if (this.clearDebugPlayback(), this.graph.clearCells(), fieldValueShared) try {
-    var parsedData: FlowDslDocument = JSON.parse(fieldValueShared);
-    (parsedData.metadata.nodes || []).forEach(function (this: DynamicValue, entryItemSecondaryFrame?: DynamicValue, itemIndexQuinary?: DynamicValue) {
-      return componentInstanceQueued.addNode(entryItemSecondaryFrame.type, entryItemSecondaryFrame.name, entryItemSecondaryFrame.configuration || {}, null != entryItemSecondaryFrame.x ? entryItemSecondaryFrame.x : entryItemSecondaryFrame.additionalInfo && null != entryItemSecondaryFrame.additionalInfo.layoutX ? entryItemSecondaryFrame.additionalInfo.layoutX : 180 + 220 * itemIndexQuinary, null != entryItemSecondaryFrame.y ? entryItemSecondaryFrame.y : entryItemSecondaryFrame.additionalInfo && null != entryItemSecondaryFrame.additionalInfo.layoutY ? entryItemSecondaryFrame.additionalInfo.layoutY : 180, entryItemSecondaryFrame.id, null, entryItemSecondaryFrame.additionalInfo);
+export function loadDSL(this: DynamicValue, fieldValue): void {
+  var componentInstance = this;
+  if (this.clearDebugPlayback(), this.graph.clearCells(), fieldValue) try {
+    var parsedData: FlowDslDocument = JSON.parse(fieldValue);
+    (parsedData.metadata.nodes || []).forEach(function (this: DynamicValue, entryItemFrame, itemIndex) {
+      return componentInstance.addNode(entryItemFrame.type, entryItemFrame.name, entryItemFrame.configuration || {}, null != entryItemFrame.x ? entryItemFrame.x : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutX ? entryItemFrame.additionalInfo.layoutX : 180 + 220 * itemIndex, null != entryItemFrame.y ? entryItemFrame.y : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutY ? entryItemFrame.additionalInfo.layoutY : 180, entryItemFrame.id, null, entryItemFrame.additionalInfo);
     });
-    (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemSecondaryTab?: DynamicValue, itemIndexSenary?: DynamicValue) {
-      return componentInstanceQueued.addNode(entryItemSecondaryTab.type, entryItemSecondaryTab.name, entryItemSecondaryTab.configuration || {}, null != entryItemSecondaryTab.x ? entryItemSecondaryTab.x : entryItemSecondaryTab.additionalInfo && null != entryItemSecondaryTab.additionalInfo.layoutX ? entryItemSecondaryTab.additionalInfo.layoutX : 80, null != entryItemSecondaryTab.y ? entryItemSecondaryTab.y : entryItemSecondaryTab.additionalInfo && null != entryItemSecondaryTab.additionalInfo.layoutY ? entryItemSecondaryTab.additionalInfo.layoutY : 120 + 90 * itemIndexSenary, entryItemSecondaryTab.id, mergeRecords(mergeRecords({}, componentInstanceQueued.components.find(function (this: DynamicValue, entryItemTertiaryEntry?: DynamicValue) {
-        return entryItemTertiaryEntry.type === entryItemSecondaryTab.type;
+    (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemTab, itemIndex) {
+      return componentInstance.addNode(entryItemTab.type, entryItemTab.name, entryItemTab.configuration || {}, null != entryItemTab.x ? entryItemTab.x : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutX ? entryItemTab.additionalInfo.layoutX : 80, null != entryItemTab.y ? entryItemTab.y : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutY ? entryItemTab.additionalInfo.layoutY : 120 + 90 * itemIndex, entryItemTab.id, mergeRecords(mergeRecords({}, componentInstance.components.find(function (this: DynamicValue, entryItemEntry) {
+        return entryItemEntry.type === entryItemTab.type;
       }) || {}), {}, {
         componentKind: "ec",
-        routers: entryItemSecondaryTab.routers || []
-      }), entryItemSecondaryTab.additionalInfo);
+        routers: entryItemTab.routers || []
+      }), entryItemTab.additionalInfo);
     });
-    (parsedData.metadata.connections || []).forEach(function (this: DynamicValue, entryItemTertiaryRecord?: DynamicValue) {
-      var selectedValueSecondaryFlag = entryItemTertiaryRecord.type || "Success",
-        addEdgeValueSecondary = componentInstanceQueued.graph.addEdge({
+    (parsedData.metadata.connections || []).forEach(function (this: DynamicValue, entryItemRecord) {
+      var selectedValueFlag = entryItemRecord.type || "Success",
+        addEdgeValue = componentInstance.graph.addEdge({
           source: {
-            cell: entryItemTertiaryRecord.fromId,
+            cell: entryItemRecord.fromId,
             port: "out"
           },
           target: {
-            cell: entryItemTertiaryRecord.toId,
+            cell: entryItemRecord.toId,
             port: "in"
           },
           data: {
-            relation: selectedValueSecondaryFlag
+            relation: selectedValueFlag
           },
           attrs: {
             line: {
@@ -163,30 +163,30 @@ export function loadDSL(this: DynamicValue, fieldValueShared?: string): void {
             }
           }
         });
-      componentInstanceQueued.updateEdgeLabel(addEdgeValueSecondary, selectedValueSecondaryFlag);
+      componentInstance.updateEdgeLabel(addEdgeValue, selectedValueFlag);
     });
-    (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemTertiaryValue?: DynamicValue) {
-      return (entryItemTertiaryValue.routers || []).forEach(function (this: DynamicValue, entryItemTertiaryResult?: DynamicValue) {
-        var selectedValueSecondaryMessage = entryItemTertiaryResult.to && (entryItemTertiaryResult.to.path || entryItemTertiaryResult.to.to) || "",
-          matchValue = selectedValueSecondaryMessage.match(/^node:(.+)$/),
-          selectedValueSecondaryTask = matchValue ? matchValue[1] : selectedValueSecondaryMessage.includes(":") ? selectedValueSecondaryMessage.split(":").pop() : "";
-        selectedValueSecondaryTask && componentInstanceQueued.graph.getCellById(selectedValueSecondaryTask) && componentInstanceQueued.graph.addEdge({
+    (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemValue) {
+      return (entryItemValue.routers || []).forEach(function (this: DynamicValue, entryItemResult) {
+        var selectedValueMessage = entryItemResult.to && (entryItemResult.to.path || entryItemResult.to.to) || "",
+          matchValue = selectedValueMessage.match(/^node:(.+)$/),
+          selectedValueTask = matchValue ? matchValue[1] : selectedValueMessage.includes(":") ? selectedValueMessage.split(":").pop() : "";
+        selectedValueTask && componentInstance.graph.getCellById(selectedValueTask) && componentInstance.graph.addEdge({
           source: {
-            cell: entryItemTertiaryValue.id,
+            cell: entryItemValue.id,
             port: "out"
           },
           target: {
-            cell: selectedValueSecondaryTask,
+            cell: selectedValueTask,
             port: "in"
           },
           data: {
-            relation: entryItemTertiaryResult.id || "",
-            routerId: entryItemTertiaryResult.id || ""
+            relation: entryItemResult.id || "",
+            routerId: entryItemResult.id || ""
           },
           labels: [{
             attrs: {
               label: {
-                text: componentInstanceQueued.endpointRouterLabel(entryItemTertiaryResult, entryItemTertiaryValue.type),
+                text: componentInstance.endpointRouterLabel(entryItemResult, entryItemValue.type),
                 fill: "#0759a5"
               },
               body: {
@@ -211,7 +211,7 @@ export function loadDSL(this: DynamicValue, fieldValueShared?: string): void {
         });
       });
     });
-  } catch (currentFieldValueSecondaryRecord: DynamicValue) {
+  } catch (fieldValueRecord) {
     __message.error(this.$t("FlowManager.parseFailed"));
   }
 }

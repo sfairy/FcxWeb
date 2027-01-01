@@ -1,4 +1,4 @@
-// Package cjt188pack —— ISMServer 逆向还原（tcpClient.go）。
+// Package cjt188pack —— FcxWeb 逆向还原（tcpClient.go）。
 //
 // 依据 legacy/analysis/symbols.json：CJT188TCPClientProvider 在 client 基础上增加
 // 自动重连与 TCP 语义（Debug/Error 转发、原始帧读写）。

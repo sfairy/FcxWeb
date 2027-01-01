@@ -242,7 +242,7 @@ func systemHistoryConfigView() map[string]interface{} {
 	defaults := map[string]string{
 		"HistoryRecordDbType": "1", "OnceWriteHistoryCounts": "100", "PartitionType": "",
 		"TDengineHost": "127.0.0.1", "TDenginePort": "6030", "TDengineUserName": "root", "TDenginePassWord": "taosdata",
-		"InfluxdbUrl": "", "InfluxdbVersion": "2", "InfluxdbToken": "", "InfluxdbOrg": "ISM", "InfluxdbBucket": "ismData",
+		"InfluxdbUrl": "", "InfluxdbVersion": "2", "InfluxdbToken": "", "InfluxdbOrg": "FcxWeb", "InfluxdbBucket": "fcxwebData",
 		"PGHost": "", "PGPort": "", "PGDbName": "", "PGUser": "", "PGPassWord": "",
 		"ChickHouseHost": "", "ChickHousePort": "", "ChickHouseUserName": "", "ChickHousePassWord": "",
 		"ChickHouseDataBase": "", "ChickHouseConnectTimeout": "", "ChickHouseReadTimeout": "",
@@ -562,7 +562,7 @@ func getSystemTimeZone() string {
 }
 
 func init() {
-	dispatch.RegisterHandler("ISMSystem", handleISMSystem)
+	dispatch.RegisterHandler("FcxWebSystem", handleFcxWebSystem)
 	dispatch.RegisterHandler("SystemParams", handleSystemParams)
 	dispatch.RegisterHandler("Plugin", handlePlugin)
 	dispatch.RegisterHandler("SSE", handleSSE)

@@ -2,8 +2,8 @@ import { defineStore } from "pinia";
 import { userLogin, getUserInfo } from "@/api/User";
 import type { DynamicRecord } from "@/types/dynamic";
 
-const TOKEN_KEY = "ism-token";
-const USER_KEY = "ism-user";
+const TOKEN_KEY = "fcxweb-token";
+const USER_KEY = "fcxweb-user";
 
 export const useUserStore = defineStore("user", {
   state: () => ({
@@ -35,7 +35,7 @@ export const useUserStore = defineStore("user", {
       this.setToken(data.token);
       this.setInfo(data.user || {});
       if (data.user && data.user.ProjectUUID) {
-        localStorage.setItem("ism-project", data.user.ProjectUUID);
+        localStorage.setItem("fcxweb-project", data.user.ProjectUUID);
       }
       return data;
     },

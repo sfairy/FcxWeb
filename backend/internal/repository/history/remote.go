@@ -202,7 +202,7 @@ func mysqlRemoteConfig() (dsn string, err error) {
 	}
 	dbName := strings.TrimSpace(os.Getenv("MYSQL_DB"))
 	if dbName == "" {
-		dbName = config.AppString("mysqldbname", "ism")
+		dbName = config.AppString("mysqldbname", "fcxweb")
 	}
 	cfg := mysqldriver.NewConfig()
 	cfg.User = user

@@ -1,4 +1,4 @@
-// Package gb28281Server —— ISMServer 逆向还原（analysis_Bridge.go）。
+// Package gb28281Server —— FcxWeb 逆向还原（analysis_Bridge.go）。
 // GB28181 服务端桥接层：把 server.Server 的能力与 analysis 分析管理器、
 // 设备注册表、报警/位置事件桥接到包级单例，供 controllers 与任务总线调用。
 package gb28181server

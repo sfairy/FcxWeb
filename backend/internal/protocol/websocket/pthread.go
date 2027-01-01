@@ -1,4 +1,4 @@
-// Package websocket —— ISMServer 逆向还原（pthRead.go）。
+// Package websocket —— FcxWeb 逆向还原（pthRead.go）。
 // 各推送通道的发送线程：数据、告警、系统数据、节点数据与 GB28181 位置。
 package websocket
 

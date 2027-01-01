@@ -7,7 +7,7 @@ declare global {
     amisRequire?: (name: string) => DynamicValue;
     luckysheet?: DynamicValue;
     Jessibuca?: DynamicValue;
-    __ISMPlayerLibLoaded?: boolean;
+    __FcxWebPlayerLibLoaded?: boolean;
     Hls?: DynamicValue;
     flvjs?: DynamicValue;
     THREE?: DynamicValue;

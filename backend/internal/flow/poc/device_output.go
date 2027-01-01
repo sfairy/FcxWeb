@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（DeviceOutput.go）。
+// Package poc —— FcxWeb 逆向还原（DeviceOutput.go）。
 package poc
 
 import (

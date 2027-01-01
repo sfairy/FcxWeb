@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（AliyunSms.go）。
+// Package alarm —— FcxWeb 逆向还原（AliyunSms.go）。
 // 通知模板渲染与短信/语音/邮件发送入口。
 package alarm
 
@@ -58,7 +58,7 @@ func SpeekerTempleteString(requestParams map[string]string) string {
 }
 
 // defaultEmailTemplate 内置邮件默认文案
-const defaultEmailTemplate = "【ISMServer 报警】{{device_name}} {{alarm_name}} 当前值 {{value}}{{data_unit}}，等级 {{alarm_level}}，时间 {{happen_time}}"
+const defaultEmailTemplate = "【FcxWeb 报警】{{device_name}} {{alarm_name}} 当前值 {{value}}{{data_unit}}，等级 {{alarm_level}}，时间 {{happen_time}}"
 
 // defaultSpeekerTemplate 内置语音播报默认文案
 const defaultSpeekerTemplate = "报警提示，设备{{device_name}}发生{{alarm_name}}报警，请及时处理。"

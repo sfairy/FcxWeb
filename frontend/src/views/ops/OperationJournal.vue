@@ -170,14 +170,14 @@ function chargeDateType(event) {
   __state.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
 }
 function handleExport() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstanceSecondary.isLoadExecl = true, componentInstanceSecondary.loadExecl = __message.loading(componentInstanceSecondary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSecondary.dataSource, componentInstanceSecondary.json_fields, componentInstanceSecondary.exportName.replace(".xls", ""));
+          return componentInstance.isLoadExecl = true, componentInstance.loadExecl = __message.loading(componentInstance.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance.dataSource, componentInstance.json_fields, componentInstance.exportName.replace(".xls", ""));
         case 5:
-          return prevValue.prev = 5, __message.destroy(componentInstanceSecondary.loadExecl), componentInstanceSecondary.isLoadExecl = false, prevValue.finish(5);
+          return prevValue.prev = 5, __message.destroy(componentInstance.loadExecl), componentInstance.isLoadExecl = false, prevValue.finish(5);
         case 9:
         case "end":
           return prevValue.stop();
@@ -191,31 +191,31 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
 function onDateChange(rowValue, payloadValue) {
   __state.SelectDateRange = payloadValue;
 }
-function onCustomDateChange(fieldValueSecondary) {
-  __state.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
+function onCustomDateChange(fieldValue) {
+  __state.DiyDateValue = Array.isArray(fieldValue) ? fieldValue : [];
   __state.SelectDateRange = dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue);
 }
-function onWeeklyDateChange(fieldValueTertiary, fieldValueQuaternary) {
-  __state.SelectDateRange = fieldValueTertiary ? dateUtils.getWeekDateRange(fieldValueTertiary) : [];
+function onWeeklyDateChange(fieldValue, fieldValue2) {
+  __state.SelectDateRange = fieldValue ? dateUtils.getWeekDateRange(fieldValue) : [];
 }
 function QueryJournal() {
-  var componentInstanceTertiary = __state;
-  componentInstanceTertiary.dataSource = [];
+  var componentInstance = __state;
+  componentInstance.dataSource = [];
   var dateTypeRecord: Record<string, DynamicValue> = {
     dateType: __state.SelectDateType,
     dateRange: "Diy" === __state.SelectDateType ? dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue) : __state.SelectDateRange
   };
   "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (__state.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
-    response.data.code == 0 && (componentInstanceTertiary.dataSource = response.data.list);
-    componentInstanceTertiary.messageShowLoad = false;
+    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
+    componentInstance.messageShowLoad = false;
   })) : __message.error(__state.$t("reporting.AlarmHistory.SelectDateError"));
 }
 function formatDate(cellValue) {
   return dateUtils.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
 }
-function ContentSplit(splitValueTertiary, $tValue) {
-  for (var derivedListTertiary = splitValueTertiary.split("&"), textPayloadTertiary = "", numericValueTertiary = 0; numericValueTertiary < derivedListTertiary.length; numericValueTertiary++) textPayloadTertiary += numericValueTertiary % 2 == 0 ? $tValue.$t(derivedListTertiary[numericValueTertiary]) : derivedListTertiary[numericValueTertiary];
-  return textPayloadTertiary;
+function ContentSplit(splitValue, $tValue) {
+  for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? $tValue.$t(derivedList[numericValue]) : derivedList[numericValue];
+  return textPayload;
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get ShowPageCount() {return ShowPageCount.value;},
@@ -303,8 +303,8 @@ json_fields_cn.value = {
   },
   "等级": {
     field: "JournalLevel",
-    callback: function (currentFieldValue?: DynamicValue) {
-      switch (currentFieldValue) {
+    callback: function (fieldValue) {
+      switch (fieldValue) {
         case "1001":
           return componentInstance.$t("journal.JournalLevelInfo");
         case "1002":
@@ -330,9 +330,9 @@ json_fields_cn.value = {
 json_fields_en.value = {
   Content: {
     field: "Content",
-    callback: function (splitValueSecondary?: DynamicValue) {
-      for (var derivedListSecondary = splitValueSecondary.split("&"), textPayloadSecondary = "", numericValueSecondary = 0; numericValueSecondary < derivedListSecondary.length; numericValueSecondary++) textPayloadSecondary += numericValueSecondary % 2 == 0 ? componentInstance.$t(derivedListSecondary[numericValueSecondary]) : derivedListSecondary[numericValueSecondary];
-      return textPayloadSecondary;
+    callback: function (splitValue) {
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
+      return textPayload;
     }
   },
   Time: {

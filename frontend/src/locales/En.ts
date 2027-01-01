@@ -382,7 +382,7 @@ export default {
       "storage": "Storage",
       "file": "Files",
       "knowledge": "Knowledge",
-      "ism": "System data",
+      "fcxweb": "System data",
       "other": "Other"
     },
     "componentFields": {
@@ -438,8 +438,8 @@ export default {
       "groupAction": "动作组",
       "groupFilter": "过滤器组",
       "inclusive": "包容网关",
-      "ism/deviceInput": "设备数据输入",
-      "ism/deviceOutput": "设备数据输出",
+      "fcxweb/deviceInput": "设备数据输入",
+      "fcxweb/deviceOutput": "设备数据输出",
       "iterator": "迭代器",
       "join": "汇合",
       "jsFilter": "JavaScript 过滤",
@@ -459,7 +459,7 @@ export default {
       "while": "条件循环"
     }
   },
-  "ISMDataInterface": {
+  "FcxWebDataInterface": {
     "InterfaceAPIPushCookie": "Cookie",
     "InterfaceAPIPushHeader": "Header",
     "InterfaceAPIPushHeaderAdd": "Add",
@@ -515,7 +515,7 @@ export default {
     "ScriptAuto": "Automatic",
     "ScriptHandle": "Manual"
   },
-  "ISMDataTemplete": {
+  "FcxWebDataTemplete": {
     "AddFailed": "Add failed",
     "AddSuccess": "Added successfully",
     "DelFailed": "Delete failed",
@@ -536,7 +536,7 @@ export default {
     "ScriptAuto": "Automatic",
     "ScriptHandle": "Manual"
   },
-  "ISMNode": {
+  "FcxWebNode": {
     "ConnectPort": "Port",
     "ConnectStatus": "ConnectStatus",
     "CreateTime": "CreateTime",
@@ -554,7 +554,7 @@ export default {
     "pingOutTime": "PingOutTime(ms)",
     "pingOutTimeCount": "Failures Count"
   },
-  "ISMScripts": {
+  "FcxWebScripts": {
     "DisableScript": "Disable",
     "EnableScript": "Enable",
     "ExecScript": "Exec",
@@ -1142,7 +1142,7 @@ export default {
         "email": "Email",
         "email-invalid": "Is not a valid mailbox!",
         "email-message": "Please enter your email!",
-        "email-placeholder": "example{'@'}ism.com",
+        "email-placeholder": "example{'@'}fcxweb.com",
         "loading": "Loading...",
         "name": "RealName",
         "name-message": "Please enter your name!",
@@ -1211,7 +1211,7 @@ export default {
           "iec104Device": "IEC104 Device",
           "iec61850Device": "IEC61850 Device",
           "interfaceManager": "Interface Manager",
-          "ismNetwork": "Network Topology",
+          "fcxwebNetwork": "Network Topology",
           "journal": "System Log",
           "maintenance": "Maintenance",
           "maintenanceDeviceArchive": "Device Archives",
@@ -5774,8 +5774,8 @@ export default {
     "SystemNetwork": {
       "name": "Network"
     },
-    "ISMNetwork": {
-      "name": "ISM Network"
+    "FcxWebNetwork": {
+      "name": "FcxWeb Network"
     },
     "Redundancy": {
       "name": "Redundancy"
@@ -6066,8 +6066,8 @@ export default {
     "modelUrlNotGltf": "Model URL is not a directly loadable .glb/.gltf file",
     "followSteps": "Please follow these steps:",
     "step1Download": "1. Click the download button in 'External Assets' on the left side of the editor (external link icon), log in to Sketchfab and download the .glb file",
-    "step2PutFile": "2. Put the downloaded file in: public/static/ISM/sketchfab-assets/models/ directory",
-    "step3UpdateManifest": "3. Update the corresponding entry's modelUrl in manifest.json to a local path, e.g.: /static/ISM/sketchfab-assets/models/xxx.glb",
+    "step2PutFile": "2. Put the downloaded file in: public/static/FcxWeb/sketchfab-assets/models/ directory",
+    "step3UpdateManifest": "3. Update the corresponding entry's modelUrl in manifest.json to a local path, e.g.: /static/FcxWeb/sketchfab-assets/models/xxx.glb",
     "modelNotReady": "Model file not ready, please download .glb file from Sketchfab first (see console for details)",
     "uidAndTokenRequired": "Both uid and apiToken are required",
     "cannotGetDownloadUrl": "Cannot get download URL, model may not have download permission enabled",
@@ -6134,7 +6134,7 @@ export default {
     "freeModel": "Free Model",
     "localModel": "Local Model"
   },
-  "ISMResources": {
+  "FcxWebResources": {
     "PCHeader": "PC Page",
     "PhoneHeader": "Phone Page",
     "PageName": "PageName",
@@ -6206,7 +6206,7 @@ export default {
     "deviceList": "VideoList",
     "DateList": "DateList"
   },
-  "ISM3DEditor": {
+  "FcxWeb3DEditor": {
     "save": "Save",
     "import": "Import",
     "export": "Export",
@@ -6330,7 +6330,7 @@ export default {
     "modelPath": "Model Path",
     "clickSceneObject": "Click an object in the scene",
     "viewAndEditProperties": "View and edit properties",
-    "helpTitle": "ISM 3D Editor - Help",
+    "helpTitle": "FcxWeb 3D Editor - Help",
     "keyboardDelete": "Delete selected object",
     "keyboardUndo": "Undo",
     "keyboardRedo": "Redo",
@@ -6985,7 +6985,7 @@ export default {
     "queryFailed": "Query failed, please check parameters or contact administrator",
     "hourlyReport": "Hourly History Report"
   },
-  "ISMDisPlay": {
+  "FcxWebDisPlay": {
     "copySuccess": "Copy successful",
     "selectNodeFirst": "Please select a node first",
     "clipboardEmpty": "Clipboard is empty, cannot paste",
@@ -7081,7 +7081,7 @@ export default {
     "path": "Path",
     "image": "Image"
   },
-  "ism3dTemplate": {
+  "fcxweb3dTemplate": {
     "templateLibrary": "Scene Template Library",
     "apply": "Apply",
     "noMatch": "No matching templates",
@@ -7107,7 +7107,7 @@ export default {
     "templatesUnit": " templates",
     "replaceSceneHint": "Click a template card or the \"Apply\" button to replace the current scene"
   },
-  "ism3dModelBrowser": {
+  "fcxweb3dModelBrowser": {
     "selectModelFile": "Select Model File",
     "refreshList": "Refresh List",
     "dragFileHere": "Drag .glb / .gltf files here",
@@ -7122,7 +7122,7 @@ export default {
     "modelAdded": "Model \"{name}\" added to scene!",
     "emptyHint": "No models available. Drag or select .glb / .gltf files"
   },
-  "ism3dSketchfab": {
+  "fcxweb3dSketchfab": {
     "save": "Save",
     "cancel": "Cancel",
     "loadingAssets": "Loading assets...",
@@ -7236,7 +7236,7 @@ export default {
     "noMatchTryOther": "No {type} found, please try other keywords",
     "foundCount": "Found {count}"
   },
-  "ismComponent": {
+  "fcxwebComponent": {
     "missingBaseStyle": "Missing base style",
     "title": "Title",
     "digitalFont2": "Digital Font-2",
@@ -7329,11 +7329,11 @@ export default {
     "themeAmber": "Warm Amber",
     "themeEmerald": "Forest Emerald"
   },
-  "ismComponentDefaults": {
+  "fcxwebComponentDefaults": {
     "htmlPage": "HTML page",
     "htmlCodeComponent": "HTML code component"
   },
-  "ism3dPolyHaven": {
+  "fcxweb3dPolyHaven": {
     "searchPlaceholder": "Search free models...",
     "search": "Search",
     "loadingAssets": "Loading free model list...",
@@ -7351,7 +7351,7 @@ export default {
     "modelDownloadedAdded": "Model downloaded locally and added to the scene",
     "modelDownloadFailed": "Model download failed"
   },
-  "ISMProperties": {
+  "FcxWebProperties": {
     "Application": "Application"
   },
   "navigate": {

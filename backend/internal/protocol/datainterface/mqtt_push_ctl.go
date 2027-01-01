@@ -61,7 +61,7 @@ func (mqttPushCtl *MqttPushCtl) MqttClientConnect(ctx context.Context) error {
 	broker := fmt.Sprintf("tcp://%s:%s", host, port)
 	clientID := mqttPushCtl.ClientID
 	if clientID == "" {
-		clientID = "ism_" + randomHex(6)
+		clientID = "fcxweb_" + randomHex(6)
 	}
 	opts := mqtt.NewClientOptions().
 		AddBroker(broker).
@@ -106,7 +106,7 @@ func (mqttPushCtl *MqttPushCtl) MqttClientConnect(ctx context.Context) error {
 func randomHex(count int) string {
 	hexList := make([]byte, count)
 	if _, err := rand.Read(hexList); err != nil {
-		return "ismclient"
+		return "fcxwebclient"
 	}
 	return hex.EncodeToString(hexList)
 }
@@ -139,7 +139,7 @@ func (mqttPushCtl *MqttPushCtl) publishOnce() {
 	}
 	subjects := mqttPushCtl.Subjects
 	if len(subjects) == 0 {
-		subjects = []string{"/ism/data"}
+		subjects = []string{"/fcxweb/data"}
 	}
 	if len(mqttPushCtl.Templates) == 0 {
 		return

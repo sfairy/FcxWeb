@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（ProjectPackage.go）。
+// Package controllers —— FcxWeb 逆向还原（ProjectPackage.go）。
 // 项目包（project package）导出收集、导入改写与资产恢复辅助函数。
 // 包格式：base64(JSON rows)，rows 为 {table, rows:[{col:val,...}]} 列表。
 package controllers
@@ -338,7 +338,7 @@ func saveUploadedProjectPackage(filename string, payloadBytes []byte) (string, e
 	}
 	base := filepath.Base(filename)
 	if base == "" || base == "." || base == string(filepath.Separator) {
-		base = "package_" + service.RandString(8) + ".ismpkg"
+		base = "package_" + service.RandString(8) + ".fcxwebpkg"
 	}
 	if err := os.MkdirAll(projectPackageDir, 0o755); err != nil {
 		return "", err

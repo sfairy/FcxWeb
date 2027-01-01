@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（Frame.go 续）。
+// Package comli —— FcxWeb 逆向还原（Frame.go 续）。
 // COMLI 帧组包/解析与命令码定义。
 package comli
 

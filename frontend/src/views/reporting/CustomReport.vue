@@ -142,9 +142,9 @@ import { useI18nLocale } from "@/composables/useI18nLocale";
 import {
   customReportTemplates,
   customReportTemplate,
-  customReportTemplateTertiary,
+  customReportTemplateTertiary as updateCustomReportTemplate,
   customReportTemplateDelete,
-  customReportTemplateQuaternary,
+  customReportTemplateQuaternary as publishCustomReportTemplate,
   customReportGroups,
   customReportDataSources
 } from "@/api/services/CustomReportApi";
@@ -305,7 +305,7 @@ async function saveReport() {
       description: form.description
     };
     if (form.uuid) {
-      await customReportTemplateTertiary(form.uuid, payload);
+      await updateCustomReportTemplate(form.uuid, payload);
     } else {
       await customReportTemplate(payload);
     }
@@ -323,7 +323,7 @@ async function publishReport(record: ReportRow) {
   const uuid = record.uuid || record.templateUuid;
   if (!uuid) return;
   try {
-    await customReportTemplateQuaternary(uuid);
+    await publishCustomReportTemplate(uuid);
     message.success(t("customReport.publishedCount", { count: 1 }));
     await loadReports();
   } catch {

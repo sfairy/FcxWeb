@@ -65,13 +65,13 @@ func cookieXSRFToken(request *http.Request) string {
 	return strings.TrimSpace(tokenValue.Value)
 }
 
-// SessionName 会话 cookie 名（app.conf sessionname，缺省 ISMSession）。
+// SessionName 会话 cookie 名（app.conf sessionname，缺省 FcxWebSession）。
 // 与 beego session 中间件共用同一 cookie 名。
 func SessionName() string {
 	if text := strings.TrimSpace(config.AppString("sessionname", "")); text != "" {
 		return text
 	}
-	return "ISMSession"
+	return "FcxWebSession"
 }
 
 // XSRFCheck beego BeforeRouter 过滤器：XSRF 双提交校验。

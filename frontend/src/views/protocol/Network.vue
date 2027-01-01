@@ -13,7 +13,7 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 
-import SharedView from "./IsmNetwork.vue";
+import SharedView from "./FcxWebNetwork.vue";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "NetworkRouteView" });
 const __emitDecl = defineEmits([]);

@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（IsmScripts.go）。
+// Package controllers —— FcxWeb 逆向还原（FcxWebScripts.go）。
 package controllers
 
 import (
@@ -12,29 +12,29 @@ import (
 	"strings"
 	"time"
 
-	ismscript "fcxweb/backend/internal/task/ismscript"
+	fcxwebscript "fcxweb/backend/internal/task/fcxwebscript"
 )
 
-// CallAiScriptGenerateAPI 调用配置的大模型接口生成 ISM 脚本文本。
-// 接口地址取环境变量 ISM_AI_API_URL，密钥取 ISM_AI_API_KEY，模型取 ISM_AI_MODEL；
+// CallAiScriptGenerateAPI 调用配置的大模型接口生成 FcxWeb 脚本文本。
+// 接口地址取环境变量 FCXWEB_AI_API_URL，密钥取 FCXWEB_AI_API_KEY，模型取 FCXWEB_AI_MODEL；
 // 响应兼容 OpenAI Chat Completions 与通用 {content|text|script} JSON 结构。
 func CallAiScriptGenerateAPI(prompt string) (string, error) {
 	prompt = strings.TrimSpace(prompt)
 	if prompt == "" {
-		return "", errors.New("ISMScripts: prompt required")
+		return "", errors.New("FcxWebScripts: prompt required")
 	}
-	endpoint := strings.TrimSpace(os.Getenv("ISM_AI_API_URL"))
+	endpoint := strings.TrimSpace(os.Getenv("FCXWEB_AI_API_URL"))
 	if endpoint == "" {
-		return "", errors.New("ISMScripts: ISM_AI_API_URL not configured")
+		return "", errors.New("FcxWebScripts: FCXWEB_AI_API_URL not configured")
 	}
-	model := os.Getenv("ISM_AI_MODEL")
+	model := os.Getenv("FCXWEB_AI_MODEL")
 	if model == "" {
 		model = "gpt-4o-mini"
 	}
 	body, _ := json.Marshal(map[string]any{
 		"model": model,
 		"messages": []map[string]string{
-			{"role": "system", "content": "你是 ISM 脚本生成器，只输出可执行 JavaScript 脚本，不要输出解释。"},
+			{"role": "system", "content": "你是 FcxWeb 脚本生成器，只输出可执行 JavaScript 脚本，不要输出解释。"},
 			{"role": "user", "content": prompt},
 		},
 		"temperature": 0.2,
@@ -44,7 +44,7 @@ func CallAiScriptGenerateAPI(prompt string) (string, error) {
 		return "", err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	if apiKey := os.Getenv("ISM_AI_API_KEY"); apiKey != "" {
+	if apiKey := os.Getenv("FCXWEB_AI_API_KEY"); apiKey != "" {
 		req.Header.Set("Authorization", "Bearer "+apiKey)
 	}
 	client := &http.Client{Timeout: 60 * time.Second}
@@ -58,7 +58,7 @@ func CallAiScriptGenerateAPI(prompt string) (string, error) {
 		return "", err
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return "", fmt.Errorf("ISMScripts: AI API status %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
+		return "", fmt.Errorf("FcxWebScripts: AI API status %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
 	}
 	var parsed struct {
 		Content string `json:"content"`
@@ -71,7 +71,7 @@ func CallAiScriptGenerateAPI(prompt string) (string, error) {
 		} `json:"choices"`
 	}
 	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return "", fmt.Errorf("ISMScripts: decode AI response: %w", err)
+		return "", fmt.Errorf("FcxWebScripts: decode AI response: %w", err)
 	}
 	out := parsed.Script
 	if out == "" {
@@ -86,12 +86,12 @@ func CallAiScriptGenerateAPI(prompt string) (string, error) {
 	return normalizeGeneratedScript(out), nil
 }
 
-// ExecuteISMScript 在 ISM 脚本引擎中执行脚本并返回执行结果。
-func ExecuteISMScript(projectUUID, script string, extra map[string]interface{}) (ismscript.ScriptResult, error) {
+// ExecuteFcxWebScript 在 FcxWeb 脚本引擎中执行脚本并返回执行结果。
+func ExecuteFcxWebScript(projectUUID, script string, extra map[string]interface{}) (fcxwebscript.ScriptResult, error) {
 	if strings.TrimSpace(script) == "" {
-		return ismscript.ScriptResult{}, errors.New("ISMScripts: empty script")
+		return fcxwebscript.ScriptResult{}, errors.New("FcxWebScripts: empty script")
 	}
-	return ismscript.ExecuteScript(projectUUID, normalizeGeneratedScript(script), extra), nil
+	return fcxwebscript.ExecuteScript(projectUUID, normalizeGeneratedScript(script), extra), nil
 }
 
 // normalizeGeneratedScript 清理模型输出的 Markdown 代码围栏与首尾空白。

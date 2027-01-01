@@ -19,7 +19,7 @@ frontend/.vite/
 # 后端运行期产物
 backend/logs/
 backend/data/sessionon/
-backend/data/db/ism.db
+backend/data/db/fcxweb.db
 backend/data/historyData.db
 /backend/vendorBin/*
 !/backend/vendorBin/.gitkeep

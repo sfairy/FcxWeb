@@ -1,33 +1,33 @@
 <template>
 
-<div class="view-ism-network">
+<div class="view-fcxweb-network">
   <a-card>
     <a-spin :spinning="messageShowLoad">
       <a-tabs default-active-key="1" @change="callback">
         <a-tab-pane key="1">
           <template #tab><span class="u-font-size-20px" >
-            {{ $t('ISMNode.General') }}</span></template>
+            {{ $t('FcxWebNode.General') }}</span></template>
             <template v-if="1==tabKey">
               <a-form class="u-margin-0" ref="__form_ref_GeneralFrom" :model="GeneralFrom.model"  layout="vertical">
-                <a-form-item :name="'ISMNodeName'" :rules="[{required:true,message:$t('ISMNode.NodeName'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodeName')">
-                  <a-input v-model:value="GeneralFrom.model['ISMNodeName']" autocomplete="autocomplete" >
+                <a-form-item :name="'FcxWebNodeName'" :rules="[{required:true,message:$t('FcxWebNode.NodeName'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('FcxWebNode.NodeName')">
+                  <a-input v-model:value="GeneralFrom.model['FcxWebNodeName']" autocomplete="autocomplete" >
                   </a-input>
                 </a-form-item>
-                <a-form-item :name="'ISMNodePort'" :rules="[{required:true,message:$t('ISMNode.NodePort'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodePort')">
-                  <a-input v-model:value="GeneralFrom.model['ISMNodePort']" autocomplete="autocomplete" >
+                <a-form-item :name="'FcxWebNodePort'" :rules="[{required:true,message:$t('FcxWebNode.NodePort'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('FcxWebNode.NodePort')">
+                  <a-input v-model:value="GeneralFrom.model['FcxWebNodePort']" autocomplete="autocomplete" >
                   </a-input>
                 </a-form-item>
                 <a-divider orientation="left">
-                  {{ $t('ISMNode.NodeInConfig') }}</a-divider>
-                  <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingHeart')">
+                  {{ $t('FcxWebNode.NodeInConfig') }}</a-divider>
+                  <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('FcxWebNode.pingHeart'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('FcxWebNode.pingHeart')">
                     <a-input v-model:value="GeneralFrom.model['pingHeart']" autocomplete="autocomplete" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingOutTime')">
+                  <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTime'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('FcxWebNode.pingOutTime')">
                     <a-input v-model:value="GeneralFrom.model['pingOutTime']" autocomplete="autocomplete" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingOutTimeCount')">
+                  <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTimeCount'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('FcxWebNode.pingOutTimeCount')">
                     <a-input v-model:value="GeneralFrom.model['pingOutTimeCount']" autocomplete="autocomplete" >
                     </a-input>
                   </a-form-item>
@@ -40,7 +40,7 @@
               </a-tab-pane>
               <a-tab-pane force-render="" key="2">
                 <template #tab><span class="u-font-size-20px" >
-                  {{ $t('ISMNode.OutConnect') }}</span></template>
+                  {{ $t('FcxWebNode.OutConnect') }}</span></template>
                   <template v-if="2==tabKey">
                     <div class="u-padding-5px">
                       <a-space class="operator">
@@ -115,7 +115,7 @@
                                       </a-tab-pane>
                                       <a-tab-pane key="3">
                                         <template #tab><span class="u-font-size-20px" >
-                                          {{ $t('ISMNode.inConnect') }}</span></template>
+                                          {{ $t('FcxWebNode.inConnect') }}</span></template>
                                           <template v-if="3==tabKey">
                                             <div class="u-padding-5px">
                                               <a-space class="operator">
@@ -189,57 +189,57 @@
                                                           </a-tabs>
                                                         </a-spin>
                                                       </a-card>
-                                                      <a-modal :title="$t('ISMNode.OutConnect')" v-model:open="ModelVisible" @ok="AddConnectOut">
+                                                      <a-modal :title="$t('FcxWebNode.OutConnect')" v-model:open="ModelVisible" @ok="AddConnectOut">
                                                         <a-form ref="__form_ref_form" :model="form.model"  :label-col="{span:7}" :wrapper-col="{span:15}">
-                                                          <a-form-item :name="'OutConnectName'" :rules="[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]" :label="$t('ISMNode.OutConnectName')">
+                                                          <a-form-item :name="'OutConnectName'" :rules="[{required:true,message:$t('FcxWebNode.OutConnectName'),whitespace:true}]" :label="$t('FcxWebNode.OutConnectName')">
                                                             <a-input v-model:value="form.model['OutConnectName']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'IpAddress'" :rules="[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]" :label="$t('ISMNode.IpAddress')">
+                                                          <a-form-item :name="'IpAddress'" :rules="[{required:true,message:$t('FcxWebNode.IpAddress'),whitespace:true}]" :label="$t('FcxWebNode.IpAddress')">
                                                             <a-input v-model:value="form.model['IpAddress']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'ConnectPort'" :rules="[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]" :label="$t('ISMNode.ConnectPort')">
+                                                          <a-form-item :name="'ConnectPort'" :rules="[{required:true,message:$t('FcxWebNode.ConnectPort'),whitespace:true}]" :label="$t('FcxWebNode.ConnectPort')">
                                                             <a-input v-model:value="form.model['ConnectPort']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]" :label="$t('ISMNode.pingHeart')">
+                                                          <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('FcxWebNode.pingHeart'),whitespace:true}]" :label="$t('FcxWebNode.pingHeart')">
                                                             <a-input v-model:value="form.model['pingHeart']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]" :label="$t('ISMNode.pingOutTime')">
+                                                          <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTime'),whitespace:true}]" :label="$t('FcxWebNode.pingOutTime')">
                                                             <a-input v-model:value="form.model['pingOutTime']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]" :label="$t('ISMNode.pingOutTimeCount')">
+                                                          <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTimeCount'),whitespace:true}]" :label="$t('FcxWebNode.pingOutTimeCount')">
                                                             <a-input v-model:value="form.model['pingOutTimeCount']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
                                                         </a-form>
                                                       </a-modal>
-                                                      <a-modal :title="$t('ISMNode.OutConnect')" v-model:open="ModelEditVisible" @ok="EditConnectOut">
+                                                      <a-modal :title="$t('FcxWebNode.OutConnect')" v-model:open="ModelEditVisible" @ok="EditConnectOut">
                                                         <a-form ref="__form_ref_editform" :model="editform.model"  :label-col="{span:7}" :wrapper-col="{span:15}">
-                                                          <a-form-item :name="'OutConnectName'" :rules="[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]" :label="$t('ISMNode.OutConnectName')">
+                                                          <a-form-item :name="'OutConnectName'" :rules="[{required:true,message:$t('FcxWebNode.OutConnectName'),whitespace:true}]" :label="$t('FcxWebNode.OutConnectName')">
                                                             <a-input v-model:value="editform.model['OutConnectName']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'IpAddress'" :rules="[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]" :label="$t('ISMNode.IpAddress')">
+                                                          <a-form-item :name="'IpAddress'" :rules="[{required:true,message:$t('FcxWebNode.IpAddress'),whitespace:true}]" :label="$t('FcxWebNode.IpAddress')">
                                                             <a-input v-model:value="editform.model['IpAddress']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'ConnectPort'" :rules="[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]" :label="$t('ISMNode.ConnectPort')">
+                                                          <a-form-item :name="'ConnectPort'" :rules="[{required:true,message:$t('FcxWebNode.ConnectPort'),whitespace:true}]" :label="$t('FcxWebNode.ConnectPort')">
                                                             <a-input v-model:value="editform.model['ConnectPort']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]" :label="$t('ISMNode.pingHeart')">
+                                                          <a-form-item :name="'pingHeart'" :rules="[{required:true,message:$t('FcxWebNode.pingHeart'),whitespace:true}]" :label="$t('FcxWebNode.pingHeart')">
                                                             <a-input v-model:value="editform.model['pingHeart']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]" :label="$t('ISMNode.pingOutTime')">
+                                                          <a-form-item :name="'pingOutTime'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTime'),whitespace:true}]" :label="$t('FcxWebNode.pingOutTime')">
                                                             <a-input v-model:value="editform.model['pingOutTime']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
-                                                          <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]" :label="$t('ISMNode.pingOutTimeCount')">
+                                                          <a-form-item :name="'pingOutTimeCount'" :rules="[{required:true,message:$t('FcxWebNode.pingOutTimeCount'),whitespace:true}]" :label="$t('FcxWebNode.pingOutTimeCount')">
                                                             <a-input v-model:value="editform.model['pingOutTimeCount']" autocomplete="autocomplete" >
                                                             </a-input>
                                                           </a-form-item>
@@ -263,14 +263,14 @@ import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import { dayjs } from "@/utils/date";
 import type { DynamicValue } from "@/types/dynamic";
-defineOptions({ name: "ISMNode" });
+defineOptions({ name: "FcxWebNode" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue = dayjs;
-function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue(fieldValue) {
   return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(itemValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -279,12 +279,12 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueN
       case "end":
         return prevValue.stop();
     }
-  }, resolveValueNonary);
+  }, resolveValue);
 }));
-function resolveValueSecondary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__state, arguments as DynamicValue);
+function resolveValue2(fieldValue) {
+  return aResult2.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(fieldValue?: DynamicValue) {
+var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -293,91 +293,91 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
       case "end":
         return loopCursor.stop();
     }
-  }, resolveValueDenary);
+  }, resolveValue);
 }));
-function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__state, arguments as DynamicValue);
+function resolveValue3(entryValue?: DynamicValue) {
+  return aResult3.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAuxiliary(optionValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(optionValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSecondary.abrupt("return", request.request(routes.ADDOUTCONNECT, request.httpMethods.POST, optionValue));
+        return loopCursor.abrupt("return", request.request(routes.ADDOUTCONNECT, request.httpMethods.POST, optionValue));
       case 1:
       case "end":
-        return loopCursorSecondary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueAuxiliary);
+  }, resolveValue);
 }));
-function resolveValueQuaternary(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__state, arguments as DynamicValue);
+function resolveValue4(inputValue?: DynamicValue) {
+  return aResult4.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAlternate(resultValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(resultValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorTertiary.abrupt("return", request.request(routes.EDITOUTCONNECT, request.httpMethods.POST, resultValue));
+        return loopCursor.abrupt("return", request.request(routes.EDITOUTCONNECT, request.httpMethods.POST, resultValue));
       case 1:
       case "end":
-        return loopCursorTertiary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueAlternate);
+  }, resolveValue);
 }));
-function resolveValueQuinary(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(__state, arguments as DynamicValue);
+function resolveValue5(selectedValue?: DynamicValue) {
+  return aResult5.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueBackup(cellValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-    for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(cellValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorQuaternary.abrupt("return", request.request(routes.DELOUTCONNECT, request.httpMethods.POST, cellValue));
+        return loopCursor.abrupt("return", request.request(routes.DELOUTCONNECT, request.httpMethods.POST, cellValue));
       case 1:
       case "end":
-        return loopCursorQuaternary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueBackup);
+  }, resolveValue);
 }));
-function resolveValueSenary(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(__state, arguments as DynamicValue);
+function resolveValue6(rowValue?: DynamicValue) {
+  return aResult6.apply(__state, arguments as DynamicValue);
 }
-var aResultSenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCached(payloadValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorQuinary?: DynamicValue) {
-    for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(payloadValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorQuinary.abrupt("return", request.request(routes.OPTOUTCONNECT, request.httpMethods.POST, payloadValue));
+        return loopCursor.abrupt("return", request.request(routes.OPTOUTCONNECT, request.httpMethods.POST, payloadValue));
       case 1:
       case "end":
-        return loopCursorQuinary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueCached);
+  }, resolveValue);
 }));
-function resolveValueSeptenary(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(__state, arguments as DynamicValue);
+function resolveValue7(fieldValue) {
+  return aResult7.apply(__state, arguments as DynamicValue);
 }
-var aResultSeptenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCandidate(fieldValueQuaternary?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSenary?: DynamicValue) {
-    for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
+var aResult7 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSenary.abrupt("return", request.request(routes.GETOUTCONNECT, request.httpMethods.POST, fieldValueQuaternary));
+        return loopCursor.abrupt("return", request.request(routes.GETOUTCONNECT, request.httpMethods.POST, fieldValue));
       case 1:
       case "end":
-        return loopCursorSenary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueCandidate);
+  }, resolveValue);
 }));
-function resolveValueOctonary(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultOctonary.apply(__state, arguments as DynamicValue);
+function resolveValue8(fieldValue) {
+  return aResult8.apply(__state, arguments as DynamicValue);
 }
-var aResultOctonary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCaptured(fieldValueSenary?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSeptenary?: DynamicValue) {
-    for (;;) switch (loopCursorSeptenary.prev = loopCursorSeptenary.next) {
+var aResult8 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSeptenary.abrupt("return", request.request(routes.GETINCONNECT, request.httpMethods.POST, fieldValueSenary));
+        return loopCursor.abrupt("return", request.request(routes.GETINCONNECT, request.httpMethods.POST, fieldValue));
       case 1:
       case "end":
-        return loopCursorSeptenary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueCaptured);
+  }, resolveValue);
 }));
 const __route = __useRoute();
 const __router = __useRouter();
@@ -409,170 +409,170 @@ function GetNodeConfig() {
     if (response.data.code == 0) {
       var dataValue = response.data.data;
       componentInstance.GeneralFrom.setFieldsValue({
-        ISMNodeName: dataValue.NodeName,
-        ISMNodePort: dataValue.NodePort.toString(),
+        FcxWebNodeName: dataValue.NodeName,
+        FcxWebNodePort: dataValue.NodePort.toString(),
         pingHeart: dataValue.NodePing.toString(),
         pingOutTime: dataValue.PingOutTime.toString(),
         pingOutTimeCount: dataValue.PingOutTimeCount.toString()
       });
-    } else __message.success(componentInstance.$t("ISMNode.Success"), 3);
+    } else __message.success(componentInstance.$t("FcxWebNode.Success"), 3);
     componentInstance.messageShowLoad = false;
-  }).catch(function (fieldValueSeptenary?: DynamicValue) {
+  }).catch(function (fieldValue) {
     componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("ISMNode.Failed"), 3);
+    __message.error(componentInstance.$t("FcxWebNode.Failed"), 3);
   });
 }
 function SetNodeConfig() {
-  var componentInstanceSecondary = __state,
-    componentInstanceTertiary = __state;
-  __state.GeneralFrom.validateFields(function (fieldValueOctonary?: DynamicValue) {
-    if (!fieldValueOctonary) {
+  var componentInstance = __state,
+    componentInstance2 = __state;
+  __state.GeneralFrom.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var nodeNameRecord: Record<string, DynamicValue> = {
-        NodeName: componentInstanceSecondary.GeneralFrom.getFieldValue("ISMNodeName"),
-        NodePort: parseInt(componentInstanceSecondary.GeneralFrom.getFieldValue("ISMNodePort")),
-        NodePing: parseInt(componentInstanceSecondary.GeneralFrom.getFieldValue("pingHeart")),
-        PingOutTime: parseInt(componentInstanceSecondary.GeneralFrom.getFieldValue("pingOutTime")),
-        PingOutTimeCount: parseInt(componentInstanceSecondary.GeneralFrom.getFieldValue("pingOutTimeCount"))
+        NodeName: componentInstance.GeneralFrom.getFieldValue("FcxWebNodeName"),
+        NodePort: parseInt(componentInstance.GeneralFrom.getFieldValue("FcxWebNodePort")),
+        NodePing: parseInt(componentInstance.GeneralFrom.getFieldValue("pingHeart")),
+        PingOutTime: parseInt(componentInstance.GeneralFrom.getFieldValue("pingOutTime")),
+        PingOutTimeCount: parseInt(componentInstance.GeneralFrom.getFieldValue("pingOutTimeCount"))
       };
-      componentInstanceSecondary.messageShowLoad = true;
+      componentInstance.messageShowLoad = true;
       __message.destroy();
-      resolveValueSecondary(nodeNameRecord).then(function (responseSecondary?: DynamicValue) {
-        responseSecondary.data.code == 0 ? __message.success(componentInstanceTertiary.$t("ISMNode.Success"), 3) : __message.error(componentInstanceTertiary.$t("ISMNode.Failed"), 3);
-        componentInstanceTertiary.messageShowLoad = false;
-      }).catch(function (fieldValueNonary?: DynamicValue) {
-        componentInstanceTertiary.messageShowLoad = false;
-        __message.error(componentInstanceTertiary.$t("ISMNode.Failed"), 3);
+      resolveValue2(nodeNameRecord).then(function (response) {
+        response.data.code == 0 ? __message.success(componentInstance2.$t("FcxWebNode.Success"), 3) : __message.error(componentInstance2.$t("FcxWebNode.Failed"), 3);
+        componentInstance2.messageShowLoad = false;
+      }).catch(function (fieldValue) {
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("FcxWebNode.Failed"), 3);
       });
     }
   });
 }
 function GetConnectOut() {
-  var componentInstanceQuaternary = __state;
-  componentInstanceQuaternary.dataSource = [];
-  resolveValueSeptenary().then(function (responseTertiary?: DynamicValue) {
-    if (responseTertiary.data.code == 0) {
-      for (var numericValue = 0; numericValue < responseTertiary.data.list.length; numericValue++) {
-        responseTertiary.data.list[numericValue].CreatedAt = computedValue(responseTertiary.data.list[numericValue].CreatedAt).format("YYYY-MM-DD HH:mm:ss");
-        responseTertiary.data.list[numericValue].UpdatedAt = computedValue(responseTertiary.data.list[numericValue].UpdatedAt).format("YYYY-MM-DD HH:mm:ss");
+  var componentInstance = __state;
+  componentInstance.dataSource = [];
+  resolveValue7().then(function (response) {
+    if (response.data.code == 0) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        response.data.list[numericValue].CreatedAt = computedValue(response.data.list[numericValue].CreatedAt).format("YYYY-MM-DD HH:mm:ss");
+        response.data.list[numericValue].UpdatedAt = computedValue(response.data.list[numericValue].UpdatedAt).format("YYYY-MM-DD HH:mm:ss");
       }
-      componentInstanceQuaternary.dataSource = responseTertiary.data.list;
+      componentInstance.dataSource = response.data.list;
     }
-    componentInstanceQuaternary.messageShowLoad = false;
-  }).catch(function (fieldValueDenary?: DynamicValue) {
-    componentInstanceQuaternary.messageShowLoad = false;
-    __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+  }).catch(function (fieldValue) {
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function gotoEditConnect(recordItemSecondary) {
+function gotoEditConnect(recordItem) {
   __state.ModelEditVisible = true;
-  var componentInstanceQuinary = __state;
-  __state.EditUUid = recordItemSecondary.uuid;
+  var componentInstance = __state;
+  __state.EditUUid = recordItem.uuid;
   setTimeout(function () {
-    componentInstanceQuinary.editform.setFieldsValue({
-      OutConnectName: recordItemSecondary.OutConnectName,
-      IpAddress: recordItemSecondary.IpAddress,
-      ConnectPort: recordItemSecondary.ConnectPort.toString(),
-      pingOutTime: recordItemSecondary.PingOutTime.toString(),
-      pingHeart: recordItemSecondary.pingHeart.toString(),
-      pingOutTimeCount: recordItemSecondary.PingOutTimeCount.toString()
+    componentInstance.editform.setFieldsValue({
+      OutConnectName: recordItem.OutConnectName,
+      IpAddress: recordItem.IpAddress,
+      ConnectPort: recordItem.ConnectPort.toString(),
+      pingOutTime: recordItem.PingOutTime.toString(),
+      pingHeart: recordItem.pingHeart.toString(),
+      pingOutTimeCount: recordItem.PingOutTimeCount.toString()
     });
   }, 500);
 }
 function DelConnectOut(recordData) {
-  var componentInstanceSenary = __state;
-  resolveValueQuinary({
+  var componentInstance = __state;
+  resolveValue5({
     Uuid: recordData.uuid
-  }).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 0 && componentInstanceSenary.GetConnectOut();
-    componentInstanceSenary.messageShowLoad = false;
-  }).catch(function (fieldValueAuxiliary?: DynamicValue) {
-    componentInstanceSenary.messageShowLoad = false;
-    __message.error(componentInstanceSenary.$t("loginPage.serverError"), 3);
+  }).then(function (response) {
+    response.data.code == 0 && componentInstance.GetConnectOut();
+    componentInstance.messageShowLoad = false;
+  }).catch(function (fieldValue) {
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function EditConnectOut() {
-  var componentInstanceSeptenary = __state,
-    componentInstanceOctonary = __state;
-  __state.editform.validateFields(function (fieldValueAlternate?: DynamicValue) {
-    if (!fieldValueAlternate) {
+  var componentInstance = __state,
+    componentInstance2 = __state;
+  __state.editform.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var outConnectNameRecord: Record<string, DynamicValue> = {
-          OutConnectName: componentInstanceSeptenary.editform.getFieldValue("OutConnectName").toString(),
-          IpAddress: componentInstanceSeptenary.editform.getFieldValue("IpAddress").toString(),
-          ConnectPort: parseInt(componentInstanceSeptenary.editform.getFieldValue("ConnectPort")),
-          PingOutTime: parseInt(componentInstanceSeptenary.editform.getFieldValue("pingOutTime")),
-          pingHeart: parseInt(componentInstanceSeptenary.editform.getFieldValue("pingHeart")),
-          PingOutTimeCount: parseInt(componentInstanceSeptenary.editform.getFieldValue("pingOutTimeCount"))
+          OutConnectName: componentInstance.editform.getFieldValue("OutConnectName").toString(),
+          IpAddress: componentInstance.editform.getFieldValue("IpAddress").toString(),
+          ConnectPort: parseInt(componentInstance.editform.getFieldValue("ConnectPort")),
+          PingOutTime: parseInt(componentInstance.editform.getFieldValue("pingOutTime")),
+          pingHeart: parseInt(componentInstance.editform.getFieldValue("pingHeart")),
+          PingOutTimeCount: parseInt(componentInstance.editform.getFieldValue("pingOutTimeCount"))
         },
         uuidRecord: Record<string, DynamicValue> = {
-          Uuid: componentInstanceSeptenary.EditUUid,
+          Uuid: componentInstance.EditUUid,
           editData: outConnectNameRecord
         };
-      componentInstanceSeptenary.messageShowLoad = true;
-      resolveValueQuaternary(uuidRecord).then(function (responseQuinary?: DynamicValue) {
-        responseQuinary.data.code == 2002 ? (componentInstanceOctonary.ModelVisible = false, componentInstanceOctonary.GetConnectOut(), componentInstanceOctonary.ModelEditVisible = false) : __message.error(componentInstanceOctonary.$t("ISMNode.Failed"), 3);
-        componentInstanceOctonary.messageShowLoad = false;
-      }).catch(function (fieldValueBackup?: DynamicValue) {
-        componentInstanceOctonary.messageShowLoad = false;
-        __message.error(componentInstanceOctonary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = true;
+      resolveValue4(uuidRecord).then(function (response) {
+        response.data.code == 2002 ? (componentInstance2.ModelVisible = false, componentInstance2.GetConnectOut(), componentInstance2.ModelEditVisible = false) : __message.error(componentInstance2.$t("FcxWebNode.Failed"), 3);
+        componentInstance2.messageShowLoad = false;
+      }).catch(function (fieldValue) {
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
 function AddConnectOut() {
-  var componentInstanceNonary = __state,
-    componentInstanceDenary = __state;
-  __state.form.validateFields(function (fieldValueCached?: DynamicValue) {
-    if (!fieldValueCached) {
-      var outConnectNameRecordSecondary: Record<string, DynamicValue> = {
-        OutConnectName: componentInstanceNonary.form.getFieldValue("OutConnectName").toString(),
-        IpAddress: componentInstanceNonary.form.getFieldValue("IpAddress").toString(),
-        ConnectPort: parseInt(componentInstanceNonary.form.getFieldValue("ConnectPort")),
-        PingOutTime: parseInt(componentInstanceNonary.form.getFieldValue("pingOutTime")),
-        pingHeart: parseInt(componentInstanceNonary.form.getFieldValue("pingHeart")),
-        PingOutTimeCount: parseInt(componentInstanceNonary.form.getFieldValue("pingOutTimeCount"))
+  var componentInstance = __state,
+    componentInstance2 = __state;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      var outConnectNameRecord = {
+        OutConnectName: componentInstance.form.getFieldValue("OutConnectName").toString(),
+        IpAddress: componentInstance.form.getFieldValue("IpAddress").toString(),
+        ConnectPort: parseInt(componentInstance.form.getFieldValue("ConnectPort")),
+        PingOutTime: parseInt(componentInstance.form.getFieldValue("pingOutTime")),
+        pingHeart: parseInt(componentInstance.form.getFieldValue("pingHeart")),
+        PingOutTimeCount: parseInt(componentInstance.form.getFieldValue("pingOutTimeCount"))
       };
-      componentInstanceNonary.messageShowLoad = true;
-      resolveValueTertiary(outConnectNameRecordSecondary).then(function (responseSenary?: DynamicValue) {
-        responseSenary.data.code == 2002 ? (componentInstanceDenary.ModelVisible = false, componentInstanceDenary.GetConnectOut()) : __message.error(componentInstanceDenary.$t("ISMNode.Failed"), 3);
-        componentInstanceDenary.messageShowLoad = false;
-      }).catch(function (fieldValueCandidate?: DynamicValue) {
-        componentInstanceDenary.messageShowLoad = false;
-        __message.error(componentInstanceDenary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = true;
+      resolveValue3(outConnectNameRecord).then(function (response) {
+        response.data.code == 2002 ? (componentInstance2.ModelVisible = false, componentInstance2.GetConnectOut()) : __message.error(componentInstance2.$t("FcxWebNode.Failed"), 3);
+        componentInstance2.messageShowLoad = false;
+      }).catch(function (fieldValue) {
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
-function OptConnectOut(fieldValueCaptured, recordItem) {
-  var componentInstanceAuxiliary = __state,
-    uuidRecordSecondary: Record<string, DynamicValue> = {
+function OptConnectOut(fieldValue, recordItem) {
+  var componentInstance = __state,
+    uuidRecord = {
       Uuid: recordItem.uuid,
-      Status: fieldValueCaptured,
+      Status: fieldValue,
       Name: recordItem.OutConnectName
     };
   __state.messageShowLoad = true;
-  resolveValueSenary(uuidRecordSecondary).then(function (responseSeptenary?: DynamicValue) {
-    responseSeptenary.data.code == 2002 ? (componentInstanceAuxiliary.ModelVisible = false, componentInstanceAuxiliary.GetConnectOut(), componentInstanceAuxiliary.ModelEditVisible = false) : __message.error(componentInstanceAuxiliary.$t("ISMNode.Failed"), 3);
-    componentInstanceAuxiliary.messageShowLoad = false;
-  }).catch(function (fieldValueCombined?: DynamicValue) {
-    componentInstanceAuxiliary.messageShowLoad = false;
-    __message.error(componentInstanceAuxiliary.$t("loginPage.serverError"), 3);
+  resolveValue6(uuidRecord).then(function (response) {
+    response.data.code == 2002 ? (componentInstance.ModelVisible = false, componentInstance.GetConnectOut(), componentInstance.ModelEditVisible = false) : __message.error(componentInstance.$t("FcxWebNode.Failed"), 3);
+    componentInstance.messageShowLoad = false;
+  }).catch(function (fieldValue) {
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function callback(fieldValueCompact) {
-  __state.tabKey = fieldValueCompact;
-  fieldValueCompact == 1 ? __state.GetNodeConfig() : fieldValueCompact == 2 ? __state.GetConnectOut() : fieldValueCompact == 3 && __state.GetConnectIn();
+function callback(fieldValue) {
+  __state.tabKey = fieldValue;
+  fieldValue == 1 ? __state.GetNodeConfig() : fieldValue == 2 ? __state.GetConnectOut() : fieldValue == 3 && __state.GetConnectIn();
 }
 function GetConnectIn() {
-  var componentInstanceAlternate = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
   __message.destroy();
   __state.ConnectIn = [];
-  resolveValueOctonary().then(function (responseOctonary?: DynamicValue) {
-    responseOctonary.data.code == 0 ? componentInstanceAlternate.ConnectIn = responseOctonary.data.list : __message.success(componentInstanceAlternate.$t("ISMNode.Success"), 3);
-    componentInstanceAlternate.messageShowLoad = false;
-  }).catch(function (fieldValueComputed?: DynamicValue) {
-    componentInstanceAlternate.messageShowLoad = false;
-    __message.error(componentInstanceAlternate.$t("ISMNode.Failed"), 3);
+  resolveValue8().then(function (response) {
+    response.data.code == 0 ? componentInstance.ConnectIn = response.data.list : __message.success(componentInstance.$t("FcxWebNode.Success"), 3);
+    componentInstance.messageShowLoad = false;
+  }).catch(function (fieldValue) {
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("FcxWebNode.Failed"), 3);
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -632,42 +632,42 @@ EditUUid.value = "";
 ModelEditVisible.value = false;
 columns.value = [{
   width: "15%",
-  slotName: "ISMNode.OutConnectName",
+  slotName: "FcxWebNode.OutConnectName",
   scopedSlots: {
     customRender: "OutConnectName",
-    title: "ISMNode.OutConnectName"
+    title: "FcxWebNode.OutConnectName"
   },
   dataIndex: "OutConnectName"
 }, {
   width: "10%",
-  slotName: "ISMNode.IpAddress",
+  slotName: "FcxWebNode.IpAddress",
   scopedSlots: {
     customRender: "IpAddress",
-    title: "ISMNode.IpAddress"
+    title: "FcxWebNode.IpAddress"
   },
   dataIndex: "IpAddress"
 }, {
-  slotName: "ISMNode.ConnectPort",
+  slotName: "FcxWebNode.ConnectPort",
   width: "10%",
   scopedSlots: {
     customRender: "ConnectPort",
-    title: "ISMNode.ConnectPort"
+    title: "FcxWebNode.ConnectPort"
   },
   dataIndex: "ConnectPort"
 }, {
-  slotName: "ISMNode.ConnectStatus",
+  slotName: "FcxWebNode.ConnectStatus",
   width: "10%",
   scopedSlots: {
     customRender: "ConnectStatus",
-    title: "ISMNode.ConnectStatus"
+    title: "FcxWebNode.ConnectStatus"
   },
   dataIndex: "ConnectStatus"
 }, {
-  slotName: "ISMNode.CreateTime",
+  slotName: "FcxWebNode.CreateTime",
   width: "15%",
   scopedSlots: {
     customRender: "UpdatedAt",
-    title: "ISMNode.CreateTime"
+    title: "FcxWebNode.CreateTime"
   },
   dataIndex: "UpdatedAt"
 }, {
@@ -680,18 +680,18 @@ columns.value = [{
 }];
 Incolumns.value = [{
   width: "15%",
-  slotName: "ISMNode.OutConnectName",
+  slotName: "FcxWebNode.OutConnectName",
   scopedSlots: {
     customRender: "OutConnectName",
-    title: "ISMNode.OutConnectName"
+    title: "FcxWebNode.OutConnectName"
   },
   dataIndex: "NodeName"
 }, {
   width: "10%",
-  slotName: "ISMNode.IpAddress",
+  slotName: "FcxWebNode.IpAddress",
   scopedSlots: {
     customRender: "IpAddress",
-    title: "ISMNode.IpAddress"
+    title: "FcxWebNode.IpAddress"
   },
   dataIndex: "NodeIpAddress"
 }];
@@ -705,4 +705,4 @@ wrapperCol.value = {
   __state.tabKey == 1 ? __state.GetNodeConfig() : __state.tabKey == 2 && __state.GetConnectOut();
 })();
 defineExpose(__state);</script>
-<style src="@/styles/views/protocol/IsmNetwork.css"></style>
+<style src="@/styles/views/protocol/FcxWebNetwork.css"></style>

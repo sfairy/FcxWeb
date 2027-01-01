@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（PluginCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（PluginCtl.go）。
 // 插件管理响应辅助。
 package controllers
 

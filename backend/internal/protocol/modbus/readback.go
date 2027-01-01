@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（Readback.go）。
+// Package modbus —— FcxWeb 逆向还原（Readback.go）。
 // Modbus 写值回读辅助：事件文本、写值上下文键与整数十进制格式化。
 package modbus
 

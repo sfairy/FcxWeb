@@ -1,4 +1,4 @@
-// Package cjt188pack —— ISMServer 逆向还原（Decode.go）。
+// Package cjt188pack —— FcxWeb 逆向还原（Decode.go）。
 //
 // CJT188 帧解码入口：Decode 解析整帧，DecodeAddress/DecodeData/
 // DecodeException/DecodeRead 解析各组成段。

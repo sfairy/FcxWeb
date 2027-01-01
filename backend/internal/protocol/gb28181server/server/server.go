@@ -230,7 +230,7 @@ func (server *Server) replyWith(alarmMessage *sipMessage, peer net.Addr, code in
 	}
 	resp.Headers["Call-ID"] = alarmMessage.get("Call-ID")
 	resp.Headers["CSeq"] = alarmMessage.get("CSeq")
-	resp.Headers["Server"] = "ISMServer GB28181"
+	resp.Headers["Server"] = "FcxWeb GB28181"
 	for replyKey, replyValue := range extra {
 		resp.Headers[replyKey] = replyValue
 	}

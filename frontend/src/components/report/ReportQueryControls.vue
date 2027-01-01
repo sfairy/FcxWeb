@@ -158,12 +158,12 @@ function isArrayResult(filterValue?: DynamicValue) {
   }).filter(Boolean);
 }
 function extendsHelperResult(itemValue?: DynamicValue): DynamicValue {
-  return (Array.isArray(itemValue) ? itemValue : []).map(function (entryItemSecondary?: DynamicValue) {
-    var computedValueSecondary: DynamicValue = extendsHelperResult(entryItemSecondary.children),
-      computedValueTertiary = Number(entryItemSecondary.value && entryItemSecondary.value.type) === 1;
-    return mergeRecords(mergeRecords({}, entryItemSecondary), {}, {
-      disabled: !computedValueTertiary,
-      children: computedValueSecondary
+  return (Array.isArray(itemValue) ? itemValue : []).map(function (entryItem) {
+    var computedValue = extendsHelperResult(entryItem.children),
+      computedValue2 = Number(entryItem.value && entryItem.value.type) === 1;
+    return mergeRecords(mergeRecords({}, entryItem), {}, {
+      disabled: !computedValue2,
+      children: computedValue
     });
   });
 }
@@ -200,12 +200,12 @@ const dataUuids = __computed(function () {
 });
 const rangePickerValue = __computed(function () {
   var selectedValue = __state.reportQuery.startTime ? computedValue(__state.reportQuery.startTime) : null,
-    selectedValueSecondary = __state.reportQuery.endTime ? computedValue(__state.reportQuery.endTime) : null;
-  return selectedValue && selectedValueSecondary && selectedValue.isValid() && selectedValueSecondary.isValid() ? [selectedValue, selectedValueSecondary] : [];
+    endpointMap = __state.reportQuery.endTime ? computedValue(__state.reportQuery.endTime) : null;
+  return selectedValue && endpointMap && selectedValue.isValid() && endpointMap.isValid() ? [selectedValue, endpointMap] : [];
 });
 const periodDateValue = __computed(function () {
-  var selectedValueTertiary = __state.reportQuery.periodDate ? computedValue(__state.reportQuery.periodDate) : computedValue();
-  return selectedValueTertiary.isValid() ? selectedValueTertiary : null;
+  var selectedValue = __state.reportQuery.periodDate ? computedValue(__state.reportQuery.periodDate) : computedValue();
+  return selectedValue.isValid() ? selectedValue : null;
 });
 const shiftStartValue = __computed(function () {
   return __state.reportQuery.shift && __state.reportQuery.shift.start ? computedValue(__state.reportQuery.shift.start, "HH:mm") : null;
@@ -219,19 +219,19 @@ function emitValue(entryValue) {
 function loadDevices() {
   var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
+    var localValue: DynamicValue, fieldValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
         case 4:
-          if (localValue = prevValue.sent, (currentFieldValueSecondary = localValue && localValue.data) && Number(currentFieldValueSecondary.code) === 0) {
+          if (localValue = prevValue.sent, (fieldValue = localValue && localValue.data) && Number(fieldValue.code) === 0) {
             prevValue.next = 8;
             break;
           }
           throw new Error(componentInstance.$t("customReport.operationFailed"));
         case 8:
-          return componentInstance.deviceTree = extendsHelperResult(currentFieldValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
+          return componentInstance.deviceTree = extendsHelperResult(fieldValue.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
         case 11:
           prevValue.next = 16;
           break;
@@ -248,55 +248,55 @@ function loadDevices() {
     }, resolveValue, null, [[1, 13, 16, 19]]);
   }))();
 }
-function loadDataPoints(lengthValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var currentFieldValueTertiary = arguments,
-    componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue, currentFieldValueSeptenary: DynamicValue, currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue, currentFieldValueDenary: DynamicValue;
+function loadDataPoints(lengthValue) {
+  var fieldValue = arguments,
+    componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueQuaternary = currentFieldValueTertiary.length > 1 && void 0 !== currentFieldValueTertiary[1] ? currentFieldValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
+          if (fieldValue = fieldValue.length > 1 && void 0 !== fieldValue[1] ? fieldValue[1] : [], (["history", "realtime"].includes(componentInstance.dataset) || String(componentInstance.dataset || "").startsWith("fill:")) && lengthValue.length) {
             loopCursor.next = 6;
             break;
           }
-          return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, loopCursor.abrupt("return");
+          return componentInstance.requestGeneration += 1, componentInstance.dataPoints = [], componentInstance.pointsLoading = false, loopCursor.abrupt("return");
         case 6:
-          return currentFieldValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, loopCursor.prev = 9, loopCursor.next = 12, monitorApi.getDeviceModelDataList({
+          return fieldValue2 = ++componentInstance.requestGeneration, componentInstance.dataPoints = [], componentInstance.pointsLoading = true, loopCursor.prev = 9, loopCursor.next = 12, monitorApi.getDeviceModelDataList({
             SelectDevice: lengthValue,
             getType: 2
           });
         case 12:
-          if (currentFieldValueSenary = loopCursor.sent, (currentFieldValueSeptenary = currentFieldValueSenary && currentFieldValueSenary.data) && Number(currentFieldValueSeptenary.code) === 0) {
+          if (fieldValue3 = loopCursor.sent, (fieldValue4 = fieldValue3 && fieldValue3.data) && Number(fieldValue4.code) === 0) {
             loopCursor.next = 16;
             break;
           }
-          throw new Error(componentInstanceSecondary.$t("customReport.operationFailed"));
+          throw new Error(componentInstance.$t("customReport.operationFailed"));
         case 16:
-          if (currentFieldValueOctonary = [], (currentFieldValueSeptenary.list || []).forEach(function (entryItemTertiary?: DynamicValue) {
-            (entryItemTertiary.DataList || []).forEach(function (entryItemQuaternary?: DynamicValue) {
-              var selectedValueQuaternary = entryItemQuaternary.uuid || entryItemQuaternary.Uuid;
-              selectedValueQuaternary && currentFieldValueOctonary.push({
-                uuid: selectedValueQuaternary,
-                label: "".concat(entryItemTertiary.lable || entryItemTertiary.label || componentInstanceSecondary.$t("customReport.queryDevice"), " / ").concat(entryItemQuaternary.name || entryItemQuaternary.Name || componentInstanceSecondary.$t("customReport.unnamedDataPoint"))
+          if (fieldValue5 = [], (fieldValue4.list || []).forEach(function (entryItem) {
+            (entryItem.DataList || []).forEach(function (entryItem) {
+              var selectedValue = entryItem.uuid || entryItem.Uuid;
+              selectedValue && fieldValue5.push({
+                uuid: selectedValue,
+                label: "".concat(entryItem.lable || entryItem.label || componentInstance.$t("customReport.queryDevice"), " / ").concat(entryItem.name || entryItem.Name || componentInstance.$t("customReport.unnamedDataPoint"))
               });
             });
-          }), currentFieldValueQuinary === componentInstanceSecondary.requestGeneration) {
+          }), fieldValue2 === componentInstance.requestGeneration) {
             loopCursor.next = 21;
             break;
           }
           return loopCursor.abrupt("return");
         case 21:
-          currentFieldValueNonary = new Set();
-          componentInstanceSecondary.dataPoints = currentFieldValueOctonary.filter(function (entryItemQuinary?: DynamicValue) {
-            return !currentFieldValueNonary.has(entryItemQuinary.uuid) && (currentFieldValueNonary.add(entryItemQuinary.uuid), true);
+          fieldValue6 = new Set();
+          componentInstance.dataPoints = fieldValue5.filter(function (entryItem) {
+            return !fieldValue6.has(entryItem.uuid) && (fieldValue6.add(entryItem.uuid), true);
           });
-          currentFieldValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function (entryItemSenary?: DynamicValue) {
-            return entryItemSenary.uuid;
+          fieldValue7 = new Set(componentInstance.dataPoints.map(function (entryItem) {
+            return entryItem.uuid;
           }));
-          componentInstanceSecondary.emitValue({
-            dataUuids: currentFieldValueQuaternary.filter(function (entryItemSeptenary?: DynamicValue) {
-              return currentFieldValueDenary.has(entryItemSeptenary);
+          componentInstance.emitValue({
+            dataUuids: fieldValue.filter(function (entryItem) {
+              return fieldValue7.has(entryItem);
             })
           });
           loopCursor.next = 30;
@@ -304,23 +304,23 @@ function loadDataPoints(lengthValue, _extraArg2, _extraArg3, _extraArg4, _extraA
         case 27:
           loopCursor.prev = 27;
           loopCursor.t0 = loopCursor.catch(9);
-          currentFieldValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], __message.error(loopCursor.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
+          fieldValue2 === componentInstance.requestGeneration && (componentInstance.dataPoints = [], __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed")));
         case 30:
-          return loopCursor.prev = 30, currentFieldValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), loopCursor.finish(30);
+          return loopCursor.prev = 30, fieldValue2 === componentInstance.requestGeneration && (componentInstance.pointsLoading = false), loopCursor.finish(30);
         case 33:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[9, 27, 30, 33]]);
+    }, resolveValue, null, [[9, 27, 30, 33]]);
   }))();
 }
 function changeDevices(dataValue) {
-  var computedValueQuaternary = isArrayResult(dataValue);
+  var computedValue = isArrayResult(dataValue);
   __state.emitValue({
-    deviceUuids: computedValueQuaternary,
+    deviceUuids: computedValue,
     dataUuids: []
   });
-  __state.loadDataPoints(computedValueQuaternary, []);
+  __state.loadDataPoints(computedValue, []);
 }
 function changeDataPoints(optionValue) {
   __state.emitValue({
@@ -342,22 +342,22 @@ function changeRange(inputValue) {
   }
 }
 function changeCustomRange(resultValue) {
-  var selectedValueQuinary = resultValue || [],
-    computedValueQuinary = toPair(selectedValueQuinary, 2),
-    memberValue = computedValueQuinary[0],
-    memberValueSecondary = computedValueQuinary[1];
+  var selectedValue = resultValue || [],
+    computedValue = toPair(selectedValue, 2),
+    memberValue = computedValue[0],
+    memberValue2 = computedValue[1];
   __state.emitValue({
     periodType: "custom",
     range: "custom",
     startTime: memberValue ? memberValue.format("YYYY-MM-DD HH:mm:ss") : "",
-    endTime: memberValueSecondary ? memberValueSecondary.format("YYYY-MM-DD HH:mm:ss") : ""
+    endTime: memberValue2 ? memberValue2.format("YYYY-MM-DD HH:mm:ss") : ""
   });
 }
 function changePeriodType(cellValue) {
-  var resolvedValueSecondary = computedValue();
+  var resolvedValue = computedValue();
   "custom" !== cellValue || __state.reportQuery.startTime ? __state.emitValue({
     periodType: cellValue,
-    periodDate: __state.reportQuery.periodDate || resolvedValueSecondary.format("YYYY-MM-DD"),
+    periodDate: __state.reportQuery.periodDate || resolvedValue.format("YYYY-MM-DD"),
     shiftName: __state.reportQuery.shiftName || "day",
     shift: __state.reportQuery.shift || {
       start: "08:00",
@@ -365,8 +365,8 @@ function changePeriodType(cellValue) {
     }
   }) : __state.emitValue({
     periodType: cellValue,
-    startTime: resolvedValueSecondary.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-    endTime: resolvedValueSecondary.format("YYYY-MM-DD HH:mm:ss")
+    startTime: resolvedValue.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+    endTime: resolvedValue.format("YYYY-MM-DD HH:mm:ss")
   });
 }
 function changePeriodDate(formatValue) {
@@ -396,19 +396,19 @@ function changeShift(payloadValue) {
     } as Record<string, DynamicValue>)[payloadValue]
   });
 }
-function changeShiftTime(fieldValueSecondary, formatValueSecondary) {
-  formatValueSecondary && __state.emitValue({
-    shift: mergeRecords(mergeRecords({}, __state.reportQuery.shift || {}), {}, copyProperties({}, fieldValueSecondary, formatValueSecondary.format("HH:mm")))
+function changeShiftTime(fieldValue, formatValue) {
+  formatValue && __state.emitValue({
+    shift: mergeRecords(mergeRecords({}, __state.reportQuery.shift || {}), {}, copyProperties({}, fieldValue, formatValue.format("HH:mm")))
   });
 }
-function changeLimit(fieldValueTertiary) {
+function changeLimit(fieldValue) {
   __state.emitValue({
-    limit: Number(fieldValueTertiary) || 200
+    limit: Number(fieldValue) || 200
   });
 }
-function changeSampleInterval(fieldValueQuaternary) {
+function changeSampleInterval(fieldValue) {
   __state.emitValue({
-    sampleIntervalSeconds: Number(fieldValueQuaternary) || 0
+    sampleIntervalSeconds: Number(fieldValue) || 0
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

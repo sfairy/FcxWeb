@@ -62,7 +62,7 @@ func SetToken(username, uuid, role, projectUUID string, admin bool) (string, err
 		ProjectUUID: projectUUID,
 		Admin:       admin,
 		RegisteredClaims: jwtgo.RegisteredClaims{
-			Issuer:    "ISM",
+			Issuer:    "FcxWeb",
 			Subject:   uuid,
 			IssuedAt:  jwtgo.NewNumericDate(now),
 			NotBefore: jwtgo.NewNumericDate(now),
@@ -98,10 +98,10 @@ func JwtToken(ctx *bctx.Context) string {
 }
 
 // accessTokenQueryAllowed 控制 access_token 查询参数鉴权：
-// 默认仅允许下载/媒体/流媒体等必要路由；ISM_ALLOW_ACCESS_TOKEN_QUERY=1 恢复全路由兼容，
+// 默认仅允许下载/媒体/流媒体等必要路由；FCXWEB_ALLOW_ACCESS_TOKEN_QUERY=1 恢复全路由兼容，
 // =0 或 false 完全禁用查询参数令牌。
 func accessTokenQueryAllowed(ctx *bctx.Context) bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("ISM_ALLOW_ACCESS_TOKEN_QUERY"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("FCXWEB_ALLOW_ACCESS_TOKEN_QUERY"))) {
 	case "0", "false", "off", "no":
 		return false
 	case "1", "true", "on", "yes":
@@ -199,7 +199,7 @@ func (myClaims *MyClaims) Valid() error {
 
 // VerifyIssuer 校验签发者（缺失时跳过）。
 func (myClaims *MyClaims) VerifyIssuer(_ time.Time) error {
-	if myClaims.Issuer != "" && myClaims.Issuer != "ISM" {
+	if myClaims.Issuer != "" && myClaims.Issuer != "FcxWeb" {
 		return errors.New("invalid issuer")
 	}
 	return nil

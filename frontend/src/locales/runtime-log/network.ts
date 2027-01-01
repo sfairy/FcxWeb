@@ -37,14 +37,14 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "en-US": "Pusb Mqtt Connect {0}"
   },
 "netnode.config_open_failed": {
-    "zh-CN": "无法打开 ISMNodeConfig 文件",
-    "zh-HK": "無法打開 ISMNodeConfig 文件",
-    "en-US": "cannot open ISMNodeConfig file"
+    "zh-CN": "无法打开 FcxWebNodeConfig 文件",
+    "zh-HK": "無法打開 FcxWebNodeConfig 文件",
+    "en-US": "cannot open FcxWebNodeConfig file"
   },
 "netnode.config_read_failed": {
-    "zh-CN": "无法读取 ISMNodeConfig 文件",
-    "zh-HK": "無法讀取 ISMNodeConfig 文件",
-    "en-US": "cannot read ISMNodeConfig file"
+    "zh-CN": "无法读取 FcxWebNodeConfig 文件",
+    "zh-HK": "無法讀取 FcxWebNodeConfig 文件",
+    "en-US": "cannot read FcxWebNodeConfig file"
   },
 "netnode.evt_95c482": {
     "zh-CN": "获取项目节点名称出错",
@@ -61,15 +61,15 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "zh-HK": "節點主動退出,重新加載...",
     "en-US": "Node exited proactively, reloading..."
   },
-"netnode.ism_node_connect": {
-    "zh-CN": "ISM 节点连接：",
-    "zh-HK": "ISM 節點連接：",
-    "en-US": "ISM Node Connect:"
+"netnode.fcxweb_node_connect": {
+    "zh-CN": "FcxWeb 节点连接：",
+    "zh-HK": "FcxWeb 節點連接：",
+    "en-US": "FcxWeb Node Connect:"
   },
-"netnode.ismnodeconfig": {
-    "zh-CN": "不能打开ISMNodeConfig文件",
-    "zh-HK": "不能打開ISMNodeConfig文件",
-    "en-US": "Cannot open ISMNodeConfig file"
+"netnode.fcxwebnodeconfig": {
+    "zh-CN": "不能打开FcxWebNodeConfig文件",
+    "zh-HK": "不能打開FcxWebNodeConfig文件",
+    "en-US": "Cannot open FcxWebNodeConfig file"
   },
 "netnode.no_node_name": {
     "zh-CN": "没有配置项目节点名称 {0}",

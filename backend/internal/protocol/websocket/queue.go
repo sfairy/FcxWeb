@@ -1,4 +1,4 @@
-// Package websocket —— ISMServer 逆向还原（Queue.go）。
+// Package websocket —— FcxWeb 逆向还原（Queue.go）。
 // 有序发送队列的包级调度：批量下发、实时数据过滤与消息入队。
 package websocket
 

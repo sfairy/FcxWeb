@@ -1,4 +1,4 @@
-# ISM 脚本生成 · AI 生成 · 用户提示词模板
+# FcxWeb 脚本生成 · AI 生成 · 用户提示词模板
 
 > 部署：本文件位于 conf/skill/ai_script_generate.md，随 conf 目录整体部署；运行时由后端读取并替换占位符，文件缺失时使用内置最小提示词。
 > 占位符：{{USER_PROMPT}} 用户需求 / {{SCRIPT_TYPE}} 脚本模式 / {{DATA_SOURCES_SECTION}} 数据点清单 / {{MCP_SECTION}} MCP 上下文。
@@ -19,7 +19,7 @@
 
 ### 1. 需求确认
 - [ ] 用户的文字需求中有几个操作点？（读数据/写数据/调接口/查数据库/语音/跳转/定时/……）
-- [ ] 每个操作点对应的 ISM API 函数是哪个？
+- [ ] 每个操作点对应的 FcxWeb API 函数是哪个？
 - [ ] 用户是否指定了具体的设备名/数据点名？（是 → 原样使用；否 → 用占位示意 + TODO）
 - [ ] 用户是否说了"结论""比较""判断"等关键词？（是 → compare 模式；否 → custom 模式）
 - [ ] 若为 compare 模式：脚本必须使用系统注入的 sourceA/sourceB（设备点位名字符串）与 dataA/dataB（运行时注入的数值），**禁止调用 GetDeviceData**；最终结果用 `return {...}` 显式返回（引擎不读取 `result` 变量）。
@@ -54,8 +54,8 @@
 | 用户需求模式 | 实现策略 | 关键函数 |
 |------------|---------|---------|
 | 当A点值>阈值时写B点 | 读A → 判nil → 判条件 → 写B | GetDeviceData, SetDeviceData |
-| 当A点值>阈值时语音播报 | 读A → 判条件 → 播报 | GetDeviceData, ISMSpeeker |
-| 当A点值>阈值时跳转页面 | 读A → 判条件 → 跳转 | GetDeviceData, ISMGoAppPage |
+| 当A点值>阈值时语音播报 | 读A → 判条件 → 播报 | GetDeviceData, FcxWebSpeeker |
+| 当A点值>阈值时跳转页面 | 读A → 判条件 → 跳转 | GetDeviceData, FcxWebGoAppPage |
 | A点和B点比较（compare 工作台） | 用注入的 sourceA/sourceB/dataA/dataB 判nil → 计算差值 → `return {...}` 返回 | 仅用注入变量（禁止 GetDeviceData） |
 | 定时循环采集多设备 | for+count限制 → GetModuleDevice → 遍历 | GetModuleDevice, GetDeviceData, time.Sleep |
 | 调用外部API获取数据写入设备 | try-catch → RequestRESTApi → 判码 → 写设备 | RequestRESTApi, SetDeviceData |
@@ -78,7 +78,7 @@ if temp == nil {
 } else if temp > 200 {
     code = SetDeviceData("加热炉->超温报警", 1)
     if code == 0 {
-        ISMSpeeker("加热炉温度超过200度", "项目名")
+        FcxWebSpeeker("加热炉温度超过200度", "项目名")
         SaveDeviceData("加热炉->超温报警")
     }
 } else if temp < 50 {
@@ -97,7 +97,7 @@ if press != nil && flow != nil {
     if press > 10 && flow < 5 {
         code = SetDeviceData("管道A->阀门", 0)  // 关闭阀门
         if code == 0 {
-            ISMSpeeker("管道A压力过高且流量过低，阀门已关闭", "项目名")
+            FcxWebSpeeker("管道A压力过高且流量过低，阀门已关闭", "项目名")
         }
     }
 }
@@ -184,7 +184,7 @@ try {
 
 ### 4.1 函数定义（禁止）
 ```
-// ❌ 错误 - ISM脚本不允许定义函数
+// ❌ 错误 - FcxWeb脚本不允许定义函数
 func myFunc(x) {
     return x + 1
 }

@@ -1,25 +1,25 @@
 import type { Directive } from "vue";
 
 interface FullscreenElement extends HTMLElement {
-  __ismFullscreenHandler?: () => void;
+  __fcxwebFullscreenHandler?: () => void;
 }
 
 export const fullscreenDirective: Directive = {
   mounted(el) {
     const node = el as FullscreenElement;
-    node.__ismFullscreenHandler = () => {
+    node.__fcxwebFullscreenHandler = () => {
       if (!document.fullscreenElement) {
         node.requestFullscreen && node.requestFullscreen();
       } else {
         document.exitFullscreen && document.exitFullscreen();
       }
     };
-    node.addEventListener("dblclick", node.__ismFullscreenHandler);
+    node.addEventListener("dblclick", node.__fcxwebFullscreenHandler);
   },
   unmounted(el) {
     const node = el as FullscreenElement;
-    if (node.__ismFullscreenHandler) {
-      node.removeEventListener("dblclick", node.__ismFullscreenHandler);
+    if (node.__fcxwebFullscreenHandler) {
+      node.removeEventListener("dblclick", node.__fcxwebFullscreenHandler);
     }
   }
 };

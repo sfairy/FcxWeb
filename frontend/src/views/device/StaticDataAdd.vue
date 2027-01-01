@@ -88,29 +88,29 @@ function getSupportDevice() {
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   event.preventDefault();
   __state.form.validateFields(function (itemValue?: DynamicValue) {
     if (!itemValue) {
-      componentInstanceSecondary.logging = true;
+      componentInstance.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstanceSecondary.form.getFieldValue("name"),
-        DataDeviceType: parseInt(componentInstanceSecondary.form.getFieldValue("DataDeviceType")),
-        DataType: parseInt(componentInstanceSecondary.form.getFieldValue("DataType")),
-        DataDefaultValue: componentInstanceSecondary.form.getFieldValue("DataDefaultValue"),
-        DataUnit: componentInstanceSecondary.form.getFieldValue("DataUnit"),
-        DataDescription: componentInstanceSecondary.form.getFieldValue("description")
+        Name: componentInstance.form.getFieldValue("name"),
+        DataDeviceType: parseInt(componentInstance.form.getFieldValue("DataDeviceType")),
+        DataType: parseInt(componentInstance.form.getFieldValue("DataType")),
+        DataDefaultValue: componentInstance.form.getFieldValue("DataDefaultValue"),
+        DataUnit: componentInstance.form.getFieldValue("DataUnit"),
+        DataDescription: componentInstance.form.getFieldValue("description")
       };
-      staticDataApi.addStaticData(nameRecord).then(componentInstanceSecondary.addResponse);
+      staticDataApi.addStaticData(nameRecord).then(componentInstance.addResponse);
     }
   });
 }
 function onBlackCLK() {
   __state.$router.push("/DeviceModel/SystemData");
 }
-function addResponse(responseSecondary) {
+function addResponse(response) {
   __state.logging = false;
-  responseSecondary.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  response.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SystemData")) : response.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get error() {return error.value;},

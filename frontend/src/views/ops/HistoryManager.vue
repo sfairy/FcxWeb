@@ -232,38 +232,38 @@ function GetDbConfig() {
   });
 }
 function SetDbConfig() {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     historyRecordDbTypeRecord: Record<string, DynamicValue> = {
-      HistoryRecordDbType: componentInstanceSecondary.DbType,
-      PartitionType: componentInstanceSecondary.PartitionType,
-      OnceWriteHistoryCounts: componentInstanceSecondary.OnceWriteHistoryCounts,
-      TDengineHost: componentInstanceSecondary.td.TDengineHost,
-      TDenginePassWord: componentInstanceSecondary.td.TDenginePassWord,
-      TDenginePort: componentInstanceSecondary.td.TDenginePort,
-      TDengineUserName: componentInstanceSecondary.td.TDengineUserName,
-      ChickHousePort: componentInstanceSecondary.ChickHouse.ChickHousePort,
-      ChickHouseHost: componentInstanceSecondary.ChickHouse.ChickHouseHost,
-      ChickHouseUserName: componentInstanceSecondary.ChickHouse.ChickHouseUserName,
-      ChickHousePassWord: componentInstanceSecondary.ChickHouse.ChickHousePassWord,
-      ChickHouseDataBase: componentInstanceSecondary.ChickHouse.ChickHouseDataBase,
-      ChickHouseConnectTimeout: componentInstanceSecondary.ChickHouse.ChickHouseConnectTimeout,
-      ChickHouseReadTimeout: componentInstanceSecondary.ChickHouse.ChickHouseReadTimeout,
-      InfluxdbUrl: componentInstanceSecondary.Influxdb.InfluxdbUrl,
-      InfluxdbVersion: componentInstanceSecondary.Influxdb.InfluxdbVersion,
-      InfluxdbToken: componentInstanceSecondary.Influxdb.InfluxdbToken,
-      InfluxdbOrg: componentInstanceSecondary.Influxdb.InfluxdbOrg,
-      InfluxdbBucket: componentInstanceSecondary.Influxdb.InfluxdbBucket,
-      PGHost: componentInstanceSecondary.pg.PGHost,
-      PGPort: componentInstanceSecondary.pg.PGPort,
-      PGDbName: componentInstanceSecondary.pg.PGDbName,
-      PGUser: componentInstanceSecondary.pg.PGUser,
-      PGPassWord: componentInstanceSecondary.pg.PGPassWord
+      HistoryRecordDbType: componentInstance.DbType,
+      PartitionType: componentInstance.PartitionType,
+      OnceWriteHistoryCounts: componentInstance.OnceWriteHistoryCounts,
+      TDengineHost: componentInstance.td.TDengineHost,
+      TDenginePassWord: componentInstance.td.TDenginePassWord,
+      TDenginePort: componentInstance.td.TDenginePort,
+      TDengineUserName: componentInstance.td.TDengineUserName,
+      ChickHousePort: componentInstance.ChickHouse.ChickHousePort,
+      ChickHouseHost: componentInstance.ChickHouse.ChickHouseHost,
+      ChickHouseUserName: componentInstance.ChickHouse.ChickHouseUserName,
+      ChickHousePassWord: componentInstance.ChickHouse.ChickHousePassWord,
+      ChickHouseDataBase: componentInstance.ChickHouse.ChickHouseDataBase,
+      ChickHouseConnectTimeout: componentInstance.ChickHouse.ChickHouseConnectTimeout,
+      ChickHouseReadTimeout: componentInstance.ChickHouse.ChickHouseReadTimeout,
+      InfluxdbUrl: componentInstance.Influxdb.InfluxdbUrl,
+      InfluxdbVersion: componentInstance.Influxdb.InfluxdbVersion,
+      InfluxdbToken: componentInstance.Influxdb.InfluxdbToken,
+      InfluxdbOrg: componentInstance.Influxdb.InfluxdbOrg,
+      InfluxdbBucket: componentInstance.Influxdb.InfluxdbBucket,
+      PGHost: componentInstance.pg.PGHost,
+      PGPort: componentInstance.pg.PGPort,
+      PGDbName: componentInstance.pg.PGDbName,
+      PGUser: componentInstance.pg.PGUser,
+      PGPassWord: componentInstance.pg.PGPassWord
     };
   __state.Configuring = true;
-  systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 0 ? __message.success(componentInstanceSecondary.$t("DbBack.ConfigureSuccess")) : -3 == responseSecondary.data.code ? __message.error(componentInstanceSecondary.$t("DbBack.DbConnectError")) : __message.error(componentInstanceSecondary.$t("DbBack.ConfigureFailed"));
+  systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (response) {
+    response.data.code == 0 ? __message.success(componentInstance.$t("DbBack.ConfigureSuccess")) : -3 == response.data.code ? __message.error(componentInstance.$t("DbBack.DbConnectError")) : __message.error(componentInstance.$t("DbBack.ConfigureFailed"));
   }).finally(function () {
-    componentInstanceSecondary.Configuring = false;
+    componentInstance.Configuring = false;
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

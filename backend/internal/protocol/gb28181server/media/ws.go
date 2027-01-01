@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（ws.go）。
+// Package media —— FcxWeb 逆向还原（ws.go）。
 //
 // 极简 WebSocket 服务端（RFC6455 子集）：仅支持 HTTP/1.1 Upgrade、
 // 文本/二进制帧服务端写出与客户端关闭帧回收，满足 WS-FLV 分发需求。

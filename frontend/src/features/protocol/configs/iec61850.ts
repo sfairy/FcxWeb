@@ -77,7 +77,7 @@ export const iec61850NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig
     routePath: routes.IEC61850ImportNodeID
   },
   importTool: {
-    href: "https://www.ismctl.com/soft/IEDExplorer_0.80a.zip",
+    href: "https://www.fcxweb.com/soft/IEDExplorer_0.80a.zip",
     labelKey: "dataModel.opcuaModel.ImportTool"
   },
   exportName: "IEC61850数据模板",

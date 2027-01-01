@@ -1,4 +1,4 @@
-// Package common —— ISMServer 逆向还原（Common.go）。
+// Package common —— FcxWeb 逆向还原（Common.go）。
 // 保留pclntab确证的类型与骨架结构；函数实现见 Realtime.go / Historybuffer.go /
 // Historyleveldb.go / influx_helper.go。
 package common

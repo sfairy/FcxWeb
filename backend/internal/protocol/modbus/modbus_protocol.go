@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（ModbusProtocol.go）。
+// Package modbus —— FcxWeb 逆向还原（ModbusProtocol.go）。
 // Modbus 主站协议入口与客户端连接表：通道生命周期、连接表互斥访问、
 // 连接等待队列、重复地址检查与断连清理。
 package modbus

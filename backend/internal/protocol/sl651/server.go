@@ -1,4 +1,4 @@
-// Package sl651 —— ISMServer 逆向还原（Server.go）。
+// Package sl651 —— FcxWeb 逆向还原（Server.go）。
 package sl651
 
 import (

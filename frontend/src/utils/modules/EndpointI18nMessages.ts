@@ -261,9 +261,9 @@ var componentOptions: DynamicValue = {
     concurrency: ["最大并发数", "服务允许同时处理的最大请求数量。"],
     disableKeepalive: ["禁用长连接", "是否关闭 HTTP Keep-Alive。"],
     idleTimeout: ["空闲超时（秒）", "空闲连接保持的最长时间。"],
-    deviceUuid: ["设备 UUID", "ISM 目标设备的 UUID。"],
-    dataUuid: ["数据点 UUID", "ISM 目标数据点的 UUID。"],
-    dataUuids: ["数据点 UUID 列表", "选择一个或多个 ISM 数据点。"],
+    deviceUuid: ["设备 UUID", "FcxWeb 目标设备的 UUID。"],
+    dataUuid: ["数据点 UUID", "FcxWeb 目标数据点的 UUID。"],
+    dataUuids: ["数据点 UUID 列表", "选择一个或多个 FcxWeb 数据点。"],
     min: ["最小值", "低于该值时判定为质量异常；留空表示不限制。"],
     max: ["最大值", "高于该值时判定为质量异常；留空表示不限制。"]
   },
@@ -294,19 +294,19 @@ var componentOptions: DynamicValue = {
     "x/rabbitmqClient": {
       key: ["路由键", "RabbitMQ 路由键，支持消息和元数据变量。"]
     },
-    "ism/deviceOutput": {
+    "fcxweb/deviceOutput": {
       value: ["写入值或表达式", "支持 ${msg.value}、${metadata.key}；留空时转发当前消息。"]
     },
-    "ism/deviceBatchOutput": {
+    "fcxweb/deviceBatchOutput": {
       value: ["写入值或表达式", "支持 ${msg.value}、${msg.values[\"数据点UUID\"]} 和 ${metadata.key}。"]
     },
-    "ism/derivedDataOutput": {
+    "fcxweb/derivedDataOutput": {
       value: ["派生值或表达式", "支持 ${msg.value}、聚合字段和元数据表达式。"]
     },
-    "ism/writeAndConfirm": {
+    "fcxweb/writeAndConfirm": {
       value: ["命令值或表达式", "写入命令点的值，支持消息和元数据表达式。"]
     },
-    "ism/windowAggregate": {
+    "fcxweb/windowAggregate": {
       mode: ["窗口模式", "滑动窗口持续保留时段内样本；滚动窗口输出后清空样本。"]
     },
     "endpoint/opcua": {
@@ -947,23 +947,23 @@ function fromResult(itemValue?: DynamicValue) {
     return itemRecord[entryItem] || entryItem;
   }).join("");
 }
-function normalizeEndpointLocaleKey(currentFieldValue?: DynamicValue) {
-  var normalized = String(currentFieldValue || "").toLowerCase();
+function normalizeEndpointLocaleKey(fieldValue) {
+  var normalized = String(fieldValue || "").toLowerCase();
   if (normalized === "us" || normalized.startsWith("en")) return "US";
   if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
   return "CN";
 }
-function localizeEndpointText(currentFieldValue?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
-  currentFieldValue = normalizeEndpointLocaleKey(currentFieldValue);
-  if ("US" === currentFieldValue) return null == entryValue ? "" : String(entryValue);
+function localizeEndpointText(fieldValue2, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
+  fieldValue2 = normalizeEndpointLocaleKey(fieldValue2);
+  if ("US" === fieldValue2) return null == entryValue ? "" : String(entryValue);
   var selectedValue: DynamicValue = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
-  return "HK" === currentFieldValue ? fromResult(selectedValue) : selectedValue;
+  return "HK" === fieldValue2 ? fromResult(selectedValue) : selectedValue;
 }
 function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: DynamicValue, recordItem?: DynamicValue, inputValue?: DynamicValue) {
   dataValue = normalizeEndpointLocaleKey(dataValue);
   if ("US" === dataValue) {
-    var selectedValueSecondary: DynamicValue = "label" === inputValue ? recordItem.label : recordItem.desc;
-    return selectedValueSecondary && !/[\u3400-\u9fff]/.test(String(selectedValueSecondary)) ? selectedValueSecondary : "label" === inputValue ? function (recordData?: DynamicValue) {
+    var endpointMap = "label" === inputValue ? recordItem.label : recordItem.desc;
+    return endpointMap && !/[\u3400-\u9fff]/.test(String(endpointMap)) ? endpointMap : "label" === inputValue ? function (recordData?: DynamicValue) {
       var apiRecord: DynamicValue = {
         api: "API",
         authPemFile: "Auth PEM File",
@@ -995,9 +995,9 @@ function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: Dynamic
       });
     }(recordItem) : "";
   }
-  var selectedValueTertiary: DynamicValue = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
-  if (!selectedValueTertiary) return "";
-  var memberValue: DynamicValue = selectedValueTertiary["label" === inputValue ? 0 : 1];
+  var selectedValue = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
+  if (!selectedValue) return "";
+  var memberValue: DynamicValue = selectedValue["label" === inputValue ? 0 : 1];
   return "HK" === dataValue ? fromResult(memberValue) : memberValue;
 }
 export { localizeEndpointText };

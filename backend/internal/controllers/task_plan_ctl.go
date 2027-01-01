@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（TaskPlanCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（TaskPlanCtl.go）。
 // 任务计划 AI 辅助：cron 归一化与任务内容校验。
 package controllers
 

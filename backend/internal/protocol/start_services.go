@@ -1,4 +1,4 @@
-// Package protocol —— ISMServer 逆向还原（StartServices.go）。
+// Package protocol —— FcxWeb 逆向还原（StartServices.go）。
 // 协议层统一入口：全部协议采集的启动/停止/基础设施与角色监视。
 package protocol
 

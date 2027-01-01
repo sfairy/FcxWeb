@@ -274,7 +274,7 @@ var itemList: DynamicValue[] = [{
     value: "/FlowManager"
   }, {
     label: "account.settings.roleManager.menuLabels.scripts",
-    value: "/ISMScripts"
+    value: "/FcxWebScripts"
   }, {
     label: "account.settings.roleManager.menuLabels.aiGenerate",
     value: "/AIGenerate"
@@ -317,8 +317,8 @@ var itemList: DynamicValue[] = [{
       label: "account.settings.roleManager.menuLabels.network",
       value: "/Network/SystemNetwork"
     }, {
-      label: "account.settings.roleManager.menuLabels.ismNetwork",
-      value: "/Network/ISMNetwork"
+      label: "account.settings.roleManager.menuLabels.fcxwebNetwork",
+      value: "/Network/FcxWebNetwork"
     }]
   }, {
     label: "account.settings.roleManager.menuLabels.database",
@@ -391,8 +391,8 @@ function fromResult(itemValue?: DynamicValue) {
   for (var valueSet = new Set(itemValue), flagValue = true; flagValue;) {
     flagValue = false;
     Array.from(valueSet).forEach(function (entryItem?: DynamicValue) {
-      (settingUserManagerRecord[entryItem] || []).forEach(function (entryItemSecondary?: DynamicValue) {
-        valueSet.has(entryItemSecondary) || (valueSet.add(entryItemSecondary), flagValue = true);
+      (settingUserManagerRecord[entryItem] || []).forEach(function (entryItem) {
+        valueSet.has(entryItem) || (valueSet.add(entryItem), flagValue = true);
       });
     });
   }
@@ -442,8 +442,8 @@ function loadMenuScope() {
       localValue = itemList;
     if ((selectedValue.code == 0 || selectedValue.code == 200) && selectedValue.configured && Array.isArray(selectedValue.menus) && selectedValue.menus.length > 0) {
       var resultRecord: DynamicValue = {};
-      selectedValue.menus.forEach(function (entryItemTertiary?: DynamicValue) {
-        resultRecord[entryItemTertiary] = true;
+      selectedValue.menus.forEach(function (entryItem) {
+        resultRecord[entryItem] = true;
       });
       localValue = componentInstance.filterPermissionsByWhitelist(itemList, resultRecord);
     }
@@ -459,44 +459,44 @@ function loadMenuScope() {
     componentInstance.menuScopeReady = true;
   });
 }
-function filterPermissionsByWhitelist(currentFieldValue, entryValue) {
-  var componentInstanceSecondary = __state,
+function filterPermissionsByWhitelist(fieldValue, entryValue) {
+  var componentInstance = __state,
     secondaryUuidList: DynamicValue[] = [];
-  return (currentFieldValue || []).forEach(function (entryItemQuaternary?: DynamicValue) {
-    var selectedValueSecondary = entryItemQuaternary.children && entryItemQuaternary.children.length ? componentInstanceSecondary.filterPermissionsByWhitelist(entryItemQuaternary.children, entryValue) : [];
-    if (entryValue[entryItemQuaternary.value] || selectedValueSecondary.length > 0) {
-      var computedValue = mergeRecords({}, entryItemQuaternary);
-      entryItemQuaternary.children && entryItemQuaternary.children.length ? computedValue.children = selectedValueSecondary : delete computedValue.children;
+  return (fieldValue || []).forEach(function (entryItem) {
+    var endpointMap = entryItem.children && entryItem.children.length ? componentInstance.filterPermissionsByWhitelist(entryItem.children, entryValue) : [];
+    if (entryValue[entryItem.value] || endpointMap.length > 0) {
+      var computedValue = mergeRecords({}, entryItem);
+      entryItem.children && entryItem.children.length ? computedValue.children = endpointMap : delete computedValue.children;
       secondaryUuidList.push(computedValue);
     }
   }), secondaryUuidList;
 }
 function buildPermissionTree(mapValue) {
-  var componentInstanceTertiary = __state;
-  return mapValue.map(function (entryItemQuinary?: DynamicValue) {
-    return mergeRecords(mergeRecords({}, entryItemQuinary), {}, {
-      displayLabel: componentInstanceTertiary.$t(entryItemQuinary.label),
-      children: entryItemQuinary.children ? componentInstanceTertiary.buildPermissionTree(entryItemQuinary.children) : void 0
+  var componentInstance = __state;
+  return mapValue.map(function (entryItem) {
+    return mergeRecords(mergeRecords({}, entryItem), {}, {
+      displayLabel: componentInstance.$t(entryItem.label),
+      children: entryItem.children ? componentInstance.buildPermissionTree(entryItem.children) : void 0
     });
   });
 }
-function buildPermissionLabelMap(forEachValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceQuaternary = __state,
-    selectedValueTertiary = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-  return forEachValue.forEach(function (entryItemSenary?: DynamicValue) {
-    selectedValueTertiary[entryItemSenary.value] = entryItemSenary.label;
-    entryItemSenary.children && entryItemSenary.children.length > 0 && componentInstanceQuaternary.buildPermissionLabelMap(entryItemSenary.children, selectedValueTertiary);
-  }), selectedValueTertiary;
+function buildPermissionLabelMap(forEachValue) {
+  var componentInstance = __state,
+    selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+  return forEachValue.forEach(function (entryItem) {
+    selectedValue[entryItem.value] = entryItem.label;
+    entryItem.children && entryItem.children.length > 0 && componentInstance.buildPermissionLabelMap(entryItem.children, selectedValue);
+  }), selectedValue;
 }
 function GetRoleList() {
-  var componentInstanceQuinary = __state;
-  componentInstanceQuinary.roleList = [];
-  componentInstanceQuinary.messageShowLoad = true;
-  systemApi.systemRolesList().then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 0 && (componentInstanceQuinary.roleList = responseSecondary.data.list);
+  var componentInstance = __state;
+  componentInstance.roleList = [];
+  componentInstance.messageShowLoad = true;
+  systemApi.systemRolesList().then(function (response) {
+    response.data.code == 0 && (componentInstance.roleList = response.data.list);
   }).finally(function () {
-    componentInstanceQuinary.messageShowLoad = false;
-    componentInstanceQuinary.refIconLoading = false;
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
 function getRoleColor(dataValue) {
@@ -507,21 +507,21 @@ function getRoleColor(dataValue) {
   } as Record<string, DynamicValue>)[dataValue] || "orange";
 }
 function showAddModal() {
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   __state.isEdit = false;
   __state.currentRole = {};
   __state.roleModalVisible = true;
   __nextTick(function () {
-    componentInstanceSenary.roleForm.resetFields();
+    componentInstance.roleForm.resetFields();
   });
 }
 function showEditModal(roleIdValue) {
-  var componentInstanceSeptenary = __state;
+  var componentInstance = __state;
   __state.isEdit = true;
   __state.currentRole = mergeRecords({}, roleIdValue);
   __state.roleModalVisible = true;
   __nextTick(function () {
-    componentInstanceSeptenary.roleForm.setFieldsValue({
+    componentInstance.roleForm.setFieldsValue({
       RoleId: roleIdValue.RoleId,
       RoleName: roleIdValue.RoleName,
       Description: roleIdValue.Description
@@ -529,165 +529,165 @@ function showEditModal(roleIdValue) {
   });
 }
 function handleRoleSubmit() {
-  var componentInstanceOctonary = __state;
+  var componentInstance = __state;
   __state.roleForm.validateFields(function (optionValue?: DynamicValue, itemIndex?: DynamicValue) {
     if (!optionValue) {
-      componentInstanceOctonary.submitLoading = true;
+      componentInstance.submitLoading = true;
       var roleIdRecord: Record<string, DynamicValue> = {
         RoleId: itemIndex.RoleId,
         RoleName: itemIndex.RoleName,
         Description: itemIndex.Description || ""
       };
-      (componentInstanceOctonary.isEdit ? systemApi.systemRoleEdit : systemApi.systemRoleAdd)(roleIdRecord).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 200 || responseTertiary.data.code == 0 ? (__message.success(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editSuccess") : componentInstanceOctonary.$t("account.settings.roleManager.addSuccess")), componentInstanceOctonary.roleModalVisible = false, componentInstanceOctonary.GetRoleList()) : responseTertiary.data.code == 1009 ? __message.error(componentInstanceOctonary.$t("account.settings.roleManager.roleExist")) : __message.error(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editFailed") : componentInstanceOctonary.$t("account.settings.roleManager.addFailed"));
+      (componentInstance.isEdit ? systemApi.systemRoleEdit : systemApi.systemRoleAdd)(roleIdRecord).then(function (response) {
+        response.data.code == 200 || response.data.code == 0 ? (__message.success(componentInstance.isEdit ? componentInstance.$t("account.settings.roleManager.editSuccess") : componentInstance.$t("account.settings.roleManager.addSuccess")), componentInstance.roleModalVisible = false, componentInstance.GetRoleList()) : response.data.code == 1009 ? __message.error(componentInstance.$t("account.settings.roleManager.roleExist")) : __message.error(componentInstance.isEdit ? componentInstance.$t("account.settings.roleManager.editFailed") : componentInstance.$t("account.settings.roleManager.addFailed"));
       }).catch(function () {
-        __message.error(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editFailed") : componentInstanceOctonary.$t("account.settings.roleManager.addFailed"));
+        __message.error(componentInstance.isEdit ? componentInstance.$t("account.settings.roleManager.editFailed") : componentInstance.$t("account.settings.roleManager.addFailed"));
       }).finally(function () {
-        componentInstanceOctonary.submitLoading = false;
+        componentInstance.submitLoading = false;
       });
     }
   });
 }
-function RoleDel(roleIdValueSecondary) {
-  var componentInstanceNonary = __state,
-    roleIdRecordSecondary: Record<string, DynamicValue> = {
-      RoleId: roleIdValueSecondary.RoleId
+function RoleDel(roleIdValue) {
+  var componentInstance = __state,
+    roleIdRecord = {
+      RoleId: roleIdValue.RoleId
     };
-  componentInstanceNonary.messageShowLoad = true;
-  systemApi.systemRoleDel(roleIdRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 200 || responseQuaternary.data.code == 0 ? componentInstanceNonary.GetRoleList() : responseQuaternary.data.code == 1011 ? __message.error(componentInstanceNonary.$t("account.settings.roleManager.roleUserBound")) : __message.error(componentInstanceNonary.$t("account.settings.roleManager.delFailed"));
+  componentInstance.messageShowLoad = true;
+  systemApi.systemRoleDel(roleIdRecord).then(function (response) {
+    response.data.code == 200 || response.data.code == 0 ? componentInstance.GetRoleList() : response.data.code == 1011 ? __message.error(componentInstance.$t("account.settings.roleManager.roleUserBound")) : __message.error(componentInstance.$t("account.settings.roleManager.delFailed"));
   }).finally(function () {
-    componentInstanceNonary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
-function showPermissionModal(roleIdValueTertiary) {
-  var componentInstanceDenary = __state;
-  componentInstanceDenary.currentRole = mergeRecords({}, roleIdValueTertiary);
-  componentInstanceDenary.checkedKeys = [];
-  componentInstanceDenary.selectedMenuKey = "";
-  componentInstanceDenary.operationPermissions = {};
-  componentInstanceDenary.permissionModalVisible = true;
-  componentInstanceDenary.permissionLoading = true;
-  var selectedValueQuaternary = "Admin" === roleIdValueTertiary.RoleId ? componentInstanceDenary.fullMenuPermissions : componentInstanceDenary.scopedMenuPermissions;
-  componentInstanceDenary.allMenuPermissions = selectedValueQuaternary;
-  componentInstanceDenary.permissionLabelMap = componentInstanceDenary.buildPermissionLabelMap(selectedValueQuaternary);
-  componentInstanceDenary.permissionTree = componentInstanceDenary.buildPermissionTree(selectedValueQuaternary);
+function showPermissionModal(roleIdValue) {
+  var componentInstance = __state;
+  componentInstance.currentRole = mergeRecords({}, roleIdValue);
+  componentInstance.checkedKeys = [];
+  componentInstance.selectedMenuKey = "";
+  componentInstance.operationPermissions = {};
+  componentInstance.permissionModalVisible = true;
+  componentInstance.permissionLoading = true;
+  var selectedValue = "Admin" === roleIdValue.RoleId ? componentInstance.fullMenuPermissions : componentInstance.scopedMenuPermissions;
+  componentInstance.allMenuPermissions = selectedValue;
+  componentInstance.permissionLabelMap = componentInstance.buildPermissionLabelMap(selectedValue);
+  componentInstance.permissionTree = componentInstance.buildPermissionTree(selectedValue);
   systemApi.systemRolePermissions({
-    RoleId: roleIdValueTertiary.RoleId
-  }).then(function (responseQuinary?: DynamicValue) {
-    responseQuinary.data.code == 0 && (componentInstanceDenary.checkedKeys = (responseQuinary.data.permissions || []).filter(function (entryItemSeptenary?: DynamicValue) {
-      return Object.prototype.hasOwnProperty.call(componentInstanceDenary.permissionLabelMap, entryItemSeptenary);
-    }), componentInstanceDenary.operationPermissions = responseQuinary.data.operationPermissions || {}, componentInstanceDenary.ensureCheckedOperationPermissions(), componentInstanceDenary.selectedMenuKey = componentInstanceDenary.checkedKeys.length > 0 ? componentInstanceDenary.checkedKeys[0] : "");
+    RoleId: roleIdValue.RoleId
+  }).then(function (response) {
+    response.data.code == 0 && (componentInstance.checkedKeys = (response.data.permissions || []).filter(function (entryItem) {
+      return Object.prototype.hasOwnProperty.call(componentInstance.permissionLabelMap, entryItem);
+    }), componentInstance.operationPermissions = response.data.operationPermissions || {}, componentInstance.ensureCheckedOperationPermissions(), componentInstance.selectedMenuKey = componentInstance.checkedKeys.length > 0 ? componentInstance.checkedKeys[0] : "");
   }).catch(function () {
-    __message.error(componentInstanceDenary.$t("account.settings.roleManager.loadPermissionFailed"));
+    __message.error(componentInstance.$t("account.settings.roleManager.loadPermissionFailed"));
   }).finally(function () {
-    componentInstanceDenary.permissionLoading = false;
+    componentInstance.permissionLoading = false;
   });
 }
 function handlePermissionSubmit() {
-  var componentInstanceAuxiliary = __state;
-  componentInstanceAuxiliary.submitLoading = true;
-  componentInstanceAuxiliary.ensureCheckedOperationPermissions();
-  var roleIdRecordTertiary: Record<string, DynamicValue> = {
-    RoleId: componentInstanceAuxiliary.currentRole.RoleId,
-    Permissions: componentInstanceAuxiliary.getCheckedMenuRoutes(),
-    OperationPermissions: componentInstanceAuxiliary.getCheckedOperationPermissions()
+  var componentInstance = __state;
+  componentInstance.submitLoading = true;
+  componentInstance.ensureCheckedOperationPermissions();
+  var roleIdRecord = {
+    RoleId: componentInstance.currentRole.RoleId,
+    Permissions: componentInstance.getCheckedMenuRoutes(),
+    OperationPermissions: componentInstance.getCheckedOperationPermissions()
   };
-  systemApi.systemRoleUpdatePermissions(roleIdRecordTertiary).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 200 || responseSenary.data.code == 0 ? (__message.success(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstanceAuxiliary.permissionModalVisible = false) : __message.error(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionFailed"));
+  systemApi.systemRoleUpdatePermissions(roleIdRecord).then(function (response) {
+    response.data.code == 200 || response.data.code == 0 ? (__message.success(componentInstance.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstance.permissionModalVisible = false) : __message.error(componentInstance.$t("account.settings.roleManager.updatePermissionFailed"));
   }).catch(function () {
-    __message.error(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionFailed"));
+    __message.error(componentInstance.$t("account.settings.roleManager.updatePermissionFailed"));
   }).finally(function () {
-    componentInstanceAuxiliary.submitLoading = false;
+    componentInstance.submitLoading = false;
   });
 }
-function showDevicePermissionModal(roleIdValueQuaternary) {
-  __state.currentRole = mergeRecords({}, roleIdValueQuaternary);
+function showDevicePermissionModal(roleIdValue) {
+  __state.currentRole = mergeRecords({}, roleIdValue);
   __state.checkedDeviceKeys = [];
   __state.devicePermissionTree = [];
   __state.devicePermissionModalVisible = true;
   __state.devicePermissionLoading = true;
-  var componentInstanceAlternate = __state;
+  var componentInstance = __state;
   Promise.all([systemApi.systemRolePermissions({
-    RoleId: roleIdValueQuaternary.RoleId
+    RoleId: roleIdValue.RoleId
   }), monitorApi.monitorTree()]).then(function (inputValue?: DynamicValue) {
-    var computedValueSecondary = toPair(inputValue, 2),
-      memberValue = computedValueSecondary[0],
-      memberValueSecondary = computedValueSecondary[1];
-    memberValue.data.code == 0 && (componentInstanceAlternate.checkedDeviceKeys = memberValue.data.devicePermissions || []);
-    componentInstanceAlternate.devicePermissionTree = componentInstanceAlternate.normalizeDeviceTree(memberValueSecondary.data.list || []);
+    var computedValue = toPair(inputValue, 2),
+      memberValue = computedValue[0],
+      memberValue2 = computedValue[1];
+    memberValue.data.code == 0 && (componentInstance.checkedDeviceKeys = memberValue.data.devicePermissions || []);
+    componentInstance.devicePermissionTree = componentInstance.normalizeDeviceTree(memberValue2.data.list || []);
   }).catch(function () {
-    __message.error(componentInstanceAlternate.$t("account.settings.roleManager.loadPermissionFailed"));
+    __message.error(componentInstance.$t("account.settings.roleManager.loadPermissionFailed"));
   }).finally(function () {
-    componentInstanceAlternate.devicePermissionLoading = false;
+    componentInstance.devicePermissionLoading = false;
   });
 }
 function handleDevicePermissionSubmit() {
-  var componentInstanceBackup = __state;
-  componentInstanceBackup.devicePermissionSubmitLoading = true;
-  var roleIdRecordQuaternary: Record<string, DynamicValue> = {
-    RoleId: componentInstanceBackup.currentRole.RoleId,
-    DevicePermissions: componentInstanceBackup.getCheckedDevicePermissions()
+  var componentInstance = __state;
+  componentInstance.devicePermissionSubmitLoading = true;
+  var roleIdRecord = {
+    RoleId: componentInstance.currentRole.RoleId,
+    DevicePermissions: componentInstance.getCheckedDevicePermissions()
   };
-  systemApi.systemRoleUpdateDevicePermissions(roleIdRecordQuaternary).then(function (responseSeptenary?: DynamicValue) {
-    responseSeptenary.data.code == 200 || responseSeptenary.data.code == 0 ? (__message.success(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstanceBackup.devicePermissionModalVisible = false) : __message.error(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionFailed"));
+  systemApi.systemRoleUpdateDevicePermissions(roleIdRecord).then(function (response) {
+    response.data.code == 200 || response.data.code == 0 ? (__message.success(componentInstance.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstance.devicePermissionModalVisible = false) : __message.error(componentInstance.$t("account.settings.roleManager.updatePermissionFailed"));
   }).catch(function () {
-    __message.error(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionFailed"));
+    __message.error(componentInstance.$t("account.settings.roleManager.updatePermissionFailed"));
   }).finally(function () {
-    componentInstanceBackup.devicePermissionSubmitLoading = false;
+    componentInstance.devicePermissionSubmitLoading = false;
   });
 }
 function handleDeviceCheck(resultValue) {
   __state.checkedDeviceKeys = resultValue;
 }
-function normalizeDeviceTree(mapValueSecondary) {
+function normalizeDeviceTree(mapValue) {
   var cachedComponentState = __state;
-  return Array.isArray(mapValueSecondary) ? mapValueSecondary.map(function (entryItemOctonary?: DynamicValue) {
-    var normalizeDeviceTreeValue = cachedComponentState.normalizeDeviceTree(entryItemOctonary.children || []),
-      selectedValueQuinary = entryItemOctonary.value && entryItemOctonary.value.type === 1;
-    return mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
-      disabled: !selectedValueQuinary,
-      disableCheckbox: !selectedValueQuinary,
+  return Array.isArray(mapValue) ? mapValue.map(function (entryItem) {
+    var normalizeDeviceTreeValue = cachedComponentState.normalizeDeviceTree(entryItem.children || []),
+      selectedValue = entryItem.value && entryItem.value.type === 1;
+    return mergeRecords(mergeRecords({}, entryItem), {}, {
+      disabled: !selectedValue,
+      disableCheckbox: !selectedValue,
       children: normalizeDeviceTreeValue
     });
   }) : [];
 }
 function getCheckedDevicePermissions() {
-  var componentInstanceCandidate = __state;
-  return __state.checkedDeviceKeys.filter(function (entryItemNonary?: DynamicValue) {
-    return componentInstanceCandidate.findDeviceNode(componentInstanceCandidate.devicePermissionTree, entryItemNonary);
+  var componentInstance = __state;
+  return __state.checkedDeviceKeys.filter(function (entryItem) {
+    return componentInstance.findDeviceNode(componentInstance.devicePermissionTree, entryItem);
   });
 }
 function findDeviceNode(cellValue, rowValue) {
-  var currentFieldValueSecondary: DynamicValue,
-    computedValueTertiary = createIterator(cellValue);
+  var fieldValue2,
+    computedValue = createIterator(cellValue);
   try {
-    for (computedValueTertiary.s(); !(currentFieldValueSecondary = computedValueTertiary.n()).done;) {
-      var fieldValue = currentFieldValueSecondary.value;
+    for (computedValue.s(); !(fieldValue2 = computedValue.n()).done;) {
+      var fieldValue = fieldValue2.value;
       if (fieldValue.key === rowValue && fieldValue.value && fieldValue.value.type === 1) return true;
       if (fieldValue.children && __state.findDeviceNode(fieldValue.children, rowValue)) return true;
     }
-  } catch (currentFieldValueTertiary: DynamicValue) {
-    computedValueTertiary.e(currentFieldValueTertiary);
+  } catch (fieldValue) {
+    computedValue.e(fieldValue);
   } finally {
-    computedValueTertiary.f();
+    computedValue.f();
   }
   return false;
 }
 function handleMenuSelect(lengthValue) {
   lengthValue && lengthValue.length > 0 && (__state.selectedMenuKey = lengthValue[0]);
 }
-function handleMenuCheck(lengthValueSecondary, nodeValue) {
-  __state.checkedKeys = lengthValueSecondary;
-  nodeValue && nodeValue.node && nodeValue.node.eventKey ? __state.selectedMenuKey = nodeValue.node.eventKey : !__state.selectedMenuKey && lengthValueSecondary.length > 0 && (__state.selectedMenuKey = lengthValueSecondary[0]);
-  __state.selectedMenuKey && -1 === lengthValueSecondary.indexOf(__state.selectedMenuKey) && (__state.selectedMenuKey = lengthValueSecondary.length > 0 ? lengthValueSecondary[0] : "");
+function handleMenuCheck(lengthValue, nodeValue) {
+  __state.checkedKeys = lengthValue;
+  nodeValue && nodeValue.node && nodeValue.node.eventKey ? __state.selectedMenuKey = nodeValue.node.eventKey : !__state.selectedMenuKey && lengthValue.length > 0 && (__state.selectedMenuKey = lengthValue[0]);
+  __state.selectedMenuKey && -1 === lengthValue.indexOf(__state.selectedMenuKey) && (__state.selectedMenuKey = lengthValue.length > 0 ? lengthValue[0] : "");
   __state.ensureCheckedOperationPermissions();
 }
 function getMenuOperations(payloadValue) {
   return __state.operationPermissions[payloadValue] || ["view"];
 }
-function getOperationOptions(fieldValueSecondary) {
-  var itemListTertiary: DynamicValue[] = [{
+function getOperationOptions(fieldValue) {
+  var aiProviders = [{
     label: __state.$t("account.settings.roleManager.operationView"),
     value: "view"
   }, {
@@ -700,42 +700,42 @@ function getOperationOptions(fieldValueSecondary) {
     label: __state.$t("account.settings.roleManager.operationDelete"),
     value: "delete"
   }];
-  return "/DataRecipe" === fieldValueSecondary && (itemListTertiary.push({
+  return "/DataRecipe" === fieldValue && (aiProviders.push({
     label: __state.$t("account.settings.roleManager.operationExecute"),
     value: "execute"
-  }), itemListTertiary.push({
+  }), aiProviders.push({
     label: __state.$t("account.settings.roleManager.operationApprove"),
     value: "approve"
-  })), itemListTertiary;
+  })), aiProviders;
 }
-function getMenuLabel(fieldValueTertiary) {
-  var value11Value = __state.permissionLabelMap[fieldValueTertiary];
-  return value11Value ? __state.$t(value11Value) : fieldValueTertiary;
+function getMenuLabel(fieldValue) {
+  var value11Value = __state.permissionLabelMap[fieldValue];
+  return value11Value ? __state.$t(value11Value) : fieldValue;
 }
-function updateMenuOperations(fieldValueQuaternary, lengthValueTertiary) {
-  var selectedValueSenary = lengthValueTertiary.length > 0 ? lengthValueTertiary : ["view"];
-  __state.operationPermissions = mergeRecords(mergeRecords({}, __state.operationPermissions), {}, copyProperties({}, fieldValueQuaternary, selectedValueSenary));
+function updateMenuOperations(fieldValue, lengthValue) {
+  var selectedValue = lengthValue.length > 0 ? lengthValue : ["view"];
+  __state.operationPermissions = mergeRecords(mergeRecords({}, __state.operationPermissions), {}, copyProperties({}, fieldValue, selectedValue));
 }
 function ensureCheckedOperationPermissions() {
-  var computedValueQuaternary = mergeRecords({}, __state.operationPermissions);
-  __state.checkedKeys.forEach(function (entryItemDenary?: DynamicValue) {
-    computedValueQuaternary[entryItemDenary] && computedValueQuaternary[entryItemDenary].length !== 0 || (computedValueQuaternary[entryItemDenary] = ["view"]);
+  var computedValue = mergeRecords({}, __state.operationPermissions);
+  __state.checkedKeys.forEach(function (entryItem) {
+    computedValue[entryItem] && computedValue[entryItem].length !== 0 || (computedValue[entryItem] = ["view"]);
   });
-  __state.operationPermissions = computedValueQuaternary;
+  __state.operationPermissions = computedValue;
 }
 function getCheckedOperationPermissions() {
-  var componentInstanceCaptured = __state,
-    resultRecordSecondary: Record<string, DynamicValue> = {};
-  return __state.checkedKeys.forEach(function (entryItemAuxiliary?: DynamicValue) {
-    resultRecordSecondary[entryItemAuxiliary] = componentInstanceCaptured.operationPermissions[entryItemAuxiliary] && componentInstanceCaptured.operationPermissions[entryItemAuxiliary].length > 0 ? componentInstanceCaptured.operationPermissions[entryItemAuxiliary] : ["view"];
-  }), fromResult(__state.checkedKeys).forEach(function (entryItemAlternate?: DynamicValue) {
-    if (!resultRecordSecondary[entryItemAlternate]) {
-      var findValue = Object.keys(settingUserManagerRecord).find(function (entryItemBackup?: DynamicValue) {
-        return -1 !== (settingUserManagerRecord[entryItemBackup] || []).indexOf(entryItemAlternate) && resultRecordSecondary[entryItemBackup];
+  var componentInstance = __state,
+    resultRecord = {};
+  return __state.checkedKeys.forEach(function (entryItem) {
+    resultRecord[entryItem] = componentInstance.operationPermissions[entryItem] && componentInstance.operationPermissions[entryItem].length > 0 ? componentInstance.operationPermissions[entryItem] : ["view"];
+  }), fromResult(__state.checkedKeys).forEach(function (entryItem) {
+    if (!resultRecord[entryItem]) {
+      var findValue = Object.keys(settingUserManagerRecord).find(function (entryItem) {
+        return -1 !== (settingUserManagerRecord[entryItem] || []).indexOf(entryItem) && resultRecord[entryItem];
       });
-      resultRecordSecondary[entryItemAlternate] = findValue ? toArray(resultRecordSecondary[findValue]) : ["view"];
+      resultRecord[entryItem] = findValue ? toArray(resultRecord[findValue]) : ["view"];
     }
-  }), resultRecordSecondary;
+  }), resultRecord;
 }
 function getCheckedMenuRoutes() {
   return fromResult(__state.checkedKeys);

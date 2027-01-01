@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（ProjectCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（ProjectCtl.go）。
 // 项目辅助：资产路径收集、zip 包读写、项目数据访问校验。
 package controllers
 

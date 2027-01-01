@@ -341,8 +341,8 @@ function integerOrDefault(trimValue, itemValue) {
   var numericValue = Number(trimValue);
   return Number.isInteger(numericValue) ? numericValue : itemValue;
 }
-function requiredNumber(trimValueSecondary) {
-  return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
+function requiredNumber(trimValue) {
+  return null == trimValue || "string" == typeof trimValue && "" === trimValue.trim() ? NaN : Number(trimValue);
 }
 function resize() {
   __state.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
@@ -412,11 +412,11 @@ function close() {
 function back() {
   __state.$router.push("/DeviceModel/COMLIModel");
 }
-function areaChanged(fieldValueSecondary) {
-  fieldValueSecondary === 0 ? (__state.form.type = "BIT", __state.form.bit = 0, __state.form.endian = "", __state.form.conversionExpression = "") : __state.availableTypes.includes(__state.form.type) ? "BIT" === __state.form.type && (__state.form.auth = "ReadOnly") : (__state.form.type = "INT16", __state.form.endian = "L");
+function areaChanged(fieldValue) {
+  fieldValue === 0 ? (__state.form.type = "BIT", __state.form.bit = 0, __state.form.endian = "", __state.form.conversionExpression = "") : __state.availableTypes.includes(__state.form.type) ? "BIT" === __state.form.type && (__state.form.auth = "ReadOnly") : (__state.form.type = "INT16", __state.form.endian = "L");
 }
-function typeChanged(currentFieldValue) {
-  "BIT" === currentFieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === currentFieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentFieldValue) ? "LL" : "L";
+function typeChanged(fieldValue) {
+  "BIT" === fieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === fieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(fieldValue) ? "LL" : "L";
 }
 function authText(fieldValue) {
   return __state.$t(({
@@ -430,7 +430,7 @@ function addressText(recordData) {
   return recordData.area === 1 && "BIT" === recordData.type && (derivedList += ".".concat(recordData.bit)), recordData.endian && (derivedList += "#".concat(recordData.endian)), "STRING" === recordData.type && (derivedList += ".".concat(recordData.stringLength).concat(recordData.stringMode)), derivedList;
 }
 function payload() {
-  var selectedValueSecondary = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
+  var endpointMap = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
   return {
     name: String(__state.form.name || "").trim(),
     station: Number(__state.form.station),
@@ -450,9 +450,9 @@ function payload() {
     AlarmMessage: __state.alarmStatus ? String(__state.form.AlarmMessage || "").trim() : "",
     AlarmClearMessage: __state.alarmStatus ? String(__state.form.AlarmClearMessage || "").trim() : "",
     record: __state.recordStatus ? 1 : 0,
-    RecordType: selectedValueSecondary,
-    recordInterval: __state.recordStatus && selectedValueSecondary === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
-    RecordDataCharge: __state.recordStatus && [0, 3].includes(selectedValueSecondary) ? String(__state.form.RecordDataCharge || "").trim() : "",
+    RecordType: endpointMap,
+    recordInterval: __state.recordStatus && endpointMap === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
+    RecordDataCharge: __state.recordStatus && [0, 3].includes(endpointMap) ? String(__state.form.RecordDataCharge || "").trim() : "",
     Description: String(__state.form.Description || "").trim()
   };
 }
@@ -469,8 +469,8 @@ function valid(recordItem) {
   var normalizedText = String(recordItem.conversionExpression || "").trim();
   if (normalizedText) {
     var matchValue = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
-      selectedValueTertiary = matchValue ? Number(matchValue[2]) : NaN;
-    if (!__state.numericType || !matchValue || !Number.isFinite(selectedValueTertiary) || "/" === matchValue[1] && selectedValueTertiary === 0 || "*" === matchValue[1] && selectedValueTertiary === 0 && "ReadOnly" !== recordItem.auth) return false;
+      selectedValue = matchValue ? Number(matchValue[2]) : NaN;
+    if (!__state.numericType || !matchValue || !Number.isFinite(selectedValue) || "/" === matchValue[1] && selectedValue === 0 || "*" === matchValue[1] && selectedValue === 0 && "ReadOnly" !== recordItem.auth) return false;
   }
   if (recordItem.alarm === 1 && (!Number.isInteger(recordItem.alarmLevel) || recordItem.alarmLevel < 0 || recordItem.alarmLevel > 4 || !recordItem.AlarmMessage)) return false;
   if (recordItem.record === 1) {
@@ -481,77 +481,77 @@ function valid(recordItem) {
   return true;
 }
 function save() {
-  var componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueSecondary = componentInstanceSecondary.payload(), componentInstanceSecondary.valid(currentFieldValueSecondary)) {
+          if (fieldValue = componentInstance.payload(), componentInstance.valid(fieldValue)) {
             loopCursor.next = 4;
             break;
           }
-          return __message.error(componentInstanceSecondary.$t("comli.invalidPoint")), loopCursor.abrupt("return");
+          return __message.error(componentInstance.$t("comli.invalidPoint")), loopCursor.abrupt("return");
         case 4:
-          return componentInstanceSecondary.submitting = true, loopCursor.prev = 5, currentFieldValueTertiary = componentInstanceSecondary.editing ? comliApi.editCOMLIData({
-            muid: componentInstanceSecondary.$route.params.uid,
-            uuid: componentInstanceSecondary.form.uuid,
-            data: currentFieldValueSecondary
-          }) : comliApi.addCOMLIData(currentFieldValueSecondary), loopCursor.next = 9, currentFieldValueTertiary;
+          return componentInstance.submitting = true, loopCursor.prev = 5, fieldValue2 = componentInstance.editing ? comliApi.editCOMLIData({
+            muid: componentInstance.$route.params.uid,
+            uuid: componentInstance.form.uuid,
+            data: fieldValue
+          }) : comliApi.addCOMLIData(fieldValue), loopCursor.next = 9, fieldValue2;
         case 9:
-          if (currentFieldValueQuaternary = loopCursor.sent, currentFieldValueQuinary = componentInstanceSecondary.editing ? 200 : 2002, currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.code === currentFieldValueQuinary) {
+          if (fieldValue3 = loopCursor.sent, fieldValue4 = componentInstance.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
             loopCursor.next = 14;
             break;
           }
-          return __message.error(currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.msg || componentInstanceSecondary.$t("comli.saveFailed")), loopCursor.abrupt("return");
+          return __message.error(fieldValue3.data && fieldValue3.data.msg || componentInstance.$t("comli.saveFailed")), loopCursor.abrupt("return");
         case 14:
-          return componentInstanceSecondary.visible = false, __message.success(componentInstanceSecondary.$t("comli.saveSuccess")), loopCursor.next = 18, componentInstanceSecondary.load();
+          return componentInstance.visible = false, __message.success(componentInstance.$t("comli.saveSuccess")), loopCursor.next = 18, componentInstance.load();
         case 18:
           loopCursor.next = 23;
           break;
         case 20:
           loopCursor.prev = 20;
           loopCursor.t0 = loopCursor.catch(5);
-          __message.error(componentInstanceSecondary.$t("comli.saveFailed"));
+          __message.error(componentInstance.$t("comli.saveFailed"));
         case 23:
-          return loopCursor.prev = 23, componentInstanceSecondary.submitting = false, loopCursor.finish(23);
+          return loopCursor.prev = 23, componentInstance.submitting = false, loopCursor.finish(23);
         case 26:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[5, 20, 23, 26]]);
+    }, resolveValue, null, [[5, 20, 23, 26]]);
   }))();
 }
 function remove(entryValue) {
-  var componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentFieldValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorSecondary.prev = 0, loopCursorSecondary.next = 3, comliApi.delCOMLIData({
+          return loopCursor.prev = 0, loopCursor.next = 3, comliApi.delCOMLIData({
             uuid: entryValue
           });
         case 3:
-          if ((currentFieldValueSenary = loopCursorSecondary.sent).data && currentFieldValueSenary.data.code === 200) {
-            loopCursorSecondary.next = 7;
+          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+            loopCursor.next = 7;
             break;
           }
-          return __message.error(currentFieldValueSenary.data && currentFieldValueSenary.data.msg || componentInstanceTertiary.$t("comli.deleteFailed")), loopCursorSecondary.abrupt("return");
+          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("comli.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstanceTertiary.$t("comli.deleteSuccess")), loopCursorSecondary.next = 10, componentInstanceTertiary.load();
+          return __message.success(componentInstance.$t("comli.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
         case 10:
-          loopCursorSecondary.next = 15;
+          loopCursor.next = 15;
           break;
         case 12:
-          loopCursorSecondary.prev = 12;
-          loopCursorSecondary.t0 = loopCursorSecondary.catch(0);
-          __message.error(componentInstanceTertiary.$t("comli.deleteFailed"));
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(0);
+          __message.error(componentInstance.$t("comli.deleteFailed"));
         case 15:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueTertiary, null, [[0, 12]]);
+    }, resolveValue, null, [[0, 12]]);
   }))();
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

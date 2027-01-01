@@ -50,10 +50,10 @@ export class AlarmCardAggregator {
     if (!this.notification || typeof this.notification.open !== "function") return;
     this.notification.open(config);
   }
-  add(this: DynamicValue, level?: DynamicValue, message?: DynamicValue, entryKeySecondary?: DynamicValue) {
+  add(this: DynamicValue, level?: DynamicValue, message?: DynamicValue, entryKey) {
     if (!message) return;
     this.push({
-      groupKey: entryKeySecondary,
+      groupKey: entryKey,
       messageTitle: String(message),
       resetMs: 0,
       notice: {
@@ -62,14 +62,14 @@ export class AlarmCardAggregator {
       }
     });
   }
-  remove(this: DynamicValue, entryKeyTertiary?: DynamicValue) {
-    this.pending.delete(entryKeyTertiary);
-    const timerHandle: DynamicValue = this.timers.get(entryKeyTertiary);
+  remove(this: DynamicValue, entryKey) {
+    this.pending.delete(entryKey);
+    const timerHandle: DynamicValue = this.timers.get(entryKey);
     if (timerHandle) clearTimeout(timerHandle);
-    this.timers.delete(entryKeyTertiary);
+    this.timers.delete(entryKey);
   }
   clear(this: DynamicValue) {
-    this.timers.forEach((timerHandleSecondary?: DynamicValue) => clearTimeout(timerHandleSecondary));
+    this.timers.forEach((timerHandle) => clearTimeout(timerHandle));
     this.timers.clear();
     this.pending.clear();
   }

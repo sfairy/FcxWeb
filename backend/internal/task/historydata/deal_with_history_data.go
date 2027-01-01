@@ -1,4 +1,4 @@
-// Package historydata —— ISMServer 逆向还原（DealWithHistoryData.go）。
+// Package historydata —— FcxWeb 逆向还原（DealWithHistoryData.go）。
 //
 // 逆向还原依据：
 //   - legacy/analysis/symbols.json：task/historydata 符号族（DealWithHistoryData /

@@ -56,7 +56,7 @@ const (
 // iec104Point 描述一个 104 信息体地址对应的工程点。
 type iec104Point struct {
 	IOA      uint32 // 信息体地址（3 字节）
-	PointKey string // ISM 侧点标识
+	PointKey string // FcxWeb 侧点标识
 	TypeIdx  uint8  // 期望的类型标识
 }
 

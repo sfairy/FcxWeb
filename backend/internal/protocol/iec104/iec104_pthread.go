@@ -1,4 +1,4 @@
-// Package iec104 —— ISMServer 逆向还原（iec104PthRead.go）。
+// Package iec104 —— FcxWeb 逆向还原（iec104PthRead.go）。
 //
 // 依据 legacy/analysis/symbols.json：IEC1045Ctl 提供 APDU 处理、序号校验、
 // 连接/断开回调、点表初始化、实时数据清理、设备离线处理与报警/历史数据处理。

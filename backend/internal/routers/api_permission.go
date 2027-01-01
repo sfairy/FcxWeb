@@ -24,7 +24,7 @@ import (
 
 func getEnv(text string) string { return os.Getenv(text) }
 
-// db 懒加载的只读连接（ism.db）。
+// db 懒加载的只读连接（fcxweb.db）。
 var (
 	dbOnce sync.Once
 	dbConn *sql.DB
@@ -548,10 +548,10 @@ func init() {
 		"hj212":               "hj212",
 		"iec104":              "iec104model",
 		"iec61850":            "iec61850",
-		"journal":             "ismjournal",
-		"network":             "ismnetwork",
-		"script":              "ismscript",
-		"system":              "ismsystem",
+		"journal":             "fcxwebjournal",
+		"network":             "fcxwebnetwork",
+		"script":              "fcxwebscript",
+		"system":              "fcxwebsystem",
 		"maintenance":         "maintenance",
 		"memdb":               "memdb",
 		"modbus":              "modbusdevicemodel",

@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（PsDemux.go）。
+// Package media —— FcxWeb 逆向还原（PsDemux.go）。
 //
 // PS（Program Stream）解封装：解析 pack header / PSM / PES，
 // 从 PS 流中还原 H264/H265/AAC ES 帧供上层分发。

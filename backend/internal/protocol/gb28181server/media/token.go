@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Token.go）。
+// Package media —— FcxWeb 逆向还原（Token.go）。
 //
 // 播放 URL token：HMAC-SHA256(streamID+expiry, key) 生成防篡改签名，
 // 校验时同时验证签名与过期时间。

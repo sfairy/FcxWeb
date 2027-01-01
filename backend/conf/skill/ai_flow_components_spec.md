@@ -1,10 +1,10 @@
-# ISM 流程编排 · 当前 RuleGo 组件目录使用规范
+# FcxWeb 流程编排 · 当前 RuleGo 组件目录使用规范
 
 ## 目录来源与覆盖边界
 
 本文件提供组件选型和 DSL 规则；**组件全集由请求中的 `flowContext.components` 动态提供**，不要在此文件维护一份会过期的组件名称白名单。
 
-前端从 ISM `/FlowComponents` 读取当前服务注册的组件。服务端合并 ISM 平台表与 RuleGo 注册表，跳过已禁用组件。前端再用本地官方组件快照补充已返回组件的标签、字段说明、选项和路由表单。因而本次请求目录代表“当前服务实际可用组件”，不代表所有上游 RuleGo 版本、未安装插件或已禁用组件。
+前端从 FcxWeb `/FlowComponents` 读取当前服务注册的组件。服务端合并 FcxWeb 平台表与 RuleGo 注册表，跳过已禁用组件。前端再用本地官方组件快照补充已返回组件的标签、字段说明、选项和路由表单。因而本次请求目录代表“当前服务实际可用组件”，不代表所有上游 RuleGo 版本、未安装插件或已禁用组件。
 
 目录每项可能包含：
 
@@ -21,7 +21,7 @@
 1. 先阅读 `flowContext.components` 中所有条目，再看用户触发、处理和动作需求。不得只查下方示例类型。
 2. 搜索语义最匹配的已注册组件：比较 `type`、`label`、`description`、`category`、字段说明和关系名。
 3. 只选 `unsafe` 不为 `true` 的组件。不要使用命令执行、任意脚本、远程 shell、危险代理等被标记组件，即使其字段出现在目录中。
-4. 选用最少组件完整表达业务。可优先选 ISM 组件处理设备数据和告警；也可在需求需要时选用目录中的 RuleGo 内置节点、端点及已注册扩展组件。
+4. 选用最少组件完整表达业务。可优先选 FcxWeb 组件处理设备数据和告警；也可在需求需要时选用目录中的 RuleGo 内置节点、端点及已注册扩展组件。
 5. 对每个节点逐字段配置。字段名、类型、必填、嵌套结构和枚举值必须与本次目录完全一致。未知字段不得自行补写。
 6. 若没有组件能满足需求，不得虚构 `type`。只用安全、真实存在的能力作最接近表达，并用明确占位值保留用户未提供的资源信息。
 
@@ -30,7 +30,7 @@
 类别由当前目录决定，以下是选型语义，不是固定组件清单：
 
 - `endpoint`：外部事件入口，如 HTTP、MQTT、消息队列、定时器。只有 `componentKind: "ec"` 才放入 `metadata.endpoints`。
-- `ism`：ISM 设备实时值、状态、告警、历史查询、质量检查、聚合、设备写入和告警动作。
+- `fcxweb`：FcxWeb 设备实时值、状态、告警、历史查询、质量检查、聚合、设备写入和告警动作。
 - `filter`：条件判断、变化判断、消息类型筛选。必须使用该组件 schema 指定的字段和关系。
 - `transform`：消息字段映射、格式转换、类型转换或脚本转换。若组件标记不安全，禁止使用。
 - `flow`：消息分发、迭代、子流程或流程控制。按 schema 配置分支目标和输出关系。
@@ -38,16 +38,16 @@
 - `external`：已注册的数据库、文件、协议、消息、AI、HTTP 等扩展能力。只按用户要求选择，并保留凭证、连接和目标资源占位。
 - `common`、`other` 及服务端新增类别：按目录描述和 schema 选型，不因分类陌生而丢弃。
 
-ISM 目录常见类型包括 `ism/deviceInput`、`ism/realtimeAlarm`、`ism/historyData`、`ism/historyAlarm`、`ism/deviceStatusInput`、`ism/staleDetector`、`ism/dataAggregate`、`ism/windowAggregate`、`ism/historyStats`、`ism/dataQuality`、`ism/changeFilter`、`ism/deviceOutput`、`ism/deviceBatchOutput`、`ism/derivedDataOutput`、`ism/writeAndConfirm` 和 `ism/alarmAction`。这只是常见 ISM 类型示例，不是 RuleGo 组件全集；本次动态目录才是完整可用清单。
+FcxWeb 目录常见类型包括 `fcxweb/deviceInput`、`fcxweb/realtimeAlarm`、`fcxweb/historyData`、`fcxweb/historyAlarm`、`fcxweb/deviceStatusInput`、`fcxweb/staleDetector`、`fcxweb/dataAggregate`、`fcxweb/windowAggregate`、`fcxweb/historyStats`、`fcxweb/dataQuality`、`fcxweb/changeFilter`、`fcxweb/deviceOutput`、`fcxweb/deviceBatchOutput`、`fcxweb/derivedDataOutput`、`fcxweb/writeAndConfirm` 和 `fcxweb/alarmAction`。这只是常见 FcxWeb 类型示例，不是 RuleGo 组件全集；本次动态目录才是完整可用清单。
 
 ## 按业务逻辑设计
 
 ### 触发
 
-- 设备实时值：目录有 `ism/deviceInput` 时使用它。
-- 实时告警：目录有 `ism/realtimeAlarm` 时使用它。
-- 设备上线/离线：目录有 `ism/deviceStatusInput` 时使用它。
-- 历史查询：使用 `ism/historyData`、`ism/historyAlarm` 或 `ism/historyStats`，按用户需求和 schema 区分。
+- 设备实时值：目录有 `fcxweb/deviceInput` 时使用它。
+- 实时告警：目录有 `fcxweb/realtimeAlarm` 时使用它。
+- 设备上线/离线：目录有 `fcxweb/deviceStatusInput` 时使用它。
+- 历史查询：使用 `fcxweb/historyData`、`fcxweb/historyAlarm` 或 `fcxweb/historyStats`，按用户需求和 schema 区分。
 - 定时任务、HTTP 回调、MQTT 消息或其他外部输入：搜索对应 `endpoint/*`，例如 `endpoint/schedule`、`endpoint/http`、`endpoint/mqtt`。不得用历史查询节点假装定时触发。
 - 多个独立入口若无法在一个可执行流程中保持语义，分别输出独立流程只在接口明确支持时；当前生成接口要求单个 DSL 时，选择用户主要触发条件，不虚构多个 RuleChain。
 
@@ -91,7 +91,7 @@ ISM 目录常见类型包括 `ism/deviceInput`、`ism/realtimeAlarm`、`ism/hist
 }
 ```
 
-- 普通节点（包括 `ism/*` 数据入口）放 `metadata.nodes`。端点节点不能放入此数组。
+- 普通节点（包括 `fcxweb/*` 数据入口）放 `metadata.nodes`。端点节点不能放入此数组。
 - `metadata.connections` 描述普通节点之间的连接，每项为 `fromId`、`toId`、`type`。两端 id 必须存在于 `metadata.nodes`。
 - `componentKind: "ec"` 的节点放 `metadata.endpoints`，保留 `routers`、`routerForm` 对应的完整配置。端点到普通节点的路由写入 `routers[*].to.path`，可用 `node:<node-id>`。不能把该端点路由误写为普通 `connections`。
 - 每个节点使用目录中的真实 `type`、唯一 `id`、`name`、`debugMode`、`configuration` 和 `additionalInfo.layoutX/layoutY`。布局坐标使用非负数并避免重叠。

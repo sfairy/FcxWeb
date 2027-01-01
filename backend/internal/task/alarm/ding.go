@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（Ding.go）。
+// Package alarm —— FcxWeb 逆向还原（Ding.go）。
 // 钉钉机器人通知：markdown 模板渲染与发送。
 package alarm
 
@@ -19,7 +19,7 @@ func DingTalkTempleteString(requestParams map[string]string) string {
 func SendDingDingMessage(title string, requestParams map[string]string, atMobiles []string) (bool, error) {
 	content := DingTalkTempleteString(requestParams)
 	if strings.TrimSpace(title) == "" {
-		title = "ISMServer 报警通知"
+		title = "FcxWeb 报警通知"
 	}
 	var dingTalk DingTalk
 	operationOK, _ := dingTalk.SendMessage(title, content, atMobiles)

@@ -130,7 +130,7 @@ func canonicalAction(controller, action string) string {
 			"GetReportTemplete": "Get", "HandExport": "HandExport", "SQLCreateAndView": "Run",
 			"UpdateSQLTemplate": "Edit",
 		},
-		"ISMJournal": {
+		"FcxWebJournal": {
 			"GetJournalList": "GetJournal", "GetRuntimeLogEvents": "RuntimeLogs",
 			"GetRuntimeLogModules": "RuntimeLogModules", "GetRuntimeLogConfig": "GetRuntimeLogConfig",
 			"SaveRuntimeLogConfig": "SaveLogConfig",

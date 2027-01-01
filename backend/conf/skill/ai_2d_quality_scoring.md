@@ -1,4 +1,4 @@
-# ISM 2D 大屏 · AI生成质量自动评分与重试机制
+# FcxWeb 2D 大屏 · AI生成质量自动评分与重试机制
 
 > 本文档定义了AI生成结果的自动化质量评估标准，用于实现"生成→评分→不达标→自动重试"的闭环优化。
 
@@ -116,17 +116,17 @@ def score_generated_page(json_output):
     
     # 1. 统计各等级组件数量
     s_level_components = count_components([
-        'ism-view-chart-gauge-*',
-        'ism-view-big-screen-liquid-fill',
-        'ism-view-big-screen-ring-pie',
-        'ism-view-big-screen-gradient-area-line'
+        'fcxweb-view-chart-gauge-*',
+        'fcxweb-view-big-screen-liquid-fill',
+        'fcxweb-view-big-screen-ring-pie',
+        'fcxweb-view-big-screen-gradient-area-line'
     ])
     
     a_level_components = count_components([
-        'ism-view-big-screen-ranking-bar',
-        'ism-view-big-screen-capsule-bar',
-        'ism-view-big-screen-basic-scatter',
-        'ism-view-big-screen-radar',
+        'fcxweb-view-big-screen-ranking-bar',
+        'fcxweb-view-big-screen-capsule-bar',
+        'fcxweb-view-big-screen-basic-scatter',
+        'fcxweb-view-big-screen-radar',
         ...
     ])
     
@@ -438,7 +438,7 @@ curl -X POST http://localhost:8080/Ai2DGenerate \
       },
       {
         "slot": "kpiGauge1",
-        "shape": "ism-view-chart-gauge-1",
+        "shape": "fcxweb-view-chart-gauge-1",
         "name": "总功率仪表盘",
         "x": 60, "y": 150, "width": 300, "height": 200, "zIndex": 5,
         "data": {
@@ -515,7 +515,7 @@ score(template) = Σ(命中关键词权重) / Σ(模板关键词总权重)
 | 区域 | x | y | width | height | 组件类型 |
 |------|---|---|-------|--------|---------|
 | 标题栏 | 0 | 0 | 1920 | 85 | view-svg-text |
-| 左上KPI | 24 | 134 | 340 | 200 | ism-view-chart-gauge-1 |
+| 左上KPI | 24 | 134 | 340 | 200 | fcxweb-view-chart-gauge-1 |
 ...
 ```
 

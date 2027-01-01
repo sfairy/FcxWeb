@@ -167,8 +167,8 @@ function loadAIModels() {
         case 0:
           return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
         case 4:
-          (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (entryItemSecondary?: DynamicValue) {
-            return componentInstance.prepareModel(entryItemSecondary);
+          (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (entryItem) {
+            return componentInstance.prepareModel(entryItem);
           }) : __message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
           prevValue.next = 11;
           break;
@@ -185,18 +185,18 @@ function loadAIModels() {
     }, resolveValue, null, [[1, 8, 11, 14]]);
   }))();
 }
-function selectModelFile(recordItemSecondary) {
-  return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (__state.rknnPendingFile = recordItemSecondary, __state.rknnForm = {
-    name: recordItemSecondary.name.replace(/\.rknn$/i, ""),
+function selectModelFile(recordItem) {
+  return recordItem && /\.(onnx|zip|rknn)$/i.test(recordItem.name) ? /\.rknn$/i.test(recordItem.name) ? (__state.rknnPendingFile = recordItem, __state.rknnForm = {
+    name: recordItem.name.replace(/\.rknn$/i, ""),
     classNames: "",
     chip: ""
-  }, __state.rknnModalVisible = true, false) : (__state.uploadAIModel(recordItemSecondary), false) : (__message.error(__state.$t("VideoAI.unsupportedFormat")), false);
+  }, __state.rknnModalVisible = true, false) : (__state.uploadAIModel(recordItem), false) : (__message.error(__state.$t("VideoAI.unsupportedFormat")), false);
 }
-function splitClassNames(fieldValueSecondary) {
-  return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function (entryItemTertiary?: DynamicValue) {
-    return entryItemTertiary.trim();
-  }).filter(function (entryItemQuaternary?: DynamicValue) {
-    return entryItemQuaternary;
+function splitClassNames(fieldValue) {
+  return String(fieldValue || "").split(/[\n,，、;；]+/).map(function (entryItem) {
+    return entryItem.trim();
+  }).filter(function (entryItem) {
+    return entryItem;
   });
 }
 function confirmRKNNUpload() {
@@ -218,44 +218,44 @@ function cancelRKNNUpload() {
   __state.rknnPendingFile = null;
 }
 function uploadAIModel(itemValue, recordData) {
-  var componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (itemValue && !componentInstanceSecondary.uploadingModel) {
+          if (itemValue && !componentInstance.uploadingModel) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          return (currentFieldValueSecondary = new FormData()).append("file", itemValue), currentFieldValueSecondary.append("output_format", recordData ? recordData.output_format : componentInstanceSecondary.uploadOutputFormat), recordData && (recordData.class_names && currentFieldValueSecondary.append("class_names", recordData.class_names), recordData.chip && currentFieldValueSecondary.append("chip", recordData.chip), recordData.name && currentFieldValueSecondary.append("name", recordData.name)), componentInstanceSecondary.uploadingModel = true, loopCursor.prev = 7, loopCursor.next = 10, videoApi.videoAnalysisModelUpload(currentFieldValueSecondary);
+          return (fieldValue = new FormData()).append("file", itemValue), fieldValue.append("output_format", recordData ? recordData.output_format : componentInstance.uploadOutputFormat), recordData && (recordData.class_names && fieldValue.append("class_names", recordData.class_names), recordData.chip && fieldValue.append("chip", recordData.chip), recordData.name && fieldValue.append("name", recordData.name)), componentInstance.uploadingModel = true, loopCursor.prev = 7, loopCursor.next = 10, videoApi.videoAnalysisModelUpload(fieldValue);
         case 10:
-          if (!(currentFieldValueTertiary = loopCursor.sent).data || currentFieldValueTertiary.data.code !== 0) {
+          if (!(fieldValue2 = loopCursor.sent).data || fieldValue2.data.code !== 0) {
             loopCursor.next = 20;
             break;
           }
-          return componentInstanceSecondary.lastAnalyzedModel = currentFieldValueTertiary.data.model || null, componentInstanceSecondary.rknnModalVisible = false, componentInstanceSecondary.rknnPendingFile = null, __message.success(componentInstanceSecondary.$t("VideoAI.uploadSuccess")), loopCursor.next = 18, componentInstanceSecondary.loadAIModels();
+          return componentInstance.lastAnalyzedModel = fieldValue2.data.model || null, componentInstance.rknnModalVisible = false, componentInstance.rknnPendingFile = null, __message.success(componentInstance.$t("VideoAI.uploadSuccess")), loopCursor.next = 18, componentInstance.loadAIModels();
         case 18:
           loopCursor.next = 21;
           break;
         case 20:
-          __message.error(currentFieldValueTertiary.data && currentFieldValueTertiary.data.msg ? currentFieldValueTertiary.data.msg : componentInstanceSecondary.$t("VideoAI.uploadFailed"));
+          __message.error(fieldValue2.data && fieldValue2.data.msg ? fieldValue2.data.msg : componentInstance.$t("VideoAI.uploadFailed"));
         case 21:
           loopCursor.next = 26;
           break;
         case 23:
           loopCursor.prev = 23;
           loopCursor.t0 = loopCursor.catch(7);
-          __message.error(componentInstanceSecondary.$t("VideoAI.uploadFailed"));
+          __message.error(componentInstance.$t("VideoAI.uploadFailed"));
         case 26:
-          return loopCursor.prev = 26, componentInstanceSecondary.uploadingModel = false, loopCursor.finish(26);
+          return loopCursor.prev = 26, componentInstance.uploadingModel = false, loopCursor.finish(26);
         case 29:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[7, 23, 26, 29]]);
+    }, resolveValue, null, [[7, 23, 26, 29]]);
   }))();
 }
 function formatEngine(engineValue) {
@@ -263,32 +263,32 @@ function formatEngine(engineValue) {
   var normalizedText = String(engineValue.engine || "onnx").toLowerCase();
   return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
 }
-function toggleAIModel(recordItem, currentFieldValue) {
-  var componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentFieldValueQuaternary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+function toggleAIModel(recordItem, fieldValue) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return __setProperty(recordItem, "toggling", true), loopCursorSecondary.prev = 1, loopCursorSecondary.next = 4, videoApi.videoAnalysisModelEnable({
+          return __setProperty(recordItem, "toggling", true), loopCursor.prev = 1, loopCursor.next = 4, videoApi.videoAnalysisModelEnable({
             name: recordItem.name,
-            enabled: currentFieldValue
+            enabled: fieldValue
           });
         case 4:
-          (currentFieldValueQuaternary = loopCursorSecondary.sent).data && currentFieldValueQuaternary.data.code === 0 ? (recordItem.enabled = currentFieldValue, __message.success(componentInstanceTertiary.$t(currentFieldValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : __message.error(currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.msg ? currentFieldValueQuaternary.data.msg : componentInstanceTertiary.$t("VideoAI.operationFailed"));
-          loopCursorSecondary.next = 11;
+          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (recordItem.enabled = fieldValue, __message.success(componentInstance.$t(fieldValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          loopCursor.next = 11;
           break;
         case 8:
-          loopCursorSecondary.prev = 8;
-          loopCursorSecondary.t0 = loopCursorSecondary.catch(1);
-          __message.error(componentInstanceTertiary.$t("VideoAI.operationFailed"));
+          loopCursor.prev = 8;
+          loopCursor.t0 = loopCursor.catch(1);
+          __message.error(componentInstance.$t("VideoAI.operationFailed"));
         case 11:
-          return loopCursorSecondary.prev = 11, __setProperty(recordItem, "toggling", false), loopCursorSecondary.finish(11);
+          return loopCursor.prev = 11, __setProperty(recordItem, "toggling", false), loopCursor.finish(11);
         case 14:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueTertiary, null, [[1, 8, 11, 14]]);
+    }, resolveValue, null, [[1, 8, 11, 14]]);
   }))();
 }
 function prepareModel(confidenceValue) {
@@ -308,77 +308,77 @@ function setModelConfidence(fieldValue, entryValue) {
 function setModelAllowAlerts(dataValue, optionValue) {
   __setProperty(dataValue, "allowAlerts", optionValue);
 }
-function modelSettingsChanged(confidenceValueSecondary) {
-  return Number(confidenceValueSecondary.confidence) !== Number(confidenceValueSecondary.savedConfidence) || confidenceValueSecondary.allowAlerts !== confidenceValueSecondary.savedAllowAlerts;
+function modelSettingsChanged(confidenceValue) {
+  return Number(confidenceValue.confidence) !== Number(confidenceValue.savedConfidence) || confidenceValue.allowAlerts !== confidenceValue.savedAllowAlerts;
 }
 function saveAIModelSettings(recordInfo) {
-  var componentInstanceQuaternary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-    var currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstanceQuaternary.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
-            loopCursorTertiary.next = 2;
+          if (componentInstance.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
+            loopCursor.next = 2;
             break;
           }
-          return loopCursorTertiary.abrupt("return");
+          return loopCursor.abrupt("return");
         case 2:
-          return __setProperty(recordInfo, "savingSettings", true), loopCursorTertiary.prev = 3, loopCursorTertiary.next = 6, videoApi.videoAnalysisModelSettings({
+          return __setProperty(recordInfo, "savingSettings", true), loopCursor.prev = 3, loopCursor.next = 6, videoApi.videoAnalysisModelSettings({
             name: recordInfo.name,
             confidence: Number(recordInfo.confidence),
             allowAlerts: recordInfo.allowAlerts
           });
         case 6:
-          (currentFieldValueQuinary = loopCursorTertiary.sent).data && currentFieldValueQuinary.data.code === 0 ? (currentFieldValueSenary = currentFieldValueQuinary.data.model || recordInfo, __setProperty(recordInfo, "confidence", Number(currentFieldValueSenary.confidence)), __setProperty(recordInfo, "allowAlerts", Boolean(currentFieldValueSenary.allowAlerts)), __setProperty(recordInfo, "savedConfidence", Number(currentFieldValueSenary.confidence)), __setProperty(recordInfo, "savedAllowAlerts", Boolean(currentFieldValueSenary.allowAlerts)), __message.success(componentInstanceQuaternary.$t("VideoAI.settingsSaved"))) : __message.error(currentFieldValueQuinary.data && currentFieldValueQuinary.data.msg ? currentFieldValueQuinary.data.msg : componentInstanceQuaternary.$t("VideoAI.operationFailed"));
-          loopCursorTertiary.next = 13;
+          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (fieldValue2 = fieldValue.data.model || recordInfo, __setProperty(recordInfo, "confidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "allowAlerts", Boolean(fieldValue2.allowAlerts)), __setProperty(recordInfo, "savedConfidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "savedAllowAlerts", Boolean(fieldValue2.allowAlerts)), __message.success(componentInstance.$t("VideoAI.settingsSaved"))) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          loopCursor.next = 13;
           break;
         case 10:
-          loopCursorTertiary.prev = 10;
-          loopCursorTertiary.t0 = loopCursorTertiary.catch(3);
-          __message.error(componentInstanceQuaternary.$t("VideoAI.operationFailed"));
+          loopCursor.prev = 10;
+          loopCursor.t0 = loopCursor.catch(3);
+          __message.error(componentInstance.$t("VideoAI.operationFailed"));
         case 13:
-          return loopCursorTertiary.prev = 13, __setProperty(recordInfo, "savingSettings", false), loopCursorTertiary.finish(13);
+          return loopCursor.prev = 13, __setProperty(recordInfo, "savingSettings", false), loopCursor.finish(13);
         case 16:
         case "end":
-          return loopCursorTertiary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueQuaternary, null, [[3, 10, 13, 16]]);
+    }, resolveValue, null, [[3, 10, 13, 16]]);
   }))();
 }
 function deleteAIModel(recordEntry) {
-  var componentInstanceQuinary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-    var currentFieldValueSeptenary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (recordEntry && !recordEntry.deleting) {
-            loopCursorQuaternary.next = 2;
+            loopCursor.next = 2;
             break;
           }
-          return loopCursorQuaternary.abrupt("return");
+          return loopCursor.abrupt("return");
         case 2:
-          return __setProperty(recordEntry, "deleting", true), loopCursorQuaternary.prev = 3, loopCursorQuaternary.next = 6, videoApi.videoAnalysisModelDelete({
+          return __setProperty(recordEntry, "deleting", true), loopCursor.prev = 3, loopCursor.next = 6, videoApi.videoAnalysisModelDelete({
             name: recordEntry.name
           });
         case 6:
-          (currentFieldValueSeptenary = loopCursorQuaternary.sent).data && currentFieldValueSeptenary.data.code === 0 ? (componentInstanceQuinary.aiModelList = componentInstanceQuinary.aiModelList.filter(function (entryItemQuinary?: DynamicValue) {
-            return entryItemQuinary.name !== recordEntry.name;
-          }), componentInstanceQuinary.lastAnalyzedModel && componentInstanceQuinary.lastAnalyzedModel.name === recordEntry.name && (componentInstanceQuinary.lastAnalyzedModel = null), __message.success(componentInstanceQuinary.$t("VideoAI.deleteSuccess"))) : currentFieldValueSeptenary.data && "model_in_use" === currentFieldValueSeptenary.data.msg ? __message.warning(componentInstanceQuinary.$t("VideoAI.modelInUse")) : __message.error(currentFieldValueSeptenary.data && currentFieldValueSeptenary.data.msg ? currentFieldValueSeptenary.data.msg : componentInstanceQuinary.$t("VideoAI.deleteFailed"));
-          loopCursorQuaternary.next = 13;
+          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (componentInstance.aiModelList = componentInstance.aiModelList.filter(function (entryItem) {
+            return entryItem.name !== recordEntry.name;
+          }), componentInstance.lastAnalyzedModel && componentInstance.lastAnalyzedModel.name === recordEntry.name && (componentInstance.lastAnalyzedModel = null), __message.success(componentInstance.$t("VideoAI.deleteSuccess"))) : fieldValue.data && "model_in_use" === fieldValue.data.msg ? __message.warning(componentInstance.$t("VideoAI.modelInUse")) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.deleteFailed"));
+          loopCursor.next = 13;
           break;
         case 10:
-          loopCursorQuaternary.prev = 10;
-          loopCursorQuaternary.t0 = loopCursorQuaternary.catch(3);
-          __message.error(componentInstanceQuinary.$t("VideoAI.deleteFailed"));
+          loopCursor.prev = 10;
+          loopCursor.t0 = loopCursor.catch(3);
+          __message.error(componentInstance.$t("VideoAI.deleteFailed"));
         case 13:
-          return loopCursorQuaternary.prev = 13, __setProperty(recordEntry, "deleting", false), loopCursorQuaternary.finish(13);
+          return loopCursor.prev = 13, __setProperty(recordEntry, "deleting", false), loopCursor.finish(13);
         case 16:
         case "end":
-          return loopCursorQuaternary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueQuinary, null, [[3, 10, 13, 16]]);
+    }, resolveValue, null, [[3, 10, 13, 16]]);
   }))();
 }
 function formatShape(joinValue) {

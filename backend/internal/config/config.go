@@ -1,4 +1,4 @@
-// Package config —— ISMServer 全局配置加载。
+// Package config —— FcxWeb 全局配置加载。
 // 逆向还原依据：
 //   - conf/app.conf（beego ini 风格 key=value 配置，含 dbtype/httpport/jwtkey 等全部键）
 //   - conf/historyData.conf、conf/mqtt.conf、conf/opcuaserver.conf、conf/ai.conf
@@ -63,7 +63,7 @@ func ReloadAppConf() error {
 	return err
 }
 
-// SetConfDir 设置配置目录（默认 conf；测试/部署可用 ISM_CONF_DIR 覆盖）。
+// SetConfDir 设置配置目录（默认 conf；测试/部署可用 FCXWEB_CONF_DIR 覆盖）。
 func SetConfDir(dir string) {
 	if dir == "" {
 		return
@@ -183,7 +183,7 @@ func AppData() AppConfData {
 			HttpPort:                    AppInt("httpport", 8080),
 			MysqlPort:                   AppInt("mysqlport", 3306),
 			MysqlPwd:                    AppString("mysqlpwd", ""),
-			MysqlDbName:                 AppString("mysqldbname", "ism"),
+			MysqlDbName:                 AppString("mysqldbname", "fcxweb"),
 			MysqlHost:                   AppString("mysqlhost", "127.0.0.1"),
 			MysqlUser:                   AppString("mysqluser", "root"),
 			SessionOn:                   AppBool("sessionon", true),
@@ -191,16 +191,16 @@ func AppData() AppConfData {
 			SessionProviderConfig:       AppString("sessionproviderconfig", "./data/sessionon"),
 			SessionGcMaxLifetime:        AppInt("sessiongcmaxlifetime", 36000),
 			SessionSookieLifeTime:       AppInt("sessionsookielifetime", 36000),
-			SessionName:                 AppString("sessionname", "ISMSESSION"),
+			SessionName:                 AppString("sessionname", "FcxWebSession"),
 			Graceful:                    AppBool("graceful", true),
 			TokenExpireStime:            AppInt("tokenexpirestime", 720),
-			JwtKey:                      AppString("jwtkey", "ismjwt"),
+			JwtKey:                      AppString("jwtkey", "fcxwebjwt"),
 			RecoverPanic:                AppBool("recoverpanic", true),
 			MaxMemory:                   int64(AppInt("maxmemory", 209715200)),
 			EnableMqttBreoken:           AppBool("enablemqttbreoken", false),
 			RunMode:                     AppString("runmode", "dev"),
-			AppName:                     AppString("appname", "ISM"),
-			ServerName:                  AppString("servername", "ISM"),
+			AppName:                     AppString("appname", "FcxWeb"),
+			ServerName:                  AppString("servername", "FcxWeb"),
 			IncludedMethods:             AppString("includedMethods", "get;post"),
 			CheckMachineCodeType:        AppInt("CheckMachineCodeType", 0),
 			AutoOpenUrl:                 AppBool("AutoOpenUrl", false),

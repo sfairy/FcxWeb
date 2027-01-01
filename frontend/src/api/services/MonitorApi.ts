@@ -3,44 +3,44 @@ import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-function authSnapshot(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function authSnapshot() {
   return [request.getAuthToken(), request.getAuthToken(request.authModes.AUTH1), request.getAuthToken(request.authModes.AUTH3)].join("\0");
 }
-function isHttpOk(responseResult?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function isHttpOk(responseResult?: DynamicValue) {
   return Number.isInteger(responseResult && responseResult.status) && responseResult.status >= 200 && responseResult.status < 300;
 }
-function monitorTree(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function monitorTree() {
   return request.request(ROUTES.MONITORTREE, request.httpMethods.POST);
 }
 export { monitorTree };
-function monitorAdd(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function monitorAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.MONITORADD, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorAdd };
-function ping(payloadDataSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.PINGICMP, request.httpMethods.POST, payloadDataSecondary, {
+function ping(payloadData) {
+  return request.request(ROUTES.PINGICMP, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { ping };
-function monitorEdit(payloadDataTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.MONITOREDIT, request.httpMethods.POST, payloadDataTertiary, {
+function monitorEdit(payloadData) {
+  return request.request(ROUTES.MONITOREDIT, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorEdit };
-function monitorDel(payloadDataQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.MONITORDEL, request.httpMethods.POST, payloadDataQuaternary, {
+function monitorDel(payloadData) {
+  return request.request(ROUTES.MONITORDEL, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorDel };
-async function fetchMonitorRealData(payloadDataQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+async function fetchMonitorRealData(payloadData) {
   const snapshot: DynamicValue = authSnapshot();
-  const responseResultSecondary: DynamicValue = await request.request(ROUTES.MONITORREALDATA, request.httpMethods.POST, payloadDataQuinary);
-  return snapshot === authSnapshot() ? responseResultSecondary : Object.assign({}, responseResultSecondary, {
+  const responseResult = await request.request(ROUTES.MONITORREALDATA, request.httpMethods.POST, payloadData);
+  return snapshot === authSnapshot() ? responseResult : Object.assign({}, responseResult, {
     data: {
       code: -1,
       realData: []
@@ -48,10 +48,10 @@ async function fetchMonitorRealData(payloadDataQuinary?: DynamicValue, _extraArg
   });
 }
 export { fetchMonitorRealData };
-async function fetchMonitorRealDataByUuid(payloadDataSenary?: DynamicValue, config?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+async function fetchMonitorRealDataByUuid(payloadData, config?: DynamicValue) {
   const snapshot: DynamicValue = authSnapshot();
-  const responseResultTertiary: DynamicValue = await request.request(ROUTES.MONITORREALDATABYUUID, request.httpMethods.POST, payloadDataSenary, config);
-  return snapshot === authSnapshot() ? responseResultTertiary : Object.assign({}, responseResultTertiary, {
+  const responseResult = await request.request(ROUTES.MONITORREALDATABYUUID, request.httpMethods.POST, payloadData, config);
+  return snapshot === authSnapshot() ? responseResult : Object.assign({}, responseResult, {
     data: {
       code: -1,
       realData: []
@@ -59,19 +59,19 @@ async function fetchMonitorRealDataByUuid(payloadDataSenary?: DynamicValue, conf
   });
 }
 export { fetchMonitorRealDataByUuid };
-function supportDevice(payloadDataSeptenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SUPPORTDEVICELIST, request.httpMethods.POST, payloadDataSeptenary);
+function supportDevice(payloadData) {
+  return request.request(ROUTES.SUPPORTDEVICELIST, request.httpMethods.POST, payloadData);
 }
 export { supportDevice };
-function setData(responseResultQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  const body: DynamicValue = responseResultQuaternary == null ? undefined : responseResultQuaternary.data;
-  return isHttpOk(responseResultQuaternary) && (body == null ? undefined : body.code) === 0 && (body.WriteOutcome == null || body.WriteOutcome === "accepted");
+function setData(responseResult) {
+  const body: DynamicValue = responseResult == null ? undefined : responseResult.data;
+  return isHttpOk(responseResult) && (body == null ? undefined : body.code) === 0 && (body.WriteOutcome == null || body.WriteOutcome === "accepted");
 }
 export { setData };
-async function writeMonitorDeviceDataWithNotify(payloadDataOctonary?: DynamicValue, componentContext?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+async function writeMonitorDeviceDataWithNotify(payloadData, componentContext?: DynamicValue) {
   const notification: DynamicValue = componentContext && __notification;
   const entryKey: DynamicValue = `device-write-${Date.now()}`;
-  const notify: DynamicValue = (status?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) => {
+  const notify: DynamicValue = (status?: DynamicValue) => {
     if (!notification) return;
     const labelMap: DynamicValue = {
       sending: "SetSending",
@@ -97,15 +97,15 @@ async function writeMonitorDeviceDataWithNotify(payloadDataOctonary?: DynamicVal
   };
   notify("sending");
   try {
-    const responseResultQuinary: DynamicValue = await request.request(ROUTES.SETDATA, request.httpMethods.POST, payloadDataOctonary, {
+    const responseResult = await request.request(ROUTES.SETDATA, request.httpMethods.POST, payloadData, {
       timeout: 10000
     });
-    if (isHttpOk(responseResultQuinary) && typeof (responseResultQuinary.data && responseResultQuinary.data.code) === "number") {
-      if (responseResultQuinary.data.WriteOutcome === "unknown") notify("unknown");else if (setData(responseResultQuinary)) notify("accepted");else notify("rejected");
+    if (isHttpOk(responseResult) && typeof (responseResult.data && responseResult.data.code) === "number") {
+      if (responseResult.data.WriteOutcome === "unknown") notify("unknown");else if (setData(responseResult)) notify("accepted");else notify("rejected");
     } else {
       notify("unknown");
     }
-    return responseResultQuinary;
+    return responseResult;
   } catch (err: DynamicValue) {
     const writeOutcome: DynamicValue = err && err.response && err.response.data && err.response.data.WriteOutcome;
     if (writeOutcome === "unknown") notify("unknown");else if (writeOutcome === "rejected" || [400, 401, 403, 404, 405, 413, 415, 422, 429].includes(err && err.response && err.response.status)) notify("rejected");else notify("unknown");
@@ -113,28 +113,28 @@ async function writeMonitorDeviceDataWithNotify(payloadDataOctonary?: DynamicVal
   }
 }
 export { writeMonitorDeviceDataWithNotify };
-function getDeviceModelDataList(payloadDataNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETDEVICEMODELDATALIST, request.httpMethods.POST, payloadDataNonary);
+function getDeviceModelDataList(payloadData) {
+  return request.request(ROUTES.GETDEVICEMODELDATALIST, request.httpMethods.POST, payloadData);
 }
 export { getDeviceModelDataList };
-function setDeviceStartOrStop(payloadDataDenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SETDEVICESTARTORSTOP, request.httpMethods.POST, payloadDataDenary);
+function setDeviceStartOrStop(payloadData) {
+  return request.request(ROUTES.SETDEVICESTARTORSTOP, request.httpMethods.POST, payloadData);
 }
 export { setDeviceStartOrStop };
-function monitorCopy(payloadDataAuxiliary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.MONITORCOPY, request.httpMethods.POST, payloadDataAuxiliary, {
+function monitorCopy(payloadData) {
+  return request.request(ROUTES.MONITORCOPY, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorCopy };
-function monitorAllDel(payloadDataAlternate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.MONITORDELALL, request.httpMethods.POST, payloadDataAlternate, {
+function monitorAllDel(payloadData) {
+  return request.request(ROUTES.MONITORDELALL, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorAllDel };
-function getRealDataByUuid(payloadDataBackup?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETREALDATATOTABLE, request.httpMethods.POST, payloadDataBackup, {
+function getRealDataByUuid(payloadData) {
+  return request.request(ROUTES.GETREALDATATOTABLE, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }

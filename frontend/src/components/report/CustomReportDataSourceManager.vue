@@ -228,35 +228,35 @@ function close() {
   __state.formVisible = false;
 }
 function load() {
-  var componentInstanceSecondary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var localValue: DynamicValue, fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstanceSecondary.loading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDataSources();
+          return componentInstance.loading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDataSources();
         case 4:
-          if (localValue = loopCursor.sent, (currentFieldValueSecondary = localValue && localValue.data) && Number(currentFieldValueSecondary.code) === 0) {
+          if (localValue = loopCursor.sent, (fieldValue = localValue && localValue.data) && Number(fieldValue.code) === 0) {
             loopCursor.next = 8;
             break;
           }
-          throw new Error(currentFieldValueSecondary && currentFieldValueSecondary.error ? currentFieldValueSecondary.error : componentInstanceSecondary.$t("customReport.operationFailed"));
+          throw new Error(fieldValue && fieldValue.error ? fieldValue.error : componentInstance.$t("customReport.operationFailed"));
         case 8:
-          componentInstanceSecondary.sources = Array.isArray(currentFieldValueSecondary.sources) ? currentFieldValueSecondary.sources : [];
-          componentInstanceSecondary.drivers = Array.isArray(currentFieldValueSecondary.drivers) ? currentFieldValueSecondary.drivers : [];
+          componentInstance.sources = Array.isArray(fieldValue.sources) ? fieldValue.sources : [];
+          componentInstance.drivers = Array.isArray(fieldValue.drivers) ? fieldValue.drivers : [];
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(1);
-          __message.error(loopCursor.t0.message || componentInstanceSecondary.$t("customReport.operationFailed"));
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed"));
         case 15:
-          return loopCursor.prev = 15, componentInstanceSecondary.loading = false, loopCursor.finish(15);
+          return loopCursor.prev = 15, componentInstance.loading = false, loopCursor.finish(15);
         case 18:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[1, 12, 15, 18]]);
+    }, resolveValue, null, [[1, 12, 15, 18]]);
   }))();
 }
 function openCreate() {
@@ -327,8 +327,8 @@ function payload() {
     uuid: __state.editingUuid
   });
 }
-function defaultPort(itemValue, currentFieldValue) {
-  return "influxdb" === itemValue ? "3" === currentFieldValue ? "8181" : "8086" : ({
+function defaultPort(itemValue, fieldValue) {
+  return "influxdb" === itemValue ? "3" === fieldValue ? "8181" : "8086" : ({
     mysql: "3306",
     postgres: "5432",
     sqlserver: "1433",
@@ -350,124 +350,124 @@ function validate() {
   return "";
 }
 function testConnection() {
-  var componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!(currentFieldValueTertiary = componentInstanceTertiary.validate())) {
-            loopCursorSecondary.next = 4;
+          if (!(fieldValue = componentInstance.validate())) {
+            loopCursor.next = 4;
             break;
           }
-          return __message.warning(currentFieldValueTertiary), loopCursorSecondary.abrupt("return");
+          return __message.warning(fieldValue), loopCursor.abrupt("return");
         case 4:
-          return componentInstanceTertiary.testing = true, componentInstanceTertiary.resetTest(), loopCursorSecondary.prev = 6, loopCursorSecondary.next = 9, customReportApi.customReportDataSourceTest(componentInstanceTertiary.payload());
+          return componentInstance.testing = true, componentInstance.resetTest(), loopCursor.prev = 6, loopCursor.next = 9, customReportApi.customReportDataSourceTest(componentInstance.payload());
         case 9:
-          if (currentFieldValueQuaternary = loopCursorSecondary.sent, (currentFieldValueQuinary = currentFieldValueQuaternary && currentFieldValueQuaternary.data) && Number(currentFieldValueQuinary.code) === 0) {
-            loopCursorSecondary.next = 13;
+          if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
+            loopCursor.next = 13;
             break;
           }
-          throw new Error(currentFieldValueQuinary && currentFieldValueQuinary.error ? currentFieldValueQuinary.error : componentInstanceTertiary.$t("customReport.dataSourceTestFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : componentInstance.$t("customReport.dataSourceTestFailed"));
         case 13:
-          componentInstanceTertiary.testState = "success";
-          componentInstanceTertiary.testMessage = componentInstanceTertiary.$t("customReport.dataSourceTestSuccess");
-          loopCursorSecondary.next = 21;
+          componentInstance.testState = "success";
+          componentInstance.testMessage = componentInstance.$t("customReport.dataSourceTestSuccess");
+          loopCursor.next = 21;
           break;
         case 17:
-          loopCursorSecondary.prev = 17;
-          loopCursorSecondary.t0 = loopCursorSecondary.catch(6);
-          componentInstanceTertiary.testState = "error";
-          componentInstanceTertiary.testMessage = loopCursorSecondary.t0.message || componentInstanceTertiary.$t("customReport.dataSourceTestFailed");
+          loopCursor.prev = 17;
+          loopCursor.t0 = loopCursor.catch(6);
+          componentInstance.testState = "error";
+          componentInstance.testMessage = loopCursor.t0.message || componentInstance.$t("customReport.dataSourceTestFailed");
         case 21:
-          return loopCursorSecondary.prev = 21, componentInstanceTertiary.testing = false, loopCursorSecondary.finish(21);
+          return loopCursor.prev = 21, componentInstance.testing = false, loopCursor.finish(21);
         case 24:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueTertiary, null, [[6, 17, 21, 24]]);
+    }, resolveValue, null, [[6, 17, 21, 24]]);
   }))();
 }
 function save() {
-  var componentInstanceQuaternary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-    var currentFieldValueSenary: DynamicValue, currentFieldValueSeptenary: DynamicValue, currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!(currentFieldValueSenary = componentInstanceQuaternary.validate())) {
-            loopCursorTertiary.next = 4;
+          if (!(fieldValue = componentInstance.validate())) {
+            loopCursor.next = 4;
             break;
           }
-          return __message.warning(currentFieldValueSenary), loopCursorTertiary.abrupt("return");
+          return __message.warning(fieldValue), loopCursor.abrupt("return");
         case 4:
-          if (componentInstanceQuaternary.saving = true, loopCursorTertiary.prev = 5, currentFieldValueSeptenary = componentInstanceQuaternary.payload(), !componentInstanceQuaternary.editingUuid) {
-            loopCursorTertiary.next = 13;
+          if (componentInstance.saving = true, loopCursor.prev = 5, fieldValue2 = componentInstance.payload(), !componentInstance.editingUuid) {
+            loopCursor.next = 13;
             break;
           }
-          return loopCursorTertiary.next = 10, customReportApi.customReportDataSourceSecondary(componentInstanceQuaternary.editingUuid, currentFieldValueSeptenary);
+          return loopCursor.next = 10, customReportApi.customReportDataSourceSecondary(componentInstance.editingUuid, fieldValue2);
         case 10:
-          loopCursorTertiary.t0 = loopCursorTertiary.sent;
-          loopCursorTertiary.next = 16;
+          loopCursor.t0 = loopCursor.sent;
+          loopCursor.next = 16;
           break;
         case 13:
-          return loopCursorTertiary.next = 15, customReportApi.customReportDataSource(currentFieldValueSeptenary);
+          return loopCursor.next = 15, customReportApi.customReportDataSource(fieldValue2);
         case 15:
-          loopCursorTertiary.t0 = loopCursorTertiary.sent;
+          loopCursor.t0 = loopCursor.sent;
         case 16:
-          if (currentFieldValueOctonary = loopCursorTertiary.t0, (currentFieldValueNonary = currentFieldValueOctonary && currentFieldValueOctonary.data) && Number(currentFieldValueNonary.code) === 0) {
-            loopCursorTertiary.next = 20;
+          if (fieldValue3 = loopCursor.t0, (fieldValue4 = fieldValue3 && fieldValue3.data) && Number(fieldValue4.code) === 0) {
+            loopCursor.next = 20;
             break;
           }
-          throw new Error(currentFieldValueNonary && currentFieldValueNonary.error ? currentFieldValueNonary.error : componentInstanceQuaternary.$t("customReport.operationFailed"));
+          throw new Error(fieldValue4 && fieldValue4.error ? fieldValue4.error : componentInstance.$t("customReport.operationFailed"));
         case 20:
-          return __message.success(componentInstanceQuaternary.$t("customReport.dataSourceSaved")), componentInstanceQuaternary.resetDraft(), loopCursorTertiary.next = 24, componentInstanceQuaternary.load();
+          return __message.success(componentInstance.$t("customReport.dataSourceSaved")), componentInstance.resetDraft(), loopCursor.next = 24, componentInstance.load();
         case 24:
-          componentInstanceQuaternary.$emit("changed");
-          loopCursorTertiary.next = 30;
+          componentInstance.$emit("changed");
+          loopCursor.next = 30;
           break;
         case 27:
-          loopCursorTertiary.prev = 27;
-          loopCursorTertiary.t1 = loopCursorTertiary.catch(5);
-          __message.error(loopCursorTertiary.t1.message || componentInstanceQuaternary.$t("customReport.operationFailed"));
+          loopCursor.prev = 27;
+          loopCursor.t1 = loopCursor.catch(5);
+          __message.error(loopCursor.t1.message || componentInstance.$t("customReport.operationFailed"));
         case 30:
-          return loopCursorTertiary.prev = 30, componentInstanceQuaternary.saving = false, loopCursorTertiary.finish(30);
+          return loopCursor.prev = 30, componentInstance.saving = false, loopCursor.finish(30);
         case 33:
         case "end":
-          return loopCursorTertiary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueQuaternary, null, [[5, 27, 30, 33]]);
+    }, resolveValue, null, [[5, 27, 30, 33]]);
   }))();
 }
 function remove(recordData) {
-  var componentInstanceQuinary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-    var currentFieldValueDenary: DynamicValue, currentFieldValueAuxiliary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorQuaternary.prev = 0, loopCursorQuaternary.next = 3, customReportApi.customReportDataSourceDelete(recordData.uuid);
+          return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportDataSourceDelete(recordData.uuid);
         case 3:
-          if (currentFieldValueDenary = loopCursorQuaternary.sent, (currentFieldValueAuxiliary = currentFieldValueDenary && currentFieldValueDenary.data) && Number(currentFieldValueAuxiliary.code) === 0) {
-            loopCursorQuaternary.next = 7;
+          if (fieldValue = loopCursor.sent, (fieldValue2 = fieldValue && fieldValue.data) && Number(fieldValue2.code) === 0) {
+            loopCursor.next = 7;
             break;
           }
-          throw new Error(currentFieldValueAuxiliary && currentFieldValueAuxiliary.error ? currentFieldValueAuxiliary.error : componentInstanceQuinary.$t("customReport.operationFailed"));
+          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : componentInstance.$t("customReport.operationFailed"));
         case 7:
-          return __message.success(componentInstanceQuinary.$t("customReport.dataSourceDeleted")), loopCursorQuaternary.next = 10, componentInstanceQuinary.load();
+          return __message.success(componentInstance.$t("customReport.dataSourceDeleted")), loopCursor.next = 10, componentInstance.load();
         case 10:
-          componentInstanceQuinary.$emit("changed");
-          loopCursorQuaternary.next = 16;
+          componentInstance.$emit("changed");
+          loopCursor.next = 16;
           break;
         case 13:
-          loopCursorQuaternary.prev = 13;
-          loopCursorQuaternary.t0 = loopCursorQuaternary.catch(0);
-          __message.error(loopCursorQuaternary.t0.message || componentInstanceQuinary.$t("customReport.operationFailed"));
+          loopCursor.prev = 13;
+          loopCursor.t0 = loopCursor.catch(0);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed"));
         case 16:
         case "end":
-          return loopCursorQuaternary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueQuinary, null, [[0, 13]]);
+    }, resolveValue, null, [[0, 13]]);
   }))();
 }
 function driverLabel(fieldValue) {

@@ -14,32 +14,32 @@
               <div>
                 <template v-if="1==slotScope">
                   <span>
-                    {{ $t('ISMDataInterface.InterfaceUrl') }}</span>
+                    {{ $t('FcxWebDataInterface.InterfaceUrl') }}</span>
                   </template>
                   <template v-else>
                     <template v-if="2==slotScope">
                       <span>
-                        {{ $t('ISMDataInterface.InterfaceUrlPush') }}</span>
+                        {{ $t('FcxWebDataInterface.InterfaceUrlPush') }}</span>
                       </template>
                       <template v-else>
                         <template v-if="3==slotScope">
                           <span>
-                            {{ $t('ISMDataInterface.InterfaceMqttPush') }}</span>
+                            {{ $t('FcxWebDataInterface.InterfaceMqttPush') }}</span>
                           </template>
                           <template v-else>
                             <template v-if="4==slotScope">
                               <span>
-                                {{ $t('ISMDataInterface.InterfaceIEC104') }}</span>
+                                {{ $t('FcxWebDataInterface.InterfaceIEC104') }}</span>
                               </template>
                               <template v-else>
                                 <template v-if="5==slotScope">
                                   <span>
-                                    {{ $t('ISMDataInterface.InterfaceModbusTcp') }}</span>
+                                    {{ $t('FcxWebDataInterface.InterfaceModbusTcp') }}</span>
                                   </template>
                                   <template v-else>
                                     <template v-if="6==slotScope">
                                       <span>
-                                        {{ $t('ISMDataInterface.InterfaceModbusRTU') }}</span>
+                                        {{ $t('FcxWebDataInterface.InterfaceModbusRTU') }}</span>
                                       </template>
                                     </template>
                                   </template>
@@ -77,17 +77,17 @@
                             </template>
                           </a-table>
                         </a-spin>
-                        <a-drawer :title="isEdit?$t('ISMDataInterface.editData'):$t('ISMDataInterface.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+                        <a-drawer :title="isEdit?$t('FcxWebDataInterface.editData'):$t('FcxWebDataInterface.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                           <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                             <a-row :gutter="16">
                               <a-col :span="8">
-                                <a-form-item :name="'InterfaceName'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceName'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceName')">
+                                <a-form-item :name="'InterfaceName'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceName'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceName')">
                                   <a-input v-model:value="PlanForm.model['InterfaceName']" autocomplete="autocomplete" >
                                   </a-input>
                                 </a-form-item>
                               </a-col>
                               <a-col :span="8">
-                                <a-form-item :name="'InterfaceType'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceType')}]" :label="$t('ISMDataInterface.InterfaceType')">
+                                <a-form-item :name="'InterfaceType'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceType')}]" :label="$t('FcxWebDataInterface.InterfaceType')">
                                   <a-select v-model:value="PlanForm.model['InterfaceType']"  @change="changeInterfaceType">
                                     <template :key="index" v-for="(item, index) in supportTypeList">
                                       <a-select-option :value="item.type" >
@@ -97,7 +97,7 @@
                                   </a-form-item>
                                 </a-col>
                                 <a-col :span="8">
-                                  <a-form-item :name="'InterfaceDataTemplete'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceDataTemplete')}]" :label="$t('ISMDataInterface.InterfaceDataTemplete')">
+                                  <a-form-item :name="'InterfaceDataTemplete'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceDataTemplete')}]" :label="$t('FcxWebDataInterface.InterfaceDataTemplete')">
                                     <a-select v-model:value="PlanForm.model['InterfaceDataTemplete']" mode="multiple" >
                                       <template :key="index" v-for="(item, index) in DataTempleteList">
                                         <a-select-option :value="item.TempleteUuid" >
@@ -110,13 +110,13 @@
                                 <template v-if="1==InterfaceType">
                                   <a-row :gutter="16">
                                     <a-col :span="12">
-                                      <a-form-item :name="'InterfaceAPIUrl'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceAPIUrl')">
+                                      <a-form-item :name="'InterfaceAPIUrl'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceAPIUrl'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceAPIUrl')">
                                         <a-input v-model:value="PlanForm.model['InterfaceAPIUrl']" autocomplete="autocomplete" >
                                         </a-input>
                                       </a-form-item>
                                     </a-col>
                                     <a-col :span="12">
-                                      <a-form-item :name="'InterfaceDataType'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]" :label="$t('ISMDataInterface.InterfaceDataType')">
+                                      <a-form-item :name="'InterfaceDataType'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceDataType')}]" :label="$t('FcxWebDataInterface.InterfaceDataType')">
                                         <a-select v-model:value="PlanForm.model['InterfaceDataType']" >
                                           <template :key="index" v-for="(item, index) in supportDataTypeList">
                                             <a-select-option :value="item.type" >
@@ -130,13 +130,13 @@
                                   <template v-if="2==InterfaceType">
                                     <a-row :gutter="16">
                                       <a-col :span="8">
-                                        <a-form-item :name="'InterfaceAPIPushUrl'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceAPIPushUrl')">
+                                        <a-form-item :name="'InterfaceAPIPushUrl'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceAPIUrl'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceAPIPushUrl')">
                                           <a-input v-model:value="PlanForm.model['InterfaceAPIPushUrl']" autocomplete="autocomplete" >
                                           </a-input>
                                         </a-form-item>
                                       </a-col>
                                       <a-col :span="5">
-                                        <a-form-item :name="'InterfaceAPIPushMethod'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushMethod')}]" :label="$t('ISMDataInterface.InterfaceAPIPushMethod')">
+                                        <a-form-item :name="'InterfaceAPIPushMethod'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceAPIPushMethod')}]" :label="$t('FcxWebDataInterface.InterfaceAPIPushMethod')">
                                           <a-select v-model:value="PlanForm.model['InterfaceAPIPushMethod']" >
                                             <template :key="index" v-for="(item, index) in supportMethods">
                                               <a-select-option :value="item.type" >
@@ -146,7 +146,7 @@
                                           </a-form-item>
                                         </a-col>
                                         <a-col :span="5">
-                                          <a-form-item :name="'InterfaceDataType'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]" :label="$t('ISMDataInterface.InterfaceDataType')">
+                                          <a-form-item :name="'InterfaceDataType'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceDataType')}]" :label="$t('FcxWebDataInterface.InterfaceDataType')">
                                             <a-select v-model:value="PlanForm.model['InterfaceDataType']" >
                                               <template :key="index" v-for="(item, index) in supportDataTypeList">
                                                 <a-select-option :value="item.type" >
@@ -156,7 +156,7 @@
                                             </a-form-item>
                                           </a-col>
                                           <a-col :span="5">
-                                            <a-form-item :name="'InterfaceAPIPushInterval'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]" :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
+                                            <a-form-item :name="'InterfaceAPIPushInterval'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceAPIPushInterval')}]" :label="$t('FcxWebDataInterface.InterfaceAPIPushInterval')">
                                               <a-input v-model:value="PlanForm.model['InterfaceAPIPushInterval']" >
                                               </a-input>
                                             </a-form-item>
@@ -165,33 +165,33 @@
                                       </template>
                                       <template v-if="2==InterfaceType">
                                         <a-row :gutter="16">
-                                          <a-card :title="$t('ISMDataInterface.InterfaceAPIPushHeader')">
+                                          <a-card :title="$t('FcxWebDataInterface.InterfaceAPIPushHeader')">
                                             <template #extra><a  @click="addHeader">
-                                              {{ $t('ISMDataInterface.InterfaceAPIPushHeaderAdd') }}</a></template>
+                                              {{ $t('FcxWebDataInterface.InterfaceAPIPushHeaderAdd') }}</a></template>
                                               <template :key="index" v-for="(item, index) in HeaderList">
                                                 <div >
                                                   <a-col :span="7">
-                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
+                                                    <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderName')">
                                                       <a-input autocomplete="autocomplete" v-model:value="item.HeaderName">
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="7">
-                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
+                                                    <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderValue')">
                                                       <a-input autocomplete="autocomplete" v-model:value="item.HeaderValue">
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="7">
-                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
+                                                    <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderDes')">
                                                       <a-input autocomplete="autocomplete" v-model:value="item.HeaderDes">
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="3">
-                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
+                                                    <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderOpt')">
                                                       <a-button @click="DelHeader(index)">
-                                                        {{ $t('ISMDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
+                                                        {{ $t('FcxWebDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
                                                       </a-form-item>
                                                     </a-col>
                                                   </div>
@@ -201,33 +201,33 @@
                                           </template>
                                           <template v-if="2==InterfaceType">
                                             <a-row class="u-margin-top-10px" :gutter="16">
-                                              <a-card :title="$t('ISMDataInterface.InterfaceAPIPushCookie')">
+                                              <a-card :title="$t('FcxWebDataInterface.InterfaceAPIPushCookie')">
                                                 <template #extra><a  @click="addCookie">
-                                                  {{ $t('ISMDataInterface.InterfaceAPIPushHeaderAdd') }}</a></template>
+                                                  {{ $t('FcxWebDataInterface.InterfaceAPIPushHeaderAdd') }}</a></template>
                                                   <template :key="index" v-for="(item, index) in CookieList">
                                                     <div >
                                                       <a-col :span="7">
-                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
+                                                        <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderName')">
                                                           <a-input autocomplete="autocomplete" v-model:value="item.CookieName">
                                                           </a-input>
                                                         </a-form-item>
                                                       </a-col>
                                                       <a-col :span="7">
-                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
+                                                        <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderValue')">
                                                           <a-input autocomplete="autocomplete" v-model:value="item.CookieValue">
                                                           </a-input>
                                                         </a-form-item>
                                                       </a-col>
                                                       <a-col :span="7">
-                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
+                                                        <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderDes')">
                                                           <a-input autocomplete="autocomplete" v-model:value="item.CookieDes">
                                                           </a-input>
                                                         </a-form-item>
                                                       </a-col>
                                                       <a-col :span="3">
-                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
+                                                        <a-form-item :label="$t('FcxWebDataInterface.InterfaceAPIPushHeaderOpt')">
                                                           <a-button @click="DelCookie(index)">
-                                                            {{ $t('ISMDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
+                                                            {{ $t('FcxWebDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
                                                           </a-form-item>
                                                         </a-col>
                                                       </div>
@@ -238,37 +238,37 @@
                                               <template v-if="3==InterfaceType">
                                                 <a-row :gutter="16">
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceMqttUrl'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceMqttUrl'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttUrl')">
+                                                    <a-form-item :name="'InterfaceMqttUrl'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceMqttUrl'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttUrl')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttUrl']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceMqttPort'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceMqttPort'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttPort')">
+                                                    <a-form-item :name="'InterfaceMqttPort'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceMqttPort'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttPort')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttPort']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceMqttID'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceMqttID'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttID')">
+                                                    <a-form-item :name="'InterfaceMqttID'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceMqttID'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttID')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttID']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceMqttUser'" :rules="[{required:false,message:$t('ISMDataInterface.InterfaceMqttUser'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttUser')">
+                                                    <a-form-item :name="'InterfaceMqttUser'" :rules="[{required:false,message:$t('FcxWebDataInterface.InterfaceMqttUser'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttUser')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttUser']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceMqttPw'" :rules="[{required:false,message:$t('ISMDataInterface.InterfaceMqttPw'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttPw')">
+                                                    <a-form-item :name="'InterfaceMqttPw'" :rules="[{required:false,message:$t('FcxWebDataInterface.InterfaceMqttPw'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttPw')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttPw']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceAPIPushInterval'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]" :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
+                                                    <a-form-item :name="'InterfaceAPIPushInterval'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceAPIPushInterval')}]" :label="$t('FcxWebDataInterface.InterfaceAPIPushInterval')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceAPIPushInterval']" >
                                                       </a-input>
                                                     </a-form-item>
@@ -278,7 +278,7 @@
                                               <template v-if="3==InterfaceType">
                                                 <a-row :gutter="16">
                                                   <a-col :span="24">
-                                                    <a-form-item :name="'InterfaceMqttSub'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceMqttSub'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceMqttSub')" :tooltip="$t('ISMDataInterface.InterfaceMqttSubTips')">
+                                                    <a-form-item :name="'InterfaceMqttSub'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceMqttSub'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceMqttSub')" :tooltip="$t('FcxWebDataInterface.InterfaceMqttSubTips')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceMqttSub']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
@@ -288,13 +288,13 @@
                                               <template v-if="4==InterfaceType">
                                                 <a-row :gutter="16">
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceIEC104Port'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Port'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceIEC104Port')">
+                                                    <a-form-item :name="'InterfaceIEC104Port'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceIEC104Port'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceIEC104Port')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceIEC104Port']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceIEC104Addr'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Addr'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceIEC104Addr')">
+                                                    <a-form-item :name="'InterfaceIEC104Addr'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceIEC104Addr'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceIEC104Addr')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceIEC104Addr']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
@@ -304,13 +304,13 @@
                                               <template v-if="5==InterfaceType">
                                                 <a-row :gutter="16">
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceModbusTcpPort'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpPort'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceModbusTcpPort')">
+                                                    <a-form-item :name="'InterfaceModbusTcpPort'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceModbusTcpPort'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceModbusTcpPort')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceModbusTcpPort']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceModbusTcpAddr'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
+                                                    <a-form-item :name="'InterfaceModbusTcpAddr'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceModbusTcpAddr')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceModbusTcpAddr']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
@@ -320,7 +320,7 @@
                                               <template v-if="6==InterfaceType">
                                                 <a-row :gutter="24">
                                                   <a-col :span="8">
-                                                    <a-form-item :name="'InterfaceModbusTcpAddr'" :rules="[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]" :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
+                                                    <a-form-item :name="'InterfaceModbusTcpAddr'" :rules="[{required:true,message:$t('FcxWebDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]" :label="$t('FcxWebDataInterface.InterfaceModbusTcpAddr')">
                                                       <a-input v-model:value="PlanForm.model['InterfaceModbusTcpAddr']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
@@ -424,7 +424,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
 defineOptions({ name: "DataInterface" });
 const __emitDecl = defineEmits([]);
-const {__getPath, resolveValue, aResult, resolveValueSecondary, aResultSecondary, resolveValueTertiary, aResultTertiary, resolveValueQuaternary, aResultQuaternary, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, __refsList, __refs, __i18nProxy, __state} = useProtocolDataInterfaceLogic(__emitDecl);
+const {__getPath, resolveValue, aResult, resolveValueSecondary: resolveValue2, aResultSecondary: aResult2, resolveValueTertiary: resolveValue3, aResultTertiary: aResult3, resolveValueQuaternary: resolveValue4, aResultQuaternary: aResult4, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, __refsList, __refs, __i18nProxy, __state} = useProtocolDataInterfaceLogic(__emitDecl);
 defineExpose(__state);
 </script>
 <style src="@/styles/views/protocol/DataInterface.css"></style>

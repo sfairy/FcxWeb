@@ -61,7 +61,7 @@ func exportProjectZip(currentActionRequest *dispatch.Request) {
 	}
 	var payloadBytes bytes.Buffer
 	zw := zip.NewWriter(&payloadBytes)
-	tables := []string{"project_lists", "project_menu_config", "project_user", "project_video_list", "monitor_list", "devices_model", "devices_support_list", "custom_data", "alarm_trigger", "alarm_notice", "report_query_scheme", "report_templete", "sql_report_templete", "task_plan_list", "ism_script", "data_recipe", "flow_definition", "display_models", "system_data_templete", "system_data_interface"}
+	tables := []string{"project_lists", "project_menu_config", "project_user", "project_video_list", "monitor_list", "devices_model", "devices_support_list", "custom_data", "alarm_trigger", "alarm_notice", "report_query_scheme", "report_templete", "sql_report_templete", "task_plan_list", "fcxweb_script", "data_recipe", "flow_definition", "display_models", "system_data_templete", "system_data_interface"}
 	for _, zipValue := range tables {
 		if !hasColumn(db, zipValue, "id") {
 			continue
@@ -97,7 +97,7 @@ func importProjectZip(currentActionRequest *dispatch.Request) {
 		return
 	}
 	defer file.Close()
-	scratchValue, err := os.CreateTemp("", "ism-project-*.zip")
+	scratchValue, err := os.CreateTemp("", "fcxweb-project-*.zip")
 	if err != nil {
 		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 		return

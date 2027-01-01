@@ -1,5 +1,5 @@
-// Package localcamera —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
+// Package localcamera —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（fcxweb.db）
 package localcamera
 
 import "errors"

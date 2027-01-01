@@ -1,4 +1,4 @@
-# ISM 2D 大屏模板库 · 结构规范（_schema）
+# FcxWeb 2D 大屏模板库 · 结构规范（_schema）
 
 > 本文件是 `conf/skill/templates/` 下所有模板 JSON 的结构契约。
 > 模板由人工按美学规范精修，质量分天然 ≥ 90，命中模板时**不调用 LLM**。
@@ -57,7 +57,7 @@
 ```json
 {
   "slot": "kpiGauge1",
-  "shape": "ism-view-chart-gauge-1",
+  "shape": "fcxweb-view-chart-gauge-1",
   "name": "总功率仪表盘",
   "x": 44, "y": 160, "width": 140, "height": 140, "zIndex": 8,
   "data": {

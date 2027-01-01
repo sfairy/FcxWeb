@@ -11,7 +11,7 @@ import (
 
 // resolveAssetsDir 返回 Vue CLI 构建产物 assets 目录（默认与 static 同级）。
 func resolveAssetsDir(staticDir string) string {
-	dir := strings.TrimSpace(os.Getenv("ISM_ASSETS_DIR"))
+	dir := strings.TrimSpace(os.Getenv("FCXWEB_ASSETS_DIR"))
 	if dir == "" {
 		dir = config.AppString("assetsdir", "")
 	}
@@ -35,7 +35,7 @@ func resolveAssetsDir(staticDir string) string {
 // 自动探测（dist/frontend/static、frontend/static、static 以及可执行文件同级的
 // ../frontend/static、../dist/frontend/static）。找不到任何有效目录时返回空。
 func resolveStaticDir() string {
-	dir := strings.TrimSpace(os.Getenv("ISM_STATIC_DIR"))
+	dir := strings.TrimSpace(os.Getenv("FCXWEB_STATIC_DIR"))
 	if dir == "" {
 		dir = config.AppString("staticdir", "")
 	}
@@ -73,7 +73,7 @@ func resolveStaticDir() string {
 // resolveFrontendIndex 返回 SPA 入口 HTML：优先环境变量/conf/app.conf，其次由
 // 静态目录反推同级 index.html，再探测 views/index.html 与 index.html。
 func resolveFrontendIndex(staticDir string) string {
-	frontendIndex := strings.TrimSpace(os.Getenv("ISM_FRONTEND_INDEX"))
+	frontendIndex := strings.TrimSpace(os.Getenv("FCXWEB_FRONTEND_INDEX"))
 	if frontendIndex == "" {
 		frontendIndex = config.AppString("frontendindex", "")
 	}

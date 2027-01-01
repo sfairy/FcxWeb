@@ -380,5 +380,5 @@ func init() {
 	dispatch.RegisterHandler("Report", handleReport)
 	dispatch.RegisterHandler("ReportTemplete", handleReportTemplete)
 	dispatch.RegisterHandler("SQLReportTemplete", handleSQLReportTemplete)
-	dispatch.RegisterHandler("ISMJournal", handleJournal)
+	dispatch.RegisterHandler("FcxWebJournal", handleJournal)
 }

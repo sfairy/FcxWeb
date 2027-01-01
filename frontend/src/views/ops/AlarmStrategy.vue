@@ -150,11 +150,11 @@ function ShieldAlarm(recordItem, itemValue) {
 function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
-function handleSearch(currentFieldValue) {
-  var componentInstanceSecondary = __state;
-  __state.valueData = currentFieldValue;
-  currentFieldValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
-    entryItem.name.indexOf(currentFieldValue) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
+function handleSearch(fieldValue) {
+  var componentInstance = __state;
+  __state.valueData = fieldValue;
+  fieldValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
+    entryItem.name.indexOf(fieldValue) >= 0 && componentInstance.frontDataZ.push(entryItem);
   }), __state.allDataZ = __state.frontDataZ, __state.frontDataZ = __state.frontDataZ.slice(0, 100)) : __state.GetDeviceModelDataList();
 }
 function handlePopupScroll(event) {
@@ -165,14 +165,14 @@ function handlePopupScroll(event) {
     if (computedValue < clientHeightValue + 5) {
       __state.scrollPage = __state.scrollPage + 1;
       var scrollPageValue = __state.scrollPage,
-        computedValueSecondary = __state.treePageSize * (scrollPageValue || 1),
+        computedValue2 = __state.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
         textPayload = "";
-      textPayload = __state.dataZ.length > computedValueSecondary ? computedValueSecondary : __state.dataZ.length;
-      __state.valueData ? __state.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
-        itemIndex < textPayload && itemList.push(entryItemSecondary);
-      }) : __state.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-        itemIndexSecondary < textPayload && itemList.push(entryItemTertiary);
+      textPayload = __state.dataZ.length > computedValue2 ? computedValue2 : __state.dataZ.length;
+      __state.valueData ? __state.allDataZ.forEach(function (entryItem, itemIndex?: DynamicValue) {
+        itemIndex < textPayload && itemList.push(entryItem);
+      }) : __state.dataZ.forEach(function (entryItem, itemIndex) {
+        itemIndex < textPayload && itemList.push(entryItem);
       });
       __state.frontDataZ = itemList;
     }
@@ -182,50 +182,50 @@ function SelectTreeDevice(fieldValue, entryValue, dataValue) {
   __state.GetDeviceModelDataList();
 }
 function GetDeviceModelDataList() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   __state.AlarmDataTree = [];
-  componentInstanceTertiary.dataZ = [];
-  componentInstanceTertiary.frontDataZ = [];
+  componentInstance.dataZ = [];
+  componentInstance.frontDataZ = [];
   var selectDeviceRecord: Record<string, DynamicValue> = {
     SelectDevice: __state.SelectDevice,
     getType: 1
   };
-  monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseSecondary?: DynamicValue) {
-    if (responseSecondary.data.code == 0) {
-      for (var numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) if (void 0 !== responseSecondary.data.list[numericValue].DataList && null != responseSecondary.data.list[numericValue].DataList) {
-        for (var numericValueSecondary = 0; numericValueSecondary < responseSecondary.data.list[numericValue].DataList.length; numericValueSecondary++) {
-          componentInstanceTertiary.dataZ.push(responseSecondary.data.list[numericValue].DataList[numericValueSecondary]);
-          componentInstanceTertiary.AlarmDataTree.push(responseSecondary.data.list[numericValue].DataList[numericValueSecondary]);
+  monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response) {
+    if (response.data.code == 0) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) if (void 0 !== response.data.list[numericValue].DataList && null != response.data.list[numericValue].DataList) {
+        for (var numericValue2 = 0; numericValue2 < response.data.list[numericValue].DataList.length; numericValue2++) {
+          componentInstance.dataZ.push(response.data.list[numericValue].DataList[numericValue2]);
+          componentInstance.AlarmDataTree.push(response.data.list[numericValue].DataList[numericValue2]);
         }
       }
-      componentInstanceTertiary.frontDataZ = componentInstanceTertiary.dataZ.slice(0, 100);
+      componentInstance.frontDataZ = componentInstance.dataZ.slice(0, 100);
     }
   });
 }
 function getMonitorTree() {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   __state.deviceTreeData = [];
-  monitorApi.monitorTree().then(function (responseTertiary?: DynamicValue) {
-    responseTertiary.data.code == 0 && (componentInstanceQuaternary.deviceTreeData = responseTertiary.data.list);
+  monitorApi.monitorTree().then(function (response) {
+    response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
   });
 }
 function QueryAlarmList() {
-  var componentInstanceQuinary = __state;
-  componentInstanceQuinary.dataSource = [];
+  var componentInstance = __state;
+  componentInstance.dataSource = [];
   var deviceListRecord: Record<string, DynamicValue> = {
     deviceList: __state.SelectDevice,
     dataList: __state.SelectAlarmData
   };
   __state.messageShowLoad = true;
-  alarmApi.alarmShieldList(deviceListRecord).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 0 && (componentInstanceQuinary.dataSource = responseQuaternary.data.list);
-    componentInstanceQuinary.messageShowLoad = false;
+  alarmApi.alarmShieldList(deviceListRecord).then(function (response) {
+    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
+    componentInstance.messageShowLoad = false;
   }).catch(function () {
-    __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function formatDate(fieldValueSecondary) {
-  return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+function formatDate(fieldValue) {
+  return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get dataZ() {return dataZ.value;},

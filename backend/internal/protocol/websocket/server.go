@@ -1,4 +1,4 @@
-// Package websocket —— ISMServer 逆向还原（Server.go）。
+// Package websocket —— FcxWeb 逆向还原（Server.go）。
 // 服务端连接注册表与包级入口。
 package websocket
 

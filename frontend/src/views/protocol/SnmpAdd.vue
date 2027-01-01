@@ -179,55 +179,55 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __state;
-  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
-    if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
-      var layerValue = responseSecondary.data.layer;
-      if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-        var resultRecordSecondary: DynamicValue = {};
-        resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
-        resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
-        resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
-        resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
-        componentInstanceSecondary.displayPageList.push(resultRecordSecondary);
+    componentInstance = __state;
+  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+    if (componentInstance.displayPageList = [], response.data.code == 0) {
+      var layerValue = response.data.layer;
+      if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+        var resultRecord = {};
+        resultRecord.label = layerValue[numericValue].PageName;
+        resultRecord.value = layerValue[numericValue].PageId;
+        resultRecord.pageType = layerValue[numericValue].PageType;
+        resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+        componentInstance.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function onSubmit(event) {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
-      componentInstanceTertiary.messageShowLoad = true;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceTertiary.form.getFieldValue("name"),
-        dec: componentInstanceTertiary.form.getFieldValue("dec"),
-        configUid: componentInstanceTertiary.form.getFieldValue("configurationModel"),
-        PageUUID: componentInstanceTertiary.form.getFieldValue("configurationPageUUID"),
+        name: componentInstance.form.getFieldValue("name"),
+        dec: componentInstance.form.getFieldValue("dec"),
+        configUid: componentInstance.form.getFieldValue("configurationModel"),
+        PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
         type: 1,
-        port: parseInt(componentInstanceTertiary.form.getFieldValue("port")),
-        version: parseInt(componentInstanceTertiary.form.getFieldValue("version")),
-        writecomm: componentInstanceTertiary.form.getFieldValue("writecomm"),
-        readcomm: componentInstanceTertiary.form.getFieldValue("readcomm"),
-        gatherNumber: parseInt(componentInstanceTertiary.form.getFieldValue("gatherNumber")),
-        snmpUserName: componentInstanceTertiary.form.getFieldValue("snmpUserName"),
-        snmpSecurityLevel: parseInt(componentInstanceTertiary.form.getFieldValue("snmpSecurityLevel")),
-        snmpAuthAlgorithm: parseInt(componentInstanceTertiary.form.getFieldValue("snmpAuthAlgorithm")),
-        snmpUserPassword: componentInstanceTertiary.form.getFieldValue("snmpUserPassword"),
-        snmpPrivacyAlgorithm: parseInt(componentInstanceTertiary.form.getFieldValue("snmpPrivacyAlgorithm")),
-        snmpPrivacyPassword: componentInstanceTertiary.form.getFieldValue("snmpPrivacyPassword")
+        port: parseInt(componentInstance.form.getFieldValue("port")),
+        version: parseInt(componentInstance.form.getFieldValue("version")),
+        writecomm: componentInstance.form.getFieldValue("writecomm"),
+        readcomm: componentInstance.form.getFieldValue("readcomm"),
+        gatherNumber: parseInt(componentInstance.form.getFieldValue("gatherNumber")),
+        snmpUserName: componentInstance.form.getFieldValue("snmpUserName"),
+        snmpSecurityLevel: parseInt(componentInstance.form.getFieldValue("snmpSecurityLevel")),
+        snmpAuthAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpAuthAlgorithm")),
+        snmpUserPassword: componentInstance.form.getFieldValue("snmpUserPassword"),
+        snmpPrivacyAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpPrivacyAlgorithm")),
+        snmpPrivacyPassword: componentInstance.form.getFieldValue("snmpPrivacyPassword")
       };
-      snmpApi.snmpmodeladd(entityRecord).then(componentInstanceTertiary.afterLogin);
+      snmpApi.snmpmodeladd(entityRecord).then(componentInstance.afterLogin);
     }
   });
 }
 function onBlackCLK() {
   __state.$router.push("/DeviceModel/SnmpModel");
 }
-function afterLogin(responseTertiary) {
+function afterLogin(response) {
   __state.messageShowLoad = false;
-  responseTertiary.data.code == 2002 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SnmpModel")) : responseTertiary.data.code == 2001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  response.data.code == 2002 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SnmpModel")) : response.data.code == 2001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
 }
 function handleSelectChange(fieldValue) {
   __state.version = parseInt(fieldValue);

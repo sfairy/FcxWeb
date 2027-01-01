@@ -99,8 +99,8 @@ const openKeys = __ref(undefined);
 const isMobile = __ref(undefined);
 const selectIndex = __ref(undefined);
 const IPList = __ref(undefined);
-function validateIP(fieldValueSecondary) {
-  return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValueSecondary);
+function validateIP(fieldValue) {
+  return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValue);
 }
 function SaveNetwork() {
   var componentInstance = __state;
@@ -108,7 +108,7 @@ function SaveNetwork() {
   var flagValue = true;
   __state.NetList[__state.selectIndex].MacAddress = __state.NetForm.getFieldValue("NetMAC");
   __state.NetList[__state.selectIndex].GateWay = __state.NetForm.getFieldValue("GateWay");
-  for (var numericValue = 0; numericValue < componentInstance.NetList.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < componentInstance.NetList[numericValue].IPv4.length; numericValueSecondary++) componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValueSecondary].IP) && componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValueSecondary].Mask) || (flagValue = false);
+  for (var numericValue = 0; numericValue < componentInstance.NetList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < componentInstance.NetList[numericValue].IPv4.length; numericValue2++) componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].IP) && componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].Mask) || (flagValue = false);
   if (!flagValue) return __state.$error({
     title: componentInstance.$t("NetWork.SystemNetwork.IPError"),
     content: componentInstance.$t("NetWork.SystemNetwork.IPErrorContent")
@@ -154,37 +154,37 @@ function onOpenChange(entryValue, dataValue) {
   __state.selectIndex = dataValue;
 }
 function GetSystemNetwork() {
-  var componentInstanceSecondary = __state;
-  componentInstanceSecondary.messageShowLoad = true;
-  componentInstanceSecondary.NetList = [];
-  systemApi.getSystemNetworkInfo().then(function (responseSecondary?: DynamicValue) {
-    if (responseSecondary.data.code == 0) {
-      for (var numericValueTertiary = 0; numericValueTertiary < responseSecondary.data.list.length; numericValueTertiary++) {
-        var numericValue3Value = responseSecondary.data.list[numericValueTertiary];
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
+  componentInstance.NetList = [];
+  systemApi.getSystemNetworkInfo().then(function (response) {
+    if (response.data.code == 0) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        var numericValue3Value = response.data.list[numericValue];
         null == numericValue3Value.IPv4 && (numericValue3Value.IPv4 = []);
         null == numericValue3Value.IPv6 && (numericValue3Value.IPv6 = []);
-        componentInstanceSecondary.NetList.push(numericValue3Value);
+        componentInstance.NetList.push(numericValue3Value);
       }
-      componentInstanceSecondary.onOpenChange(componentInstanceSecondary.NetList[0].Name, 0);
-      __message.success(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetSuccess"));
-    } else __message.error(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetFailed"));
+      componentInstance.onOpenChange(componentInstance.NetList[0].Name, 0);
+      __message.success(componentInstance.$t("NetWork.SystemNetwork.GetSuccess"));
+    } else __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
   }).catch(function (optionValue?: DynamicValue) {
-    componentInstanceSecondary.messageShowLoad = false;
-    __message.error(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetFailed"));
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
   }).finally(function () {
-    componentInstanceSecondary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 function RebootSystemFunc() {
-  var componentInstanceTertiary = __state;
-  componentInstanceTertiary.messageShowLoad = true;
-  systemApi.rebootSystem().then(function (responseTertiary?: DynamicValue) {
-    responseTertiary.data.code == 0 || -5 == responseTertiary.data.code ? __message.success(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootSuccess")) : __message.error(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootFailed"));
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
+  systemApi.rebootSystem().then(function (response) {
+    response.data.code == 0 || -5 == response.data.code ? __message.success(componentInstance.$t("NetWork.SystemNetwork.RebootSuccess")) : __message.error(componentInstance.$t("NetWork.SystemNetwork.RebootFailed"));
   }).catch(function (resultValue?: DynamicValue) {
-    componentInstanceTertiary.messageShowLoad = false;
-    __message.error(componentInstanceTertiary.$t("NetWork.SystemNetwork.GetFailed"));
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
   }).finally(function () {
-    componentInstanceTertiary.messageShowLoad = false;
+    componentInstance.messageShowLoad = false;
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

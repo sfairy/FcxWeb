@@ -105,17 +105,17 @@ function BeginUpgrade() {
   });
 }
 function OnlineUpgrade() {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     debugEnableRecord: Record<string, DynamicValue> = {
       DebugEnable: __state.DebugEnable
     };
   __state.messageShowLoad = true;
-  systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH) : __message.error(componentInstanceSecondary.$t("SystemUpgrade.OnlineCheckError"));
-    componentInstanceSecondary.messageShowLoad = false;
+  systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.remoteVersion = response.data.Result.currentVersion, componentInstance.remoteIsBete = response.data.Result.IsBete, componentInstance.remoteDate = response.data.Result.versionData, componentInstance.remoteVersionLog = response.data.Result.currentVersionDescribeCH) : __message.error(componentInstance.$t("SystemUpgrade.OnlineCheckError"));
+    componentInstance.messageShowLoad = false;
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstanceSecondary.messageShowLoad = false;
-    __message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function localUpgradeCharge(fileValue) {

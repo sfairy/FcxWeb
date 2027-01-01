@@ -1,6 +1,6 @@
 package history
 
-// Package history —— ISMServer 逆向还原（InfluxHistory.go）。
+// Package history —— FcxWeb 逆向还原（InfluxHistory.go）。
 
 import (
 	"bytes"

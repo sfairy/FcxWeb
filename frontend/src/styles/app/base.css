@@ -212,8 +212,8 @@
 .tabs-view.head.fixed{max-width:1400px}
 .tabs-view-content{position:relative}
 .tabs-view-content.head.fixed{width:1400px;margin:0 auto}
-.ism-realtime-quality{position:absolute;top:8px;right:8px;z-index:20;padding:3px 8px;border-radius:3px;background:#fffbe6;color:#874d00;pointer-events:none}
-button.ism-realtime-quality{border:1px solid #ffd591;cursor:pointer;pointer-events:auto}
+.fcxweb-realtime-quality{position:absolute;top:8px;right:8px;z-index:20;padding:3px 8px;border-radius:3px;background:#fffbe6;color:#874d00;pointer-events:none}
+button.fcxweb-realtime-quality{border:1px solid #ffd591;cursor:pointer;pointer-events:auto}
 .disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}
 .disabled,#nprogress{pointer-events:none}
 body,html{width:100%;height:100%}

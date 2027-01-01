@@ -6,7 +6,7 @@ import (
 	"fcxweb/backend/internal/protocol/videoanalysis"
 	"fcxweb/backend/internal/protocol/videoserver"
 	"fcxweb/backend/internal/service"
-	"fcxweb/backend/internal/utils/ismtime"
+	"fcxweb/backend/internal/utils/fcxwebtime"
 	"net/http"
 	"os"
 	"os/exec"
@@ -343,7 +343,7 @@ func (videoController *VideoController) PtzControl() {
 		videoController.videoFail(errors.New("uuid and cmd required"))
 		return
 	}
-	now := ismtime.Now()
+	now := fcxwebtime.Now()
 	rec := &models.Gb28181PtzPosition{
 		DeviceId:     videoController.GetString("device_id"),
 		ChannelId:    videoController.GetString("channel_id"),

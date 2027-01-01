@@ -1,4 +1,4 @@
-// Package models —— ISMServer 逆向还原（结构化配置解析与标识符引用判定）。
+// Package models —— FcxWeb 逆向还原（结构化配置解析与标识符引用判定）。
 // 依据:
 //   - legacy/analysis/symbols.json（pclntab 确证 models.decodeStructuredJSON、
 //     models.valueReferencesIdentifier、models.structuredValueReferencesIdentifier、

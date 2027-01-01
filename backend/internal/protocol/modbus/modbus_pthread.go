@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（modbusPthRead.go）。
+// Package modbus —— FcxWeb 逆向还原（modbusPthRead.go）。
 // Modbus 主站采集线程：通道生命周期、采集循环与请求反馈。
 package modbus
 

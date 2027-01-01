@@ -174,101 +174,101 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __state;
-  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
-    if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
-      var layerValue = responseSecondary.data.layer;
+    componentInstance = __state;
+  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+    if (componentInstance.displayPageList = [], response.data.code == 0) {
+      var layerValue = response.data.layer;
       if (!Array.isArray(layerValue)) layerValue = [];
-      if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-        var resultRecordSecondary: DynamicValue = {};
-        resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
-        resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
-        resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
-        resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
-        componentInstanceSecondary.displayPageList.push(resultRecordSecondary);
+      if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+        var resultRecord = {};
+        resultRecord.label = layerValue[numericValue].PageName;
+        resultRecord.value = layerValue[numericValue].PageId;
+        resultRecord.pageType = layerValue[numericValue].PageType;
+        resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+        componentInstance.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function getCommList() {
-  var componentInstanceTertiary = __state;
-  modbusApi.comlist().then(function (responseTertiary?: DynamicValue) {
-    componentInstanceTertiary.COMList = responseTertiary.data;
-    componentInstanceTertiary.getSingleModelDetail();
+  var componentInstance = __state;
+  modbusApi.comlist().then(function (response) {
+    componentInstance.COMList = response.data;
+    componentInstance.getSingleModelDetail();
   });
 }
 function getSingleModelDetail() {
-  var componentInstanceQuaternary = __state,
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: __state.$route.params.uid
     };
   __state.messageShowLoad = true;
-  snmpApi.snmpmodelget(uuidRecord).then(function (responseQuaternary?: DynamicValue) {
-    componentInstanceQuaternary.GetDisplayPage(responseQuaternary.data.data.configUid);
-    componentInstanceQuaternary.messageShowLoad = false;
-    componentInstanceQuaternary.modbusConnectType = responseQuaternary.data.data.DLT645ConnectType;
+  snmpApi.snmpmodelget(uuidRecord).then(function (response) {
+    componentInstance.GetDisplayPage(response.data.data.configUid);
+    componentInstance.messageShowLoad = false;
+    componentInstance.modbusConnectType = response.data.data.DLT645ConnectType;
     setTimeout(function () {
-      componentInstanceQuaternary.form.setFieldsValue({
-        name: responseQuaternary.data.data.name,
-        dec: responseQuaternary.data.data.dec,
-        timeout: String(responseQuaternary.data.data.DLT645Timeout == null ? "" : responseQuaternary.data.data.DLT645Timeout),
-        DataFormat: responseQuaternary.data.data.DLT645DataFormat,
-        configurationModel: responseQuaternary.data.data.configUid,
-        configurationPageUUID: responseQuaternary.data.data.PageUUID,
-        modbusConnectType: responseQuaternary.data.data.DLT645ConnectType
+      componentInstance.form.setFieldsValue({
+        name: response.data.data.name,
+        dec: response.data.data.dec,
+        timeout: String(response.data.data.DLT645Timeout == null ? "" : response.data.data.DLT645Timeout),
+        DataFormat: response.data.data.DLT645DataFormat,
+        configurationModel: response.data.data.configUid,
+        configurationPageUUID: response.data.data.PageUUID,
+        modbusConnectType: response.data.data.DLT645ConnectType
       });
-      "Serial" == componentInstanceQuaternary.modbusConnectType ? componentInstanceQuaternary.form.setFieldsValue({
-        ModbusType: responseQuaternary.data.data.DLT645ConnectMode,
-        SerialPort: responseQuaternary.data.data.DLT645ConnectCOMName,
-        SerialPortBaud: String(responseQuaternary.data.data.DLT645SerialBaud == null ? "" : responseQuaternary.data.data.DLT645SerialBaud),
-        SerialPortDataBit: String(responseQuaternary.data.data.DLT645SerialBits == null ? "" : responseQuaternary.data.data.DLT645SerialBits),
-        SerialPortVerifyBit: responseQuaternary.data.data.DLT645SerialParity,
-        SerialPortStopBit: responseQuaternary.data.data.DLT645SerialStopBits,
-        SerialPortFlow: responseQuaternary.data.data.DLT645SerialFlow
-      }) : componentInstanceQuaternary.form.setFieldsValue({
-        IpAddress: responseQuaternary.data.data.DLT645TCPClientIpaddress,
-        Port: String(responseQuaternary.data.data.port == null ? "" : responseQuaternary.data.data.port),
-        ModbusType: responseQuaternary.data.data.DLT645ConnectMode
+      "Serial" == componentInstance.modbusConnectType ? componentInstance.form.setFieldsValue({
+        ModbusType: response.data.data.DLT645ConnectMode,
+        SerialPort: response.data.data.DLT645ConnectCOMName,
+        SerialPortBaud: String(response.data.data.DLT645SerialBaud == null ? "" : response.data.data.DLT645SerialBaud),
+        SerialPortDataBit: String(response.data.data.DLT645SerialBits == null ? "" : response.data.data.DLT645SerialBits),
+        SerialPortVerifyBit: response.data.data.DLT645SerialParity,
+        SerialPortStopBit: response.data.data.DLT645SerialStopBits,
+        SerialPortFlow: response.data.data.DLT645SerialFlow
+      }) : componentInstance.form.setFieldsValue({
+        IpAddress: response.data.data.DLT645TCPClientIpaddress,
+        Port: String(response.data.data.port == null ? "" : response.data.data.port),
+        ModbusType: response.data.data.DLT645ConnectMode
       });
     }, 300);
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  var componentInstanceSenary = __state;
-  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
-      componentInstanceQuinary.messageShowLoad = true;
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        uuid: componentInstanceQuinary.$route.params.uid,
+  var componentInstance2 = __state;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
+      var uuidRecord = {
+        uuid: componentInstance.$route.params.uid,
         data: {
-          name: componentInstanceQuinary.form.getFieldValue("name"),
-          dec: componentInstanceQuinary.form.getFieldValue("dec"),
+          name: componentInstance.form.getFieldValue("name"),
+          dec: componentInstance.form.getFieldValue("dec"),
           type: 30,
           gatherNumber: 0,
-          port: parseInt(componentInstanceQuinary.form.getFieldValue("Port")),
-          DLT645Timeout: parseInt(componentInstanceQuinary.form.getFieldValue("timeout")),
-          DLT645DataFormat: componentInstanceQuinary.form.getFieldValue("DataFormat"),
-          configUid: componentInstanceQuinary.form.getFieldValue("configurationModel"),
-          PageUUID: componentInstanceQuinary.form.getFieldValue("configurationPageUUID"),
-          DLT645TCPClientIpaddress: componentInstanceQuinary.form.getFieldValue("IpAddress"),
-          DLT645ConnectType: componentInstanceQuinary.form.getFieldValue("modbusConnectType"),
-          DLT645ConnectMode: componentInstanceQuinary.form.getFieldValue("ModbusType"),
-          DLT645ConnectCOMName: componentInstanceQuinary.form.getFieldValue("SerialPort"),
-          DLT645SerialBaud: parseInt(componentInstanceQuinary.form.getFieldValue("SerialPortBaud")),
-          DLT645SerialBits: parseInt(componentInstanceQuinary.form.getFieldValue("SerialPortDataBit")),
-          DLT645SerialParity: componentInstanceQuinary.form.getFieldValue("SerialPortVerifyBit"),
-          DLT645SerialStopBits: componentInstanceQuinary.form.getFieldValue("SerialPortStopBit"),
-          DLT645SerialFlow: componentInstanceQuinary.form.getFieldValue("SerialPortFlow")
+          port: parseInt(componentInstance.form.getFieldValue("Port")),
+          DLT645Timeout: parseInt(componentInstance.form.getFieldValue("timeout")),
+          DLT645DataFormat: componentInstance.form.getFieldValue("DataFormat"),
+          configUid: componentInstance.form.getFieldValue("configurationModel"),
+          PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
+          DLT645TCPClientIpaddress: componentInstance.form.getFieldValue("IpAddress"),
+          DLT645ConnectType: componentInstance.form.getFieldValue("modbusConnectType"),
+          DLT645ConnectMode: componentInstance.form.getFieldValue("ModbusType"),
+          DLT645ConnectCOMName: componentInstance.form.getFieldValue("SerialPort"),
+          DLT645SerialBaud: parseInt(componentInstance.form.getFieldValue("SerialPortBaud")),
+          DLT645SerialBits: parseInt(componentInstance.form.getFieldValue("SerialPortDataBit")),
+          DLT645SerialParity: componentInstance.form.getFieldValue("SerialPortVerifyBit"),
+          DLT645SerialStopBits: componentInstance.form.getFieldValue("SerialPortStopBit"),
+          DLT645SerialFlow: componentInstance.form.getFieldValue("SerialPortFlow")
         }
       };
-      modbusApi.modbusModelEdit(uuidRecordSecondary).then(function (responseQuinary?: DynamicValue) {
-        componentInstanceSenary.messageShowLoad = false;
-        responseQuinary.data.code == 200 ? __message.success(componentInstanceSenary.$t("dataModel.editSuccess"), 3) : __message.error(componentInstanceSenary.$t("dataModel.editFailed"), 3);
+      modbusApi.modbusModelEdit(uuidRecord).then(function (response) {
+        componentInstance2.messageShowLoad = false;
+        response.data.code == 200 ? __message.success(componentInstance2.$t("dataModel.editSuccess"), 3) : __message.error(componentInstance2.$t("dataModel.editFailed"), 3);
       }).catch(function () {
-        componentInstanceSenary.messageShowLoad = false;
-        __message.error(componentInstanceSenary.$t("loginPage.serverError"), 3);
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });

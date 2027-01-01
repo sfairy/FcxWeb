@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Flv.go）。
+// Package media —— FcxWeb 逆向还原（Flv.go）。
 //
 // FLV 封装：将 GB28181 摄像头推送的 PS/RTP 负载解出的 ES 帧（Annex-B H264/H265、
 // AAC/G711 裸流）重新打成 FLV Tag，用于 HTTP-FLV / WebSocket-FLV 分发。

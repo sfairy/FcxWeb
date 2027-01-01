@@ -1,4 +1,4 @@
-// Package videoServer —— ISMServer 逆向还原（Config.go）。
+// Package videoServer —— FcxWeb 逆向还原（Config.go）。
 package videoserver
 
 import (
@@ -206,7 +206,7 @@ func (configST *ConfigST) GetWebRTCPortMax() int {
 
 // configPath 返回配置文件绝对路径
 func configPath() string {
-	if pathValue := os.Getenv("ISM_VIDEO_CONFIG"); pathValue != "" {
+	if pathValue := os.Getenv("FCXWEB_VIDEO_CONFIG"); pathValue != "" {
 		return pathValue
 	}
 	return filepath.Join(".", defaultConfigPath)

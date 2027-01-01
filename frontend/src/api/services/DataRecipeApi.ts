@@ -3,151 +3,151 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-var handleAction: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+var handleAction: DynamicValue = function () {
     return request.request(routes.DATARECIPELIST, request.httpMethods.POST);
   },
-  handleActionSecondary: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeCreate = function (fieldValue) {
     return request.request(routes.DATARECIPECREATE, request.httpMethods.POST, {
-      definition: fieldValueSecondary
+      definition: fieldValue
     });
   },
-  handleActionTertiary: DynamicValue = function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeSave = function (itemValue?: DynamicValue, fieldValue) {
     return request.request(routes.DATARECIPESAVE, request.httpMethods.POST, {
       recipeUuid: itemValue,
-      definition: currentFieldValue
+      definition: fieldValue
     });
   },
-  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipePublish = function (fieldValue?: DynamicValue) {
     return request.request(routes.DATARECIPEPUBLISH, request.httpMethods.POST, {
       recipeUuid: fieldValue
     });
   },
-  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, dataValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeExecute = function (entryValue?: DynamicValue, dataValue?: DynamicValue) {
     return request.request(routes.DATARECIPEEXECUTE, request.httpMethods.POST, {
       recipeUuid: entryValue,
       batchNo: dataValue
     });
   },
-  handleActionSenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeExecutions = function (optionValue?: DynamicValue) {
     return request.request(routes.DATARECIPEEXECUTIONS, request.httpMethods.POST, {
       recipeUuid: optionValue
     });
   },
-  handleActionSeptenary: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeCurrentRuntimeGet = function () {
     return request.request(routes.DATARECIPECURRENTRUNTIMEGET, request.httpMethods.POST, {});
   },
-  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, resultValue?: DynamicValue, selectedValue?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeCurrentRuntimeSet = function (inputValue?: DynamicValue, resultValue?: DynamicValue, selectedValue?: DynamicValue) {
     return request.request(routes.DATARECIPECURRENTRUNTIMESET, request.httpMethods.POST, {
       recipeUuids: inputValue,
       recipeNames: resultValue,
       batchNo: selectedValue
     });
   },
-  handleActionNonary: DynamicValue = function (cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeDelete = function (cellValue?: DynamicValue) {
     return request.request(routes.DATARECIPEDELETE, request.httpMethods.POST, {
       recipeUuid: cellValue
     });
   },
-  handleActionDenary: DynamicValue = function (rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeVersions = function (rowValue?: DynamicValue) {
     return request.request(routes.DATARECIPEVERSIONS, request.httpMethods.POST, {
       recipeUuid: rowValue
     });
   },
-  handleActionAuxiliary: DynamicValue = function (payloadValue?: DynamicValue, fieldValueTertiary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeRollback = function (payloadValue?: DynamicValue, fieldValue) {
     return request.request(routes.DATARECIPEROLLBACK, request.httpMethods.POST, {
       recipeUuid: payloadValue,
-      versionUuid: fieldValueTertiary
+      versionUuid: fieldValue
     });
   },
-  handleActionAlternate: DynamicValue = function (fieldValueQuaternary?: DynamicValue, fieldValueQuinary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeGetExecution = function (fieldValue, fieldValue2) {
     return request.request(routes.DATARECIPEGETEXECUTION, request.httpMethods.POST, {
-      recipeUuid: fieldValueQuaternary,
-      executionUuid: fieldValueQuinary
+      recipeUuid: fieldValue,
+      executionUuid: fieldValue2
     });
   },
-  handleActionBackup: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeTemplate = function () {
     return request.request(routes.DATARECIPETEMPLATE, request.httpMethods.POST, {}, {
       responseType: "blob"
     });
   },
-  handleActionCached: DynamicValue = function (fieldValueSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeImport = function (fieldValue) {
     var formData: DynamicValue = new FormData();
-    return formData.append("file", fieldValueSenary), request.request(routes.DATARECIPEIMPORT, request.httpMethods.POST, formData, {
+    return formData.append("file", fieldValue), request.request(routes.DATARECIPEIMPORT, request.httpMethods.POST, formData, {
       headers: {
         "Content-Type": "multipart/form-data"
       }
     });
   },
-  handleActionCandidate: DynamicValue = function (fieldValueSeptenary?: DynamicValue, fieldValueOctonary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeExport = function (fieldValue, fieldValue2) {
     return request.request(routes.DATARECIPEEXPORT, request.httpMethods.POST, {
-      recipeUuid: fieldValueSeptenary,
-      versionUuid: fieldValueOctonary
+      recipeUuid: fieldValue,
+      versionUuid: fieldValue2
     }, {
       responseType: "blob"
     });
   },
-  handleActionCaptured: DynamicValue = function (fieldValueNonary?: DynamicValue, fieldValueDenary?: DynamicValue, fieldValueAuxiliary?: DynamicValue, fieldValueAlternate?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeApprove = function (fieldValue, fieldValue2, fieldValue3, fieldValue4) {
     return request.request(routes.DATARECIPEAPPROVE, request.httpMethods.POST, {
-      recipeUuid: fieldValueNonary,
-      versionUuid: fieldValueDenary,
-      decision: fieldValueAuxiliary,
-      comment: fieldValueAlternate
+      recipeUuid: fieldValue,
+      versionUuid: fieldValue2,
+      decision: fieldValue3,
+      comment: fieldValue4
     });
   },
-  handleActionCombined: DynamicValue = function (fieldValueBackup?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeApprovals = function (fieldValue) {
     return request.request(routes.DATARECIPEAPPROVALS, request.httpMethods.POST, {
-      recipeUuid: fieldValueBackup
+      recipeUuid: fieldValue
     });
   },
-  handleActionCompact: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeVerifyChain = function () {
     return request.request(routes.DATARECIPEVERIFYCHAIN, request.httpMethods.POST, {});
   },
-  handleActionComputed: DynamicValue = function (fieldValueCached?: DynamicValue, fieldValueCandidate?: DynamicValue, fieldValueCaptured?: DynamicValue, fieldValueCombined?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeScheduleCreate = function (fieldValue, fieldValue2, fieldValue3, fieldValue4) {
     return request.request(routes.DATARECIPESCHEDULECREATE, request.httpMethods.POST, {
-      recipeUuid: fieldValueCached,
-      cronExpression: fieldValueCandidate,
-      scheduleName: fieldValueCaptured,
-      batchNo: fieldValueCombined
+      recipeUuid: fieldValue,
+      cronExpression: fieldValue2,
+      scheduleName: fieldValue3,
+      batchNo: fieldValue4
     });
   },
-  handleActionContextual: DynamicValue = function (fieldValueCompact?: DynamicValue, fieldValueComputed?: DynamicValue, fieldValueContextual?: DynamicValue, fieldValueCurrent?: DynamicValue, fieldValueDerived?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeScheduleUpdate = function (fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5) {
     return request.request(routes.DATARECIPESCHEDULEUPDATE, request.httpMethods.POST, {
-      scheduleUuid: fieldValueCompact,
-      cronExpression: fieldValueComputed,
-      scheduleName: fieldValueContextual,
-      batchNo: fieldValueCurrent,
-      enabled: fieldValueDerived
+      scheduleUuid: fieldValue,
+      cronExpression: fieldValue2,
+      scheduleName: fieldValue3,
+      batchNo: fieldValue4,
+      enabled: fieldValue5
     });
   },
-  handleActionCurrent: DynamicValue = function (fieldValueDetailed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeSchedules = function (fieldValue) {
     return request.request(routes.DATARECIPESCHEDULES, request.httpMethods.POST, {
-      recipeUuid: fieldValueDetailed
+      recipeUuid: fieldValue
     });
   },
-  handleActionDerived: DynamicValue = function (fieldValueEffective?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  dataRecipeScheduleDelete = function (fieldValue) {
     return request.request(routes.DATARECIPESCHEDULEDELETE, request.httpMethods.POST, {
-      scheduleUuid: fieldValueEffective
+      scheduleUuid: fieldValue
     });
   };
 export { handleAction as dataRecipeList };
-export { handleActionSecondary as dataRecipeCreate };
-export { handleActionTertiary as dataRecipeSave };
-export { handleActionQuaternary as dataRecipePublish };
-export { handleActionQuinary as dataRecipeExecute };
-export { handleActionSenary as dataRecipeExecutions };
-export { handleActionSeptenary as dataRecipeCurrentRuntimeGet };
-export { handleActionOctonary as dataRecipeCurrentRuntimeSet };
-export { handleActionNonary as dataRecipeDelete };
-export { handleActionDenary as dataRecipeVersions };
-export { handleActionAuxiliary as dataRecipeRollback };
-export { handleActionAlternate as dataRecipeGetExecution };
-export { handleActionBackup as dataRecipeTemplate };
-export { handleActionCached as dataRecipeImport };
-export { handleActionCandidate as dataRecipeExport };
-export { handleActionCaptured as dataRecipeApprove };
-export { handleActionCombined as dataRecipeApprovals };
-export { handleActionCompact as dataRecipeVerifyChain };
-export { handleActionComputed as dataRecipeScheduleCreate };
-export { handleActionContextual as dataRecipeScheduleUpdate };
-export { handleActionCurrent as dataRecipeSchedules };
-export { handleActionDerived as dataRecipeScheduleDelete };
+export { dataRecipeCreate as dataRecipeCreate };
+export { dataRecipeSave as dataRecipeSave };
+export { dataRecipePublish as dataRecipePublish };
+export { dataRecipeExecute as dataRecipeExecute };
+export { dataRecipeExecutions as dataRecipeExecutions };
+export { dataRecipeCurrentRuntimeGet as dataRecipeCurrentRuntimeGet };
+export { dataRecipeCurrentRuntimeSet as dataRecipeCurrentRuntimeSet };
+export { dataRecipeDelete as dataRecipeDelete };
+export { dataRecipeVersions as dataRecipeVersions };
+export { dataRecipeRollback as dataRecipeRollback };
+export { dataRecipeGetExecution as dataRecipeGetExecution };
+export { dataRecipeTemplate as dataRecipeTemplate };
+export { dataRecipeImport as dataRecipeImport };
+export { dataRecipeExport as dataRecipeExport };
+export { dataRecipeApprove as dataRecipeApprove };
+export { dataRecipeApprovals as dataRecipeApprovals };
+export { dataRecipeVerifyChain as dataRecipeVerifyChain };
+export { dataRecipeScheduleCreate as dataRecipeScheduleCreate };
+export { dataRecipeScheduleUpdate as dataRecipeScheduleUpdate };
+export { dataRecipeSchedules as dataRecipeSchedules };
+export { dataRecipeScheduleDelete as dataRecipeScheduleDelete };

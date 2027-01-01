@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（TransportUdp.go）。
+// Package fins —— FcxWeb 逆向还原（TransportUdp.go）。
 // 欧姆龙 FINS over UDP：FINS UDP 头(4 字节保留) + FINS 报文。
 package fins
 

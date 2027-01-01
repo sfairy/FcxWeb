@@ -161,10 +161,10 @@ export function setAuthToken(payload?: TokenPayload, mode?: string): string | un
     sessionSet(cookieName, token);
   }
   if (resolvedMode === authModes.BEARER) {
-    localSet("ism-token", token);
+    localSet("fcxweb-token", token);
     if (payloadData.expireAt !== undefined) localSet("expireAt", payloadData.expireAt);
   } else if (resolvedMode === authModes.AUTH1) {
-    localSet("ism-project", token);
+    localSet("fcxweb-project", token);
   }
   return token;
 }
@@ -176,13 +176,13 @@ export function clearAuthTokens(mode?: string): void {
       removeCookie(name);
       sessionRemove(name);
     });
-    localRemove("ism-token");
+    localRemove("fcxweb-token");
     localRemove("expireAt");
-    localRemove("ism-project");
+    localRemove("fcxweb-project");
   } else if (resolvedMode === authModes.AUTH1) {
     removeCookie(COOKIE_PROJECT);
     sessionRemove(COOKIE_PROJECT);
-    localRemove("ism-project");
+    localRemove("fcxweb-project");
   } else if (resolvedMode === authModes.AUTH3) {
     removeCookie(COOKIE_SHARE);
     sessionRemove(COOKIE_SHARE);
@@ -192,10 +192,10 @@ export function clearAuthTokens(mode?: string): void {
 export function getAuthToken(mode?: string): string {
   const resolvedMode = resolveMode(mode);
   if (resolvedMode === authModes.BEARER) {
-    return readCookie(COOKIE_AUTH) || sessionGet(COOKIE_AUTH) || localGet("ism-token") || "";
+    return readCookie(COOKIE_AUTH) || sessionGet(COOKIE_AUTH) || localGet("fcxweb-token") || "";
   }
   if (resolvedMode === authModes.AUTH1) {
-    return readCookie(COOKIE_PROJECT) || sessionGet(COOKIE_PROJECT) || localGet("ism-project") || "";
+    return readCookie(COOKIE_PROJECT) || sessionGet(COOKIE_PROJECT) || localGet("fcxweb-project") || "";
   }
   if (resolvedMode === authModes.AUTH3) {
     return readCookie(COOKIE_SHARE) || sessionGet(COOKIE_SHARE) || "";

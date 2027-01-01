@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（UserCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（UserCtl.go）。
 // 用户辅助：HTTP 契约层，CAS 解析与用户名去重在 service 包（user_Service.go）。
 package controllers
 

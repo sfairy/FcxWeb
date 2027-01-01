@@ -102,9 +102,9 @@ export function restoreVersion(this: Value, recordEntry: Value) {
   
 }
 
-export function formatDate(this: Value, fieldValueDenary: Value) {
+export function formatDate(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    return fieldValueDenary ? new Date(fieldValueDenary).toLocaleString() : "-";
+    return fieldValue ? new Date(fieldValue).toLocaleString() : "-";
   
 }
 
@@ -158,11 +158,11 @@ export function importSchemaJson(this: Value, nodeEvent: Value) {
 
 export function scheduleRefresh(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceLocal = __viewContext;
+    var componentInstance = __viewContext;
     if (__viewContext.clearRefreshTimer(), __viewContext.runtimeOptions.autoRefresh) {
       var minValue = Math.min(Math.max(Number(__viewContext.runtimeOptions.refreshSeconds) || 10, 1), 3600);
       __viewContext.refreshTimer = window.setInterval(function () {
-        componentInstanceLocal.previewLoading || componentInstanceLocal.loadPreviewRows();
+        componentInstance.previewLoading || componentInstance.loadPreviewRows();
       }, 1000 * minValue);
     }
   

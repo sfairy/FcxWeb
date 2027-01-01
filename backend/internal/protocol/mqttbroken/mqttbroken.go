@@ -1,4 +1,4 @@
-// Package MqttBroken —— ISMServer 逆向还原（Mqttbroken.go）。
+// Package MqttBroken —— FcxWeb 逆向还原（Mqttbroken.go）。
 package mqttbroken
 
 import (
@@ -38,7 +38,7 @@ func upstreamForTopic(topic string) string {
 // MqttBrokenServer 启动 MQTT 桥接服务：接受本地客户端连接并把 PUBLISH
 // 转发到上游 Broker；监听失败或通道关闭时退出。
 func MqttBrokenServer() {
-	hook := &ISMHook{}
+	hook := &FcxWebHook{}
 	_ = hook.Init(nil)
 	ln, err := net.Listen("tcp", mqttBrokenListenAddr)
 	if err != nil {
@@ -55,7 +55,7 @@ func MqttBrokenServer() {
 }
 
 // bridgeConnection 桥接单条客户端连接：读帧转发生效报文到上游。
-func bridgeConnection(hook *ISMHook, conn net.Conn) {
+func bridgeConnection(hook *FcxWebHook, conn net.Conn) {
 	defer func() { _ = conn.Close() }()
 	upstream := ""
 	clientID := ""

@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiConfig.go）。
+// Package controllers —— FcxWeb 逆向还原（AiConfig.go）。
 //
 // 依据 legacy/analysis/symbols.json：本文件承载 AI 配置（conf/ai.conf）读写、
 // 系统信息辅助（磁盘/主机/网络）、授权机器码、文件工具（复制/压缩/下载）
@@ -112,7 +112,7 @@ func stringValueList(text string) []string {
 
 // builtInSkillPrompt 内置技能提示词兜底（conf/skill 缺失时的最小内嵌版本）。
 func builtInSkillPrompt() string {
-	return "你是 ISM 工业物联网平台的 AI 助手，请用简体中文简洁回答。"
+	return "你是 FcxWeb 工业物联网平台的 AI 助手，请用简体中文简洁回答。"
 }
 
 // clearModelBase 清除视频分析模型基线字段。
@@ -458,5 +458,5 @@ func convertMultimodalParts(parts []interface{}) []map[string]interface{} {
 
 // logf 轻量日志（避免引入额外日志依赖）。
 func logf(format string, args ...interface{}) {
-	fmt.Fprintf(os.Stderr, "[ISM][%s] %s\n", time.Now().Format("2006-01-02 15:04:05"), fmt.Sprintf(format, args...))
+	fmt.Fprintf(os.Stderr, "[FcxWeb][%s] %s\n", time.Now().Format("2006-01-02 15:04:05"), fmt.Sprintf(format, args...))
 }

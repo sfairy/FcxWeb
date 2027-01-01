@@ -11,7 +11,7 @@
   - 旧技术栈：Vue 2.7.16 + Vue CLI 4.5.19 + TypeScript 4.9.5 + Vuex 3.6.2 + Vue Router 3.5.4 + vue-i18n 8.28.2 + ant-design-vue 1.7.8
 - 后端基线：
   - 旧 Gates 测试（`go test ./gates`）：ok（0.870s）
-  - 规模：627 个 Go 文件 / 119,553 行，109 个包目录；module `ISMServer`，go 1.26.0
+  - 规模：627 个 Go 文件 / 119,553 行，109 个包目录；module `FcxWeb`，go 1.26.0
   - 直接依赖含 beego v2.1.0、gorm v1.25.12、sonic v1.15.2 等 41 项
 
 ## 迁移决策
@@ -28,7 +28,7 @@
 - 阶段 0（基线锁定）：已创建分支并记录基线。
 - 阶段 1（根归档）：清理旧工具/契约/分析/对拍/旧门禁与 `public/static/css`、`public/static/js` 旧编译产物和生成残留；重写 `.gitignore`。
 - 阶段 2（后端依赖升级）：`backend/go.mod` 升级到 `go 1.27.5`、module `fcxweb/backend`，直接依赖更新（beego v2.3.10、gorm v1.31.2、sonic v1.16.0、ClickHouse v2.53.0、paho.mqtt v1.5.2、gopsutil v3.24.5 等）并修复 API 变化。
-- 阶段 3（后端布局与质量）：完成 `cmd/ismserver`、`internal/*` 标准布局与小写蛇形命名；`migrations/` 归档为 schema 参考；`action_dispatcher.go` 已按领域拆出 automation/display_media/runtime_menu/system；删除重复入口与死代码。
+- 阶段 3（后端布局与质量）：完成 `cmd/fcxwebserver`、`internal/*` 标准布局与小写蛇形命名；`migrations/` 归档为 schema 参考；`action_dispatcher.go` 已按领域拆出 automation/display_media/runtime_menu/system；删除重复入口与死代码。
 - 阶段 4（前端工程化）：Bun 1.5.0 + `bun.lock` 替代旧锁文件；新增 `vite.config.ts`、`index.html`、`tsconfig.json`；Pinia stores + `vuex-compat.ts` 兼容桥接；`api/client.ts` 统一 axios 出口；i18n/feedback/eventBus/日期 dayjs 适配/Univer ESM 化/React DOM shim 完成。
 - 阶段 5（SFC 与样式）：174 个 SFC 全部迁至 `<script setup lang="ts">` 语法并外置样式、迁移 antd v4 选择器与 Vue 3 transition 类名；但**仅完成外层 `<script setup>` 与运行时兼容壳迁移**，未完成函数体内反编译 async 状态机与 `__vm` 代理代码的语义重写（详见「遗留项复核」）；修复运行期 ECharts 实例 / i18n `$te` / 项目 store 别名 / `TextareaWithCount` / 历史报表和冗余设置等问题。
 - 阶段 6（脚本与验收）：根 `scripts/{build.sh,verify.sh,gen_integrity.py,sync_native_assets.sh,verify_linux_cgo.sh}` 完成；前端脚本 TS 化。
@@ -60,7 +60,7 @@
 
 ### 4. Go 1.26 → 1.27.5 与标准布局
 
-- `ISMServer` → `fcxweb/backend`；`backend/src` 移除，改为 `backend/cmd` + `backend/internal`。
+- `FcxWeb` → `fcxweb/backend`；`backend/src` 移除，改为 `backend/cmd` + `backend/internal`。
 - 包与目录全部小写；`protocol/gb28281*` → `gb28181*` 等拼写修正；Go 文件改为 snake_case（保留构建标签后缀）。
 - 巨型文件按领域拆分。
 - `backend/sys_script/demo.go` 改为 `demo.goscript` 源文件，构建装配时复制为 `dist/backend/sys_script/demo.go`，避免 `gofmt` 误解析脚本语法。
@@ -117,7 +117,7 @@
    - 前端：`FlowManager.vue` 3,618 行、`CustomReportDesigner.vue` 2,924 行、`Maintenance.vue` 1,418 行、`DataRecipe.vue` 1,395 行、`ModbusRegister.vue` 1,211 行等，尚未拆为子组件 + composables。
    - 后端：`internal/models/history_models.go` 1,561 行、`internal/controllers/action_dispatcher.go` 1,525 行、`internal/protocol/videoserver/config.go` 1,239 行、`internal/controllers/ai_config.go` 1,229 行、`internal/task/historydata/deal_with_history_data.go` 1,134 行等仍为千行文件。
 3. **目录/composable 目标未全部落地（中优先级）**：`composables/` 仅有 `useEventBus`、`useFeedback`、`useForm`、`useI18nLocale`、`usePopupContainer`；缺少计划中的 `useAuth`、`usePermission`、`useCrudTable`、`usePagedList`、`useModal`、`useFormState`、`useDateRange`、`useChart`、`useVisionDetector`。`utils/modules/` 仍有 34 个历史文件未迁入目标子目录。
-4. **后端遗留噪声（低优先级）**：部分 Go 注释仍保留 `ISMServer` 二进制来源表述；`routes_table.go` 等文件头注释中的历史逆向路径仅作溯源说明，不再作为构建依赖。
+4. **后端遗留噪声（低优先级）**：部分 Go 注释仍保留 `FcxWeb` 二进制来源表述；`routes_table.go` 等文件头注释中的历史逆向路径仅作溯源说明，不再作为构建依赖。
 5. **已确认保持项的核验**：后端 `routes_table.go` 为 545 条路由；前端 router 定义 179 条 path 记录，`UiRoutes.json` 138 条业务路径均可被匹配；Go 文件名全部 snake_case，`gofmt`/`go vet` 与前端类型检查/构建需在复核后复跑确认。
 
 ## 验证结果（重构后）

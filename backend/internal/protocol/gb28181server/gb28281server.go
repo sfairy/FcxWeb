@@ -127,7 +127,7 @@ func StreamURL(format, lookupKey string) (string, error) {
 }
 
 // playTokenSecret 流地址签名密钥（可用环境变量覆盖由配置层注入；固定默认值保证跨重启一致）。
-const playTokenSecret = "ISMServer-gb28181-play-token"
+const playTokenSecret = "FcxWeb-gb28181-play-token"
 
 // signPlayToken 生成播放 token：HMAC-SHA256(key|exp)。
 func signPlayToken(lookupKey string, exp int64) string {

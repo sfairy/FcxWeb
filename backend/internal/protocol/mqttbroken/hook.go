@@ -1,7 +1,7 @@
-// Package MqttBroken —— ISMServer 逆向还原（Mqttbroken.go）。
+// Package MqttBroken —— FcxWeb 逆向还原（Mqttbroken.go）。
 //
-// 依据 legacy/analysis/symbols.json：ISMHook 实现 Broker 生命周期与报文/会话/保留消息
-// 的全套钩子，并维护 ISM 侧的客户端、订阅、在途与保留消息存储。
+// 依据 legacy/analysis/symbols.json：FcxWebHook 实现 Broker 生命周期与报文/会话/保留消息
+// 的全套钩子，并维护 FcxWeb 侧的客户端、订阅、在途与保留消息存储。
 package mqttbroken
 
 import (
@@ -88,8 +88,8 @@ type sysInfo struct {
 	UpdatedAt time.Time
 }
 
-// ISMHook 为 Broker 钩子集合。
-type ISMHook struct {
+// FcxWebHook 为 Broker 钩子集合。
+type FcxWebHook struct {
 	mu       sync.RWMutex
 	opts     map[string]interface{}
 	sess     map[string]*sessionInfo
@@ -101,135 +101,135 @@ type ISMHook struct {
 }
 
 // Init 初始化钩子内部的存储结构。
-func (iSMHook *ISMHook) Init(opts map[string]interface{}) error {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.opts = opts
-	iSMHook.sess = map[string]*sessionInfo{}
-	iSMHook.subs = map[string][]subscriptionInfo{}
-	iSMHook.retained = map[string][]retainedInfo{}
-	iSMHook.flight = map[string][]inflightInfo{}
-	iSMHook.hookInfo.StartedAt = time.Now()
+func (fcxwebHook *FcxWebHook) Init(opts map[string]interface{}) error {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.opts = opts
+	fcxwebHook.sess = map[string]*sessionInfo{}
+	fcxwebHook.subs = map[string][]subscriptionInfo{}
+	fcxwebHook.retained = map[string][]retainedInfo{}
+	fcxwebHook.flight = map[string][]inflightInfo{}
+	fcxwebHook.hookInfo.StartedAt = time.Now()
 	return nil
 }
 
 // SetOpts 运行期更新钩子配置。
-func (iSMHook *ISMHook) SetOpts(opts map[string]interface{}) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
+func (fcxwebHook *FcxWebHook) SetOpts(opts map[string]interface{}) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
 	for optsKey, optsValue := range opts {
-		iSMHook.opts[optsKey] = optsValue
+		fcxwebHook.opts[optsKey] = optsValue
 	}
 }
 
 // Provides 声明本钩子提供的能力（钩子框架据此决定回调顺序）。
-func (iSMHook *ISMHook) Provides() []string {
+func (fcxwebHook *FcxWebHook) Provides() []string {
 	return []string{"auth", "acl", "session", "retain", "qos", "stats"}
 }
 
 // OnStarted Broker 启动回调。
-func (iSMHook *ISMHook) OnStarted() {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.hookInfo.StartedAt = time.Now()
-	iSMHook.stopped = false
+func (fcxwebHook *FcxWebHook) OnStarted() {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.hookInfo.StartedAt = time.Now()
+	fcxwebHook.stopped = false
 }
 
 // OnStopped Broker 停止回调。
-func (iSMHook *ISMHook) OnStopped() {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.stopped = true
-	iSMHook.hookInfo.UpdatedAt = time.Now()
+func (fcxwebHook *FcxWebHook) OnStopped() {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.stopped = true
+	fcxwebHook.hookInfo.UpdatedAt = time.Now()
 }
 
 // ID 返回本钩子实例标识。
-func (iSMHook *ISMHook) ID() string { return "ism.mqtt.broken" }
+func (fcxwebHook *FcxWebHook) ID() string { return "fcxweb.mqtt.broken" }
 
 // Stop 停止钩子并释放存储。
-func (iSMHook *ISMHook) Stop(ctx context.Context) error {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.stopped = true
-	iSMHook.sess = map[string]*sessionInfo{}
-	iSMHook.flight = map[string][]inflightInfo{}
+func (fcxwebHook *FcxWebHook) Stop(ctx context.Context) error {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.stopped = true
+	fcxwebHook.sess = map[string]*sessionInfo{}
+	fcxwebHook.flight = map[string][]inflightInfo{}
 	return nil
 }
 
 // OnAuthPacket 报文级鉴权：无存储时放行。
-func (iSMHook *ISMHook) OnAuthPacket(currentHookPacket *hookPacket) (bool, error) {
+func (fcxwebHook *FcxWebHook) OnAuthPacket(currentHookPacket *hookPacket) (bool, error) {
 	return true, nil
 }
 
 // OnConnectAuthenticate CONNECT 鉴权。
-func (iSMHook *ISMHook) OnConnectAuthenticate(clientID, username, password string) (bool, error) {
+func (fcxwebHook *FcxWebHook) OnConnectAuthenticate(clientID, username, password string) (bool, error) {
 	return clientID != "", nil
 }
 
 // OnConnect CONNECT 到达。
-func (iSMHook *ISMHook) OnConnect(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnConnect(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.sess[currentHookPacket.Client] = &sessionInfo{ClientID: currentHookPacket.Client, Online: true}
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.sess[currentHookPacket.Client] = &sessionInfo{ClientID: currentHookPacket.Client, Online: true}
 }
 
 // OnDisconnect 客户端断开。
-func (iSMHook *ISMHook) OnDisconnect(clientID string, reason byte) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	if disconnectItem, ok := iSMHook.sess[clientID]; ok {
+func (fcxwebHook *FcxWebHook) OnDisconnect(clientID string, reason byte) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	if disconnectItem, ok := fcxwebHook.sess[clientID]; ok {
 		disconnectItem.Online = false
 	}
 }
 
 // OnClientExpired 会话过期。
-func (iSMHook *ISMHook) OnClientExpired(clientID string) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	delete(iSMHook.sess, clientID)
-	delete(iSMHook.subs, clientID)
-	delete(iSMHook.flight, clientID)
+func (fcxwebHook *FcxWebHook) OnClientExpired(clientID string) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	delete(fcxwebHook.sess, clientID)
+	delete(fcxwebHook.subs, clientID)
+	delete(fcxwebHook.flight, clientID)
 }
 
 // OnACLCheck ACL 校验。
-func (iSMHook *ISMHook) OnACLCheck(clientID, topic string, canPublish, canSubscribe bool) bool {
+func (fcxwebHook *FcxWebHook) OnACLCheck(clientID, topic string, canPublish, canSubscribe bool) bool {
 	return true
 }
 
 // OnSessionEstablish 会话建立前回调。
-func (iSMHook *ISMHook) OnSessionEstablish(clientID string, clean bool) error {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.sess[clientID] = &sessionInfo{ClientID: clientID, Clean: clean, Online: true}
+func (fcxwebHook *FcxWebHook) OnSessionEstablish(clientID string, clean bool) error {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.sess[clientID] = &sessionInfo{ClientID: clientID, Clean: clean, Online: true}
 	return nil
 }
 
 // OnSessionEstablished 会话建立后回调：刷新会话在线状态与建立时间。
-func (iSMHook *ISMHook) OnSessionEstablished(currentSessionInfo *sessionInfo) {
+func (fcxwebHook *FcxWebHook) OnSessionEstablished(currentSessionInfo *sessionInfo) {
 	if currentSessionInfo == nil {
 		return
 	}
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	if old, ok := iSMHook.sess[currentSessionInfo.ClientID]; ok {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	if old, ok := fcxwebHook.sess[currentSessionInfo.ClientID]; ok {
 		old.Online = true
 		return
 	}
 	currentSessionInfo.Online = true
-	iSMHook.sess[currentSessionInfo.ClientID] = currentSessionInfo
-	iSMHook.hookInfo.Clients = len(iSMHook.sess)
-	iSMHook.hookInfo.UpdatedAt = time.Now()
+	fcxwebHook.sess[currentSessionInfo.ClientID] = currentSessionInfo
+	fcxwebHook.hookInfo.Clients = len(fcxwebHook.sess)
+	fcxwebHook.hookInfo.UpdatedAt = time.Now()
 }
 
 // OnSelectSubscribers 选择主题订阅者。
-func (iSMHook *ISMHook) OnSelectSubscribers(topic string) []string {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
+func (fcxwebHook *FcxWebHook) OnSelectSubscribers(topic string) []string {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
 	out := make([]string, 0, 4)
-	for _, subs := range iSMHook.subs {
+	for _, subs := range fcxwebHook.subs {
 		for _, subscribersValue := range subs {
 			if topicMatches(subscribersValue.Topic, topic) {
 				out = append(out, subscribersValue.ClientID)
@@ -289,35 +289,35 @@ func indexByte(text string, payloadData byte) int {
 }
 
 // OnPacketRead 报文读取回调：记录读取事件（排障审计），PUBLISH 转投递链路。
-func (iSMHook *ISMHook) OnPacketRead(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPacketRead(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
 	if currentHookPacket.Type == mqttPublish {
-		iSMHook.OnPublish(currentHookPacket)
+		fcxwebHook.OnPublish(currentHookPacket)
 	}
 }
 
 // OnPacketProcessed 报文处理完成回调：PUBACK/PUBREC/PUBREL/PUBCOMP
 // 到达时清理对应客户端在途记录。
-func (iSMHook *ISMHook) OnPacketProcessed(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPacketProcessed(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
 	switch currentHookPacket.Type {
 	case mqttPuback, mqttPubrec, mqttPubrel, mqttPubcomp:
-		iSMHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
+		fcxwebHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
 	}
 }
 
 // OnPacketSent 报文发送回调：QoS>0 的 PUBLISH 登记在途，等待确认。
-func (iSMHook *ISMHook) OnPacketSent(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPacketSent(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil || currentHookPacket.QoS == 0 {
 		return
 	}
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.flight[currentHookPacket.Client] = append(iSMHook.flight[currentHookPacket.Client], inflightInfo{
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.flight[currentHookPacket.Client] = append(fcxwebHook.flight[currentHookPacket.Client], inflightInfo{
 		ClientID: currentHookPacket.Client,
 		ID:       currentHookPacket.ID,
 		QoS:      currentHookPacket.QoS,
@@ -326,7 +326,7 @@ func (iSMHook *ISMHook) OnPacketSent(currentHookPacket *hookPacket) {
 }
 
 // OnPacketEncode 报文编码回调。
-func (iSMHook *ISMHook) OnPacketEncode(currentHookPacket *hookPacket) []byte {
+func (fcxwebHook *FcxWebHook) OnPacketEncode(currentHookPacket *hookPacket) []byte {
 	if currentHookPacket == nil {
 		return nil
 	}
@@ -334,81 +334,81 @@ func (iSMHook *ISMHook) OnPacketEncode(currentHookPacket *hookPacket) []byte {
 }
 
 // OnPacketIDExhausted 报文 ID 耗尽回调：记录日志（发布方应退避重试）。
-func (iSMHook *ISMHook) OnPacketIDExhausted(clientID string) {
+func (fcxwebHook *FcxWebHook) OnPacketIDExhausted(clientID string) {
 	log.Printf("[MqttBroken] 客户端 %s 报文 ID 耗尽", clientID)
 }
 
 // OnPublish 发布到达：保留消息入库后向订阅者投递。
-func (iSMHook *ISMHook) OnPublish(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPublish(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
 	if currentHookPacket.Retain {
-		iSMHook.OnRetainMessage(&retainedInfo{Topic: currentHookPacket.Topic, Payload: currentHookPacket.Payload, QoS: currentHookPacket.QoS})
+		fcxwebHook.OnRetainMessage(&retainedInfo{Topic: currentHookPacket.Topic, Payload: currentHookPacket.Payload, QoS: currentHookPacket.QoS})
 	}
-	for range iSMHook.OnSelectSubscribers(currentHookPacket.Topic) {
-		iSMHook.OnQosPublish(currentHookPacket)
+	for range fcxwebHook.OnSelectSubscribers(currentHookPacket.Topic) {
+		fcxwebHook.OnQosPublish(currentHookPacket)
 	}
 }
 
 // OnPublished 发布完成：清理在途记录并通知保留投递完成。
-func (iSMHook *ISMHook) OnPublished(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPublished(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
-	iSMHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
+	fcxwebHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
 	if currentHookPacket.Retain {
-		iSMHook.OnRetainPublished(currentHookPacket.Topic)
+		fcxwebHook.OnRetainPublished(currentHookPacket.Topic)
 	}
 }
 
 // OnPublishDropped 发布被丢弃：记录日志并清理在途。
-func (iSMHook *ISMHook) OnPublishDropped(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnPublishDropped(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil {
 		return
 	}
 	log.Printf("[MqttBroken] 发布丢弃 client=%s topic=%s id=%d", currentHookPacket.Client, currentHookPacket.Topic, currentHookPacket.ID)
-	iSMHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
+	fcxwebHook.OnQosComplete(currentHookPacket.Client, currentHookPacket.ID)
 }
 
 // OnWill 遗嘱注册。
-func (iSMHook *ISMHook) OnWill(currentWillInfo *willInfo) *willInfo { return currentWillInfo }
+func (fcxwebHook *FcxWebHook) OnWill(currentWillInfo *willInfo) *willInfo { return currentWillInfo }
 
 // OnWillSent 遗嘱发出。
-func (iSMHook *ISMHook) OnWillSent(currentWillInfo *willInfo) {
-	if iSMHook == nil || currentWillInfo == nil {
+func (fcxwebHook *FcxWebHook) OnWillSent(currentWillInfo *willInfo) {
+	if fcxwebHook == nil || currentWillInfo == nil {
 		return
 	}
-	if iSMHook.sess != nil {
-		iSMHook.mu.RLock()
-		for _, si := range iSMHook.sess {
+	if fcxwebHook.sess != nil {
+		fcxwebHook.mu.RLock()
+		for _, si := range fcxwebHook.sess {
 			if si != nil && si.Will != nil && si.Will.Topic == currentWillInfo.Topic {
 				si.Will = nil
 			}
 		}
-		iSMHook.mu.RUnlock()
+		fcxwebHook.mu.RUnlock()
 	}
 	log.Printf("[MqttBroken] will sent topic=%s qos=%d retain=%v", currentWillInfo.Topic, currentWillInfo.QoS, currentWillInfo.Retain)
 }
 
 // OnSubscribe 订阅请求。
-func (iSMHook *ISMHook) OnSubscribe(clientID, topic string, qos byte) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.subs[clientID] = append(iSMHook.subs[clientID], subscriptionInfo{ClientID: clientID, Topic: topic, QoS: qos})
+func (fcxwebHook *FcxWebHook) OnSubscribe(clientID, topic string, qos byte) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.subs[clientID] = append(fcxwebHook.subs[clientID], subscriptionInfo{ClientID: clientID, Topic: topic, QoS: qos})
 }
 
 // OnSubscribed 订阅完成：确认订阅关系已登记（日志审计）。
-func (iSMHook *ISMHook) OnSubscribed(clientID string, topics []string) {
+func (fcxwebHook *FcxWebHook) OnSubscribed(clientID string, topics []string) {
 	log.Printf("[MqttBroken] 客户端 %s 订阅 %d 个主题", clientID, len(topics))
 }
 
 // OnUnsubscribe 退订请求。
-func (iSMHook *ISMHook) OnUnsubscribe(clientID string, topics []string) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	keep := iSMHook.subs[clientID][:0]
-	for _, unsubscribeValue := range iSMHook.subs[clientID] {
+func (fcxwebHook *FcxWebHook) OnUnsubscribe(clientID string, topics []string) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	keep := fcxwebHook.subs[clientID][:0]
+	for _, unsubscribeValue := range fcxwebHook.subs[clientID] {
 		drop := false
 		for _, currentUnsubscribeValue := range topics {
 			if unsubscribeValue.Topic == currentUnsubscribeValue {
@@ -420,25 +420,25 @@ func (iSMHook *ISMHook) OnUnsubscribe(clientID string, topics []string) {
 			keep = append(keep, unsubscribeValue)
 		}
 	}
-	iSMHook.subs[clientID] = keep
+	fcxwebHook.subs[clientID] = keep
 }
 
 // OnUnsubscribed 退订完成：确认退订关系已清理（日志审计）。
-func (iSMHook *ISMHook) OnUnsubscribed(clientID string, topics []string) {
+func (fcxwebHook *FcxWebHook) OnUnsubscribed(clientID string, topics []string) {
 	log.Printf("[MqttBroken] 客户端 %s 退订 %d 个主题", clientID, len(topics))
 }
 
 // OnQosPublish QoS 发布钩子：QoS>0 的发布登记在途并递增会话序号。
-func (iSMHook *ISMHook) OnQosPublish(currentHookPacket *hookPacket) {
+func (fcxwebHook *FcxWebHook) OnQosPublish(currentHookPacket *hookPacket) {
 	if currentHookPacket == nil || currentHookPacket.QoS == 0 {
 		return
 	}
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	if publishItem, ok := iSMHook.sess[currentHookPacket.Client]; ok {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	if publishItem, ok := fcxwebHook.sess[currentHookPacket.Client]; ok {
 		publishItem.Seq++
 	}
-	iSMHook.flight[currentHookPacket.Client] = append(iSMHook.flight[currentHookPacket.Client], inflightInfo{
+	fcxwebHook.flight[currentHookPacket.Client] = append(fcxwebHook.flight[currentHookPacket.Client], inflightInfo{
 		ClientID: currentHookPacket.Client,
 		ID:       currentHookPacket.ID,
 		QoS:      currentHookPacket.QoS,
@@ -447,68 +447,68 @@ func (iSMHook *ISMHook) OnQosPublish(currentHookPacket *hookPacket) {
 }
 
 // OnQosComplete QoS 流程完成。
-func (iSMHook *ISMHook) OnQosComplete(clientID string, recordID uint16) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	completeList := iSMHook.flight[clientID]
+func (fcxwebHook *FcxWebHook) OnQosComplete(clientID string, recordID uint16) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	completeList := fcxwebHook.flight[clientID]
 	keep := completeList[:0]
 	for _, completeValue := range completeList {
 		if completeValue.ID != recordID {
 			keep = append(keep, completeValue)
 		}
 	}
-	iSMHook.flight[clientID] = keep
+	fcxwebHook.flight[clientID] = keep
 }
 
 // OnQosDropped QoS 消息被丢弃：清理在途记录并记录日志。
-func (iSMHook *ISMHook) OnQosDropped(clientID string, recordID uint16) {
+func (fcxwebHook *FcxWebHook) OnQosDropped(clientID string, recordID uint16) {
 	log.Printf("[MqttBroken] QoS 消息丢弃 client=%s id=%d", clientID, recordID)
-	iSMHook.OnQosComplete(clientID, recordID)
+	fcxwebHook.OnQosComplete(clientID, recordID)
 }
 
 // OnRetainMessage 保留消息入库。
-func (iSMHook *ISMHook) OnRetainMessage(currentRetainedInfo *retainedInfo) {
+func (fcxwebHook *FcxWebHook) OnRetainMessage(currentRetainedInfo *retainedInfo) {
 	if currentRetainedInfo == nil {
 		return
 	}
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.retained[currentRetainedInfo.Topic] = append(iSMHook.retained[currentRetainedInfo.Topic], *currentRetainedInfo)
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.retained[currentRetainedInfo.Topic] = append(fcxwebHook.retained[currentRetainedInfo.Topic], *currentRetainedInfo)
 }
 
 // OnRetainPublished 保留消息投递完成：记录日志（订阅端已收到保留消息）。
-func (iSMHook *ISMHook) OnRetainPublished(topic string) {
+func (fcxwebHook *FcxWebHook) OnRetainPublished(topic string) {
 	log.Printf("[MqttBroken] 保留消息投递完成 topic=%s", topic)
 }
 
 // OnRetainedExpired 保留消息过期清理。
-func (iSMHook *ISMHook) OnRetainedExpired(topic string) {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
+func (fcxwebHook *FcxWebHook) OnRetainedExpired(topic string) {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
 	now := time.Now()
-	keep := iSMHook.retained[topic][:0]
-	for _, expiredValue := range iSMHook.retained[topic] {
+	keep := fcxwebHook.retained[topic][:0]
+	for _, expiredValue := range fcxwebHook.retained[topic] {
 		if expiredValue.ExpireAt.IsZero() || expiredValue.ExpireAt.After(now) {
 			keep = append(keep, expiredValue)
 		}
 	}
-	iSMHook.retained[topic] = keep
+	fcxwebHook.retained[topic] = keep
 }
 
 // OnSysInfoTick 运行信息定时刷新。
-func (iSMHook *ISMHook) OnSysInfoTick() {
-	iSMHook.mu.Lock()
-	defer iSMHook.mu.Unlock()
-	iSMHook.hookInfo.Clients = len(iSMHook.sess)
-	iSMHook.hookInfo.UpdatedAt = time.Now()
+func (fcxwebHook *FcxWebHook) OnSysInfoTick() {
+	fcxwebHook.mu.Lock()
+	defer fcxwebHook.mu.Unlock()
+	fcxwebHook.hookInfo.Clients = len(fcxwebHook.sess)
+	fcxwebHook.hookInfo.UpdatedAt = time.Now()
 }
 
 // StoredClients 返回当前在线客户端数。
-func (iSMHook *ISMHook) StoredClients() int {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
+func (fcxwebHook *FcxWebHook) StoredClients() int {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
 	number := 0
-	for _, clientsValue := range iSMHook.sess {
+	for _, clientsValue := range fcxwebHook.sess {
 		if clientsValue.Online {
 			number++
 		}
@@ -517,37 +517,37 @@ func (iSMHook *ISMHook) StoredClients() int {
 }
 
 // StoredSubscriptions 返回指定客户端的订阅列表。
-func (iSMHook *ISMHook) StoredSubscriptions(clientID string) []subscriptionInfo {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
-	out := make([]subscriptionInfo, len(iSMHook.subs[clientID]))
-	copy(out, iSMHook.subs[clientID])
+func (fcxwebHook *FcxWebHook) StoredSubscriptions(clientID string) []subscriptionInfo {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
+	out := make([]subscriptionInfo, len(fcxwebHook.subs[clientID]))
+	copy(out, fcxwebHook.subs[clientID])
 	return out
 }
 
 // StoredRetainedMessages 返回指定主题的保留消息。
-func (iSMHook *ISMHook) StoredRetainedMessages(topic string) []retainedInfo {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
-	out := make([]retainedInfo, len(iSMHook.retained[topic]))
-	copy(out, iSMHook.retained[topic])
+func (fcxwebHook *FcxWebHook) StoredRetainedMessages(topic string) []retainedInfo {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
+	out := make([]retainedInfo, len(fcxwebHook.retained[topic]))
+	copy(out, fcxwebHook.retained[topic])
 	return out
 }
 
 // StoredInflightMessages 返回指定客户端的在途消息。
-func (iSMHook *ISMHook) StoredInflightMessages(clientID string) []inflightInfo {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
-	out := make([]inflightInfo, len(iSMHook.flight[clientID]))
-	copy(out, iSMHook.flight[clientID])
+func (fcxwebHook *FcxWebHook) StoredInflightMessages(clientID string) []inflightInfo {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
+	out := make([]inflightInfo, len(fcxwebHook.flight[clientID]))
+	copy(out, fcxwebHook.flight[clientID])
 	return out
 }
 
 // StoredSysInfo 返回 Broker 运行信息。
-func (iSMHook *ISMHook) StoredSysInfo() sysInfo {
-	iSMHook.mu.RLock()
-	defer iSMHook.mu.RUnlock()
-	return iSMHook.hookInfo
+func (fcxwebHook *FcxWebHook) StoredSysInfo() sysInfo {
+	fcxwebHook.mu.RLock()
+	defer fcxwebHook.mu.RUnlock()
+	return fcxwebHook.hookInfo
 }
 
 // _ 引用报文类型常量以避免未使用告警。

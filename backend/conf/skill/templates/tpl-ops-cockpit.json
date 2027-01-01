@@ -26,35 +26,35 @@
     {"slot":"panelL1","shape":"dv-border-box8","name":"面板-运维指标","x":24,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL1Title","shape":"view-svg-text","name":"面板标题-运维指标","x":40,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"核心运维指标","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
     {"slot":"panelL1Dec","shape":"dv-decoration2","name":"面板角标","x":316,"y":116,"width":36,"height":36,"zIndex":3,"style":{}},
-    {"slot":"kpi1","shape":"ism-view-chart-gauge-1","name":"设备总数仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#1ec8ff"}},
-    {"slot":"kpi2","shape":"ism-view-chart-gauge-2","name":"在线设备仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#73f5c4"}},
-    {"slot":"kpi3","shape":"ism-view-chart-gauge-4","name":"服务可用性仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#73f5c4"}},
-    {"slot":"kpi4","shape":"ism-view-chart-gauge-3","name":"待处理告警仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#e05252"}},
+    {"slot":"kpi1","shape":"fcxweb-view-chart-gauge-1","name":"设备总数仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#1ec8ff"}},
+    {"slot":"kpi2","shape":"fcxweb-view-chart-gauge-2","name":"在线设备仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#73f5c4"}},
+    {"slot":"kpi3","shape":"fcxweb-view-chart-gauge-4","name":"服务可用性仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#73f5c4"}},
+    {"slot":"kpi4","shape":"fcxweb-view-chart-gauge-3","name":"待处理告警仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#e05252"}},
 
     {"slot":"panelL2","shape":"dv-border-box8","name":"面板-健康与资源","x":24,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL2Title","shape":"view-svg-text","name":"面板标题-健康与资源","x":40,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"健康度与资源占用","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"health","shape":"ism-view-big-screen-liquid-fill","name":"设备健康度水球","x":44,"y":616,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
-    {"slot":"resource","shape":"ism-view-big-screen-liquid-fill","name":"资源利用率水球","x":196,"y":616,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标6名称}}","value":"{{指标6数值}}","unit":"{{指标6单位}}","valueColor":"#ffd666"}},
-    {"slot":"healthRadar","shape":"ism-view-big-screen-radar","name":"健康度雷达图","x":44,"y":772,"width":296,"height":158,"zIndex":8,"style":{"title":"健康度评估"}},
+    {"slot":"health","shape":"fcxweb-view-big-screen-liquid-fill","name":"设备健康度水球","x":44,"y":616,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
+    {"slot":"resource","shape":"fcxweb-view-big-screen-liquid-fill","name":"资源利用率水球","x":196,"y":616,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标6名称}}","value":"{{指标6数值}}","unit":"{{指标6单位}}","valueColor":"#ffd666"}},
+    {"slot":"healthRadar","shape":"fcxweb-view-big-screen-radar","name":"健康度雷达图","x":44,"y":772,"width":296,"height":158,"zIndex":8,"style":{"title":"健康度评估"}},
     {"slot":"panelL2Dec","shape":"dv-decoration1","name":"面板底部装饰","x":40,"y":952,"width":296,"height":20,"zIndex":3,"style":{}},
 
     {"slot":"panelM1","shape":"dv-border-box8","name":"面板-运维趋势","x":372,"y":112,"width":1176,"height":560,"zIndex":1,"style":{}},
     {"slot":"panelM1Title","shape":"view-svg-text","name":"面板标题-运维趋势","x":392,"y":126,"width":400,"height":30,"zIndex":7,"style":{"text":"告警与可用性趋势（近 24 小时）","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
     {"slot":"panelM1Dec","shape":"dv-decoration1","name":"面板右上装饰","x":1500,"y":120,"width":32,"height":32,"zIndex":3,"style":{}},
-    {"slot":"opsTrend","shape":"ism-view-big-screen-gradient-area-line","name":"运维趋势主图","x":392,"y":168,"width":1136,"height":484,"zIndex":8,"style":{"title":"运维趋势"}},
+    {"slot":"opsTrend","shape":"fcxweb-view-big-screen-gradient-area-line","name":"运维趋势主图","x":392,"y":168,"width":1136,"height":484,"zIndex":8,"style":{"title":"运维趋势"}},
 
     {"slot":"panelM2","shape":"dv-border-box8","name":"面板-资源监控","x":372,"y":688,"width":1176,"height":312,"zIndex":1,"style":{}},
     {"slot":"panelM2Title","shape":"view-svg-text","name":"面板标题-资源监控","x":392,"y":700,"width":400,"height":28,"zIndex":7,"style":{"text":"节点资源占用对比","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"nodeChart","shape":"ism-view-big-screen-bar-line","name":"节点资源柱线图","x":392,"y":740,"width":1136,"height":240,"zIndex":8,"style":{"title":"节点资源"}},
+    {"slot":"nodeChart","shape":"fcxweb-view-big-screen-bar-line","name":"节点资源柱线图","x":392,"y":740,"width":1136,"height":240,"zIndex":8,"style":{"title":"节点资源"}},
 
     {"slot":"panelR1","shape":"dv-border-box8","name":"面板-告警分布","x":1564,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR1Title","shape":"view-svg-text","name":"面板标题-告警分布","x":1584,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"告警级别分布","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"alarmPie","shape":"ism-view-big-screen-ring-pie","name":"告警级别环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"告警级别"}},
+    {"slot":"alarmPie","shape":"fcxweb-view-big-screen-ring-pie","name":"告警级别环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"告警级别"}},
     {"slot":"alarmLegend","shape":"view-svg-text","name":"告警级别图例","x":1584,"y":420,"width":292,"height":86,"zIndex":8,"style":{"text":"严重 12%\n重要 34%\n一般 54%","fontSize":14,"foreColor":"#d7ecff"}},
 
     {"slot":"panelR2","shape":"dv-border-box8","name":"面板-资源结构","x":1564,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR2Title","shape":"view-svg-text","name":"面板标题-资源结构","x":1584,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"资源类型排行","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"resRank","shape":"ism-view-big-screen-ranking-bar","name":"资源类型排名","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"资源占用"}},
+    {"slot":"resRank","shape":"fcxweb-view-big-screen-ranking-bar","name":"资源类型排名","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"资源占用"}},
 
     {"slot":"decBottom","shape":"dv-decoration5","name":"底部装饰带","x":0,"y":1024,"width":1920,"height":32,"zIndex":2,"style":{}}
   ]}

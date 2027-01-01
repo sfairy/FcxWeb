@@ -382,7 +382,7 @@ export default {
       "storage": "存储",
       "file": "文件",
       "knowledge": "知识库",
-      "ism": "系统数据",
+      "fcxweb": "系统数据",
       "other": "其他"
     },
     "components": {
@@ -423,8 +423,8 @@ export default {
       "restApiCall": "REST API 调用",
       "sendEmail": "发送邮件",
       "ssh": "SSH 命令",
-      "ism/deviceInput": "设备数据输入",
-      "ism/deviceOutput": "设备数据输出"
+      "fcxweb/deviceInput": "设备数据输入",
+      "fcxweb/deviceOutput": "设备数据输出"
     },
     "componentFields": {
       "sendEmail": {
@@ -459,7 +459,7 @@ export default {
       }
     }
   },
-  "ISMDataInterface": {
+  "FcxWebDataInterface": {
     "InterfaceAPIPushCookie": "Cookie",
     "InterfaceAPIPushHeader": "Header",
     "InterfaceAPIPushHeaderAdd": "添加",
@@ -515,7 +515,7 @@ export default {
     "ScriptAuto": "自动执行",
     "ScriptHandle": "手动执行"
   },
-  "ISMDataTemplete": {
+  "FcxWebDataTemplete": {
     "AddFailed": "添加失败",
     "AddSuccess": "添加成功",
     "DelFailed": "删除失败",
@@ -536,7 +536,7 @@ export default {
     "ScriptAuto": "自动执行",
     "ScriptHandle": "手动执行"
   },
-  "ISMNode": {
+  "FcxWebNode": {
     "ConnectPort": "端口",
     "ConnectStatus": "连接状态",
     "CreateTime": "创建时间",
@@ -554,7 +554,7 @@ export default {
     "pingOutTime": "心跳超时(ms)",
     "pingOutTimeCount": "心跳失败最大次数"
   },
-  "ISMScripts": {
+  "FcxWebScripts": {
     "DisableScript": "禁止",
     "EnableScript": "启用",
     "ExecScript": "执行",
@@ -1142,7 +1142,7 @@ export default {
         "email": "邮箱",
         "email-invalid": "不是有效的邮箱!",
         "email-message": "请输入您的邮箱!",
-        "email-placeholder": "example{'@'}ism.com",
+        "email-placeholder": "example{'@'}fcxweb.com",
         "loading": "加载中...",
         "name": "真实姓名",
         "name-message": "请输入您的姓名!",
@@ -1211,7 +1211,7 @@ export default {
           "iec104Device": "IEC104设备",
           "iec61850Device": "IEC61850设备",
           "interfaceManager": "接口管理",
-          "ismNetwork": "组网",
+          "fcxwebNetwork": "组网",
           "journal": "系统日志",
           "maintenance": "维保管理",
           "maintenanceDeviceArchive": "设备档案",
@@ -5774,7 +5774,7 @@ export default {
     "SystemNetwork": {
       "name": "网络"
     },
-    "ISMNetwork": {
+    "FcxWebNetwork": {
       "name": "组网"
     },
     "Redundancy": {
@@ -6066,8 +6066,8 @@ export default {
     "modelUrlNotGltf": "模型 URL 不是可直接加载的 .glb/.gltf 文件",
     "followSteps": "请按以下步骤操作：",
     "step1Download": "1. 点击编辑器左侧\"外部资产\"里的下载按钮（外部链接图标），在 Sketchfab 页面登录并下载 .glb 文件",
-    "step2PutFile": "2. 将下载的文件放到：public/static/ISM/sketchfab-assets/models/ 目录",
-    "step3UpdateManifest": "3. 更新 manifest.json 里对应条目的 modelUrl 为本地路径，例如：/static/ISM/sketchfab-assets/models/xxx.glb",
+    "step2PutFile": "2. 将下载的文件放到：public/static/FcxWeb/sketchfab-assets/models/ 目录",
+    "step3UpdateManifest": "3. 更新 manifest.json 里对应条目的 modelUrl 为本地路径，例如：/static/FcxWeb/sketchfab-assets/models/xxx.glb",
     "modelNotReady": "模型文件未就绪，请先从 Sketchfab 下载 .glb 文件（详见控制台提示）",
     "uidAndTokenRequired": "uid 和 apiToken 均为必填",
     "cannotGetDownloadUrl": "无法获取下载链接，模型可能未开启下载权限",
@@ -6134,7 +6134,7 @@ export default {
     "freeModel": "免费模型",
     "localModel": "本地模型"
   },
-  "ISMResources": {
+  "FcxWebResources": {
     "PCHeader": "PC端",
     "PhoneHeader": "手机端",
     "PageName": "页面名称",
@@ -6206,7 +6206,7 @@ export default {
     "deviceList": "视频列表",
     "DateList": "日期列表"
   },
-  "ISM3DEditor": {
+  "FcxWeb3DEditor": {
     "save": "保存",
     "import": "导入",
     "export": "导出",
@@ -6330,7 +6330,7 @@ export default {
     "modelPath": "Model Path",
     "clickSceneObject": "点击场景中的对象",
     "viewAndEditProperties": "查看并编辑属性",
-    "helpTitle": "ISM 3D Editor - Help",
+    "helpTitle": "FcxWeb 3D Editor - Help",
     "keyboardDelete": "Delete selected object",
     "keyboardUndo": "Undo",
     "keyboardRedo": "重做",
@@ -6985,7 +6985,7 @@ export default {
     "queryFailed": "查询失败，请检查参数或联系管理员",
     "hourlyReport": "历史小时报表"
   },
-  "ISMDisPlay": {
+  "FcxWebDisPlay": {
     "copySuccess": "复制成功",
     "selectNodeFirst": "请先选中节点再复制",
     "clipboardEmpty": "剪切板为空，不可粘贴",
@@ -7081,7 +7081,7 @@ export default {
     "path": "路径",
     "image": "图片"
   },
-  "ism3dTemplate": {
+  "fcxweb3dTemplate": {
     "templateLibrary": "场景模板库",
     "apply": "应用",
     "noMatch": "无匹配模板",
@@ -7107,7 +7107,7 @@ export default {
     "templatesUnit": "个模板",
     "replaceSceneHint": "点击模板卡片或「应用」按钮将替换当前场景"
   },
-  "ism3dModelBrowser": {
+  "fcxweb3dModelBrowser": {
     "selectModelFile": "选择模型文件",
     "refreshList": "刷新列表",
     "dragFileHere": "拖拽 .glb / .gltf 文件到此处",
@@ -7122,7 +7122,7 @@ export default {
     "modelAdded": "模型「{name}」已添加到场景！",
     "emptyHint": "暂无模型，请拖拽或选择 .glb / .gltf 文件"
   },
-  "ism3dSketchfab": {
+  "fcxweb3dSketchfab": {
     "save": "保存",
     "cancel": "取消",
     "loadingAssets": "加载资产清单...",
@@ -7236,7 +7236,7 @@ export default {
     "noMatchTryOther": "未找到{type}，请尝试其他关键词",
     "foundCount": "找到 {count} 个"
   },
-  "ismComponent": {
+  "fcxwebComponent": {
     "missingBaseStyle": "缺少base基本样式",
     "title": "标题",
     "digitalFont2": "数字字体-2",
@@ -7361,11 +7361,11 @@ export default {
     "themeAmber": "琥珀暖光",
     "themeEmerald": "森林翠影"
   },
-  "ismComponentDefaults": {
+  "fcxwebComponentDefaults": {
     "htmlPage": "html网页",
     "htmlCodeComponent": "html 代码 组件"
   },
-  "ism3dPolyHaven": {
+  "fcxweb3dPolyHaven": {
     "searchPlaceholder": "搜索免费模型...",
     "search": "搜索",
     "loadingAssets": "加载免费模型列表...",
@@ -7383,7 +7383,7 @@ export default {
     "modelDownloadedAdded": "模型已下载到本地并添加到场景",
     "modelDownloadFailed": "模型下载失败"
   },
-  "ISMProperties": {
+  "FcxWebProperties": {
     "Application": "应用"
   },
   "navigate": {

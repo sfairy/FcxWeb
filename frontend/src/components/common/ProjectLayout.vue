@@ -64,24 +64,24 @@ const sideMenuWidth = __computed(function () {
   return __state.collapsed ? "80px" : "256px";
 });
 const headerStyle = __computed(function () {
-  var selectedValueSecondary = __state.fixedHeader && "head" !== __state.layout && !__state.isMobile ? "calc(100% - ".concat(__state.sideMenuWidth, ")") : "100%",
-    selectedValueTertiary = __state.fixedHeader ? "fixed" : "static";
+  var endpointMap = __state.fixedHeader && "head" !== __state.layout && !__state.isMobile ? "calc(100% - ".concat(__state.sideMenuWidth, ")") : "100%",
+    selectedValue = __state.fixedHeader ? "fixed" : "static";
   return {
-    "--admin-header-width": selectedValueSecondary,
-    "--admin-header-position": selectedValueTertiary
+    "--admin-header-width": endpointMap,
+    "--admin-header-position": selectedValue
   };
 });
 const headMenuData = __computed(function () {
-  var layoutValueSecondary = __state.layout,
+  var layoutValue = __state.layout,
     menuDataValue = __state.menuData,
     firstMenuValue = __state.firstMenu;
-  return "mix" === layoutValueSecondary ? firstMenuValue : menuDataValue;
+  return "mix" === layoutValue ? firstMenuValue : menuDataValue;
 });
 const sideMenuData = __computed(function () {
-  var layoutValueTertiary = __state.layout,
-    menuDataValueSecondary = __state.menuData,
+  var layoutValue = __state.layout,
+    menuDataValue = __state.menuData,
     subMenuValue = __state.subMenu;
-  return "mix" === layoutValueTertiary ? subMenuValue : menuDataValueSecondary;
+  return "mix" === layoutValue ? subMenuValue : menuDataValue;
 });
 function correctPageMinHeight(...args: DynamicValue[]) {return __vuex.dispatch("setting/correctPageMinHeight", ...args);}
 function setActivatedFirst(...args: DynamicValue[]) {return __vuex.dispatch("setting/setActivatedFirst", ...args);}
@@ -92,23 +92,23 @@ function onMenuSelect() {
   __state.toggleCollapse();
 }
 function setActivated(matchedValue) {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   if ("mix" === __state.layout) {
-    var matchedValueSecondary = matchedValue.matched;
-    matchedValueSecondary = matchedValueSecondary.slice(0, matchedValueSecondary.length - 1);
-    var currentFieldValueTertiary: DynamicValue,
-      firstMenuValueSecondary = __state.firstMenu,
-      computedValue = createIterator(firstMenuValueSecondary);
+    var matchedValue2 = matchedValue.matched;
+    matchedValue2 = matchedValue2.slice(0, matchedValue2.length - 1);
+    var fieldValue,
+      firstMenuValue = __state.firstMenu,
+      computedValue = createIterator(firstMenuValue);
     try {
       var handleAction = function () {
-        var fieldValue = currentFieldValueTertiary.value;
-        if (-1 !== matchedValueSecondary.findIndex(function (entryItemTertiary?: DynamicValue) {
-          return entryItemTertiary.path === fieldValue.fullPath;
-        })) return componentInstanceQuinary.setActivatedFirst(fieldValue.fullPath), 1;
+        var fieldValue = fieldValue.value;
+        if (-1 !== matchedValue2.findIndex(function (entryItem) {
+          return entryItem.path === fieldValue.fullPath;
+        })) return componentInstance.setActivatedFirst(fieldValue.fullPath), 1;
       };
-      for (computedValue.s(); !(currentFieldValueTertiary = computedValue.n()).done && !handleAction(););
-    } catch (currentFieldValueQuaternary: DynamicValue) {
-      computedValue.e(currentFieldValueQuaternary);
+      for (computedValue.s(); !(fieldValue = computedValue.n()).done && !handleAction(););
+    } catch (fieldValue) {
+      computedValue.e(fieldValue);
     } finally {
       computedValue.f();
     }

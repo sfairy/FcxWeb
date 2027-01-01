@@ -1,4 +1,4 @@
-// Package videoanalysis —— ISMServer 逆向还原（RknnOffline.go）。
+// Package videoanalysis —— FcxWeb 逆向还原（RknnOffline.go）。
 package videoanalysis
 
 import (

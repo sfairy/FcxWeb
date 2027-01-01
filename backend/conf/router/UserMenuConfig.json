@@ -254,7 +254,7 @@
         "router": "FlowManager"
       },
       {
-        "router": "ISMScripts"
+        "router": "FcxWebScripts"
       },
       {
         "children": [
@@ -342,7 +342,7 @@
             "router": "SystemNetwork"
           },
           {
-            "router": "ISMNetwork"
+            "router": "FcxWebNetwork"
           },
           {
             "router": "Redundancy"

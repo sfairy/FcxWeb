@@ -172,20 +172,20 @@ function getMonitorTree() {
   });
 }
 function HandExport(uuidValue) {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
   __message.loading({
-    content: componentInstanceSecondary.$t("diyReportTemplete.ExportLoading"),
+    content: componentInstance.$t("diyReportTemplete.ExportLoading"),
     duration: 0
   });
-  componentInstanceSecondary.IsExport = true;
-  reportTemplateApi.handExport(uuidRecord).then(function (responseSecondary?: DynamicValue) {
-    if (responseSecondary.data.code == 0) {
+  componentInstance.IsExport = true;
+  reportTemplateApi.handExport(uuidRecord).then(function (response) {
+    if (response.data.code == 0) {
       __message.destroy();
       var createElementValue = document.createElement("a");
-      createElementValue.href = responseSecondary.data.path;
+      createElementValue.href = response.data.path;
       createElementValue.setAttribute("download", uuidValue.Name + ".zip");
       createElementValue.style.display = "none";
       document.body.appendChild(createElementValue);
@@ -194,91 +194,91 @@ function HandExport(uuidValue) {
         document.body.removeChild(createElementValue);
       }, 66);
     } else {
-      componentInstanceSecondary.IsExport = false;
+      componentInstance.IsExport = false;
       __message.destroy();
-      __message.error(componentInstanceSecondary.$t("diyReportTemplete.HandExportFailed"));
+      __message.error(componentInstance.$t("diyReportTemplete.HandExportFailed"));
     }
   }).finally(function () {
-    componentInstanceSecondary.IsExport = false;
+    componentInstance.IsExport = false;
   });
 }
 function AddTemplateAction() {
-  var componentInstanceTertiary = __state,
-    componentInstanceQuaternary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstanceTertiary.AddForm.getFieldValue("Name"),
-        DeviceUuids: JSON.stringify(componentInstanceTertiary.SelectDevice),
-        TimeGe: componentInstanceTertiary.SelectAlarmData,
-        Period: componentInstanceTertiary.SelectPeriod,
-        Describe: componentInstanceTertiary.textAreValue
+        Name: componentInstance.AddForm.getFieldValue("Name"),
+        DeviceUuids: JSON.stringify(componentInstance.SelectDevice),
+        TimeGe: componentInstance.SelectAlarmData,
+        Period: componentInstance.SelectPeriod,
+        Describe: componentInstance.textAreValue
       };
-      reportTemplateApi.addReportTemplete(nameRecord).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.GetReportTempletes(), componentInstanceQuaternary.addVisible = false) : __message.success(componentInstanceQuaternary.$t("alarm.trigger.AddFailed"));
+      reportTemplateApi.addReportTemplete(nameRecord).then(function (response) {
+        response.data.code == 0 ? (componentInstance2.GetReportTempletes(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function EditTempleteAction() {
-  var componentInstanceQuinary = __state,
-    componentInstanceSenary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   __state.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        uuid: componentInstanceSenary.editUuid,
+      var uuidRecord = {
+        uuid: componentInstance2.editUuid,
         data: {
-          Name: componentInstanceQuinary.EditForm.getFieldValue("Name"),
-          DeviceUuids: JSON.stringify(componentInstanceQuinary.SelectDevice),
-          TimeGe: componentInstanceQuinary.SelectAlarmData,
-          Period: componentInstanceQuinary.SelectPeriod,
-          Describe: componentInstanceQuinary.textAreValue
+          Name: componentInstance.EditForm.getFieldValue("Name"),
+          DeviceUuids: JSON.stringify(componentInstance.SelectDevice),
+          TimeGe: componentInstance.SelectAlarmData,
+          Period: componentInstance.SelectPeriod,
+          Describe: componentInstance.textAreValue
         }
       };
-      reportTemplateApi.editReportTemplete(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
-        responseQuaternary.data.code == 0 ? (componentInstanceSenary.GetReportTempletes(), __message.success(componentInstanceSenary.$t("alarm.trigger.EditSuccess")), componentInstanceSenary.editVisible = false) : __message.success(componentInstanceSenary.$t("VideoManager.EditFailed"));
+      reportTemplateApi.editReportTemplete(uuidRecord).then(function (response) {
+        response.data.code == 0 ? (componentInstance2.GetReportTempletes(), __message.success(componentInstance2.$t("alarm.trigger.EditSuccess")), componentInstance2.editVisible = false) : __message.success(componentInstance2.$t("VideoManager.EditFailed"));
       });
     }
   });
 }
-function goToEdit(uuidValueSecondary) {
-  __state.editUuid = uuidValueSecondary.Uuid;
-  __state.textAreValue = uuidValueSecondary.Describe;
-  uuidValueSecondary.TimeGe == 0 ? __state.SelectAlarmData = 7 : __state.SelectAlarmData = uuidValueSecondary.TimeGe;
-  uuidValueSecondary.Period == 0 ? __state.SelectPeriod = 3 : __state.SelectPeriod = uuidValueSecondary.Period;
+function goToEdit(uuidValue) {
+  __state.editUuid = uuidValue.Uuid;
+  __state.textAreValue = uuidValue.Describe;
+  uuidValue.TimeGe == 0 ? __state.SelectAlarmData = 7 : __state.SelectAlarmData = uuidValue.TimeGe;
+  uuidValue.Period == 0 ? __state.SelectPeriod = 3 : __state.SelectPeriod = uuidValue.Period;
   try {
-    __state.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
+    __state.SelectDevice = JSON.parse(uuidValue.DeviceUuids);
   } catch (localValue: DynamicValue) {
     __state.SelectDevice = [];
   }
-  var componentInstanceSeptenary = __state;
+  var componentInstance = __state;
   __state.editVisible = true;
   __message.loading(__state.$t("monitor.loading"), 0.5);
   setTimeout(function () {
-    componentInstanceSeptenary.EditForm.setFieldsValue({
-      Name: uuidValueSecondary.Name,
-      Describe: uuidValueSecondary.Describe
+    componentInstance.EditForm.setFieldsValue({
+      Name: uuidValue.Name,
+      Describe: uuidValue.Describe
     });
   }, 200);
 }
 function DelTemplateAction(dataValue) {
-  var componentInstanceOctonary = __state,
-    uuidRecordTertiary: Record<string, DynamicValue> = {
+  var componentInstance = __state,
+    uuidRecord = {
       Uuid: dataValue
     };
-  reportTemplateApi.delReportTemplete(uuidRecordTertiary).then(function (responseQuinary?: DynamicValue) {
-    responseQuinary.data.code == 0 ? (componentInstanceOctonary.GetReportTempletes(), __message.success(componentInstanceOctonary.$t("component.systemImageModel.delImageSuccess")), componentInstanceOctonary.addVisible = false) : __message.error(componentInstanceOctonary.$t("component.systemImageModel.delImageFailed"));
+  reportTemplateApi.delReportTemplete(uuidRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.GetReportTempletes(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess")), componentInstance.addVisible = false) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function GetReportTempletes() {
-  var componentInstanceNonary = __state;
-  componentInstanceNonary.loading = true;
+  var componentInstance = __state;
+  componentInstance.loading = true;
   __state.dataSource = [];
-  reportTemplateApi.getReportTemplete().then(function (responseSenary?: DynamicValue) {
-    componentInstanceNonary.loading = false;
-    responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceNonary.dataSource = [] : componentInstanceNonary.dataSource = responseSenary.data.list);
+  reportTemplateApi.getReportTemplete().then(function (response) {
+    componentInstance.loading = false;
+    response.data.code == 0 && (null == response.data.list ? componentInstance.dataSource = [] : componentInstance.dataSource = response.data.list);
   }).finally(function () {
-    componentInstanceNonary.loading = false;
+    componentInstance.loading = false;
   });
 }
 function formatDate(itemValue) {

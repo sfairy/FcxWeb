@@ -10,7 +10,7 @@ function normalizeLangCode(raw: string | null): string {
 
 function readSavedLang(): string {
   try {
-    return normalizeLangCode(localStorage.getItem("lang") || localStorage.getItem("ism-locale"));
+    return normalizeLangCode(localStorage.getItem("lang") || localStorage.getItem("fcxweb-locale"));
   } catch {
     return "CN";
   }
@@ -39,7 +39,7 @@ export const useSettingStore = defineStore("setting", {
     } as SettingTheme,
     isMobile: false,
     layout: "side",
-    systemName: "ISM 组态监控软件",
+    systemName: "FcxWeb 组态监控软件",
     lang: readSavedLang(),
     pageWidth: "Fluid",
     skeletonLoading: false,

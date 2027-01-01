@@ -10,7 +10,7 @@ import (
 
 // SendIhuyiTest 发送测试语音（固定播报文本）。
 func (ihuyiVoice *IhuyiVoice) SendIhuyiTest(phone string) (bool, string) {
-	return ihuyiVoice.SendIhuyiVoice(phone, "ISMServer 语音通道连通性测试")
+	return ihuyiVoice.SendIhuyiVoice(phone, "FcxWeb 语音通道连通性测试")
 }
 
 // SendIhuyiVoice 发送亿口邑语音通知。
@@ -26,7 +26,7 @@ func (ihuyiVoice *IhuyiVoice) SendIhuyiVoice(phone, content string) (bool, strin
 		return false, "语音号码为空"
 	}
 	if strings.TrimSpace(content) == "" {
-		content = "ISMServer 报警通知"
+		content = "FcxWeb 报警通知"
 	}
 	form := url.Values{}
 	form.Set("account", account)

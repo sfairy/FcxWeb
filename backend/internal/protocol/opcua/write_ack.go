@@ -1,4 +1,4 @@
-// Package opcua —— ISMServer 逆向还原（WriteAck.go）。
+// Package opcua —— FcxWeb 逆向还原（WriteAck.go）。
 //
 // 依据 legacy/analysis/symbols.json：opcuaWriteAcknowledged 为写确认记录（已在
 // OpcuaProtocol.go 中实现，本文件保留写确认查询能力）。

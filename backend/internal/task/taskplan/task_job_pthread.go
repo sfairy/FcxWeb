@@ -25,7 +25,7 @@ import (
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/common"
-	"fcxweb/backend/internal/task/ismscript"
+	"fcxweb/backend/internal/task/fcxwebscript"
 )
 
 // TaskJobPthread 任务动作载体（Run 按内容执行一次动作）。
@@ -65,7 +65,7 @@ func SendEmailAttach() {
 	}
 }
 
-// SqliteSQLDump SQLite 数据库热备份（复制 ism.db 到备份目录）。
+// SqliteSQLDump SQLite 数据库热备份（复制 fcxweb.db 到备份目录）。
 func SqliteSQLDump() {
 	backupDb()
 }
@@ -112,7 +112,7 @@ func backupDb() {
 		log.Printf("[TaskPlan] 数据库备份失败（创建目录）: %v", err)
 		return
 	}
-	dbName := fmt.Sprintf("ism_%s.db", time.Now().Format("20060102_150405"))
+	dbName := fmt.Sprintf("fcxweb_%s.db", time.Now().Format("20060102_150405"))
 	if err := os.WriteFile(filepath.Join(dir, dbName), dbData, 0o640); err != nil {
 		log.Printf("[TaskPlan] 数据库备份失败（写入）: %v", err)
 		return
@@ -178,7 +178,7 @@ func deleteHistoryBefore(table, timeColumn string, before time.Time) {
 	}
 }
 
-// execScriptTimely 执行任务计划 script_list 中关联的 ISMScript 脚本。
+// execScriptTimely 执行任务计划 script_list 中关联的 FcxWebScript 脚本。
 func execScriptTimely() {
 	db := models.EnsureDB()
 	if db == nil {
@@ -187,12 +187,12 @@ func execScriptTimely() {
 	for _, plan := range loadPlansWithField("script_list") {
 		uuids := parseScriptUUIDs(plan.ScriptList)
 		for _, scriptUUID := range uuids {
-			var script models.IsmScript
+			var script models.FcxWebScript
 			if err := db.Where("script_uuid = ?", scriptUUID).First(&script).Error; err != nil {
 				log.Printf("[TaskPlan] execScriptTimely 脚本不存在 uuid=%s: %v", scriptUUID, err)
 				continue
 			}
-			timelyResult := ismscript.ExecuteScript(plan.ProjectUuid, script.ScriptContent, nil)
+			timelyResult := fcxwebscript.ExecuteScript(plan.ProjectUuid, script.ScriptContent, nil)
 			if !timelyResult.Success {
 				log.Printf("[TaskPlan] execScriptTimely 脚本执行失败 uuid=%s: %s", scriptUUID, timelyResult.Error)
 			}

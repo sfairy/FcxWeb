@@ -1,4 +1,4 @@
-// Package plugs —— ISMServer 逆向还原（Host.go）。
+// Package plugs —— FcxWeb 逆向还原（Host.go）。
 // 插件宿主：单个插件实例的生命周期（idOf/describe/step/notify/close）。
 // 插件二进制以 Go plugin 形式加载，宿主负责周期驱动与事件通知。
 package plugs

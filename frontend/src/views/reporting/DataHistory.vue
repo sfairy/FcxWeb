@@ -225,34 +225,34 @@ function handleSearch(cellValue) {
 }
 function handlePopupScroll(eventInfo) {
   var targetValue = eventInfo.target,
-    computedValueSecondary = targetValue.scrollHeight - targetValue.scrollTop,
+    computedValue = targetValue.scrollHeight - targetValue.scrollTop,
     clientHeightValue = targetValue.clientHeight;
-  if (computedValueSecondary === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
-    if (computedValueSecondary < clientHeightValue + 5) {
+  if (computedValue === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
+    if (computedValue < clientHeightValue + 5) {
       __state.scrollPage = __state.scrollPage + 1;
       var scrollPageValue = __state.scrollPage,
-        computedValueTertiary = __state.treePageSize * (scrollPageValue || 1),
+        computedValue2 = __state.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
         textPayload = "";
-      textPayload = __state.dataZ.length > computedValueTertiary ? computedValueTertiary : __state.dataZ.length;
-      __state.valueData ? __state.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
-        itemIndex < textPayload && itemList.push(entryItemSecondary);
-      }) : __state.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-        itemIndexSecondary < textPayload && itemList.push(entryItemTertiary);
+      textPayload = __state.dataZ.length > computedValue2 ? computedValue2 : __state.dataZ.length;
+      __state.valueData ? __state.allDataZ.forEach(function (entryItem, itemIndex?: DynamicValue) {
+        itemIndex < textPayload && itemList.push(entryItem);
+      }) : __state.dataZ.forEach(function (entryItem, itemIndex) {
+        itemIndex < textPayload && itemList.push(entryItem);
       });
       __state.frontDataZ = itemList;
     }
   }
 }
 function handleExport() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstanceSecondary.isLoadExecl = true, componentInstanceSecondary.loadExecl = __message.loading(componentInstanceSecondary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSecondary.dataSource, componentInstanceSecondary.json_fields, componentInstanceSecondary.exportName.replace(".xls", ""));
+          return componentInstance.isLoadExecl = true, componentInstance.loadExecl = __message.loading(componentInstance.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance.dataSource, componentInstance.json_fields, componentInstance.exportName.replace(".xls", ""));
         case 5:
-          return prevValue.prev = 5, __message.destroy(componentInstanceSecondary.loadExecl), componentInstanceSecondary.isLoadExecl = false, prevValue.finish(5);
+          return prevValue.prev = 5, __message.destroy(componentInstance.loadExecl), componentInstance.isLoadExecl = false, prevValue.finish(5);
         case 9:
         case "end":
           return prevValue.stop();
@@ -274,157 +274,157 @@ function parseSchemeList(rowValue) {
   }
 }
 function getQuerySchemeList() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   dataHistoryApi.getReportQuerySchemeList({
     reportType: "data_history"
   }).then(function (response?: DynamicValue) {
-    response.data.code === 0 && (componentInstanceTertiary.querySchemes = response.data.list || []);
+    response.data.code === 0 && (componentInstance.querySchemes = response.data.list || []);
   });
 }
 function getSelectedQueryScheme() {
-  var componentInstanceQuaternary = __state;
-  return __state.querySchemes.find(function (entryItemQuaternary?: DynamicValue) {
-    return entryItemQuaternary.uuid === componentInstanceQuaternary.selectedQuerySchemeUuid;
+  var componentInstance = __state;
+  return __state.querySchemes.find(function (entryItem) {
+    return entryItem.uuid === componentInstance.selectedQuerySchemeUuid;
   });
 }
 function applyQueryScheme(payloadValue) {
   __state.selectedQuerySchemeUuid = payloadValue;
   __state.handleQuerySchemeChange(payloadValue);
 }
-function handleQuerySchemeChange(fieldValueSecondary) {
-  var componentInstanceQuinary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValueSecondary: DynamicValue;
+function handleQuerySchemeChange(fieldValue) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValueSecondary) {
+          if (fieldValue) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          if (currentFieldValueSecondary = componentInstanceQuinary.getSelectedQueryScheme()) {
+          if (fieldValue = componentInstance.getSelectedQueryScheme()) {
             loopCursor.next = 5;
             break;
           }
           return loopCursor.abrupt("return");
         case 5:
-          return componentInstanceQuinary.SelectDevice = componentInstanceQuinary.parseSchemeList(currentFieldValueSecondary.deviceList), componentInstanceQuinary.SelectDateType = currentFieldValueSecondary.dateType || componentInstanceQuinary.SelectDateType, loopCursor.next = 9, componentInstanceQuinary.GetDeviceModelDataList(true);
+          return componentInstance.SelectDevice = componentInstance.parseSchemeList(fieldValue.deviceList), componentInstance.SelectDateType = fieldValue.dateType || componentInstance.SelectDateType, loopCursor.next = 9, componentInstance.GetDeviceModelDataList(true);
         case 9:
-          componentInstanceQuinary.SelectAlarmData = componentInstanceQuinary.parseSchemeList(currentFieldValueSecondary.dataList);
+          componentInstance.SelectAlarmData = componentInstance.parseSchemeList(fieldValue.dataList);
         case 10:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary);
+    }, resolveValue);
   }))();
 }
 function cleanSelectedAlarmData() {
   if (Array.isArray(__state.SelectAlarmData) && __state.SelectAlarmData.length !== 0) {
-    var valueSet = new Set(__state.dataZ.map(function (entryItemQuinary?: DynamicValue) {
-      return entryItemQuinary.uuid;
+    var valueSet = new Set(__state.dataZ.map(function (entryItem) {
+      return entryItem.uuid;
     }));
-    __state.SelectAlarmData = __state.SelectAlarmData.filter(function (entryItemSenary?: DynamicValue) {
-      return valueSet.has(entryItemSenary);
+    __state.SelectAlarmData = __state.SelectAlarmData.filter(function (entryItem) {
+      return valueSet.has(entryItem);
     });
   }
 }
-function openSaveQuerySchemeModal(fieldValueTertiary) {
+function openSaveQuerySchemeModal(fieldValue) {
   if (__state.SelectAlarmData && __state.SelectAlarmData.length !== 0) {
-    var selectedValue = fieldValueTertiary ? null : __state.getSelectedQueryScheme();
-    __state.querySchemeSaveAs = fieldValueTertiary;
+    var selectedValue = fieldValue ? null : __state.getSelectedQueryScheme();
+    __state.querySchemeSaveAs = fieldValue;
     __state.querySchemeName = selectedValue ? selectedValue.name : "";
     __state.querySchemeModalVisible = true;
   } else __message.error(__state.$t("status.msgPleaseSelectData"));
 }
 function saveQueryScheme() {
   if (__state.querySchemeName && "" !== __state.querySchemeName.trim()) {
-    var selectedValueSecondary = __state.querySchemeSaveAs ? null : __state.getSelectedQueryScheme(),
+    var endpointMap = __state.querySchemeSaveAs ? null : __state.getSelectedQueryScheme(),
       entityRecord: Record<string, DynamicValue> = {
-        uuid: selectedValueSecondary ? selectedValueSecondary.uuid : "",
+        uuid: endpointMap ? endpointMap.uuid : "",
         name: __state.querySchemeName.trim(),
         reportType: "data_history",
         deviceList: __state.SelectDevice,
         dataList: __state.SelectAlarmData,
         dateType: __state.SelectDateType
       },
-      componentInstanceSenary = __state;
+      componentInstance = __state;
     __state.querySchemeSaving = true;
-    dataHistoryApi.saveReportQueryScheme(entityRecord).then(function (responseSecondary?: DynamicValue) {
-      responseSecondary.data.code === 0 ? (__message.success(componentInstanceSenary.$t("status.msgSaveSuccess")), componentInstanceSenary.querySchemeModalVisible = false, componentInstanceSenary.selectedQuerySchemeUuid = responseSecondary.data.data.uuid, componentInstanceSenary.getQuerySchemeList()) : __message.error(componentInstanceSenary.$t("status.msgSaveFailed"));
+    dataHistoryApi.saveReportQueryScheme(entityRecord).then(function (response) {
+      response.data.code === 0 ? (__message.success(componentInstance.$t("status.msgSaveSuccess")), componentInstance.querySchemeModalVisible = false, componentInstance.selectedQuerySchemeUuid = response.data.data.uuid, componentInstance.getQuerySchemeList()) : __message.error(componentInstance.$t("status.msgSaveFailed"));
     }).finally(function () {
-      componentInstanceSenary.querySchemeSaving = false;
+      componentInstance.querySchemeSaving = false;
     });
   } else __message.error(__state.$t("status.msgPleaseInputSchemeName"));
 }
 function deleteQueryScheme() {
   var getSelectedQuerySchemeValue = __state.getSelectedQueryScheme();
   if (getSelectedQuerySchemeValue) {
-    var componentInstanceSeptenary = __state;
+    var componentInstance = __state;
     __confirm({
-      title: componentInstanceSeptenary.$t("dataHistoryReport.confirmDeleteScheme"),
+      title: componentInstance.$t("dataHistoryReport.confirmDeleteScheme"),
       onOk: function () {
         return dataHistoryApi.deleteReportQueryScheme({
           uuid: getSelectedQuerySchemeValue.uuid
-        }).then(function (responseTertiary?: DynamicValue) {
-          responseTertiary.data.code === 0 ? (__message.success(componentInstanceSeptenary.$t("dataModel.deleteSuccess")), componentInstanceSeptenary.selectedQuerySchemeUuid = void 0, componentInstanceSeptenary.getQuerySchemeList()) : __message.error(componentInstanceSeptenary.$t("status.msgDeleteFailed"));
+        }).then(function (response) {
+          response.data.code === 0 ? (__message.success(componentInstance.$t("dataModel.deleteSuccess")), componentInstance.selectedQuerySchemeUuid = void 0, componentInstance.getQuerySchemeList()) : __message.error(componentInstance.$t("status.msgDeleteFailed"));
         });
       }
     });
   }
 }
-function GetDeviceModelDataList(fieldValueQuaternary) {
-  var componentInstanceOctonary = __state;
+function GetDeviceModelDataList(fieldValue) {
+  var componentInstance = __state;
   __state.AlarmDataTree = [];
-  componentInstanceOctonary.dataZ = [];
-  componentInstanceOctonary.frontDataZ = [];
+  componentInstance.dataZ = [];
+  componentInstance.frontDataZ = [];
   var selectDeviceRecord: Record<string, DynamicValue> = {
     SelectDevice: __state.SelectDevice,
     getType: 2
   };
-  return monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseQuaternary?: DynamicValue) {
-    if (responseQuaternary.data.code == 0) {
-      for (var numericValue = 0; numericValue < responseQuaternary.data.list.length; numericValue++) if (void 0 !== responseQuaternary.data.list[numericValue].DataList && null != responseQuaternary.data.list[numericValue].DataList) {
-        for (var numericValueSecondary = 0; numericValueSecondary < responseQuaternary.data.list[numericValue].DataList.length; numericValueSecondary++) {
-          componentInstanceOctonary.dataZ.push(responseQuaternary.data.list[numericValue].DataList[numericValueSecondary]);
-          componentInstanceOctonary.AlarmDataTree.push(responseQuaternary.data.list[numericValue].DataList[numericValueSecondary]);
+  return monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response) {
+    if (response.data.code == 0) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) if (void 0 !== response.data.list[numericValue].DataList && null != response.data.list[numericValue].DataList) {
+        for (var numericValue2 = 0; numericValue2 < response.data.list[numericValue].DataList.length; numericValue2++) {
+          componentInstance.dataZ.push(response.data.list[numericValue].DataList[numericValue2]);
+          componentInstance.AlarmDataTree.push(response.data.list[numericValue].DataList[numericValue2]);
         }
       }
-      componentInstanceOctonary.frontDataZ = componentInstanceOctonary.dataZ.slice(0, 100);
-      fieldValueQuaternary || componentInstanceOctonary.cleanSelectedAlarmData();
+      componentInstance.frontDataZ = componentInstance.dataZ.slice(0, 100);
+      fieldValue || componentInstance.cleanSelectedAlarmData();
     }
   });
 }
-function onDateChange(fieldValueQuinary, fieldValueSenary) {
-  __state.SelectDateRange = fieldValueSenary;
+function onDateChange(fieldValue, fieldValue2) {
+  __state.SelectDateRange = fieldValue2;
 }
-function onCustomDateChange(fieldValueSeptenary) {
-  __state.DiyDateValue = Array.isArray(fieldValueSeptenary) ? fieldValueSeptenary : [];
+function onCustomDateChange(fieldValue) {
+  __state.DiyDateValue = Array.isArray(fieldValue) ? fieldValue : [];
   __state.SelectDateRange = dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue);
 }
-function onWeeklyDateChange(fieldValueOctonary, fieldValueNonary) {
-  __state.SelectDateRange = fieldValueOctonary ? dateUtils.getWeekDateRange(fieldValueOctonary) : [];
+function onWeeklyDateChange(fieldValue, fieldValue2) {
+  __state.SelectDateRange = fieldValue ? dateUtils.getWeekDateRange(fieldValue) : [];
 }
 function getMonitorTree() {
-  var componentInstanceNonary = __state;
+  var componentInstance = __state;
   __state.deviceTreeData = [];
-  monitorApi.monitorTree().then(function (responseQuinary?: DynamicValue) {
-    responseQuinary.data.code == 0 && (componentInstanceNonary.deviceTreeData = responseQuinary.data.list);
+  monitorApi.monitorTree().then(function (response) {
+    response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
   });
 }
 function QueryHistoryDataList() {
-  var componentInstanceDenary = __state;
-  componentInstanceDenary.dataSource = [];
+  var componentInstance = __state;
+  componentInstance.dataSource = [];
   var deviceListRecord: Record<string, DynamicValue> = {
     deviceList: __state.SelectDevice,
     dataList: __state.SelectAlarmData,
     dateType: __state.SelectDateType,
     dateRange: "Diy" === __state.SelectDateType ? dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue) : __state.SelectDateRange
   };
-  "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? (__state.messageShowLoad = true, dataHistoryApi.getDataHistoryList(deviceListRecord).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 0 && (componentInstanceDenary.dataSource = responseSenary.data.list);
-    componentInstanceDenary.messageShowLoad = false;
+  "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? (__state.messageShowLoad = true, dataHistoryApi.getDataHistoryList(deviceListRecord).then(function (response) {
+    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
+    componentInstance.messageShowLoad = false;
   })) : __message.error(__state.$t("reporting.DataHistory.SelectDateError"));
 }
 function formatDate(dataValue) {
@@ -548,8 +548,8 @@ json_fields_en.value = {
   DataUnit: "DataUnit",
   RecordTime: {
     field: "RecordTime",
-    callback: function (currentFieldValue?: DynamicValue) {
-      return dateUtils.formatDateTimeValue(currentFieldValue, "yyyy-MM-dd hh:mm:ss");
+    callback: function (fieldValue) {
+      return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
     }
   }
 };

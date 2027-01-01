@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（通知渠道底层发送辅助）。
+// Package alarm —— FcxWeb 逆向还原（通知渠道底层发送辅助）。
 // 邮件 SMTP、脚本通知执行、CX830E 语音终端、GBK 编码转换。
 package alarm
 
@@ -70,7 +70,7 @@ func runNoticeScript(script string, requestParams map[string]string) error {
 	scriptPath := script
 	if _, err := os.Stat(scriptPath); err != nil {
 		// 直接传脚本文本内容：写入临时文件后执行
-		scratchValue, terr := os.CreateTemp("", "ism-notice-*.sh")
+		scratchValue, terr := os.CreateTemp("", "fcxweb-notice-*.sh")
 		if terr != nil {
 			return terr
 		}

@@ -1,4 +1,4 @@
-// Package protocol —— ISMServer 逆向还原（Checkout.go）。
+// Package protocol —— FcxWeb 逆向还原（Checkout.go）。
 package protocol
 
 // CRCCheckout 计算 HJ212 校验码：逐字节累加后对 65536 取模。

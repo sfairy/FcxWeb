@@ -1,4 +1,4 @@
-// Package DataInterface —— ISMServer 逆向还原（UrlInterface.go）。
+// Package DataInterface —— FcxWeb 逆向还原（UrlInterface.go）。
 package datainterface
 
 import (
@@ -64,7 +64,7 @@ func UrlInterfaceStart() {
 			handleURLIngest(writer, request, urlRows)
 		})
 
-		port := os.Getenv("ISM_URL_INTERFACE_PORT")
+		port := os.Getenv("FCXWEB_URL_INTERFACE_PORT")
 		if port == "" {
 			port = "17891"
 		}

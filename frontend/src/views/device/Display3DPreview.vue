@@ -17,7 +17,7 @@ defineOptions({ name: "Display3DPreview" });
 const route = useRoute();
 
 onMounted(() => {
-  document.title = `ISM 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
+  document.title = `FcxWeb 组态监控软件 | ${(route.meta && (route.meta.title as string)) || "3D场景预览"}`;
   if (route.name === "3D组态登录" || route.meta?.name === "DisPlay3DLogin" || route.path.startsWith("/DisPlay3DLogin")) {
     message.warning(translate("readData.NotFindPage"));
   }

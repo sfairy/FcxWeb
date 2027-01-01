@@ -172,9 +172,9 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __state;
+    componentInstance = __state;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response?: DynamicValue) {
-    if (componentInstanceSecondary.displayPageList = [], response.data.code == 0) {
+    if (componentInstance.displayPageList = [], response.data.code == 0) {
       var layerValue = response.data.layer;
       if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
         var resultRecord: DynamicValue = {};
@@ -182,74 +182,74 @@ function GetDisplayPage(itemValue) {
         resultRecord.value = layerValue[numericValue].PageId;
         resultRecord.pageType = layerValue[numericValue].PageType;
         resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-        componentInstanceSecondary.displayPageList.push(resultRecord);
+        componentInstance.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function getConfigurationModel() {
   __state.configurationModel = [];
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   displayModelApi.displayModelList({
     DisplayType: 1
-  }).then(function (responseSecondary?: DynamicValue) {
-    var resultRecordSecondary: DynamicValue = {};
-    if (null != responseSecondary.data.list) {
-      for (var numericValueSecondary = 0; numericValueSecondary < responseSecondary.data.list.length; numericValueSecondary++) {
-        resultRecordSecondary.name = responseSecondary.data.list[numericValueSecondary].name;
-        resultRecordSecondary.description = responseSecondary.data.list[numericValueSecondary].description;
-        resultRecordSecondary.uuid = responseSecondary.data.list[numericValueSecondary].displayUid;
-        componentInstanceTertiary.configurationModel.push(resultRecordSecondary);
-        resultRecordSecondary = {};
+  }).then(function (response) {
+    var resultRecord = {};
+    if (null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.name = response.data.list[numericValue].name;
+        resultRecord.description = response.data.list[numericValue].description;
+        resultRecord.uuid = response.data.list[numericValue].displayUid;
+        componentInstance.configurationModel.push(resultRecord);
+        resultRecord = {};
       }
     }
   });
 }
 function onAddSubmit(event) {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  var componentInstanceQuinary = __state;
-  __state.IsEdit ? __state.RESTFulForm.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
-      componentInstanceQuaternary.messageShowLoad = true;
+  var componentInstance2 = __state;
+  __state.IsEdit ? __state.RESTFulForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
       var uuidRecord: Record<string, DynamicValue> = {
-        uuid: componentInstanceQuinary.EditUuid,
+        uuid: componentInstance2.EditUuid,
         data: {
-          name: componentInstanceQuaternary.RESTFulForm.getFieldValue("name"),
-          dec: componentInstanceQuaternary.RESTFulForm.getFieldValue("description"),
-          configUid: componentInstanceQuaternary.RESTFulForm.getFieldValue("configurationModel"),
-          PageUUID: componentInstanceQuaternary.RESTFulForm.getFieldValue("configurationPageUUID"),
+          name: componentInstance.RESTFulForm.getFieldValue("name"),
+          dec: componentInstance.RESTFulForm.getFieldValue("description"),
+          configUid: componentInstance.RESTFulForm.getFieldValue("configurationModel"),
+          PageUUID: componentInstance.RESTFulForm.getFieldValue("configurationPageUUID"),
           type: 5
         }
       };
-      restfulApi.editrestfulModel(uuidRecord).then(function (responseTertiary?: DynamicValue) {
-        componentInstanceQuinary.messageShowLoad = false;
-        responseTertiary.data.code == 200 ? __message.success(componentInstanceQuinary.$t("dataModel.editSuccess"), 3) : __message.error(componentInstanceQuinary.$t("dataModel.editFailed"), 3);
-        componentInstanceQuinary.getModelList();
-        componentInstanceQuinary.AddVisible = false;
+      restfulApi.editrestfulModel(uuidRecord).then(function (response) {
+        componentInstance2.messageShowLoad = false;
+        response.data.code == 200 ? __message.success(componentInstance2.$t("dataModel.editSuccess"), 3) : __message.error(componentInstance2.$t("dataModel.editFailed"), 3);
+        componentInstance2.getModelList();
+        componentInstance2.AddVisible = false;
       }).catch(function () {
-        componentInstanceQuinary.messageShowLoad = false;
-        __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   }) : __state.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
-      componentInstanceQuaternary.logging = true;
+      componentInstance.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceQuaternary.RESTFulForm.getFieldValue("name"),
-        dec: componentInstanceQuaternary.RESTFulForm.getFieldValue("description"),
-        configUid: componentInstanceQuaternary.RESTFulForm.getFieldValue("configurationModel"),
-        PageUUID: componentInstanceQuaternary.RESTFulForm.getFieldValue("configurationPageUUID"),
+        name: componentInstance.RESTFulForm.getFieldValue("name"),
+        dec: componentInstance.RESTFulForm.getFieldValue("description"),
+        configUid: componentInstance.RESTFulForm.getFieldValue("configurationModel"),
+        PageUUID: componentInstance.RESTFulForm.getFieldValue("configurationPageUUID"),
         type: 5
       };
-      restfulApi.addrestfulModel(entityRecord).then(function (responseQuaternary?: DynamicValue) {
-        componentInstanceQuinary.messageShowLoad = false;
-        responseQuaternary.data.code == 2002 && __message.success(componentInstanceQuinary.$t("dataModel.modelAddSuccess"), 3);
-        componentInstanceQuinary.AddVisible = false;
-        componentInstanceQuinary.getModelList();
+      restfulApi.addrestfulModel(entityRecord).then(function (response) {
+        componentInstance2.messageShowLoad = false;
+        response.data.code == 2002 && __message.success(componentInstance2.$t("dataModel.modelAddSuccess"), 3);
+        componentInstance2.AddVisible = false;
+        componentInstance2.getModelList();
       }).catch(function () {
-        componentInstanceQuinary.messageShowLoad = false;
-        __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });
@@ -260,40 +260,40 @@ function refresh() {
 }
 function getModelList() {
   __state.dataSource = [];
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
   restfulApi.getrestfulModelList({
     type: 5
-  }).then(function (responseQuinary?: DynamicValue) {
-    var resultRecordTertiary: DynamicValue = {};
-    if (componentInstanceSenary.refIconLoading = false, componentInstanceSenary.messageShowLoad = false, null != responseQuinary.data.list) {
-      for (var numericValueTertiary = 0; numericValueTertiary < responseQuinary.data.list.length; numericValueTertiary++) {
-        resultRecordTertiary.key = responseQuinary.data.list[numericValueTertiary].uuid;
-        resultRecordTertiary.no = numericValueTertiary + 1;
-        resultRecordTertiary.modelName = responseQuinary.data.list[numericValueTertiary].name;
-        resultRecordTertiary.modelDec = responseQuinary.data.list[numericValueTertiary].dec;
-        resultRecordTertiary.configUid = responseQuinary.data.list[numericValueTertiary].configUid;
-        resultRecordTertiary.PageUUID = responseQuinary.data.list[numericValueTertiary].PageUUID;
-        componentInstanceSenary.dataSource.push(resultRecordTertiary);
-        resultRecordTertiary = {};
+  }).then(function (response) {
+    var resultRecord = {};
+    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.key = response.data.list[numericValue].uuid;
+        resultRecord.no = numericValue + 1;
+        resultRecord.modelName = response.data.list[numericValue].name;
+        resultRecord.modelDec = response.data.list[numericValue].dec;
+        resultRecord.configUid = response.data.list[numericValue].configUid;
+        resultRecord.PageUUID = response.data.list[numericValue].PageUUID;
+        componentInstance.dataSource.push(resultRecord);
+        resultRecord = {};
       }
     }
   }).catch(function () {
-    componentInstanceSenary.messageShowLoad = false;
-    __message.error(componentInstanceSenary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function deleteRecord(entryValue) {
-  var uuidRecordSecondary: Record<string, DynamicValue> = {
+  var uuidRecord = {
       uuid: entryValue
     },
-    componentInstanceSeptenary = __state;
-  restfulApi.delrestfulModel(uuidRecordSecondary).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 200 ? (componentInstanceSeptenary.dataSource = componentInstanceSeptenary.dataSource.filter(function (entryItem?: DynamicValue) {
+    componentInstance = __state;
+  restfulApi.delrestfulModel(uuidRecord).then(function (response) {
+    response.data.code == 200 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== entryValue;
-    }), componentInstanceSeptenary.selectedRows = componentInstanceSeptenary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
-      return entryItemSecondary.key !== entryValue;
-    })) : responseSenary.data.code == 2004 && __message.error(componentInstanceSeptenary.$t("dataModel.modelBand"));
+    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+      return entryItem.key !== entryValue;
+    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

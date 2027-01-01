@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（DealWithAlarmLink.go）。
+// Package alarm —— FcxWeb 逆向还原（DealWithAlarmLink.go）。
 // 报警联动：报警触发/恢复时对联动设备下发写值（越限报警值 / 恢复值）。
 package alarm
 
@@ -8,7 +8,7 @@ import (
 
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/common"
-	ismfunc "fcxweb/backend/internal/task/ismscript/ismfunc"
+	fcxwebfunc "fcxweb/backend/internal/task/fcxwebscript/fcxwebfunc"
 	"log"
 	"time"
 )
@@ -81,7 +81,7 @@ func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textContent strin
 	if point == "" {
 		point = sourceDeviceUUID
 	}
-	if err := ismfunc.SetDeviceData(point, textContent); err != nil {
+	if err := fcxwebfunc.SetDeviceData(point, textContent); err != nil {
 		log.Printf("[alarm] 联动写值失败 device=%s point=%s: %v", tr.TriggerDeviceUuid, point, err)
 	}
 	if number, err := strconv.ParseFloat(strings.TrimSpace(textContent), 64); err == nil {

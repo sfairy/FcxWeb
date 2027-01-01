@@ -101,42 +101,42 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __state;
-  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
-    if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
-      var layerValue = responseSecondary.data.layer;
-      if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-        var resultRecordSecondary: DynamicValue = {};
-        resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
-        resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
-        resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
-        resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
-        componentInstanceSecondary.displayPageList.push(resultRecordSecondary);
+    componentInstance = __state;
+  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+    if (componentInstance.displayPageList = [], response.data.code == 0) {
+      var layerValue = response.data.layer;
+      if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+        var resultRecord = {};
+        resultRecord.label = layerValue[numericValue].PageName;
+        resultRecord.value = layerValue[numericValue].PageId;
+        resultRecord.pageType = layerValue[numericValue].PageType;
+        resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+        componentInstance.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function onSubmit(event) {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  var componentInstanceQuaternary = __state;
-  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
-      componentInstanceTertiary.messageShowLoad = true;
+  var componentInstance2 = __state;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceTertiary.form.getFieldValue("name"),
-        dec: componentInstanceTertiary.form.getFieldValue("dec"),
+        name: componentInstance.form.getFieldValue("name"),
+        dec: componentInstance.form.getFieldValue("dec"),
         type: 15,
-        DataFormat: componentInstanceTertiary.form.getFieldValue("DataFormat"),
-        configUid: componentInstanceTertiary.form.getFieldValue("configurationModel"),
-        PageUUID: componentInstanceTertiary.form.getFieldValue("configurationPageUUID")
+        DataFormat: componentInstance.form.getFieldValue("DataFormat"),
+        configUid: componentInstance.form.getFieldValue("configurationModel"),
+        PageUUID: componentInstance.form.getFieldValue("configurationPageUUID")
       };
-      s7Api.addS7Model(entityRecord).then(function (responseTertiary?: DynamicValue) {
-        componentInstanceQuaternary.messageShowLoad = false;
-        responseTertiary.data.code == 2002 && (__message.success(componentInstanceQuaternary.$t("dataModel.modelAddSuccess"), 3), componentInstanceQuaternary.$router.push("/DeviceModel/SiemensS7Model"));
+      s7Api.addS7Model(entityRecord).then(function (response) {
+        componentInstance2.messageShowLoad = false;
+        response.data.code == 2002 && (__message.success(componentInstance2.$t("dataModel.modelAddSuccess"), 3), componentInstance2.$router.push("/DeviceModel/SiemensS7Model"));
       }).catch(function () {
-        componentInstanceQuaternary.messageShowLoad = false;
-        __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });

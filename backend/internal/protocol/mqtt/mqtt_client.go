@@ -1,4 +1,4 @@
-// Package mqtt —— ISMServer 逆向还原（MqttClient.go）。
+// Package mqtt —— FcxWeb 逆向还原（MqttClient.go）。
 // MQTT 3.1.1 报文编解码与客户端管理（net 实现，无 paho 依赖）。
 package mqtt
 

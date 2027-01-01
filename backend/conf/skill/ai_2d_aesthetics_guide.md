@@ -1,4 +1,4 @@
-# ISM 2D 大屏 · AI生成美学硬性规范（最高优先级）
+# FcxWeb 2D 大屏 · AI生成美学硬性规范（最高优先级）
 
 > ⚠️ **本文档优先级高于所有其他提示词**
 > 当其他提示词与本文档冲突时，以本文档为准
@@ -34,38 +34,38 @@
         ├── 数值型指标（温度/压力/功率/能耗...）
         │       │
         │       ├── 需要展示实时当前值？
-        │       │       └── ✅ 强制使用: ism-view-chart-gauge-1 (仪表盘)
+        │       │       └── ✅ 强制使用: fcxweb-view-chart-gauge-1 (仪表盘)
         │       │           ❌ 禁止: view-svg-text
         │       │
         │       └── 需要展示百分比（在线率/完成率/负载率）？
-        │               └── ✅ 强制使用: ism-view-big-screen-liquid-fill (水球图)
+        │               └── ✅ 强制使用: fcxweb-view-big-screen-liquid-fill (水球图)
         │                   ❌ 禁止: view-svg-text
         │
         ├── 对比型数据（多设备对比/多状态对比）
         │       │
         │       ├── 需要排名（TOP5/TOP10）？
-        │       │       └── ✅ 强制使用: ism-view-big-screen-ranking-bar (排名柱状图)
+        │       │       └── ✅ 强制使用: fcxweb-view-big-screen-ranking-bar (排名柱状图)
         │       │
         │       └── 需要多状态分布（在线/离线/告警）？
-        │               └── ✅ 强制使用: ism-view-big-screen-capsule-bar (胶囊柱)
+        │               └── ✅ 强制使用: fcxweb-view-big-screen-capsule-bar (胶囊柱)
         │
         ├── 占比型数据（设备类型分布/能耗占比）
-        │       └── ✅ 强制使用: ism-view-big-screen-ring-pie (环形饼图)
+        │       └── ✅ 强制使用: fcxweb-view-big-screen-ring-pie (环形饼图)
         │           ❌ 禁止: view-svg-text 或基础饼图
         │
         ├── 趋势型数据（历史曲线/实时变化）
         │       │
         │       ├── 页面中心主图位置？
-        │       │       └── ✅ 强制使用: ism-view-big-screen-gradient-area-line (渐变面积折线)
+        │       │       └── ✅ 强制使用: fcxweb-view-big-screen-gradient-area-line (渐变面积折线)
         │       │
         │       └── 辅助位置或空间有限？
-        │               └── ✅ 推荐使用: ism-view-big-screen-basic-line (基础折线)
+        │               └── ✅ 推荐使用: fcxweb-view-big-screen-basic-line (基础折线)
         │
         ├── 列表型数据（告警列表/操作日志）
         │       └── ✅ 推荐使用: view-device-alarm-list (告警列表) / ComOperationLogger (日志)
         │
         └── 表格型数据（多字段数据展示）
-                └── ✅ 推荐使用: ism-view-real-table (数据表格)
+                └── ✅ 推荐使用: fcxweb-view-real-table (数据表格)
 ```
 
 ### 1.3 Z级组件（view-svg-text）使用限制
@@ -112,7 +112,7 @@
 ✅ **正确做法（S级，酷炫）：**
 ```json
 {
-  "shape": "ism-view-chart-gauge-1",
+  "shape": "fcxweb-view-chart-gauge-1",
   "name": "总功率仪表盘",
   "x": 100, "y": 100, "width": 150, "height": 150,
   "data": {
@@ -163,7 +163,7 @@
 ✅ **正确做法（S级，生动）：**
 ```json
 {
-  "shape": "ism-view-big-screen-liquid-fill",
+  "shape": "fcxweb-view-big-screen-liquid-fill",
   "name": "设备在线率水球",
   "x": 300, "y": 100, "width": 130, "height": 130,
   "data": {
@@ -212,7 +212,7 @@
 ✅ **正确做法（S级，高级）：**
 ```json
 {
-  "shape": "ism-view-big-screen-ring-pie",
+  "shape": "fcxweb-view-big-screen-ring-pie",
   "name": "设备类型占比",
   "x": 500, "y": 100, "width": 180, "height": 180,
   "data": {
@@ -262,7 +262,7 @@
 ✅ **正确做法（A级，直观）：**
 ```json
 {
-  "shape": "ism-view-big-screen-ranking-bar",
+  "shape": "fcxweb-view-big-screen-ranking-bar",
   "name": "TOP5耗能设备",
   "x": 700, "y": 100, "width": 300, "height": 200,
   "data": {
@@ -313,7 +313,7 @@
 ✅ **正确做法（S级，震撼）：**
 ```json
 {
-  "shape": "ism-view-big-screen-gradient-area-line",
+  "shape": "fcxweb-view-big-screen-gradient-area-line",
   "name": "24小时功率趋势",
   "x": 380, "y": 170, "width": 900, "height": 350,
   "data": {
@@ -356,9 +356,9 @@
 dv-border-box8 (容器, zIndex:1)
   ├── view-svg-text (面板标题, zIndex:7, y=面板内12px)
   ├── [S/A/B级核心组件] (zIndex:8-12)
-  │   ├── ism-view-chart-gauge-1 (仪表盘)
-  │   ├── ism-view-big-screen-liquid-fill (水球图)
-  │   └── ism-view-big-screen-ranking-bar (排名柱)
+  │   ├── fcxweb-view-chart-gauge-1 (仪表盘)
+  │   ├── fcxweb-view-big-screen-liquid-fill (水球图)
+  │   └── fcxweb-view-big-screen-ranking-bar (排名柱)
   └── [辅助组件] (zIndex:5-6)
       └── view-device-alarm-list (告警列表)
 ```
@@ -396,28 +396,28 @@ dv-border-box8 (容器, zIndex:1)
       }
     },
     {
-      "shape": "ism-view-chart-gauge-1",
+      "shape": "fcxweb-view-chart-gauge-1",
       "name": "总功率",
       "x": 40, "y": 195, "width": 145, "height": 145,
       "zIndex": 10,
       "data": { ... }
     },
     {
-      "shape": "ism-view-chart-gauge-1",
+      "shape": "fcxweb-view-chart-gauge-1",
       "name": "总能耗",
       "x": 205, "y": 195, "width": 145, "height": 145,
       "zIndex": 10,
       "data": { ... }
     },
     {
-      "shape": "ism-view-big-screen-liquid-fill",
+      "shape": "fcxweb-view-big-screen-liquid-fill",
       "name": "在线率",
       "x": 40, "y": 360, "width": 130, "height": 130,
       "zIndex": 10,
       "data": { ... }
     },
     {
-      "shape": "ism-view-big-screen-capsule-bar",
+      "shape": "fcxweb-view-big-screen-capsule-bar",
       "name": "设备状态",
       "x": 190, "y": 360, "width": 160, "height": 130,
       "zIndex": 10,

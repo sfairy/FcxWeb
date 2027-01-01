@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（ComliCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（ComliCtl.go）。
 // COMLI 协议设备导入辅助。
 package controllers
 

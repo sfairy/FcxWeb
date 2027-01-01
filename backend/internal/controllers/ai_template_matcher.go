@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiTemplateMatcher.go）。
+// Package controllers —— FcxWeb 逆向还原（AiTemplateMatcher.go）。
 //
 // 依据 legacy/analysis/symbols.json：matchAi2DTemplate / deriveAi2DTemplateTitle /
 // aiTextSimilarity。语义：按用户需求文本与模板关键词匹配打分，

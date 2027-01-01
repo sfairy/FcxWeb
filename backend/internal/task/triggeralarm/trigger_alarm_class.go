@@ -1,4 +1,4 @@
-// Package triggerAlarm —— ISMServer 逆向还原（TriggerAlarmClass.go）。
+// Package triggerAlarm —— FcxWeb 逆向还原（TriggerAlarmClass.go）。
 // 触发报警控制块：加载触发器定义、按模型数据分组、判定越限并执行联动。
 package triggeralarm
 

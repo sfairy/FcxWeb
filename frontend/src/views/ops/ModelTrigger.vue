@@ -315,8 +315,8 @@ const selectedRows = __ref(undefined);
 function onTriggerAlarmSwitchChange(itemValue) {
   __state.TriggerAlarmSwitchStatus = itemValue;
 }
-function onTriggerLinkageSwitch(currentFieldValue) {
-  __state.TriggerLinkageSwitchStatus = currentFieldValue;
+function onTriggerLinkageSwitch(fieldValue) {
+  __state.TriggerLinkageSwitchStatus = fieldValue;
 }
 function getDeviceDataModel(fieldValue, entryValue) {
   var muidRecord: Record<string, DynamicValue> = {
@@ -352,26 +352,26 @@ function changeCondition(inputValue) {
   __state.conditionExpress = inputValue;
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = __state;
-  monitorApi.supportDevice().then(function (responseSecondary?: DynamicValue) {
-    componentInstanceSecondary.supportDeviceList = responseSecondary.data.list;
-    componentInstanceSecondary.supportLinkDeviceList = responseSecondary.data.list;
+  var componentInstance = __state;
+  monitorApi.supportDevice().then(function (response) {
+    componentInstance.supportDeviceList = response.data.list;
+    componentInstance.supportLinkDeviceList = response.data.list;
   });
 }
 function getModelList(resultValue) {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   resultValue == 1 ? __state.supportDeviceModelList = [] : (resultValue == 2 || (__state.supportDeviceModelList = []), __state.supportLinkDeviceModelList = []);
   var entityRecord: Record<string, DynamicValue> = {
     type: __state.DeviceType
   };
-  return snmpApi.snmpmodellist(entityRecord).then(function (responseTertiary?: DynamicValue) {
-    var resultRecordSecondary: DynamicValue = {};
-    if (null != responseTertiary.data.list) {
-      for (var numericValueSecondary = 0; numericValueSecondary < responseTertiary.data.list.length; numericValueSecondary++) {
-        resultRecordSecondary.uuid = responseTertiary.data.list[numericValueSecondary].uuid;
-        resultRecordSecondary.modelName = responseTertiary.data.list[numericValueSecondary].name;
-        resultValue == 1 ? componentInstanceTertiary.supportDeviceModelList.push(resultRecordSecondary) : (resultValue == 2 || componentInstanceTertiary.supportDeviceModelList.push(resultRecordSecondary), componentInstanceTertiary.supportLinkDeviceModelList.push(resultRecordSecondary));
-        resultRecordSecondary = {};
+  return snmpApi.snmpmodellist(entityRecord).then(function (response) {
+    var resultRecord = {};
+    if (null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.uuid = response.data.list[numericValue].uuid;
+        resultRecord.modelName = response.data.list[numericValue].name;
+        resultValue == 1 ? componentInstance.supportDeviceModelList.push(resultRecord) : (resultValue == 2 || componentInstance.supportDeviceModelList.push(resultRecord), componentInstance.supportLinkDeviceModelList.push(resultRecord));
+        resultRecord = {};
       }
     }
   });
@@ -384,15 +384,15 @@ function deleteRecord(iDValue) {
       ID: parseInt(iDValue.ID),
       name: iDValue.TriggerName
     },
-    componentInstanceQuaternary = __state;
-  alarmApi.alarmTriggerDel(iDRecord).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
+    componentInstance = __state;
+  alarmApi.alarmTriggerDel(iDRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.ID !== iDValue.ID;
-    }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
-      return entryItemSecondary.ID !== iDValue.ID;
-    })) : responseQuaternary.data.code == 2004 && __message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
+    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+      return entryItem.ID !== iDValue.ID;
+    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
   }).catch(function () {
-    __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function ShowAddTrigger() {
@@ -414,27 +414,27 @@ function ShowAddTrigger() {
   __state.isEdit = false;
 }
 function AddTriggerBtn() {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
       var triggerNameRecord: Record<string, DynamicValue> = {
-        TriggerName: componentInstanceQuinary.form.getFieldValue("TriggerAddName"),
-        TriggerDeviceModelUuid: componentInstanceQuinary.form.getFieldValue("DeviceModel"),
-        TriggerModelDataUuid: componentInstanceQuinary.form.getFieldValue("DeviceModelData"),
-        TriggerCondition: componentInstanceQuinary.form.getFieldValue("TriggerCondition"),
-        TriggerDeviceType: parseInt(componentInstanceQuinary.form.getFieldValue("DeviceType")),
-        TriggerXValue: componentInstanceQuinary.form.getFieldValue("XValue"),
-        TriggerKeepTime: parseInt(componentInstanceQuinary.form.getFieldValue("TriggerKeepTime"))
+        TriggerName: componentInstance.form.getFieldValue("TriggerAddName"),
+        TriggerDeviceModelUuid: componentInstance.form.getFieldValue("DeviceModel"),
+        TriggerModelDataUuid: componentInstance.form.getFieldValue("DeviceModelData"),
+        TriggerCondition: componentInstance.form.getFieldValue("TriggerCondition"),
+        TriggerDeviceType: parseInt(componentInstance.form.getFieldValue("DeviceType")),
+        TriggerXValue: componentInstance.form.getFieldValue("XValue"),
+        TriggerKeepTime: parseInt(componentInstance.form.getFieldValue("TriggerKeepTime"))
       };
-      if ("&&" != triggerNameRecord.TriggerCondition && "||" != triggerNameRecord.TriggerCondition || (triggerNameRecord.TriggerYValue = componentInstanceQuinary.form.getFieldValue("YValue")), componentInstanceQuinary.TriggerAlarmSwitchStatus && (triggerNameRecord.TriggerAlarmShowText = componentInstanceQuinary.form.getFieldValue("TriggerAlarmShowText"), triggerNameRecord.TriggerAlarmHideText = componentInstanceQuinary.form.getFieldValue("TriggerAlarmHideText"), triggerNameRecord.TriggerAlarmLevel = parseInt(componentInstanceQuinary.form.getFieldValue("AlarmLevel"))), componentInstanceQuinary.TriggerLinkageSwitchStatus && (triggerNameRecord.TriggerLinkDeviceType = parseInt(componentInstanceQuinary.form.getFieldValue("DeviceType")), triggerNameRecord.TriggerLinkdeviceModelUuid = componentInstanceQuinary.form.getFieldValue("DeviceModel"), triggerNameRecord.TriggerLinkModelDataUuid = componentInstanceQuinary.form.getFieldValue("DeviceLinkModelData"), triggerNameRecord.TriggerLinkageAlarmValue = componentInstanceQuinary.form.getFieldValue("TriggerLinkageAlarmValue"), triggerNameRecord.TriggerLinkageAlarmClearValue = componentInstanceQuinary.form.getFieldValue("TriggerLinkageAlarmClearValue")), componentInstanceQuinary.TriggerAlarmSwitchStatus == 1 && componentInstanceQuinary.TriggerLinkageSwitchStatus == 1) triggerNameRecord.TriggerType = 3;else {
-        if (componentInstanceQuinary.TriggerLinkageSwitchStatus) triggerNameRecord.TriggerType = 1;else {
-          if (!componentInstanceQuinary.TriggerAlarmSwitchStatus) return void __message.error(componentInstanceQuinary.$t("alarm.trigger.TriggerParamsError"), 3);
+      if ("&&" != triggerNameRecord.TriggerCondition && "||" != triggerNameRecord.TriggerCondition || (triggerNameRecord.TriggerYValue = componentInstance.form.getFieldValue("YValue")), componentInstance.TriggerAlarmSwitchStatus && (triggerNameRecord.TriggerAlarmShowText = componentInstance.form.getFieldValue("TriggerAlarmShowText"), triggerNameRecord.TriggerAlarmHideText = componentInstance.form.getFieldValue("TriggerAlarmHideText"), triggerNameRecord.TriggerAlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel"))), componentInstance.TriggerLinkageSwitchStatus && (triggerNameRecord.TriggerLinkDeviceType = parseInt(componentInstance.form.getFieldValue("DeviceType")), triggerNameRecord.TriggerLinkdeviceModelUuid = componentInstance.form.getFieldValue("DeviceModel"), triggerNameRecord.TriggerLinkModelDataUuid = componentInstance.form.getFieldValue("DeviceLinkModelData"), triggerNameRecord.TriggerLinkageAlarmValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmValue"), triggerNameRecord.TriggerLinkageAlarmClearValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmClearValue")), componentInstance.TriggerAlarmSwitchStatus == 1 && componentInstance.TriggerLinkageSwitchStatus == 1) triggerNameRecord.TriggerType = 3;else {
+        if (componentInstance.TriggerLinkageSwitchStatus) triggerNameRecord.TriggerType = 1;else {
+          if (!componentInstance.TriggerAlarmSwitchStatus) return void __message.error(componentInstance.$t("alarm.trigger.TriggerParamsError"), 3);
           triggerNameRecord.TriggerType = 2;
         }
       }
-      var localValue = componentInstanceQuinary;
-      alarmApi.alarmTriggerAdd(triggerNameRecord).then(function (responseQuinary?: DynamicValue) {
-        responseQuinary.data.code == 0 ? (localValue.GetTriggerList(), localValue.visible = false, __message.success(localValue.$t("alarm.trigger.AddSuccess"), 3)) : responseQuinary.data.code == 3001 ? __message.error(localValue.$t("alarm.trigger.NameExist"), 3) : responseQuinary.data.code == 3004 ? __message.error(localValue.$t("alarm.trigger.BangDing"), 3) : __message.error(localValue.$t("alarm.trigger.AddFailed"), 3);
+      var localValue = componentInstance;
+      alarmApi.alarmTriggerAdd(triggerNameRecord).then(function (response) {
+        response.data.code == 0 ? (localValue.GetTriggerList(), localValue.visible = false, __message.success(localValue.$t("alarm.trigger.AddSuccess"), 3)) : response.data.code == 3001 ? __message.error(localValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3004 ? __message.error(localValue.$t("alarm.trigger.BangDing"), 3) : __message.error(localValue.$t("alarm.trigger.AddFailed"), 3);
       }).catch(function () {
         __message.error(localValue.$t("loginPage.serverError"), 3);
       });
@@ -442,58 +442,58 @@ function AddTriggerBtn() {
   }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function EditTriggerBtn() {
-  var componentInstanceSenary = __state;
+  var componentInstance = __state;
   __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
-      var iDRecordSecondary: Record<string, DynamicValue> = {
-        ID: parseInt(componentInstanceSenary.editTriggerID),
-        TriggerName: componentInstanceSenary.form.getFieldValue("TriggerAddName"),
-        TriggerDeviceModelUuid: componentInstanceSenary.form.getFieldValue("DeviceModel"),
-        TriggerModelDataUuid: componentInstanceSenary.form.getFieldValue("DeviceModelData"),
-        TriggerCondition: componentInstanceSenary.form.getFieldValue("TriggerCondition"),
-        TriggerDeviceType: parseInt(componentInstanceSenary.form.getFieldValue("DeviceType")),
-        TriggerXValue: componentInstanceSenary.form.getFieldValue("XValue"),
-        TriggerKeepTime: parseInt(componentInstanceSenary.form.getFieldValue("TriggerKeepTime"))
+      var iDRecord = {
+        ID: parseInt(componentInstance.editTriggerID),
+        TriggerName: componentInstance.form.getFieldValue("TriggerAddName"),
+        TriggerDeviceModelUuid: componentInstance.form.getFieldValue("DeviceModel"),
+        TriggerModelDataUuid: componentInstance.form.getFieldValue("DeviceModelData"),
+        TriggerCondition: componentInstance.form.getFieldValue("TriggerCondition"),
+        TriggerDeviceType: parseInt(componentInstance.form.getFieldValue("DeviceType")),
+        TriggerXValue: componentInstance.form.getFieldValue("XValue"),
+        TriggerKeepTime: parseInt(componentInstance.form.getFieldValue("TriggerKeepTime"))
       };
-      "&&" != iDRecordSecondary.TriggerCondition && "||" != iDRecordSecondary.TriggerCondition || (iDRecordSecondary.TriggerYValue = componentInstanceSenary.form.getFieldValue("YValue"));
-      componentInstanceSenary.TriggerAlarmSwitchStatus && (iDRecordSecondary.TriggerAlarmShowText = componentInstanceSenary.form.getFieldValue("TriggerAlarmShowText"), iDRecordSecondary.TriggerAlarmHideText = componentInstanceSenary.form.getFieldValue("TriggerAlarmHideText"), iDRecordSecondary.TriggerAlarmLevel = parseInt(componentInstanceSenary.form.getFieldValue("AlarmLevel")));
-      componentInstanceSenary.TriggerLinkageSwitchStatus && (iDRecordSecondary.TriggerLinkDeviceType = parseInt(componentInstanceSenary.form.getFieldValue("DeviceType")), iDRecordSecondary.TriggerLinkdeviceModelUuid = componentInstanceSenary.form.getFieldValue("DeviceModel"), iDRecordSecondary.TriggerLinkModelDataUuid = componentInstanceSenary.form.getFieldValue("DeviceLinkModelData"), iDRecordSecondary.TriggerLinkageAlarmValue = componentInstanceSenary.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecordSecondary.TriggerLinkageAlarmClearValue = componentInstanceSenary.form.getFieldValue("TriggerLinkageAlarmClearValue"));
-      componentInstanceSenary.TriggerAlarmSwitchStatus == 1 && componentInstanceSenary.TriggerLinkageSwitchStatus == 1 ? iDRecordSecondary.TriggerType = 3 : componentInstanceSenary.TriggerLinkageSwitchStatus ? iDRecordSecondary.TriggerType = 1 : componentInstanceSenary.TriggerAlarmSwitchStatus && (iDRecordSecondary.TriggerType = 2);
-      var currentFieldValueSecondary = componentInstanceSenary;
-      alarmApi.alarmTriggerEdit(iDRecordSecondary).then(function (responseSenary?: DynamicValue) {
-        responseSenary.data.code == 0 ? (currentFieldValueSecondary.GetTriggerList(), currentFieldValueSecondary.visible = false, __message.success(currentFieldValueSecondary.$t("alarm.trigger.EditSuccess"), 3)) : responseSenary.data.code == 3001 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.NameExist"), 3) : responseSenary.data.code == 3002 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.AddFailed"), 3) : responseSenary.data.code == 3004 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.BangDing"), 3) : __message.error(currentFieldValueSecondary.$t("alarm.trigger.AddFailed"), 3);
+      "&&" != iDRecord.TriggerCondition && "||" != iDRecord.TriggerCondition || (iDRecord.TriggerYValue = componentInstance.form.getFieldValue("YValue"));
+      componentInstance.TriggerAlarmSwitchStatus && (iDRecord.TriggerAlarmShowText = componentInstance.form.getFieldValue("TriggerAlarmShowText"), iDRecord.TriggerAlarmHideText = componentInstance.form.getFieldValue("TriggerAlarmHideText"), iDRecord.TriggerAlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel")));
+      componentInstance.TriggerLinkageSwitchStatus && (iDRecord.TriggerLinkDeviceType = parseInt(componentInstance.form.getFieldValue("DeviceType")), iDRecord.TriggerLinkdeviceModelUuid = componentInstance.form.getFieldValue("DeviceModel"), iDRecord.TriggerLinkModelDataUuid = componentInstance.form.getFieldValue("DeviceLinkModelData"), iDRecord.TriggerLinkageAlarmValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecord.TriggerLinkageAlarmClearValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmClearValue"));
+      componentInstance.TriggerAlarmSwitchStatus == 1 && componentInstance.TriggerLinkageSwitchStatus == 1 ? iDRecord.TriggerType = 3 : componentInstance.TriggerLinkageSwitchStatus ? iDRecord.TriggerType = 1 : componentInstance.TriggerAlarmSwitchStatus && (iDRecord.TriggerType = 2);
+      var fieldValue = componentInstance;
+      alarmApi.alarmTriggerEdit(iDRecord).then(function (response) {
+        response.data.code == 0 ? (fieldValue.GetTriggerList(), fieldValue.visible = false, __message.success(fieldValue.$t("alarm.trigger.EditSuccess"), 3)) : response.data.code == 3001 ? __message.error(fieldValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3002 ? __message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3) : response.data.code == 3004 ? __message.error(fieldValue.$t("alarm.trigger.BangDing"), 3) : __message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3);
       }).catch(function () {
-        __message.error(currentFieldValueSecondary.$t("loginPage.serverError"), 3);
+        __message.error(fieldValue.$t("loginPage.serverError"), 3);
       });
     }
   }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function GetTriggerList() {
-  var componentInstanceSeptenary = __state;
+  var componentInstance = __state;
   __state.dataSource = [];
   __state.messageShowLoad = true;
-  alarmApi.getAlarmTriggerList().then(function (responseSeptenary?: DynamicValue) {
-    componentInstanceSeptenary.messageShowLoad = false;
-    responseSeptenary.data.code == 0 && (componentInstanceSeptenary.dataSource = responseSeptenary.data.list);
+  alarmApi.getAlarmTriggerList().then(function (response) {
+    componentInstance.messageShowLoad = false;
+    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
   }).catch(function () {
-    componentInstanceSeptenary.messageShowLoad = false;
-    __message.error(componentInstanceSeptenary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function gotoEditTrigger(iDValueSecondary) {
-  var componentInstanceOctonary = __state;
+function gotoEditTrigger(iDValue) {
+  var componentInstance = __state;
   __state.isEdit = true;
-  __state.editTriggerID = iDValueSecondary.ID;
+  __state.editTriggerID = iDValue.ID;
   __state.ShowRegisterLoading = true;
-  iDValueSecondary.TriggerType == 3 ? (__state.TriggerAlarmSwitchStatus = true, __state.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 1 ? (__state.TriggerAlarmSwitchStatus = false, __state.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 2 && (__state.TriggerLinkageSwitchStatus = false, __state.TriggerAlarmSwitchStatus = true);
-  __state.conditionExpress = iDValueSecondary.TriggerCondition;
+  iDValue.TriggerType == 3 ? (__state.TriggerAlarmSwitchStatus = true, __state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 1 ? (__state.TriggerAlarmSwitchStatus = false, __state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 2 && (__state.TriggerLinkageSwitchStatus = false, __state.TriggerAlarmSwitchStatus = true);
+  __state.conditionExpress = iDValue.TriggerCondition;
   __state.visible = true;
-  __state.changeDeviceType(iDValueSecondary.TriggerDeviceType).then(function () {
-    return componentInstanceOctonary.changeDeviceModel(iDValueSecondary.TriggerDeviceModelUuid);
+  __state.changeDeviceType(iDValue.TriggerDeviceType).then(function () {
+    return componentInstance.changeDeviceModel(iDValue.TriggerDeviceModelUuid);
   }).then(function () {
-    componentInstanceOctonary.applyEditFormValues(iDValueSecondary);
+    componentInstance.applyEditFormValues(iDValue);
   }).catch(function () {
-    componentInstanceOctonary.applyEditFormValues(iDValueSecondary);
+    componentInstance.applyEditFormValues(iDValue);
   });
 }
 function applyEditFormValues(triggerNameValue) {
@@ -539,8 +539,8 @@ function afterVisibleChange(rowValue) {
 function onClose() {
   __state.visible = false;
 }
-function formatDate(fieldValueSecondary) {
-  return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+function formatDate(fieldValue) {
+  return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},

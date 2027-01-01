@@ -1,4 +1,4 @@
-// Package localcamera —— ISMServer 逆向还原（Selector.go）。
+// Package localcamera —— FcxWeb 逆向还原（Selector.go）。
 package localcamera
 
 import (

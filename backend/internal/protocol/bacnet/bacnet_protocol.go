@@ -1,4 +1,4 @@
-// Package bacnet —— ISMServer 逆向还原（BacnetProtocol.go）。
+// Package bacnet —— FcxWeb 逆向还原（BacnetProtocol.go）。
 // BACnet 采集入口与通道管理：通道关闭/复位/等待唤醒（与 iec61850 同构）。
 package bacnet
 

@@ -1,12 +1,12 @@
 <template>
-  <a-layout-header class="ism-header">
-    <div class="ism-header__left">
+  <a-layout-header class="fcxweb-header">
+    <div class="fcxweb-header__left">
       <AppIcon
-        class="ism-trigger"
+        class="fcxweb-trigger"
         :name="collapsed ? 'menu-unfold' : 'menu-fold'"
         @click="$emit('toggle')"
       />
-      <a-breadcrumb class="ism-breadcrumb">
+      <a-breadcrumb class="fcxweb-breadcrumb">
         <a-breadcrumb-item>
           <router-link to="/dashboard">首页</router-link>
         </a-breadcrumb-item>
@@ -18,11 +18,11 @@
         </a-breadcrumb-item>
       </a-breadcrumb>
     </div>
-    <div class="ism-header__right">
+    <div class="fcxweb-header__right">
       <a-select
         v-if="projects.length > 1"
         :value="currentProject"
-        class="ism-project"
+        class="fcxweb-project"
         size="small"
         @change="switchProject"
       >
@@ -34,14 +34,14 @@
           {{ project.name || project.Name || String(project) }}
         </a-select-option>
       </a-select>
-      <span class="ism-header__user">
+      <span class="fcxweb-header__user">
         <a-avatar size="small" :src="avatar || undefined">
           <template v-if="!avatar"><AppIcon name="user" /></template>
         </a-avatar>
-        <span class="ism-header__name">{{ userName }}</span>
+        <span class="fcxweb-header__name">{{ userName }}</span>
       </span>
       <a-dropdown>
-        <span class="ism-header__lang" @click.prevent>
+        <span class="fcxweb-header__lang" @click.prevent>
           <AppIcon name="global" />
           <span>{{ langLabel }}</span>
         </span>
@@ -53,12 +53,12 @@
         </template>
       </a-dropdown>
       <a-tooltip title="系统设置">
-        <span class="ism-header__action" @click="$emit('open-setting')">
+        <span class="fcxweb-header__action" @click="$emit('open-setting')">
           <AppIcon name="setting" />
         </span>
       </a-tooltip>
       <a-dropdown>
-        <span class="ism-header__action">
+        <span class="fcxweb-header__action">
           <AppIcon name="down" />
         </span>
         <template #overlay>
@@ -154,7 +154,7 @@ function onUserMenu(info: { key: string | number }) {
 </script>
 
 <style lang="scss">
-.ism-header {
+.fcxweb-header {
   position: fixed;
   top: 0;
   right: 0;
@@ -203,23 +203,23 @@ function onUserMenu(info: { key: string | number }) {
     }
   }
 
-  .ism-trigger {
+  .fcxweb-trigger {
     font-size: 18px;
     cursor: pointer;
     margin-right: 16px;
   }
 
-  .ism-breadcrumb {
+  .fcxweb-breadcrumb {
     margin-left: 4px;
     font-size: 14px;
   }
 
-  .ism-project {
+  .fcxweb-project {
     width: 180px;
   }
 }
 
-.ism-layout-collapsed .ism-header {
+.fcxweb-layout-collapsed .fcxweb-header {
   left: 80px;
 }
 </style>

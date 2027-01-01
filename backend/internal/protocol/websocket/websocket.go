@@ -1,4 +1,4 @@
-// Package websocket —— ISMServer 逆向还原（Websocket.go 中的连接与队列部分）。
+// Package websocket —— FcxWeb 逆向还原（Websocket.go 中的连接与队列部分）。
 // WebSocket 连接管理：RFC6455 握手与帧编解码、有序发送队列、
 // 心跳/实时数据/告警/系统数据的消息分派。
 package websocket

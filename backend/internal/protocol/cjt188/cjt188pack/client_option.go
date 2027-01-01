@@ -1,4 +1,4 @@
-// Package cjt188pack —— ISMServer 逆向还原（ClientOption.go）。
+// Package cjt188pack —— FcxWeb 逆向还原（ClientOption.go）。
 //
 // 依据 legacy/analysis/symbols.json：
 //

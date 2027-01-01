@@ -222,12 +222,12 @@ CREATE INDEX `idx_iec61850_devices_data_model_muid` ON `iec61850_devices_data_mo
 CREATE INDEX `idx_iec61850_devices_data_model_deleted_at` ON `iec61850_devices_data_model`(`deleted_at`);
 CREATE INDEX `idx_iec61850_devices_data_model_name` ON `iec61850_devices_data_model`(`name`);
 CREATE INDEX `idx_iec61850_devices_data_model_nodeid` ON `iec61850_devices_data_model`(`nodeid`);
-CREATE TABLE "ism_script" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`script_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`script_name` varchar(250) NOT NULL,`script_content` longtext NOT NULL,`description` varchar(250) NOT NULL,`delay` integer, `is_disable` integer, `script_type` integer,PRIMARY KEY (`id`));
-CREATE INDEX `idx_ism_script_script_name` ON `ism_script`(`script_name`);
-CREATE INDEX `idx_ism_script_project_uuid` ON `ism_script`(`project_uuid`);
-CREATE INDEX `idx_ism_script_script_uuid` ON `ism_script`(`script_uuid`);
-CREATE INDEX `idx_ism_script_script_type` ON `ism_script`(`script_type`);
-CREATE INDEX `idx_ism_script_deleted_at` ON `ism_script`(`deleted_at`);
+CREATE TABLE "fcxweb_script" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`script_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`script_name` varchar(250) NOT NULL,`script_content` longtext NOT NULL,`description` varchar(250) NOT NULL,`delay` integer, `is_disable` integer, `script_type` integer,PRIMARY KEY (`id`));
+CREATE INDEX `idx_fcxweb_script_script_name` ON `fcxweb_script`(`script_name`);
+CREATE INDEX `idx_fcxweb_script_project_uuid` ON `fcxweb_script`(`project_uuid`);
+CREATE INDEX `idx_fcxweb_script_script_uuid` ON `fcxweb_script`(`script_uuid`);
+CREATE INDEX `idx_fcxweb_script_script_type` ON `fcxweb_script`(`script_type`);
+CREATE INDEX `idx_fcxweb_script_deleted_at` ON `fcxweb_script`(`deleted_at`);
 CREATE TABLE `maintenance_device_archive` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_uuid` varchar(250),`device_name` varchar(250) NOT NULL,`manufacturer` varchar(250),`model_name` varchar(250),`serial_number` varchar(250),`install_date` varchar(30),`expire_date` varchar(30),`remark` text,`status` varchar(50) DEFAULT "active",PRIMARY KEY (`id`));
 CREATE INDEX `idx_maintenance_device_archive_deleted_at` ON `maintenance_device_archive`(`deleted_at`);
 CREATE INDEX `idx_maintenance_device_archive_uuid` ON `maintenance_device_archive`(`uuid`);

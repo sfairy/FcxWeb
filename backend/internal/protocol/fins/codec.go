@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（Codec.go 续）。
+// Package fins —— FcxWeb 逆向还原（Codec.go 续）。
 // FINS 编解码与传输公共片段：区码、SID、内存区读写组包。
 package fins
 

@@ -1,5 +1,5 @@
-// Package mqtt —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
+// Package mqtt —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（fcxweb.db）
 package mqtt
 
 import (

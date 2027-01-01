@@ -1,4 +1,4 @@
-// Package dlt645 —— ISMServer 逆向还原（dlt645PthRead.go）。
+// Package dlt645 —— FcxWeb 逆向还原（dlt645PthRead.go）。
 //
 // 依据 legacy/analysis/symbols.json：defaultLogger 提供 Print/Printf/Println、
 // Debug、Error、Fatal 系列、Panic 系列、Flags/SetFlags、Output/SetOutput、

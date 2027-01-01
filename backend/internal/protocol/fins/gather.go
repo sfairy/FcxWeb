@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（Gather.go）。
+// Package fins —— FcxWeb 逆向还原（Gather.go）。
 package fins
 
 import (

@@ -19,7 +19,7 @@ type persistDevice struct {
 	Channels map[string]string `json:"channels"` // id -> name
 }
 
-// SavePersist 将设备注册表持久化到 ism 目录。
+// SavePersist 将设备注册表持久化到 fcxweb 目录。
 func (server *Server) SavePersist() error {
 	server.mu.RLock()
 	pd := persistData{Devices: map[string]persistDevice{}}

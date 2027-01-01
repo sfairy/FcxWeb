@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（JournalCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（JournalCtl.go）。
 // 操作日志写入。
 package controllers
 

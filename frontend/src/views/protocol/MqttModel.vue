@@ -95,13 +95,13 @@ function deleteRecord(fieldValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: fieldValue
     },
-    componentInstanceSecondary = __state;
-  mqttApi.mqttModelDel(uuidRecord).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function (entryItem?: DynamicValue) {
+    componentInstance = __state;
+  mqttApi.mqttModelDel(uuidRecord).then(function (response) {
+    response.data.code == 200 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== fieldValue;
-    }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
-      return entryItemSecondary.key !== fieldValue;
-    })) : responseSecondary.data.code == 2004 && __message.error(componentInstanceSecondary.$t("dataModel.modelBand"));
+    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+      return entryItem.key !== fieldValue;
+    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
   });
 }
 function MqttAdd() {

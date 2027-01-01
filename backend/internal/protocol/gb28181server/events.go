@@ -1,4 +1,4 @@
-// Package gb28281Server —— ISMServer 逆向还原（Events.go）。
+// Package gb28281Server —— FcxWeb 逆向还原（Events.go）。
 package gb28181server
 
 import "sync"

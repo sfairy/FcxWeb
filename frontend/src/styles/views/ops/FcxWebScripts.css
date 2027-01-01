@@ -1,4 +1,4 @@
-/* 页面样式：frontend/src/views/ops/IsmScripts.vue（从 SFC 内联 \3c style> 分离） */
+/* 页面样式：frontend/src/views/ops/FcxWebScripts.vue（从 SFC 内联 \3c style> 分离） */
 /* 反编译自原项目编译样式 chunk-7a570b72.css */
 .disabled {
   cursor: not-allowed;
@@ -47,8 +47,8 @@
 .search {
   margin-bottom: 54px;
 }
-.view-ism-scripts .ant-form-item,
-.view-ism-scripts .ant-row .ant-form-item {
+.view-fcxweb-scripts .ant-form-item,
+.view-fcxweb-scripts .ant-row .ant-form-item {
   margin-bottom: 1px;
 }
 .fold {
@@ -63,18 +63,18 @@
     width: 100%;
   }
 }
-.view-ism-scripts .ant-form-item {
+.view-fcxweb-scripts .ant-form-item {
   margin-bottom: 10px;
 }
-.view-ism-scripts .ant-table-thead > tr > th {
+.view-fcxweb-scripts .ant-table-thead > tr > th {
   padding: 10px 10px;
   overflow-wrap: break-word;
 }
-.view-ism-scripts .ant-table-tbody > tr > td {
+.view-fcxweb-scripts .ant-table-tbody > tr > td {
   padding: 7px 5px;
   overflow-wrap: break-word;
 }
-.view-ism-scripts .ant-table-thead > tr > th {
+.view-fcxweb-scripts .ant-table-thead > tr > th {
   color: #909399;
   font-weight: 500;
   text-align: left;

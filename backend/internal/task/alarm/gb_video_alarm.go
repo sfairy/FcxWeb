@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（GbVideoAlarm.go）。
+// Package alarm —— FcxWeb 逆向还原（GbVideoAlarm.go）。
 // 视频报警 → GB28181 报警事件转换与推送。
 package alarm
 

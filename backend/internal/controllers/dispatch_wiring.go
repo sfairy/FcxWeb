@@ -9,7 +9,7 @@ func init() {
 	handlers.LoadHelpSystemPrompt = loadHelpSystemPrompt
 	handlers.SystemSkillPrompt = systemSkillPrompt
 	handlers.ReadMenuCatalog = func() interface{} { return readMenuCatalog() }
-	handlers.ExecuteISMScript = ExecuteISMScript
+	handlers.ExecuteFcxWebScript = ExecuteFcxWebScript
 	handlers.CallAi2DGenerateAPIWithMeta = func(prompt string, canvasW, canvasH int) (map[string]interface{}, interface{}, error) {
 		result, meta, err := CallAi2DGenerateAPIWithMeta(prompt, canvasW, canvasH)
 		return result, meta, err

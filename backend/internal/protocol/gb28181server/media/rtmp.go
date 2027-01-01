@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Rtmp.go）。
+// Package media —— FcxWeb 逆向还原（Rtmp.go）。
 //
 // 极简 RTMP 服务端（RTMPServer）：C0/C1/C2 握手、AMF0 connect/createStream/
 // publish 命令解析、chunk 读写，将发布的视频流桥接到 Hub。
@@ -151,7 +151,7 @@ func rtmpHandshake(conn net.Conn) error {
 	}
 	sourceValue := make([]byte, rtmpProtoSize)
 	binary.BigEndian.PutUint32(sourceValue[0:4], uint32(time.Now().Unix()))
-	copy(sourceValue[4:8], []byte("ISMS"))
+	copy(sourceValue[4:8], []byte("FCXW"))
 	copy(sourceValue[8:], currentFieldValue[8:12])
 	if _, err := conn.Write(sourceValue); err != nil { // S1
 		return err

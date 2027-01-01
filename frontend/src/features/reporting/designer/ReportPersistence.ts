@@ -40,455 +40,455 @@ import * as reportTemplateWorkbook from "@/utils/modules/ReportTemplateWorkbook"
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { nextTick as __nextTick } from "vue";
 export function save(this: DynamicValue) {
-  var componentInstanceExtended = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
-    var currentFieldValueTertiaryRecord: DynamicValue, currentFieldValueTertiaryValue: DynamicValue, currentFieldValueTertiaryResult: DynamicValue, currentFieldValueTertiaryItem: DynamicValue, currentFieldValueTertiaryCandidate: DynamicValue, currentFieldValueTertiaryContext: DynamicValue, currentFieldValueTertiaryReference: DynamicValue, currentFieldValueTertiarySummary: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCombined?: DynamicValue) {
-      for (;;) switch (loopCursorCombined.prev = loopCursorCombined.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueRecord, fieldValueValue, fieldValueResult, fieldValueItem, fieldValue, fieldValueContext, fieldValueReference, fieldValueSummary;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstanceExtended.editor && !componentInstanceExtended.saving) {
-            loopCursorCombined.next = 2;
+          if (componentInstance.editor && !componentInstance.saving) {
+            loopCursor.next = 2;
             break;
           }
-          return loopCursorCombined.abrupt("return", false);
+          return loopCursor.abrupt("return", false);
         case 2:
-          if (componentInstanceExtended.saving = true, loopCursorCombined.prev = 3, String(componentInstanceExtended.report.name || "").trim()) {
-            loopCursorCombined.next = 6;
+          if (componentInstance.saving = true, loopCursor.prev = 3, String(componentInstance.report.name || "").trim()) {
+            loopCursor.next = 6;
             break;
           }
           throw new Error("请输入报表名称");
         case 6:
-          return currentFieldValueTertiaryRecord = componentInstanceExtended.serialiseParameters(), currentFieldValueTertiaryValue = componentInstanceExtended.serialiseConditionRules(), loopCursorCombined.next = 10, componentInstanceExtended.editor.save({
-            title: componentInstanceExtended.report.name,
-            dataset: componentInstanceExtended.dataset,
-            datasetOptions: componentInstanceExtended.datasetOptions,
-            parameters: currentFieldValueTertiaryRecord,
-            print: componentInstanceExtended.printOptions,
-            runtime: componentInstanceExtended.runtimeOptions
+          return fieldValueRecord = componentInstance.serialiseParameters(), fieldValueValue = componentInstance.serialiseConditionRules(), loopCursor.next = 10, componentInstance.editor.save({
+            title: componentInstance.report.name,
+            dataset: componentInstance.dataset,
+            datasetOptions: componentInstance.datasetOptions,
+            parameters: fieldValueRecord,
+            print: componentInstance.printOptions,
+            runtime: componentInstance.runtimeOptions
           });
         case 10:
-          if (currentFieldValueTertiaryResult = loopCursorCombined.sent, currentFieldValueTertiaryItem = new Set(componentInstanceExtended.fields.map(function (this: DynamicValue, entryItemSource?: DynamicValue) {
+          if (fieldValueResult = loopCursor.sent, fieldValueItem = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItemSource?: DynamicValue) {
             return entryItemSource.name;
-          })), !(currentFieldValueTertiaryCandidate = (currentFieldValueTertiaryResult.bindings && currentFieldValueTertiaryResult.bindings.fields || []).map(function (this: DynamicValue, entryItemStaged?: DynamicValue) {
-            return entryItemStaged.field || entryItemStaged.name || entryItemStaged.key;
+          })), !(fieldValue = (fieldValueResult.bindings && fieldValueResult.bindings.fields || []).map(function (this: DynamicValue, entryItem) {
+            return entryItem.field || entryItem.name || entryItem.key;
           }).filter(function (this: DynamicValue, entryItemTarget?: DynamicValue) {
-            return entryItemTarget && !currentFieldValueTertiaryItem.has(entryItemTarget);
+            return entryItemTarget && !fieldValueItem.has(entryItemTarget);
           })).length) {
-            loopCursorCombined.next = 15;
+            loopCursor.next = 15;
             break;
           }
-          throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(currentFieldValueTertiaryCandidate)).join("、")));
+          throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(fieldValue)).join("、")));
         case 15:
-          if (!(currentFieldValueTertiaryContext = currentFieldValueTertiaryValue.map(function (this: DynamicValue, entryItemTemporary?: DynamicValue) {
-            return entryItemTemporary.field;
-          }).filter(function (this: DynamicValue, entryItemUpdated?: DynamicValue) {
-            return !currentFieldValueTertiaryItem.has(entryItemUpdated);
+          if (!(fieldValueContext = fieldValueValue.map(function (this: DynamicValue, entryItem) {
+            return entryItem.field;
+          }).filter(function (this: DynamicValue, entryItem) {
+            return !fieldValueItem.has(entryItem);
           })).length) {
-            loopCursorCombined.next = 18;
+            loopCursor.next = 18;
             break;
           }
-          throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(currentFieldValueTertiaryContext)).join("、")));
+          throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(fieldValueContext)).join("、")));
         case 18:
-          if (!(currentFieldValueTertiaryReference = (currentFieldValueTertiaryResult.charts || []).map(function (this: DynamicValue, entryItemValidated?: DynamicValue) {
-            var derivedListTertiary = [entryItemValidated.categoryField].concat(toArray(Array.isArray(entryItemValidated.valueFields) ? entryItemValidated.valueFields : [])).filter(function (this: DynamicValue, entryItemWorking?: DynamicValue) {
-              return entryItemWorking;
-            }).filter(function (this: DynamicValue, entryItemSecondaryEntry?: DynamicValue) {
-              return !currentFieldValueTertiaryItem.has(entryItemSecondaryEntry);
+          if (!(fieldValueReference = (fieldValueResult.charts || []).map(function (this: DynamicValue, entryItem) {
+            var derivedList = [entryItem.categoryField].concat(toArray(Array.isArray(entryItem.valueFields) ? entryItem.valueFields : [])).filter(function (this: DynamicValue, entryItem) {
+              return entryItem;
+            }).filter(function (this: DynamicValue, entryItemEntry) {
+              return !fieldValueItem.has(entryItemEntry);
             });
-            return derivedListTertiary.length ? "“".concat(entryItemValidated.title || entryItemValidated.type || "未命名图表", "”缺少：").concat(Array.from(new Set(derivedListTertiary)).join("、")) : "";
+            return derivedList.length ? "“".concat(entryItem.title || entryItem.type || "未命名图表", "”缺少：").concat(Array.from(new Set(derivedList)).join("、")) : "";
           }).filter(Boolean)).length) {
-            loopCursorCombined.next = 21;
+            loopCursor.next = 21;
             break;
           }
-          throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(currentFieldValueTertiaryReference.join("；")));
+          throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(fieldValueReference.join("；")));
         case 21:
-          return loopCursorCombined.next = 23, customReportApi.customReportTemplateTertiary(componentInstanceExtended.report.uuid, {
-            name: componentInstanceExtended.report.name,
-            description: componentInstanceExtended.report.description,
-            groupUuid: componentInstanceExtended.report.groupUuid || "",
-            status: componentInstanceExtended.report.status || "draft",
-            schema: mergeRecords(mergeRecords({}, currentFieldValueTertiaryResult), {}, {
-              parameters: currentFieldValueTertiaryRecord,
-              conditionalRules: currentFieldValueTertiaryValue,
-              datasetFields: componentInstanceExtended.fields,
-              datasetOptions: mergeRecords(mergeRecords({}, componentInstanceExtended.datasetOptions), {}, {
-                limit: Number(componentInstanceExtended.datasetOptions.limit) || 200
+          return loopCursor.next = 23, customReportApi.customReportTemplateTertiary(componentInstance.report.uuid, {
+            name: componentInstance.report.name,
+            description: componentInstance.report.description,
+            groupUuid: componentInstance.report.groupUuid || "",
+            status: componentInstance.report.status || "draft",
+            schema: mergeRecords(mergeRecords({}, fieldValueResult), {}, {
+              parameters: fieldValueRecord,
+              conditionalRules: fieldValueValue,
+              datasetFields: componentInstance.fields,
+              datasetOptions: mergeRecords(mergeRecords({}, componentInstance.datasetOptions), {}, {
+                limit: Number(componentInstance.datasetOptions.limit) || 200
               }),
-              runtime: mergeRecords({}, componentInstanceExtended.runtimeOptions),
-              images: componentInstanceExtended.images,
-              print: mergeRecords({}, componentInstanceExtended.printOptions)
+              runtime: mergeRecords({}, componentInstance.runtimeOptions),
+              images: componentInstance.images,
+              print: mergeRecords({}, componentInstance.printOptions)
             })
           });
         case 23:
-          if ((currentFieldValueTertiarySummary = loopCursorCombined.sent).data && Number(currentFieldValueTertiarySummary.data.code) === 0) {
-            loopCursorCombined.next = 26;
+          if ((fieldValueSummary = loopCursor.sent).data && Number(fieldValueSummary.data.code) === 0) {
+            loopCursor.next = 26;
             break;
           }
-          throw new Error(currentFieldValueTertiarySummary.data && (currentFieldValueTertiarySummary.data.error || currentFieldValueTertiarySummary.data.msg) || "保存失败");
+          throw new Error(fieldValueSummary.data && (fieldValueSummary.data.error || fieldValueSummary.data.msg) || "保存失败");
         case 26:
-          return currentFieldValueTertiarySummary.data && currentFieldValueTertiarySummary.data.data && (componentInstanceExtended.report = mergeRecords(mergeRecords({}, componentInstanceExtended.report), currentFieldValueTertiarySummary.data.data)), componentInstanceExtended.schema = mergeRecords(mergeRecords({}, currentFieldValueTertiaryResult), {}, {
-            parameters: currentFieldValueTertiaryRecord,
-            conditionalRules: currentFieldValueTertiaryValue,
-            datasetFields: componentInstanceExtended.fields,
-            datasetOptions: mergeRecords(mergeRecords({}, componentInstanceExtended.datasetOptions), {}, {
-              limit: Number(componentInstanceExtended.datasetOptions.limit) || 200
+          return fieldValueSummary.data && fieldValueSummary.data.data && (componentInstance.report = mergeRecords(mergeRecords({}, componentInstance.report), fieldValueSummary.data.data)), componentInstance.schema = mergeRecords(mergeRecords({}, fieldValueResult), {}, {
+            parameters: fieldValueRecord,
+            conditionalRules: fieldValueValue,
+            datasetFields: componentInstance.fields,
+            datasetOptions: mergeRecords(mergeRecords({}, componentInstance.datasetOptions), {}, {
+              limit: Number(componentInstance.datasetOptions.limit) || 200
             }),
-            runtime: mergeRecords({}, componentInstanceExtended.runtimeOptions),
-            images: componentInstanceExtended.images,
-            print: mergeRecords({}, componentInstanceExtended.printOptions)
-          }), __message.success(componentInstanceExtended.$t("customReport.designerSaveSuccess")), loopCursorCombined.abrupt("return", true);
+            runtime: mergeRecords({}, componentInstance.runtimeOptions),
+            images: componentInstance.images,
+            print: mergeRecords({}, componentInstance.printOptions)
+          }), __message.success(componentInstance.$t("customReport.designerSaveSuccess")), loopCursor.abrupt("return", true);
         case 32:
-          return loopCursorCombined.prev = 32, loopCursorCombined.t0 = loopCursorCombined.catch(3), __message.error(loopCursorCombined.t0.message || componentInstanceExtended.$t("customReport.designerSaveFailed")), loopCursorCombined.abrupt("return", false);
+          return loopCursor.prev = 32, loopCursor.t0 = loopCursor.catch(3), __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerSaveFailed")), loopCursor.abrupt("return", false);
         case 36:
-          return loopCursorCombined.prev = 36, componentInstanceExtended.saving = false, loopCursorCombined.finish(36);
+          return loopCursor.prev = 36, componentInstance.saving = false, loopCursor.finish(36);
         case 39:
         case "end":
-          return loopCursorCombined.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCompact, null, [[3, 32, 36, 39]]);
+    }, resolveValue, null, [[3, 32, 36, 39]]);
   }))();
 }
 export function publish(this: DynamicValue) {
-  var componentInstanceFallback = this;
-  return runTask(getTaskRuntime().mark(function resolveValueComputed(this: DynamicValue) {
-    var currentFieldValueTertiaryDetail: DynamicValue, currentFieldValueTertiaryPayload: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCompact?: DynamicValue) {
-      for (;;) switch (loopCursorCompact.prev = loopCursorCompact.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueDetail, fieldValuePayload;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstanceFallback.editor && !componentInstanceFallback.saving && !componentInstanceFallback.publishing) {
-            loopCursorCompact.next = 2;
+          if (componentInstance.editor && !componentInstance.saving && !componentInstance.publishing) {
+            loopCursor.next = 2;
             break;
           }
-          return loopCursorCompact.abrupt("return", false);
+          return loopCursor.abrupt("return", false);
         case 2:
-          return loopCursorCompact.next = 4, componentInstanceFallback.save();
+          return loopCursor.next = 4, componentInstance.save();
         case 4:
-          if (loopCursorCompact.sent) {
-            loopCursorCompact.next = 7;
+          if (loopCursor.sent) {
+            loopCursor.next = 7;
             break;
           }
-          return loopCursorCompact.abrupt("return", false);
+          return loopCursor.abrupt("return", false);
         case 7:
-          return componentInstanceFallback.publishing = true, loopCursorCompact.prev = 8, loopCursorCompact.next = 11, customReportApi.customReportTemplateQuaternary(componentInstanceFallback.report.uuid);
+          return componentInstance.publishing = true, loopCursor.prev = 8, loopCursor.next = 11, customReportApi.customReportTemplateQuaternary(componentInstance.report.uuid);
         case 11:
-          if ((currentFieldValueTertiaryDetail = loopCursorCompact.sent).data && Number(currentFieldValueTertiaryDetail.data.code) === 0) {
-            loopCursorCompact.next = 14;
+          if ((fieldValueDetail = loopCursor.sent).data && Number(fieldValueDetail.data.code) === 0) {
+            loopCursor.next = 14;
             break;
           }
-          throw new Error(currentFieldValueTertiaryDetail.data && (currentFieldValueTertiaryDetail.data.error || currentFieldValueTertiaryDetail.data.msg) || "发布失败");
+          throw new Error(fieldValueDetail.data && (fieldValueDetail.data.error || fieldValueDetail.data.msg) || "发布失败");
         case 14:
-          return (currentFieldValueTertiaryPayload = currentFieldValueTertiaryDetail.data && currentFieldValueTertiaryDetail.data.data) && (componentInstanceFallback.report = mergeRecords(mergeRecords({}, componentInstanceFallback.report), currentFieldValueTertiaryPayload)), __message.success(componentInstanceFallback.$t("customReport.designerPublishSuccess")), loopCursorCompact.abrupt("return", true);
+          return (fieldValuePayload = fieldValueDetail.data && fieldValueDetail.data.data) && (componentInstance.report = mergeRecords(mergeRecords({}, componentInstance.report), fieldValuePayload)), __message.success(componentInstance.$t("customReport.designerPublishSuccess")), loopCursor.abrupt("return", true);
         case 20:
-          return loopCursorCompact.prev = 20, loopCursorCompact.t0 = loopCursorCompact.catch(8), __message.error(loopCursorCompact.t0.message || componentInstanceFallback.$t("customReport.designerPublishFailed")), loopCursorCompact.abrupt("return", false);
+          return loopCursor.prev = 20, loopCursor.t0 = loopCursor.catch(8), __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerPublishFailed")), loopCursor.abrupt("return", false);
         case 24:
-          return loopCursorCompact.prev = 24, componentInstanceFallback.publishing = false, loopCursorCompact.finish(24);
+          return loopCursor.prev = 24, componentInstance.publishing = false, loopCursor.finish(24);
         case 27:
         case "end":
-          return loopCursorCompact.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueComputed, null, [[8, 20, 24, 27]]);
+    }, resolveValue, null, [[8, 20, 24, 27]]);
   }))();
 }
 export function openVersions(this: DynamicValue) {
-  var componentInstanceFiltered = this;
-  return runTask(getTaskRuntime().mark(function resolveValueContextual(this: DynamicValue) {
-    var currentFieldValueTertiaryResponse: DynamicValue, currentFieldValueTertiaryRequest: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorComputed?: DynamicValue) {
-      for (;;) switch (loopCursorComputed.prev = loopCursorComputed.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueResponse, fieldValueRequest;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstanceFiltered.versionsVisible = true, componentInstanceFiltered.versionsLoading = true, loopCursorComputed.prev = 2, loopCursorComputed.next = 5, customReportApi.customReportTemplateQuinary(componentInstanceFiltered.report.uuid);
+          return componentInstance.versionsVisible = true, componentInstance.versionsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportTemplateQuinary(componentInstance.report.uuid);
         case 5:
-          if (currentFieldValueTertiaryResponse = loopCursorComputed.sent, (currentFieldValueTertiaryRequest = currentFieldValueTertiaryResponse && currentFieldValueTertiaryResponse.data) && Number(currentFieldValueTertiaryRequest.code) === 0) {
-            loopCursorComputed.next = 9;
+          if (fieldValueResponse = loopCursor.sent, (fieldValueRequest = fieldValueResponse && fieldValueResponse.data) && Number(fieldValueRequest.code) === 0) {
+            loopCursor.next = 9;
             break;
           }
           throw new Error("版本列表加载失败");
         case 9:
-          componentInstanceFiltered.versions = Array.isArray(currentFieldValueTertiaryRequest.list) ? currentFieldValueTertiaryRequest.list : [];
-          loopCursorComputed.next = 15;
+          componentInstance.versions = Array.isArray(fieldValueRequest.list) ? fieldValueRequest.list : [];
+          loopCursor.next = 15;
           break;
         case 12:
-          loopCursorComputed.prev = 12;
-          loopCursorComputed.t0 = loopCursorComputed.catch(2);
-          __message.error(loopCursorComputed.t0.message || componentInstanceFiltered.$t("customReport.designerVersionLoadFailed"));
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(2);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerVersionLoadFailed"));
         case 15:
-          return loopCursorComputed.prev = 15, componentInstanceFiltered.versionsLoading = false, loopCursorComputed.finish(15);
+          return loopCursor.prev = 15, componentInstance.versionsLoading = false, loopCursor.finish(15);
         case 18:
         case "end":
-          return loopCursorComputed.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueContextual, null, [[2, 12, 15, 18]]);
+    }, resolveValue, null, [[2, 12, 15, 18]]);
   }))();
 }
 export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
-  var componentInstanceGrouped = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCurrent(this: DynamicValue) {
-    var currentFieldValueTertiaryOption: DynamicValue, currentFieldValueTertiaryState: DynamicValue, currentFieldValueTertiarySnapshot: DynamicValue, currentFieldValueTertiaryHandle: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorContextual?: DynamicValue) {
-      for (;;) switch (loopCursorContextual.prev = loopCursorContextual.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueOption, fieldValueState, fieldValue, fieldValueHandle;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorContextual.prev = 0, loopCursorContextual.next = 3, customReportApi.customReportTemplateSenary(componentInstanceGrouped.report.uuid, recordEntry.uuid);
+          return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportTemplateSenary(componentInstance.report.uuid, recordEntry.uuid);
         case 3:
-          if (currentFieldValueTertiaryOption = loopCursorContextual.sent, (currentFieldValueTertiaryState = currentFieldValueTertiaryOption && currentFieldValueTertiaryOption.data) && Number(currentFieldValueTertiaryState.code) === 0 && currentFieldValueTertiaryState.data) {
-            loopCursorContextual.next = 7;
+          if (fieldValueOption = loopCursor.sent, (fieldValueState = fieldValueOption && fieldValueOption.data) && Number(fieldValueState.code) === 0 && fieldValueState.data) {
+            loopCursor.next = 7;
             break;
           }
           throw new Error("版本读取失败");
         case 7:
-          return currentFieldValueTertiarySnapshot = "string" == typeof currentFieldValueTertiaryState.data.schema ? JSON.parse(currentFieldValueTertiaryState.data.schema) : currentFieldValueTertiaryState.data.schema, reportTemplateWorkbook.normalizeReportTemplate(currentFieldValueTertiarySnapshot), reportTemplateWorkbook.validateReportTemplate(currentFieldValueTertiarySnapshot), loopCursorContextual.next = 12, customReportApi.customReportTemplateTertiary(componentInstanceGrouped.report.uuid, {
-            name: componentInstanceGrouped.report.name,
-            description: componentInstanceGrouped.report.description,
-            schema: currentFieldValueTertiarySnapshot
+          return fieldValue = "string" == typeof fieldValueState.data.schema ? JSON.parse(fieldValueState.data.schema) : fieldValueState.data.schema, reportTemplateWorkbook.normalizeReportTemplate(fieldValue), reportTemplateWorkbook.validateReportTemplate(fieldValue), loopCursor.next = 12, customReportApi.customReportTemplateTertiary(componentInstance.report.uuid, {
+            name: componentInstance.report.name,
+            description: componentInstance.report.description,
+            schema: fieldValue
           });
         case 12:
-          if ((currentFieldValueTertiaryHandle = loopCursorContextual.sent).data && Number(currentFieldValueTertiaryHandle.data.code) === 0) {
-            loopCursorContextual.next = 15;
+          if ((fieldValueHandle = loopCursor.sent).data && Number(fieldValueHandle.data.code) === 0) {
+            loopCursor.next = 15;
             break;
           }
           throw new Error("版本恢复失败");
         case 15:
-          return componentInstanceGrouped.report = mergeRecords(mergeRecords({}, componentInstanceGrouped.report), currentFieldValueTertiaryHandle.data.data), componentInstanceGrouped.schema = currentFieldValueTertiarySnapshot, componentInstanceGrouped.parameters = componentInstanceGrouped.normaliseParameters(componentInstanceGrouped.schema.parameters), componentInstanceGrouped.conditionRules = componentInstanceGrouped.normaliseConditionRules(componentInstanceGrouped.schema.conditionalRules), componentInstanceGrouped.editor && componentInstanceGrouped.editor.destroy(), componentInstanceGrouped.editor = null, componentInstanceGrouped.editorReady = false, componentInstanceGrouped.dataset = componentInstanceGrouped.schema.dataset || "history", componentInstanceGrouped.clearRefreshTimer(), componentInstanceGrouped.invalidatePreview(), componentInstanceGrouped.schemeParameterValues = {}, componentInstanceGrouped.selectedSchemeUuid = void 0, componentInstanceGrouped.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), componentInstanceGrouped.schema.datasetOptions || {}), componentInstanceGrouped.datasetOptions.deviceUuids = componentInstanceGrouped.datasetOptions.deviceUuids || componentInstanceGrouped.datasetOptions.deviceUuidsText || [], componentInstanceGrouped.datasetOptions.dataUuids = componentInstanceGrouped.datasetOptions.dataUuids || componentInstanceGrouped.datasetOptions.dataUuidsText || [], delete componentInstanceGrouped.datasetOptions.deviceUuidsText, delete componentInstanceGrouped.datasetOptions.dataUuidsText, componentInstanceGrouped.printOptions = mergeRecords(mergeRecords({}, {
+          return componentInstance.report = mergeRecords(mergeRecords({}, componentInstance.report), fieldValueHandle.data.data), componentInstance.schema = fieldValue, componentInstance.parameters = componentInstance.normaliseParameters(componentInstance.schema.parameters), componentInstance.conditionRules = componentInstance.normaliseConditionRules(componentInstance.schema.conditionalRules), componentInstance.editor && componentInstance.editor.destroy(), componentInstance.editor = null, componentInstance.editorReady = false, componentInstance.dataset = componentInstance.schema.dataset || "history", componentInstance.clearRefreshTimer(), componentInstance.invalidatePreview(), componentInstance.schemeParameterValues = {}, componentInstance.selectedSchemeUuid = void 0, componentInstance.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), componentInstance.schema.datasetOptions || {}), componentInstance.datasetOptions.deviceUuids = componentInstance.datasetOptions.deviceUuids || componentInstance.datasetOptions.deviceUuidsText || [], componentInstance.datasetOptions.dataUuids = componentInstance.datasetOptions.dataUuids || componentInstance.datasetOptions.dataUuidsText || [], delete componentInstance.datasetOptions.deviceUuidsText, delete componentInstance.datasetOptions.dataUuidsText, componentInstance.printOptions = mergeRecords(mergeRecords({}, {
             paperSize: "A4",
             orientation: "landscape",
             repeatHeader: true,
             rowsPerPage: 0,
             headerText: "",
             footerText: ""
-          }), componentInstanceGrouped.schema.print || {}), componentInstanceGrouped.printOptions.rowsPerPage = Number(componentInstanceGrouped.printOptions.rowsPerPage) || 0, componentInstanceGrouped.runtimeOptions = mergeRecords({
+          }), componentInstance.schema.print || {}), componentInstance.printOptions.rowsPerPage = Number(componentInstance.printOptions.rowsPerPage) || 0, componentInstance.runtimeOptions = mergeRecords({
             autoRefresh: false,
             refreshSeconds: 10
-          }, componentInstanceGrouped.schema.runtime || {}), componentInstanceGrouped.images = Array.isArray(componentInstanceGrouped.schema.images) ? componentInstanceGrouped.schema.images.map(function (this: DynamicValue, entryItemSecondaryRecord?: DynamicValue) {
-            return mergeRecords({}, entryItemSecondaryRecord);
-          }) : [], componentInstanceGrouped.charts = Array.isArray(componentInstanceGrouped.schema.charts) ? componentInstanceGrouped.schema.charts : [], loopCursorContextual.next = 39, componentInstanceGrouped.loadFields();
+          }, componentInstance.schema.runtime || {}), componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (this: DynamicValue, entryItemRecord) {
+            return mergeRecords({}, entryItemRecord);
+          }) : [], componentInstance.charts = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts : [], loopCursor.next = 39, componentInstance.loadFields();
         case 39:
-          return loopCursorContextual.next = 41, componentInstanceGrouped.loadPreviewRows();
+          return loopCursor.next = 41, componentInstance.loadPreviewRows();
         case 41:
-          return loopCursorContextual.next = 43, __nextTick();
+          return loopCursor.next = 43, __nextTick();
         case 43:
-          return loopCursorContextual.next = 45, componentInstanceGrouped.mountEditor();
+          return loopCursor.next = 45, componentInstance.mountEditor();
         case 45:
-          componentInstanceGrouped.scheduleRefresh();
-          componentInstanceGrouped.versionsVisible = false;
-          __message.success(componentInstanceGrouped.$t("customReport.designerVersionRestored"));
-          loopCursorContextual.next = 53;
+          componentInstance.scheduleRefresh();
+          componentInstance.versionsVisible = false;
+          __message.success(componentInstance.$t("customReport.designerVersionRestored"));
+          loopCursor.next = 53;
           break;
         case 50:
-          loopCursorContextual.prev = 50;
-          loopCursorContextual.t0 = loopCursorContextual.catch(0);
-          __message.error(loopCursorContextual.t0.message || componentInstanceGrouped.$t("customReport.designerVersionRestoreFailed"));
+          loopCursor.prev = 50;
+          loopCursor.t0 = loopCursor.catch(0);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerVersionRestoreFailed"));
         case 53:
         case "end":
-          return loopCursorContextual.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCurrent, null, [[0, 50]]);
+    }, resolveValue, null, [[0, 50]]);
   }))();
 }
 export function copyTemplate(this: DynamicValue) {
-  var componentInstanceHandled = this;
-  return runTask(getTaskRuntime().mark(function resolveValueDerived(this: DynamicValue) {
-    var currentFieldValueTertiaryBuffer: DynamicValue, currentFieldValueTertiaryList: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCurrent?: DynamicValue) {
-      for (;;) switch (loopCursorCurrent.prev = loopCursorCurrent.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueBuffer, fieldValueList;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorCurrent.next = 2, componentInstanceHandled.save();
+          return loopCursor.next = 2, componentInstance.save();
         case 2:
-          if (loopCursorCurrent.sent) {
-            loopCursorCurrent.next = 4;
+          if (loopCursor.sent) {
+            loopCursor.next = 4;
             break;
           }
-          return loopCursorCurrent.abrupt("return");
+          return loopCursor.abrupt("return");
         case 4:
-          return loopCursorCurrent.prev = 4, loopCursorCurrent.next = 7, customReportApi.customReportTemplate({
-            name: "".concat(componentInstanceHandled.report.name || "报表", " - 副本"),
-            description: componentInstanceHandled.report.description || "",
-            schema: componentInstanceHandled.schema
+          return loopCursor.prev = 4, loopCursor.next = 7, customReportApi.customReportTemplate({
+            name: "".concat(componentInstance.report.name || "报表", " - 副本"),
+            description: componentInstance.report.description || "",
+            schema: componentInstance.schema
           });
         case 7:
-          if (currentFieldValueTertiaryBuffer = loopCursorCurrent.sent, (currentFieldValueTertiaryList = currentFieldValueTertiaryBuffer && currentFieldValueTertiaryBuffer.data) && Number(currentFieldValueTertiaryList.code) === 0 && currentFieldValueTertiaryList.data && currentFieldValueTertiaryList.data.uuid) {
-            loopCursorCurrent.next = 11;
+          if (fieldValueBuffer = loopCursor.sent, (fieldValueList = fieldValueBuffer && fieldValueBuffer.data) && Number(fieldValueList.code) === 0 && fieldValueList.data && fieldValueList.data.uuid) {
+            loopCursor.next = 11;
             break;
           }
-          throw new Error(currentFieldValueTertiaryList && currentFieldValueTertiaryList.msg || "模板复制失败");
+          throw new Error(fieldValueList && fieldValueList.msg || "模板复制失败");
         case 11:
-          componentInstanceHandled.$router.push("/CustomReportDesigner/".concat(currentFieldValueTertiaryList.data.uuid));
-          loopCursorCurrent.next = 17;
+          componentInstance.$router.push("/CustomReportDesigner/".concat(fieldValueList.data.uuid));
+          loopCursor.next = 17;
           break;
         case 14:
-          loopCursorCurrent.prev = 14;
-          loopCursorCurrent.t0 = loopCursorCurrent.catch(4);
-          __message.error(loopCursorCurrent.t0.message || componentInstanceHandled.$t("customReport.designerCopyFailed"));
+          loopCursor.prev = 14;
+          loopCursor.t0 = loopCursor.catch(4);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerCopyFailed"));
         case 17:
         case "end":
-          return loopCursorCurrent.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueDerived, null, [[4, 14]]);
+    }, resolveValue, null, [[4, 14]]);
   }))();
 }
 export function exportTemplate(this: DynamicValue) {
-  var componentInstanceIndexed = this;
-  return runTask(getTaskRuntime().mark(function resolveValueEffective(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorDetailed?: DynamicValue) {
-      for (;;) switch (loopCursorDetailed.prev = loopCursorDetailed.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorDetailed.next = 2, componentInstanceIndexed.save();
+          return loopCursor.next = 2, componentInstance.save();
         case 2:
-          if (loopCursorDetailed.sent) {
-            loopCursorDetailed.next = 4;
+          if (loopCursor.sent) {
+            loopCursor.next = 4;
             break;
           }
-          return loopCursorDetailed.abrupt("return");
+          return loopCursor.abrupt("return");
         case 4:
-          return loopCursorDetailed.prev = 4, loopCursorDetailed.next = 7, reportExcelExporter.exportReportWorkbook(componentInstanceIndexed.report.name || "报表模板", componentInstanceIndexed.schema, []);
+          return loopCursor.prev = 4, loopCursor.next = 7, reportExcelExporter.exportReportWorkbook(componentInstance.report.name || "报表模板", componentInstance.schema, []);
         case 7:
-          __message.success(componentInstanceIndexed.$t("customReport.designerExported"));
-          loopCursorDetailed.next = 13;
+          __message.success(componentInstance.$t("customReport.designerExported"));
+          loopCursor.next = 13;
           break;
         case 10:
-          loopCursorDetailed.prev = 10;
-          loopCursorDetailed.t0 = loopCursorDetailed.catch(4);
-          __message.error(loopCursorDetailed.t0.message || componentInstanceIndexed.$t("customReport.designerExportFailed"));
+          loopCursor.prev = 10;
+          loopCursor.t0 = loopCursor.catch(4);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerExportFailed"));
         case 13:
         case "end":
-          return loopCursorDetailed.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueEffective, null, [[4, 10]]);
+    }, resolveValue, null, [[4, 10]]);
   }))();
 }
 export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
-  var componentInstanceIncoming = this;
-  return runTask(getTaskRuntime().mark(function resolveValueDetailed(this: DynamicValue) {
-    var currentFieldValueTertiaryMap: DynamicValue, currentFieldValueTertiaryGroup: DynamicValue, currentFieldValueTertiaryNode: DynamicValue, currentFieldValueTertiaryField: DynamicValue, currentFieldValueTertiaryFlag: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorDerived?: DynamicValue) {
-      for (;;) switch (loopCursorDerived.prev = loopCursorDerived.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueMap, fieldValueGroup, fieldValueNode, fieldValueField, fieldValueFlag;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueTertiaryMap = eventTarget.target, currentFieldValueTertiaryGroup = currentFieldValueTertiaryMap.files && currentFieldValueTertiaryMap.files[0]) {
-            loopCursorDerived.next = 4;
+          if (fieldValueMap = eventTarget.target, fieldValueGroup = fieldValueMap.files && fieldValueMap.files[0]) {
+            loopCursor.next = 4;
             break;
           }
-          return loopCursorDerived.abrupt("return");
+          return loopCursor.abrupt("return");
         case 4:
-          return loopCursorDerived.prev = 4, componentInstanceIncoming.clearRefreshTimer(), componentInstanceIncoming.invalidatePreview(), loopCursorDerived.next = 9, Promise.resolve(excelImporterModule);
+          return loopCursor.prev = 4, componentInstance.clearRefreshTimer(), componentInstance.invalidatePreview(), loopCursor.next = 9, Promise.resolve(excelImporterModule);
         case 9:
-          return currentFieldValueTertiaryNode = loopCursorDerived.sent, currentFieldValueTertiaryField = currentFieldValueTertiaryNode.importExcelTemplate, loopCursorDerived.next = 13, currentFieldValueTertiaryField(currentFieldValueTertiaryGroup, componentInstanceIncoming.report.name);
+          return fieldValueNode = loopCursor.sent, fieldValueField = fieldValueNode.importExcelTemplate, loopCursor.next = 13, fieldValueField(fieldValueGroup, componentInstance.report.name);
         case 13:
-          return currentFieldValueTertiaryFlag = loopCursorDerived.sent, componentInstanceIncoming.dataset = componentInstanceIncoming.dataset || currentFieldValueTertiaryFlag.dataset, componentInstanceIncoming.schema = mergeRecords(mergeRecords({}, currentFieldValueTertiaryFlag), {}, {
-            dataset: componentInstanceIncoming.dataset,
-            parameters: currentFieldValueTertiaryFlag.parameters || componentInstanceIncoming.schema.parameters || [],
-            conditionalRules: currentFieldValueTertiaryFlag.conditionalRules || componentInstanceIncoming.schema.conditionalRules || [],
-            datasetOptions: mergeRecords(mergeRecords({}, currentFieldValueTertiaryFlag.datasetOptions), componentInstanceIncoming.datasetOptions),
-            runtime: mergeRecords({}, componentInstanceIncoming.runtimeOptions),
-            print: mergeRecords({}, componentInstanceIncoming.printOptions)
-          }), componentInstanceIncoming.images = Array.isArray(currentFieldValueTertiaryFlag.images) ? currentFieldValueTertiaryFlag.images.map(function (this: DynamicValue, entryItemSecondaryValue?: DynamicValue) {
-            return mergeRecords({}, entryItemSecondaryValue);
-          }) : [], componentInstanceIncoming.parameters = componentInstanceIncoming.normaliseParameters(componentInstanceIncoming.schema.parameters), componentInstanceIncoming.conditionRules = componentInstanceIncoming.normaliseConditionRules(componentInstanceIncoming.schema.conditionalRules), componentInstanceIncoming.datasetOptions = mergeRecords(mergeRecords({}, componentInstanceIncoming.datasetOptions), componentInstanceIncoming.schema.datasetOptions), componentInstanceIncoming.datasetOptions.deviceUuids = componentInstanceIncoming.datasetOptions.deviceUuids || [], componentInstanceIncoming.datasetOptions.dataUuids = componentInstanceIncoming.datasetOptions.dataUuids || [], componentInstanceIncoming.editor && componentInstanceIncoming.editor.destroy(), componentInstanceIncoming.editor = null, componentInstanceIncoming.editorReady = false, loopCursorDerived.next = 27, componentInstanceIncoming.loadFields();
+          return fieldValueFlag = loopCursor.sent, componentInstance.dataset = componentInstance.dataset || fieldValueFlag.dataset, componentInstance.schema = mergeRecords(mergeRecords({}, fieldValueFlag), {}, {
+            dataset: componentInstance.dataset,
+            parameters: fieldValueFlag.parameters || componentInstance.schema.parameters || [],
+            conditionalRules: fieldValueFlag.conditionalRules || componentInstance.schema.conditionalRules || [],
+            datasetOptions: mergeRecords(mergeRecords({}, fieldValueFlag.datasetOptions), componentInstance.datasetOptions),
+            runtime: mergeRecords({}, componentInstance.runtimeOptions),
+            print: mergeRecords({}, componentInstance.printOptions)
+          }), componentInstance.images = Array.isArray(fieldValueFlag.images) ? fieldValueFlag.images.map(function (this: DynamicValue, entryItemValue) {
+            return mergeRecords({}, entryItemValue);
+          }) : [], componentInstance.parameters = componentInstance.normaliseParameters(componentInstance.schema.parameters), componentInstance.conditionRules = componentInstance.normaliseConditionRules(componentInstance.schema.conditionalRules), componentInstance.datasetOptions = mergeRecords(mergeRecords({}, componentInstance.datasetOptions), componentInstance.schema.datasetOptions), componentInstance.datasetOptions.deviceUuids = componentInstance.datasetOptions.deviceUuids || [], componentInstance.datasetOptions.dataUuids = componentInstance.datasetOptions.dataUuids || [], componentInstance.editor && componentInstance.editor.destroy(), componentInstance.editor = null, componentInstance.editorReady = false, loopCursor.next = 27, componentInstance.loadFields();
         case 27:
-          return loopCursorDerived.next = 29, componentInstanceIncoming.loadPreviewRows();
+          return loopCursor.next = 29, componentInstance.loadPreviewRows();
         case 29:
-          return loopCursorDerived.next = 31, __nextTick();
+          return loopCursor.next = 31, __nextTick();
         case 31:
-          return loopCursorDerived.next = 33, componentInstanceIncoming.mountEditor();
+          return loopCursor.next = 33, componentInstance.mountEditor();
         case 33:
-          __message.success(componentInstanceIncoming.$t("customReport.designerExcelImported"));
-          loopCursorDerived.next = 39;
+          __message.success(componentInstance.$t("customReport.designerExcelImported"));
+          loopCursor.next = 39;
           break;
         case 36:
-          loopCursorDerived.prev = 36;
-          loopCursorDerived.t0 = loopCursorDerived.catch(4);
-          __message.error(loopCursorDerived.t0.message || componentInstanceIncoming.$t("customReport.designerExcelImportFailed"));
+          loopCursor.prev = 36;
+          loopCursor.t0 = loopCursor.catch(4);
+          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerExcelImportFailed"));
         case 39:
-          return loopCursorDerived.prev = 39, currentFieldValueTertiaryMap.value = "", componentInstanceIncoming.scheduleRefresh(), loopCursorDerived.finish(39);
+          return loopCursor.prev = 39, fieldValueMap.value = "", componentInstance.scheduleRefresh(), loopCursor.finish(39);
         case 43:
         case "end":
-          return loopCursorDerived.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueDetailed, null, [[4, 36, 39, 43]]);
+    }, resolveValue, null, [[4, 36, 39, 43]]);
   }))();
 }
 export function exportSchemaJson(this: DynamicValue) {
-  var componentInstanceJoined = this;
-  return runTask(getTaskRuntime().mark(function resolveValueExpanded(this: DynamicValue) {
-    var currentFieldValueTertiaryMessage: DynamicValue, currentFieldValueTertiaryTask: DynamicValue, currentFieldValueTertiaryStep: DynamicValue, currentFieldValueTertiaryFrame: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorEffective?: DynamicValue) {
-      for (;;) switch (loopCursorEffective.prev = loopCursorEffective.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValueMessage, fieldValueTask, fieldValueStep, fieldValueFrame;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorEffective.next = 2, componentInstanceJoined.save();
+          return loopCursor.next = 2, componentInstance.save();
         case 2:
-          if (loopCursorEffective.sent) {
-            loopCursorEffective.next = 4;
+          if (loopCursor.sent) {
+            loopCursor.next = 4;
             break;
           }
-          return loopCursorEffective.abrupt("return");
+          return loopCursor.abrupt("return");
         case 4:
-          currentFieldValueTertiaryMessage = JSON.stringify(componentInstanceJoined.schema || {}, null, 2);
-          currentFieldValueTertiaryTask = new Blob([currentFieldValueTertiaryMessage], {
+          fieldValueMessage = JSON.stringify(componentInstance.schema || {}, null, 2);
+          fieldValueTask = new Blob([fieldValueMessage], {
             type: "application/json;charset=utf-8"
           });
-          currentFieldValueTertiaryStep = window.URL.createObjectURL(currentFieldValueTertiaryTask);
-          (currentFieldValueTertiaryFrame = document.createElement("a")).href = currentFieldValueTertiaryStep;
-          currentFieldValueTertiaryFrame.download = "".concat((componentInstanceJoined.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".json");
-          document.body.appendChild(currentFieldValueTertiaryFrame);
-          currentFieldValueTertiaryFrame.click();
-          document.body.removeChild(currentFieldValueTertiaryFrame);
+          fieldValueStep = window.URL.createObjectURL(fieldValueTask);
+          (fieldValueFrame = document.createElement("a")).href = fieldValueStep;
+          fieldValueFrame.download = "".concat((componentInstance.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".json");
+          document.body.appendChild(fieldValueFrame);
+          fieldValueFrame.click();
+          document.body.removeChild(fieldValueFrame);
           window.setTimeout(function (this: DynamicValue) {
-            return window.URL.revokeObjectURL(currentFieldValueTertiaryStep);
+            return window.URL.revokeObjectURL(fieldValueStep);
           }, 0);
         case 14:
         case "end":
-          return loopCursorEffective.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueExpanded);
+    }, resolveValue);
   }))();
 }
 export function importSchemaJson(this: DynamicValue, nodeEvent?: DynamicValue) {
-  var componentInstanceKeyed = this,
+  var componentInstance = this,
     targetValue = nodeEvent.target,
-    selectedValueDenary = targetValue.files && targetValue.files[0];
-  if (selectedValueDenary) {
-    if (selectedValueDenary.size > 8388608) return targetValue.value = "", void __message.error(this.$t("customReport.designerExcelSizeLimit"));
-    var fileReaderInstanceSecondary = new FileReader();
-    fileReaderInstanceSecondary.onload = runTask(getTaskRuntime().mark(function resolveValueExtended(this: DynamicValue) {
-      var currentFieldValueTertiaryTab: DynamicValue;
-      return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorExpanded?: DynamicValue) {
-        for (;;) switch (loopCursorExpanded.prev = loopCursorExpanded.next) {
+    selectedValue = targetValue.files && targetValue.files[0];
+  if (selectedValue) {
+    if (selectedValue.size > 8388608) return targetValue.value = "", void __message.error(this.$t("customReport.designerExcelSizeLimit"));
+    var fileReaderInstance = new FileReader();
+    fileReaderInstance.onload = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+      var fieldValueTab;
+      return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorExpanded.prev = 0, currentFieldValueTertiaryTab = JSON.parse(String(fileReaderInstanceSecondary.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(currentFieldValueTertiaryTab), reportTemplateWorkbook.validateReportTemplate(currentFieldValueTertiaryTab), componentInstanceKeyed.clearRefreshTimer(), componentInstanceKeyed.invalidatePreview(), componentInstanceKeyed.schema = currentFieldValueTertiaryTab, componentInstanceKeyed.schemeParameterValues = {}, componentInstanceKeyed.selectedSchemeUuid = void 0, componentInstanceKeyed.parameters = componentInstanceKeyed.normaliseParameters(currentFieldValueTertiaryTab.parameters), componentInstanceKeyed.conditionRules = componentInstanceKeyed.normaliseConditionRules(currentFieldValueTertiaryTab.conditionalRules), componentInstanceKeyed.dataset = currentFieldValueTertiaryTab.dataset || componentInstanceKeyed.dataset, componentInstanceKeyed.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), currentFieldValueTertiaryTab.datasetOptions || {}), componentInstanceKeyed.runtimeOptions = mergeRecords({
+            return loopCursor.prev = 0, fieldValueTab = JSON.parse(String(fileReaderInstance.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(fieldValueTab), reportTemplateWorkbook.validateReportTemplate(fieldValueTab), componentInstance.clearRefreshTimer(), componentInstance.invalidatePreview(), componentInstance.schema = fieldValueTab, componentInstance.schemeParameterValues = {}, componentInstance.selectedSchemeUuid = void 0, componentInstance.parameters = componentInstance.normaliseParameters(fieldValueTab.parameters), componentInstance.conditionRules = componentInstance.normaliseConditionRules(fieldValueTab.conditionalRules), componentInstance.dataset = fieldValueTab.dataset || componentInstance.dataset, componentInstance.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), fieldValueTab.datasetOptions || {}), componentInstance.runtimeOptions = mergeRecords({
               autoRefresh: false,
               refreshSeconds: 10
-            }, currentFieldValueTertiaryTab.runtime || {}), componentInstanceKeyed.printOptions = mergeRecords(mergeRecords({}, {
+            }, fieldValueTab.runtime || {}), componentInstance.printOptions = mergeRecords(mergeRecords({}, {
               paperSize: "A4",
               orientation: "landscape",
               repeatHeader: true,
               rowsPerPage: 0,
               headerText: "",
               footerText: ""
-            }), currentFieldValueTertiaryTab.print || {}), componentInstanceKeyed.images = Array.isArray(currentFieldValueTertiaryTab.images) ? currentFieldValueTertiaryTab.images : [], componentInstanceKeyed.charts = Array.isArray(currentFieldValueTertiaryTab.charts) ? currentFieldValueTertiaryTab.charts : [], componentInstanceKeyed.editor && componentInstanceKeyed.editor.destroy(), componentInstanceKeyed.editor = null, componentInstanceKeyed.editorReady = false, loopCursorExpanded.next = 22, componentInstanceKeyed.loadFields();
+            }), fieldValueTab.print || {}), componentInstance.images = Array.isArray(fieldValueTab.images) ? fieldValueTab.images : [], componentInstance.charts = Array.isArray(fieldValueTab.charts) ? fieldValueTab.charts : [], componentInstance.editor && componentInstance.editor.destroy(), componentInstance.editor = null, componentInstance.editorReady = false, loopCursor.next = 22, componentInstance.loadFields();
           case 22:
-            return loopCursorExpanded.next = 24, componentInstanceKeyed.loadPreviewRows();
+            return loopCursor.next = 24, componentInstance.loadPreviewRows();
           case 24:
-            return loopCursorExpanded.next = 26, __nextTick();
+            return loopCursor.next = 26, __nextTick();
           case 26:
-            return loopCursorExpanded.next = 28, componentInstanceKeyed.mountEditor();
+            return loopCursor.next = 28, componentInstance.mountEditor();
           case 28:
-            componentInstanceKeyed.scheduleRefresh();
-            __message.success(componentInstanceKeyed.$t("customReport.designerJsonImported"));
-            loopCursorExpanded.next = 35;
+            componentInstance.scheduleRefresh();
+            __message.success(componentInstance.$t("customReport.designerJsonImported"));
+            loopCursor.next = 35;
             break;
           case 32:
-            loopCursorExpanded.prev = 32;
-            loopCursorExpanded.t0 = loopCursorExpanded.catch(0);
-            __message.error(loopCursorExpanded.t0.message || componentInstanceKeyed.$t("customReport.designerJsonImportFailed"));
+            loopCursor.prev = 32;
+            loopCursor.t0 = loopCursor.catch(0);
+            __message.error(loopCursor.t0.message || componentInstance.$t("customReport.designerJsonImportFailed"));
           case 35:
-            return loopCursorExpanded.prev = 35, targetValue.value = "", loopCursorExpanded.finish(35);
+            return loopCursor.prev = 35, targetValue.value = "", loopCursor.finish(35);
           case 38:
           case "end":
-            return loopCursorExpanded.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueExtended, null, [[0, 32, 35, 38]]);
+      }, resolveValue, null, [[0, 32, 35, 38]]);
     }));
-    fileReaderInstanceSecondary.onerror = function (this: DynamicValue) {
+    fileReaderInstance.onerror = function (this: DynamicValue) {
       targetValue.value = "";
-      __message.error(componentInstanceKeyed.$t("customReport.designerJsonReadFailed"));
+      __message.error(componentInstance.$t("customReport.designerJsonReadFailed"));
     };
-    fileReaderInstanceSecondary.readAsText(selectedValueDenary, "utf-8");
+    fileReaderInstance.readAsText(selectedValue, "utf-8");
   }
 }

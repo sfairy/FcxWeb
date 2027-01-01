@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Hub.go）。
+// Package media —— FcxWeb 逆向还原（Hub.go）。
 //
 // 流媒体中心：Stream 表示一路 GB28181 点播流（RTP 推入、FLV/WS 订阅），
 // Hub 负责按设备/通道 ID 管理全部 Stream 生命周期与 HTTP 分发入口。

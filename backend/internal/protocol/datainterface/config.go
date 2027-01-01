@@ -16,7 +16,7 @@ import (
 
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/common"
-	ismfunc "fcxweb/backend/internal/task/ismscript/ismfunc"
+	fcxwebfunc "fcxweb/backend/internal/task/fcxwebscript/fcxwebfunc"
 )
 
 // ---- 兼容数字/字符串的 JSON 标量 ----
@@ -320,7 +320,7 @@ func resolvePointRaw(lookupKey string) (string, bool) {
 	if lookupKey == "" {
 		return "", false
 	}
-	if rawValue, err := ismfunc.GetDeviceData(lookupKey); err == nil {
+	if rawValue, err := fcxwebfunc.GetDeviceData(lookupKey); err == nil {
 		return rawValue, true
 	}
 	if numberValue, ok := common.GetRealPoint("", lookupKey); ok {

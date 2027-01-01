@@ -1,77 +1,77 @@
 import type { DynamicValue } from "@/types/dynamic";
-export function normalizeRecipe(this: DynamicValue, fieldValueSecondary?: DynamicValue) {
-  var selectedValueQuinary = fieldValueSecondary || {},
-    selectedValueSenary = selectedValueQuinary.draft || selectedValueQuinary.Draft || {};
-  if ("string" == typeof selectedValueSenary) try {
-    selectedValueSenary = JSON.parse(selectedValueSenary);
-  } catch (currentFieldValueQuaternary: DynamicValue) {
-    selectedValueSenary = {};
+export function normalizeRecipe(this: DynamicValue, fieldValue) {
+  var selectedValue = fieldValue || {},
+    selectedValue2 = selectedValue.draft || selectedValue.Draft || {};
+  if ("string" == typeof selectedValue2) try {
+    selectedValue2 = JSON.parse(selectedValue2);
+  } catch (fieldValue) {
+    selectedValue2 = {};
   }
-  var selectedValueSeptenary = Array.isArray(selectedValueSenary.items) ? selectedValueSenary.items : Array.isArray(selectedValueSenary.Items) ? selectedValueSenary.Items : [],
-    selectedValueOctonary = selectedValueQuinary.recipeNo || selectedValueQuinary.RecipeNo || selectedValueSenary.recipeNo || selectedValueSenary.RecipeNo || "";
-  return Object.assign({}, selectedValueQuinary, {
-    uuid: selectedValueQuinary.uuid || selectedValueQuinary.UUID || selectedValueQuinary.RecipeUuid || selectedValueQuinary.recipeUuid,
-    name: selectedValueQuinary.name || selectedValueQuinary.Name || "",
-    recipeNo: selectedValueOctonary,
-    description: selectedValueQuinary.description || selectedValueQuinary.Description || "",
-    status: void 0 !== selectedValueQuinary.status ? selectedValueQuinary.status : selectedValueQuinary.Status || 0,
-    publishedVersion: void 0 !== selectedValueQuinary.publishedVersion ? selectedValueQuinary.publishedVersion : selectedValueQuinary.PublishedVersion || 0,
-    requireApproval: void 0 !== selectedValueQuinary.requireApproval ? !!selectedValueQuinary.requireApproval : !!selectedValueQuinary.RequireApproval,
-    approvalStatus: void 0 !== selectedValueQuinary.approvalStatus ? selectedValueQuinary.approvalStatus : selectedValueQuinary.ApprovalStatus || 0,
-    updatedAt: selectedValueQuinary.updatedAt || selectedValueQuinary.UpdatedAt,
-    draft: Object.assign({}, selectedValueSenary, {
-      recipeNo: selectedValueOctonary,
-      version: selectedValueSenary.version || selectedValueSenary.Version || selectedValueQuinary.publishedVersion || selectedValueQuinary.PublishedVersion || "",
-      requireApproval: void 0 !== selectedValueSenary.requireApproval ? !!selectedValueSenary.requireApproval : !!selectedValueQuinary.RequireApproval,
-      batchNo: selectedValueSenary.batchNo || "",
-      items: selectedValueSeptenary.map(this.normalizeItem)
+  var selectedValue3 = Array.isArray(selectedValue2.items) ? selectedValue2.items : Array.isArray(selectedValue2.Items) ? selectedValue2.Items : [],
+    selectedValue4 = selectedValue.recipeNo || selectedValue.RecipeNo || selectedValue2.recipeNo || selectedValue2.RecipeNo || "";
+  return Object.assign({}, selectedValue, {
+    uuid: selectedValue.uuid || selectedValue.UUID || selectedValue.RecipeUuid || selectedValue.recipeUuid,
+    name: selectedValue.name || selectedValue.Name || "",
+    recipeNo: selectedValue4,
+    description: selectedValue.description || selectedValue.Description || "",
+    status: void 0 !== selectedValue.status ? selectedValue.status : selectedValue.Status || 0,
+    publishedVersion: void 0 !== selectedValue.publishedVersion ? selectedValue.publishedVersion : selectedValue.PublishedVersion || 0,
+    requireApproval: void 0 !== selectedValue.requireApproval ? !!selectedValue.requireApproval : !!selectedValue.RequireApproval,
+    approvalStatus: void 0 !== selectedValue.approvalStatus ? selectedValue.approvalStatus : selectedValue.ApprovalStatus || 0,
+    updatedAt: selectedValue.updatedAt || selectedValue.UpdatedAt,
+    draft: Object.assign({}, selectedValue2, {
+      recipeNo: selectedValue4,
+      version: selectedValue2.version || selectedValue2.Version || selectedValue.publishedVersion || selectedValue.PublishedVersion || "",
+      requireApproval: void 0 !== selectedValue2.requireApproval ? !!selectedValue2.requireApproval : !!selectedValue.RequireApproval,
+      batchNo: selectedValue2.batchNo || "",
+      items: selectedValue3.map(this.normalizeItem)
     })
   });
 }
-export function normalizeItem(this: DynamicValue, fieldValueTertiary?: DynamicValue, fieldValueQuaternary?: DynamicValue) {
-  var selectedValueNonary = fieldValueTertiary || {};
-  return Object.assign({}, selectedValueNonary, {
-    _key: selectedValueNonary._key || "".concat(selectedValueNonary.deviceKey || selectedValueNonary.DeviceKey || selectedValueNonary.deviceUuid || selectedValueNonary.DeviceUuid || "point", "-").concat(selectedValueNonary.pointKey || selectedValueNonary.PointKey || fieldValueQuaternary, "-").concat(fieldValueQuaternary),
-    parameterName: selectedValueNonary.parameterName || selectedValueNonary.ParameterName || selectedValueNonary.dataName || selectedValueNonary.DataName || "",
-    deviceName: selectedValueNonary.deviceName || selectedValueNonary.DeviceName || "",
-    deviceKey: selectedValueNonary.deviceKey || selectedValueNonary.DeviceKey || selectedValueNonary.deviceUuid || selectedValueNonary.DeviceUuid || "",
-    dataName: selectedValueNonary.dataName || selectedValueNonary.DataName || selectedValueNonary.pointKey || selectedValueNonary.PointKey || "",
-    pointKey: selectedValueNonary.pointKey || selectedValueNonary.PointKey || selectedValueNonary.dataUuid || selectedValueNonary.DataUuid || "",
-    value: void 0 !== selectedValueNonary.value ? selectedValueNonary.value : selectedValueNonary.Value || "",
-    unit: selectedValueNonary.unit || selectedValueNonary.Unit || "",
-    minimumValue: selectedValueNonary.minimumValue || selectedValueNonary.MinimumValue || "",
-    maximumValue: selectedValueNonary.maximumValue || selectedValueNonary.MaximumValue || "",
-    verify: void 0 !== selectedValueNonary.verify ? !!selectedValueNonary.verify : !!selectedValueNonary.Verify,
-    feedbackPointKey: selectedValueNonary.feedbackPointKey || selectedValueNonary.FeedbackPointKey || "",
-    feedbackName: selectedValueNonary.feedbackName || "",
-    tolerance: void 0 !== selectedValueNonary.tolerance ? selectedValueNonary.tolerance : selectedValueNonary.Tolerance || 0,
-    verifyDelayMs: Number(selectedValueNonary.verifyDelayMs || selectedValueNonary.VerifyDelayMs || 500),
-    timeoutMs: Number(selectedValueNonary.timeoutMs || selectedValueNonary.TimeoutMs || 1000),
-    retryCount: Number(selectedValueNonary.retryCount || selectedValueNonary.RetryCount || 1),
-    order: selectedValueNonary.order || selectedValueNonary.Order || fieldValueQuaternary + 1
+export function normalizeItem(this: DynamicValue, fieldValue, fieldValue2) {
+  var selectedValue = fieldValue || {};
+  return Object.assign({}, selectedValue, {
+    _key: selectedValue._key || "".concat(selectedValue.deviceKey || selectedValue.DeviceKey || selectedValue.deviceUuid || selectedValue.DeviceUuid || "point", "-").concat(selectedValue.pointKey || selectedValue.PointKey || fieldValue2, "-").concat(fieldValue2),
+    parameterName: selectedValue.parameterName || selectedValue.ParameterName || selectedValue.dataName || selectedValue.DataName || "",
+    deviceName: selectedValue.deviceName || selectedValue.DeviceName || "",
+    deviceKey: selectedValue.deviceKey || selectedValue.DeviceKey || selectedValue.deviceUuid || selectedValue.DeviceUuid || "",
+    dataName: selectedValue.dataName || selectedValue.DataName || selectedValue.pointKey || selectedValue.PointKey || "",
+    pointKey: selectedValue.pointKey || selectedValue.PointKey || selectedValue.dataUuid || selectedValue.DataUuid || "",
+    value: void 0 !== selectedValue.value ? selectedValue.value : selectedValue.Value || "",
+    unit: selectedValue.unit || selectedValue.Unit || "",
+    minimumValue: selectedValue.minimumValue || selectedValue.MinimumValue || "",
+    maximumValue: selectedValue.maximumValue || selectedValue.MaximumValue || "",
+    verify: void 0 !== selectedValue.verify ? !!selectedValue.verify : !!selectedValue.Verify,
+    feedbackPointKey: selectedValue.feedbackPointKey || selectedValue.FeedbackPointKey || "",
+    feedbackName: selectedValue.feedbackName || "",
+    tolerance: void 0 !== selectedValue.tolerance ? selectedValue.tolerance : selectedValue.Tolerance || 0,
+    verifyDelayMs: Number(selectedValue.verifyDelayMs || selectedValue.VerifyDelayMs || 500),
+    timeoutMs: Number(selectedValue.timeoutMs || selectedValue.TimeoutMs || 1000),
+    retryCount: Number(selectedValue.retryCount || selectedValue.RetryCount || 1),
+    order: selectedValue.order || selectedValue.Order || fieldValue2 + 1
   });
 }
 export function validateDraft(this: DynamicValue) {
-  var componentInstanceQuaternary = this;
+  var componentInstance = this;
   if (!this.draft.name.trim()) throw new Error(this.$t("recipe.enterName"));
   if (!String(this.draft.version || "").trim()) throw new Error(this.$t("recipe.enterVersion"));
   if (!this.draft.items.length) throw new Error(this.$t("recipe.addParameterFirst"));
-  this.draft.items.forEach(function (this: DynamicValue, entryItemQuinary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-    if (!entryItemQuinary.deviceKey || !entryItemQuinary.pointKey) throw new Error(componentInstanceQuaternary.$t("recipe.missingBinding", {
-      index: itemIndexSecondary + 1
+  this.draft.items.forEach(function (this: DynamicValue, entryItem, itemIndex) {
+    if (!entryItem.deviceKey || !entryItem.pointKey) throw new Error(componentInstance.$t("recipe.missingBinding", {
+      index: itemIndex + 1
     }));
-    if ("" === entryItemQuinary.value || null === entryItemQuinary.value || void 0 === entryItemQuinary.value) throw new Error(componentInstanceQuaternary.$t("recipe.missingSetpoint", {
-      name: entryItemQuinary.parameterName || entryItemQuinary.dataName
+    if ("" === entryItem.value || null === entryItem.value || void 0 === entryItem.value) throw new Error(componentInstance.$t("recipe.missingSetpoint", {
+      name: entryItem.parameterName || entryItem.dataName
     }));
-    if ("" !== entryItemQuinary.minimumValue && Number(entryItemQuinary.value) < Number(entryItemQuinary.minimumValue)) throw new Error(componentInstanceQuaternary.$t("recipe.belowMinimum", {
-      name: entryItemQuinary.parameterName
+    if ("" !== entryItem.minimumValue && Number(entryItem.value) < Number(entryItem.minimumValue)) throw new Error(componentInstance.$t("recipe.belowMinimum", {
+      name: entryItem.parameterName
     }));
-    if ("" !== entryItemQuinary.maximumValue && Number(entryItemQuinary.value) > Number(entryItemQuinary.maximumValue)) throw new Error(componentInstanceQuaternary.$t("recipe.aboveMaximum", {
-      name: entryItemQuinary.parameterName
+    if ("" !== entryItem.maximumValue && Number(entryItem.value) > Number(entryItem.maximumValue)) throw new Error(componentInstance.$t("recipe.aboveMaximum", {
+      name: entryItem.parameterName
     }));
-    if (Number(entryItemQuinary.tolerance || 0) < 0) throw new Error(componentInstanceQuaternary.$t("recipe.invalidTolerance"));
-    if (Number(entryItemQuinary.verifyDelayMs || 0) < 0 || Number(entryItemQuinary.verifyDelayMs || 0) > 5000) throw new Error(componentInstanceQuaternary.$t("recipe.invalidVerifyDelay"));
-    if (Number(entryItemQuinary.timeoutMs || 0) < 0 || Number(entryItemQuinary.timeoutMs || 0) > 30000) throw new Error(componentInstanceQuaternary.$t("recipe.invalidTimeout"));
-    if (Number(entryItemQuinary.retryCount || 0) < 0 || Number(entryItemQuinary.retryCount || 0) > 5) throw new Error(componentInstanceQuaternary.$t("recipe.invalidRetry"));
+    if (Number(entryItem.tolerance || 0) < 0) throw new Error(componentInstance.$t("recipe.invalidTolerance"));
+    if (Number(entryItem.verifyDelayMs || 0) < 0 || Number(entryItem.verifyDelayMs || 0) > 5000) throw new Error(componentInstance.$t("recipe.invalidVerifyDelay"));
+    if (Number(entryItem.timeoutMs || 0) < 0 || Number(entryItem.timeoutMs || 0) > 30000) throw new Error(componentInstance.$t("recipe.invalidTimeout"));
+    if (Number(entryItem.retryCount || 0) < 0 || Number(entryItem.retryCount || 0) > 5) throw new Error(componentInstance.$t("recipe.invalidRetry"));
   });
 }

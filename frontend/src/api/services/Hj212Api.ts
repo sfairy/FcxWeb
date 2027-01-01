@@ -3,31 +3,31 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-function hj212ModelAdd2(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelAdd2(itemValue?: DynamicValue) {
   return request.request(routes.HJ212MODELADD, request.httpMethods.POST, itemValue);
 }
-function hj212ModelDel2(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelDel2(fieldValue?: DynamicValue) {
   return request.request(routes.HJ212MODELDEL, request.httpMethods.POST, fieldValue);
 }
-function hj212ModelEdit2(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelEdit2(dataValue?: DynamicValue) {
   return request.request(routes.HJ212MODELEDIT, request.httpMethods.POST, dataValue);
 }
-function hj212ModelList2(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelList2(inputValue?: DynamicValue) {
   return request.request(routes.HJ212MODELLIST, request.httpMethods.POST, inputValue);
 }
-function hj212ModelNodeIDAdd2(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelNodeIDAdd2(selectedValue?: DynamicValue) {
   return request.request(routes.HJ212MODELNODEIDADD, request.httpMethods.POST, selectedValue);
 }
-function hj212ModelNodeIDDel2(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelNodeIDDel2(rowValue?: DynamicValue) {
   return request.request(routes.HJ212MODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function hj212ModelNodeIDEdit2(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(routes.HJ212MODELNODEIDEDIT, request.httpMethods.POST, fieldValueTertiary);
+function hj212ModelNodeIDEdit2(fieldValue) {
+  return request.request(routes.HJ212MODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function hj212ModelNodeIDList2(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(routes.HJ212MODELNODEIDLIST, request.httpMethods.POST, fieldValueQuinary);
+function hj212ModelNodeIDList2(fieldValue) {
+  return request.request(routes.HJ212MODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
-function hj212ModelDataTemplete2(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function hj212ModelDataTemplete2() {
   return request.request(routes.HJ212TEMPLETEIDLIST, request.httpMethods.POST);
 }
 export { hj212ModelAdd2 as hj212ModelAdd };

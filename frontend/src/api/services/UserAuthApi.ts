@@ -2,55 +2,55 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
-function getUserInfo(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getUserInfo() {
   return request.request(ROUTES.GETUSERINFO, request.httpMethods.POST);
 }
 export { getUserInfo };
-function setUserInfo(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function setUserInfo(payloadData?: DynamicValue) {
   return request.request(ROUTES.SETUSERINFO, request.httpMethods.POST, payloadData);
 }
 export { setUserInfo };
-function setUserPassword(payloadDataSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SETUSERPASSWORD, request.httpMethods.POST, payloadDataSecondary);
+function setUserPassword(payloadData) {
+  return request.request(ROUTES.SETUSERPASSWORD, request.httpMethods.POST, payloadData);
 }
 export { setUserPassword };
-function systemUserAdd(payloadDataTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMUSERADD, request.httpMethods.POST, payloadDataTertiary);
+function systemUserAdd(payloadData) {
+  return request.request(ROUTES.SYSTEMUSERADD, request.httpMethods.POST, payloadData);
 }
 export { systemUserAdd };
-function systemUserDel(payloadDataQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMUSERDEL, request.httpMethods.POST, payloadDataQuaternary);
+function systemUserDel(payloadData) {
+  return request.request(ROUTES.SYSTEMUSERDEL, request.httpMethods.POST, payloadData);
 }
 export { systemUserDel };
-function systemUserList(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function systemUserList() {
   return request.request(ROUTES.SYSTEMUSERLIST, request.httpMethods.POST);
 }
 export { systemUserList };
-function systemUserDeviceBinding(payloadDataQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SYSTEMUSERDEVICEBINDING, request.httpMethods.POST, payloadDataQuinary);
+function systemUserDeviceBinding(payloadData) {
+  return request.request(ROUTES.SYSTEMUSERDEVICEBINDING, request.httpMethods.POST, payloadData);
 }
 export { systemUserDeviceBinding };
-function systemDisplayUserList(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function systemDisplayUserList() {
   return request.request(ROUTES.SYSTEMDISPLAYUSERLIST, request.httpMethods.POST);
 }
 export { systemDisplayUserList };
-function getAccessTokenList(payloadDataSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETTOKENLIST, request.httpMethods.POST, payloadDataSenary);
+function getAccessTokenList(payloadData) {
+  return request.request(ROUTES.GETTOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { getAccessTokenList };
-function createAccessToken(payloadDataSeptenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.CREATETOKENLIST, request.httpMethods.POST, payloadDataSeptenary);
+function createAccessToken(payloadData) {
+  return request.request(ROUTES.CREATETOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { createAccessToken };
-function delAccessToken(payloadDataOctonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.DELTOKENLIST, request.httpMethods.POST, payloadDataOctonary);
+function delAccessToken(payloadData) {
+  return request.request(ROUTES.DELTOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { delAccessToken };
-function userUnlock(payloadDataNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.USERUNLOCK, request.httpMethods.POST, payloadDataNonary);
+function userUnlock(payloadData) {
+  return request.request(ROUTES.USERUNLOCK, request.httpMethods.POST, payloadData);
 }
 export { userUnlock };
-function login(Username?: DynamicValue, password?: DynamicValue, appid?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function login(Username?: DynamicValue, password?: DynamicValue, appid?: DynamicValue) {
   return request.request(ROUTES.LOGIN, request.httpMethods.POST, {
     Username,
     password,
@@ -58,7 +58,7 @@ function login(Username?: DynamicValue, password?: DynamicValue, appid?: Dynamic
   });
 }
 export { login };
-function logout(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function logout() {
   localStorage.removeItem("admin.routes");
   localStorage.removeItem("admin.permissions");
   localStorage.removeItem("admin.roles");

@@ -1,4 +1,4 @@
-// Package cjt188 —— ISMServer 逆向还原（Cjt188Protocol.go）。
+// Package cjt188 —— FcxWeb 逆向还原（Cjt188Protocol.go）。
 //
 // CJ/T 188 水表规约采集入口：TCP 服务端接入 + 采集通道生命周期管理。
 package cjt188

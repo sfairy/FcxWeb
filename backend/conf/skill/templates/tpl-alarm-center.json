@@ -25,15 +25,15 @@
     {"slot":"panelL1","shape":"dv-border-box8","name":"面板-告警分级","x":24,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL1Title","shape":"view-svg-text","name":"面板标题-告警分级","x":40,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"告警分级统计","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
     {"slot":"panelL1Dec","shape":"dv-decoration2","name":"面板角标","x":316,"y":116,"width":36,"height":36,"zIndex":3,"style":{}},
-    {"slot":"kpi1","shape":"ism-view-chart-gauge-1","name":"紧急告警仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#e05252"}},
-    {"slot":"kpi2","shape":"ism-view-chart-gauge-4","name":"重要告警仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#ffd666"}},
-    {"slot":"kpi3","shape":"ism-view-chart-gauge-2","name":"一般告警仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#1ec8ff"}},
-    {"slot":"kpi4","shape":"ism-view-chart-gauge-9","name":"已处理仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#73f5c4"}},
+    {"slot":"kpi1","shape":"fcxweb-view-chart-gauge-1","name":"紧急告警仪表盘","x":44,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标1名称}}","value":"{{指标1数值}}","unit":"{{指标1单位}}","valueColor":"#e05252"}},
+    {"slot":"kpi2","shape":"fcxweb-view-chart-gauge-4","name":"重要告警仪表盘","x":196,"y":160,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标2名称}}","value":"{{指标2数值}}","unit":"{{指标2单位}}","valueColor":"#ffd666"}},
+    {"slot":"kpi3","shape":"fcxweb-view-chart-gauge-2","name":"一般告警仪表盘","x":44,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标3名称}}","value":"{{指标3数值}}","unit":"{{指标3单位}}","valueColor":"#1ec8ff"}},
+    {"slot":"kpi4","shape":"fcxweb-view-chart-gauge-9","name":"已处理仪表盘","x":196,"y":316,"width":140,"height":140,"zIndex":8,"style":{"title":"{{指标4名称}}","value":"{{指标4数值}}","unit":"{{指标4单位}}","valueColor":"#73f5c4"}},
 
     {"slot":"panelL2","shape":"dv-border-box8","name":"面板-告警汇总","x":24,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelL2Title","shape":"view-svg-text","name":"面板标题-告警汇总","x":40,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"告警状态汇总","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"alarmSummary","shape":"ism-view-alarm-status","name":"告警状态汇总","x":44,"y":616,"width":296,"height":170,"zIndex":8,"style":{}},
-    {"slot":"handleRate","shape":"ism-view-big-screen-liquid-fill","name":"处置率水球","x":44,"y":800,"width":130,"height":130,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
+    {"slot":"alarmSummary","shape":"fcxweb-view-alarm-status","name":"告警状态汇总","x":44,"y":616,"width":296,"height":170,"zIndex":8,"style":{}},
+    {"slot":"handleRate","shape":"fcxweb-view-big-screen-liquid-fill","name":"处置率水球","x":44,"y":800,"width":130,"height":130,"zIndex":8,"style":{"title":"{{指标5名称}}","value":"{{指标5数值}}","unit":"{{指标5单位}}","valueColor":"#73f5c4"}},
     {"slot":"handleLabel","shape":"view-svg-text","name":"处置说明","x":186,"y":806,"width":140,"height":110,"zIndex":8,"style":{"text":"平均响应\n4.2 分钟\n超时 2 条","fontSize":14,"foreColor":"#d7ecff"}},
     {"slot":"panelL2Dec","shape":"dv-decoration1","name":"面板底部装饰","x":40,"y":952,"width":296,"height":20,"zIndex":3,"style":{}},
 
@@ -44,16 +44,16 @@
 
     {"slot":"panelM2","shape":"dv-border-box8","name":"面板-告警趋势","x":372,"y":688,"width":1176,"height":312,"zIndex":1,"style":{}},
     {"slot":"panelM2Title","shape":"view-svg-text","name":"面板标题-告警趋势","x":392,"y":700,"width":400,"height":28,"zIndex":7,"style":{"text":"告警数量趋势（近 24 小时）","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"alarmTrend","shape":"ism-view-big-screen-gradient-area-line","name":"告警趋势图","x":392,"y":740,"width":1136,"height":240,"zIndex":8,"style":{"title":"告警趋势"}},
+    {"slot":"alarmTrend","shape":"fcxweb-view-big-screen-gradient-area-line","name":"告警趋势图","x":392,"y":740,"width":1136,"height":240,"zIndex":8,"style":{"title":"告警趋势"}},
 
     {"slot":"panelR1","shape":"dv-border-box8","name":"面板-告警类型","x":1564,"y":112,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR1Title","shape":"view-svg-text","name":"面板标题-告警类型","x":1584,"y":124,"width":240,"height":28,"zIndex":7,"style":{"text":"告警类型占比","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"typePie","shape":"ism-view-big-screen-ring-pie","name":"告警类型环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"告警类型"}},
+    {"slot":"typePie","shape":"fcxweb-view-big-screen-ring-pie","name":"告警类型环形饼图","x":1584,"y":164,"width":292,"height":250,"zIndex":8,"style":{"title":"告警类型"}},
     {"slot":"typeLegend","shape":"view-svg-text","name":"告警类型图例","x":1584,"y":420,"width":292,"height":86,"zIndex":8,"style":{"text":"{{系列1名称}}  46%\n{{系列2名称}}  32%\n{{系列3名称}}  22%","fontSize":14,"foreColor":"#d7ecff"}},
 
     {"slot":"panelR2","shape":"dv-border-box8","name":"面板-告警设备","x":1564,"y":564,"width":332,"height":436,"zIndex":1,"style":{}},
     {"slot":"panelR2Title","shape":"view-svg-text","name":"面板标题-告警设备","x":1584,"y":576,"width":240,"height":28,"zIndex":7,"style":{"text":"告警设备 TOP5","fontSize":16,"fontWeight":700,"foreColor":"#1ec8ff"}},
-    {"slot":"deviceRank","shape":"ism-view-big-screen-ranking-bar","name":"告警设备排名","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"告警设备"}},
+    {"slot":"deviceRank","shape":"fcxweb-view-big-screen-ranking-bar","name":"告警设备排名","x":1584,"y":616,"width":292,"height":340,"zIndex":8,"style":{"title":"告警设备"}},
 
     {"slot":"decBottom","shape":"dv-decoration5","name":"底部装饰带","x":0,"y":1024,"width":1920,"height":32,"zIndex":2,"style":{}}
   ]}

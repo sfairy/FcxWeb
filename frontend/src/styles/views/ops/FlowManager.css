@@ -589,7 +589,7 @@
 }
 .palette-node.category-action,
 .palette-node.category-ci,
-.palette-node.category-ism {
+.palette-node.category-fcxweb {
   background: #f6ffed;
 }
 .palette-node.category-external,
@@ -1576,7 +1576,7 @@
   transform: translateY(-1px);
 }
 .palette-node.category-endpoint,
-.palette-node.category-ism {
+.palette-node.category-fcxweb {
   border-left-color: #0f9d8c;
 }
 .palette-node.category-filter {
@@ -1602,7 +1602,7 @@
 .palette-node.category-file,
 .palette-node.category-filter,
 .palette-node.category-flow,
-.palette-node.category-ism,
+.palette-node.category-fcxweb,
 .palette-node.category-stats,
 .palette-node.category-storage {
   background: #fff;

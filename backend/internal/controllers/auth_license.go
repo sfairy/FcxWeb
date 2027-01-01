@@ -1,5 +1,5 @@
-// Package controllers —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
+// Package controllers —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（fcxweb.db）
 package controllers
 
 import (
@@ -18,7 +18,7 @@ type AuthLicenseController struct {
 }
 
 // licenseFile 授权文件路径
-const licenseFile = "conf/ism.lic"
+const licenseFile = "conf/fcxweb.lic"
 
 // GetLicense 校验授权文件：原 /checkLicense 契约返回 {"islicense":bool}。
 func (authLicenseController *AuthLicenseController) GetLicense() {

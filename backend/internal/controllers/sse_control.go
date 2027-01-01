@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（SseControl.go）。
+// Package controllers —— FcxWeb 逆向还原（SseControl.go）。
 // SSE 推送与 LVGL 运行时资产/画布构建辅助。
 package controllers
 

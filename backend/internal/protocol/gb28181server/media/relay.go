@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Relay.go）。
+// Package media —— FcxWeb 逆向还原（Relay.go）。
 //
 // PS 转发器：将一路 PS 流扇出给多个下游订阅者，支持 UDP 广播
 // （NewPSRelay）与 TCP 监听/连接（NewPSRelayTCPListen/NewPSRelayTCP）。

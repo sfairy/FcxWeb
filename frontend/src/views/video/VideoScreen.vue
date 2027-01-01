@@ -145,12 +145,12 @@ function chargeVideoShow(eventInfo) {
   "single" == eventInfo.target.value ? (__state.gridShow.column = 1, __state.videoStyle.height = __state.windowHeight / 1 + "px", __state.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (__state.gridShow.column = 2, __state.videoStyle.height = __state.windowHeight / 2 + "px", __state.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (__state.gridShow.column = 3, __state.getSystemVideoList(9), __state.videoStyle.height = __state.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (__state.gridShow.column = 4, __state.videoStyle.height = __state.windowHeight / 4 + "px", __state.getSystemVideoList(16));
 }
 function getSystemVideoList(entryValue) {
-  var componentInstanceTertiary = __state;
-  Object.keys(componentInstanceTertiary.detectionTimers).forEach(function (entryItemSecondary?: DynamicValue) {
-    return clearTimeout(componentInstanceTertiary.detectionTimers[entryItemSecondary]);
+  var componentInstance = __state;
+  Object.keys(componentInstance.detectionTimers).forEach(function (entryItem) {
+    return clearTimeout(componentInstance.detectionTimers[entryItem]);
   });
-  componentInstanceTertiary.detectionTimers = {};
-  componentInstanceTertiary.videoPlayerList = [];
+  componentInstance.detectionTimers = {};
+  componentInstance.videoPlayerList = [];
   for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < entryValue; numericValue++) {
     resultRecord.url = "";
     resultRecord.Name = "";
@@ -159,7 +159,7 @@ function getSystemVideoList(entryValue) {
     resultRecord.detections = [];
     resultRecord.analysisWidth = 0;
     resultRecord.analysisHeight = 0;
-    componentInstanceTertiary.videoPlayerList.push(resultRecord);
+    componentInstance.videoPlayerList.push(resultRecord);
     resultRecord = {};
   }
 }
@@ -171,16 +171,16 @@ function detectionLabel(classNameValue) {
   return (classNameValue.className || classNameValue.modelName || "object") + " " + Math.round(100 * (classNameValue.confidence || 0)) + "%";
 }
 function onVideoDetections(deviceUuidValue) {
-  var componentInstanceQuaternary = __state,
-    findValue = __state.videoPlayerList.find(function (entryItemTertiary?: DynamicValue) {
-      return entryItemTertiary.uuid && entryItemTertiary.uuid === deviceUuidValue.DeviceUuid;
+  var componentInstance = __state,
+    findValue = __state.videoPlayerList.find(function (entryItem) {
+      return entryItem.uuid && entryItem.uuid === deviceUuidValue.DeviceUuid;
     });
   findValue && (__state.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(__state.detectionTimers[deviceUuidValue.DeviceUuid]), __setProperty(findValue, "analysisWidth", deviceUuidValue.width || 0), __setProperty(findValue, "analysisHeight", deviceUuidValue.height || 0), __setProperty(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), __setProperty(__state.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
-    var findValueSecondary = componentInstanceQuaternary.videoPlayerList.find(function (entryItemQuaternary?: DynamicValue) {
-      return entryItemQuaternary.uuid === deviceUuidValue.DeviceUuid;
+    var findValue = componentInstance.videoPlayerList.find(function (entryItem) {
+      return entryItem.uuid === deviceUuidValue.DeviceUuid;
     });
-    findValueSecondary && __setProperty(findValueSecondary, "detections", []);
-    __deleteProperty(componentInstanceQuaternary.detectionTimers, deviceUuidValue.DeviceUuid);
+    findValue && __setProperty(findValue, "detections", []);
+    __deleteProperty(componentInstance.detectionTimers, deviceUuidValue.DeviceUuid);
   }, 5000)));
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -309,11 +309,11 @@ __onActivated(function () {
 
 });
 __onBeforeUnmount(function () {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   __state.removeListener();
   __state.$EventBus.$off("VideoDetections", __state.onVideoDetections);
   Object.keys(__state.detectionTimers).forEach(function (entryItem?: DynamicValue) {
-    return clearTimeout(componentInstanceSecondary.detectionTimers[entryItem]);
+    return clearTimeout(componentInstance.detectionTimers[entryItem]);
   });
 });
 __provide("videoDiv", __state);

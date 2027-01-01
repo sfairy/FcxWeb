@@ -20,18 +20,18 @@ export function getUserInfo() {
     method: "get"
   });
 }
-export function setUserInfo(payloadDataSecondary?: DynamicValue) {
+export function setUserInfo(payloadData) {
   return request({
     url: "/SetUserInfo",
     method: "post",
-    data: payloadDataSecondary
+    data: payloadData
   });
 }
-export function setUserPassword(payloadDataTertiary?: DynamicValue) {
+export function setUserPassword(payloadData) {
   return request({
     url: "/SetUserPassword",
     method: "post",
-    data: payloadDataTertiary
+    data: payloadData
   });
 }
 export function systemUserList(requestParams?: DynamicValue) {
@@ -41,53 +41,53 @@ export function systemUserList(requestParams?: DynamicValue) {
     params: requestParams
   });
 }
-export function systemUserAdd(payloadDataQuaternary?: DynamicValue) {
+export function systemUserAdd(payloadData) {
   return request({
     url: "/SystemUserAdd",
     method: "post",
-    data: payloadDataQuaternary
+    data: payloadData
   });
 }
-export function systemUserDel(payloadDataQuinary?: DynamicValue) {
+export function systemUserDel(payloadData) {
   return request({
     url: "/SystemUserDel",
     method: "post",
-    data: payloadDataQuinary
+    data: payloadData
   });
 }
-export function uploadAvatar(payloadDataSenary?: DynamicValue) {
+export function uploadAvatar(payloadData) {
   return request({
     url: "/uploadUserAvatar",
     method: "post",
-    data: payloadDataSenary
+    data: payloadData
   });
 }
-export function getAccessTokenList(requestParamsSecondary?: DynamicValue) {
+export function getAccessTokenList(requestParams) {
   return request({
     url: "/GetAccessTokenList",
     method: "get",
-    params: requestParamsSecondary
+    params: requestParams
   });
 }
-export function createAccessToken(payloadDataSeptenary?: DynamicValue) {
+export function createAccessToken(payloadData) {
   return request({
     url: "/CreateAccessToken",
     method: "post",
-    data: payloadDataSeptenary
+    data: payloadData
   });
 }
-export function delAccessToken(payloadDataOctonary?: DynamicValue) {
+export function delAccessToken(payloadData) {
   return request({
     url: "/DelAccessToken",
     method: "post",
-    data: payloadDataOctonary
+    data: payloadData
   });
 }
-export function projectMenuGet(requestParamsTertiary?: DynamicValue) {
+export function projectMenuGet(requestParams) {
   return request({
     url: "/ProjectMenuGet",
     method: "get",
-    params: requestParamsTertiary
+    params: requestParams
   });
 }
 export function projectMenuGetPool() {
@@ -96,10 +96,10 @@ export function projectMenuGetPool() {
     method: "get"
   });
 }
-export function projectMenuSave(payloadDataNonary?: DynamicValue) {
+export function projectMenuSave(payloadData) {
   return request({
     url: "/ProjectMenuSave",
     method: "post",
-    data: payloadDataNonary
+    data: payloadData
   });
 }

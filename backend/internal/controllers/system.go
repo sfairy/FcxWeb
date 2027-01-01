@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（System.go）。
+// Package controllers —— FcxWeb 逆向还原（System.go）。
 package controllers
 
 import (
@@ -69,9 +69,9 @@ func systemSkillPrompt(kind string) string {
 	case "flow":
 		return "你是流程编排助手，请输出合法的流程 DSL JSON。"
 	case "script":
-		return "你是脚本生成助手，请生成安全的 ISM 数据脚本。"
+		return "你是脚本生成助手，请生成安全的 FcxWeb 数据脚本。"
 	default:
-		return "你是工业监控平台（ISM）的智能助手，请简洁、准确地用中文回答平台使用问题。"
+		return "你是工业监控平台（FcxWeb）的智能助手，请简洁、准确地用中文回答平台使用问题。"
 	}
 }
 
@@ -98,136 +98,136 @@ func itoa(count int) string {
 	return string(payloadBytes[i:])
 }
 
-type ISMSystem struct {
+type FcxWebSystem struct {
 	web.Controller
 }
 
-func (ISMSystem *ISMSystem) Ai2DGenerate() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "Ai2DGenerate")
+func (FcxWebSystem *FcxWebSystem) Ai2DGenerate() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "Ai2DGenerate")
 }
 
-func (ISMSystem *ISMSystem) Ai3DGenerate() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "Ai3DGenerate")
+func (FcxWebSystem *FcxWebSystem) Ai3DGenerate() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "Ai3DGenerate")
 }
 
-func (ISMSystem *ISMSystem) AiFlowGenerate() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiFlowGenerate")
+func (FcxWebSystem *FcxWebSystem) AiFlowGenerate() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiFlowGenerate")
 }
 
-func (ISMSystem *ISMSystem) AiHelpChat() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiHelpChat")
+func (FcxWebSystem *FcxWebSystem) AiHelpChat() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiHelpChat")
 }
 
-func (ISMSystem *ISMSystem) AiReportGenerate() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiReportGenerate")
+func (FcxWebSystem *FcxWebSystem) AiReportGenerate() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiReportGenerate")
 }
 
-func (ISMSystem *ISMSystem) AiScriptDataSources() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiScriptDataSources")
+func (FcxWebSystem *FcxWebSystem) AiScriptDataSources() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiScriptDataSources")
 }
 
-func (ISMSystem *ISMSystem) AiScriptGenerate() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiScriptGenerate")
+func (FcxWebSystem *FcxWebSystem) AiScriptGenerate() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiScriptGenerate")
 }
 
-func (ISMSystem *ISMSystem) AiScriptRun() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AiScriptRun")
+func (FcxWebSystem *FcxWebSystem) AiScriptRun() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AiScriptRun")
 }
 
-func (ISMSystem *ISMSystem) AuthUpload() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "AuthUpload")
+func (FcxWebSystem *FcxWebSystem) AuthUpload() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "AuthUpload")
 }
 
-func (ISMSystem *ISMSystem) BackupUpload() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "BackupUpload")
+func (FcxWebSystem *FcxWebSystem) BackupUpload() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "BackupUpload")
 }
 
-func (ISMSystem *ISMSystem) BeginUpgrade() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "BeginUpgrade")
+func (FcxWebSystem *FcxWebSystem) BeginUpgrade() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "BeginUpgrade")
 }
 
-func (ISMSystem *ISMSystem) DiyUpload() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "DiyUpload")
+func (FcxWebSystem *FcxWebSystem) DiyUpload() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "DiyUpload")
 }
 
-func (ISMSystem *ISMSystem) ExecSysScript() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "ExecSysScript")
+func (FcxWebSystem *FcxWebSystem) ExecSysScript() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "ExecSysScript")
 }
 
-func (ISMSystem *ISMSystem) GetAIConfig() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetAIConfig")
+func (FcxWebSystem *FcxWebSystem) GetAIConfig() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetAIConfig")
 }
 
-func (ISMSystem *ISMSystem) GetAIModels() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetAIModels")
+func (FcxWebSystem *FcxWebSystem) GetAIModels() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetAIModels")
 }
 
-func (ISMSystem *ISMSystem) GetAuthLicenseInfo() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetAuthLicenseInfo")
+func (FcxWebSystem *FcxWebSystem) GetAuthLicenseInfo() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetAuthLicenseInfo")
 }
 
-func (ISMSystem *ISMSystem) GetCustomPel() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetCustomPel")
+func (FcxWebSystem *FcxWebSystem) GetCustomPel() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetCustomPel")
 }
 
-func (ISMSystem *ISMSystem) GetPhysicalIDCheck() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetPhysicalIDCheck")
+func (FcxWebSystem *FcxWebSystem) GetPhysicalIDCheck() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetPhysicalIDCheck")
 }
 
-func (ISMSystem *ISMSystem) GetSystemAnalysis() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemAnalysis")
+func (FcxWebSystem *FcxWebSystem) GetSystemAnalysis() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemAnalysis")
 }
 
-func (ISMSystem *ISMSystem) GetSystemData() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemData")
+func (FcxWebSystem *FcxWebSystem) GetSystemData() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemData")
 }
 
-func (ISMSystem *ISMSystem) GetSystemDeviceInfo() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemDeviceInfo")
+func (FcxWebSystem *FcxWebSystem) GetSystemDeviceInfo() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemDeviceInfo")
 }
 
-func (ISMSystem *ISMSystem) GetSystemFonts() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemFonts")
+func (FcxWebSystem *FcxWebSystem) GetSystemFonts() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemFonts")
 }
 
-func (ISMSystem *ISMSystem) GetSystemNetworkInfo() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemNetworkInfo")
+func (FcxWebSystem *FcxWebSystem) GetSystemNetworkInfo() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemNetworkInfo")
 }
 
-func (ISMSystem *ISMSystem) GetSystemParams() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemParams")
+func (FcxWebSystem *FcxWebSystem) GetSystemParams() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemParams")
 }
 
-func (ISMSystem *ISMSystem) GetSystemParamsList() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "GetSystemParamsList")
+func (FcxWebSystem *FcxWebSystem) GetSystemParamsList() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "GetSystemParamsList")
 }
 
-func (ISMSystem *ISMSystem) LocalUpgrade() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "LocalUpgrade")
+func (FcxWebSystem *FcxWebSystem) LocalUpgrade() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "LocalUpgrade")
 }
 
-func (ISMSystem *ISMSystem) OnlineCheckUpgrade() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "OnlineCheckUpgrade")
+func (FcxWebSystem *FcxWebSystem) OnlineCheckUpgrade() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "OnlineCheckUpgrade")
 }
 
 // ProjectMenuGet 读取项目菜单配置：project_menu_config.menus 存菜单树 JSON，
 // 未配置时回退全局菜单目录（conf/MenuConfig.json）。
-func (ISMSystem *ISMSystem) ProjectMenuGet() {
-	project := ISMSystem.Ctx.Input.Query("project_uuid")
+func (FcxWebSystem *FcxWebSystem) ProjectMenuGet() {
+	project := FcxWebSystem.Ctx.Input.Query("project_uuid")
 	cfg, err := service.LoadProjectMenuConfig(project)
 	if err == nil && strings.TrimSpace(cfg.Menus) != "" {
-		ISMSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": json.RawMessage(cfg.Menus)}
-		ISMSystem.ServeJSON()
+		FcxWebSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": json.RawMessage(cfg.Menus)}
+		FcxWebSystem.ServeJSON()
 		return
 	}
-	ISMSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": readMenuCatalog()}
-	ISMSystem.ServeJSON()
+	FcxWebSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": readMenuCatalog()}
+	FcxWebSystem.ServeJSON()
 }
 
 // ProjectMenuGetPool 返回全局菜单池：角色可勾选的菜单目录（按角色 menu_permission 过滤）。
-func (ISMSystem *ISMSystem) ProjectMenuGetPool() {
+func (FcxWebSystem *FcxWebSystem) ProjectMenuGetPool() {
 	catalog := readMenuCatalog()
-	claims := middleware.GetClaims(ISMSystem.Ctx.Request)
+	claims := middleware.GetClaims(FcxWebSystem.Ctx.Request)
 	if claims != nil && claims.Role != "" && claims.Role != "admin" {
 		if role, err := service.LoadRoleByName(claims.Role); err == nil {
 			allowed := make(map[string]bool)
@@ -237,24 +237,24 @@ func (ISMSystem *ISMSystem) ProjectMenuGetPool() {
 			catalog = filterRoleMenu(catalog, allowed)
 		}
 	}
-	ISMSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": catalog}
-	ISMSystem.ServeJSON()
+	FcxWebSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": catalog}
+	FcxWebSystem.ServeJSON()
 }
 
 // ProjectMenuSave 保存项目菜单配置：按全局菜单池过滤后落库 project_menu_config。
-func (ISMSystem *ISMSystem) ProjectMenuSave() {
+func (FcxWebSystem *FcxWebSystem) ProjectMenuSave() {
 	var menuParams struct {
 		ProjectUuid string          `json:"project_uuid"`
 		Menus       json.RawMessage `json:"menus"`
 	}
-	if err := json.Unmarshal(ISMSystem.Ctx.Input.RequestBody, &menuParams); err != nil {
-		ISMSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": "请求参数解析失败"}
-		ISMSystem.ServeJSON()
+	if err := json.Unmarshal(FcxWebSystem.Ctx.Input.RequestBody, &menuParams); err != nil {
+		FcxWebSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": "请求参数解析失败"}
+		FcxWebSystem.ServeJSON()
 		return
 	}
 	if strings.TrimSpace(menuParams.ProjectUuid) == "" {
-		ISMSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": "缺少项目标识"}
-		ISMSystem.ServeJSON()
+		FcxWebSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": "缺少项目标识"}
+		FcxWebSystem.ServeJSON()
 		return
 	}
 	menusText := filterMenuByGlobalPool(string(menuParams.Menus))
@@ -264,73 +264,73 @@ func (ISMSystem *ISMSystem) ProjectMenuSave() {
 	}
 	cfg.Menus = menusText
 	updateUser := ""
-	if claims := middleware.GetClaims(ISMSystem.Ctx.Request); claims != nil {
+	if claims := middleware.GetClaims(FcxWebSystem.Ctx.Request); claims != nil {
 		updateUser = claims.Username
 	}
 	err = service.SaveProjectMenuConfig(cfg, updateUser)
 	if err != nil {
-		ISMSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		ISMSystem.ServeJSON()
+		FcxWebSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		FcxWebSystem.ServeJSON()
 		return
 	}
-	ISMSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	ISMSystem.ServeJSON()
+	FcxWebSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	FcxWebSystem.ServeJSON()
 }
 
-func (ISMSystem *ISMSystem) RebootISMSystem() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RebootISMSystem")
+func (FcxWebSystem *FcxWebSystem) RebootFcxWebSystem() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RebootFcxWebSystem")
 }
 
-func (ISMSystem *ISMSystem) RebootSystem() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RebootSystem")
+func (FcxWebSystem *FcxWebSystem) RebootSystem() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RebootSystem")
 }
 
-func (ISMSystem *ISMSystem) RoleAdd() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RoleAdd")
+func (FcxWebSystem *FcxWebSystem) RoleAdd() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RoleAdd")
 }
 
-func (ISMSystem *ISMSystem) RoleDel() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RoleDel")
+func (FcxWebSystem *FcxWebSystem) RoleDel() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RoleDel")
 }
 
-func (ISMSystem *ISMSystem) RoleEdit() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RoleEdit")
+func (FcxWebSystem *FcxWebSystem) RoleEdit() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RoleEdit")
 }
 
-func (ISMSystem *ISMSystem) RolePermissions() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RolePermissions")
+func (FcxWebSystem *FcxWebSystem) RolePermissions() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RolePermissions")
 }
 
-func (ISMSystem *ISMSystem) RoleUpdateDevicePermissions() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RoleUpdateDevicePermissions")
+func (FcxWebSystem *FcxWebSystem) RoleUpdateDevicePermissions() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RoleUpdateDevicePermissions")
 }
 
-func (ISMSystem *ISMSystem) RoleUpdatePermissions() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RoleUpdatePermissions")
+func (FcxWebSystem *FcxWebSystem) RoleUpdatePermissions() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RoleUpdatePermissions")
 }
 
-func (ISMSystem *ISMSystem) RolesList() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "RolesList")
+func (FcxWebSystem *FcxWebSystem) RolesList() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "RolesList")
 }
 
-func (ISMSystem *ISMSystem) SaveAIConfig() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "SaveAIConfig")
+func (FcxWebSystem *FcxWebSystem) SaveAIConfig() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "SaveAIConfig")
 }
 
-func (ISMSystem *ISMSystem) SaveSystemNetworkInfo() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "SaveSystemNetworkInfo")
+func (FcxWebSystem *FcxWebSystem) SaveSystemNetworkInfo() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "SaveSystemNetworkInfo")
 }
 
-func (ISMSystem *ISMSystem) SetDebug() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "SetDebug")
+func (FcxWebSystem *FcxWebSystem) SetDebug() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "SetDebug")
 }
 
-func (ISMSystem *ISMSystem) UpdateDataModel() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "UpdateDataModel")
+func (FcxWebSystem *FcxWebSystem) UpdateDataModel() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "UpdateDataModel")
 }
 
-func (ISMSystem *ISMSystem) WitePhysicalID() {
-	dispatchControllerAction(&ISMSystem.Controller, "ISMSystem", "WitePhysicalID")
+func (FcxWebSystem *FcxWebSystem) WitePhysicalID() {
+	dispatchControllerAction(&FcxWebSystem.Controller, "FcxWebSystem", "WitePhysicalID")
 }
 
 func (SystemParamsController *SystemParamsController) GB28181ChannelAnalysisDelete() {

@@ -1,4 +1,4 @@
-// Package redundancy —— ISMServer 逆向还原（Manager.go）。
+// Package redundancy —— FcxWeb 逆向还原（Manager.go）。
 //
 // 语义：基于 redundancy_heartbeat 表的心跳主备协商。
 // 两个节点各自周期性把自身 (node_id, role, last_beat) 写入心跳表；

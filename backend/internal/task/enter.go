@@ -25,8 +25,8 @@ import (
 	"fcxweb/backend/internal/task/alarm"
 	"fcxweb/backend/internal/task/customreport"
 	"fcxweb/backend/internal/task/dealwithcustomdata"
+	"fcxweb/backend/internal/task/fcxwebscript"
 	"fcxweb/backend/internal/task/historydata"
-	"fcxweb/backend/internal/task/ismscript"
 	"fcxweb/backend/internal/task/maintenance"
 	"fcxweb/backend/internal/task/realdata"
 	"fcxweb/backend/internal/task/recipeschedule"
@@ -98,7 +98,7 @@ func StartAllInterface() {
 	// comli/sl651/plugs/ethernetip/fins 等，内部幂等且逐协议 recover 隔离）
 	safeGo("protocol.ProtocolsServer", protocol.ProtocolsServer)
 
-	// 8. 自定义报表、保养计划、ISMScript、系统配置检查
+	// 8. 自定义报表、保养计划、FcxWebScript、系统配置检查
 	safeGo("systemconfigfile.CheckAllConfigFiles", func() {
 		systemconfigfile.CheckAllConfigFiles()
 	})
@@ -108,8 +108,8 @@ func StartAllInterface() {
 	safeGo("maintenance.MaintenancePthread", func() {
 		maintenance.MaintenancePthread()
 	})
-	safeGo("ismscript.StartSysScript", func() {
-		ismscript.StartSysScript()
+	safeGo("fcxwebscript.StartSysScript", func() {
+		fcxwebscript.StartSysScript()
 	})
 
 	// 8.1 自定义数据、静态数据快照、配方调度（与 B1 采集入口同理：

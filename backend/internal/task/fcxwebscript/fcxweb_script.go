@@ -1,5 +1,5 @@
-// Package ISMScript —— ISMServer 逆向还原（IsmScript.go）。
-package ismscript
+// Package FcxWebScript —— FcxWeb 逆向还原（FcxWebScript.go）。
+package fcxwebscript
 
 import (
 	"log"
@@ -9,15 +9,15 @@ import (
 	"fcxweb/backend/internal/models"
 )
 
-type ISMScriptPthread struct{}
+type FcxWebScriptPthread struct{}
 
 var (
 	scriptStopChan = make(chan struct{})
 	scriptOnce     sync.Once
 )
 
-// ISMScriptMailPthread 邮件脚本线程：周期检查启用脚本并执行。
-func ISMScriptMailPthread() {
+// FcxWebScriptMailPthread 邮件脚本线程：周期检查启用脚本并执行。
+func FcxWebScriptMailPthread() {
 	for {
 		select {
 		case <-scriptStopChan:
@@ -40,21 +40,21 @@ func ScriptCloseChan() {
 // StartSysScript 启动系统脚本调度线程。
 func StartSysScript() {
 	scriptOnce.Do(func() {
-		go ISMScriptMailPthread()
+		go FcxWebScriptMailPthread()
 	})
 }
 
 // getAllScript 读取全部未禁用的脚本记录。
-func getAllScript() []*models.IsmScript {
+func getAllScript() []*models.FcxWebScript {
 	if models.DB == nil {
 		return nil
 	}
-	var ismScriptList []*models.IsmScript
-	if err := models.DB.Where("is_disable = ?", 0).Find(&ismScriptList).Error; err != nil {
-		log.Printf("[ISMScript] 读取脚本失败: %v", err)
+	var fcxwebScriptList []*models.FcxWebScript
+	if err := models.DB.Where("is_disable = ?", 0).Find(&fcxwebScriptList).Error; err != nil {
+		log.Printf("[FcxWebScript] 读取脚本失败: %v", err)
 		return nil
 	}
-	return ismScriptList
+	return fcxwebScriptList
 }
 
 func runAllScripts() {
@@ -70,7 +70,7 @@ func runAllScripts() {
 		}
 		scriptsResult := ExecuteScript(scriptsValue.ProjectUuid, scriptsValue.ScriptContent, extra)
 		if !scriptsResult.Success {
-			log.Printf("[ISMScript] 脚本 %s(%s) 执行失败: %s", scriptsValue.ScriptName, scriptsValue.ScriptUuid, scriptsResult.Error)
+			log.Printf("[FcxWebScript] 脚本 %s(%s) 执行失败: %s", scriptsValue.ScriptName, scriptsValue.ScriptUuid, scriptsResult.Error)
 		}
 	}
 }

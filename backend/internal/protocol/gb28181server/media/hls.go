@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Hls.go）。
+// Package media —— FcxWeb 逆向还原（Hls.go）。
 //
 // HLS 管理器：按流维护 hlsWriter，周期 flush 分片，清理过期分片，
 // 并提供 /hls/{id}/index.m3u8 与 /hls/{id}/seg-N.ts 的 HTTP 服务。
@@ -31,7 +31,7 @@ type HLSManager struct {
 func NewHLSManager(segDur time.Duration) *HLSManager {
 	hLSManager := &HLSManager{
 		drivers: map[string]*hlsWriter{},
-		dir:     filepath.Join(os.TempDir(), "ism-hls"),
+		dir:     filepath.Join(os.TempDir(), "fcxweb-hls"),
 		segDur:  segDur,
 		idle:    10 * time.Minute,
 		lastAct: map[string]time.Time{},

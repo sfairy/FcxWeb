@@ -139,50 +139,50 @@ function UserAdd() {
   __state.$router.push("/Setting/UserAdd");
 }
 function UserDel(recordItem) {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     entityRecord: Record<string, DynamicValue> = {
       id: recordItem.ID,
       Name: recordItem.name
     };
-  componentInstanceSecondary.messageShowLoad = true;
-  userAuthApi.systemUserDel(entityRecord).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 200 && componentInstanceSecondary.SystemUserList();
+  componentInstance.messageShowLoad = true;
+  userAuthApi.systemUserDel(entityRecord).then(function (response) {
+    response.data.code == 200 && componentInstance.SystemUserList();
   }).finally(function () {
-    componentInstanceSecondary.resetLoading();
+    componentInstance.resetLoading();
   });
 }
-function bindDevice(currentFieldValue) {
-  __state.bindingUser = currentFieldValue;
+function bindDevice(fieldValue) {
+  __state.bindingUser = fieldValue;
   __state.bindingPlatform = "windows";
   __state.platformVisible = true;
 }
 function confirmBindDevice() {
-  var componentInstanceTertiary = __state;
-  componentInstanceTertiary.bindingUser && (componentInstanceTertiary.platformVisible = false, componentInstanceTertiary.messageShowLoad = true, userAuthApi.systemUserDeviceBinding({
-    Uuid: componentInstanceTertiary.bindingUser.uuid,
+  var componentInstance = __state;
+  componentInstance.bindingUser && (componentInstance.platformVisible = false, componentInstance.messageShowLoad = true, userAuthApi.systemUserDeviceBinding({
+    Uuid: componentInstance.bindingUser.uuid,
     Enabled: true,
-    Platform: componentInstanceTertiary.bindingPlatform
-  }).then(function (responseTertiary?: DynamicValue) {
-    if (responseTertiary.data.code == 200) {
-      componentInstanceTertiary.downloadInstaller(responseTertiary.data.installer, responseTertiary.data.filename);
-      var selectedValue = "android" === componentInstanceTertiary.bindingPlatform || "ios" === componentInstanceTertiary.bindingPlatform;
+    Platform: componentInstance.bindingPlatform
+  }).then(function (response) {
+    if (response.data.code == 200) {
+      componentInstance.downloadInstaller(response.data.installer, response.data.filename);
+      var selectedValue = "android" === componentInstance.bindingPlatform || "ios" === componentInstance.bindingPlatform;
       __message.success(selectedValue ? "移动证书包已下载，请在 App 登录页导入" : "安装包已下载，请在目标电脑运行");
-      componentInstanceTertiary.SystemUserList();
-    } else __message.error(responseTertiary.data.msg || "证书生成失败");
+      componentInstance.SystemUserList();
+    } else __message.error(response.data.msg || "证书生成失败");
   }).finally(function () {
-    componentInstanceTertiary.resetLoading();
+    componentInstance.resetLoading();
   }));
 }
 function unbindDevice(recordData) {
-  var componentInstanceQuaternary = __state;
-  componentInstanceQuaternary.messageShowLoad = true;
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
   userAuthApi.systemUserDeviceBinding({
     Uuid: recordData.uuid,
     Enabled: false
-  }).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 200 ? (__message.success("设备绑定已解除"), componentInstanceQuaternary.SystemUserList()) : __message.error(responseQuaternary.data.msg || "解绑失败");
+  }).then(function (response) {
+    response.data.code == 200 ? (__message.success("设备绑定已解除"), componentInstance.SystemUserList()) : __message.error(response.data.msg || "解绑失败");
   }).finally(function () {
-    componentInstanceQuaternary.resetLoading();
+    componentInstance.resetLoading();
   });
 }
 function downloadInstaller(fieldValue, entryValue) {

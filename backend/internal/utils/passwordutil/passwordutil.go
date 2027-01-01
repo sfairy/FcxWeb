@@ -76,7 +76,7 @@ func md5Hex(text string) string {
 
 // ComparePasswords 口令比对，兼容四种历史存储格式：
 //  1. scrypt：$scrypt$N$r$p$盐$派生密钥 —— 按摘要内记录的参数重算后恒定时间比较；
-//  2. bcrypt：$2a$/$2b$/$2y$ 前缀 —— x/crypto/bcrypt 恒定时间比较（ism.db 现网格式）；
+//  2. bcrypt：$2a$/$2b$/$2y$ 前缀 —— x/crypto/bcrypt 恒定时间比较（fcxweb.db 现网格式）；
 //  3. 明文：直接等值比较（旧库遗留，命中即视为通过，建议升级时由重置口令链路改写）；
 //  4. MD5：32 位十六进制 —— 等值比较（同样为遗留分支）。
 func ComparePasswords(stored, input string) bool {

@@ -399,7 +399,7 @@ func (cascadeClient *CascadeClient) pushDeviceInfoLocked(deviceInfo *DeviceInfo)
 	body := `<?xml version="1.0"?><Response><CmdType>DeviceInfo</CmdType><SN>` + newCatalogSN() +
 		`</SN><DeviceID>` + escapeXML(deviceInfo.ID) + `</DeviceID><DeviceName>` + escapeXML(deviceInfo.Name) +
 		`</DeviceName><Manufacturer>` + escapeXML(cascadeClient.displayManufacturer()) + `</Manufacturer>` +
-		`<Model>ISMServer</Model><Firmware></Firmware><Result>OK</Result></Response>`
+		`<Model>FcxWeb</Model><Firmware></Firmware><Result>OK</Result></Response>`
 	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
@@ -454,7 +454,7 @@ func (cascadeClient *CascadeClient) displayName() string {
 	return cascadeClient.deviceID
 }
 
-func (cascadeClient *CascadeClient) displayManufacturer() string { return "ISMServer" }
+func (cascadeClient *CascadeClient) displayManufacturer() string { return "FcxWeb" }
 
 func (cascadeClient *CascadeClient) catalogItems(chans []*ChannelInfo) []*ChannelInfo {
 	if chans != nil {

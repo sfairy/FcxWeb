@@ -179,26 +179,26 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       3: 0,
       4: 0
     };
-    return __state.dataSource.forEach(function (entryItemSecondary?: Value) {
-      var numericValue = Number(entryItemSecondary.AlarmLevel);
+    return __state.dataSource.forEach(function (entryItem) {
+      var numericValue = Number(entryItem.AlarmLevel);
       numericValue in resultRecord && resultRecord[numericValue]++;
     }), resultRecord;
   });
   const filteredAlarms = __computed(function () {
-    var componentInstanceSecondary = __state,
+    var componentInstance = __state,
       normalizedText = (__state.keyword || "").trim().toLowerCase();
-    return __state.dataSource.filter(function (entryItemTertiary?: Value) {
-      var levelGroupValue = componentInstanceSecondary.levelGroup(entryItemTertiary.AlarmLevel),
-        statusOfValue = componentInstanceSecondary.statusOf(entryItemTertiary);
-      if (componentInstanceSecondary.levelFilter && levelGroupValue !== String(componentInstanceSecondary.levelFilter)) return false;
-      if (componentInstanceSecondary.statusFilter && statusOfValue !== String(componentInstanceSecondary.statusFilter)) return false;
-      if (normalizedText && ((entryItemTertiary.DeviceName || "") + " " + componentInstanceSecondary.alarmText(entryItemTertiary) + " " + componentInstanceSecondary.currentFieldValue(entryItemTertiary)).toLowerCase().indexOf(normalizedText) < 0) return false;
+    return __state.dataSource.filter(function (entryItem) {
+      var levelGroupValue = componentInstance.levelGroup(entryItem.AlarmLevel),
+        statusOfValue = componentInstance.statusOf(entryItem);
+      if (componentInstance.levelFilter && levelGroupValue !== String(componentInstance.levelFilter)) return false;
+      if (componentInstance.statusFilter && statusOfValue !== String(componentInstance.statusFilter)) return false;
+      if (normalizedText && ((entryItem.DeviceName || "") + " " + componentInstance.alarmText(entryItem) + " " + componentInstance.currentFieldValue(entryItem)).toLowerCase().indexOf(normalizedText) < 0) return false;
       return true;
     });
   });
   const pagedAlarms = __computed(function () {
-    var computedValueSecondary = (__state.page - 1) * __state.pageSize;
-    return __state.filteredAlarms.slice(computedValueSecondary, computedValueSecondary + __state.pageSize);
+    var computedValue = (__state.page - 1) * __state.pageSize;
+    return __state.filteredAlarms.slice(computedValue, computedValue + __state.pageSize);
   });
   const rangeText = __computed(function () {
     var itemCount = __state.filteredAlarms.length;
@@ -211,21 +211,21 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     return dateUtils.formatDateTimeValue(new Date(__state.nowTick), "hh:mm:ss");
   });
   function levelGroup(cellValue: Value) {
-    var numericValueSecondary = Number(cellValue);
-    return numericValueSecondary >= 3 ? "4" : numericValueSecondary === 2 ? "3" : numericValueSecondary === 1 ? "2" : "1";
+    var numericValue = Number(cellValue);
+    return numericValue >= 3 ? "4" : numericValue === 2 ? "3" : numericValue === 1 ? "2" : "1";
   }
   function levelInfo(rowValue: Value) {
-    var numericValueTertiary = Number(rowValue);
-    return numericValueTertiary >= 4 ? {
+    var numericValue = Number(rowValue);
+    return numericValue >= 4 ? {
       cls: "l4",
       text: __state.$t("dataModel.alarm.Deadly")
-    } : numericValueTertiary === 3 ? {
+    } : numericValue === 3 ? {
       cls: "l4",
       text: __state.$t("dataModel.alarm.Urgency")
-    } : numericValueTertiary === 2 ? {
+    } : numericValue === 2 ? {
       cls: "l3",
       text: __state.$t("dataModel.alarm.Importance")
-    } : numericValueTertiary === 1 ? {
+    } : numericValue === 1 ? {
       cls: "l2",
       text: __state.$t("dataModel.alarm.Minor")
     } : {
@@ -250,22 +250,22 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   function ruleText(dataNameValue: Value) {
     return __state.tr(dataNameValue.DataName) || __state.tr(dataNameValue.AlarmName) || "-";
   }
-  function currentFieldValue(currentFieldValueValue: Value) {
-    return __state.tr(currentFieldValueValue.CurrentValue || currentFieldValueValue.Value || currentFieldValueValue.AlarmValue) || __state.tr(currentFieldValueValue.AlarmMessage) || "-";
+  function fieldValue(fieldValueValue) {
+    return __state.tr(fieldValueValue.CurrentValue || fieldValueValue.Value || fieldValueValue.AlarmValue) || __state.tr(fieldValueValue.AlarmMessage) || "-";
   }
-  function formatTime(fieldValueTertiary: Value) {
-    return fieldValueTertiary ? dateUtils.formatDateTimeValue(fieldValueTertiary, "hh:mm:ss") : "-";
+  function formatTime(fieldValue) {
+    return fieldValue ? dateUtils.formatDateTimeValue(fieldValue, "hh:mm:ss") : "-";
   }
-  function durationOf(fieldValueQuaternary: Value) {
-    if (!fieldValueQuaternary) return "-";
-    var resolvedValue = computedValue(fieldValueQuaternary);
+  function durationOf(fieldValue) {
+    if (!fieldValue) return "-";
+    var resolvedValue = computedValue(fieldValue);
     if (!resolvedValue.isValid()) return "-";
     var maxValue = Math.max(0, Math.floor((__state.nowTick - resolvedValue.valueOf()) / 60000));
     if (maxValue < 1) return __state.zh ? "刚刚" : "just now";
     if (maxValue < 60) return __state.zh ? maxValue + " 分钟" : maxValue + " min";
     var floorValue = Math.floor(maxValue / 60),
-      computedValueTertiary = maxValue % 60;
-    return __state.zh ? floorValue + " 小时" + (computedValueTertiary ? " " + computedValueTertiary + " 分钟" : "") : floorValue + " h" + (computedValueTertiary ? " " + computedValueTertiary + " m" : "");
+      computedValue = maxValue % 60;
+    return __state.zh ? floorValue + " 小时" + (computedValue ? " " + computedValue + " 分钟" : "") : floorValue + " h" + (computedValue ? " " + computedValue + " m" : "");
   }
   function timelineOf(happenTimeValue: Value) {
     if (!happenTimeValue) return [];
@@ -295,30 +295,30 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   }
   function isCleared(clearTimeValue: Value) {
     if (!clearTimeValue || !clearTimeValue.ClearTime) return false;
-    var resolvedValueSecondary = computedValue(clearTimeValue.ClearTime);
-    return !!resolvedValueSecondary.isValid() && resolvedValueSecondary.year() > 2007;
+    var resolvedValue = computedValue(clearTimeValue.ClearTime);
+    return !!resolvedValue.isValid() && resolvedValue.year() > 2007;
   }
   function statusOf(workOrderUuidValue: Value) {
     return __state.isCleared(workOrderUuidValue) ? "done" : workOrderUuidValue.work_order_uuid ? "2" : "1";
   }
-  function statusText(fieldValueQuinary: Value) {
-    var statusOfValueSecondary = __state.statusOf(fieldValueQuinary);
-    return "done" === statusOfValueSecondary ? __state.ui.stRestored : "2" === statusOfValueSecondary ? __state.ui.stProcessing : __state.ui.stUnconfirmed;
+  function statusText(fieldValue) {
+    var statusOfValue = __state.statusOf(fieldValue);
+    return "done" === statusOfValue ? __state.ui.stRestored : "2" === statusOfValue ? __state.ui.stProcessing : __state.ui.stUnconfirmed;
   }
-  function rowKey(deviceUuidValue: Value, fieldValueSenary: Value) {
-    return (deviceUuidValue.DeviceUuid || "") + "_" + (deviceUuidValue.DataUuid || "") + "_" + fieldValueSenary;
+  function rowKey(deviceUuidValue: Value, fieldValue) {
+    return (deviceUuidValue.DeviceUuid || "") + "_" + (deviceUuidValue.DataUuid || "") + "_" + fieldValue;
   }
-  function selectAlarm(fieldValueSeptenary: Value, fieldValueOctonary: Value) {
-    __state.selectedAlarm = fieldValueSeptenary;
-    __state.selectedKey = __state.rowKey(fieldValueSeptenary, fieldValueOctonary);
+  function selectAlarm(fieldValue, fieldValue2) {
+    __state.selectedAlarm = fieldValue;
+    __state.selectedKey = __state.rowKey(fieldValue, fieldValue2);
     __state.detailVisible = true;
   }
-  function clickStat(fieldValueNonary: Value) {
-    __state.levelFilter = __state.levelFilter === fieldValueNonary ? void 0 : fieldValueNonary;
+  function clickStat(fieldValue) {
+    __state.levelFilter = __state.levelFilter === fieldValue ? void 0 : fieldValue;
     __state.page = 1;
   }
-  function onPageChange(fieldValueDenary: Value) {
-    __state.page = fieldValueDenary;
+  function onPageChange(fieldValue) {
+    __state.page = fieldValue;
   }
   function onFilterChange() {
     __state.page = 1;
@@ -333,46 +333,46 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     __state.GetDeviceModelDataList();
     __state.QueryAlarmList();
   }
-  function quickClear(fieldValueAuxiliary: Value, event: Value) {
+  function quickClear(fieldValue, event: Value) {
     event.stopPropagation();
-    __state.ClearAlarm(fieldValueAuxiliary);
+    __state.ClearAlarm(fieldValue);
   }
-  function ClearAlarm(deviceUuidValueSecondary: Value) {
-    var componentInstanceQuaternary = __state;
-    componentInstanceQuaternary.dataSource = [];
+  function ClearAlarm(deviceUuidValue) {
+    var componentInstance = __state;
+    componentInstance.dataSource = [];
     var entityRecord: Record<string, Value> = {
       type: 1,
       update: {
-        duid: deviceUuidValueSecondary.DeviceUuid,
-        uuid: deviceUuidValueSecondary.DataUuid
+        duid: deviceUuidValue.DeviceUuid,
+        uuid: deviceUuidValue.DataUuid
       }
     };
     __state.messageShowLoad = true;
     alarmApi.alarmOpt(entityRecord).then(function (response?: Value) {
-      response.data.code == 0 ? (componentInstanceQuaternary.QueryAlarmList(), __message.success(componentInstanceQuaternary.$t("alarm.current.ClearSuccess"), 3)) : __message.error(componentInstanceQuaternary.$t("alarm.current.ClearFailed"), 3);
-      componentInstanceQuaternary.messageShowLoad = false;
+      response.data.code == 0 ? (componentInstance.QueryAlarmList(), __message.success(componentInstance.$t("alarm.current.ClearSuccess"), 3)) : __message.error(componentInstance.$t("alarm.current.ClearFailed"), 3);
+      componentInstance.messageShowLoad = false;
     }).catch(function () {
-      componentInstanceQuaternary.messageShowLoad = false;
-      __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = false;
+      __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
-  function ShieldAlarm(deviceUuidValueTertiary: Value, fieldValueAlternate: Value) {
-    var componentInstanceQuinary = __state,
-      entityRecordSecondary: Record<string, Value> = {
+  function ShieldAlarm(deviceUuidValue, fieldValue) {
+    var componentInstance = __state,
+      entityRecord = {
         type: 2,
         update: {
-          duid: deviceUuidValueTertiary.DeviceUuid,
-          uuid: deviceUuidValueTertiary.DataUuid,
-          AlarmShield: fieldValueAlternate
+          duid: deviceUuidValue.DeviceUuid,
+          uuid: deviceUuidValue.DataUuid,
+          AlarmShield: fieldValue
         }
       };
     __state.messageShowLoad = true;
-    alarmApi.alarmOpt(entityRecordSecondary).then(function (responseSecondary?: Value) {
-      responseSecondary.data.code == 0 ? (componentInstanceQuinary.QueryAlarmList(), __message.success(componentInstanceQuinary.$t("alarm.current.ShieldSuccess"), 3)) : __message.error(componentInstanceQuinary.$t("alarm.current.ShieldFailed"), 3);
-      componentInstanceQuinary.messageShowLoad = false;
+    alarmApi.alarmOpt(entityRecord).then(function (response) {
+      response.data.code == 0 ? (componentInstance.QueryAlarmList(), __message.success(componentInstance.$t("alarm.current.ShieldSuccess"), 3)) : __message.error(componentInstance.$t("alarm.current.ShieldFailed"), 3);
+      componentInstance.messageShowLoad = false;
     }).catch(function () {
-      componentInstanceQuinary.messageShowLoad = false;
-      __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = false;
+      __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function CreateMaintenanceRepair(iDValue: Value) {
@@ -386,43 +386,43 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       }
     });
   }
-  function handleSearch(fieldValueBackup: Value) {
-    var componentInstanceSenary = __state;
-    __state.valueData = fieldValueBackup;
-    fieldValueBackup ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItemQuaternary?: Value) {
-      entryItemQuaternary.name.indexOf(fieldValueBackup) >= 0 && componentInstanceSenary.frontDataZ.push(entryItemQuaternary);
+  function handleSearch(fieldValue) {
+    var componentInstance = __state;
+    __state.valueData = fieldValue;
+    fieldValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem) {
+      entryItem.name.indexOf(fieldValue) >= 0 && componentInstance.frontDataZ.push(entryItem);
     }), __state.allDataZ = __state.frontDataZ, __state.frontDataZ = __state.frontDataZ.slice(0, 100)) : __state.GetDeviceModelDataList();
   }
   function handlePopupScroll(eventInfo: Value) {
     var targetValue = eventInfo.target,
-      computedValueQuaternary = targetValue.scrollHeight - targetValue.scrollTop,
+      computedValue = targetValue.scrollHeight - targetValue.scrollTop,
       clientHeightValue = targetValue.clientHeight;
-    if (computedValueQuaternary === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
-      if (computedValueQuaternary < clientHeightValue + 5) {
+    if (computedValue === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
+      if (computedValue < clientHeightValue + 5) {
         __state.scrollPage = __state.scrollPage + 1;
         var scrollPageValue = __state.scrollPage,
-          computedValueQuinary = __state.treePageSize * (scrollPageValue || 1),
+          computedValue2 = __state.treePageSize * (scrollPageValue || 1),
           secondaryUuidList: Value[] = [],
           textPayload = "";
-        textPayload = __state.dataZ.length > computedValueQuinary ? computedValueQuinary : __state.dataZ.length;
-        __state.valueData ? __state.allDataZ.forEach(function (entryItemQuinary?: Value, itemIndex?: Value) {
-          itemIndex < textPayload && secondaryUuidList.push(entryItemQuinary);
-        }) : __state.dataZ.forEach(function (entryItemSenary?: Value, itemIndexSecondary?: Value) {
-          itemIndexSecondary < textPayload && secondaryUuidList.push(entryItemSenary);
+        textPayload = __state.dataZ.length > computedValue2 ? computedValue2 : __state.dataZ.length;
+        __state.valueData ? __state.allDataZ.forEach(function (entryItem, itemIndex?: Value) {
+          itemIndex < textPayload && secondaryUuidList.push(entryItem);
+        }) : __state.dataZ.forEach(function (entryItem, itemIndex) {
+          itemIndex < textPayload && secondaryUuidList.push(entryItem);
         });
         __state.frontDataZ = secondaryUuidList;
       }
     }
   }
   function handleExport() {
-    var componentInstanceSeptenary = __state;
+    var componentInstance = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return componentInstanceSeptenary.isLoadExecl = true, componentInstanceSeptenary.loadExecl = __message.loading(componentInstanceSeptenary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSeptenary.dataSource, componentInstanceSeptenary.json_fields, componentInstanceSeptenary.exportName.replace(".xls", ""));
+            return componentInstance.isLoadExecl = true, componentInstance.loadExecl = __message.loading(componentInstance.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance.dataSource, componentInstance.json_fields, componentInstance.exportName.replace(".xls", ""));
           case 5:
-            return prevValue.prev = 5, __message.destroy(componentInstanceSeptenary.loadExecl), componentInstanceSeptenary.isLoadExecl = false, prevValue.finish(5);
+            return prevValue.prev = 5, __message.destroy(componentInstance.loadExecl), componentInstance.isLoadExecl = false, prevValue.finish(5);
           case 9:
           case "end":
             return prevValue.stop();
@@ -433,50 +433,50 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   function filterOption(toLowerCaseValue: Value, componentOptionsValue: Value) {
     return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
   }
-  function SelectTreeDevice(fieldValueCached: Value, fieldValueCandidate: Value, fieldValueCaptured: Value) {
+  function SelectTreeDevice(fieldValue, fieldValue2, fieldValue3) {
     __state.GetDeviceModelDataList();
   }
   function GetDeviceModelDataList() {
-    var componentInstanceOctonary = __state;
+    var componentInstance = __state;
     __state.AlarmDataTree = [];
-    componentInstanceOctonary.dataZ = [];
-    componentInstanceOctonary.frontDataZ = [];
+    componentInstance.dataZ = [];
+    componentInstance.frontDataZ = [];
     var selectDeviceRecord: Record<string, Value> = {
       SelectDevice: __state.SelectDevice,
       getType: 1
     };
-    monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseTertiary?: Value) {
-      if (responseTertiary.data.code == 0) {
-        for (var numericValueQuaternary = 0; numericValueQuaternary < responseTertiary.data.list.length; numericValueQuaternary++) if (void 0 !== responseTertiary.data.list[numericValueQuaternary].DataList && null != responseTertiary.data.list[numericValueQuaternary].DataList) {
-          for (var numericValueQuinary = 0; numericValueQuinary < responseTertiary.data.list[numericValueQuaternary].DataList.length; numericValueQuinary++) {
-            componentInstanceOctonary.dataZ.push(responseTertiary.data.list[numericValueQuaternary].DataList[numericValueQuinary]);
-            componentInstanceOctonary.AlarmDataTree.push(responseTertiary.data.list[numericValueQuaternary].DataList[numericValueQuinary]);
+    monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response) {
+      if (response.data.code == 0) {
+        for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) if (void 0 !== response.data.list[numericValue].DataList && null != response.data.list[numericValue].DataList) {
+          for (var numericValue2 = 0; numericValue2 < response.data.list[numericValue].DataList.length; numericValue2++) {
+            componentInstance.dataZ.push(response.data.list[numericValue].DataList[numericValue2]);
+            componentInstance.AlarmDataTree.push(response.data.list[numericValue].DataList[numericValue2]);
           }
         }
-        componentInstanceOctonary.frontDataZ = componentInstanceOctonary.dataZ.slice(0, 100);
+        componentInstance.frontDataZ = componentInstance.dataZ.slice(0, 100);
       }
     });
   }
   function getMonitorTree() {
-    var componentInstanceNonary = __state;
+    var componentInstance = __state;
     __state.deviceTreeData = [];
-    monitorApi.monitorTree().then(function (responseQuaternary?: Value) {
-      responseQuaternary.data.code == 0 && (componentInstanceNonary.deviceTreeData = responseQuaternary.data.list);
+    monitorApi.monitorTree().then(function (response) {
+      response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
     });
   }
   function QueryAlarmList() {
-    var componentInstanceDenary = __state,
+    var componentInstance = __state,
       deviceListRecord: Record<string, Value> = {
         deviceList: __state.SelectDevice,
         dataList: __state.SelectAlarmData
       };
     __state.messageShowLoad = true;
-    alarmApi.getCurrentAlarmList(deviceListRecord).then(function (responseQuinary?: Value) {
-      responseQuinary.data.code == 0 && (componentInstanceDenary.dataSource = responseQuinary.data.list || [], componentInstanceDenary.dataSource.length && !componentInstanceDenary.selectedAlarm && (componentInstanceDenary.selectedAlarm = componentInstanceDenary.dataSource[0], componentInstanceDenary.selectedKey = componentInstanceDenary.rowKey(componentInstanceDenary.dataSource[0], 0)), componentInstanceDenary.dataSource.length || (componentInstanceDenary.selectedAlarm = null));
-      componentInstanceDenary.messageShowLoad = false;
+    alarmApi.getCurrentAlarmList(deviceListRecord).then(function (response) {
+      response.data.code == 0 && (componentInstance.dataSource = response.data.list || [], componentInstance.dataSource.length && !componentInstance.selectedAlarm && (componentInstance.selectedAlarm = componentInstance.dataSource[0], componentInstance.selectedKey = componentInstance.rowKey(componentInstance.dataSource[0], 0)), componentInstance.dataSource.length || (componentInstance.selectedAlarm = null));
+      componentInstance.messageShowLoad = false;
     }).catch(function () {
-      componentInstanceDenary.messageShowLoad = false;
-      __message.error(componentInstanceDenary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = false;
+      __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function formatDate(selectedValue: Value) {
@@ -563,7 +563,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     tr: tr,
     alarmText: alarmText,
     ruleText: ruleText,
-    currentFieldValue: currentFieldValue,
+    currentFieldValue: fieldValue,
     formatTime: formatTime,
     durationOf: durationOf,
     timelineOf: timelineOf,
@@ -608,8 +608,8 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   json_fields_cn.value = {
     "名称": {
       field: "AlarmName",
-      callback: function (fieldValueSecondary?: Value) {
-        return __state.$t(fieldValueSecondary);
+      callback: function (fieldValue) {
+        return __state.$t(fieldValue);
       }
     },
     "设备": "DeviceName",
@@ -691,14 +691,14 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     __state.page > Math.max(1, Math.ceil(__state.filteredAlarms.length / __state.pageSize)) && (__state.page = 1);
   });
   __onMounted(function () {
-    var componentInstanceTertiary = __state;
+    var componentInstance = __state;
     __state.getMonitorTree();
     __state.GetDeviceModelDataList();
     "CN" == __getLocale() ? __state.json_fields = __state.json_fields_cn : __state.json_fields = __state.json_fields_en;
     __state.exportName = __state.$t("alarm.current.CurrentAlarmReport") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
     __state.QueryAlarmList();
     __state._tick = setInterval(function () {
-      componentInstanceTertiary.nowTick = Date.now();
+      componentInstance.nowTick = Date.now();
     }, 1000);
   });
   __onActivated(function () {
@@ -770,7 +770,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     tr,
     alarmText,
     ruleText,
-    currentFieldValue,
+    currentFieldValue: fieldValue,
     formatTime,
     durationOf,
     timelineOf,

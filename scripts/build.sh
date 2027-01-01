@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 全栈构建与部署装配（Bun 1.5 + Vite 8 + Go 1.27.5）：
 #   dist/frontend/              前端构建产物（index.html + assets + static）
-#   dist/backend/ismserver      后端二进制（CGO_ENABLED=1）
+#   dist/backend/fcxwebserver      后端二进制（CGO_ENABLED=1）
 #   dist/backend/{conf,data,views,sys_script,vendorBin,yolomodels,static,assets}
 # 生成 dist/backend/conf/integrity.json 并同步 backend/conf/integrity.json。
 # 用法：./scripts/build.sh [--with-runtime] [--skip-frontend]
@@ -21,9 +21,9 @@ for arg in "$@"; do
 done
 
 if [ -d "${HOME}/go/pkg/mod" ]; then
-  export GOMODCACHE="${ISM_GOMODCACHE:-${HOME}/go/pkg/mod}"
+  export GOMODCACHE="${FCXWEB_GOMODCACHE:-${HOME}/go/pkg/mod}"
 fi
-export GOPROXY="${ISM_GOPROXY:-${GOPROXY:-https://goproxy.cn,direct}}"
+export GOPROXY="${FCXWEB_GOPROXY:-${GOPROXY:-https://goproxy.cn,direct}}"
 
 if [ "$SKIP_FRONTEND" = "0" ]; then
   echo "==> frontend install/build (bun)"
@@ -38,7 +38,7 @@ echo "==> backend build (CGO_ENABLED=1)"
 mkdir -p "$OUT_DIR"
 (
   cd "$BACKEND"
-  CGO_ENABLED=1 go build -o "$OUT_DIR/ismserver" ./cmd/ismserver
+  CGO_ENABLED=1 go build -o "$OUT_DIR/fcxwebserver" ./cmd/fcxwebserver
 )
 
 echo "==> stage backend baseline assets"
@@ -89,4 +89,4 @@ python3 "$ROOT/scripts/gen_integrity.py" "$OUT_DIR" "$OUT_DIR/conf/integrity.jso
 cp -f "$OUT_DIR/conf/integrity.json" "$BACKEND/conf/integrity.json"
 
 echo "deploy layout staged at: $OUT_DIR"
-echo "binary: $OUT_DIR/ismserver"
+echo "binary: $OUT_DIR/fcxwebserver"

@@ -24,7 +24,7 @@ func (AlarmNoticeController *AlarmNoticeController) UpdateAlarmNoticeParams() {
 
 // SendDingDingMessageTest 钉钉测试消息（委托 task/alarm）。
 func SendDingDingMessageTest() {
-	operationOK, _ := alarm.SendDingDingMessage("ISM 测试", map[string]string{"content": "这是一条来自 ISM 平台的钉钉测试消息。"}, nil)
+	operationOK, _ := alarm.SendDingDingMessage("FcxWeb 测试", map[string]string{"content": "这是一条来自 FcxWeb 平台的钉钉测试消息。"}, nil)
 	if !operationOK {
 		logf("钉钉测试发送失败")
 	}
@@ -32,21 +32,21 @@ func SendDingDingMessageTest() {
 
 // SendMailTest 邮件测试发送。
 func SendMailTest() {
-	if err := alarm.SendMail("", "ISM 测试邮件", "这是一条来自 ISM 平台的测试邮件。"); err != nil {
+	if err := alarm.SendMail("", "FcxWeb 测试邮件", "这是一条来自 FcxWeb 平台的测试邮件。"); err != nil {
 		logf("邮件测试失败: %v", err)
 	}
 }
 
 // SendSmsTest 短信测试（委托 task/alarm）。
 func SendSmsTest() {
-	if _, err := alarm.SendSms("", "ISM 测试短信", nil); err != nil {
+	if _, err := alarm.SendSms("", "FcxWeb 测试短信", nil); err != nil {
 		logf("短信测试失败: %v", err)
 	}
 }
 
 // SendVoiceTest 语音测试（委托 task/alarm）。
 func SendVoiceTest() {
-	if _, err := alarm.SendVoice("", "ISM 测试语音"); err != nil {
+	if _, err := alarm.SendVoice("", "FcxWeb 测试语音"); err != nil {
 		logf("语音测试失败: %v", err)
 	}
 }

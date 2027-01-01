@@ -1,4 +1,4 @@
-// Package DataInterface —— ISMServer 逆向还原。
+// Package DataInterface —— FcxWeb 逆向还原。
 package datainterface
 
 import "sync"

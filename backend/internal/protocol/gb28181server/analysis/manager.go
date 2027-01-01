@@ -1,4 +1,4 @@
-// Package analysis —— ISMServer 逆向还原（Manager.go 续）。
+// Package analysis —— FcxWeb 逆向还原（Manager.go 续）。
 // GB28181 视频分析管理：按启用的模型启动/停止分析会话，聚合活跃通道，
 // 对外发布报警事件。
 package analysis
@@ -82,7 +82,7 @@ const (
 	// defaultSessionDepth 会话等待上限。
 	defaultSessionDepth = 3 * time.Second
 	// defaultFFmpegEnv 环境变量名。
-	defaultFFmpegEnv = "ISM_FFMPEG_PATH"
+	defaultFFmpegEnv = "FCXWEB_FFMPEG_PATH"
 )
 
 // New 创建分析管理器。

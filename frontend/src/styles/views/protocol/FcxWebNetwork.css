@@ -1,0 +1,25 @@
+/* 页面样式：frontend/src/views/protocol/FcxWebNetwork.vue（从 SFC 内联 \3c style> 分离） */
+.view-fcxweb-network .ant-form-item {
+  margin-bottom: 2px;
+}
+.operator {
+  margin-bottom: 18px;
+}
+ .view-fcxweb-network .ant-table-thead > tr > th {
+  padding: 10px 10px;
+  overflow-wrap: break-word;
+}
+ .view-fcxweb-network .ant-table-tbody > tr > td {
+  padding: 7px 5px;
+  overflow-wrap: break-word;
+}
+ .view-fcxweb-network .ant-table-thead > tr > th {
+  color: #909399;
+  font-weight: 500;
+  text-align: left;
+  -webkit-transition: background 0.3s ease;
+  transition: background 0.3s ease;
+}
+ .view-fcxweb-network .ant-form-item {
+  margin-bottom: 5px;
+}

@@ -1,4 +1,4 @@
-// Package models —— ISMServer 逆向还原（SNMP MIB 文本解析）。
+// Package models —— FcxWeb 逆向还原（SNMP MIB 文本解析）。
 // 依据:
 //   - legacy/analysis/symbols.json（pclntab 确证 models.ParseMib 符号）；
 //   - legacy/analysis/schema.sql：snmp_devices_data_model（oid / name / oid_type / data_unit /

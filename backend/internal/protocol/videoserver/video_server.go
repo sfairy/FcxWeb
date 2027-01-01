@@ -1,4 +1,4 @@
-// Package videoServer —— ISMServer 逆向还原（VideoServer.go）。
+// Package videoServer —— FcxWeb 逆向还原（VideoServer.go）。
 package videoserver
 
 import (
@@ -17,9 +17,9 @@ import (
 )
 
 // 录像分片索引记录格式：
-// [magic 4B "ISM1"][pts 8B][dts 8B][flags 4B][size 4B]
+// [magic 4B "FCXW"][pts 8B][dts 8B][flags 4B][size 4B]
 const (
-	recordIndexMagic = "ISM1"
+	recordIndexMagic = "FCXW"
 	recordIndexEntry = 24
 )
 

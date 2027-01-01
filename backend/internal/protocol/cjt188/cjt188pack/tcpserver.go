@@ -1,4 +1,4 @@
-// Package cjt188pack —— ISMServer 逆向还原（TcpServer.go）。
+// Package cjt188pack —— FcxWeb 逆向还原（TcpServer.go）。
 //
 // 依据 legacy/analysis/symbols.json：Dlt645TCPServerProvider 复用客户端提供者的
 // 连接/读写语义，作为 TCP 服务端侧的对端连接句柄。

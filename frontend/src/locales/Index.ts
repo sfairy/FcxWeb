@@ -3,7 +3,7 @@ import zh from "./Zh";
 
 const storedLocale = (() => {
   try {
-    return localStorage.getItem("ism-locale") || "zh";
+    return localStorage.getItem("fcxweb-locale") || "zh";
   } catch {
     return "zh";
   }
@@ -51,7 +51,7 @@ export function setLocale(locale: string): void {
   const next = locale || "zh";
   (i18n.global.locale as { value: string }).value = next;
   try {
-    localStorage.setItem("ism-locale", next);
+    localStorage.setItem("fcxweb-locale", next);
   } catch {
     // ignore storage failures
   }

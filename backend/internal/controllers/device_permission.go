@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（DevicePermission.go）。
+// Package controllers —— FcxWeb 逆向还原（DevicePermission.go）。
 // 请求级设备权限解析。
 package controllers
 

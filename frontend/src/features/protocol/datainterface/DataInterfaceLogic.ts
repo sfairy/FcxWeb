@@ -19,24 +19,24 @@ import * as dateUtils from "@/utils/date";
 
 export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  function resolveValue(itemValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  function resolveValue(itemValue?: Value) {
     return aResult.apply(__state, arguments as Value);
   }
-  var aResult: Value = runTask(getTaskRuntime().mark(function resolveValueQuinary(currentFieldValue?: Value) {
+  var aResult: Value = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
     return getTaskRuntime().wrap(function (prevValue?: Value) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return prevValue.abrupt("return", request.request(routes.ADDINTERFACEDATA, request.httpMethods.POST, currentFieldValue));
+          return prevValue.abrupt("return", request.request(routes.ADDINTERFACEDATA, request.httpMethods.POST, fieldValue));
         case 1:
         case "end":
           return prevValue.stop();
       }
-    }, resolveValueQuinary);
+    }, resolveValue);
   }));
-  function resolveValueSecondary(fieldValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return aResultSecondary.apply(__state, arguments as Value);
+  function resolveValue2(fieldValue?: Value) {
+    return aResult2.apply(__state, arguments as Value);
   }
-  var aResultSecondary: Value = runTask(getTaskRuntime().mark(function resolveValueSenary(entryValue?: Value) {
+  var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(entryValue?: Value) {
     return getTaskRuntime().wrap(function (loopCursor?: Value) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
@@ -45,35 +45,35 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSenary);
+    }, resolveValue);
   }));
-  function resolveValueTertiary(dataValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return aResultTertiary.apply(__state, arguments as Value);
+  function resolveValue3(dataValue?: Value) {
+    return aResult3.apply(__state, arguments as Value);
   }
-  var aResultTertiary: Value = runTask(getTaskRuntime().mark(function resolveValueSeptenary(optionValue?: Value) {
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+  var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(optionValue?: Value) {
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorSecondary.abrupt("return", request.request(routes.EDITINTERFACEDATA, request.httpMethods.POST, optionValue));
+          return loopCursor.abrupt("return", request.request(routes.EDITINTERFACEDATA, request.httpMethods.POST, optionValue));
         case 1:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueSeptenary);
+    }, resolveValue);
   }));
-  function resolveValueQuaternary(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return aResultQuaternary.apply(__state, arguments as Value);
+  function resolveValue4() {
+    return aResult4.apply(__state, arguments as Value);
   }
-  var aResultQuaternary: Value = runTask(getTaskRuntime().mark(function resolveValueOctonary() {
-    return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
-      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+  var aResult4 = runTask(getTaskRuntime().mark(function resolveValue() {
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorTertiary.abrupt("return", request.request(routes.INTERFACEDATALIST, request.httpMethods.POST));
+          return loopCursor.abrupt("return", request.request(routes.INTERFACEDATALIST, request.httpMethods.POST));
         case 1:
         case "end":
-          return loopCursorTertiary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueOctonary);
+    }, resolveValue);
   }));
   const __route = __useRoute();
   const __router = __useRouter();
@@ -142,13 +142,13 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     });
   }
   function onChangeStatus(resultValue: Value, interfaceStatusValue: Value) {
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     interfaceStatusValue.InterfaceStatus = resultValue ? 1 : 0;
-    resolveValueTertiary({
+    resolveValue3({
       uuid: interfaceStatusValue.InterfaceUuid,
       data: interfaceStatusValue
-    }).then(function (responseSecondary?: Value) {
-      responseSecondary.data.code == 200 ? (componentInstanceSecondary.GetInterfaceList(), __message.success(componentInstanceSecondary.$t("dataModel.static.EditSuccess"), 3)) : __message.error(componentInstanceSecondary.$t("dataModel.static.EditFailed"), 3);
+    }).then(function (response) {
+      response.data.code == 200 ? (componentInstance.GetInterfaceList(), __message.success(componentInstance.$t("dataModel.static.EditSuccess"), 3)) : __message.error(componentInstance.$t("dataModel.static.EditFailed"), 3);
     });
   }
   function addHeader() {
@@ -172,10 +172,10 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     __state.CookieList.splice(cellValue, 1);
   }
   function GetTempleteList() {
-    var componentInstanceTertiary = __state;
+    var componentInstance = __state;
     __state.DataTempleteList = [];
-    dataTemplateApi.getSystemDataTemplete().then(function (responseTertiary?: Value) {
-      responseTertiary.data.code == 200 ? componentInstanceTertiary.DataTempleteList = responseTertiary.data.list : responseTertiary.data.code == 2001 ? __message.error(componentInstanceTertiary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 2003 && __message.error(componentInstanceTertiary.$t("displayModel.AddModelFailed"), 3);
+    dataTemplateApi.getSystemDataTemplete().then(function (response) {
+      response.data.code == 200 ? componentInstance.DataTempleteList = response.data.list : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
     });
   }
   function changeInterfaceType(rowValue: Value) {
@@ -186,189 +186,189 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     __state.addVisible = false;
   }
   function GetInterfaceList() {
-    var componentInstanceQuaternary = __state;
+    var componentInstance = __state;
     __state.dataSource = [];
-    resolveValueQuaternary().then(function (responseQuaternary?: Value) {
-      componentInstanceQuaternary.refIconLoading = false;
-      responseQuaternary.data.code == 200 ? (componentInstanceQuaternary.dataSource = responseQuaternary.data.list, componentInstanceQuaternary.addVisible = false) : responseQuaternary.data.code == 2001 ? __message.error(componentInstanceQuaternary.$t("displayModel.ModelExist"), 3) : responseQuaternary.data.code == 2003 && __message.error(componentInstanceQuaternary.$t("displayModel.AddModelFailed"), 3);
+    resolveValue4().then(function (response) {
+      componentInstance.refIconLoading = false;
+      response.data.code == 200 ? (componentInstance.dataSource = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
     });
   }
   function AddScript() {
-    var componentInstanceQuinary = __state;
+    var componentInstance = __state;
     __state.PlanForm.validateFields(function (payloadValue?: Value) {
       if (!payloadValue) {
-        var getFieldValueValue = componentInstanceQuinary.PlanForm.getFieldValue("InterfaceDataTemplete"),
+        var getFieldValueValue = componentInstance.PlanForm.getFieldValue("InterfaceDataTemplete"),
           interfaceNameRecord: Record<string, Value> = {
-            InterfaceName: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceName"),
-            InterfaceType: componentInstanceQuinary.InterfaceType,
+            InterfaceName: componentInstance.PlanForm.getFieldValue("InterfaceName"),
+            InterfaceType: componentInstance.InterfaceType,
             InterfaceStatus: 1,
             InterfaceDataUuid: getFieldValueValue.join(",")
           };
-        if (componentInstanceQuinary.InterfaceType == 1) interfaceNameRecord.InterfaceContent = JSON.stringify({
-          url: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceAPIUrl"),
-          type: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceDataType")
+        if (componentInstance.InterfaceType == 1) interfaceNameRecord.InterfaceContent = JSON.stringify({
+          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIUrl"),
+          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType")
         });else {
-          if (componentInstanceQuinary.InterfaceType == 2) interfaceNameRecord.InterfaceContent = JSON.stringify({
-            url: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
-            type: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceDataType"),
-            method: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
-            interval: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-            header: componentInstanceQuinary.HeaderList,
-            cookie: componentInstanceQuinary.CookieList
+          if (componentInstance.InterfaceType == 2) interfaceNameRecord.InterfaceContent = JSON.stringify({
+            url: componentInstance.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
+            type: componentInstance.PlanForm.getFieldValue("InterfaceDataType"),
+            method: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
+            interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+            header: componentInstance.HeaderList,
+            cookie: componentInstance.CookieList
           });else {
-            if (componentInstanceQuinary.InterfaceType == 3) interfaceNameRecord.InterfaceContent = JSON.stringify({
-              host: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttUrl"),
-              port: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttPort"),
-              id: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttID"),
-              user: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttUser"),
-              password: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttPw"),
-              interval: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-              subject: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceMqttSub")
+            if (componentInstance.InterfaceType == 3) interfaceNameRecord.InterfaceContent = JSON.stringify({
+              host: componentInstance.PlanForm.getFieldValue("InterfaceMqttUrl"),
+              port: componentInstance.PlanForm.getFieldValue("InterfaceMqttPort"),
+              id: componentInstance.PlanForm.getFieldValue("InterfaceMqttID"),
+              user: componentInstance.PlanForm.getFieldValue("InterfaceMqttUser"),
+              password: componentInstance.PlanForm.getFieldValue("InterfaceMqttPw"),
+              interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+              subject: componentInstance.PlanForm.getFieldValue("InterfaceMqttSub")
             });else {
-              if (componentInstanceQuinary.InterfaceType == 4) interfaceNameRecord.InterfaceContent = JSON.stringify({
-                addr: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceIEC104Addr")),
-                port: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceIEC104Port"))
+              if (componentInstance.InterfaceType == 4) interfaceNameRecord.InterfaceContent = JSON.stringify({
+                addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Addr")),
+                port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Port"))
               });else {
-                if (componentInstanceQuinary.InterfaceType == 5) interfaceNameRecord.InterfaceContent = JSON.stringify({
-                  addr: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-                  port: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
+                if (componentInstance.InterfaceType == 5) interfaceNameRecord.InterfaceContent = JSON.stringify({
+                  addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+                  port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
                 });else {
-                  if (componentInstanceQuinary.InterfaceType != 6) return;
+                  if (componentInstance.InterfaceType != 6) return;
                   interfaceNameRecord.InterfaceContent = JSON.stringify({
-                    addr: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-                    SerialPort: componentInstanceQuinary.PlanForm.getFieldValue("SerialPort"),
-                    SerialPortBaud: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("SerialPortBaud")),
-                    SerialPortDataBit: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("SerialPortDataBit")),
-                    SerialPortVerifyBit: componentInstanceQuinary.PlanForm.getFieldValue("SerialPortVerifyBit"),
-                    SerialPortStopBit: componentInstanceQuinary.PlanForm.getFieldValue("SerialPortStopBit"),
-                    SerialPortFlow: componentInstanceQuinary.PlanForm.getFieldValue("SerialPortFlow")
+                    addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+                    SerialPort: componentInstance.PlanForm.getFieldValue("SerialPort"),
+                    SerialPortBaud: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortBaud")),
+                    SerialPortDataBit: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortDataBit")),
+                    SerialPortVerifyBit: componentInstance.PlanForm.getFieldValue("SerialPortVerifyBit"),
+                    SerialPortStopBit: componentInstance.PlanForm.getFieldValue("SerialPortStopBit"),
+                    SerialPortFlow: componentInstance.PlanForm.getFieldValue("SerialPortFlow")
                   });
                 }
               }
             }
           }
         }
-        resolveValue(interfaceNameRecord).then(function (responseQuinary?: Value) {
-          responseQuinary.data.code == 2002 ? (componentInstanceQuinary.GetInterfaceList(), componentInstanceQuinary.addVisible = false, __message.success(componentInstanceQuinary.$t("ISMDataTemplete.AddSuccess"), 3)) : __message.error(componentInstanceQuinary.$t("ISMDataTemplete.AddFailed"), 3);
+        resolveValue(interfaceNameRecord).then(function (response) {
+          response.data.code == 2002 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.AddSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.AddFailed"), 3);
         });
       }
     });
   }
   function EditScript() {
-    var componentInstanceSenary = __state;
-    __state.PlanForm.validateFields(function (fieldValueSecondary?: Value) {
-      if (!fieldValueSecondary) {
-        var getFieldValueValueSecondary = componentInstanceSenary.PlanForm.getFieldValue("InterfaceDataTemplete"),
+    var componentInstance = __state;
+    __state.PlanForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        var getFieldValueValue = componentInstance.PlanForm.getFieldValue("InterfaceDataTemplete"),
           uuidRecord: Record<string, Value> = {
-            uuid: componentInstanceSenary.EditUUid,
+            uuid: componentInstance.EditUUid,
             data: {
-              InterfaceName: componentInstanceSenary.PlanForm.getFieldValue("InterfaceName"),
-              InterfaceType: componentInstanceSenary.InterfaceType,
-              InterfaceStatus: componentInstanceSenary.InterfaceStatus,
-              InterfaceDataUuid: getFieldValueValueSecondary.join(",")
+              InterfaceName: componentInstance.PlanForm.getFieldValue("InterfaceName"),
+              InterfaceType: componentInstance.InterfaceType,
+              InterfaceStatus: componentInstance.InterfaceStatus,
+              InterfaceDataUuid: getFieldValueValue.join(",")
             }
           };
-        componentInstanceSenary.InterfaceType == 1 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          url: componentInstanceSenary.PlanForm.getFieldValue("InterfaceAPIUrl"),
-          type: componentInstanceSenary.PlanForm.getFieldValue("InterfaceDataType")
-        }) : componentInstanceSenary.InterfaceType == 2 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          url: componentInstanceSenary.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
-          type: componentInstanceSenary.PlanForm.getFieldValue("InterfaceDataType"),
-          method: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
-          interval: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-          header: componentInstanceSenary.HeaderList,
-          cookie: componentInstanceSenary.CookieList
-        }) : componentInstanceSenary.InterfaceType == 3 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          host: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttUrl"),
-          port: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttPort"),
-          id: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttID"),
-          user: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttUser"),
-          password: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttPw"),
-          interval: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-          subject: componentInstanceSenary.PlanForm.getFieldValue("InterfaceMqttSub")
-        }) : componentInstanceSenary.InterfaceType == 4 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceIEC104Addr")),
-          port: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceIEC104Port"))
-        }) : componentInstanceSenary.InterfaceType == 5 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-          port: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
-        }) : componentInstanceSenary.InterfaceType == 6 && (componentInstanceSenary.getCommList(), uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstanceSenary.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-          SerialPort: componentInstanceSenary.PlanForm.getFieldValue("SerialPort"),
-          SerialPortBaud: parseInt(componentInstanceSenary.PlanForm.getFieldValue("SerialPortBaud")),
-          SerialPortDataBit: parseInt(componentInstanceSenary.PlanForm.getFieldValue("SerialPortDataBit")),
-          SerialPortVerifyBit: componentInstanceSenary.PlanForm.getFieldValue("SerialPortVerifyBit"),
-          SerialPortStopBit: componentInstanceSenary.PlanForm.getFieldValue("SerialPortStopBit"),
-          SerialPortFlow: componentInstanceSenary.PlanForm.getFieldValue("SerialPortFlow")
+        componentInstance.InterfaceType == 1 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIUrl"),
+          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType")
+        }) : componentInstance.InterfaceType == 2 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
+          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType"),
+          method: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
+          interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+          header: componentInstance.HeaderList,
+          cookie: componentInstance.CookieList
+        }) : componentInstance.InterfaceType == 3 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          host: componentInstance.PlanForm.getFieldValue("InterfaceMqttUrl"),
+          port: componentInstance.PlanForm.getFieldValue("InterfaceMqttPort"),
+          id: componentInstance.PlanForm.getFieldValue("InterfaceMqttID"),
+          user: componentInstance.PlanForm.getFieldValue("InterfaceMqttUser"),
+          password: componentInstance.PlanForm.getFieldValue("InterfaceMqttPw"),
+          interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+          subject: componentInstance.PlanForm.getFieldValue("InterfaceMqttSub")
+        }) : componentInstance.InterfaceType == 4 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Addr")),
+          port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Port"))
+        }) : componentInstance.InterfaceType == 5 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+          port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
+        }) : componentInstance.InterfaceType == 6 && (componentInstance.getCommList(), uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+          SerialPort: componentInstance.PlanForm.getFieldValue("SerialPort"),
+          SerialPortBaud: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortBaud")),
+          SerialPortDataBit: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortDataBit")),
+          SerialPortVerifyBit: componentInstance.PlanForm.getFieldValue("SerialPortVerifyBit"),
+          SerialPortStopBit: componentInstance.PlanForm.getFieldValue("SerialPortStopBit"),
+          SerialPortFlow: componentInstance.PlanForm.getFieldValue("SerialPortFlow")
         }));
-        resolveValueTertiary(uuidRecord).then(function (responseSenary?: Value) {
-          responseSenary.data.code == 200 ? (componentInstanceSenary.GetInterfaceList(), componentInstanceSenary.addVisible = false, __message.success(componentInstanceSenary.$t("ISMDataTemplete.EditSuccess"), 3)) : __message.error(componentInstanceSenary.$t("ISMDataTemplete.EditFailed"), 3);
+        resolveValue3(uuidRecord).then(function (response) {
+          response.data.code == 200 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.EditSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.EditFailed"), 3);
         });
       }
     });
   }
   function GoToEdit(interfaceTypeValue: Value) {
-    var componentInstanceSeptenary = __state;
-    componentInstanceSeptenary.isCharge = false;
+    var componentInstance = __state;
+    componentInstance.isCharge = false;
     __state.isEdit = true;
     __state.addVisible = true;
-    componentInstanceSeptenary.InterfaceType = interfaceTypeValue.InterfaceType;
-    componentInstanceSeptenary.EditUUid = interfaceTypeValue.InterfaceUuid;
-    componentInstanceSeptenary.InterfaceStatus = interfaceTypeValue.InterfaceStatus;
+    componentInstance.InterfaceType = interfaceTypeValue.InterfaceType;
+    componentInstance.EditUUid = interfaceTypeValue.InterfaceUuid;
+    componentInstance.InterfaceStatus = interfaceTypeValue.InterfaceStatus;
     setTimeout(function () {
-      componentInstanceSeptenary.isCharge = true;
+      componentInstance.isCharge = true;
       var derivedList = interfaceTypeValue.InterfaceDataUuid.split(",");
-      if (componentInstanceSeptenary.PlanForm.setFieldsValue({
+      if (componentInstance.PlanForm.setFieldsValue({
         InterfaceName: interfaceTypeValue.InterfaceName,
-        InterfaceType: componentInstanceSeptenary.InterfaceType,
+        InterfaceType: componentInstance.InterfaceType,
         InterfaceDataTemplete: derivedList
-      }), componentInstanceSeptenary.InterfaceType == 1) try {
+      }), componentInstance.InterfaceType == 1) try {
         var parsedData = JSON.parse(interfaceTypeValue.InterfaceContent);
-        componentInstanceSeptenary.PlanForm.setFieldsValue({
+        componentInstance.PlanForm.setFieldsValue({
           InterfaceAPIUrl: parsedData.url,
           InterfaceDataType: parsedData.type
         });
       } catch (localValue: Value) {
-        componentInstanceSeptenary.PlanForm.setFieldsValue({
+        componentInstance.PlanForm.setFieldsValue({
           InterfaceAPIUrl: "",
           InterfaceDataType: ""
         });
       } else {
-        if (componentInstanceSeptenary.InterfaceType == 2) try {
-          var parsedDataSecondary = JSON.parse(interfaceTypeValue.InterfaceContent);
-          componentInstanceSeptenary.PlanForm.setFieldsValue({
-            InterfaceAPIPushUrl: parsedDataSecondary.url,
-            InterfaceDataType: parsedDataSecondary.type,
-            InterfaceAPIPushMethod: parsedDataSecondary.method,
-            InterfaceAPIPushInterval: parsedDataSecondary.interval
+        if (componentInstance.InterfaceType == 2) try {
+          var parsedData2 = JSON.parse(interfaceTypeValue.InterfaceContent);
+          componentInstance.PlanForm.setFieldsValue({
+            InterfaceAPIPushUrl: parsedData2.url,
+            InterfaceDataType: parsedData2.type,
+            InterfaceAPIPushMethod: parsedData2.method,
+            InterfaceAPIPushInterval: parsedData2.interval
           });
-          componentInstanceSeptenary.HeaderList = parsedDataSecondary.header;
-          componentInstanceSeptenary.CookieList = parsedDataSecondary.cookie;
-        } catch (currentFieldValueSecondary: Value) {
-          componentInstanceSeptenary.HeaderList = [];
-          componentInstanceSeptenary.CookieList = [];
-          componentInstanceSeptenary.PlanForm.setFieldsValue({
+          componentInstance.HeaderList = parsedData2.header;
+          componentInstance.CookieList = parsedData2.cookie;
+        } catch (fieldValue) {
+          componentInstance.HeaderList = [];
+          componentInstance.CookieList = [];
+          componentInstance.PlanForm.setFieldsValue({
             InterfaceAPIUrl: "",
             InterfaceDataType: "",
             InterfaceAPIPushMethod: "",
             InterfaceAPIPushInterval: 0
           });
         } else {
-          if (componentInstanceSeptenary.InterfaceType == 3) try {
-            var parsedDataTertiary = JSON.parse(interfaceTypeValue.InterfaceContent);
-            componentInstanceSeptenary.PlanForm.setFieldsValue({
-              InterfaceMqttUrl: parsedDataTertiary.host,
-              InterfaceMqttPort: parsedDataTertiary.port,
-              InterfaceMqttID: parsedDataTertiary.id,
-              InterfaceMqttUser: parsedDataTertiary.user,
-              InterfaceMqttPw: parsedDataTertiary.password,
-              InterfaceAPIPushInterval: parsedDataTertiary.interval,
-              InterfaceMqttSub: parsedDataTertiary.subject
+          if (componentInstance.InterfaceType == 3) try {
+            var parsedData3 = JSON.parse(interfaceTypeValue.InterfaceContent);
+            componentInstance.PlanForm.setFieldsValue({
+              InterfaceMqttUrl: parsedData3.host,
+              InterfaceMqttPort: parsedData3.port,
+              InterfaceMqttID: parsedData3.id,
+              InterfaceMqttUser: parsedData3.user,
+              InterfaceMqttPw: parsedData3.password,
+              InterfaceAPIPushInterval: parsedData3.interval,
+              InterfaceMqttSub: parsedData3.subject
             });
-          } catch (currentFieldValueTertiary: Value) {
-            componentInstanceSeptenary.HeaderList = [];
-            componentInstanceSeptenary.CookieList = [];
-            componentInstanceSeptenary.PlanForm.setFieldsValue({
+          } catch (fieldValue) {
+            componentInstance.HeaderList = [];
+            componentInstance.CookieList = [];
+            componentInstance.PlanForm.setFieldsValue({
               InterfaceMqttUrl: "",
               InterfaceMqttPort: "",
               InterfaceMqttID: "",
@@ -378,32 +378,32 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
               InterfaceMqttSub: ""
             });
           } else {
-            if (componentInstanceSeptenary.InterfaceType == 4) try {
-              var parsedDataQuaternary = JSON.parse(interfaceTypeValue.InterfaceContent);
-              componentInstanceSeptenary.PlanForm.setFieldsValue({
-                InterfaceIEC104Addr: parsedDataQuaternary.addr.toString(),
-                InterfaceIEC104Port: parsedDataQuaternary.port.toString()
+            if (componentInstance.InterfaceType == 4) try {
+              var parsedData4 = JSON.parse(interfaceTypeValue.InterfaceContent);
+              componentInstance.PlanForm.setFieldsValue({
+                InterfaceIEC104Addr: parsedData4.addr.toString(),
+                InterfaceIEC104Port: parsedData4.port.toString()
               });
-            } catch (currentFieldValueQuaternary: Value) {} else {
-              if (componentInstanceSeptenary.InterfaceType == 5) try {
-                var parsedDataQuinary = JSON.parse(interfaceTypeValue.InterfaceContent);
-                componentInstanceSeptenary.PlanForm.setFieldsValue({
-                  InterfaceModbusTcpAddr: parsedDataQuinary.addr.toString(),
-                  InterfaceModbusTcpPort: parsedDataQuinary.port.toString()
+            } catch (fieldValue) {} else {
+              if (componentInstance.InterfaceType == 5) try {
+                var parsedData5 = JSON.parse(interfaceTypeValue.InterfaceContent);
+                componentInstance.PlanForm.setFieldsValue({
+                  InterfaceModbusTcpAddr: parsedData5.addr.toString(),
+                  InterfaceModbusTcpPort: parsedData5.port.toString()
                 });
-              } catch (currentFieldValueQuinary: Value) {} else {
-                if (componentInstanceSeptenary.InterfaceType == 6) try {
-                  var parsedDataSenary = JSON.parse(interfaceTypeValue.InterfaceContent);
-                  componentInstanceSeptenary.PlanForm.setFieldsValue({
-                    InterfaceModbusTcpAddr: parsedDataSenary.addr.toString(),
-                    SerialPort: parsedDataSenary.SerialPort,
-                    SerialPortBaud: parsedDataSenary.SerialPortBaud.toString(),
-                    SerialPortDataBit: parsedDataSenary.SerialPortDataBit.toString(),
-                    SerialPortVerifyBit: parsedDataSenary.SerialPortVerifyBit,
-                    SerialPortStopBit: parsedDataSenary.SerialPortStopBit,
-                    SerialPortFlow: parsedDataSenary.SerialPortFlow
+              } catch (fieldValue) {} else {
+                if (componentInstance.InterfaceType == 6) try {
+                  var parsedData6 = JSON.parse(interfaceTypeValue.InterfaceContent);
+                  componentInstance.PlanForm.setFieldsValue({
+                    InterfaceModbusTcpAddr: parsedData6.addr.toString(),
+                    SerialPort: parsedData6.SerialPort,
+                    SerialPortBaud: parsedData6.SerialPortBaud.toString(),
+                    SerialPortDataBit: parsedData6.SerialPortDataBit.toString(),
+                    SerialPortVerifyBit: parsedData6.SerialPortVerifyBit,
+                    SerialPortStopBit: parsedData6.SerialPortStopBit,
+                    SerialPortFlow: parsedData6.SerialPortFlow
                   });
-                } catch (currentFieldValueSenary: Value) {}
+                } catch (fieldValue) {}
               }
             }
           }
@@ -415,13 +415,13 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     __state.refIconLoading = true;
     __state.GetInterfaceList();
   }
-  function deleteRecord(fieldValueTertiary: Value, fieldValueQuaternary: Value) {
-    var componentInstanceOctonary = __state;
-    resolveValueSecondary({
-      InterfaceUuid: fieldValueTertiary,
-      InterfaceType: fieldValueQuaternary
-    }).then(function (responseSeptenary?: Value) {
-      responseSeptenary.data.code == 200 ? (componentInstanceOctonary.GetInterfaceList(), componentInstanceOctonary.addVisible = false, __message.success(componentInstanceOctonary.$t("ISMDataTemplete.DelSuccess"), 3)) : __message.error(componentInstanceOctonary.$t("ISMDataTemplete.DelFailed"), 3);
+  function deleteRecord(fieldValue, fieldValue2) {
+    var componentInstance = __state;
+    resolveValue2({
+      InterfaceUuid: fieldValue,
+      InterfaceType: fieldValue2
+    }).then(function (response) {
+      response.data.code == 200 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.DelSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.DelFailed"), 3);
     });
   }
   function formatDate(inputValue: Value) {
@@ -529,35 +529,35 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   };
   supportTypeList.value = [{
     type: 1,
-    name: "ISMDataInterface.InterfaceUrl"
+    name: "FcxWebDataInterface.InterfaceUrl"
   }, {
     type: 2,
-    name: "ISMDataInterface.InterfaceUrlPush"
+    name: "FcxWebDataInterface.InterfaceUrlPush"
   }, {
     type: 3,
-    name: "ISMDataInterface.InterfaceMqttPush"
+    name: "FcxWebDataInterface.InterfaceMqttPush"
   }, {
     type: 4,
-    name: "ISMDataInterface.InterfaceIEC104"
+    name: "FcxWebDataInterface.InterfaceIEC104"
   }, {
     type: 5,
-    name: "ISMDataInterface.InterfaceModbusTcp"
+    name: "FcxWebDataInterface.InterfaceModbusTcp"
   }, {
     type: 6,
-    name: "ISMDataInterface.InterfaceModbusRTU"
+    name: "FcxWebDataInterface.InterfaceModbusRTU"
   }];
   supportDataTypeList.value = [{
     type: "application/json",
-    name: "ISMDataInterface.InterfaceDataTypeJSON"
+    name: "FcxWebDataInterface.InterfaceDataTypeJSON"
   }, {
     type: "application/xml",
-    name: "ISMDataInterface.InterfaceDataTypeXML"
+    name: "FcxWebDataInterface.InterfaceDataTypeXML"
   }, {
     type: "text/plain",
-    name: "ISMDataInterface.InterfaceDataTypeText"
+    name: "FcxWebDataInterface.InterfaceDataTypeText"
   }, {
     type: "text/html",
-    name: "ISMDataInterface.InterfaceDataTypeHtml"
+    name: "FcxWebDataInterface.InterfaceDataTypeHtml"
   }];
   supportMethods.value = [{
     type: 1,
@@ -589,26 +589,26 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   refIconLoading.value = false;
   columns.value = [{
     width: "20%",
-    slotName: "ISMDataInterface.InterfaceName",
+    slotName: "FcxWebDataInterface.InterfaceName",
     scopedSlots: {
       customRender: "InterfaceName",
-      title: "ISMDataInterface.InterfaceName"
+      title: "FcxWebDataInterface.InterfaceName"
     },
     dataIndex: "InterfaceName"
   }, {
-    slotName: "ISMDataInterface.InterfaceType",
+    slotName: "FcxWebDataInterface.InterfaceType",
     width: "30%",
     scopedSlots: {
       customRender: "InterfaceType",
-      title: "ISMDataInterface.InterfaceType"
+      title: "FcxWebDataInterface.InterfaceType"
     },
     dataIndex: "InterfaceType"
   }, {
     width: "10%",
-    slotName: "ISMDataInterface.InterfaceStatus",
+    slotName: "FcxWebDataInterface.InterfaceStatus",
     scopedSlots: {
       customRender: "InterfaceStatus",
-      title: "ISMDataInterface.InterfaceStatus"
+      title: "FcxWebDataInterface.InterfaceStatus"
     },
     dataIndex: "InterfaceStatus"
   }, {
@@ -643,12 +643,12 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     __getPath,
     resolveValue,
     aResult,
-    resolveValueSecondary,
-    aResultSecondary,
-    resolveValueTertiary,
-    aResultTertiary,
-    resolveValueQuaternary,
-    aResultQuaternary,
+    resolveValueSecondary: resolveValue2,
+    aResultSecondary: aResult2,
+    resolveValueTertiary: resolveValue3,
+    aResultTertiary: aResult3,
+    resolveValueQuaternary: resolveValue4,
+    aResultQuaternary: aResult4,
     __route,
     __router,
     __t,

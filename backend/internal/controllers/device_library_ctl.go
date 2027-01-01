@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（DeviceLibraryCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（DeviceLibraryCtl.go）。
 // 设备库辅助：HTTP 契约层，权限过滤与 LVGL 运行时设备发现在 service 包（device_Service.go）。
 package controllers
 

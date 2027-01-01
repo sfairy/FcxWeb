@@ -1,6 +1,6 @@
-# ISM 2D 工业组态 · 组件完整属性参考手册
+# FcxWeb 2D 工业组态 · 组件完整属性参考手册
 
-> 本文档作为系统提示词的一部分注入给 LLM，确保 LLM 精确了解每个 ISM 2D 组件的数据结构、可用属性及其含义。
+> 本文档作为系统提示词的一部分注入给 LLM，确保 LLM 精确了解每个 FcxWeb 2D 组件的数据结构、可用属性及其含义。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### 2.0.1 数据绑定机制概述
 
-ISM 2D 组件通过两套配置实现实时数据驱动：**dataBind**（数据订阅）和 **active**（条件触发与值注入）。两者配合完成"MQTT 数据到达 → 条件判断 → 组件更新"的完整链路。
+FcxWeb 2D 组件通过两套配置实现实时数据驱动：**dataBind**（数据订阅）和 **active**（条件触发与值注入）。两者配合完成"MQTT 数据到达 → 条件判断 → 组件更新"的完整链路。
 
 ```
 实时数据到达
@@ -172,7 +172,7 @@ ViewPagerContainer 收到 readDataPush
 ## 三、各组件详细属性说明
 
 ### 2.1 view-svg-text（万能文本组件）
-**用途**：ISMPage2D 最基础积木。显示多行文本，可做标题、KPI指标卡、设备状态行、面板标题、简单表格等一切纯文本展示。
+**用途**：FcxWebPage2D 最基础积木。显示多行文本，可做标题、KPI指标卡、设备状态行、面板标题、简单表格等一切纯文本展示。
 **zIndex 建议**：页面标题用30-35，面板标题用7-8，内容区文本用8-12。
 **数据绑定**：`property="text"`, `active.id="ShowText"`。实时数据直接覆盖 `style.text` 显示。典型场景：温度值显示、设备名称动态更新、状态文字切换。支持 isExpression=true 做阈值判断（如>60显示告警色），isExpression=false 直接透传原始值。
 
@@ -235,7 +235,7 @@ ViewPagerContainer 收到 readDataPush
   {
     "name": "displayConfig.Properties.ImageUrl",
     "type": 5,
-    "value": "/static/ISM/page/Illustration/xxx.png",
+    "value": "/static/FcxWeb/page/Illustration/xxx.png",
     "key": "imageURL"
   }
 ]
@@ -247,14 +247,14 @@ ViewPagerContainer 收到 readDataPush
 
 **内置素材路径清单**（禁止臆造）：
 ```
-整页背景：  /static/ISM/page/bigpic/1.png  ~  /static/ISM/page/bigpic/7.png
-设备插图：  /static/ISM/page/Illustration/
-电气设备：  /static/ISM/ElectricMachinery/
-风机：     /static/ISM/Fan/
-水泵：     /static/ISM/Mercury/
-搅拌器：   /static/ISM/Blender/
-暖通设备：  /static/ISM/HVAC/
-管道：     /static/ISM/Conduit/
+整页背景：  /static/FcxWeb/page/bigpic/1.png  ~  /static/FcxWeb/page/bigpic/7.png
+设备插图：  /static/FcxWeb/page/Illustration/
+电气设备：  /static/FcxWeb/ElectricMachinery/
+风机：     /static/FcxWeb/Fan/
+水泵：     /static/FcxWeb/Mercury/
+搅拌器：   /static/FcxWeb/Blender/
+暖通设备：  /static/FcxWeb/HVAC/
+管道：     /static/FcxWeb/Conduit/
 ```
 
 ---
@@ -383,7 +383,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 ---
 
-### 2.12 ism-view-device-status（设备在线统计）
+### 2.12 fcxweb-view-device-status（设备在线统计）
 **用途**：展示设备总数、在线数、离线数、告警数的统计面板。适合放在页面顶部或侧边栏的汇总区域。
 **推荐尺寸**：至少 200×150。
 **zIndex 建议**：8-10。
@@ -394,7 +394,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 ---
 
-### 2.13 ism-view-real-data-smooth-chart-by-device（实时平滑曲线）
+### 2.13 fcxweb-view-real-data-smooth-chart-by-device（实时平滑曲线）
 **用途**：按设备展示实时数据的平滑折线图。支持多设备多测点的实时曲线。
 **推荐尺寸**：至少 300×200，建议 600×300 或更大。
 **zIndex 建议**：8-10。
@@ -405,7 +405,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 ---
 
-### 2.14 ism-view-history-trend-chart（历史趋势图）
+### 2.14 fcxweb-view-history-trend-chart（历史趋势图）
 **用途**：展示设备历史数据的趋势曲线。与实时曲线互斥，二选一。
 **推荐尺寸**：至少 300×200。
 **zIndex 建议**：8-10。
@@ -413,7 +413,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 ---
 
-### 2.15 ism-view-history-difference（历史同环比）
+### 2.15 fcxweb-view-history-difference（历史同环比）
 **用途**：展示数据的历史同期对比/环比分析图表。
 **推荐尺寸**：至少 300×250。
 **zIndex 建议**：8-10。
@@ -421,7 +421,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 ---
 
-### 2.16 ism-view-real-table（实时表格 / ViewRealTable）
+### 2.16 fcxweb-view-real-table（实时表格 / ViewRealTable）
 **用途**：展示多设备多数据点的实时数据表格。
 **推荐尺寸**：至少 250×150。
 **zIndex 建议**：8-10。
@@ -442,10 +442,10 @@ dv-border-box1 (zIndex:1, 面板区域)
 ---
 
 ### 2.18 view-device-real-data-table（设备实时数据表）
-**用途**：以表格形式展示设备实时数据。与 ism-view-real-table 功能相似，二选一即可。
+**用途**：以表格形式展示设备实时数据。与 fcxweb-view-real-table 功能相似，二选一即可。
 **推荐尺寸**：至少 250×150。
 **zIndex 建议**：8-10。
-**数据绑定**：`property="option"`, `active.id="ShowTableData"`。与 ism-view-real-table 相同的数据绑定语义。
+**数据绑定**：`property="option"`, `active.id="ShowTableData"`。与 fcxweb-view-real-table 相同的数据绑定语义。
 
 ---
 
@@ -628,7 +628,7 @@ dv-border-box1 (zIndex:1, 面板区域)
 
 1. **所有 CSS 选择器必须加唯一前缀**（如 `.my-bg` 而非 `body` 或 `.container`），防止覆盖页面其他元素
 2. **不要定义全局选择器**：禁止 `body{}`、`*{}`、`html{}`、`div{}`、`svg{}` 等裸标签选择器
-3. **推荐使用 BEM 命名**：如 `.ism-header`、`.ism-header__title`、`.ism-header--active`
+3. **推荐使用 BEM 命名**：如 `.fcxweb-header`、`.fcxweb-header__title`、`.fcxweb-header--active`
 4. **移除默认 margin/padding 只在自己的容器上做**：`.my-panel { margin:0; padding:0 }`
 5. **不要引入外部字体/图标库的 @import**：只使用系统字体栈（`Microsoft YaHei, PingFang SC, sans-serif`）
 
@@ -723,17 +723,17 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 ```html
 <style>
-.ism-topbar { position:relative; width:100%; height:100%;
+.fcxweb-topbar { position:relative; width:100%; height:100%;
   background:linear-gradient(180deg,rgba(8,49,102,.9) 0%,rgba(8,49,102,.4) 70%,transparent 100%);
   display:flex; align-items:center; justify-content:center; }
-.ism-topbar .title { color:#d7ecff; font-size:36px; font-weight:700;
+.fcxweb-topbar .title { color:#d7ecff; font-size:36px; font-weight:700;
   letter-spacing:12px; text-shadow:0 0 20px rgba(30,200,255,.5); }
-.ism-topbar .deco-l,.ism-topbar .deco-r { position:absolute; top:50%; transform:translateY(-50%);
+.fcxweb-topbar .deco-l,.fcxweb-topbar .deco-r { position:absolute; top:50%; transform:translateY(-50%);
   width:120px; height:3px; background:linear-gradient(90deg,transparent,#1ec8ff,#1ec8ff,transparent); }
-.ism-topbar .deco-l { left:200px; }
-.ism-topbar .deco-r { right:200px; }
+.fcxweb-topbar .deco-l { left:200px; }
+.fcxweb-topbar .deco-r { right:200px; }
 </style>
-<div class="ism-topbar"><i class="deco-l"></i><span class="title">工业物联网监控平台</span><i class="deco-r"></i></div>
+<div class="fcxweb-topbar"><i class="deco-l"></i><span class="title">工业物联网监控平台</span><i class="deco-r"></i></div>
 ```
 
 ---
@@ -742,11 +742,11 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 ```html
 <style>
-.ism-panel-title { display:flex; align-items:center; height:100%; padding-left:16px; }
-.ism-panel-title .bar { width:4px; height:20px; background:#1ec8ff; border-radius:2px; margin-right:10px; }
-.ism-panel-title .txt { color:#c8e6ff; font-size:16px; font-weight:700; letter-spacing:2px; }
+.fcxweb-panel-title { display:flex; align-items:center; height:100%; padding-left:16px; }
+.fcxweb-panel-title .bar { width:4px; height:20px; background:#1ec8ff; border-radius:2px; margin-right:10px; }
+.fcxweb-panel-title .txt { color:#c8e6ff; font-size:16px; font-weight:700; letter-spacing:2px; }
 </style>
-<div class="ism-panel-title"><i class="bar"></i><span class="txt">设备运行状态</span></div>
+<div class="fcxweb-panel-title"><i class="bar"></i><span class="txt">设备运行状态</span></div>
 ```
 
 ---
@@ -835,7 +835,7 @@ AI 生成的典型全页 1920×1080 背景示例：
 ---
 
 ### 2.39 ViewSvgImage（SVG图片加载组件）
-**用途**：加载 ISM 内置 SVG 图形文件。与 view-svg-image 功能相似。
+**用途**：加载 FcxWeb 内置 SVG 图形文件。与 view-svg-image 功能相似。
 **数据绑定**：`property="imgUrl"`, `active.id="ShowImg"`。与 view-svg-image 相同的数据绑定语义。
 **style 字段属性**：同 view-svg-image。
 
@@ -849,7 +849,7 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 ---
 
-### 2.41 仪表盘系列（ViewChartGauge, ViewChartGauge1~15, ViewChartCategory1~3, ViewDiyChartGauge, ism-view-measuring）
+### 2.41 仪表盘系列（ViewChartGauge, ViewChartGauge1~15, ViewChartCategory1~3, ViewDiyChartGauge, fcxweb-view-measuring）
 
 **用途**：各类仪表盘/刻度盘组件，展示单一数值指标（温度、压力、转速等）。仪表盘是大屏上视觉冲击力最强的组件，必须优先使用。
 
@@ -864,24 +864,24 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 | 型号 | 视觉外观 | 最佳场景 | 推荐尺寸 |
 |------|---------|---------|---------|
-| `ism-view-chart-gauge-0` | 经典弧形仪表盘，深蓝底盘+白色刻度+红色指针，类似汽车仪表盘 | 通用、温度、压力 | 140×140 |
-| `ism-view-chart-gauge-1` | 科技蓝环形仪表，外层发光刻度环，中心大数字显示，视觉效果最酷炫 | **核心KPI首选**、功率、总能耗 | 150×150 |
-| `ism-view-chart-gauge-2` | 半圆环仪表，底部半圆弧形刻度，中心数值大字 | 电流、电压、转速 | 140×140 |
-| `ism-view-chart-gauge-3` | 压力表风格，白色底盘+黑色刻度+红色指针，经典工业风 | 压力、液压、气压 | 140×140 |
-| `ism-view-chart-gauge-4` | 多色段环形仪表，绿/黄/红三色区间，指针清晰 | 需要阈值展示的指标 | 140×140 |
-| `ism-view-chart-gauge-5` | 极简线性仪表，细刻度线+纤细指针 | 辅助指标、空间有限时 | 120×120 |
-| `ism-view-chart-gauge-7` | 温度计风格仪表，垂直温度计+液柱填充 | 温度专用 | 100×160 |
-| `ism-view-chart-gauge-8` | 双层3D环形，外层刻度环+内层发光环，三维立体感 | 关键设备核心参数 | 160×160 |
-| `ism-view-chart-gauge-9` | 极简3D环形，薄环+悬浮数字，高品位设计 | 现代风大屏 | 150×150 |
-| `ism-view-chart-gauge-10` | 多层同心圆环仪表，三环分别表示不同量程 | 复合指标展示 | 160×160 |
-| `ism-view-chart-gauge-12` | 渐变环形仪表，色彩从绿到红渐进 | 负载率、利用率 | 150×150 |
-| `ism-view-chart-gauge-14` | 横向条形仪表，水平刻度条+指针 | 横向空间充裕时 | 180×100 |
-| `ism-view-chart-gauge-15` | 3D半球仪表，球面刻度+光影效果 | 高视觉要求场景 | 150×150 |
-| `ism-view-measuring` | 测量型刻度盘，多条刻线+精确读数 | 需要精确值的场景 | 150×150 |
-| `ism-view-chart-gauge-diy` | 完全可自定义的仪表盘，配置灵活 | 特殊需求 | 140×140 |
-| `ism-view-chart-category-1` | 分类主题仪表盘风格1 | 按分类展示的仪表组 | 140×140 |
-| `ism-view-chart-category-2` | 分类主题仪表盘风格2 | 按分类展示的仪表组 | 140×140 |
-| `ism-view-chart-category-3` | 分类主题仪表盘风格3 | 按分类展示的仪表组 | 140×140 |
+| `fcxweb-view-chart-gauge-0` | 经典弧形仪表盘，深蓝底盘+白色刻度+红色指针，类似汽车仪表盘 | 通用、温度、压力 | 140×140 |
+| `fcxweb-view-chart-gauge-1` | 科技蓝环形仪表，外层发光刻度环，中心大数字显示，视觉效果最酷炫 | **核心KPI首选**、功率、总能耗 | 150×150 |
+| `fcxweb-view-chart-gauge-2` | 半圆环仪表，底部半圆弧形刻度，中心数值大字 | 电流、电压、转速 | 140×140 |
+| `fcxweb-view-chart-gauge-3` | 压力表风格，白色底盘+黑色刻度+红色指针，经典工业风 | 压力、液压、气压 | 140×140 |
+| `fcxweb-view-chart-gauge-4` | 多色段环形仪表，绿/黄/红三色区间，指针清晰 | 需要阈值展示的指标 | 140×140 |
+| `fcxweb-view-chart-gauge-5` | 极简线性仪表，细刻度线+纤细指针 | 辅助指标、空间有限时 | 120×120 |
+| `fcxweb-view-chart-gauge-7` | 温度计风格仪表，垂直温度计+液柱填充 | 温度专用 | 100×160 |
+| `fcxweb-view-chart-gauge-8` | 双层3D环形，外层刻度环+内层发光环，三维立体感 | 关键设备核心参数 | 160×160 |
+| `fcxweb-view-chart-gauge-9` | 极简3D环形，薄环+悬浮数字，高品位设计 | 现代风大屏 | 150×150 |
+| `fcxweb-view-chart-gauge-10` | 多层同心圆环仪表，三环分别表示不同量程 | 复合指标展示 | 160×160 |
+| `fcxweb-view-chart-gauge-12` | 渐变环形仪表，色彩从绿到红渐进 | 负载率、利用率 | 150×150 |
+| `fcxweb-view-chart-gauge-14` | 横向条形仪表，水平刻度条+指针 | 横向空间充裕时 | 180×100 |
+| `fcxweb-view-chart-gauge-15` | 3D半球仪表，球面刻度+光影效果 | 高视觉要求场景 | 150×150 |
+| `fcxweb-view-measuring` | 测量型刻度盘，多条刻线+精确读数 | 需要精确值的场景 | 150×150 |
+| `fcxweb-view-chart-gauge-diy` | 完全可自定义的仪表盘，配置灵活 | 特殊需求 | 140×140 |
+| `fcxweb-view-chart-category-1` | 分类主题仪表盘风格1 | 按分类展示的仪表组 | 140×140 |
+| `fcxweb-view-chart-category-2` | 分类主题仪表盘风格2 | 按分类展示的仪表组 | 140×140 |
+| `fcxweb-view-chart-category-3` | 分类主题仪表盘风格3 | 按分类展示的仪表组 | 140×140 |
 
 **仪表盘布局规范：**
 - 至少 4 个仪表盘形成矩阵感（2列×2行或4列×1行）
@@ -893,7 +893,7 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 ### 2.42 历史图表系列
 
-**包含**：ism-view-history-trend-chart, ism-view-history-data-chart, ism-view-history-data-smooth-chart, ism-view-history-chart-single, ism-view-history-trend-chart-by-date, ism-view-history-stacked-trend-chart, ism-view-history-smooth-stacked-trend-chart, ism-view-history-raw-data-chart, ism-view-history-difference, ism-view-history-diy-difference, ism-view-history-hour
+**包含**：fcxweb-view-history-trend-chart, fcxweb-view-history-data-chart, fcxweb-view-history-data-smooth-chart, fcxweb-view-history-chart-single, fcxweb-view-history-trend-chart-by-date, fcxweb-view-history-stacked-trend-chart, fcxweb-view-history-smooth-stacked-trend-chart, fcxweb-view-history-raw-data-chart, fcxweb-view-history-difference, fcxweb-view-history-diy-difference, fcxweb-view-history-hour
 
 **用途**：各类历史数据图表（趋势、堆叠、同环比等）。
 **推荐尺寸**：至少 300×200（建议 600×300 以上以展示足够数据点）。
@@ -902,17 +902,17 @@ AI 生成的典型全页 1920×1080 背景示例：
 **各型号视觉特征：**
 | 型号 | 视觉外观 | 最佳场景 |
 |------|---------|---------|
-| `ism-view-history-trend-chart` | 标准折线趋势图，X轴时间+Y轴数值，单/多系列线 | **历史曲线首选**、设备长期运行趋势 |
-| `ism-view-history-trend-chart-by-date` | 按日维度聚合的趋势图，柱状+折线结合 | 日报/周报趋势 |
-| `ism-view-history-data-smooth-chart` | 平滑曲线版历史趋势，贝塞尔曲线渲染 | 需要视觉柔和的趋势展示 |
-| `ism-view-history-stacked-trend-chart` | 堆叠面积趋势图，多系列从上到下堆叠 | 多指标总和构成分析 |
-| `ism-view-history-smooth-stacked-trend-chart` | 平滑版堆叠趋势图 | 同上但更柔和 |
-| `ism-view-history-difference` | 同环比对比图，双柱对比+折线 | 本月vs上月、今年vs去年 |
-| `ism-view-history-diy-difference` | 自定义同环比，更灵活的对比配置 | 特殊对比需求 |
-| `ism-view-history-hour` | 按小时维度聚合的柱状图 | 当日运行时段分析 |
-| `ism-view-history-chart-single` | 单设备单测点专用图表，简洁 | 聚焦单个指标 |
-| `ism-view-history-data-chart` | 通用历史数据图表 | 多设备多测点 |
-| `ism-view-history-raw-data-chart` | 原始数据点散点图 | 数据质量检查 |
+| `fcxweb-view-history-trend-chart` | 标准折线趋势图，X轴时间+Y轴数值，单/多系列线 | **历史曲线首选**、设备长期运行趋势 |
+| `fcxweb-view-history-trend-chart-by-date` | 按日维度聚合的趋势图，柱状+折线结合 | 日报/周报趋势 |
+| `fcxweb-view-history-data-smooth-chart` | 平滑曲线版历史趋势，贝塞尔曲线渲染 | 需要视觉柔和的趋势展示 |
+| `fcxweb-view-history-stacked-trend-chart` | 堆叠面积趋势图，多系列从上到下堆叠 | 多指标总和构成分析 |
+| `fcxweb-view-history-smooth-stacked-trend-chart` | 平滑版堆叠趋势图 | 同上但更柔和 |
+| `fcxweb-view-history-difference` | 同环比对比图，双柱对比+折线 | 本月vs上月、今年vs去年 |
+| `fcxweb-view-history-diy-difference` | 自定义同环比，更灵活的对比配置 | 特殊对比需求 |
+| `fcxweb-view-history-hour` | 按小时维度聚合的柱状图 | 当日运行时段分析 |
+| `fcxweb-view-history-chart-single` | 单设备单测点专用图表，简洁 | 聚焦单个指标 |
+| `fcxweb-view-history-data-chart` | 通用历史数据图表 | 多设备多测点 |
+| `fcxweb-view-history-raw-data-chart` | 原始数据点散点图 | 数据质量检查 |
 
 **数据绑定**：`property="option"`, `active.id` 按图表类型区分。历史图表通过时间范围查询数据，初次加载由组件自行查询，不走实时 push。
 
@@ -977,7 +977,7 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 ### 2.50 ViewBigScreen 系列（大屏专用图表）
 
-**包含**：ism-view-big-screen-radar, ism-view-big-screen-ring-pie, ism-view-big-screen-sankey, ism-view-big-screen-ranking-bar, ism-view-big-screen-liquid-fill, ism-view-big-screen-progress, ism-view-big-screen-logarithmic-regression-scatter, ism-view-big-screen-linear-gradient-line, ism-view-big-screen-horizontal-bar, ism-view-big-screen-heatmap, ism-view-big-screen-graph, ism-view-big-screen-gradient-bar, ism-view-big-screen-gradient-area-line, ism-view-big-screen-gauge, ism-view-big-screen-funnel, ism-view-big-screen-basic-bar, ism-view-big-screen-basic-line, ism-view-big-screen-basic-pie, ism-view-big-screen-basic-scatter, ism-view-big-screen-capsule-bar, ism-view-big-screen-bar-line, ism-view-big-screen-dual-gradient-area-line, ism-view-big-screen-treemap
+**包含**：fcxweb-view-big-screen-radar, fcxweb-view-big-screen-ring-pie, fcxweb-view-big-screen-sankey, fcxweb-view-big-screen-ranking-bar, fcxweb-view-big-screen-liquid-fill, fcxweb-view-big-screen-progress, fcxweb-view-big-screen-logarithmic-regression-scatter, fcxweb-view-big-screen-linear-gradient-line, fcxweb-view-big-screen-horizontal-bar, fcxweb-view-big-screen-heatmap, fcxweb-view-big-screen-graph, fcxweb-view-big-screen-gradient-bar, fcxweb-view-big-screen-gradient-area-line, fcxweb-view-big-screen-gauge, fcxweb-view-big-screen-funnel, fcxweb-view-big-screen-basic-bar, fcxweb-view-big-screen-basic-line, fcxweb-view-big-screen-basic-pie, fcxweb-view-big-screen-basic-scatter, fcxweb-view-big-screen-capsule-bar, fcxweb-view-big-screen-bar-line, fcxweb-view-big-screen-dual-gradient-area-line, fcxweb-view-big-screen-treemap
 
 **用途**：大屏专用高级图表，视觉效果远超普通图表。**这些是大屏"好看"的核心组件，必须大量使用！**
 
@@ -992,34 +992,34 @@ AI 生成的典型全页 1920×1080 背景示例：
 
 | 型号（shape） | 视觉外观 | 最佳场景 | 推荐尺寸 |
 |-------------|---------|---------|---------|
-| `ism-view-big-screen-gradient-area-line` | 渐变填充面积折线图，底部发光的蓝色渐变填充+亮色折线，科技感极强 | **主趋势图首选**、总功率/总能耗曲线 | 900×400 |
-| `ism-view-big-screen-liquid-fill` | 水球填充图，圆形球体内部液体随百分比升降，波浪动画 | 在线率、完成率、液位 | 130×130 |
-| `ism-view-big-screen-ring-pie` | 环形饼图，中间空心+外围环形色块，带图例 | 占比分析、设备类型分布 | 180×180 |
-| `ism-view-big-screen-ranking-bar` | 排名条形图，横向条形从高到低排列，带排名序号 | TOP排行榜、设备耗能排名 | 300×200 |
-| `ism-view-big-screen-capsule-bar` | 胶囊型柱状图，圆角矩形柱体，色彩鲜艳 | 多状态对比、在线/离线/告警 | 300×180 |
-| `ism-view-big-screen-gradient-bar` | 渐变填充柱状图，每根柱子从上到下颜色渐变 | 月度统计、分类统计 | 300×200 |
-| `ism-view-big-screen-horizontal-bar` | 横向柱状图，从左到右伸出 | 分类对比、横向空间充裕时 | 300×200 |
-| `ism-view-big-screen-basic-bar` | 基础柱状图，简洁标准 | 简单对比 | 200×150 |
-| `ism-view-big-screen-basic-line` | 基础折线图 | 折线趋势 | 300×200 |
-| `ism-view-big-screen-linear-gradient-line` | 渐变折线图，线条带发光渐变效果 | 趋势更美观的折线场景 | 300×200 |
-| `ism-view-big-screen-dual-gradient-area-line` | 双系列渐变面积图，两条渐变面积曲线叠加 | 两个指标对比趋势 | 400×250 |
-| `ism-view-big-screen-bar-line` | 柱状+折线混合图，柱状表示量+折线表示率 | 销量vs增长率等混合指标 | 300×200 |
-| `ism-view-big-screen-basic-pie` | 基础饼图，完整圆形切割 | 占比分析（备选） | 180×180 |
-| `ism-view-big-screen-radar` | 雷达图，多边形辐射轴线 | 多维指标综合评分 | 250×250 |
-| `ism-view-big-screen-sankey` | 桑基图，流动带状分支图 | 能量流/数据流/物流方向 | 300×250 |
-| `ism-view-big-screen-funnel` | 漏斗图，从上到下逐级收窄 | 转化率/递减过程 | 200×250 |
-| `ism-view-big-screen-heatmap` | 热力图，色块矩阵深浅表示密度 | 数据密度分布/时间分布 | 300×250 |
-| `ism-view-big-screen-treemap` | 矩形树图，嵌套矩形大小表示层级占比 | 层级数据展示 | 300×250 |
-| `ism-view-big-screen-graph` | 关系图/拓扑图，节点+连线 | 设备拓扑/网络关系 | 300×250 |
-| `ism-view-big-screen-gauge` | 大屏仪表盘风格 | 关键指标的仪表展示 | 150×150 |
-| `ism-view-big-screen-basic-scatter` | 散点图 | 相关性分析 | 300×200 |
+| `fcxweb-view-big-screen-gradient-area-line` | 渐变填充面积折线图，底部发光的蓝色渐变填充+亮色折线，科技感极强 | **主趋势图首选**、总功率/总能耗曲线 | 900×400 |
+| `fcxweb-view-big-screen-liquid-fill` | 水球填充图，圆形球体内部液体随百分比升降，波浪动画 | 在线率、完成率、液位 | 130×130 |
+| `fcxweb-view-big-screen-ring-pie` | 环形饼图，中间空心+外围环形色块，带图例 | 占比分析、设备类型分布 | 180×180 |
+| `fcxweb-view-big-screen-ranking-bar` | 排名条形图，横向条形从高到低排列，带排名序号 | TOP排行榜、设备耗能排名 | 300×200 |
+| `fcxweb-view-big-screen-capsule-bar` | 胶囊型柱状图，圆角矩形柱体，色彩鲜艳 | 多状态对比、在线/离线/告警 | 300×180 |
+| `fcxweb-view-big-screen-gradient-bar` | 渐变填充柱状图，每根柱子从上到下颜色渐变 | 月度统计、分类统计 | 300×200 |
+| `fcxweb-view-big-screen-horizontal-bar` | 横向柱状图，从左到右伸出 | 分类对比、横向空间充裕时 | 300×200 |
+| `fcxweb-view-big-screen-basic-bar` | 基础柱状图，简洁标准 | 简单对比 | 200×150 |
+| `fcxweb-view-big-screen-basic-line` | 基础折线图 | 折线趋势 | 300×200 |
+| `fcxweb-view-big-screen-linear-gradient-line` | 渐变折线图，线条带发光渐变效果 | 趋势更美观的折线场景 | 300×200 |
+| `fcxweb-view-big-screen-dual-gradient-area-line` | 双系列渐变面积图，两条渐变面积曲线叠加 | 两个指标对比趋势 | 400×250 |
+| `fcxweb-view-big-screen-bar-line` | 柱状+折线混合图，柱状表示量+折线表示率 | 销量vs增长率等混合指标 | 300×200 |
+| `fcxweb-view-big-screen-basic-pie` | 基础饼图，完整圆形切割 | 占比分析（备选） | 180×180 |
+| `fcxweb-view-big-screen-radar` | 雷达图，多边形辐射轴线 | 多维指标综合评分 | 250×250 |
+| `fcxweb-view-big-screen-sankey` | 桑基图，流动带状分支图 | 能量流/数据流/物流方向 | 300×250 |
+| `fcxweb-view-big-screen-funnel` | 漏斗图，从上到下逐级收窄 | 转化率/递减过程 | 200×250 |
+| `fcxweb-view-big-screen-heatmap` | 热力图，色块矩阵深浅表示密度 | 数据密度分布/时间分布 | 300×250 |
+| `fcxweb-view-big-screen-treemap` | 矩形树图，嵌套矩形大小表示层级占比 | 层级数据展示 | 300×250 |
+| `fcxweb-view-big-screen-graph` | 关系图/拓扑图，节点+连线 | 设备拓扑/网络关系 | 300×250 |
+| `fcxweb-view-big-screen-gauge` | 大屏仪表盘风格 | 关键指标的仪表展示 | 150×150 |
+| `fcxweb-view-big-screen-basic-scatter` | 散点图 | 相关性分析 | 300×200 |
 
 **大屏图表选型原则：**
-- 中心主图优先用 `ism-view-big-screen-gradient-area-line`（渐变面积图，最有科技感）
-- 占比数据优先用 `ism-view-big-screen-ring-pie`（环形饼图比基础饼图更高级）
-- 排名/TOP数据优先用 `ism-view-big-screen-ranking-bar`（排名条形图）
-- 百分比指标优先用 `ism-view-big-screen-liquid-fill`（水球图比进度条更生动）
-- 状态对比优先用 `ism-view-big-screen-capsule-bar`（胶囊柱比普通柱状图更现代）
+- 中心主图优先用 `fcxweb-view-big-screen-gradient-area-line`（渐变面积图，最有科技感）
+- 占比数据优先用 `fcxweb-view-big-screen-ring-pie`（环形饼图比基础饼图更高级）
+- 排名/TOP数据优先用 `fcxweb-view-big-screen-ranking-bar`（排名条形图）
+- 百分比指标优先用 `fcxweb-view-big-screen-liquid-fill`（水球图比进度条更生动）
+- 状态对比优先用 `fcxweb-view-big-screen-capsule-bar`（胶囊柱比普通柱状图更现代）
 
 ---
 

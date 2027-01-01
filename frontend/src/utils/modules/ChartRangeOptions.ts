@@ -7,8 +7,8 @@ import { toPair } from "@/utils/common/collection";
 function stringResult(mapValue?: DynamicValue) {
   return Array.isArray(mapValue) ? mapValue.map(function (entryItem?: DynamicValue) {
     return String(null == entryItem ? "" : entryItem).trim();
-  }).filter(Boolean) : String(mapValue || "").split(/[,\n]/).map(function (entryItemSecondary?: DynamicValue) {
-    return entryItemSecondary.trim();
+  }).filter(Boolean) : String(mapValue || "").split(/[,\n]/).map(function (entryItem) {
+    return entryItem.trim();
   }).filter(Boolean);
 }
 function isFiniteResult(itemValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
@@ -16,186 +16,186 @@ function isFiniteResult(itemValue?: DynamicValue, ..._extraArgs: DynamicValue[])
     numericValue: DynamicValue = Number(itemValue);
   return Number.isFinite(numericValue) ? Math.min(Math.max(Math.floor(numericValue), 1), 1000) : selectedValue;
 }
-function stringResultSecondary(getFullYearValue?: DynamicValue) {
-  var handleAction: DynamicValue = function (currentFieldValue?: DynamicValue) {
-    return String(currentFieldValue).padStart(2, "0");
+function stringResult2(getFullYearValue?: DynamicValue) {
+  var handleAction: DynamicValue = function (fieldValue) {
+    return String(fieldValue).padStart(2, "0");
   };
   return "".concat(getFullYearValue.getFullYear(), "-").concat(handleAction(getFullYearValue.getMonth() + 1), "-").concat(handleAction(getFullYearValue.getDate()), " ").concat(handleAction(getFullYearValue.getHours()), ":").concat(handleAction(getFullYearValue.getMinutes()), ":").concat(handleAction(getFullYearValue.getSeconds()));
 }
 function createResult(entryValue?: DynamicValue, dataValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueSecondary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-    selectedValueTertiary: DynamicValue = dataValue ? new Date("".concat(dataValue, "T12:00:00")) : new Date(selectedValueSecondary.now || Date.now());
-  if (Number.isNaN(selectedValueTertiary.getTime()) || dataValue && stringResultSecondary(selectedValueTertiary).slice(0, 10) !== dataValue) throw new Error("报表日期无效");
-  var numericValueSecondary: DynamicValue = Number(selectedValueSecondary.periodOffset || 0);
-  if (!Number.isInteger(numericValueSecondary) || Math.abs(numericValueSecondary) > 1200) throw new Error("周期偏移必须是 -1200 到 1200 的整数");
-  "month" === entryValue || "quarter" === entryValue || "year" === entryValue ? (selectedValueTertiary.setDate(1), "year" === entryValue ? selectedValueTertiary.setFullYear(selectedValueTertiary.getFullYear() + numericValueSecondary) : selectedValueTertiary.setMonth(selectedValueTertiary.getMonth() + numericValueSecondary * ("quarter" === entryValue ? 3 : 1))) : "custom" !== entryValue && selectedValueTertiary.setDate(selectedValueTertiary.getDate() + numericValueSecondary * ("week" === entryValue ? 7 : 1));
-  var dateValue: DynamicValue = new Date(selectedValueTertiary),
-    dateValueSecondary: DynamicValue = new Date(selectedValueTertiary);
+  var endpointMap = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+    selectedValue = dataValue ? new Date("".concat(dataValue, "T12:00:00")) : new Date(endpointMap.now || Date.now());
+  if (Number.isNaN(selectedValue.getTime()) || dataValue && stringResult2(selectedValue).slice(0, 10) !== dataValue) throw new Error("报表日期无效");
+  var numericValue = Number(endpointMap.periodOffset || 0);
+  if (!Number.isInteger(numericValue) || Math.abs(numericValue) > 1200) throw new Error("周期偏移必须是 -1200 到 1200 的整数");
+  "month" === entryValue || "quarter" === entryValue || "year" === entryValue ? (selectedValue.setDate(1), "year" === entryValue ? selectedValue.setFullYear(selectedValue.getFullYear() + numericValue) : selectedValue.setMonth(selectedValue.getMonth() + numericValue * ("quarter" === entryValue ? 3 : 1))) : "custom" !== entryValue && selectedValue.setDate(selectedValue.getDate() + numericValue * ("week" === entryValue ? 7 : 1));
+  var dateValue: DynamicValue = new Date(selectedValue),
+    dateValue2 = new Date(selectedValue);
   switch (entryValue) {
     case "shift":
-      var selectedValueQuaternary: DynamicValue = "night" === selectedValueSecondary.shiftName ? {
+      var selectedValue2 = "night" === endpointMap.shiftName ? {
         start: "20:00",
         end: "08:00"
-      } : "day" === selectedValueSecondary.shiftName ? {
+      } : "day" === endpointMap.shiftName ? {
         start: "08:00",
         end: "20:00"
-      } : selectedValueSecondary.shift || {};
-      if (![selectedValueQuaternary.start || "08:00", selectedValueQuaternary.end || "20:00"].every(function (entryItemTertiary?: DynamicValue) {
-        return /^([01]\d|2[0-3]):[0-5]\d$/.test(entryItemTertiary);
+      } : endpointMap.shift || {};
+      if (![selectedValue2.start || "08:00", selectedValue2.end || "20:00"].every(function (entryItem) {
+        return /^([01]\d|2[0-3]):[0-5]\d$/.test(entryItem);
       })) throw new Error("班次时间无效");
-      var derivedList: DynamicValue = String(selectedValueQuaternary.start || "08:00").split(":").map(Number),
+      var derivedList: DynamicValue = String(selectedValue2.start || "08:00").split(":").map(Number),
         computedValue: DynamicValue = toPair(derivedList, 2),
         memberValue: DynamicValue = computedValue[0],
-        memberValueSecondary: DynamicValue = computedValue[1],
-        derivedListSecondary: DynamicValue = String(selectedValueQuaternary.end || "20:00").split(":").map(Number),
-        computedValueSecondary: DynamicValue = toPair(derivedListSecondary, 2),
-        memberValueTertiary: DynamicValue = computedValueSecondary[0],
-        memberValueQuaternary: DynamicValue = computedValueSecondary[1];
-      dateValue.setHours(memberValue || 0, memberValueSecondary || 0, 0, 0);
-      dateValueSecondary.setHours(memberValueTertiary || 0, memberValueQuaternary || 0, 59, 999);
-      60 * memberValueTertiary + memberValueQuaternary <= 60 * memberValue + memberValueSecondary && dateValueSecondary.setDate(dateValueSecondary.getDate() + 1);
+        memberValue2 = computedValue[1],
+        derivedList2 = String(selectedValue2.end || "20:00").split(":").map(Number),
+        computedValue2 = toPair(derivedList2, 2),
+        memberValue3 = computedValue2[0],
+        memberValue4 = computedValue2[1];
+      dateValue.setHours(memberValue || 0, memberValue2 || 0, 0, 0);
+      dateValue2.setHours(memberValue3 || 0, memberValue4 || 0, 59, 999);
+      60 * memberValue3 + memberValue4 <= 60 * memberValue + memberValue2 && dateValue2.setDate(dateValue2.getDate() + 1);
       break;
     case "day":
       dateValue.setHours(0, 0, 0, 0);
-      dateValueSecondary.setHours(23, 59, 59, 999);
+      dateValue2.setHours(23, 59, 59, 999);
       break;
     case "week":
-      var computedValueTertiary: DynamicValue = (dateValue.getDay() + 6) % 7;
-      dateValue.setDate(dateValue.getDate() - computedValueTertiary);
+      var computedValue3 = (dateValue.getDay() + 6) % 7;
+      dateValue.setDate(dateValue.getDate() - computedValue3);
       dateValue.setHours(0, 0, 0, 0);
-      dateValueSecondary.setTime(dateValue.getTime());
-      dateValueSecondary.setDate(dateValue.getDate() + 7);
-      dateValueSecondary.setMilliseconds(-1);
+      dateValue2.setTime(dateValue.getTime());
+      dateValue2.setDate(dateValue.getDate() + 7);
+      dateValue2.setMilliseconds(-1);
       break;
     case "month":
       dateValue.setDate(1);
       dateValue.setHours(0, 0, 0, 0);
-      dateValueSecondary.setMonth(dateValueSecondary.getMonth() + 1, 0);
-      dateValueSecondary.setHours(23, 59, 59, 999);
+      dateValue2.setMonth(dateValue2.getMonth() + 1, 0);
+      dateValue2.setHours(23, 59, 59, 999);
       break;
     case "quarter":
-      var computedValueQuaternary: DynamicValue = 3 * Math.floor(dateValue.getMonth() / 3);
-      dateValue.setMonth(computedValueQuaternary, 1);
+      var computedValue4 = 3 * Math.floor(dateValue.getMonth() / 3);
+      dateValue.setMonth(computedValue4, 1);
       dateValue.setHours(0, 0, 0, 0);
-      dateValueSecondary.setMonth(computedValueQuaternary + 3, 0);
-      dateValueSecondary.setHours(23, 59, 59, 999);
+      dateValue2.setMonth(computedValue4 + 3, 0);
+      dateValue2.setHours(23, 59, 59, 999);
       break;
     case "year":
       dateValue.setMonth(0, 1);
       dateValue.setHours(0, 0, 0, 0);
-      dateValueSecondary.setMonth(11, 31);
-      dateValueSecondary.setHours(23, 59, 59, 999);
+      dateValue2.setMonth(11, 31);
+      dateValue2.setHours(23, 59, 59, 999);
       break;
     case "custom":
-      if (!selectedValueSecondary.startTime || !selectedValueSecondary.endTime) throw new Error("请选择完整的开始和结束时间");
-      if (!Number.isFinite(new Date(selectedValueSecondary.startTime).getTime()) || !Number.isFinite(new Date(selectedValueSecondary.endTime).getTime())) throw new Error("查询时间无效");
-      if (new Date(selectedValueSecondary.startTime) > new Date(selectedValueSecondary.endTime)) throw new Error("开始时间不能晚于结束时间");
+      if (!endpointMap.startTime || !endpointMap.endTime) throw new Error("请选择完整的开始和结束时间");
+      if (!Number.isFinite(new Date(endpointMap.startTime).getTime()) || !Number.isFinite(new Date(endpointMap.endTime).getTime())) throw new Error("查询时间无效");
+      if (new Date(endpointMap.startTime) > new Date(endpointMap.endTime)) throw new Error("开始时间不能晚于结束时间");
       return {
-        startTime: selectedValueSecondary.startTime,
-        endTime: selectedValueSecondary.endTime
+        startTime: endpointMap.startTime,
+        endTime: endpointMap.endTime
       };
     default:
       dateValue.setHours(dateValue.getHours() - 24);
   }
   return {
-    startTime: stringResultSecondary(dateValue),
-    endTime: stringResultSecondary(dateValueSecondary)
+    startTime: stringResult2(dateValue),
+    endTime: stringResult2(dateValue2)
   };
 }
 function formattedText(optionValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueQuinary: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : new Date(),
-    dateValueTertiary: DynamicValue = new Date(selectedValueQuinary),
-    dateValueQuaternary: DynamicValue = new Date(dateValueTertiary);
-  return "today" === optionValue ? dateValueQuaternary.setHours(0, 0, 0, 0) : "last7d" === optionValue ? dateValueQuaternary.setDate(dateValueQuaternary.getDate() - 7) : "last30d" === optionValue ? dateValueQuaternary.setDate(dateValueQuaternary.getDate() - 30) : dateValueQuaternary.setHours(dateValueQuaternary.getHours() - 24), {
-    startTime: dateValueQuaternary.toISOString(),
-    endTime: dateValueTertiary.toISOString()
+  var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : new Date(),
+    dateValue = new Date(selectedValue),
+    dateValue2 = new Date(dateValue);
+  return "today" === optionValue ? dateValue2.setHours(0, 0, 0, 0) : "last7d" === optionValue ? dateValue2.setDate(dateValue2.getDate() - 7) : "last30d" === optionValue ? dateValue2.setDate(dateValue2.getDate() - 30) : dateValue2.setHours(dateValue2.getHours() - 24), {
+    startTime: dateValue2.toISOString(),
+    endTime: dateValue.toISOString()
   };
 }
 function buildChartRangeParams(inputValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueSenary: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-    selectedValueSeptenary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-    selectedValueOctonary: DynamicValue = "realtime" !== inputValue && selectedValueSenary.periodType ? createResult(selectedValueSenary.periodType, selectedValueSenary.periodDate, {
-      shift: selectedValueSenary.shift,
-      shiftName: selectedValueSenary.shiftName,
-      periodOffset: selectedValueSenary.periodOffset,
-      now: selectedValueSeptenary.now,
-      startTime: selectedValueSenary.startTime,
-      endTime: selectedValueSenary.endTime
+  var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+    selectedValue2 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+    selectedValue3 = "realtime" !== inputValue && selectedValue.periodType ? createResult(selectedValue.periodType, selectedValue.periodDate, {
+      shift: selectedValue.shift,
+      shiftName: selectedValue.shiftName,
+      periodOffset: selectedValue.periodOffset,
+      now: selectedValue2.now,
+      startTime: selectedValue.startTime,
+      endTime: selectedValue.endTime
     }) : null,
-    selectedValueNonary: DynamicValue = selectedValueSeptenary.range || selectedValueSenary.range || "last24h",
-    selectedValueDenary: DynamicValue = selectedValueOctonary || ("custom" === selectedValueNonary && selectedValueSenary.startTime && selectedValueSenary.endTime ? {
-      startTime: selectedValueSenary.startTime,
-      endTime: selectedValueSenary.endTime
-    } : formattedText(selectedValueNonary, selectedValueSeptenary.now)),
-    computedValueQuinary: DynamicValue = mergeRecords({
+    selectedValue4 = selectedValue2.range || selectedValue.range || "last24h",
+    selectedValue5 = selectedValue3 || ("custom" === selectedValue4 && selectedValue.startTime && selectedValue.endTime ? {
+      startTime: selectedValue.startTime,
+      endTime: selectedValue.endTime
+    } : formattedText(selectedValue4, selectedValue2.now)),
+    computedValue = mergeRecords({
       dataset: inputValue || "history",
-      limit: isFiniteResult(selectedValueSenary.limit, selectedValueSeptenary.limit || 200),
-      deviceUuids: stringResult(void 0 !== selectedValueSenary.deviceUuids ? selectedValueSenary.deviceUuids : selectedValueSenary.deviceUuidsText),
-      dataUuids: stringResult(void 0 !== selectedValueSenary.dataUuids ? selectedValueSenary.dataUuids : selectedValueSenary.dataUuidsText)
-    }, selectedValueDenary),
-    selectedValueAuxiliary: DynamicValue = selectedValueSenary.timeZone || selectedValueSeptenary.timeZone || function () {
+      limit: isFiniteResult(selectedValue.limit, selectedValue2.limit || 200),
+      deviceUuids: stringResult(void 0 !== selectedValue.deviceUuids ? selectedValue.deviceUuids : selectedValue.deviceUuidsText),
+      dataUuids: stringResult(void 0 !== selectedValue.dataUuids ? selectedValue.dataUuids : selectedValue.dataUuidsText)
+    }, selectedValue5),
+    selectedValue6 = selectedValue.timeZone || selectedValue2.timeZone || function () {
       try {
         return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
       } catch (localValue: DynamicValue) {
         return "";
       }
     }();
-  return selectedValueAuxiliary && (computedValueQuinary.timeZone = String(selectedValueAuxiliary).trim()), Number(selectedValueSenary.sampleIntervalSeconds) > 0 && (computedValueQuinary.sampleIntervalSeconds = Math.floor(Number(selectedValueSenary.sampleIntervalSeconds))), selectedValueSenary.aggregate && "none" !== selectedValueSenary.aggregate && (computedValueQuinary.aggregate = selectedValueSenary.aggregate, computedValueQuinary.groupBy = selectedValueSenary.groupBy || "none", computedValueQuinary.aggregateField = selectedValueSenary.aggregateField || "dataValue"), String(inputValue).startsWith("external:") && (computedValueQuinary.table = selectedValueSenary.externalTable || "", computedValueQuinary.sql = selectedValueSenary.externalSql || "", computedValueQuinary.columns = Array.isArray(selectedValueSenary.externalColumns) ? selectedValueSenary.externalColumns : [], computedValueQuinary.deviceColumn = selectedValueSenary.externalDeviceColumn || "", computedValueQuinary.dataColumn = selectedValueSenary.externalDataColumn || "", computedValueQuinary.timeColumn = selectedValueSenary.externalTimeColumn || ""), computedValueQuinary;
+  return selectedValue6 && (computedValue.timeZone = String(selectedValue6).trim()), Number(selectedValue.sampleIntervalSeconds) > 0 && (computedValue.sampleIntervalSeconds = Math.floor(Number(selectedValue.sampleIntervalSeconds))), selectedValue.aggregate && "none" !== selectedValue.aggregate && (computedValue.aggregate = selectedValue.aggregate, computedValue.groupBy = selectedValue.groupBy || "none", computedValue.aggregateField = selectedValue.aggregateField || "dataValue"), String(inputValue).startsWith("external:") && (computedValue.table = selectedValue.externalTable || "", computedValue.sql = selectedValue.externalSql || "", computedValue.columns = Array.isArray(selectedValue.externalColumns) ? selectedValue.externalColumns : [], computedValue.deviceColumn = selectedValue.externalDeviceColumn || "", computedValue.dataColumn = selectedValue.externalDataColumn || "", computedValue.timeColumn = selectedValue.externalTimeColumn || ""), computedValue;
 }
 function createChartRangeSelection(..._extraArgs: DynamicValue[]) {
-  var currentFieldValueSecondary: DynamicValue,
-    selectedValueAlternate: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-    selectedValueBackup: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
-    selectedValueCached: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-    computedValueSenary: DynamicValue = mergeRecords({}, selectedValueAlternate),
-    computedValueSeptenary: DynamicValue = createIterator(selectedValueBackup || []);
+  var fieldValue,
+    selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+    selectedValue2 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
+    selectedValue3 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+    computedValue = mergeRecords({}, selectedValue),
+    computedValue2 = createIterator(selectedValue2 || []);
   try {
-    var handleActionSecondary: DynamicValue = function () {
-      var fieldValue: DynamicValue = currentFieldValueSecondary.value,
+    var handleAction = function () {
+      var fieldValue: DynamicValue = fieldValue.value,
         nameValue: DynamicValue = fieldValue.name;
       if (!nameValue) return 0;
-      var selectedValueCandidate: DynamicValue = Object.prototype.hasOwnProperty.call(selectedValueCached, nameValue) ? selectedValueCached[nameValue] : void 0 !== fieldValue.defaultValue ? fieldValue.defaultValue : fieldValue.default;
-      if (null == selectedValueCandidate || "" === selectedValueCandidate || Array.isArray(selectedValueCandidate) && !selectedValueCandidate.length) {
+      var selectedValue = Object.prototype.hasOwnProperty.call(selectedValue3, nameValue) ? selectedValue3[nameValue] : void 0 !== fieldValue.defaultValue ? fieldValue.defaultValue : fieldValue.default;
+      if (null == selectedValue || "" === selectedValue || Array.isArray(selectedValue) && !selectedValue.length) {
         if (fieldValue.required) throw new Error("请填写参数：".concat(fieldValue.label || nameValue));
         return 0;
       }
       if ("number" === fieldValue.type) {
-        if (selectedValueCandidate = Number(selectedValueCandidate), !Number.isFinite(selectedValueCandidate)) throw new Error("参数“".concat(fieldValue.label || nameValue, "”必须是有效数值"));
+        if (selectedValue = Number(selectedValue), !Number.isFinite(selectedValue)) throw new Error("参数“".concat(fieldValue.label || nameValue, "”必须是有效数值"));
       } else {
         if ("boolean" === fieldValue.type) {
-          if (![true, false, 1, 0, "true", "false", "1", "0"].includes(selectedValueCandidate)) throw new Error("参数“".concat(fieldValue.label || nameValue, "”必须是开关值"));
-          selectedValueCandidate = true === selectedValueCandidate || selectedValueCandidate === 1 || "true" === selectedValueCandidate || "1" === selectedValueCandidate;
+          if (![true, false, 1, 0, "true", "false", "1", "0"].includes(selectedValue)) throw new Error("参数“".concat(fieldValue.label || nameValue, "”必须是开关值"));
+          selectedValue = true === selectedValue || selectedValue === 1 || "true" === selectedValue || "1" === selectedValue;
         } else {
-          if ("multiSelect" === fieldValue.type) selectedValueCandidate = stringResult(selectedValueCandidate);else {
-            if (("date" === fieldValue.type || "datetime" === fieldValue.type) && !Number.isFinite(new Date(selectedValueCandidate).getTime())) throw new Error("参数“".concat(fieldValue.label || nameValue, "”日期无效"));
+          if ("multiSelect" === fieldValue.type) selectedValue = stringResult(selectedValue);else {
+            if (("date" === fieldValue.type || "datetime" === fieldValue.type) && !Number.isFinite(new Date(selectedValue).getTime())) throw new Error("参数“".concat(fieldValue.label || nameValue, "”日期无效"));
           }
         }
       }
       if (("select" === fieldValue.type || "multiSelect" === fieldValue.type) && Array.isArray(fieldValue.options) && fieldValue.options.length) {
-        var derivedListTertiary: DynamicValue = fieldValue.options.map(function (entryItemQuaternary?: DynamicValue) {
-          return String(entryItemQuaternary && "object" === typeOfValue(entryItemQuaternary) ? entryItemQuaternary.value : entryItemQuaternary);
+        var derivedList = fieldValue.options.map(function (entryItem) {
+          return String(entryItem && "object" === typeOfValue(entryItem) ? entryItem.value : entryItem);
         });
-        if ((Array.isArray(selectedValueCandidate) ? selectedValueCandidate : [selectedValueCandidate]).some(function (entryItemQuinary?: DynamicValue) {
-          return !derivedListTertiary.includes(String(entryItemQuinary));
+        if ((Array.isArray(selectedValue) ? selectedValue : [selectedValue]).some(function (entryItem) {
+          return !derivedList.includes(String(entryItem));
         })) throw new Error("参数“".concat(fieldValue.label || nameValue, "”包含无效选项"));
       }
-      computedValueSenary[nameValue] = selectedValueCandidate;
+      computedValue[nameValue] = selectedValue;
     };
-    for (computedValueSeptenary.s(); !(currentFieldValueSecondary = computedValueSeptenary.n()).done;) handleActionSecondary();
-  } catch (currentFieldValueTertiary: DynamicValue) {
-    computedValueSeptenary.e(currentFieldValueTertiary);
+    for (computedValue2.s(); !(fieldValue = computedValue2.n()).done;) handleAction();
+  } catch (fieldValue) {
+    computedValue2.e(fieldValue);
   } finally {
-    computedValueSeptenary.f();
+    computedValue2.f();
   }
-  for (var handleActionTertiary: DynamicValue = function () {
-      var computedValueOctonary: DynamicValue = toPair(objectEntries[numericValueTertiary], 2),
-        memberValueQuinary: DynamicValue = computedValueOctonary[0],
-        memberValueSenary: DynamicValue = computedValueOctonary[1];
-      (selectedValueBackup || []).some(function (entryItemSenary?: DynamicValue) {
-        return entryItemSenary.name === memberValueQuinary;
-      }) || null == memberValueSenary || "" === memberValueSenary || (computedValueSenary[memberValueQuinary] = memberValueSenary);
-    }, numericValueTertiary = 0, objectEntries = Object.entries(selectedValueCached || {}); numericValueTertiary < objectEntries.length; numericValueTertiary++) handleActionTertiary();
-  return computedValueSenary;
+  for (var handleAction2 = function () {
+      var computedValue = toPair(objectEntries[numericValue], 2),
+        memberValue = computedValue[0],
+        memberValue2 = computedValue[1];
+      (selectedValue2 || []).some(function (entryItem) {
+        return entryItem.name === memberValue;
+      }) || null == memberValue2 || "" === memberValue2 || (computedValue[memberValue] = memberValue2);
+    }, numericValue = 0, objectEntries = Object.entries(selectedValue3 || {}); numericValue < objectEntries.length; numericValue++) handleAction2();
+  return computedValue;
 }
 export { buildChartRangeParams };
 export { createChartRangeSelection };

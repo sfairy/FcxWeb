@@ -34,11 +34,11 @@
                   </template>
                 </a-table>
               </a-spin>
-              <a-drawer :title="isEdit?$t('ISMDataTemplete.editData'):$t('ISMDataTemplete.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+              <a-drawer :title="isEdit?$t('FcxWebDataTemplete.editData'):$t('FcxWebDataTemplete.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                 <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                   <a-row :gutter="16">
                     <a-col :span="24">
-                      <a-form-item :name="'TempleteName'" :rules="[{required:true,message:$t('ISMDataTemplete.TempleteName'),whitespace:true}]" :label="$t('ISMDataTemplete.TempleteName')">
+                      <a-form-item :name="'TempleteName'" :rules="[{required:true,message:$t('FcxWebDataTemplete.TempleteName'),whitespace:true}]" :label="$t('FcxWebDataTemplete.TempleteName')">
                         <a-input v-model:value="PlanForm.model['TempleteName']" autocomplete="autocomplete" >
                         </a-input>
                       </a-form-item>
@@ -46,7 +46,7 @@
                   </a-row>
                   <a-row :gutter="16">
                     <a-col :span="24">
-                      <a-form-item :name="'TempleteDes'" :rules="[{required:true,message:$t('ISMDataTemplete.TempleteDes'),whitespace:true}]" :label="$t('ISMDataTemplete.TempleteDes')">
+                      <a-form-item :name="'TempleteDes'" :rules="[{required:true,message:$t('FcxWebDataTemplete.TempleteDes'),whitespace:true}]" :label="$t('FcxWebDataTemplete.TempleteDes')">
                         <a-input v-model:value="PlanForm.model['TempleteDes']" autocomplete="autocomplete" >
                         </a-input>
                       </a-form-item>
@@ -123,47 +123,47 @@ function GetTempleteList() {
   });
 }
 function AddScript() {
-  var componentInstanceSecondary = __state;
-  __state.PlanForm.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
+  var componentInstance = __state;
+  __state.PlanForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var templeteNameRecord: Record<string, DynamicValue> = {
-        TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
-        TempleteDes: componentInstanceSecondary.PlanForm.getFieldValue("TempleteDes"),
+        TempleteName: componentInstance.PlanForm.getFieldValue("TempleteName"),
+        TempleteDes: componentInstance.PlanForm.getFieldValue("TempleteDes"),
         TempleteType: 4
       };
-      dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function (responseSecondary?: DynamicValue) {
-        responseSecondary.data.code == 2002 ? (componentInstanceSecondary.GetTempleteList(), componentInstanceSecondary.addVisible = false, __message.success(componentInstanceSecondary.$t("ISMDataTemplete.AddSuccess"), 3)) : __message.error(componentInstanceSecondary.$t("ISMDataTemplete.AddFailed"), 3);
+      dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function (response) {
+        response.data.code == 2002 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.AddSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.AddFailed"), 3);
       });
     }
   });
 }
 function EditScript() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   __state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-        Uuid: componentInstanceTertiary.EditUUid,
+        Uuid: componentInstance.EditUUid,
         data: {
-          TempleteName: componentInstanceTertiary.PlanForm.getFieldValue("TempleteName"),
-          TempleteDes: componentInstanceTertiary.PlanForm.getFieldValue("TempleteDes")
+          TempleteName: componentInstance.PlanForm.getFieldValue("TempleteName"),
+          TempleteDes: componentInstance.PlanForm.getFieldValue("TempleteDes")
         }
       };
-      dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 200 ? (componentInstanceTertiary.GetTempleteList(), componentInstanceTertiary.addVisible = false, __message.success(componentInstanceTertiary.$t("ISMDataTemplete.EditSuccess"), 3)) : __message.error(componentInstanceTertiary.$t("ISMDataTemplete.EditFailed"), 3);
+      dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function (response) {
+        response.data.code == 200 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.EditSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.EditFailed"), 3);
       });
     }
   });
 }
 function GoToEdit(templeteUuidValue) {
-  var componentInstanceQuaternary = __state;
-  componentInstanceQuaternary.isCharge = false;
+  var componentInstance = __state;
+  componentInstance.isCharge = false;
   __state.isEdit = true;
   __state.addVisible = true;
-  componentInstanceQuaternary.EditUUid = templeteUuidValue.TempleteUuid;
-  componentInstanceQuaternary.CodeContent = templeteUuidValue.TempleteContent;
+  componentInstance.EditUUid = templeteUuidValue.TempleteUuid;
+  componentInstance.CodeContent = templeteUuidValue.TempleteContent;
   setTimeout(function () {
-    componentInstanceQuaternary.isCharge = true;
-    componentInstanceQuaternary.PlanForm.setFieldsValue({
+    componentInstance.isCharge = true;
+    componentInstance.PlanForm.setFieldsValue({
       TempleteName: templeteUuidValue.TempleteName,
       TempleteDes: templeteUuidValue.TempleteDes
     });
@@ -174,12 +174,12 @@ function refresh() {
   __state.GetTempleteList();
 }
 function deleteRecord(entryValue) {
-  var componentInstanceQuinary = __state,
+  var componentInstance = __state,
     templeteUuidRecord: Record<string, DynamicValue> = {
       TempleteUuid: entryValue
     };
-  dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 200 ? (componentInstanceQuinary.GetTempleteList(), componentInstanceQuinary.addVisible = false, __message.success(componentInstanceQuinary.$t("ISMDataTemplete.DelSuccess"), 3)) : __message.error(componentInstanceQuinary.$t("ISMDataTemplete.DelFailed"), 3);
+  dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function (response) {
+    response.data.code == 200 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.DelSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.DelFailed"), 3);
   });
 }
 function formatDate(itemValue) {
@@ -247,18 +247,18 @@ advanced.value = true;
 refIconLoading.value = false;
 columns.value = [{
   width: "10%",
-  slotName: "ISMDataTemplete.TempleteName",
+  slotName: "FcxWebDataTemplete.TempleteName",
   scopedSlots: {
     customRender: "TempleteName",
-    title: "ISMDataTemplete.TempleteName"
+    title: "FcxWebDataTemplete.TempleteName"
   },
   dataIndex: "TempleteName"
 }, {
-  slotName: "ISMDataTemplete.TempleteDes",
+  slotName: "FcxWebDataTemplete.TempleteDes",
   width: "30%",
   scopedSlots: {
     customRender: "TempleteDes",
-    title: "ISMDataTemplete.TempleteDes"
+    title: "FcxWebDataTemplete.TempleteDes"
   },
   dataIndex: "TempleteDes"
 }, {

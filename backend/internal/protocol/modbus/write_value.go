@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（write_Value.go）。
+// Package modbus —— FcxWeb 逆向还原（write_Value.go）。
 // 承载 Modbus 写值回读队列、写值上下文、设备信息与 ModbusCtl 运行时结构。
 // 功能码遵循 Modbus 应用协议规范：1/2 读离散量、3/4 读寄存器、5/6/15/16 写。
 package modbus

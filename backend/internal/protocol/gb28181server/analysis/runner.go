@@ -1,4 +1,4 @@
-// Package analysis —— ISMServer 逆向还原（执行器与模型加载）。
+// Package analysis —— FcxWeb 逆向还原（执行器与模型加载）。
 // 依据 legacy/analysis/symbols.json 中 protocol/gb28281Server/analysis 包级符号：
 // 默认执行器装配 defaultLoadRunners 与 videoanalysis 包的对接实现。
 package analysis
@@ -95,8 +95,8 @@ func LoadAnalysisModelsFromDB(raw string) []ModelSpec {
 			}
 		}
 	}
-	if len(out) == 0 && strings.TrimSpace(os.Getenv("ISM_ANALYSIS_MODELS")) != "" {
-		return parseAnalysisModels(os.Getenv("ISM_ANALYSIS_MODELS"), "")
+	if len(out) == 0 && strings.TrimSpace(os.Getenv("FCXWEB_ANALYSIS_MODELS")) != "" {
+		return parseAnalysisModels(os.Getenv("FCXWEB_ANALYSIS_MODELS"), "")
 	}
 	return out
 }

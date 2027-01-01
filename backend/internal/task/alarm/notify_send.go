@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（WeChat.go / IhuyiVioc.go 补充）。
+// Package alarm —— FcxWeb 逆向还原（WeChat.go / IhuyiVioc.go 补充）。
 // 企业微信 access_token 获取；亿口邑（ihuyi）语音通知发送。
 package alarm
 

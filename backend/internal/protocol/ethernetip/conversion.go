@@ -1,4 +1,4 @@
-// Package ethernetip —— ISMServer 逆向还原（Conversion.go）。
+// Package ethernetip —— FcxWeb 逆向还原（Conversion.go）。
 package ethernetip
 
 import (

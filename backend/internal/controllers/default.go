@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（Default.go）。
+// Package controllers —— FcxWeb 逆向还原（Default.go）。
 //
 // 默认值辅助：AI 帮助数据查询行数上限、Ai2D 模板默认样式、LVGL 运行时默认配置。
 package controllers

@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（transport_Serial.go）。
+// Package comli —— FcxWeb 逆向还原（transport_Serial.go）。
 // COMLI 协议串口承载：串口以裸帧方式收发（无长度前缀，依赖读超时定界）。
 package comli
 

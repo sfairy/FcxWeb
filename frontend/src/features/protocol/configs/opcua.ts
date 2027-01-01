@@ -47,7 +47,7 @@ export const opcuaNodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
     routePath: routes.ImportNodeID
   },
   importTool: {
-    href: "https://www.ismctl.com/soft/OPCUAExplorer.zip",
+    href: "https://www.fcxweb.com/soft/OPCUAExplorer.zip",
     labelKey: "dataModel.opcuaModel.ImportTool"
   },
   exportName: "opcua数据模板",

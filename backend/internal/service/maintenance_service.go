@@ -1,4 +1,4 @@
-// Package service —— ISMServer 业务编排层。
+// Package service —— FcxWeb 业务编排层。
 //
 // Task 5 分层：把控制器里的纯业务逻辑（状态机、规范化、图片持久化）从 controllers
 // 包下沉到本包，控制器只保留 HTTP 契约。本文件承载工单/维修单/保养计划域。

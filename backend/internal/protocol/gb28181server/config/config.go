@@ -1,4 +1,4 @@
-// Package config —— ISMServer 逆向还原（Config.go）。
+// Package config —— FcxWeb 逆向还原（Config.go）。
 //
 // 依据 legacy/analysis/symbols.json：config 包提供 Config（EffectiveMediaIP/PasswordFor/Validate）、
 // CascadeConfig（DisplayManufacturer/DisplayName）与 DefaultConfig/LoadConfig/SaveConfig。

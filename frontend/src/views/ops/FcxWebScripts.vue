@@ -1,6 +1,6 @@
 <template>
 
-<a-card class="view-ism-scripts">
+<a-card class="view-fcxweb-scripts">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
       {{ $t('dataModel.newModel') }}</a-button>
@@ -14,12 +14,12 @@
               <div>
                 <template v-if="0==slotScope">
                   <span>
-                    {{ $t('ISMScripts.ScriptAuto') }}</span>
+                    {{ $t('FcxWebScripts.ScriptAuto') }}</span>
                   </template>
                   <template v-else>
                     <template v-if="1==slotScope">
                       <span>
-                        {{ $t('ISMScripts.ScriptHandle') }}</span>
+                        {{ $t('FcxWebScripts.ScriptHandle') }}</span>
                       </template>
                     </template>
                   </div>
@@ -29,14 +29,14 @@
                     <a class="u-color-e89924" @click="doSysScript(slotData.ScriptUuid)">
                       <icon-font type="icon-gongjulan-zhihang">
                       </icon-font>
-                      {{ $t('ISMScripts.ExecScript') }}</a>
+                      {{ $t('FcxWebScripts.ExecScript') }}</a>
                       |
                       <template v-if="0==slotData.IsDisable">
                         <a class="u-color-d81e06" @click="DoDisableSysScript(slotData.ScriptUuid,slotData.IsDisable)">
                           <icon-font type="icon-jinzhitishi">
                           </icon-font>
                           <span>
-                            {{ $t('ISMScripts.DisableScript') }}</span>
+                            {{ $t('FcxWebScripts.DisableScript') }}</span>
                           </a>
                         </template>
                         <template v-if="1==slotData.IsDisable">
@@ -44,7 +44,7 @@
                             <icon-font type="icon-cangpeitubiao_qiyong">
                             </icon-font>
                             <span>
-                              {{ $t('ISMScripts.EnableScript') }}</span>
+                              {{ $t('FcxWebScripts.EnableScript') }}</span>
                             </a>
                           </template>
                           |
@@ -65,28 +65,28 @@
                           </template>
                         </a-table>
                       </a-spin>
-                      <a-drawer :title="isEdit?$t('ISMScripts.editScript'):$t('ISMScripts.addScript')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+                      <a-drawer :title="isEdit?$t('FcxWebScripts.editScript'):$t('FcxWebScripts.addScript')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                         <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                           <a-row :gutter="16">
                             <a-col :span="8">
-                              <a-form-item :name="'ScriptName'" :rules="[{required:true,message:$t('ISMScripts.ScriptName'),whitespace:true}]" :label="$t('ISMScripts.ScriptName')">
+                              <a-form-item :name="'ScriptName'" :rules="[{required:true,message:$t('FcxWebScripts.ScriptName'),whitespace:true}]" :label="$t('FcxWebScripts.ScriptName')">
                                 <a-input v-model:value="PlanForm.model['ScriptName']" autocomplete="autocomplete" >
                                 </a-input>
                               </a-form-item>
                             </a-col>
                             <a-col :span="8">
-                              <a-form-item :name="'ScriptType'" :rules="[{type:'number',required:true,message:$t('ISMScripts.ScriptType'),whitespace:true}]" :label="$t('ISMScripts.ScriptType')">
+                              <a-form-item :name="'ScriptType'" :rules="[{type:'number',required:true,message:$t('FcxWebScripts.ScriptType'),whitespace:true}]" :label="$t('FcxWebScripts.ScriptType')">
                                 <a-select v-model:value="PlanForm.model['ScriptType']" autocomplete="autocomplete"  @change="chargeScriptType">
                                   <a-select-option :value="0" :key="0">
-                                    {{ $t('ISMScripts.ScriptAuto') }}</a-select-option>
+                                    {{ $t('FcxWebScripts.ScriptAuto') }}</a-select-option>
                                     <a-select-option :value="1" :key="1">
-                                      {{ $t('ISMScripts.ScriptHandle') }}</a-select-option>
+                                      {{ $t('FcxWebScripts.ScriptHandle') }}</a-select-option>
                                     </a-select>
                                   </a-form-item>
                                 </a-col>
                                 <template v-if="0==ScriptType">
                                   <a-col :span="8">
-                                    <a-form-item :name="'ScriptDelay'" :rules="[{required:false,message:$t('ISMScripts.ScriptDelay'),whitespace:true}]" :label="$t('ISMScripts.ScriptDelay')">
+                                    <a-form-item :name="'ScriptDelay'" :rules="[{required:false,message:$t('FcxWebScripts.ScriptDelay'),whitespace:true}]" :label="$t('FcxWebScripts.ScriptDelay')">
                                       <a-input v-model:value="PlanForm.model['ScriptDelay']" autocomplete="autocomplete" >
                                       </a-input>
                                     </a-form-item>
@@ -95,7 +95,7 @@
                               </a-row>
                               <a-row :gutter="16">
                                 <a-col :span="24">
-                                  <a-form-item :label="$t('ISMScripts.ScriptContent')" :tooltip="$t('status.tooltipFullscreen')">
+                                  <a-form-item :label="$t('FcxWebScripts.ScriptContent')" :tooltip="$t('status.tooltipFullscreen')">
                                     <template v-if="isCharge">
                                       <code-editor :editorValue="CodeContent" language="javascript" @input="changeTextarea">
                                       </code-editor>
@@ -109,7 +109,7 @@
                                 </a-row>
                                 <a-row :gutter="16">
                                   <a-col :span="24">
-                                    <a-form-item :name="'ScriptDes'" :rules="[{required:true,message:$t('ISMScripts.ScriptDes'),whitespace:true}]" :label="$t('ISMScripts.ScriptDes')">
+                                    <a-form-item :name="'ScriptDes'" :rules="[{required:true,message:$t('FcxWebScripts.ScriptDes'),whitespace:true}]" :label="$t('FcxWebScripts.ScriptDes')">
                                       <a-textarea v-model:value="PlanForm.model['ScriptDes']" autocomplete="autocomplete" >
                                       </a-textarea>
                                     </a-form-item>
@@ -118,7 +118,7 @@
                               </a-form>
                               <div class="drawer-footer-bar">
                                 <a-button class="u-margin-right-8px" type="danger" @click="CheckScript">
-                                  {{ $t('ISMScripts.ScriptCheck') }}</a-button>
+                                  {{ $t('FcxWebScripts.ScriptCheck') }}</a-button>
                                   <template v-if="!(isEdit)">
                                     <a-button class="u-margin-right-8px" type="primary" @click="AddScript()">
                                       {{ $t('TaskPlan.TaskAdd') }}</a-button>
@@ -210,77 +210,77 @@ function doSysScript(dataValue) {
   });
 }
 function DoDisableSysScript(resultValue, selectedValue) {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: resultValue,
       disable: void 0 === (selectedValue = selectedValue ? 0 : 1) ? 1 : selectedValue
     };
-  systemApi.disableScript(uuidRecord).then(function (responseSecondary?: DynamicValue) {
-    componentInstanceSecondary.settingLoading = false;
-    responseSecondary.data.code == 200 ? (__message.success(componentInstanceSecondary.$t("status.msgSuccess")), componentInstanceSecondary.settingVisible = false, componentInstanceSecondary.GetScriptList()) : __message.error(componentInstanceSecondary.$t(responseSecondary.data.msg));
+  systemApi.disableScript(uuidRecord).then(function (response) {
+    componentInstance.settingLoading = false;
+    response.data.code == 200 ? (__message.success(componentInstance.$t("status.msgSuccess")), componentInstance.settingVisible = false, componentInstance.GetScriptList()) : __message.error(componentInstance.$t(response.data.msg));
   }).catch(function (cellValue?: DynamicValue) {
-    componentInstanceSecondary.settingLoading = false;
-    __message.error(componentInstanceSecondary.$t("readData.SetFailed"));
+    componentInstance.settingLoading = false;
+    __message.error(componentInstance.$t("readData.SetFailed"));
   }).finally(function () {
-    componentInstanceSecondary.settingLoading = false;
+    componentInstance.settingLoading = false;
   });
 }
 function GetScriptList() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   __state.dataSource = [];
-  scriptApi.getScriptList().then(function (responseTertiary?: DynamicValue) {
-    componentInstanceTertiary.refIconLoading = false;
-    responseTertiary.data.code == 200 ? (componentInstanceTertiary.dataSource = responseTertiary.data.list, componentInstanceTertiary.addVisible = false) : responseTertiary.data.code == 2001 ? __message.error(componentInstanceTertiary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 2003 && __message.error(componentInstanceTertiary.$t("displayModel.AddModelFailed"), 3);
+  scriptApi.getScriptList().then(function (response) {
+    componentInstance.refIconLoading = false;
+    response.data.code == 200 ? (componentInstance.dataSource = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function AddScript() {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   __state.PlanForm.validateFields(function (payloadValue?: DynamicValue) {
     if (!payloadValue) {
       var scriptNameRecord: Record<string, DynamicValue> = {
-        ScriptName: componentInstanceQuaternary.PlanForm.getFieldValue("ScriptName"),
-        Delay: parseInt(componentInstanceQuaternary.PlanForm.getFieldValue("ScriptDelay")),
-        ScriptContent: componentInstanceQuaternary.CodeContent,
-        ScriptType: parseInt(componentInstanceQuaternary.PlanForm.getFieldValue("ScriptType")),
-        Description: componentInstanceQuaternary.PlanForm.getFieldValue("ScriptDes")
+        ScriptName: componentInstance.PlanForm.getFieldValue("ScriptName"),
+        Delay: parseInt(componentInstance.PlanForm.getFieldValue("ScriptDelay")),
+        ScriptContent: componentInstance.CodeContent,
+        ScriptType: parseInt(componentInstance.PlanForm.getFieldValue("ScriptType")),
+        Description: componentInstance.PlanForm.getFieldValue("ScriptDes")
       };
-      scriptApi.addScript(scriptNameRecord).then(function (responseQuaternary?: DynamicValue) {
-        responseQuaternary.data.code == 2002 ? (componentInstanceQuaternary.GetScriptList(), componentInstanceQuaternary.addVisible = false, __message.success(componentInstanceQuaternary.$t("ISMScripts.ScriptAddSuccess"), 3)) : __message.error(componentInstanceQuaternary.$t("ISMScripts.ScriptAddFailed"), 3);
+      scriptApi.addScript(scriptNameRecord).then(function (response) {
+        response.data.code == 2002 ? (componentInstance.GetScriptList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebScripts.ScriptAddSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebScripts.ScriptAddFailed"), 3);
       });
     }
   });
 }
 function EditScript() {
-  var componentInstanceQuinary = __state;
-  __state.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
-    if (!fieldValueSecondary) {
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        Uuid: componentInstanceQuinary.EditUUid,
+  var componentInstance = __state;
+  __state.PlanForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      var uuidRecord = {
+        Uuid: componentInstance.EditUUid,
         data: {
-          ScriptName: componentInstanceQuinary.PlanForm.getFieldValue("ScriptName"),
-          Delay: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("ScriptDelay")),
-          ScriptContent: componentInstanceQuinary.CodeContent,
-          ScriptType: parseInt(componentInstanceQuinary.PlanForm.getFieldValue("ScriptType")),
-          Description: componentInstanceQuinary.PlanForm.getFieldValue("ScriptDes")
+          ScriptName: componentInstance.PlanForm.getFieldValue("ScriptName"),
+          Delay: parseInt(componentInstance.PlanForm.getFieldValue("ScriptDelay")),
+          ScriptContent: componentInstance.CodeContent,
+          ScriptType: parseInt(componentInstance.PlanForm.getFieldValue("ScriptType")),
+          Description: componentInstance.PlanForm.getFieldValue("ScriptDes")
         }
       };
-      scriptApi.editScript(uuidRecordSecondary).then(function (responseQuinary?: DynamicValue) {
-        responseQuinary.data.code == 200 ? (componentInstanceQuinary.GetScriptList(), componentInstanceQuinary.addVisible = false, __message.success(componentInstanceQuinary.$t("ISMScripts.ScriptEditSuccess"), 3)) : __message.error(componentInstanceQuinary.$t("ISMScripts.ScriptEditFailed"), 3);
+      scriptApi.editScript(uuidRecord).then(function (response) {
+        response.data.code == 200 ? (componentInstance.GetScriptList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebScripts.ScriptEditSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebScripts.ScriptEditFailed"), 3);
       });
     }
   });
 }
 function GoToEdit(scriptTypeValue) {
-  var componentInstanceSenary = __state;
-  componentInstanceSenary.isCharge = false;
+  var componentInstance = __state;
+  componentInstance.isCharge = false;
   __state.isEdit = true;
   __state.ScriptType = scriptTypeValue.ScriptType;
   __state.addVisible = true;
-  componentInstanceSenary.EditUUid = scriptTypeValue.ScriptUuid;
-  componentInstanceSenary.CodeContent = scriptTypeValue.ScriptContent;
+  componentInstance.EditUUid = scriptTypeValue.ScriptUuid;
+  componentInstance.CodeContent = scriptTypeValue.ScriptContent;
   setTimeout(function () {
-    componentInstanceSenary.isCharge = true;
-    componentInstanceSenary.PlanForm.setFieldsValue({
+    componentInstance.isCharge = true;
+    componentInstance.PlanForm.setFieldsValue({
       ScriptName: scriptTypeValue.ScriptName,
       ScriptDelay: scriptTypeValue.Delay.toString(),
       ScriptType: scriptTypeValue.ScriptType,
@@ -292,32 +292,32 @@ function refresh() {
   __state.refIconLoading = true;
   __state.GetScriptList();
 }
-function ChargeTaskContent(fieldValueTertiary) {
-  __state.TaskContent = fieldValueTertiary;
+function ChargeTaskContent(fieldValue) {
+  __state.TaskContent = fieldValue;
 }
-function deleteRecord(fieldValueQuaternary) {
-  var componentInstanceSeptenary = __state,
+function deleteRecord(fieldValue) {
+  var componentInstance = __state,
     scriptUuidRecord: Record<string, DynamicValue> = {
-      ScriptUuid: fieldValueQuaternary
+      ScriptUuid: fieldValue
     };
-  scriptApi.delScript(scriptUuidRecord).then(function (responseSenary?: DynamicValue) {
-    responseSenary.data.code == 200 ? (componentInstanceSeptenary.GetScriptList(), componentInstanceSeptenary.addVisible = false, __message.success(componentInstanceSeptenary.$t("ISMScripts.ScriptDelSuccess"), 3)) : __message.error(componentInstanceSeptenary.$t("ISMScripts.ScriptDelFailed"), 3);
+  scriptApi.delScript(scriptUuidRecord).then(function (response) {
+    response.data.code == 200 ? (componentInstance.GetScriptList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebScripts.ScriptDelSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebScripts.ScriptDelFailed"), 3);
   });
 }
 function CheckScript() {
-  var componentInstanceOctonary = __state,
-    scriptRecordSecondary: Record<string, DynamicValue> = {
-      Script: componentInstanceOctonary.CodeContent
+  var componentInstance = __state,
+    scriptRecord = {
+      Script: componentInstance.CodeContent
     };
-  scriptApi.checkScript(scriptRecordSecondary).then(function (responseSeptenary?: DynamicValue) {
-    responseSeptenary.data.code < 0 ? __message.error(responseSeptenary.data.msg, 3) : __message.success(componentInstanceOctonary.$t("ISMScripts.ScriptCheckResult") + responseSeptenary.data.msg, 3);
+  scriptApi.checkScript(scriptRecord).then(function (response) {
+    response.data.code < 0 ? __message.error(response.data.msg, 3) : __message.success(componentInstance.$t("FcxWebScripts.ScriptCheckResult") + response.data.msg, 3);
   });
 }
 function formatDate(itemValue) {
   return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-function TaskPlanFilters(currentFieldValue, taskExecPlanListValue) {
-  for (var localValue = currentFieldValue, textPayload = "", derivedList = (localValue = localValue.split(" "))[5].split(","), numericValue = 0; numericValue < derivedList.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < taskExecPlanListValue.TaskExecPlanList.length; numericValueSecondary++) parseInt(derivedList[numericValue]) == taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].value && (textPayload = textPayload + taskExecPlanListValue.$t(taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].name) + ",");
+function TaskPlanFilters(fieldValue, taskExecPlanListValue) {
+  for (var localValue = fieldValue, textPayload = "", derivedList = (localValue = localValue.split(" "))[5].split(","), numericValue = 0; numericValue < derivedList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < taskExecPlanListValue.TaskExecPlanList.length; numericValue2++) parseInt(derivedList[numericValue]) == taskExecPlanListValue.TaskExecPlanList[numericValue2].value && (textPayload = textPayload + taskExecPlanListValue.$t(taskExecPlanListValue.TaskExecPlanList[numericValue2].name) + ",");
   return textPayload = textPayload + localValue[2] + ":" + localValue[1] + ":" + localValue[0];
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -393,26 +393,26 @@ advanced.value = true;
 refIconLoading.value = false;
 columns.value = [{
   width: "10%",
-  slotName: "ISMScripts.ScriptName",
+  slotName: "FcxWebScripts.ScriptName",
   scopedSlots: {
     customRender: "ScriptName",
-    title: "ISMScripts.ScriptName"
+    title: "FcxWebScripts.ScriptName"
   },
   dataIndex: "ScriptName"
 }, {
-  slotName: "ISMScripts.ScriptType",
+  slotName: "FcxWebScripts.ScriptType",
   width: "10%",
   scopedSlots: {
     customRender: "ScriptType",
-    title: "ISMScripts.ScriptType"
+    title: "FcxWebScripts.ScriptType"
   },
   dataIndex: "ScriptType"
 }, {
-  slotName: "ISMScripts.ScriptDes",
+  slotName: "FcxWebScripts.ScriptDes",
   width: "30%",
   scopedSlots: {
     customRender: "Description",
-    title: "ISMScripts.ScriptDes"
+    title: "FcxWebScripts.ScriptDes"
   },
   dataIndex: "Description"
 }, {
@@ -444,4 +444,4 @@ __onActivated(function () {
   __state.GetScriptList();
 })();
 defineExpose(__state);</script>
-<style src="@/styles/views/ops/IsmScripts.css"></style>
+<style src="@/styles/views/ops/FcxWebScripts.css"></style>

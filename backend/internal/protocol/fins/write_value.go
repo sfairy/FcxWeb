@@ -1,4 +1,4 @@
-// Package fins —— ISMServer 逆向还原（write_Value.go）。
+// Package fins —— FcxWeb 逆向还原（write_Value.go）。
 //
 // 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 protocol/fins.FinsCtl.*）：
 //

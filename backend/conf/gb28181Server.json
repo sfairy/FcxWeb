@@ -17,7 +17,7 @@
   "httpFlvPrefix": "/gb28181/hdl/",
   "cascade": {
     "enable": true,
-    "name": "ISM级联平台",
+    "name": "FcxWeb级联平台",
     "manufacturer": "sssddd  ddd顶顶顶顶发的 ",
     "parentId": "35020000002000000001",
     "parentIp": "192.168.129.130",

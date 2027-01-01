@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（TransportTcp.go）。
+// Package comli —— FcxWeb 逆向还原（TransportTcp.go）。
 // COMLI 协议 TCP 承载：长度前缀帧的收发。
 package comli
 

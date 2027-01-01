@@ -1,4 +1,4 @@
-// Package models —— ISMServer 逆向还原（角色 / 权限）。
+// Package models —— FcxWeb 逆向还原（角色 / 权限）。
 // 依据: legacy/analysis/symbols.json（pclntab 确证 models.FindUserPermission、FindUserMenuPermission、
 // FindUserDevicePermissionList、ParseRoleOperationPermission、ParseRoleDevicePermission、
 // UpdateSystemRoleAllPermission、UpdateSystemRoleDevicePermission、FlattenOperationPermission、

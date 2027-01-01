@@ -1,4 +1,4 @@
-// Package videoServer —— ISMServer 逆向还原（LocalCamera.go）。
+// Package videoServer —— FcxWeb 逆向还原（LocalCamera.go）。
 package videoserver
 
 import (

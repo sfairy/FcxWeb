@@ -433,12 +433,12 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     var joinedText = selectedValue.slice(0, 6).map(function (entryItem?: Value) {
         return entryItem.label || entryItem.name;
       }).join("、"),
-      selectedValueSecondary = selectedValue.length > 6 ? __state.$t("customReport.designerAiContextMore", {
+      endpointMap = selectedValue.length > 6 ? __state.$t("customReport.designerAiContextMore", {
         count: selectedValue.length - 6
       }) : "";
     return __state.$t("customReport.designerAiContextValue", {
       count: selectedValue.length,
-      fields: joinedText + selectedValueSecondary
+      fields: joinedText + endpointMap
     });
   });
   const aiPlanCellCount = __computed(function () {
@@ -453,16 +453,16 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     return 0;
   });
   const aiPlanLayoutText = __computed(function () {
-    var selectedValueTertiary = __state.aiPlan && __state.aiPlan.layout;
-    if (!selectedValueTertiary) return "";
+    var selectedValue = __state.aiPlan && __state.aiPlan.layout;
+    if (!selectedValue) return "";
     var normalizedText = String(__state.$i18n && __getLocale() || "CN").toUpperCase(),
-      computedValueSecondary = normalizedText.indexOf("CN") === 0,
-      selectedValueQuaternary = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
+      computedValue = normalizedText.indexOf("CN") === 0,
+      selectedValue2 = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
     return ({
-      rows: selectedValueQuaternary ? "時間縱向明細" : computedValueSecondary ? "时间纵向明细" : "Row detail",
-      matrix: selectedValueQuaternary ? "橫向時間矩陣" : computedValueSecondary ? "横向时间矩阵" : "Time matrix",
-      panel: selectedValueQuaternary ? "單值看板" : computedValueSecondary ? "单值看板" : "Value panel"
-    } as Record<string, Value>)[selectedValueTertiary] || selectedValueTertiary;
+      rows: selectedValue2 ? "時間縱向明細" : computedValue ? "时间纵向明细" : "Row detail",
+      matrix: selectedValue2 ? "橫向時間矩陣" : computedValue ? "横向时间矩阵" : "Time matrix",
+      panel: selectedValue2 ? "單值看板" : computedValue ? "单值看板" : "Value panel"
+    } as Record<string, Value>)[selectedValue] || selectedValue;
   });
   const aiPlanChartCount = __computed(function () {
     return __state.aiPlan && Array.isArray(__state.aiPlan.charts) ? __state.aiPlan.charts.length : 0;
@@ -492,25 +492,25 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
       "点位取值": __state.$t("customReport.formulaGroupTagValue"),
       "其他": __state.$t("customReport.formulaGroupOther")
     };
-    return itemList.map(function (entryItemSecondary?: Value) {
-      return mergeRecords(mergeRecords({}, entryItemSecondary), {}, {
-        group: itemRecord[entryItemSecondary.group] || entryItemSecondary.group
+    return itemList.map(function (entryItem) {
+      return mergeRecords(mergeRecords({}, entryItem), {}, {
+        group: itemRecord[entryItem.group] || entryItem.group
       });
     });
   });
   const catalogTextMap = __computed(function () {
     var resultRecord: Value = {};
-    return itemList.forEach(function (entryItemTertiary?: Value) {
-      return entryItemTertiary.items.forEach(function (entryItemQuaternary?: Value) {
-        resultRecord[entryItemQuaternary.syntax] = "".concat(entryItemQuaternary.name, " ").concat(entryItemQuaternary.desc, " ").concat(entryItemQuaternary.syntax).toLowerCase();
+    return itemList.forEach(function (entryItem) {
+      return entryItem.items.forEach(function (entryItem) {
+        resultRecord[entryItem.syntax] = "".concat(entryItem.name, " ").concat(entryItem.desc, " ").concat(entryItem.syntax).toLowerCase();
       });
     }), resultRecord;
   });
   const selectedFormulaDoc = __computed(function () {
-    for (var componentInstance = __state, numericValue = 0, currentFieldValueSecondary = itemList; numericValue < currentFieldValueSecondary.length; numericValue++) {
-      var numericValueValue = currentFieldValueSecondary[numericValue],
-        findValue = numericValueValue.items.find(function (entryItemQuinary?: Value) {
-          return entryItemQuinary.syntax === componentInstance.formulaDraft;
+    for (var componentInstance = __state, numericValue = 0, fieldValue = itemList; numericValue < fieldValue.length; numericValue++) {
+      var numericValueValue = fieldValue[numericValue],
+        findValue = numericValueValue.items.find(function (entryItem) {
+          return entryItem.syntax === componentInstance.formulaDraft;
         });
       if (findValue) return mergeRecords(mergeRecords({}, findValue), {}, {
         group: __state.translateFormulaGroup(numericValueValue.group),
@@ -523,22 +523,22 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     return __state.selectedFormulaDoc ? __state.adaptFormulaRows(__state.selectedFormulaDoc.syntax) : "";
   });
   const filteredFields = __computed(function () {
-    var normalizedTextSecondary = __state.fieldSearch.trim().toLowerCase();
-    return normalizedTextSecondary ? __state.fields.filter(function (entryItemSenary?: Value) {
-      return "".concat(entryItemSenary.label || "", " ").concat(entryItemSenary.name || "").toLowerCase().includes(normalizedTextSecondary);
+    var normalizedText = __state.fieldSearch.trim().toLowerCase();
+    return normalizedText ? __state.fields.filter(function (entryItem) {
+      return "".concat(entryItem.label || "", " ").concat(entryItem.name || "").toLowerCase().includes(normalizedText);
     }) : __state.fields;
   });
   const numericFields = __computed(function () {
-    return __state.fields.filter(function (entryItemSeptenary?: Value) {
-      return ["number", "numeric", "integer", "float"].includes(String(entryItemSeptenary.type).toLowerCase());
+    return __state.fields.filter(function (entryItem) {
+      return ["number", "numeric", "integer", "float"].includes(String(entryItem.type).toLowerCase());
     });
   });
   const datasetLabel = __computed(function () {
-    var componentInstanceSecondary = __state,
-      findValueSecondary = __state.datasets.find(function (entryItemOctonary?: Value) {
-        return entryItemOctonary.name === componentInstanceSecondary.dataset;
+    var componentInstance = __state,
+      findValue = __state.datasets.find(function (entryItem) {
+        return entryItem.name === componentInstance.dataset;
       });
-    return findValueSecondary ? findValueSecondary.label || findValueSecondary.name : __state.dataset;
+    return findValue ? findValue.label || findValue.name : __state.dataset;
   });
   const isExternalDataset = __computed(function () {
     return String(__state.dataset || "").startsWith("external:");
@@ -593,7 +593,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function translateFormulaGroup(itemValue: Value) {
     return reportDesignerPanelMod.translateFormulaGroup.apply(__state, arguments as Value);
   }
-    function translateFormulaDesc(currentFieldValue: Value, fieldValue: Value) {
+    function translateFormulaDesc(fieldValue2, fieldValue: Value) {
     return reportDesignerPanelMod.translateFormulaDesc.apply(__state, arguments as Value);
   }
     function savePanelLayout() {
@@ -614,13 +614,13 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function stopPanelResize() {
     return reportDesignerPanelMod.stopPanelResize.apply(__state, arguments as Value);
   }
-    function handleDesignerMenu(recordItemSecondary: Value) {
+    function handleDesignerMenu(recordItem) {
     return reportDesignerPanelMod.handleDesignerMenu.apply(__state, arguments as Value);
   }
     function initializeDesigner() {
     return reportDesignerPanelMod.initializeDesigner.apply(__state, arguments as Value);
   }
-    function load(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function load() {
     return reportDesignerPanelMod.load.apply(__state, arguments as Value);
   }
     function normaliseParameters(filterValue: Value) {
@@ -701,7 +701,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function saveScheme() {
     return reportDesignerDatasetsMod.saveScheme.apply(__state, arguments as Value);
   }
-    function removeScheme(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function removeScheme() {
     return reportDesignerDatasetsMod.removeScheme.apply(__state, arguments as Value);
   }
     function onDataSourcesChanged() {
@@ -710,10 +710,10 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function pruneConditionRules() {
     return reportDesignerDatasetsMod.pruneConditionRules.apply(__state, arguments as Value);
   }
-    function applyExternalFields(fieldValueSecondary: Value) {
+    function applyExternalFields(fieldValue) {
     return reportDesignerDatasetsMod.applyExternalFields.apply(__state, arguments as Value);
   }
-    function mountEditor(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function mountEditor() {
     return reportDesignerDatasetsMod.mountEditor.apply(__state, arguments as Value);
   }
     function changeDataset() {
@@ -725,22 +725,22 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function runDatasetQuery() {
     return reportDesignerDatasetsMod.runDatasetQuery.apply(__state, arguments as Value);
   }
-    function updatePreviewTransform(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function updatePreviewTransform() {
     return reportDesignerDatasetsMod.updatePreviewTransform.apply(__state, arguments as Value);
   }
     function invalidatePreview() {
     return reportDesignerDatasetsMod.invalidatePreview.apply(__state, arguments as Value);
   }
-    function insertField(fieldValueSeptenary: Value) {
+    function insertField(fieldValue) {
     return reportDesignerDatasetsMod.insertField.apply(__state, arguments as Value);
   }
     function insertFormula() {
     return reportDesignerDatasetsMod.insertFormula.apply(__state, arguments as Value);
   }
-    function adaptFormulaRows(fieldValueOctonary: Value) {
+    function adaptFormulaRows(fieldValue) {
     return reportDesignerDatasetsMod.adaptFormulaRows.apply(__state, arguments as Value);
   }
-    function filterCatalogOption(fieldValueNonary: Value, componentOptionsValue: Value) {
+    function filterCatalogOption(fieldValue, componentOptionsValue: Value) {
     return reportDesignerDatasetsMod.filterCatalogOption.apply(__state, arguments as Value);
   }
     function freezeRows() {
@@ -782,7 +782,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function restoreVersion(recordEntry: Value) {
     return reportDesignerActionsMod.restoreVersion.apply(__state, arguments as Value);
   }
-    function formatDate(fieldValueDenary: Value) {
+    function formatDate(fieldValue) {
     return reportDesignerActionsMod.formatDate.apply(__state, arguments as Value);
   }
     function backToList() {
@@ -812,7 +812,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function openImageImport() {
     return reportDesignerAiMod.openImageImport.apply(__state, arguments as Value);
   }
-    function insertImageFile(eventSecondary: Value) {
+    function insertImageFile(event) {
     return reportDesignerAiMod.insertImageFile.apply(__state, arguments as Value);
   }
     function scheduleRefresh() {
@@ -822,22 +822,22 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     return reportDesignerActionsMod.clearRefreshTimer.apply(__state, arguments as Value);
   }
   function preview() {
-    var componentInstanceMapped = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueFallback() {
-      var currentFieldValueQuaternaryEntry: Value, currentFieldValueQuaternaryRecord: Value;
-      return getTaskRuntime().wrap(function (loopCursorExtended?: Value) {
-        for (;;) switch (loopCursorExtended.prev = loopCursorExtended.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueEntry, fieldValueRecord;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorExtended.next = 2, componentInstanceMapped.save();
+            return loopCursor.next = 2, componentInstance.save();
           case 2:
-            loopCursorExtended.sent && (currentFieldValueQuaternaryEntry = {
-              path: "/CustomReportPreview/".concat(componentInstanceMapped.report.uuid)
-            }, (currentFieldValueQuaternaryRecord = window.open("about:blank", "_blank")) && (currentFieldValueQuaternaryRecord.opener = null), currentFieldValueQuaternaryRecord && !currentFieldValueQuaternaryRecord.closed ? currentFieldValueQuaternaryRecord.location.replace(componentInstanceMapped.$router.resolve(currentFieldValueQuaternaryEntry).href) : componentInstanceMapped.$router.push(currentFieldValueQuaternaryEntry));
+            loopCursor.sent && (fieldValueEntry = {
+              path: "/CustomReportPreview/".concat(componentInstance.report.uuid)
+            }, (fieldValueRecord = window.open("about:blank", "_blank")) && (fieldValueRecord.opener = null), fieldValueRecord && !fieldValueRecord.closed ? fieldValueRecord.location.replace(componentInstance.$router.resolve(fieldValueEntry).href) : componentInstance.$router.push(fieldValueEntry));
           case 4:
           case "end":
-            return loopCursorExtended.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueFallback);
+      }, resolveValue);
     }))();
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

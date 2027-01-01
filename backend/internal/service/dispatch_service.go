@@ -1,4 +1,4 @@
-// Package service —— ISMServer 业务编排层。
+// Package service —— FcxWeb 业务编排层。
 //
 // Task 5 分层：把控制器里的纯业务逻辑（值归一化、参数查找、树组装）从 controllers
 // 包下沉到本包。分发链与 HTTP 响应仍留在 controllers（见 SubTask 5.4 风险闸门）。

@@ -110,16 +110,16 @@ func (WebComponentController *WebComponentController) projectUUID() string {
 	return controllerProjectUUID(&WebComponentController.Controller)
 }
 
-func (ISMSystem *ISMSystem) aiHelpRunDataQuery(answer string) string {
+func (FcxWebSystem *FcxWebSystem) aiHelpRunDataQuery(answer string) string {
 	return aiHelpRunDataQuery(answer)
 }
 
-func (ISMSystem *ISMSystem) aiHelpSecondPass(question string, firstAnswer string, images []string) (string, error) {
+func (FcxWebSystem *FcxWebSystem) aiHelpSecondPass(question string, firstAnswer string, images []string) (string, error) {
 	return aiHelpSecondPass(question, firstAnswer, images)
 }
 
-func (ISMSystem *ISMSystem) checkRoleAdmin(role string) bool {
-	claims := middleware.GetClaims(ISMSystem.Ctx.Request)
+func (FcxWebSystem *FcxWebSystem) checkRoleAdmin(role string) bool {
+	claims := middleware.GetClaims(FcxWebSystem.Ctx.Request)
 	if claims != nil {
 		return claims.Admin || strings.EqualFold(claims.Role, "admin") || strings.EqualFold(role, "admin")
 	}

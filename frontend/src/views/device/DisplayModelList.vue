@@ -186,13 +186,13 @@ const visible = __ref(undefined);
 const listIndex = __ref(undefined);
 const pagination = __ref(undefined);
 const modelList = __ref(undefined);
-function filterOption(fieldValueSecondary, descriptionValue) {
-  return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
+function filterOption(fieldValue, descriptionValue) {
+  return descriptionValue.description.indexOf(fieldValue) > -1;
 }
-function handleChange(itemValue, currentFieldValue, lengthValue) {
+function handleChange(itemValue, fieldValue, lengthValue) {
   __state.targetKeys = [];
-  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < __state.UserList.length; numericValueSecondary++) lengthValue[numericValue] == __state.UserList[numericValueSecondary].key && itemList.push(__state.UserList[numericValueSecondary]);
-  "right" == currentFieldValue ? __state.AddModelUser(itemList) : "left" == currentFieldValue && __state.DelModelUser(itemList);
+  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValue2 = 0; numericValue2 < __state.UserList.length; numericValue2++) lengthValue[numericValue] == __state.UserList[numericValue2].key && itemList.push(__state.UserList[numericValue2]);
+  "right" == fieldValue ? __state.AddModelUser(itemList) : "left" == fieldValue && __state.DelModelUser(itemList);
   __state.targetKeys = itemValue;
 }
 function ShowModelUser(fieldValue) {
@@ -219,12 +219,12 @@ function SystemUserList() {
   __state.messageShowLoad = true;
   userAuthApi.systemDisplayUserList().then(function (response?: DynamicValue) {
     var displayUsers = Array.isArray(response?.data?.List) ? response.data.List : [];
-    if (response?.data?.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < displayUsers.length; numericValueTertiary++) {
+    if (response?.data?.code == 0) for (var numericValue = 0; numericValue < displayUsers.length; numericValue++) {
       var entityRecord: Record<string, DynamicValue> = {
-        key: numericValueTertiary.toString(),
-        title: displayUsers[numericValueTertiary].name,
-        uuid: displayUsers[numericValueTertiary].uuid,
-        Username: displayUsers[numericValueTertiary].Username,
+        key: numericValue.toString(),
+        title: displayUsers[numericValue].name,
+        uuid: displayUsers[numericValue].uuid,
+        Username: displayUsers[numericValue].Username,
         chosen: 2 * Math.random() > 1
       };
       componentInstance.UserList.push(entityRecord);
@@ -252,23 +252,23 @@ function openRuntimeDownloadModal(cellValue) {
   __state.discoverRuntimeDevices();
 }
 function discoverRuntimeDevices() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   __state.runtimeSearching = true;
-  displayModelApi.discoverLvglRuntimeDevices({}).then(function (responseSecondary?: DynamicValue) {
-    var selectedValue = responseSecondary.data.devices || responseSecondary.data.Devices || [];
-    componentInstanceSecondary.runtimeDevices = selectedValue;
+  displayModelApi.discoverLvglRuntimeDevices({}).then(function (response) {
+    var selectedValue = response.data.devices || response.data.Devices || [];
+    componentInstance.runtimeDevices = selectedValue;
     var derivedList = selectedValue.map(function (entryItem?: DynamicValue) {
       return entryItem.ip;
     });
-    componentInstanceSecondary.runtimeSelectedKeys = componentInstanceSecondary.runtimeSelectedKeys.filter(function (entryItemSecondary?: DynamicValue) {
-      return -1 !== derivedList.indexOf(entryItemSecondary);
+    componentInstance.runtimeSelectedKeys = componentInstance.runtimeSelectedKeys.filter(function (entryItem) {
+      return -1 !== derivedList.indexOf(entryItem);
     });
-    selectedValue.length === 1 && componentInstanceSecondary.runtimeSelectedKeys.length === 0 && (componentInstanceSecondary.runtimeSelectedKeys = [selectedValue[0].ip]);
+    selectedValue.length === 1 && componentInstance.runtimeSelectedKeys.length === 0 && (componentInstance.runtimeSelectedKeys = [selectedValue[0].ip]);
     selectedValue.length === 0 && __message.warning("未搜索到在线的LVGL运行时板子", 3);
   }).catch(function () {
     __message.error("搜索LVGL运行时板子失败", 3);
   }).finally(function () {
-    componentInstanceSecondary.runtimeSearching = false;
+    componentInstance.runtimeSearching = false;
   });
 }
 function onRuntimeDeviceSelect(rowValue) {
@@ -276,18 +276,18 @@ function onRuntimeDeviceSelect(rowValue) {
 }
 function downloadRuntimeApp() {
   if (__state.runtimeDownloadApp && __state.runtimeDownloadApp.uuid) {
-    var derivedListSecondary = __state.runtimeSelectedKeys.slice();
-    if (derivedListSecondary.length !== 0) {
+    var derivedList = __state.runtimeSelectedKeys.slice();
+    if (derivedList.length !== 0) {
       if (__state.runtimeCredential.username && __state.runtimeCredential.password) {
-        var componentInstanceTertiary = __state,
-          selectedValueSecondary = __state.$store && __state.$store.state && __state.$store.state.setting && __state.$store.state.setting.lang || "CN",
-          derivedListTertiary = derivedListSecondary.map(function (entryItemTertiary?: DynamicValue) {
+        var componentInstance = __state,
+          endpointMap = __state.$store && __state.$store.state && __state.$store.state.setting && __state.$store.state.setting.lang || "CN",
+          derivedList2 = derivedList.map(function (entryItem) {
             return displayModelApi.downloadDisplayModelToRuntime({
-              displayUid: componentInstanceTertiary.runtimeDownloadApp.uuid,
-              targetIp: entryItemTertiary,
-              username: componentInstanceTertiary.runtimeCredential.username,
-              password: componentInstanceTertiary.runtimeCredential.password,
-              language: selectedValueSecondary
+              displayUid: componentInstance.runtimeDownloadApp.uuid,
+              targetIp: entryItem,
+              username: componentInstance.runtimeCredential.username,
+              password: componentInstance.runtimeCredential.password,
+              language: endpointMap
             });
           });
         __state.runtimeDownloading = true;
@@ -295,17 +295,17 @@ function downloadRuntimeApp() {
           content: "正在下载/升级LVGL运行时...",
           duration: 0
         });
-        Promise.all(derivedListTertiary).then(function (findValue?: DynamicValue) {
+        Promise.all(derivedList2).then(function (findValue?: DynamicValue) {
           __message.destroy();
-          var findValueSecondary = findValue.find(function (entryItemQuaternary?: DynamicValue) {
-            return entryItemQuaternary.data.code != 200;
+          var findValue2 = findValue.find(function (entryItem) {
+            return entryItem.data.code != 200;
           });
-          findValueSecondary ? __message.error(findValueSecondary.data.msg || "下载/升级LVGL运行时失败", 3) : (componentInstanceTertiary.runtimeDownloadVisible = false, __message.success("已下载/升级LVGL运行时", 3));
+          findValue2 ? __message.error(findValue2.data.msg || "下载/升级LVGL运行时失败", 3) : (componentInstance.runtimeDownloadVisible = false, __message.success("已下载/升级LVGL运行时", 3));
         }).catch(function () {
           __message.destroy();
           __message.error("下载/升级LVGL运行时失败", 3);
         }).finally(function () {
-          componentInstanceTertiary.runtimeDownloading = false;
+          componentInstance.runtimeDownloading = false;
         });
       } else __message.error("请输入运行账号和密码", 3);
     } else __message.error("请选择要下载的LVGL运行时板子", 3);
@@ -322,29 +322,29 @@ function doWhat(payloadValue) {
   __state.isEditStatus == 0 ? __state.addModel(payloadValue) : __state.editModel();
 }
 function addModel(event) {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  __state.AddModelForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
-    if (!fieldValueTertiary) {
-      var entityRecordSecondary: Record<string, DynamicValue> = {
-          name: componentInstanceQuaternary.AddModelForm.getFieldValue("name"),
-          description: componentInstanceQuaternary.AddModelForm.getFieldValue("description"),
+  __state.AddModelForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      var entityRecord = {
+          name: componentInstance.AddModelForm.getFieldValue("name"),
+          description: componentInstance.AddModelForm.getFieldValue("description"),
           DisplayType: 1
         },
-        currentFieldValueSecondary = componentInstanceQuaternary;
-      displayModelApi.displayModelAdd(entityRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 4002 ? (currentFieldValueSecondary.getModelList(), currentFieldValueSecondary.visible = false, __message.success(currentFieldValueSecondary.$t("displayModel.AddModelSuccess"), 3)) : responseTertiary.data.code == 4001 ? __message.error(currentFieldValueSecondary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 4003 ? __message.error(currentFieldValueSecondary.$t("displayModel.AddModelFailed"), 3) : responseTertiary.data.code == 4005 && __message.error(currentFieldValueSecondary.$t("displayModel.AppOutCount"), 3);
+        fieldValue2 = componentInstance;
+      displayModelApi.displayModelAdd(entityRecord).then(function (response) {
+        response.data.code == 4002 ? (fieldValue2.getModelList(), fieldValue2.visible = false, __message.success(fieldValue2.$t("displayModel.AddModelSuccess"), 3)) : response.data.code == 4001 ? __message.error(fieldValue2.$t("displayModel.ModelExist"), 3) : response.data.code == 4003 ? __message.error(fieldValue2.$t("displayModel.AddModelFailed"), 3) : response.data.code == 4005 && __message.error(fieldValue2.$t("displayModel.AppOutCount"), 3);
       });
     }
   });
 }
-function showEditModel(recordItem, fieldValueQuaternary) {
+function showEditModel(recordItem, fieldValue) {
   __state.visible = true;
   __state.isEditStatus = 1;
-  __state.editIndex = fieldValueQuaternary;
-  var componentInstanceQuinary = __state;
+  __state.editIndex = fieldValue;
+  var componentInstance = __state;
   setTimeout(function () {
-    componentInstanceQuinary.AddModelForm.setFieldsValue({
+    componentInstance.AddModelForm.setFieldsValue({
       name: recordItem.name,
       uuid: recordItem.uuid,
       description: recordItem.description
@@ -352,111 +352,111 @@ function showEditModel(recordItem, fieldValueQuaternary) {
   }, 300);
 }
 function editModel() {
-  var componentInstanceSenary = __state;
-  __state.AddModelForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
-    if (!fieldValueQuinary) {
+  var componentInstance = __state;
+  __state.AddModelForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-          uuid: componentInstanceSenary.AddModelForm.getFieldValue("uuid"),
+          uuid: componentInstance.AddModelForm.getFieldValue("uuid"),
           updateData: {
-            name: componentInstanceSenary.AddModelForm.getFieldValue("name"),
-            description: componentInstanceSenary.AddModelForm.getFieldValue("description")
+            name: componentInstance.AddModelForm.getFieldValue("name"),
+            description: componentInstance.AddModelForm.getFieldValue("description")
           }
         },
-        currentFieldValueTertiary = componentInstanceSenary;
-      displayModelApi.displayModelEdit(uuidRecord).then(function (responseQuaternary?: DynamicValue) {
-        if (responseQuaternary.data.code == 200) {
-          currentFieldValueTertiary.visible = false;
-          for (var numericValueQuaternary = 0; numericValueQuaternary < currentFieldValueTertiary.modelList.length; numericValueQuaternary++) if (currentFieldValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
-            currentFieldValueTertiary.modelList[numericValueQuaternary].name = uuidRecord.updateData.name;
-            currentFieldValueTertiary.modelList[numericValueQuaternary].description = uuidRecord.updateData.description;
+        fieldValue2 = componentInstance;
+      displayModelApi.displayModelEdit(uuidRecord).then(function (response) {
+        if (response.data.code == 200) {
+          fieldValue2.visible = false;
+          for (var numericValue = 0; numericValue < fieldValue2.modelList.length; numericValue++) if (fieldValue2.modelList[numericValue].uuid == uuidRecord.uuid) {
+            fieldValue2.modelList[numericValue].name = uuidRecord.updateData.name;
+            fieldValue2.modelList[numericValue].description = uuidRecord.updateData.description;
             break;
           }
-          __message.success(currentFieldValueTertiary.$t("displayModel.EditModelSuccess"), 3);
-        } else responseQuaternary.data.code == 4001 ? __message.error(currentFieldValueTertiary.$t("displayModel.ModelExist"), 3) : responseQuaternary.data.code == 500 && __message.error(currentFieldValueTertiary.$t("displayModel.EditModelFailed"), 3);
+          __message.success(fieldValue2.$t("displayModel.EditModelSuccess"), 3);
+        } else response.data.code == 4001 ? __message.error(fieldValue2.$t("displayModel.ModelExist"), 3) : response.data.code == 500 && __message.error(fieldValue2.$t("displayModel.EditModelFailed"), 3);
       });
     }
   });
 }
-function DelModelUser(lengthValueSecondary) {
-  var componentInstanceSeptenary = __state,
+function DelModelUser(lengthValue) {
+  var componentInstance = __state,
     secondaryUuidList: DynamicValue[] = [];
   __state.messageShowLoad = true;
-  for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) secondaryUuidList.push(lengthValueSecondary[numericValueQuinary].uuid);
+  for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) secondaryUuidList.push(lengthValue[numericValue].uuid);
   var displayuuidRecord: Record<string, DynamicValue> = {
     displayuuid: __state.selectDisplayUuid,
     users: secondaryUuidList
   };
   displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
-    componentInstanceSeptenary.messageShowLoad = false;
-    componentInstanceSeptenary.refIconLoading = false;
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
-function AddModelUser(fieldValueSeptenary) {
-  var componentInstanceOctonary = __state,
-    displayuuidRecordSecondary: Record<string, DynamicValue> = {
+function AddModelUser(fieldValue) {
+  var componentInstance = __state,
+    displayuuidRecord = {
       displayuuid: __state.selectDisplayUuid,
-      users: fieldValueSeptenary
+      users: fieldValue
     };
   __state.messageShowLoad = true;
-  displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function () {
-    componentInstanceOctonary.messageShowLoad = false;
-    componentInstanceOctonary.refIconLoading = false;
+  displayModelApi.modelAddUser(displayuuidRecord).finally(function () {
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
-function GetDisplayModelUser(fieldValueNonary) {
-  var componentInstanceNonary = __state,
-    displayuuidRecordTertiary: Record<string, DynamicValue> = {
+function GetDisplayModelUser(fieldValue) {
+  var componentInstance = __state,
+    displayuuidRecord = {
       displayuuid: __state.selectDisplayUuid
     };
   __state.messageShowLoad = true;
-  displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuinary?: DynamicValue) {
-    if (responseQuinary?.data?.code == 200) {
-      var modelUsers = Array.isArray(responseQuinary.data.List) ? responseQuinary.data.List : [];
-      var knownUsers = Array.isArray(componentInstanceNonary.UserList) ? componentInstanceNonary.UserList : [];
-      for (var numericValueSenary = 0; numericValueSenary < modelUsers.length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < knownUsers.length; numericValueSeptenary++) modelUsers[numericValueSenary].suuid == knownUsers[numericValueSeptenary].uuid && componentInstanceNonary.targetKeys.push(knownUsers[numericValueSeptenary].key);
+  displayModelApi.getModelUsers(displayuuidRecord).then(function (response) {
+    if (response?.data?.code == 200) {
+      var modelUsers = Array.isArray(response.data.List) ? response.data.List : [];
+      var knownUsers = Array.isArray(componentInstance.UserList) ? componentInstance.UserList : [];
+      for (var numericValue = 0; numericValue < modelUsers.length; numericValue++) for (var numericValue2 = 0; numericValue2 < knownUsers.length; numericValue2++) modelUsers[numericValue].suuid == knownUsers[numericValue2].uuid && componentInstance.targetKeys.push(knownUsers[numericValue2].key);
     }
   }).finally(function () {
-    componentInstanceNonary.messageShowLoad = false;
-    componentInstanceNonary.refIconLoading = false;
+    componentInstance.messageShowLoad = false;
+    componentInstance.refIconLoading = false;
   });
 }
-function delModel(fieldValueAuxiliary, fieldValueAlternate) {
-  var componentInstanceDenary = __state;
+function delModel(fieldValue, fieldValue2) {
+  var componentInstance = __state;
   __confirm({
-    title: componentInstanceDenary.$t("displayModel.DelModelConfirm"),
-    okText: componentInstanceDenary.$t("displayModel.ConfirmOk"),
+    title: componentInstance.$t("displayModel.DelModelConfirm"),
+    okText: componentInstance.$t("displayModel.ConfirmOk"),
     onOk: function () {
       var displayUidRecord: Record<string, DynamicValue> = {
-        displayUid: fieldValueAuxiliary
+        displayUid: fieldValue
       };
-      displayModelApi.displayModelDel(displayUidRecord).then(function (responseSenary?: DynamicValue) {
-        responseSenary.data.code == 200 ? (componentInstanceDenary.getModelList(), __message.success(componentInstanceDenary.$t("displayModel.DelModelSuccess"), 3)) : responseSenary.data.code == 2004 ? __message.error(componentInstanceDenary.$t("displayModel.modelHavedBind"), 3) : __message.error(componentInstanceDenary.$t("displayModel.DelModelFailed"), 3);
+      displayModelApi.displayModelDel(displayUidRecord).then(function (response) {
+        response.data.code == 200 ? (componentInstance.getModelList(), __message.success(componentInstance.$t("displayModel.DelModelSuccess"), 3)) : response.data.code == 2004 ? __message.error(componentInstance.$t("displayModel.modelHavedBind"), 3) : __message.error(componentInstance.$t("displayModel.DelModelFailed"), 3);
       });
     },
-    cancelText: componentInstanceDenary.$t("displayModel.ConfirmCancel"),
+    cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
     onCancel: function () {}
   });
 }
-function handleCancel(fieldValueBackup) {
+function handleCancel(fieldValue) {
   __state.visible = false;
 }
 function getModelList() {
   __state.modelList = [];
-  var componentInstanceAuxiliary = __state;
+  var componentInstance = __state;
   __state.loading = true;
   displayModelApi.displayModelList({
     DisplayType: 1
-  }).then(function (responseSeptenary?: DynamicValue) {
-    if (null != responseSeptenary.data.list) for (var numericValueOctonary = 0; numericValueOctonary < responseSeptenary.data.list.length; numericValueOctonary++) {
+  }).then(function (response) {
+    if (null != response.data.list) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
       var resultRecord: DynamicValue = {};
-      resultRecord.name = responseSeptenary.data.list[numericValueOctonary].name;
-      resultRecord.description = responseSeptenary.data.list[numericValueOctonary].description;
-      resultRecord.uuid = responseSeptenary.data.list[numericValueOctonary].displayUid;
-      "" == responseSeptenary.data.list[numericValueOctonary].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = responseSeptenary.data.list[numericValueOctonary].DisplayImage;
-      componentInstanceAuxiliary.modelList.push(resultRecord);
+      resultRecord.name = response.data.list[numericValue].name;
+      resultRecord.description = response.data.list[numericValue].description;
+      resultRecord.uuid = response.data.list[numericValue].displayUid;
+      "" == response.data.list[numericValue].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = response.data.list[numericValue].DisplayImage;
+      componentInstance.modelList.push(resultRecord);
       resultRecord = {};
     }
-    componentInstanceAuxiliary.loading = false;
+    componentInstance.loading = false;
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 

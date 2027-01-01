@@ -145,7 +145,7 @@
                                                   </a-form-item>
                                                 </a-col>
                                                 <a-col :span="12">
-                                                  <a-form-item :name="'TempleteBandData'" :rules="[{required:true,message:$t('ISMDataTemplete.TempleteBandData'),whitespace:true}]" :label="$t('ISMDataTemplete.TempleteBandData')">
+                                                  <a-form-item :name="'TempleteBandData'" :rules="[{required:true,message:$t('FcxWebDataTemplete.TempleteBandData'),whitespace:true}]" :label="$t('FcxWebDataTemplete.TempleteBandData')">
                                                     <a-input v-model:value="RegisterForm.model['TempleteBandData']" >
                                                       <template #addonAfter><a-tooltip placement="top" >
                                                         <template #title>
@@ -207,10 +207,10 @@ import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ModbusTcpPushData" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue(fieldValue) {
   return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuinary(itemValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -219,12 +219,12 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQ
       case "end":
         return prevValue.stop();
     }
-  }, resolveValueQuinary);
+  }, resolveValue);
 }));
-function resolveValueSecondary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__state, arguments as DynamicValue);
+function resolveValue2(fieldValue) {
+  return aResult2.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary(fieldValue?: DynamicValue) {
+var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -233,35 +233,35 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
       case "end":
         return loopCursor.stop();
     }
-  }, resolveValueSenary);
+  }, resolveValue);
 }));
-function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__state, arguments as DynamicValue);
+function resolveValue3(entryValue?: DynamicValue) {
+  return aResult3.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(dataValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSecondary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
+        return loopCursor.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
       case 1:
       case "end":
-        return loopCursorSecondary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueSeptenary);
+  }, resolveValue);
 }));
-function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__state, arguments as DynamicValue);
+function resolveValue4(optionValue?: DynamicValue) {
+  return aResult4.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(inputValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorTertiary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
+        return loopCursor.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
       case 1:
       case "end":
-        return loopCursorTertiary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueOctonary);
+  }, resolveValue);
 }));
 var itemList: DynamicValue[] = [];
 const deviceDataModel = DeviceDataModelComponent;
@@ -303,16 +303,16 @@ const registerGroupDataSource = __ref(undefined);
 const selectedRows = __ref(undefined);
 function handleExport() {
   var componentInstance = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueNonary() {
-    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorQuaternary.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
+          return loopCursor.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
         case 2:
         case "end":
-          return loopCursorQuaternary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueNonary);
+    }, resolveValue);
   }))();
 }
 function changeDataType(cellValue) {
@@ -330,14 +330,14 @@ function onSelectData(recordItem) {
 function isSpec(rowValue) {
   return /[~!@#$%^&*<>|'-]/gi.test(rowValue);
 }
-function isValidateTxtNonSpec(payloadValue, charAtValue, fieldValueTertiary) {
+function isValidateTxtNonSpec(payloadValue, charAtValue, fieldValue) {
   if (null != charAtValue && "" !== charAtValue) {
-    var charAtValueSecondary = charAtValue.charAt(0);
-    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValueTertiary(new Error(__state.$t("status.noSpecialCharOrSpace"))) : fieldValueTertiary();
-  } else fieldValueTertiary();
+    var charAtValue2 = charAtValue.charAt(0);
+    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? fieldValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : fieldValue();
+  } else fieldValue();
 }
-function chargeDataRecordType(fieldValueQuaternary) {
-  __state.DataRecordType = parseInt(fieldValueQuaternary);
+function chargeDataRecordType(fieldValue) {
+  __state.DataRecordType = parseInt(fieldValue);
 }
 function beforeUpload() {
   __message.loading({
@@ -358,13 +358,13 @@ function onClose() {
   __state.RegisterVisible = false;
 }
 function edit(recordData) {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   __state.isEdit = true;
   __state.RegisterVisible = true;
   __state.editingKey = recordData.uuid;
   __state.ShowRegisterLoading = true;
   setTimeout(function () {
-    componentInstanceSecondary.RegisterForm.setFieldsValue({
+    componentInstance.RegisterForm.setFieldsValue({
       NodeIDName: recordData.name,
       RegisterAddr: recordData.registerAddress.toString(),
       RegisterFunction: recordData.FunctionCode.toString(),
@@ -373,29 +373,29 @@ function edit(recordData) {
       TempleteBandData: recordData.BandData,
       NodeIDDec: recordData.Description
     });
-    componentInstanceSecondary.ShowRegisterLoading = false;
+    componentInstance.ShowRegisterLoading = false;
   }, 500);
   __state.editVisible = true;
 }
 function save() {
-  var componentInstanceTertiary = __state;
-  __state.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
-    if (!fieldValueQuinary) {
+  var componentInstance = __state;
+  __state.RegisterForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-          uuid: componentInstanceTertiary.editingKey,
-          muid: componentInstanceTertiary.$route.params.uid,
+          uuid: componentInstance.editingKey,
+          muid: componentInstance.$route.params.uid,
           data: {
-            name: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDName"),
-            registerAddress: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterAddr")),
-            FunctionCode: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterFunction")),
-            ByteOrder: componentInstanceTertiary.RegisterForm.getFieldValue("ByteOrder"),
-            type: componentInstanceTertiary.RegisterForm.getFieldValue("dataType"),
-            BandData: componentInstanceTertiary.RegisterForm.getFieldValue("TempleteBandData"),
-            Description: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDDec")
+            name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
+            registerAddress: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterAddr")),
+            FunctionCode: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterFunction")),
+            ByteOrder: componentInstance.RegisterForm.getFieldValue("ByteOrder"),
+            type: componentInstance.RegisterForm.getFieldValue("dataType"),
+            BandData: componentInstance.RegisterForm.getFieldValue("TempleteBandData"),
+            Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
           }
         },
-        localValue = componentInstanceTertiary;
-      resolveValueTertiary(uuidRecord).then(function (response?: DynamicValue) {
+        localValue = componentInstance;
+      resolveValue3(uuidRecord).then(function (response?: DynamicValue) {
         if (response.data.code == 2002) {
           var computedValue = toArray(localValue.registerGroupDataSource),
             memberValue = computedValue.filter(function (entryItem?: DynamicValue) {
@@ -415,50 +415,50 @@ function NodeIdList() {
     muid: __state.$route.params.uid
   };
   __state.RegisterVisible = false;
-  var componentInstanceQuaternary = __state;
-  componentInstanceQuaternary.registerGroupDataSource = [];
-  resolveValueQuaternary(muidRecord).then(function (responseSecondary?: DynamicValue) {
-    componentInstanceQuaternary.messageShowLoad = false;
-    responseSecondary.data.code == 0 && (componentInstanceQuaternary.registerGroupDataSource = responseSecondary.data.list);
+  var componentInstance = __state;
+  componentInstance.registerGroupDataSource = [];
+  resolveValue4(muidRecord).then(function (response) {
+    componentInstance.messageShowLoad = false;
+    response.data.code == 0 && (componentInstance.registerGroupDataSource = response.data.list);
   }).catch(function () {
-    componentInstanceQuaternary.messageShowLoad = false;
-    __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function AddNodeId() {
-  var componentInstanceQuinary = __state;
-  __state.RegisterForm.validateFields(function (fieldValueSenary?: DynamicValue) {
-    if (!fieldValueSenary) {
-      componentInstanceQuinary.messageShowLoad = true;
-      var muidRecordSecondary: Record<string, DynamicValue> = {
-        muid: componentInstanceQuinary.$route.params.uid,
-        name: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDName"),
-        registerAddress: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterAddr")),
-        FunctionCode: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterFunction")),
-        ByteOrder: componentInstanceQuinary.RegisterForm.getFieldValue("ByteOrder"),
-        type: componentInstanceQuinary.RegisterForm.getFieldValue("dataType"),
-        BandData: componentInstanceQuinary.RegisterForm.getFieldValue("TempleteBandData"),
-        Description: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDDec")
+  var componentInstance = __state;
+  __state.RegisterForm.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
+      var muidRecord = {
+        muid: componentInstance.$route.params.uid,
+        name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
+        registerAddress: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterAddr")),
+        FunctionCode: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterFunction")),
+        ByteOrder: componentInstance.RegisterForm.getFieldValue("ByteOrder"),
+        type: componentInstance.RegisterForm.getFieldValue("dataType"),
+        BandData: componentInstance.RegisterForm.getFieldValue("TempleteBandData"),
+        Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
       };
-      componentInstanceQuinary.RegisterVisible = false;
-      var currentFieldValueSecondary = componentInstanceQuinary;
-      resolveValue(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        currentFieldValueSecondary.messageShowLoad = false;
-        responseTertiary.data.code == 2002 ? (currentFieldValueSecondary.NodeIdList(), __message.success(currentFieldValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueSecondary.$t("dataModel.IEC104Model.IsErrorExist")) : __message.error(currentFieldValueSecondary.$t("dataModel.saveFailed"));
+      componentInstance.RegisterVisible = false;
+      var fieldValue2 = componentInstance;
+      resolveValue(muidRecord).then(function (response) {
+        fieldValue2.messageShowLoad = false;
+        response.data.code == 2002 ? (fieldValue2.NodeIdList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.IEC104Model.IsErrorExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
       }).catch(function () {
-        currentFieldValueSecondary.messageShowLoad = false;
-        __message.error(currentFieldValueSecondary.$t("loginPage.serverError"), 3);
+        fieldValue2.messageShowLoad = false;
+        __message.error(fieldValue2.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
-function deleteRecord(fieldValueSeptenary, fieldValueOctonary) {
-  var componentInstanceSenary = __state;
-  resolveValueSecondary({
-    uuid: fieldValueSeptenary,
-    muid: fieldValueOctonary
-  }).then(function (responseQuaternary?: DynamicValue) {
-    responseQuaternary.data.code == 200 ? (__message.success(componentInstanceSenary.$t("dataModel.deleteSuccess")), componentInstanceSenary.NodeIdList()) : __message.error(componentInstanceSenary.$t("dataModel.deleteFailed"));
+function deleteRecord(fieldValue, fieldValue2) {
+  var componentInstance = __state;
+  resolveValue2({
+    uuid: fieldValue,
+    muid: fieldValue2
+  }).then(function (response) {
+    response.data.code == 200 ? (__message.success(componentInstance.$t("dataModel.deleteSuccess")), componentInstance.NodeIdList()) : __message.error(componentInstance.$t("dataModel.deleteFailed"));
   });
 }
 function onBlackCLK() {
@@ -635,10 +635,10 @@ registerGroupColumns.value = [{
   align: "left",
   dataIndex: "registerAddress"
 }, {
-  slotName: __state.$t("ISMDataTemplete.TempleteBandData"),
+  slotName: __state.$t("FcxWebDataTemplete.TempleteBandData"),
   scopedSlots: {
     customRender: "BandData",
-    title: __state.$t("ISMDataTemplete.TempleteBandData")
+    title: __state.$t("FcxWebDataTemplete.TempleteBandData")
   },
   width: "15%",
   align: "left",

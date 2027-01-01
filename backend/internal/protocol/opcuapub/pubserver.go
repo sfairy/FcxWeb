@@ -32,9 +32,9 @@ var (
 	opcStarted       bool
 	opcStopCh        = make(chan struct{})
 	opcVarNodes      = map[string]*server.VariableNode{}
-	opcRootNodeID    = ua.NewNodeIDString(2, "ISM_OPCUA_PUBLISH_ROOT")
+	opcRootNodeID    = ua.NewNodeIDString(2, "FCXWEB_OPCUA_PUBLISH_ROOT")
 	opcPublishedMu   sync.RWMutex
-	opcPublishedDesc = ua.LocalizedText{Text: "ISM OPC UA publish root", Locale: "en"}
+	opcPublishedDesc = ua.LocalizedText{Text: "FcxWeb OPC UA publish root", Locale: "en"}
 )
 
 // StopServer 关闭 OPC UA 发布服务端（供协议关闭或测试调用）。
@@ -95,15 +95,15 @@ func startOpcuaServer() {
 	}
 	productName := cfg.ProductName
 	if productName == "" {
-		productName = "ISM OPC UA Publisher"
+		productName = "FcxWeb OPC UA Publisher"
 	}
 	productURI := cfg.ProductUri
 	if productURI == "" {
-		productURI = "https://www.ismctl.com"
+		productURI = "https://www.fcxweb.com"
 	}
 	appURI := productURI
 	if appURI == "" {
-		appURI = "urn:ism:opcuapub"
+		appURI = "urn:fcxweb:opcuapub"
 	}
 
 	desc := ua.ApplicationDescription{
@@ -200,8 +200,8 @@ func generateSelfSignedCert(certPath, keyPath string) error {
 	tmpl := &x509.Certificate{
 		SerialNumber: serial,
 		Subject: pkix.Name{
-			CommonName:   "ISM OPC UA Publisher",
-			Organization: []string{"ISM"},
+			CommonName:   "FcxWeb OPC UA Publisher",
+			Organization: []string{"FcxWeb"},
 		},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().Add(10 * 365 * 24 * time.Hour),
@@ -241,17 +241,17 @@ func buildAndRegisterAddressSpace(srv *server.Server) error {
 	if srv == nil {
 		return fmt.Errorf("nil server")
 	}
-	ns := srv.NamespaceManager().Add("urn:ism:opcuapub")
+	ns := srv.NamespaceManager().Add("urn:fcxweb:opcuapub")
 	if ns == 0 {
 		ns = 2
 	}
-	rootID := ua.NewNodeIDString(ns, "ISM_OPCUA_PUBLISH_ROOT")
+	rootID := ua.NewNodeIDString(ns, "FCXWEB_OPCUA_PUBLISH_ROOT")
 	rootNode := server.NewObjectNode(
 		srv,
 		rootID,
-		ua.QualifiedName{NamespaceIndex: ns, Name: "ISM_OPCUA_PUBLISH_ROOT"},
+		ua.QualifiedName{NamespaceIndex: ns, Name: "FCXWEB_OPCUA_PUBLISH_ROOT"},
 		opcPublishedDesc,
-		ua.LocalizedText{Text: "ISM OPC UA publish root", Locale: "en"},
+		ua.LocalizedText{Text: "FcxWeb OPC UA publish root", Locale: "en"},
 		nil,
 		[]ua.Reference{ua.NewReference(ua.ReferenceTypeIDOrganizes, true, ua.NewExpandedNodeID(ua.ObjectIDObjectsFolder))},
 		0,

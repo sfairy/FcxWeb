@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（ProjectMenuCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（ProjectMenuCtl.go）。
 // 项目菜单辅助：全局池过滤、白名单过滤、菜单目录读取。
 package controllers
 

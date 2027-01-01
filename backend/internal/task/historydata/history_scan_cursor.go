@@ -1,4 +1,4 @@
-// Package historydata —— ISMServer 逆向还原（HistoryScanCursor.go 补充）。
+// Package historydata —— FcxWeb 逆向还原（HistoryScanCursor.go 补充）。
 // 历史数据扫描游标：按时间区间分片扫描历史库，逐批确认落库。
 package historydata
 

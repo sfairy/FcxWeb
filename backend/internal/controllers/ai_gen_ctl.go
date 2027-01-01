@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiGenCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（AiGenCtl.go）。
 //
 // 依据 legacy/analysis/symbols.json：Ai2D 模板渲染/单元格处理与通用生成辅助。
 package controllers

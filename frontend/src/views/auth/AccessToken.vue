@@ -71,30 +71,30 @@ userAuthApi.getAccessTokenList().then(function (response?: DynamicValue) {
 });
 }
 function TokenAdd() {
-var componentInstanceSecondary = __state;
-componentInstanceSecondary.messageShowLoad = true;
-userAuthApi.createAccessToken({}).then(function (currentFieldValue?: DynamicValue) {
-  componentInstanceSecondary.SystemTokenList();
+var componentInstance = __state;
+componentInstance.messageShowLoad = true;
+userAuthApi.createAccessToken({}).then(function (fieldValue) {
+  componentInstance.SystemTokenList();
 }).finally(function () {
-  componentInstanceSecondary.messageShowLoad = false;
-  componentInstanceSecondary.refIconLoading = false;
+  componentInstance.messageShowLoad = false;
+  componentInstance.refIconLoading = false;
 });
 }
 function TokenDel(accessTokenValue) {
-var componentInstanceTertiary = __state,
+var componentInstance = __state,
   accesstokenRecord: Record<string, DynamicValue> = {
     accesstoken: accessTokenValue.AccessToken
   };
-componentInstanceTertiary.messageShowLoad = true;
+componentInstance.messageShowLoad = true;
 userAuthApi.delAccessToken(accesstokenRecord).then(function (entryValue?: DynamicValue) {
-  componentInstanceTertiary.SystemTokenList();
+  componentInstance.SystemTokenList();
 }).finally(function () {
-  componentInstanceTertiary.messageShowLoad = false;
-  componentInstanceTertiary.refIconLoading = false;
+  componentInstance.messageShowLoad = false;
+  componentInstance.refIconLoading = false;
 });
 }
-function formatDate(fieldValueSecondary) {
-return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+function formatDate(fieldValue) {
+return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() { return pagination.value; },

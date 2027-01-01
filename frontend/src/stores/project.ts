@@ -4,18 +4,18 @@ import type { DynamicValue } from "@/types/dynamic";
 
 export const useProjectStore = defineStore("project", {
   state: () => ({
-    list: JSON.parse(localStorage.getItem("ism-projects") || "[]") as DynamicValue[],
-    uuid: localStorage.getItem("ism-project") || ""
+    list: JSON.parse(localStorage.getItem("fcxweb-projects") || "[]") as DynamicValue[],
+    uuid: localStorage.getItem("fcxweb-project") || ""
   }),
   actions: {
     setList(list: DynamicValue[]) {
       this.list = list || [];
-      localStorage.setItem("ism-projects", JSON.stringify(this.list));
+      localStorage.setItem("fcxweb-projects", JSON.stringify(this.list));
     },
     setUuid(uuid: string) {
       this.uuid = uuid || "";
-      if (uuid) localStorage.setItem("ism-project", uuid);
-      else localStorage.removeItem("ism-project");
+      if (uuid) localStorage.setItem("fcxweb-project", uuid);
+      else localStorage.removeItem("fcxweb-project");
     },
     async loadProjects() {
       try {

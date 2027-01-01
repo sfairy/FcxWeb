@@ -1,4 +1,4 @@
-// Package sl651 —— ISMServer 逆向还原（Codec.go）。
+// Package sl651 —— FcxWeb 逆向还原（Codec.go）。
 // SL651-2014 水文通信规约：链路层帧编解码（7E 定界 + 校验和）与
 // 应用层 P/DTN/Fn 报文解析。
 package sl651

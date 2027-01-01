@@ -343,108 +343,108 @@ const cascadeState = __computed(function () {
   var cascadeValue = __state.health.cascade;
   if (!cascadeValue) return "-";
   var selectedValue = void 0 !== cascadeValue.enabled ? cascadeValue.enabled : cascadeValue.Enabled,
-    selectedValueSecondary = void 0 !== cascadeValue.registered ? cascadeValue.registered : cascadeValue.Registered;
-  return selectedValue ? selectedValueSecondary ? "OK" : "Registering" : "Disabled";
+    endpointMap = void 0 !== cascadeValue.registered ? cascadeValue.registered : cascadeValue.Registered;
+  return selectedValue ? endpointMap ? "OK" : "Registering" : "Disabled";
 });
-function loadGB28181ServerStatus(fieldValueSecondary) {
-  var componentInstanceSecondary = __state;
-  __state.gbHealthLoading || !fieldValueSecondary && "undefined" != typeof document && document.hidden || (__state.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
-    var selectedValueTertiary = response && void 0 !== response.data ? response.data : response;
-    if (selectedValueTertiary && selectedValueTertiary.code === 0 && selectedValueTertiary.result) {
-      var resultValue = selectedValueTertiary.result;
-      componentInstanceSecondary.gbServerStatus = {
+function loadGB28181ServerStatus(fieldValue) {
+  var componentInstance = __state;
+  __state.gbHealthLoading || !fieldValue && "undefined" != typeof document && document.hidden || (__state.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
+    var selectedValue = response && void 0 !== response.data ? response.data : response;
+    if (selectedValue && selectedValue.code === 0 && selectedValue.result) {
+      var resultValue = selectedValue.result;
+      componentInstance.gbServerStatus = {
         running: !!resultValue.running,
-        lastError: componentInstanceSecondary.gbServerStatus.lastError,
+        lastError: componentInstance.gbServerStatus.lastError,
         onlineDevices: resultValue.onlineDevices || 0,
         health: resultValue
       };
-      resultValue.running ? componentInstanceSecondary.gbServerStatus.lastError = "" : componentInstanceSecondary.loadGB28181LastError();
+      resultValue.running ? componentInstance.gbServerStatus.lastError = "" : componentInstance.loadGB28181LastError();
     }
   }).catch(function () {}).then(function () {
-    componentInstanceSecondary.gbHealthLoading = false;
+    componentInstance.gbHealthLoading = false;
   }));
 }
 function loadGB28181LastError() {
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   systemApi.getGb28181ServerStatus({
     channelLimit: 1
-  }).then(function (responseSecondary?: DynamicValue) {
-    var selectedValueQuaternary = responseSecondary && void 0 !== responseSecondary.data ? responseSecondary.data : responseSecondary;
-    selectedValueQuaternary && selectedValueQuaternary.code === 0 && selectedValueQuaternary.result && (componentInstanceTertiary.gbServerStatus.lastError = selectedValueQuaternary.result.lastError || "");
+  }).then(function (response) {
+    var selectedValue = response && void 0 !== response.data ? response.data : response;
+    selectedValue && selectedValue.code === 0 && selectedValue.result && (componentInstance.gbServerStatus.lastError = selectedValue.result.lastError || "");
   }).catch(function () {});
 }
 function GetSystemGB28181Server() {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   __state.messageShowLoad = true;
-  systemApi.getGb28181ServerData().then(function (responseTertiary?: DynamicValue) {
-    if (componentInstanceQuaternary.messageShowLoad = false, responseTertiary && responseTertiary.data && responseTertiary.data.code === 0 && responseTertiary.data.result) {
-      var resultValueSecondary = responseTertiary.data.result,
-        gb28181ServerValue = componentInstanceQuaternary.gb28181Server;
-      gb28181ServerValue.enable = true === resultValueSecondary.enable;
-      gb28181ServerValue.sipIp = resultValueSecondary.sipIp || "0.0.0.0";
-      gb28181ServerValue.sipPort = resultValueSecondary.sipPort || 5060;
-      gb28181ServerValue.serverId = resultValueSecondary.serverId || "";
-      gb28181ServerValue.realm = resultValueSecondary.realm || "";
-      gb28181ServerValue.username = resultValueSecondary.username || "";
-      gb28181ServerValue.password = resultValueSecondary.password || "";
-      gb28181ServerValue.mediaIp = resultValueSecondary.mediaIp || "";
-      gb28181ServerValue.mediaPortStart = resultValueSecondary.mediaPortStart || 58200;
-      gb28181ServerValue.mediaPortEnd = resultValueSecondary.mediaPortEnd || 59200;
-      gb28181ServerValue.inviteMode = resultValueSecondary.inviteMode || "ondemand";
-      gb28181ServerValue.registerExpire = resultValueSecondary.registerExpire || 3600;
-      gb28181ServerValue.keepaliveFactor = resultValueSecondary.keepaliveFactor || 3;
-      gb28181ServerValue.recordEnable = true === resultValueSecondary.recordEnable;
-      gb28181ServerValue.recordPath = resultValueSecondary.recordPath || "./record";
-      gb28181ServerValue.httpFlvPrefix = resultValueSecondary.httpFlvPrefix || "/gb28181/hdl/";
-      gb28181ServerValue.sipTransport = resultValueSecondary.sipTransport || "both";
-      gb28181ServerValue.sipVersion = resultValueSecondary.sipVersion || "auto";
-      gb28181ServerValue.replayGuard = false !== resultValueSecondary.replayGuard;
-      componentInstanceQuaternary.allowIpsText = Array.isArray(resultValueSecondary.allowIps) ? resultValueSecondary.allowIps.join(", ") : "";
-      gb28181ServerValue.mediaTransport = resultValueSecondary.mediaTransport || "AUTO";
-      gb28181ServerValue.audioEnable = false !== resultValueSecondary.audioEnable;
-      gb28181ServerValue.gopCache = false !== resultValueSecondary.gopCache;
-      gb28181ServerValue.wsEnable = true === resultValueSecondary.wsEnable;
-      gb28181ServerValue.hlosEnable = true === resultValueSecondary.hlosEnable;
-      gb28181ServerValue.rtmpEnable = true === resultValueSecondary.rtmpEnable;
-      gb28181ServerValue.webrtcEnable = true === resultValueSecondary.webrtcEnable;
-      gb28181ServerValue.rtmpListenAddr = resultValueSecondary.rtmpListenAddr || "";
-      gb28181ServerValue.playTokenTTL = resultValueSecondary.playTokenTTL || 0;
-      gb28181ServerValue.playTokenSecret = resultValueSecondary.playTokenSecret || "";
-      gb28181ServerValue.persistPath = resultValueSecondary.persistPath || "./conf/gb28181Server.persist.json";
-      gb28181ServerValue.traceEnable = true === resultValueSecondary.traceEnable;
-      gb28181ServerValue.logEnable = true === resultValueSecondary.logEnable;
-      gb28181ServerValue.recordPlan = true === resultValueSecondary.recordPlan;
-      gb28181ServerValue.recordRetainDay = resultValueSecondary.recordRetainDay || 7;
-      gb28181ServerValue.controlAckWait = resultValueSecondary.controlAckWait || 5;
-      var selectedValueQuinary = resultValueSecondary.cascade || {};
+  systemApi.getGb28181ServerData().then(function (response) {
+    if (componentInstance.messageShowLoad = false, response && response.data && response.data.code === 0 && response.data.result) {
+      var resultValue = response.data.result,
+        gb28181ServerValue = componentInstance.gb28181Server;
+      gb28181ServerValue.enable = true === resultValue.enable;
+      gb28181ServerValue.sipIp = resultValue.sipIp || "0.0.0.0";
+      gb28181ServerValue.sipPort = resultValue.sipPort || 5060;
+      gb28181ServerValue.serverId = resultValue.serverId || "";
+      gb28181ServerValue.realm = resultValue.realm || "";
+      gb28181ServerValue.username = resultValue.username || "";
+      gb28181ServerValue.password = resultValue.password || "";
+      gb28181ServerValue.mediaIp = resultValue.mediaIp || "";
+      gb28181ServerValue.mediaPortStart = resultValue.mediaPortStart || 58200;
+      gb28181ServerValue.mediaPortEnd = resultValue.mediaPortEnd || 59200;
+      gb28181ServerValue.inviteMode = resultValue.inviteMode || "ondemand";
+      gb28181ServerValue.registerExpire = resultValue.registerExpire || 3600;
+      gb28181ServerValue.keepaliveFactor = resultValue.keepaliveFactor || 3;
+      gb28181ServerValue.recordEnable = true === resultValue.recordEnable;
+      gb28181ServerValue.recordPath = resultValue.recordPath || "./record";
+      gb28181ServerValue.httpFlvPrefix = resultValue.httpFlvPrefix || "/gb28181/hdl/";
+      gb28181ServerValue.sipTransport = resultValue.sipTransport || "both";
+      gb28181ServerValue.sipVersion = resultValue.sipVersion || "auto";
+      gb28181ServerValue.replayGuard = false !== resultValue.replayGuard;
+      componentInstance.allowIpsText = Array.isArray(resultValue.allowIps) ? resultValue.allowIps.join(", ") : "";
+      gb28181ServerValue.mediaTransport = resultValue.mediaTransport || "AUTO";
+      gb28181ServerValue.audioEnable = false !== resultValue.audioEnable;
+      gb28181ServerValue.gopCache = false !== resultValue.gopCache;
+      gb28181ServerValue.wsEnable = true === resultValue.wsEnable;
+      gb28181ServerValue.hlosEnable = true === resultValue.hlosEnable;
+      gb28181ServerValue.rtmpEnable = true === resultValue.rtmpEnable;
+      gb28181ServerValue.webrtcEnable = true === resultValue.webrtcEnable;
+      gb28181ServerValue.rtmpListenAddr = resultValue.rtmpListenAddr || "";
+      gb28181ServerValue.playTokenTTL = resultValue.playTokenTTL || 0;
+      gb28181ServerValue.playTokenSecret = resultValue.playTokenSecret || "";
+      gb28181ServerValue.persistPath = resultValue.persistPath || "./conf/gb28181Server.persist.json";
+      gb28181ServerValue.traceEnable = true === resultValue.traceEnable;
+      gb28181ServerValue.logEnable = true === resultValue.logEnable;
+      gb28181ServerValue.recordPlan = true === resultValue.recordPlan;
+      gb28181ServerValue.recordRetainDay = resultValue.recordRetainDay || 7;
+      gb28181ServerValue.controlAckWait = resultValue.controlAckWait || 5;
+      var selectedValue = resultValue.cascade || {};
       gb28181ServerValue.cascade = {
-        enable: true === selectedValueQuinary.enable,
-        name: selectedValueQuinary.name || "",
-        manufacturer: selectedValueQuinary.manufacturer || "",
-        parentId: selectedValueQuinary.parentId || "",
-        parentIp: selectedValueQuinary.parentIp || "",
-        parentPort: selectedValueQuinary.parentPort || 5060,
-        serverId: selectedValueQuinary.serverId || "",
-        realm: selectedValueQuinary.realm || "",
-        username: selectedValueQuinary.username || "",
-        password: selectedValueQuinary.password || "",
-        catalogCycle: selectedValueQuinary.catalogCycle || 60
+        enable: true === selectedValue.enable,
+        name: selectedValue.name || "",
+        manufacturer: selectedValue.manufacturer || "",
+        parentId: selectedValue.parentId || "",
+        parentIp: selectedValue.parentIp || "",
+        parentPort: selectedValue.parentPort || 5060,
+        serverId: selectedValue.serverId || "",
+        realm: selectedValue.realm || "",
+        username: selectedValue.username || "",
+        password: selectedValue.password || "",
+        catalogCycle: selectedValue.catalogCycle || 60
       };
-    } else responseTertiary && responseTertiary.data && responseTertiary.data.result && __message.error(String(responseTertiary.data.result), 5);
+    } else response && response.data && response.data.result && __message.error(String(response.data.result), 5);
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstanceQuaternary.messageShowLoad = false;
-    __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function SaveSystemGB28181Server() {
-  var componentInstanceQuinary = __state,
-    gb28181ServerValue2 = componentInstanceQuinary.gb28181Server,
-    cascadeValueSecondary = gb28181ServerValue2.cascade;
-  if (cascadeValueSecondary.enable) {
-    var handleAction = function (currentFieldValue?: DynamicValue, fieldValue?: DynamicValue) {
-      return new RegExp("^\\d{" + fieldValue + "}$").test(currentFieldValue || "");
+  var componentInstance = __state,
+    gb28181ServerValue2 = componentInstance.gb28181Server,
+    cascadeValue = gb28181ServerValue2.cascade;
+  if (cascadeValue.enable) {
+    var handleAction = function (fieldValue2, fieldValue?: DynamicValue) {
+      return new RegExp("^\\d{" + fieldValue + "}$").test(fieldValue2 || "");
     };
-    if (!(handleAction(cascadeValueSecondary.parentId, 20) && handleAction(cascadeValueSecondary.serverId, 20) && handleAction(cascadeValueSecondary.realm, 10) && cascadeValueSecondary.parentIp)) return void __message.error(componentInstanceQuinary.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
+    if (!(handleAction(cascadeValue.parentId, 20) && handleAction(cascadeValue.serverId, 20) && handleAction(cascadeValue.realm, 10) && cascadeValue.parentIp)) return void __message.error(componentInstance.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
   }
   var enableRecord: Record<string, DynamicValue> = {
     enable: gb28181ServerValue2.enable,
@@ -466,7 +466,7 @@ function SaveSystemGB28181Server() {
     sipTransport: gb28181ServerValue2.sipTransport,
     sipVersion: gb28181ServerValue2.sipVersion,
     replayGuard: gb28181ServerValue2.replayGuard,
-    allowIps: (componentInstanceQuinary.allowIpsText || "").split(/[,，\s]+/).filter(Boolean),
+    allowIps: (componentInstance.allowIpsText || "").split(/[,，\s]+/).filter(Boolean),
     mediaTransport: gb28181ServerValue2.mediaTransport,
     audioEnable: gb28181ServerValue2.audioEnable,
     gopCache: gb28181ServerValue2.gopCache,
@@ -484,31 +484,31 @@ function SaveSystemGB28181Server() {
     recordRetainDay: parseInt(gb28181ServerValue2.recordRetainDay) || 7,
     controlAckWait: parseInt(gb28181ServerValue2.controlAckWait) || 5,
     cascade: {
-      enable: cascadeValueSecondary.enable,
-      name: cascadeValueSecondary.name || "",
-      manufacturer: cascadeValueSecondary.manufacturer || "",
-      parentId: cascadeValueSecondary.parentId,
-      parentIp: cascadeValueSecondary.parentIp,
-      parentPort: parseInt(cascadeValueSecondary.parentPort),
-      serverId: cascadeValueSecondary.serverId,
-      realm: cascadeValueSecondary.realm,
-      username: cascadeValueSecondary.username,
-      password: cascadeValueSecondary.password,
-      catalogCycle: parseInt(cascadeValueSecondary.catalogCycle)
+      enable: cascadeValue.enable,
+      name: cascadeValue.name || "",
+      manufacturer: cascadeValue.manufacturer || "",
+      parentId: cascadeValue.parentId,
+      parentIp: cascadeValue.parentIp,
+      parentPort: parseInt(cascadeValue.parentPort),
+      serverId: cascadeValue.serverId,
+      realm: cascadeValue.realm,
+      username: cascadeValue.username,
+      password: cascadeValue.password,
+      catalogCycle: parseInt(cascadeValue.catalogCycle)
     }
   };
   __state.messageShowLoad = true;
-  systemApi.saveGb28181ServerData(enableRecord).then(function (responseQuaternary?: DynamicValue) {
-    if (componentInstanceQuinary.messageShowLoad = false, responseQuaternary && responseQuaternary.data && responseQuaternary.data.code === 0) {
-      __message.success(componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
-      componentInstanceQuinary.loadGB28181ServerStatus();
+  systemApi.saveGb28181ServerData(enableRecord).then(function (response) {
+    if (componentInstance.messageShowLoad = false, response && response.data && response.data.code === 0) {
+      __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
+      componentInstance.loadGB28181ServerStatus();
     } else {
-      var selectedValueSenary = responseQuaternary && responseQuaternary.data && responseQuaternary.data.result ? responseQuaternary.data.result : "";
-      __message.error(selectedValueSenary || componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveFailed"), 5);
+      var selectedValue = response && response.data && response.data.result ? response.data.result : "";
+      __message.error(selectedValue || componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 5);
     }
   }).catch(function (entryValue?: DynamicValue) {
-    componentInstanceQuinary.messageShowLoad = false;
-    __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -587,8 +587,8 @@ gb28181Server.value = {
   controlAckWait: 5,
   cascade: {
     enable: false,
-    name: "ISM级联平台",
-    manufacturer: "ISM",
+    name: "FcxWeb级联平台",
+    manufacturer: "FcxWeb",
     parentId: "",
     parentIp: "",
     parentPort: 5060,

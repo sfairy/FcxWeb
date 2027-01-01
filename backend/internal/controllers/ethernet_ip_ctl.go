@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（EthernetIpCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（EthernetIpCtl.go）。
 // Ethernet/IP（AB）协议设备导入辅助。
 package controllers
 

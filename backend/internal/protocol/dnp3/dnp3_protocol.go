@@ -1,4 +1,4 @@
-// Package dnp3 —— ISMServer 逆向还原（Dnp3Protocol.go）。
+// Package dnp3 —— FcxWeb 逆向还原（Dnp3Protocol.go）。
 package dnp3
 
 import (

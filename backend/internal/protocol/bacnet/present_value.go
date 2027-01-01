@@ -1,4 +1,4 @@
-// Package bacnet —— ISMServer 逆向还原（PresentValue.go）。
+// Package bacnet —— FcxWeb 逆向还原（PresentValue.go）。
 // BACnet Present_Value 编解码：对象/属性引用组装、值编码、读取。
 package bacnet
 

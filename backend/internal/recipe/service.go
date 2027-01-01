@@ -1,8 +1,8 @@
-// Package recipe —— ISMServer 逆向还原（Service.go）。
+// Package recipe —— FcxWeb 逆向还原（Service.go）。
 //
 // 二进制确证名（legacy/analysis/symbols.json）：
-//   - ISMServer/recipe.(*Service).validate        （未导出方法，receiver *Service）
-//   - ISMServer/recipe.(*Service).Execute         （已存在则不重复声明）
+//   - FcxWeb/recipe.(*Service).validate        （未导出方法，receiver *Service）
+//   - FcxWeb/recipe.(*Service).Execute         （已存在则不重复声明）
 //
 // 本文件补齐 *Service 类型与其入参校验方法 validate。
 // 语义：配方（数据下发模板）服务的门面——持有仓储与设备执行器，

@@ -1,6 +1,6 @@
-// Package ismfunc —— ISMServer 逆向还原（DeviceData.go）。
+// Package fcxwebfunc —— FcxWeb 逆向还原（DeviceData.go）。
 // 脚本引擎内置函数：设备数据读写、历史查询、位操作、REST/命令/媒体。
-package ismfunc
+package fcxwebfunc
 
 import (
 	"context"
@@ -75,10 +75,10 @@ func GetLocalHistoryData(nodeID string, from, to time.Time) ([]models.DeviceReal
 	return getDeviceData(nodeID, from, to)
 }
 
-// GetRemoteDbData 读取远端库数据（远程历史库查询，数据源取 ISM_REMOTE_HISTORY_SOURCE，
+// GetRemoteDbData 读取远端库数据（远程历史库查询，数据源取 FCXWEB_REMOTE_HISTORY_SOURCE，
 // 缺省 influx；支持 nodeID 前缀 "source:nodeID" 指定 influx/clickhouse/mysql/ts）。
 func GetRemoteDbData(nodeID string, from, to time.Time) ([]models.DeviceRealData, error) {
-	source := strings.TrimSpace(os.Getenv("ISM_REMOTE_HISTORY_SOURCE"))
+	source := strings.TrimSpace(os.Getenv("FCXWEB_REMOTE_HISTORY_SOURCE"))
 	dbKey := strings.TrimSpace(nodeID)
 	if i := strings.IndexByte(dbKey, ':'); i > 0 {
 		prefix := strings.ToLower(strings.TrimSpace(dbKey[:i]))
@@ -186,7 +186,7 @@ func bitSet(text string, bit int, on bool) (string, error) {
 
 // ---- 外部动作 ----
 
-// defaultExecAllowList 脚本命令执行二进制白名单（可用 ISM_SCRIPT_EXEC_ALLOW 覆盖）。
+// defaultExecAllowList 脚本命令执行二进制白名单（可用 FCXWEB_SCRIPT_EXEC_ALLOW 覆盖）。
 var defaultExecAllowList = []string{
 	"ffmpeg", "ffprobe", "ping", "curl", "echo", "date", "ipconfig", "ifconfig", "systemctl", "nslookup",
 }
@@ -207,7 +207,7 @@ func ExecCommand(cmd string) (string, error) {
 	}
 	bin := filepath.Base(fields[0])
 	allow := defaultExecAllowList
-	if raw := strings.TrimSpace(os.Getenv("ISM_SCRIPT_EXEC_ALLOW")); raw != "" {
+	if raw := strings.TrimSpace(os.Getenv("FCXWEB_SCRIPT_EXEC_ALLOW")); raw != "" {
 		allow = nil
 		for _, commandItem := range strings.Split(raw, ",") {
 			if observedText := strings.TrimSpace(commandItem); observedText != "" {
@@ -331,25 +331,25 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 	return text, nil
 }
 
-// ISMGoAppPage 打开应用页面（脚本→前端导航）：发布 app_page 控制通知。
-func ISMGoAppPage(page string) error {
+// FcxWebGoAppPage 打开应用页面（脚本→前端导航）：发布 app_page 控制通知。
+func FcxWebGoAppPage(page string) error {
 	page = strings.TrimSpace(page)
 	if page == "" {
 		return errors.New("脚本: 页面路径为空")
 	}
 	payload, _ := json.Marshal(map[string]string{"page": page})
-	common.PublishControlNotice("app_page", string(payload), "ism-script")
+	common.PublishControlNotice("app_page", string(payload), "fcxweb-script")
 	return nil
 }
 
-// ISMSpeeker 语音播报（脚本→扬声器）：发布 speaker 控制通知由前端/语音端播报。
-func ISMSpeeker(text string) error {
+// FcxWebSpeeker 语音播报（脚本→扬声器）：发布 speaker 控制通知由前端/语音端播报。
+func FcxWebSpeeker(text string) error {
 	text = strings.TrimSpace(text)
 	if text == "" {
 		return errors.New("脚本: 播报内容为空")
 	}
 	payload, _ := json.Marshal(map[string]string{"text": text})
-	common.PublishControlNotice("speaker", string(payload), "ism-script")
+	common.PublishControlNotice("speaker", string(payload), "fcxweb-script")
 	return nil
 }
 
@@ -460,7 +460,7 @@ func isRetryableRealDataUpdateError(err error) bool {
 
 // publishControlNotice 发布控制通知（下发变更广播）。
 func publishControlNotice(lookupKey string, rawFieldValue any) {
-	common.PublishControlNotice(lookupKey, fmt.Sprintf("%v", rawFieldValue), "ism-script")
+	common.PublishControlNotice(lookupKey, fmt.Sprintf("%v", rawFieldValue), "fcxweb-script")
 }
 
 // updateDeviceRealDataValue 更新设备实时值（带重试判定）。

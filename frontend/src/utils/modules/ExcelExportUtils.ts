@@ -53,12 +53,12 @@ function resolveCell(tableRow?: DynamicValue, header?: DynamicValue, spec?: Dyna
 function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetName?: DynamicValue) {
   const entryList: DynamicValue = Array.isArray(tableRows) ? tableRows : tableRows && typeof tableRows === "object" ? [tableRows] : [];
   const mapping: DynamicValue = normalizeFields(fields);
-  const headers: DynamicValue = mapping.length ? mapping.map((entryItemSecondary?: DynamicValue) => entryItemSecondary.header) : entryList.length ? Object.keys(entryList[0]) : [];
-  const payloadData: DynamicValue = entryList.map((tableRowSecondary?: DynamicValue) => {
+  const headers: DynamicValue = mapping.length ? mapping.map((entryItem) => entryItem.header) : entryList.length ? Object.keys(entryList[0]) : [];
+  const payloadData: DynamicValue = entryList.map((tableRow) => {
     const out: DynamicValue = {};
     headers.forEach((header?: DynamicValue, itemIndex?: DynamicValue) => {
       const spec: DynamicValue = mapping[itemIndex] ? mapping[itemIndex].spec : header;
-      const fieldValue: DynamicValue = mapping.length ? resolveCell(tableRowSecondary, header, spec) : tableRowSecondary[header];
+      const fieldValue: DynamicValue = mapping.length ? resolveCell(tableRow, header, spec) : tableRow[header];
       out[header] = fieldValue == null ? "" : fieldValue;
     });
     return out;
@@ -70,9 +70,9 @@ function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetNam
   if (headers.length) {
     const colWidths: DynamicValue = headers.map((header?: DynamicValue) => {
       let max: DynamicValue = String(header).length;
-      payloadData.forEach((tableRowTertiary?: DynamicValue) => {
-        const fieldValueSecondary: DynamicValue = tableRowTertiary[header];
-        if (fieldValueSecondary != null) max = Math.max(max, String(fieldValueSecondary).length);
+      payloadData.forEach((tableRow) => {
+        const fieldValue = tableRow[header];
+        if (fieldValue != null) max = Math.max(max, String(fieldValue).length);
       });
       return {
         wch: Math.min(Math.max(max + 2, 10), 48)
@@ -83,9 +83,9 @@ function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetNam
   XLSX.utils.book_append_sheet(workbook, sheet, String(sheetName || "Sheet1").slice(0, 31) || "Sheet1");
   return workbook;
 }
-function exportWorkbook(tableRowsSecondary?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
+function exportWorkbook(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
   try {
-    const workbook: DynamicValue = buildWorkbook(tableRowsSecondary, fields, sheetName);
+    const workbook: DynamicValue = buildWorkbook(tableRows, fields, sheetName);
     const buffer: DynamicValue = XLSX.write(workbook, {
       bookType: "xlsx",
       type: "array"
@@ -99,11 +99,11 @@ function exportWorkbook(tableRowsSecondary?: DynamicValue, fields?: DynamicValue
     return Promise.reject(error);
   }
 }
-export function createExportDescriptor(tableRowsTertiary?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
-  return exportWorkbook(tableRowsTertiary, fields, filename, sheetName);
+export function createExportDescriptor(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
+  return exportWorkbook(tableRows, fields, filename, sheetName);
 }
-export function cloneExportDescriptor(tableRowsQuaternary?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue, _flag?: DynamicValue) {
-  return exportWorkbook(tableRowsQuaternary, fields, filename, sheetName);
+export function cloneExportDescriptor(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue, _flag?: DynamicValue) {
+  return exportWorkbook(tableRows, fields, filename, sheetName);
 }
 export default {
   createExportDescriptor,

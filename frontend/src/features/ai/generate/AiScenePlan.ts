@@ -19,11 +19,11 @@ var boxRecord: Record<string, DynamicValue> = {
   import: "gltf",
   gltf: "gltf"
 };
-function resolveValueSecondary(this: DynamicValue, sceneValue?: DynamicValue) {
+function resolveValue2(this: DynamicValue, sceneValue?: DynamicValue) {
   if (!sceneValue || !sceneValue.scene || !Array.isArray(sceneValue.scene.objects)) return null;
-  var sceneValueSecondary = sceneValue.scene,
-    backgroundValue = sceneValueSecondary.background,
-    derivedList = sceneValueSecondary.objects.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+  var sceneValue2 = sceneValue.scene,
+    backgroundValue = sceneValue2.background,
+    derivedList = sceneValue2.objects.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
       return resolveValue(entryItem, itemIndex);
     }).filter(Boolean),
     createDefaultSceneGridValue = sceneEnvironmentPresets.createDefaultSceneGrid();
@@ -36,42 +36,42 @@ function resolveValue(this: DynamicValue, recordItem?: DynamicValue, optionValue
   if (!recordItem || "object" !== typeOfValue(recordItem)) return null;
   var selectedValue = recordItem.id || "ai_obj_".concat(optionValue + 1),
     normalizedText = String(recordItem.type || "box").toLowerCase(),
-    selectedValueSecondary = boxRecord[normalizedText] || "box",
+    endpointMap = boxRecord[normalizedText] || "box",
     computedValue = isArrayResult(recordItem.position, 0),
-    computedValueSecondary = toPair(computedValue, 3),
-    memberValue = computedValueSecondary[0],
-    memberValueSecondary = computedValueSecondary[1],
-    memberValueTertiary = computedValueSecondary[2],
-    computedValueTertiary = isArrayResult(recordItem.rotation, 0),
-    computedValueQuaternary = toPair(computedValueTertiary, 3),
-    memberValueQuaternary = computedValueQuaternary[0],
-    memberValueQuinary = computedValueQuaternary[1],
-    memberValueSenary = computedValueQuaternary[2],
-    computedValueQuinary = isArrayResult(recordItem.scale, 1),
-    computedValueSenary = toPair(computedValueQuinary, 3),
-    memberValueSeptenary = computedValueSenary[0],
-    memberValueOctonary = computedValueSenary[1],
-    memberValueNonary = computedValueSenary[2],
+    computedValue2 = toPair(computedValue, 3),
+    memberValue = computedValue2[0],
+    memberValue2 = computedValue2[1],
+    memberValue3 = computedValue2[2],
+    computedValue3 = isArrayResult(recordItem.rotation, 0),
+    computedValue4 = toPair(computedValue3, 3),
+    memberValue4 = computedValue4[0],
+    memberValue5 = computedValue4[1],
+    memberValue6 = computedValue4[2],
+    computedValue5 = isArrayResult(recordItem.scale, 1),
+    computedValue6 = toPair(computedValue5, 3),
+    memberValue7 = computedValue6[0],
+    memberValue8 = computedValue6[1],
+    memberValue9 = computedValue6[2],
     entityRecord: Record<string, DynamicValue> = {
       id: selectedValue,
-      type: selectedValueSecondary,
+      type: endpointMap,
       name: recordItem.name || selectedValue,
       x: memberValue,
-      y: memberValueSecondary,
-      z: memberValueTertiary,
-      rx: memberValueQuaternary,
-      ry: memberValueQuinary,
-      rz: memberValueSenary,
-      sx: memberValueSeptenary,
-      sy: memberValueOctonary,
-      sz: memberValueNonary,
+      y: memberValue2,
+      z: memberValue3,
+      rx: memberValue4,
+      ry: memberValue5,
+      rz: memberValue6,
+      sx: memberValue7,
+      sy: memberValue8,
+      sz: memberValue9,
       color: formattedText(recordItem.color) ? recordItem.color : recordItem.color || "#4a90d9",
       visible: true
     };
-  if ("gltf" === selectedValueSecondary) {
-    var selectedValueTertiary = recordItem.assetUrl || "";
-    entityRecord.modelPath = selectedValueTertiary;
-    entityRecord.modelUrl = selectedValueTertiary;
+  if ("gltf" === endpointMap) {
+    var selectedValue2 = recordItem.assetUrl || "";
+    entityRecord.modelPath = selectedValue2;
+    entityRecord.modelUrl = selectedValue2;
     entityRecord.isExternalModel = true;
     entityRecord.materialOverridden = false;
   }
@@ -83,129 +83,129 @@ function formattedText(this: DynamicValue, dataValue?: DynamicValue) {
 function isArrayResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
 }
-function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
+function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, fieldValue) {
   var numericValue = Number(itemValue);
-  return Number.isFinite(numericValue) ? numericValue : currentFieldValue;
+  return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
-export function parseScene(this: DynamicValue, fieldValueDenary?: DynamicValue) {
+export function parseScene(this: DynamicValue, fieldValue) {
   try {
-    return screenSizeUtils.parseAiJsonText(fieldValueDenary);
-  } catch (currentFieldValueQueued: DynamicValue) {
+    return screenSizeUtils.parseAiJsonText(fieldValue);
+  } catch (fieldValue) {
     return null;
   }
 }
 export function validate2DScene(this: DynamicValue, layerValue?: DynamicValue) {
-  var selectedValueCompact = layerValue && layerValue.layer ? layerValue.layer : {},
-    selectedValueComputed = Number(selectedValueCompact.width) || 1920,
-    selectedValueContextual = Number(selectedValueCompact.height) || 1080,
-    selectedValueCurrent = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [];
-  if (!Number.isFinite(selectedValueComputed) || !Number.isFinite(selectedValueContextual) || selectedValueComputed <= 0 || selectedValueContextual <= 0) return "AI 返回的画布尺寸无效";
-  for (var numericValueAlternate = 0; numericValueAlternate < selectedValueCurrent.length; numericValueAlternate += 1) {
-    var selectedValueDerived = selectedValueCurrent[numericValueAlternate] || {},
-      numericValueBackup = Number(selectedValueDerived.x),
-      numericValueCached = Number(selectedValueDerived.y),
-      numericValueCandidate = Number(selectedValueDerived.width),
-      numericValueCaptured = Number(selectedValueDerived.height);
-    if (!selectedValueDerived.shape || ![numericValueBackup, numericValueCached, numericValueCandidate, numericValueCaptured].every(Number.isFinite) || numericValueCandidate <= 0 || numericValueCaptured <= 0) return "第 " + (numericValueAlternate + 1) + " 个组件的 shape、坐标或尺寸无效";
-    if (numericValueBackup < 0 || numericValueCached < 0 || numericValueBackup + numericValueCandidate > selectedValueComputed || numericValueCached + numericValueCaptured > selectedValueContextual) return "第 " + (numericValueAlternate + 1) + " 个组件超出画布边界";
+  var selectedValue = layerValue && layerValue.layer ? layerValue.layer : {},
+    selectedValue2 = Number(selectedValue.width) || 1920,
+    selectedValue3 = Number(selectedValue.height) || 1080,
+    selectedValue4 = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [];
+  if (!Number.isFinite(selectedValue2) || !Number.isFinite(selectedValue3) || selectedValue2 <= 0 || selectedValue3 <= 0) return "AI 返回的画布尺寸无效";
+  for (var numericValue = 0; numericValue < selectedValue4.length; numericValue += 1) {
+    var selectedValue5 = selectedValue4[numericValue] || {},
+      numericValue2 = Number(selectedValue5.x),
+      numericValue3 = Number(selectedValue5.y),
+      numericValue4 = Number(selectedValue5.width),
+      numericValue5 = Number(selectedValue5.height);
+    if (!selectedValue5.shape || ![numericValue2, numericValue3, numericValue4, numericValue5].every(Number.isFinite) || numericValue4 <= 0 || numericValue5 <= 0) return "第 " + (numericValue + 1) + " 个组件的 shape、坐标或尺寸无效";
+    if (numericValue2 < 0 || numericValue3 < 0 || numericValue2 + numericValue4 > selectedValue2 || numericValue3 + numericValue5 > selectedValue3) return "第 " + (numericValue + 1) + " 个组件超出画布边界";
   }
   return "";
 }
 export function applyParsedScene(this: DynamicValue) {
   if ("2d" === this.kind) {
-    var currentFieldValueReceived: DynamicValue;
+    var fieldValue;
     try {
-      currentFieldValueReceived = screenSizeUtils.parseAiJsonText(this.rawResult);
-    } catch (currentFieldValueResolved: DynamicValue) {
-      return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = currentFieldValueResolved && currentFieldValueResolved.message ? currentFieldValueResolved.message : String(currentFieldValueResolved));
+      fieldValue = screenSizeUtils.parseAiJsonText(this.rawResult);
+    } catch (fieldValue) {
+      return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = fieldValue && fieldValue.message ? fieldValue.message : String(fieldValue));
     }
-    if (!currentFieldValueReceived || !currentFieldValueReceived.components || !Array.isArray(currentFieldValueReceived.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
-    var selectedValueDetailed = currentFieldValueReceived.layer || {},
+    if (!fieldValue || !fieldValue.components || !Array.isArray(fieldValue.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
+    var selectedValue = fieldValue.layer || {},
       widthRecord: Record<string, DynamicValue> = {
-        width: Number(selectedValueDetailed.width) || 1920,
-        height: Number(selectedValueDetailed.height) || 1080
+        width: Number(selectedValue.width) || 1920,
+        height: Number(selectedValue.height) || 1080
       },
-      calculateScreenLayerSizeValue = screenSizeUtils.calculateScreenLayerSize(currentFieldValueReceived, widthRecord),
+      calculateScreenLayerSizeValue = screenSizeUtils.calculateScreenLayerSize(fieldValue, widthRecord),
       clampedValue = calculateScreenLayerSizeValue.clamped,
       droppedValue = calculateScreenLayerSizeValue.dropped;
     this.clampedCount = clampedValue.length;
     this.droppedCount = droppedValue.length;
-    var validate2DSceneValue = this.validate2DScene(currentFieldValueReceived);
+    var validate2DSceneValue = this.validate2DScene(fieldValue);
     if (validate2DSceneValue) return this.parsedScene = null, void (this.errorMsg = validate2DSceneValue);
     this.parsedScene = sceneDefaults.normalizeScene({
-      layer: selectedValueDetailed,
-      components: currentFieldValueReceived.components
+      layer: selectedValue,
+      components: fieldValue.components
     });
     this.errorMsg = "";
   } else this.parsedScene = null;
 }
 export function apply2D(this: DynamicValue) {
-  var componentInstanceBackup = this;
-  return runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorOctonary?: DynamicValue) {
-      for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstanceBackup.parsedScene) {
-            loopCursorOctonary.next = 3;
+          if (componentInstance.parsedScene) {
+            loopCursor.next = 3;
             break;
           }
-          return __message.error("生成结果不是有效的 2D 场景 JSON"), loopCursorOctonary.abrupt("return");
+          return __message.error("生成结果不是有效的 2D 场景 JSON"), loopCursor.abrupt("return");
         case 3:
-          return loopCursorOctonary.next = 5, componentInstanceBackup.createAndOpen2D(componentInstanceBackup.parsedScene);
+          return loopCursor.next = 5, componentInstance.createAndOpen2D(componentInstance.parsedScene);
         case 5:
         case "end":
-          return loopCursorOctonary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueAlternate);
+    }, resolveValue);
   }))();
 }
-export function createAndOpen2D(this: DynamicValue, layerValueSecondary?: DynamicValue) {
+export function createAndOpen2D(this: DynamicValue, layerValue) {
   var cachedComponentState = this;
-  return runTask(getTaskRuntime().mark(function resolveValueBackup(this: DynamicValue) {
-    var currentFieldValueSelected: DynamicValue, currentFieldValueShared: DynamicValue, currentFieldValueSource: DynamicValue, currentFieldValueStaged: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorNonary?: DynamicValue) {
-      for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValue, fieldValue2, fieldValueSource, fieldValue3;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorNonary.prev = 0, loopCursorNonary.next = 3, displayModelApi.displayModelAdd({
+          return loopCursor.prev = 0, loopCursor.next = 3, displayModelApi.displayModelAdd({
             name: cachedComponentState.prompt.slice(0, 30),
             DisplayType: 1
           });
         case 3:
-          if (currentFieldValueSelected = loopCursorNonary.sent, currentFieldValueShared = currentFieldValueSelected && currentFieldValueSelected.data ? currentFieldValueSelected.data : currentFieldValueSelected, currentFieldValueSource = currentFieldValueShared.DisplayModelUid) {
-            loopCursorNonary.next = 9;
+          if (fieldValue = loopCursor.sent, fieldValue2 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue, fieldValueSource = fieldValue2.DisplayModelUid) {
+            loopCursor.next = 9;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + currentFieldValueShared.code + "）"), loopCursorNonary.abrupt("return", false);
+          return __message.error("创建组态失败：未返回模型ID（code=" + fieldValue2.code + "）"), loopCursor.abrupt("return", false);
         case 9:
-          return loopCursorNonary.next = 11, cachedComponentState.fetchDefaultPageId(currentFieldValueSource);
+          return loopCursor.next = 11, cachedComponentState.fetchDefaultPageId(fieldValueSource);
         case 11:
-          if (currentFieldValueStaged = loopCursorNonary.sent) {
-            loopCursorNonary.next = 14;
+          if (fieldValue3 = loopCursor.sent) {
+            loopCursor.next = 14;
             break;
           }
-          return loopCursorNonary.abrupt("return", false);
+          return loopCursor.abrupt("return", false);
         case 14:
-          return loopCursorNonary.next = 16, displayModelApi.saveDisplayModelLayerData({
-            muid: currentFieldValueSource,
-            pageid: currentFieldValueStaged,
+          return loopCursor.next = 16, displayModelApi.saveDisplayModelLayerData({
+            muid: fieldValueSource,
+            pageid: fieldValue3,
             saveData: {
-              layer: layerValueSecondary.layer || {
+              layer: layerValue.layer || {
                 width: 1920,
                 height: 1080,
                 backColor: "#061321"
               },
-              components: layerValueSecondary.components
+              components: layerValue.components
             }
           });
         case 16:
-          return __message.success("已生成，正在打开编辑器"), cachedComponentState.$router.push("/DisPlayEditor/" + currentFieldValueSource), loopCursorNonary.abrupt("return", true);
+          return __message.success("已生成，正在打开编辑器"), cachedComponentState.$router.push("/DisPlayEditor/" + fieldValueSource), loopCursor.abrupt("return", true);
         case 21:
-          return loopCursorNonary.prev = 21, loopCursorNonary.t0 = loopCursorNonary.catch(0), __message.error("应用失败：" + (loopCursorNonary.t0 && loopCursorNonary.t0.message ? loopCursorNonary.t0.message : loopCursorNonary.t0)), loopCursorNonary.abrupt("return", false);
+          return loopCursor.prev = 21, loopCursor.t0 = loopCursor.catch(0), __message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0)), loopCursor.abrupt("return", false);
         case 25:
         case "end":
-          return loopCursorNonary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueBackup, null, [[0, 21]]);
+    }, resolveValue, null, [[0, 21]]);
   }))();
 }
 export function export2DJson(this: DynamicValue) {
@@ -220,13 +220,13 @@ export function export2DJson(this: DynamicValue) {
         }
       },
       encryptSm4Value = sm4Crypto.encryptSm(JSON.stringify(graphViewRecord)),
-      combinedTextSecondary = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(encryptSm4Value),
-      createElementValueSecondary = document.createElement("a");
-    createElementValueSecondary.href = combinedTextSecondary;
-    createElementValueSecondary.download = (this.prompt.slice(0, 30) || "ism-2d") + ".json";
-    document.body.appendChild(createElementValueSecondary);
-    createElementValueSecondary.click();
-    document.body.removeChild(createElementValueSecondary);
+      combinedText = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(encryptSm4Value),
+      createElementValue = document.createElement("a");
+    createElementValue.href = combinedText;
+    createElementValue.download = (this.prompt.slice(0, 30) || "fcxweb-2d") + ".json";
+    document.body.appendChild(createElementValue);
+    createElementValue.click();
+    document.body.removeChild(createElementValue);
     __message.success("已导出加密 JSON 文件（SM4 加密，可被 2D 编辑器导入）");
   } else __message.error("暂无可导出的 2D 场景");
 }
@@ -234,118 +234,118 @@ export function choiceImportFile(this: DynamicValue) {
   this.$refs.importFileElem.dispatchEvent(new MouseEvent("click"));
 }
 export function import2DJson(this: DynamicValue, event?: DynamicValue) {
-  var componentInstanceCandidate = this,
-    selectedValueEffective = event.target.files && event.target.files[0];
-  if (selectedValueEffective) {
+  var componentInstance = this,
+    selectedValue = event.target.files && event.target.files[0];
+  if (selectedValue) {
     var fileReaderInstance = new FileReader();
     fileReaderInstance.onload = function (this: DynamicValue, eventInfo?: DynamicValue) {
       try {
         var decryptSm4Value = sm4Crypto.decryptSm(eventInfo.target.result),
           parsedData = JSON.parse(decryptSm4Value),
-          selectedValueExpanded = "GraphView" in parsedData ? parsedData.GraphView : parsedData.components || parsedData,
+          selectedValue = "GraphView" in parsedData ? parsedData.GraphView : parsedData.components || parsedData,
           normalizeSceneValue = sceneDefaults.normalizeScene({
             layer: parsedData.GraphElements || {},
-            components: selectedValueExpanded
+            components: selectedValue
           });
-        componentInstanceCandidate.kind = "2d";
-        componentInstanceCandidate.parsedScene = normalizeSceneValue;
-        componentInstanceCandidate.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
-        componentInstanceCandidate.errorMsg = "";
+        componentInstance.kind = "2d";
+        componentInstance.parsedScene = normalizeSceneValue;
+        componentInstance.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
+        componentInstance.errorMsg = "";
         __message.success("已解密并载入 2D 场景，可导出或新建组态");
-      } catch (currentFieldValueTarget: DynamicValue) {
+      } catch (fieldValueTarget) {
         __message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
       }
     };
-    fileReaderInstance.readAsText(selectedValueEffective);
+    fileReaderInstance.readAsText(selectedValue);
     event.target.value = "";
   }
 }
 export function apply3D(this: DynamicValue) {
-  var componentInstanceCombined = this;
-  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    var currentFieldValueWorking: DynamicValue, currentFieldValueSecondaryEntry: DynamicValue, currentFieldValueSecondaryRecord: DynamicValue, currentFieldValueSecondaryValue: DynamicValue, currentFieldValueSecondaryResult: DynamicValue, currentFieldValueSecondaryItem: DynamicValue, currentFieldValueSecondaryCandidate: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorAuxiliary?: DynamicValue) {
-      for (;;) switch (loopCursorAuxiliary.prev = loopCursorAuxiliary.next) {
+  var componentInstance = this;
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+    var fieldValue, fieldValueEntry, fieldValueRecord, fieldValueValue, fieldValueResult, fieldValueItem, fieldValue2;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if ((currentFieldValueWorking = componentInstanceCombined.parseScene(componentInstanceCombined.rawResult)) && currentFieldValueWorking.scene) {
-            loopCursorAuxiliary.next = 4;
+          if ((fieldValue = componentInstance.parseScene(componentInstance.rawResult)) && fieldValue.scene) {
+            loopCursor.next = 4;
             break;
           }
-          return __message.error("生成结果不是有效的 3D 场景 JSON"), loopCursorAuxiliary.abrupt("return");
+          return __message.error("生成结果不是有效的 3D 场景 JSON"), loopCursor.abrupt("return");
         case 4:
-          if (!(currentFieldValueSecondaryEntry = componentInstanceCombined.validate3DScene(currentFieldValueWorking))) {
-            loopCursorAuxiliary.next = 8;
+          if (!(fieldValueEntry = componentInstance.validate3DScene(fieldValue))) {
+            loopCursor.next = 8;
             break;
           }
-          return __message.error(currentFieldValueSecondaryEntry), loopCursorAuxiliary.abrupt("return");
+          return __message.error(fieldValueEntry), loopCursor.abrupt("return");
         case 8:
-          if ((currentFieldValueSecondaryRecord = resolveValueSecondary(currentFieldValueWorking)) && currentFieldValueSecondaryRecord.objects.length) {
-            loopCursorAuxiliary.next = 12;
+          if ((fieldValueRecord = resolveValue2(fieldValue)) && fieldValueRecord.objects.length) {
+            loopCursor.next = 12;
             break;
           }
-          return __message.error("未解析到任何 3D 对象"), loopCursorAuxiliary.abrupt("return");
+          return __message.error("未解析到任何 3D 对象"), loopCursor.abrupt("return");
         case 12:
-          return loopCursorAuxiliary.prev = 12, loopCursorAuxiliary.next = 15, displayModelApi.displayModelAdd({
-            name: componentInstanceCombined.prompt.slice(0, 30),
+          return loopCursor.prev = 12, loopCursor.next = 15, displayModelApi.displayModelAdd({
+            name: componentInstance.prompt.slice(0, 30),
             DisplayType: 2
           });
         case 15:
-          if (currentFieldValueSecondaryValue = loopCursorAuxiliary.sent, currentFieldValueSecondaryResult = currentFieldValueSecondaryValue && currentFieldValueSecondaryValue.data ? currentFieldValueSecondaryValue.data : currentFieldValueSecondaryValue, currentFieldValueSecondaryItem = currentFieldValueSecondaryResult.DisplayModelUid) {
-            loopCursorAuxiliary.next = 21;
+          if (fieldValueValue = loopCursor.sent, fieldValueResult = fieldValueValue && fieldValueValue.data ? fieldValueValue.data : fieldValueValue, fieldValueItem = fieldValueResult.DisplayModelUid) {
+            loopCursor.next = 21;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + currentFieldValueSecondaryResult.code + "）"), loopCursorAuxiliary.abrupt("return");
+          return __message.error("创建组态失败：未返回模型ID（code=" + fieldValueResult.code + "）"), loopCursor.abrupt("return");
         case 21:
-          return loopCursorAuxiliary.next = 23, componentInstanceCombined.fetchDefaultPageId(currentFieldValueSecondaryItem);
+          return loopCursor.next = 23, componentInstance.fetchDefaultPageId(fieldValueItem);
         case 23:
-          if (currentFieldValueSecondaryCandidate = loopCursorAuxiliary.sent) {
-            loopCursorAuxiliary.next = 26;
+          if (fieldValue2 = loopCursor.sent) {
+            loopCursor.next = 26;
             break;
           }
-          return loopCursorAuxiliary.abrupt("return");
+          return loopCursor.abrupt("return");
         case 26:
-          return loopCursorAuxiliary.next = 28, displayModelApi.saveDisplayModelLayerData({
-            muid: currentFieldValueSecondaryItem,
-            pageid: currentFieldValueSecondaryCandidate,
+          return loopCursor.next = 28, displayModelApi.saveDisplayModelLayerData({
+            muid: fieldValueItem,
+            pageid: fieldValue2,
             saveData: {
               layer: {
-                backColor: currentFieldValueWorking.scene.background || "#0b1a2b"
+                backColor: fieldValue.scene.background || "#0b1a2b"
               },
-              components: currentFieldValueSecondaryRecord
+              components: fieldValueRecord
             }
           });
         case 28:
           __message.success("已生成，正在打开 3D 编辑器");
-          componentInstanceCombined.$router.push("/DisPlay3DEditor/" + currentFieldValueSecondaryItem);
-          loopCursorAuxiliary.next = 35;
+          componentInstance.$router.push("/DisPlay3DEditor/" + fieldValueItem);
+          loopCursor.next = 35;
           break;
         case 32:
-          loopCursorAuxiliary.prev = 32;
-          loopCursorAuxiliary.t0 = loopCursorAuxiliary.catch(12);
-          __message.error("应用失败：" + (loopCursorAuxiliary.t0 && loopCursorAuxiliary.t0.message ? loopCursorAuxiliary.t0.message : loopCursorAuxiliary.t0));
+          loopCursor.prev = 32;
+          loopCursor.t0 = loopCursor.catch(12);
+          __message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0));
         case 35:
         case "end":
-          return loopCursorAuxiliary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueCandidate, null, [[12, 32]]);
+    }, resolveValue, null, [[12, 32]]);
   }))();
 }
-export function validate3DScene(this: DynamicValue, sceneValueTertiary?: DynamicValue) {
-  var selectedValueExtended = sceneValueTertiary && sceneValueTertiary.scene;
-  if (!selectedValueExtended || !Array.isArray(selectedValueExtended.objects) || selectedValueExtended.objects.length === 0) return "3D 场景缺少 objects";
-  if (selectedValueExtended.objects.length > 60) return "3D 场景对象数量不能超过 60 个";
-  if (void 0 !== selectedValueExtended.background && !/^#[0-9a-fA-F]{6}$/.test(String(selectedValueExtended.background))) return "3D 场景 background 必须是六位十六进制颜色";
-  for (var itemListDenary: DynamicValue[] = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], valueSetSecondary = new Set(), numericValueCombined = 0; numericValueCombined < selectedValueExtended.objects.length; numericValueCombined += 1) {
-    var selectedValueFallback = selectedValueExtended.objects[numericValueCombined] || {};
-    if (!selectedValueFallback.id || valueSetSecondary.has(selectedValueFallback.id)) return "3D 场景存在重复或缺失的对象 id";
-    if (valueSetSecondary.add(selectedValueFallback.id), !itemListDenary.includes(String(selectedValueFallback.type || "").toLowerCase())) return "第 " + (numericValueCombined + 1) + " 个 3D 对象 type 无效";
-    if (!Array.isArray(selectedValueFallback.position) || selectedValueFallback.position.length !== 3 || !selectedValueFallback.position.every(Number.isFinite)) return "第 " + (numericValueCombined + 1) + " 个 3D 对象 position 无效";
-    if (!Array.isArray(selectedValueFallback.rotation) || selectedValueFallback.rotation.length !== 3 || !selectedValueFallback.rotation.every(Number.isFinite)) return "第 " + (numericValueCombined + 1) + " 个 3D 对象 rotation 无效";
-    if (!Array.isArray(selectedValueFallback.scale) || selectedValueFallback.scale.length !== 3 || !selectedValueFallback.scale.every(function (this: DynamicValue, entryItemJoined?: DynamicValue) {
-      return Number.isFinite(entryItemJoined) && entryItemJoined > 0;
-    })) return "第 " + (numericValueCombined + 1) + " 个 3D 对象 scale 无效";
-    if (!/^#[0-9a-fA-F]{6}$/.test(String(selectedValueFallback.color || ""))) return "第 " + (numericValueCombined + 1) + " 个 3D 对象 color 无效";
-    if ("import" === String(selectedValueFallback.type).toLowerCase() && !String(selectedValueFallback.assetUrl || "").trim()) return "import 类型 3D 对象必须提供 assetUrl";
+export function validate3DScene(this: DynamicValue, sceneValue) {
+  var selectedValue = sceneValue && sceneValue.scene;
+  if (!selectedValue || !Array.isArray(selectedValue.objects) || selectedValue.objects.length === 0) return "3D 场景缺少 objects";
+  if (selectedValue.objects.length > 60) return "3D 场景对象数量不能超过 60 个";
+  if (void 0 !== selectedValue.background && !/^#[0-9a-fA-F]{6}$/.test(String(selectedValue.background))) return "3D 场景 background 必须是六位十六进制颜色";
+  for (var itemList = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], valueSet = new Set(), numericValue = 0; numericValue < selectedValue.objects.length; numericValue += 1) {
+    var selectedValue2 = selectedValue.objects[numericValue] || {};
+    if (!selectedValue2.id || valueSet.has(selectedValue2.id)) return "3D 场景存在重复或缺失的对象 id";
+    if (valueSet.add(selectedValue2.id), !itemList.includes(String(selectedValue2.type || "").toLowerCase())) return "第 " + (numericValue + 1) + " 个 3D 对象 type 无效";
+    if (!Array.isArray(selectedValue2.position) || selectedValue2.position.length !== 3 || !selectedValue2.position.every(Number.isFinite)) return "第 " + (numericValue + 1) + " 个 3D 对象 position 无效";
+    if (!Array.isArray(selectedValue2.rotation) || selectedValue2.rotation.length !== 3 || !selectedValue2.rotation.every(Number.isFinite)) return "第 " + (numericValue + 1) + " 个 3D 对象 rotation 无效";
+    if (!Array.isArray(selectedValue2.scale) || selectedValue2.scale.length !== 3 || !selectedValue2.scale.every(function (this: DynamicValue, entryItem) {
+      return Number.isFinite(entryItem) && entryItem > 0;
+    })) return "第 " + (numericValue + 1) + " 个 3D 对象 scale 无效";
+    if (!/^#[0-9a-fA-F]{6}$/.test(String(selectedValue2.color || ""))) return "第 " + (numericValue + 1) + " 个 3D 对象 color 无效";
+    if ("import" === String(selectedValue2.type).toLowerCase() && !String(selectedValue2.assetUrl || "").trim()) return "import 类型 3D 对象必须提供 assetUrl";
   }
   return "";
 }

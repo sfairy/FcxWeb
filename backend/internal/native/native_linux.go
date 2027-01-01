@@ -14,15 +14,15 @@ package native
 #include "csrc/h264_transcoder.c"
 #include "csrc/vp8_encoder.c"
 
-typedef struct ism_h264_transcoder ism_h264_transcoder;
-ism_h264_transcoder *ism_h264_transcoder_new(int width, int height, int fps);
-int ism_h264_transcoder_transcode(ism_h264_transcoder *t, const uint8_t *in, int in_len, uint8_t **out, int *out_len);
-void ism_h264_transcoder_free(ism_h264_transcoder *t);
+typedef struct fcxweb_h264_transcoder fcxweb_h264_transcoder;
+fcxweb_h264_transcoder *fcxweb_h264_transcoder_new(int width, int height, int fps);
+int fcxweb_h264_transcoder_transcode(fcxweb_h264_transcoder *t, const uint8_t *in, int in_len, uint8_t **out, int *out_len);
+void fcxweb_h264_transcoder_free(fcxweb_h264_transcoder *t);
 
-typedef struct ism_vp8_encoder ism_vp8_encoder;
-ism_vp8_encoder *ism_vp8_encoder_new(int width, int height, int fps);
-int ism_vp8_encoder_encode(ism_vp8_encoder *e, const uint8_t *i420, int len, uint8_t **out, int *out_len);
-void ism_vp8_encoder_free(ism_vp8_encoder *e);
+typedef struct fcxweb_vp8_encoder fcxweb_vp8_encoder;
+fcxweb_vp8_encoder *fcxweb_vp8_encoder_new(int width, int height, int fps);
+int fcxweb_vp8_encoder_encode(fcxweb_vp8_encoder *e, const uint8_t *i420, int len, uint8_t **out, int *out_len);
+void fcxweb_vp8_encoder_free(fcxweb_vp8_encoder *e);
 */
 import "C"
 
@@ -36,7 +36,7 @@ import (
 // PluginHost is the Go handle for an opened C plugin shared library.
 type PluginHost struct {
 	mu          sync.Mutex
-	heightValue *C.ism_plug_host
+	heightValue *C.fcxweb_plug_host
 }
 
 // PlugOpen loads a plugin shared object.
@@ -133,11 +133,11 @@ func (pluginHost *PluginHost) Close() error {
 // H264Transcoder wraps the x264/libvpx C bridge.
 type H264Transcoder struct {
 	mu              sync.Mutex
-	transcoderValue *C.ism_h264_transcoder
+	transcoderValue *C.fcxweb_h264_transcoder
 }
 
 func NewH264Transcoder(width, height, fps int) (*H264Transcoder, error) {
-	booleanFlag := C.ism_h264_transcoder_new(C.int(width), C.int(height), C.int(fps))
+	booleanFlag := C.fcxweb_h264_transcoder_new(C.int(width), C.int(height), C.int(fps))
 	if booleanFlag == nil {
 		return nil, errors.New("native: invalid h264 transcoder parameters")
 	}
@@ -158,7 +158,7 @@ func (h264Transcoder *H264Transcoder) Transcode(in []byte) ([]byte, error) {
 	defer C.free(unsafe.Pointer(inPtr))
 	var outPtr *C.uint8_t
 	var outLen C.int
-	if C.ism_h264_transcoder_transcode(h264Transcoder.transcoderValue, inPtr, C.int(len(in)), &outPtr, &outLen) != 0 {
+	if C.fcxweb_h264_transcoder_transcode(h264Transcoder.transcoderValue, inPtr, C.int(len(in)), &outPtr, &outLen) != 0 {
 		return nil, errors.New("native: transcode failed")
 	}
 	if outPtr == nil || outLen <= 0 {
@@ -172,7 +172,7 @@ func (h264Transcoder *H264Transcoder) Close() {
 	h264Transcoder.mu.Lock()
 	defer h264Transcoder.mu.Unlock()
 	if h264Transcoder.transcoderValue != nil {
-		C.ism_h264_transcoder_free(h264Transcoder.transcoderValue)
+		C.fcxweb_h264_transcoder_free(h264Transcoder.transcoderValue)
 		h264Transcoder.transcoderValue = nil
 	}
 }
@@ -180,11 +180,11 @@ func (h264Transcoder *H264Transcoder) Close() {
 // VP8Encoder wraps the libvpx C bridge.
 type VP8Encoder struct {
 	mu          sync.Mutex
-	elementItem *C.ism_vp8_encoder
+	elementItem *C.fcxweb_vp8_encoder
 }
 
 func NewVP8Encoder(width, height, fps int) (*VP8Encoder, error) {
-	booleanFlag := C.ism_vp8_encoder_new(C.int(width), C.int(height), C.int(fps))
+	booleanFlag := C.fcxweb_vp8_encoder_new(C.int(width), C.int(height), C.int(fps))
 	if booleanFlag == nil {
 		return nil, errors.New("native: invalid vp8 encoder parameters")
 	}
@@ -204,7 +204,7 @@ func (vP8Encoder *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
 	defer C.free(unsafe.Pointer(inPtr))
 	var outPtr *C.uint8_t
 	var outLen C.int
-	if C.ism_vp8_encoder_encode(vP8Encoder.elementItem, inPtr, C.int(len(i420)), &outPtr, &outLen) != 0 {
+	if C.fcxweb_vp8_encoder_encode(vP8Encoder.elementItem, inPtr, C.int(len(i420)), &outPtr, &outLen) != 0 {
 		return nil, errors.New("native: vp8 encode failed")
 	}
 	if outPtr == nil || outLen <= 0 {
@@ -218,7 +218,7 @@ func (vP8Encoder *VP8Encoder) Close() {
 	vP8Encoder.mu.Lock()
 	defer vP8Encoder.mu.Unlock()
 	if vP8Encoder.elementItem != nil {
-		C.ism_vp8_encoder_free(vP8Encoder.elementItem)
+		C.fcxweb_vp8_encoder_free(vP8Encoder.elementItem)
 		vP8Encoder.elementItem = nil
 	}
 }

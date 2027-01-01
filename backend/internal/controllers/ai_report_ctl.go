@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（AiReportCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（AiReportCtl.go）。
 //
 // 依据 legacy/analysis/symbols.json：AI 报表生成入口 CallAiReportGenerateAPI
 // 与自定义报表（customReport*）辅助函数。报表生成走 conf/skill/AiReportPrompt.md
@@ -110,7 +110,7 @@ func customReportSchemeType(mapping map[string]interface{}) string {
 
 // newCustomReportRepository 创建报表仓储句柄（当前返回通用 DB 包装）。
 func newCustomReportRepository() map[string]interface{} {
-	return map[string]interface{}{"db": "ism"}
+	return map[string]interface{}{"db": "fcxweb"}
 }
 
 // intersectCustomReportDevices 设备 ID 列表求交集（保持左表顺序）。

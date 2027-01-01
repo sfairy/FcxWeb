@@ -41,7 +41,7 @@ FcxWeb/
 │   │   ├── utils/             # 日期/导出/报表/图表/通用工具
 │   │   └── views/             # 业务页面（全部 <script setup lang="ts">）
 ├── backend/                   # Go 后端（module fcxweb/backend）
-│   ├── cmd/ismserver/         # 唯一服务入口
+│   ├── cmd/fcxwebserver/         # 唯一服务入口
 │   ├── internal/              # 业务实现（app/controllers/service/repository/protocol/task...）
 │   ├── conf/                  # 配置与 integrity.json
 │   ├── data/                  # 运行期数据目录
@@ -76,7 +76,7 @@ bun run dev            # Vite 开发服务器，默认 http://127.0.0.1:8080
 
 ```bash
 cd backend
-CGO_ENABLED=1 go run ./cmd/ismserver
+CGO_ENABLED=1 go run ./cmd/fcxwebserver
 # 服务默认监听 8081，可通过 conf/ 下配置调整
 ```
 
@@ -106,7 +106,7 @@ dist/
 │   ├── assets/                # Vite 构建 JS/CSS/字体等
 │   └── static/                # 运行期静态素材（/static URL 保持不变）
 └── backend/
-    ├── ismserver              # 后端二进制
+    ├── fcxwebserver              # 后端二进制
     ├── conf/                  # 配置 + integrity.json
     ├── data/                  # 运行期数据
     ├── views/index.html       # 前端入口页
@@ -118,7 +118,7 @@ dist/
 
 ```bash
 cd dist/backend
-./ismserver
+./fcxwebserver
 ```
 
 - 访问 `http://127.0.0.1:8081/login` 可加载前端页面。
@@ -145,7 +145,7 @@ bun run build                   # 输出 ../dist/frontend
 ./scripts/verify.sh --skip-backend  # 跳过后端 gofmt/build/vet
 ```
 
-`verify.sh` 会在临时目录中启动 `dist/backend/ismserver` 冒烟验证 `/login` 静态托管，不污染工作区数据。
+`verify.sh` 会在临时目录中启动 `dist/backend/fcxwebserver` 冒烟验证 `/login` 静态托管，不污染工作区数据。
 
 ## 常用脚本
 

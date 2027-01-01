@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（Sl651Ctl.go）。
+// Package controllers —— FcxWeb 逆向还原（Sl651Ctl.go）。
 // SL651（水文规约）协议设备导入辅助。
 package controllers
 

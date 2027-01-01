@@ -1,4 +1,4 @@
-// Package iec61850 —— ISMServer 逆向还原（Iec61850Protocol.go）。
+// Package iec61850 —— FcxWeb 逆向还原（Iec61850Protocol.go）。
 package iec61850
 
 import (

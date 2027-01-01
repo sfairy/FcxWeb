@@ -1,13 +1,13 @@
 <template>
-  <a-layout class="ism-layout" :class="{ 'ism-layout-collapsed': collapsed, 'ism-color-weak': uiConfig.theme.colorWeak }">
+  <a-layout class="fcxweb-layout" :class="{ 'fcxweb-layout-collapsed': collapsed, 'fcxweb-color-weak': uiConfig.theme.colorWeak }">
     <Sidebar v-model:open-keys="openKeys" :collapsed="collapsed" />
-    <a-layout class="ism-main" :class="{ 'ism-main--collapsed': collapsed }">
+    <a-layout class="fcxweb-main" :class="{ 'fcxweb-main--collapsed': collapsed }">
       <HeaderBar
         :collapsed="collapsed"
         @toggle="collapsed = !collapsed"
         @open-setting="settingOpen = true"
       />
-      <a-layout-content class="ism-content">
+      <a-layout-content class="fcxweb-content">
         <transition :name="transitionName" mode="out-in">
           <router-view :key="route.path" />
         </transition>
@@ -50,7 +50,7 @@ const collapsed = ref(false);
 const openKeys = ref<string[]>([]);
 const settingOpen = ref(false);
 
-const CONFIG_KEY = "ism-ui-config";
+const CONFIG_KEY = "fcxweb-ui-config";
 const defaultConfig = (): { theme: DynamicRecord; animation: string; direction: string } => ({
   theme: { color: "#1890ff", colorWeak: false },
   animation: "fade",
@@ -77,17 +77,17 @@ const uiConfig = reactive(loadConfig());
 
 const transitionName = computed(() => {
   if (uiConfig.animation === "disabled") return "none";
-  if (uiConfig.animation === "zoom") return "ism-zoom";
+  if (uiConfig.animation === "zoom") return "fcxweb-zoom";
   if (uiConfig.animation === "slide-left" || uiConfig.animation === "slide-right") {
-    return uiConfig.direction === "rtl" ? "ism-slide-right" : "ism-slide-left";
+    return uiConfig.direction === "rtl" ? "fcxweb-slide-right" : "fcxweb-slide-left";
   }
-  return "ism-fade";
+  return "fcxweb-fade";
 });
 
 function applyConfig() {
   if (typeof document === "undefined") return;
-  document.documentElement.style.setProperty("--ism-primary", String(uiConfig.theme.color || "#1890ff"));
-  document.documentElement.classList.toggle("ism-color-weak", Boolean(uiConfig.theme.colorWeak));
+  document.documentElement.style.setProperty("--fcxweb-primary", String(uiConfig.theme.color || "#1890ff"));
+  document.documentElement.classList.toggle("fcxweb-color-weak", Boolean(uiConfig.theme.colorWeak));
 }
 
 function onUpdateTheme(patch: DynamicRecord) {
@@ -123,11 +123,11 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-.ism-layout {
+.fcxweb-layout {
   min-height: 100vh;
   background: #f5f7fa;
 
-  .ism-main {
+  .fcxweb-main {
     margin-left: 256px;
     padding-top: 50px;
     min-height: 100vh;
@@ -135,11 +135,11 @@ onMounted(() => {
     background: #f5f7fa;
   }
 
-  .ism-main--collapsed {
+  .fcxweb-main--collapsed {
     margin-left: 80px;
   }
 
-  .ism-content {
+  .fcxweb-content {
     margin: 59px 0 12px;
     padding: 12px;
     background: #fff;
@@ -149,48 +149,48 @@ onMounted(() => {
   }
 }
 
-.ism-color-weak {
+.fcxweb-color-weak {
   filter: grayscale(0.8);
 }
 
-.ism-fade-enter-active,
-.ism-fade-leave-active {
+.fcxweb-fade-enter-active,
+.fcxweb-fade-leave-active {
   transition: opacity 0.2s;
 }
-.ism-fade-enter-from,
-.ism-fade-leave-to {
+.fcxweb-fade-enter-from,
+.fcxweb-fade-leave-to {
   opacity: 0;
 }
 
-.ism-slide-left-enter-active,
-.ism-slide-left-leave-active,
-.ism-slide-right-enter-active,
-.ism-slide-right-leave-active {
+.fcxweb-slide-left-enter-active,
+.fcxweb-slide-left-leave-active,
+.fcxweb-slide-right-enter-active,
+.fcxweb-slide-right-leave-active {
   transition: transform 0.2s ease, opacity 0.2s;
 }
-.ism-slide-left-enter-from {
+.fcxweb-slide-left-enter-from {
   transform: translateX(16px);
   opacity: 0;
 }
-.ism-slide-left-leave-to {
+.fcxweb-slide-left-leave-to {
   transform: translateX(-16px);
   opacity: 0;
 }
-.ism-slide-right-enter-from {
+.fcxweb-slide-right-enter-from {
   transform: translateX(-16px);
   opacity: 0;
 }
-.ism-slide-right-leave-to {
+.fcxweb-slide-right-leave-to {
   transform: translateX(16px);
   opacity: 0;
 }
 
-.ism-zoom-enter-active,
-.ism-zoom-leave-active {
+.fcxweb-zoom-enter-active,
+.fcxweb-zoom-leave-active {
   transition: transform 0.2s ease, opacity 0.2s;
 }
-.ism-zoom-enter-from,
-.ism-zoom-leave-to {
+.fcxweb-zoom-enter-from,
+.fcxweb-zoom-leave-to {
   transform: scale(0.98);
   opacity: 0;
 }

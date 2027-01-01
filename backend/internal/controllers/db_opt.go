@@ -1,5 +1,5 @@
-// Package controllers —— ISMServer 逆向还原。
-// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
+// Package controllers —— FcxWeb 逆向还原。
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（fcxweb.db）
 package controllers
 
 import (
@@ -27,7 +27,7 @@ type DbOptController struct {
 // dbBackUpDir 数据库备份文件目录
 const dbBackUpDir = "data/db/backup"
 
-// dbBackupFile 生成备份文件名：ism_backup_yyyyMMddHHmmss.db
+// dbBackupFile 生成备份文件名：fcxweb_backup_yyyyMMddHHmmss.db
 func dbBackupFile() string {
 	return service.BackupFileName()
 }
@@ -171,7 +171,7 @@ func (dbOptController *DbOptController) DbRestore() {
 		return
 	}
 	snapshot := filepath.Join(dbBackUpDir,
-		fmt.Sprintf("ism_pre_restore_%s.db", time.Now().Format("20060102150405")))
+		fmt.Sprintf("fcxweb_pre_restore_%s.db", time.Now().Format("20060102150405")))
 	if in, err := os.Open(dst); err == nil {
 		if out, restoreError := os.Create(snapshot); restoreError == nil {
 			_, _ = out.ReadFrom(in)

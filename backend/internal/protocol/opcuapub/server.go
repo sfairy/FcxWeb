@@ -1,4 +1,4 @@
-// Package opcuapub —— ISMServer 逆向还原（Server.go）。
+// Package opcuapub —— FcxWeb 逆向还原（Server.go）。
 // OPC UA 发布订阅服务端：无第三方 uasc 依赖，实现为发布节点地址空间
 // + 实时总线订阅的数据映射层（HTTP/TCP 服务端骨架，日志降级）。
 package opcuapub

@@ -1,4 +1,4 @@
-// Package videoanalysis —— ISMServer 逆向还原（Rknn_stub.go）。
+// Package videoanalysis —— FcxWeb 逆向还原（Rknn_stub.go）。
 package videoanalysis
 
 // defaultRKNNChip 返回无 NPU 环境下的默认芯片型号。

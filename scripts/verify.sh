@@ -12,9 +12,9 @@ for arg in "$@"; do
 done
 
 if [ -d "${HOME}/go/pkg/mod" ]; then
-  export GOMODCACHE="${ISM_GOMODCACHE:-${HOME}/go/pkg/mod}"
+  export GOMODCACHE="${FCXWEB_GOMODCACHE:-${HOME}/go/pkg/mod}"
 fi
-export GOPROXY="${ISM_GOPROXY:-${GOPROXY:-https://goproxy.cn,direct}}"
+export GOPROXY="${FCXWEB_GOPROXY:-${GOPROXY:-https://goproxy.cn,direct}}"
 
 if [ "$SKIP_BACKEND" = "0" ]; then
   echo "==> backend gofmt"
@@ -44,7 +44,7 @@ trap cleanup EXIT
 cp -R "$ROOT/dist/backend/." "$SMOKE_DIR/"
 (
   cd "$SMOKE_DIR"
-  ./ismserver > "$SMOKE_DIR/ismserver.log" 2>&1
+  ./fcxwebserver > "$SMOKE_DIR/fcxwebserver.log" 2>&1
 ) &
 SMOKE_PID=$!
 SMOKE_OK=0
@@ -57,7 +57,7 @@ for _ in $(seq 1 40); do
 done
 if [ "$SMOKE_OK" != "1" ]; then
   echo "backend startup smoke failed; log:" >&2
-  tail -60 "$SMOKE_DIR/ismserver.log" >&2 || true
+  tail -60 "$SMOKE_DIR/fcxwebserver.log" >&2 || true
   exit 1
 fi
 curl -fsS "http://127.0.0.1:8081/login" | grep -q "<div id=\"app\"" || { echo "login page not served" >&2; exit 1; }

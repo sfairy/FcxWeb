@@ -1,14 +1,14 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { mergeRecords } from "@/utils/common/collection";
 import { toArray } from "@/utils/common/collection";
-import * as entryValueSecondary from "@antv/x6";
+import * as entryValue from "@antv/x6";
 import * as endpointI18nMessages from "@/utils/modules/EndpointI18nMessages";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 import { nextTick as __nextTick } from "vue";
 import { getLocale as __getLocale } from "@/locales";
 export function initGraph(this: DynamicValue) {
-  var componentInstanceBackup = this;
-  this.graph = new entryValueSecondary.Graph({
+  var componentInstance = this;
+  this.graph = new entryValue.Graph({
     container: this.$refs.graph,
     background: {
       color: "#f4f6f8"
@@ -37,7 +37,7 @@ export function initGraph(this: DynamicValue) {
         name: "manhattan"
       },
       createEdge: function (this: DynamicValue) {
-        return new (entryValueSecondary as DynamicValue).Selection.Edge({
+        return new (entryValue as DynamicValue).Selection.Edge({
           attrs: {
             line: {
               stroke: "#78909c",
@@ -53,7 +53,7 @@ export function initGraph(this: DynamicValue) {
       }
     }
   });
-  this.graph.use(new entryValueSecondary.Edge({
+  this.graph.use(new entryValue.Edge({
     enabled: true,
     multiple: false,
     rubberband: false,
@@ -62,65 +62,65 @@ export function initGraph(this: DynamicValue) {
     showEdgeSelectionBox: true
   }));
   this.graph.on("cell:selected", function (this: DynamicValue, cellValue?: DynamicValue) {
-    var cellValueSecondary = cellValue.cell;
-    cellValueSecondary && cellValueSecondary.isNode && cellValueSecondary.isNode() ? componentInstanceBackup.selectNode(cellValueSecondary) : cellValueSecondary && cellValueSecondary.isEdge && cellValueSecondary.isEdge() && (componentInstanceBackup.selectedNode = null, componentInstanceBackup.selectedEdge = cellValueSecondary, componentInstanceBackup.propertiesVisible = true, __nextTick(function (this: DynamicValue) {
-      return componentInstanceBackup.updateNodeActionPosition();
+    var cellValue2 = cellValue.cell;
+    cellValue2 && cellValue2.isNode && cellValue2.isNode() ? componentInstance.selectNode(cellValue2) : cellValue2 && cellValue2.isEdge && cellValue2.isEdge() && (componentInstance.selectedNode = null, componentInstance.selectedEdge = cellValue2, componentInstance.propertiesVisible = true, __nextTick(function (this: DynamicValue) {
+      return componentInstance.updateNodeActionPosition();
     }));
   });
-  this.graph.on("cell:unselected", function (this: DynamicValue, cellValueTertiary?: DynamicValue) {
-    var cellValueQuaternary = cellValueTertiary.cell,
-      selectedValueGrouped = cellValueQuaternary && componentInstanceBackup.selectedNode && cellValueQuaternary.id === componentInstanceBackup.selectedNode.id,
-      selectedValueHandled = cellValueQuaternary && componentInstanceBackup.selectedEdge && cellValueQuaternary.id === componentInstanceBackup.selectedEdge.id;
-    (selectedValueGrouped || selectedValueHandled) && componentInstanceBackup.clearGraphSelection(false);
+  this.graph.on("cell:unselected", function (this: DynamicValue, cellValue) {
+    var cellValue2 = cellValue.cell,
+      selectedValue = cellValue2 && componentInstance.selectedNode && cellValue2.id === componentInstance.selectedNode.id,
+      selectedValue2 = cellValue2 && componentInstance.selectedEdge && cellValue2.id === componentInstance.selectedEdge.id;
+    (selectedValue || selectedValue2) && componentInstance.clearGraphSelection(false);
   });
   this.graph.on("node:mousedown", function (this: DynamicValue, nodeValue?: DynamicValue) {
-    var nodeValueSecondary = nodeValue.node;
-    componentInstanceBackup.graph.resetSelection && componentInstanceBackup.graph.resetSelection(nodeValueSecondary);
-    componentInstanceBackup.selectedNode && componentInstanceBackup.selectedNode.id === nodeValueSecondary.id || componentInstanceBackup.selectNode(nodeValueSecondary);
+    var nodeValue2 = nodeValue.node;
+    componentInstance.graph.resetSelection && componentInstance.graph.resetSelection(nodeValue2);
+    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id || componentInstance.selectNode(nodeValue2);
   });
-  this.graph.on("node:click", function (this: DynamicValue, nodeValueTertiary?: DynamicValue) {
-    var nodeValueQuaternary = nodeValueTertiary.node;
-    componentInstanceBackup.selectedNode && componentInstanceBackup.selectedNode.id === nodeValueQuaternary.id || componentInstanceBackup.selectNode(nodeValueQuaternary);
+  this.graph.on("node:click", function (this: DynamicValue, nodeValue) {
+    var nodeValue2 = nodeValue.node;
+    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id || componentInstance.selectNode(nodeValue2);
   });
   this.graph.on("edge:click", function (this: DynamicValue, edgeValue?: DynamicValue) {
-    var edgeValueSecondary = edgeValue.edge;
-    componentInstanceBackup.selectedNode = null;
-    componentInstanceBackup.selectedEdge = edgeValueSecondary;
-    componentInstanceBackup.propertiesVisible = true;
+    var edgeValue2 = edgeValue.edge;
+    componentInstance.selectedNode = null;
+    componentInstance.selectedEdge = edgeValue2;
+    componentInstance.propertiesVisible = true;
     __nextTick(function (this: DynamicValue) {
-      return componentInstanceBackup.updateNodeActionPosition();
+      return componentInstance.updateNodeActionPosition();
     });
   });
   this.graph.on("blank:click", function (this: DynamicValue) {
-    return componentInstanceBackup.clearGraphSelection();
+    return componentInstance.clearGraphSelection();
   });
   this.graph.on("node:moved", function (this: DynamicValue) {
-    return componentInstanceBackup.updateNodeActionPosition();
+    return componentInstance.updateNodeActionPosition();
   });
   this.graph.on("node:change:position", function (this: DynamicValue) {
-    return componentInstanceBackup.updateNodeActionPosition();
+    return componentInstance.updateNodeActionPosition();
   });
-  this.graph.on("node:removed", function (this: DynamicValue, nodeValueQuinary?: DynamicValue) {
-    var nodeValueSenary = nodeValueQuinary.node;
-    componentInstanceBackup.selectedNode && componentInstanceBackup.selectedNode.id === nodeValueSenary.id && componentInstanceBackup.clearGraphSelection();
+  this.graph.on("node:removed", function (this: DynamicValue, nodeValue) {
+    var nodeValue2 = nodeValue.node;
+    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id && componentInstance.clearGraphSelection();
   });
   this.graph.on("scale", function (this: DynamicValue) {
-    return componentInstanceBackup.updateNodeActionPosition();
+    return componentInstance.updateNodeActionPosition();
   });
   this.graph.on("translate", function (this: DynamicValue) {
-    return componentInstanceBackup.updateNodeActionPosition();
+    return componentInstance.updateNodeActionPosition();
   });
-  this.graph.on("edge:connected", function (this: DynamicValue, edgeValueTertiary?: DynamicValue) {
-    var edgeValueQuaternary = edgeValueTertiary.edge,
-      getCellByIdValueTertiary = componentInstanceBackup.graph.getCellById(edgeValueQuaternary.getSourceCellId()),
-      selectedValueIncoming = getCellByIdValueTertiary && (getCellByIdValueTertiary.getData() || {});
-    if (selectedValueIncoming && "ec" === selectedValueIncoming.componentKind) componentInstanceBackup.ensureEndpointEdgeRouter(edgeValueQuaternary);else {
-      var selectedValueIndexed = selectedValueIncoming && selectedValueIncoming.relationTypes;
-      componentInstanceBackup.updateEdgeLabel(edgeValueQuaternary, selectedValueIndexed && selectedValueIndexed.length ? selectedValueIndexed[0] : "Success");
+  this.graph.on("edge:connected", function (this: DynamicValue, edgeValue) {
+    var edgeValue2 = edgeValue.edge,
+      getCellByIdValue = componentInstance.graph.getCellById(edgeValue2.getSourceCellId()),
+      selectedValue = getCellByIdValue && (getCellByIdValue.getData() || {});
+    if (selectedValue && "ec" === selectedValue.componentKind) componentInstance.ensureEndpointEdgeRouter(edgeValue2);else {
+      var selectedValue2 = selectedValue && selectedValue.relationTypes;
+      componentInstance.updateEdgeLabel(edgeValue2, selectedValue2 && selectedValue2.length ? selectedValue2[0] : "Success");
     }
   });
 }
-export function clearGraphSelection(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+export function clearGraphSelection(this: DynamicValue) {
   (!(arguments.length > 0 && void 0 !== arguments[0]) || arguments[0]) && this.graph && this.graph.cleanSelection && this.graph.cleanSelection();
   this.selectedNode = null;
   this.selectedEdge = null;
@@ -128,28 +128,28 @@ export function clearGraphSelection(this: DynamicValue, _extraArg1?: DynamicValu
     "--node-action-visibility": "hidden"
   };
 }
-export function getGraphSelectedCell(this: DynamicValue, fieldValueNonary?: DynamicValue) {
+export function getGraphSelectedCell(this: DynamicValue, fieldValue) {
   if (!this.graph || !this.graph.getSelectedCells) return null;
   var getSelectedCellsValue = this.graph.getSelectedCells();
-  return toArray(getSelectedCellsValue).reverse().find(function (this: DynamicValue, entryItemComputed?: DynamicValue) {
-    return "node" === fieldValueNonary ? entryItemComputed && entryItemComputed.isNode && entryItemComputed.isNode() : entryItemComputed && entryItemComputed.isEdge && entryItemComputed.isEdge();
+  return toArray(getSelectedCellsValue).reverse().find(function (this: DynamicValue, entryItem) {
+    return "node" === fieldValue ? entryItem && entryItem.isNode && entryItem.isNode() : entryItem && entryItem.isEdge && entryItem.isEdge();
   }) || null;
 }
-export function handleFlowKeydown(this: DynamicValue, eventTertiary?: DynamicValue) {
-  if (this.editorVisible && "Delete" === eventTertiary.key && !(this.debugVisible || this.devicePointVisible || this.quickEditVisible || this.endpointRouterVisible)) {
-    var targetValue = eventTertiary.target,
-      selectedValueFiltered = targetValue && targetValue.tagName ? targetValue.tagName.toLowerCase() : "";
-    ["input", "textarea", "select"].includes(selectedValueFiltered) || targetValue && targetValue.isContentEditable || (this.getGraphSelectedCell("node") || this.selectedNode ? (eventTertiary.preventDefault(), this.deleteSelected()) : (this.getGraphSelectedCell("edge") || this.selectedEdge) && (eventTertiary.preventDefault(), this.deleteSelectedEdge()));
+export function handleFlowKeydown(this: DynamicValue, event) {
+  if (this.editorVisible && "Delete" === event.key && !(this.debugVisible || this.devicePointVisible || this.quickEditVisible || this.endpointRouterVisible)) {
+    var targetValue = event.target,
+      selectedValue = targetValue && targetValue.tagName ? targetValue.tagName.toLowerCase() : "";
+    ["input", "textarea", "select"].includes(selectedValue) || targetValue && targetValue.isContentEditable || (this.getGraphSelectedCell("node") || this.selectedNode ? (event.preventDefault(), this.deleteSelected()) : (this.getGraphSelectedCell("edge") || this.selectedEdge) && (event.preventDefault(), this.deleteSelectedEdge()));
   }
 }
 export function resizeGraph(this: DynamicValue) {
-  var componentInstanceCombined = this;
+  var componentInstance = this;
   __nextTick(function (this: DynamicValue) {
-    componentInstanceCombined.graph && componentInstanceCombined.$refs.graph && (componentInstanceCombined.graph.resize(componentInstanceCombined.$refs.graph.clientWidth, componentInstanceCombined.$refs.graph.clientHeight), componentInstanceCombined.updateNodeActionPosition());
+    componentInstance.graph && componentInstance.$refs.graph && (componentInstance.graph.resize(componentInstance.$refs.graph.clientWidth, componentInstance.$refs.graph.clientHeight), componentInstance.updateNodeActionPosition());
   });
 }
-export function ports(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueSecondaryItem = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+export function ports(this: DynamicValue) {
+  var selectedValueItem = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
   return {
     groups: {
       in: {
@@ -177,64 +177,64 @@ export function ports(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?
         }
       }
     },
-    items: ([] as DynamicValue[]).concat(toArray(selectedValueSecondaryItem.notInput || "ec" === selectedValueSecondaryItem.componentKind ? [] : [{
+    items: ([] as DynamicValue[]).concat(toArray(selectedValueItem.notInput || "ec" === selectedValueItem.componentKind ? [] : [{
       id: "in",
       group: "in"
-    }]), toArray(selectedValueSecondaryItem.notOutput ? [] : [{
+    }]), toArray(selectedValueItem.notOutput ? [] : [{
       id: "out",
       group: "out"
     }]))
   };
 }
-export function addCondition(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueSecondaryCandidate = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 260,
-    selectedValueSecondaryContext = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+export function addCondition(this: DynamicValue) {
+  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 260,
+    selectedValueContext = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
   return this.addNode("exprFilter", this.$t("FlowManager.conditionName"), {
     expr: "msg.value > 80"
-  }, selectedValueSecondaryCandidate, selectedValueSecondaryContext);
+  }, selectedValue, selectedValueContext);
 }
-export function addInput(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueSecondaryReference = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 180,
-    selectedValueSecondarySummary = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
-  return this.addNode("ism/deviceInput", this.$t("FlowManager.inputName"), {
+export function addInput(this: DynamicValue) {
+  var selectedValueReference = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 180,
+    selectedValueSummary = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+  return this.addNode("fcxweb/deviceInput", this.$t("FlowManager.inputName"), {
     deviceUuid: "",
     dataUuids: []
-  }, selectedValueSecondaryReference, selectedValueSecondarySummary);
+  }, selectedValueReference, selectedValueSummary);
 }
-export function addOutput(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var selectedValueSecondaryDetail = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 520,
-    selectedValueSecondaryPayload = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
-  return this.addNode("ism/deviceOutput", this.$t("FlowManager.outputName"), {
+export function addOutput(this: DynamicValue) {
+  var selectedValueDetail = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 520,
+    selectedValuePayload = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+  return this.addNode("fcxweb/deviceOutput", this.$t("FlowManager.outputName"), {
     deviceUuid: "",
     dataUuid: "",
     value: "${msg.value}"
-  }, selectedValueSecondaryDetail, selectedValueSecondaryPayload);
+  }, selectedValueDetail, selectedValuePayload);
 }
-export function addNode(this: DynamicValue, fieldValueHandled?: DynamicValue, fieldValueIncoming?: DynamicValue, fieldValueIndexed?: DynamicValue, fieldValueJoined?: DynamicValue, fieldValueKeyed?: DynamicValue, fieldValueLinked?: DynamicValue, relationTypesValue?: DynamicValue, fieldValueLocal?: DynamicValue) {
-  relationTypesValue = relationTypesValue || this.components.find(function (this: DynamicValue, entryItemSecondaryRecord?: DynamicValue) {
-    return entryItemSecondaryRecord.type === fieldValueHandled;
+export function addNode(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, relationTypesValue?: DynamicValue, fieldValue7) {
+  relationTypesValue = relationTypesValue || this.components.find(function (this: DynamicValue, entryItemRecord) {
+    return entryItemRecord.type === fieldValue;
   }) || {};
-  fieldValueIndexed = this.normalizeDataPointConfiguration(fieldValueHandled, fieldValueIndexed);
-  var resolveNodeRelationTypesValue = this.resolveNodeRelationTypes(fieldValueHandled, fieldValueIndexed, relationTypesValue.relationTypes, relationTypesValue.relationTypeDynamics),
-    nodeColorValueSecondary = this.nodeColor(this.componentCategory(relationTypesValue), fieldValueHandled);
+  fieldValue3 = this.normalizeDataPointConfiguration(fieldValue, fieldValue3);
+  var resolveNodeRelationTypesValue = this.resolveNodeRelationTypes(fieldValue, fieldValue3, relationTypesValue.relationTypes, relationTypesValue.relationTypeDynamics),
+    nodeColorValue = this.nodeColor(this.componentCategory(relationTypesValue), fieldValue);
   return this.graph.addNode({
-    id: fieldValueLinked,
-    x: fieldValueJoined,
-    y: fieldValueKeyed,
+    id: fieldValue6,
+    x: fieldValue4,
+    y: fieldValue5,
     width: 184,
     height: 62,
     shape: "rect",
     ports: this.ports(relationTypesValue),
     attrs: {
       body: {
-        fill: nodeColorValueSecondary.fill,
-        stroke: nodeColorValueSecondary.stroke,
+        fill: nodeColorValue.fill,
+        stroke: nodeColorValue.stroke,
         strokeWidth: 1.5,
         rx: 10,
         ry: 10
       },
       label: {
-        text: fieldValueIncoming,
+        text: fieldValue2,
         fill: "#21313c",
         fontSize: 13,
         fontWeight: 600,
@@ -245,9 +245,9 @@ export function addNode(this: DynamicValue, fieldValueHandled?: DynamicValue, fi
       }
     },
     data: {
-      type: fieldValueHandled,
-      name: fieldValueIncoming,
-      configuration: fieldValueIndexed,
+      type: fieldValue,
+      name: fieldValue2,
+      configuration: fieldValue3,
       fields: relationTypesValue.fields || [],
       toolOptions: relationTypesValue.toolOptions || [],
       aiProviders: relationTypesValue.aiProviders || [],
@@ -262,22 +262,22 @@ export function addNode(this: DynamicValue, fieldValueHandled?: DynamicValue, fi
       componentKind: relationTypesValue.componentKind || "",
       routerForm: relationTypesValue.routerForm || relationTypesValue.router || null,
       routers: relationTypesValue.routers || [],
-      additionalInfo: fieldValueLocal || {}
+      additionalInfo: fieldValue7 || {}
     }
   });
 }
 export function deleteSelectedEdge(this: DynamicValue) {
-  var selectedValueQuaternaryField = this.getGraphSelectedCell("edge") || this.selectedEdge;
-  selectedValueQuaternaryField && this.graph && this.graph.getCellById(selectedValueQuaternaryField.id) && (this.graph.removeEdge(selectedValueQuaternaryField), this.clearGraphSelection());
+  var selectedValueField = this.getGraphSelectedCell("edge") || this.selectedEdge;
+  selectedValueField && this.graph && this.graph.getCellById(selectedValueField.id) && (this.graph.removeEdge(selectedValueField), this.clearGraphSelection());
 }
-export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: DynamicValue, fieldValueSecondaryTask?: DynamicValue) {
-  var selectedValueQuaternaryPayload = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId()),
-    selectedValueQuaternaryResponse = selectedValueQuaternaryPayload && (selectedValueQuaternaryPayload.getData() || {}),
-    selectedValueQuaternaryRequest = selectedValueQuaternaryResponse && selectedValueQuaternaryResponse.relationTypeLabels || {},
-    selectedValueQuaternaryOption = selectedValueQuaternaryResponse && "ec" === selectedValueQuaternaryResponse.componentKind && (selectedValueQuaternaryResponse.routers || []).find(function (this: DynamicValue, entryItemTertiaryTask?: DynamicValue) {
-      return entryItemTertiaryTask && entryItemTertiaryTask.id === fieldValueSecondaryTask;
+export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: DynamicValue, fieldValueTask) {
+  var selectedValuePayload = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId()),
+    selectedValueResponse = selectedValuePayload && (selectedValuePayload.getData() || {}),
+    selectedValueRequest = selectedValueResponse && selectedValueResponse.relationTypeLabels || {},
+    selectedValueOption = selectedValueResponse && "ec" === selectedValueResponse.componentKind && (selectedValueResponse.routers || []).find(function (this: DynamicValue, entryItemTask) {
+      return entryItemTask && entryItemTask.id === fieldValueTask;
     }),
-    selectedValueQuaternaryState = selectedValueQuaternaryOption ? this.endpointRouterLabel(selectedValueQuaternaryOption, selectedValueQuaternaryResponse.type) : endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueQuaternaryRequest[fieldValueSecondaryTask] || ({
+    selectedValueState = selectedValueOption ? this.endpointRouterLabel(selectedValueOption, selectedValueResponse.type) : endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueRequest[fieldValueTask] || ({
       Success: "成功",
       Pending: "等待",
       Failure: "失败",
@@ -287,14 +287,14 @@ export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: Dynam
       False: "假",
       window_event: "窗口事件",
       stream_event: "流事件"
-    } as Record<string, DynamicValue>)[fieldValueSecondaryTask] || fieldValueSecondaryTask, fieldValueSecondaryTask);
+    } as Record<string, DynamicValue>)[fieldValueTask] || fieldValueTask, fieldValueTask);
   getSourceCellIdValue.setData(mergeRecords(mergeRecords({}, getSourceCellIdValue.getData()), {}, {
-    relation: fieldValueSecondaryTask
+    relation: fieldValueTask
   }));
   getSourceCellIdValue.setLabels([{
     attrs: {
       label: {
-        text: selectedValueQuaternaryState,
+        text: selectedValueState,
         fill: "#425466",
         fontSize: 11,
         fontWeight: 600
@@ -309,32 +309,32 @@ export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: Dynam
     }
   }]);
 }
-export function ensureEndpointEdgeRouter(this: DynamicValue, getSourceCellIdValueSecondary?: DynamicValue) {
-  var componentInstanceWorking = this,
-    selectedValueQuaternaryBuffer = this.graph && this.graph.getCellById(getSourceCellIdValueSecondary.getSourceCellId());
-  if (selectedValueQuaternaryBuffer) {
-    var selectedValueQuaternaryList = selectedValueQuaternaryBuffer.getData() || {},
-      selectedValueQuaternaryMap = Array.isArray(selectedValueQuaternaryList.routers) ? JSON.parse(JSON.stringify(selectedValueQuaternaryList.routers)) : [],
-      getTargetCellIdValue = getSourceCellIdValueSecondary.getTargetCellId(),
-      findValueOctonary = selectedValueQuaternaryMap.find(function (this: DynamicValue, entryItemTertiaryStep?: DynamicValue) {
-        return entryItemTertiaryStep && entryItemTertiaryStep.to && componentInstanceWorking.endpointPathTargets(entryItemTertiaryStep.to.path, getTargetCellIdValue);
+export function ensureEndpointEdgeRouter(this: DynamicValue, getSourceCellIdValue) {
+  var componentInstance = this,
+    selectedValueBuffer = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId());
+  if (selectedValueBuffer) {
+    var selectedValueList = selectedValueBuffer.getData() || {},
+      selectedValueMap = Array.isArray(selectedValueList.routers) ? JSON.parse(JSON.stringify(selectedValueList.routers)) : [],
+      getTargetCellIdValue = getSourceCellIdValue.getTargetCellId(),
+      findValue = selectedValueMap.find(function (this: DynamicValue, entryItemStep) {
+        return entryItemStep && entryItemStep.to && componentInstance.endpointPathTargets(entryItemStep.to.path, getTargetCellIdValue);
       });
-    if (!findValueOctonary) {
-      var valueSetQuinary = new Set(this.graph.getEdges().filter(function (this: DynamicValue, entryItemTertiaryFrame?: DynamicValue) {
-        return entryItemTertiaryFrame !== getSourceCellIdValueSecondary && entryItemTertiaryFrame.getSourceCellId() === selectedValueQuaternaryBuffer.id;
-      }).map(function (this: DynamicValue, entryItemTertiaryTab?: DynamicValue) {
-        return (entryItemTertiaryTab.getData() || {}).routerId;
+    if (!findValue) {
+      var valueSet = new Set(this.graph.getEdges().filter(function (this: DynamicValue, entryItemFrame) {
+        return entryItemFrame !== getSourceCellIdValue && entryItemFrame.getSourceCellId() === selectedValueBuffer.id;
+      }).map(function (this: DynamicValue, entryItemTab) {
+        return (entryItemTab.getData() || {}).routerId;
       }).filter(Boolean));
-      findValueOctonary = selectedValueQuaternaryMap.find(function (this: DynamicValue, entryItemQuaternaryEntry?: DynamicValue) {
-        return entryItemQuaternaryEntry && entryItemQuaternaryEntry.id && !valueSetQuinary.has(entryItemQuaternaryEntry.id) && !(entryItemQuaternaryEntry.to && entryItemQuaternaryEntry.to.path);
+      findValue = selectedValueMap.find(function (this: DynamicValue, entryItemEntry) {
+        return entryItemEntry && entryItemEntry.id && !valueSet.has(entryItemEntry.id) && !(entryItemEntry.to && entryItemEntry.to.path);
       });
     }
-    if (!findValueOctonary) {
-      findValueOctonary = {
-        id: "router-".concat(selectedValueQuaternaryBuffer.id, "-").concat(selectedValueQuaternaryMap.length + 1),
+    if (!findValue) {
+      findValue = {
+        id: "router-".concat(selectedValueBuffer.id, "-").concat(selectedValueMap.length + 1),
         params: [],
         from: {
-          path: selectedValueQuaternaryList.routerForm && selectedValueQuaternaryList.routerForm.hide ? "*" : "",
+          path: selectedValueList.routerForm && selectedValueList.routerForm.hide ? "*" : "",
           configuration: {},
           processors: []
         },
@@ -344,36 +344,36 @@ export function ensureEndpointEdgeRouter(this: DynamicValue, getSourceCellIdValu
           processors: []
         }
       };
-      selectedValueQuaternaryMap.push(findValueOctonary);
+      selectedValueMap.push(findValue);
     }
-    getSourceCellIdValueSecondary.setData(mergeRecords(mergeRecords({}, getSourceCellIdValueSecondary.getData() || {}), {}, {
-      relation: findValueOctonary.id,
-      routerId: findValueOctonary.id
+    getSourceCellIdValue.setData(mergeRecords(mergeRecords({}, getSourceCellIdValue.getData() || {}), {}, {
+      relation: findValue.id,
+      routerId: findValue.id
     }));
-    selectedValueQuaternaryBuffer.setData(mergeRecords(mergeRecords({}, selectedValueQuaternaryList), {}, {
-      routers: selectedValueQuaternaryMap
+    selectedValueBuffer.setData(mergeRecords(mergeRecords({}, selectedValueList), {}, {
+      routers: selectedValueMap
     }));
-    this.selectedNode && this.selectedNode.id === selectedValueQuaternaryBuffer.id && __setProperty(this.nodeForm, "routers", JSON.parse(JSON.stringify(selectedValueQuaternaryMap)));
-    this.updateEdgeLabel(getSourceCellIdValueSecondary, findValueOctonary.id);
+    this.selectedNode && this.selectedNode.id === selectedValueBuffer.id && __setProperty(this.nodeForm, "routers", JSON.parse(JSON.stringify(selectedValueMap)));
+    this.updateEdgeLabel(getSourceCellIdValue, findValue.id);
   }
 }
-export function endpointPathTargets(this: DynamicValue, fieldValueSecondaryFrame?: DynamicValue, fieldValueSecondaryTab?: DynamicValue) {
-  var stringValue = String(fieldValueSecondaryFrame || "");
-  return stringValue === "node:".concat(fieldValueSecondaryTab) || stringValue.endsWith(":".concat(fieldValueSecondaryTab));
+export function endpointPathTargets(this: DynamicValue, fieldValueFrame, fieldValueTab) {
+  var stringValue = String(fieldValueFrame || "");
+  return stringValue === "node:".concat(fieldValueTab) || stringValue.endsWith(":".concat(fieldValueTab));
 }
-export function setEdgeRelation(this: DynamicValue, fieldValueTertiaryEntry?: DynamicValue) {
+export function setEdgeRelation(this: DynamicValue, fieldValueEntry) {
   if (this.selectedEdge) {
-    var selectedValueQuaternaryGroup = this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
-      selectedValueQuaternaryNode = selectedValueQuaternaryGroup && (selectedValueQuaternaryGroup.getData() || {});
-    if (selectedValueQuaternaryNode && "ec" === selectedValueQuaternaryNode.componentKind) {
-      (selectedValueQuaternaryNode.routers || []).find(function (this: DynamicValue, entryItemQuaternaryRecord?: DynamicValue) {
-        return entryItemQuaternaryRecord && entryItemQuaternaryRecord.id === fieldValueTertiaryEntry;
+    var selectedValueGroup = this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
+      selectedValueNode = selectedValueGroup && (selectedValueGroup.getData() || {});
+    if (selectedValueNode && "ec" === selectedValueNode.componentKind) {
+      (selectedValueNode.routers || []).find(function (this: DynamicValue, entryItemRecord) {
+        return entryItemRecord && entryItemRecord.id === fieldValueEntry;
       });
       this.selectedEdge.setData(mergeRecords(mergeRecords({}, this.selectedEdge.getData()), {}, {
-        relation: fieldValueTertiaryEntry,
-        routerId: fieldValueTertiaryEntry
+        relation: fieldValueEntry,
+        routerId: fieldValueEntry
       }));
-      this.updateEdgeLabel(this.selectedEdge, fieldValueTertiaryEntry);
-    } else this.updateEdgeLabel(this.selectedEdge, fieldValueTertiaryEntry);
+      this.updateEdgeLabel(this.selectedEdge, fieldValueEntry);
+    } else this.updateEdgeLabel(this.selectedEdge, fieldValueEntry);
   }
 }

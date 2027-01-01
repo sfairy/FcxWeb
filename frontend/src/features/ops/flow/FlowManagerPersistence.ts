@@ -35,182 +35,182 @@ export function buildDSL(this: Value) {
   
 }
 
-export function loadDSL(this: Value, fieldValueShared: Value) {
+export function loadDSL(this: Value, fieldValue) {
   const __viewContext: Value = this;
     return flowdslMod.loadDSL.apply(__viewContext, arguments as Value);
   
 }
 
-export function saveCurrent(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function saveCurrent(this: Value) {
   const __viewContext: Value = this;
-    var currentFieldValueSecondaryValue = arguments,
-      componentInstanceReceived = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueComputed() {
-      var currentFieldValueSecondaryResult: Value, currentFieldValueSecondaryItem: Value, currentFieldValueSecondaryCandidate: Value, currentFieldValueSecondaryContext: Value;
-      return getTaskRuntime().wrap(function (loopCursorCaptured?: Value) {
-        for (;;) switch (loopCursorCaptured.prev = loopCursorCaptured.next) {
+    var fieldValueValue = arguments,
+      componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueResult, fieldValueItem, fieldValue, fieldValueContext;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (currentFieldValueSecondaryResult = currentFieldValueSecondaryValue.length > 0 && void 0 !== currentFieldValueSecondaryValue[0] ? currentFieldValueSecondaryValue[0] : {}, componentInstanceReceived.current) {
-              loopCursorCaptured.next = 3;
+            if (fieldValueResult = fieldValueValue.length > 0 && void 0 !== fieldValueValue[0] ? fieldValueValue[0] : {}, componentInstance.current) {
+              loopCursor.next = 3;
               break;
             }
-            return loopCursorCaptured.abrupt("return", componentInstanceReceived.newFlow());
+            return loopCursor.abrupt("return", componentInstance.newFlow());
           case 3:
-            return currentFieldValueSecondaryItem = false !== currentFieldValueSecondaryResult.notifyDraft, componentInstanceReceived.saving = true, loopCursorCaptured.prev = 5, loopCursorCaptured.next = 8, flowApi.flowSave(mergeRecords(mergeRecords({}, componentInstanceReceived.current), {}, {
-              DraftJSON: componentInstanceReceived.buildDSL()
+            return fieldValueItem = false !== fieldValueResult.notifyDraft, componentInstance.saving = true, loopCursor.prev = 5, loopCursor.next = 8, flowApi.flowSave(mergeRecords(mergeRecords({}, componentInstance.current), {}, {
+              DraftJSON: componentInstance.buildDSL()
             }));
           case 8:
-            if ((currentFieldValueSecondaryCandidate = loopCursorCaptured.sent).data.code !== 0) {
-              loopCursorCaptured.next = 15;
+            if ((fieldValue = loopCursor.sent).data.code !== 0) {
+              loopCursor.next = 15;
               break;
             }
-            return componentInstanceReceived.current = currentFieldValueSecondaryCandidate.data.data, currentFieldValueSecondaryItem && __message.success(componentInstanceReceived.$t("FlowManager.saveDraftSuccess")), loopCursorCaptured.next = 14, componentInstanceReceived.refresh();
+            return componentInstance.current = fieldValue.data.data, fieldValueItem && __message.success(componentInstance.$t("FlowManager.saveDraftSuccess")), loopCursor.next = 14, componentInstance.refresh();
           case 14:
-            return loopCursorCaptured.abrupt("return", true);
+            return loopCursor.abrupt("return", true);
           case 15:
-            return __message.error(currentFieldValueSecondaryCandidate.data.msg || componentInstanceReceived.$t("FlowManager.requestFailed")), loopCursorCaptured.abrupt("return", false);
+            return __message.error(fieldValue.data.msg || componentInstance.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
           case 19:
-            return loopCursorCaptured.prev = 19, loopCursorCaptured.t0 = loopCursorCaptured.catch(5), currentFieldValueSecondaryContext = loopCursorCaptured.t0.response && loopCursorCaptured.t0.response.data, __message.error(currentFieldValueSecondaryContext && currentFieldValueSecondaryContext.msg || loopCursorCaptured.t0.message || componentInstanceReceived.$t("FlowManager.requestFailed")), loopCursorCaptured.abrupt("return", false);
+            return loopCursor.prev = 19, loopCursor.t0 = loopCursor.catch(5), fieldValueContext = loopCursor.t0.response && loopCursor.t0.response.data, __message.error(fieldValueContext && fieldValueContext.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
           case 24:
-            return loopCursorCaptured.prev = 24, componentInstanceReceived.saving = false, loopCursorCaptured.finish(24);
+            return loopCursor.prev = 24, componentInstance.saving = false, loopCursor.finish(24);
           case 27:
           case "end":
-            return loopCursorCaptured.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueComputed, null, [[5, 19, 24, 27]]);
+      }, resolveValue, null, [[5, 19, 24, 27]]);
     }))();
   
 }
 
 export function validateCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceResolved = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueContextual() {
-      var currentFieldValueSecondaryReference: Value, currentFieldValueSecondarySummary: Value;
-      return getTaskRuntime().wrap(function (loopCursorCombined?: Value) {
-        for (;;) switch (loopCursorCombined.prev = loopCursorCombined.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueReference, fieldValueSummary;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceResolved.validateRequiredFields()) {
-              loopCursorCombined.next = 2;
+            if (componentInstance.validateRequiredFields()) {
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorCombined.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return loopCursorCombined.prev = 2, loopCursorCombined.next = 5, flowApi.flowValidate(componentInstanceResolved.current.FlowUuid, componentInstanceResolved.buildDSL());
+            return loopCursor.prev = 2, loopCursor.next = 5, flowApi.flowValidate(componentInstance.current.FlowUuid, componentInstance.buildDSL());
           case 5:
-            (currentFieldValueSecondaryReference = loopCursorCombined.sent).data.code === 0 ? __message.success(componentInstanceResolved.$t("FlowManager.validateSuccess")) : __message.error(currentFieldValueSecondaryReference.data.msg || componentInstanceResolved.$t("FlowManager.requestFailed"));
-            loopCursorCombined.next = 13;
+            (fieldValueReference = loopCursor.sent).data.code === 0 ? __message.success(componentInstance.$t("FlowManager.validateSuccess")) : __message.error(fieldValueReference.data.msg || componentInstance.$t("FlowManager.requestFailed"));
+            loopCursor.next = 13;
             break;
           case 9:
-            loopCursorCombined.prev = 9;
-            loopCursorCombined.t0 = loopCursorCombined.catch(2);
-            currentFieldValueSecondarySummary = loopCursorCombined.t0.response && loopCursorCombined.t0.response.data;
-            __message.error(currentFieldValueSecondarySummary && currentFieldValueSecondarySummary.msg || loopCursorCombined.t0.message || componentInstanceResolved.$t("FlowManager.requestFailed"));
+            loopCursor.prev = 9;
+            loopCursor.t0 = loopCursor.catch(2);
+            fieldValueSummary = loopCursor.t0.response && loopCursor.t0.response.data;
+            __message.error(fieldValueSummary && fieldValueSummary.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed"));
           case 13:
           case "end":
-            return loopCursorCombined.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueContextual, null, [[2, 9]]);
+      }, resolveValue, null, [[2, 9]]);
     }))();
   
 }
 
 export function publishCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceSelected = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueCurrent() {
-      var currentFieldValueSecondaryDetail: Value, currentFieldValueSecondaryPayload: Value;
-      return getTaskRuntime().wrap(function (loopCursorCompact?: Value) {
-        for (;;) switch (loopCursorCompact.prev = loopCursorCompact.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValueDetail, fieldValuePayload;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceSelected.validateRequiredFields()) {
-              loopCursorCompact.next = 2;
+            if (componentInstance.validateRequiredFields()) {
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorCompact.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return loopCursorCompact.next = 4, componentInstanceSelected.saveCurrent({
+            return loopCursor.next = 4, componentInstance.saveCurrent({
               notifyDraft: false
             });
           case 4:
-            if (loopCursorCompact.sent) {
-              loopCursorCompact.next = 6;
+            if (loopCursor.sent) {
+              loopCursor.next = 6;
               break;
             }
-            return loopCursorCompact.abrupt("return");
+            return loopCursor.abrupt("return");
           case 6:
-            return loopCursorCompact.prev = 6, loopCursorCompact.next = 9, flowApi.flowPublish(componentInstanceSelected.current.FlowUuid);
+            return loopCursor.prev = 6, loopCursor.next = 9, flowApi.flowPublish(componentInstance.current.FlowUuid);
           case 9:
-            (currentFieldValueSecondaryDetail = loopCursorCompact.sent).data.code === 0 ? (componentInstanceSelected.current = currentFieldValueSecondaryDetail.data.data, __message.success(componentInstanceSelected.$t("FlowManager.publishSuccess")), componentInstanceSelected.refresh()) : __message.error(currentFieldValueSecondaryDetail.data.msg || componentInstanceSelected.$t("FlowManager.requestFailed"));
-            loopCursorCompact.next = 17;
+            (fieldValueDetail = loopCursor.sent).data.code === 0 ? (componentInstance.current = fieldValueDetail.data.data, __message.success(componentInstance.$t("FlowManager.publishSuccess")), componentInstance.refresh()) : __message.error(fieldValueDetail.data.msg || componentInstance.$t("FlowManager.requestFailed"));
+            loopCursor.next = 17;
             break;
           case 13:
-            loopCursorCompact.prev = 13;
-            loopCursorCompact.t0 = loopCursorCompact.catch(6);
-            currentFieldValueSecondaryPayload = loopCursorCompact.t0.response && loopCursorCompact.t0.response.data;
-            __message.error(currentFieldValueSecondaryPayload && currentFieldValueSecondaryPayload.msg || loopCursorCompact.t0.message || componentInstanceSelected.$t("FlowManager.requestFailed"));
+            loopCursor.prev = 13;
+            loopCursor.t0 = loopCursor.catch(6);
+            fieldValuePayload = loopCursor.t0.response && loopCursor.t0.response.data;
+            __message.error(fieldValuePayload && fieldValuePayload.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed"));
           case 17:
           case "end":
-            return loopCursorCompact.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueCurrent, null, [[6, 13]]);
+      }, resolveValue, null, [[6, 13]]);
     }))();
   
 }
 
 export function stopCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceShared = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueDerived() {
-      return getTaskRuntime().wrap(function (loopCursorComputed?: Value) {
-        for (;;) switch (loopCursorComputed.prev = loopCursorComputed.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorComputed.next = 2, flowApi.flowDisable(componentInstanceShared.current.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowDisable(componentInstance.current.FlowUuid);
           case 2:
-            loopCursorComputed.sent.data.code === 0 && (componentInstanceShared.current.Status = 0, __message.success(componentInstanceShared.$t("FlowManager.disableSuccess")), componentInstanceShared.refresh());
+            loopCursor.sent.data.code === 0 && (componentInstance.current.Status = 0, __message.success(componentInstance.$t("FlowManager.disableSuccess")), componentInstance.refresh());
           case 4:
           case "end":
-            return loopCursorComputed.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueDerived);
+      }, resolveValue);
     }))();
   
 }
 
-export function stopFlow(this: Value, flowUuidValueQuaternary: Value) {
+export function stopFlow(this: Value, flowUuidValue) {
   const __viewContext: Value = this;
     var componentInstanceSource = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueDetailed() {
-      return getTaskRuntime().wrap(function (loopCursorContextual?: Value) {
-        for (;;) switch (loopCursorContextual.prev = loopCursorContextual.next) {
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorContextual.next = 2, flowApi.flowDisable(flowUuidValueQuaternary.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowDisable(flowUuidValue.FlowUuid);
           case 2:
-            loopCursorContextual.sent.data.code === 0 && (flowUuidValueQuaternary.Status = 0, __message.success(componentInstanceSource.$t("FlowManager.disableSuccess")), componentInstanceSource.refresh());
+            loopCursor.sent.data.code === 0 && (flowUuidValue.Status = 0, __message.success(componentInstanceSource.$t("FlowManager.disableSuccess")), componentInstanceSource.refresh());
           case 4:
           case "end":
-            return loopCursorContextual.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueDetailed);
+      }, resolveValue);
     }))();
   
 }
 
-export function removeFlow(this: Value, flowUuidValueQuinary: Value) {
+export function removeFlow(this: Value, flowUuidValue) {
   const __viewContext: Value = this;
-    var componentInstanceStaged = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueEffective() {
-      return getTaskRuntime().wrap(function (loopCursorCurrent?: Value) {
-        for (;;) switch (loopCursorCurrent.prev = loopCursorCurrent.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorCurrent.next = 2, flowApi.flowDelete(flowUuidValueQuinary.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowDelete(flowUuidValue.FlowUuid);
           case 2:
-            loopCursorCurrent.sent.data.code === 0 && (componentInstanceStaged.current && componentInstanceStaged.current.FlowUuid === flowUuidValueQuinary.FlowUuid && (componentInstanceStaged.current = null, componentInstanceStaged.graph.clearCells()), componentInstanceStaged.refresh());
+            loopCursor.sent.data.code === 0 && (componentInstance.current && componentInstance.current.FlowUuid === flowUuidValue.FlowUuid && (componentInstance.current = null, componentInstance.graph.clearCells()), componentInstance.refresh());
           case 4:
           case "end":
-            return loopCursorCurrent.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueEffective);
+      }, resolveValue);
     }))();
   
 }

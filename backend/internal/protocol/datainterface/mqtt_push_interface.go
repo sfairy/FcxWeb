@@ -1,4 +1,4 @@
-// Package DataInterface —— ISMServer 逆向还原（MqttPushInterface.go）。
+// Package DataInterface —— FcxWeb 逆向还原（MqttPushInterface.go）。
 package datainterface
 
 import (

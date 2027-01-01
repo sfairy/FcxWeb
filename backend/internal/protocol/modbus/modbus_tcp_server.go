@@ -1,4 +1,4 @@
-// Package modbus —— ISMServer 逆向还原（ModbusTcpServer.go）。
+// Package modbus —— FcxWeb 逆向还原（ModbusTcpServer.go）。
 // Modbus TCP 服务端：监听 TCP、按 MBAP 头拆包、维护连接表。
 // MBAP：事务标识(2) + 协议标识(2) + 长度(2) + 单元标识(1) + PDU。
 package modbus

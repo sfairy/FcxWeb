@@ -269,15 +269,15 @@ function integerOrDefault(trimValue, itemValue) {
   var numericValue = Number(trimValue);
   return Number.isInteger(numericValue) ? numericValue : itemValue;
 }
-function typeLabel(fieldValueSecondary) {
-  return __state.typeLabels[fieldValueSecondary] || fieldValueSecondary;
+function typeLabel(fieldValue) {
+  return __state.typeLabels[fieldValue] || fieldValue;
 }
-function authName(currentFieldValue) {
+function authName(fieldValue) {
   return __state.$t(({
     ReadOnly: "ethernetip.readOnly",
     ReadWrite: "ethernetip.readWrite",
     WriteOnly: "ethernetip.writeOnly"
-  } as Record<string, DynamicValue>)[currentFieldValue] || currentFieldValue);
+  } as Record<string, DynamicValue>)[fieldValue] || fieldValue);
 }
 function load() {
   var componentInstance = __state;
@@ -348,32 +348,32 @@ function changeDataType(entryValue) {
 function close() {
   __state.submitting || (__state.visible = false);
 }
-function requiredNumber(trimValueSecondary) {
-  return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
+function requiredNumber(trimValue) {
+  return null == trimValue || "string" == typeof trimValue && "" === trimValue.trim() ? NaN : Number(trimValue);
 }
 function validatePoint(recordData) {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     resultRecord: Record<string, DynamicValue> = {};
   if (recordData.name || (resultRecord.name = __state.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = __state.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem?: DynamicValue) {
-    toArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = componentInstanceSecondary.$t("fins.invalidPoint"));
+    toArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = componentInstance.$t("fins.invalidPoint"));
   }), __state.types.includes(recordData.type) || (resultRecord.type = __state.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = __state.$t("fins.invalidPoint")), "BIT" === recordData.type) {
     var matchValue = String(recordData.tagName || "").match(/\.(\d+)$/);
     (!matchValue || Number(matchValue[1]) > 31) && (resultRecord.tagName = __state.$t("fins.invalidPoint"));
   }
   var normalizedText = String(recordData.conversionExpression || "").trim();
   if (normalizedText) {
-    var matchValueSecondary = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
-      selectedValueSecondary = matchValueSecondary ? Number(matchValueSecondary[2]) : NaN;
-    (!__state.numericTypes.includes(recordData.type) || !matchValueSecondary || !Number.isFinite(selectedValueSecondary) || "/" === matchValueSecondary[1] && selectedValueSecondary === 0 || "*" === matchValueSecondary[1] && selectedValueSecondary === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = __state.$t("fins.invalidConversion"));
+    var matchValue2 = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
+      endpointMap = matchValue2 ? Number(matchValue2[2]) : NaN;
+    (!__state.numericTypes.includes(recordData.type) || !matchValue2 || !Number.isFinite(endpointMap) || "/" === matchValue2[1] && endpointMap === 0 || "*" === matchValue2[1] && endpointMap === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = __state.$t("fins.invalidConversion"));
   }
   if (__state.alarmStatus && ((!Number.isInteger(recordData.alarmLevel) || recordData.alarmLevel < 0 || recordData.alarmLevel > 4) && (resultRecord.alarmLevel = __state.$t("fins.invalidPoint")), String(recordData.AlarmMessage || "").trim() || (resultRecord.AlarmMessage = __state.$t("ethernetip.required"))), __state.recordStatus && ((!Number.isInteger(recordData.RecordType) || recordData.RecordType < 0 || recordData.RecordType > 3) && (resultRecord.RecordType = __state.$t("fins.invalidPoint")), (!Number.isInteger(recordData.recordInterval) || recordData.recordInterval < 0 || recordData.RecordType === 1 && recordData.recordInterval < 1) && (resultRecord.recordInterval = __state.$t("fins.invalidPoint")), [0, 3].includes(recordData.RecordType))) {
-    var numericValueSecondary = Number(recordData.RecordDataCharge);
-    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValueSecondary) || numericValueSecondary < 0) && (resultRecord.RecordDataCharge = __state.$t("fins.invalidPoint"));
+    var numericValue = Number(recordData.RecordDataCharge);
+    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValue) || numericValue < 0) && (resultRecord.RecordDataCharge = __state.$t("fins.invalidPoint"));
   }
   return __state.errors = resultRecord, Object.keys(resultRecord).length === 0;
 }
 function buildPayload() {
-  var selectedValueTertiary = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
+  var selectedValue = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
   return {
     name: String(__state.form.name || "").trim(),
     tagName: String(__state.form.tagName || "").trim(),
@@ -387,90 +387,90 @@ function buildPayload() {
     AlarmMessage: __state.alarmStatus ? String(__state.form.AlarmMessage || "") : "",
     AlarmClearMessage: __state.alarmStatus ? String(__state.form.AlarmClearMessage || "") : "",
     record: __state.recordStatus ? 1 : 0,
-    RecordType: selectedValueTertiary,
-    recordInterval: __state.recordStatus && selectedValueTertiary === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
-    RecordDataCharge: __state.recordStatus && [0, 3].includes(selectedValueTertiary) ? String(__state.form.RecordDataCharge || "") : "",
+    RecordType: selectedValue,
+    recordInterval: __state.recordStatus && selectedValue === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
+    RecordDataCharge: __state.recordStatus && [0, 3].includes(selectedValue) ? String(__state.form.RecordDataCharge || "") : "",
     Description: String(__state.form.Description || "")
   };
 }
 function save() {
-  var componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!componentInstanceTertiary.submitting) {
+          if (!componentInstance.submitting) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          if (currentFieldValueSecondary = componentInstanceTertiary.buildPayload(), componentInstanceTertiary.validatePoint(currentFieldValueSecondary)) {
+          if (fieldValue = componentInstance.buildPayload(), componentInstance.validatePoint(fieldValue)) {
             loopCursor.next = 6;
             break;
           }
-          return __message.error(componentInstanceTertiary.$t("fins.invalidPoint")), loopCursor.abrupt("return");
+          return __message.error(componentInstance.$t("fins.invalidPoint")), loopCursor.abrupt("return");
         case 6:
-          return componentInstanceTertiary.submitting = true, loopCursor.prev = 7, currentFieldValueTertiary = componentInstanceTertiary.editing ? ethernetIpApi.editEthernetIPData({
-            muid: componentInstanceTertiary.$route.params.uid,
-            uuid: componentInstanceTertiary.form.uuid,
-            data: currentFieldValueSecondary
-          }) : ethernetIpApi.addEthernetIPData(currentFieldValueSecondary), loopCursor.next = 11, currentFieldValueTertiary;
+          return componentInstance.submitting = true, loopCursor.prev = 7, fieldValue2 = componentInstance.editing ? ethernetIpApi.editEthernetIPData({
+            muid: componentInstance.$route.params.uid,
+            uuid: componentInstance.form.uuid,
+            data: fieldValue
+          }) : ethernetIpApi.addEthernetIPData(fieldValue), loopCursor.next = 11, fieldValue2;
         case 11:
-          if (currentFieldValueQuaternary = loopCursor.sent, currentFieldValueQuinary = componentInstanceTertiary.editing ? 200 : 2002, currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.code === currentFieldValueQuinary) {
+          if (fieldValue3 = loopCursor.sent, fieldValue4 = componentInstance.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
             loopCursor.next = 16;
             break;
           }
-          return __message.error(currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.msg ? currentFieldValueQuaternary.data.msg : componentInstanceTertiary.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
+          return __message.error(fieldValue3.data && fieldValue3.data.msg ? fieldValue3.data.msg : componentInstance.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
         case 16:
-          return componentInstanceTertiary.visible = false, __message.success(componentInstanceTertiary.$t("ethernetip.saveSuccess")), loopCursor.next = 20, componentInstanceTertiary.load();
+          return componentInstance.visible = false, __message.success(componentInstance.$t("ethernetip.saveSuccess")), loopCursor.next = 20, componentInstance.load();
         case 20:
           loopCursor.next = 25;
           break;
         case 22:
           loopCursor.prev = 22;
           loopCursor.t0 = loopCursor.catch(7);
-          __message.error(componentInstanceTertiary.$t("ethernetip.saveFailed"));
+          __message.error(componentInstance.$t("ethernetip.saveFailed"));
         case 25:
-          return loopCursor.prev = 25, componentInstanceTertiary.submitting = false, loopCursor.finish(25);
+          return loopCursor.prev = 25, componentInstance.submitting = false, loopCursor.finish(25);
         case 28:
         case "end":
           return loopCursor.stop();
       }
-    }, resolveValueSecondary, null, [[7, 22, 25, 28]]);
+    }, resolveValue, null, [[7, 22, 25, 28]]);
   }))();
 }
 function remove(dataValue) {
-  var componentInstanceQuaternary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentFieldValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursorSecondary.prev = 0, loopCursorSecondary.next = 3, ethernetIpApi.delEthernetIPData({
+          return loopCursor.prev = 0, loopCursor.next = 3, ethernetIpApi.delEthernetIPData({
             uuid: dataValue
           });
         case 3:
-          if ((currentFieldValueSenary = loopCursorSecondary.sent).data && currentFieldValueSenary.data.code === 200) {
-            loopCursorSecondary.next = 7;
+          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+            loopCursor.next = 7;
             break;
           }
-          return __message.error(currentFieldValueSenary.data && currentFieldValueSenary.data.msg ? currentFieldValueSenary.data.msg : componentInstanceQuaternary.$t("ethernetip.deleteFailed")), loopCursorSecondary.abrupt("return");
+          return __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("ethernetip.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstanceQuaternary.$t("ethernetip.deleteSuccess")), loopCursorSecondary.next = 10, componentInstanceQuaternary.load();
+          return __message.success(componentInstance.$t("ethernetip.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
         case 10:
-          loopCursorSecondary.next = 15;
+          loopCursor.next = 15;
           break;
         case 12:
-          loopCursorSecondary.prev = 12;
-          loopCursorSecondary.t0 = loopCursorSecondary.catch(0);
-          __message.error(componentInstanceQuaternary.$t("ethernetip.deleteFailed"));
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(0);
+          __message.error(componentInstance.$t("ethernetip.deleteFailed"));
         case 15:
         case "end":
-          return loopCursorSecondary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueTertiary, null, [[0, 12]]);
+    }, resolveValue, null, [[0, 12]]);
   }))();
 }
 function back() {

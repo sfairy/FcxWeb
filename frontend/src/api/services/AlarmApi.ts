@@ -2,32 +2,32 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
-function alarmTriggerAdd(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function alarmTriggerAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.ALARMTRIGGERADD, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerAdd };
-function alarmTriggerEdit(payloadDataSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.ALARMTRIGGEREDIT, request.httpMethods.POST, payloadDataSecondary);
+function alarmTriggerEdit(payloadData) {
+  return request.request(ROUTES.ALARMTRIGGEREDIT, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerEdit };
-function alarmTriggerDel(payloadDataTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.ALARMTRIGGERDEL, request.httpMethods.POST, payloadDataTertiary);
+function alarmTriggerDel(payloadData) {
+  return request.request(ROUTES.ALARMTRIGGERDEL, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerDel };
-function getAlarmTriggerList(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function getAlarmTriggerList() {
   return request.request(ROUTES.ALARMTRIGGERLIST, request.httpMethods.POST);
 }
 export { getAlarmTriggerList };
-function getCurrentAlarmList(payloadDataQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.CURRENTALARMLIST, request.httpMethods.POST, payloadDataQuaternary);
+function getCurrentAlarmList(payloadData) {
+  return request.request(ROUTES.CURRENTALARMLIST, request.httpMethods.POST, payloadData);
 }
 export { getCurrentAlarmList };
-function alarmOpt(payloadDataQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.UPDATECURRENTALARM, request.httpMethods.POST, payloadDataQuinary);
+function alarmOpt(payloadData) {
+  return request.request(ROUTES.UPDATECURRENTALARM, request.httpMethods.POST, payloadData);
 }
 export { alarmOpt };
-function alarmShieldList(payloadDataSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SHIELDALARMLIST, request.httpMethods.POST, payloadDataSenary);
+function alarmShieldList(payloadData) {
+  return request.request(ROUTES.SHIELDALARMLIST, request.httpMethods.POST, payloadData);
 }
 export { alarmShieldList };
 export default {

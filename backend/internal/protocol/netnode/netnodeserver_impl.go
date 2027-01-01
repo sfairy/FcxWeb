@@ -1,4 +1,4 @@
-// Package netnode —— ISMServer 逆向还原（netnodeServer.go 续）。
+// Package netnode —— FcxWeb 逆向还原（netnodeServer.go 续）。
 // 网络节点服务端：WebSocket 接入、节点连接管理、数据上报与心跳。
 package netnode
 
@@ -42,7 +42,7 @@ const (
 
 var (
 	// nodeClientCtl 进程级默认客户端控制器。
-	nodeClientCtl *ISMNetNodeClientCtl
+	nodeClientCtl *FcxWebNetNodeClientCtl
 	// nodeEpoch 全局数据纪元。
 	nodeEpoch int64
 	// nodeEpochMu 纪元锁。
@@ -141,7 +141,7 @@ type nodeCloser interface {
 // wsServer WebSocket 服务端句柄。
 type wsServer struct {
 	addr      string
-	handler   *ISMNetNodeServerHandlerCtl
+	handler   *FcxWebNetNodeServerHandlerCtl
 	listener  nodeCloser
 	mu        sync.Mutex
 	clients   map[string]*nodeConnection
@@ -153,14 +153,14 @@ type wsServer struct {
 func NewWsServer(addr string) *wsServer {
 	return &wsServer{
 		addr:      addr,
-		handler:   &ISMNetNodeServerHandlerCtl{},
+		handler:   &FcxWebNetNodeServerHandlerCtl{},
 		clients:   make(map[string]*nodeConnection),
 		closeChan: make(chan struct{}),
 	}
 }
 
 // writeAPIResponse 写出 JSON 形式 API 应答。
-func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) writeAPIResponse(code int, message string) []byte {
+func (fcxwebNetNodeClientCtl *FcxWebNetNodeClientCtl) writeAPIResponse(code int, message string) []byte {
 	if message == "" {
 		message = "ok"
 	}
@@ -199,20 +199,20 @@ func (currentWsServer *wsServer) OnlineNodes() []string {
 	return out
 }
 
-func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) handlerCtl() *ISMNetNodeServerHandlerCtl {
-	if iSMNetNodeServerCtl.handler == nil {
-		iSMNetNodeServerCtl.handler = &ISMNetNodeServerHandlerCtl{}
+func (fcxwebNetNodeServerCtl *FcxWebNetNodeServerCtl) handlerCtl() *FcxWebNetNodeServerHandlerCtl {
+	if fcxwebNetNodeServerCtl.handler == nil {
+		fcxwebNetNodeServerCtl.handler = &FcxWebNetNodeServerHandlerCtl{}
 	}
-	return iSMNetNodeServerCtl.handler
+	return fcxwebNetNodeServerCtl.handler
 }
 
-func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) touch(recordID string, obs []nodeObservation) {
-	iSMNetNodeServerHandlerCtl.mu.Lock()
-	defer iSMNetNodeServerHandlerCtl.mu.Unlock()
-	rec, ok := iSMNetNodeServerHandlerCtl.ctlRecords[recordID]
+func (fcxwebNetNodeServerHandlerCtl *FcxWebNetNodeServerHandlerCtl) touch(recordID string, obs []nodeObservation) {
+	fcxwebNetNodeServerHandlerCtl.mu.Lock()
+	defer fcxwebNetNodeServerHandlerCtl.mu.Unlock()
+	rec, ok := fcxwebNetNodeServerHandlerCtl.ctlRecords[recordID]
 	if !ok {
 		rec = &nodeRecord{ID: recordID, Registered: time.Now()}
-		iSMNetNodeServerHandlerCtl.ctlRecords[recordID] = rec
+		fcxwebNetNodeServerHandlerCtl.ctlRecords[recordID] = rec
 	}
 	rec.Online = true
 	rec.LastSeen = time.Now()

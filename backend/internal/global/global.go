@@ -27,7 +27,7 @@ var (
 	initLogErr error
 )
 
-// GetLogger 返回全局应用日志器（懒初始化，日志写入 logs/ism.log）。
+// GetLogger 返回全局应用日志器（懒初始化，日志写入 logs/fcxweb.log）。
 func GetLogger() *logrus.Logger {
 	loggerMu.Lock()
 	defer loggerMu.Unlock()
@@ -41,7 +41,7 @@ func GetLogger() *logrus.Logger {
 	})
 	// 确保 logs 目录存在
 	if err := os.MkdirAll("logs", 0o755); err == nil {
-		if file, err := os.OpenFile(filepath.Join("logs", "ism.log"),
+		if file, err := os.OpenFile(filepath.Join("logs", "fcxweb.log"),
 			os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
 			loggerValue.SetOutput(file)
 		}
@@ -84,7 +84,7 @@ func Debug(args ...interface{}) { GetLogger().Debug(args...) }
 
 // ---------------- Prometheus 指标 ----------------
 
-const metricsNamespace = "ism"
+const metricsNamespace = "fcxweb"
 
 var (
 	promOnce sync.Once
@@ -182,7 +182,7 @@ func InitOTel() {
 	otelMu.Lock()
 	defer otelMu.Unlock()
 	if otelMeter == nil {
-		otelMeter = otel.Meter("ISMServer")
+		otelMeter = otel.Meter("FcxWeb")
 	}
 }
 

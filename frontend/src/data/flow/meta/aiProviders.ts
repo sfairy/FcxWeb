@@ -1,7 +1,7 @@
 // AI provider option tables.
 type Value = ReturnType<typeof JSON.parse>;
 export const secondaryUuidList: Value = [];
-export const itemListTertiary: Value = [{
+export const aiProviders = [{
     id: "gitee_ai",
     label: "Gitee AI",
     url: "https://ai.gitee.com/v1",
@@ -365,7 +365,7 @@ export const itemListTertiary: Value = [{
       value: "codellama"
     }]
   }];
-export const itemListQuaternary: Value = [{
+export const aiEmbeddingProviders = [{
     id: "gitee_ai",
     label: "Gitee AI",
     url: "https://ai.gitee.com/v1",

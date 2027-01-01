@@ -159,7 +159,7 @@ func (server *Server) getChallenge() string {
 
 // challengeHeader 构造 401 Digest Challenge 所需头部。
 func challengeHeader(nonce string) string {
-	return fmt.Sprintf(`Digest realm="ISMServer", nonce="%s", algorithm=MD5`, nonce)
+	return fmt.Sprintf(`Digest realm="FcxWeb", nonce="%s", algorithm=MD5`, nonce)
 }
 
 // newChallenge 生成一次性随机 nonce。

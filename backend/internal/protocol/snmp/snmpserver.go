@@ -1,4 +1,4 @@
-// Package snmp —— ISMServer 逆向还原（snmpServer.go）。
+// Package snmp —— FcxWeb 逆向还原（snmpServer.go）。
 //
 // 依据 legacy/analysis/symbols.json：SnmpServer 为 SNMP 采集主循环（含 defer 收尾与
 // gowrap2 并发子任务），SnmpCloseChan 终止循环。

@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（AlarmLoop.go）。
+// Package alarm —— FcxWeb 逆向还原（AlarmLoop.go）。
 // 报警处理主循环的补充入口：报警入库后联动启动已发布流程（flow）。
 package alarm
 

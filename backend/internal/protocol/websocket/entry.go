@@ -1,4 +1,4 @@
-// Package websocket —— ISMServer 逆向还原（Entry.go）。
+// Package websocket —— FcxWeb 逆向还原（Entry.go）。
 // 包级入口：服务端启动、消息发送与 SSE 推送。
 package websocket
 
@@ -57,13 +57,13 @@ func WSSendAlarmOrOther(alarm bool, payload []byte) int {
 	return broadcastWebSocketMessage(kind, payload)
 }
 
-// WSSendISMNode 向 ISM 节点转发消息。
-func WSSendISMNode(payload []byte) int {
+// WSSendFcxWebNode 向 FcxWeb 节点转发消息。
+func WSSendFcxWebNode(payload []byte) int {
 	return broadcastWebSocketMessage("node", payload)
 }
 
-// SendToISMNode 通过 TCP 向 ISM 节点发送一行数据。
-func SendToISMNode(addr string, payload []byte) error {
+// SendToFcxWebNode 通过 TCP 向 FcxWeb 节点发送一行数据。
+func SendToFcxWebNode(addr string, payload []byte) error {
 	if addr == "" || len(payload) == 0 {
 		return errWSBadHandshake
 	}

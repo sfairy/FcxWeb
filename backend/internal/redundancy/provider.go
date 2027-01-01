@@ -1,4 +1,4 @@
-// Package redundancy —— ISMServer 逆向还原（Provider.go）。
+// Package redundancy —— FcxWeb 逆向还原（Provider.go）。
 package redundancy
 
 // StatusProvider 冗余状态提供者：由冗余管理器注册，供采集/调度侧查询当前是否活动。

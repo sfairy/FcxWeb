@@ -68,43 +68,43 @@ return {
 };
 });
 function initialize() {
-var componentInstanceSecondary = __state;
+var componentInstance = __state;
 __state.coder = codemirror.fromTextArea(__state.$refs.textarea, __state.coderOptions);
 __state.coder.on("inputRead", function () {
-  componentInstanceSecondary.coder.showHint();
+  componentInstance.coder.showHint();
 });
 __state.editorValue || __state.code ? __state.setCodeContent(__state.editorValue || __state.code) : __state.coder.setValue("");
 __state.coder.on("change", function (getValueValue?: DynamicValue) {
-  componentInstanceSecondary.code = getValueValue.getValue();
-  componentInstanceSecondary.$emit && componentInstanceSecondary.$emit("input", componentInstanceSecondary.code);
+  componentInstance.code = getValueValue.getValue();
+  componentInstance.$emit && componentInstance.$emit("input", componentInstance.code);
 });
 }
-function setCodeContent(currentFieldValue) {
-var componentInstanceTertiary = __state;
+function setCodeContent(fieldValue) {
+var componentInstance = __state;
 setTimeout(function () {
-  currentFieldValue ? componentInstanceTertiary.coder.setValue(currentFieldValue) : componentInstanceTertiary.coder.setValue("");
+  fieldValue ? componentInstance.coder.setValue(fieldValue) : componentInstance.coder.setValue("");
 }, 300);
 }
 function getCoder() {
-var componentInstanceQuaternary = __state;
+var componentInstance = __state;
 return new Promise(function (fieldValue?: DynamicValue) {
   void function resolveValue() {
-    componentInstanceQuaternary.coder ? fieldValue(componentInstanceQuaternary.coder) : setTimeout(resolveValue, 10);
+    componentInstance.coder ? fieldValue(componentInstance.coder) : setTimeout(resolveValue, 10);
   }();
 });
 }
 function getLanguage(toLowerCaseValue) {
 return __state.modes.find(function (entryItem?: DynamicValue) {
   var normalizedText = toLowerCaseValue.toLowerCase(),
-    normalizedTextSecondary = entryItem.label.toLowerCase(),
-    normalizedTextTertiary = entryItem.value.toLowerCase();
-  return normalizedTextSecondary === normalizedText || normalizedTextTertiary === normalizedText;
+    normalizedText2 = entryItem.label.toLowerCase(),
+    normalizedText3 = entryItem.value.toLowerCase();
+  return normalizedText2 === normalizedText || normalizedText3 === normalizedText;
 });
 }
 function changeMode(entryValue) {
 __state.coder.setOption("mode", "text/".concat(entryValue));
-var normalizedTextQuaternary = __state.getLanguage(entryValue).label.toLowerCase();
-__state.$emit("language-change", normalizedTextQuaternary);
+var normalizedText = __state.getLanguage(entryValue).label.toLowerCase();
+__state.$emit("language-change", normalizedText);
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get editorValue() { return editorValue.value; },

@@ -1,7 +1,7 @@
 /*
  * vp8_encoder.c -- C ABI recovered from DWARF/symbol table.
  *
- * Production builds compile with -DISM_HAVE_VPX and link libvpx
+ * Production builds compile with -DFCXWEB_HAVE_VPX and link libvpx
  * (pkg-config vpx or 原项目/third_party/libvpx) to encode I420 frames into VP8
  * packets for local camera WebRTC streaming. Without libvpx the bridge returns
  * a deterministic VP8 keyframe container wrapping the I420 planes.
@@ -10,32 +10,32 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef ISM_HAVE_VPX
+#ifdef FCXWEB_HAVE_VPX
 #include <vpx/vpx_encoder.h>
 #include <vpx/vp8cx.h>
 #endif
 
-typedef struct ism_vp8_encoder {
+typedef struct fcxweb_vp8_encoder {
     int width;
     int height;
     int fps;
     int64_t frame_index;
-#ifdef ISM_HAVE_VPX
+#ifdef FCXWEB_HAVE_VPX
     vpx_codec_ctx_t codec;
     vpx_codec_enc_cfg_t cfg;
     vpx_image_t img;
     int inited;
 #endif
-} ism_vp8_encoder;
+} fcxweb_vp8_encoder;
 
-ism_vp8_encoder *ism_vp8_encoder_new(int width, int height, int fps) {
+fcxweb_vp8_encoder *fcxweb_vp8_encoder_new(int width, int height, int fps) {
     if (width <= 0 || height <= 0 || fps <= 0) return NULL;
-    ism_vp8_encoder *e = (ism_vp8_encoder *)calloc(1, sizeof(*e));
+    fcxweb_vp8_encoder *e = (fcxweb_vp8_encoder *)calloc(1, sizeof(*e));
     if (!e) return NULL;
     e->width = width;
     e->height = height;
     e->fps = fps;
-#ifdef ISM_HAVE_VPX
+#ifdef FCXWEB_HAVE_VPX
     if (vpx_codec_enc_config_default(vpx_codec_vp8_cx(), &e->cfg, 0) != VPX_CODEC_OK) {
         free(e);
         return NULL;
@@ -61,12 +61,12 @@ ism_vp8_encoder *ism_vp8_encoder_new(int width, int height, int fps) {
     return e;
 }
 
-int ism_vp8_encoder_encode(ism_vp8_encoder *e, const uint8_t *i420, int len,
+int fcxweb_vp8_encoder_encode(fcxweb_vp8_encoder *e, const uint8_t *i420, int len,
                            uint8_t **out, int *out_len) {
     if (!e || !out || !out_len || !i420 || len <= 0) return -1;
     *out = NULL;
     *out_len = 0;
-#ifdef ISM_HAVE_VPX
+#ifdef FCXWEB_HAVE_VPX
     if (e->inited) {
         int ysize = e->width * e->height;
         int csize = (e->width / 2) * (e->height / 2);
@@ -125,9 +125,9 @@ int ism_vp8_encoder_encode(ism_vp8_encoder *e, const uint8_t *i420, int len,
     return 0;
 }
 
-void ism_vp8_encoder_free(ism_vp8_encoder *e) {
+void fcxweb_vp8_encoder_free(fcxweb_vp8_encoder *e) {
     if (!e) return;
-#ifdef ISM_HAVE_VPX
+#ifdef FCXWEB_HAVE_VPX
     if (e->inited) {
         vpx_codec_destroy(&e->codec);
         vpx_img_free(&e->img);

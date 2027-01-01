@@ -65,7 +65,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   }
   function getConfigurationModel() {
     __state.configurationModel = [];
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     displayModelApi.displayModelList({
       DisplayType: 1
     }).then(function (response?: Value) {
@@ -76,27 +76,27 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
           resultRecord.name = listValue[numericValue].name;
           resultRecord.description = listValue[numericValue].description;
           resultRecord.uuid = listValue[numericValue].displayUid;
-          componentInstanceSecondary.configurationModel.push(resultRecord);
+          componentInstance.configurationModel.push(resultRecord);
           resultRecord = {};
         }
       }
     });
   }
-  function GetDisplayPage(currentFieldValue: Value) {
+  function GetDisplayPage(fieldValue) {
     var muidRecord: Record<string, Value> = {
-        muid: currentFieldValue
+        muid: fieldValue
       },
-      componentInstanceTertiary = __state;
-    displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: Value) {
-      if (componentInstanceTertiary.displayPageList = [], responseSecondary.data.code == 0) {
-        var layerValue = responseSecondary && responseSecondary.data && Array.isArray(responseSecondary.data.layer) ? responseSecondary.data.layer : [];
-        if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-          var resultRecordSecondary: Value = {};
-          resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
-          resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
-          resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
-          resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
-          componentInstanceTertiary.displayPageList.push(resultRecordSecondary);
+      componentInstance = __state;
+    displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+      if (componentInstance.displayPageList = [], response.data.code == 0) {
+        var layerValue = response && response.data && Array.isArray(response.data.layer) ? response.data.layer : [];
+        if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+          var resultRecord = {};
+          resultRecord.label = layerValue[numericValue].PageName;
+          resultRecord.value = layerValue[numericValue].PageId;
+          resultRecord.pageType = layerValue[numericValue].PageType;
+          resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+          componentInstance.displayPageList.push(resultRecord);
         }
       }
     });
@@ -111,7 +111,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     __state.searchText = "";
   }
   function findDataTableSelectIndex(inputValue: Value) {
-    for (var numericValueTertiary = 0; numericValueTertiary < __state.selectDataTableUuid.length; numericValueTertiary++) if (__state.selectDataTableUuid[numericValueTertiary] == inputValue) return numericValueTertiary;
+    for (var numericValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == inputValue) return numericValue;
     return -1;
   }
   function onDataTableSelect(recordData: Value, resultValue: Value, selectedValue: Value) {
@@ -120,12 +120,12 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
       -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
-  function onDataTableSelectAll(cellValue: Value, lengthValue: Value, lengthValueSecondary: Value) {
-    if (cellValue) for (var numericValueQuaternary = 0; numericValueQuaternary < lengthValue.length; numericValueQuaternary++) {
-      -1 == __state.findDataTableSelectIndex(lengthValue[numericValueQuaternary].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValueQuaternary].uuid);
-    } else for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) {
-      var findDataTableSelectIndexValueSecondary = __state.findDataTableSelectIndex(lengthValueSecondary[numericValueQuinary].uuid);
-      -1 != findDataTableSelectIndexValueSecondary && __state.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
+  function onDataTableSelectAll(cellValue: Value, lengthValue: Value, lengthValue2) {
+    if (cellValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
+      -1 == __state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
+    } else for (var numericValue2 = 0; numericValue2 < lengthValue2.length; numericValue2++) {
+      var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+      -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
   function onClose() {
@@ -133,57 +133,57 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     __state.messageShowLoad = false;
   }
   function getAllMibs() {
-    var muidRecordSecondary: Record<string, Value> = {
+    var muidRecord = {
       muid: __state.$route.params.uid,
       type: 1
     };
     __state.dataSource = [];
-    var componentInstanceQuaternary = __state;
+    var componentInstance = __state;
     __state.messageShowLoad = true;
-    snmpApi.snmpmodelgetmibs(muidRecordSecondary).then(function (responseTertiary?: Value) {
-      if (componentInstanceQuaternary.messageShowLoad = false, responseTertiary.data.mibs.length > 0) {
-        for (var resultRecordTertiary: Value = {}, numericValueSenary = 0; numericValueSenary < responseTertiary.data.mibs.length; numericValueSenary++) {
-          resultRecordTertiary.key = numericValueSenary.toString();
-          resultRecordTertiary.oidName = responseTertiary.data.mibs[numericValueSenary].name;
-          resultRecordTertiary.oidPath = responseTertiary.data.mibs[numericValueSenary].oid;
-          resultRecordTertiary.oidType = responseTertiary.data.mibs[numericValueSenary].type;
-          resultRecordTertiary.oidAuth = responseTertiary.data.mibs[numericValueSenary].auth;
-          resultRecordTertiary.uuid = responseTertiary.data.mibs[numericValueSenary].uuid;
-          resultRecordTertiary.dataUnit = responseTertiary.data.mibs[numericValueSenary].unit;
-          resultRecordTertiary.alarm = parseInt(responseTertiary.data.mibs[numericValueSenary].alarm);
-          resultRecordTertiary.alarmLevel = responseTertiary.data.mibs[numericValueSenary].alarmLevel;
-          resultRecordTertiary.AlarmMessage = responseTertiary.data.mibs[numericValueSenary].AlarmMessage;
-          resultRecordTertiary.AlarmClearMessage = responseTertiary.data.mibs[numericValueSenary].AlarmClearMessage;
-          resultRecordTertiary.conversionExpression = responseTertiary.data.mibs[numericValueSenary].conversionExpression;
-          resultRecordTertiary.record = parseInt(responseTertiary.data.mibs[numericValueSenary].record);
-          resultRecordTertiary.RecordType = parseInt(responseTertiary.data.mibs[numericValueSenary].RecordType);
-          resultRecordTertiary.RecordDataCharge = responseTertiary.data.mibs[numericValueSenary].RecordDataCharge.toString();
-          resultRecordTertiary.recordInterval = parseInt(responseTertiary.data.mibs[numericValueSenary].recordInterval.toString());
-          componentInstanceQuaternary.dataSource.push(resultRecordTertiary);
-          resultRecordTertiary = {};
+    snmpApi.snmpmodelgetmibs(muidRecord).then(function (response) {
+      if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
+        for (var resultRecord = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
+          resultRecord.key = numericValue.toString();
+          resultRecord.oidName = response.data.mibs[numericValue].name;
+          resultRecord.oidPath = response.data.mibs[numericValue].oid;
+          resultRecord.oidType = response.data.mibs[numericValue].type;
+          resultRecord.oidAuth = response.data.mibs[numericValue].auth;
+          resultRecord.uuid = response.data.mibs[numericValue].uuid;
+          resultRecord.dataUnit = response.data.mibs[numericValue].unit;
+          resultRecord.alarm = parseInt(response.data.mibs[numericValue].alarm);
+          resultRecord.alarmLevel = response.data.mibs[numericValue].alarmLevel;
+          resultRecord.AlarmMessage = response.data.mibs[numericValue].AlarmMessage;
+          resultRecord.AlarmClearMessage = response.data.mibs[numericValue].AlarmClearMessage;
+          resultRecord.conversionExpression = response.data.mibs[numericValue].conversionExpression;
+          resultRecord.record = parseInt(response.data.mibs[numericValue].record);
+          resultRecord.RecordType = parseInt(response.data.mibs[numericValue].RecordType);
+          resultRecord.RecordDataCharge = response.data.mibs[numericValue].RecordDataCharge.toString();
+          resultRecord.recordInterval = parseInt(response.data.mibs[numericValue].recordInterval.toString());
+          componentInstance.dataSource.push(resultRecord);
+          resultRecord = {};
         }
-        componentInstanceQuaternary.cacheData = componentInstanceQuaternary.dataSource.map(function (entryItemSecondary?: Value) {
-          return mergeRecords({}, entryItemSecondary);
+        componentInstance.cacheData = componentInstance.dataSource.map(function (entryItem) {
+          return mergeRecords({}, entryItem);
         });
       }
     });
   }
-  function handleChange(rowValue: Value, payloadValue: Value, fieldValueSecondary: Value) {
+  function handleChange(rowValue: Value, payloadValue: Value, fieldValue) {
     var computedValue: Value[] = toArray<Value>(__state.dataSource),
-      memberValue = computedValue.filter(function (entryItemTertiary?: Value) {
-        return payloadValue === entryItemTertiary.key;
+      memberValue = computedValue.filter(function (entryItem) {
+        return payloadValue === entryItem.key;
       })[0];
-    memberValue && (memberValue[fieldValueSecondary] = rowValue, __state.dataSource = computedValue);
+    memberValue && (memberValue[fieldValue] = rowValue, __state.dataSource = computedValue);
   }
-  function selectChange(fieldValueTertiary: Value, fieldValueQuaternary: Value, fieldValueQuinary: Value) {
-    var computedValueSecondary: Value[] = toArray<Value>(__state.dataSource),
-      memberValueSecondary = computedValueSecondary.filter(function (entryItemQuaternary?: Value) {
-        return fieldValueQuaternary === entryItemQuaternary.key;
+  function selectChange(fieldValue, fieldValue2, fieldValue3) {
+    var computedValue = toArray<Value>(__state.dataSource),
+      memberValue = computedValue.filter(function (entryItem) {
+        return fieldValue2 === entryItem.key;
       })[0];
-    memberValueSecondary && (memberValueSecondary[fieldValueQuinary] = fieldValueTertiary, __state.dataSource = computedValueSecondary);
+    memberValue && (memberValue[fieldValue3] = fieldValue, __state.dataSource = computedValue);
   }
   function edit(recordItem: Value) {
-    var componentInstanceQuinary = __state;
+    var componentInstance = __state;
     __state.messageShowLoad = true;
     __state.editingKey = recordItem.uuid;
     __state.alarmStatus = parseInt(recordItem.alarm);
@@ -192,7 +192,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     __state.DataRecordType = recordItem.RecordType ? recordItem.RecordType : 0;
     recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
     setTimeout(function () {
-      componentInstanceQuinary.EditForm.setFieldsValue({
+      componentInstance.EditForm.setFieldsValue({
         name: recordItem.oidName,
         oid: recordItem.oidPath,
         dataType: recordItem.oidType,
@@ -200,60 +200,60 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
         dataUnit: recordItem.dataUnit,
         ConversionExpression: recordItem.conversionExpression
       });
-      recordItem.alarm == 1 ? componentInstanceQuinary.EditForm.setFieldsValue({
+      recordItem.alarm == 1 ? componentInstance.EditForm.setFieldsValue({
         dataAlarm: recordItem.alarm.toString(),
         AlarmLevel: void 0 !== recordItem.alarmLevel ? recordItem.alarmLevel.toString() : "",
         dataRecord: void 0 !== recordItem.record ? recordItem.record.toString() : "0",
         AlarmMessage: void 0 !== recordItem.AlarmMessage ? recordItem.AlarmMessage : "",
         AlarmClearMessage: void 0 !== recordItem.AlarmClearMessage ? recordItem.AlarmClearMessage : ""
-      }) : recordItem.record == 1 ? componentInstanceQuinary.EditForm.setFieldsValue({
+      }) : recordItem.record == 1 ? componentInstance.EditForm.setFieldsValue({
         dataAlarm: void 0 !== recordItem.alarm ? recordItem.alarm.toString() : "0",
         dataRecord: recordItem.record.toString(),
         dataRecordType: void 0 !== recordItem.RecordType ? recordItem.RecordType.toString() : "",
         dataRecordChargeValue: void 0 !== recordItem.RecordDataCharge ? recordItem.RecordDataCharge.toString() : "",
         dataRecordTime: void 0 !== recordItem.recordInterval ? recordItem.recordInterval.toString() : ""
-      }) : componentInstanceQuinary.EditForm.setFieldsValue({
+      }) : componentInstance.EditForm.setFieldsValue({
         dataRecord: recordItem.record ? recordItem.record.toString() : "0",
         dataAlarm: recordItem.alarm ? recordItem.alarm.toString() : "0"
       });
-      componentInstanceQuinary.messageShowLoad = false;
-      componentInstanceQuinary.ShowRegisterLoading = false;
+      componentInstance.messageShowLoad = false;
+      componentInstance.ShowRegisterLoading = false;
     }, 500);
     __state.editVisible = true;
   }
   function save() {
-    var componentInstanceSenary = __state;
-    __state.EditForm.validateFields(function (fieldValueSenary?: Value) {
-      if (!fieldValueSenary) {
-        componentInstanceSenary.messageShowLoad = true;
-        var muidRecordTertiary: Record<string, Value> = {
-            muid: componentInstanceSenary.$route.params.uid,
-            uuid: componentInstanceSenary.editingKey,
+    var componentInstance = __state;
+    __state.EditForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        componentInstance.messageShowLoad = true;
+        var muidRecord = {
+            muid: componentInstance.$route.params.uid,
+            uuid: componentInstance.editingKey,
             editData: {
-              name: componentInstanceSenary.EditForm.getFieldValue("name"),
-              oid: componentInstanceSenary.EditForm.getFieldValue("oid"),
-              auth: componentInstanceSenary.EditForm.getFieldValue("dataAuth"),
-              type: componentInstanceSenary.EditForm.getFieldValue("dataType"),
-              unit: componentInstanceSenary.EditForm.getFieldValue("dataUnit"),
-              alarm: parseInt(componentInstanceSenary.EditForm.getFieldValue("dataAlarm")),
-              alarmLevel: parseInt(componentInstanceSenary.EditForm.getFieldValue("AlarmLevel")),
-              AlarmMessage: componentInstanceSenary.EditForm.getFieldValue("AlarmMessage"),
-              AlarmClearMessage: componentInstanceSenary.EditForm.getFieldValue("AlarmClearMessage"),
-              conversionExpression: componentInstanceSenary.EditForm.getFieldValue("ConversionExpression"),
-              record: componentInstanceSenary.EditForm.getFieldValue("dataRecord") ? parseInt(componentInstanceSenary.EditForm.getFieldValue("dataRecord")) : 0,
-              RecordType: componentInstanceSenary.EditForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.EditForm.getFieldValue("dataRecordType")) : 0,
-              recordInterval: componentInstanceSenary.EditForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.EditForm.getFieldValue("dataRecordTime")) : 0,
-              RecordDataCharge: componentInstanceSenary.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.EditForm.getFieldValue("dataRecordChargeValue").toString() : ""
+              name: componentInstance.EditForm.getFieldValue("name"),
+              oid: componentInstance.EditForm.getFieldValue("oid"),
+              auth: componentInstance.EditForm.getFieldValue("dataAuth"),
+              type: componentInstance.EditForm.getFieldValue("dataType"),
+              unit: componentInstance.EditForm.getFieldValue("dataUnit"),
+              alarm: parseInt(componentInstance.EditForm.getFieldValue("dataAlarm")),
+              alarmLevel: parseInt(componentInstance.EditForm.getFieldValue("AlarmLevel")),
+              AlarmMessage: componentInstance.EditForm.getFieldValue("AlarmMessage"),
+              AlarmClearMessage: componentInstance.EditForm.getFieldValue("AlarmClearMessage"),
+              conversionExpression: componentInstance.EditForm.getFieldValue("ConversionExpression"),
+              record: componentInstance.EditForm.getFieldValue("dataRecord") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecord")) : 0,
+              RecordType: componentInstance.EditForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecordType")) : 0,
+              recordInterval: componentInstance.EditForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecordTime")) : 0,
+              RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : ""
             }
           },
-          localValue = componentInstanceSenary;
-        snmpApi.modelDataEdit(muidRecordTertiary).then(function (responseQuaternary?: Value) {
-          if (responseQuaternary.data.code == 0) {
-            var computedValueTertiary: Value[] = toArray<Value>(localValue.dataSource),
-              memberValueTertiary = computedValueTertiary.filter(function (entryItemQuinary?: Value) {
-                return localValue.editingKey === entryItemQuinary.uuid;
+          localValue = componentInstance;
+        snmpApi.modelDataEdit(muidRecord).then(function (response) {
+          if (response.data.code == 0) {
+            var computedValue = toArray<Value>(localValue.dataSource),
+              memberValue = computedValue.filter(function (entryItem) {
+                return localValue.editingKey === entryItem.uuid;
               })[0];
-            memberValueTertiary && (memberValueTertiary.oidName = localValue.EditForm.getFieldValue("name"), memberValueTertiary.oidPath = localValue.EditForm.getFieldValue("oid"), memberValueTertiary.oidAuth = localValue.EditForm.getFieldValue("dataAuth"), memberValueTertiary.oidType = localValue.EditForm.getFieldValue("dataType"), memberValueTertiary.dataUnit = localValue.EditForm.getFieldValue("dataUnit"), memberValueTertiary.alarm = parseInt(localValue.EditForm.getFieldValue("dataAlarm")), memberValueTertiary.conversionExpression = localValue.EditForm.getFieldValue("ConversionExpression"), memberValueTertiary.alarmLevel = parseInt(localValue.EditForm.getFieldValue("AlarmLevel")), memberValueTertiary.AlarmMessage = localValue.EditForm.getFieldValue("AlarmMessage"), memberValueTertiary.AlarmClearMessage = localValue.EditForm.getFieldValue("AlarmClearMessage"), memberValueTertiary.record = parseInt(localValue.EditForm.getFieldValue("dataRecord")), memberValueTertiary.recordInterval = parseInt(localValue.EditForm.getFieldValue("dataRecordTime")), memberValueTertiary.RecordType = parseInt(localValue.EditForm.getFieldValue("dataRecordType")), memberValueTertiary.RecordDataCharge = localValue.EditForm.getFieldValue("dataRecordChargeValue") ? localValue.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.dataSource = computedValueTertiary);
+            memberValue && (memberValue.oidName = localValue.EditForm.getFieldValue("name"), memberValue.oidPath = localValue.EditForm.getFieldValue("oid"), memberValue.oidAuth = localValue.EditForm.getFieldValue("dataAuth"), memberValue.oidType = localValue.EditForm.getFieldValue("dataType"), memberValue.dataUnit = localValue.EditForm.getFieldValue("dataUnit"), memberValue.alarm = parseInt(localValue.EditForm.getFieldValue("dataAlarm")), memberValue.conversionExpression = localValue.EditForm.getFieldValue("ConversionExpression"), memberValue.alarmLevel = parseInt(localValue.EditForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = localValue.EditForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = localValue.EditForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(localValue.EditForm.getFieldValue("dataRecord")), memberValue.recordInterval = parseInt(localValue.EditForm.getFieldValue("dataRecordTime")), memberValue.RecordType = parseInt(localValue.EditForm.getFieldValue("dataRecordType")), memberValue.RecordDataCharge = localValue.EditForm.getFieldValue("dataRecordChargeValue") ? localValue.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.dataSource = computedValue);
             __message.success(localValue.$t("dataModel.saveSuccess"));
             localValue.editVisible = false;
           } else __message.error(localValue.$t("dataModel.saveFailed"));
@@ -267,103 +267,103 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   function saveMibData() {
     var secondaryUuidList: Value[] = [];
     __state.messageShowLoad = true;
-    for (var numericValueSeptenary = 0; numericValueSeptenary < __state.dataSource.length; numericValueSeptenary++) {
-      var resultRecordQuaternary: Value = {};
-      resultRecordQuaternary.muid = __state.$route.params.uid;
-      resultRecordQuaternary.name = __state.dataSource[numericValueSeptenary].oidName;
-      resultRecordQuaternary.oid = __state.dataSource[numericValueSeptenary].oidPath;
-      "" == __state.dataSource[numericValueSeptenary].uuid || void 0 === __state.dataSource[numericValueSeptenary].uuid ? resultRecordQuaternary.uuid = (uuidGenerator.generateUuid as Value).v1() : resultRecordQuaternary.uuid = __state.dataSource[numericValueSeptenary].uuid;
-      resultRecordQuaternary.auth = __state.dataSource[numericValueSeptenary].oidAuth;
-      resultRecordQuaternary.type = __state.dataSource[numericValueSeptenary].oidType;
-      resultRecordQuaternary.conversionExpression = void 0 !== __state.dataSource[numericValueSeptenary].conversionExpression ? __state.dataSource[numericValueSeptenary].conversionExpression : "";
-      resultRecordQuaternary.alarmLevel = void 0 !== __state.dataSource[numericValueSeptenary].alarmLevel ? __state.dataSource[numericValueSeptenary].alarmLevel : 0;
-      resultRecordQuaternary.AlarmClearMessage = void 0 !== __state.dataSource[numericValueSeptenary].AlarmClearMessage ? __state.dataSource[numericValueSeptenary].AlarmClearMessage : "";
-      resultRecordQuaternary.AlarmMessage = void 0 !== __state.dataSource[numericValueSeptenary].AlarmMessage ? __state.dataSource[numericValueSeptenary].AlarmMessage : "";
-      resultRecordQuaternary.alarm = void 0 !== __state.dataSource[numericValueSeptenary].alarm ? parseInt(__state.dataSource[numericValueSeptenary].alarm) : 0;
-      resultRecordQuaternary.record = void 0 !== __state.dataSource[numericValueSeptenary].record ? parseInt(__state.dataSource[numericValueSeptenary].record) : 0;
-      resultRecordQuaternary.recordInterval = void 0 !== __state.dataSource[numericValueSeptenary].recordInterval ? parseInt(__state.dataSource[numericValueSeptenary].recordInterval) : 0;
-      resultRecordQuaternary.RecordType = void 0 !== __state.dataSource[numericValueSeptenary].RecordType ? __state.dataSource[numericValueSeptenary].RecordType : 0;
-      resultRecordQuaternary.RecordDataCharge = void 0 !== __state.dataSource[numericValueSeptenary].RecordDataCharge ? __state.dataSource[numericValueSeptenary].RecordDataCharge : "";
-      secondaryUuidList.push(resultRecordQuaternary);
-      resultRecordQuaternary = {};
+    for (var numericValue = 0; numericValue < __state.dataSource.length; numericValue++) {
+      var resultRecord = {};
+      resultRecord.muid = __state.$route.params.uid;
+      resultRecord.name = __state.dataSource[numericValue].oidName;
+      resultRecord.oid = __state.dataSource[numericValue].oidPath;
+      "" == __state.dataSource[numericValue].uuid || void 0 === __state.dataSource[numericValue].uuid ? resultRecord.uuid = (uuidGenerator.generateUuid as Value).v1() : resultRecord.uuid = __state.dataSource[numericValue].uuid;
+      resultRecord.auth = __state.dataSource[numericValue].oidAuth;
+      resultRecord.type = __state.dataSource[numericValue].oidType;
+      resultRecord.conversionExpression = void 0 !== __state.dataSource[numericValue].conversionExpression ? __state.dataSource[numericValue].conversionExpression : "";
+      resultRecord.alarmLevel = void 0 !== __state.dataSource[numericValue].alarmLevel ? __state.dataSource[numericValue].alarmLevel : 0;
+      resultRecord.AlarmClearMessage = void 0 !== __state.dataSource[numericValue].AlarmClearMessage ? __state.dataSource[numericValue].AlarmClearMessage : "";
+      resultRecord.AlarmMessage = void 0 !== __state.dataSource[numericValue].AlarmMessage ? __state.dataSource[numericValue].AlarmMessage : "";
+      resultRecord.alarm = void 0 !== __state.dataSource[numericValue].alarm ? parseInt(__state.dataSource[numericValue].alarm) : 0;
+      resultRecord.record = void 0 !== __state.dataSource[numericValue].record ? parseInt(__state.dataSource[numericValue].record) : 0;
+      resultRecord.recordInterval = void 0 !== __state.dataSource[numericValue].recordInterval ? parseInt(__state.dataSource[numericValue].recordInterval) : 0;
+      resultRecord.RecordType = void 0 !== __state.dataSource[numericValue].RecordType ? __state.dataSource[numericValue].RecordType : 0;
+      resultRecord.RecordDataCharge = void 0 !== __state.dataSource[numericValue].RecordDataCharge ? __state.dataSource[numericValue].RecordDataCharge : "";
+      secondaryUuidList.push(resultRecord);
+      resultRecord = {};
     }
-    var componentInstanceSeptenary = __state;
-    snmpApi.snmpmodelsavemib(secondaryUuidList).then(function (responseQuinary?: Value) {
-      responseQuinary.data.code == 0 ? (__message.success(componentInstanceSeptenary.$t("dataModel.saveSuccess")), componentInstanceSeptenary.getAllMibs()) : __message.error(componentInstanceSeptenary.$t("dataModel.saveFailed"));
-      componentInstanceSeptenary.messageShowLoad = false;
+    var componentInstance = __state;
+    snmpApi.snmpmodelsavemib(secondaryUuidList).then(function (response) {
+      response.data.code == 0 ? (__message.success(componentInstance.$t("dataModel.saveSuccess")), componentInstance.getAllMibs()) : __message.error(componentInstance.$t("dataModel.saveFailed"));
+      componentInstance.messageShowLoad = false;
     }).catch(function () {
-      componentInstanceSeptenary.messageShowLoad = false;
-      __message.error(componentInstanceSeptenary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = false;
+      __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function mibImport(fileValue: Value) {
     if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
       var responseValue = fileValue.file.response;
       if (__message.destroy(), responseValue.Code == 0) {
-        var resultRecordQuinary: Value = {};
+        var resultRecord = {};
         if (null != responseValue.Nodes) {
           __message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseSuccess"));
-          for (var numericValueOctonary = 0; numericValueOctonary < responseValue.Nodes.length; numericValueOctonary++) "Unknown" != responseValue.Nodes[numericValueOctonary].Access && null != responseValue.Nodes[numericValueOctonary].Oid && (resultRecordQuinary.key = numericValueOctonary.toString(), resultRecordQuinary.oidName = responseValue.Nodes[numericValueOctonary].Name, resultRecordQuinary.oidPath = responseValue.Nodes[numericValueOctonary].Oid.join(".") + ".0", null == responseValue.Nodes[numericValueOctonary].Type ? resultRecordQuinary.oidType = responseValue.Nodes[numericValueOctonary].Decl : resultRecordQuinary.oidType = responseValue.Nodes[numericValueOctonary].Type.BaseType, resultRecordQuinary.oidAuth = responseValue.Nodes[numericValueOctonary].Access, resultRecordQuinary.uuid = "", resultRecordQuinary.dataAlarm = 0, resultRecordQuinary.dataRecord = 0, resultRecordQuinary.dataRecordTime = 0, __state.dataSource.push(resultRecordQuinary), resultRecordQuinary = {});
-          __state.cacheData = __state.dataSource.map(function (entryItemSenary?: Value) {
-            return mergeRecords({}, entryItemSenary);
+          for (var numericValue = 0; numericValue < responseValue.Nodes.length; numericValue++) "Unknown" != responseValue.Nodes[numericValue].Access && null != responseValue.Nodes[numericValue].Oid && (resultRecord.key = numericValue.toString(), resultRecord.oidName = responseValue.Nodes[numericValue].Name, resultRecord.oidPath = responseValue.Nodes[numericValue].Oid.join(".") + ".0", null == responseValue.Nodes[numericValue].Type ? resultRecord.oidType = responseValue.Nodes[numericValue].Decl : resultRecord.oidType = responseValue.Nodes[numericValue].Type.BaseType, resultRecord.oidAuth = responseValue.Nodes[numericValue].Access, resultRecord.uuid = "", resultRecord.dataAlarm = 0, resultRecord.dataRecord = 0, resultRecord.dataRecordTime = 0, __state.dataSource.push(resultRecord), resultRecord = {});
+          __state.cacheData = __state.dataSource.map(function (entryItem) {
+            return mergeRecords({}, entryItem);
           });
         } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
       } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
     }
     __state.messageShowLoad = false;
   }
-  function mibImportxml(fileValueSecondary: Value) {
-    if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValueSecondary.file.status) {
-      var responseValueSecondary = fileValueSecondary.file.response;
-      if (__message.destroy(), responseValueSecondary.Code == 0) {
-        var resultRecordSenary: Value = {};
+  function mibImportxml(fileValue) {
+    if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
+      var responseValue = fileValue.file.response;
+      if (__message.destroy(), responseValue.Code == 0) {
+        var resultRecord = {};
         try {
-          if (null != responseValueSecondary.Nodes && null != responseValueSecondary.Nodes.Instances) {
-            __message.success("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseSuccess"));
-            for (var numericValueNonary = 0; numericValueNonary < responseValueSecondary.Nodes.Instances.Instance.length; numericValueNonary++) {
-              resultRecordSenary.key = numericValueNonary.toString();
-              resultRecordSenary.oidName = responseValueSecondary.Nodes.Instances.Instance[numericValueNonary].Name;
-              resultRecordSenary.oidPath = responseValueSecondary.Nodes.Instances.Instance[numericValueNonary].Oid;
-              "." == resultRecordSenary.oidPath.substr(0, 1) && (resultRecordSenary.oidPath = resultRecordSenary.oidPath.slice(1));
-              resultRecordSenary.oidType = responseValueSecondary.Nodes.Instances.Instance[numericValueNonary].ValueType;
-              resultRecordSenary.oidAuth = "ReadWrite";
-              resultRecordSenary.uuid = "";
-              resultRecordSenary.dataAlarm = 0;
-              resultRecordSenary.dataRecord = 0;
-              resultRecordSenary.dataRecordTime = 0;
-              __state.dataSource.push(resultRecordSenary);
-              resultRecordSenary = {};
+          if (null != responseValue.Nodes && null != responseValue.Nodes.Instances) {
+            __message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseSuccess"));
+            for (var numericValue = 0; numericValue < responseValue.Nodes.Instances.Instance.length; numericValue++) {
+              resultRecord.key = numericValue.toString();
+              resultRecord.oidName = responseValue.Nodes.Instances.Instance[numericValue].Name;
+              resultRecord.oidPath = responseValue.Nodes.Instances.Instance[numericValue].Oid;
+              "." == resultRecord.oidPath.substr(0, 1) && (resultRecord.oidPath = resultRecord.oidPath.slice(1));
+              resultRecord.oidType = responseValue.Nodes.Instances.Instance[numericValue].ValueType;
+              resultRecord.oidAuth = "ReadWrite";
+              resultRecord.uuid = "";
+              resultRecord.dataAlarm = 0;
+              resultRecord.dataRecord = 0;
+              resultRecord.dataRecordTime = 0;
+              __state.dataSource.push(resultRecord);
+              resultRecord = {};
             }
-            __state.cacheData = __state.dataSource.map(function (entryItemSeptenary?: Value) {
-              return mergeRecords({}, entryItemSeptenary);
+            __state.cacheData = __state.dataSource.map(function (entryItem) {
+              return mergeRecords({}, entryItem);
             });
-          } else __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));
-        } catch (currentFieldValueSecondary: Value) {
-          __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));
+          } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
+        } catch (fieldValue) {
+          __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
         }
-      } else __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));
+      } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
     }
     __state.messageShowLoad = false;
   }
   function getSingleModelDetail() {
-    var componentInstanceOctonary = __state,
+    var componentInstance = __state,
       uuidRecord: Record<string, Value> = {
         uuid: __state.$route.params.uid
       };
     __state.messageShowLoad = true;
-    snmpApi.snmpmodelget(uuidRecord).then(function (responseSenary?: Value) {
-      var detailValue = responseSenary && responseSenary.data ? responseSenary.data.data : undefined;
+    snmpApi.snmpmodelget(uuidRecord).then(function (response) {
+      var detailValue = response && response.data ? response.data.data : undefined;
       if (!detailValue) {
         __nextTick(function () {
-          componentInstanceOctonary.messageShowLoad = false;
+          componentInstance.messageShowLoad = false;
         });
         return;
       }
-      componentInstanceOctonary.version = detailValue.version;
-      componentInstanceOctonary.GetDisplayPage(detailValue.configUid);
+      componentInstance.version = detailValue.version;
+      componentInstance.GetDisplayPage(detailValue.configUid);
       __nextTick(function () {
-        componentInstanceOctonary.messageShowLoad = false;
-        componentInstanceOctonary.form.setFieldsValue({
+        componentInstance.messageShowLoad = false;
+        componentInstance.form.setFieldsValue({
           name: detailValue.name,
           dec: detailValue.dec,
           configurationModel: detailValue.configUid,
@@ -372,10 +372,10 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
           version: String(detailValue.version ?? ""),
           gatherNumber: String(detailValue.gatherNumber ?? "")
         });
-        componentInstanceOctonary.version != 3 ? componentInstanceOctonary.form.setFieldsValue({
+        componentInstance.version != 3 ? componentInstance.form.setFieldsValue({
           writecomm: detailValue.writecomm,
           readcomm: detailValue.readcomm
-        }) : componentInstanceOctonary.form.setFieldsValue({
+        }) : componentInstance.form.setFieldsValue({
           snmpUserName: detailValue.snmpUserName,
           snmpSecurityLevel: String(detailValue.snmpSecurityLevel ?? ""),
           snmpAuthAlgorithm: String(detailValue.snmpAuthAlgorithm ?? ""),
@@ -387,97 +387,97 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     });
   }
   function onSubmit(event: Value) {
-    var componentInstanceNonary = __state;
+    var componentInstance = __state;
     event.preventDefault();
-    __state.form.validateFields(function (fieldValueSeptenary?: Value) {
-      if (!fieldValueSeptenary) {
-        componentInstanceNonary.logging = true;
-        componentInstanceNonary.messageShowLoad = true;
-        var uuidRecordSecondary: Record<string, Value> = {
-          uuid: componentInstanceNonary.$route.params.uid,
+    __state.form.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        componentInstance.logging = true;
+        componentInstance.messageShowLoad = true;
+        var uuidRecord = {
+          uuid: componentInstance.$route.params.uid,
           data: {
-            name: componentInstanceNonary.form.getFieldValue("name"),
-            dec: componentInstanceNonary.form.getFieldValue("dec"),
-            configUid: componentInstanceNonary.form.getFieldValue("configurationModel"),
-            PageUUID: componentInstanceNonary.form.getFieldValue("configurationPageUUID"),
-            port: parseInt(componentInstanceNonary.form.getFieldValue("port")),
-            version: parseInt(componentInstanceNonary.form.getFieldValue("version")),
-            writecomm: componentInstanceNonary.form.getFieldValue("writecomm"),
-            readcomm: componentInstanceNonary.form.getFieldValue("readcomm"),
-            gatherNumber: parseInt(componentInstanceNonary.form.getFieldValue("gatherNumber")),
-            snmpUserName: componentInstanceNonary.form.getFieldValue("snmpUserName"),
-            snmpSecurityLevel: parseInt(componentInstanceNonary.form.getFieldValue("snmpSecurityLevel")),
-            snmpAuthAlgorithm: parseInt(componentInstanceNonary.form.getFieldValue("snmpAuthAlgorithm")),
-            snmpUserPassword: componentInstanceNonary.form.getFieldValue("snmpUserPassword"),
-            snmpPrivacyAlgorithm: parseInt(componentInstanceNonary.form.getFieldValue("snmpPrivacyAlgorithm")),
-            snmpPrivacyPassword: componentInstanceNonary.form.getFieldValue("snmpPrivacyPassword")
+            name: componentInstance.form.getFieldValue("name"),
+            dec: componentInstance.form.getFieldValue("dec"),
+            configUid: componentInstance.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
+            port: parseInt(componentInstance.form.getFieldValue("port")),
+            version: parseInt(componentInstance.form.getFieldValue("version")),
+            writecomm: componentInstance.form.getFieldValue("writecomm"),
+            readcomm: componentInstance.form.getFieldValue("readcomm"),
+            gatherNumber: parseInt(componentInstance.form.getFieldValue("gatherNumber")),
+            snmpUserName: componentInstance.form.getFieldValue("snmpUserName"),
+            snmpSecurityLevel: parseInt(componentInstance.form.getFieldValue("snmpSecurityLevel")),
+            snmpAuthAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpAuthAlgorithm")),
+            snmpUserPassword: componentInstance.form.getFieldValue("snmpUserPassword"),
+            snmpPrivacyAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpPrivacyAlgorithm")),
+            snmpPrivacyPassword: componentInstance.form.getFieldValue("snmpPrivacyPassword")
           }
         };
-        snmpApi.snmpmodeledit(uuidRecordSecondary).then(componentInstanceNonary.afterLogin);
+        snmpApi.snmpmodeledit(uuidRecord).then(componentInstance.afterLogin);
       }
     });
   }
-  function afterLogin(responseSeptenary: Value) {
+  function afterLogin(response) {
     __state.logging = false;
-    responseSeptenary.data.code == 200 ? __message.success(__state.$t("dataModel.editSuccess"), 3) : __message.error(__state.$t("dataModel.editFailed"), 3);
+    response.data.code == 200 ? __message.success(__state.$t("dataModel.editSuccess"), 3) : __message.error(__state.$t("dataModel.editFailed"), 3);
     __state.messageShowLoad = false;
   }
   function onBlackCLK() {
     __state.$router.push("/DeviceModel/SnmpModel");
   }
-  function handleSelectChange(fieldValueOctonary: Value) {
-    __state.version = parseInt(fieldValueOctonary);
+  function handleSelectChange(fieldValue) {
+    __state.version = parseInt(fieldValue);
   }
   function deleteRecord() {
-    var componentInstanceDenary = __state;
+    var componentInstance = __state;
     __confirm({
-      content: componentInstanceDenary.$t("dataModel.deleteConfirm"),
-      okText: componentInstanceDenary.$t("displayModel.ConfirmOk"),
+      content: componentInstance.$t("dataModel.deleteConfirm"),
+      okText: componentInstance.$t("displayModel.ConfirmOk"),
       onOk: function () {
-        if (componentInstanceDenary.selectDataTableUuid.length != 0) {
-          componentInstanceDenary.messageShowLoad = true;
-          var muidRecordQuaternary: Record<string, Value> = {
-            muid: componentInstanceDenary.$route.params.uid,
-            uuid: componentInstanceDenary.selectDataTableUuid
+        if (componentInstance.selectDataTableUuid.length != 0) {
+          componentInstance.messageShowLoad = true;
+          var muidRecord = {
+            muid: componentInstance.$route.params.uid,
+            uuid: componentInstance.selectDataTableUuid
           };
-          snmpApi.snmpmodeldeletemibs(muidRecordQuaternary).then(function (responseOctonary?: Value) {
-            if (responseOctonary.data.code == 0) {
-              __message.success(componentInstanceDenary.$t("dataModel.deleteSuccess"));
-              for (var handleAction = function (fieldValueNonary?: Value) {
-                  componentInstanceDenary.dataSource = componentInstanceDenary.dataSource.filter(function (entryItemOctonary?: Value) {
-                    return entryItemOctonary.uuid !== componentInstanceDenary.selectDataTableUuid[fieldValueNonary];
+          snmpApi.snmpmodeldeletemibs(muidRecord).then(function (response) {
+            if (response.data.code == 0) {
+              __message.success(componentInstance.$t("dataModel.deleteSuccess"));
+              for (var handleAction = function (fieldValue) {
+                  componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem) {
+                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                  componentInstanceDenary.selectedRows = componentInstanceDenary.selectedRows.filter(function (entryItemNonary?: Value) {
-                    return entryItemNonary.uuid !== componentInstanceDenary.selectDataTableUuid[fieldValueNonary];
+                  componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                }, numericValueDenary = 0; numericValueDenary < componentInstanceDenary.selectDataTableUuid.length; numericValueDenary++) handleAction(numericValueDenary);
-              componentInstanceDenary.selectDataTableUuid = [];
-            } else __message.error(componentInstanceDenary.$t("dataModel.deleteFailed"));
-            componentInstanceDenary.messageShowLoad = false;
+                }, numericValue = 0; numericValue < componentInstance.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
+              componentInstance.selectDataTableUuid = [];
+            } else __message.error(componentInstance.$t("dataModel.deleteFailed"));
+            componentInstance.messageShowLoad = false;
           });
         }
       },
-      cancelText: componentInstanceDenary.$t("displayModel.ConfirmCancel"),
+      cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
       onCancel: function () {}
     });
   }
-  function alarmCharge(fieldValueDenary: Value) {
-    __state.alarmStatus = parseInt(fieldValueDenary);
-    var componentInstanceAuxiliary = __state;
+  function alarmCharge(fieldValue) {
+    __state.alarmStatus = parseInt(fieldValue);
+    var componentInstance = __state;
     __nextTick(function () {
-      componentInstanceAuxiliary.EditForm.setFieldsValue({
+      componentInstance.EditForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
-  function recordCharge(fieldValueAuxiliary: Value) {
-    __state.recordStatus = parseInt(fieldValueAuxiliary);
+  function recordCharge(fieldValue) {
+    __state.recordStatus = parseInt(fieldValue);
   }
   function backToList() {
     __state.$router.push("/DeviceModel/SnmpModel");
   }
-  function chargeDataRecordType(fieldValueAlternate: Value) {
-    __state.DataRecordType = parseInt(fieldValueAlternate);
+  function chargeDataRecordType(fieldValue) {
+    __state.DataRecordType = parseInt(fieldValue);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
     get pagination() {return pagination.value;},

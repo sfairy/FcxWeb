@@ -1,4 +1,4 @@
-# ISM 3D 组态场景 · AI 生成 · 用户提示词模板
+# FcxWeb 3D 组态场景 · AI 生成 · 用户提示词模板
 
 > 部署：本文件位于 conf/skill/ai_3d_generate.md，随 conf 目录整体部署；运行时由后端读取并替换占位符，文件缺失时使用内置最小提示词。
 > 占位符：{{USER_PROMPT_SECTION}} 用户文字需求 / {{MCP_SECTION}} MCP 上下文 / {{CANVAS_SECTION}} 场景参考尺寸 / {{SCENE_CONTEXT_SECTION}} 当前场景 / {{MODE_SECTION}} 生成模式。

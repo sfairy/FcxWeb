@@ -1,4 +1,4 @@
-// Package analysis —— ISMServer 逆向还原（Session.go）。
+// Package analysis —— FcxWeb 逆向还原（Session.go）。
 package analysis
 
 import (

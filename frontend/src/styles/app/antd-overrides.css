@@ -29,12 +29,12 @@
 .composer-input.ant-input{padding:2px 2px 4px;background:transparent;font-size:13px;line-height:1.6;resize:none}
 .composer-input.ant-input,.composer-input.ant-input:focus{border:0!important;-webkit-box-shadow:none!important;box-shadow:none!important}
 .ant-notification-notice-message{color:#e10a40;font-size:24px;font-weight:700}
-.ant-notification-notice.ism-compact-notice{width:220px;padding:8px 12px}
-.ant-notification-notice.ism-compact-notice .ant-notification-notice-icon{font-size:16px;margin-right:8px}
-.ant-notification-notice.ism-compact-notice .ant-notification-notice-message{color:#333;font-size:12px;font-weight:400;line-height:18px;margin-bottom:0;padding-right:0}
-.ant-notification-notice.ism-compact-notice.ant-notification-notice-error .ant-notification-notice-message{color:#cf1322}
-.ant-notification-notice.ism-compact-notice .ant-notification-notice-message-single-line-auto-margin{width:0}
-.ant-notification-notice.ism-compact-notice .ant-notification-notice-close{top:8px;right:8px;font-size:12px}
+.ant-notification-notice.fcxweb-compact-notice{width:220px;padding:8px 12px}
+.ant-notification-notice.fcxweb-compact-notice .ant-notification-notice-icon{font-size:16px;margin-right:8px}
+.ant-notification-notice.fcxweb-compact-notice .ant-notification-notice-message{color:#333;font-size:12px;font-weight:400;line-height:18px;margin-bottom:0;padding-right:0}
+.ant-notification-notice.fcxweb-compact-notice.ant-notification-notice-error .ant-notification-notice-message{color:#cf1322}
+.ant-notification-notice.fcxweb-compact-notice .ant-notification-notice-message-single-line-auto-margin{width:0}
+.ant-notification-notice.fcxweb-compact-notice .ant-notification-notice-close{top:8px;right:8px;font-size:12px}
 [ant-click-animating-without-extra-node=true],[ant-click-animating=true]{position:relative}
 .ant-motion-collapse-legacy{overflow:hidden}
 .ant-motion-collapse-legacy-active,.ant-motion-collapse{-webkit-transition:height .15s cubic-bezier(.645,.045,.355,1),opacity .15s cubic-bezier(.645,.045,.355,1)!important;transition:height .15s cubic-bezier(.645,.045,.355,1),opacity .15s cubic-bezier(.645,.045,.355,1)!important}

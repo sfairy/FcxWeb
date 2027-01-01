@@ -1,4 +1,4 @@
-// Package dlt645 —— ISMServer 逆向还原（Dlt645pack.go）。
+// Package dlt645 —— FcxWeb 逆向还原（Dlt645pack.go）。
 //
 // 依据 legacy/analysis/symbols.json：readDlt645RegisterPack / Dlt645CheckCRCSum /
 // isDlt645PacketError 等构成 DL/T645 帧编解码与会话读写。

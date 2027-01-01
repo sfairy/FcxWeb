@@ -103,8 +103,8 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }, {
       title: __state.$t("customReport.runtimeSchedule"),
       key: "schedule",
-      customRender: function (itemValue?: Value, currentFieldValue?: Value) {
-        return componentInstance.scheduleLabel(currentFieldValue);
+      customRender: function (itemValue?: Value, fieldValue) {
+        return componentInstance.scheduleLabel(fieldValue);
       },
       width: 120,
       align: "center"
@@ -185,10 +185,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }];
   });
   const jsonHelpExampleText = __computed(function () {
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     if (!__state.runParameterDefinitions.length) return null;
     var derivedList = __state.runParameterDefinitions.map(function (entryItem?: Value) {
-      return "    ".concat(JSON.stringify(entryItem.name), ": ").concat(JSON.stringify(componentInstanceSecondary.parameterExampleValue(entryItem)));
+      return "    ".concat(JSON.stringify(entryItem.name), ": ").concat(JSON.stringify(componentInstance.parameterExampleValue(entryItem)));
     });
     return "event" === __state.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(derivedList.join(",\n"), "\n  }\n}") : "{\n".concat(derivedList.join(",\n"), ",\n  \"periodOffset\": -1\n}");
   });
@@ -256,7 +256,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }];
   });
   function open(dataValue: Value, optionValue: Value) {
-    var componentInstanceTertiary = __state;
+    var componentInstance = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
@@ -267,10 +267,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
             }
             return prevValue.abrupt("return");
           case 2:
-            return componentInstanceTertiary.requestGeneration += 1, componentInstanceTertiary.templateUuid = dataValue, componentInstanceTertiary.templateName = optionValue || "", componentInstanceTertiary.events = [], componentInstanceTertiary.runs = [], componentInstanceTertiary.runsPagination = mergeRecords(mergeRecords({}, componentInstanceTertiary.runsPagination), {}, {
+            return componentInstance.requestGeneration += 1, componentInstance.templateUuid = dataValue, componentInstance.templateName = optionValue || "", componentInstance.events = [], componentInstance.runs = [], componentInstance.runsPagination = mergeRecords(mergeRecords({}, componentInstance.runsPagination), {}, {
               current: 1,
               total: 0
-            }), componentInstanceTertiary.runParametersText = "", componentInstanceTertiary.runParameterVisible = false, componentInstanceTertiary.runParameterDefinitions = [], componentInstanceTertiary.runParameterValues = {}, componentInstanceTertiary.eventVisible = false, componentInstanceTertiary.visible = true, prevValue.next = 16, Promise.all([componentInstanceTertiary.loadEvents(), componentInstanceTertiary.loadRuns(), componentInstanceTertiary.loadRetention(), componentInstanceTertiary.loadRunParameters()]);
+            }), componentInstance.runParametersText = "", componentInstance.runParameterVisible = false, componentInstance.runParameterDefinitions = [], componentInstance.runParameterValues = {}, componentInstance.eventVisible = false, componentInstance.visible = true, prevValue.next = 16, Promise.all([componentInstance.loadEvents(), componentInstance.loadRuns(), componentInstance.loadRetention(), componentInstance.loadRunParameters()]);
           case 16:
           case "end":
             return prevValue.stop();
@@ -279,184 +279,184 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }))();
   }
   function loadRunParameters() {
-    var componentInstanceQuaternary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-      var localValue: Value, currentFieldValueSecondary: Value, currentFieldValueTertiary: Value, currentFieldValueQuaternary: Value, currentFieldValueQuinary: Value, currentFieldValueSenary: Value;
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var localValue: Value, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return localValue = componentInstanceQuaternary.requestGeneration, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportTemplateSeptenary(componentInstanceQuaternary.templateUuid);
+            return localValue = componentInstance.requestGeneration, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportTemplateSeptenary(componentInstance.templateUuid);
           case 4:
-            if (currentFieldValueSecondary = loopCursor.sent, localValue === componentInstanceQuaternary.requestGeneration) {
+            if (fieldValue = loopCursor.sent, localValue === componentInstance.requestGeneration) {
               loopCursor.next = 7;
               break;
             }
             return loopCursor.abrupt("return");
           case 7:
-            if ((currentFieldValueTertiary = currentFieldValueSecondary && currentFieldValueSecondary.data) && Number(currentFieldValueTertiary.code) === 0 && currentFieldValueTertiary.data) {
+            if ((fieldValue2 = fieldValue && fieldValue.data) && Number(fieldValue2.code) === 0 && fieldValue2.data) {
               loopCursor.next = 10;
               break;
             }
             return loopCursor.abrupt("return");
           case 10:
-            currentFieldValueQuaternary = "string" == typeof currentFieldValueTertiary.data.schema ? JSON.parse(currentFieldValueTertiary.data.schema) : currentFieldValueTertiary.data.schema;
-            currentFieldValueQuinary = Array.isArray(currentFieldValueQuaternary && currentFieldValueQuaternary.parameters) ? currentFieldValueQuaternary.parameters.filter(function (entryItemSecondary?: Value) {
-              return entryItemSecondary && entryItemSecondary.name;
+            fieldValue3 = "string" == typeof fieldValue2.data.schema ? JSON.parse(fieldValue2.data.schema) : fieldValue2.data.schema;
+            fieldValue4 = Array.isArray(fieldValue3 && fieldValue3.parameters) ? fieldValue3.parameters.filter(function (entryItem) {
+              return entryItem && entryItem.name;
             }) : [];
-            currentFieldValueSenary = {};
-            currentFieldValueQuinary.forEach(function (entryItemTertiary?: Value) {
-              var selectedValue = void 0 !== entryItemTertiary.defaultValue ? entryItemTertiary.defaultValue : void 0 !== entryItemTertiary.default ? entryItemTertiary.default : entryItemTertiary.value,
-                normalizedText = String(entryItemTertiary.type || "").toLowerCase();
-              currentFieldValueSenary[entryItemTertiary.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (entryItemQuaternary?: Value) {
-                return entryItemQuaternary.trim();
+            fieldValue5 = {};
+            fieldValue4.forEach(function (entryItem) {
+              var selectedValue = void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : entryItem.value,
+                normalizedText = String(entryItem.type || "").toLowerCase();
+              fieldValue5[entryItem.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (entryItem) {
+                return entryItem.trim();
               }).filter(Boolean) : [] : "boolean" === normalizedText ? true === selectedValue || selectedValue === 1 || "true" === selectedValue || "1" === selectedValue : "number" === normalizedText && void 0 !== selectedValue && "" !== selectedValue ? Number(selectedValue) : void 0 !== selectedValue ? selectedValue : "";
             });
-            componentInstanceQuaternary.runParameterDefinitions = currentFieldValueQuinary;
-            componentInstanceQuaternary.runParameterValues = currentFieldValueSenary;
+            componentInstance.runParameterDefinitions = fieldValue4;
+            componentInstance.runParameterValues = fieldValue5;
             loopCursor.next = 21;
             break;
           case 18:
             loopCursor.prev = 18;
             loopCursor.t0 = loopCursor.catch(1);
-            localValue === componentInstanceQuaternary.requestGeneration && __message.warning(componentInstanceQuaternary.$t("customReport.runtimeParamsLoadFailed"));
+            localValue === componentInstance.requestGeneration && __message.warning(componentInstance.$t("customReport.runtimeParamsLoadFailed"));
           case 21:
           case "end":
             return loopCursor.stop();
         }
-      }, resolveValueSecondary, null, [[1, 18]]);
+      }, resolveValue, null, [[1, 18]]);
     }))();
   }
   function loadEvents() {
     return reportscheduleMod.loadEvents.apply(__state, arguments as Value);
   }
   function loadRuns() {
-    var componentInstanceSenary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-      var currentFieldValueDenary: Value, currentFieldValueAuxiliary: Value, currentFieldValueAlternate: Value;
-      return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
-        for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue, fieldValue2, fieldValue3;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return currentFieldValueDenary = componentInstanceSenary.requestGeneration, componentInstanceSenary.runsLoading = true, loopCursorTertiary.prev = 2, loopCursorTertiary.next = 5, customReportApi.customReportRuns(componentInstanceSenary.templateUuid, componentInstanceSenary.runsPagination.current, componentInstanceSenary.runsPagination.pageSize);
+            return fieldValue = componentInstance.requestGeneration, componentInstance.runsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportRuns(componentInstance.templateUuid, componentInstance.runsPagination.current, componentInstance.runsPagination.pageSize);
           case 5:
-            if (currentFieldValueAuxiliary = loopCursorTertiary.sent, currentFieldValueDenary === componentInstanceSenary.requestGeneration) {
-              loopCursorTertiary.next = 8;
+            if (fieldValue2 = loopCursor.sent, fieldValue === componentInstance.requestGeneration) {
+              loopCursor.next = 8;
               break;
             }
-            return loopCursorTertiary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 8:
-            if ((currentFieldValueAlternate = currentFieldValueAuxiliary && currentFieldValueAuxiliary.data) && Number(currentFieldValueAlternate.code) === 0) {
-              loopCursorTertiary.next = 11;
+            if ((fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
+              loopCursor.next = 11;
               break;
             }
-            throw new Error(currentFieldValueAlternate && currentFieldValueAlternate.error || componentInstanceSenary.$t("customReport.runtimeRunsLoadFailed"));
+            throw new Error(fieldValue3 && fieldValue3.error || componentInstance.$t("customReport.runtimeRunsLoadFailed"));
           case 11:
-            componentInstanceSenary.runs = Array.isArray(currentFieldValueAlternate.list) ? currentFieldValueAlternate.list : [];
-            componentInstanceSenary.runsPagination = mergeRecords(mergeRecords({}, componentInstanceSenary.runsPagination), {}, {
-              current: Number(currentFieldValueAlternate.page) || componentInstanceSenary.runsPagination.current,
-              pageSize: Number(currentFieldValueAlternate.pageSize) || componentInstanceSenary.runsPagination.pageSize,
-              total: Number(currentFieldValueAlternate.total) || 0
+            componentInstance.runs = Array.isArray(fieldValue3.list) ? fieldValue3.list : [];
+            componentInstance.runsPagination = mergeRecords(mergeRecords({}, componentInstance.runsPagination), {}, {
+              current: Number(fieldValue3.page) || componentInstance.runsPagination.current,
+              pageSize: Number(fieldValue3.pageSize) || componentInstance.runsPagination.pageSize,
+              total: Number(fieldValue3.total) || 0
             });
-            loopCursorTertiary.next = 18;
+            loopCursor.next = 18;
             break;
           case 15:
-            loopCursorTertiary.prev = 15;
-            loopCursorTertiary.t0 = loopCursorTertiary.catch(2);
-            currentFieldValueDenary === componentInstanceSenary.requestGeneration && __message.error(loopCursorTertiary.t0.message || componentInstanceSenary.$t("customReport.runtimeRunsLoadFailed"));
+            loopCursor.prev = 15;
+            loopCursor.t0 = loopCursor.catch(2);
+            fieldValue === componentInstance.requestGeneration && __message.error(loopCursor.t0.message || componentInstance.$t("customReport.runtimeRunsLoadFailed"));
           case 18:
-            return loopCursorTertiary.prev = 18, currentFieldValueDenary === componentInstanceSenary.requestGeneration && (componentInstanceSenary.runsLoading = false), loopCursorTertiary.finish(18);
+            return loopCursor.prev = 18, fieldValue === componentInstance.requestGeneration && (componentInstance.runsLoading = false), loopCursor.finish(18);
           case 21:
           case "end":
-            return loopCursorTertiary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueQuaternary, null, [[2, 15, 18, 21]]);
+      }, resolveValue, null, [[2, 15, 18, 21]]);
     }))();
   }
   function loadRetention() {
-    var componentInstanceSeptenary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-      var currentFieldValueBackup: Value, currentFieldValueCached: Value;
-      return getTaskRuntime().wrap(function (loopCursorQuaternary?: Value) {
-        for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue, fieldValue2;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorQuaternary.prev = 0, loopCursorQuaternary.next = 3, customReportApi.customReportRetention();
+            return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportRetention();
           case 3:
-            currentFieldValueBackup = loopCursorQuaternary.sent;
-            (currentFieldValueCached = currentFieldValueBackup && currentFieldValueBackup.data) && Number(currentFieldValueCached.code) === 0 && currentFieldValueCached.data && (componentInstanceSeptenary.retention = mergeRecords(mergeRecords({}, componentInstanceSeptenary.retention), currentFieldValueCached.data));
-            loopCursorQuaternary.next = 11;
+            fieldValue = loopCursor.sent;
+            (fieldValue2 = fieldValue && fieldValue.data) && Number(fieldValue2.code) === 0 && fieldValue2.data && (componentInstance.retention = mergeRecords(mergeRecords({}, componentInstance.retention), fieldValue2.data));
+            loopCursor.next = 11;
             break;
           case 8:
-            loopCursorQuaternary.prev = 8;
-            loopCursorQuaternary.t0 = loopCursorQuaternary.catch(0);
-            __message.error(loopCursorQuaternary.t0.message || componentInstanceSeptenary.$t("customReport.runtimeRetentionLoadFailed"));
+            loopCursor.prev = 8;
+            loopCursor.t0 = loopCursor.catch(0);
+            __message.error(loopCursor.t0.message || componentInstance.$t("customReport.runtimeRetentionLoadFailed"));
           case 11:
           case "end":
-            return loopCursorQuaternary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueQuinary, null, [[0, 8]]);
+      }, resolveValue, null, [[0, 8]]);
     }))();
   }
   function loadArchiveDirs(inputValue: Value) {
-    var componentInstanceOctonary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueSenary() {
-      var currentFieldValueCandidate: Value, currentFieldValueCaptured: Value, currentFieldValueCombined: Value;
-      return getTaskRuntime().wrap(function (loopCursorQuinary?: Value) {
-        for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue, fieldValue2, fieldValue3;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return componentInstanceOctonary.archiveDirsLoading = true, loopCursorQuinary.prev = 1, loopCursorQuinary.next = 4, customReportApi.customReportArchiveDirs(inputValue || "");
+            return componentInstance.archiveDirsLoading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportArchiveDirs(inputValue || "");
           case 4:
-            if (currentFieldValueCandidate = loopCursorQuinary.sent, (currentFieldValueCaptured = currentFieldValueCandidate && currentFieldValueCandidate.data) && Number(currentFieldValueCaptured.code) === 0) {
-              loopCursorQuinary.next = 8;
+            if (fieldValue = loopCursor.sent, (fieldValue2 = fieldValue && fieldValue.data) && Number(fieldValue2.code) === 0) {
+              loopCursor.next = 8;
               break;
             }
-            throw new Error(currentFieldValueCaptured && currentFieldValueCaptured.error ? currentFieldValueCaptured.error : componentInstanceOctonary.$t("customReport.runtimeDirLoadFailed"));
+            throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : componentInstance.$t("customReport.runtimeDirLoadFailed"));
           case 8:
-            currentFieldValueCombined = currentFieldValueCaptured.data || {};
-            componentInstanceOctonary.archiveDirs = Array.isArray(currentFieldValueCombined.dirs) ? currentFieldValueCombined.dirs : [];
-            componentInstanceOctonary.archiveParent = currentFieldValueCombined.parent || "";
-            loopCursorQuinary.next = 17;
+            fieldValue3 = fieldValue2.data || {};
+            componentInstance.archiveDirs = Array.isArray(fieldValue3.dirs) ? fieldValue3.dirs : [];
+            componentInstance.archiveParent = fieldValue3.parent || "";
+            loopCursor.next = 17;
             break;
           case 13:
-            loopCursorQuinary.prev = 13;
-            loopCursorQuinary.t0 = loopCursorQuinary.catch(1);
-            componentInstanceOctonary.archiveDirs = [];
-            componentInstanceOctonary.archiveParent = "";
+            loopCursor.prev = 13;
+            loopCursor.t0 = loopCursor.catch(1);
+            componentInstance.archiveDirs = [];
+            componentInstance.archiveParent = "";
           case 17:
-            return loopCursorQuinary.prev = 17, componentInstanceOctonary.archiveDirsLoading = false, loopCursorQuinary.finish(17);
+            return loopCursor.prev = 17, componentInstance.archiveDirsLoading = false, loopCursor.finish(17);
           case 20:
           case "end":
-            return loopCursorQuinary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueSenary, null, [[1, 13, 17, 20]]);
+      }, resolveValue, null, [[1, 13, 17, 20]]);
     }))();
   }
   function changeArchivePath(resultValue: Value) {
-    var componentInstanceNonary = __state;
-    return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
-      var currentFieldValueCompact: Value;
-      return getTaskRuntime().wrap(function (loopCursorSenary?: Value) {
-        for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
+    var componentInstance = __state;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (void 0 !== resultValue && "" !== resultValue) {
-              loopCursorSenary.next = 5;
+              loopCursor.next = 5;
               break;
             }
-            return componentInstanceNonary.retention.archivePath = "", loopCursorSenary.next = 4, componentInstanceNonary.loadArchiveDirs("");
+            return componentInstance.retention.archivePath = "", loopCursor.next = 4, componentInstance.loadArchiveDirs("");
           case 4:
           case 10:
-            return loopCursorSenary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 5:
             if ("__parent__" !== resultValue) {
-              loopCursorSenary.next = 11;
+              loopCursor.next = 11;
               break;
             }
-            return currentFieldValueCompact = componentInstanceNonary.archiveParent, componentInstanceNonary.retention.archivePath = "static/customReport" === currentFieldValueCompact ? "" : currentFieldValueCompact, loopCursorSenary.next = 10, componentInstanceNonary.loadArchiveDirs(currentFieldValueCompact);
+            return fieldValue = componentInstance.archiveParent, componentInstance.retention.archivePath = "static/customReport" === fieldValue ? "" : fieldValue, loopCursor.next = 10, componentInstance.loadArchiveDirs(fieldValue);
           case 11:
-            return componentInstanceNonary.retention.archivePath = resultValue, loopCursorSenary.next = 14, componentInstanceNonary.loadArchiveDirs(resultValue);
+            return componentInstance.retention.archivePath = resultValue, loopCursor.next = 14, componentInstance.loadArchiveDirs(resultValue);
           case 14:
           case "end":
-            return loopCursorSenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueSeptenary);
+      }, resolveValue);
     }))();
   }
   function changeRunsPage(pagination: Value) {
@@ -472,10 +472,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
   function editEvent(timeZoneValue: Value) {
     return reportscheduleMod.editEvent.apply(__state, arguments as Value);
   }
-  function parseSchedule(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+  function parseSchedule() {
     return reportscheduleMod.parseSchedule.apply(__state, arguments as Value);
   }
-  function scheduleLabel(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+  function scheduleLabel() {
     return reportscheduleMod.scheduleLabel.apply(__state, arguments as Value);
   }
   function buildSchedule() {
@@ -484,7 +484,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
   function saveEvent() {
     return reportscheduleMod.saveEvent.apply(__state, arguments as Value);
   }
-  function toggleEvent(recordItemSecondary: Value) {
+  function toggleEvent(recordItem) {
     return reportscheduleMod.toggleEvent.apply(__state, arguments as Value);
   }
   function removeEvent(recordData: Value) {
@@ -509,19 +509,19 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     return "success" === rowValue ? __state.$t("customReport.runtimeRunStatusSuccess") : "running" === rowValue ? __state.$t("customReport.runtimeRunStatusRunning") : __state.$t("customReport.runtimeRunStatusFailed");
   }
   function friendlyError(messageValue: Value, payloadValue: Value) {
-    var selectedValueSenary = messageValue && messageValue.message || messageValue || "";
-    if (/published version/i.test(selectedValueSenary)) return __state.$t("customReport.runtimeRunNotPublished");
-    var matchValue = selectedValueSenary.match(/more than the configured (\d+) detail rows/i);
+    var selectedValue = messageValue && messageValue.message || messageValue || "";
+    if (/published version/i.test(selectedValue)) return __state.$t("customReport.runtimeRunNotPublished");
+    var matchValue = selectedValue.match(/more than the configured (\d+) detail rows/i);
     return matchValue ? __state.$t("customReport.runtimeRunLimitExceeded", {
       limit: matchValue[1]
-    }) : selectedValueSenary || payloadValue;
+    }) : selectedValue || payloadValue;
   }
-  function openJsonHelp(fieldValueSecondary: Value) {
-    __state.jsonHelpTarget = fieldValueSecondary;
+  function openJsonHelp(fieldValue) {
+    __state.jsonHelpTarget = fieldValue;
     __state.jsonHelpVisible = true;
   }
-  function parameterTypeText(fieldValueTertiary: Value) {
-    var normalizedTextSecondary = String(fieldValueTertiary || "text").toLowerCase();
+  function parameterTypeText(fieldValue) {
+    var normalizedText = String(fieldValue || "text").toLowerCase();
     return ({
       text: __state.$t("customReport.parameterTypeText"),
       number: __state.$t("customReport.parameterTypeNumber"),
@@ -530,21 +530,21 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
       datetime: __state.$t("customReport.parameterTypeDatetime"),
       select: __state.$t("customReport.parameterTypeSelect"),
       multiselect: __state.$t("customReport.parameterTypeMultiselect")
-    } as Record<string, Value>)[normalizedTextSecondary] || __state.$t("customReport.parameterTypeText");
+    } as Record<string, Value>)[normalizedText] || __state.$t("customReport.parameterTypeText");
   }
   function parameterOptionsText(optionsValue: Value) {
-    return optionsValue.options.map(function (entryItemDenary?: Value) {
-      return entryItemDenary && "object" === typeOfValue(entryItemDenary) ? String(void 0 !== entryItemDenary.label ? entryItemDenary.label : entryItemDenary.value) : String(entryItemDenary);
+    return optionsValue.options.map(function (entryItem) {
+      return entryItem && "object" === typeOfValue(entryItem) ? String(void 0 !== entryItem.label ? entryItem.label : entryItem.value) : String(entryItem);
     }).join("、");
   }
   function parameterDefault(defaultValueValue: Value) {
     return void 0 !== defaultValueValue.defaultValue ? defaultValueValue.defaultValue : defaultValueValue.default;
   }
   function parameterExampleValue(recordEntry: Value) {
-    var normalizedTextTertiary = String(recordEntry.type || "text").toLowerCase(),
-      selectedValueSeptenary = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeOfValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
+    var normalizedText = String(recordEntry.type || "text").toLowerCase(),
+      selectedValue = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeOfValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
       parameterDefaultValue = __state.parameterDefault(recordEntry);
-    return "number" === normalizedTextTertiary ? "number" == typeof parameterDefaultValue ? parameterDefaultValue : 100 : "boolean" === normalizedTextTertiary ? "boolean" != typeof parameterDefaultValue || parameterDefaultValue : "date" === normalizedTextTertiary ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23" : "datetime" === normalizedTextTertiary ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23 08:00:00" : "multiselect" === normalizedTextTertiary ? [void 0 !== selectedValueSeptenary ? selectedValueSeptenary : __state.$t("customReport.parameterValueOptionOne")] : "select" === normalizedTextTertiary ? void 0 !== selectedValueSeptenary ? selectedValueSeptenary : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueOptionOne") : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueExample");
+    return "number" === normalizedText ? "number" == typeof parameterDefaultValue ? parameterDefaultValue : 100 : "boolean" === normalizedText ? "boolean" != typeof parameterDefaultValue || parameterDefaultValue : "date" === normalizedText ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23" : "datetime" === normalizedText ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23 08:00:00" : "multiselect" === normalizedText ? [void 0 !== selectedValue ? selectedValue : __state.$t("customReport.parameterValueOptionOne")] : "select" === normalizedText ? void 0 !== selectedValue ? selectedValue : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueOptionOne") : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueExample");
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
     get visible() {return visible.value;},

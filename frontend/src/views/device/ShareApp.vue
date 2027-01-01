@@ -1,5 +1,5 @@
 <template>
-  <div class="ism-pageview share-app-page">
+  <div class="fcxweb-pageview share-app-page">
     <div v-if="tokenError" class="share-app-error">{{ tokenError }}</div>
   </div>
 </template>

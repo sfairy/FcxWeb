@@ -11,7 +11,7 @@ export function usePopupContainer() {
       return container.value;
     }
     const div = document.createElement("div");
-    div.className = "ism-unscaled-popup-container";
+    div.className = "fcxweb-unscaled-popup-container";
     div.style.position = "absolute";
     div.style.left = "0";
     div.style.top = "0";
@@ -47,7 +47,7 @@ export function usePopupContainer() {
   }
 
   return {
-    ismUnscaledPopupContainer: container,
+    fcxwebUnscaledPopupContainer: container,
     getUnscaledPopupContainer,
     syncUnscaledPopupTheme,
     removeUnscaledPopupContainer

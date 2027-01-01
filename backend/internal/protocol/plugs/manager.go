@@ -1,4 +1,4 @@
-// Package plugs —— ISMServer 逆向还原（Manager.go）。
+// Package plugs —— FcxWeb 逆向还原（Manager.go）。
 // 插件管理器：插件注册表（JSON 持久化）、启停、上传、批量驱动与状态查询。
 package plugs
 

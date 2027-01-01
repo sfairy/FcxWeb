@@ -3,67 +3,67 @@ import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function normaliseParameters(this: DynamicValue, filterValue?: DynamicValue) {
-  return Array.isArray(filterValue) ? filterValue.filter(function (this: DynamicValue, entryItemAuxiliary?: DynamicValue) {
-    return entryItemAuxiliary && entryItemAuxiliary.name;
-  }).map(function (this: DynamicValue, entryItemAlternate?: DynamicValue, itemIndex?: DynamicValue) {
+  return Array.isArray(filterValue) ? filterValue.filter(function (this: DynamicValue, entryItem) {
+    return entryItem && entryItem.name;
+  }).map(function (this: DynamicValue, entryItem, itemIndex?: DynamicValue) {
     return {
-      name: String(entryItemAlternate.name),
-      label: entryItemAlternate.label || entryItemAlternate.name,
-      type: entryItemAlternate.type || "text",
-      required: Boolean(entryItemAlternate.required),
-      defaultValue: void 0 !== entryItemAlternate.defaultValue ? entryItemAlternate.defaultValue : void 0 !== entryItemAlternate.default ? entryItemAlternate.default : "",
-      optionsText: Array.isArray(entryItemAlternate.options) ? entryItemAlternate.options.join(",") : "",
-      _key: "".concat(entryItemAlternate.name, "-").concat(itemIndex, "-").concat(Date.now())
+      name: String(entryItem.name),
+      label: entryItem.label || entryItem.name,
+      type: entryItem.type || "text",
+      required: Boolean(entryItem.required),
+      defaultValue: void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : "",
+      optionsText: Array.isArray(entryItem.options) ? entryItem.options.join(",") : "",
+      _key: "".concat(entryItem.name, "-").concat(itemIndex, "-").concat(Date.now())
     };
   }) : [];
 }
 export function serialiseParameters(this: DynamicValue) {
   var valueSet = new Set();
-  return this.parameters.map(function (this: DynamicValue, entryItemBackup?: DynamicValue) {
-    var normalizedTextTertiary = String(entryItemBackup.name || "").trim();
-    if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedTextTertiary)) throw new Error("参数名无效：".concat(normalizedTextTertiary || "空名称"));
-    if (valueSet.has(normalizedTextTertiary)) throw new Error("参数名重复：".concat(normalizedTextTertiary));
-    valueSet.add(normalizedTextTertiary);
+  return this.parameters.map(function (this: DynamicValue, entryItem) {
+    var normalizedText = String(entryItem.name || "").trim();
+    if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText)) throw new Error("参数名无效：".concat(normalizedText || "空名称"));
+    if (valueSet.has(normalizedText)) throw new Error("参数名重复：".concat(normalizedText));
+    valueSet.add(normalizedText);
     var entityRecord: Record<string, DynamicValue> = {
-      name: normalizedTextTertiary,
-      label: String(entryItemBackup.label || normalizedTextTertiary).trim(),
-      type: entryItemBackup.type || "text",
-      required: Boolean(entryItemBackup.required),
-      defaultValue: entryItemBackup.defaultValue
+      name: normalizedText,
+      label: String(entryItem.label || normalizedText).trim(),
+      type: entryItem.type || "text",
+      required: Boolean(entryItem.required),
+      defaultValue: entryItem.defaultValue
     };
-    return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(entryItemBackup.optionsText || "").split(/[，,\n]/).map(function (this: DynamicValue, entryItemCached?: DynamicValue) {
-      return entryItemCached.trim();
+    return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(entryItem.optionsText || "").split(/[，,\n]/).map(function (this: DynamicValue, entryItem) {
+      return entryItem.trim();
     }).filter(Boolean)), entityRecord;
   });
 }
 export function normaliseConditionRules(this: DynamicValue, optionValue?: DynamicValue) {
-  return (Array.isArray(optionValue) ? optionValue : []).map(function (this: DynamicValue, entryItemCandidate?: DynamicValue, itemIndexSecondary?: DynamicValue) {
+  return (Array.isArray(optionValue) ? optionValue : []).map(function (this: DynamicValue, entryItem, itemIndex) {
     return {
-      field: String(entryItemCandidate.field || ""),
-      operator: entryItemCandidate.operator || "eq",
-      value: void 0 === entryItemCandidate.value || null === entryItemCandidate.value ? "" : String(entryItemCandidate.value),
+      field: String(entryItem.field || ""),
+      operator: entryItem.operator || "eq",
+      value: void 0 === entryItem.value || null === entryItem.value ? "" : String(entryItem.value),
       style: {
-        color: entryItemCandidate.style && entryItemCandidate.style.color || "#cf1322",
-        background: entryItemCandidate.style && entryItemCandidate.style.background || "#fff1f0",
-        bold: Boolean(entryItemCandidate.style && entryItemCandidate.style.bold),
-        italic: Boolean(entryItemCandidate.style && entryItemCandidate.style.italic)
+        color: entryItem.style && entryItem.style.color || "#cf1322",
+        background: entryItem.style && entryItem.style.background || "#fff1f0",
+        bold: Boolean(entryItem.style && entryItem.style.bold),
+        italic: Boolean(entryItem.style && entryItem.style.italic)
       },
-      hideRow: Boolean(entryItemCandidate.hideRow),
-      stopIfTrue: Boolean(entryItemCandidate.stopIfTrue),
-      _key: entryItemCandidate._key || "condition-".concat(itemIndexSecondary, "-").concat(Date.now())
+      hideRow: Boolean(entryItem.hideRow),
+      stopIfTrue: Boolean(entryItem.stopIfTrue),
+      _key: entryItem._key || "condition-".concat(itemIndex, "-").concat(Date.now())
     };
   });
 }
 export function serialiseConditionRules(this: DynamicValue) {
-  return this.conditionRules.map(function (this: DynamicValue, entryItemCaptured?: DynamicValue, itemIndexTertiary?: DynamicValue) {
-    if (!entryItemCaptured.field) throw new Error("第 ".concat(itemIndexTertiary + 1, " 条条件格式请选择字段"));
+  return this.conditionRules.map(function (this: DynamicValue, entryItem, itemIndex) {
+    if (!entryItem.field) throw new Error("第 ".concat(itemIndex + 1, " 条条件格式请选择字段"));
     return {
-      field: entryItemCaptured.field,
-      operator: entryItemCaptured.operator || "eq",
-      value: entryItemCaptured.value,
-      style: mergeRecords({}, entryItemCaptured.style),
-      hideRow: Boolean(entryItemCaptured.hideRow),
-      stopIfTrue: Boolean(entryItemCaptured.stopIfTrue)
+      field: entryItem.field,
+      operator: entryItem.operator || "eq",
+      value: entryItem.value,
+      style: mergeRecords({}, entryItem.style),
+      hideRow: Boolean(entryItem.hideRow),
+      stopIfTrue: Boolean(entryItem.stopIfTrue)
     };
   });
 }
@@ -87,15 +87,15 @@ export function removeConditionRule(this: DynamicValue, inputValue?: DynamicValu
   this.conditionRules.splice(inputValue, 1);
 }
 export function addParameter(this: DynamicValue) {
-  var combinedTextSecondary = this.parameters.length + 1;
+  var combinedText = this.parameters.length + 1;
   this.parameters.push({
-    name: "parameter".concat(combinedTextSecondary),
-    label: "参数".concat(combinedTextSecondary),
+    name: "parameter".concat(combinedText),
+    label: "参数".concat(combinedText),
     type: "text",
     required: false,
     defaultValue: "",
     optionsText: "",
-    _key: "parameter-".concat(Date.now(), "-").concat(combinedTextSecondary)
+    _key: "parameter-".concat(Date.now(), "-").concat(combinedText)
   });
 }
 export function removeParameter(this: DynamicValue, resultValue?: DynamicValue) {
@@ -103,15 +103,15 @@ export function removeParameter(this: DynamicValue, resultValue?: DynamicValue) 
 }
 export function pruneConditionRules(this: DynamicValue) {
   if (this.conditionRules.length && this.fields.length) {
-    var valueSetSecondary = new Set(this.fields.map(function (this: DynamicValue, entryItemPrepared?: DynamicValue) {
-        return entryItemPrepared.name;
+    var valueSet = new Set(this.fields.map(function (this: DynamicValue, entryItem) {
+        return entryItem.name;
       })),
-      itemListQuaternary: DynamicValue[] = [];
-    this.conditionRules = this.conditionRules.filter(function (this: DynamicValue, entryItemPrimary?: DynamicValue) {
-      return !(entryItemPrimary.field && !valueSetSecondary.has(entryItemPrimary.field)) || (itemListQuaternary.push(entryItemPrimary.field), false);
+      aiEmbeddingProviders = [];
+    this.conditionRules = this.conditionRules.filter(function (this: DynamicValue, entryItem) {
+      return !(entryItem.field && !valueSet.has(entryItem.field)) || (aiEmbeddingProviders.push(entryItem.field), false);
     });
-    itemListQuaternary.length && __message.warning(this.$t("customReport.designerConditionFieldRemoved", {
-      fields: toArray(new Set(itemListQuaternary)).join("、")
+    aiEmbeddingProviders.length && __message.warning(this.$t("customReport.designerConditionFieldRemoved", {
+      fields: toArray(new Set(aiEmbeddingProviders)).join("、")
     }));
   }
 }

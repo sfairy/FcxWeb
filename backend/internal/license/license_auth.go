@@ -27,8 +27,8 @@ import (
 
 // 授权 AES/SM4 密钥（与签发端约定；此处为还原默认值，实际部署可被环境变量覆盖）
 var (
-	authAesKey = []byte("ISM_LICENSE_KEY!") // 16 字节
-	authSm4Key = []byte("ISM-LICENSE-KEY1") // 16 字节 SM4 密钥
+	authAesKey = []byte("FCXWEB_LIC_KEY_1") // 16 字节
+	authSm4Key = []byte("FCXWEB-LIC-KEY-1") // 16 字节 SM4 密钥
 )
 
 // LicenseInfo 授权信息。

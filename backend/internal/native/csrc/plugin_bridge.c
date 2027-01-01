@@ -1,7 +1,7 @@
 /*
- * plugin_bridge.c -- C ABI recovered from DWARF/symbol table of ISMServer/FcxServer.
+ * plugin_bridge.c -- C ABI recovered from DWARF/symbol table of FcxWeb/FcxServer.
  *
- * Implements the plugin host boundary used by ISMServer/protocol/plugs.
+ * Implements the plugin host boundary used by FcxWeb/protocol/plugs.
  * A plugin is a shared library exporting:
  *   plug_init, plug_step, plug_notify, plug_close (optional all but init).
  */
@@ -12,15 +12,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-struct ism_plug_host {
+struct fcxweb_plug_host {
     void *dl;
     char *id;
     char *desc;
     void *ctx;
-    ism_plug_init_fn init;
-    ism_plug_step_fn step;
-    ism_plug_notify_fn notify;
-    ism_plug_close_fn close;
+    fcxweb_plug_init_fn init;
+    fcxweb_plug_step_fn step;
+    fcxweb_plug_notify_fn notify;
+    fcxweb_plug_close_fn close;
 };
 
 static char *dupstr(const char *s) {
@@ -31,24 +31,24 @@ static char *dupstr(const char *s) {
     return p;
 }
 
-ism_plug_host *plug_open(const char *path, const char *id, const char *config) {
+fcxweb_plug_host *plug_open(const char *path, const char *id, const char *config) {
     (void)config;
     if (!path) return NULL;
     void *dl = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     if (!dl) return NULL;
-    ism_plug_host *h = (ism_plug_host *)calloc(1, sizeof(*h));
+    fcxweb_plug_host *h = (fcxweb_plug_host *)calloc(1, sizeof(*h));
     if (!h) { dlclose(dl); return NULL; }
     h->dl = dl;
     h->id = dupstr(id ? id : path);
     h->desc = dupstr("");
-    h->init = (ism_plug_init_fn)dlsym(dl, "plug_init");
-    h->step = (ism_plug_step_fn)dlsym(dl, "plug_step");
-    h->notify = (ism_plug_notify_fn)dlsym(dl, "plug_notify");
-    h->close = (ism_plug_close_fn)dlsym(dl, "plug_close");
+    h->init = (fcxweb_plug_init_fn)dlsym(dl, "plug_init");
+    h->step = (fcxweb_plug_step_fn)dlsym(dl, "plug_step");
+    h->notify = (fcxweb_plug_notify_fn)dlsym(dl, "plug_notify");
+    h->close = (fcxweb_plug_close_fn)dlsym(dl, "plug_close");
     return h;
 }
 
-void *plug_init_host(ism_plug_host *h, const uint8_t *config, int config_len) {
+void *plug_init_host(fcxweb_plug_host *h, const uint8_t *config, int config_len) {
     if (!h) return NULL;
     if (h->init) {
         char *cfg = (char *)malloc((size_t)config_len + 1);
@@ -61,15 +61,15 @@ void *plug_init_host(ism_plug_host *h, const uint8_t *config, int config_len) {
     return h->ctx;
 }
 
-const char *plug_id_host(const ism_plug_host *h) {
+const char *plug_id_host(const fcxweb_plug_host *h) {
     return h ? h->id : NULL;
 }
 
-const char *plug_describe_host(const ism_plug_host *h) {
+const char *plug_describe_host(const fcxweb_plug_host *h) {
     return h ? h->desc : NULL;
 }
 
-int plug_step_host(ism_plug_host *h, const uint8_t *in, int in_len,
+int plug_step_host(fcxweb_plug_host *h, const uint8_t *in, int in_len,
                    uint8_t *out, int out_cap, int *out_len) {
     if (out_len) *out_len = 0;
     if (!h || !h->step) return -1;
@@ -79,12 +79,12 @@ int plug_step_host(ism_plug_host *h, const uint8_t *in, int in_len,
     return rc;
 }
 
-int plug_notify_host(ism_plug_host *h, const char *event, const char *payload) {
+int plug_notify_host(fcxweb_plug_host *h, const char *event, const char *payload) {
     if (!h || !h->notify) return -1;
     return h->notify(h->ctx, event ? event : "", payload ? payload : "");
 }
 
-int plug_close(ism_plug_host *h) {
+int plug_close(fcxweb_plug_host *h) {
     if (!h) return 0;
     if (h->close) h->close(h->ctx);
     if (h->dl) dlclose(h->dl);

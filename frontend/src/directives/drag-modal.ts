@@ -10,7 +10,7 @@ interface DragState {
 }
 
 interface DraggableElement extends HTMLElement {
-  __ismDragCleanup?: () => void;
+  __fcxwebDragCleanup?: () => void;
 }
 
 function makeDraggable(el: DraggableElement) {
@@ -60,7 +60,7 @@ function makeDraggable(el: DraggableElement) {
   document.addEventListener("mousemove", onMouseMove);
   document.addEventListener("mouseup", onMouseUp);
 
-  el.__ismDragCleanup = () => {
+  el.__fcxwebDragCleanup = () => {
     document.removeEventListener("mousedown", onMouseDown);
     document.removeEventListener("mousemove", onMouseMove);
     document.removeEventListener("mouseup", onMouseUp);
@@ -72,7 +72,7 @@ export const dragModalDirective: Directive = {
     makeDraggable(el as DraggableElement);
   },
   unmounted(el) {
-    (el as DraggableElement).__ismDragCleanup?.();
+    (el as DraggableElement).__fcxwebDragCleanup?.();
   }
 };
 

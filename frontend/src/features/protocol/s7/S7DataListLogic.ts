@@ -57,25 +57,25 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
   const registerGroupDataSource = __ref<Value>(undefined);
   const selectedRows = __ref<Value>(undefined);
   function handleExport() {
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return localValue = componentInstanceSecondary.registerGroupDataSource.map(function (entryItem?: Value) {
+            return localValue = componentInstance.registerGroupDataSource.map(function (entryItem?: Value) {
               var resultRecord: Value = {};
-              for (var currentFieldValueSecondary in componentInstanceSecondary.json_fields_cn) {
-                var localValue2Value = componentInstanceSecondary.json_fields_cn[currentFieldValueSecondary];
-                if ("string" == typeof localValue2Value) resultRecord[currentFieldValueSecondary] = entryItem[localValue2Value];else {
+              for (var fieldValue in componentInstance.json_fields_cn) {
+                var localValue2Value = componentInstance.json_fields_cn[fieldValue];
+                if ("string" == typeof localValue2Value) resultRecord[fieldValue] = entryItem[localValue2Value];else {
                   if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
                     var memberValue = entryItem[localValue2Value.field];
-                    localValue2Value.callback ? resultRecord[currentFieldValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentFieldValueSecondary] = memberValue;
+                    localValue2Value.callback ? resultRecord[fieldValue] = localValue2Value.callback(memberValue) : resultRecord[fieldValue] = memberValue;
                   }
                 }
               }
               return resultRecord;
-            }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstanceSecondary.json_fields_cn, componentInstanceSecondary.exportName, "", false);
+            }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance.json_fields_cn, componentInstance.exportName, "", false);
           case 3:
           case "end":
             return prevValue.stop();
@@ -94,8 +94,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
   }
   function isValidateTxtNonSpec(selectedValue: Value, charAtValue: Value, cellValue: Value) {
     if (null != charAtValue && "" !== charAtValue) {
-      var charAtValueSecondary = charAtValue.charAt(0);
-      __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? cellValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : cellValue();
+      var charAtValue2 = charAtValue.charAt(0);
+      __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? cellValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : cellValue();
     } else cellValue();
   }
   function localUpgradeCharge(fileValue: Value) {
@@ -106,29 +106,29 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     } else fileValue.file.status;
     __state.messageShowLoad = false;
   }
-  function handleSearch(rowValue: Value, payloadValue: Value, fieldValueTertiary: Value) {
+  function handleSearch(rowValue: Value, payloadValue: Value, fieldValue) {
     payloadValue();
     __state.searchText = rowValue[0];
-    __state.searchedColumn = fieldValueTertiary;
+    __state.searchedColumn = fieldValue;
   }
-  function handleReset(fieldValueQuaternary: Value) {
-    fieldValueQuaternary();
+  function handleReset(fieldValue) {
+    fieldValue();
     __state.searchText = "";
   }
-  function DataFromCharge(fieldValueQuinary: Value) {
-    __state.DataFrom = fieldValueQuinary;
+  function DataFromCharge(fieldValue) {
+    __state.DataFrom = fieldValue;
   }
-  function DataTypeCharge(fieldValueSenary: Value) {
-    __state.S7DataType = fieldValueSenary;
+  function DataTypeCharge(fieldValue) {
+    __state.S7DataType = fieldValue;
   }
-  function chargeDataRecordType(fieldValueSeptenary: Value) {
-    __state.DataRecordType = parseInt(fieldValueSeptenary);
+  function chargeDataRecordType(fieldValue) {
+    __state.DataRecordType = parseInt(fieldValue);
   }
   function onClose() {
     __state.RegisterVisible = false;
   }
   function edit(recordItem: Value) {
-    var componentInstanceTertiary = __state;
+    var componentInstance = __state;
     __state.isEdit = true;
     __state.RegisterVisible = true;
     __state.editingKey = recordItem.uuid;
@@ -140,7 +140,7 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
     __state.S7DataType = recordItem.type;
     setTimeout(function () {
-      componentInstanceTertiary.RegisterForm.setFieldsValue({
+      componentInstance.RegisterForm.setFieldsValue({
         NodeIDName: recordItem.name,
         DataFromType: recordItem.DataFromType,
         NodeIDDataType: recordItem.type,
@@ -152,65 +152,65 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
         ConversionExpression: recordItem.conversionExpression,
         NodeIDDec: recordItem.Description
       });
-      recordItem.alarm == 1 ? componentInstanceTertiary.RegisterForm.setFieldsValue({
+      recordItem.alarm == 1 ? componentInstance.RegisterForm.setFieldsValue({
         dataAlarm: recordItem.alarm.toString(),
         AlarmLevel: recordItem.alarmLevel.toString(),
         dataRecord: recordItem.record.toString(),
         AlarmMessage: recordItem.AlarmMessage,
         AlarmClearMessage: recordItem.AlarmClearMessage
-      }) : recordItem.record == 1 ? componentInstanceTertiary.RegisterForm.setFieldsValue({
+      }) : recordItem.record == 1 ? componentInstance.RegisterForm.setFieldsValue({
         dataAlarm: recordItem.alarm.toString(),
         dataRecord: recordItem.record.toString(),
         dataRecordType: recordItem.RecordType.toString(),
         dataRecordChargeValue: recordItem.RecordDataCharge.toString(),
         dataRecordTime: recordItem.recordInterval.toString()
-      }) : componentInstanceTertiary.RegisterForm.setFieldsValue({
+      }) : componentInstance.RegisterForm.setFieldsValue({
         dataRecord: recordItem.record.toString(),
         dataAlarm: recordItem.alarm.toString()
       });
-      componentInstanceTertiary.DataFrom == 0 && componentInstanceTertiary.RegisterForm.setFieldsValue({
+      componentInstance.DataFrom == 0 && componentInstance.RegisterForm.setFieldsValue({
         DBIndex: recordItem.DBIndex.toString()
       });
-      componentInstanceTertiary.ShowRegisterLoading = false;
+      componentInstance.ShowRegisterLoading = false;
     }, 500);
     __state.editVisible = true;
   }
   function save() {
-    var componentInstanceQuaternary = __state;
-    __state.RegisterForm.validateFields(function (fieldValueOctonary?: Value) {
-      if (!fieldValueOctonary) {
+    var componentInstance = __state;
+    __state.RegisterForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
         var uuidRecord: Record<string, Value> = {
-          uuid: componentInstanceQuaternary.editingKey,
-          muid: componentInstanceQuaternary.$route.params.uid,
+          uuid: componentInstance.editingKey,
+          muid: componentInstance.$route.params.uid,
           data: {
-            name: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDName"),
-            DataFromType: componentInstanceQuaternary.RegisterForm.getFieldValue("DataFromType"),
-            auth: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-            type: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDataType"),
-            unit: componentInstanceQuaternary.RegisterForm.getFieldValue("dataUnit"),
-            DBOffset: componentInstanceQuaternary.RegisterForm.getFieldValue("DBOffset"),
-            StringMaxLength: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("StringLength")),
-            IsHaveUnsigned: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("IsHaveUnsigned")),
-            conversionExpression: componentInstanceQuaternary.RegisterForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataAlarm")),
-            record: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecord")),
-            Description: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDec")
+            name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
+            DataFromType: componentInstance.RegisterForm.getFieldValue("DataFromType"),
+            auth: componentInstance.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+            type: componentInstance.RegisterForm.getFieldValue("NodeIDDataType"),
+            unit: componentInstance.RegisterForm.getFieldValue("dataUnit"),
+            DBOffset: componentInstance.RegisterForm.getFieldValue("DBOffset"),
+            StringMaxLength: parseInt(componentInstance.RegisterForm.getFieldValue("StringLength")),
+            IsHaveUnsigned: parseInt(componentInstance.RegisterForm.getFieldValue("IsHaveUnsigned")),
+            conversionExpression: componentInstance.RegisterForm.getFieldValue("ConversionExpression"),
+            alarm: parseInt(componentInstance.RegisterForm.getFieldValue("dataAlarm")),
+            record: parseInt(componentInstance.RegisterForm.getFieldValue("dataRecord")),
+            Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
           }
         };
-        uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"));
-        uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-        componentInstanceQuaternary.DataFrom == 0 && (uuidRecord.data.DBIndex = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("DBIndex")));
-        var currentFieldValueTertiary = componentInstanceQuaternary;
+        uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstance.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstance.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstance.RegisterForm.getFieldValue("AlarmClearMessage"));
+        uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
+        componentInstance.DataFrom == 0 && (uuidRecord.data.DBIndex = parseInt(componentInstance.RegisterForm.getFieldValue("DBIndex")));
+        var fieldValue2 = componentInstance;
         s7Api.editS7Data(uuidRecord).then(function (response?: Value) {
           if (response.data.code == 2002) {
-            var computedValue: Value[] = toArray<Value>(currentFieldValueTertiary.registerGroupDataSource),
-              memberValueSecondary = computedValue.filter(function (entryItemSecondary?: Value) {
-                return currentFieldValueTertiary.editingKey === entryItemSecondary.uuid;
+            var computedValue: Value[] = toArray<Value>(fieldValue2.registerGroupDataSource),
+              memberValue = computedValue.filter(function (entryItem) {
+                return fieldValue2.editingKey === entryItem.uuid;
               })[0];
-            memberValueSecondary && (currentFieldValueTertiary.DataFrom = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.name = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.NodeIDPath = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDPath"), memberValueSecondary.DataFromType = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.DBIndex = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DBIndex")), memberValueSecondary.DBOffset = currentFieldValueTertiary.RegisterForm.getFieldValue("DBOffset"), memberValueSecondary.StringMaxLength = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("StringLength")), memberValueSecondary.IsHaveUnsigned = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValueSecondary.auth = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentFieldValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentFieldValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", currentFieldValueTertiary.registerGroupDataSource = computedValue);
-            __message.success(currentFieldValueTertiary.$t("dataModel.saveSuccess"));
-            currentFieldValueTertiary.RegisterVisible = false;
-          } else __message.error(currentFieldValueTertiary.$t("dataModel.saveFailed"));
+            memberValue && (fieldValue2.DataFrom = parseInt(fieldValue2.RegisterForm.getFieldValue("DataFromType")), memberValue.name = fieldValue2.RegisterForm.getFieldValue("NodeIDName"), memberValue.NodeIDPath = fieldValue2.RegisterForm.getFieldValue("NodeIDPath"), memberValue.DataFromType = parseInt(fieldValue2.RegisterForm.getFieldValue("DataFromType")), memberValue.DBIndex = parseInt(fieldValue2.RegisterForm.getFieldValue("DBIndex")), memberValue.DBOffset = fieldValue2.RegisterForm.getFieldValue("DBOffset"), memberValue.StringMaxLength = parseInt(fieldValue2.RegisterForm.getFieldValue("StringLength")), memberValue.IsHaveUnsigned = parseInt(fieldValue2.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValue.auth = fieldValue2.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = fieldValue2.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = fieldValue2.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = fieldValue2.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(fieldValue2.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(fieldValue2.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = fieldValue2.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = fieldValue2.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue") ? fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", fieldValue2.registerGroupDataSource = computedValue);
+            __message.success(fieldValue2.$t("dataModel.saveSuccess"));
+            fieldValue2.RegisterVisible = false;
+          } else __message.error(fieldValue2.$t("dataModel.saveFailed"));
         });
       }
     });
@@ -221,80 +221,80 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
       muid: __state.$route.params.uid
     };
     __state.RegisterVisible = false;
-    var componentInstanceQuinary = __state;
-    componentInstanceQuinary.registerGroupDataSource = [];
-    s7Api.getS7DataList(muidRecord).then(function (responseSecondary?: Value) {
-      componentInstanceQuinary.messageShowLoad = false;
-      responseSecondary.data.code == 0 && (componentInstanceQuinary.registerGroupDataSource = responseSecondary.data.list);
+    var componentInstance = __state;
+    componentInstance.registerGroupDataSource = [];
+    s7Api.getS7DataList(muidRecord).then(function (response) {
+      componentInstance.messageShowLoad = false;
+      response.data.code == 0 && (componentInstance.registerGroupDataSource = response.data.list);
     }).catch(function () {
-      componentInstanceQuinary.messageShowLoad = false;
-      __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+      componentInstance.messageShowLoad = false;
+      __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function AddNodeId() {
-    var componentInstanceSenary = __state;
-    __state.RegisterForm.validateFields(function (fieldValueNonary?: Value) {
-      if (!fieldValueNonary) {
-        componentInstanceSenary.messageShowLoad = true;
-        var muidRecordSecondary: Record<string, Value> = {
-          muid: componentInstanceSenary.$route.params.uid,
+    var componentInstance = __state;
+    __state.RegisterForm.validateFields(function (fieldValue) {
+      if (!fieldValue) {
+        componentInstance.messageShowLoad = true;
+        var muidRecord = {
+          muid: componentInstance.$route.params.uid,
           modeltype: 15,
-          name: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDName"),
-          DataFromType: componentInstanceSenary.RegisterForm.getFieldValue("DataFromType"),
-          DBIndex: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("DBIndex")),
-          DBOffset: componentInstanceSenary.RegisterForm.getFieldValue("DBOffset"),
-          StringMaxLength: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("StringLength")),
-          IsHaveUnsigned: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("IsHaveUnsigned")),
-          auth: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-          type: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDDataType"),
-          unit: componentInstanceSenary.RegisterForm.getFieldValue("dataUnit"),
-          conversionExpression: componentInstanceSenary.RegisterForm.getFieldValue("ConversionExpression"),
-          alarm: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("dataAlarm")),
-          alarmLevel: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("AlarmLevel")),
-          AlarmMessage: componentInstanceSenary.RegisterForm.getFieldValue("AlarmMessage"),
-          AlarmClearMessage: componentInstanceSenary.RegisterForm.getFieldValue("AlarmClearMessage"),
-          record: parseInt(componentInstanceSenary.RegisterForm.getFieldValue("dataRecord")),
-          RecordType: componentInstanceSenary.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.RegisterForm.getFieldValue("dataRecordType")) : 0,
-          recordInterval: componentInstanceSenary.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.RegisterForm.getFieldValue("dataRecordTime")) : 0,
-          RecordDataCharge: componentInstanceSenary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
-          Description: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDDec")
+          name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
+          DataFromType: componentInstance.RegisterForm.getFieldValue("DataFromType"),
+          DBIndex: parseInt(componentInstance.RegisterForm.getFieldValue("DBIndex")),
+          DBOffset: componentInstance.RegisterForm.getFieldValue("DBOffset"),
+          StringMaxLength: parseInt(componentInstance.RegisterForm.getFieldValue("StringLength")),
+          IsHaveUnsigned: parseInt(componentInstance.RegisterForm.getFieldValue("IsHaveUnsigned")),
+          auth: componentInstance.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+          type: componentInstance.RegisterForm.getFieldValue("NodeIDDataType"),
+          unit: componentInstance.RegisterForm.getFieldValue("dataUnit"),
+          conversionExpression: componentInstance.RegisterForm.getFieldValue("ConversionExpression"),
+          alarm: parseInt(componentInstance.RegisterForm.getFieldValue("dataAlarm")),
+          alarmLevel: parseInt(componentInstance.RegisterForm.getFieldValue("AlarmLevel")),
+          AlarmMessage: componentInstance.RegisterForm.getFieldValue("AlarmMessage"),
+          AlarmClearMessage: componentInstance.RegisterForm.getFieldValue("AlarmClearMessage"),
+          record: parseInt(componentInstance.RegisterForm.getFieldValue("dataRecord")),
+          RecordType: componentInstance.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordType")) : 0,
+          recordInterval: componentInstance.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")) : 0,
+          RecordDataCharge: componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
+          Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
         };
-        componentInstanceSenary.RegisterVisible = false;
-        var currentFieldValueQuaternary = componentInstanceSenary;
-        s7Api.addS7Data(muidRecordSecondary).then(function (responseTertiary?: Value) {
-          currentFieldValueQuaternary.messageShowLoad = false;
-          responseTertiary.data.code == 2002 ? (currentFieldValueQuaternary.NodeIdList(), __message.success(currentFieldValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentFieldValueQuaternary.$t("dataModel.saveFailed"));
+        componentInstance.RegisterVisible = false;
+        var fieldValue2 = componentInstance;
+        s7Api.addS7Data(muidRecord).then(function (response) {
+          fieldValue2.messageShowLoad = false;
+          response.data.code == 2002 ? (fieldValue2.NodeIdList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
-          currentFieldValueQuaternary.messageShowLoad = false;
-          __message.error(currentFieldValueQuaternary.$t("loginPage.serverError"), 3);
+          fieldValue2.messageShowLoad = false;
+          __message.error(fieldValue2.$t("loginPage.serverError"), 3);
         });
       }
     });
   }
-  function deleteRecord(fieldValueDenary: Value, fieldValueAuxiliary: Value) {
-    var componentInstanceSeptenary = __state,
-      uuidRecordSecondary: Record<string, Value> = {
-        uuid: fieldValueDenary,
-        muid: fieldValueAuxiliary
+  function deleteRecord(fieldValue, fieldValue2) {
+    var componentInstance = __state,
+      uuidRecord = {
+        uuid: fieldValue,
+        muid: fieldValue2
       };
-    s7Api.delS7Data(uuidRecordSecondary).then(function (responseQuaternary?: Value) {
-      responseQuaternary.data.code == 200 ? (__message.success(componentInstanceSeptenary.$t("dataModel.deleteSuccess")), componentInstanceSeptenary.NodeIdList()) : __message.error(componentInstanceSeptenary.$t("dataModel.deleteFailed"));
+    s7Api.delS7Data(uuidRecord).then(function (response) {
+      response.data.code == 200 ? (__message.success(componentInstance.$t("dataModel.deleteSuccess")), componentInstance.NodeIdList()) : __message.error(componentInstance.$t("dataModel.deleteFailed"));
     });
   }
   function onBlackCLK() {
     __state.$router.push("/DeviceModel/SiemensS7Model");
   }
-  function alarmCharge(fieldValueAlternate: Value) {
-    __state.alarmStatus = parseInt(fieldValueAlternate);
-    var componentInstanceOctonary = __state;
+  function alarmCharge(fieldValue) {
+    __state.alarmStatus = parseInt(fieldValue);
+    var componentInstance = __state;
     __nextTick(function () {
-      componentInstanceOctonary.RegisterForm.setFieldsValue({
+      componentInstance.RegisterForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
-  function recordCharge(fieldValueBackup: Value) {
-    __state.recordStatus = parseInt(fieldValueBackup);
+  function recordCharge(fieldValue) {
+    __state.recordStatus = parseInt(fieldValue);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
     get isEdit() {return isEdit.value;},
@@ -388,8 +388,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     "数据名称": "name",
     "数据来源": {
       field: "DataFromType",
-      callback: function (fieldValueSecondary?: Value) {
-        switch (fieldValueSecondary) {
+      callback: function (fieldValue) {
+        switch (fieldValue) {
           case 0:
             return "DB";
           case 1:
@@ -418,8 +418,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     "权限(ReadOnly,ReadWrite)": "auth",
     "类型": {
       field: "type",
-      callback: function (currentFieldValue?: Value) {
-        switch (currentFieldValue) {
+      callback: function (fieldValue) {
+        switch (fieldValue) {
           case "0":
             return "Bool";
           case "1":

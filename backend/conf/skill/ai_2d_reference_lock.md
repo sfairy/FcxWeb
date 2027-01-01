@@ -50,10 +50,10 @@
    - 参考图中的边框装饰 → dv-border-box 系列
    - 参考图中的文本信息 → view-svg-text
    - 参考图中的图片/Logo → view-svg-image
-   - 参考图中的曲线/趋势 → ism-view-real-data-smooth-chart-by-device 或 ism-view-history-trend-chart
-   - 参考图中的表格 → ism-view-real-table
+   - 参考图中的曲线/趋势 → fcxweb-view-real-data-smooth-chart-by-device 或 fcxweb-view-history-trend-chart
+   - 参考图中的表格 → fcxweb-view-real-table
    - 参考图中的列表 → view-device-alarm-list
-   - 参考图中的数字指标 → 优先 ism-view-chart-gauge-1（仪表盘）/ ism-view-big-screen-liquid-fill（水球图）/ ism-view-big-screen-capsule-bar（胶囊柱）等可视化组件；仅当空间不足时才用 view-svg-text
+   - 参考图中的数字指标 → 优先 fcxweb-view-chart-gauge-1（仪表盘）/ fcxweb-view-big-screen-liquid-fill（水球图）/ fcxweb-view-big-screen-capsule-bar（胶囊柱）等可视化组件；仅当空间不足时才用 view-svg-text
    - 参考图中的仪表/刻度 → ViewChartGauge 系列
 
 5. **禁止行为**：
@@ -69,5 +69,5 @@
 
 - 所有组件名称必须从可用组件清单逐字选取
 - 所有坐标必须在画布范围内
-- 所有图片只能用 ISM 内置素材路径
-- 参考图中无法识别的元素，用最接近的 ISM 组件替代
+- 所有图片只能用 FcxWeb 内置素材路径
+- 参考图中无法识别的元素，用最接近的 FcxWeb 组件替代

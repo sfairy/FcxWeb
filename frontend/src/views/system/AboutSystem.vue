@@ -173,29 +173,29 @@ function BeginUpgrade() {
   });
 }
 function OnlineUpgrade() {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     debugEnableRecord: Record<string, DynamicValue> = {
       DebugEnable: __state.DebugEnable
     };
   __state.messageShowLoad = true;
-  systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (responseSecondary?: DynamicValue) {
-    responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH, componentInstanceSecondary.RemoteVersionDes = componentInstanceSecondary.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstanceSecondary.remoteVersion + " (" + (componentInstanceSecondary.remoteIsBete ? componentInstanceSecondary.$t("SystemUpgrade.BeteVersion") : componentInstanceSecondary.$t("SystemUpgrade.RCVersion")) + ") " + componentInstanceSecondary.$t("SystemUpgrade.VersionDate") + ":" + componentInstanceSecondary.remoteDate + " (x64)", componentInstanceSecondary.remoteVersion != componentInstanceSecondary.systemVersion && fireUpgradeAlert({
-      title: componentInstanceSecondary.$t("SystemUpgrade.HaveNewVersion"),
-      text: componentInstanceSecondary.RemoteVersionDes,
-      html: "<div style=\"white-space: pre-wrap;text-align:left\" >" + componentInstanceSecondary.RemoteVersionDes + "\n\n" + componentInstanceSecondary.$t("SystemUpgrade.UpgradeLogger") + "\n" + componentInstanceSecondary.remoteVersionLog + "</div>",
+  systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (response) {
+    response.data.code == 0 ? (componentInstance.remoteVersion = response.data.Result.currentVersion, componentInstance.remoteIsBete = response.data.Result.IsBete, componentInstance.remoteDate = response.data.Result.versionData, componentInstance.remoteVersionLog = response.data.Result.currentVersionDescribeCH, componentInstance.RemoteVersionDes = componentInstance.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstance.remoteVersion + " (" + (componentInstance.remoteIsBete ? componentInstance.$t("SystemUpgrade.BeteVersion") : componentInstance.$t("SystemUpgrade.RCVersion")) + ") " + componentInstance.$t("SystemUpgrade.VersionDate") + ":" + componentInstance.remoteDate + " (x64)", componentInstance.remoteVersion != componentInstance.systemVersion && fireUpgradeAlert({
+      title: componentInstance.$t("SystemUpgrade.HaveNewVersion"),
+      text: componentInstance.RemoteVersionDes,
+      html: "<div style=\"white-space: pre-wrap;text-align:left\" >" + componentInstance.RemoteVersionDes + "\n\n" + componentInstance.$t("SystemUpgrade.UpgradeLogger") + "\n" + componentInstance.remoteVersionLog + "</div>",
       icon: "success",
       showCancelButton: true,
-      cancelButtonText: componentInstanceSecondary.$t("SystemUpgrade.ConfirmCancel"),
-      confirmButtonText: componentInstanceSecondary.$t("SystemUpgrade.BeginUpgrade"),
+      cancelButtonText: componentInstance.$t("SystemUpgrade.ConfirmCancel"),
+      confirmButtonText: componentInstance.$t("SystemUpgrade.BeginUpgrade"),
       preConfirm: function () {
-        componentInstanceSecondary.BeginUpgrade();
+        componentInstance.BeginUpgrade();
       }
-    })) : (componentInstanceSecondary.remoteVersion = componentInstanceSecondary.systemVersion, __message.error(componentInstanceSecondary.$t("SystemUpgrade.OnlineCheckError")));
-    componentInstanceSecondary.messageShowLoad = false;
+    })) : (componentInstance.remoteVersion = componentInstance.systemVersion, __message.error(componentInstance.$t("SystemUpgrade.OnlineCheckError")));
+    componentInstance.messageShowLoad = false;
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstanceSecondary.messageShowLoad = false;
-    if (!componentInstanceSecondary.remoteVersion) componentInstanceSecondary.remoteVersion = componentInstanceSecondary.systemVersion;
-    __message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
+    componentInstance.messageShowLoad = false;
+    if (!componentInstance.remoteVersion) componentInstance.remoteVersion = componentInstance.systemVersion;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function localUpgradeCharge(fileValue) {
@@ -211,14 +211,14 @@ function localUpgradeCharge(fileValue) {
   __state.messageShowLoad = false;
 }
 function GetSystemParams() {
-  var componentInstanceTertiary = __state;
-  systemApi.getSystemParams().then(function (responseTertiary?: DynamicValue) {
-    componentInstanceTertiary.licenseRemainDays = responseTertiary.data.list.AuthRemainingTimeDays;
-    componentInstanceTertiary.licenseRemainHours = responseTertiary.data.list.AuthRemainingTimeHours;
-    componentInstanceTertiary.licenseRemainMinutes = responseTertiary.data.list.AuthRemainingTimeMinutes;
-    componentInstanceTertiary.IsAuthLimit = responseTertiary.data.list.IsAuthLimit;
-    componentInstanceTertiary.IsAuthTimeLimit = responseTertiary.data.list.IsAuthTimeLimit;
-  }).catch(function (currentFieldValue?: DynamicValue) {});
+  var componentInstance = __state;
+  systemApi.getSystemParams().then(function (response) {
+    componentInstance.licenseRemainDays = response.data.list.AuthRemainingTimeDays;
+    componentInstance.licenseRemainHours = response.data.list.AuthRemainingTimeHours;
+    componentInstance.licenseRemainMinutes = response.data.list.AuthRemainingTimeMinutes;
+    componentInstance.IsAuthLimit = response.data.list.IsAuthLimit;
+    componentInstance.IsAuthTimeLimit = response.data.list.IsAuthTimeLimit;
+  }).catch(function (fieldValue) {});
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get currentVersionDes() {return currentVersionDes.value;},

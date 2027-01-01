@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（Gb28181ChannelAnalysisCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（Gb28181ChannelAnalysisCtl.go）。
 // GB28181 通道分析辅助：编号校验、配置原子写、SIP 应答组包。
 package controllers
 

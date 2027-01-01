@@ -61,7 +61,7 @@ func ensureAuthorityLocked() error {
 	}
 	tmpl := &x509.Certificate{
 		SerialNumber:          randomSerial(),
-		Subject:               pkix.Name{CommonName: "ISM-Device-CA", Organization: []string{"ISM"}},
+		Subject:               pkix.Name{CommonName: "FcxWeb-Device-CA", Organization: []string{"FcxWeb"}},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().AddDate(10, 0, 0),
 		IsCA:                  true,
@@ -107,7 +107,7 @@ func ensureServerCertificate() error {
 	ips := localIPAddresses()
 	tmpl := &x509.Certificate{
 		SerialNumber: randomSerial(),
-		Subject:      pkix.Name{CommonName: "ISM-Server", Organization: []string{"ISM"}},
+		Subject:      pkix.Name{CommonName: "FcxWeb-Server", Organization: []string{"FcxWeb"}},
 		NotBefore:    time.Now().Add(-time.Hour),
 		NotAfter:     time.Now().AddDate(2, 0, 0),
 		KeyUsage:     x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment,
@@ -193,7 +193,7 @@ func GenerateClientBundle(deviceUUID, platform string) (bundlePath string, certP
 	}
 	tmpl := &x509.Certificate{
 		SerialNumber: randomSerial(),
-		Subject:      pkix.Name{CommonName: "ISM-Device-" + deviceUUID, Organization: []string{"ISM"}},
+		Subject:      pkix.Name{CommonName: "FcxWeb-Device-" + deviceUUID, Organization: []string{"FcxWeb"}},
 		NotBefore:    time.Now().Add(-time.Hour),
 		NotAfter:     time.Now().AddDate(1, 0, 0),
 		KeyUsage:     x509.KeyUsageDigitalSignature,
@@ -211,7 +211,7 @@ func GenerateClientBundle(deviceUUID, platform string) (bundlePath string, certP
 	if err := os.MkdirAll(bundleDir, 0o755); err != nil {
 		return "", nil, nil, err
 	}
-	bundleName := safeFileName("ism-device-" + deviceUUID + "-" + normalizePlatform(platform))
+	bundleName := safeFileName("fcxweb-device-" + deviceUUID + "-" + normalizePlatform(platform))
 	installer := makeInstaller(platform, bundleName, certPem, keyPem)
 	defer func() {
 		if bundleValue := recover(); bundleValue != nil {

@@ -1,4 +1,4 @@
-// Package manager —— ISMServer 逆向还原（Manager.go）。
+// Package manager —— FcxWeb 逆向还原（Manager.go）。
 // 流程编排运行时管理器：加载/发布流程定义、驱动节点执行、
 // 设备数据分发、设备状态与陈旧度监控、调试事件录制。
 package manager

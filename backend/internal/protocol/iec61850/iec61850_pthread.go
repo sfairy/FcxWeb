@@ -1,4 +1,4 @@
-// Package iec61850 —— ISMServer 逆向还原（iec61850PthRead.go）。
+// Package iec61850 —— FcxWeb 逆向还原（iec61850PthRead.go）。
 //
 // 依据 legacy/analysis/symbols.json：IEC61850Ctl 提供 IEC61850DeviceConnect（含
 // ConnectTimeout 拨号超时控制）、IEC61850DeviceSetDataWithFeedback（带反馈写点）、

@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（DataNodes.go）。
+// Package poc —— FcxWeb 逆向还原（DataNodes.go）。
 // 通用节点基类与错误定义。
 package poc
 

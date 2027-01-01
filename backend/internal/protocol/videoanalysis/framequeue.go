@@ -1,4 +1,4 @@
-// Package videoanalysis —— ISMServer 逆向还原（frameQueue.go）。
+// Package videoanalysis —— FcxWeb 逆向还原（frameQueue.go）。
 package videoanalysis
 
 import "sync"

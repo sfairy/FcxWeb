@@ -1,4 +1,4 @@
-// Package controllers —— ISMServer 逆向还原（WebComponentCtl.go）。
+// Package controllers —— FcxWeb 逆向还原（WebComponentCtl.go）。
 // Web 组件包辅助：组件包解析、图标校验、组件目录管理。
 package controllers
 

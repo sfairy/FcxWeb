@@ -1,4 +1,4 @@
-// Package alarm —— ISMServer 逆向还原（DealWithAlarm.go）。
+// Package alarm —— FcxWeb 逆向还原（DealWithAlarm.go）。
 // 报警通知配置管理与通知分发链路：
 // 报警产生 → 读取 alarm_notice 配置 → 按类型路由到 短信/钉钉/企业微信/语音/邮件 渠道。
 package alarm
@@ -195,7 +195,7 @@ func SendAlarmNotice(alarm *models.DevicesAlarmList, extra alarmNoticeParams) {
 	}
 	if cfg := GetAlarmNoticeConfig(projectUUID, "ding"); cfg != nil && noticeEnabled(cfg) {
 		at := noticeParams.AtMobiles
-		if _, err := SendDingDingMessage("ISMServer 报警通知", tpl, at); err != nil {
+		if _, err := SendDingDingMessage("FcxWeb 报警通知", tpl, at); err != nil {
 			notifyLog(err)
 		}
 	}
@@ -219,7 +219,7 @@ func SendAlarmNotice(alarm *models.DevicesAlarmList, extra alarmNoticeParams) {
 	if cfg := GetAlarmNoticeConfig(projectUUID, "email"); cfg != nil && noticeEnabled(cfg) {
 		to := configValueString(cfg, "to")
 		if to != "" {
-			if err := SendMail(to, "ISMServer 报警通知", renderTemplate("email", defaultEmailTemplate, tpl)); err != nil {
+			if err := SendMail(to, "FcxWeb 报警通知", renderTemplate("email", defaultEmailTemplate, tpl)); err != nil {
 				notifyLog(err)
 			}
 		}

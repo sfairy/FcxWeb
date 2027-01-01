@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（Engine.go）。
+// Package poc —— FcxWeb 逆向还原（Engine.go）。
 // 流程编排引擎：节点拓扑执行、消息传递、调试事件、上下文取消。
 package poc
 

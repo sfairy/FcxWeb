@@ -1,4 +1,4 @@
-// Package poc —— ISMServer 逆向还原（AdvancedOutput.go）。
+// Package poc —— FcxWeb 逆向还原（AdvancedOutput.go）。
 // 报警动作节点：把上游数据消息转成报警/解除报警动作下发。
 package poc
 

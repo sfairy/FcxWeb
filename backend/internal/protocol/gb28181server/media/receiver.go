@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Receiver.go）。
+// Package media —— FcxWeb 逆向还原（Receiver.go）。
 //
 // RTP 接收器：支持 UDP 单播/组播、TCP passive（RFC4145 passive/active 近似 GB28181
 // TCP 被动收流）、TCP active（主动连设备）。RFC3550 头解析、按 SSRC 建流、

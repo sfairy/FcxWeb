@@ -1,4 +1,4 @@
-// Package snmp —— ISMServer 逆向还原（SnmpCtl.go）。
+// Package snmp —— FcxWeb 逆向还原（SnmpCtl.go）。
 //
 // 依据 legacy/analysis/symbols.json：SnmpCtl 提供 InitDeviceSnmpInfo/GatherSnmpOids/
 // DealWithSnmpCtlAlarmData/DealWithSnmpHistoryData/SnmpSetWithFeedbackContext 等符号，

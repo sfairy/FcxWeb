@@ -34,7 +34,7 @@ func controllerTable(ctrl string) string {
 	switch ctrl {
 	case "TaskPlan":
 		return "task_plan_list"
-	case "ISMJournal":
+	case "FcxWebJournal":
 		return "system_journal"
 	case "SystemImage":
 		return "system_imge"

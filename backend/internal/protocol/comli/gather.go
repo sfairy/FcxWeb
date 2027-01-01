@@ -1,4 +1,4 @@
-// Package comli —— ISMServer 逆向还原（Gather.go）。
+// Package comli —— FcxWeb 逆向还原（Gather.go）。
 package comli
 
 import (

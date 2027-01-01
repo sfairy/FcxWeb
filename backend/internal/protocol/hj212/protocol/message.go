@@ -1,4 +1,4 @@
-// Package protocol —— ISMServer 逆向还原（HJ212 报文帧编解码）。
+// Package protocol —— FcxWeb 逆向还原（HJ212 报文帧编解码）。
 //
 // 依据 legacy/analysis/symbols.json：Header/Message/HJ212_2011/HJ212_2031/
 // HJ212_2051/HJ212_2061/HJ212_9014 各提供 Encode/Decode，Message 另有内部 decode。

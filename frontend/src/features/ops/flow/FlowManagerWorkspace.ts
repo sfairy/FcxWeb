@@ -32,17 +32,17 @@ type Value = ReturnType<typeof JSON.parse>;
 export function loadComponents(this: Value) {
   const __viewContext: Value = this;
     var cachedComponentState = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-      var currentFieldValueSecondary: Value;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, loopCursor.next = 3, flowApi.flowComponents();
           case 3:
-            currentFieldValueSecondary = loopCursor.sent;
-            cachedComponentState.components = Array.isArray(currentFieldValueSecondary && currentFieldValueSecondary.data && currentFieldValueSecondary.data.data) ? currentFieldValueSecondary.data.data : [];
-            cachedComponentState.catalogCategories.some(function (entryItemContextual?: Value) {
-              return entryItemContextual.category === cachedComponentState.selectedCategory;
+            fieldValue = loopCursor.sent;
+            cachedComponentState.components = Array.isArray(fieldValue && fieldValue.data && fieldValue.data.data) ? fieldValue.data.data : [];
+            cachedComponentState.catalogCategories.some(function (entryItem) {
+              return entryItem.category === cachedComponentState.selectedCategory;
             }) || (cachedComponentState.selectedCategory = cachedComponentState.catalogCategories[0] && cachedComponentState.catalogCategories[0].category || "other");
             loopCursor.next = 11;
             break;
@@ -54,42 +54,42 @@ export function loadComponents(this: Value) {
           case "end":
             return loopCursor.stop();
         }
-      }, resolveValueSecondary, null, [[0, 8]]);
+      }, resolveValue, null, [[0, 8]]);
     }))();
   
 }
 
 export function refresh(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCandidate = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-      var currentFieldValueTertiary: Value;
-      return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
-        for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return componentInstanceCandidate.loading = true, loopCursorSecondary.prev = 1, loopCursorSecondary.next = 4, flowApi.flowList();
+            return componentInstance.loading = true, loopCursor.prev = 1, loopCursor.next = 4, flowApi.flowList();
           case 4:
-            currentFieldValueTertiary = loopCursorSecondary.sent;
-            componentInstanceCandidate.flows = Array.isArray(currentFieldValueTertiary && currentFieldValueTertiary.data && currentFieldValueTertiary.data.data) ? currentFieldValueTertiary.data.data : [];
+            fieldValue = loopCursor.sent;
+            componentInstance.flows = Array.isArray(fieldValue && fieldValue.data && fieldValue.data.data) ? fieldValue.data.data : [];
           case 6:
-            return loopCursorSecondary.prev = 6, componentInstanceCandidate.loading = false, loopCursorSecondary.finish(6);
+            return loopCursor.prev = 6, componentInstance.loading = false, loopCursor.finish(6);
           case 9:
           case "end":
-            return loopCursorSecondary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueTertiary, null, [[1,, 6, 9]]);
+      }, resolveValue, null, [[1,, 6, 9]]);
     }))();
   
 }
 
-export function showEditor(this: Value, fieldValueDenary: Value) {
+export function showEditor(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    var componentInstanceCaptured = __viewContext;
+    var componentInstance = __viewContext;
     __viewContext.editorVisible = true;
     __nextTick(function () {
-      componentInstanceCaptured.graph || componentInstanceCaptured.initGraph();
-      fieldValueDenary();
-      componentInstanceCaptured.resizeGraph();
+      componentInstance.graph || componentInstance.initGraph();
+      fieldValue();
+      componentInstance.resizeGraph();
     });
   
 }
@@ -108,9 +108,9 @@ export function toggleProperties(this: Value) {
   
 }
 
-export function selectCategory(this: Value, fieldValueAuxiliary: Value) {
+export function selectCategory(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    __viewContext.selectedCategory = fieldValueAuxiliary;
+    __viewContext.selectedCategory = fieldValue;
     __viewContext.paletteSearch = "";
   
 }
@@ -137,20 +137,20 @@ export function newFlow(this: Value) {
 
 export function createNewFlow(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCompact = __viewContext;
+    var componentInstance = __viewContext;
     __viewContext.showEditor(function () {
-      componentInstanceCompact.current = {
+      componentInstance.current = {
         FlowUuid: "",
-        Name: componentInstanceCompact.$t("FlowManager.newFlowName"),
+        Name: componentInstance.$t("FlowManager.newFlowName"),
         Description: "",
         Status: 0,
         Version: 0
       };
-      componentInstanceCompact.clearDebugPlayback();
-      componentInstanceCompact.graph.clearCells();
-      componentInstanceCompact.selectedNode = null;
-      componentInstanceCompact.propertiesVisible = false;
-      componentInstanceCompact.addInput(180, 180);
+      componentInstance.clearDebugPlayback();
+      componentInstance.graph.clearCells();
+      componentInstance.selectedNode = null;
+      componentInstance.propertiesVisible = false;
+      componentInstance.addInput(180, 180);
     });
   
 }
@@ -162,110 +162,110 @@ export function openFlow(this: Value, flowUuidValue: Value) {
   
 }
 
-export function loadFlow(this: Value, flowUuidValueSecondary: Value) {
+export function loadFlow(this: Value, flowUuidValue) {
   const __viewContext: Value = this;
-    var componentInstanceComputed = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-      var currentFieldValueQuaternary: Value;
-      return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
-        for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorTertiary.next = 2, flowApi.flowGet(flowUuidValueSecondary.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowGet(flowUuidValue.FlowUuid);
           case 2:
-            currentFieldValueQuaternary = loopCursorTertiary.sent;
-            componentInstanceComputed.showEditor(function () {
-              componentInstanceComputed.current = currentFieldValueQuaternary.data.data;
-              componentInstanceComputed.loadDSL(componentInstanceComputed.current.DraftJSON);
-              componentInstanceComputed.selectedNode = null;
-              componentInstanceComputed.propertiesVisible = false;
+            fieldValue = loopCursor.sent;
+            componentInstance.showEditor(function () {
+              componentInstance.current = fieldValue.data.data;
+              componentInstance.loadDSL(componentInstance.current.DraftJSON);
+              componentInstance.selectedNode = null;
+              componentInstance.propertiesVisible = false;
             });
           case 4:
           case "end":
-            return loopCursorTertiary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueQuaternary);
+      }, resolveValue);
     }))();
   
 }
 
-export function openDesigner(this: Value, fieldValueAlternate: Value) {
+export function openDesigner(this: Value, fieldValue) {
   const __viewContext: Value = this;
-    var resolveValueQuinary = __viewContext.$router.resolve({
+    var resolveValue = __viewContext.$router.resolve({
       name: "FlowDesigner",
       params: {
-        flowUuid: fieldValueAlternate || "new"
+        flowUuid: fieldValue || "new"
       }
     });
-    window.open(resolveValueQuinary.href, "_blank") || (window.location.href = resolveValueQuinary.href);
+    window.open(resolveValue.href, "_blank") || (window.location.href = resolveValue.href);
   
 }
 
-export function openHelp(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+export function openHelp(this: Value) {
   const __viewContext: Value = this;
-    var selectedValueJoined = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
-      resolveValueSenary = __viewContext.$router.resolve({
+    var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
+      resolveValue = __viewContext.$router.resolve({
         name: "FlowDesignerHelp",
-        query: selectedValueJoined ? {
-          component: selectedValueJoined
+        query: selectedValue ? {
+          component: selectedValue
         } : {}
       });
-    window.open(resolveValueSenary.href, "_blank") || (window.location.href = resolveValueSenary.href);
+    window.open(resolveValue.href, "_blank") || (window.location.href = resolveValue.href);
   
 }
 
-export function openQuickEdit(this: Value, flowUuidValueTertiary: Value) {
+export function openQuickEdit(this: Value, flowUuidValue) {
   const __viewContext: Value = this;
-    var componentInstanceLinked = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueAlternate() {
-      var currentFieldValueNested: Value;
-      return getTaskRuntime().wrap(function (loopCursorNonary?: Value) {
-        for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursorNonary.next = 2, flowApi.flowGet(flowUuidValueTertiary.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowGet(flowUuidValue.FlowUuid);
           case 2:
-            currentFieldValueNested = loopCursorNonary.sent;
-            componentInstanceLinked.quickEditForm = mergeRecords({}, currentFieldValueNested.data.data);
-            componentInstanceLinked.quickEditVisible = true;
+            fieldValue = loopCursor.sent;
+            componentInstance.quickEditForm = mergeRecords({}, fieldValue.data.data);
+            componentInstance.quickEditVisible = true;
           case 5:
           case "end":
-            return loopCursorNonary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueAlternate);
+      }, resolveValue);
     }))();
   
 }
 
 export function saveQuickEdit(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceLocal = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValueBackup() {
-      var currentFieldValueNormalized: Value;
-      return getTaskRuntime().wrap(function (loopCursorDenary?: Value) {
-        for (;;) switch (loopCursorDenary.prev = loopCursorDenary.next) {
+    var componentInstance = __viewContext;
+    return runTask(getTaskRuntime().mark(function resolveValue() {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstanceLocal.quickEditForm.Name && componentInstanceLocal.quickEditForm.Name.trim()) {
-              loopCursorDenary.next = 2;
+            if (componentInstance.quickEditForm.Name && componentInstance.quickEditForm.Name.trim()) {
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorDenary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return componentInstanceLocal.quickEditing = true, loopCursorDenary.prev = 3, loopCursorDenary.next = 6, flowApi.flowSave(componentInstanceLocal.quickEditForm);
+            return componentInstance.quickEditing = true, loopCursor.prev = 3, loopCursor.next = 6, flowApi.flowSave(componentInstance.quickEditForm);
           case 6:
-            (currentFieldValueNormalized = loopCursorDenary.sent).data.code === 0 ? (componentInstanceLocal.quickEditVisible = false, __message.success(componentInstanceLocal.$t("FlowManager.saveDraftSuccess")), componentInstanceLocal.refresh()) : __message.error(currentFieldValueNormalized.data.msg || componentInstanceLocal.$t("FlowManager.requestFailed"));
+            (fieldValue = loopCursor.sent).data.code === 0 ? (componentInstance.quickEditVisible = false, __message.success(componentInstance.$t("FlowManager.saveDraftSuccess")), componentInstance.refresh()) : __message.error(fieldValue.data.msg || componentInstance.$t("FlowManager.requestFailed"));
           case 8:
-            return loopCursorDenary.prev = 8, componentInstanceLocal.quickEditing = false, loopCursorDenary.finish(8);
+            return loopCursor.prev = 8, componentInstance.quickEditing = false, loopCursor.finish(8);
           case 11:
           case "end":
-            return loopCursorDenary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueBackup, null, [[3,, 8, 11]]);
+      }, resolveValue, null, [[3,, 8, 11]]);
     }))();
   
 }
 
 export function deleteSelected(this: Value) {
   const __viewContext: Value = this;
-    var selectedValueSecondaryBuffer = __viewContext.getGraphSelectedCell("node") || __viewContext.selectedNode;
-    selectedValueSecondaryBuffer && __viewContext.graph && __viewContext.graph.getCellById(selectedValueSecondaryBuffer.id) && (__viewContext.graph.removeNode(selectedValueSecondaryBuffer), __viewContext.clearGraphSelection());
+    var selectedValueBuffer = __viewContext.getGraphSelectedCell("node") || __viewContext.selectedNode;
+    selectedValueBuffer && __viewContext.graph && __viewContext.graph.getCellById(selectedValueBuffer.id) && (__viewContext.graph.removeNode(selectedValueBuffer), __viewContext.clearGraphSelection());
   
 }

@@ -3,14 +3,14 @@ import { toPair } from "@/utils/common/collection"; // Recovered webpack module 
 // Extracted shared module 2a66
 import { toArray } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
-function cloneValue(fieldValueSecondary?: DynamicValue) {
-  return fieldValueSecondary ? JSON.parse(JSON.stringify(fieldValueSecondary)) : fieldValueSecondary;
+function cloneValue(fieldValue) {
+  return fieldValue ? JSON.parse(JSON.stringify(fieldValue)) : fieldValue;
 }
-function toLowerCaseResult(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
-  if (itemValue && currentFieldValue) {
-    if (Object.prototype.hasOwnProperty.call(itemValue, currentFieldValue)) return itemValue[currentFieldValue];
+function toLowerCaseResult(itemValue?: DynamicValue, fieldValue) {
+  if (itemValue && fieldValue) {
+    if (Object.prototype.hasOwnProperty.call(itemValue, fieldValue)) return itemValue[fieldValue];
     var findValue: DynamicValue = Object.keys(itemValue).find(function (entryItem?: DynamicValue) {
-      return entryItem.toLowerCase() === String(currentFieldValue).toLowerCase();
+      return entryItem.toLowerCase() === String(fieldValue).toLowerCase();
     });
     return findValue ? itemValue[findValue] : void 0;
   }
@@ -36,80 +36,80 @@ function stringResult(entryValue?: DynamicValue, dataValue?: DynamicValue) {
 }
 function buildHistoryDataSeries(filterValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var selectedValue: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-    selectedValueSecondary: DynamicValue = Array.isArray(filterValue) ? filterValue.filter(Boolean) : [],
-    selectedValueTertiary: DynamicValue = selectedValue.groupBy || "none",
-    selectedValueQuaternary: DynamicValue = selectedValue.aggregate || "none",
-    selectedValueQuinary: DynamicValue = selectedValue.aggregateField || "dataValue";
-  if ("none" === selectedValueQuaternary) return selectedValueSecondary.map(cloneValue);
+    endpointMap = Array.isArray(filterValue) ? filterValue.filter(Boolean) : [],
+    selectedValue2 = selectedValue.groupBy || "none",
+    selectedValue3 = selectedValue.aggregate || "none",
+    selectedValue4 = selectedValue.aggregateField || "dataValue";
+  if ("none" === selectedValue3) return endpointMap.map(cloneValue);
   var valueMap: DynamicValue = new Map();
-  return selectedValueSecondary.forEach(function (entryItemSecondary?: DynamicValue) {
-    var selectedValueSenary: DynamicValue = "none" === selectedValueTertiary ? "全部" : function (rowValue?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-      var selectedValueSeptenary: DynamicValue = itemIndexSecondary.externalDeviceColumn || "deviceUuid",
-        selectedValueOctonary: DynamicValue = itemIndexSecondary.externalDataColumn || "modelDataUuid";
+  return endpointMap.forEach(function (entryItem) {
+    var selectedValue = "none" === selectedValue2 ? "全部" : function (rowValue?: DynamicValue, itemIndex?: DynamicValue, itemIndex2) {
+      var selectedValue = itemIndex2.externalDeviceColumn || "deviceUuid",
+        selectedValue2 = itemIndex2.externalDataColumn || "modelDataUuid";
       switch (itemIndex) {
         case "device":
-          return toLowerCaseResult(rowValue, selectedValueSeptenary) || toLowerCaseResult(rowValue, "deviceName") || "未分组设备";
+          return toLowerCaseResult(rowValue, selectedValue) || toLowerCaseResult(rowValue, "deviceName") || "未分组设备";
         case "data":
-          return toLowerCaseResult(rowValue, selectedValueOctonary) || toLowerCaseResult(rowValue, "modelDataUuid") || toLowerCaseResult(rowValue, "dataName") || "未分组数据";
+          return toLowerCaseResult(rowValue, selectedValue2) || toLowerCaseResult(rowValue, "modelDataUuid") || toLowerCaseResult(rowValue, "dataName") || "未分组数据";
         case "hour":
         case "day":
-          return JSON.stringify([toLowerCaseResult(rowValue, selectedValueSeptenary) || "", toLowerCaseResult(rowValue, selectedValueOctonary) || "", stringResult(resolveValue(rowValue, itemIndexSecondary), itemIndex) || "未分组时间"]);
+          return JSON.stringify([toLowerCaseResult(rowValue, selectedValue) || "", toLowerCaseResult(rowValue, selectedValue2) || "", stringResult(resolveValue(rowValue, itemIndex2), itemIndex) || "未分组时间"]);
         default:
           return String(rowValue && void 0 !== rowValue._row ? rowValue._row : "");
       }
-    }(entryItemSecondary, selectedValueTertiary, selectedValue);
-    valueMap.has(selectedValueSenary) || valueMap.set(selectedValueSenary, []);
-    valueMap.get(selectedValueSenary).push(entryItemSecondary);
-  }), Array.from(valueMap.entries()).map(function (entryItemTertiary?: DynamicValue, itemIndexTertiary?: DynamicValue) {
-    var computedValue: DynamicValue = toPair(entryItemTertiary, 2),
+    }(entryItem, selectedValue2, selectedValue);
+    valueMap.has(selectedValue) || valueMap.set(selectedValue, []);
+    valueMap.get(selectedValue).push(entryItem);
+  }), Array.from(valueMap.entries()).map(function (entryItem, itemIndex) {
+    var computedValue: DynamicValue = toPair(entryItem, 2),
       memberValue: DynamicValue = computedValue[0],
-      memberValueSecondary: DynamicValue = computedValue[1],
-      selectedValueNonary: DynamicValue = memberValueSecondary[0] || {},
+      memberValue2 = computedValue[1],
+      selectedValue = memberValue2[0] || {},
       resultRecord: DynamicValue = {};
-    if (resultRecord._row = itemIndexTertiary, resultRecord._groupKey = memberValue, resultRecord._groupCount = memberValueSecondary.length, "none" === selectedValueTertiary) resultRecord.dataName = "合计";else {
-      if ("hour" === selectedValueTertiary || "day" === selectedValueTertiary) {
+    if (resultRecord._row = itemIndex, resultRecord._groupKey = memberValue, resultRecord._groupCount = memberValue2.length, "none" === selectedValue2) resultRecord.dataName = "合计";else {
+      if ("hour" === selectedValue2 || "day" === selectedValue2) {
         var parsedData: DynamicValue = JSON.parse(memberValue),
-          computedValueSecondary: DynamicValue = toPair(parsedData, 3),
-          memberValueTertiary: DynamicValue = computedValueSecondary[0],
-          memberValueQuaternary: DynamicValue = computedValueSecondary[1],
-          memberValueQuinary: DynamicValue = computedValueSecondary[2];
-        resultRecord.deviceUuid = memberValueTertiary;
-        resultRecord.modelDataUuid = memberValueQuaternary;
-        resultRecord.deviceName = toLowerCaseResult(selectedValueNonary, "deviceName");
-        resultRecord.dataName = toLowerCaseResult(selectedValueNonary, "dataName");
-        resultRecord.recordTime = memberValueQuinary;
-        resultRecord.happenTime = memberValueQuinary;
-        selectedValue.externalDeviceColumn && (resultRecord[selectedValue.externalDeviceColumn] = memberValueTertiary);
-        selectedValue.externalDataColumn && (resultRecord[selectedValue.externalDataColumn] = memberValueQuaternary);
-        selectedValue.externalTimeColumn && (resultRecord[selectedValue.externalTimeColumn] = memberValueQuinary);
-      } else "device" === selectedValueTertiary ? (resultRecord.deviceUuid = toLowerCaseResult(selectedValueNonary, selectedValue.externalDeviceColumn) || toLowerCaseResult(selectedValueNonary, "deviceUuid") || memberValue, resultRecord.deviceName = toLowerCaseResult(selectedValueNonary, "deviceName") || memberValue, resultRecord.dataName = toLowerCaseResult(selectedValueNonary, "dataName") || "", resultRecord._groupKey = "".concat(resultRecord.deviceName).concat(resultRecord.dataName ? " / ".concat(resultRecord.dataName) : ""), selectedValue.externalDeviceColumn && (resultRecord[selectedValue.externalDeviceColumn] = toLowerCaseResult(selectedValueNonary, selectedValue.externalDeviceColumn) || memberValue)) : "data" === selectedValueTertiary && (resultRecord.modelDataUuid = toLowerCaseResult(selectedValueNonary, selectedValue.externalDataColumn) || toLowerCaseResult(selectedValueNonary, "modelDataUuid"), resultRecord.dataName = toLowerCaseResult(selectedValueNonary, "dataName") || memberValue, selectedValue.externalDataColumn && (resultRecord[selectedValue.externalDataColumn] = toLowerCaseResult(selectedValueNonary, selectedValue.externalDataColumn) || memberValue));
+          computedValue2 = toPair(parsedData, 3),
+          memberValue3 = computedValue2[0],
+          memberValue4 = computedValue2[1],
+          memberValue5 = computedValue2[2];
+        resultRecord.deviceUuid = memberValue3;
+        resultRecord.modelDataUuid = memberValue4;
+        resultRecord.deviceName = toLowerCaseResult(selectedValue, "deviceName");
+        resultRecord.dataName = toLowerCaseResult(selectedValue, "dataName");
+        resultRecord.recordTime = memberValue5;
+        resultRecord.happenTime = memberValue5;
+        selectedValue.externalDeviceColumn && (resultRecord[selectedValue.externalDeviceColumn] = memberValue3);
+        selectedValue.externalDataColumn && (resultRecord[selectedValue.externalDataColumn] = memberValue4);
+        selectedValue.externalTimeColumn && (resultRecord[selectedValue.externalTimeColumn] = memberValue5);
+      } else "device" === selectedValue2 ? (resultRecord.deviceUuid = toLowerCaseResult(selectedValue, selectedValue.externalDeviceColumn) || toLowerCaseResult(selectedValue, "deviceUuid") || memberValue, resultRecord.deviceName = toLowerCaseResult(selectedValue, "deviceName") || memberValue, resultRecord.dataName = toLowerCaseResult(selectedValue, "dataName") || "", resultRecord._groupKey = "".concat(resultRecord.deviceName).concat(resultRecord.dataName ? " / ".concat(resultRecord.dataName) : ""), selectedValue.externalDeviceColumn && (resultRecord[selectedValue.externalDeviceColumn] = toLowerCaseResult(selectedValue, selectedValue.externalDeviceColumn) || memberValue)) : "data" === selectedValue2 && (resultRecord.modelDataUuid = toLowerCaseResult(selectedValue, selectedValue.externalDataColumn) || toLowerCaseResult(selectedValue, "modelDataUuid"), resultRecord.dataName = toLowerCaseResult(selectedValue, "dataName") || memberValue, selectedValue.externalDataColumn && (resultRecord[selectedValue.externalDataColumn] = toLowerCaseResult(selectedValue, selectedValue.externalDataColumn) || memberValue));
     }
-    var valueSet: DynamicValue = new Set(memberValueSecondary.map(function (entryItemQuaternary?: DynamicValue) {
-      return toLowerCaseResult(entryItemQuaternary, "dataUnit");
+    var valueSet: DynamicValue = new Set(memberValue2.map(function (entryItem) {
+      return toLowerCaseResult(entryItem, "dataUnit");
     }).filter(Boolean));
-    if (valueSet.size === 1 && (resultRecord.dataUnit = Array.from(valueSet)[0]), "none" !== selectedValueQuaternary) {
-      var computedValueTertiary: DynamicValue = function (sliceValue?: DynamicValue, itemIndexQuaternary?: DynamicValue, itemIndexQuinary?: DynamicValue, itemIndexSenary?: DynamicValue) {
-        ["first", "last", "delta"].includes(itemIndexQuinary) && (sliceValue = sliceValue.slice().sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
-          var getTimeValue: DynamicValue = new Date(resolveValue(leftItem, itemIndexSenary)).getTime(),
-            getTimeValueSecondary: DynamicValue = new Date(resolveValue(leftItemSecondary, itemIndexSenary)).getTime();
-          return Number.isFinite(getTimeValue) && Number.isFinite(getTimeValueSecondary) ? getTimeValue - getTimeValueSecondary : 0;
+    if (valueSet.size === 1 && (resultRecord.dataUnit = Array.from(valueSet)[0]), "none" !== selectedValue3) {
+      var computedValue3 = function (sliceValue?: DynamicValue, itemIndex, itemIndex2, itemIndex3) {
+        ["first", "last", "delta"].includes(itemIndex2) && (sliceValue = sliceValue.slice().sort(function (leftItem?: DynamicValue, leftItem2) {
+          var getTimeValue: DynamicValue = new Date(resolveValue(leftItem, itemIndex3)).getTime(),
+            getTimeValue2 = new Date(resolveValue(leftItem2, itemIndex3)).getTime();
+          return Number.isFinite(getTimeValue) && Number.isFinite(getTimeValue2) ? getTimeValue - getTimeValue2 : 0;
         }));
-        var derivedListSecondary: DynamicValue = sliceValue.map(function (entryItemQuinary?: DynamicValue) {
-          return toLowerCaseResult(entryItemQuinary, itemIndexQuaternary);
-        }).filter(function (entryItemSenary?: DynamicValue) {
-          return null != entryItemSenary && "" !== entryItemSenary;
-        }).map(isFiniteResult).filter(function (entryItemSeptenary?: DynamicValue) {
-          return null !== entryItemSeptenary;
+        var derivedList = sliceValue.map(function (entryItem) {
+          return toLowerCaseResult(entryItem, itemIndex);
+        }).filter(function (entryItem) {
+          return null != entryItem && "" !== entryItem;
+        }).map(isFiniteResult).filter(function (entryItem) {
+          return null !== entryItem;
         });
-        return derivedListSecondary.length ? "count" === itemIndexQuinary ? sliceValue.length : "sum" === itemIndexQuinary ? derivedListSecondary.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
+        return derivedList.length ? "count" === itemIndex2 ? sliceValue.length : "sum" === itemIndex2 ? derivedList.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
           return accumulator + currentItem;
-        }, 0) : "min" === itemIndexQuinary ? Math.min.apply(Math, toArray(derivedListSecondary)) : "max" === itemIndexQuinary ? Math.max.apply(Math, toArray(derivedListSecondary)) : "avg" === itemIndexQuinary ? derivedListSecondary.reduce(function (accumulatorSecondary?: DynamicValue, currentItemSecondary?: DynamicValue) {
-          return accumulatorSecondary + currentItemSecondary;
-        }, 0) / derivedListSecondary.length : "first" === itemIndexQuinary ? derivedListSecondary[0] : "last" === itemIndexQuinary ? derivedListSecondary[derivedListSecondary.length - 1] : "delta" === itemIndexQuinary ? derivedListSecondary[derivedListSecondary.length - 1] - derivedListSecondary[0] : derivedListSecondary[0] : "count" === itemIndexQuinary ? sliceValue.length : "";
-      }(memberValueSecondary, selectedValueQuinary, selectedValueQuaternary, selectedValue);
-      resultRecord[selectedValueQuinary] = computedValueTertiary;
-      resultRecord.aggregateValue = computedValueTertiary;
-      resultRecord.aggregateMethod = selectedValueQuaternary;
+        }, 0) : "min" === itemIndex2 ? Math.min.apply(Math, toArray(derivedList)) : "max" === itemIndex2 ? Math.max.apply(Math, toArray(derivedList)) : "avg" === itemIndex2 ? derivedList.reduce(function (accumulator, currentItem) {
+          return accumulator + currentItem;
+        }, 0) / derivedList.length : "first" === itemIndex2 ? derivedList[0] : "last" === itemIndex2 ? derivedList[derivedList.length - 1] : "delta" === itemIndex2 ? derivedList[derivedList.length - 1] - derivedList[0] : derivedList[0] : "count" === itemIndex2 ? sliceValue.length : "";
+      }(memberValue2, selectedValue4, selectedValue3, selectedValue);
+      resultRecord[selectedValue4] = computedValue3;
+      resultRecord.aggregateValue = computedValue3;
+      resultRecord.aggregateMethod = selectedValue3;
     }
     return resultRecord;
   });

@@ -7,14 +7,14 @@ import (
 )
 
 // DefaultSQLitePath 默认 SQLite 数据库路径（相对服务运行目录）。
-const DefaultSQLitePath = "data/db/ism.db"
+const DefaultSQLitePath = "data/db/fcxweb.db"
 
-// DBPath 统一解析 SQLite 数据库路径：优先环境变量 ISM_DB_PATH，否则默认路径。
+// DBPath 统一解析 SQLite 数据库路径：优先环境变量 FCXWEB_DB_PATH，否则默认路径。
 func DBPath() string {
-	if pathValue := strings.TrimSpace(os.Getenv("ISM_DB_PATH")); pathValue != "" {
+	if pathValue := strings.TrimSpace(os.Getenv("FCXWEB_DB_PATH")); pathValue != "" {
 		return pathValue
 	}
-	return filepath.Join("data", "db", "ism.db")
+	return filepath.Join("data", "db", "fcxweb.db")
 }
 
 // SQLiteDSN 构造 SQLite DSN（统一 busy timeout / WAL / cache 配置）。

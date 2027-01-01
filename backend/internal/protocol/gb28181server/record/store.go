@@ -1,4 +1,4 @@
-// Package record —— ISMServer 逆向还原（Store.go）。
+// Package record —— FcxWeb 逆向还原（Store.go）。
 //
 // 依据 legacy/analysis/symbols.json：Store 提供 NewStore/ParseTime/sanitize 与
 // Cleanup/Close/Flush/OpenFile/Query/QueryPage/WriteFrame/finishLocked/loadIndex。

@@ -1,10 +1,10 @@
-// Package models —— ISMServer 逆向还原（维护/配方/报表的建表与列容量幂等迁移）。
+// Package models —— FcxWeb 逆向还原（维护/配方/报表的建表与列容量幂等迁移）。
 // 依据:
 //   - legacy/analysis/symbols.json（pclntab 确证 models.EnsureMaintenanceWorkOrderAlarmTable、
 //     models.ensureMaintenanceColumnSizes、models.removeLegacyMaintenanceDispatchKeyIndex、
 //     models.ensureCustomReportSchemaColumnSize、models.ensureRecipeVersionColumnsString、
 //     models.protocolAuth、models.protocolDataType 等符号）；
-//   - legacy/analysis/schema.sql（ism.db 完整 DDL）：
+//   - legacy/analysis/schema.sql（fcxweb.db 完整 DDL）：
 //     maintenance_work_order_alarm 建表语句、各表 varchar/mediumtext 列宽、
 //     maintenance_dispatch_record 仅保留 idx_maintenance_dispatch_record_dispatch_key、
 //     data_recipe_version.version varchar(100) / items_json longtext；

@@ -120,7 +120,7 @@ func GetTablesListFunc() []string {
 	return []string{
 		"project_lists", "devices_model", "monitor_list", "custom_data", "static_data",
 		"alarm_trigger", "devices_alarm_list", "devices_history_data_list",
-		"task_plan_list", "ism_script", "flow_definition", "report_templete",
+		"task_plan_list", "fcxweb_script", "flow_definition", "report_templete",
 		"system_journal", "user", "project_user", "alarm_notice", "system_params",
 	}
 }
@@ -213,7 +213,7 @@ func currentServerHost() string {
 	if hn, err := os.Hostname(); err == nil && hn != "" {
 		return hn
 	}
-	return "ism-server"
+	return "fcxweb-server"
 }
 
 // dashboardMemoryUsage 返回仪表盘用内存占用百分比。

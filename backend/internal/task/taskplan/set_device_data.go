@@ -1,4 +1,4 @@
-// Package TaskPlan —— ISMServer 逆向还原（SetDeviceData.go）。
+// Package TaskPlan —— FcxWeb 逆向还原（SetDeviceData.go）。
 // 任务计划的任务执行入口：setDeviceData 把任务动作（采集/写入/脚本）落到设备数据。
 package taskplan
 

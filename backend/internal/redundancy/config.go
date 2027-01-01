@@ -1,4 +1,4 @@
-// Package redundancy —— ISMServer 逆向还原（Config.go）。
+// Package redundancy —— FcxWeb 逆向还原（Config.go）。
 // 依据: legacy/analysis/symbols.json（redundancy 包符号）、legacy/analysis/schema.sql（redundancy_heartbeat 表）
 package redundancy
 
@@ -70,8 +70,8 @@ func normalizeConfig(config *Config) {
 	if config == nil {
 		return
 	}
-	config.NodeID = defaultString(config.NodeID, "ism-node-1")
-	config.PeerNodeID = defaultString(config.PeerNodeID, "ism-node-2")
+	config.NodeID = defaultString(config.NodeID, "fcxweb-node-1")
+	config.PeerNodeID = defaultString(config.PeerNodeID, "fcxweb-node-2")
 	config.PeerAddr = strings.TrimSpace(config.PeerAddr)
 	config.PreferredRole = strings.ToLower(strings.TrimSpace(config.PreferredRole))
 	if config.PreferredRole != RolePrimary && config.PreferredRole != RoleSecondary {

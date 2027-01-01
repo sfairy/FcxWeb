@@ -1,4 +1,4 @@
-// Package media —— ISMServer 逆向还原（Outputs.go）。
+// Package media —— FcxWeb 逆向还原（Outputs.go）。
 //
 // HLS 输出：TSMuxer 将 ES 帧复用为 MPEG-TS（PAT/PMT/PES/TS 包），
 // hlsWriter 按 m3u8/ts 分片写盘。

@@ -94,27 +94,27 @@ func countFlowNodes(rawFieldValue interface{}) int {
 	return 0
 }
 
-func handleISMScript(currentActionRequest *dispatch.Request) {
+func handleFcxWebScript(currentActionRequest *dispatch.Request) {
 	db := currentActionRequest.DB()
 	switch currentActionRequest.Action {
 	case "GetScriptList", "ScriptList", "List":
-		listTable(currentActionRequest, "ism_script", nil)
+		listTable(currentActionRequest, "fcxweb_script", nil)
 	case "GetScript":
 		var scriptRow map[string]interface{}
-		_ = db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).One(&scriptRow).Error
+		_ = db.From("fcxweb_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).One(&scriptRow).Error
 		dispatch.RespondOK(currentActionRequest.Controller, scriptRow)
 	case "AddScript", "Add":
-		currentScriptRow := sanitizeRow(currentActionRequest, "ism_script", currentActionRequest.Params, true)
+		currentScriptRow := sanitizeRow(currentActionRequest, "fcxweb_script", currentActionRequest.Params, true)
 		currentScriptRow["script_uuid"] = newUUID()
 		currentScriptRow["project_uuid"] = currentActionRequest.ProjectUUID()
 		currentScriptRow["created_at"] = time.Now()
 		currentScriptRow["updated_at"] = time.Now()
-		_ = db.From("ism_script").Insert(currentScriptRow).Error
+		_ = db.From("fcxweb_script").Insert(currentScriptRow).Error
 		dispatch.RespondOK(currentActionRequest.Controller, currentScriptRow)
 	case "EditScript", "Edit":
-		replaceOrCreateByUUID(currentActionRequest, "ism_script", "script_uuid")
+		replaceOrCreateByUUID(currentActionRequest, "fcxweb_script", "script_uuid")
 	case "DelScript", "Delete", "Del":
-		deleteByUUID(currentActionRequest, "ism_script", "script_uuid")
+		deleteByUUID(currentActionRequest, "fcxweb_script", "script_uuid")
 	case "CheckScript", "Validate":
 		content := currentActionRequest.Str("script_content", "content", "script")
 		if strings.TrimSpace(content) == "" {
@@ -128,10 +128,10 @@ func handleISMScript(currentActionRequest *dispatch.Request) {
 		lines := strings.Count(content, "\n") + 1
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"valid": true, "lines": lines})
 	case "DisableScript", "Disable":
-		tx := db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).Change("is_disable", 1)
+		tx := db.From("fcxweb_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).Change("is_disable", 1)
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": tx.RowsAffected, "is_disable": 1})
 	case "EnableScript", "Enable":
-		tx := db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).Change("is_disable", 0)
+		tx := db.From("fcxweb_script").Filter("script_uuid = ?", currentActionRequest.Str("script_uuid", "uuid")).Change("is_disable", 0)
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": tx.RowsAffected, "is_disable": 0})
 	default:
 		handleGenericAction(currentActionRequest)
@@ -369,7 +369,7 @@ func journalMaintenance(currentActionRequest *dispatch.Request, content, uuid st
 
 func init() {
 	dispatch.RegisterHandler("Flow", handleFlow)
-	dispatch.RegisterHandler("ISMScript", handleISMScript)
+	dispatch.RegisterHandler("FcxWebScript", handleFcxWebScript)
 	dispatch.RegisterHandler("SystemDataInterface", handleSystemData)
 	dispatch.RegisterHandler("SystemDataTemplete", handleSystemData)
 	dispatch.RegisterHandler("SystemImage", handleSystemImage)

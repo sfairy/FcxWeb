@@ -1,17 +1,17 @@
 // Runtime log localization messages: ops domain.
 
 export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
-"ismscript.evt_4b797c": {
+"fcxwebscript.evt_4b797c": {
     "zh-CN": "脚本主动退出",
     "zh-HK": "腳本主動退出",
     "en-US": "Script exited proactively"
   },
-"ismscript.evt_727949": {
+"fcxwebscript.evt_727949": {
     "zh-CN": "不能读取系统脚本目录",
     "zh-HK": "不能讀取系統腳本目錄",
     "en-US": "Cannot read system script directory"
   },
-"ismscript.execute_error": {
+"fcxwebscript.execute_error": {
     "zh-CN": "{0}，执行错误：{1}",
     "zh-HK": "{0}，執行錯誤：{1}",
     "en-US": "{0},Execute error: {1}"
@@ -266,15 +266,15 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "zh-HK": "系統正在啟動....",
     "en-US": "System is starting...."
   },
-"system.www_ismctl_com": {
-    "zh-CN": "目前使用的是个人免费版本,购买企业版本，请访问 www.ismctl.com 咨询购买。",
-    "zh-HK": "目前使用的是個人免費版本,購買企業版本，請訪問 www.ismctl.com 諮詢購買。",
-    "en-US": "You are using the personal free edition; to purchase the enterprise edition please visit www.ismctl.com"
+"system.www_fcxweb_com": {
+    "zh-CN": "目前使用的是个人免费版本,购买企业版本，请访问 www.fcxweb.com 咨询购买。",
+    "zh-HK": "目前使用的是個人免費版本,購買企業版本，請訪問 www.fcxweb.com 諮詢購買。",
+    "en-US": "You are using the personal free edition; to purchase the enterprise edition please visit www.fcxweb.com"
   },
-"system.www_ismctl_com_2": {
-    "zh-CN": "您使用的可能是盗版授权,请登陆 www.ismctl.com 联系我们,获取正式版授权。",
-    "zh-HK": "您使用的可能是盜版授權,請登陸 www.ismctl.com 聯繫我們,獲取正式版授權。",
-    "en-US": "Your license may be pirated; please visit www.ismctl.com to obtain a genuine license"
+"system.www_fcxweb_com_2": {
+    "zh-CN": "您使用的可能是盗版授权,请登陆 www.fcxweb.com 联系我们,获取正式版授权。",
+    "zh-HK": "您使用的可能是盜版授權,請登陸 www.fcxweb.com 聯繫我們,獲取正式版授權。",
+    "en-US": "Your license may be pirated; please visit www.fcxweb.com to obtain a genuine license"
   },
 "taskplan.evt_2fcd3a": {
     "zh-CN": "执行任务失败",
@@ -411,25 +411,25 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "zh-HK": "正在啟動服務......",
     "en-US": "Starting service......"
   },
-"upgrade.ism": {
-    "zh-CN": "ISM升级完成",
-    "zh-HK": "ISM升級完成",
-    "en-US": "ISM upgrade completed"
+"upgrade.fcxweb": {
+    "zh-CN": "FcxWeb升级完成",
+    "zh-HK": "FcxWeb升級完成",
+    "en-US": "FcxWeb upgrade completed"
   },
-"upgrade.ism_2": {
-    "zh-CN": "ISM 升级完成准备重启",
-    "zh-HK": "ISM 升級完成準備重啟",
-    "en-US": "ISM upgrade completed, preparing to restart"
+"upgrade.fcxweb_2": {
+    "zh-CN": "FcxWeb 升级完成准备重启",
+    "zh-HK": "FcxWeb 升級完成準備重啟",
+    "en-US": "FcxWeb upgrade completed, preparing to restart"
   },
-"upgrade.ism_3": {
-    "zh-CN": "ISM 不支持当前系统架构",
-    "zh-HK": "ISM 不支持當前系統架構",
-    "en-US": "ISM does not support the current system architecture"
+"upgrade.fcxweb_3": {
+    "zh-CN": "FcxWeb 不支持当前系统架构",
+    "zh-HK": "FcxWeb 不支持當前系統架構",
+    "en-US": "FcxWeb does not support the current system architecture"
   },
-"upgrade.ism_4": {
-    "zh-CN": "ISM 退出，准备重启启动",
-    "zh-HK": "ISM 退出，準備重啟啟動",
-    "en-US": "ISM exited, preparing to restart"
+"upgrade.fcxweb_4": {
+    "zh-CN": "FcxWeb 退出，准备重启启动",
+    "zh-HK": "FcxWeb 退出，準備重啟啟動",
+    "en-US": "FcxWeb exited, preparing to restart"
   },
 "upgrade.okmsg": {
     "zh-CN": "{0}",
@@ -437,9 +437,9 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "en-US": "{0}"
   },
 "upgrade.package_found": {
-    "zh-CN": "发现ISM升级包: {0}",
-    "zh-HK": "發現ISM升級包: {0}",
-    "en-US": "ISM upgrade package found: {0}"
+    "zh-CN": "发现FcxWeb升级包: {0}",
+    "zh-HK": "發現FcxWeb升級包: {0}",
+    "en-US": "FcxWeb upgrade package found: {0}"
   },
 "upgrade.remove_package_failed": {
     "zh-CN": "删除升级包失败: {0}",
@@ -447,29 +447,29 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "en-US": "Delete upgrade package failed: {0}"
   },
 "upgrade.server_exited": {
-    "zh-CN": "ISMServer已正常退出，PID={0}",
-    "zh-HK": "ISMServer已正常退出，PID={0}",
-    "en-US": "ISMServer exited normally, PID={0}"
+    "zh-CN": "FcxWeb已正常退出，PID={0}",
+    "zh-HK": "FcxWeb已正常退出，PID={0}",
+    "en-US": "FcxWeb exited normally, PID={0}"
   },
 "upgrade.server_exited_error": {
-    "zh-CN": "ISMServer已退出，PID={0}，错误={1}",
-    "zh-HK": "ISMServer已退出，PID={0}，錯誤={1}",
-    "en-US": "ISMServer exited, PID={0}, error={1}"
+    "zh-CN": "FcxWeb已退出，PID={0}，错误={1}",
+    "zh-HK": "FcxWeb已退出，PID={0}，錯誤={1}",
+    "en-US": "FcxWeb exited, PID={0}, error={1}"
   },
 "upgrade.server_exited_restart": {
-    "zh-CN": "ISMServer退出，4秒后重新启动",
-    "zh-HK": "ISMServer退出，4秒後重新啟動",
-    "en-US": "ISMServer exited, restarting in 4 seconds"
+    "zh-CN": "FcxWeb退出，4秒后重新启动",
+    "zh-HK": "FcxWeb退出，4秒後重新啟動",
+    "en-US": "FcxWeb exited, restarting in 4 seconds"
   },
 "upgrade.server_not_running": {
-    "zh-CN": "ISMServer未运行，准备启动",
-    "zh-HK": "ISMServer未運行，準備啟動",
-    "en-US": "ISMServer is not running, preparing to start"
+    "zh-CN": "FcxWeb未运行，准备启动",
+    "zh-HK": "FcxWeb未運行，準備啟動",
+    "en-US": "FcxWeb is not running, preparing to start"
   },
 "upgrade.server_path": {
-    "zh-CN": "ISMServer路径: {0}",
-    "zh-HK": "ISMServer路徑: {0}",
-    "en-US": "ISMServer path: {0}"
+    "zh-CN": "FcxWeb路径: {0}",
+    "zh-HK": "FcxWeb路徑: {0}",
+    "en-US": "FcxWeb path: {0}"
   },
 "upgrade.server_retry": {
     "zh-CN": "4秒后重新尝试启动",
@@ -477,19 +477,19 @@ export const messages: Record<string, ReturnType<typeof JSON.parse>> = {
     "en-US": "Retry startup in 4 seconds"
   },
 "upgrade.server_running": {
-    "zh-CN": "ISMServer正在运行",
-    "zh-HK": "ISMServer正在運行",
-    "en-US": "ISMServer is running"
+    "zh-CN": "FcxWeb正在运行",
+    "zh-HK": "FcxWeb正在運行",
+    "en-US": "FcxWeb is running"
   },
 "upgrade.server_start_failed": {
-    "zh-CN": "ISMServer启动失败: {0}",
-    "zh-HK": "ISMServer啟動失敗: {0}",
-    "en-US": "ISMServer start failed: {0}"
+    "zh-CN": "FcxWeb启动失败: {0}",
+    "zh-HK": "FcxWeb啟動失敗: {0}",
+    "en-US": "FcxWeb start failed: {0}"
   },
 "upgrade.unzip_failed": {
-    "zh-CN": "ISM升级失败: {0}",
-    "zh-HK": "ISM升級失敗: {0}",
-    "en-US": "ISM upgrade failed: {0}"
+    "zh-CN": "FcxWeb升级失败: {0}",
+    "zh-HK": "FcxWeb升級失敗: {0}",
+    "en-US": "FcxWeb upgrade failed: {0}"
   },
 "upgrade.warnmsg": {
     "zh-CN": "{0}",

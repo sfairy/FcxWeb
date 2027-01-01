@@ -1,4 +1,4 @@
-// Package iec104 —— ISMServer 逆向还原（Iec104Wire.go）。
+// Package iec104 —— FcxWeb 逆向还原（Iec104Wire.go）。
 //
 // 依据 legacy/analysis/symbols.json（pclntab 符号）与 legacy/analysis/schema.sql（iec104_devices_data_model）。
 //
@@ -128,7 +128,7 @@ type ASDU struct {
 // Point 为点表中的一个信息体（对应 iec104_devices_data_model 一行）。
 type Point struct {
 	IOA      uint32 // 信息体地址
-	Key      string // ISM 侧点标识（uuid）
+	Key      string // FcxWeb 侧点标识（uuid）
 	TypeID   uint8  // 类型标识
 	Auth     uint8  // 读写权限
 	QDS      byte   // 品质描述词

@@ -409,9 +409,9 @@ var boxRecord: Record<string, DynamicValue> = {
   import: "gltf",
   gltf: "gltf"
 };
-function isFiniteResult(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
+function isFiniteResult(itemValue?: DynamicValue, fieldValue) {
   var numericValue = Number(itemValue);
-  return Number.isFinite(numericValue) ? numericValue : currentFieldValue;
+  return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
 function isArrayResult(fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
@@ -467,17 +467,17 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
       render: function () {
         var componentInstance = __state;
         if (__state.chart) {
-          var derivedListSecondary = (__state.series || []).filter(function (entryItemSecondary?: DynamicValue) {
-            return entryItemSecondary && entryItemSecondary.data && entryItemSecondary.data.length;
+          var derivedList = (__state.series || []).filter(function (entryItem) {
+            return entryItem && entryItem.data && entryItem.data.length;
           });
-          if (derivedListSecondary.length) {
-            var computedValueSeptenary = derivedListSecondary.length > 1;
+          if (derivedList.length) {
+            var computedValue = derivedList.length > 1;
             __state.chart.setOption({
               color: itemList,
               grid: {
                 left: 8,
                 right: 18,
-                top: computedValueSeptenary ? 34 : 14,
+                top: computedValue ? 34 : 14,
                 bottom: 6,
                 containLabel: true
               },
@@ -498,14 +498,14 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                   }
                 },
                 formatter: function (lengthValue?: DynamicValue) {
-                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], currentFieldValueSecondary = new Date(localValue), handleAction(currentFieldValueSecondary.getMonth() + 1) + "-" + handleAction(currentFieldValueSecondary.getDate()) + " " + handleAction(currentFieldValueSecondary.getHours()) + ":" + handleAction(currentFieldValueSecondary.getMinutes())) + "<br/>" + lengthValue.map(function (entryItemTertiary?: DynamicValue) {
-                    var selectedValueQuaternary = Array.isArray(entryItemTertiary.value) ? entryItemTertiary.value[1] : entryItemTertiary.value;
-                    return entryItemTertiary.marker + entryItemTertiary.seriesName + "：<b>" + componentInstance.formatNumber(selectedValueQuaternary) + (componentInstance.unit || "") + "</b>";
+                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], fieldValue = new Date(localValue), handleAction(fieldValue.getMonth() + 1) + "-" + handleAction(fieldValue.getDate()) + " " + handleAction(fieldValue.getHours()) + ":" + handleAction(fieldValue.getMinutes())) + "<br/>" + lengthValue.map(function (entryItem) {
+                    var selectedValue = Array.isArray(entryItem.value) ? entryItem.value[1] : entryItem.value;
+                    return entryItem.marker + entryItem.seriesName + "：<b>" + componentInstance.formatNumber(selectedValue) + (componentInstance.unit || "") + "</b>";
                   }).join("<br/>") : "";
-                  var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
+                  var localValue: DynamicValue, fieldValue;
                 }
               },
-              legend: computedValueSeptenary ? {
+              legend: computedValue ? {
                 top: 0,
                 right: 0,
                 icon: "roundRect",
@@ -558,9 +558,9 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                   }
                 }
               },
-              series: derivedListSecondary.map(function (entryItemQuaternary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
+              series: derivedList.map(function (entryItem, itemIndex) {
                 return {
-                  name: entryItemQuaternary.name,
+                  name: entryItem.name,
                   type: "line",
                   smooth: true,
                   showSymbol: false,
@@ -569,7 +569,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                   lineStyle: {
                     width: 2
                   },
-                  areaStyle: itemIndexSecondary === 0 ? {
+                  areaStyle: itemIndex === 0 ? {
                     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
                       offset: 0,
                       color: "rgba(19,194,194,0.22)"
@@ -578,7 +578,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                       color: "rgba(19,194,194,0.01)"
                     }])
                   } : void 0,
-                  data: entryItemQuaternary.data
+                  data: entryItem.data
                 };
               })
             }, true);
@@ -586,18 +586,18 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
         }
       },
       formatNumber: function (resultValue?: DynamicValue) {
-        var numericValueSecondary = Number(resultValue);
-        return isFinite(numericValueSecondary) ? Math.abs(numericValueSecondary) >= 10000 ? numericValueSecondary.toFixed(0) : Number.isInteger(numericValueSecondary) ? String(numericValueSecondary) : numericValueSecondary.toFixed(2) : "-";
+        var numericValue = Number(resultValue);
+        return isFinite(numericValue) ? Math.abs(numericValue) >= 10000 ? numericValue.toFixed(0) : Number.isInteger(numericValue) ? String(numericValue) : numericValue.toFixed(2) : "-";
       }
     }
   },
-  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
+  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
     return __state._self._c("div", {
       ref: "chartEl",
       staticClass: "analysis-trend-chart"
     });
   }, [], false, null, "622a219a", null).exports;
-const AnalysisTrendChart = componentOptionsSecondary;
+const AnalysisTrendChart = componentOptions2;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
@@ -635,11 +635,11 @@ const primaryActionText = __computed(function () {
   return __state.isAnalysis ? __state.analysisLoading ? "分析中" : "开始分析" : __state.loading ? "生成中" : "生成";
 });
 const rangeText = __computed(function () {
-  var componentInstanceSecondary = __state,
-    memberValueDenary = __state.rangeOptions.filter(function (entryItemQuinary?: DynamicValue) {
-      return entryItemQuinary.key === componentInstanceSecondary.rangeKey;
+  var componentInstance = __state,
+    memberValue = __state.rangeOptions.filter(function (entryItem) {
+      return entryItem.key === componentInstance.rangeKey;
     })[0];
-  return memberValueDenary ? memberValueDenary.text : "";
+  return memberValue ? memberValue.text : "";
 });
 const placeholder = __computed(function () {
   return "2d" === __state.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === __state.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === __state.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === __state.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
@@ -655,11 +655,11 @@ const examples = __computed(function () {
 });
 const resultMeta = __computed(function () {
   if (!__state.displayResult) return "";
-  var selectedValueQuinary = __state.parsedScene && __state.parsedScene.components && __state.parsedScene.components.cells;
-  if ("2d" === __state.kind && Array.isArray(selectedValueQuinary)) return selectedValueQuinary.length + " 个组件";
+  var selectedValue = __state.parsedScene && __state.parsedScene.components && __state.parsedScene.components.cells;
+  if ("2d" === __state.kind && Array.isArray(selectedValue)) return selectedValue.length + " 个组件";
   if ("flow" === __state.kind && __state.parsedFlow) {
-    var selectedValueSenary = __state.parsedFlow.metadata || {};
-    return (selectedValueSenary.nodes || []).length + (selectedValueSenary.endpoints || []).length + " 个节点 · " + (selectedValueSenary.connections || []).length + " 条连线";
+    var selectedValue2 = __state.parsedFlow.metadata || {};
+    return (selectedValue2.nodes || []).length + (selectedValue2.endpoints || []).length + " 个节点 · " + (selectedValue2.connections || []).length + " 条连线";
   }
   return __state.displayResult.length + " 字符";
 });
@@ -671,23 +671,23 @@ const canExport2D = __computed(function () {
 });
 const flowSummaryMessage = __computed(function () {
   if (!__state.parsedFlow) return "";
-  var selectedValueSeptenary = __state.parsedFlow.metadata || {};
-  return "已识别 " + (Array.isArray(selectedValueSeptenary.nodes) ? selectedValueSeptenary.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValueSeptenary.endpoints) ? selectedValueSeptenary.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValueSeptenary.connections) ? selectedValueSeptenary.connections.length : 0) + " 条连线";
+  var selectedValue = __state.parsedFlow.metadata || {};
+  return "已识别 " + (Array.isArray(selectedValue.nodes) ? selectedValue.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValue.endpoints) ? selectedValue.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValue.connections) ? selectedValue.connections.length : 0) + " 条连线";
 });
 function onPrimaryAction() {
   __state.isAnalysis ? __state.runAnalysis() : __state.generate();
 }
-function useExample(fieldValueQuaternary) {
-  __state.prompt = fieldValueQuaternary;
+function useExample(fieldValue) {
+  __state.prompt = fieldValue;
 }
 function copyResult() {
-  var componentInstanceTertiary = __state,
+  var componentInstance = __state,
     displayResultValue = __state.displayResult;
   if (displayResultValue) {
-    var handleActionTertiary = function () {
+    var handleAction = function () {
         return __message.success("已复制到剪贴板");
       },
-      handleActionQuaternary = function () {
+      handleAction2 = function () {
         var createElementValue = document.createElement("textarea");
         createElementValue.value = displayResultValue;
         createElementValue.style.position = "fixed";
@@ -696,29 +696,29 @@ function copyResult() {
         createElementValue.select();
         try {
           document.execCommand("copy");
-          handleActionTertiary();
-        } catch (currentFieldValueTertiary: DynamicValue) {
+          handleAction();
+        } catch (fieldValue) {
           __message.error("复制失败，请手动选择内容复制");
         }
         document.body.removeChild(createElementValue);
       };
-    navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(displayResultValue).then(handleActionTertiary).catch(handleActionQuaternary) : handleActionQuaternary();
+    navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(displayResultValue).then(handleAction).catch(handleAction2) : handleAction2();
   }
 }
 function loadDevices() {
   return airequestMod.loadDevices.apply(__state, arguments as DynamicValue);
 }
-function onDevicesChange(fieldValueQuinary) {
-  __state.selectedDevices = Array.isArray(fieldValueQuinary) ? fieldValueQuinary : [];
+function onDevicesChange(fieldValue) {
+  __state.selectedDevices = Array.isArray(fieldValue) ? fieldValue : [];
   __state.loadDataPoints();
 }
-function onPointsChange(fieldValueSenary) {
-  __state.selectedPoints = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
+function onPointsChange(fieldValue) {
+  __state.selectedPoints = Array.isArray(fieldValue) ? fieldValue : [];
 }
 function loadDataPoints() {
   return airequestMod.loadDataPoints.apply(__state, arguments as DynamicValue);
 }
-function detectRange(fieldValueSeptenary) {
+function detectRange(fieldValue) {
   return aianalysisMod.detectRange.apply(__state, arguments as DynamicValue);
 }
 function autoMatchPoints(indexOfValue) {
@@ -730,7 +730,7 @@ function rerunAnalysis() {
 function runAnalysis() {
   return aianalysisMod.runAnalysis.apply(__state, arguments as DynamicValue);
 }
-function buildAnalysis(forEachValueSecondary, forEachValueTertiary, textPayload) {
+function buildAnalysis(forEachValue, forEachValue2, textPayload) {
   return aianalysisMod.buildAnalysis.apply(__state, arguments as DynamicValue);
 }
 function fetchDataSources() {
@@ -745,13 +745,13 @@ function flowPromptField(componentValue) {
 function generate() {
   return airequestMod.generate.apply(__state, arguments as DynamicValue);
 }
-function parseJsonResult(fieldValueOctonary) {
+function parseJsonResult(fieldValue) {
   return aiflowplanMod.parseJsonResult.apply(__state, arguments as DynamicValue);
 }
 function applyParsedFlow() {
   return aiflowplanMod.applyParsedFlow.apply(__state, arguments as DynamicValue);
 }
-function validateFlowDsl(fieldValueNonary) {
+function validateFlowDsl(fieldValue) {
   return aiflowplanMod.validateFlowDsl.apply(__state, arguments as DynamicValue);
 }
 function isFlowPlaceholder(someValue) {
@@ -760,7 +760,7 @@ function isFlowPlaceholder(someValue) {
 function applyFlow() {
   return aiflowplanMod.applyFlow.apply(__state, arguments as DynamicValue);
 }
-function parseScene(fieldValueDenary) {
+function parseScene(fieldValue) {
   return aisceneplanMod.parseScene.apply(__state, arguments as DynamicValue);
 }
 function validate2DScene(layerValue) {
@@ -772,7 +772,7 @@ function applyParsedScene() {
 function apply2D() {
   return aisceneplanMod.apply2D.apply(__state, arguments as DynamicValue);
 }
-function createAndOpen2D(layerValueSecondary) {
+function createAndOpen2D(layerValue) {
   return aisceneplanMod.createAndOpen2D.apply(__state, arguments as DynamicValue);
 }
 function export2DJson() {
@@ -784,13 +784,13 @@ function choiceImportFile() {
 function import2DJson(event) {
   return aisceneplanMod.import2DJson.apply(__state, arguments as DynamicValue);
 }
-function fetchDefaultPageId(fieldValueAuxiliary) {
+function fetchDefaultPageId(fieldValue) {
   return airequestMod.fetchDefaultPageId.apply(__state, arguments as DynamicValue);
 }
 function apply3D() {
   return aisceneplanMod.apply3D.apply(__state, arguments as DynamicValue);
 }
-function validate3DScene(sceneValueTertiary) {
+function validate3DScene(sceneValue) {
   return aisceneplanMod.validate3DScene.apply(__state, arguments as DynamicValue);
 }
 function goWorkbench() {

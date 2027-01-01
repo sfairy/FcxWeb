@@ -1,4 +1,4 @@
-// Package ethernetip —— ISMServer 逆向还原（Client.go）。
+// Package ethernetip —— FcxWeb 逆向还原（Client.go）。
 // EtherNet/IP：TCP 44818 封装层（EIP 头）+ CIP 读写服务编解码。
 package ethernetip
 

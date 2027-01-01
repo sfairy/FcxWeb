@@ -1,4 +1,4 @@
-// Package iec104 —— ISMServer 逆向还原（Iec104Protocol.go）。
+// Package iec104 —— FcxWeb 逆向还原（Iec104Protocol.go）。
 //
 // 依据 legacy/analysis/symbols.json：包级提供采集通道生命周期（Iec104GatherStart /
 // IEC104CloseChan / resetIEC104Chan / isChanClose / waitForGather）、命令解析

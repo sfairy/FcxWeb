@@ -1,4 +1,4 @@
-// Package opcua —— ISMServer 逆向还原（opcuaPthRead.go）。
+// Package opcua —— FcxWeb 逆向还原（opcuaPthRead.go）。
 //
 // 依据 legacy/analysis/symbols.json：OpcuaCtl 提供设备初始化、证书初始化、会话连接
 // （ApplicationURI / SecurityFromEndpoint / AuthUsername|Certificate|Anonymous /
@@ -115,7 +115,7 @@ func (opcuaCtl *OpcuaCtl) InitOPCUACert(dir, appName string) (string, string, er
 		return "", "", err
 	}
 	if appName == "" {
-		appName = "ISMClient"
+		appName = "FcxWebClient"
 	}
 	sn, err := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 64))
 	if err != nil {
@@ -124,7 +124,7 @@ func (opcuaCtl *OpcuaCtl) InitOPCUACert(dir, appName string) (string, string, er
 	tmpl := x509.Certificate{
 		SerialNumber: sn,
 		Subject: pkix.Name{
-			Organization: []string{"ISM"},
+			Organization: []string{"FcxWeb"},
 			CommonName:   appName,
 		},
 		NotBefore:             time.Now().Add(-time.Hour),

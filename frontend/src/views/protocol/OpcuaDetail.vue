@@ -175,84 +175,84 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __state;
-  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
-    if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
-      var layerValue = responseSecondary.data.layer;
+    componentInstance = __state;
+  displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+    if (componentInstance.displayPageList = [], response.data.code == 0) {
+      var layerValue = response.data.layer;
       if (!Array.isArray(layerValue)) layerValue = [];
-      if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-        var resultRecordSecondary: DynamicValue = {};
-        resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
-        resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
-        resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
-        resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
-        componentInstanceSecondary.displayPageList.push(resultRecordSecondary);
+      if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+        var resultRecord = {};
+        resultRecord.label = layerValue[numericValue].PageName;
+        resultRecord.value = layerValue[numericValue].PageId;
+        resultRecord.pageType = layerValue[numericValue].PageType;
+        resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+        componentInstance.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function getSingleModelDetail() {
-  var componentInstanceTertiary = __state,
+  var componentInstance = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: __state.$route.params.uid
     };
   __state.messageShowLoad = true;
-  snmpApi.snmpmodelget(uuidRecord).then(function (responseTertiary?: DynamicValue) {
-    componentInstanceTertiary.GetDisplayPage(responseTertiary.data.data.configUid);
-    componentInstanceTertiary.messageShowLoad = false;
-    componentInstanceTertiary.modbusConnectType = responseTertiary.data.data.modbusConnectType;
-    componentInstanceTertiary.form.setFieldsValue({
-      name: responseTertiary.data.data.name,
-      dec: responseTertiary.data.data.dec,
-      configurationModel: responseTertiary.data.data.configUid,
-      configurationPageUUID: responseTertiary.data.data.PageUUID,
-      gatherNumber: String(responseTertiary.data.data.gatherNumber == null ? "" : responseTertiary.data.data.gatherNumber),
-      opcuaConnectType: String(responseTertiary.data.data.OPCUAConnectType == null ? "" : responseTertiary.data.data.OPCUAConnectType),
-      SecurityPolicy: String(responseTertiary.data.data.OPCUASecurityPolicies == null ? "" : responseTertiary.data.data.OPCUASecurityPolicies),
-      SecurityModes: String(responseTertiary.data.data.OPCUASecurityModes == null ? "" : responseTertiary.data.data.OPCUASecurityModes),
-      Authentication: String(responseTertiary.data.data.OPCUAAuthModes == null ? "" : responseTertiary.data.data.OPCUAAuthModes)
+  snmpApi.snmpmodelget(uuidRecord).then(function (response) {
+    componentInstance.GetDisplayPage(response.data.data.configUid);
+    componentInstance.messageShowLoad = false;
+    componentInstance.modbusConnectType = response.data.data.modbusConnectType;
+    componentInstance.form.setFieldsValue({
+      name: response.data.data.name,
+      dec: response.data.data.dec,
+      configurationModel: response.data.data.configUid,
+      configurationPageUUID: response.data.data.PageUUID,
+      gatherNumber: String(response.data.data.gatherNumber == null ? "" : response.data.data.gatherNumber),
+      opcuaConnectType: String(response.data.data.OPCUAConnectType == null ? "" : response.data.data.OPCUAConnectType),
+      SecurityPolicy: String(response.data.data.OPCUASecurityPolicies == null ? "" : response.data.data.OPCUASecurityPolicies),
+      SecurityModes: String(response.data.data.OPCUASecurityModes == null ? "" : response.data.data.OPCUASecurityModes),
+      Authentication: String(response.data.data.OPCUAAuthModes == null ? "" : response.data.data.OPCUAAuthModes)
     });
-    componentInstanceTertiary.Authentication = responseTertiary.data.data.OPCUAAuthModes;
+    componentInstance.Authentication = response.data.data.OPCUAAuthModes;
     setTimeout(function () {
-      responseTertiary.data.data.OPCUAAuthModes == 2 ? componentInstanceTertiary.form.setFieldsValue({
-        AuthenticationUser: responseTertiary.data.data.OPCUAConnectUserName,
-        AuthenticationPassword: responseTertiary.data.data.OPCUAConnectPassword
-      }) : responseTertiary.data.data.OPCUAAuthModes == 3 && componentInstanceTertiary.form.setFieldsValue({
-        CertificatePath: responseTertiary.data.data.OPCUACertificatePath,
-        CertificatePrivateKey: responseTertiary.data.data.OPCUAPrivateKeyPath
+      response.data.data.OPCUAAuthModes == 2 ? componentInstance.form.setFieldsValue({
+        AuthenticationUser: response.data.data.OPCUAConnectUserName,
+        AuthenticationPassword: response.data.data.OPCUAConnectPassword
+      }) : response.data.data.OPCUAAuthModes == 3 && componentInstance.form.setFieldsValue({
+        CertificatePath: response.data.data.OPCUACertificatePath,
+        CertificatePrivateKey: response.data.data.OPCUAPrivateKeyPath
       });
     }, 500);
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuaternary = __state;
+  var componentInstance = __state;
   event.preventDefault();
-  var componentInstanceQuinary = __state;
-  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
-    if (!currentFieldValue) {
-      componentInstanceQuaternary.messageShowLoad = true;
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
-        uuid: componentInstanceQuaternary.$route.params.uid,
+  var componentInstance2 = __state;
+  __state.form.validateFields(function (fieldValue) {
+    if (!fieldValue) {
+      componentInstance.messageShowLoad = true;
+      var uuidRecord = {
+        uuid: componentInstance.$route.params.uid,
         data: {
-          name: componentInstanceQuaternary.form.getFieldValue("name"),
-          dec: componentInstanceQuaternary.form.getFieldValue("dec"),
-          configUid: componentInstanceQuaternary.form.getFieldValue("configurationModel"),
-          PageUUID: componentInstanceQuaternary.form.getFieldValue("configurationPageUUID"),
+          name: componentInstance.form.getFieldValue("name"),
+          dec: componentInstance.form.getFieldValue("dec"),
+          configUid: componentInstance.form.getFieldValue("configurationModel"),
+          PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
           type: 3,
-          gatherNumber: parseInt(componentInstanceQuaternary.form.getFieldValue("gatherNumber")),
-          OPCUAConnectType: parseInt(componentInstanceQuaternary.form.getFieldValue("opcuaConnectType")),
-          OPCUASecurityPolicies: parseInt(componentInstanceQuaternary.form.getFieldValue("SecurityPolicy")),
-          OPCUASecurityModes: parseInt(componentInstanceQuaternary.form.getFieldValue("SecurityModes")),
-          OPCUAAuthModes: parseInt(componentInstanceQuaternary.form.getFieldValue("Authentication"))
+          gatherNumber: parseInt(componentInstance.form.getFieldValue("gatherNumber")),
+          OPCUAConnectType: parseInt(componentInstance.form.getFieldValue("opcuaConnectType")),
+          OPCUASecurityPolicies: parseInt(componentInstance.form.getFieldValue("SecurityPolicy")),
+          OPCUASecurityModes: parseInt(componentInstance.form.getFieldValue("SecurityModes")),
+          OPCUAAuthModes: parseInt(componentInstance.form.getFieldValue("Authentication"))
         }
       };
-      uuidRecordSecondary.data.OPCUAAuthModes == 2 ? (uuidRecordSecondary.data.OPCUAConnectUserName = componentInstanceQuaternary.form.getFieldValue("AuthenticationUser"), uuidRecordSecondary.data.OPCUAConnectPassword = componentInstanceQuaternary.form.getFieldValue("AuthenticationPassword")) : uuidRecordSecondary.data.OPCUAAuthModes == 3 && (uuidRecordSecondary.data.OPCUACertificatePath = componentInstanceQuaternary.form.getFieldValue("CertificatePath"), uuidRecordSecondary.data.OPCUAPrivateKeyPath = componentInstanceQuaternary.form.getFieldValue("CertificatePrivateKey"));
-      opcuaApi.opcuaModelEdit(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
-        componentInstanceQuinary.messageShowLoad = false;
-        responseQuaternary.data.code == 200 ? __message.success(componentInstanceQuinary.$t("dataModel.editSuccess"), 3) : __message.error(componentInstanceQuinary.$t("dataModel.editFailed"), 3);
+      uuidRecord.data.OPCUAAuthModes == 2 ? (uuidRecord.data.OPCUAConnectUserName = componentInstance.form.getFieldValue("AuthenticationUser"), uuidRecord.data.OPCUAConnectPassword = componentInstance.form.getFieldValue("AuthenticationPassword")) : uuidRecord.data.OPCUAAuthModes == 3 && (uuidRecord.data.OPCUACertificatePath = componentInstance.form.getFieldValue("CertificatePath"), uuidRecord.data.OPCUAPrivateKeyPath = componentInstance.form.getFieldValue("CertificatePrivateKey"));
+      opcuaApi.opcuaModelEdit(uuidRecord).then(function (response) {
+        componentInstance2.messageShowLoad = false;
+        response.data.code == 200 ? __message.success(componentInstance2.$t("dataModel.editSuccess"), 3) : __message.error(componentInstance2.$t("dataModel.editFailed"), 3);
       }).catch(function () {
-        componentInstanceQuinary.messageShowLoad = false;
-        __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
+        componentInstance2.messageShowLoad = false;
+        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     }
   });

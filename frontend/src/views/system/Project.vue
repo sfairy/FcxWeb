@@ -231,14 +231,14 @@ const projects = __ref(undefined);
 const SystemDynamicUrl = __computed(function () {
   return __state.$store.state.setting.SystemDynamicUrl;
 });
-function getI18nUserName(currentFieldValue) {
+function getI18nUserName(fieldValue) {
   var itemRecord: Record<string, DynamicValue> = {
     "超级管理员": "project.SuperAdmin",
     "超級管理員": "project.SuperAdmin",
     "Super Administrator": "project.SuperAdmin",
     "Super Admin": "project.SuperAdmin"
   };
-  return itemRecord[currentFieldValue] ? __state.$t(itemRecord[currentFieldValue]) : currentFieldValue;
+  return itemRecord[fieldValue] ? __state.$t(itemRecord[fieldValue]) : fieldValue;
 }
 function openAddProject() {
   var componentInstance = __state;
@@ -254,7 +254,7 @@ function selectImportProject() {
   __state.$refs.projectImportInput && (__state.$refs.projectImportInput.value = "", __state.$refs.projectImportInput.click());
 }
 function ImportProject(event) {
-  var componentInstanceSecondary = __state,
+  var componentInstance = __state,
     selectedValue = event.target.files && event.target.files[0];
   if (selectedValue) {
     if (/\.proj$/i.test(selectedValue.name)) {
@@ -262,11 +262,11 @@ function ImportProject(event) {
       formData.append("file", selectedValue);
       __state.importingProject = true;
       projectApi.importProject(formData).then(function (response?: DynamicValue) {
-        response.data && response.data.code === 0 ? (__message.success(componentInstanceSecondary.$t("project.ImportProject") + " success", 3), componentInstanceSecondary.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
+        response.data && response.data.code === 0 ? (__message.success(componentInstance.$t("project.ImportProject") + " success", 3), componentInstance.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(componentInstance.$t("project.ImportProject") + " failed", 3);
       }).catch(function () {
-        __message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
+        __message.error(componentInstance.$t("project.ImportProject") + " failed", 3);
       }).finally(function () {
-        componentInstanceSecondary.importingProject = false;
+        componentInstance.importingProject = false;
       });
     } else __message.error(__state.$t("project.ImportProject") + " failed");
   }
@@ -280,11 +280,11 @@ function GoProject(fieldValue) {
 function editProject(entryValue, recordItem) {
   __state.projectVisible = true;
   __state.isEditStatus = 1;
-  var componentInstanceTertiary = __state;
+  var componentInstance = __state;
   __state.editProjectUUid = recordItem.uuid;
   __nextTick(function () {
-    componentInstanceTertiary.textAreValue = recordItem.description;
-    componentInstanceTertiary.AddModelForm.setFieldsValue({
+    componentInstance.textAreValue = recordItem.description;
+    componentInstance.AddModelForm.setFieldsValue({
       ProjectName: recordItem.name,
       ProjectIndustry: recordItem.industry,
       description: recordItem.description
@@ -305,11 +305,11 @@ function closeExportProject() {
   __state.exportVisible = false;
   __state.exportProjectItem = null;
 }
-function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function ExportProject() {
   var exportProjectItemValue = __state.exportProjectItem;
   if (exportProjectItemValue) {
     if (__state.exportOptions.password) {
-      var componentInstanceQuaternary = __state,
+      var componentInstance = __state,
         uuidRecord: Record<string, DynamicValue> = {
           uuid: exportProjectItemValue.uuid,
           password: computedValue(__state.exportOptions.password),
@@ -323,57 +323,57 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
         key: textPayload,
         duration: 0
       });
-      projectApi.exportProject(uuidRecord).then(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(responseSecondary?: DynamicValue) {
-          var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
+      projectApi.exportProject(uuidRecord).then(function () {
+        var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(response) {
+          var localValue: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4;
           return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
             for (;;) switch (prevValue.prev = prevValue.next) {
               case 0:
-                if (!(responseSecondary.data && responseSecondary.data.type && responseSecondary.data.type.indexOf("application/json") > -1)) {
+                if (!(response.data && response.data.type && response.data.type.indexOf("application/json") > -1)) {
                   prevValue.next = 8;
                   break;
                 }
-                return prevValue.next = 3, responseSecondary.data.text();
+                return prevValue.next = 3, response.data.text();
               case 3:
                 localValue = prevValue.sent;
-                currentFieldValueSecondary = {};
+                fieldValue = {};
                 try {
-                  currentFieldValueSecondary = JSON.parse(localValue);
-                } catch (currentFieldValueSenary: DynamicValue) {
-                  currentFieldValueSecondary = {};
+                  fieldValue = JSON.parse(localValue);
+                } catch (fieldValue) {
+                  fieldValue = {};
                 }
-                return -10 === currentFieldValueSecondary.code ? __message.error({
-                  content: componentInstanceQuaternary.$t("project.ExportPasswordError"),
+                return -10 === fieldValue.code ? __message.error({
+                  content: componentInstance.$t("project.ExportPasswordError"),
                   key: textPayload,
                   duration: 3
                 }) : __message.error({
-                  content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
+                  content: componentInstance.$t("project.ExportProject") + " failed",
                   key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
               case 8:
-                if ((currentFieldValueTertiary = new Blob([responseSecondary.data], {
+                if ((fieldValue2 = new Blob([response.data], {
                   type: "application/octet-stream"
                 })).size !== 0) {
                   prevValue.next = 12;
                   break;
                 }
                 return __message.error({
-                  content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
+                  content: componentInstance.$t("project.ExportProject") + " failed",
                   key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
               case 12:
-                currentFieldValueQuaternary = window.URL.createObjectURL(currentFieldValueTertiary);
-                (currentFieldValueQuinary = document.createElement("a")).href = currentFieldValueQuaternary;
-                currentFieldValueQuinary.download = "".concat(exportProjectItemValue.name || "project", ".proj");
-                document.body.appendChild(currentFieldValueQuinary);
-                currentFieldValueQuinary.click();
-                document.body.removeChild(currentFieldValueQuinary);
-                window.URL.revokeObjectURL(currentFieldValueQuaternary);
-                componentInstanceQuaternary.exportVisible = false;
+                fieldValue3 = window.URL.createObjectURL(fieldValue2);
+                (fieldValue4 = document.createElement("a")).href = fieldValue3;
+                fieldValue4.download = "".concat(exportProjectItemValue.name || "project", ".proj");
+                document.body.appendChild(fieldValue4);
+                fieldValue4.click();
+                document.body.removeChild(fieldValue4);
+                window.URL.revokeObjectURL(fieldValue3);
+                componentInstance.exportVisible = false;
                 __message.success({
-                  content: componentInstanceQuaternary.$t("project.ExportProject") + " success",
+                  content: componentInstance.$t("project.ExportProject") + " success",
                   key: textPayload,
                   duration: 3
                 });
@@ -383,45 +383,45 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
             }
           }, resolveValue);
         }));
-        return function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+        return function (inputValue?: DynamicValue) {
           return resolvedValue.apply(__state, arguments as DynamicValue);
         };
       }()).catch(function () {
         __message.error({
-          content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
+          content: componentInstance.$t("project.ExportProject") + " failed",
           key: textPayload,
           duration: 3
         });
       }).finally(function () {
-        componentInstanceQuaternary.exportingProject = false;
+        componentInstance.exportingProject = false;
       });
     } else __message.warning(__state.$t("project.ExportPasswordRequired"), 3);
   }
 }
 function delProject(resultValue, recordData) {
-  var componentInstanceQuinary = __state;
+  var componentInstance = __state;
   __confirm({
     title: recordData.name,
-    content: componentInstanceQuinary.$t("project.DelProjectTips"),
-    okText: componentInstanceQuinary.$t("displayModel.ConfirmOk"),
+    content: componentInstance.$t("project.DelProjectTips"),
+    okText: componentInstance.$t("displayModel.ConfirmOk"),
     onOk: function () {
       __message.loading({
         content: "Loading...",
         loadingKey: textPayload,
         duration: 0
       });
-      var uuidRecordSecondary: Record<string, DynamicValue> = {
+      var uuidRecord = {
         uuid: recordData.uuid
       };
-      projectApi.deleteProject(uuidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 200 ? (componentInstanceQuinary.GetProjectList(), __message.success(componentInstanceQuinary.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
+      projectApi.deleteProject(uuidRecord).then(function (response) {
+        response.data.code == 200 ? (componentInstance.GetProjectList(), __message.success(componentInstance.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
           __message.destroy();
-        }, 300)) : (__message.error(componentInstanceQuinary.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
+        }, 300)) : (__message.error(componentInstance.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
           __message.destroy();
         }, 300));
       });
     },
-    cancelText: componentInstanceQuinary.$t("displayModel.ConfirmCancel"),
+    cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
     onCancel: function () {}
   });
 }
@@ -429,55 +429,55 @@ function doAddProject(cellValue) {
   __state.isEditStatus == 0 ? __state.addProjectModel(cellValue) : __state.editProjectModel(cellValue);
 }
 function editProjectModel(eventInfo) {
-  var componentInstanceSenary = __state,
-    componentInstanceSeptenary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   eventInfo.preventDefault();
   __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
-      componentInstanceSeptenary.OptLoading = true;
-      var uuidRecordTertiary: Record<string, DynamicValue> = {
-        uuid: componentInstanceSeptenary.editProjectUUid,
+      componentInstance2.OptLoading = true;
+      var uuidRecord = {
+        uuid: componentInstance2.editProjectUUid,
         data: {
-          name: componentInstanceSenary.AddModelForm.getFieldValue("ProjectName"),
-          industry: parseInt(componentInstanceSenary.AddModelForm.getFieldValue("ProjectIndustry")),
-          description: componentInstanceSenary.AddModelForm.getFieldValue("description")
+          name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
+          industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
+          description: componentInstance.AddModelForm.getFieldValue("description")
         }
       };
-      projectApi.editProject(uuidRecordTertiary).then(function (responseQuaternary?: DynamicValue) {
-        componentInstanceSeptenary.OptLoading = false;
-        responseQuaternary.data.code == 200 ? (componentInstanceSeptenary.GetProjectList(), componentInstanceSeptenary.projectVisible = false, __message.success(componentInstanceSeptenary.$t("project.ProjectEditSuccess"), 3)) : __message.error(componentInstanceSeptenary.$t("project.ProjectEditFailed"), 3);
+      projectApi.editProject(uuidRecord).then(function (response) {
+        componentInstance2.OptLoading = false;
+        response.data.code == 200 ? (componentInstance2.GetProjectList(), componentInstance2.projectVisible = false, __message.success(componentInstance2.$t("project.ProjectEditSuccess"), 3)) : __message.error(componentInstance2.$t("project.ProjectEditFailed"), 3);
       });
     }
   });
 }
 function addProjectModel(eventPayload) {
-  var componentInstanceOctonary = __state,
-    componentInstanceNonary = __state;
+  var componentInstance = __state,
+    componentInstance2 = __state;
   eventPayload.preventDefault();
   __state.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
     if (!payloadValue) {
-      componentInstanceNonary.OptLoading = true;
+      componentInstance2.OptLoading = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstanceOctonary.AddModelForm.getFieldValue("ProjectName"),
-        industry: parseInt(componentInstanceOctonary.AddModelForm.getFieldValue("ProjectIndustry")),
-        description: componentInstanceOctonary.AddModelForm.getFieldValue("description")
+        name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
+        industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
+        description: componentInstance.AddModelForm.getFieldValue("description")
       };
-      projectApi.addProject(entityRecord).then(function (responseQuinary?: DynamicValue) {
-        componentInstanceNonary.OptLoading = false;
-        responseQuinary.data.code == 4002 ? (componentInstanceNonary.GetProjectList(), componentInstanceNonary.projectVisible = false, __message.success(componentInstanceNonary.$t("project.ProjectAddSuccess"), 3)) : __message.error(componentInstanceNonary.$t("project.ProjectAddFailed"), 3);
+      projectApi.addProject(entityRecord).then(function (response) {
+        componentInstance2.OptLoading = false;
+        response.data.code == 4002 ? (componentInstance2.GetProjectList(), componentInstance2.projectVisible = false, __message.success(componentInstance2.$t("project.ProjectAddSuccess"), 3)) : __message.error(componentInstance2.$t("project.ProjectAddFailed"), 3);
       });
     }
   });
 }
 function GetProjectList() {
-  var componentInstanceDenary = __state;
-  componentInstanceDenary.loading = true;
+  var componentInstance = __state;
+  componentInstance.loading = true;
   __state.projects = [];
-  projectApi.getProjectList().then(function (responseSenary?: DynamicValue) {
-    componentInstanceDenary.loading = false;
-    responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceDenary.projects = [] : componentInstanceDenary.projects = responseSenary.data.list);
+  projectApi.getProjectList().then(function (response) {
+    componentInstance.loading = false;
+    response.data.code == 0 && (null == response.data.list ? componentInstance.projects = [] : componentInstance.projects = response.data.list);
   }).finally(function () {
-    componentInstanceDenary.loading = false;
+    componentInstance.loading = false;
   });
 }
 function formatDate(itemValue) {

@@ -106,9 +106,9 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     return __state.debugResponse ? __state.formatDebugValue(__state.debugResponse) : "";
   });
   const debugSelectedInput = __computed(function () {
-    var componentInstanceSecondary = __state;
+    var componentInstance = __state;
     return __state.debugInputs.find(function (entryItem?: Value) {
-      return entryItem.key === componentInstanceSecondary.debugInputKey;
+      return entryItem.key === componentInstance.debugInputKey;
     }) || null;
   });
   const debugSelectedPayload = __computed(function () {
@@ -122,74 +122,74 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     } : null;
   });
   const debugSelectedPreview = __computed(function () {
-    var debugSelectedInputValueSecondary = __state.debugSelectedInput;
-    return debugSelectedInputValueSecondary ? ["historyData", "historyAlarm"].includes(debugSelectedInputValueSecondary.sourceType) ? {
-      sourceNodeId: debugSelectedInputValueSecondary.nodeId,
-      configuration: debugSelectedInputValueSecondary.queryConfiguration
+    var debugSelectedInputValue = __state.debugSelectedInput;
+    return debugSelectedInputValue ? ["historyData", "historyAlarm"].includes(debugSelectedInputValue.sourceType) ? {
+      sourceNodeId: debugSelectedInputValue.nodeId,
+      configuration: debugSelectedInputValue.queryConfiguration
     } : __state.debugSelectedPayload : null;
   });
   const debugTraceGroups = __computed(function () {
     var itemList: Value[] = [];
-    return (__state.debugEvents || []).forEach(function (entryItemSecondary?: Value) {
-      var normalizedText = String(entryItemSecondary.flowType || "").toUpperCase();
+    return (__state.debugEvents || []).forEach(function (entryItem) {
+      var normalizedText = String(entryItem.flowType || "").toUpperCase();
       if ("IN" !== normalizedText) {
-        for (var literalValue: Value = null, computedValue = itemList.length - 1; computedValue >= 0; computedValue -= 1) if (itemList[computedValue].nodeId === entryItemSecondary.nodeId && !itemList[computedValue].output) {
+        for (var literalValue: Value = null, computedValue = itemList.length - 1; computedValue >= 0; computedValue -= 1) if (itemList[computedValue].nodeId === entryItem.nodeId && !itemList[computedValue].output) {
           literalValue = itemList[computedValue];
           break;
         }
         literalValue || (literalValue = {
-          nodeId: entryItemSecondary.nodeId,
+          nodeId: entryItem.nodeId,
           input: null,
           output: null,
           logs: [],
           relation: "",
           error: ""
         }, itemList.push(literalValue));
-        "OUT" === normalizedText ? (literalValue.output = entryItemSecondary, literalValue.relation = entryItemSecondary.relation || "") : literalValue.logs.push(entryItemSecondary);
-        entryItemSecondary.error && (literalValue.error = entryItemSecondary.error);
+        "OUT" === normalizedText ? (literalValue.output = entryItem, literalValue.relation = entryItem.relation || "") : literalValue.logs.push(entryItem);
+        entryItem.error && (literalValue.error = entryItem.error);
       } else itemList.push({
-        nodeId: entryItemSecondary.nodeId,
-        input: entryItemSecondary,
+        nodeId: entryItem.nodeId,
+        input: entryItem,
         output: null,
         logs: [],
         relation: "",
-        error: entryItemSecondary.error || ""
+        error: entryItem.error || ""
       });
     }), itemList;
   });
   const deviceDataBindingNode = __computed(function () {
-    return ["ism/deviceInput", "ism/deviceOutput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/writeAndConfirm", "ism/deviceStatusInput", "ism/staleDetector", "ism/derivedDataOutput", "ism/alarmAction", "ism/historyStats"].includes(__state.nodeForm.type);
+    return ["fcxweb/deviceInput", "fcxweb/deviceOutput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/writeAndConfirm", "fcxweb/deviceStatusInput", "fcxweb/staleDetector", "fcxweb/derivedDataOutput", "fcxweb/alarmAction", "fcxweb/historyStats"].includes(__state.nodeForm.type);
   });
   const deviceDataMultiSelect = __computed(function () {
-    return ["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"].includes(__state.nodeForm.type);
+    return ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/staleDetector", "fcxweb/historyStats"].includes(__state.nodeForm.type);
   });
   const deviceOnlyBindingNode = __computed(function () {
-    return "ism/deviceStatusInput" === __state.nodeForm.type;
+    return "fcxweb/deviceStatusInput" === __state.nodeForm.type;
   });
   const selectedNodeIsEndpoint = __computed(function () {
     return Boolean(__state.selectedNode && "ec" === (__state.selectedNode.getData() || {}).componentKind);
   });
   const flowRuleChainOptions = __computed(function () {
-    return (__state.flows || []).map(function (entryItemTertiary?: Value) {
-      var selectedValue = entryItemTertiary.AdditionalInfo || entryItemTertiary.additionalInfo || {},
+    return (__state.flows || []).map(function (entryItem) {
+      var selectedValue = entryItem.AdditionalInfo || entryItem.additionalInfo || {},
         inputSchemaValue = selectedValue.inputSchema;
       return {
-        value: entryItemTertiary.FlowUuid,
-        label: entryItemTertiary.Name || entryItemTertiary.FlowUuid,
-        description: entryItemTertiary.Description || selectedValue.description || "",
+        value: entryItem.FlowUuid,
+        label: entryItem.Name || entryItem.FlowUuid,
+        description: entryItem.Description || selectedValue.description || "",
         parameters: "string" == typeof inputSchemaValue ? inputSchemaValue : inputSchemaValue ? JSON.stringify(inputSchemaValue, null, 2) : "{}"
       };
     });
   });
   const flowNodeOptions = __computed(function () {
-    var componentInstanceTertiary = __state;
-    return __state.graph ? __state.graph.getNodes().filter(function (entryItemQuaternary?: Value) {
-      return !componentInstanceTertiary.selectedNode || entryItemQuaternary.id !== componentInstanceTertiary.selectedNode.id;
-    }).map(function (entryItemQuinary?: Value) {
-      var selectedValueSecondary = entryItemQuinary.getData() || {};
+    var componentInstance = __state;
+    return __state.graph ? __state.graph.getNodes().filter(function (entryItem) {
+      return !componentInstance.selectedNode || entryItem.id !== componentInstance.selectedNode.id;
+    }).map(function (entryItem) {
+      var endpointMap = entryItem.getData() || {};
       return {
-        value: entryItemQuinary.id,
-        label: selectedValueSecondary.name || selectedValueSecondary.type || entryItemQuinary.id
+        value: entryItem.id,
+        label: endpointMap.name || endpointMap.type || entryItem.id
       };
     }) : [];
   });
@@ -200,45 +200,45 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     return routerFormValue.from && routerFormValue.from.path && routerFormValue.from.path.name && secondaryUuidList.push(routerFormValue.from.path), secondaryUuidList;
   });
   const nodePrimaryRefField = __computed(function () {
-    return (__state.nodeForm.fields || []).find(function (entryItemSenary?: Value) {
-      return entryItemSenary && "primary" === entryItemSenary.ref;
+    return (__state.nodeForm.fields || []).find(function (entryItem) {
+      return entryItem && "primary" === entryItem.ref;
     }) || null;
   });
   const nodeRefMode = __computed(function () {
     var nodePrimaryRefFieldValue = __state.nodePrimaryRefField,
-      selectedValueTertiary = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
-    return selectedValueTertiary && String(selectedValueTertiary).startsWith("ref://") ? "shared" : "custom";
+      selectedValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
+    return selectedValue && String(selectedValue).startsWith("ref://") ? "shared" : "custom";
   });
   const sharedRefId = __computed(function () {
-    var nodePrimaryRefFieldValueSecondary = __state.nodePrimaryRefField,
-      selectedValueQuaternary = nodePrimaryRefFieldValueSecondary && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValueSecondary.name];
-    return selectedValueQuaternary && String(selectedValueQuaternary).startsWith("ref://") ? String(selectedValueQuaternary).slice(6) : "";
+    var nodePrimaryRefFieldValue = __state.nodePrimaryRefField,
+      selectedValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
+    return selectedValue && String(selectedValue).startsWith("ref://") ? String(selectedValue).slice(6) : "";
   });
   const sharedRefOptions = __computed(function () {
-    var nodePrimaryRefFieldValueTertiary = __state.nodePrimaryRefField;
-    if (!nodePrimaryRefFieldValueTertiary) return [];
-    if (Array.isArray(nodePrimaryRefFieldValueTertiary.refCanvasEndpoints) && nodePrimaryRefFieldValueTertiary.refCanvasEndpoints.length) return __state.fieldNodeOptions(nodePrimaryRefFieldValueTertiary);
-    var selectedValueQuinary = nodePrimaryRefFieldValueTertiary.component && nodePrimaryRefFieldValueTertiary.component.options;
-    return Array.isArray(selectedValueQuinary) ? selectedValueQuinary.map(function (entryItemSeptenary?: Value) {
-      return "object" === typeOfValue(entryItemSeptenary) ? entryItemSeptenary : {
-        label: entryItemSeptenary,
-        value: entryItemSeptenary
+    var nodePrimaryRefFieldValue = __state.nodePrimaryRefField;
+    if (!nodePrimaryRefFieldValue) return [];
+    if (Array.isArray(nodePrimaryRefFieldValue.refCanvasEndpoints) && nodePrimaryRefFieldValue.refCanvasEndpoints.length) return __state.fieldNodeOptions(nodePrimaryRefFieldValue);
+    var selectedValue = nodePrimaryRefFieldValue.component && nodePrimaryRefFieldValue.component.options;
+    return Array.isArray(selectedValue) ? selectedValue.map(function (entryItem) {
+      return "object" === typeOfValue(entryItem) ? entryItem : {
+        label: entryItem,
+        value: entryItem
       };
     }) : [];
   });
   const endpointRouterConfiguration = __computed(function () {
-    var selectedValueSenary = __state.nodeForm.routers && __state.nodeForm.routers[0] || {};
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0] || {};
     return {
-      path: selectedValueSenary.from && null != selectedValueSenary.from.path ? selectedValueSenary.from.path : "",
-      params: Array.isArray(selectedValueSenary.params) ? selectedValueSenary.params : []
+      path: selectedValue.from && null != selectedValue.from.path ? selectedValue.from.path : "",
+      params: Array.isArray(selectedValue.params) ? selectedValue.params : []
     };
   });
   const endpointRouteVisible = __computed(function () {
     return Boolean(__state.selectedNodeIsEndpoint && __state.nodeForm.routerForm && !__state.nodeForm.routerForm.hide);
   });
   const endpointRoutePathLabel = __computed(function () {
-    var selectedValueSeptenary = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.path;
-    return __state.fieldText(selectedValueSeptenary || {
+    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.path;
+    return __state.fieldText(selectedValue || {
       name: "path",
       label: "Path"
     }, "label") || "Path";
@@ -250,24 +250,24 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     return __state.endpointRouterConfiguration.params[0] || "POST";
   });
   const endpointFromProcessors = __computed(function () {
-    var selectedValueOctonary = __state.nodeForm.routers && __state.nodeForm.routers[0];
-    return selectedValueOctonary && selectedValueOctonary.from && Array.isArray(selectedValueOctonary.from.processors) ? selectedValueOctonary.from.processors : [];
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+    return selectedValue && selectedValue.from && Array.isArray(selectedValue.from.processors) ? selectedValue.from.processors : [];
   });
   const endpointToProcessors = __computed(function () {
-    var selectedValueNonary = __state.nodeForm.routers && __state.nodeForm.routers[0];
-    return selectedValueNonary && selectedValueNonary.to && Array.isArray(selectedValueNonary.to.processors) ? selectedValueNonary.to.processors : [];
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+    return selectedValue && selectedValue.to && Array.isArray(selectedValue.to.processors) ? selectedValue.to.processors : [];
   });
   const endpointShowFromProcessors = __computed(function () {
-    var selectedValueDenary = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.processors;
-    return Boolean(__state.endpointRouteVisible && (!selectedValueDenary || true !== selectedValueDenary.hide));
+    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.processors;
+    return Boolean(__state.endpointRouteVisible && (!selectedValue || true !== selectedValue.hide));
   });
   const endpointShowToProcessors = __computed(function () {
-    var selectedValueAuxiliary = __state.nodeForm.routerForm && __state.nodeForm.routerForm.to && __state.nodeForm.routerForm.to.processors;
-    return Boolean(__state.endpointRouteVisible && (!selectedValueAuxiliary || true !== selectedValueAuxiliary.hide));
+    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.to && __state.nodeForm.routerForm.to.processors;
+    return Boolean(__state.endpointRouteVisible && (!selectedValue || true !== selectedValue.hide));
   });
   const endpointWait = __computed(function () {
-    var selectedValueAlternate = __state.nodeForm.routers && __state.nodeForm.routers[0];
-    return Boolean(selectedValueAlternate && selectedValueAlternate.to && selectedValueAlternate.to.wait);
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+    return Boolean(selectedValue && selectedValue.to && selectedValue.to.wait);
   });
   const endpointScheduleMessage = __computed(function () {
     return __state.endpointRouterConfiguration.params[0] || "";
@@ -276,87 +276,87 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     return __state.endpointRouterConfiguration.params[1] || "";
   });
   const endpointMcpDescription = __computed(function () {
-    var selectedValueBackup = __state.nodeForm.routers && __state.nodeForm.routers[0];
-    return selectedValueBackup && (Array.isArray(selectedValueBackup.params) && selectedValueBackup.params[0] || selectedValueBackup.from && selectedValueBackup.from.desc || selectedValueBackup.from && selectedValueBackup.from.configuration && selectedValueBackup.from.configuration.description) || "";
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+    return selectedValue && (Array.isArray(selectedValue.params) && selectedValue.params[0] || selectedValue.from && selectedValue.from.desc || selectedValue.from && selectedValue.from.configuration && selectedValue.from.configuration.description) || "";
   });
   const endpointMcpInputSchema = __computed(function () {
-    var selectedValueCached = __state.nodeForm.routers && __state.nodeForm.routers[0];
-    return selectedValueCached && (Array.isArray(selectedValueCached.params) && selectedValueCached.params[1] || selectedValueCached.from && selectedValueCached.from.inputSchema) || "";
+    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+    return selectedValue && (Array.isArray(selectedValue.params) && selectedValue.params[1] || selectedValue.from && selectedValue.from.inputSchema) || "";
   });
   const fieldLabeler = __computed(function () {
-    var componentInstanceQuaternary = __state;
-    return function (fieldValueQuinary?: Value, fieldValueSenary?: Value) {
-      return componentInstanceQuaternary.fieldText(fieldValueQuinary, fieldValueSenary);
+    var componentInstance = __state;
+    return function (fieldValue, fieldValue2) {
+      return componentInstance.fieldText(fieldValue, fieldValue2);
     };
   });
   const fieldOptionLabeler = __computed(function () {
-    var componentInstanceQuinary = __state;
-    return function (fieldValueSeptenary?: Value, fieldValueOctonary?: Value) {
-      return componentInstanceQuinary.fieldOptionText(fieldValueSeptenary, fieldValueOctonary);
+    var componentInstance = __state;
+    return function (fieldValue, fieldValue2) {
+      return componentInstance.fieldOptionText(fieldValue, fieldValue2);
     };
   });
   const deviceDataPointFieldLabel = __computed(function () {
-    var selectedValueCandidate = ({
-      "ism/deviceInput": "inputDataPoint",
-      "ism/deviceOutput": "outputDataPoint",
-      "ism/realtimeAlarm": "alarmDataPoint",
-      "ism/historyData": "historyDataPoint",
-      "ism/historyAlarm": "historyAlarmDataPoint",
-      "ism/deviceStatusInput": "statusDevice",
-      "ism/staleDetector": "staleDataPoint",
-      "ism/historyStats": "historyStatsDataPoint"
+    var selectedValue = ({
+      "fcxweb/deviceInput": "inputDataPoint",
+      "fcxweb/deviceOutput": "outputDataPoint",
+      "fcxweb/realtimeAlarm": "alarmDataPoint",
+      "fcxweb/historyData": "historyDataPoint",
+      "fcxweb/historyAlarm": "historyAlarmDataPoint",
+      "fcxweb/deviceStatusInput": "statusDevice",
+      "fcxweb/staleDetector": "staleDataPoint",
+      "fcxweb/historyStats": "historyStatsDataPoint"
     } as Record<string, Value>)[__state.nodeForm.type] || "targetDataPoint";
-    return __state.$t("FlowManager.".concat(selectedValueCandidate));
+    return __state.$t("FlowManager.".concat(selectedValue));
   });
   const deviceDataPointHelp = __computed(function () {
-    var selectedValueCaptured = ({
-      "ism/deviceInput": "inputDataPointHelp",
-      "ism/deviceOutput": "outputDataPointHelp",
-      "ism/realtimeAlarm": "alarmDataPointHelp",
-      "ism/historyData": "historyDataPointHelp",
-      "ism/historyAlarm": "historyAlarmDataPointHelp",
-      "ism/deviceStatusInput": "statusDeviceHelp",
-      "ism/staleDetector": "staleDataPointHelp",
-      "ism/historyStats": "historyStatsDataPointHelp"
+    var selectedValue = ({
+      "fcxweb/deviceInput": "inputDataPointHelp",
+      "fcxweb/deviceOutput": "outputDataPointHelp",
+      "fcxweb/realtimeAlarm": "alarmDataPointHelp",
+      "fcxweb/historyData": "historyDataPointHelp",
+      "fcxweb/historyAlarm": "historyAlarmDataPointHelp",
+      "fcxweb/deviceStatusInput": "statusDeviceHelp",
+      "fcxweb/staleDetector": "staleDataPointHelp",
+      "fcxweb/historyStats": "historyStatsDataPointHelp"
     } as Record<string, Value>)[__state.nodeForm.type] || "targetDataPointHelp";
-    return __state.$t("FlowManager.".concat(selectedValueCaptured));
+    return __state.$t("FlowManager.".concat(selectedValue));
   });
   const deviceDataPointPlaceholder = __computed(function () {
-    var selectedValueCombined = ({
-      "ism/deviceInput": "selectInputDataPoint",
-      "ism/deviceOutput": "selectOutputDataPoint",
-      "ism/realtimeAlarm": "selectAlarmDataPoint",
-      "ism/historyData": "selectHistoryDataPoint",
-      "ism/historyAlarm": "selectHistoryAlarmDataPoint",
-      "ism/deviceStatusInput": "selectStatusDevice",
-      "ism/staleDetector": "selectStaleDataPoint",
-      "ism/historyStats": "selectHistoryStatsDataPoint"
+    var selectedValue = ({
+      "fcxweb/deviceInput": "selectInputDataPoint",
+      "fcxweb/deviceOutput": "selectOutputDataPoint",
+      "fcxweb/realtimeAlarm": "selectAlarmDataPoint",
+      "fcxweb/historyData": "selectHistoryDataPoint",
+      "fcxweb/historyAlarm": "selectHistoryAlarmDataPoint",
+      "fcxweb/deviceStatusInput": "selectStatusDevice",
+      "fcxweb/staleDetector": "selectStaleDataPoint",
+      "fcxweb/historyStats": "selectHistoryStatsDataPoint"
     } as Record<string, Value>)[__state.nodeForm.type] || "selectTargetDataPoint";
-    return __state.$t("FlowManager.".concat(selectedValueCombined));
+    return __state.$t("FlowManager.".concat(selectedValue));
   });
   const visibleNodeFields = __computed(function () {
-    var componentInstanceSenary = __state,
-      derivedList = (__state.nodeForm.fields || []).filter(function (entryItemOctonary?: Value) {
-        return !entryItemOctonary.hide && componentInstanceSenary.isFieldVisible(entryItemOctonary) && (!componentInstanceSenary.isPrimaryRefField(entryItemOctonary) || "custom" === componentInstanceSenary.nodeRefMode);
+    var componentInstance = __state,
+      derivedList = (__state.nodeForm.fields || []).filter(function (entryItem) {
+        return !entryItem.hide && componentInstance.isFieldVisible(entryItem) && (!componentInstance.isPrimaryRefField(entryItem) || "custom" === componentInstance.nodeRefMode);
       });
-    return __state.deviceDataBindingNode ? derivedList.filter(function (entryItemNonary?: Value) {
-      return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItemNonary.name);
+    return __state.deviceDataBindingNode ? derivedList.filter(function (entryItem) {
+      return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItem.name);
     }) : derivedList;
   });
   const deviceDataPointDisplay = __computed(function () {
-    var componentInstanceSeptenary = __state;
+    var componentInstance = __state;
     if (!__state.deviceDataBindingNode) return "";
-    var selectedValueCompact = __state.nodeForm.additionalInfo || {},
-      selectedValueComputed = selectedValueCompact.deviceDataBinding || selectedValueCompact.deviceOutputBinding || {},
-      selectedValueContextual = Array.isArray(selectedValueComputed.dataPoints) ? selectedValueComputed.dataPoints : [];
-    if (selectedValueComputed.deviceName && selectedValueContextual.length) return "".concat(selectedValueComputed.deviceName, " / ").concat(selectedValueContextual.map(function (entryItemDenary?: Value) {
-      return componentInstanceSeptenary.dataPointName(entryItemDenary.dataName);
+    var selectedValue = __state.nodeForm.additionalInfo || {},
+      selectedValue2 = selectedValue.deviceDataBinding || selectedValue.deviceOutputBinding || {},
+      selectedValue3 = Array.isArray(selectedValue2.dataPoints) ? selectedValue2.dataPoints : [];
+    if (selectedValue2.deviceName && selectedValue3.length) return "".concat(selectedValue2.deviceName, " / ").concat(selectedValue3.map(function (entryItem) {
+      return componentInstance.dataPointName(entryItem.dataName);
     }).filter(Boolean).join("、"));
-    if (selectedValueComputed.deviceName && selectedValueComputed.dataName) return "".concat(selectedValueComputed.deviceName, " / ").concat(__state.dataPointName(selectedValueComputed.dataName));
-    var selectedValueCurrent = __state.nodeForm.configuration || {};
-    return __state.deviceOnlyBindingNode && selectedValueCurrent.deviceUuid ? selectedValueComputed.deviceName || __state.$t("FlowManager.selectedDevice") : selectedValueCurrent.deviceUuid && Array.isArray(selectedValueCurrent.dataUuids) && selectedValueCurrent.dataUuids.length ? __state.$t("FlowManager.selectedDataPoints", {
-      count: selectedValueCurrent.dataUuids.length
-    }) : selectedValueCurrent.deviceUuid && selectedValueCurrent.dataUuid ? __state.$t("FlowManager.selectedDataPoint") : "";
+    if (selectedValue2.deviceName && selectedValue2.dataName) return "".concat(selectedValue2.deviceName, " / ").concat(__state.dataPointName(selectedValue2.dataName));
+    var selectedValue4 = __state.nodeForm.configuration || {};
+    return __state.deviceOnlyBindingNode && selectedValue4.deviceUuid ? selectedValue2.deviceName || __state.$t("FlowManager.selectedDevice") : selectedValue4.deviceUuid && Array.isArray(selectedValue4.dataUuids) && selectedValue4.dataUuids.length ? __state.$t("FlowManager.selectedDataPoints", {
+      count: selectedValue4.dataUuids.length
+    }) : selectedValue4.deviceUuid && selectedValue4.dataUuid ? __state.$t("FlowManager.selectedDataPoint") : "";
   });
   const flowColumns = __computed(function () {
     return [{
@@ -394,21 +394,21 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     }];
   });
   const catalogCategories = __computed(function () {
-    var componentInstanceOctonary = __state,
+    var componentInstance = __state,
       resultRecord: Record<string, Value> = {};
-    __state.components.forEach(function (entryItemAuxiliary?: Value) {
-      var componentCategoryValue = componentInstanceOctonary.componentCategory(entryItemAuxiliary);
+    __state.components.forEach(function (entryItem) {
+      var componentCategoryValue = componentInstance.componentCategory(entryItem);
       resultRecord[componentCategoryValue] = (resultRecord[componentCategoryValue] || 0) + 1;
     });
-    var itemListTertiary: Value[] = ["ism", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
-    return Object.keys(resultRecord).sort(function (leftItem?: Value, leftItemSecondary?: Value) {
-      var indexOfValue = itemListTertiary.indexOf(leftItem),
-        indexOfValueSecondary = itemListTertiary.indexOf(leftItemSecondary);
-      return (indexOfValue < 0 ? itemListTertiary.length : indexOfValue) - (indexOfValueSecondary < 0 ? itemListTertiary.length : indexOfValueSecondary);
-    }).map(function (entryItemAlternate?: Value) {
+    var aiProviders = ["fcxweb", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
+    return Object.keys(resultRecord).sort(function (leftItem?: Value, leftItem2) {
+      var indexOfValue = aiProviders.indexOf(leftItem),
+        indexOfValue2 = aiProviders.indexOf(leftItem2);
+      return (indexOfValue < 0 ? aiProviders.length : indexOfValue) - (indexOfValue2 < 0 ? aiProviders.length : indexOfValue2);
+    }).map(function (entryItem) {
       return {
-        category: entryItemAlternate,
-        count: resultRecord[entryItemAlternate]
+        category: entryItem,
+        count: resultRecord[entryItem]
       };
     });
   });
@@ -419,52 +419,52 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     return __state.paletteSearch.trim() ? __state.$t("FlowManager.searchComponents") : __state.categoryLabel(__state.activeCatalogCategory);
   });
   const visibleComponents = __computed(function () {
-    var componentInstanceNonary = __state,
-      normalizedTextSecondary = __state.paletteSearch.trim().toLowerCase();
-    return __state.components.filter(function (entryItemBackup?: Value) {
-      return !(!normalizedTextSecondary && componentInstanceNonary.componentCategory(entryItemBackup) !== componentInstanceNonary.activeCatalogCategory) && (!normalizedTextSecondary || "".concat(componentInstanceNonary.componentLabel(entryItemBackup), " ").concat(entryItemBackup.type, " ").concat(entryItemBackup.category, " ").concat(entryItemBackup.sourceCategory).toLowerCase().includes(normalizedTextSecondary));
-    }).sort(function (leftItemTertiary?: Value, leftItemQuaternary?: Value) {
-      return componentInstanceNonary.componentLabel(leftItemTertiary).localeCompare(componentInstanceNonary.componentLabel(leftItemQuaternary));
+    var componentInstance = __state,
+      normalizedText = __state.paletteSearch.trim().toLowerCase();
+    return __state.components.filter(function (entryItem) {
+      return !(!normalizedText && componentInstance.componentCategory(entryItem) !== componentInstance.activeCatalogCategory) && (!normalizedText || "".concat(componentInstance.componentLabel(entryItem), " ").concat(entryItem.type, " ").concat(entryItem.category, " ").concat(entryItem.sourceCategory).toLowerCase().includes(normalizedText));
+    }).sort(function (leftItem, leftItem2) {
+      return componentInstance.componentLabel(leftItem).localeCompare(componentInstance.componentLabel(leftItem2));
     });
   });
   const edgeRelation = __computed(function () {
     return __state.selectedEdge ? (__state.selectedEdge.getData() || {}).relation || "Success" : "";
   });
   const edgeRelations = __computed(function () {
-    var componentInstanceDenary = __state;
+    var componentInstance = __state;
     if (!__state.selectedEdge) return [];
     var getCellByIdValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
-      selectedValueDerived = getCellByIdValue && (getCellByIdValue.getData() || {});
-    if (selectedValueDerived && "ec" === selectedValueDerived.componentKind) {
-      var valueSet = new Set(__state.graph.getEdges().filter(function (entryItemCached?: Value) {
-          return entryItemCached !== componentInstanceDenary.selectedEdge && entryItemCached.getSourceCellId() === getCellByIdValue.id;
-        }).map(function (entryItemCandidate?: Value) {
-          return (entryItemCandidate.getData() || {}).routerId;
+      selectedValue = getCellByIdValue && (getCellByIdValue.getData() || {});
+    if (selectedValue && "ec" === selectedValue.componentKind) {
+      var valueSet = new Set(__state.graph.getEdges().filter(function (entryItem) {
+          return entryItem !== componentInstance.selectedEdge && entryItem.getSourceCellId() === getCellByIdValue.id;
+        }).map(function (entryItem) {
+          return (entryItem.getData() || {}).routerId;
         }).filter(Boolean)),
-        selectedValueDetailed = Array.isArray(selectedValueDerived.routers) ? selectedValueDerived.routers.map(function (entryItemCaptured?: Value) {
-          return entryItemCaptured && entryItemCaptured.id;
-        }).filter(function (entryItemCombined?: Value) {
-          return entryItemCombined && !valueSet.has(entryItemCombined);
+        selectedValue2 = Array.isArray(selectedValue.routers) ? selectedValue.routers.map(function (entryItem) {
+          return entryItem && entryItem.id;
+        }).filter(function (entryItem) {
+          return entryItem && !valueSet.has(entryItem);
         }) : [];
-      return __state.edgeRelation && !selectedValueDetailed.includes(__state.edgeRelation) && selectedValueDetailed.push(__state.edgeRelation), selectedValueDetailed;
+      return __state.edgeRelation && !selectedValue2.includes(__state.edgeRelation) && selectedValue2.push(__state.edgeRelation), selectedValue2;
     }
-    var selectedValueEffective = selectedValueDerived && selectedValueDerived.relationTypes,
-      selectedValueExpanded = selectedValueEffective && selectedValueEffective.length ? toArray(selectedValueEffective) : ["Success", "Failure"];
-    return __state.edgeRelation && !selectedValueExpanded.includes(__state.edgeRelation) && selectedValueExpanded.push(__state.edgeRelation), selectedValueExpanded;
+    var selectedValue3 = selectedValue && selectedValue.relationTypes,
+      selectedValue4 = selectedValue3 && selectedValue3.length ? toArray(selectedValue3) : ["Success", "Failure"];
+    return __state.edgeRelation && !selectedValue4.includes(__state.edgeRelation) && selectedValue4.push(__state.edgeRelation), selectedValue4;
   });
   const edgeRelationAllowCreate = __computed(function () {
     if (!__state.selectedEdge || !__state.graph) return false;
-    var getCellByIdValueSecondary = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
-      selectedValueExtended = getCellByIdValueSecondary && (getCellByIdValueSecondary.getData() || {});
-    return Boolean(selectedValueExtended && (selectedValueExtended.relationTypeAllowCreate || !Array.isArray(selectedValueExtended.relationTypes) || !selectedValueExtended.relationTypes.length));
+    var getCellByIdValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
+      selectedValue = getCellByIdValue && (getCellByIdValue.getData() || {});
+    return Boolean(selectedValue && (selectedValue.relationTypeAllowCreate || !Array.isArray(selectedValue.relationTypes) || !selectedValue.relationTypes.length));
   });
-    function clearGraphSelection(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function clearGraphSelection() {
     return flowManagerGraphEditingMod.clearGraphSelection.apply(__state, arguments as Value);
   }
-    function getGraphSelectedCell(fieldValueNonary: Value) {
+    function getGraphSelectedCell(fieldValue) {
     return flowManagerGraphEditingMod.getGraphSelectedCell.apply(__state, arguments as Value);
   }
-    function handleFlowKeydown(eventTertiary: Value) {
+    function handleFlowKeydown(event) {
     return flowManagerGraphEditingMod.handleFlowKeydown.apply(__state, arguments as Value);
   }
     function initGraph() {
@@ -476,7 +476,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function refresh() {
     return flowManagerWorkspaceMod.refresh.apply(__state, arguments as Value);
   }
-    function showEditor(fieldValueDenary: Value) {
+    function showEditor(fieldValue) {
     return flowManagerWorkspaceMod.showEditor.apply(__state, arguments as Value);
   }
     function resizeGraph() {
@@ -488,7 +488,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function toggleProperties() {
     return flowManagerWorkspaceMod.toggleProperties.apply(__state, arguments as Value);
   }
-    function selectCategory(fieldValueAuxiliary: Value) {
+    function selectCategory(fieldValue) {
     return flowManagerWorkspaceMod.selectCategory.apply(__state, arguments as Value);
   }
     function closeEditor() {
@@ -503,13 +503,13 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function openFlow(flowUuidValue: Value) {
     return flowManagerWorkspaceMod.openFlow.apply(__state, arguments as Value);
   }
-    function loadFlow(flowUuidValueSecondary: Value) {
+    function loadFlow(flowUuidValue) {
     return flowManagerWorkspaceMod.loadFlow.apply(__state, arguments as Value);
   }
-    function openDesigner(fieldValueAlternate: Value) {
+    function openDesigner(fieldValue) {
     return flowManagerWorkspaceMod.openDesigner.apply(__state, arguments as Value);
   }
-    function openHelp(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function openHelp() {
     return flowManagerWorkspaceMod.openHelp.apply(__state, arguments as Value);
   }
     function openDebug() {
@@ -527,16 +527,16 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function handleDebugRealtimePush(deviceUuidValue: Value) {
     return flowManagerDebuggerMod.handleDebugRealtimePush.apply(__state, arguments as Value);
   }
-    function handleDebugRealtimeAlarm(deviceUuidValueSecondary: Value) {
+    function handleDebugRealtimeAlarm(deviceUuidValue) {
     return flowManagerDebuggerMod.handleDebugRealtimeAlarm.apply(__state, arguments as Value);
   }
-    function alarmDebugPayload(fieldValueBackup: Value, dataUuidValue: Value, fieldValueCached: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function alarmDebugPayload(fieldValue, dataUuidValue: Value, fieldValue2) {
     return flowManagerDebuggerMod.alarmDebugPayload.apply(__state, arguments as Value);
   }
     function debugInputBindings() {
     return flowManagerDebuggerMod.debugInputBindings.apply(__state, arguments as Value);
   }
-    function refreshDebugInputs(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function refreshDebugInputs() {
     return flowManagerDebuggerMod.refreshDebugInputs.apply(__state, arguments as Value);
   }
     function normalizeRealtimeValue(trimValue: Value) {
@@ -551,7 +551,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function debugInputValueLabel(sourceTypeValue: Value) {
     return flowManagerDebuggerMod.debugInputValueLabel.apply(__state, arguments as Value);
   }
-    function realtimeDebugRequest(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function realtimeDebugRequest() {
     return flowManagerDebuggerMod.realtimeDebugRequest.apply(__state, arguments as Value);
   }
     function aggregateDebugRequests(traceIdValue: Value) {
@@ -560,22 +560,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function runDebug() {
     return flowManagerDebuggerMod.runDebug.apply(__state, arguments as Value);
   }
-    function parseDebugPayload(fieldValueComputed: Value) {
+    function parseDebugPayload(fieldValue) {
     return flowManagerDebuggerMod.parseDebugPayload.apply(__state, arguments as Value);
   }
-    function formatDebugPayload(fieldValueContextual: Value) {
+    function formatDebugPayload(fieldValue) {
     return flowManagerDebuggerMod.formatDebugPayload.apply(__state, arguments as Value);
   }
-    function formatDebugValue(fieldValueCurrent: Value) {
+    function formatDebugValue(fieldValue) {
     return flowManagerDebuggerMod.formatDebugValue.apply(__state, arguments as Value);
   }
-    function debugNodeData(fieldValueDerived: Value) {
+    function debugNodeData(fieldValue) {
     return flowManagerDebuggerMod.debugNodeData.apply(__state, arguments as Value);
   }
-    function debugNodeName(fieldValueDetailed: Value) {
+    function debugNodeName(fieldValue) {
     return flowManagerDebuggerMod.debugNodeName.apply(__state, arguments as Value);
   }
-    function debugNodeType(fieldValueEffective: Value) {
+    function debugNodeType(fieldValue) {
     return flowManagerDebuggerMod.debugNodeType.apply(__state, arguments as Value);
   }
     function debugDuration(inputValue: Value) {
@@ -584,19 +584,19 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function debugTraceIcon(errorValue: Value) {
     return flowManagerDebuggerMod.debugTraceIcon.apply(__state, arguments as Value);
   }
-    function debugTraceClass(errorValueSecondary: Value) {
+    function debugTraceClass(errorValue) {
     return flowManagerDebuggerMod.debugTraceClass.apply(__state, arguments as Value);
   }
-    function debugRelationColor(fieldValueExpanded: Value, fieldValueExtended: Value) {
+    function debugRelationColor(fieldValue, fieldValue2) {
     return flowManagerDebuggerMod.debugRelationColor.apply(__state, arguments as Value);
   }
     function buildDebugPlaybackSteps() {
     return flowManagerDebuggerMod.buildDebugPlaybackSteps.apply(__state, arguments as Value);
   }
-    function debugPlaybackColor(errorValueTertiary: Value) {
+    function debugPlaybackColor(errorValue) {
     return flowManagerDebuggerMod.debugPlaybackColor.apply(__state, arguments as Value);
   }
-    function debugCellView(fieldValueFallback: Value) {
+    function debugCellView(fieldValue) {
     return flowManagerDebuggerMod.debugCellView.apply(__state, arguments as Value);
   }
     function clearDebugPlaybackClasses() {
@@ -614,13 +614,13 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function playNextDebugStep() {
     return flowManagerDebuggerMod.playNextDebugStep.apply(__state, arguments as Value);
   }
-    function applyDebugPlaybackStep(recordItemTertiary: Value) {
+    function applyDebugPlaybackStep(recordItem) {
     return flowManagerDebuggerMod.applyDebugPlaybackStep.apply(__state, arguments as Value);
   }
     function settleDebugPlaybackStep(nodeIdValue: Value) {
     return flowManagerDebuggerMod.settleDebugPlaybackStep.apply(__state, arguments as Value);
   }
-    function setDebugPlaybackPaused(fieldValueFiltered: Value) {
+    function setDebugPlaybackPaused(fieldValue) {
     return flowManagerDebuggerMod.setDebugPlaybackPaused.apply(__state, arguments as Value);
   }
     function toggleDebugPlayback() {
@@ -632,43 +632,43 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function clearDebugPlayback() {
     return flowManagerDebuggerMod.clearDebugPlayback.apply(__state, arguments as Value);
   }
-    function openQuickEdit(flowUuidValueTertiary: Value) {
+    function openQuickEdit(flowUuidValue) {
     return flowManagerWorkspaceMod.openQuickEdit.apply(__state, arguments as Value);
   }
     function saveQuickEdit() {
     return flowManagerWorkspaceMod.saveQuickEdit.apply(__state, arguments as Value);
   }
-    function ports(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function ports() {
     return flowManagerGraphEditingMod.ports.apply(__state, arguments as Value);
   }
-    function addCondition(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function addCondition() {
     return flowManagerGraphEditingMod.addCondition.apply(__state, arguments as Value);
   }
-    function addInput(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function addInput() {
     return flowManagerGraphEditingMod.addInput.apply(__state, arguments as Value);
   }
-    function addOutput(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function addOutput() {
     return flowManagerGraphEditingMod.addOutput.apply(__state, arguments as Value);
   }
     function loadDemo() {
     return flowManagerGraphEditingMod.loadDemo.apply(__state, arguments as Value);
   }
-    function addDemoEdge(recordItemQuaternary: Value, recordItemQuinary: Value, fieldValueGrouped: Value) {
+    function addDemoEdge(recordItem, recordItem2, fieldValue) {
     return flowManagerGraphEditingMod.addDemoEdge.apply(__state, arguments as Value);
   }
-    function addCatalogNode(recordItemSenary: Value) {
+    function addCatalogNode(recordItem) {
     return flowManagerGraphEditingMod.addCatalogNode.apply(__state, arguments as Value);
   }
-    function startComponentDrag(recordItemSeptenary: Value, eventQuaternary: Value) {
+    function startComponentDrag(recordItem, event) {
     return flowManagerGraphEditingMod.startComponentDrag.apply(__state, arguments as Value);
   }
-    function dropComponent(eventQuinary: Value) {
+    function dropComponent(event) {
     return flowManagerGraphEditingMod.dropComponent.apply(__state, arguments as Value);
   }
-    function addNode(fieldValueHandled: Value, fieldValueIncoming: Value, fieldValueIndexed: Value, fieldValueJoined: Value, fieldValueKeyed: Value, fieldValueLinked: Value, relationTypesValue: Value, fieldValueLocal: Value) {
+    function addNode(fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, relationTypesValue: Value, fieldValue7) {
     return flowManagerGraphEditingMod.addNode.apply(__state, arguments as Value);
   }
-    function selectNode(getDataValueSecondary: Value) {
+    function selectNode(getDataValue) {
     return flowManagerGraphEditingMod.selectNode.apply(__state, arguments as Value);
   }
     function updateNodeActionPosition() {
@@ -677,22 +677,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function editSelectedNode() {
     return flowManagerGraphEditingMod.editSelectedNode.apply(__state, arguments as Value);
   }
-    function runSelectedNode(fieldValueMapped: Value) {
+    function runSelectedNode(fieldValue) {
     return flowManagerGraphEditingMod.runSelectedNode.apply(__state, arguments as Value);
   }
     function applyNodeForm() {
     return flowManagerGraphEditingMod.applyNodeForm.apply(__state, arguments as Value);
   }
-    function resolveNodeRelationTypes(fieldValueMerged: Value, casesValue: Value, fieldValueNested: Value, fieldValueNormalized: Value) {
+    function resolveNodeRelationTypes(fieldValue, casesValue: Value, fieldValue2, fieldValue3) {
     return flowManagerGraphEditingMod.resolveNodeRelationTypes.apply(__state, arguments as Value);
   }
-    function isMultiDataPointType(fieldValueOrdered: Value) {
+    function isMultiDataPointType(fieldValue) {
     return flowManagerGraphEditingMod.isMultiDataPointType.apply(__state, arguments as Value);
   }
-    function dataPointName(fieldValueOutgoing: Value) {
+    function dataPointName(fieldValue) {
     return flowManagerGraphEditingMod.dataPointName.apply(__state, arguments as Value);
   }
-    function normalizeDataPointConfiguration(fieldValuePending: Value, fieldValuePreferred: Value) {
+    function normalizeDataPointConfiguration(fieldValue, fieldValue2) {
     return flowManagerGraphEditingMod.normalizeDataPointConfiguration.apply(__state, arguments as Value);
   }
     function openDevicePointSelector() {
@@ -701,19 +701,19 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function loadOutputDeviceTree() {
     return flowManagerGraphEditingMod.loadOutputDeviceTree.apply(__state, arguments as Value);
   }
-    function prepareOutputDeviceTree(fieldValuePrepared: Value) {
+    function prepareOutputDeviceTree(fieldValue) {
     return flowManagerGraphEditingMod.prepareOutputDeviceTree.apply(__state, arguments as Value);
   }
-    function findOutputDevice(fieldValuePrimary: Value, fieldValueQueued: Value) {
+    function findOutputDevice(fieldValue, fieldValue2) {
     return flowManagerGraphEditingMod.findOutputDevice.apply(__state, arguments as Value);
   }
-    function selectOutputDevice(fieldValueReceived: Value) {
+    function selectOutputDevice(fieldValue) {
     return flowManagerGraphEditingMod.selectOutputDevice.apply(__state, arguments as Value);
   }
-    function loadOutputDataPoints(fieldValueResolved: Value) {
+    function loadOutputDataPoints(fieldValue) {
     return flowManagerGraphEditingMod.loadOutputDataPoints.apply(__state, arguments as Value);
   }
-    function selectOutputPoint(fieldValueSelected: Value) {
+    function selectOutputPoint(fieldValue) {
     return flowManagerGraphEditingMod.selectOutputPoint.apply(__state, arguments as Value);
   }
     function confirmDevicePoint() {
@@ -725,10 +725,10 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function buildDSL() {
     return flowManagerPersistenceMod.buildDSL.apply(__state, arguments as Value);
   }
-    function loadDSL(fieldValueShared: Value) {
+    function loadDSL(fieldValue) {
     return flowManagerPersistenceMod.loadDSL.apply(__state, arguments as Value);
   }
-    function saveCurrent(_extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function saveCurrent() {
     return flowManagerPersistenceMod.saveCurrent.apply(__state, arguments as Value);
   }
     function validateCurrent() {
@@ -740,22 +740,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function stopCurrent() {
     return flowManagerPersistenceMod.stopCurrent.apply(__state, arguments as Value);
   }
-    function stopFlow(flowUuidValueQuaternary: Value) {
+    function stopFlow(flowUuidValue) {
     return flowManagerPersistenceMod.stopFlow.apply(__state, arguments as Value);
   }
-    function removeFlow(flowUuidValueQuinary: Value) {
+    function removeFlow(flowUuidValue) {
     return flowManagerPersistenceMod.removeFlow.apply(__state, arguments as Value);
   }
-    function componentLabel(recordItemOctonary: Value) {
+    function componentLabel(recordItem) {
     return flowManagerFormModelMod.componentLabel.apply(__state, arguments as Value);
   }
-    function componentCategory(recordItemNonary: Value) {
+    function componentCategory(recordItem) {
     return flowManagerFormModelMod.componentCategory.apply(__state, arguments as Value);
   }
-    function componentSourceLabel(recordItemDenary: Value) {
+    function componentSourceLabel(recordItem) {
     return flowManagerFormModelMod.componentSourceLabel.apply(__state, arguments as Value);
   }
-    function componentIcon(recordItemAuxiliary: Value) {
+    function componentIcon(recordItem) {
     return flowManagerFormModelMod.componentIcon.apply(__state, arguments as Value);
   }
     function fieldIsRequired(requiredValue: Value) {
@@ -764,58 +764,58 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function fieldRulesValid(rulesValue: Value, fieldValueSource: Value) {
     return flowManagerFormModelMod.fieldRulesValid.apply(__state, arguments as Value);
   }
-    function validJson(fieldValueStaged: Value) {
+    function validJson(fieldValue) {
     return flowManagerFormModelMod.validJson.apply(__state, arguments as Value);
   }
-    function fieldValidationIssue(fieldValueTarget: Value, fieldValueTemporary: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function fieldValidationIssue(fieldValueTarget: Value, fieldValue) {
     return flowManagerFormModelMod.fieldValidationIssue.apply(__state, arguments as Value);
   }
-    function toolValidationIssue(fieldsValueSecondary: Value, fieldValueWorking: Value) {
+    function toolValidationIssue(fieldsValue, fieldValue) {
     return flowManagerFormModelMod.toolValidationIssue.apply(__state, arguments as Value);
   }
-    function isFieldVisible(fieldValueSecondaryRecord: Value) {
+    function isFieldVisible(fieldValueRecord) {
     return flowManagerFormModelMod.isFieldVisible.apply(__state, arguments as Value);
   }
-    function isFieldVisibleForConfiguration(showWhenRefValue: Value, fieldValueSecondaryValue: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function isFieldVisibleForConfiguration(showWhenRefValue: Value, fieldValueValue) {
     return flowManagerFormModelMod.isFieldVisibleForConfiguration.apply(__state, arguments as Value);
   }
-    function isPrimaryRefField(recordItemAlternate: Value) {
+    function isPrimaryRefField(recordItem) {
     return flowManagerFormModelMod.isPrimaryRefField.apply(__state, arguments as Value);
   }
-    function fieldText(recordItemBackup: Value, fieldValueSecondaryResult: Value) {
+    function fieldText(recordItem, fieldValueResult) {
     return flowManagerFormModelMod.fieldText.apply(__state, arguments as Value);
   }
     function fieldNodeOptions(refCanvasEndpointsValue: Value) {
     return flowManagerFormModelMod.fieldNodeOptions.apply(__state, arguments as Value);
   }
-    function fieldOptionText(recordItemCached: Value, recordItemCandidate: Value) {
+    function fieldOptionText(recordItem, recordItem2) {
     return flowManagerFormModelMod.fieldOptionText.apply(__state, arguments as Value);
   }
-    function relationText(fieldValueSecondaryItem: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
+    function relationText(fieldValueItem) {
     return flowManagerFormModelMod.relationText.apply(__state, arguments as Value);
   }
-    function setNodeField(fieldValueSecondaryCandidate: Value, fieldValueSecondaryContext: Value) {
+    function setNodeField(fieldValue, fieldValueContext) {
     return flowManagerFormModelMod.setNodeField.apply(__state, arguments as Value);
   }
-    function setNodeRefMode(fieldValueSecondaryReference: Value) {
+    function setNodeRefMode(fieldValueReference) {
     return flowManagerFormModelMod.setNodeRefMode.apply(__state, arguments as Value);
   }
-    function setSharedRef(fieldValueSecondarySummary: Value) {
+    function setSharedRef(fieldValueSummary) {
     return flowManagerFormModelMod.setSharedRef.apply(__state, arguments as Value);
   }
-    function syncProviderModelOptions(fieldValueSecondaryDetail: Value) {
+    function syncProviderModelOptions(fieldValueDetail) {
     return flowManagerFormModelMod.syncProviderModelOptions.apply(__state, arguments as Value);
   }
-    function setEndpointRouterField(fieldValueSecondaryPayload: Value, fieldValueSecondaryResponse: Value) {
+    function setEndpointRouterField(fieldValuePayload, fieldValueResponse) {
     return flowManagerFormModelMod.setEndpointRouterField.apply(__state, arguments as Value);
   }
-    function setEndpointRouteProperty(fieldValueSecondaryRequest: Value, fieldValueSecondaryOption: Value) {
+    function setEndpointRouteProperty(fieldValueRequest, fieldValueOption) {
     return flowManagerFormModelMod.setEndpointRouteProperty.apply(__state, arguments as Value);
   }
-    function endpointProcessorOptions(fieldValueSecondaryState: Value) {
+    function endpointProcessorOptions(fieldValueState) {
     return flowManagerFormModelMod.endpointProcessorOptions.apply(__state, arguments as Value);
   }
-    function endpointRouterShowProcessors(fieldValueSecondarySnapshot: Value) {
+    function endpointRouterShowProcessors(fieldValue) {
     return flowManagerFormModelMod.endpointRouterShowProcessors.apply(__state, arguments as Value);
   }
     function blankEndpointRouter() {
@@ -824,10 +824,10 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function addEndpointRouter() {
     return flowManagerFormModelMod.addEndpointRouter.apply(__state, arguments as Value);
   }
-    function editEndpointRouter(recordItemCaptured: Value) {
+    function editEndpointRouter(recordItem) {
     return flowManagerFormModelMod.editEndpointRouter.apply(__state, arguments as Value);
   }
-    function removeEndpointRouter(recordItemCombined: Value) {
+    function removeEndpointRouter(recordItem) {
     return flowManagerFormModelMod.removeEndpointRouter.apply(__state, arguments as Value);
   }
     function saveEndpointRouter() {
@@ -836,61 +836,61 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function validateRequiredFields() {
     return flowManagerFormModelMod.validateRequiredFields.apply(__state, arguments as Value);
   }
-    function categoryLabel(fieldValueSecondaryBuffer: Value) {
+    function categoryLabel(fieldValueBuffer) {
     return flowManagerFormModelMod.categoryLabel.apply(__state, arguments as Value);
   }
-    function categoryIcon(fieldValueSecondaryList: Value) {
+    function categoryIcon(fieldValueList) {
     return flowManagerFormModelMod.categoryIcon.apply(__state, arguments as Value);
   }
-    function categoryClass(fieldValueSecondaryMap: Value) {
+    function categoryClass(fieldValueMap) {
     return flowManagerFormModelMod.categoryClass.apply(__state, arguments as Value);
   }
-    function nodeColor(fieldValueSecondaryGroup: Value, fieldValueSecondaryNode: Value) {
+    function nodeColor(fieldValueGroup, fieldValueNode) {
     return flowManagerFormModelMod.nodeColor.apply(__state, arguments as Value);
   }
-    function defaultFieldValue(recordItemCompact: Value) {
+    function defaultFieldValue(recordItem) {
     return flowManagerFormModelMod.defaultFieldValue.apply(__state, arguments as Value);
   }
-    function hasOfficialDefault(fieldValueSecondaryField: Value) {
+    function hasOfficialDefault(fieldValueField) {
     return flowManagerFormModelMod.hasOfficialDefault.apply(__state, arguments as Value);
   }
-    function cloneFieldValue(fieldValueSecondaryFlag: Value) {
+    function cloneFieldValue(fieldValueFlag) {
     return flowManagerFormModelMod.cloneFieldValue.apply(__state, arguments as Value);
   }
-    function isNumberField(recordItemComputed: Value) {
+    function isNumberField(recordItem) {
     return flowManagerFormModelMod.isNumberField.apply(__state, arguments as Value);
   }
-    function isComplexField(recordItemContextual: Value) {
+    function isComplexField(recordItem) {
     return flowManagerFormModelMod.isComplexField.apply(__state, arguments as Value);
   }
     function isCodeField(componentValue: Value) {
     return flowManagerFormModelMod.isCodeField.apply(__state, arguments as Value);
   }
-    function complexFieldValue(recordItemCurrent: Value) {
+    function complexFieldValue(recordItem) {
     return flowManagerFormModelMod.complexFieldValue.apply(__state, arguments as Value);
   }
-    function setComplexField(recordItemDerived: Value, fieldValueSecondaryMessage: Value) {
+    function setComplexField(recordItem, fieldValueMessage) {
     return flowManagerFormModelMod.setComplexField.apply(__state, arguments as Value);
   }
-    function updateEdgeLabel(getSourceCellIdValue: Value, fieldValueSecondaryTask: Value) {
+    function updateEdgeLabel(getSourceCellIdValue: Value, fieldValueTask) {
     return flowManagerGraphEditingMod.updateEdgeLabel.apply(__state, arguments as Value);
   }
-    function endpointRouterLabel(recordItemDetailed: Value, fieldValueSecondaryStep: Value) {
+    function endpointRouterLabel(recordItem, fieldValueStep) {
     return flowManagerFormModelMod.endpointRouterLabel.apply(__state, arguments as Value);
   }
-    function ensureEndpointEdgeRouter(getSourceCellIdValueSecondary: Value) {
+    function ensureEndpointEdgeRouter(getSourceCellIdValue) {
     return flowManagerGraphEditingMod.ensureEndpointEdgeRouter.apply(__state, arguments as Value);
   }
-    function endpointPathTargets(fieldValueSecondaryFrame: Value, fieldValueSecondaryTab: Value) {
+    function endpointPathTargets(fieldValueFrame, fieldValueTab) {
     return flowManagerGraphEditingMod.endpointPathTargets.apply(__state, arguments as Value);
   }
-    function setEdgeRelation(fieldValueTertiaryEntry: Value) {
+    function setEdgeRelation(fieldValueEntry) {
     return flowManagerGraphEditingMod.setEdgeRelation.apply(__state, arguments as Value);
   }
     function deleteSelectedEdge() {
     return flowManagerGraphEditingMod.deleteSelectedEdge.apply(__state, arguments as Value);
   }
-    function formatDateTime(fieldValueTertiaryRecord: Value) {
+    function formatDateTime(fieldValueRecord) {
     return flowManagerFormModelMod.formatDateTime.apply(__state, arguments as Value);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -1195,7 +1195,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
   saving.value = false;
   paletteSearch.value = "";
   paletteCollapsed.value = false;
-  selectedCategory.value = "ism";
+  selectedCategory.value = "fcxweb";
   flowDrawer.value = false;
   propertiesVisible.value = false;
   debugVisible.value = false;
@@ -1252,40 +1252,40 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     dataPoints: []
   };
   __watch(() => __locale.value, function (newValue: Value, oldValue: Value) {
-    var componentInstanceAuxiliary = __state;
-    __state.graph && __state.graph.getEdges().forEach(function (entryItemCompact?: Value) {
-      var selectedValueFallback = (entryItemCompact.getData() || {}).relation || "Success";
-      componentInstanceAuxiliary.updateEdgeLabel(entryItemCompact, selectedValueFallback);
+    var componentInstance = __state;
+    __state.graph && __state.graph.getEdges().forEach(function (entryItem) {
+      var selectedValue = (entryItem.getData() || {}).relation || "Success";
+      componentInstance.updateEdgeLabel(entryItem, selectedValue);
     });
   });
   __onMounted(function () {
-    var componentInstanceAlternate = __state;
+    var componentInstance = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return window.addEventListener("keydown", componentInstanceAlternate.handleFlowKeydown), prevValue.next = 3, componentInstanceAlternate.loadComponents();
+            return window.addEventListener("keydown", componentInstance.handleFlowKeydown), prevValue.next = 3, componentInstance.loadComponents();
           case 3:
-            if (!componentInstanceAlternate.standaloneDesigner) {
+            if (!componentInstance.standaloneDesigner) {
               prevValue.next = 12;
               break;
             }
-            if ((localValue = componentInstanceAlternate.$route.params.flowUuid) && "new" !== localValue) {
+            if ((localValue = componentInstance.$route.params.flowUuid) && "new" !== localValue) {
               prevValue.next = 9;
               break;
             }
-            componentInstanceAlternate.createNewFlow();
+            componentInstance.createNewFlow();
             prevValue.next = 11;
             break;
           case 9:
-            return prevValue.next = 11, componentInstanceAlternate.loadFlow({
+            return prevValue.next = 11, componentInstance.loadFlow({
               FlowUuid: localValue
             });
           case 11:
             return prevValue.abrupt("return");
           case 12:
-            return prevValue.next = 14, componentInstanceAlternate.refresh();
+            return prevValue.next = 14, componentInstance.refresh();
           case 14:
           case "end":
             return prevValue.stop();

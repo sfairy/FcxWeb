@@ -2,58 +2,58 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
-function ai2dGenerate(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function ai2dGenerate(payloadData?: DynamicValue) {
   return request.request(ROUTES.AI2DGENERATEIMAGE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { ai2dGenerate };
-function ai3dGenerate(payloadDataSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.AI3DGENERATEIMAGE, request.httpMethods.POST, payloadDataSecondary, {
+function ai3dGenerate(payloadData) {
+  return request.request(ROUTES.AI3DGENERATEIMAGE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { ai3dGenerate };
-function aiFlowGenerate(payloadDataTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.AIFLOWGENERATE, request.httpMethods.POST, payloadDataTertiary, {
+function aiFlowGenerate(payloadData) {
+  return request.request(ROUTES.AIFLOWGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiFlowGenerate };
-function aiScriptGenerate(payloadDataQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.AISCRIPTGENERATE, request.httpMethods.POST, payloadDataQuaternary, {
+function aiScriptGenerate(payloadData) {
+  return request.request(ROUTES.AISCRIPTGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiScriptGenerate };
-function aiScriptDataSources(payloadDataQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function aiScriptDataSources(payloadData) {
   return request.request(ROUTES.AISCRIPTDATASOURCES, request.httpMethods.POST, {}, {
     timeout: 30000
   });
 }
 export { aiScriptDataSources };
-function getAiConfig(payloadDataSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETAICONFIG, request.httpMethods.POST, payloadDataSenary);
+function getAiConfig(payloadData) {
+  return request.request(ROUTES.GETAICONFIG, request.httpMethods.POST, payloadData);
 }
 export { getAiConfig };
-function getAiModels(payloadDataSeptenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.GETAIMODELS, request.httpMethods.POST, payloadDataSeptenary, {
+function getAiModels(payloadData) {
+  return request.request(ROUTES.GETAIMODELS, request.httpMethods.POST, payloadData, {
     timeout: 30000
   });
 }
 export { getAiModels };
-function saveAiConfig(payloadDataOctonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.SAVEAICONFIG, request.httpMethods.POST, payloadDataOctonary);
+function saveAiConfig(payloadData) {
+  return request.request(ROUTES.SAVEAICONFIG, request.httpMethods.POST, payloadData);
 }
 export { saveAiConfig };
-function aiReportGenerate(payloadDataNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.AIREPORTGENERATE, request.httpMethods.POST, payloadDataNonary, {
+function aiReportGenerate(payloadData) {
+  return request.request(ROUTES.AIREPORTGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiReportGenerate };
-function aiHelpChat(payloadDataDenary?: DynamicValue, config?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request(ROUTES.AIHELPCHAT, request.httpMethods.POST, payloadDataDenary, Object.assign({
+function aiHelpChat(payloadData, config?: DynamicValue) {
+  return request.request(ROUTES.AIHELPCHAT, request.httpMethods.POST, payloadData, Object.assign({
     timeout: 300000
   }, config || {}));
 }

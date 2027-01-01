@@ -1,4 +1,4 @@
-// Package videoanalysis —— ISMServer 逆向还原（Types.go）。
+// Package videoanalysis —— FcxWeb 逆向还原（Types.go）。
 package videoanalysis
 
 import (

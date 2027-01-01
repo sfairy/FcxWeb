@@ -1,4 +1,4 @@
-// Package models —— ISMServer 逆向还原（运行日志 runtime_log_event）。
+// Package models —— FcxWeb 逆向还原（运行日志 runtime_log_event）。
 // 依据: legacy/analysis/symbols.json（pclntab 确证 models.UpsertRuntimeLogEvent、ResolveRuntimeLogEvent、
 // RegisterRuntimeEventCallbacks、NormalizeRuntimeLogInfoStatuses、applyRuntimeLogQuery、
 // runtimeLogStatusForLevel、ensureHistoryDeliveryColumn），

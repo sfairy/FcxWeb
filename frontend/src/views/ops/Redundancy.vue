@@ -119,10 +119,10 @@ import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "RedundancySettings" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-function resolveValue(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue() {
   return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -131,12 +131,12 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQ
       case "end":
         return prevValue.stop();
     }
-  }, resolveValueQuaternary);
+  }, resolveValue);
 }));
-function resolveValueSecondary(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__state, arguments as DynamicValue);
+function resolveValue2() {
+  return aResult2.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuinary() {
+var aResult2 = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -145,25 +145,25 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
       case "end":
         return loopCursor.stop();
     }
-  }, resolveValueQuinary);
+  }, resolveValue);
 }));
-function resolveValueTertiary(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__state, arguments as DynamicValue);
+function resolveValue3(fieldValue) {
+  return aResult3.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary(itemValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
-    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
+var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (loopCursor) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return loopCursorSecondary.abrupt("return", request.request(routes.REDUNDANCYCONFIG, request.httpMethods.POST, itemValue, {
+        return loopCursor.abrupt("return", request.request(routes.REDUNDANCYCONFIG, request.httpMethods.POST, itemValue, {
           headers: {
             "Content-Type": "application/json"
           }
         }));
       case 1:
       case "end":
-        return loopCursorSecondary.stop();
+        return loopCursor.stop();
     }
-  }, resolveValueSenary);
+  }, resolveValue);
 }));
 const __route = __useRoute();
 const __router = __useRouter();
@@ -179,33 +179,33 @@ const status = __ref(undefined);
 const formLayout = __ref(undefined);
 const rules = __ref(undefined);
 function startRefresh() {
-  var componentInstanceSecondary = __state;
+  var componentInstance = __state;
   null === __state.refreshTimer && (__state.loadStatus(), __state.refreshTimer = window.setInterval(function () {
-    return componentInstanceSecondary.loadStatus(false);
+    return componentInstance.loadStatus(false);
   }, 3000));
 }
 function stopRefresh() {
   null !== __state.refreshTimer && (window.clearInterval(__state.refreshTimer), __state.refreshTimer = null);
 }
-function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+function loadStatus() {
   var localValue = arguments,
-    componentInstanceTertiary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
-    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
-      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
+    componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue, fieldValue2;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentFieldValueSecondary = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !componentInstanceTertiary.loading) {
-            loopCursorTertiary.next = 3;
+          if (fieldValue = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !componentInstance.loading) {
+            loopCursor.next = 3;
             break;
           }
-          return loopCursorTertiary.abrupt("return");
+          return loopCursor.abrupt("return");
         case 3:
-          return componentInstanceTertiary.loading = currentFieldValueSecondary, loopCursorTertiary.prev = 4, loopCursorTertiary.next = 7, resolveValue();
+          return componentInstance.loading = fieldValue, loopCursor.prev = 4, loopCursor.next = 7, resolveValue();
         case 7:
-          currentFieldValueTertiary = loopCursorTertiary.sent;
-          componentInstanceTertiary.status = currentFieldValueTertiary.data || {};
-          componentInstanceTertiary.status.config && currentFieldValueSecondary && (componentInstanceTertiary.form = Object.assign({
+          fieldValue2 = loopCursor.sent;
+          componentInstance.status = fieldValue2.data || {};
+          componentInstance.status.config && fieldValue && (componentInstance.form = Object.assign({
             enabled: true,
             mode: "primary",
             level: "cold",
@@ -218,96 +218,96 @@ function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, 
             heartbeat_timeout_ms: 3000,
             heartbeat_failure_limit: 3,
             http_connection_timeout_ms: 10000
-          }, componentInstanceTertiary.status.config, {
+          }, componentInstance.status.config, {
             enabled: true
           }));
-          loopCursorTertiary.next = 15;
+          loopCursor.next = 15;
           break;
         case 12:
-          loopCursorTertiary.prev = 12;
-          loopCursorTertiary.t0 = loopCursorTertiary.catch(4);
-          currentFieldValueSecondary && __message.error(componentInstanceTertiary.$t("redundancy.loadFailed"));
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(4);
+          fieldValue && __message.error(componentInstance.$t("redundancy.loadFailed"));
         case 15:
-          return loopCursorTertiary.prev = 15, componentInstanceTertiary.loading = false, loopCursorTertiary.finish(15);
+          return loopCursor.prev = 15, componentInstance.loading = false, loopCursor.finish(15);
         case 18:
         case "end":
-          return loopCursorTertiary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueSeptenary, null, [[4, 12, 15, 18]]);
+    }, resolveValue, null, [[4, 12, 15, 18]]);
   }))();
 }
-function saveConfig(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceQuaternary = __state;
-  __state.$refs.form.validate(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(resultValue?: DynamicValue) {
-      var currentFieldValueQuaternary: DynamicValue;
-      return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
-        for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
+function saveConfig() {
+  var componentInstance = __state;
+  __state.$refs.form.validate(function () {
+    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(resultValue?: DynamicValue) {
+      var fieldValue;
+      return getTaskRuntime().wrap(function (loopCursor) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (resultValue) {
-              loopCursorQuaternary.next = 2;
+              loopCursor.next = 2;
               break;
             }
-            return loopCursorQuaternary.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return componentInstanceQuaternary.saving = true, loopCursorQuaternary.prev = 3, loopCursorQuaternary.next = 6, resolveValueTertiary(componentInstanceQuaternary.form);
+            return componentInstance.saving = true, loopCursor.prev = 3, loopCursor.next = 6, resolveValue3(componentInstance.form);
           case 6:
-            if ((currentFieldValueQuaternary = loopCursorQuaternary.sent).data && currentFieldValueQuaternary.data.code === 0) {
-              loopCursorQuaternary.next = 9;
+            if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 0) {
+              loopCursor.next = 9;
               break;
             }
             throw new Error("save failed");
           case 9:
-            __message.success(componentInstanceQuaternary.$t("redundancy.saveSuccess"));
-            loopCursorQuaternary.next = 15;
+            __message.success(componentInstance.$t("redundancy.saveSuccess"));
+            loopCursor.next = 15;
             break;
           case 12:
-            loopCursorQuaternary.prev = 12;
-            loopCursorQuaternary.t0 = loopCursorQuaternary.catch(3);
-            __message.error(componentInstanceQuaternary.$t("redundancy.saveFailed"));
+            loopCursor.prev = 12;
+            loopCursor.t0 = loopCursor.catch(3);
+            __message.error(componentInstance.$t("redundancy.saveFailed"));
           case 15:
-            return loopCursorQuaternary.prev = 15, componentInstanceQuaternary.saving = false, loopCursorQuaternary.finish(15);
+            return loopCursor.prev = 15, componentInstance.saving = false, loopCursor.finish(15);
           case 18:
           case "end":
-            return loopCursorQuaternary.stop();
+            return loopCursor.stop();
         }
-      }, resolveValueOctonary, null, [[3, 12, 15, 18]]);
+      }, resolveValue, null, [[3, 12, 15, 18]]);
     }));
-    return function (selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return function (selectedValue?: DynamicValue) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());
 }
 function switchRole() {
-  var componentInstanceQuinary = __state;
-  return runTask(getTaskRuntime().mark(function resolveValueNonary() {
-    var currentFieldValueQuinary: DynamicValue;
-    return getTaskRuntime().wrap(function (loopCursorQuinary?: DynamicValue) {
-      for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    var fieldValue;
+    return getTaskRuntime().wrap(function (loopCursor) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstanceQuinary.switching = true, loopCursorQuinary.prev = 1, loopCursorQuinary.next = 4, resolveValueSecondary();
+          return componentInstance.switching = true, loopCursor.prev = 1, loopCursor.next = 4, resolveValue2();
         case 4:
-          if ((currentFieldValueQuinary = loopCursorQuinary.sent).data && currentFieldValueQuinary.data.code === 0) {
-            loopCursorQuinary.next = 7;
+          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 0) {
+            loopCursor.next = 7;
             break;
           }
           throw new Error("switch failed");
         case 7:
-          return loopCursorQuinary.next = 9, componentInstanceQuinary.loadStatus(false);
+          return loopCursor.next = 9, componentInstance.loadStatus(false);
         case 9:
-          loopCursorQuinary.next = 14;
+          loopCursor.next = 14;
           break;
         case 11:
-          loopCursorQuinary.prev = 11;
-          loopCursorQuinary.t0 = loopCursorQuinary.catch(1);
-          __message.error(componentInstanceQuinary.$t("redundancy.switchoverFailed"));
+          loopCursor.prev = 11;
+          loopCursor.t0 = loopCursor.catch(1);
+          __message.error(componentInstance.$t("redundancy.switchoverFailed"));
         case 14:
-          return loopCursorQuinary.prev = 14, componentInstanceQuinary.switching = false, loopCursorQuinary.finish(14);
+          return loopCursor.prev = 14, componentInstance.switching = false, loopCursor.finish(14);
         case 17:
         case "end":
-          return loopCursorQuinary.stop();
+          return loopCursor.stop();
       }
-    }, resolveValueNonary, null, [[1, 11, 14, 17]]);
+    }, resolveValue, null, [[1, 11, 14, 17]]);
   }))();
 }
 function statusClass(cellValue) {
