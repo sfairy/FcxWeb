@@ -1,8 +1,8 @@
 // Package models —— ISMServer 逆向还原（组态页面组 display_model_layer）。
-// 依据: analysis/symbols.json（pclntab 确证 models.DisplayModelPageAdd / DisplayModelPageEdit /
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.DisplayModelPageAdd / DisplayModelPageEdit /
 // DisplayModelPageDel / DisplayModelPageSetHome / DisplayModelPageSort、
 // nextDisplayModelPageSortOrder、ensureDisplayModelLayerSortOrder），
-// analysis/schema.sql（display_model_layer 含 page_id / page_name / is_home / page_type /
+// legacy/analysis/schema.sql（display_model_layer 含 page_id / page_name / is_home / page_type /
 // sort_order / is_login 列）。
 package models
 

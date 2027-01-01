@@ -1,6 +1,6 @@
 // Package iec104 —— ISMServer 逆向还原（WriteCommand.go）。
 //
-// 依据 analysis/symbols.json：IEC1045Ctl 提供 APDU 分发（APDUHandler）、
+// 依据 legacy/analysis/symbols.json：IEC1045Ctl 提供 APDU 分发（APDUHandler）、
 // 连接/断开回调（OnConnectHandler / OnDisConnectHandler）、测试帧（TestCommandHandler）、
 // 时钟同步（ClockSynchronization / ClockSynchronizationHandler）、
 // 计数器请求（CounterInterrogationHandler）、总召（GeneralInterrogationHandler）、

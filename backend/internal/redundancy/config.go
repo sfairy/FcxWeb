@@ -1,5 +1,5 @@
 // Package redundancy —— ISMServer 逆向还原（Config.go）。
-// 依据: analysis/symbols.json（redundancy 包符号）、analysis/schema.sql（redundancy_heartbeat 表）
+// 依据: legacy/analysis/symbols.json（redundancy 包符号）、legacy/analysis/schema.sql（redundancy_heartbeat 表）
 package redundancy
 
 import (

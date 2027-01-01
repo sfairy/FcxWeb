@@ -1,6 +1,6 @@
 // Package lifecycle —— 任务层生命周期状态机。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/lifecycle 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/lifecycle 符号族
 // （Active/Current/Enter/WaitActive/WaitChange）。
 //
 // 语义：任务调度层（TaskPlan/alarm/historydata 等）的运行许可状态机，

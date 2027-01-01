@@ -1,11 +1,11 @@
 // Package common —— 历史数据写入缓冲。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：HistoryDataWrite / HistoryDataFlush / HistoryDataReady /
+//   - legacy/analysis/symbols.json：HistoryDataWrite / HistoryDataFlush / HistoryDataReady /
 //     takeHistoryDataBatch / finishHistoryDataBatch / flushHistoryDataBuffer /
 //     initHistoryDataBuffer / runQueuedHistoryDataFlush / signalHistoryDataReady /
 //     encodeHistoryRecordJSON / releaseHistoryJSONEncoder 等符号；
-//   - analysis/schema.sql devices_history_data_list 表列（落库目标）；
+//   - legacy/analysis/schema.sql devices_history_data_list 表列（落库目标）；
 //   - conf/historyData.conf（HistoryRecordDbType 路由）。
 //
 // 语义：写入侧只入队（非阻塞、有界），后台协程批量消费落库；

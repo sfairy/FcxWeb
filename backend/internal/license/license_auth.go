@@ -1,5 +1,5 @@
 // Package license —— 授权文件校验与解密。
-// 逆向还原依据：analysis/symbols.json（AesDeCrypt/AuthKeySM4Decrypt/AuthSM4Decrypt/
+// 逆向还原依据：legacy/analysis/symbols.json（AesDeCrypt/AuthKeySM4Decrypt/AuthSM4Decrypt/
 // CheckLicense/DePwdCode/GetMd5String/GetPhysicalID/PKCS7UnPadding/SM4Decrypt/
 // generateCpuMachineCode/generateNetMachineCode/getMd5String/isExpired/
 // unPaddingLastGroup）；go.mod 含 github.com/tjfoc/gmsm（SM4 国密）。

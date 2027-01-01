@@ -1,7 +1,7 @@
 // Package models —— ISMServer 逆向还原（SNMP MIB 文本解析）。
 // 依据:
-//   - analysis/symbols.json（pclntab 确证 models.ParseMib 符号）；
-//   - analysis/schema.sql：snmp_devices_data_model（oid / name / oid_type / data_unit /
+//   - legacy/analysis/symbols.json（pclntab 确证 models.ParseMib 符号）；
+//   - legacy/analysis/schema.sql：snmp_devices_data_model（oid / name / oid_type / data_unit /
 //     conversion_expression 列），说明解析产物需能直接装配为 SNMP 点位；
 //   - models/ProtocolModels.go 的 snmpMibEntry / SnmpModelMibSave：
 //     oid_type 承载 MIB 名称、单次仅保存同一设备模型的同一 MIB。

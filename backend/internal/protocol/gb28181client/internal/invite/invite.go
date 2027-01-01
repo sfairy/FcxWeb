@@ -1,6 +1,6 @@
 // Package invite —— ISMServer 逆向还原（Invite.go）。
 //
-// 依据 analysis/symbols.json：Invite 为 GB28181 点播会话控制器，提供
+// 依据 legacy/analysis/symbols.json：Invite 为 GB28181 点播会话控制器，提供
 // InviteMsg / AckMsg / ByeMsg / InfoMsg 信令收发、HandleMsg 分发、
 // sendLive/sendPlayback/sendRtspFile 推流、ControlPlayback 回放控制（INFO）、
 // SessionCount / StopPush / SetAudioSink 与内部状态机（makeBye、

@@ -1,9 +1,9 @@
 // Package models —— ISMServer 逆向还原（结构化配置解析与标识符引用判定）。
 // 依据:
-//   - analysis/symbols.json（pclntab 确证 models.decodeStructuredJSON、
+//   - legacy/analysis/symbols.json（pclntab 确证 models.decodeStructuredJSON、
 //     models.valueReferencesIdentifier、models.structuredValueReferencesIdentifier、
 //     models.structuredJSONReferencesIdentifier 四个包级符号）；
-//   - analysis/schema.sql 中的结构化配置列：alarm_trigger.trigger_condition /
+//   - legacy/analysis/schema.sql 中的结构化配置列：alarm_trigger.trigger_condition /
 //     trigger_linkage_alarm_value（报警联动条件）、flow_definition.draft_json /
 //     published_json（流程节点，longtext）、data_recipe.draft_json、
 //     data_recipe_version.items_json、custom_report_template.schema、

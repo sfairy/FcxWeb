@@ -1,7 +1,7 @@
 // Package recipe —— ISMServer 逆向还原（doMain.go）。
 // 数据配方（Data Recipe）领域模型：定义 → 版本 → 审批 → 下发执行 → 回读校验。
 //
-// 依据: analysis/symbols.json（pclntab 符号）、analysis/schema.sql（data_recipe* 表 DDL）
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（data_recipe* 表 DDL）
 package recipe
 
 import (

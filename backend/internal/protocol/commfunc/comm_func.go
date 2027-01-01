@@ -1,6 +1,6 @@
 // Package commFunc —— ISMServer 逆向还原（CommFunc.go）。
 //
-// 依据 analysis/symbols.json：protocol/commFunc 仅含 CloseChanel 与
+// 依据 legacy/analysis/symbols.json：protocol/commFunc 仅含 CloseChanel 与
 // ScriptDefine 两个符号（ScriptDefine 内含 7 个闭包）。
 //
 // 语义：commFunc 为各协议（IEC104 / Modbus / MQTT 等）通用的脚本与通道工具集：

@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（Serial.go）。
 //
-// 依据 analysis/symbols.json：serialPort 提供 Connect / close / connect /
+// 依据 legacy/analysis/symbols.json：serialPort 提供 Connect / close / connect /
 // IsConnected / setSerialConfig。底层使用 go.bug.st/serial 打开真实串口。
 package cjt188pack
 

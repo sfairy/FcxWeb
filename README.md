@@ -8,7 +8,7 @@ FcxWeb 是一套前后端一体的工业监控与运维平台：前端提供设�
 - **后端**：Go 1.27.5，module `fcxweb/backend`，标准 `cmd/` + `internal/` 布局，直接依赖升级到最新兼容版本。
 - **测试**：Vitest 单测 + Playwright 路由冒烟/视觉基线 + Go 行为测试与全量构建校验。
 
-更多设计与迁移说明见 [docs/architecture.md](docs/architecture.md) 与 [docs/migration.md](docs/migration.md)。
+更多设计与迁移说明见 [docs/architecture.md](docs/architecture.md) 与 [docs/migration.md](docs/migration.md)。迁移仍有历史兼容层、部分巨型文件与测试覆盖缺口未完全清理，详见 `docs/migration.md` 的「遗留项复核」。
 
 ## 环境要求
 

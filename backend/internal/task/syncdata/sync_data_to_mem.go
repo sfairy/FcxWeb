@@ -1,6 +1,6 @@
 // Package SyncData —— 设备数据同步到内存（SyncDataToMem.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/SyncData.SyncDevicesDataToMemory；
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/SyncData.SyncDevicesDataToMemory；
 // models/DeviceLibraryModel.go DevicesModel（devices_model 表）、
 // models/SystemDataModel.go DeviceRealData（device_real_data 表）。
 //

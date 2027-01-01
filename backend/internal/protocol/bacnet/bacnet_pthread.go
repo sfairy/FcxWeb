@@ -1,6 +1,6 @@
 // Package bacnet —— ISMServer 逆向还原（BacnetPthRead.go）。
 //
-// 依据 analysis/symbols.json：BacnetCtl 提供设备信息初始化、采集、
+// 依据 legacy/analysis/symbols.json：BacnetCtl 提供设备信息初始化、采集、
 // ReadProperty 安全读取与报警/历史数据处理。
 package bacnet
 

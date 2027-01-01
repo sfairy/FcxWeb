@@ -1,6 +1,6 @@
 // Package invite —— ISMServer 逆向还原（DiagHelper.go）。
 //
-// 依据 analysis/symbols.json：包级提供 H.264/H.265  Annex-B 转换、参数集提取、
+// 依据 legacy/analysis/symbols.json：包级提供 H.264/H.265  Annex-B 转换、参数集提取、
 // SSRC 生成、SDP 摘要与点播/下载参数解析。
 package invite
 

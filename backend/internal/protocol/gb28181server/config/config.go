@@ -1,6 +1,6 @@
 // Package config —— ISMServer 逆向还原（Config.go）。
 //
-// 依据 analysis/symbols.json：config 包提供 Config（EffectiveMediaIP/PasswordFor/Validate）、
+// 依据 legacy/analysis/symbols.json：config 包提供 Config（EffectiveMediaIP/PasswordFor/Validate）、
 // CascadeConfig（DisplayManufacturer/DisplayName）与 DefaultConfig/LoadConfig/SaveConfig。
 //
 // 平台在本包中承担 GB28181 服务端自身配置：从 conf/gb28181Server.json 加载，

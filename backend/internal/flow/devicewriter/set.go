@@ -1,5 +1,5 @@
 // Package devicewriter —— ISMServer 逆向还原（流程写值执行器 Set.go）。
-// 依据 analysis/symbols.json 中 flow/devicewriter 包级符号：
+// 依据 legacy/analysis/symbols.json 中 flow/devicewriter 包级符号：
 // 流程编排引擎「设备写值」执行器：写协议路由、写回执解析、结果归类、
 // 回读反馈（被动点位）、报警值归一化、静态数据同步、轮询设备判定、
 // 远程项目权限校验。函数名为二进制确证；依赖协议能力经可插拔接口注入，

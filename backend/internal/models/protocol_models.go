@@ -1,7 +1,7 @@
 // 按业务域拆分为同包多文件，保持全部对外符号与行为不变。
 // Package models —— ISMServer 逆向还原。
 // 本文件还原各工业协议设备的「数据模型 / 节点（点表）/ 数据类型 / 认证」CRUD 族，
-// 依据 analysis/symbols.json（pclntab 符号名；函数名与包名二进制确证）。
+// 依据 legacy/analysis/symbols.json（pclntab 符号名；函数名与包名二进制确证）。
 //
 // 实现要点：
 //   - 用泛型 + protoPointCfg 协议元数据表统一各协议的点位增删改查，避免上百份重复；

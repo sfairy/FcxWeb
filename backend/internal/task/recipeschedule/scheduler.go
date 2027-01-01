@@ -1,6 +1,6 @@
 // Package RecipeSchedule —— 配方调度（Scheduler.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/RecipeSchedule 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/RecipeSchedule 符号族
 // （RecipeSchedulePthread / RegisterRecipeSchedule / RemoveRecipeSchedule /
 //
 //	registerAll / registerSchedule / scheduleFromModel / (*scheduleJob).Run）；

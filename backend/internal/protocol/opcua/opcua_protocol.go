@@ -1,6 +1,6 @@
 // Package opcua —— ISMServer 逆向还原（OpcuaProtocol.go）。
 //
-// 依据 analysis/symbols.json：包级提供采集通道、证书工具（PathExists /
+// 依据 legacy/analysis/symbols.json：包级提供采集通道、证书工具（PathExists /
 // generate_cert / publicKey / pemBlockForKey）、端点配置校验与工程值换算。
 package opcua
 

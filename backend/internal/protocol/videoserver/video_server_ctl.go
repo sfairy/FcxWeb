@@ -1,5 +1,5 @@
 // Package videoServer —— ISMServer 逆向还原。
-// 依据: analysis/symbols.json（pclntab 符号）、analysis/schema.sql（ism.db）
+// 依据: legacy/analysis/symbols.json（pclntab 符号）、legacy/analysis/schema.sql（ism.db）
 package videoserver
 
 import (

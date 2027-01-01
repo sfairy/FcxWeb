@@ -1,5 +1,5 @@
 // Package models —— ISMServer 逆向还原。
-// 依据: analysis/symbols.json（pclntab 符号中 models 包导出函数）、analysis/schema.sql（ism.db）
+// 依据: legacy/analysis/symbols.json（pclntab 符号中 models 包导出函数）、legacy/analysis/schema.sql（ism.db）
 // 本文件还原各模型的附加导出查询辅助函数（Add/Del/Edit/List/Get 系列）。
 package models
 

@@ -1,9 +1,9 @@
 // Package models —— ISMServer 逆向还原（角色 / 权限）。
-// 依据: analysis/symbols.json（pclntab 确证 models.FindUserPermission、FindUserMenuPermission、
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.FindUserPermission、FindUserMenuPermission、
 // FindUserDevicePermissionList、ParseRoleOperationPermission、ParseRoleDevicePermission、
 // UpdateSystemRoleAllPermission、UpdateSystemRoleDevicePermission、FlattenOperationPermission、
 // splitOperationPermission、normalizedIdentifierSet、ensureRolePermissionColumnSize），
-// analysis/schema.sql（roles_list.permission / menu_permission / device_permission 为 text），
+// legacy/analysis/schema.sql（roles_list.permission / menu_permission / device_permission 为 text），
 // routers/ApiPermission.go 中 rolePermission = map[string][]string（controller → 操作数组，"*" 为通配）。
 package models
 

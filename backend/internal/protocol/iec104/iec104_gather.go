@@ -1,6 +1,6 @@
 // Package iec104 —— ISMServer 逆向还原（Iec104Gather.go）。
 //
-// 依据 analysis/symbols.json：IEC1045Ctl 提供 GatherIEC104DeviceData（点表采集）
+// 依据 legacy/analysis/symbols.json：IEC1045Ctl 提供 GatherIEC104DeviceData（点表采集）
 // 与 IEC104SetData / IEC104SetDataContext（遥控遥调下发）。
 package iec104
 

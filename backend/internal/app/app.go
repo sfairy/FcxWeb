@@ -1,6 +1,6 @@
 // Package app —— ISMServer 启动装配（由原 main 包迁移，保留全部 init 语义）。
 // 依据：
-//   - analysis/symbols.json：main.Open、main.main、main.debugServer、
+//   - legacy/analysis/symbols.json：main.Open、main.main、main.debugServer、
 //     main.configureDeviceCertificateTLS、main.SoftAuthIsExpired；
 //   - conf/app.conf（beego ini：httpport/runmode/EnableGzip/session/Graceful/
 //     staticextensionstogzip/includedMethods/recoverpanic 等全部键）；

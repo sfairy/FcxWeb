@@ -1,6 +1,6 @@
 // Package DataInterface —— 数据推送接口侧的 Modbus 寄存器映射与点表读取。
 //
-// 逆向还原依据: analysis/symbols.json（pclntab 符号）。
+// 逆向还原依据: legacy/analysis/symbols.json（pclntab 符号）。
 // 本文件实现 Modbus 功能码语义（规范 Open Modbus Application Protocol V1.1b3）：
 //
 //	0x01 Read Coils              位，1..2000

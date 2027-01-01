@@ -1,6 +1,6 @@
 // Package opcua —— ISMServer 逆向还原（opcuaPthRead.go）。
 //
-// 依据 analysis/symbols.json：OpcuaCtl 提供设备初始化、证书初始化、会话连接
+// 依据 legacy/analysis/symbols.json：OpcuaCtl 提供设备初始化、证书初始化、会话连接
 // （ApplicationURI / SecurityFromEndpoint / AuthUsername|Certificate|Anonymous /
 // RequestTimeout / SessionTimeout / DialTimeout / SessionName）、点表采集与
 // 报警/历史数据处理；OPcuaDeviceSetDataWithFeedback 复用同一会话选项集合。

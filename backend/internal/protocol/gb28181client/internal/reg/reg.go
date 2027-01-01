@@ -1,6 +1,6 @@
 // Package reg —— ISMServer 逆向还原（Reg.go）。
 //
-// 依据 analysis/symbols.json：Registar 为 GB28181 客户端注册器，负责
+// 依据 legacy/analysis/symbols.json：Registar 为 GB28181 客户端注册器，负责
 // REGISTER 发送（newRegMsg / newAuthRegMsg / newUnRegMsg）、心跳保活（newKeepaliveMsg
 // / keepAliveLeg）、401 Challenge 处理（handleRegResp）与运行循环（Run/Status/
 // RequestClose/Done/HandleResponse）。

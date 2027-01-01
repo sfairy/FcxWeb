@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（Request.go）。
 //
-// 依据 analysis/symbols.json：
+// 依据 legacy/analysis/symbols.json：
 //
 //	NewProtocol / NewReadData / ReadRequest / ReadRequestWithBlock /
 //	WriteWithOffSet / DecodeControl / Handler / WithSerialConfig

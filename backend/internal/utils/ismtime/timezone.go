@@ -1,5 +1,5 @@
 // Package ismtime —— 全局时区配置。
-// 逆向还原依据：analysis/symbols.json 中 utils/ismtime 只有 ConfigureLocal 与 init；
+// 逆向还原依据：legacy/analysis/symbols.json 中 utils/ismtime 只有 ConfigureLocal 与 init；
 // conf/systimeconfig.conf 提供 timezone 键（默认 Asia/Shanghai）。
 package ismtime
 

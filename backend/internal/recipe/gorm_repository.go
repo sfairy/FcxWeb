@@ -1,7 +1,7 @@
 // Package recipe —— ISMServer 逆向还原（GormRepository.go）。
 // 数据配方持久化：基于 GORM / SQLite 的配方、版本、审批、调度、执行仓储。
 //
-// 依据: analysis/symbols.json（*GormRepository 方法集）、analysis/schema.sql（data_recipe* 表）
+// 依据: legacy/analysis/symbols.json（*GormRepository 方法集）、legacy/analysis/schema.sql（data_recipe* 表）
 package recipe
 
 import (

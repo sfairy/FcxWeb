@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiConfig.go）。
 //
-// 依据 analysis/symbols.json：本文件承载 AI 配置（conf/ai.conf）读写、
+// 依据 legacy/analysis/symbols.json：本文件承载 AI 配置（conf/ai.conf）读写、
 // 系统信息辅助（磁盘/主机/网络）、授权机器码、文件工具（复制/压缩/下载）
 // 与 LVGL 运行时部署等杂项包级函数。
 // 原实现为 go:embed/内嵌资源处（builtInSkillPrompt、skillPromptCandidates），

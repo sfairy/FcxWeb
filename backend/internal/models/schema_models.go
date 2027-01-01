@@ -1,10 +1,10 @@
 // Package models —— ISMServer 逆向还原（维护/配方/报表的建表与列容量幂等迁移）。
 // 依据:
-//   - analysis/symbols.json（pclntab 确证 models.EnsureMaintenanceWorkOrderAlarmTable、
+//   - legacy/analysis/symbols.json（pclntab 确证 models.EnsureMaintenanceWorkOrderAlarmTable、
 //     models.ensureMaintenanceColumnSizes、models.removeLegacyMaintenanceDispatchKeyIndex、
 //     models.ensureCustomReportSchemaColumnSize、models.ensureRecipeVersionColumnsString、
 //     models.protocolAuth、models.protocolDataType 等符号）；
-//   - analysis/schema.sql（ism.db 完整 DDL）：
+//   - legacy/analysis/schema.sql（ism.db 完整 DDL）：
 //     maintenance_work_order_alarm 建表语句、各表 varchar/mediumtext 列宽、
 //     maintenance_dispatch_record 仅保留 idx_maintenance_dispatch_record_dispatch_key、
 //     data_recipe_version.version varchar(100) / items_json longtext；
@@ -31,7 +31,7 @@ type maintenanceColumnSpec struct {
 }
 
 // maintenanceColumnSizes maintenance 相关表的 text/varchar 列容量，
-// 逐列对照 analysis/schema.sql（老库可能仍为 varchar(250) 而新 schema 已放宽到 500/text）。
+// 逐列对照 legacy/analysis/schema.sql（老库可能仍为 varchar(250) 而新 schema 已放宽到 500/text）。
 var maintenanceColumnSizes = []maintenanceColumnSpec{
 	{"maintenance_plan", "device_uuids", "TEXT"},
 	{"maintenance_plan", "device_names", "TEXT"},
@@ -56,7 +56,7 @@ var maintenanceColumnSizes = []maintenanceColumnSpec{
 	{"maintenance_repair_request", "status", "VARCHAR(50)"},
 }
 
-// maintenanceWorkOrderAlarmDDL 对照 analysis/schema.sql 中 maintenance_work_order_alarm 的建表语句：
+// maintenanceWorkOrderAlarmDDL 对照 legacy/analysis/schema.sql 中 maintenance_work_order_alarm 的建表语句：
 // uuid/project_uuid/work_order_uuid NOT NULL，alarm_id NOT NULL，alarm_message 为 text。
 // 用 CREATE TABLE IF NOT EXISTS 保证幂等（新库直接建表，老库补表）。
 const maintenanceWorkOrderAlarmDDL = "CREATE TABLE IF NOT EXISTS `maintenance_work_order_alarm` (" +
@@ -173,7 +173,7 @@ func sqliteIndexExists(db *gorm.DB, itemIndex string) bool {
 	return count > 0
 }
 
-// customReportColumnSpec 自定义报表相关表的列容量定义（对照 analysis/schema.sql）
+// customReportColumnSpec 自定义报表相关表的列容量定义（对照 legacy/analysis/schema.sql）
 type customReportColumnSpec struct {
 	table  string
 	column string
@@ -231,7 +231,7 @@ type recipeVersionColumnSpec struct {
 	ddl    string
 }
 
-// recipeVersionColumnSizes 对照 analysis/schema.sql：
+// recipeVersionColumnSizes 对照 legacy/analysis/schema.sql：
 // data_recipe_version.version 为 varchar(100)（语义化版本串，不能是整型）、
 // items_json 为 longtext（配方条目 JSON）；data_recipe.published_version varchar(100)、
 // recipe_no varchar(100)、draft_json longtext。
@@ -296,7 +296,7 @@ func isTextColumnType(typ string) bool {
 }
 
 // protocolAuth 点位/设备认证方式编码入口（薄封装）。
-// 语义与依据：analysis/symbols.json 确证 models.protocolAuth 与 models.protocolDataType 存在；
+// 语义与依据：legacy/analysis/symbols.json 确证 models.protocolAuth 与 models.protocolDataType 存在；
 // models/ProtocolModels.go 中同族原语为 protoAuthCode（int/string → authRead/authWrite/
 // authReadWrite/authReadOnly/authUnknown）。此处按符号名委托之，保持二进制符号逐字一致。
 func protocolAuth(valueItem interface{}) int {

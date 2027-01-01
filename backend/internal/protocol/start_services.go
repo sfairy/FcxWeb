@@ -46,7 +46,7 @@ func startProtocolInfrastructure() {
 	safeProtocolGo("netnode.NetNodeTcpServer", netnode.NetNodeTcpServer)
 	safeProtocolGo("netnode.NetNodeTcpClient", netnode.NetNodeTcpClient)
 	safeProtocolGo("websocket.RunWebSocketServer", func() { websocket.RunWebSocketServer("") })
-	// websocket 推送线程（analysis/symbols.json 原符号：PthreadSendDataQueue/
+	// websocket 推送线程（legacy/analysis/symbols.json 原符号：PthreadSendDataQueue/
 	// PthreadSendAlarmQueue/…为顶层导出符号）：各通道独立协程，空队列时空转，
 	// 无连接时直接 continue，无端口/DB 副作用。
 	safeProtocolGo("websocket.PthreadSendDataQueue", websocket.PthreadSendDataQueue)
@@ -69,7 +69,7 @@ func startProtocolInfrastructure() {
 	safeProtocolGo("dnp3.DNP3GatherStart", dnp3.DNP3GatherStart)
 	safeProtocolGo("opcuapub.StartServer", opcuapub.StartServer)
 	// GB28181 SIP 服务端（B2 批次接线）：conf/gb28181Server.json 存在且 enable=true
-	// 时监听 UDP:5060（contracts/routes.json non_http_services 登记）；
+	// 时监听 UDP:5060（legacy/contracts/routes.json non_http_services 登记）；
 	// start() 经 sync.Once 幂等，与控制器 GB28181ServerAdvancedControl 的
 	// BridgeStart 共用同一单例，重复调用无副作用；配置缺失/端口被占时
 	// 仅记录启动错误不阻塞其他协议。

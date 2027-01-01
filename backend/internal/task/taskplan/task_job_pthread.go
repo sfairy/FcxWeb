@@ -1,6 +1,6 @@
 // Package TaskPlan —— 周期任务动作实现（taskJobPthRead.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/TaskPlan 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/TaskPlan 符号族
 // （GetBeforeTime / MysqlSQLDump / SendEmailAttach / SqliteSQLDump / SyncNTPTime /
 //
 //	backupDb / checkDirSize / delAlarmHistoryData / delHistoryData /

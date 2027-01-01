@@ -1,6 +1,6 @@
 // Package packet —— ISMServer 逆向还原（Rtcp.go）。
 //
-// 依据 analysis/symbols.json：sendSR 发送 RTP Sender Report，startRTCP 启动
+// 依据 legacy/analysis/symbols.json：sendSR 发送 RTP Sender Report，startRTCP 启动
 // SR 周期任务（RFC 3550 第 6.4.1 节 SR 报文：NTP 时间戳 + RTP 时间戳 +
 // 包/字节计数）。
 package packet

@@ -1,6 +1,6 @@
 // Package opcua —— ISMServer 逆向还原（OpcuaUtil.go）。
 //
-// 依据 analysis/symbols.json：init / stdOpcuaLogger / 数值格式化工具。
+// 依据 legacy/analysis/symbols.json：init / stdOpcuaLogger / 数值格式化工具。
 package opcua
 
 import (

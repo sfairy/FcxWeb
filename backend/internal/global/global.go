@@ -1,6 +1,6 @@
 // Package global —— 全局日志与监控指标封装。
 // 逆向还原依据：
-//   - analysis/symbols.json：protocol/common 埋点引用 prometheus client_golang 与
+//   - legacy/analysis/symbols.json：protocol/common 埋点引用 prometheus client_golang 与
 //     opentelemetry metric 系列（si/sf/ai/af 前缀指标：采集侧 si*/sf*、AI 侧 ai*/af*）。
 //   - go.mod 中 github.com/prometheus/client_golang、go.opentelemetry.io/otel/metric。
 //

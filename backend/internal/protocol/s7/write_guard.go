@@ -1,5 +1,5 @@
 // Package S7 —— ISMServer 逆向还原（WriteGuard.go）。
-// 依据: analysis/symbols.json（pclntab 符号）
+// 依据: legacy/analysis/symbols.json（pclntab 符号）
 package s7
 
 // s7GuardDefaultHold 为一次写锁的默认持有上限。

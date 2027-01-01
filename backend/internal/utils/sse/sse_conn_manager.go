@@ -1,5 +1,5 @@
 // Package SSE —— Server-Sent Events 连接管理。
-// 逆向还原依据：analysis/symbols.json（ConnManager.Add/Remove/PushToGroup/
+// 逆向还原依据：legacy/analysis/symbols.json（ConnManager.Add/Remove/PushToGroup/
 // PushToGroupWithFilter/cleanExpiredClients/pushToClient、SSEClient.SetPermission、
 // NewSSEClient、init.0 后台清理协程）。
 // 基于 net/http Flusher 实现，分组推送，支持权限过滤与过期清理。

@@ -1,5 +1,5 @@
 // Package models —— ISMServer 逆向还原。
-// 依据: analysis/symbols.json（pclntab 符号）中 models 包「历史数据查询 / 多数据源
+// 依据: legacy/analysis/symbols.json（pclntab 符号）中 models 包「历史数据查询 / 多数据源
 // （InfluxDB / ClickHouse / MySQL / 内置 TS）/ 差分聚合 / 导出」族符号。
 // 本文件只新增符号，不修改既有 models/*.go。
 package models

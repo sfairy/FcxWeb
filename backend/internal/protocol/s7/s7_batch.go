@@ -1,6 +1,6 @@
 // Package S7 —— ISMServer 逆向还原（S7Batch.go）。
 //
-// 依据 analysis/symbols.json：包级提供通道关闭/重置、采集等待、点表读写缓存、
+// 依据 legacy/analysis/symbols.json：包级提供通道关闭/重置、采集等待、点表读写缓存、
 // S7ANY 地址解析与类型化读写辅助。
 package s7
 

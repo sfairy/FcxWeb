@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiHelpCtl.go）。
 //
-// 依据 analysis/symbols.json：AI 帮助助手编排（知识库加载、两遍问答、
+// 依据 legacy/analysis/symbols.json：AI 帮助助手编排（知识库加载、两遍问答、
 // 数据查询执行入口）。本文件只含帮助聊天编排辅助；
 // 底层模型调用在 AiModels.go，提示词索引在 controllers/aihelpprompt。
 package controllers

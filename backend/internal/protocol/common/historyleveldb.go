@@ -1,6 +1,6 @@
 // Package common —— 历史 LevelDB 容量守护与定时历史状态刷盘。
 //
-// 逆向还原依据：analysis/symbols.json 的 *HistoryLevelDB* / *TimedHistoryState* 符号族。
+// 逆向还原依据：legacy/analysis/symbols.json 的 *HistoryLevelDB* / *TimedHistoryState* 符号族。
 //
 // 语义：容量水位（字节）超限时候慢写入方；定时历史状态按点键去重后周期刷盘。
 // 容量阈值来自 conf/app.conf（缺省 64MiB），目录为 data/historyData。

@@ -1,7 +1,7 @@
 // Package task —— 运行期任务总线装配（Enter.go）。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：task/TaskPlan（RegisterTaskPlans/StopTaskPlans）、
+//   - legacy/analysis/symbols.json：task/TaskPlan（RegisterTaskPlans/StopTaskPlans）、
 //     task/alarm（DealWithAlarm）、task/historydata（DealWithHistoryData）、
 //     task/RealData（DealWithRealData）、task/SyncData（SyncDevicesDataToMemory）、
 //     protocol/common（ProtocolCommonInit）、task/lifecycle（Enter）、

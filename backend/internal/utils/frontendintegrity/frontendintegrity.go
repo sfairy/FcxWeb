@@ -1,7 +1,7 @@
 // Package frontendintegrity —— 前端静态资源完整性校验。
 // 逆向还原依据：
 //   - conf/integrity.json（version/algorithm=md5/generatedAt/count/files: 路径→md5）
-//   - analysis/symbols.json：New/NewFromFile/Chain、VerifyAll/VerifyRequest/checkKey/
+//   - legacy/analysis/symbols.json：New/NewFromFile/Chain、VerifyAll/VerifyRequest/checkKey/
 //     diskPath/newHash/serveCompressedJS/sumFile。
 //
 // 用途：静态目录文件被篡改时拒绝服务；支持 .gz/.br 压缩伴生文件。

@@ -1,6 +1,6 @@
 // Package ethernetip —— ISMServer 逆向还原（write_Value.go）。
 //
-// 二进制确证名（analysis/symbols.json，pclntab 点号子包 protocol/ethernetip.EthernetIPCtl.*）：
+// 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 protocol/ethernetip.EthernetIPCtl.*）：
 //
 //	(*EthernetIPCtl) SetDataForPointWithFeedbackCommit
 //	(*EthernetIPCtl) setDataForPoint（含 deferwrap1..2）

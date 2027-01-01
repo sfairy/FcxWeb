@@ -1,5 +1,5 @@
 // Package runstate —— 主/备运行状态机。
-// 逆向还原依据：analysis/symbols.json（Active/Current/Enter/IsActive/SetActive/
+// 逆向还原依据：legacy/analysis/symbols.json（Active/Current/Enter/IsActive/SetActive/
 // WaitActive/WaitChange/init）。
 // 语义：集群冗余（redundancy）场景下标记当前节点是否为活动节点；
 // 采集任务据此决定是否运行。Enter 切换状态并唤醒等待者。

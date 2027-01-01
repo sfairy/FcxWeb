@@ -1,6 +1,6 @@
 // Package S7 —— ISMServer 逆向还原（S7Wire.go）。
 //
-// 依据 analysis/symbols.json 与西门子公开规范：
+// 依据 legacy/analysis/symbols.json 与西门子公开规范：
 //
 //	ISO 8327 / ITU-T X.224 (COTP) 连接建立: CR / CC / DT
 //	ISO 8073 (RFC 1006) 会话保活、GB/T 10068 之外的 TPKT (RFC 1006) 封装

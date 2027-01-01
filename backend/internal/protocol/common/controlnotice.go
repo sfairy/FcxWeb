@@ -1,6 +1,6 @@
 // Package common —— 控制通知发布/订阅。
 //
-// 逆向还原依据：analysis/symbols.json 的 PublishControlNotice / SubscribeControlNotice
+// 逆向还原依据：legacy/analysis/symbols.json 的 PublishControlNotice / SubscribeControlNotice
 // （含 func1 闭包符号，表明发布经通道异步投递）。
 //
 // 语义：控制指令通知（下发写值、配方下发、冗余切换）经主题通道广播；

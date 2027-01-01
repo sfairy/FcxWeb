@@ -1,6 +1,6 @@
 // Package snmp —— ISMServer 逆向还原（GatherAux.go）。
 //
-// 二进制确证名（analysis/symbols.json，包 protocol/snmp）：
+// 二进制确证名（legacy/analysis/symbols.json，包 protocol/snmp）：
 //
 //	indexSNMPPoints / resetSnmpChan / snmpEngineeringValue / snmpReconnectDelay
 //

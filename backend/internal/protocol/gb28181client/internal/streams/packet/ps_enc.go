@@ -1,6 +1,6 @@
 // Package packet —— ISMServer 逆向还原（PsEnc.go）。
 //
-// 依据 analysis/symbols.json：encPSPacket 提供 encPackHeader / encProgramStreamMap /
+// 依据 legacy/analysis/symbols.json：encPSPacket 提供 encPackHeader / encProgramStreamMap /
 // encSystemHeader / encPESPacket，构成 GB28181 点播所需的 MPEG-PS 封装。
 //
 // MPEG-2 PS（ISO/IEC 13818-1）要点：

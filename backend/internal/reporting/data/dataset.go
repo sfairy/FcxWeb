@@ -1,10 +1,10 @@
 // Package data —— ISMServer 逆向还原（dataSet.go）。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：reporting/data 符号族（HistoryTables / alarmRows /
+//   - legacy/analysis/symbols.json：reporting/data 符号族（HistoryTables / alarmRows /
 //     historyRows / influxRows / realtimeRows / sqlRows / normalizeRows /
 //     partitionRows / placeholders / buildTDengineQuery）；
-//   - analysis/schema.sql：devices_history_data_list / devices_alarm_list / device_real_data。
+//   - legacy/analysis/schema.sql：devices_history_data_list / devices_alarm_list / device_real_data。
 //
 // 语义：报表数据集按后端取行——sqlite 走 gorm 查询，Influx/TDengine 无驱动时
 // 降级本地表，行集统一归一化后按需分页切片。

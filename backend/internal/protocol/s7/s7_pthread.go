@@ -1,6 +1,6 @@
 // Package S7 —— ISMServer 逆向还原（S7PthRead.go）。
 //
-// 依据 analysis/symbols.json：SimS7Ctl 提供设备信息初始化、连接、点表采集与
+// 依据 legacy/analysis/symbols.json：SimS7Ctl 提供设备信息初始化、连接、点表采集与
 // 报警/历史数据处理；s7ConnectionGuard 串行化写操作；s7WriteClient 提供
 // S7 各存储区（M/E/A/DB）写入。
 package s7

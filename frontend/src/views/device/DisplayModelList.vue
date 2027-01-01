@@ -218,12 +218,13 @@ function SystemUserList() {
   componentInstance.UserList = [];
   __vm.messageShowLoad = true;
   userAuthApi.systemDisplayUserList().then(function (response?: DynamicValue) {
-    if (response.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < response.data.List.length; numericValueTertiary++) {
+    var displayUsers = Array.isArray(response?.data?.List) ? response.data.List : [];
+    if (response?.data?.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < displayUsers.length; numericValueTertiary++) {
       var entityRecord: Record<string, DynamicValue> = {
         key: numericValueTertiary.toString(),
-        title: response.data.List[numericValueTertiary].name,
-        uuid: response.data.List[numericValueTertiary].uuid,
-        Username: response.data.List[numericValueTertiary].Username,
+        title: displayUsers[numericValueTertiary].name,
+        uuid: displayUsers[numericValueTertiary].uuid,
+        Username: displayUsers[numericValueTertiary].Username,
         chosen: 2 * Math.random() > 1
       };
       componentInstance.UserList.push(entityRecord);
@@ -409,8 +410,10 @@ function GetDisplayModelUser(fieldValueNonary) {
     };
   __vm.messageShowLoad = true;
   displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuinary?: DynamicValue) {
-    if (responseQuinary.data.code == 200) {
-      for (var numericValueSenary = 0; numericValueSenary < responseQuinary.data.List.length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < componentInstanceNonary.UserList.length; numericValueSeptenary++) responseQuinary.data.List[numericValueSenary].suuid == componentInstanceNonary.UserList[numericValueSeptenary].uuid && componentInstanceNonary.targetKeys.push(componentInstanceNonary.UserList[numericValueSeptenary].key);
+    if (responseQuinary?.data?.code == 200) {
+      var modelUsers = Array.isArray(responseQuinary.data.List) ? responseQuinary.data.List : [];
+      var knownUsers = Array.isArray(componentInstanceNonary.UserList) ? componentInstanceNonary.UserList : [];
+      for (var numericValueSenary = 0; numericValueSenary < modelUsers.length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < knownUsers.length; numericValueSeptenary++) modelUsers[numericValueSenary].suuid == knownUsers[numericValueSeptenary].uuid && componentInstanceNonary.targetKeys.push(knownUsers[numericValueSeptenary].key);
     }
   }).finally(function () {
     componentInstanceNonary.messageShowLoad = false;

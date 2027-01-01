@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（Read.go）。
 //
-// 依据 analysis/symbols.json：
+// 依据 legacy/analysis/symbols.json：
 //
 //	ReadData          Encode / GetLen / GetValue / GetDataType / GetDataTypeStr /
 //	                  GetFloat64Value / GetFloat64ValueUnsigned / GetFloat64ValueWithTime

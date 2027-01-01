@@ -1,6 +1,6 @@
 // Package common —— 实时数据版本（versioned begin/commit 封装）。
 //
-// 逆向还原依据：analysis/symbols.json 的 PublishVersionedRealData /
+// 逆向还原依据：legacy/analysis/symbols.json 的 PublishVersionedRealData /
 // CommitVersionedRealData / CurrentRealDataVersion 符号族。
 // 实现位于 Realtime.go / Historybuffer.go，本文件仅保留版本屏障辅助。
 package common

@@ -63,8 +63,8 @@ flowchart LR
 ### 领域模块与工具（`src/features/`、`src/composables/`、`src/utils/`）
 
 - `features/{ai,device,ops,reporting}`：纯 TS 领域逻辑（流程 DSL/图/调试、配方、报表运行时、AI 辅助等）。
-- `composables/`：`useAuth`、`usePermission`、`useEventBus`、`useFeedback`、`useI18nLocale`、`usePopupContainer`、`useCrudTable`、`usePagedList`、`useModal`、`useFormState/useAntdForm`、`useDateRange`、`useChart`、`useVisionDetector` 等。
-- `utils/`：按 `date`、`export`、`report`、`chart`、`media`、`common`、`modules` 及 `reactDomClientShim.ts` 等拆分；`utils/date/dayjsCompat.ts` 提供 dayjs 与 moment/字符串边界转换。
+- `composables/`：当前实际提供 `useEventBus`、`useFeedback`、`useForm`（含 `useAntdForm` / `createLegacyForm`）、`useI18nLocale`、`usePopupContainer`。迁移计划中的 `useAuth`、`usePermission`、`useCrudTable`、`usePagedList`、`useModal`、`useFormState`、`useDateRange`、`useChart`、`useVisionDetector` 尚未独立抽离，页面仍主要经由 `__vm` / Pinia 兼容桥访问。
+- `utils/`：已拆出 `date/dayjsCompat.ts`、`common/{async-runner,async-state,collection}.ts`；历史 `utils/modules/`（34 个文件）仍保留，尚未按 `date`、`export`、`report`、`chart`、`media`、`common` 目标目录完成迁移；另有 `reactDomClientShim.ts`。
 
 ### 组件与页面规范
 
@@ -73,12 +73,13 @@ flowchart LR
 - `src/directives/`：权限指令（`v-auth` / `v-permission`）、`fullscreen`、`dragModal`。
 - `src/types/`：`dynamic.ts` 等公共类型；禁止使用 `any` 作为兜底类型。
 - 国际化：`src/locales/Zh.ts` 与 `En.ts` 为纯 JSON 兼容对象，键集合必须完全一致，由 `scripts/check-architecture.ts` 校验。
-- 架构门禁 `frontend/scripts/check-architecture.ts` 检查：SFC `<script setup lang="ts">`、无 `any`/反编译 helper/旧 babel/regenerator、axios 仅限 `api/client.ts`、无 Vue 2 API、路由视图存在且数量 ≥138、i18n key 一致、样式无旧 Vue 2 scoped/transition 与 antd v1 选择器。
+- 架构门禁 `frontend/scripts/check-architecture.ts` 检查：SFC `<script setup lang="ts">`、无 `any`/反编译 helper/旧 babel/regenerator、axios 仅限 `api/client.ts`、无 Vue 2 API、路由视图存在且 ≥138 条、`UiRoutes.json` 无旧逆向审计元数据、i18n key 一致、样式无旧 Vue 2 scoped/transition 与 antd v1 选择器。
+- **门禁盲区**：当前门禁不拦截 `__vm` / `componentInstance*` / `$refs` 兼容代理、`getAsyncRuntime` / `runAsync`、`@ts-nocheck`、超大 SFC 或未拆出的历史 `utils/modules/`；相关遗留项见 [migration.md](migration.md) 的「遗留项复核」。
 
 ### 前端测试结构
 
 - `frontend/tests/unit/`（Vitest + jsdom）：日期工具与 dayjs 适配、SM4、公式引擎、报表绑定/流程 DSL、Pinia stores 与 API client。
-- `frontend/tests/routes.spec.ts`（Playwright）：遍历 `UiRoutes.json` 所有页面路径 + `/login`、`/license`、`/403`、`/404`，mock API，断言无 pageerror/console.error、页面非空、无裸 i18n key、样式已加载。
+- `frontend/tests/routes.spec.ts`（Playwright）：遍历 `UiRoutes.json` 的 138 条菜单路径 + `/login`、`/license`、`/403`、`/404`，mock API，断言无 pageerror/console.error、页面非空、无裸 i18n key、样式已加载；**未覆盖** 34 条隐藏/参数化基础路由（如 `/DisPlayEditor`、`/FlowDesigner`、`/Project`、`/Maintenance*`、`/ShareApp/:uid/:token` 等），也未做登录、表单 CRUD、日期组件、报表设计器、流程设计器、视频/3D 等交互用例。
 - `frontend/tests/visual.spec.ts`（Playwright）：核心页（dashboard、OPCUA/Modbus 模型、OpcuaNodeid、FlowManager）的计算样式断言 + 快照基线。
 - `frontend/tests/static-server.ts`：以 Bun 原生运行静态服务器，托管 `../dist/frontend` 并支持 SPA fallback（供 Playwright `webServer` 使用）。
 
@@ -95,9 +96,9 @@ flowchart LR
 | --- | --- |
 | `app/` | 应用生命周期、配置加载、路由注册、视图/静态目录解析、任务启动与优雅退出 |
 | `config/` | 配置结构、ini/环境读取与默认值 |
-| `controllers/` | HTTP 控制器与动作分发（兼容旧 `ActionDispatcher` 路由，按领域拆分为多个文件） |
-| `routers/` | Beego 路由表与命名空间注册（保持 545 条后端路由） |
-| `models/` | GORM 模型与数据结构，按业务域拆分文件 |
+| `controllers/` | HTTP 控制器与动作分发（兼容旧 `ActionDispatcher` 路由；`action_dispatcher.go` 已拆出 automation/display_media/runtime_menu/system 文件，但主文件仍有约 1,525 行） |
+| `routers/` | Beego 路由表与命名空间注册（保持 545 条后端路由，`routes_table.go` 由原路由表生成） |
+| `models/` | GORM 模型与数据结构；`history_models.go`、`protocol_models_*.go`、`crud_extra.go` 等仍为千行级文件，尚未完成按领域细拆 |
 | `repository/` | 数据访问层（GORM/历史库查询封装） |
 | `service/` | 业务服务层（系统、设备、报表、维护等） |
 | `middleware/` | HTTP 中间件（鉴权、CORS、日志等） |
@@ -121,6 +122,7 @@ flowchart LR
 - 对外接口、JSON/gorm/form tag、路由路径与动作名保持兼容，不随内部重命名改变。
 - `gofmt -l .` 必须为空；`CGO_ENABLED=1 go build ./... && go vet ./... && go test ./...` 必须通过。
 - `internal/tests/style_test.go` 等轻量风格测试辅助防止 PascalCase 文件与旧拼写回归。
+- 部分 Go 包注释仍保留 `ISMServer` 二进制来源说明（作为逆向依据溯源，不参与构建）；`analysis/` 路径引用已在本次复核中统一改为 `legacy/analysis/`，`contracts/routes.json` 改为 `legacy/contracts/routes.json`。`go test ./internal/tests` 会在测试包工作目录生成被 `.gitignore` 忽略的 `logs/ism.log`。
 
 ## 构建、静态托管与完整性校验
 

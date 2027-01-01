@@ -1,6 +1,6 @@
 // Package HJ212 —— ISMServer 逆向还原（Hj212PthRead.go）。
 //
-// 依据 analysis/symbols.json：HJ212Ctl 提供设备信息初始化、报文解析分发、
+// 依据 legacy/analysis/symbols.json：HJ212Ctl 提供设备信息初始化、报文解析分发、
 // Modbus 报警/历史数据处理与设备离线处理。
 package hj212
 

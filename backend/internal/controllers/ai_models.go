@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiModels.go）。
 //
-// 依据 analysis/symbols.json：Ai2D/Ai3D 生成入口、AI 帮助助手（提示词构建、
+// 依据 legacy/analysis/symbols.json：Ai2D/Ai3D 生成入口、AI 帮助助手（提示词构建、
 // 数据查询执行、动作提取、名称/时间归一化）等包级函数。
 // AI 服务调用统一走 conf/ai.conf（OpenAI 兼容接口，net/http + encoding/json）；
 // 无凭证/未启用时返回错误码，不 panic。

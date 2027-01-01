@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（ClientOption.go）。
 //
-// 依据 analysis/symbols.json：
+// 依据 legacy/analysis/symbols.json：
 //
 //	Address Encode / GetLen / GetStrAddress
 //	NullData（见 Protocol.go）

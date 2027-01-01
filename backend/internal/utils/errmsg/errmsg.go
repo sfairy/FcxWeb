@@ -1,5 +1,5 @@
 // Package errmsg —— 全局错误消息表。
-// 逆向还原依据：analysis/symbols.json 中 utils/errmsg 仅有两个符号：
+// 逆向还原依据：legacy/analysis/symbols.json 中 utils/errmsg 仅有两个符号：
 //   - GetErrmsg(code string) string：按错误码取中文错误消息
 //   - init / map.init.0：包级 map 字面量初始化
 //

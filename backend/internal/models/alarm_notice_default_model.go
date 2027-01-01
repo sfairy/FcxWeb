@@ -1,7 +1,7 @@
 // Package models —— ISMServer 逆向还原（报警通知默认值）。
-// 依据: analysis/symbols.json（pclntab 确证 models.EnsureDefaultMailNoticeDisabled、
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.EnsureDefaultMailNoticeDisabled、
 // disableDefaultMailNoticeParams、isEmptyDefaultMailNotice），
-// analysis/schema.sql（alarm_notice 有 alarm_notice_type / alarm_notice_params / project_uuid）。
+// legacy/analysis/schema.sql（alarm_notice 有 alarm_notice_type / alarm_notice_params / project_uuid）。
 package models
 
 import (

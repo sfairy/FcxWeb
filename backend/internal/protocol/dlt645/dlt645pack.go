@@ -1,6 +1,6 @@
 // Package dlt645 —— ISMServer 逆向还原（Dlt645pack.go）。
 //
-// 依据 analysis/symbols.json：readDlt645RegisterPack / Dlt645CheckCRCSum /
+// 依据 legacy/analysis/symbols.json：readDlt645RegisterPack / Dlt645CheckCRCSum /
 // isDlt645PacketError 等构成 DL/T645 帧编解码与会话读写。
 //
 // DL/T 645-2007/1997 帧格式：

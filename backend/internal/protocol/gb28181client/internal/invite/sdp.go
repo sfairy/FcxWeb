@@ -1,6 +1,6 @@
 // Package invite —— ISMServer 逆向还原（Sdp.go）。
 //
-// 依据 analysis/symbols.json 与 GB/T 28181-2016 / RFC 3261 / RFC 4566：
+// 依据 legacy/analysis/symbols.json 与 GB/T 28181-2016 / RFC 3261 / RFC 4566：
 //
 //	信令: SIP INVITE / ACK / BYE / INFO / MESSAGE，Via/From/To/Call-ID/CSeq/Contact
 //	SDP:  m=video 0 RTP/AVP 96/98、y=<10 位国标码>、a=recvonly/sendonly/playback、

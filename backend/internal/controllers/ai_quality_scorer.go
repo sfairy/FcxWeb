@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiQualityScorer.go）。
 //
-// 依据 analysis/symbols.json：scoreAi2DPage / scoreAi2DLayout /
+// 依据 legacy/analysis/symbols.json：scoreAi2DPage / scoreAi2DLayout /
 // scoreAi2DColorAndFont / scoreAi2DVisualRichness / scoreAi2DTechnical /
 // ai2DQualityFeedback / ai2DQualityLevel / ai2DCoverageRatio / ai2DOverlapCount /
 // ai2DColorLuminance / isAi2DStructuralShape / isAi2DSLevelShape /

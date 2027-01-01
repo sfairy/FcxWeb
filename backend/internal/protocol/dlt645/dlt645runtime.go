@@ -1,6 +1,6 @@
 // Package dlt645 —— ISMServer 逆向还原（Dlt645Runtime.go）。
 //
-// 依据 analysis/symbols.json：包级提供采集通道、客户端注册表、实时缓存与
+// 依据 legacy/analysis/symbols.json：包级提供采集通道、客户端注册表、实时缓存与
 // 报警/历史事件投递，以及定时记录周期。
 package dlt645
 

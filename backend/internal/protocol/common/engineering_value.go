@@ -1,6 +1,6 @@
 // Package common —— 工程值换算。
 //
-// 逆向还原依据：analysis/symbols.json 的 ScaleEngineeringValue；
+// 逆向还原依据：legacy/analysis/symbols.json 的 ScaleEngineeringValue；
 // models DeviceRealData.ConversionExpression（换算表达式列）。
 //
 // 语义：线性换算 engineering = raw * span + zero（工业惯例），

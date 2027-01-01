@@ -1,5 +1,5 @@
 // Package devicecert —— 设备双向 TLS（mTLS）证书管理。
-// 逆向还原依据：analysis/symbols.json（ClientFingerprint/GenerateClientBundle/
+// 逆向还原依据：legacy/analysis/symbols.json（ClientFingerprint/GenerateClientBundle/
 // PrepareTLS/base64Lines/containsIP/ensureAuthorityLocked/ensureServerCertificate/
 // linuxInstaller/localIPAddresses/makeInstaller/mobileInstaller/normalizePlatform/
 // parsePrivateKey/randomPassword/randomSerial/safeFileName/windowsInstaller/

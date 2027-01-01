@@ -1,6 +1,6 @@
 // Package invite —— ISMServer 逆向还原（Track.go）。
 //
-// 依据 analysis/symbols.json：invite.trackInfo.apply ——
+// 依据 legacy/analysis/symbols.json：invite.trackInfo.apply ——
 // 将一路媒体流的跟踪信息（SSRC/码流统计/帧计数）应用回 invite 会话。
 package invite
 

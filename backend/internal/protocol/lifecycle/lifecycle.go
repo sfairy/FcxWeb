@@ -1,6 +1,6 @@
 // Package lifecycle —— 协议层生命周期状态机。
 //
-// 逆向还原依据：analysis/symbols.json 的 protocol/lifecycle 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 protocol/lifecycle 符号族
 // （Active/Current/Enter/WaitActive/WaitChange），与 runstate 同构但独立，
 // 供协议采集协程（modbus/mqtt/opcua 等 pthread）判断是否允许运行。
 //

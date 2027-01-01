@@ -1,6 +1,6 @@
 // Package dlt645 —— ISMServer 逆向还原（Dlt645TcpServer.go）。
 //
-// 依据 analysis/symbols.json：Dlt645TcpServer / Dlt645TcpServerHandler 提供
+// 依据 legacy/analysis/symbols.json：Dlt645TcpServer / Dlt645TcpServerHandler 提供
 // DL/T645 over TCP 的服务端接入，getDlt645TcpServerConn /
 // replaceDlt645TcpServerConn 维护分组链路。
 package dlt645

@@ -1,6 +1,6 @@
 // Package catalog —— ISMServer 逆向还原（cataLog.go）。
 //
-// 依据 analysis/symbols.json：Catalog 为 GB28181 目录订阅与查询控制器，提供
+// 依据 legacy/analysis/symbols.json：Catalog 为 GB28181 目录订阅与查询控制器，提供
 // 目录订阅变更通知（NotifyCatalogChange / buildItems / Items）、目录与设备
 // 信息应答（makeCatalogRespFromReq / sendCatalogResp / sendDeviceInfoResp /
 // DeviceInfoHandle）、入站报文分发（Handle / newMessage）。

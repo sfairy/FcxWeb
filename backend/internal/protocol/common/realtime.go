@@ -1,7 +1,7 @@
 // Package common —— 实时数据总线核心。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：protocol/common 的 RealData* / HistoryData* /
+//   - legacy/analysis/symbols.json：protocol/common 的 RealData* / HistoryData* /
 //     LockRealDataWrite / MarkRealDataWrite / Publish* / Seed* 等符号；
 //   - models/SystemDataModel.go DeviceRealData（实时点表列语义）；
 //   - conf/historyData.conf（HistoryRecordDbType 路由历史后端）。

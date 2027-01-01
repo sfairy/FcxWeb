@@ -1,6 +1,6 @@
 // Package cjt188 —— ISMServer 逆向还原（Cjt188PthRead.go）。
 //
-// 依据 analysis/symbols.json：Cjt188Ctl 提供设备信息初始化、TCP 客户端连接、
+// 依据 legacy/analysis/symbols.json：Cjt188Ctl 提供设备信息初始化、TCP 客户端连接、
 // 采集与报警/历史数据处理、上下线切换处理。
 package cjt188
 

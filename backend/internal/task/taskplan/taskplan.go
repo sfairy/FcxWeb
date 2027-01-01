@@ -1,6 +1,6 @@
 // Package TaskPlan —— 任务计划调度（Taskplan.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/TaskPlan 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/TaskPlan 符号族
 // （RegisterTaskPlans / StopTaskPlans / TaskPlanPthread / WaitTaskPlans / getAllTaskPlan）；
 // models/TaskPlanModel.go TaskPlanList（task_plan_list 表）。
 //

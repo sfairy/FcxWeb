@@ -1,6 +1,6 @@
 // Package reg —— ISMServer 逆向还原（Auth.go）。
 //
-// 依据 analysis/symbols.json：credentials 实现 SIP Digest 鉴权（RFC2617/3261）
+// 依据 legacy/analysis/symbols.json：credentials 实现 SIP Digest 鉴权（RFC2617/3261）
 // —— ha1/ha2 计算、401 challenge 缓存（ensureCnonce）、response 计算与
 // Authorization 头组装（authorize）、challenge 重放判定（isSession）；
 // 包级提供 parseChallenge / splitDigestParams 与 keepalive 载荷类型。

@@ -1,6 +1,6 @@
 // Package HJ212 —— ISMServer 逆向还原（Hj212TcpServer.go）。
 //
-// 依据 analysis/symbols.json：HJ212TcpServer / HJ212TcpServerHandler 提供
+// 依据 legacy/analysis/symbols.json：HJ212TcpServer / HJ212TcpServerHandler 提供
 // HJ212 over TCP 的服务端接入（现场机主动连接上报），连接按 MN 维度维护，
 // 同一 MN 重复接入时替换旧链路。
 package hj212

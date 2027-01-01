@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiReportCtl.go）。
 //
-// 依据 analysis/symbols.json：AI 报表生成入口 CallAiReportGenerateAPI
+// 依据 legacy/analysis/symbols.json：AI 报表生成入口 CallAiReportGenerateAPI
 // 与自定义报表（customReport*）辅助函数。报表生成走 conf/skill/AiReportPrompt.md
 // 提示词 + OpenAI 兼容接口；customReport* 为报表方案/数据源/权限的纯辅助逻辑。
 package controllers

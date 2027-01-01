@@ -3,7 +3,7 @@
 //   - conf/app.conf（beego ini 风格 key=value 配置，含 dbtype/httpport/jwtkey 等全部键）
 //   - conf/historyData.conf、conf/mqtt.conf、conf/opcuaserver.conf、conf/ai.conf
 //   - conf/gb28181Server.json、conf/videoConfig.json
-//   - analysis/symbols.json（prome 指标 si/sf/ai/af 前缀系列在 protocol/common 埋点中引用）
+//   - legacy/analysis/symbols.json（prome 指标 si/sf/ai/af 前缀系列在 protocol/common 埋点中引用）
 //
 // 原始实现基于 beego config + encoding/json；此处用 gopkg.in/ini 与标准库等价还原。
 package config

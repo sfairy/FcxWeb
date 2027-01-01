@@ -1,6 +1,6 @@
 // Package useragent —— ISMServer 逆向还原（ua.go）。
 //
-// 依据 analysis/symbols.json：Service 为 GB28181 客户端 SIP UA 会话管理器，
+// 依据 legacy/analysis/symbols.json：Service 为 GB28181 客户端 SIP UA 会话管理器，
 // 负责入站报文分发（HandleIncommingMsg / handleMsg）、目录订阅（handleSubscribe）、
 // 设备控制（handleDeviceControl）、录像检索（handleRecordInfo）、告警上报
 // （RaiseAlarm）、NOTIFY 推送（sendNotify）与信号驱动（hookSignals / onSignal）。

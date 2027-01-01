@@ -1,5 +1,5 @@
 // Package routers —— API 权限检查。
-// 逆向还原依据：analysis/symbols.json（apiPermission/checkRoleAPIPermission/
+// 逆向还原依据：legacy/analysis/symbols.json（apiPermission/checkRoleAPIPermission/
 // checkUserProjectAccess/configBoolSafe(.func1)/findCustomAPI/getAPIPermission/
 // hasAPIOperationPermission/hasAnyOperation/hasOperation/inferOperationFromPath/
 // rejectDeviceCertificate/rejectNoRight/map.init.0）。

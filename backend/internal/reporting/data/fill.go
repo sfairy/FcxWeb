@@ -1,6 +1,6 @@
 // Package data —— ISMServer 逆向还原（Fill.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 FillFields / FillRows / parseFillTimeAt
+// 逆向还原依据：legacy/analysis/symbols.json 的 FillFields / FillRows / parseFillTimeAt
 // 与 models.CustomReportFillRecord（custom_report_fill_record 表）。
 //
 // 语义：报表模板字段填充——按填充记录（fill record）的时间与载荷回填模板占位符。

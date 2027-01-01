@@ -1,8 +1,8 @@
 // Package models —— ISMServer 逆向还原（运行日志 runtime_log_event）。
-// 依据: analysis/symbols.json（pclntab 确证 models.UpsertRuntimeLogEvent、ResolveRuntimeLogEvent、
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.UpsertRuntimeLogEvent、ResolveRuntimeLogEvent、
 // RegisterRuntimeEventCallbacks、NormalizeRuntimeLogInfoStatuses、applyRuntimeLogQuery、
 // runtimeLogStatusForLevel、ensureHistoryDeliveryColumn），
-// analysis/schema.sql（runtime_log_event 有 fingerprint / level / module / event_code /
+// legacy/analysis/schema.sql（runtime_log_event 有 fingerprint / level / module / event_code /
 // status / occurrence_count / first_seen_at / last_seen_at / resolved_at 列，
 // 且 idx_runtime_log_fingerprint_status 以 (fingerprint,status) 建索引）。
 package models

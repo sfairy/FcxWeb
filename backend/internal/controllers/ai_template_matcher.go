@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiTemplateMatcher.go）。
 //
-// 依据 analysis/symbols.json：matchAi2DTemplate / deriveAi2DTemplateTitle /
+// 依据 legacy/analysis/symbols.json：matchAi2DTemplate / deriveAi2DTemplateTitle /
 // aiTextSimilarity。语义：按用户需求文本与模板关键词匹配打分，
 // 命中阈值即采用模板（不调 LLM），并派生页面标题。
 package controllers

@@ -1,6 +1,6 @@
 // Package comli —— ISMServer 逆向还原（write_Value.go）。
 //
-// 二进制确证名（analysis/symbols.json，pclntab 点号子包 protocol/comli.COMLICtl.*）：
+// 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 protocol/comli.COMLICtl.*）：
 //
 //	(*COMLICtl) SetDataForPointWithFeedbackCommit  （含 setData 的 func1/deferwrap1..3）
 //	(*COMLICtl) setData

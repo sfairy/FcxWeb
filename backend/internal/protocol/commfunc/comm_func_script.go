@@ -1,6 +1,6 @@
 // Package commFunc —— ISMServer 逆向还原（CommFuncScript.go）。
 //
-// 依据 analysis/symbols.json：ScriptDefine 内部含 7 个匿名闭包
+// 依据 legacy/analysis/symbols.json：ScriptDefine 内部含 7 个匿名闭包
 // （protocol/commFunc.ScriptDefine.func1 … func7），对应 7 个公共函数的
 // 注册与调用包装。本文件以具名闭包集合的形式给出这 7 项实现。
 package commfunc

@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（RtuClient.go）。
 //
-// 依据 analysis/symbols.json：RTUClientProvider 为 CJT188 over RTU（串口）的
+// 依据 legacy/analysis/symbols.json：RTUClientProvider 为 CJT188 over RTU（串口）的
 // 客户端提供者，提供 NewRTUClientProvider / SetSerialConfig / Connect / Close /
 // Send / SendAndRead / ReadRawFrame，以及内部 readCjt188Frame /
 // readCjt188Response / recoverSerialResponseStream。

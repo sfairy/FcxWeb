@@ -1,6 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（AiTemplateLoader.go）。
 //
-// 依据 analysis/symbols.json：loadAi2DTemplates / readAi2DTemplates /
+// 依据 legacy/analysis/symbols.json：loadAi2DTemplates / readAi2DTemplates /
 // findAi2DTemplateByID / replaceAi2DTemplateValues / filterAi2DTemplateCells /
 // scaleAi2DTemplateCells / expandAi2DTemplateCell / buildAi2DTemplateSkeletonSection。
 // 语义：加载 conf/skill/templates/ 下 9 个看板模板 JSON（_schema 约定，

@@ -1,6 +1,6 @@
 // Package iec104 —— ISMServer 逆向还原（Iec104Wire.go）。
 //
-// 依据 analysis/symbols.json（pclntab 符号）与 analysis/schema.sql（iec104_devices_data_model）。
+// 依据 legacy/analysis/symbols.json（pclntab 符号）与 legacy/analysis/schema.sql（iec104_devices_data_model）。
 //
 // IEC 60870-5-104 报文结构（全部多字节字段小端）：
 //

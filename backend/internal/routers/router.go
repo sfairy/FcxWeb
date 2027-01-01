@@ -1,6 +1,6 @@
 // Package routers —— 路由注册。
 // 逆向还原依据：
-//   - analysis/symbols.json：routers.init / init.0（InsertFilterChain + Chain 闭包）、
+//   - legacy/analysis/symbols.json：routers.init / init.0（InsertFilterChain + Chain 闭包）、
 //     controllers 包控制器类型（57 个）。
 //   - conf/app.conf：includedMethods=get;post、httpport、EnableGzip 等。
 //   - beego v2.1.0 server/web（ControllerRegister.AddAuto 反射导出公开方法为 action）。

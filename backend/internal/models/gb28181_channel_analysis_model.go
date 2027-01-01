@@ -1,5 +1,5 @@
 // Package models —— ISMServer 逆向还原。
-// 依据: analysis/symbols.json、analysis/schema.sql（ism.db 完整 DDL）
+// 依据: legacy/analysis/symbols.json、legacy/analysis/schema.sql（ism.db 完整 DDL）
 package models
 
 import (

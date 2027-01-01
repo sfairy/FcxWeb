@@ -1,8 +1,8 @@
 // Package runtimeevent —— 运行时事件采集与去重上报。
 // 逆向还原依据：
-//   - analysis/symbols.json：utils/runtimeevent 全部符号（Start/Stop/Report/ShouldLog/
+//   - legacy/analysis/symbols.json：utils/runtimeevent 全部符号（Start/Stop/Report/ShouldLog/
 //     ParseLevels/Fingerprint/Sanitize/contextJSON/flush/run 等）。
-//   - analysis/schema.sql：runtime_log_event 表（fingerprint/level/module/event_code/
+//   - legacy/analysis/schema.sql：runtime_log_event 表（fingerprint/level/module/event_code/
 //     message/project_uuid/device_uuid/device_name/remote_address/error_detail/
 //     context_json/first_seen_at/last_seen_at/resolved_at/occurrence_count/status）。
 //

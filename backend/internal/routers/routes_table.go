@@ -1,4 +1,4 @@
-// Code generated from contracts/routes.json (ELF ISMServer/routers.init.0). DO NOT EDIT.
+// Code generated from legacy/contracts/routes.json (ELF ISMServer/routers.init.0). DO NOT EDIT.
 package routers
 
 type routeEntry struct {

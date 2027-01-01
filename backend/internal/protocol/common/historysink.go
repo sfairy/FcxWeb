@@ -1,10 +1,10 @@
 // Package common —— 历史落库 sink 与 Influx 辅助。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：finishHistoryDataBatch / convertInfluxV2Points /
+//   - legacy/analysis/symbols.json：finishHistoryDataBatch / convertInfluxV2Points /
 //     influxFluxTime / influxQLIdentifier / influxQLString / translateFluxHistoryQuery /
 //     gobFrameLayout / influxHistoryV3Statement / normalizeInfluxHistoryRow；
-//   - analysis/schema.sql devices_history_data_list（本地落库目标）；
+//   - legacy/analysis/schema.sql devices_history_data_list（本地落库目标）；
 //   - conf/historyData.conf HistoryRecordDbType：1=内置 sqlite 2=TDengine 3=Influxdb。
 //
 // 语义：默认写本地 sqlite（models.DB）；Influxdb 类型时经 InfluxHistoryClient

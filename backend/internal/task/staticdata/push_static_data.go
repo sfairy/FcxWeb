@@ -1,6 +1,6 @@
 // Package staticData —— 静态数据处理（PushStaticData.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/staticData 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/staticData 符号族
 // （PushStaticCloseChan / PushStaticDataTask / captureStaticDeviceSnapshot /
 //
 //	loadStaticDeviceSnapshot / waitStaticData）；

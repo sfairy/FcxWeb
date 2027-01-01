@@ -1,7 +1,7 @@
 // Package models —— ISMServer 逆向还原（认证 / 密码）。
-// 依据: analysis/symbols.json（pclntab 确证 models.CheckPassword、models.comparePasswords、
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.CheckPassword、models.comparePasswords、
 // models.ScryptPw、models.resetAdminPasswordOnce、models.CheckProjectIDFromAppid），
-// analysis/schema.sql（user / project_user / project_lists 列定义）。
+// legacy/analysis/schema.sql（user / project_user / project_lists 列定义）。
 package models
 
 import (
@@ -175,7 +175,7 @@ var adminPasswordOnce sync.Once
 // resetAdminPasswordOnce 进程内保证内置 admin 账号存在：首次调用时若无 admin 用户
 // 则以默认口令 ScryptPw 落库；已存在或已重置过则不再改动。
 // （sync.Once 语义：只在服务启动阶段调用一次，避免重复重置用户口令；
-// 符号名与 analysis/symbols.json 中 models.resetAdminPasswordOnce 逐字一致。）
+// 符号名与 legacy/analysis/symbols.json 中 models.resetAdminPasswordOnce 逐字一致。）
 func resetAdminPasswordOnce() {
 	adminPasswordOnce.Do(func() {
 		db := ensureDB()

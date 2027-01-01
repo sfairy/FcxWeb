@@ -1,6 +1,6 @@
 // Package opcua —— ISMServer 逆向还原（OpcuaWire.go）。
 //
-// 依据 analysis/symbols.json 与 OPC UA 公开规范（Part 4 服务集 / Part 6 编码）：
+// 依据 legacy/analysis/symbols.json 与 OPC UA 公开规范（Part 4 服务集 / Part 6 编码）：
 //
 //	Read 服务（0x0403）、Write 服务（0x0401）、Browse 服务（0x0402）
 //	节点 NodeId 三种形式：数字型 ns=<idx>;<id>、字符串型 ns=<idx>;s=<id>、GUID 型

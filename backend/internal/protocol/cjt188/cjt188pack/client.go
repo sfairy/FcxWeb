@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（Client.go）。
 //
-// 依据 analysis/symbols.json：client 为 CJT188 传输客户端基类，提供
+// 依据 legacy/analysis/symbols.json：client 为 CJT188 传输客户端基类，提供
 // 连接/发送/接收/原始帧读写/阻塞读/广播与可选项设置。
 package cjt188pack
 

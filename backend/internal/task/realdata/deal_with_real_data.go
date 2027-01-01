@@ -1,6 +1,6 @@
 // Package RealData —— 实时数据落库处理。
 //
-// 逆向还原依据：analysis/symbols.json 的 task/RealData 符号族
+// 逆向还原依据：legacy/analysis/symbols.json 的 task/RealData 符号族
 // （DealWithRealData / collectChangedRealData / buildRealDataBatchUpdate /
 // buildUUIDRealDataBatchUpdate / persistRealDataBatch / logRealDataPersistError）；
 // models/SystemDataModel.go DeviceRealData（device_real_data 表）。

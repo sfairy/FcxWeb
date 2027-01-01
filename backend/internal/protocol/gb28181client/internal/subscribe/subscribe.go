@@ -1,6 +1,6 @@
 // Package subscribe —— ISMServer 逆向还原（Subscribe.go）。
 //
-// 依据 analysis/symbols.json：包级提供 GB/T 28181 目录/设备状态/移动位置订阅通知的
+// 依据 legacy/analysis/symbols.json：包级提供 GB/T 28181 目录/设备状态/移动位置订阅通知的
 // 构造（MakeCatalogNotify / MakeDeviceStatusNotify / MakeMobilePositionNotify）、
 // XML 解析（Parse）与订阅有效期（SubscriptionInterval）。
 package subscribe

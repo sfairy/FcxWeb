@@ -1,5 +1,5 @@
 // Package analysis —— ISMServer 逆向还原（执行器与模型加载）。
-// 依据 analysis/symbols.json 中 protocol/gb28281Server/analysis 包级符号：
+// 依据 legacy/analysis/symbols.json 中 protocol/gb28281Server/analysis 包级符号：
 // 默认执行器装配 defaultLoadRunners 与 videoanalysis 包的对接实现。
 package analysis
 

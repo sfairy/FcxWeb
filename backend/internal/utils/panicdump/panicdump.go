@@ -1,5 +1,5 @@
 // Package panicdump —— panic 堆栈落盘。
-// 逆向还原依据：analysis/symbols.json 中 utils/panicdump 仅有 Enable 与 reportSetupError；
+// 逆向还原依据：legacy/analysis/symbols.json 中 utils/panicdump 仅有 Enable 与 reportSetupError；
 // app.conf recoverpanic=true 时主流程调用 Enable 安装 recover 钩子。
 package panicdump
 

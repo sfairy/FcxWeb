@@ -1,6 +1,6 @@
 // Package fins —— ISMServer 逆向还原（write_Value.go）。
 //
-// 二进制确证名（analysis/symbols.json，pclntab 点号子包 protocol/fins.FinsCtl.*）：
+// 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 protocol/fins.FinsCtl.*）：
 //
 //	(*FinsCtl) FinsSetDataForPointWithFeedbackCommit
 //	(*FinsCtl) finsSetData（含 deferwrap1..3）

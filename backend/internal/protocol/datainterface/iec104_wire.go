@@ -1,6 +1,6 @@
 // Package DataInterface —— IEC 60870-5-104 报文编解码原语。
 //
-// 逆向还原依据: analysis/symbols.json（pclntab 符号）。
+// 逆向还原依据: legacy/analysis/symbols.json（pclntab 符号）。
 // 协议规范（IEC 60870-5-104 / 等同 IEC 60870-5-101 应用层）：
 //
 //	APDU = APCI(6 字节) + ASDU(变长)

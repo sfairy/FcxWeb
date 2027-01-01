@@ -1,6 +1,6 @@
 // Package common —— 定时历史编码（编码/解码定时历史采样帧）。
 //
-// 逆向还原依据：analysis/symbols.json 的 timedHistoryStateKey /
+// 逆向还原依据：legacy/analysis/symbols.json 的 timedHistoryStateKey /
 // WriteTimedHistorySample / flushTimedHistoryStates 符号族。
 // 实现位于 Historyleveldb.go，本文件提供定时历史采样的编码辅助。
 package common

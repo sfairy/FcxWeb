@@ -1,6 +1,6 @@
 // Package snmp —— ISMServer 逆向还原（SnmpCtl.go）。
 //
-// 依据 analysis/symbols.json：SnmpCtl 提供 InitDeviceSnmpInfo/GatherSnmpOids/
+// 依据 legacy/analysis/symbols.json：SnmpCtl 提供 InitDeviceSnmpInfo/GatherSnmpOids/
 // DealWithSnmpCtlAlarmData/DealWithSnmpHistoryData/SnmpSetWithFeedbackContext 等符号，
 // 以及 snmpRuntimeEvent/snmpWriteLock/snmpSetAcknowledged 等私有辅助。
 //

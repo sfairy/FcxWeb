@@ -1,6 +1,6 @@
 // Package packet —— ISMServer 逆向还原（Rtpenc.go）。
 //
-// 依据 analysis/symbols.json：RtpTransfer 提供 RTP 封装（encRtpHeader）、
+// 依据 legacy/analysis/symbols.json：RtpTransfer 提供 RTP 封装（encRtpHeader）、
 // 分片（fragmentation）、下发（write4udp/tcpactive/tcppassive/file）、
 // RTCP SR（sendSR）与推送循环（pushPayload/writeLoop/Service）。
 //

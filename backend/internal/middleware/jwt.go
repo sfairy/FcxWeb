@@ -1,6 +1,6 @@
 // Package middleware —— JWT 鉴权与内存队列。
 // 逆向还原依据：
-//   - analysis/symbols.json：MyClaims（Valid/VerifyAudience/VerifyExpiresAt/
+//   - legacy/analysis/symbols.json：MyClaims（Valid/VerifyAudience/VerifyExpiresAt/
 //     VerifyIssuedAt/VerifyIssuer/VerifyNotBefore）、CheckToken(.func1)、JwtToken、
 //     SetToken、configuredJWTKey(.func1)、init/init.0。
 //   - conf/app.conf：jwtkey、tokenexpirestime。

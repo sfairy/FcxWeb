@@ -1,4 +1,4 @@
-// Code generated from runtime baseline probes (docs/analysis/runtime-baseline + oracle GET). DO NOT EDIT.
+// Code generated from runtime baseline probes (docs/legacy/analysis/runtime-baseline + oracle GET). DO NOT EDIT.
 package controllers
 
 // legacyResponseTemplates maps route path to original JSON wire response for empty/unconfigured state.

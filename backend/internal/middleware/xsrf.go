@@ -1,6 +1,6 @@
 // Package middleware —— XSRF 防护（cookie 双提交方案）。
 // 逆向还原依据：
-//   - analysis/symbols.json：controllers 包 104 个控制器 × {CheckXSRFCookie,
+//   - legacy/analysis/symbols.json：controllers 包 104 个控制器 × {CheckXSRFCookie,
 //     XSRFFormHTML, XSRFToken} 共 312 个 beego 内建 XSRF 符号（beego 的
 //     Controller 基类为每个控制器导出这三个方法）；
 //   - conf/app.conf：sessionon/sessionname/sessionprovider；

@@ -1,6 +1,6 @@
 // Package MqttBroken —— ISMServer 逆向还原（Mqttbroken.go）。
 //
-// 依据 analysis/symbols.json：ISMHook 实现 Broker 生命周期与报文/会话/保留消息
+// 依据 legacy/analysis/symbols.json：ISMHook 实现 Broker 生命周期与报文/会话/保留消息
 // 的全套钩子，并维护 ISM 侧的客户端、订阅、在途与保留消息存储。
 package mqttbroken
 

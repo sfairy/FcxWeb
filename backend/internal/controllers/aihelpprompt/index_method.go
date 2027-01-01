@@ -1,6 +1,6 @@
 // Package aihelpprompt —— ISMServer 逆向还原（IndexMethod.go）。
 //
-// 二进制确证名（analysis/symbols.json，pclntab 点号子包 `controllers/aihelpprompt.Index.*`）：
+// 二进制确证名（legacy/analysis/symbols.json，pclntab 点号子包 `controllers/aihelpprompt.Index.*`）：
 //
 //	Select / allIDs / assemble / catalog / idsInOrder / score（另有 get）
 //
@@ -10,7 +10,7 @@
 // 语义：从 Markdown 提示词文档构建倒排/顺序索引，检索时按关键词召回并加权打分，
 // 结果按 catalog 顺序组装，保证与原文档结构一致的输出顺序。
 // 依据：Index.go 既有函数（extractKeywords/compactText/splitHeading/parseID/charCount）、
-// analysis/symbols.json 的 Index.Select（含闭包）与 Index.score（含闭包）。
+// legacy/analysis/symbols.json 的 Index.Select（含闭包）与 Index.score（含闭包）。
 package aihelpprompt
 
 import (

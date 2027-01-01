@@ -1,6 +1,6 @@
 // Package cjt188pack —— ISMServer 逆向还原（Log.go）。
 //
-// 依据 analysis/symbols.json：logger 提供 Debug / Error / LogMode / SetLogProvider。
+// 依据 legacy/analysis/symbols.json：logger 提供 Debug / Error / LogMode / SetLogProvider。
 package cjt188pack
 
 import (

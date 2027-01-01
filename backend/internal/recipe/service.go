@@ -1,6 +1,6 @@
 // Package recipe —— ISMServer 逆向还原（Service.go）。
 //
-// 二进制确证名（analysis/symbols.json）：
+// 二进制确证名（legacy/analysis/symbols.json）：
 //   - ISMServer/recipe.(*Service).validate        （未导出方法，receiver *Service）
 //   - ISMServer/recipe.(*Service).Execute         （已存在则不重复声明）
 //

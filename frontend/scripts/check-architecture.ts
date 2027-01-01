@@ -136,6 +136,12 @@ for (const viewRel of viewImports) {
 }
 const routePaths = [...routerText.matchAll(/^\s*path:\s*"([^"]+)"/gm)].map((m) => m[1]);
 if (routePaths.length < 138) fail(`router path count too small: ${routePaths.length}`);
+const uiRoutesText = read(path.join(SRC, "config/UiRoutes.json"));
+for (const legacyKey of ["chunk", "chunk_candidates", "matched_elf_routes", "evidence_level", "verification", "moduleId", "componentView"]) {
+  if (new RegExp(`"${legacyKey}"\\s*:`).test(uiRoutesText)) {
+    fail(`legacy reverse-audit metadata remains in src/config/UiRoutes.json: ${legacyKey}`);
+  }
+}
 
 // 6. i18n key 完整性（静态 $t / t 调用，忽略动态前缀 key）
 type JsonMap = Record<string, unknown>;

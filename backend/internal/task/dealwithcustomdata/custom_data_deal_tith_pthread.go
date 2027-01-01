@@ -1,6 +1,6 @@
 // Package DealWithCustomData —— 自定义数据管理协程入口（customDataDealTithPthRead.go）。
 //
-// 逆向还原依据：analysis/symbols.json 的
+// 逆向还原依据：legacy/analysis/symbols.json 的
 // task/DealWithCustomData 符号族（CustomDataCloseChan / CustomDataTask /
 // clearAllCustomTempVar / isChanClose）。
 //

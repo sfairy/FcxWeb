@@ -1,6 +1,6 @@
 // Package iec104 —— ISMServer 逆向还原（Iec104Protocol.go）。
 //
-// 依据 analysis/symbols.json：包级提供采集通道生命周期（Iec104GatherStart /
+// 依据 legacy/analysis/symbols.json：包级提供采集通道生命周期（Iec104GatherStart /
 // IEC104CloseChan / resetIEC104Chan / isChanClose / waitForGather）、命令解析
 // （parseIEC104Command）、字符串转字节（str2bytes）与运行时事件（iec104RuntimeEvent）。
 //

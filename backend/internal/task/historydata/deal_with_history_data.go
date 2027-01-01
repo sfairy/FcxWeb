@@ -1,10 +1,10 @@
 // Package historydata —— ISMServer 逆向还原（DealWithHistoryData.go）。
 //
 // 逆向还原依据：
-//   - analysis/symbols.json：task/historydata 符号族（DealWithHistoryData /
+//   - legacy/analysis/symbols.json：task/historydata 符号族（DealWithHistoryData /
 //     DealWithSaveHistoryData / HistoryRecordDb / historyWriteWorker /
 //     waitForHistoryData / *WriteConnection / *HistoryData / Pg/ClickHouse 变体）；
-//   - analysis/schema.sql devices_history_data_list 表（历史落库目标）；
+//   - legacy/analysis/schema.sql devices_history_data_list 表（历史落库目标）；
 //   - conf/historyData.conf：HistoryRecordDbType 1=sqlite 2=TDengine 3=Influxdb。
 //
 // 语义：主循环从实时总线消费需落库的点，按配置路由后端写入

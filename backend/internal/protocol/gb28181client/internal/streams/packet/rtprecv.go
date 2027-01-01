@@ -1,6 +1,6 @@
 // Package packet —— ISMServer 逆向还原（Rtprecv.go）。
 //
-// 依据 analysis/symbols.json：RtpReceiver 提供 UDP/RTP 收流：Start 绑定端口、
+// 依据 legacy/analysis/symbols.json：RtpReceiver 提供 UDP/RTP 收流：Start 绑定端口、
 // readLoop 收包重组、Stop 释放资源、LocalPort 返回本地端口。
 // RFC 3550 RTP 头解析 + GB28181 PS 流去重组。
 package packet

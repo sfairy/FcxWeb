@@ -1,5 +1,5 @@
 // Package middleware —— 内存异步队列（供历史数据/静态数据削峰使用）。
-// 逆向还原依据：analysis/symbols.json（Queue、NewQueue、QueuePush(.deferwrap1)、
+// 逆向还原依据：legacy/analysis/symbols.json（Queue、NewQueue、QueuePush(.deferwrap1)、
 // QueuePull(.deferwrap1)）。
 package middleware
 
