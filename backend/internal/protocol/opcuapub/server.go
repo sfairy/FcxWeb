@@ -48,28 +48,28 @@ func (currentPublishNode *publishNode) readCurrentValue() any {
 // readCurrentDataValue 返回当前值及其数据字符串形式：数值走 strconv，
 // 其它类型走 %v 格式化。
 func (currentPublishNode *publishNode) readCurrentDataValue() (any, string) {
-	currentFieldValue := currentPublishNode.readCurrentValue()
-	switch currentCurrentValue := currentFieldValue.(type) {
+	rawValue := currentPublishNode.readCurrentValue()
+	switch typedValue := rawValue.(type) {
 	case nil:
 		return nil, ""
 	case float64:
-		return currentFieldValue, strconv.FormatFloat(currentCurrentValue, 'g', -1, 64)
+		return rawValue, strconv.FormatFloat(typedValue, 'g', -1, 64)
 	case float32:
-		return currentFieldValue, strconv.FormatFloat(float64(currentCurrentValue), 'g', -1, 32)
+		return rawValue, strconv.FormatFloat(float64(typedValue), 'g', -1, 32)
 	case int64:
-		return currentFieldValue, strconv.FormatInt(currentCurrentValue, 10)
+		return rawValue, strconv.FormatInt(typedValue, 10)
 	case int:
-		return currentFieldValue, strconv.Itoa(currentCurrentValue)
+		return rawValue, strconv.Itoa(typedValue)
 	case uint64:
-		return currentFieldValue, strconv.FormatUint(currentCurrentValue, 10)
+		return rawValue, strconv.FormatUint(typedValue, 10)
 	case bool:
-		return currentFieldValue, strconv.FormatBool(currentCurrentValue)
+		return rawValue, strconv.FormatBool(typedValue)
 	case string:
-		return currentFieldValue, currentCurrentValue
+		return rawValue, typedValue
 	case time.Time:
-		return currentFieldValue, currentCurrentValue.Format(time.RFC3339Nano)
+		return rawValue, typedValue.Format(time.RFC3339Nano)
 	default:
-		return currentFieldValue, ""
+		return rawValue, ""
 	}
 }
 
@@ -386,21 +386,21 @@ func normalizeOPCUAInput(rawFieldValue any, dataType string) (any, bool) {
 
 // anyToString 任意值转字符串。
 func anyToString(rawFieldValue any) string {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case string:
-		return currentFieldValueItem
+		return typedValue
 	case float64:
-		return strconv.FormatFloat(currentFieldValueItem, 'g', -1, 64)
+		return strconv.FormatFloat(typedValue, 'g', -1, 64)
 	case int:
-		return strconv.Itoa(currentFieldValueItem)
+		return strconv.Itoa(typedValue)
 	case int64:
-		return strconv.FormatInt(currentFieldValueItem, 10)
+		return strconv.FormatInt(typedValue, 10)
 	case uint64:
-		return strconv.FormatUint(currentFieldValueItem, 10)
+		return strconv.FormatUint(typedValue, 10)
 	case bool:
-		return strconv.FormatBool(currentFieldValueItem)
+		return strconv.FormatBool(typedValue)
 	}
 	return fmt.Sprintf("%v", rawFieldValue)
 }

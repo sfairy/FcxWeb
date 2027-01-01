@@ -184,32 +184,32 @@ func queryRow(currentActionRequest *dispatch.Request, table string) (*dispatch.R
 	if queryText == "" {
 		return currentActionRequest, nil, false
 	}
-	currentFieldValueItem := db.From(table)
+	queryBuilder := db.From(table)
 	if _, ok := cols["deleted_at"]; ok {
-		currentFieldValueItem = currentFieldValueItem.Filter("deleted_at IS NULL")
+		queryBuilder = queryBuilder.Filter("deleted_at IS NULL")
 	}
 	databaseRow := map[string]interface{}{}
 	switch {
 	case cols["uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("uuid = ?", queryText)
 	case cols["recipe_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("recipe_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("recipe_uuid = ?", queryText)
 	case cols["flow_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("flow_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("flow_uuid = ?", queryText)
 	case cols["script_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("script_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("script_uuid = ?", queryText)
 	case cols["task_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("task_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("task_uuid = ?", queryText)
 	case cols["templete_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("templete_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("templete_uuid = ?", queryText)
 	case cols["interface_uuid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("interface_uuid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("interface_uuid = ?", queryText)
 	case cols["muid"] != "":
-		currentFieldValueItem = currentFieldValueItem.Filter("muid = ?", queryText)
+		queryBuilder = queryBuilder.Filter("muid = ?", queryText)
 	default:
-		currentFieldValueItem = currentFieldValueItem.Filter("id = ?", queryText)
+		queryBuilder = queryBuilder.Filter("id = ?", queryText)
 	}
-	if err := currentFieldValueItem.FirstOne(&databaseRow).Error; err != nil {
+	if err := queryBuilder.FirstOne(&databaseRow).Error; err != nil {
 		return currentActionRequest, nil, false
 	}
 	return currentActionRequest, databaseRow, true

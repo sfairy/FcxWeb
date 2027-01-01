@@ -583,7 +583,7 @@ sqlPreviewLoading.value = false;
 sqlState.value = "";
 sqlMessage.value = "";
 __watch(() => __getPath(__state, "externalControlsValue.externalTable"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.isExternal && !__state.sqlMode && itemValue && itemValue !== __state.activeTable && __state.loadColumns(itemValue, ++__state.requestGeneration);
+  __state.isExternal && !__state.sqlMode && newValue && newValue !== __state.activeTable && __state.loadColumns(newValue, ++__state.requestGeneration);
 });
 __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
   __state.requestGeneration += 1;
@@ -595,7 +595,7 @@ __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: Dy
   __state.tablesLoading = false;
   __state.columnsLoading = false;
   __state.resetSQLState();
-  String(fieldValue || "").startsWith("external:") && String(currentFieldValue || "").startsWith("external:") && fieldValue !== currentFieldValue ? (__state.emitValue({
+  String(newValue || "").startsWith("external:") && String(oldValue || "").startsWith("external:") && newValue !== oldValue ? (__state.emitValue({
     externalTable: "",
     externalColumns: [],
     externalTimeColumn: "",

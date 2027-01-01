@@ -112,8 +112,8 @@ func encodeDLT645(addr string, ctrl byte, di [3]byte, payloadBytes []byte) ([]by
 	for i := 0; i < 3; i++ {
 		payload = append(payload, di[i]+dlt645Offset)
 	}
-	for _, currentFieldValueItem := range payloadBytes {
-		payload = append(payload, currentFieldValueItem+dlt645Offset)
+	for _, payloadByte := range payloadBytes {
+		payload = append(payload, payloadByte+dlt645Offset)
 	}
 	sum := byte(0)
 	for _, previousValueItem := range payload {

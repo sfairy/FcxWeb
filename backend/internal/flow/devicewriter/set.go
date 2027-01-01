@@ -428,13 +428,13 @@ func decodeWriteReceipt(raw string) writeReceipt {
 
 // anyString 任意 JSON 标量转字符串。
 func anyString(rawFieldValue interface{}) string {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case string:
-		return currentFieldValueItem
+		return typedValue
 	case float64:
-		return strconv.FormatFloat(currentFieldValueItem, 'f', -1, 64)
+		return strconv.FormatFloat(typedValue, 'f', -1, 64)
 	case bool:
-		if currentFieldValueItem {
+		if typedValue {
 			return "1"
 		}
 		return "0"

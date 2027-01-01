@@ -1,5 +1,5 @@
 // Flow component definitions: stats category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/streamAggregator",
   category: "stats/streamsql",

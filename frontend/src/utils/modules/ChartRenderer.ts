@@ -16,13 +16,13 @@ var widthRecord: DynamicValue = {
 function cloneValue(itemValue?: DynamicValue) {
   return itemValue ? JSON.parse(JSON.stringify(itemValue)) : itemValue;
 }
-function isFiniteResult(fieldValue2, fieldValue?: DynamicValue) {
+function isFiniteResult(fieldValue2?: DynamicValue, fieldValue?: DynamicValue) {
   var numericValue: DynamicValue = Number(fieldValue2);
   return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
 function isFiniteResult2(entryValue?: DynamicValue) {
   if (null == entryValue || "" === entryValue || "boolean" == typeof entryValue) return null;
-  var numericValue = Number(entryValue);
+  var numericValue: DynamicValue = Number(entryValue);
   return Number.isFinite(numericValue) ? numericValue : null;
 }
 function resolveValue(dataValue?: DynamicValue, optionValue?: DynamicValue) {
@@ -35,7 +35,7 @@ function isArrayResult(filterValue?: DynamicValue) {
   return Array.isArray(filterValue) ? filterValue.filter(Boolean) : [];
 }
 function functionResult(mapValue?: DynamicValue, inputValue?: DynamicValue) {
-  return mapValue.map(function (entryItem, itemIndex?: DynamicValue) {
+  return mapValue.map(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
     var selectedValue: DynamicValue = inputValue ? entryItem[inputValue] : void 0;
     return function (resultValue?: DynamicValue) {
       return null == resultValue ? "" : String(resultValue);
@@ -43,25 +43,25 @@ function functionResult(mapValue?: DynamicValue, inputValue?: DynamicValue) {
   });
 }
 function keysResult(valueFieldsValue?: DynamicValue, someValue?: DynamicValue, cellValue?: DynamicValue) {
-  var endpointMap = Array.isArray(valueFieldsValue.valueFields) ? valueFieldsValue.valueFields.filter(Boolean) : [];
+  var endpointMap: DynamicValue = Array.isArray(valueFieldsValue.valueFields) ? valueFieldsValue.valueFields.filter(Boolean) : [];
   if (endpointMap.length) return endpointMap;
-  var findValue = (cellValue || []).find(function (entryItem) {
-    return entryItem && someValue.some(function (entryItem) {
+  var findValue: DynamicValue = (cellValue || []).find(function (entryItem?: DynamicValue) {
+    return entryItem && someValue.some(function (entryItem?: DynamicValue) {
       return null !== isFiniteResult2(entryItem[entryItem.name]);
     });
   });
   if (findValue) return [findValue.name];
-  var findValue2 = toArray(new Set(someValue.flatMap(function (rowValue?: DynamicValue) {
+  var findValue2: DynamicValue = toArray(new Set(someValue.flatMap(function (rowValue?: DynamicValue) {
     return Object.keys(rowValue);
-  }))).find(function (entryItem) {
-    return !entryItem.startsWith("_") && someValue.some(function (entryItem) {
+  }))).find(function (entryItem?: DynamicValue) {
+    return !entryItem.startsWith("_") && someValue.some(function (entryItem?: DynamicValue) {
       return null !== isFiniteResult2(entryItem[entryItem]);
     });
   });
   return findValue2 ? [findValue2] : [];
 }
-function createResult(recordItem, mapValue, payloadValue?: DynamicValue) {
-  return keysResult(recordItem, mapValue, payloadValue).map(function (entryItem) {
+function createResult(recordItem?: DynamicValue, mapValue?: DynamicValue, payloadValue?: DynamicValue) {
+  return keysResult(recordItem, mapValue, payloadValue).map(function (entryItem?: DynamicValue) {
     return {
       name: resolveValue(entryItem, payloadValue),
       type: "bar" === recordItem.type ? "bar" : "scatter" === recordItem.type ? "scatter" : "line",
@@ -70,18 +70,18 @@ function createResult(recordItem, mapValue, payloadValue?: DynamicValue) {
       label: recordItem.showLabels ? {
         show: true
       } : void 0,
-      data: mapValue.map(function (entryItem) {
+      data: mapValue.map(function (entryItem?: DynamicValue) {
         return isFiniteResult2(entryItem[entryItem]);
       })
     };
   });
 }
-function buildChartRenderOptions(..._extraArgs: DynamicValue[]) {
-  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-    selectedValue2 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
+function buildChartRenderOptions(...args: DynamicValue[]) {
+  var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+    selectedValue2: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
     computedValue: DynamicValue = isArrayResult(arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : []),
-    computedValue2 = functionResult(computedValue, selectedValue.categoryField || "recordTime"),
-    computedValue3 = keysResult(selectedValue, computedValue, selectedValue2),
+    computedValue2: DynamicValue = functionResult(computedValue, selectedValue.categoryField || "recordTime"),
+    computedValue3: DynamicValue = keysResult(selectedValue, computedValue, selectedValue2),
     animationRecord: DynamicValue = {
       animation: false,
       title: {
@@ -125,12 +125,12 @@ function buildChartRenderOptions(..._extraArgs: DynamicValue[]) {
         type: "pie",
         radius: ["35%", "68%"],
         center: ["50%", "55%"],
-        data: computedValue.map(function (entryItem, itemIndex) {
+        data: computedValue.map(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
           return {
             name: computedValue2[itemIndex],
             value: isFiniteResult2(entryItem[memberValue])
           };
-        }).filter(function (entryItem) {
+        }).filter(function (entryItem?: DynamicValue) {
           return null !== entryItem.value;
         }),
         label: {
@@ -154,9 +154,9 @@ function buildChartRenderOptions(..._extraArgs: DynamicValue[]) {
     series: createResult(selectedValue, computedValue, selectedValue2)
   });
 }
-function extendsHelperResult(recordData?: DynamicValue, fieldValue) {
-  var selectedValue = ["line", "bar", "pie", "scatter"].includes(recordData && recordData.type) ? recordData.type : "line",
-    selectedValue2 = recordData && recordData.anchor ? recordData.anchor : {};
+function extendsHelperResult(recordData?: DynamicValue, fieldValue?: DynamicValue) {
+  var selectedValue: DynamicValue = ["line", "bar", "pie", "scatter"].includes(recordData && recordData.type) ? recordData.type : "line",
+    selectedValue2: DynamicValue = recordData && recordData.anchor ? recordData.anchor : {};
   return mergeRecords(mergeRecords({}, cloneValue(recordData || {})), {}, {
     id: recordData && recordData.id ? recordData.id : "chart-".concat(String(Date.now()), "-").concat(fieldValue),
     type: selectedValue,
@@ -177,8 +177,8 @@ function extendsHelperResult(recordData?: DynamicValue, fieldValue) {
     }
   });
 }
-function createResult2(anchorValue?: DynamicValue, getFreeformRectValue?: DynamicValue, fieldValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValue = anchorValue && anchorValue.anchor ? anchorValue.anchor : {};
+function createResult2(anchorValue?: DynamicValue, getFreeformRectValue?: DynamicValue, fieldValue?: DynamicValue) {
+  var selectedValue: DynamicValue = anchorValue && anchorValue.anchor ? anchorValue.anchor : {};
   if (selectedValue.freeform) return "function" == typeof getFreeformRectValue.getFreeformRect ? getFreeformRectValue.getFreeformRect(selectedValue) : {
     left: isFiniteResult(selectedValue.left, 16),
     top: isFiniteResult(selectedValue.top, 16),
@@ -194,7 +194,7 @@ function createResult2(anchorValue?: DynamicValue, getFreeformRectValue?: Dynami
       height: Math.max(Number(getAnchorRectValue.height) || 0, 120)
     };
   } catch (localValue: DynamicValue) {}
-  var selectedValue2 = anchorValue.anchor || {};
+  var selectedValue2: DynamicValue = anchorValue.anchor || {};
   return {
     left: isFiniteResult(selectedValue2.left, 16),
     top: isFiniteResult(selectedValue2.top, 16),
@@ -203,17 +203,17 @@ function createResult2(anchorValue?: DynamicValue, getFreeformRectValue?: Dynami
   };
 }
 function resolveValue2(rectValue?: DynamicValue, leftValue?: DynamicValue) {
-  rectValue.rect && ["left", "top", "width", "height"].every(function (entryItem) {
+  rectValue.rect && ["left", "top", "width", "height"].every(function (entryItem?: DynamicValue) {
     return rectValue.rect[entryItem] === leftValue[entryItem];
   }) || (rectValue.rect = mergeRecords({}, leftValue), rectValue.element.style.left = "".concat(leftValue.left, "px"), rectValue.element.style.top = "".concat(leftValue.top, "px"), rectValue.element.style.width = "".concat(leftValue.width, "px"), rectValue.element.style.height = "".concat(leftValue.height, "px"), rectValue.instance.resize({
     width: Math.max(Number(leftValue.width) || widthRecord.width, 160),
     height: Math.max(Number(leftValue.height) || widthRecord.height, 120)
   }));
 }
-function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
-    selectedValue2 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
-    selectedValue3 = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
+function renderChartInstance(styleValue?: DynamicValue, ...args: DynamicValue[]) {
+  var selectedValue: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
+    selectedValue2: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
+    selectedValue3: DynamicValue = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
   if (!styleValue || "undefined" == typeof document) return {
     update: function () {},
     resize: function () {},
@@ -234,24 +234,24 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
   styleValue.appendChild(createElementValue);
   var itemList: DynamicValue[] = [],
     secondaryUuidList: DynamicValue = [],
-    aiProviders = [],
-    aiEmbeddingProviders = [],
+    aiProviders: DynamicValue = [],
+    aiEmbeddingProviders: DynamicValue = [],
     literalValue: DynamicValue = null,
-    literalValue2 = null,
+    literalValue2: DynamicValue = null,
     textPayload: DynamicValue = "",
     flagValue: DynamicValue = false,
-    literalValue3 = null,
+    literalValue3: DynamicValue = null,
     handleAction: DynamicValue = function () {
       flagValue || createElementValue.parentNode || styleValue.appendChild(createElementValue);
     },
-    handleAction2 = function () {
-      flagValue || (handleAction(), itemList.forEach(function (entryItem) {
+    handleAction2: DynamicValue = function () {
+      flagValue || (handleAction(), itemList.forEach(function (entryItem?: DynamicValue) {
         resolveValue2(entryItem, createResult2(entryItem.chart, selectedValue3));
       }));
     },
-    handleAction3 = function (interactionValue?: DynamicValue) {
+    handleAction3: DynamicValue = function (interactionValue?: DynamicValue) {
       if (selectedValue3.editable && interactionValue.interaction) {
-        var handleAction = function (event?: DynamicValue, fieldValue) {
+        var handleAction: DynamicValue = function (event?: DynamicValue, fieldValue?: DynamicValue) {
           literalValue2 && literalValue2();
           event.preventDefault();
           event.stopPropagation();
@@ -263,18 +263,18 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
               width: parseFloat(interactionValue.element.style.width) || widthRecord.width,
               height: parseFloat(interactionValue.element.style.height) || widthRecord.height
             },
-            handleAction = function (eventInfo?: DynamicValue) {
-              var computedValue = eventInfo.clientX - clientXValue,
-                computedValue2 = eventInfo.clientY - clientYValue,
-                selectedValue = "move" === fieldValue ? mergeRecords(mergeRecords({}, leftRecord), {}, {
+            handleAction: DynamicValue = function (eventInfo?: DynamicValue) {
+              var computedValue: DynamicValue = eventInfo.clientX - clientXValue,
+                computedValue2: DynamicValue = eventInfo.clientY - clientYValue,
+                selectedValue: DynamicValue = "move" === fieldValue ? mergeRecords(mergeRecords({}, leftRecord), {}, {
                   left: leftRecord.left + computedValue,
                   top: leftRecord.top + computedValue2
                 }) : mergeRecords(mergeRecords({}, leftRecord), {}, {
                   width: Math.max(240, leftRecord.width + computedValue),
                   height: Math.max(160, leftRecord.height + computedValue2)
                 });
-              void function (chartValue?: DynamicValue, itemIndex) {
-                var computedValue = mergeRecords(mergeRecords({}, chartValue.chart), {}, {
+              void function (chartValue?: DynamicValue, itemIndex?: DynamicValue) {
+                var computedValue: DynamicValue = mergeRecords(mergeRecords({}, chartValue.chart), {}, {
                     anchor: mergeRecords(mergeRecords({}, chartValue.chart.anchor || {}), {}, {
                       freeform: true,
                       left: itemIndex.left,
@@ -283,12 +283,12 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
                       height: itemIndex.height
                     })
                   }),
-                  selectedValue = "function" == typeof selectedValue3.onChange ? selectedValue3.onChange(cloneValue(computedValue), itemIndex) : computedValue;
+                  selectedValue: DynamicValue = "function" == typeof selectedValue3.onChange ? selectedValue3.onChange(cloneValue(computedValue), itemIndex) : computedValue;
                 chartValue.chart = extendsHelperResult(selectedValue || computedValue, 0);
                 resolveValue2(chartValue, itemIndex);
               }(interactionValue, selectedValue);
             },
-            handleAction2 = function () {
+            handleAction2: DynamicValue = function () {
               document.removeEventListener("pointermove", handleAction);
               document.removeEventListener("pointerup", handleAction2);
               document.removeEventListener("pointercancel", handleAction2);
@@ -306,32 +306,32 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
         interactionValue.element.addEventListener("pointerdown", function (eventPayload?: DynamicValue) {
           eventPayload.target !== interactionValue.interaction.resizeHandle && eventPayload.target !== interactionValue.interaction.deleteButton && handleAction(eventPayload, "move");
         });
-        interactionValue.interaction.resizeHandle.addEventListener("pointerdown", function (fieldValue) {
+        interactionValue.interaction.resizeHandle.addEventListener("pointerdown", function (fieldValue?: DynamicValue) {
           return handleAction(fieldValue, "resize");
         });
       }
     },
-    handleAction4 = function () {
+    handleAction4: DynamicValue = function () {
       literalValue2 && (literalValue2(), literalValue2 = null);
-      itemList.forEach(function (entryItem) {
+      itemList.forEach(function (entryItem?: DynamicValue) {
         return entryItem.instance.dispose();
       });
       itemList = [];
       createElementValue.innerHTML = "";
     },
-    handleAction5 = function (fieldValue) {
+    handleAction5: DynamicValue = function (fieldValue?: DynamicValue) {
       textPayload = fieldValue || "";
-      selectedValue3.editable && itemList.forEach(function (entryItem) {
+      selectedValue3.editable && itemList.forEach(function (entryItem?: DynamicValue) {
         entryItem.element.style.border = entryItem.chart.id === textPayload ? "2px solid #1677ff" : "1px solid #d9dfe8";
       });
     },
-    handleAction6 = function (..._extraArgs: DynamicValue[]) {
-      var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
-        selectedValue2 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
-        selectedValue3 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
-      flagValue || (handleAction(), secondaryUuidList = (Array.isArray(selectedValue) ? selectedValue : []).map(extendsHelperResult), aiProviders = isArrayResult(selectedValue2), aiEmbeddingProviders = Array.isArray(selectedValue3) ? selectedValue3 : [], handleAction4(), itemList = secondaryUuidList.map(function (entryItem) {
-        return function (appendChildValue?: DynamicValue, recordItem?: DynamicValue, itemIndex, itemIndex2, itemIndex3, itemIndex4, itemIndex5, itemIndex6, itemIndex7) {
-          var createElementValue = document.createElement("div");
+    handleAction6: DynamicValue = function () {
+      var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
+        selectedValue2: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
+        selectedValue3: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
+      flagValue || (handleAction(), secondaryUuidList = (Array.isArray(selectedValue) ? selectedValue : []).map(extendsHelperResult), aiProviders = isArrayResult(selectedValue2), aiEmbeddingProviders = Array.isArray(selectedValue3) ? selectedValue3 : [], handleAction4(), itemList = secondaryUuidList.map(function (entryItem?: DynamicValue) {
+        return function (appendChildValue?: DynamicValue, recordItem?: DynamicValue, itemIndex?: DynamicValue, itemIndex2?: DynamicValue, itemIndex3?: DynamicValue, itemIndex4?: DynamicValue, itemIndex5?: DynamicValue, itemIndex6?: DynamicValue, itemIndex7?: DynamicValue) {
+          var createElementValue: DynamicValue = document.createElement("div");
           createElementValue.className = "report-chart-overlay-item";
           createElementValue.dataset.chartId = recordItem.id;
           createElementValue.style.position = "absolute";
@@ -356,7 +356,7 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
           if (itemIndex4) {
             createElementValue.style.pointerEvents = "auto";
             createElementValue.style.cursor = "default";
-            var createElementValue2 = document.createElement("div");
+            var createElementValue2: DynamicValue = document.createElement("div");
             createElementValue2.style.position = "absolute";
             createElementValue2.style.zIndex = "2";
             createElementValue2.style.top = "0";
@@ -375,7 +375,7 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
             createElementValue2.style.userSelect = "none";
             createElementValue2.textContent = recordItem.title || "图表";
             createElementValue.appendChild(createElementValue2);
-            var createElementValue3 = document.createElement("button");
+            var createElementValue3: DynamicValue = document.createElement("button");
             createElementValue3.type = "button";
             createElementValue3.title = "删除图表";
             createElementValue3.textContent = "×";
@@ -408,7 +408,7 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
               "function" == typeof itemIndex5 && itemIndex5(chartRecord.chart);
             });
             createElementValue.appendChild(createElementValue3);
-            var createElementValue4 = document.createElement("div");
+            var createElementValue4: DynamicValue = document.createElement("div");
             createElementValue4.style.position = "absolute";
             createElementValue4.style.zIndex = "3";
             createElementValue4.style.right = "1px";
@@ -438,10 +438,10 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
         handleAction2();
       })), handleAction5(textPayload));
     },
-    handleAction7 = function () {
+    handleAction7: DynamicValue = function () {
       handleAction2();
     },
-    handleAction8 = function () {
+    handleAction8: DynamicValue = function () {
       "undefined" != typeof window && "function" == typeof window.requestAnimationFrame ? null === literalValue3 && (literalValue3 = window.requestAnimationFrame(function () {
         literalValue3 = null;
         handleAction2();
@@ -449,7 +449,7 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
     };
   window.addEventListener("resize", handleAction7);
   styleValue.addEventListener("scroll", handleAction8, true);
-  var selectedValue4 = selectedValue3.observeContainer || styleValue;
+  var selectedValue4: DynamicValue = selectedValue3.observeContainer || styleValue;
   return "undefined" != typeof MutationObserver && selectedValue4 && (literalValue = new MutationObserver(function () {
     itemList.length && !createElementValue.parentNode && styleValue.appendChild(createElementValue);
     itemList.length && handleAction2();
@@ -459,9 +459,9 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
   }), handleAction6(selectedValue, selectedValue2, selectedValue3.fields), {
     update: handleAction6,
     resize: handleAction2,
-    select: function (fieldValue) {
+    select: function (fieldValue?: DynamicValue) {
       handleAction5(fieldValue);
-      var findValue = itemList.find(function (entryItem) {
+      var findValue: DynamicValue = itemList.find(function (entryItem?: DynamicValue) {
         return entryItem.chart.id === fieldValue;
       });
       findValue && "function" == typeof selectedValue3.onSelect && selectedValue3.onSelect(cloneValue(findValue.chart));
@@ -471,7 +471,7 @@ function renderChartInstance(styleValue?: DynamicValue, ..._extraArgs: DynamicVa
       "function" == typeof selectedValue3.onSelect && selectedValue3.onSelect(null);
     },
     getImages: function () {
-      return handleAction(), itemList.map(function (entryItem) {
+      return handleAction(), itemList.map(function (entryItem?: DynamicValue) {
         return {
           chart: cloneValue(entryItem.chart),
           sheetId: entryItem.chart && entryItem.chart.sheetId ? entryItem.chart.sheetId : "",

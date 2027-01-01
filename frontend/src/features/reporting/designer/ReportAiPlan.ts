@@ -7,17 +7,17 @@ import * as aiApi from "@/api/services/AiApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { nextTick as __nextTick } from "vue";
 export function buildAiContext(this: DynamicValue) {
-  var derivedList = (this.fields || []).map(function (this: DynamicValue, entryItem) {
+  var derivedList: DynamicValue = (this.fields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return {
         name: entryItem.name,
         label: entryItem.label || entryItem.name,
         type: entryItem.type || ""
       };
     }),
-    derivedList2 = (this.parameters || []).map(function (this: DynamicValue, entryItem) {
+    derivedList2: DynamicValue = (this.parameters || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return entryItem.name;
     }).filter(Boolean),
-    aiProviders = ["数据集：".concat(this.dataset || "history"), "明细起始行：第 ".concat(this.detailRowNumber, " 行"), "字段数量：".concat(derivedList.length), "已有参数：".concat(derivedList2.length ? derivedList2.join("、") : "无"), "已有图表：".concat((this.charts || []).length, " 个"), "已有条件格式：".concat((this.conditionRules || []).length, " 条")];
+    aiProviders: DynamicValue = ["数据集：".concat(this.dataset || "history"), "明细起始行：第 ".concat(this.detailRowNumber, " 行"), "字段数量：".concat(derivedList.length), "已有参数：".concat(derivedList2.length ? derivedList2.join("、") : "无"), "已有图表：".concat((this.charts || []).length, " 个"), "已有条件格式：".concat((this.conditionRules || []).length, " 条")];
   return {
     reportName: this.report && this.report.name ? this.report.name : "",
     detailStartRow: this.detailRowNumber,
@@ -26,10 +26,10 @@ export function buildAiContext(this: DynamicValue) {
   };
 }
 export function generateAiReport(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (fieldValue = (componentInstance.aiPrompt || "").trim(), componentInstance.aiError = "", componentInstance.aiApplied = "", fieldValue) {
@@ -38,7 +38,7 @@ export function generateAiReport(this: DynamicValue) {
           }
           return componentInstance.aiError = componentInstance.$t("customReport.designerAiEmptyPrompt"), loopCursor.abrupt("return");
         case 6:
-          return componentInstance.aiLoading = true, componentInstance.aiPlan = null, fieldValue2 = componentInstance.aiPendingImages.map(function (this: DynamicValue, entryItem) {
+          return componentInstance.aiLoading = true, componentInstance.aiPlan = null, fieldValue2 = componentInstance.aiPendingImages.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.dataUrl;
           }), loopCursor.prev = 9, loopCursor.next = 12, aiApi.aiReportGenerate({
             prompt: fieldValue,
@@ -77,24 +77,24 @@ export function generateAiReport(this: DynamicValue) {
 }
 export function parseAiPlan(this: DynamicValue, rowValue?: DynamicValue) {
   if (!rowValue) return null;
-  var normalizedText = String(rowValue).trim(),
-    matchValue = normalizedText.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  var normalizedText: DynamicValue = String(rowValue).trim(),
+    matchValue: DynamicValue = normalizedText.match(/```(?:json)?\s*([\s\S]*?)```/i);
   matchValue && (normalizedText = matchValue[1].trim());
-  var indexOfValue = normalizedText.indexOf("{"),
-    lastIndexOfValue = normalizedText.lastIndexOf("}");
+  var indexOfValue: DynamicValue = normalizedText.indexOf("{"),
+    lastIndexOfValue: DynamicValue = normalizedText.lastIndexOf("}");
   if (-1 === indexOfValue || lastIndexOfValue <= indexOfValue) return null;
   try {
-    var parsedData = JSON.parse(normalizedText.substring(indexOfValue, lastIndexOfValue + 1));
+    var parsedData: DynamicValue = JSON.parse(normalizedText.substring(indexOfValue, lastIndexOfValue + 1));
     return parsedData && "object" === typeOfValue(parsedData) ? parsedData : null;
   } catch (fieldValue) {
     return null;
   }
 }
 export function applyAiReport(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12, fieldValue13, fieldValue14, fieldValue15, fieldValue16, fieldValue17, fieldValue18, fieldValue19, fieldValue20, fieldValue21, fieldValue22, fieldValue23, fieldValue24, fieldValue25, fieldValue26, fieldValue27, fieldValue28, fieldValue29, fieldValue30, fieldValue31, fieldValue32, fieldValue33, fieldValue34, fieldValueSource;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue, fieldValue10: DynamicValue, fieldValue11: DynamicValue, fieldValue12: DynamicValue, fieldValue13: DynamicValue, fieldValue14: DynamicValue, fieldValue15: DynamicValue, fieldValue16: DynamicValue, fieldValue17: DynamicValue, fieldValue18: DynamicValue, fieldValue19: DynamicValue, fieldValue20: DynamicValue, fieldValue21: DynamicValue, fieldValue22: DynamicValue, fieldValue23: DynamicValue, fieldValue24: DynamicValue, fieldValue25: DynamicValue, fieldValue26: DynamicValue, fieldValue27: DynamicValue, fieldValue28: DynamicValue, fieldValue29: DynamicValue, fieldValue30: DynamicValue, fieldValue31: DynamicValue, fieldValue32: DynamicValue, fieldValue33: DynamicValue, fieldValue34: DynamicValue, fieldValueSource: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (fieldValue = componentInstance.aiPlan) {
@@ -107,9 +107,9 @@ export function applyAiReport(this: DynamicValue) {
             loopCursor.next = 8;
             break;
           }
-          if (!fieldValue.cells.some(function (this: DynamicValue, entryItem) {
+          if (!fieldValue.cells.some(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (!entryItem || "string" != typeof entryItem.value) return false;
-            var numericValue = Number((String(entryItem.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
+            var numericValue: DynamicValue = Number((String(entryItem.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
             return numericValue > 0 && numericValue <= 2 && /^\{\{[\s\S]+\}\}$/.test(entryItem.value.trim());
           })) {
             loopCursor.next = 8;
@@ -117,7 +117,7 @@ export function applyAiReport(this: DynamicValue) {
           }
           return componentInstance.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", loopCursor.abrupt("return");
         case 8:
-          if ("matrix" === fieldValue.layout && Array.isArray(componentInstance.previewRows) && componentInstance.previewRows.length && (fieldValue2 = Array.isArray(componentInstance.fields) ? componentInstance.fields : [], fieldValue3 = (fieldValue2.find(function (this: DynamicValue, entryItem) {
+          if ("matrix" === fieldValue.layout && Array.isArray(componentInstance.previewRows) && componentInstance.previewRows.length && (fieldValue2 = Array.isArray(componentInstance.fields) ? componentInstance.fields : [], fieldValue3 = (fieldValue2.find(function (this: DynamicValue, entryItem?: DynamicValue) {
             return /time|date/i.test(String(entryItem.type || "")) || /time/i.test(String(entryItem.name || ""));
           }) || {}).name || "recordTime", fieldValue4 = fieldValue.bucketPattern || {}, (fieldValue5 = bindingExpressionResolver.buildBindingHourBuckets(componentInstance.previewRows, {
             hourField: fieldValue3,
@@ -136,13 +136,13 @@ export function applyAiReport(this: DynamicValue) {
             loopCursor.next = 20;
             break;
           }
-          if (fieldValue11 = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItem) {
+          if (fieldValue11 = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
           })), fieldValue12 = [], !Array.isArray(fieldValue.columns)) {
             loopCursor.next = 17;
             break;
           }
-          if (fieldValue.columns = fieldValue.columns.filter(function (this: DynamicValue, entryItem) {
+          if (fieldValue.columns = fieldValue.columns.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !(entryItem && entryItem.key && !fieldValue11.has(String(entryItem.key))) || (fieldValue12.push(String(entryItem.key)), false);
           }), fieldValue.columns.length) {
             loopCursor.next = 17;
@@ -150,10 +150,10 @@ export function applyAiReport(this: DynamicValue) {
           }
           return componentInstance.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(fieldValue12)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), loopCursor.abrupt("return");
         case 17:
-          Array.isArray(fieldValue.rowFields) && (fieldValue.rowFields = fieldValue.rowFields.filter(function (this: DynamicValue, entryItem) {
+          Array.isArray(fieldValue.rowFields) && (fieldValue.rowFields = fieldValue.rowFields.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !(entryItem && entryItem.key && !fieldValue11.has(String(entryItem.key))) || (fieldValue12.push(String(entryItem.key)), false);
           }));
-          Array.isArray(fieldValue.cards) && (fieldValue.cards = fieldValue.cards.filter(function (this: DynamicValue, entryItem) {
+          Array.isArray(fieldValue.cards) && (fieldValue.cards = fieldValue.cards.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !(entryItem && entryItem.key && !fieldValue11.has(String(entryItem.key)) && !entryItem.formula) || (fieldValue12.push(String(entryItem.key)), false);
           }));
           fieldValue12.length && (fieldValue13 = Array.from(new Set(fieldValue12)), componentInstance.aiError = "已剔除不存在的字段：".concat(fieldValue13.join("、"), "（这些列不会出现在报表中）"));
@@ -208,10 +208,10 @@ export function applyAiReport(this: DynamicValue) {
           fieldValue.reportName && !String(componentInstance.report.name || "").trim() && (componentInstance.report.name = fieldValue.reportName);
           fieldValue.description && !String(componentInstance.report.description || "").trim() && (componentInstance.report.description = fieldValue.description);
           fieldValue20 = 0;
-          Array.isArray(fieldValue.parameters) && fieldValue.parameters.forEach(function (this: DynamicValue, entryItem) {
+          Array.isArray(fieldValue.parameters) && fieldValue.parameters.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && entryItem.name) {
-              var normalizedText = String(entryItem.name).trim();
-              /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText) && ((componentInstance.parameters || []).some(function (this: DynamicValue, entryItem) {
+              var normalizedText: DynamicValue = String(entryItem.name).trim();
+              /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText) && ((componentInstance.parameters || []).some(function (this: DynamicValue, entryItem?: DynamicValue) {
                 return entryItem.name === normalizedText;
               }) || (componentInstance.parameters.push({
                 name: normalizedText,
@@ -225,9 +225,9 @@ export function applyAiReport(this: DynamicValue) {
             }
           });
           fieldValue21 = 0;
-          Array.isArray(fieldValue.conditionalRules) && fieldValue.conditionalRules.forEach(function (this: DynamicValue, entryItem) {
+          Array.isArray(fieldValue.conditionalRules) && fieldValue.conditionalRules.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && entryItem.field) {
-              var selectedValue = entryItem.style && "object" === typeOfValue(entryItem.style) ? entryItem.style : {};
+              var selectedValue: DynamicValue = entryItem.style && "object" === typeOfValue(entryItem.style) ? entryItem.style : {};
               componentInstance.conditionRules.push({
                 field: String(entryItem.field),
                 operator: entryItem.operator || "eq",
@@ -246,7 +246,7 @@ export function applyAiReport(this: DynamicValue) {
             }
           });
           fieldValue22 = 0;
-          Array.isArray(fieldValue.charts) && "function" == typeof componentInstance.editor.insertChart && (fieldValue.charts.forEach(function (this: DynamicValue, entryItem) {
+          Array.isArray(fieldValue.charts) && "function" == typeof componentInstance.editor.insertChart && (fieldValue.charts.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && "object" === typeOfValue(entryItem)) try {
               componentInstance.editor.insertChart({
                 type: entryItem.type || "line",
@@ -258,7 +258,7 @@ export function applyAiReport(this: DynamicValue) {
             } catch (fieldValueTarget) {}
           }), fieldValue22 && "function" == typeof componentInstance.editor.getCharts && (componentInstance.charts = componentInstance.editor.getCharts()));
           fieldValue23 = false;
-          fieldValue.datasetOptions && "object" === typeOfValue(fieldValue.datasetOptions) && (fieldValue24 = ["day", "week", "month", "quarter", "year", "shift", "custom"], fieldValue25 = ["none", "device", "data", "hour", "day"], fieldValue26 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], fieldValue27 = new Set((componentInstance.numericFields || []).map(function (this: DynamicValue, entryItem) {
+          fieldValue.datasetOptions && "object" === typeOfValue(fieldValue.datasetOptions) && (fieldValue24 = ["day", "week", "month", "quarter", "year", "shift", "custom"], fieldValue25 = ["none", "device", "data", "hour", "day"], fieldValue26 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], fieldValue27 = new Set((componentInstance.numericFields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
           })), fieldValue28 = {}, fieldValue.datasetOptions.periodType && -1 !== fieldValue24.indexOf(fieldValue.datasetOptions.periodType) && (fieldValue28.periodType = fieldValue.datasetOptions.periodType, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.periodOffset && null !== fieldValue.datasetOptions.periodOffset && (fieldValue29 = Number(fieldValue.datasetOptions.periodOffset), Number.isFinite(fieldValue29) && (fieldValue28.periodOffset = fieldValue29, fieldValue23 = true)), fieldValue.datasetOptions.groupBy && -1 !== fieldValue25.indexOf(fieldValue.datasetOptions.groupBy) && (fieldValue28.groupBy = fieldValue.datasetOptions.groupBy, fieldValue23 = true), fieldValue.datasetOptions.aggregate && -1 !== fieldValue26.indexOf(fieldValue.datasetOptions.aggregate) && (fieldValue28.aggregate = fieldValue.datasetOptions.aggregate, fieldValue23 = true), fieldValue.datasetOptions.aggregateField && "string" == typeof fieldValue.datasetOptions.aggregateField && fieldValue27.has(fieldValue.datasetOptions.aggregateField) && (fieldValue28.aggregateField = fieldValue.datasetOptions.aggregateField, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.limit && null !== fieldValue.datasetOptions.limit && (fieldValue30 = Number(fieldValue.datasetOptions.limit), Number.isFinite(fieldValue30) && fieldValue30 >= 1 && fieldValue30 <= 1000 && (fieldValue28.limit = fieldValue30, fieldValue23 = true)), void 0 !== fieldValue.datasetOptions.sampleIntervalSeconds && null !== fieldValue.datasetOptions.sampleIntervalSeconds && (fieldValue31 = Number(fieldValue.datasetOptions.sampleIntervalSeconds), Number.isFinite(fieldValue31) && fieldValue31 >= 0 && fieldValue31 <= 86400 && (fieldValue28.sampleIntervalSeconds = fieldValue31, fieldValue23 = true)), Object.keys(fieldValue28).length && (componentInstance.datasetOptions = Object.assign({}, componentInstance.datasetOptions, fieldValue28)));
           fieldValue.printOptions && "object" === typeOfValue(fieldValue.printOptions) && (fieldValue32 = ["A2", "A3", "A4", "A5", "A6", "Letter"], fieldValue33 = ["portrait", "landscape"], fieldValue34 = {}, fieldValue.printOptions.paperSize && -1 !== fieldValue32.indexOf(fieldValue.printOptions.paperSize) && (fieldValue34.paperSize = fieldValue.printOptions.paperSize), fieldValue.printOptions.orientation && -1 !== fieldValue33.indexOf(fieldValue.printOptions.orientation) && (fieldValue34.orientation = fieldValue.printOptions.orientation), "boolean" == typeof fieldValue.printOptions.repeatHeader && (fieldValue34.repeatHeader = fieldValue.printOptions.repeatHeader), void 0 !== fieldValue.printOptions.rowsPerPage && null !== fieldValue.printOptions.rowsPerPage && (fieldValueSource = Number(fieldValue.printOptions.rowsPerPage), Number.isFinite(fieldValueSource) && fieldValueSource >= 0 && fieldValueSource <= 10000 && (fieldValue34.rowsPerPage = fieldValueSource)), "string" == typeof fieldValue.printOptions.headerText && (fieldValue34.headerText = fieldValue.printOptions.headerText), "string" == typeof fieldValue.printOptions.footerText && (fieldValue34.footerText = fieldValue.printOptions.footerText), Object.keys(fieldValue34).length && (componentInstance.printOptions = Object.assign({}, componentInstance.printOptions, fieldValue34)));

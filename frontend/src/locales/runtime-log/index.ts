@@ -9,10 +9,10 @@ import { messages as opsMessages } from "./ops";
 import { messages as commonMessages } from "./common";
 import { messages as videoMessages } from "./video";
 
-export const version = 1;
-export const defaultLang = "zh-CN";
-export const notes = "前端独立维护的运行日志多语言目录。占位符 {0} {1} 使用运行日志接口 contextJson.params 中的参数。";
-export const messages = {
+export const version: DynamicValue = 1;
+export const defaultLang: DynamicValue = "zh-CN";
+export const notes: DynamicValue = "前端独立维护的运行日志多语言目录。占位符 {0} {1} 使用运行日志接口 contextJson.params 中的参数。";
+export const messages: DynamicValue = {
   ...alarmMessages,
   ...bacnetMessages,
   ...meterMessages,

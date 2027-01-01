@@ -1,5 +1,5 @@
 // Flow component definitions: externalCore group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "cacheDelete",
   category: "external",

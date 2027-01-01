@@ -1,5 +1,5 @@
 // Flow component definitions: externalServices group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/pulsarClient",
   category: "external/pulsar",

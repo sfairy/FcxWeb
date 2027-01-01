@@ -128,27 +128,27 @@ func upstreamCanonicalNodeID(text string) (string, error) {
 }
 
 func toFloat(rawFieldValue interface{}) float64 {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case float64:
-		return currentFieldValueItem
+		return typedValue
 	case float32:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case int:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case int16:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case int32:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case int64:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case uint16:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case uint32:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case uint64:
-		return float64(currentFieldValueItem)
+		return float64(typedValue)
 	case bool:
-		if currentFieldValueItem {
+		if typedValue {
 			return 1
 		}
 		return 0

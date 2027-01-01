@@ -1,7 +1,7 @@
 import { defineComponent, h, type PropType } from "vue";
 import type { DynamicValue } from "@/types/dynamic";
 
-export const PageFooter = defineComponent({
+export const PageFooter: DynamicValue = defineComponent({
   name: "PageFooter",
   props: {
     linkList: { type: Array as PropType<DynamicValue[]>, default: () => [] },
@@ -9,13 +9,13 @@ export const PageFooter = defineComponent({
     copyright: { type: String, default: "" },
     version: { type: String, default: "" }
   },
-  setup(props) {
+  setup(props?: DynamicValue) {
     return () => {
       const items: DynamicValue[] = (props.linkList && props.linkList.length ? props.linkList : props.links) || [];
       const children: DynamicValue[] = [];
       if (props.copyright) children.push(h("span", { class: "copyright" }, props.copyright));
-      items.forEach((entry, index) => {
-        const link = typeof entry === "string" ? { title: entry, href: entry } : entry || {};
+      items.forEach((entry?: DynamicValue, index?: DynamicValue) => {
+        const link: DynamicValue = typeof entry === "string" ? { title: entry, href: entry } : entry || {};
         children.push(
           h(
             "a",

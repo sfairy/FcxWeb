@@ -145,20 +145,20 @@ func rtmpHandshake(conn net.Conn) error {
 	if _, err := io.ReadFull(conn, hdr); err != nil { // C0
 		return err
 	}
-	currentFieldValue := make([]byte, rtmpProtoSize)
-	if _, err := io.ReadFull(conn, currentFieldValue); err != nil { // C1
+	clientHello := make([]byte, rtmpProtoSize)
+	if _, err := io.ReadFull(conn, clientHello); err != nil { // C1
 		return err
 	}
 	sourceValue := make([]byte, rtmpProtoSize)
 	binary.BigEndian.PutUint32(sourceValue[0:4], uint32(time.Now().Unix()))
 	copy(sourceValue[4:8], []byte("FCXW"))
-	copy(sourceValue[8:], currentFieldValue[8:12])
+	copy(sourceValue[8:], clientHello[8:12])
 	if _, err := conn.Write(sourceValue); err != nil { // S1
 		return err
 	}
 	currentSourceValue := make([]byte, rtmpProtoSize)
-	copy(currentSourceValue[4:8], currentFieldValue[4:8])
-	copy(currentSourceValue[8:], currentFieldValue[8:])
+	copy(currentSourceValue[4:8], clientHello[4:8])
+	copy(currentSourceValue[8:], clientHello[8:])
 	if _, err := conn.Write(currentSourceValue); err != nil { // S2
 		return err
 	}

@@ -436,7 +436,7 @@ return {
 const legacyColumns = __computed(function() {
 return (__state.schema.cells || []).filter(function (entryItem) {
   return "field" === entryItem.type && entryItem.field;
-}).sort(function (leftItem?: DynamicValue, leftItem2) {
+}).sort(function (leftItem?: DynamicValue, leftItem2?) {
   return leftItem.col - leftItem2.col;
 }).map(function (entryItem) {
   return {

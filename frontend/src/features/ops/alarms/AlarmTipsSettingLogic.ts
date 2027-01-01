@@ -16,8 +16,8 @@ import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
 
 export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  function resolveValue(fieldValue) {
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  function resolveValue(fieldValue?: DynamicValue) {
     return aResult.apply(__state, arguments as Value);
   }
   var aResult: Value = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: Value) {
@@ -31,10 +31,10 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
       }
     }, resolveValue);
   }));
-  function resolveValue2(fieldValue) {
+  function resolveValue2(fieldValue?: DynamicValue) {
     return aResult2.apply(__state, arguments as Value);
   }
-  var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: Value) {
+  var aResult2: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: Value) {
     return getTaskRuntime().wrap(function (loopCursor?: Value) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
@@ -48,8 +48,8 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
   function resolveValue3(entryValue?: Value) {
     return aResult3.apply(__state, arguments as Value);
   }
-  var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: Value) {
-    return getTaskRuntime().wrap(function (loopCursor) {
+  var aResult3: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: Value) {
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.abrupt("return", request.request(routes.TESTESEND, request.httpMethods.POST, dataValue));
@@ -59,45 +59,45 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
       }
     }, resolveValue);
   }));
-  const __route = __useRoute();
-  const __router = __useRouter();
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_SpeechFrom = __ref(null);
-  const __form_ref_EmailForm = __ref(null);
-  const __form_ref_PhoneForm = __ref(null);
-  const __form_ref_form = __ref(null);
-  const __form_ref_weChatForm = __ref(null);
-  const __form_ref_AlarmWindowsFrom = __ref(null);
-  const __form_ref_VoiceForm = __ref(null);
-  const __form_ref_ScriptForm = __ref(null);
-  const SpeechFrom = __createLegacyForm({ formRef: __form_ref_SpeechFrom }) as unknown as Record<string, Value>;
-  const EmailForm = __createLegacyForm({ formRef: __form_ref_EmailForm }) as unknown as Record<string, Value>;
-  const PhoneForm = __createLegacyForm({ formRef: __form_ref_PhoneForm }) as unknown as Record<string, Value>;
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const weChatForm = __createLegacyForm({ formRef: __form_ref_weChatForm }) as unknown as Record<string, Value>;
-  const AlarmWindowsFrom = __createLegacyForm({ formRef: __form_ref_AlarmWindowsFrom }) as unknown as Record<string, Value>;
-  const VoiceForm = __createLegacyForm({ formRef: __form_ref_VoiceForm }) as unknown as Record<string, Value>;
-  const ScriptForm = __createLegacyForm({ formRef: __form_ref_ScriptForm }) as unknown as Record<string, Value>;
-  const labelCol = __ref<Value>(undefined);
-  const WEBSpeechEnable = __ref<Value>(undefined);
-  const AlarmWindowsEnable = __ref<Value>(undefined);
-  const AlarmWindowsAutoClose = __ref<Value>(undefined);
-  const WEBSpeechSpeed = __ref<Value>(undefined);
-  const tabKey = __ref<Value>(undefined);
-  const messageShowLoad = __ref<Value>(undefined);
-  const EmailParams = __ref<Value>(undefined);
-  const DingTalkList = __ref<Value>(undefined);
-  const ScriptNoticeList = __ref<Value>(undefined);
-  const ScriptSendOnAlarm = __ref<Value>(undefined);
-  const ScriptSendOnClear = __ref<Value>(undefined);
-  const scriptList = __ref<Value>(undefined);
-  const showWindowsAlarmItems = __ref<Value>(undefined);
-  const showAlarmItems = __ref<Value>(undefined);
-  const showAlarmVoiceItems = __ref<Value>(undefined);
-  const showScriptAlarmItems = __ref<Value>(undefined);
-  const marks = __ref<Value>(undefined);
-  const wrapperCol = __ref<Value>(undefined);
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_SpeechFrom: DynamicValue = __ref(null);
+  const __form_ref_EmailForm: DynamicValue = __ref(null);
+  const __form_ref_PhoneForm: DynamicValue = __ref(null);
+  const __form_ref_form: DynamicValue = __ref(null);
+  const __form_ref_weChatForm: DynamicValue = __ref(null);
+  const __form_ref_AlarmWindowsFrom: DynamicValue = __ref(null);
+  const __form_ref_VoiceForm: DynamicValue = __ref(null);
+  const __form_ref_ScriptForm: DynamicValue = __ref(null);
+  const SpeechFrom: DynamicValue = __createLegacyForm({ formRef: __form_ref_SpeechFrom }) as unknown as Record<string, Value>;
+  const EmailForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_EmailForm }) as unknown as Record<string, Value>;
+  const PhoneForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_PhoneForm }) as unknown as Record<string, Value>;
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const weChatForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_weChatForm }) as unknown as Record<string, Value>;
+  const AlarmWindowsFrom: DynamicValue = __createLegacyForm({ formRef: __form_ref_AlarmWindowsFrom }) as unknown as Record<string, Value>;
+  const VoiceForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_VoiceForm }) as unknown as Record<string, Value>;
+  const ScriptForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_ScriptForm }) as unknown as Record<string, Value>;
+  const labelCol: DynamicValue = __ref<Value>(undefined);
+  const WEBSpeechEnable: DynamicValue = __ref<Value>(undefined);
+  const AlarmWindowsEnable: DynamicValue = __ref<Value>(undefined);
+  const AlarmWindowsAutoClose: DynamicValue = __ref<Value>(undefined);
+  const WEBSpeechSpeed: DynamicValue = __ref<Value>(undefined);
+  const tabKey: DynamicValue = __ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const EmailParams: DynamicValue = __ref<Value>(undefined);
+  const DingTalkList: DynamicValue = __ref<Value>(undefined);
+  const ScriptNoticeList: DynamicValue = __ref<Value>(undefined);
+  const ScriptSendOnAlarm: DynamicValue = __ref<Value>(undefined);
+  const ScriptSendOnClear: DynamicValue = __ref<Value>(undefined);
+  const scriptList: DynamicValue = __ref<Value>(undefined);
+  const showWindowsAlarmItems: DynamicValue = __ref<Value>(undefined);
+  const showAlarmItems: DynamicValue = __ref<Value>(undefined);
+  const showAlarmVoiceItems: DynamicValue = __ref<Value>(undefined);
+  const showScriptAlarmItems: DynamicValue = __ref<Value>(undefined);
+  const marks: DynamicValue = __ref<Value>(undefined);
+  const wrapperCol: DynamicValue = __ref<Value>(undefined);
   function DelDingTalk(optionValue: Value) {
     __state.DingTalkList.splice(optionValue, 1);
   }
@@ -110,20 +110,20 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     });
   }
   function GetScriptList() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.scriptList = [];
     scriptApi.getScriptList().then(function (response?: Value) {
       response.data.code == 200 && (componentInstance.scriptList = response.data.list || []);
     });
   }
   function GetAlarmNotice(inputValue: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     componentInstance.dataSource = [];
     var entityRecord: Record<string, Value> = {
       type: inputValue
     };
     __state.messageShowLoad = true;
-    resolveValue(entityRecord).then(function (response) {
+    resolveValue(entityRecord).then(function (response?: DynamicValue) {
       if (response.data.code == 0) {
         var resultRecord: Value = {};
         try {
@@ -171,15 +171,15 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     });
   }
   function UpdateAlarmNotice(selectedValue: Value) {
-    var componentInstance = __state,
-      componentInstance2 = __state,
-      handleAction = function (cellValue?: Value) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state,
+      handleAction: DynamicValue = function (cellValue?: Value) {
         var requestRecord: Record<string, Value> = {
           type: selectedValue,
           params: JSON.stringify(cellValue)
         };
         componentInstance2.messageShowLoad = true;
-        resolveValue2(requestRecord).then(function (response) {
+        resolveValue2(requestRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? __message.success(componentInstance2.$t("AlarmTips.SaveSuccess")) : __message.error(componentInstance2.$t("AlarmTips.SaveFailed"));
           componentInstance2.messageShowLoad = false;
         }).catch(function (rowValue?: Value) {
@@ -188,7 +188,7 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
         });
       };
     if ("Mail" == selectedValue) {
-      var handleAction2 = function () {
+      var handleAction2: DynamicValue = function () {
         return {
           IsEnable: componentInstance.EmailForm.getFieldValue("MailEnable"),
           MailServerIP: componentInstance.EmailForm.getFieldValue("MailServerIP") || "",
@@ -207,7 +207,7 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
       }) : void handleAction(handleAction2());
     }
     if ("weChat" == selectedValue) {
-      var handleAction3 = function () {
+      var handleAction3: DynamicValue = function () {
         return {
           IsEnable: componentInstance.weChatForm.getFieldValue("WeChatEnable"),
           EnterpriseID: componentInstance.weChatForm.getFieldValue("EnterpriseID") || "",
@@ -215,12 +215,12 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
           Secret: componentInstance.weChatForm.getFieldValue("Secret") || ""
         };
       };
-      return __state.weChatForm.getFieldValue("WeChatEnable") ? void __state.weChatForm.validateFields(function (fieldValue) {
+      return __state.weChatForm.getFieldValue("WeChatEnable") ? void __state.weChatForm.validateFields(function (fieldValue?: DynamicValue) {
         fieldValue || handleAction(handleAction3());
       }) : void handleAction(handleAction3());
     }
     if ("Phone" == selectedValue) {
-      var handleAction4 = function () {
+      var handleAction4: DynamicValue = function () {
         return {
           IsEnable: componentInstance.PhoneForm.getFieldValue("PhoneNoticeEnable"),
           SmsType: parseInt(componentInstance.PhoneForm.getFieldValue("SmsType")) ? parseInt(componentInstance.PhoneForm.getFieldValue("SmsType")) : 1,
@@ -235,13 +235,13 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
           EveryDayCount: parseInt(componentInstance.PhoneForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstance.PhoneForm.getFieldValue("EveryDayCount")) : 10
         };
       };
-      return __state.PhoneForm.getFieldValue("PhoneNoticeEnable") ? void __state.PhoneForm.validateFields(function (fieldValue) {
+      return __state.PhoneForm.getFieldValue("PhoneNoticeEnable") ? void __state.PhoneForm.validateFields(function (fieldValue?: DynamicValue) {
         fieldValue || handleAction(handleAction4());
       }) : void handleAction(handleAction4());
     }
     if ("dingTalk" != selectedValue) {
       if ("IhiyiVoice" == selectedValue) {
-        var handleAction5 = function () {
+        var handleAction5: DynamicValue = function () {
           return {
             IsEnable: componentInstance.VoiceForm.getFieldValue("PhoneNoticeEnable"),
             VoiceType: parseInt(componentInstance.VoiceForm.getFieldValue("SmsType")) ? parseInt(componentInstance.VoiceForm.getFieldValue("SmsType")) : 1,
@@ -255,11 +255,11 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
             EveryDayCount: parseInt(componentInstance.VoiceForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstance.VoiceForm.getFieldValue("EveryDayCount")) : 10
           };
         };
-        return __state.VoiceForm.getFieldValue("PhoneNoticeEnable") ? void __state.VoiceForm.validateFields(function (fieldValue) {
+        return __state.VoiceForm.getFieldValue("PhoneNoticeEnable") ? void __state.VoiceForm.validateFields(function (fieldValue?: DynamicValue) {
           fieldValue || handleAction(handleAction5());
         }) : void handleAction(handleAction5());
       }
-      "Script" != selectedValue || __state.ScriptForm.validateFields(function (fieldValue) {
+      "Script" != selectedValue || __state.ScriptForm.validateFields(function (fieldValue?: DynamicValue) {
         fieldValue || handleAction({
           IsEnable: componentInstance.ScriptForm.getFieldValue("ScriptNoticeEnable"),
           ScriptList: componentInstance.ScriptNoticeList,
@@ -271,11 +271,11 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     } else handleAction(__state.DingTalkList);
   }
   function TestEmail() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.EmailForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.EmailForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var resultRecord = {};
+        var resultRecord: DynamicValue = {};
         resultRecord.IsEnable = componentInstance.EmailForm.getFieldValue("MailEnable");
         resultRecord.MailServerIP = componentInstance.EmailForm.getFieldValue("MailServerIP");
         resultRecord.MailServerPort = parseInt(componentInstance.EmailForm.getFieldValue("MailServerPort"));
@@ -286,15 +286,15 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
         resultRecord.TLS = componentInstance.EmailForm.getFieldValue("TLS");
         resultRecord.MailSendUserName = componentInstance.EmailForm.getFieldValue("MailSendUserName");
         resultRecord.MailSendSubject = componentInstance.EmailForm.getFieldValue("MailSendSubject");
-        var requestRecord = {
+        var requestRecord: DynamicValue = {
           type: "Mail",
           params: JSON.stringify(resultRecord)
         };
         componentInstance.messageShowLoad = true;
-        resolveValue3(requestRecord).then(function (response) {
+        resolveValue3(requestRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? __message.success(componentInstance2.$t("AlarmTips.Email.SendSuccess")) : __message.error(componentInstance2.$t("AlarmTips.Email.SendFailed"));
           componentInstance2.messageShowLoad = false;
-        }).catch(function (fieldValue) {
+        }).catch(function (fieldValue?: DynamicValue) {
           componentInstance2.messageShowLoad = false;
           __message.error(componentInstance2.$t("loginPage.serverError"), 3);
         });
@@ -302,24 +302,24 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     });
   }
   function TestWeChat() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.weChatForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.weChatForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var resultRecord = {};
+        var resultRecord: DynamicValue = {};
         resultRecord.IsEnable = componentInstance.weChatForm.getFieldValue("WeChatEnable");
         resultRecord.EnterpriseID = componentInstance.weChatForm.getFieldValue("EnterpriseID");
         resultRecord.AgentId = parseInt(componentInstance.weChatForm.getFieldValue("AgentId"));
         resultRecord.Secret = componentInstance.weChatForm.getFieldValue("Secret");
-        var requestRecord = {
+        var requestRecord: DynamicValue = {
           type: "weChat",
           params: JSON.stringify(resultRecord)
         };
         componentInstance.messageShowLoad = true;
-        resolveValue3(requestRecord).then(function (response) {
+        resolveValue3(requestRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? __message.success(componentInstance2.$t("AlarmTips.Email.SendSuccess")) : -6 == response.data.code ? __message.error(response.data.msg) : __message.error(componentInstance2.$t("AlarmTips.Email.SendFailed"));
           componentInstance2.messageShowLoad = false;
-        }).catch(function (fieldValue) {
+        }).catch(function (fieldValue?: DynamicValue) {
           componentInstance2.messageShowLoad = false;
           __message.error(componentInstance2.$t("loginPage.serverError"), 3);
         });
@@ -327,11 +327,11 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     });
   }
   function TestSms() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.PhoneForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.PhoneForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var resultRecord = {};
+        var resultRecord: DynamicValue = {};
         resultRecord.IsEnable = componentInstance.PhoneForm.getFieldValue("PhoneNoticeEnable");
         resultRecord.SmsType = parseInt(componentInstance.PhoneForm.getFieldValue("SmsType"));
         resultRecord.AliYunSms = {
@@ -343,33 +343,33 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
         resultRecord.SendAlarmLevel = componentInstance.showAlarmItems;
         resultRecord.PhoneNumbers = componentInstance.PhoneForm.getFieldValue("SendPhoneNumbers");
         resultRecord.EveryDayCount = parseInt(componentInstance.PhoneForm.getFieldValue("EveryDayCount"));
-        var requestRecord = {
+        var requestRecord: DynamicValue = {
           type: "Phone",
           params: JSON.stringify(resultRecord)
         };
         componentInstance.messageShowLoad = true;
-        resolveValue3(requestRecord).then(function (response) {
+        resolveValue3(requestRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? __message.success(componentInstance2.$t("AlarmTips.Email.SendSuccess")) : -3 == response.data.code ? __message.error(response.data.msg) : __message.error(componentInstance2.$t("AlarmTips.Email.SendFailed"));
           componentInstance2.messageShowLoad = false;
-        }).catch(function (fieldValue) {
+        }).catch(function (fieldValue?: DynamicValue) {
           componentInstance2.messageShowLoad = false;
           __message.error(componentInstance2.$t("loginPage.serverError"), 3);
         });
       }
     });
   }
-  function TestDingTalk(fieldValue) {
-    var componentInstance = __state,
-      requestRecord = {
+  function TestDingTalk(fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
+      requestRecord: DynamicValue = {
         type: "dingTalk",
         index: fieldValue,
         params: JSON.stringify(__state.DingTalkList)
       };
     __state.messageShowLoad = true;
-    resolveValue3(requestRecord).then(function (response) {
+    resolveValue3(requestRecord).then(function (response?: DynamicValue) {
       response.data.code == 0 ? __message.success(componentInstance.$t("AlarmTips.Email.SendSuccess")) : -2 == response.data.code ? __message.error(response.data.msg) : -3 == response.data.code ? __message.error(componentInstance.$t("AlarmTips.dingTalk.ParamError")) : __message.error(componentInstance.$t("AlarmTips.Email.SendFailed"));
       componentInstance.messageShowLoad = false;
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
@@ -383,7 +383,7 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     __message.success(__state.$t("AlarmTips.SaveSuccess"));
   }
   function saveAlarmWindows() {
-    var enableRecord = {
+    var enableRecord: DynamicValue = {
       enable: __state.AlarmWindowsEnable,
       Level: __state.showWindowsAlarmItems,
       isClose: __state.AlarmWindowsAutoClose
@@ -391,25 +391,25 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     localStorage.setItem("AlarmWindow", JSON.stringify(enableRecord));
     __message.success(__state.$t("AlarmTips.SaveSuccess"));
   }
-  function callback(fieldValue) {
+  function callback(fieldValue?: DynamicValue) {
     if (__state.tabKey = fieldValue, fieldValue == 1) {
-      var cachedValue = localStorage.getItem("Speech");
+      var cachedValue: DynamicValue = localStorage.getItem("Speech");
       if ("null" == cachedValue || null == cachedValue || "" == cachedValue) {
         __state.WEBSpeechEnable = true;
         __state.WEBSpeechSpeed = 1;
       } else {
-        var parsedData = JSON.parse(cachedValue);
+        var parsedData: DynamicValue = JSON.parse(cachedValue);
         __state.WEBSpeechEnable = parsedData.enable;
         __state.WEBSpeechSpeed = parsedData.speed;
       }
     } else fieldValue == 2 ? __state.GetAlarmNotice("Mail") : fieldValue == 3 ? __state.GetAlarmNotice("Phone") : fieldValue == 4 ? __state.GetAlarmNotice("dingTalk") : fieldValue == 5 ? __state.GetAlarmNotice("weChat") : fieldValue == 7 ? __state.GetAlarmNotice("IhiyiVoice") : fieldValue == 8 && (__state.GetScriptList(), __state.GetAlarmNotice("Script"));
   }
   function TestVoice() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.VoiceForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.VoiceForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var resultRecord = {};
+        var resultRecord: DynamicValue = {};
         resultRecord.IsEnable = componentInstance.VoiceForm.getFieldValue("PhoneNoticeEnable");
         resultRecord.VoiceType = parseInt(componentInstance.VoiceForm.getFieldValue("SmsType")) ? parseInt(componentInstance.VoiceForm.getFieldValue("SmsType")) : 1;
         resultRecord.IhuyiVoice = {
@@ -420,15 +420,15 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
         resultRecord.SendAlarmLevel = componentInstance.showAlarmVoiceItems;
         resultRecord.PhoneNumbers = componentInstance.VoiceForm.getFieldValue("SendPhoneNumbers");
         resultRecord.EveryDayCount = parseInt(componentInstance.VoiceForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstance.VoiceForm.getFieldValue("EveryDayCount")) : 10;
-        var requestRecord = {
+        var requestRecord: DynamicValue = {
           type: "IhiyiVoice",
           params: JSON.stringify(resultRecord)
         };
         componentInstance.messageShowLoad = true;
-        resolveValue3(requestRecord).then(function (response) {
+        resolveValue3(requestRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? __message.success(componentInstance2.$t("AlarmTips.Email.SendSuccess")) : -3 == response.data.code ? __message.error(response.data.msg) : __message.error(componentInstance2.$t("AlarmTips.Email.SendFailed"));
           componentInstance2.messageShowLoad = false;
-        }).catch(function (fieldValue) {
+        }).catch(function (fieldValue?: DynamicValue) {
           componentInstance2.messageShowLoad = false;
           __message.error(componentInstance2.$t("loginPage.serverError"), 3);
         });
@@ -497,7 +497,7 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     TestVoice: TestVoice
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   labelCol.value = {
     span: 2
@@ -538,17 +538,17 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
   (ScriptForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "ScriptNoticeEnable": true });
   (() => {
     if (__state.tabKey == 1) {
-      var cachedValue = localStorage.getItem("Speech");
+      var cachedValue: DynamicValue = localStorage.getItem("Speech");
       if ("null" == cachedValue || null == cachedValue || "" == cachedValue) {
         __state.WEBSpeechEnable = true;
         __state.WEBSpeechSpeed = 1;
       } else {
-        var parsedData = JSON.parse(cachedValue);
+        var parsedData: DynamicValue = JSON.parse(cachedValue);
         __state.WEBSpeechEnable = parsedData.enable;
         __state.WEBSpeechSpeed = parsedData.speed;
       }
     }
-    var cachedValue2 = localStorage.getItem("AlarmWindow");
+    var cachedValue2: DynamicValue = localStorage.getItem("AlarmWindow");
     "null" == cachedValue2 || null == cachedValue2 || "" == cachedValue2 ? (__state.AlarmWindowsEnable = true, __state.AlarmWindowsAutoClose = true) : (cachedValue2 = JSON.parse(cachedValue2), __state.AlarmWindowsEnable = cachedValue2.enable, __state.showWindowsAlarmItems = cachedValue2.Level, __state.AlarmWindowsAutoClose = cachedValue2.isClose);
   })();
 
@@ -556,10 +556,10 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     __getPath,
     resolveValue,
     aResult,
-    resolveValueSecondary: resolveValue2,
-    aResultSecondary: aResult2,
-    resolveValueTertiary: resolveValue3,
-    aResultTertiary: aResult3,
+    resolveValue2: resolveValue2,
+    aResult2: aResult2,
+    resolveValue3: resolveValue3,
+    aResult3: aResult3,
     __route,
     __router,
     __t,

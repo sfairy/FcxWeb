@@ -1,5 +1,5 @@
 // Flow component definitions: custom category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "simple_admission",
   category: "custom",

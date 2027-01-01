@@ -53,8 +53,8 @@ function resolveCell(tableRow?: DynamicValue, header?: DynamicValue, spec?: Dyna
 function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetName?: DynamicValue) {
   const entryList: DynamicValue = Array.isArray(tableRows) ? tableRows : tableRows && typeof tableRows === "object" ? [tableRows] : [];
   const mapping: DynamicValue = normalizeFields(fields);
-  const headers: DynamicValue = mapping.length ? mapping.map((entryItem) => entryItem.header) : entryList.length ? Object.keys(entryList[0]) : [];
-  const payloadData: DynamicValue = entryList.map((tableRow) => {
+  const headers: DynamicValue = mapping.length ? mapping.map((entryItem?: DynamicValue) => entryItem.header) : entryList.length ? Object.keys(entryList[0]) : [];
+  const payloadData: DynamicValue = entryList.map((tableRow?: DynamicValue) => {
     const out: DynamicValue = {};
     headers.forEach((header?: DynamicValue, itemIndex?: DynamicValue) => {
       const spec: DynamicValue = mapping[itemIndex] ? mapping[itemIndex].spec : header;
@@ -70,8 +70,8 @@ function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetNam
   if (headers.length) {
     const colWidths: DynamicValue = headers.map((header?: DynamicValue) => {
       let max: DynamicValue = String(header).length;
-      payloadData.forEach((tableRow) => {
-        const fieldValue = tableRow[header];
+      payloadData.forEach((tableRow?: DynamicValue) => {
+        const fieldValue: DynamicValue = tableRow[header];
         if (fieldValue != null) max = Math.max(max, String(fieldValue).length);
       });
       return {
@@ -83,7 +83,7 @@ function buildWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, sheetNam
   XLSX.utils.book_append_sheet(workbook, sheet, String(sheetName || "Sheet1").slice(0, 31) || "Sheet1");
   return workbook;
 }
-function exportWorkbook(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
+function exportWorkbook(tableRows?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
   try {
     const workbook: DynamicValue = buildWorkbook(tableRows, fields, sheetName);
     const buffer: DynamicValue = XLSX.write(workbook, {
@@ -99,10 +99,10 @@ function exportWorkbook(tableRows, fields?: DynamicValue, filename?: DynamicValu
     return Promise.reject(error);
   }
 }
-export function createExportDescriptor(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
+export function createExportDescriptor(tableRows?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue) {
   return exportWorkbook(tableRows, fields, filename, sheetName);
 }
-export function cloneExportDescriptor(tableRows, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue, _flag?: DynamicValue) {
+export function cloneExportDescriptor(tableRows?: DynamicValue, fields?: DynamicValue, filename?: DynamicValue, sheetName?: DynamicValue, _flag?: DynamicValue) {
   return exportWorkbook(tableRows, fields, filename, sheetName);
 }
 export default {

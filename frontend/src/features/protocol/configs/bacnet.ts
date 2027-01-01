@@ -65,7 +65,7 @@ const bacnetZoneExportMap: Record<string, string> = {
 
 const zoneExportField: { field: string; callback: (value: unknown) => string | undefined } = {
   field: "BacnetZone",
-  callback: (value) => bacnetZoneExportMap[String(value)]
+  callback: (value?: DynamicValue) => bacnetZoneExportMap[String(value)]
 };
 
 export const bacnetNodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
@@ -127,7 +127,7 @@ export const bacnetNodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
       kind: "select",
       required: true,
       messageKey: "dataModel.editData.dataAlarm",
-      options: zoneLabels.map((entry) => ({ value: entry.value, labelKey: entry.labelKey }))
+      options: zoneLabels.map((entry?: DynamicValue) => ({ value: entry.value, labelKey: entry.labelKey }))
     },
     BACnetAddress: {
       labelKey: "dataModel.BACnet.BACnetAddress",
@@ -164,11 +164,11 @@ export const bacnetNodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
     ]
   ],
   formInitialValues: { dataRecordType: "0" },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     BacnetZone: Number(form.BACnetZone ?? 0),
     BacnetAddress: parseInt(String(form.BACnetAddress ?? ""))
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.BACnetZone = String(record.BacnetZone ?? 0);
     form.BACnetAddress = record.BacnetAddress === undefined ? "" : String(record.BacnetAddress);
   }

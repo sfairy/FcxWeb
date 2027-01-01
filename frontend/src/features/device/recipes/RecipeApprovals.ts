@@ -4,9 +4,9 @@ import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function showChainReport(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return componentInstance.chainVisible = true, componentInstance.chainReport = {}, loopCursor.prev = 2, loopCursor.t1 = componentInstance, loopCursor.next = 6, dataRecipeApi.dataRecipeVerifyChain();
@@ -32,10 +32,10 @@ export function showChainReport(this: DynamicValue) {
   }))();
 }
 export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return componentInstance.currentVersionRecipe = currentRecord, componentInstance.versionVisible = true, componentInstance.versionLoading = true, loopCursor.prev = 3, loopCursor.t0 = componentInstance, loopCursor.next = 7, dataRecipeApi.dataRecipeVersions(currentRecord.uuid);
@@ -59,10 +59,10 @@ export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
     }, resolveValue, null, [[3, 12, 16, 19]]);
   }))();
 }
-export function showApprovals(this: DynamicValue, recordItem) {
-  var componentInstance = this;
+export function showApprovals(this: DynamicValue, recordItem?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return componentInstance.currentApprovalRecipe = recordItem, componentInstance.approvalVisible = true, componentInstance.approvalLoading = true, loopCursor.prev = 3, loopCursor.t1 = componentInstance, loopCursor.next = 7, dataRecipeApi.dataRecipeApprovals(recordItem.uuid);
@@ -90,10 +90,10 @@ export function showApprovals(this: DynamicValue, recordItem) {
     }, resolveValue, null, [[3, 14, 18, 21]]);
   }))();
 }
-export function decideApproval(this: DynamicValue, versionUuidValue?: DynamicValue, fieldValue) {
-  var componentInstance = this;
+export function decideApproval(this: DynamicValue, versionUuidValue?: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.currentApprovalRecipe) {

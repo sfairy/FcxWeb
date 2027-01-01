@@ -18,46 +18,46 @@ import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
 
 export function useProtocolS7DataListLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
   var itemList: Value[] = [];
-  const __route = __useRoute();
-  const __router = __useRouter();
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_RegisterForm = __ref(null);
-  const __form_ref_EditForm = __ref(null);
-  const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, Value>;
-  const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
-  const isEdit = __ref<Value>(undefined);
-  const pagination = __ref<Value>(undefined);
-  const localUpgradeUrl = __ref<Value>(undefined);
-  const json_fields_cn = __ref<Value>(undefined);
-  const json_meta = __ref<Value>(undefined);
-  const exportName = __ref<Value>(undefined);
-  const DataFrom = __ref<Value>(undefined);
-  const DataRecordType = __ref<Value>(undefined);
-  const registerGroupListTable = __ref<Value>(undefined);
-  const error = __ref<Value>(undefined);
-  const NodeIDAccessLevel = __ref<Value>(undefined);
-  const ShowRegisterLoading = __ref<Value>(undefined);
-  const alarmStatus = __ref<Value>(undefined);
-  const recordStatus = __ref<Value>(undefined);
-  const selectDataTableUuid = __ref<Value>(undefined);
-  const rowSelection = __ref<Value>(undefined);
-  const searchText = __ref<Value>(undefined);
-  const searchInput = __ref<Value>(undefined);
-  const searchedColumn = __ref<Value>(undefined);
-  const S7DataType = __ref<Value>(undefined);
-  const RegisterVisible = __ref<Value>(undefined);
-  const editVisible = __ref<Value>(undefined);
-  const messageShowLoad = __ref<Value>(undefined);
-  const RegisterMessageShowLoad = __ref<Value>(undefined);
-  const registerGroupColumns = __ref<Value>(undefined);
-  const dataSource = __ref<Value>(undefined);
-  const registerGroupDataSource = __ref<Value>(undefined);
-  const selectedRows = __ref<Value>(undefined);
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_RegisterForm: DynamicValue = __ref(null);
+  const __form_ref_EditForm: DynamicValue = __ref(null);
+  const RegisterForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, Value>;
+  const EditForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
+  const isEdit: DynamicValue = __ref<Value>(undefined);
+  const pagination: DynamicValue = __ref<Value>(undefined);
+  const localUpgradeUrl: DynamicValue = __ref<Value>(undefined);
+  const json_fields_cn: DynamicValue = __ref<Value>(undefined);
+  const json_meta: DynamicValue = __ref<Value>(undefined);
+  const exportName: DynamicValue = __ref<Value>(undefined);
+  const DataFrom: DynamicValue = __ref<Value>(undefined);
+  const DataRecordType: DynamicValue = __ref<Value>(undefined);
+  const registerGroupListTable: DynamicValue = __ref<Value>(undefined);
+  const error: DynamicValue = __ref<Value>(undefined);
+  const NodeIDAccessLevel: DynamicValue = __ref<Value>(undefined);
+  const ShowRegisterLoading: DynamicValue = __ref<Value>(undefined);
+  const alarmStatus: DynamicValue = __ref<Value>(undefined);
+  const recordStatus: DynamicValue = __ref<Value>(undefined);
+  const selectDataTableUuid: DynamicValue = __ref<Value>(undefined);
+  const rowSelection: DynamicValue = __ref<Value>(undefined);
+  const searchText: DynamicValue = __ref<Value>(undefined);
+  const searchInput: DynamicValue = __ref<Value>(undefined);
+  const searchedColumn: DynamicValue = __ref<Value>(undefined);
+  const S7DataType: DynamicValue = __ref<Value>(undefined);
+  const RegisterVisible: DynamicValue = __ref<Value>(undefined);
+  const editVisible: DynamicValue = __ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const RegisterMessageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const registerGroupColumns: DynamicValue = __ref<Value>(undefined);
+  const dataSource: DynamicValue = __ref<Value>(undefined);
+  const registerGroupDataSource: DynamicValue = __ref<Value>(undefined);
+  const selectedRows: DynamicValue = __ref<Value>(undefined);
   function handleExport() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
@@ -66,10 +66,10 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
             return localValue = componentInstance.registerGroupDataSource.map(function (entryItem?: Value) {
               var resultRecord: Value = {};
               for (var fieldValue in componentInstance.json_fields_cn) {
-                var localValue2Value = componentInstance.json_fields_cn[fieldValue];
+                var localValue2Value: DynamicValue = componentInstance.json_fields_cn[fieldValue];
                 if ("string" == typeof localValue2Value) resultRecord[fieldValue] = entryItem[localValue2Value];else {
                   if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
-                    var memberValue = entryItem[localValue2Value.field];
+                    var memberValue: DynamicValue = entryItem[localValue2Value.field];
                     localValue2Value.callback ? resultRecord[fieldValue] = localValue2Value.callback(memberValue) : resultRecord[fieldValue] = memberValue;
                   }
                 }
@@ -94,41 +94,41 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
   }
   function isValidateTxtNonSpec(selectedValue: Value, charAtValue: Value, cellValue: Value) {
     if (null != charAtValue && "" !== charAtValue) {
-      var charAtValue2 = charAtValue.charAt(0);
+      var charAtValue2: DynamicValue = charAtValue.charAt(0);
       __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? cellValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : cellValue();
     } else cellValue();
   }
   function localUpgradeCharge(fileValue: Value) {
     if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
-      var responseValue = fileValue.file.response;
+      var responseValue: DynamicValue = fileValue.file.response;
       __message.destroy();
       responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.importSuccess")), __state.NodeIdList(__state.registerUUID)) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
     } else fileValue.file.status;
     __state.messageShowLoad = false;
   }
-  function handleSearch(rowValue: Value, payloadValue: Value, fieldValue) {
+  function handleSearch(rowValue: Value, payloadValue: Value, fieldValue?: DynamicValue) {
     payloadValue();
     __state.searchText = rowValue[0];
     __state.searchedColumn = fieldValue;
   }
-  function handleReset(fieldValue) {
+  function handleReset(fieldValue?: DynamicValue) {
     fieldValue();
     __state.searchText = "";
   }
-  function DataFromCharge(fieldValue) {
+  function DataFromCharge(fieldValue?: DynamicValue) {
     __state.DataFrom = fieldValue;
   }
-  function DataTypeCharge(fieldValue) {
+  function DataTypeCharge(fieldValue?: DynamicValue) {
     __state.S7DataType = fieldValue;
   }
-  function chargeDataRecordType(fieldValue) {
+  function chargeDataRecordType(fieldValue?: DynamicValue) {
     __state.DataRecordType = parseInt(fieldValue);
   }
   function onClose() {
     __state.RegisterVisible = false;
   }
   function edit(recordItem: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.isEdit = true;
     __state.RegisterVisible = true;
     __state.editingKey = recordItem.uuid;
@@ -176,8 +176,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     __state.editVisible = true;
   }
   function save() {
-    var componentInstance = __state;
-    __state.RegisterForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state;
+    __state.RegisterForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
         var uuidRecord: Record<string, Value> = {
           uuid: componentInstance.editingKey,
@@ -200,11 +200,11 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
         uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstance.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstance.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstance.RegisterForm.getFieldValue("AlarmClearMessage"));
         uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
         componentInstance.DataFrom == 0 && (uuidRecord.data.DBIndex = parseInt(componentInstance.RegisterForm.getFieldValue("DBIndex")));
-        var fieldValue2 = componentInstance;
+        var fieldValue2: DynamicValue = componentInstance;
         s7Api.editS7Data(uuidRecord).then(function (response?: Value) {
           if (response.data.code == 2002) {
             var computedValue: Value[] = toArray<Value>(fieldValue2.registerGroupDataSource),
-              memberValue = computedValue.filter(function (entryItem) {
+              memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
                 return fieldValue2.editingKey === entryItem.uuid;
               })[0];
             memberValue && (fieldValue2.DataFrom = parseInt(fieldValue2.RegisterForm.getFieldValue("DataFromType")), memberValue.name = fieldValue2.RegisterForm.getFieldValue("NodeIDName"), memberValue.NodeIDPath = fieldValue2.RegisterForm.getFieldValue("NodeIDPath"), memberValue.DataFromType = parseInt(fieldValue2.RegisterForm.getFieldValue("DataFromType")), memberValue.DBIndex = parseInt(fieldValue2.RegisterForm.getFieldValue("DBIndex")), memberValue.DBOffset = fieldValue2.RegisterForm.getFieldValue("DBOffset"), memberValue.StringMaxLength = parseInt(fieldValue2.RegisterForm.getFieldValue("StringLength")), memberValue.IsHaveUnsigned = parseInt(fieldValue2.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValue.auth = fieldValue2.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = fieldValue2.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = fieldValue2.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = fieldValue2.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(fieldValue2.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(fieldValue2.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = fieldValue2.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = fieldValue2.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue") ? fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", fieldValue2.registerGroupDataSource = computedValue);
@@ -221,9 +221,9 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
       muid: __state.$route.params.uid
     };
     __state.RegisterVisible = false;
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     componentInstance.registerGroupDataSource = [];
-    s7Api.getS7DataList(muidRecord).then(function (response) {
+    s7Api.getS7DataList(muidRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 && (componentInstance.registerGroupDataSource = response.data.list);
     }).catch(function () {
@@ -232,11 +232,11 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     });
   }
   function AddNodeId() {
-    var componentInstance = __state;
-    __state.RegisterForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state;
+    __state.RegisterForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
         componentInstance.messageShowLoad = true;
-        var muidRecord = {
+        var muidRecord: DynamicValue = {
           muid: componentInstance.$route.params.uid,
           modeltype: 15,
           name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
@@ -260,8 +260,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
           Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
         };
         componentInstance.RegisterVisible = false;
-        var fieldValue2 = componentInstance;
-        s7Api.addS7Data(muidRecord).then(function (response) {
+        var fieldValue2: DynamicValue = componentInstance;
+        s7Api.addS7Data(muidRecord).then(function (response?: DynamicValue) {
           fieldValue2.messageShowLoad = false;
           response.data.code == 2002 ? (fieldValue2.NodeIdList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
@@ -271,29 +271,29 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
       }
     });
   }
-  function deleteRecord(fieldValue, fieldValue2) {
-    var componentInstance = __state,
-      uuidRecord = {
+  function deleteRecord(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
+      uuidRecord: DynamicValue = {
         uuid: fieldValue,
         muid: fieldValue2
       };
-    s7Api.delS7Data(uuidRecord).then(function (response) {
+    s7Api.delS7Data(uuidRecord).then(function (response?: DynamicValue) {
       response.data.code == 200 ? (__message.success(componentInstance.$t("dataModel.deleteSuccess")), componentInstance.NodeIdList()) : __message.error(componentInstance.$t("dataModel.deleteFailed"));
     });
   }
   function onBlackCLK() {
     __state.$router.push("/DeviceModel/SiemensS7Model");
   }
-  function alarmCharge(fieldValue) {
+  function alarmCharge(fieldValue?: DynamicValue) {
     __state.alarmStatus = parseInt(fieldValue);
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __nextTick(function () {
       componentInstance.RegisterForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
-  function recordCharge(fieldValue) {
+  function recordCharge(fieldValue?: DynamicValue) {
     __state.recordStatus = parseInt(fieldValue);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -376,7 +376,7 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     recordCharge: recordCharge
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   isEdit.value = false;
   pagination.value = {
@@ -388,7 +388,7 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     "数据名称": "name",
     "数据来源": {
       field: "DataFromType",
-      callback: function (fieldValue) {
+      callback: function (fieldValue?: DynamicValue) {
         switch (fieldValue) {
           case 0:
             return "DB";
@@ -418,7 +418,7 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     "权限(ReadOnly,ReadWrite)": "auth",
     "类型": {
       field: "type",
-      callback: function (fieldValue) {
+      callback: function (fieldValue?: DynamicValue) {
         switch (fieldValue) {
           case "0":
             return "Bool";

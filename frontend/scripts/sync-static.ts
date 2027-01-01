@@ -8,10 +8,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const srcRoot = path.resolve(ROOT, "../原项目/static");
-const publicStatic = path.resolve(ROOT, "public/static");
-const compiledDirs = new Set(["css", "js"]);
+const ROOT: DynamicValue = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const srcRoot: DynamicValue = path.resolve(ROOT, "../原项目/static");
+const publicStatic: DynamicValue = path.resolve(ROOT, "public/static");
+const compiledDirs: DynamicValue = new Set(["css", "js"]);
 
 if (!fs.existsSync(srcRoot)) {
   console.warn("[sync-static] source static directory not found, skipped:", srcRoot);
@@ -21,16 +21,16 @@ fs.mkdirSync(publicStatic, { recursive: true });
 
 for (const name of fs.readdirSync(srcRoot)) {
   if (name === ".DS_Store" || compiledDirs.has(name)) continue;
-  const src = path.join(srcRoot, name);
-  const dst = path.join(publicStatic, name);
+  const src: DynamicValue = path.join(srcRoot, name);
+  const dst: DynamicValue = path.join(publicStatic, name);
   if (fs.existsSync(dst)) {
-    const st = fs.lstatSync(dst);
+    const st: DynamicValue = fs.lstatSync(dst);
     if (st.isSymbolicLink()) fs.unlinkSync(dst);
     else if (st.isDirectory()) fs.rmSync(dst, { recursive: true, force: true });
   }
   fs.cpSync(src, dst, { recursive: true });
 }
-const retained = path.join(srcRoot, "js", "opentype.min.js");
+const retained: DynamicValue = path.join(srcRoot, "js", "opentype.min.js");
 if (fs.existsSync(retained)) {
   fs.mkdirSync(path.join(publicStatic, "js"), { recursive: true });
   fs.cpSync(retained, path.join(publicStatic, "js", "opentype.min.js"));

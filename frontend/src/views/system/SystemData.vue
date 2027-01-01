@@ -650,7 +650,7 @@ columns.value = [{
   },
   onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
     itemValue && setTimeout(function () {
-      componentInstance.searchInput.focus();
+      __state.searchInput.focus();
     }, 0);
   }
 }, {

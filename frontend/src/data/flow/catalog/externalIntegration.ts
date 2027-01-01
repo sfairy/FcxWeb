@@ -1,5 +1,5 @@
 // Flow component definitions: externalIntegration group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/receiveEmail",
   category: "external/email",

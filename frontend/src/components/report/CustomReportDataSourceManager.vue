@@ -405,13 +405,13 @@ function save() {
             loopCursor.next = 13;
             break;
           }
-          return loopCursor.next = 10, customReportApi.customReportDataSourceSecondary(componentInstance.editingUuid, fieldValue2);
+          return loopCursor.next = 10, customReportApi.updateCustomReportDataSource(componentInstance.editingUuid, fieldValue2);
         case 10:
           loopCursor.t0 = loopCursor.sent;
           loopCursor.next = 16;
           break;
         case 13:
-          return loopCursor.next = 15, customReportApi.customReportDataSource(fieldValue2);
+          return loopCursor.next = 15, customReportApi.createCustomReportDataSource(fieldValue2);
         case 15:
           loopCursor.t0 = loopCursor.sent;
         case 16:

@@ -24,7 +24,7 @@ export interface SettingTheme {
   [key: string]: DynamicValue;
 }
 
-export const useSettingStore = defineStore("setting", {
+export const useSettingStore: DynamicValue = defineStore("setting", {
   state: () => ({
     langList: [
       { key: "CN", name: "简体中文", alias: "简体" },
@@ -73,7 +73,7 @@ export const useSettingStore = defineStore("setting", {
   },
   actions: {
     setLang(lang: string) {
-      const code = normalizeLangCode(lang || "CN");
+      const code: DynamicValue = normalizeLangCode(lang || "CN");
       this.lang = code;
       try {
         localStorage.setItem("lang", code);
@@ -94,7 +94,7 @@ export const useSettingStore = defineStore("setting", {
       this.pageMinHeight = height || 0;
     },
     correctPageMinHeight() {
-      const height = typeof window !== "undefined" ? Math.max(window.innerHeight - 130, 0) : 0;
+      const height: DynamicValue = typeof window !== "undefined" ? Math.max(window.innerHeight - 130, 0) : 0;
       this.pageMinHeight = height;
       return height;
     },

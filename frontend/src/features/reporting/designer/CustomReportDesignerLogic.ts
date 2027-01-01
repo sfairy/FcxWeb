@@ -34,9 +34,9 @@ import * as reportDesignerAiMod from "./ReportDesignerAi";
 import * as reportDesignerDatasetsMod from "./ReportDesignerDatasets";
 import * as reportDesignerActionsMod from "./ReportDesignerActions";
 export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const computedValue = dayjs;
-  var handleAction = function () {
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const computedValue: DynamicValue = dayjs;
+  var handleAction: DynamicValue = function () {
       return {
         range: "last24h",
         periodType: "day",
@@ -344,96 +344,96 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
         desc: "空值"
       }]
     }];
-  const ReportQueryControls = ReportQueryControlsComponent;
-  const CustomReportExternalControls = CustomReportExternalControlsComponent;
-  const CustomReportDataSourceManager = CustomReportDataSourceManagerComponent;
-  const CustomReportRuntimePanel = IndexComponent;
-  const __route = __useRoute();
-  const __router = __useRouter();
+  const ReportQueryControls: DynamicValue = ReportQueryControlsComponent;
+  const CustomReportExternalControls: DynamicValue = CustomReportExternalControlsComponent;
+  const CustomReportDataSourceManager: DynamicValue = CustomReportDataSourceManagerComponent;
+  const CustomReportRuntimePanel: DynamicValue = IndexComponent;
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_form = __ref(null);
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const __ref_designerBody = __ref(null);
-  const __ref_univerContainer = __ref(null);
-  const __ref_chartOverlayContainer = __ref(null);
-  const __ref_properties = __ref(null);
-  const __ref_importInput = __ref(null);
-  const __ref_jsonInput = __ref(null);
-  const __ref_imageInput = __ref(null);
-  const __ref_dataSourceManager = __ref(null);
-  const __ref_runtimePanel = __ref(null);
-  const __ref_aiImageInput = __ref(null);
-  const report = __ref<Value>(undefined);
-  const schema = __ref<Value>(undefined);
-  const fields = __ref<Value>(undefined);
-  const fieldSearch = __ref<Value>(undefined);
-  const fieldsLoading = __ref<Value>(undefined);
-  const datasets = __ref<Value>(undefined);
-  const groups = __ref<Value>(undefined);
-  const datasetsLoading = __ref<Value>(undefined);
-  const schemesLoading = __ref<Value>(undefined);
-  const schemes = __ref<Value>(undefined);
-  const selectedSchemeUuid = __ref<Value>(undefined);
-  const schemeSaveVisible = __ref<Value>(undefined);
-  const schemeName = __ref<Value>(undefined);
-  const schemeSaving = __ref<Value>(undefined);
-  const previewLoading = __ref<Value>(undefined);
-  const previewQueryGeneration = __ref<Value>(undefined);
-  const fieldsGeneration = __ref<Value>(undefined);
-  const previewComplete = __ref<Value>(undefined);
-  const previewAggregated = __ref<Value>(undefined);
-  const previewSourceRows = __ref<Value>(undefined);
-  const previewError = __ref<Value>(undefined);
-  const refreshTimer = __ref<Value>(undefined);
-  const initializeGeneration = __ref<Value>(undefined);
-  const rawPreviewRows = __ref<Value>(undefined);
-  const previewRows = __ref<Value>(undefined);
-  const saving = __ref<Value>(undefined);
-  const publishing = __ref<Value>(undefined);
-  const editorReady = __ref<Value>(undefined);
-  const editor = __ref<Value>(undefined);
-  const charts = __ref<Value>(undefined);
-  const selectedChartId = __ref<Value>(undefined);
-  const formulaDraft = __ref<Value>(undefined);
-  const printOptions = __ref<Value>(undefined);
-  const versionsVisible = __ref<Value>(undefined);
-  const versionsLoading = __ref<Value>(undefined);
-  const versions = __ref<Value>(undefined);
-  const dataset = __ref<Value>(undefined);
-  const datasetOptions = __ref<Value>(undefined);
-  const chartDraft = __ref<Value>(undefined);
-  const showDataSourcePanel = __ref<Value>(undefined);
-  const propertyTab = __ref<Value>(undefined);
-  const leftPanelWidth = __ref<Value>(undefined);
-  const rightPanelWidth = __ref<Value>(undefined);
-  const leftPanelCollapsed = __ref<Value>(undefined);
-  const rightPanelCollapsed = __ref<Value>(undefined);
-  const resizingPanel = __ref<Value>(undefined);
-  const runtimeOptions = __ref<Value>(undefined);
-  const images = __ref<Value>(undefined);
-  const parameters = __ref<Value>(undefined);
-  const conditionRules = __ref<Value>(undefined);
-  const schemeParameterValues = __ref<Value>(undefined);
-  const aiPromptVisible = __ref<Value>(undefined);
-  const aiPrompt = __ref<Value>(undefined);
-  const aiLoading = __ref<Value>(undefined);
-  const aiError = __ref<Value>(undefined);
-  const aiPlan = __ref<Value>(undefined);
-  const aiApplied = __ref<Value>(undefined);
-  const aiPendingImages = __ref<Value>(undefined);
-  const maxImages = __ref<Value>(undefined);
-  const maxImageBytes = __ref<Value>(undefined);
-  const detailRowNumber = __computed(function () {
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_form: DynamicValue = __ref(null);
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const __ref_designerBody: DynamicValue = __ref(null);
+  const __ref_univerContainer: DynamicValue = __ref(null);
+  const __ref_chartOverlayContainer: DynamicValue = __ref(null);
+  const __ref_properties: DynamicValue = __ref(null);
+  const __ref_importInput: DynamicValue = __ref(null);
+  const __ref_jsonInput: DynamicValue = __ref(null);
+  const __ref_imageInput: DynamicValue = __ref(null);
+  const __ref_dataSourceManager: DynamicValue = __ref(null);
+  const __ref_runtimePanel: DynamicValue = __ref(null);
+  const __ref_aiImageInput: DynamicValue = __ref(null);
+  const report: DynamicValue = __ref<Value>(undefined);
+  const schema: DynamicValue = __ref<Value>(undefined);
+  const fields: DynamicValue = __ref<Value>(undefined);
+  const fieldSearch: DynamicValue = __ref<Value>(undefined);
+  const fieldsLoading: DynamicValue = __ref<Value>(undefined);
+  const datasets: DynamicValue = __ref<Value>(undefined);
+  const groups: DynamicValue = __ref<Value>(undefined);
+  const datasetsLoading: DynamicValue = __ref<Value>(undefined);
+  const schemesLoading: DynamicValue = __ref<Value>(undefined);
+  const schemes: DynamicValue = __ref<Value>(undefined);
+  const selectedSchemeUuid: DynamicValue = __ref<Value>(undefined);
+  const schemeSaveVisible: DynamicValue = __ref<Value>(undefined);
+  const schemeName: DynamicValue = __ref<Value>(undefined);
+  const schemeSaving: DynamicValue = __ref<Value>(undefined);
+  const previewLoading: DynamicValue = __ref<Value>(undefined);
+  const previewQueryGeneration: DynamicValue = __ref<Value>(undefined);
+  const fieldsGeneration: DynamicValue = __ref<Value>(undefined);
+  const previewComplete: DynamicValue = __ref<Value>(undefined);
+  const previewAggregated: DynamicValue = __ref<Value>(undefined);
+  const previewSourceRows: DynamicValue = __ref<Value>(undefined);
+  const previewError: DynamicValue = __ref<Value>(undefined);
+  const refreshTimer: DynamicValue = __ref<Value>(undefined);
+  const initializeGeneration: DynamicValue = __ref<Value>(undefined);
+  const rawPreviewRows: DynamicValue = __ref<Value>(undefined);
+  const previewRows: DynamicValue = __ref<Value>(undefined);
+  const saving: DynamicValue = __ref<Value>(undefined);
+  const publishing: DynamicValue = __ref<Value>(undefined);
+  const editorReady: DynamicValue = __ref<Value>(undefined);
+  const editor: DynamicValue = __ref<Value>(undefined);
+  const charts: DynamicValue = __ref<Value>(undefined);
+  const selectedChartId: DynamicValue = __ref<Value>(undefined);
+  const formulaDraft: DynamicValue = __ref<Value>(undefined);
+  const printOptions: DynamicValue = __ref<Value>(undefined);
+  const versionsVisible: DynamicValue = __ref<Value>(undefined);
+  const versionsLoading: DynamicValue = __ref<Value>(undefined);
+  const versions: DynamicValue = __ref<Value>(undefined);
+  const dataset: DynamicValue = __ref<Value>(undefined);
+  const datasetOptions: DynamicValue = __ref<Value>(undefined);
+  const chartDraft: DynamicValue = __ref<Value>(undefined);
+  const showDataSourcePanel: DynamicValue = __ref<Value>(undefined);
+  const propertyTab: DynamicValue = __ref<Value>(undefined);
+  const leftPanelWidth: DynamicValue = __ref<Value>(undefined);
+  const rightPanelWidth: DynamicValue = __ref<Value>(undefined);
+  const leftPanelCollapsed: DynamicValue = __ref<Value>(undefined);
+  const rightPanelCollapsed: DynamicValue = __ref<Value>(undefined);
+  const resizingPanel: DynamicValue = __ref<Value>(undefined);
+  const runtimeOptions: DynamicValue = __ref<Value>(undefined);
+  const images: DynamicValue = __ref<Value>(undefined);
+  const parameters: DynamicValue = __ref<Value>(undefined);
+  const conditionRules: DynamicValue = __ref<Value>(undefined);
+  const schemeParameterValues: DynamicValue = __ref<Value>(undefined);
+  const aiPromptVisible: DynamicValue = __ref<Value>(undefined);
+  const aiPrompt: DynamicValue = __ref<Value>(undefined);
+  const aiLoading: DynamicValue = __ref<Value>(undefined);
+  const aiError: DynamicValue = __ref<Value>(undefined);
+  const aiPlan: DynamicValue = __ref<Value>(undefined);
+  const aiApplied: DynamicValue = __ref<Value>(undefined);
+  const aiPendingImages: DynamicValue = __ref<Value>(undefined);
+  const maxImages: DynamicValue = __ref<Value>(undefined);
+  const maxImageBytes: DynamicValue = __ref<Value>(undefined);
+  const detailRowNumber: DynamicValue = __computed(function () {
     return (Number(__state.schema && __state.schema.bindings && __state.schema.bindings.detailRow) || 2) + 1;
   });
-  const aiContextText = __computed(function () {
-    var selectedValue = Array.isArray(__state.fields) ? __state.fields : [];
+  const aiContextText: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = Array.isArray(__state.fields) ? __state.fields : [];
     if (!selectedValue.length) return __state.$t("customReport.designerAiContextEmpty");
-    var joinedText = selectedValue.slice(0, 6).map(function (entryItem?: Value) {
+    var joinedText: DynamicValue = selectedValue.slice(0, 6).map(function (entryItem?: Value) {
         return entryItem.label || entryItem.name;
       }).join("、"),
-      endpointMap = selectedValue.length > 6 ? __state.$t("customReport.designerAiContextMore", {
+      endpointMap: DynamicValue = selectedValue.length > 6 ? __state.$t("customReport.designerAiContextMore", {
         count: selectedValue.length - 6
       }) : "";
     return __state.$t("customReport.designerAiContextValue", {
@@ -441,39 +441,39 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
       fields: joinedText + endpointMap
     });
   });
-  const aiPlanCellCount = __computed(function () {
+  const aiPlanCellCount: DynamicValue = __computed(function () {
     if (!__state.aiPlan) return 0;
     if (Array.isArray(__state.aiPlan.cells)) return __state.aiPlan.cells.length;
     if ("rows" === __state.aiPlan.layout) return (__state.aiPlan.columns || []).length;
     if ("panel" === __state.aiPlan.layout) return (__state.aiPlan.cards || []).length;
     if ("matrix" === __state.aiPlan.layout) {
-      var normalizeReportBindingLayoutValue = reportBindingUtils.normalizeReportBindingLayout(__state.aiPlan);
+      var normalizeReportBindingLayoutValue: DynamicValue = reportBindingUtils.normalizeReportBindingLayout(__state.aiPlan);
       return (normalizeReportBindingLayoutValue.rowFields || []).length + (normalizeReportBindingLayoutValue.buckets || []).length;
     }
     return 0;
   });
-  const aiPlanLayoutText = __computed(function () {
-    var selectedValue = __state.aiPlan && __state.aiPlan.layout;
+  const aiPlanLayoutText: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.aiPlan && __state.aiPlan.layout;
     if (!selectedValue) return "";
-    var normalizedText = String(__state.$i18n && __getLocale() || "CN").toUpperCase(),
-      computedValue = normalizedText.indexOf("CN") === 0,
-      selectedValue2 = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
+    var normalizedText: DynamicValue = String(__state.$i18n && __getLocale() || "CN").toUpperCase(),
+      computedValue: DynamicValue = normalizedText.indexOf("CN") === 0,
+      selectedValue2: DynamicValue = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
     return ({
       rows: selectedValue2 ? "時間縱向明細" : computedValue ? "时间纵向明细" : "Row detail",
       matrix: selectedValue2 ? "橫向時間矩陣" : computedValue ? "横向时间矩阵" : "Time matrix",
       panel: selectedValue2 ? "單值看板" : computedValue ? "单值看板" : "Value panel"
     } as Record<string, Value>)[selectedValue] || selectedValue;
   });
-  const aiPlanChartCount = __computed(function () {
+  const aiPlanChartCount: DynamicValue = __computed(function () {
     return __state.aiPlan && Array.isArray(__state.aiPlan.charts) ? __state.aiPlan.charts.length : 0;
   });
-  const aiPlanRuleCount = __computed(function () {
+  const aiPlanRuleCount: DynamicValue = __computed(function () {
     return __state.aiPlan && Array.isArray(__state.aiPlan.conditionalRules) ? __state.aiPlan.conditionalRules.length : 0;
   });
-  const aiPlanParamCount = __computed(function () {
+  const aiPlanParamCount: DynamicValue = __computed(function () {
     return __state.aiPlan && Array.isArray(__state.aiPlan.parameters) ? __state.aiPlan.parameters.length : 0;
   });
-  const aiPlanJson = __computed(function () {
+  const aiPlanJson: DynamicValue = __computed(function () {
     if (!__state.aiPlan) return "";
     try {
       return JSON.stringify(__state.aiPlan, null, 2);
@@ -481,7 +481,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
       return "";
     }
   });
-  const formulaCatalogGroups = __computed(function () {
+  const formulaCatalogGroups: DynamicValue = __computed(function () {
     var itemRecord: Record<string, Value> = {
       "统计聚合": __state.$t("customReport.designerFormulaGroupStat"),
       "逻辑判断": __state.$t("customReport.formulaGroupLogic"),
@@ -492,24 +492,24 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
       "点位取值": __state.$t("customReport.formulaGroupTagValue"),
       "其他": __state.$t("customReport.formulaGroupOther")
     };
-    return itemList.map(function (entryItem) {
+    return itemList.map(function (entryItem?: DynamicValue) {
       return mergeRecords(mergeRecords({}, entryItem), {}, {
         group: itemRecord[entryItem.group] || entryItem.group
       });
     });
   });
-  const catalogTextMap = __computed(function () {
+  const catalogTextMap: DynamicValue = __computed(function () {
     var resultRecord: Value = {};
-    return itemList.forEach(function (entryItem) {
-      return entryItem.items.forEach(function (entryItem) {
+    return itemList.forEach(function (entryItem?: DynamicValue) {
+      return entryItem.items.forEach(function (entryItem?: DynamicValue) {
         resultRecord[entryItem.syntax] = "".concat(entryItem.name, " ").concat(entryItem.desc, " ").concat(entryItem.syntax).toLowerCase();
       });
     }), resultRecord;
   });
-  const selectedFormulaDoc = __computed(function () {
-    for (var componentInstance = __state, numericValue = 0, fieldValue = itemList; numericValue < fieldValue.length; numericValue++) {
-      var numericValueValue = fieldValue[numericValue],
-        findValue = numericValueValue.items.find(function (entryItem) {
+  const selectedFormulaDoc: DynamicValue = __computed(function () {
+    for (var componentInstance: DynamicValue = __state, numericValue: DynamicValue = 0, fieldValue: DynamicValue = itemList; numericValue < fieldValue.length; numericValue++) {
+      var numericValueValue: DynamicValue = fieldValue[numericValue],
+        findValue: DynamicValue = numericValueValue.items.find(function (entryItem?: DynamicValue) {
           return entryItem.syntax === componentInstance.formulaDraft;
         });
       if (findValue) return mergeRecords(mergeRecords({}, findValue), {}, {
@@ -519,31 +519,31 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     }
     return null;
   });
-  const selectedFormulaSyntax = __computed(function () {
+  const selectedFormulaSyntax: DynamicValue = __computed(function () {
     return __state.selectedFormulaDoc ? __state.adaptFormulaRows(__state.selectedFormulaDoc.syntax) : "";
   });
-  const filteredFields = __computed(function () {
-    var normalizedText = __state.fieldSearch.trim().toLowerCase();
-    return normalizedText ? __state.fields.filter(function (entryItem) {
+  const filteredFields: DynamicValue = __computed(function () {
+    var normalizedText: DynamicValue = __state.fieldSearch.trim().toLowerCase();
+    return normalizedText ? __state.fields.filter(function (entryItem?: DynamicValue) {
       return "".concat(entryItem.label || "", " ").concat(entryItem.name || "").toLowerCase().includes(normalizedText);
     }) : __state.fields;
   });
-  const numericFields = __computed(function () {
-    return __state.fields.filter(function (entryItem) {
+  const numericFields: DynamicValue = __computed(function () {
+    return __state.fields.filter(function (entryItem?: DynamicValue) {
       return ["number", "numeric", "integer", "float"].includes(String(entryItem.type).toLowerCase());
     });
   });
-  const datasetLabel = __computed(function () {
-    var componentInstance = __state,
-      findValue = __state.datasets.find(function (entryItem) {
+  const datasetLabel: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state,
+      findValue: DynamicValue = __state.datasets.find(function (entryItem?: DynamicValue) {
         return entryItem.name === componentInstance.dataset;
       });
     return findValue ? findValue.label || findValue.name : __state.dataset;
   });
-  const isExternalDataset = __computed(function () {
+  const isExternalDataset: DynamicValue = __computed(function () {
     return String(__state.dataset || "").startsWith("external:");
   });
-  const periodLabel = __computed(function () {
+  const periodLabel: DynamicValue = __computed(function () {
     var shiftRecord: Record<string, Value> = {
       shift: __state.$t("customReport.periodShift"),
       day: __state.$t("customReport.periodDay"),
@@ -555,7 +555,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     };
     return "realtime" === __state.dataset ? __state.$t("customReport.periodRealtime") : shiftRecord[__state.datasetOptions.periodType] || __state.$t("customReport.periodLast24h");
   });
-  const versionColumns = __computed(function () {
+  const versionColumns: DynamicValue = __computed(function () {
     return [{
       title: __state.$t("customReport.versionLabel"),
       dataIndex: "version",
@@ -581,7 +581,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
       width: 130
     }];
   });
-  const designerPaneStyle = __computed(function () {
+  const designerPaneStyle: DynamicValue = __computed(function () {
     return {
       "--report-left-pane": __state.leftPanelCollapsed ? "0px" : "".concat(__state.leftPanelWidth, "px"),
       "--report-right-pane": __state.rightPanelCollapsed ? "0px" : "".concat(__state.rightPanelWidth, "px")
@@ -593,7 +593,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function translateFormulaGroup(itemValue: Value) {
     return reportDesignerPanelMod.translateFormulaGroup.apply(__state, arguments as Value);
   }
-    function translateFormulaDesc(fieldValue2, fieldValue: Value) {
+    function translateFormulaDesc(fieldValue2?: DynamicValue, fieldValue?: Value) {
     return reportDesignerPanelMod.translateFormulaDesc.apply(__state, arguments as Value);
   }
     function savePanelLayout() {
@@ -614,7 +614,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function stopPanelResize() {
     return reportDesignerPanelMod.stopPanelResize.apply(__state, arguments as Value);
   }
-    function handleDesignerMenu(recordItem) {
+    function handleDesignerMenu(recordItem?: DynamicValue) {
     return reportDesignerPanelMod.handleDesignerMenu.apply(__state, arguments as Value);
   }
     function initializeDesigner() {
@@ -710,7 +710,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function pruneConditionRules() {
     return reportDesignerDatasetsMod.pruneConditionRules.apply(__state, arguments as Value);
   }
-    function applyExternalFields(fieldValue) {
+    function applyExternalFields(fieldValue?: DynamicValue) {
     return reportDesignerDatasetsMod.applyExternalFields.apply(__state, arguments as Value);
   }
     function mountEditor() {
@@ -731,16 +731,16 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function invalidatePreview() {
     return reportDesignerDatasetsMod.invalidatePreview.apply(__state, arguments as Value);
   }
-    function insertField(fieldValue) {
+    function insertField(fieldValue?: DynamicValue) {
     return reportDesignerDatasetsMod.insertField.apply(__state, arguments as Value);
   }
     function insertFormula() {
     return reportDesignerDatasetsMod.insertFormula.apply(__state, arguments as Value);
   }
-    function adaptFormulaRows(fieldValue) {
+    function adaptFormulaRows(fieldValue?: DynamicValue) {
     return reportDesignerDatasetsMod.adaptFormulaRows.apply(__state, arguments as Value);
   }
-    function filterCatalogOption(fieldValue, componentOptionsValue: Value) {
+    function filterCatalogOption(fieldValue?: DynamicValue, componentOptionsValue?: Value) {
     return reportDesignerDatasetsMod.filterCatalogOption.apply(__state, arguments as Value);
   }
     function freezeRows() {
@@ -782,7 +782,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function restoreVersion(recordEntry: Value) {
     return reportDesignerActionsMod.restoreVersion.apply(__state, arguments as Value);
   }
-    function formatDate(fieldValue) {
+    function formatDate(fieldValue?: DynamicValue) {
     return reportDesignerActionsMod.formatDate.apply(__state, arguments as Value);
   }
     function backToList() {
@@ -812,7 +812,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function openImageImport() {
     return reportDesignerAiMod.openImageImport.apply(__state, arguments as Value);
   }
-    function insertImageFile(event) {
+    function insertImageFile(event?: DynamicValue) {
     return reportDesignerAiMod.insertImageFile.apply(__state, arguments as Value);
   }
     function scheduleRefresh() {
@@ -822,10 +822,10 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     return reportDesignerActionsMod.clearRefreshTimer.apply(__state, arguments as Value);
   }
   function preview() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueEntry, fieldValueRecord;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueEntry: DynamicValue, fieldValueRecord: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, componentInstance.save();
@@ -1062,7 +1062,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     preview: preview
   };
   const __refsList: Record<string, Value> = { "designerBody": __ref_designerBody, "univerContainer": __ref_univerContainer, "chartOverlayContainer": __ref_chartOverlayContainer, "properties": __ref_properties, "importInput": __ref_importInput, "jsonInput": __ref_jsonInput, "imageInput": __ref_imageInput, "dataSourceManager": __ref_dataSourceManager, "runtimePanel": __ref_runtimePanel, "aiImageInput": __ref_aiImageInput };
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   report.value = {};
   schema.value = {};

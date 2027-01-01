@@ -50,7 +50,7 @@ export class AlarmCardAggregator {
     if (!this.notification || typeof this.notification.open !== "function") return;
     this.notification.open(config);
   }
-  add(this: DynamicValue, level?: DynamicValue, message?: DynamicValue, entryKey) {
+  add(this: DynamicValue, level?: DynamicValue, message?: DynamicValue, entryKey?: DynamicValue) {
     if (!message) return;
     this.push({
       groupKey: entryKey,
@@ -62,14 +62,14 @@ export class AlarmCardAggregator {
       }
     });
   }
-  remove(this: DynamicValue, entryKey) {
+  remove(this: DynamicValue, entryKey?: DynamicValue) {
     this.pending.delete(entryKey);
     const timerHandle: DynamicValue = this.timers.get(entryKey);
     if (timerHandle) clearTimeout(timerHandle);
     this.timers.delete(entryKey);
   }
   clear(this: DynamicValue) {
-    this.timers.forEach((timerHandle) => clearTimeout(timerHandle));
+    this.timers.forEach((timerHandle?: DynamicValue) => clearTimeout(timerHandle));
     this.timers.clear();
     this.pending.clear();
   }

@@ -8,51 +8,51 @@ function ai2dGenerate(payloadData?: DynamicValue) {
   });
 }
 export { ai2dGenerate };
-function ai3dGenerate(payloadData) {
+function ai3dGenerate(payloadData?: DynamicValue) {
   return request.request(ROUTES.AI3DGENERATEIMAGE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { ai3dGenerate };
-function aiFlowGenerate(payloadData) {
+function aiFlowGenerate(payloadData?: DynamicValue) {
   return request.request(ROUTES.AIFLOWGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiFlowGenerate };
-function aiScriptGenerate(payloadData) {
+function aiScriptGenerate(payloadData?: DynamicValue) {
   return request.request(ROUTES.AISCRIPTGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiScriptGenerate };
-function aiScriptDataSources(payloadData) {
+function aiScriptDataSources(payloadData?: DynamicValue) {
   return request.request(ROUTES.AISCRIPTDATASOURCES, request.httpMethods.POST, {}, {
     timeout: 30000
   });
 }
 export { aiScriptDataSources };
-function getAiConfig(payloadData) {
+function getAiConfig(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETAICONFIG, request.httpMethods.POST, payloadData);
 }
 export { getAiConfig };
-function getAiModels(payloadData) {
+function getAiModels(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETAIMODELS, request.httpMethods.POST, payloadData, {
     timeout: 30000
   });
 }
 export { getAiModels };
-function saveAiConfig(payloadData) {
+function saveAiConfig(payloadData?: DynamicValue) {
   return request.request(ROUTES.SAVEAICONFIG, request.httpMethods.POST, payloadData);
 }
 export { saveAiConfig };
-function aiReportGenerate(payloadData) {
+function aiReportGenerate(payloadData?: DynamicValue) {
   return request.request(ROUTES.AIREPORTGENERATE, request.httpMethods.POST, payloadData, {
     timeout: 600000
   });
 }
 export { aiReportGenerate };
-function aiHelpChat(payloadData, config?: DynamicValue) {
+function aiHelpChat(payloadData?: DynamicValue, config?: DynamicValue) {
   return request.request(ROUTES.AIHELPCHAT, request.httpMethods.POST, payloadData, Object.assign({
     timeout: 300000
   }, config || {}));

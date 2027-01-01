@@ -5,10 +5,10 @@ import { message as __message } from "@/utils/feedback";
 import { type RuntimeContext, runtimeErrorMessage } from "./runtimeContext";
 
 export async function retry(this: RuntimeContext, recordItem?: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   try {
-    const response: RuntimeContext = await customReportApi.customReportRunsSecondary(recordItem.uuid);
-    const body = response && response.data;
+    const response: RuntimeContext = await customReportApi.retryCustomReportRun(recordItem.uuid);
+    const body: DynamicValue = response && response.data;
     if (!body || Number(body.code) !== 0) {
       throw new Error(body && body.error ? body.error : component.$t("customReport.runtimeRunRetryFailed"));
     }
@@ -19,12 +19,12 @@ export async function retry(this: RuntimeContext, recordItem?: RuntimeContext): 
 }
 
 export async function execute(this: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   if (component.executing) return;
   let parsedParameters: Record<string, unknown> = {};
   if (component.runParametersText) {
     try {
-      const parsed = JSON.parse(component.runParametersText);
+      const parsed: DynamicValue = JSON.parse(component.runParametersText);
       if (!parsed || typeOfValue(parsed) !== "object" || Array.isArray(parsed)) throw new Error();
       parsedParameters = parsed;
     } catch {
@@ -46,11 +46,11 @@ export async function execute(this: RuntimeContext): Promise<void> {
   }
   component.executing = true;
   try {
-    const response: RuntimeContext = await customReportApi.customReportTemplateOctonary(component.templateUuid, {
+    const response: RuntimeContext = await customReportApi.runCustomReportTemplate(component.templateUuid, {
       format: component.runFormat,
       parameters: rangeSelection
     });
-    const result = response && response.data;
+    const result: DynamicValue = response && response.data;
     if (!result || Number(result.code) !== 0) {
       throw new Error(
         component.friendlyError(result && result.error, component.$t("customReport.runtimeRunFailed"))
@@ -69,12 +69,12 @@ export async function execute(this: RuntimeContext): Promise<void> {
 }
 
 export async function saveRetention(this: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   component.retentionSaving = true;
   try {
-    const payload = mergeRecords(mergeRecords({}, component.retention), {}, { archivePath: "" });
-    const response: RuntimeContext = await customReportApi.customReportRetentionSecondary(payload);
-    const body = response && response.data;
+    const payload: DynamicValue = mergeRecords(mergeRecords({}, component.retention), {}, { archivePath: "" });
+    const response: RuntimeContext = await customReportApi.setCustomReportRetention(payload);
+    const body: DynamicValue = response && response.data;
     if (!body || Number(body.code) !== 0) {
       throw new Error(
         body && body.error ? body.error : component.$t("customReport.runtimeRetentionSaveFailed")

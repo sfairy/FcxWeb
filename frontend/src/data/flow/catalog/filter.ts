@@ -1,5 +1,5 @@
 // Flow component definitions: filter category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "exprFilter",
   category: "filter",

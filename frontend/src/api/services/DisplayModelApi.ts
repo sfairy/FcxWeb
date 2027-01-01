@@ -6,87 +6,87 @@ function displayModelAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELADD, request.httpMethods.POST, payloadData);
 }
 export { displayModelAdd };
-function displayModelEdit(payloadData) {
+function displayModelEdit(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELEDIT, request.httpMethods.POST, payloadData);
 }
 export { displayModelEdit };
-function displayModelList(payloadData) {
+function displayModelList(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELLIST, request.httpMethods.POST, payloadData);
 }
 export { displayModelList };
-function displayModelDel(payloadData) {
+function displayModelDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELDELETE, request.httpMethods.POST, payloadData);
 }
 export { displayModelDel };
-function downloadDisplayModelToRuntime(payloadData) {
+function downloadDisplayModelToRuntime(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELDOWNLOADRUNTIME, request.httpMethods.POST, payloadData);
 }
 export { downloadDisplayModelToRuntime };
-function discoverLvglRuntimeDevices(payloadData) {
+function discoverLvglRuntimeDevices(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISCOVERLVGLRUNTIMEDEVICES, request.httpMethods.POST, payloadData);
 }
 export { discoverLvglRuntimeDevices };
-function getDisplayModelPageLayerData(payloadData) {
+function getDisplayModelPageLayerData(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETDISPLAYMODELPAGERLAYERDATA, request.httpMethods.POST, payloadData, {
     timeout: 60000
   });
 }
 export { getDisplayModelPageLayerData };
-function getDisplayModelLayerData(payloadData) {
+function getDisplayModelLayerData(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETDISPLAYMODELLAYERDATA, request.httpMethods.POST, payloadData, {
     timeout: 60000
   });
 }
 export { getDisplayModelLayerData };
-function getDisplayModelLayerDataByToken(payloadData) {
+function getDisplayModelLayerDataByToken(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETDISPLAYMODELLAYERDATABYTOKEN, request.httpMethods.POST, payloadData, {
     timeout: 60000
   });
 }
 export { getDisplayModelLayerDataByToken };
-function saveDisplayModelLayerData(payloadData) {
+function saveDisplayModelLayerData(payloadData?: DynamicValue) {
   return request.request(ROUTES.SAVEDISPLAYMODELLAYERDATA, request.httpMethods.POST, payloadData, {
     timeout: 60000
   });
 }
 export { saveDisplayModelLayerData };
-function displayModelPageAdd(payloadData) {
+function displayModelPageAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGEADD, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageAdd };
-function displayModelPageDel(payloadData) {
+function displayModelPageDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGEDEL, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageDel };
-function displayModelPageEdit(payloadData) {
+function displayModelPageEdit(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGEEDIT, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageEdit };
-function displayModelPageSort(payloadData) {
+function displayModelPageSort(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGESORT, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageSort };
-function displayModelPageSetHome(payloadData) {
+function displayModelPageSetHome(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGESETHOME, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageSetHome };
-function displayModelPageCopy(payloadData) {
+function displayModelPageCopy(payloadData?: DynamicValue) {
   return request.request(ROUTES.DISPLAYMODELPAGECOPY, request.httpMethods.POST, payloadData);
 }
 export { displayModelPageCopy };
-function getUserDisplayList(payloadData) {
+function getUserDisplayList(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETUSERDISPLAYLIST, request.httpMethods.POST, payloadData);
 }
 export { getUserDisplayList };
-function modelAddUser(payloadData) {
+function modelAddUser(payloadData?: DynamicValue) {
   return request.request(ROUTES.MODELADDUSER, request.httpMethods.POST, payloadData);
 }
 export { modelAddUser };
-function modelDelUser(payloadData) {
+function modelDelUser(payloadData?: DynamicValue) {
   return request.request(ROUTES.MODELDELUSER, request.httpMethods.POST, payloadData);
 }
 export { modelDelUser };
-function getModelUsers(payloadData) {
+function getModelUsers(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETMODELUSERS, request.httpMethods.POST, payloadData);
 }
 export { getModelUsers };

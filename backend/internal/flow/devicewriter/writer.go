@@ -105,7 +105,7 @@ func (writer *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool
 		}
 		return "", false, context.DeadlineExceeded
 	}
-	currentFieldValue, operationOK, err := read(deviceKey, pointKey)
+	currentValue, operationOK, err := read(deviceKey, pointKey)
 	if err != nil {
 		return "", false, err
 	}
@@ -115,7 +115,7 @@ func (writer *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool
 		}
 		return "", false, nil
 	}
-	return currentFieldValue, true, nil
+	return currentValue, true, nil
 }
 
 // WriteForFeedback 写入并回读确认：在 timeout 窗口内轮询回读直到值匹配。

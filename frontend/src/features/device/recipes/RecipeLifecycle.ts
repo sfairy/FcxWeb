@@ -4,9 +4,9 @@ import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function loadRecipes(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var localValue: DynamicValue, fieldValue, fieldValue2;
+    var localValue: DynamicValue, fieldValue: DynamicValue, fieldValue2: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -69,9 +69,9 @@ export function closeEditor(this: DynamicValue) {
   this.saving || (this.editorVisible = false);
 }
 export function saveRecipe(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3;
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
@@ -90,7 +90,7 @@ export function saveRecipe(this: DynamicValue) {
             stopOnError: componentInstance.draft.stopOnError,
             requireApproval: !!componentInstance.draft.requireApproval,
             batchNo: componentInstance.draft.batchNo || "",
-            items: componentInstance.draft.items.map(function (this: DynamicValue, entryItem, itemIndex) {
+            items: componentInstance.draft.items.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
               return {
                 parameterName: entryItem.parameterName || entryItem.dataName,
                 deviceName: entryItem.deviceName,
@@ -142,10 +142,10 @@ export function saveRecipe(this: DynamicValue) {
   }))();
 }
 export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (!(fieldValue = recordEntry.draft && recordEntry.draft.version) || String(fieldValue) !== String(recordEntry.publishedVersion || "")) {
@@ -171,8 +171,8 @@ export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
     }, resolveValue, null, [[4, 15]]);
   }))();
 }
-export function confirmRemove(this: DynamicValue, fieldValue) {
-  var componentInstance = this;
+export function confirmRemove(this: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   __confirm({
     title: this.$t("recipe.confirmDelete"),
     okType: "danger",
@@ -183,10 +183,10 @@ export function confirmRemove(this: DynamicValue, fieldValue) {
     }
   });
 }
-export function remove(this: DynamicValue, recordItem) {
-  var componentInstance = this;
+export function remove(this: DynamicValue, recordItem?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.t0 = componentInstance, loopCursor.next = 4, dataRecipeApi.dataRecipeDelete(recordItem.uuid);
@@ -207,9 +207,9 @@ export function remove(this: DynamicValue, recordItem) {
   }))();
 }
 export function rollback(this: DynamicValue, selectedRecord?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.currentVersionRecipe) {

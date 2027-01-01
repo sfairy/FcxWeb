@@ -58,11 +58,11 @@ func DecodeRead(frame []byte) ([]*ReadData, error) {
 	if err != nil {
 		return nil, err
 	}
-	currentFieldValueItem, err := DecodeControl(rawFieldValue.Ctrl)
+	control, err := DecodeControl(rawFieldValue.Ctrl)
 	if err != nil {
 		return nil, err
 	}
-	if (currentFieldValueItem.Code & 0x3F) != cjt188CtrlRead {
+	if (control.Code & 0x3F) != cjt188CtrlRead {
 		return nil, errors.New("cjt188: not a read response")
 	}
 	return DecodeData(rawFieldValue.Data)

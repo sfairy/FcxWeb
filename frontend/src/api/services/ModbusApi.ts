@@ -24,22 +24,22 @@ function modbusModelRegisterGroupAdd(selectedValue?: DynamicValue) {
 function modbusModelRegisterGroupEdit(rowValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELGROUPEDIT, request.httpMethods.POST, rowValue);
 }
-function modbusModelRegisterGroupDel(fieldValue) {
+function modbusModelRegisterGroupDel(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELGROUPDEL, request.httpMethods.POST, fieldValue);
 }
-function modbusModelRegisterGroupList(fieldValue) {
+function modbusModelRegisterGroupList(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELGROUPLIST, request.httpMethods.POST, fieldValue);
 }
-function modbusModelRegisterList(fieldValue) {
+function modbusModelRegisterList(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELREGISTERADDRESSLIST, request.httpMethods.POST, fieldValue);
 }
-function modbusModelRegisterEdit(fieldValue) {
+function modbusModelRegisterEdit(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELREGISTERADDRESSEDIT, request.httpMethods.POST, fieldValue);
 }
-function modbusModelRegisterAdd(fieldValue) {
+function modbusModelRegisterAdd(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELREGISTERADDRESSADD, request.httpMethods.POST, fieldValue);
 }
-function modbusModelRegisterDel(fieldValue) {
+function modbusModelRegisterDel(fieldValue?: DynamicValue) {
   return request.request(routes.MODBUSMODELREGISTERADDRESSDEL, request.httpMethods.POST, fieldValue);
 }
 export { comlist };

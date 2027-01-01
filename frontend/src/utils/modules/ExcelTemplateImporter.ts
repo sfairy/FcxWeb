@@ -11,8 +11,8 @@ var excelTemplateImporterModule: Record<string, DynamicValue> = {
   importExcelTemplate: importExcelTemplate
 };
 function stringResult(this: DynamicValue) {
-  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new Date(),
-    handleAction = function (this: DynamicValue, fieldValue) {
+  var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new Date(),
+    handleAction: DynamicValue = function (this: DynamicValue, fieldValue?: DynamicValue) {
       return String(fieldValue).padStart(2, "0");
     };
   return "".concat(selectedValue.getFullYear(), "-").concat(handleAction(selectedValue.getMonth() + 1), "-").concat(handleAction(selectedValue.getDate()));
@@ -20,14 +20,14 @@ function stringResult(this: DynamicValue) {
 function formattedText(this: DynamicValue, argbValue?: DynamicValue) {
   if (!argbValue) return "";
   if (argbValue.argb) {
-    var stringValue = String(argbValue.argb);
+    var stringValue: DynamicValue = String(argbValue.argb);
     return stringValue.length === 8 ? "#".concat(stringValue.slice(2)) : "#".concat(stringValue);
   }
   return argbValue.rgb ? String(argbValue.rgb).startsWith("#") ? argbValue.rgb : "#".concat(argbValue.rgb) : "";
 }
 function getResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue, hasValue?: DynamicValue) {
-  var computedValue = function (this: DynamicValue) {
-    var endpointMap = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+  var computedValue: DynamicValue = function (this: DynamicValue, ...args: DynamicValue[]) {
+    var endpointMap: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
       resultRecord: Record<string, DynamicValue> = {};
     if (endpointMap.font) {
       endpointMap.font.name && (resultRecord.ff = endpointMap.font.name);
@@ -40,12 +40,12 @@ function getResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: D
       endpointMap.font.underline && (resultRecord.ul = {
         s: 1
       });
-      var computedValue = formattedText(endpointMap.font.color);
+      var computedValue: DynamicValue = formattedText(endpointMap.font.color);
       computedValue && (resultRecord.cl = {
         rgb: computedValue
       });
     }
-    var computedValue2 = formattedText(endpointMap.fill && endpointMap.fill.fgColor);
+    var computedValue2: DynamicValue = formattedText(endpointMap.fill && endpointMap.fill.fgColor);
     if (computedValue2 && (resultRecord.bg = {
       rgb: computedValue2
     }), endpointMap.alignment && (resultRecord.ht = ({
@@ -83,9 +83,9 @@ function getResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: D
         bottom: "b",
         left: "l"
       }).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
-        var itemValue = endpointMap.border[entryItem];
+        var itemValue: DynamicValue = endpointMap.border[entryItem];
         if (itemValue && thinRecord[itemValue.style]) {
-          var computedValue = formattedText(itemValue.color);
+          var computedValue: DynamicValue = formattedText(itemValue.color);
           resultRecord.bd[({
             top: "t",
             right: "r",
@@ -105,35 +105,35 @@ function getResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: D
     return resultRecord;
   }(fieldValue);
   if (Object.keys(computedValue).length) {
-    var serializedData = JSON.stringify(computedValue);
+    var serializedData: DynamicValue = JSON.stringify(computedValue);
     if (hasValue.has(serializedData)) return hasValue.get(serializedData);
-    var stringValue = String(hasValue.size);
+    var stringValue: DynamicValue = String(hasValue.size);
     return hasValue.set(serializedData, stringValue), entryValue[stringValue] = computedValue, stringValue;
   }
 }
 function resolveValue(this: DynamicValue, toISOStringValue?: DynamicValue) {
-  return null == toISOStringValue ? "" : toISOStringValue instanceof Date ? toISOStringValue.toISOString() : "object" === typeOfValue(toISOStringValue) ? toISOStringValue.error ? toISOStringValue.error : Object.prototype.hasOwnProperty.call(toISOStringValue, "text") ? toISOStringValue.text : Object.prototype.hasOwnProperty.call(toISOStringValue, "result") ? toISOStringValue.result : Array.isArray(toISOStringValue.richText) ? toISOStringValue.richText.map(function (this: DynamicValue, entryItem) {
+  return null == toISOStringValue ? "" : toISOStringValue instanceof Date ? toISOStringValue.toISOString() : "object" === typeOfValue(toISOStringValue) ? toISOStringValue.error ? toISOStringValue.error : Object.prototype.hasOwnProperty.call(toISOStringValue, "text") ? toISOStringValue.text : Object.prototype.hasOwnProperty.call(toISOStringValue, "result") ? toISOStringValue.result : Array.isArray(toISOStringValue.richText) ? toISOStringValue.richText.map(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.text || "";
   }).join("") : toISOStringValue.hyperlink ? toISOStringValue.text || toISOStringValue.hyperlink : JSON.stringify(toISOStringValue) : toISOStringValue;
 }
-function btoaResult(this: DynamicValue, recordItem, getImageValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue, inputValue?: DynamicValue) {
-  var resultRecord = {},
-    resultRecord2 = {},
-    resultRecord3 = {},
+function btoaResult(this: DynamicValue, recordItem?: DynamicValue, getImageValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue, inputValue?: DynamicValue) {
+  var resultRecord: DynamicValue = {},
+    resultRecord2: DynamicValue = {},
+    resultRecord3: DynamicValue = {},
     itemList: DynamicValue[] = [],
-    numericValue = 0,
-    numericValue2 = 0;
+    numericValue: DynamicValue = 0,
+    numericValue2: DynamicValue = 0;
   recordItem.eachRow({
     includeEmpty: true
   }, function (this: DynamicValue, eachCellValue?: DynamicValue, itemIndex?: DynamicValue) {
-    var resultRecord = {};
+    var resultRecord: DynamicValue = {};
     eachCellValue.eachCell({
       includeEmpty: true
-    }, function (this: DynamicValue, recordData?: DynamicValue, itemIndex) {
-      var formulaValue = recordData.formula,
-        selectedValue = formulaValue ? void 0 === recordData.result ? "" : resolveValue(recordData.result) : resolveValue(recordData.value),
-        computedValue = getResult(recordData.style, optionValue, inputValue),
-        resultRecord = {};
+    }, function (this: DynamicValue, recordData?: DynamicValue, itemIndex?: DynamicValue) {
+      var formulaValue: DynamicValue = recordData.formula,
+        selectedValue: DynamicValue = formulaValue ? void 0 === recordData.result ? "" : resolveValue(recordData.result) : resolveValue(recordData.value),
+        computedValue: DynamicValue = getResult(recordData.style, optionValue, inputValue),
+        resultRecord: DynamicValue = {};
       "" !== selectedValue && (resultRecord.v = selectedValue);
       void 0 !== computedValue && (resultRecord.s = computedValue);
       formulaValue && (resultRecord.f = "=".concat(formulaValue));
@@ -141,7 +141,7 @@ function btoaResult(this: DynamicValue, recordItem, getImageValue?: DynamicValue
       Object.keys(resultRecord).length && (numericValue2 = Math.max(numericValue2, itemIndex));
     });
     Object.keys(resultRecord).length && (resultRecord[itemIndex - 1] = resultRecord);
-    var computedValue = getResult(eachCellValue.style, optionValue, inputValue);
+    var computedValue: DynamicValue = getResult(eachCellValue.style, optionValue, inputValue);
     (eachCellValue.height || eachCellValue.hidden || void 0 !== computedValue) && (resultRecord2[itemIndex - 1] = mergeRecords(mergeRecords(mergeRecords({}, eachCellValue.height ? {
       h: Math.round(4 * eachCellValue.height / 3)
     } : {}), eachCellValue.hidden ? {
@@ -151,9 +151,9 @@ function btoaResult(this: DynamicValue, recordItem, getImageValue?: DynamicValue
     } : {}));
     (Object.keys(resultRecord).length || resultRecord2[itemIndex - 1]) && (numericValue = Math.max(numericValue, itemIndex));
   });
-  for (var numericValue3 = 1; numericValue3 <= recordItem.columnCount; numericValue3 += 1) {
-    var getColumnValue = recordItem.getColumn(numericValue3),
-      computedValue = getResult(getColumnValue.style, optionValue, inputValue);
+  for (var numericValue3: DynamicValue = 1; numericValue3 <= recordItem.columnCount; numericValue3 += 1) {
+    var getColumnValue: DynamicValue = recordItem.getColumn(numericValue3),
+      computedValue: DynamicValue = getResult(getColumnValue.style, optionValue, inputValue);
     (getColumnValue.width || getColumnValue.hidden || void 0 !== computedValue) && (resultRecord3[numericValue3 - 1] = mergeRecords(mergeRecords(mergeRecords({}, getColumnValue.width ? {
       w: Math.round(7 * getColumnValue.width)
     } : {}), getColumnValue.hidden ? {
@@ -164,8 +164,8 @@ function btoaResult(this: DynamicValue, recordItem, getImageValue?: DynamicValue
     numericValue2 = Math.max(numericValue2, numericValue3);
   }
   var secondaryUuidList: DynamicValue[] = [];
-  Object.keys(recordItem._merges || {}).forEach(function (this: DynamicValue, entryItem) {
-    var modelValue = recordItem._merges[entryItem].model;
+  Object.keys(recordItem._merges || {}).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var modelValue: DynamicValue = recordItem._merges[entryItem].model;
     secondaryUuidList.push({
       startRow: modelValue.top - 1,
       startColumn: modelValue.left - 1,
@@ -175,18 +175,18 @@ function btoaResult(this: DynamicValue, recordItem, getImageValue?: DynamicValue
     numericValue = Math.max(numericValue, modelValue.bottom);
     numericValue2 = Math.max(numericValue2, modelValue.right);
   });
-  var derivedList = "sheet-".concat(dataValue + 1),
-    selectedValue = Array.isArray(recordItem.views) && recordItem.views[0] || {};
-  return recordItem.getImages().forEach(function (this: DynamicValue, entryItem, itemIndex) {
-    var getImageValue = getImageValue.getImage(Number(entryItem.imageId)),
-      selectedValue = getImageValue && getImageValue.buffer,
-      selectedValue2 = getImageValue && getImageValue.base64 ? getImageValue.base64.replace(/^data:image\/[^;]+;base64,/i, "") : selectedValue ? function (this: DynamicValue, resultValue?: DynamicValue) {
-        for (var selectedValue = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textPayload = "", numericValue = 0; numericValue < selectedValue.length; numericValue += 8192) textPayload += String.fromCharCode.apply(String, toArray(selectedValue.subarray(numericValue, numericValue + 8192)));
+  var derivedList: DynamicValue = "sheet-".concat(dataValue + 1),
+    selectedValue: DynamicValue = Array.isArray(recordItem.views) && recordItem.views[0] || {};
+  return recordItem.getImages().forEach(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+    var getImageValue: DynamicValue = getImageValue.getImage(Number(entryItem.imageId)),
+      selectedValue: DynamicValue = getImageValue && getImageValue.buffer,
+      selectedValue2: DynamicValue = getImageValue && getImageValue.base64 ? getImageValue.base64.replace(/^data:image\/[^;]+;base64,/i, "") : selectedValue ? function (this: DynamicValue, resultValue?: DynamicValue) {
+        for (var selectedValue: DynamicValue = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textPayload: DynamicValue = "", numericValue: DynamicValue = 0; numericValue < selectedValue.length; numericValue += 8192) textPayload += String.fromCharCode.apply(String, toArray(selectedValue.subarray(numericValue, numericValue + 8192)));
         return btoa(textPayload);
       }(selectedValue) : "";
     if (selectedValue2 && getImageValue.extension && entryItem.range && entryItem.range.tl) {
-      var tlValue = entryItem.range.tl,
-        selectedValue3 = entryItem.range.br || tlValue;
+      var tlValue: DynamicValue = entryItem.range.tl,
+        selectedValue3: DynamicValue = entryItem.range.br || tlValue;
       itemList.push({
         id: "".concat(derivedList, "-image-").concat(itemIndex + 1),
         name: "图片 ".concat(itemIndex + 1),
@@ -244,8 +244,8 @@ function importExcelTemplate(this: DynamicValue, cellValue?: DynamicValue, rowVa
   return aResult.apply(this, arguments);
 }
 var aResult: DynamicValue = function (this: DynamicValue) {
-  return aResult = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue, recordItem?: DynamicValue, itemIndex) {
-    var localValue: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12;
+  return aResult = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue, recordItem?: DynamicValue, itemIndex?: DynamicValue) {
+    var localValue: DynamicValue, fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue, fieldValue10: DynamicValue, fieldValue11: DynamicValue, fieldValue12: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -269,8 +269,8 @@ var aResult: DynamicValue = function (this: DynamicValue) {
           }
           throw new Error("Excel 文件中没有工作表");
         case 15:
-          if (fieldValue3 = {}, fieldValue4 = [], fieldValue5 = {}, fieldValue6 = new Map(), fieldValue7 = [], fieldValue2.worksheets.forEach(function (this: DynamicValue, entryItem, itemIndex) {
-            var computedValue = btoaResult(entryItem, fieldValue2, itemIndex, fieldValue5, fieldValue6);
+          if (fieldValue3 = {}, fieldValue4 = [], fieldValue5 = {}, fieldValue6 = new Map(), fieldValue7 = [], fieldValue2.worksheets.forEach(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+            var computedValue: DynamicValue = btoaResult(entryItem, fieldValue2, itemIndex, fieldValue5, fieldValue6);
             fieldValue3[computedValue.sheetId] = computedValue.sheet;
             fieldValue4.push(computedValue.sheetId);
             fieldValue7.push.apply(fieldValue7, toArray(computedValue.images));

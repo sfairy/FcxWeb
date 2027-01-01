@@ -1,6 +1,6 @@
 // Vue 2 component options normalizer recovered from original webpack module 2877.
 import type { DynamicValue } from "@/types/dynamic";
-export function normalizeComponent(componentOptions?: DynamicValue, render?: DynamicValue, staticRenderFns?: DynamicValue, functionalTemplate?: DynamicValue, injectStyles?: DynamicValue, scopeId?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+export function normalizeComponent(componentOptions?: DynamicValue, render?: DynamicValue, staticRenderFns?: DynamicValue, functionalTemplate?: DynamicValue, injectStyles?: DynamicValue, scopeId?: DynamicValue) {
   const options: DynamicValue = componentOptions || {};
   if (render) options.render = render;
   if (staticRenderFns && staticRenderFns.length) options.staticRenderFns = staticRenderFns;

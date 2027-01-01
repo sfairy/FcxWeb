@@ -1,5 +1,5 @@
 // Flow component definitions: action category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "delay",
   category: "action",

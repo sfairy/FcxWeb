@@ -151,7 +151,7 @@
 
 **图片组件（设备插图）**：
 ```json
-{ "visible":1, "backColor":"transparent", "borderWidth":0, "borderColor":"transparent", "BorderEdges":0, "opacity":1, "diy":[{ "name":"displayConfig.Properties.ImageUrl", "type":5, "value":"/static/FcxWeb/page/Illustration/01.png", "key":"imageURL" }] }
+{ "visible":1, "backColor":"transparent", "borderWidth":0, "borderColor":"transparent", "BorderEdges":0, "opacity":1, "diy":[{ "name":"displayConfig.Properties.ImageUrl", "type":5, "value":"/static/images/ui/illustrations/illustration-01.png", "key":"imageURL" }] }
 ```
 
 ---

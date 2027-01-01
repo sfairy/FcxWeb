@@ -21,10 +21,10 @@ function bacnetModelNodeIDAdd(selectedValue?: DynamicValue) {
 function bacnetModelNodeIDDel(rowValue?: DynamicValue) {
   return request.request(routes.BACNETMODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function bacnetModelNodeIDEdit(fieldValue) {
+function bacnetModelNodeIDEdit(fieldValue?: DynamicValue) {
   return request.request(routes.BACNETMODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function bacnetModelNodeIDList(fieldValue) {
+function bacnetModelNodeIDList(fieldValue?: DynamicValue) {
   return request.request(routes.BACNETMODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
 export { bacnetModelAdd };

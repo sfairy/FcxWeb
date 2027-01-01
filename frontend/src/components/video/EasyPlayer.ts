@@ -2,12 +2,12 @@ import { defineComponent, h, onMounted, onBeforeUnmount, ref, type Component } f
 import type { DynamicValue } from "@/types/dynamic";
 import { ensureLivePlayerAssets } from "@/utils/appLibraries";
 
-export const EasyPlayer = defineComponent({
+export const EasyPlayer: DynamicValue = defineComponent({
   name: "LivePlayer",
   inheritAttrs: false,
-  setup(_props, { attrs, slots }) {
-    const resolved = ref<Component | null>(null);
-    let disposed = false;
+  setup(_props?: DynamicValue, { attrs, slots }: DynamicValue = {}) {
+    const resolved: DynamicValue = ref<Component | null>(null);
+    let disposed: DynamicValue = false;
     onMounted(() => {
       ensureLivePlayerAssets()
         .then(() => {
@@ -27,5 +27,5 @@ export const EasyPlayer = defineComponent({
     };
   }
 });
-export const LivePlayer = EasyPlayer;
+export const LivePlayer: DynamicValue = EasyPlayer;
 export default EasyPlayer;

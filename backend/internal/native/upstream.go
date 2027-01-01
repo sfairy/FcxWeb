@@ -54,28 +54,28 @@ func WatchDir(dir string) (*fsnotify.Watcher, <-chan fsnotify.Event, <-chan erro
 // ---- jakecoffman/cron: task.TaskPlan 调度 ----
 
 type CronScheduler struct {
-	currentFieldValue *cron.Cron
+	cronRunner *cron.Cron
 }
 
-func NewCronScheduler() *CronScheduler { return &CronScheduler{currentFieldValue: cron.New()} }
+func NewCronScheduler() *CronScheduler { return &CronScheduler{cronRunner: cron.New()} }
 
 func (cronScheduler *CronScheduler) AddFunc(spec, itemName string, callbackFunc func()) error {
-	if cronScheduler == nil || cronScheduler.currentFieldValue == nil || callbackFunc == nil {
+	if cronScheduler == nil || cronScheduler.cronRunner == nil || callbackFunc == nil {
 		return errors.New("native: invalid cron scheduler")
 	}
-	cronScheduler.currentFieldValue.AddFunc(spec, callbackFunc, itemName)
+	cronScheduler.cronRunner.AddFunc(spec, callbackFunc, itemName)
 	return nil
 }
 
 func (cronScheduler *CronScheduler) Start() {
-	if cronScheduler != nil && cronScheduler.currentFieldValue != nil {
-		cronScheduler.currentFieldValue.Start()
+	if cronScheduler != nil && cronScheduler.cronRunner != nil {
+		cronScheduler.cronRunner.Start()
 	}
 }
 
 func (cronScheduler *CronScheduler) Stop() {
-	if cronScheduler != nil && cronScheduler.currentFieldValue != nil {
-		cronScheduler.currentFieldValue.Stop()
+	if cronScheduler != nil && cronScheduler.cronRunner != nil {
+		cronScheduler.cronRunner.Stop()
 	}
 }
 

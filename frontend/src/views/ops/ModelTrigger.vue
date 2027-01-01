@@ -325,7 +325,7 @@ function getDeviceDataModel(fieldValue, entryValue) {
   };
   fieldValue == 1 ? __state.dataModelList = [] : __state.dataLinkModelList = [];
   var componentInstance = __state;
-  return __state.messageShowLoad = true, snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response?: DynamicValue) {
+  return __state.messageShowLoad = true, snmpApi.snmpmodelgetmibsForDevice(muidRecord).then(function (response?: DynamicValue) {
     if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
       for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
         resultRecord.id = numericValue.toString();

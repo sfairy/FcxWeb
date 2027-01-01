@@ -783,7 +783,7 @@ json_fields_cn.value = {
   "数据类型": {
     field: "type",
     callback: function (fieldValue) {
-      return componentInstance.getDataTypeText(fieldValue);
+      return __state.getDataTypeText(fieldValue);
     }
   },
   "读写权限": "auth",
@@ -792,13 +792,13 @@ json_fields_cn.value = {
   "是否告警": {
     field: "alarm",
     callback: function (itemValue?: DynamicValue) {
-      return componentInstance.getYesNoText(itemValue);
+      return __state.getYesNoText(itemValue);
     }
   },
   "告警等级": {
     field: "alarmLevel",
     callback: function (fieldValue) {
-      return componentInstance.getAlarmLevelText(fieldValue);
+      return __state.getAlarmLevelText(fieldValue);
     }
   },
   "告警显示信息": "AlarmMessage",
@@ -806,13 +806,13 @@ json_fields_cn.value = {
   "是否存储": {
     field: "record",
     callback: function (fieldValue?: DynamicValue) {
-      return componentInstance.getYesNoText(fieldValue);
+      return __state.getYesNoText(fieldValue);
     }
   },
   "存储类型(变化存储、定时存储、即时存储)": {
     field: "RecordType",
     callback: function (entryValue?: DynamicValue) {
-      return componentInstance.getRecordTypeText(entryValue);
+      return __state.getRecordTypeText(entryValue);
     }
   },
   "定时时间": "recordInterval",
@@ -836,7 +836,7 @@ registerGroupColumns.value = [{
   },
   onFilterDropdownVisibleChange: function (dataValue?: DynamicValue) {
     dataValue && setTimeout(function () {
-      componentInstance.searchInput.focus();
+      __state.searchInput.focus();
     }, 0);
   }
 }, {

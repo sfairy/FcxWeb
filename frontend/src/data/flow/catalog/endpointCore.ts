@@ -1,5 +1,5 @@
 // Flow component definitions: endpointCore group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "endpoint/http",
   category: "endpoint",

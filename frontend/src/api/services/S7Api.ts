@@ -21,10 +21,10 @@ function addS7Data(selectedValue?: DynamicValue) {
 function delS7Data(rowValue?: DynamicValue) {
   return request.request(routes.SimS7MODELDATADEL, request.httpMethods.POST, rowValue);
 }
-function editS7Data(fieldValue) {
+function editS7Data(fieldValue?: DynamicValue) {
   return request.request(routes.SimS7MODELDATAEDIT, request.httpMethods.POST, fieldValue);
 }
-function getS7DataList(fieldValue) {
+function getS7DataList(fieldValue?: DynamicValue) {
   return request.request(routes.SimS7MODELDATALIST, request.httpMethods.POST, fieldValue);
 }
 export { addS7Model };

@@ -31,17 +31,17 @@ var resultRecord: DynamicValue = {
 function resolveValue(itemValue?: DynamicValue) {
   return null == itemValue ? "" : "object" === typeOfValue(itemValue) ? itemValue instanceof Date ? itemValue : JSON.stringify(itemValue) : itemValue;
 }
-function stringResult(fieldValue) {
+function stringResult(fieldValue?: DynamicValue) {
   return String(fieldValue || "custom-report").replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, " ").trim() || "custom-report";
 }
 function maxResult(reduceValue?: DynamicValue) {
-  var reduceValue2 = reduceValue.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
+  var reduceValue2: DynamicValue = reduceValue.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
     return Math.max(accumulator, currentItem.length);
   }, 0);
   return Array.from({
     length: reduceValue2
   }, function (fieldValue?: DynamicValue, itemIndex?: DynamicValue) {
-    var reduceValue = reduceValue.reduce(function (accumulator, currentItem) {
+    var reduceValue: DynamicValue = reduceValue.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
       var itemIndexValue: DynamicValue = currentItem[itemIndex];
       return Math.max(accumulator, String(null == itemIndexValue ? "" : itemIndexValue).length);
     }, 10);
@@ -61,14 +61,14 @@ function numberResult(rgbValue?: DynamicValue) {
         return Number(entryItem).toString(16).padStart(2, "0");
       }).join("").toUpperCase());
     }
-    var normalizedText2 = normalizedText.replace(/^#/, "");
+    var normalizedText2: DynamicValue = normalizedText.replace(/^#/, "");
     if (/^[\da-f]{6}([\da-f]{2})?$/i.test(normalizedText2)) return (normalizedText2.length === 6 ? "FF".concat(normalizedText2) : normalizedText2).toUpperCase();
   }
 }
 function createResult(stylesValue?: DynamicValue, entryValue?: DynamicValue) {
   if (null == entryValue) return {};
   if ("string" != typeof entryValue) return entryValue;
-  var endpointMap = stylesValue.styles || {};
+  var endpointMap: DynamicValue = stylesValue.styles || {};
   return endpointMap[entryValue] || endpointMap[Number(entryValue)] || {};
 }
 function resolveValue2(sValue?: DynamicValue) {
@@ -83,10 +83,10 @@ function resolveValue2(sValue?: DynamicValue) {
   }
 }
 function keysResult(dataValue?: DynamicValue, optionValue?: DynamicValue) {
-  var computedValue = createResult(dataValue, optionValue),
-    resultRecord = {},
-    computedValue2 = numberResult(computedValue.cl),
-    computedValue3 = numberResult(computedValue.bg);
+  var computedValue: DynamicValue = createResult(dataValue, optionValue),
+    resultRecord: DynamicValue = {},
+    computedValue2: DynamicValue = numberResult(computedValue.cl),
+    computedValue3: DynamicValue = numberResult(computedValue.bg);
   (computedValue.ff || computedValue.eastAsiaFontFamily || computedValue.fs || computedValue.bl || computedValue.it || computedValue.ul || computedValue.st || computedValue2) && (resultRecord.font = {
     name: computedValue.ff || computedValue.eastAsiaFontFamily || "Arial",
     size: Number(computedValue.fs) || 11,
@@ -105,7 +105,7 @@ function keysResult(dataValue?: DynamicValue, optionValue?: DynamicValue) {
       argb: computedValue3
     }
   });
-  var computedValue4 = function (tValue?: DynamicValue) {
+  var computedValue4: DynamicValue = function (tValue?: DynamicValue) {
     if (tValue) {
       var topRecord: DynamicValue = {
         top: resolveValue2(tValue.t),
@@ -113,14 +113,14 @@ function keysResult(dataValue?: DynamicValue, optionValue?: DynamicValue) {
         bottom: resolveValue2(tValue.b),
         left: resolveValue2(tValue.l)
       };
-      return Object.keys(topRecord).some(function (entryItem) {
+      return Object.keys(topRecord).some(function (entryItem?: DynamicValue) {
         return topRecord[entryItem];
       }) ? topRecord : void 0;
     }
   }(computedValue.bd);
   computedValue4 && (resultRecord.border = computedValue4);
   var memberValue: DynamicValue = ({ 1: "left", 2: "center", 3: "right" } as Record<string, DynamicValue>)[computedValue.ht],
-    memberValue2 = ({ 1: "top", 2: "middle", 3: "bottom" } as Record<string, DynamicValue>)[computedValue.vt];
+    memberValue2: DynamicValue = ({ 1: "top", 2: "middle", 3: "bottom" } as Record<string, DynamicValue>)[computedValue.vt];
   return (memberValue || memberValue2 || computedValue.tb === 3 || computedValue.stf === 1 || computedValue.tr) && (resultRecord.alignment = {
     horizontal: memberValue,
     vertical: memberValue2,
@@ -130,7 +130,7 @@ function keysResult(dataValue?: DynamicValue, optionValue?: DynamicValue) {
   }), computedValue.n && computedValue.n.pattern && (resultRecord.numFmt = computedValue.n.pattern), resultRecord;
 }
 function resolveValue3(fontValue?: DynamicValue, inputValue?: DynamicValue, resultValue?: DynamicValue) {
-  var computedValue = keysResult(inputValue, resultValue);
+  var computedValue: DynamicValue = keysResult(inputValue, resultValue);
   computedValue.font && (fontValue.font = computedValue.font);
   computedValue.fill && (fontValue.fill = computedValue.fill);
   computedValue.border && (fontValue.border = computedValue.border);
@@ -138,13 +138,13 @@ function resolveValue3(fontValue?: DynamicValue, inputValue?: DynamicValue, resu
   computedValue.numFmt && (fontValue.numFmt = computedValue.numFmt);
 }
 function resolveValue4(nValue?: DynamicValue) {
-  var selectedValue = nValue && nValue.n && nValue.n.pattern;
+  var selectedValue: DynamicValue = nValue && nValue.n && nValue.n.pattern;
   return selectedValue && /[ymdhHs]/i.test(selectedValue) ? selectedValue : "yyyy-mm-dd hh:mm:ss";
 }
-function isNaNResult(fValue?: DynamicValue, cellValue?: DynamicValue, nValue) {
+function isNaNResult(fValue?: DynamicValue, cellValue?: DynamicValue, nValue?: DynamicValue) {
   if (!fValue) return "";
   if ("string" == typeof fValue.f && fValue.f) {
-    var computedValue = function (vValue?: DynamicValue) {
+    var computedValue: DynamicValue = function (vValue?: DynamicValue) {
       if (Object.prototype.hasOwnProperty.call(vValue || {}, "v")) return /^#(?:DIV\/0!|N\/A|NAME\?|NULL!|NUM!|REF!|VALUE!)$/.test(vValue.v) ? {
         error: vValue.v
       } : resolveValue(vValue.v);
@@ -155,13 +155,13 @@ function isNaNResult(fValue?: DynamicValue, cellValue?: DynamicValue, nValue) {
     };
     return void 0 !== computedValue && (formulaRecord.result = computedValue), formulaRecord;
   }
-  var selectedValue = Object.prototype.hasOwnProperty.call(fValue, "v") ? fValue.v : function (vValue) {
+  var selectedValue: DynamicValue = Object.prototype.hasOwnProperty.call(fValue, "v") ? fValue.v : function (vValue?: DynamicValue) {
     return vValue ? "string" == typeof vValue.v ? vValue.v : vValue.p && vValue.p.body && "string" == typeof vValue.p.body.dataStream ? vValue.p.body.dataStream.replace(/\r\n$/, "") : "" : "";
   }(fValue);
   selectedValue = resolveValue(selectedValue);
-  var selectedValue2 = nValue && nValue.n && String(nValue.n.pattern || "").replace(/"[^"]*"|\[[^\]]*\]|\\./g, "");
+  var selectedValue2: DynamicValue = nValue && nValue.n && String(nValue.n.pattern || "").replace(/"[^"]*"|\[[^\]]*\]|\\./g, "");
   if (spreadsheetFormulaEngine.isBuiltinFormulaSuffix(cellValue) || "string" == typeof selectedValue && /[ymdhs]/i.test(selectedValue2 || "")) {
-    var computedValue2 = function (getTimeValue?: DynamicValue) {
+    var computedValue2: DynamicValue = function (getTimeValue?: DynamicValue) {
       if (getTimeValue instanceof Date && !Number.isNaN(getTimeValue.getTime())) return getTimeValue;
       if ("string" != typeof getTimeValue && "number" != typeof getTimeValue) return null;
       var dateValue: DynamicValue = new Date(getTimeValue);
@@ -172,48 +172,48 @@ function isNaNResult(fValue?: DynamicValue, cellValue?: DynamicValue, nValue) {
   return selectedValue;
 }
 function keysResult2(cellDataValue?: DynamicValue) {
-  return Object.keys(cellDataValue.cellData || {}).reduce(function (accumulator, currentItem) {
+  return Object.keys(cellDataValue.cellData || {}).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
     return Math.max(accumulator, Number(currentItem));
   }, -1);
 }
-function keysResult3(cellDataValue) {
-  return Object.keys(cellDataValue.cellData || {}).reduce(function (accumulator, currentItem) {
-    return Object.keys(cellDataValue.cellData[currentItem] || {}).reduce(function (accumulator, currentItem) {
+function keysResult3(cellDataValue?: DynamicValue) {
+  return Object.keys(cellDataValue.cellData || {}).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
+    return Object.keys(cellDataValue.cellData[currentItem] || {}).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
       return Math.max(accumulator, Number(currentItem));
     }, accumulator);
   }, -1);
 }
 function keysResult4(rowValue?: DynamicValue) {
-  return Object.keys(rowValue || {}).reduce(function (accumulator, currentItem) {
+  return Object.keys(rowValue || {}).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
     return Math.max(accumulator, Number(currentItem));
   }, -1);
 }
 function maxResult2(mergeDataValue?: DynamicValue) {
-  return (mergeDataValue.mergeData || []).reduce(function (accumulator, currentItem) {
+  return (mergeDataValue.mergeData || []).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
     return Math.max(accumulator, Number(currentItem.endRow));
   }, -1);
 }
-function maxResult3(mergeDataValue) {
-  return (mergeDataValue.mergeData || []).reduce(function (accumulator, currentItem) {
+function maxResult3(mergeDataValue?: DynamicValue) {
+  return (mergeDataValue.mergeData || []).reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue) {
     return Math.max(accumulator, Number(currentItem.endColumn));
   }, -1);
 }
-function numberResult2(workbookValue?: DynamicValue, payloadValue?: DynamicValue, fieldValue, fieldValue2) {
-  var selectedValue = workbookValue && workbookValue.workbook && workbookValue.workbook.sheets ? workbookValue.workbook.sheets[payloadValue] : null,
-    findValue: DynamicValue = (workbookValue && workbookValue.bindings && workbookValue.bindings.fields || []).find(function (entryItem) {
+function numberResult2(workbookValue?: DynamicValue, payloadValue?: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
+  var selectedValue: DynamicValue = workbookValue && workbookValue.workbook && workbookValue.workbook.sheets ? workbookValue.workbook.sheets[payloadValue] : null,
+    findValue: DynamicValue = (workbookValue && workbookValue.bindings && workbookValue.bindings.fields || []).find(function (entryItem?: DynamicValue) {
       return Number(entryItem.column) === fieldValue2;
     }),
-    selectedValue2 = selectedValue && selectedValue.cellData && selectedValue.cellData[fieldValue] || {},
-    selectedValue3 = selectedValue2[fieldValue2] || selectedValue2[String(fieldValue2)];
+    selectedValue2: DynamicValue = selectedValue && selectedValue.cellData && selectedValue.cellData[fieldValue] || {},
+    selectedValue3: DynamicValue = selectedValue2[fieldValue2] || selectedValue2[String(fieldValue2)];
   return spreadsheetFormulaEngine.formatCellDisplayValue(selectedValue3) || findValue && (findValue.field || findValue.name || findValue.key) || "";
 }
 function isFiniteResult(bindingsValue?: DynamicValue) {
   var numericValue: DynamicValue = Number(bindingsValue && bindingsValue.bindings && bindingsValue.bindings.detailRow);
   return Number.isFinite(numericValue) ? Math.max(Math.floor(numericValue), 0) : 2;
 }
-function formattedText(recordItem?: DynamicValue, fieldValue) {
-  var selectedValue = void 0 === recordItem.value || null === recordItem.value ? "" : String(recordItem.value),
-    selectedValue2 = "" !== selectedValue && Number.isFinite(Number(selectedValue)) ? String(Number(selectedValue)) : "\"".concat(selectedValue.replace(/"/g, "\"\""), "\"");
+function formattedText(recordItem?: DynamicValue, fieldValue?: DynamicValue) {
+  var selectedValue: DynamicValue = void 0 === recordItem.value || null === recordItem.value ? "" : String(recordItem.value),
+    selectedValue2: DynamicValue = "" !== selectedValue && Number.isFinite(Number(selectedValue)) ? String(Number(selectedValue)) : "\"".concat(selectedValue.replace(/"/g, "\"\""), "\"");
   switch (recordItem.operator || "eq") {
     case "ne":
       return "".concat(fieldValue, "<>\"").concat(selectedValue.replace(/"/g, "\"\""), "\"");
@@ -236,12 +236,12 @@ function formattedText(recordItem?: DynamicValue, fieldValue) {
   }
 }
 function resolveValue5(styleValue?: DynamicValue) {
-  var resultRecord = {},
+  var resultRecord: DynamicValue = {},
     entityRecord: DynamicValue = {
       name: "Arial",
       size: 11
     },
-    computedValue = numberResult({
+    computedValue: DynamicValue = numberResult({
       rgb: styleValue.style && styleValue.style.color ? styleValue.style.color : ""
     });
   computedValue && (entityRecord.color = {
@@ -250,7 +250,7 @@ function resolveValue5(styleValue?: DynamicValue) {
   styleValue.style && styleValue.style.bold && (entityRecord.bold = true);
   styleValue.style && styleValue.style.italic && (entityRecord.italic = true);
   resultRecord.font = entityRecord;
-  var computedValue2 = numberResult({
+  var computedValue2: DynamicValue = numberResult({
     rgb: styleValue.style && styleValue.style.background ? styleValue.style.background : ""
   });
   return computedValue2 && (resultRecord.fill = {
@@ -261,30 +261,30 @@ function resolveValue5(styleValue?: DynamicValue) {
     }
   }), resultRecord;
 }
-function resolveValue6(fieldValue, conditionalRulesValue?: DynamicValue, lengthValue?: DynamicValue, fieldValue2) {
-  var derivedList: DynamicValue = (Array.isArray(conditionalRulesValue && conditionalRulesValue.conditionalRules) ? conditionalRulesValue.conditionalRules : []).filter(function (entryItem) {
+function resolveValue6(fieldValue?: DynamicValue, conditionalRulesValue?: DynamicValue, lengthValue?: DynamicValue, fieldValue2?: DynamicValue) {
+  var derivedList: DynamicValue = (Array.isArray(conditionalRulesValue && conditionalRulesValue.conditionalRules) ? conditionalRulesValue.conditionalRules : []).filter(function (entryItem?: DynamicValue) {
     return entryItem && entryItem.field && entryItem.style;
   });
   if (derivedList.length) {
-    var selectedValue = conditionalRulesValue.bindings && conditionalRulesValue.bindings.fields || [],
+    var selectedValue: DynamicValue = conditionalRulesValue.bindings && conditionalRulesValue.bindings.fields || [],
       valueMap: DynamicValue = new Map();
-    if (selectedValue.forEach(function (entryItem) {
-      var selectedValue = entryItem && (entryItem.field || entryItem.name || entryItem.key),
-        numericValue = Number(entryItem && entryItem.column);
+    if (selectedValue.forEach(function (entryItem?: DynamicValue) {
+      var selectedValue: DynamicValue = entryItem && (entryItem.field || entryItem.name || entryItem.key),
+        numericValue: DynamicValue = Number(entryItem && entryItem.column);
       selectedValue && numericValue >= 0 && !valueMap.has(selectedValue) && valueMap.set(selectedValue, numericValue);
     }), valueMap.size) {
-      for (var computedValue = isFiniteResult(conditionalRulesValue), maxValue = Math.max(Array.isArray(lengthValue) ? lengthValue.length : 0, 1), numericValue = 1, handleAction = function () {
+      for (var computedValue: DynamicValue = isFiniteResult(conditionalRulesValue), maxValue: DynamicValue = Math.max(Array.isArray(lengthValue) ? lengthValue.length : 0, 1), numericValue: DynamicValue = 1, handleAction: DynamicValue = function () {
           var numericValue3Value: DynamicValue = objectKeys[numericValue2],
-            selectedValue = conditionalRulesValue.workbook && conditionalRulesValue.workbook.sheets ? conditionalRulesValue.workbook.sheets[numericValue3Value] : null,
+            selectedValue: DynamicValue = conditionalRulesValue.workbook && conditionalRulesValue.workbook.sheets ? conditionalRulesValue.workbook.sheets[numericValue3Value] : null,
             numericValue3ValueValue: DynamicValue = fieldValue2[numericValue3Value];
           if (!selectedValue || !numericValue3ValueValue || !spreadsheetFormulaEngine.getCellDataByAddress(selectedValue, conditionalRulesValue)) return 1;
           var combinedText: DynamicValue = computedValue + maxValue;
-          derivedList.forEach(function (entryItem) {
+          derivedList.forEach(function (entryItem?: DynamicValue) {
             var getValue: DynamicValue = valueMap.get(entryItem.field);
             if (void 0 !== getValue) {
-              var computedValue = function (fieldValue) {
-                for (var textPayload: DynamicValue = "", combinedText = Math.floor(Number(fieldValue)) + 1; combinedText > 0;) {
-                  var computedValue = (combinedText - 1) % 26;
+              var computedValue: DynamicValue = function (fieldValue?: DynamicValue) {
+                for (var textPayload: DynamicValue = "", combinedText: DynamicValue = Math.floor(Number(fieldValue)) + 1; combinedText > 0;) {
+                  var computedValue: DynamicValue = (combinedText - 1) % 26;
                   textPayload = String.fromCharCode(65 + computedValue) + textPayload;
                   combinedText = Math.floor((combinedText - 1) / 26);
                 }
@@ -304,46 +304,46 @@ function resolveValue6(fieldValue, conditionalRulesValue?: DynamicValue, lengthV
               } catch (localValue: DynamicValue) {}
             }
           });
-        }, numericValue2 = 0, objectKeys = Object.keys(fieldValue2); numericValue2 < objectKeys.length; numericValue2++) handleAction();
+        }, numericValue2: DynamicValue = 0, objectKeys: DynamicValue = Object.keys(fieldValue2); numericValue2 < objectKeys.length; numericValue2++) handleAction();
     }
   }
 }
-function stringResult2(worksheetsValue?: DynamicValue, fieldValue, printValue?: DynamicValue, fieldValue2, recordData?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  for (var selectedValue = String(recordData.name || fieldValue2).replace(/[\\/*?:[\]]/g, "-").replace(/^'+|'+$/g, "").slice(0, 31) || "Report", fieldValue3 = selectedValue, numericValue = 1; worksheetsValue.worksheets.some(function (entryItem) {
+function stringResult2(worksheetsValue?: DynamicValue, fieldValue?: DynamicValue, printValue?: DynamicValue, fieldValue2?: DynamicValue, recordData?: DynamicValue) {
+  for (var selectedValue: DynamicValue = String(recordData.name || fieldValue2).replace(/[\\/*?:[\]]/g, "-").replace(/^'+|'+$/g, "").slice(0, 31) || "Report", fieldValue3: DynamicValue = selectedValue, numericValue: DynamicValue = 1; worksheetsValue.worksheets.some(function (entryItem?: DynamicValue) {
     return entryItem.name.toLowerCase() === fieldValue3.toLowerCase();
   });) {
-    var derivedList = " (".concat(String(numericValue++), ")");
+    var derivedList: DynamicValue = " (".concat(String(numericValue++), ")");
     fieldValue3 = "".concat(selectedValue.slice(0, 31 - derivedList.length)).concat(derivedList);
   }
   var addWorksheetValue: DynamicValue = worksheetsValue.addWorksheet(fieldValue3, {
       state: recordData.hidden === 1 ? "hidden" : "visible"
     }),
-    computedValue = function (rowDataValue?: DynamicValue) {
+    computedValue: DynamicValue = function (rowDataValue?: DynamicValue) {
       return {
         row: Math.max(keysResult2(rowDataValue), keysResult4(rowDataValue.rowData), maxResult2(rowDataValue)),
         column: Math.max(keysResult3(rowDataValue), keysResult4(rowDataValue.columnData), maxResult3(rowDataValue))
       };
     }(recordData),
-    computedValue2 = isFiniteResult(printValue);
-  void function (getRowValue?: DynamicValue, itemIndex, itemIndex2, itemIndex3, ..._extraArgs: DynamicValue[]) {
-    var selectedValue = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-      selectedValue2 = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : 2;
+    computedValue2: DynamicValue = isFiniteResult(printValue);
+  void function (getRowValue?: DynamicValue, itemIndex?: DynamicValue, itemIndex2?: DynamicValue, itemIndex3?: DynamicValue, ...args: DynamicValue[]) {
+    var selectedValue: DynamicValue = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
+      selectedValue2: DynamicValue = arguments.length > 5 && void 0 !== arguments[5] ? arguments[5] : 2;
     new Set(([] as DynamicValue[]).concat(toArray(Object.keys(itemIndex2.rowData || {})), toArray(Array.from({
       length: itemIndex3.row + 1
-    }, function (fieldValue, itemIndex) {
+    }, function (fieldValue?: DynamicValue, itemIndex?: DynamicValue) {
       return String(itemIndex);
-    })))).forEach(function (entryItem) {
-      var numericValue = Number(entryItem),
-        selectedValue = (itemIndex2.rowData || {})[entryItem] || {},
-        getRowValue = getRowValue.getRow(numericValue + 1);
+    })))).forEach(function (entryItem?: DynamicValue) {
+      var numericValue: DynamicValue = Number(entryItem),
+        selectedValue: DynamicValue = (itemIndex2.rowData || {})[entryItem] || {},
+        getRowValue: DynamicValue = getRowValue.getRow(numericValue + 1);
       getRowValue.height = 0.75 * Number(void 0 !== selectedValue.h ? selectedValue.h : itemIndex2.defaultRowHeight || 28);
       selectedValue.hd === 1 && (getRowValue.hidden = true);
       void 0 !== selectedValue.s && resolveValue3(getRowValue, itemIndex, selectedValue.s);
     });
-    for (var numericValue = 0; numericValue <= itemIndex3.column; numericValue += 1) {
-      var selectedValue3 = (itemIndex2.columnData || {})[numericValue] || (itemIndex2.columnData || {})[String(numericValue)] || {},
+    for (var numericValue: DynamicValue = 0; numericValue <= itemIndex3.column; numericValue += 1) {
+      var selectedValue3: DynamicValue = (itemIndex2.columnData || {})[numericValue] || (itemIndex2.columnData || {})[String(numericValue)] || {},
         getColumnValue: DynamicValue = getRowValue.getColumn(numericValue + 1),
-        numericValue2 = Number(selectedValue3.w || itemIndex2.defaultColumnWidth || 88);
+        numericValue2: DynamicValue = Number(selectedValue3.w || itemIndex2.defaultColumnWidth || 88);
       getColumnValue.width = Math.max(0, Math.round(numericValue2 / 7 * 100) / 100);
       selectedValue3.hd === 1 && (getColumnValue.hidden = true);
       void 0 !== selectedValue3.s && resolveValue3(getColumnValue, itemIndex, selectedValue3.s);
@@ -368,18 +368,18 @@ function stringResult2(worksheetsValue?: DynamicValue, fieldValue, printValue?: 
     };
     var floorValue: DynamicValue = Math.floor(Number(selectedValue.rowsPerPage) || 0);
     if (floorValue > 0 && itemIndex3.row >= selectedValue2) {
-      for (var computedValue = selectedValue2 + floorValue - 1; computedValue < itemIndex3.row; computedValue += floorValue) getRowValue.getRow(computedValue + 1).addPageBreak();
+      for (var computedValue: DynamicValue = selectedValue2 + floorValue - 1; computedValue < itemIndex3.row; computedValue += floorValue) getRowValue.getRow(computedValue + 1).addPageBreak();
     }
   }(addWorksheetValue, fieldValue, recordData, computedValue, printValue.print || {}, computedValue2);
-  for (var numericValue2 = 0; numericValue2 <= computedValue.row; numericValue2 += 1) {
-    var selectedValue2 = recordData.rowData && (recordData.rowData[numericValue2] || recordData.rowData[String(numericValue2)]);
+  for (var numericValue2: DynamicValue = 0; numericValue2 <= computedValue.row; numericValue2 += 1) {
+    var selectedValue2: DynamicValue = recordData.rowData && (recordData.rowData[numericValue2] || recordData.rowData[String(numericValue2)]);
     selectedValue2 && selectedValue2.hd === 1 && (addWorksheetValue.getRow(numericValue2 + 1).hidden = true);
-    for (var numericValue3 = 0; numericValue3 <= computedValue.column; numericValue3 += 1) {
-      var selectedValue3 = recordData.cellData[numericValue2] || {},
-        selectedValue4 = selectedValue3[numericValue3] || selectedValue3[String(numericValue3)];
+    for (var numericValue3: DynamicValue = 0; numericValue3 <= computedValue.column; numericValue3 += 1) {
+      var selectedValue3: DynamicValue = recordData.cellData[numericValue2] || {},
+        selectedValue4: DynamicValue = selectedValue3[numericValue3] || selectedValue3[String(numericValue3)];
       if (selectedValue4) {
-        var computedValue3 = createResult(fieldValue, selectedValue4.s),
-          computedValue4 = numberResult2(printValue, fieldValue2, numericValue2 >= computedValue2 ? computedValue2 : numericValue2, numericValue3),
+        var computedValue3: DynamicValue = createResult(fieldValue, selectedValue4.s),
+          computedValue4: DynamicValue = numberResult2(printValue, fieldValue2, numericValue2 >= computedValue2 ? computedValue2 : numericValue2, numericValue3),
           getCellValue: DynamicValue = addWorksheetValue.getCell(numericValue2 + 1, numericValue3 + 1);
         getCellValue.value = isNaNResult(selectedValue4, computedValue4, computedValue3);
         resolveValue3(getCellValue, fieldValue, selectedValue4.s);
@@ -387,18 +387,18 @@ function stringResult2(worksheetsValue?: DynamicValue, fieldValue, printValue?: 
       }
     }
   }
-  return (recordData.mergeData || []).forEach(function (entryItem) {
-    var combinedText = Number(entryItem.startRow) + 1,
-      combinedText2 = Number(entryItem.startColumn) + 1,
-      combinedText3 = Number(entryItem.endRow) + 1,
-      combinedText4 = Number(entryItem.endColumn) + 1;
+  return (recordData.mergeData || []).forEach(function (entryItem?: DynamicValue) {
+    var combinedText: DynamicValue = Number(entryItem.startRow) + 1,
+      combinedText2: DynamicValue = Number(entryItem.startColumn) + 1,
+      combinedText3: DynamicValue = Number(entryItem.endRow) + 1,
+      combinedText4: DynamicValue = Number(entryItem.endColumn) + 1;
     combinedText > 0 && combinedText2 > 0 && combinedText3 >= combinedText && combinedText4 >= combinedText2 && addWorksheetValue.mergeCells(combinedText, combinedText2, combinedText3, combinedText4);
   }), addWorksheetValue;
 }
-function resolveValue7(this: DynamicValue, fieldValue, ..._extraArgs: DynamicValue[]) {
+function resolveValue7(this: DynamicValue, fieldValue?: DynamicValue) {
   return aResult.apply(this, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
@@ -408,7 +408,7 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
         }
         return prevValue.abrupt("return", null);
       case 2:
-        return prevValue.abrupt("return", new Promise(function (fieldValue) {
+        return prevValue.abrupt("return", new Promise(function (fieldValue?: DynamicValue) {
           var imageInstance: DynamicValue = new window.Image();
           imageInstance.onload = function () {
             return fieldValue({
@@ -427,11 +427,11 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
     }
   }, resolveValue);
 }));
-function resolveValue8(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, ..._extraArgs: DynamicValue[]) {
+function resolveValue8(this: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue, fieldValue4?: DynamicValue, fieldValue5?: DynamicValue) {
   return aResult2.apply(this, arguments as DynamicValue);
 }
-var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(addImageValue?: DynamicValue, itemIndex, itemIndex2, itemIndex3, itemIndex4) {
-  var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12, fieldValue13, fieldValue14;
+var aResult2: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(addImageValue?: DynamicValue, itemIndex?: DynamicValue, itemIndex2?: DynamicValue, itemIndex3?: DynamicValue, itemIndex4?: DynamicValue) {
+  var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue, fieldValue10: DynamicValue, fieldValue11: DynamicValue, fieldValue12: DynamicValue, fieldValue13: DynamicValue, fieldValue14: DynamicValue;
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
@@ -495,12 +495,12 @@ var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(addImageValue
     }
   }, resolveValue, null, [[3, 29, 32, 35]]);
 }));
-function resolveValue9(this: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, ..._extraArgs: DynamicValue[]) {
+function resolveValue9(this: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue, fieldValue4?: DynamicValue, fieldValue5?: DynamicValue) {
   return aResult3.apply(this, arguments as DynamicValue);
 }
-var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(addImageValue, itemIndex, itemIndex2, itemIndex3, itemIndex4) {
-  var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12, fieldValue13, fieldValue14, fieldValue15, fieldValue16;
-  return getTaskRuntime().wrap(function (loopCursor) {
+var aResult3: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(addImageValue?: DynamicValue, itemIndex?: DynamicValue, itemIndex2?: DynamicValue, itemIndex3?: DynamicValue, itemIndex4?: DynamicValue) {
+  var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue, fieldValue10: DynamicValue, fieldValue11: DynamicValue, fieldValue12: DynamicValue, fieldValue13: DynamicValue, fieldValue14: DynamicValue, fieldValue15: DynamicValue, fieldValue16: DynamicValue;
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
         if ((fieldValue = Array.isArray(itemIndex2 && itemIndex2.charts) ? itemIndex2.charts : []).length && "undefined" != typeof document) {
@@ -588,12 +588,12 @@ var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(addImageValue
     }
   }, resolveValue, null, [[11, 35, 38, 41]]);
 }));
-function resolveValue10(this: DynamicValue, fieldValue, fieldValue2, ..._extraArgs: DynamicValue[]) {
+function resolveValue10(this: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
   return aResult4.apply(this, arguments as DynamicValue);
 }
-var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(xlsxValue?: DynamicValue, itemIndex) {
-  var fieldValue, fieldValue2, fieldValue3, fieldValue4;
-  return getTaskRuntime().wrap(function (loopCursor) {
+var aResult4: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(xlsxValue?: DynamicValue, itemIndex?: DynamicValue) {
+  var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
         return loopCursor.next = 2, xlsxValue.xlsx.writeBuffer();
@@ -617,20 +617,20 @@ var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(xlsxValue?: D
     }
   }, resolveValue);
 }));
-function buildReportExcelWorkbook(this: DynamicValue, fieldValue, ..._extraArgs: DynamicValue[]) {
+function buildReportExcelWorkbook(this: DynamicValue, fieldValue?: DynamicValue, ...args: DynamicValue[]) {
   return aResult5.apply(this, arguments as DynamicValue);
 }
-var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue10, ..._extraArgs: DynamicValue[]) {
-  var fieldValue,
-    fieldValue2,
-    fieldValue3,
-    fieldValue4,
-    fieldValue5,
-    fieldValue6,
-    fieldValue7,
-    fieldValue8,
-    fieldValue9 = arguments;
-  return getTaskRuntime().wrap(function (loopCursor) {
+var aResult5: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue10?: DynamicValue) {
+  var fieldValue: DynamicValue,
+    fieldValue2: DynamicValue,
+    fieldValue3: DynamicValue,
+    fieldValue4: DynamicValue,
+    fieldValue5: DynamicValue,
+    fieldValue6: DynamicValue,
+    fieldValue7: DynamicValue,
+    fieldValue8: DynamicValue,
+    fieldValue9: DynamicValue = arguments;
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
         if (fieldValue = fieldValue9.length > 1 && void 0 !== fieldValue9[1] ? fieldValue9[1] : [], fieldValue2 = fieldValue9.length > 2 ? fieldValue9[2] : void 0, (fieldValue3 = spreadsheetFormulaEngine.buildSheetRenderState(fieldValue10, fieldValue)) && fieldValue3.sheets) {
@@ -649,7 +649,7 @@ var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue10,
       case 9:
         loopCursor.t0 = loopCursor.sent;
       case 10:
-        if (fieldValue4 = loopCursor.t0, fieldValue5 = fieldValue4.default || fieldValue4, fieldValue6 = new fieldValue5.Workbook(), fieldValue7 = spreadsheetFormulaEngine.getSheetIdList(fieldValue3), fieldValue8 = {}, fieldValue7.forEach(function (entryItem) {
+        if (fieldValue4 = loopCursor.t0, fieldValue5 = fieldValue4.default || fieldValue4, fieldValue6 = new fieldValue5.Workbook(), fieldValue7 = spreadsheetFormulaEngine.getSheetIdList(fieldValue3), fieldValue8 = {}, fieldValue7.forEach(function (entryItem?: DynamicValue) {
           var item10Value: DynamicValue = fieldValue3.sheets[entryItem];
           item10Value && (fieldValue8[entryItem] = stringResult2(fieldValue6, fieldValue3, fieldValue10, entryItem, item10Value));
         }), fieldValue6.worksheets.length) {
@@ -658,7 +658,7 @@ var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue10,
         }
         throw new Error("报表没有可导出的工作表");
       case 18:
-        return fieldValue6.worksheets.every(function (entryItem) {
+        return fieldValue6.worksheets.every(function (entryItem?: DynamicValue) {
           return "visible" !== entryItem.state;
         }) && (fieldValue6.worksheets[0].state = "visible"), loopCursor.next = 21, resolveValue8(fieldValue6, fieldValue3, fieldValue10, fieldValue, fieldValue8);
       case 21:
@@ -671,14 +671,14 @@ var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue10,
     }
   }, resolveValue);
 }));
-function exportReportWorkbook(this: DynamicValue, fieldValue, fieldValue2, ..._extraArgs: DynamicValue[]) {
+function exportReportWorkbook(this: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue, ...args: DynamicValue[]) {
   return aResult6.apply(this, arguments as DynamicValue);
 }
-var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue4, itemIndex, ..._extraArgs: DynamicValue[]) {
-  var fieldValue,
-    fieldValue2,
-    fieldValue3 = arguments;
-  return getTaskRuntime().wrap(function (loopCursor) {
+var aResult6: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue4?: DynamicValue, itemIndex?: DynamicValue) {
+  var fieldValue: DynamicValue,
+    fieldValue2: DynamicValue,
+    fieldValue3: DynamicValue = arguments;
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
         return fieldValue = fieldValue3.length > 2 && void 0 !== fieldValue3[2] ? fieldValue3[2] : [], loopCursor.next = 3, buildReportExcelWorkbook(itemIndex, fieldValue);
@@ -690,25 +690,25 @@ var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue4, 
     }
   }, resolveValue);
 }));
-function exportReportTable(this: DynamicValue, fieldValue, ..._extraArgs: DynamicValue[]) {
+function exportReportTable(this: DynamicValue, fieldValue?: DynamicValue) {
   return aResult7.apply(this, arguments as DynamicValue);
 }
-var aResult7 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue6, ..._extraArgs: DynamicValue[]) {
-  var fieldValue,
-    fieldValue2,
-    fieldValue3,
-    fieldValueSource,
-    fieldValue4,
-    fieldValueTarget,
-    fieldValue5 = arguments;
-  return getTaskRuntime().wrap(function (loopCursor) {
+var aResult7: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue6?: DynamicValue) {
+  var fieldValue: DynamicValue,
+    fieldValue2: DynamicValue,
+    fieldValue3: DynamicValue,
+    fieldValueSource: DynamicValue,
+    fieldValue4: DynamicValue,
+    fieldValueTarget: DynamicValue,
+    fieldValue5: DynamicValue = arguments;
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
     for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
         return fieldValue = fieldValue5.length > 1 && void 0 !== fieldValue5[1] ? fieldValue5[1] : [], loopCursor.next = 3, Promise.resolve().then(function () {
           return exceljsModule;
         });
       case 3:
-        return fieldValue2 = loopCursor.sent, fieldValue3 = fieldValue2.default || fieldValue2, fieldValueSource = new fieldValue3.Workbook(), fieldValue4 = fieldValueSource.addWorksheet("Report"), (fieldValueTarget = Array.isArray(fieldValue) ? fieldValue : []).forEach(function (entryItem) {
+        return fieldValue2 = loopCursor.sent, fieldValue3 = fieldValue2.default || fieldValue2, fieldValueSource = new fieldValue3.Workbook(), fieldValue4 = fieldValueSource.addWorksheet("Report"), (fieldValueTarget = Array.isArray(fieldValue) ? fieldValue : []).forEach(function (entryItem?: DynamicValue) {
           fieldValue4.addRow((Array.isArray(entryItem) ? entryItem : [entryItem]).map(resolveValue));
         }), fieldValue4.columns = maxResult(fieldValueTarget), fieldValueTarget.length && (fieldValue4.getRow(1).font = {
           bold: true,

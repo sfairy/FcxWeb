@@ -1,14 +1,14 @@
 import type { DynamicValue } from "@/types/dynamic";
-export function normalizeRecipe(this: DynamicValue, fieldValue) {
-  var selectedValue = fieldValue || {},
-    selectedValue2 = selectedValue.draft || selectedValue.Draft || {};
+export function normalizeRecipe(this: DynamicValue, fieldValue?: DynamicValue) {
+  var selectedValue: DynamicValue = fieldValue || {},
+    selectedValue2: DynamicValue = selectedValue.draft || selectedValue.Draft || {};
   if ("string" == typeof selectedValue2) try {
     selectedValue2 = JSON.parse(selectedValue2);
   } catch (fieldValue) {
     selectedValue2 = {};
   }
-  var selectedValue3 = Array.isArray(selectedValue2.items) ? selectedValue2.items : Array.isArray(selectedValue2.Items) ? selectedValue2.Items : [],
-    selectedValue4 = selectedValue.recipeNo || selectedValue.RecipeNo || selectedValue2.recipeNo || selectedValue2.RecipeNo || "";
+  var selectedValue3: DynamicValue = Array.isArray(selectedValue2.items) ? selectedValue2.items : Array.isArray(selectedValue2.Items) ? selectedValue2.Items : [],
+    selectedValue4: DynamicValue = selectedValue.recipeNo || selectedValue.RecipeNo || selectedValue2.recipeNo || selectedValue2.RecipeNo || "";
   return Object.assign({}, selectedValue, {
     uuid: selectedValue.uuid || selectedValue.UUID || selectedValue.RecipeUuid || selectedValue.recipeUuid,
     name: selectedValue.name || selectedValue.Name || "",
@@ -28,8 +28,8 @@ export function normalizeRecipe(this: DynamicValue, fieldValue) {
     })
   });
 }
-export function normalizeItem(this: DynamicValue, fieldValue, fieldValue2) {
-  var selectedValue = fieldValue || {};
+export function normalizeItem(this: DynamicValue, fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
+  var selectedValue: DynamicValue = fieldValue || {};
   return Object.assign({}, selectedValue, {
     _key: selectedValue._key || "".concat(selectedValue.deviceKey || selectedValue.DeviceKey || selectedValue.deviceUuid || selectedValue.DeviceUuid || "point", "-").concat(selectedValue.pointKey || selectedValue.PointKey || fieldValue2, "-").concat(fieldValue2),
     parameterName: selectedValue.parameterName || selectedValue.ParameterName || selectedValue.dataName || selectedValue.DataName || "",
@@ -52,11 +52,11 @@ export function normalizeItem(this: DynamicValue, fieldValue, fieldValue2) {
   });
 }
 export function validateDraft(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   if (!this.draft.name.trim()) throw new Error(this.$t("recipe.enterName"));
   if (!String(this.draft.version || "").trim()) throw new Error(this.$t("recipe.enterVersion"));
   if (!this.draft.items.length) throw new Error(this.$t("recipe.addParameterFirst"));
-  this.draft.items.forEach(function (this: DynamicValue, entryItem, itemIndex) {
+  this.draft.items.forEach(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
     if (!entryItem.deviceKey || !entryItem.pointKey) throw new Error(componentInstance.$t("recipe.missingBinding", {
       index: itemIndex + 1
     }));

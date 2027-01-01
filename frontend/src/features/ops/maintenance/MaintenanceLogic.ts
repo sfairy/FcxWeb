@@ -18,104 +18,104 @@ type Value = ReturnType<typeof JSON.parse>;
 import { getLocale as __getLocale } from "@/locales";
 
 export function useOpsMaintenanceLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const computedValue = dayjs;
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const computedValue: DynamicValue = dayjs;
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const loading = __ref<Value>(undefined);
-  const saving = __ref<Value>(undefined);
-  const visible = __ref<Value>(undefined);
-  const editing = __ref<Value>(undefined);
-  const keyword = __ref<Value>(undefined);
-  const status = __ref<Value>(undefined);
-  const dataList = __ref<Value>(undefined);
-  const devices = __ref<Value>(undefined);
-  const deviceTree = __ref<Value>(undefined);
-  const archives = __ref<Value>(undefined);
-  const organization = __ref<Value>(undefined);
-  const users = __ref<Value>(undefined);
-  const planTargetType = __ref<Value>(undefined);
-  const planTreeKeys = __ref<Value>(undefined);
-  const repairTreeKeys = __ref<Value>(undefined);
-  const alarmPrefillKey = __ref<Value>(undefined);
-  const form = __ref<Value>(undefined);
-  const stats = __ref<Value>(undefined);
-  const mode = __computed(function () {
-    var selectedValue = __state.$route.path || "";
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const loading: DynamicValue = __ref<Value>(undefined);
+  const saving: DynamicValue = __ref<Value>(undefined);
+  const visible: DynamicValue = __ref<Value>(undefined);
+  const editing: DynamicValue = __ref<Value>(undefined);
+  const keyword: DynamicValue = __ref<Value>(undefined);
+  const status: DynamicValue = __ref<Value>(undefined);
+  const dataList: DynamicValue = __ref<Value>(undefined);
+  const devices: DynamicValue = __ref<Value>(undefined);
+  const deviceTree: DynamicValue = __ref<Value>(undefined);
+  const archives: DynamicValue = __ref<Value>(undefined);
+  const organization: DynamicValue = __ref<Value>(undefined);
+  const users: DynamicValue = __ref<Value>(undefined);
+  const planTargetType: DynamicValue = __ref<Value>(undefined);
+  const planTreeKeys: DynamicValue = __ref<Value>(undefined);
+  const repairTreeKeys: DynamicValue = __ref<Value>(undefined);
+  const alarmPrefillKey: DynamicValue = __ref<Value>(undefined);
+  const form: DynamicValue = __ref<Value>(undefined);
+  const stats: DynamicValue = __ref<Value>(undefined);
+  const mode: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.$route.path || "";
     if (selectedValue.endsWith("/MaintenancePlan")) return "plan";
     if (selectedValue.endsWith("/MaintenanceRepair")) return "repair";
     if (selectedValue.endsWith("/MaintenanceWorkOrder")) return "workOrder";
     if (selectedValue.endsWith("/MaintenanceMyWorkOrder")) return "myWorkOrder";
     if (selectedValue.endsWith("/MaintenanceDeviceArchive")) return "archive";
-    var endpointMap = __state.$route.name || "";
+    var endpointMap: DynamicValue = __state.$route.name || "";
     return "维保计划" === endpointMap ? "plan" : "维保报修" === endpointMap ? "repair" : "工单管理" === endpointMap ? "workOrder" : "我的工单" === endpointMap ? "myWorkOrder" : "archive";
   });
-  const title = __computed(function () {
+  const title: DynamicValue = __computed(function () {
     return __state.translateMaintenanceText(__state.$t("maintenance.titles.".concat(__state.mode)));
   });
-  const createText = __computed(function () {
+  const createText: DynamicValue = __computed(function () {
     return "plan" === __state.mode ? __state.$t("maintenance.plan.create") : "repair" === __state.mode ? __state.$t("maintenance.submitRepair") : __state.$t("maintenance.create");
   });
-  const isManager = __computed(function () {
+  const isManager: DynamicValue = __computed(function () {
     return (__state.$store.getters["account/roles"] || []).some(function (entryItem?: Value) {
       return "Admin" === entryItem || "Operator" === entryItem || "Admin" === entryItem.id || "Operator" === entryItem.id;
     });
   });
-  const canCreate = __computed(function () {
+  const canCreate: DynamicValue = __computed(function () {
     return "repair" === __state.mode || __state.isManager && ["plan", "archive"].includes(__state.mode);
   });
-  const canEdit = __computed(function () {
+  const canEdit: DynamicValue = __computed(function () {
     return "myWorkOrder" === __state.mode || __state.isManager && ["plan", "workOrder", "archive"].includes(__state.mode);
   });
-  const canDelete = __computed(function () {
+  const canDelete: DynamicValue = __computed(function () {
     return __state.isManager && ["plan", "repair", "workOrder", "archive"].includes(__state.mode);
   });
-  const canCreateOrder = __computed(function () {
+  const canCreateOrder: DynamicValue = __computed(function () {
     return __state.isManager;
   });
-  const needsDevice = __computed(function () {
+  const needsDevice: DynamicValue = __computed(function () {
     return ["plan", "repair", "archive"].includes(__state.mode);
   });
-  const needsTitle = __computed(function () {
+  const needsTitle: DynamicValue = __computed(function () {
     return ["plan", "repair"].includes(__state.mode);
   });
-  const needsDescription = __computed(function () {
+  const needsDescription: DynamicValue = __computed(function () {
     return ["repair", "myWorkOrder"].includes(__state.mode);
   });
-  const needsRemark = __computed(function () {
+  const needsRemark: DynamicValue = __computed(function () {
     return ["plan", "workOrder", "myWorkOrder", "archive"].includes(__state.mode);
   });
-  const showStatusField = __computed(function () {
+  const showStatusField: DynamicValue = __computed(function () {
     return ["plan", "workOrder", "myWorkOrder", "archive"].includes(__state.mode);
   });
-  const statusOptions = __computed(function () {
-    var componentInstance = __state;
+  const statusOptions: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     return ({
       plan: [["active", "maintenance.status.active"], ["paused", "maintenance.status.paused"]],
       repair: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["closed", "maintenance.status.closed"]],
       workOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
       myWorkOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
       archive: [["active", "maintenance.status.active"], ["disabled", "maintenance.status.disabled"], ["scrapped", "maintenance.status.scrapped"]]
-    } as Record<string, Value>)[__state.mode].map(function (entryItem) {
+    } as Record<string, Value>)[__state.mode].map(function (entryItem?: DynamicValue) {
       return {
         value: entryItem[0],
         label: componentInstance.$t(entryItem[1])
       };
     });
   });
-  const maintenanceUnits = __computed(function () {
-    var componentInstance = __state;
-    return ["day", "week", "month", "year"].map(function (entryItem) {
+  const maintenanceUnits: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
+    return ["day", "week", "month", "year"].map(function (entryItem?: DynamicValue) {
       return {
         value: entryItem,
         label: componentInstance.$t("maintenance.units.".concat(entryItem))
       };
     });
   });
-  const summaryItems = __computed(function () {
-    var selectedValue = "US" === String(__state.$i18n && __getLocale() || "").toUpperCase() ? {
+  const summaryItems: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = "US" === String(__state.$i18n && __getLocale() || "").toUpperCase() ? {
       active_plans: "Active Plans",
       pending_repairs: "Pending Repairs",
       open_orders: "Open Work Orders",
@@ -126,23 +126,23 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       open_orders: "未完成工单",
       overdue_plans: "逾期计划"
     };
-    return Object.keys(selectedValue).map(function (entryItem) {
+    return Object.keys(selectedValue).map(function (entryItem?: DynamicValue) {
       return {
         key: entryItem,
         label: selectedValue[entryItem]
       };
     });
   });
-  const deviceMap = __computed(function () {
+  const deviceMap: DynamicValue = __computed(function () {
     var resultRecord: Value = {};
-    __state.devices.forEach(function (entryItem) {
+    __state.devices.forEach(function (entryItem?: DynamicValue) {
       entryItem.uuid && (resultRecord[entryItem.uuid] = {
         uuid: entryItem.uuid,
         name: entryItem.name
       });
     });
-    var handleAction = function (itemValue?: Value) {
-      (itemValue || []).forEach(function (entryItem) {
+    var handleAction: DynamicValue = function (itemValue?: Value) {
+      (itemValue || []).forEach(function (entryItem?: DynamicValue) {
         entryItem.value && entryItem.value.type === 1 && entryItem.key && (resultRecord[entryItem.key] = {
           uuid: entryItem.key,
           name: entryItem.text
@@ -152,7 +152,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     };
     return handleAction(__state.deviceTree), resultRecord;
   });
-  const actionColumn = __computed(function () {
+  const actionColumn: DynamicValue = __computed(function () {
     return {
       title: __state.$t("maintenance.fields.actions"),
       key: "actions",
@@ -161,7 +161,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       }
     };
   });
-  const columns = __computed(function () {
+  const columns: DynamicValue = __computed(function () {
     var itemList: Value[] = [{
       title: __state.$t("maintenance.fields.device"),
       dataIndex: "device_name",
@@ -273,21 +273,21 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     }, __state.actionColumn];
   });
   function loadOptions() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     Promise.all([maintenanceApi.actiona.options(), monitorApi.monitorTree().catch(function () {
       return {
         data: {}
       };
-    })]).then(function (fieldValue) {
-      var computedValue = toPair<Value>(fieldValue, 2),
-        memberValue = computedValue[0],
-        memberValue2 = computedValue[1],
-        selectedValue = memberValue.data || {},
-        selectedValue2 = selectedValue.data && !Array.isArray(selectedValue.data) ? selectedValue.data : selectedValue.list && !Array.isArray(selectedValue.list) ? selectedValue.list : selectedValue;
+    })]).then(function (fieldValue?: DynamicValue) {
+      var computedValue: DynamicValue = toPair<Value>(fieldValue, 2),
+        memberValue: DynamicValue = computedValue[0],
+        memberValue2: DynamicValue = computedValue[1],
+        selectedValue: DynamicValue = memberValue.data || {},
+        selectedValue2: DynamicValue = selectedValue.data && !Array.isArray(selectedValue.data) ? selectedValue.data : selectedValue.list && !Array.isArray(selectedValue.list) ? selectedValue.list : selectedValue;
       if (selectedValue2) {
         componentInstance.devices = selectedValue2.devices || [];
-        var selectedValue3 = memberValue2 && memberValue2.data ? memberValue2.data : {},
-          selectedValue4 = selectedValue3.code === 0 && Array.isArray(selectedValue3.list) ? selectedValue3.list : selectedValue2.device_tree || [];
+        var selectedValue3: DynamicValue = memberValue2 && memberValue2.data ? memberValue2.data : {},
+          selectedValue4: DynamicValue = selectedValue3.code === 0 && Array.isArray(selectedValue3.list) ? selectedValue3.list : selectedValue2.device_tree || [];
         componentInstance.deviceTree = componentInstance.decorateDeviceTree(selectedValue4);
         componentInstance.archives = selectedValue2.archives || [];
         componentInstance.organization = selectedValue2.organization || {};
@@ -297,14 +297,14 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     });
   }
   function applyAlarmPrefill() {
-    var selectedValue = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
+    var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
     if ("repair" === __state.mode) {
-      var selectedValue2 = __state.$route.query || {},
-        stringValue = String(selectedValue2.alarm_id || "");
+      var selectedValue2: DynamicValue = __state.$route.query || {},
+        stringValue: DynamicValue = String(selectedValue2.alarm_id || "");
       if (stringValue) {
         if ("1" === selectedValue2.alarm_prefill) {
-          var stringValue2 = String(selectedValue2.device_uuid || ""),
-            derivedList = "".concat(stringValue, ":").concat(stringValue2);
+          var stringValue2: DynamicValue = String(selectedValue2.device_uuid || ""),
+            derivedList: DynamicValue = "".concat(stringValue, ":").concat(stringValue2);
           if ((selectedValue || __state.alarmPrefillKey !== derivedList) && (!(selectedValue && __state.form.alarm_id === stringValue && stringValue2 && __state.form.device_uuids && __state.form.device_uuids.length) || __state.form.device_uuids.includes(stringValue2))) {
             if (__state.form.alarm_id !== stringValue) {
               __state.form = {
@@ -346,11 +346,11 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
                 remark: ""
               };
               __state.editing = false;
-              var selectedValue3 = __state.$store.getters["account/user"] || {};
+              var selectedValue3: DynamicValue = __state.$store.getters["account/user"] || {};
               __state.form.reporter_name = selectedValue3.name || selectedValue3.Name || selectedValue3.username || selectedValue3.Username || "";
             }
             if (__state.form.alarm_id = stringValue, !stringValue2) return __state.alarmPrefillKey = derivedList, __state.visible = true, void __state.clearAlarmPrefillQuery(selectedValue2);
-            var selectedValue4 = __state.deviceMap[stringValue2] || {
+            var selectedValue4: DynamicValue = __state.deviceMap[stringValue2] || {
               uuid: stringValue2,
               name: String(selectedValue2.device_name || "")
             };
@@ -371,7 +371,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     }
   }
   function clearAlarmPrefillQuery(fieldValue: Value) {
-    var computedValue = mergeRecords({}, fieldValue);
+    var computedValue: DynamicValue = mergeRecords({}, fieldValue);
     delete computedValue.alarm_id;
     delete computedValue.device_uuid;
     delete computedValue.device_name;
@@ -382,30 +382,30 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     });
   }
   function load() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.loading = true;
     var keywordRecord: Record<string, Value> = {
       keyword: __state.keyword,
       status: __state.status || ""
     };
     "plan" === __state.mode && (keywordRecord.target_type = __state.planTargetType || "");
-    var archiveListValue = maintenanceApi.actiona.archiveList;
+    var archiveListValue: DynamicValue = maintenanceApi.actiona.archiveList;
     "plan" === __state.mode && (archiveListValue = maintenanceApi.actiona.planList);
     "repair" === __state.mode && (archiveListValue = maintenanceApi.actiona.repairList);
     "workOrder" === __state.mode && (archiveListValue = maintenanceApi.actiona.workOrderList);
     "myWorkOrder" === __state.mode && (archiveListValue = maintenanceApi.actiona.myWorkOrderList);
     archiveListValue(keywordRecord).then(function (response?: Value) {
-      var selectedValue = response.data || {};
+      var selectedValue: DynamicValue = response.data || {};
       componentInstance.dataList = selectedValue.list || selectedValue.data || [];
     }).finally(function () {
       componentInstance.loading = false;
     });
   }
   function loadStats() {
-    var componentInstance = __state;
-    maintenanceApi.actiona.stats().then(function (response) {
-      var selectedValue = response.data || {},
-        selectedValue2 = selectedValue.data && !Array.isArray(selectedValue.data) ? selectedValue.data : selectedValue;
+    var componentInstance: DynamicValue = __state;
+    maintenanceApi.actiona.stats().then(function (response?: DynamicValue) {
+      var selectedValue: DynamicValue = response.data || {},
+        selectedValue2: DynamicValue = selectedValue.data && !Array.isArray(selectedValue.data) ? selectedValue.data : selectedValue;
       componentInstance.stats = mergeRecords(mergeRecords({}, componentInstance.stats), selectedValue2 || {});
     }).catch(function () {});
   }
@@ -448,7 +448,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       expire_date: "",
       remark: ""
     }, __state.planTreeKeys = [], __state.repairTreeKeys = [], "repair" === __state.mode) {
-      var selectedValue = __state.$store.getters["account/user"] || {};
+      var selectedValue: DynamicValue = __state.$store.getters["account/user"] || {};
       __state.form.reporter_name = selectedValue.name || selectedValue.Name || selectedValue.username || selectedValue.Username || "";
     }
     __state.form.status = __state.statusOptions[0] && __state.statusOptions[0].value;
@@ -500,13 +500,13 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     __state.visible = true;
   }
   function syncDevice(entryValue: Value) {
-    var findValue = __state.devices.find(function (entryItem) {
+    var findValue: DynamicValue = __state.devices.find(function (entryItem?: DynamicValue) {
       return entryItem.uuid === entryValue;
     });
     __state.form.device_name = findValue ? findValue.name : "";
   }
   function syncAssignee(dataValue: Value) {
-    var findValue = __state.users.find(function (entryItem) {
+    var findValue: DynamicValue = __state.users.find(function (entryItem?: DynamicValue) {
       return entryItem.uuid === dataValue;
     });
     __state.form.assignee_name = findValue ? findValue.name || findValue.username : "";
@@ -524,7 +524,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
   }
   function syncPlanTarget(optionValue: Value) {
     if ("device_archive" === __state.form.target_type) {
-      var findValue = __state.archives.find(function (entryItem) {
+      var findValue: DynamicValue = __state.archives.find(function (entryItem?: DynamicValue) {
         return entryItem.uuid === optionValue;
       });
       __state.form.archive_uuid = findValue ? findValue.uuid : "";
@@ -533,7 +533,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       __state.form.device_uuid = findValue ? findValue.device_uuid : "";
       __state.form.device_name = findValue ? findValue.device_name : "";
     } else {
-      var findValue2 = __state.devices.find(function (entryItem) {
+      var findValue2: DynamicValue = __state.devices.find(function (entryItem?: DynamicValue) {
         return entryItem.uuid === optionValue;
       });
       __state.form.device_uuid = findValue2 ? findValue2.uuid : "";
@@ -544,11 +544,11 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     }
   }
   function syncPlanTargets(inputValue: Value) {
-    var componentInstance = __state,
-      getSelectedDeviceUuidsValue = __state.getSelectedDeviceUuids(inputValue),
-      derivedList = getSelectedDeviceUuidsValue.map(function (entryItem) {
+    var componentInstance: DynamicValue = __state,
+      getSelectedDeviceUuidsValue: DynamicValue = __state.getSelectedDeviceUuids(inputValue),
+      derivedList: DynamicValue = getSelectedDeviceUuidsValue.map(function (entryItem?: DynamicValue) {
         return componentInstance.deviceMap[entryItem];
-      }).filter(Boolean).map(function (entryItem) {
+      }).filter(Boolean).map(function (entryItem?: DynamicValue) {
         return entryItem.name;
       });
     __state.form.device_uuids = getSelectedDeviceUuidsValue;
@@ -570,11 +570,11 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     __state.repairTreeKeys = [];
   }
   function syncRepairTargets(resultValue: Value) {
-    var componentInstance = __state,
-      getSelectedDeviceUuidsValue = __state.getSelectedDeviceUuids(resultValue),
-      derivedList = getSelectedDeviceUuidsValue.map(function (entryItem) {
+    var componentInstance: DynamicValue = __state,
+      getSelectedDeviceUuidsValue: DynamicValue = __state.getSelectedDeviceUuids(resultValue),
+      derivedList: DynamicValue = getSelectedDeviceUuidsValue.map(function (entryItem?: DynamicValue) {
         return componentInstance.deviceMap[entryItem];
-      }).filter(Boolean).map(function (entryItem) {
+      }).filter(Boolean).map(function (entryItem?: DynamicValue) {
         return entryItem.name;
       });
     __state.form.device_uuids = getSelectedDeviceUuidsValue;
@@ -587,7 +587,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     __state.form.archive_name = "";
   }
   function syncRepairArchive(cellValue: Value) {
-    var findValue = __state.archives.find(function (entryItem) {
+    var findValue: DynamicValue = __state.archives.find(function (entryItem?: DynamicValue) {
       return entryItem.uuid === cellValue;
     });
     __state.form.archive_uuid = findValue ? findValue.uuid : "";
@@ -604,20 +604,20 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     if (Array.isArray(rowValue)) return rowValue;
     if (!rowValue) return [];
     try {
-      var parsedData = JSON.parse(rowValue);
+      var parsedData: DynamicValue = JSON.parse(rowValue);
       return Array.isArray(parsedData) ? parsedData : [];
     } catch (localValue: Value) {
       return [];
     }
   }
-  function beforeRepairUpload(recordItem) {
-    var componentInstance = __state,
-      normalizedText = String(recordItem.type || "").toLowerCase(),
+  function beforeRepairUpload(recordItem?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
+      normalizedText: DynamicValue = String(recordItem.type || "").toLowerCase(),
       popValue: Value = String(recordItem.name || "").toLowerCase().split(".").pop();
     if (!["image/jpeg", "image/png"].includes(normalizedText) && !["jpg", "jpeg", "png"].includes(popValue)) return __message.error(__state.$t("maintenance.repair.invalidImageType")), false;
     if (recordItem.size > 5242880) return __message.error(__state.$t("maintenance.repair.invalidImageSize")), false;
     if (__state.form.images.length >= 5) return __message.warning(__state.$t("maintenance.repair.maxImages")), false;
-    var fileReaderInstance = new FileReader();
+    var fileReaderInstance: DynamicValue = new FileReader();
     return fileReaderInstance.onload = function (event?: Value) {
       componentInstance.form.images.length < 5 && componentInstance.form.images.push({
         name: recordItem.name,
@@ -630,55 +630,55 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
   function removeRepairImage(payloadValue: Value) {
     __state.form.images.splice(payloadValue, 1);
   }
-  function decorateDeviceTree(fieldValue) {
-    var componentInstance = __state;
-    return (fieldValue || []).map(function (entryItem) {
+  function decorateDeviceTree(fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state;
+    return (fieldValue || []).map(function (entryItem?: DynamicValue) {
       return mergeRecords(mergeRecords({}, entryItem), {}, {
         children: componentInstance.decorateDeviceTree(entryItem.children)
       });
     });
   }
-  function getSelectedDeviceUuids(fieldValue) {
-    var valueSet = new Set(Array.isArray(fieldValue) ? fieldValue : []),
+  function getSelectedDeviceUuids(fieldValue?: DynamicValue) {
+    var valueSet: DynamicValue = new Set(Array.isArray(fieldValue) ? fieldValue : []),
       secondaryUuidList: Value[] = [],
-      resultRecord = {},
-      handleAction = function (fieldValue) {
-        (fieldValue || []).forEach(function (entryItem) {
+      resultRecord: DynamicValue = {},
+      handleAction: DynamicValue = function (fieldValue?: DynamicValue) {
+        (fieldValue || []).forEach(function (entryItem?: DynamicValue) {
           (entryItem.value || {}).type === 1 && entryItem.key && !resultRecord[entryItem.key] && (resultRecord[entryItem.key] = true, secondaryUuidList.push(entryItem.key));
           handleAction(entryItem.children);
         });
       },
-      handleAction2 = function (fieldValue) {
-        (fieldValue || []).forEach(function (entryItem) {
+      handleAction2: DynamicValue = function (fieldValue?: DynamicValue) {
+        (fieldValue || []).forEach(function (entryItem?: DynamicValue) {
           valueSet.has(entryItem.key) && (entryItem.value && entryItem.value.type === 1 ? resultRecord[entryItem.key] || (resultRecord[entryItem.key] = true, secondaryUuidList.push(entryItem.key)) : handleAction(entryItem.children));
           handleAction2(entryItem.children);
         });
       };
     return handleAction2(__state.deviceTree), secondaryUuidList;
   }
-  function parseList(fieldValue) {
+  function parseList(fieldValue?: DynamicValue) {
     if (Array.isArray(fieldValue)) return fieldValue;
     if (!fieldValue) return [];
     try {
-      var parsedData = JSON.parse(fieldValue);
+      var parsedData: DynamicValue = JSON.parse(fieldValue);
       return Array.isArray(parsedData) ? parsedData : [fieldValue];
     } catch (fieldValue) {
-      return String(fieldValue).split(",").map(function (entryItem) {
+      return String(fieldValue).split(",").map(function (entryItem?: DynamicValue) {
         return entryItem.trim();
       }).filter(Boolean);
     }
   }
-  function datePickerValue(fieldValue) {
+  function datePickerValue(fieldValue?: DynamicValue) {
     return fieldValue ? computedValue(fieldValue, "YYYY-MM-DD") : null;
   }
-  function onDateChange(fieldValue, formatValue: Value) {
+  function onDateChange(fieldValue?: DynamicValue, formatValue?: Value) {
     __state.form[fieldValue] = formatValue ? formatValue.format("YYYY-MM-DD") : "";
     "start_date" !== fieldValue || __state.form.next_date || (__state.form.next_date = __state.form.start_date);
   }
   function save() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     if (("plan" !== __state.mode || __state.validatePlan()) && ("repair" !== __state.mode || __state.validateRepair())) {
-      var fieldValue;
+      var fieldValue: DynamicValue;
       __state.saving = true;
       "plan" === __state.mode && (fieldValue = __state.editing ? maintenanceApi.actiona.planEdit : maintenanceApi.actiona.planAdd);
       "repair" === __state.mode && (fieldValue = maintenanceApi.actiona.repairAdd);
@@ -686,7 +686,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       "myWorkOrder" === __state.mode && (fieldValue = maintenanceApi.actiona.myWorkOrderEdit);
       "archive" === __state.mode && (fieldValue = __state.editing ? maintenanceApi.actiona.archiveEdit : maintenanceApi.actiona.archiveAdd);
       "plan" === __state.mode && (__state.form.next_date = __state.form.start_date, __state.form.cycle_type = "".concat(__state.form.cycle_value).concat(__state.form.cycle_unit));
-      var computedValue = mergeRecords({}, __state.form);
+      var computedValue: DynamicValue = mergeRecords({}, __state.form);
       "plan" === __state.mode && (computedValue.device_uuids = JSON.stringify(__state.form.device_uuids || []), computedValue.device_names = JSON.stringify(__state.form.device_names || []));
       "repair" === __state.mode && (computedValue.alarm_id = __state.form.alarm_id ? Number(__state.form.alarm_id) : 0, computedValue.device_uuids = JSON.stringify(__state.form.device_uuids || []), computedValue.device_names = JSON.stringify(__state.form.device_names || []), computedValue.images = JSON.stringify(__state.form.images || []));
       fieldValue(computedValue).then(function () {
@@ -702,23 +702,23 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     }
   }
   function validatePlan() {
-    var selectedValue = "device_list" === __state.form.target_type ? __state.form.device_uuids && __state.form.device_uuids.length > 0 : __state.form.target_uuid;
+    var selectedValue: DynamicValue = "device_list" === __state.form.target_type ? __state.form.device_uuids && __state.form.device_uuids.length > 0 : __state.form.target_uuid;
     return __state.form.title && selectedValue && __state.form.start_date ? !(!__state.form.cycle_value || __state.form.cycle_value < 1) || (__message.warning(__state.$t("maintenance.plan.invalidCycle")), false) : (__message.warning(__state.$t("maintenance.plan.requiredFields")), false);
   }
   function validateRepair() {
     return !!(("device_archive" === __state.form.target_type ? Boolean(__state.form.target_uuid) : Boolean(__state.form.device_uuids && __state.form.device_uuids.length)) && String(__state.form.title || "").trim() && String(__state.form.description || "").trim() && String(__state.form.reporter_name || "").trim()) || (__message.warning(__state.$t("maintenance.repair.requiredFields")), false);
   }
   function remove(recordData: Value) {
-    var fieldValue,
-      componentInstance = __state;
+    var fieldValue: DynamicValue,
+      componentInstance: DynamicValue = __state;
     "plan" === __state.mode && (fieldValue = maintenanceApi.actiona.planDelete);
     "repair" === __state.mode && (fieldValue = maintenanceApi.actiona.repairDelete);
     "workOrder" === __state.mode && (fieldValue = maintenanceApi.actiona.workOrderDelete);
     "archive" === __state.mode && (fieldValue = maintenanceApi.actiona.archiveDelete);
     fieldValue({
       uuid: recordData.uuid
-    }).then(function (response) {
-      var selectedValue = response && response.data ? Number(response.data.code) : -1;
+    }).then(function (response?: DynamicValue) {
+      var selectedValue: DynamicValue = response && response.data ? Number(response.data.code) : -1;
       if (![0, 200].includes(selectedValue)) throw new Error("maintenance delete failed");
       __message.success(componentInstance.$t("maintenance.deleteSuccess"));
       componentInstance.load();
@@ -731,7 +731,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     return !!__state.canDelete && ("repair" !== __state.mode || !workOrderUuidValue.work_order_uuid);
   }
   function createOrder(recordItem: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __confirm({
       title: __state.$t("maintenance.createOrder"),
       content: __state.$t("maintenance.confirmCreateOrder"),
@@ -749,50 +749,50 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     });
   }
   function alarmSummary(alarmsValue: Value) {
-    var componentInstance = __state;
-    return (Array.isArray(alarmsValue && alarmsValue.alarms) ? alarmsValue.alarms : alarmsValue && alarmsValue.alarms ? [alarmsValue.alarms] : []).map(function (entryItem) {
+    var componentInstance: DynamicValue = __state;
+    return (Array.isArray(alarmsValue && alarmsValue.alarms) ? alarmsValue.alarms : alarmsValue && alarmsValue.alarms ? [alarmsValue.alarms] : []).map(function (entryItem?: DynamicValue) {
       return entryItem && "object" === typeOfValue(entryItem) ? componentInstance.translateMaintenanceText(entryItem.alarm_name || entryItem.alarm_message || entryItem.name || entryItem.message || entryItem.title) : componentInstance.translateMaintenanceText(entryItem);
     }).filter(Boolean).join(", ");
   }
-  function dispatcherLabel(fieldValue) {
+  function dispatcherLabel(fieldValue?: DynamicValue) {
     return fieldValue ? "system" === fieldValue ? __state.$t("maintenance.dispatcher.system") : fieldValue : "-";
   }
-  function translateMaintenanceText(fieldValue) {
-    var extractMaintenanceTextValue = __state.extractMaintenanceText(fieldValue);
+  function translateMaintenanceText(fieldValue?: DynamicValue) {
+    var extractMaintenanceTextValue: DynamicValue = __state.extractMaintenanceText(fieldValue);
     return extractMaintenanceTextValue ? __state.$te(extractMaintenanceTextValue) && __state.extractMaintenanceText(__state.$t(extractMaintenanceTextValue)) || extractMaintenanceTextValue : "";
   }
   function extractMaintenanceText(mapValue: Value) {
-    var cachedComponentState = __state;
+    var cachedComponentState: DynamicValue = __state;
     if (null == mapValue) return "";
     if ("string" == typeof mapValue || "number" == typeof mapValue || "boolean" == typeof mapValue) return String(mapValue);
-    if (Array.isArray(mapValue)) return mapValue.map(function (entryItem) {
+    if (Array.isArray(mapValue)) return mapValue.map(function (entryItem?: DynamicValue) {
       return cachedComponentState.extractMaintenanceText(entryItem);
     }).filter(Boolean).join(", ");
-    if ("object" === typeOfValue(mapValue)) for (var numericValue = 0, aiProviders = [__state.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < aiProviders.length; numericValue++) {
-      var numericValueValue = aiProviders[numericValue];
+    if ("object" === typeOfValue(mapValue)) for (var numericValue: DynamicValue = 0, aiProviders: DynamicValue = [__state.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < aiProviders.length; numericValue++) {
+      var numericValueValue: DynamicValue = aiProviders[numericValue];
       if (Object.prototype.hasOwnProperty.call(mapValue, numericValueValue)) {
-        var extractMaintenanceTextValue = __state.extractMaintenanceText(mapValue[numericValueValue]);
+        var extractMaintenanceTextValue: DynamicValue = __state.extractMaintenanceText(mapValue[numericValueValue]);
         if (extractMaintenanceTextValue) return extractMaintenanceTextValue;
       }
     }
     return "";
   }
-  function statusLabel(fieldValue) {
-    var findValue = __state.statusOptions.find(function (entryItem) {
+  function statusLabel(fieldValue?: DynamicValue) {
+    var findValue: DynamicValue = __state.statusOptions.find(function (entryItem?: DynamicValue) {
       return entryItem.value === fieldValue;
     });
     return findValue ? findValue.label : fieldValue;
   }
-  function cycleLabel(fieldValue) {
+  function cycleLabel(fieldValue?: DynamicValue) {
     return __state.$t("maintenance.cycle.".concat(fieldValue));
   }
   function planCycleLabel(cycleValueValue: Value) {
     if (!cycleValueValue) return "";
-    var selectedValue = cycleValueValue.cycle_value || 0,
-      selectedValue2 = cycleValueValue.cycle_unit || "day";
+    var selectedValue: DynamicValue = cycleValueValue.cycle_value || 0,
+      selectedValue2: DynamicValue = cycleValueValue.cycle_unit || "day";
     return "".concat(selectedValue, " ").concat(__state.$t("maintenance.units.".concat(selectedValue2)));
   }
-  function statusColor(fieldValue) {
+  function statusColor(fieldValue?: DynamicValue) {
     return ({
       active: "green",
       assigned: "blue",
@@ -804,10 +804,10 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       scrapped: "red"
     } as Record<string, Value>)[fieldValue] || "blue";
   }
-  function priorityLabel(fieldValue) {
+  function priorityLabel(fieldValue?: DynamicValue) {
     return __state.$t("maintenance.priority.".concat(fieldValue));
   }
-  function priorityColor(fieldValue) {
+  function priorityColor(fieldValue?: DynamicValue) {
     return ({
       low: "green",
       medium: "orange",
@@ -911,7 +911,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     priorityColor: priorityColor
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   loading.value = false;
   saving.value = false;

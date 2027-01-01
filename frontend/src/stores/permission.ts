@@ -6,11 +6,11 @@ import uiRoutesJson from "@/config/UiRoutes.json";
 import menuTitlesJson from "@/config/MenuTitles.json";
 import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
 
-const menuTitles = menuTitlesJson as Record<string, string>;
-const uiRoutes = uiRoutesJson as Array<DynamicRecord>;
+const menuTitles: DynamicValue = menuTitlesJson as Record<string, string>;
+const uiRoutes: DynamicValue = uiRoutesJson as Array<DynamicRecord>;
 const ROUTE_PATHS: DynamicRecord = {};
 const ROUTE_META: DynamicRecord = {};
-uiRoutes.forEach((entry) => {
+uiRoutes.forEach((entry?: DynamicValue) => {
   if (entry.router) {
     ROUTE_PATHS[entry.router as string] = entry.path;
     ROUTE_META[entry.router as string] = entry;
@@ -36,10 +36,10 @@ export function resolveVariant(detailInfo?: DynamicRecord, explicit?: string): s
 
 function collectInvisibleKeys(nodes: DynamicValue, out: Set<string>): void {
   if (!Array.isArray(nodes)) return;
-  nodes.forEach((node) => {
+  nodes.forEach((node?: DynamicValue) => {
     if (!node || typeof node !== "object") return;
-    const record = node as DynamicRecord;
-    const key = record.router || record.key || record.name;
+    const record: DynamicValue = node as DynamicRecord;
+    const key: DynamicValue = record.router || record.key || record.name;
     if (record.invisible && typeof key === "string" && key) out.add(key);
     collectInvisibleKeys(record.children as DynamicValue, out);
   });
@@ -47,15 +47,15 @@ function collectInvisibleKeys(nodes: DynamicValue, out: Set<string>): void {
 
 function normalizeMenu(nodes?: DynamicValue, variant?: string): DynamicValue[] {
   if (!Array.isArray(nodes)) return [];
-  const hidden = new Set<string>();
+  const hidden: DynamicValue = new Set<string>();
   if (variant && MENU_VARIANTS[variant]) collectInvisibleKeys(MENU_VARIANTS[variant], hidden);
   return nodes
-    .filter((node) => node && !node.invisible && !hidden.has(String(node.router || node.key || node.name || "")))
-    .map((node) => {
-      const key = node.router || node.key || node.name || "";
-      const children = normalizeMenu(node.children, variant);
-      const meta = (ROUTE_META[key] as DynamicRecord) || {};
-      const serverName = typeof node.name === "string" && node.name !== key && node.name !== node.router ? node.name : "";
+    .filter((node?: DynamicValue) => node && !node.invisible && !hidden.has(String(node.router || node.key || node.name || "")))
+    .map((node?: DynamicValue) => {
+      const key: DynamicValue = node.router || node.key || node.name || "";
+      const children: DynamicValue = normalizeMenu(node.children, variant);
+      const meta: DynamicValue = (ROUTE_META[key] as DynamicRecord) || {};
+      const serverName: DynamicValue = typeof node.name === "string" && node.name !== key && node.name !== node.router ? node.name : "";
       return {
         key,
         title: node.title || menuTitles[key] || meta.title || serverName || (node.name as string) || key,
@@ -67,7 +67,7 @@ function normalizeMenu(nodes?: DynamicValue, variant?: string): DynamicValue[] {
     });
 }
 
-export const usePermissionStore = defineStore("permission", {
+export const usePermissionStore: DynamicValue = defineStore("permission", {
   state: () => ({
     menus: [] as DynamicValue[],
     routes: [] as DynamicValue[],
@@ -77,10 +77,10 @@ export const usePermissionStore = defineStore("permission", {
     buttons: [] as DynamicValue[]
   }),
   getters: {
-    routeNames: (state) => state.routes,
-    menuTree: (state) => state.menus,
-    hasRoute: (state) => (name: string) => !state.loaded || state.routes.indexOf(name) >= 0,
-    hasPermission: (state) => (perm: DynamicValue) => {
+    routeNames: (state?: DynamicValue) => state.routes,
+    menuTree: (state?: DynamicValue) => state.menus,
+    hasRoute: (state?: DynamicValue) => (name: string) => !state.loaded || state.routes.indexOf(name) >= 0,
+    hasPermission: (state?: DynamicValue) => (perm: DynamicValue) => {
       if (!perm || !state.permissions.length) return true;
       return state.permissions.indexOf(perm) >= 0;
     }
@@ -89,7 +89,7 @@ export const usePermissionStore = defineStore("permission", {
     setMenus(menus: DynamicValue[]) {
       this.menus = menus;
       const names: DynamicValue[] = [];
-      const walk = (nodes?: DynamicValue) => {
+      const walk: DynamicValue = (nodes?: DynamicValue) => {
         (nodes || []).forEach((node: DynamicRecord) => {
           if (node.key) names.push(node.key);
           walk(node.children);
@@ -106,26 +106,26 @@ export const usePermissionStore = defineStore("permission", {
       this.permissions = perms || [];
     },
     loadVariant(variant?: string) {
-      const resolved = variant && MENU_VARIANTS[variant] ? variant : "MenuConfig";
+      const resolved: DynamicValue = variant && MENU_VARIANTS[variant] ? variant : "MenuConfig";
       this.setVariant(resolved);
-      const menus = normalizeMenu(MENU_VARIANTS[resolved], resolved);
+      const menus: DynamicValue = normalizeMenu(MENU_VARIANTS[resolved], resolved);
       this.setMenus(menus);
       return Promise.resolve(menus);
     },
     loadMenus(menus?: DynamicValue) {
-      const variant = this.variant;
+      const variant: DynamicValue = this.variant;
       if (Array.isArray(menus) && menus.length) {
-        const normalized = menus.map((entry) => (typeof entry === "string" ? { router: entry } : entry));
+        const normalized: DynamicValue = menus.map((entry?: DynamicValue) => (typeof entry === "string" ? { router: entry } : entry));
         this.loadVariant(variant).then(() => {
-          const serverMenus = normalizeMenu(normalized, variant);
+          const serverMenus: DynamicValue = normalizeMenu(normalized, variant);
           if (serverMenus.length) this.setMenus(serverMenus);
         });
         return Promise.resolve(menus);
       }
-      const stored = localStorage.getItem("fcxweb-menu");
+      const stored: DynamicValue = localStorage.getItem("fcxweb-menu");
       if (stored) {
         try {
-          const parsed = JSON.parse(stored);
+          const parsed: DynamicValue = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length) {
             this.setMenus(normalizeMenu(parsed, variant));
             return Promise.resolve(parsed);

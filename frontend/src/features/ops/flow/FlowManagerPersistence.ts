@@ -35,7 +35,7 @@ export function buildDSL(this: Value) {
   
 }
 
-export function loadDSL(this: Value, fieldValue) {
+export function loadDSL(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return flowdslMod.loadDSL.apply(__viewContext, arguments as Value);
   
@@ -43,11 +43,11 @@ export function loadDSL(this: Value, fieldValue) {
 
 export function saveCurrent(this: Value) {
   const __viewContext: Value = this;
-    var fieldValueValue = arguments,
-      componentInstance = __viewContext;
+    var fieldValueValue: Value = arguments,
+      componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueResult, fieldValueItem, fieldValue, fieldValueContext;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueResult: Value, fieldValueItem: Value, fieldValue: Value, fieldValueContext: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (fieldValueResult = fieldValueValue.length > 0 && void 0 !== fieldValueValue[0] ? fieldValueValue[0] : {}, componentInstance.current) {
@@ -84,10 +84,10 @@ export function saveCurrent(this: Value) {
 
 export function validateCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueReference, fieldValueSummary;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueReference: Value, fieldValueSummary: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.validateRequiredFields()) {
@@ -117,10 +117,10 @@ export function validateCurrent(this: Value) {
 
 export function publishCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueDetail, fieldValuePayload;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueDetail: Value, fieldValuePayload: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.validateRequiredFields()) {
@@ -160,9 +160,9 @@ export function publishCurrent(this: Value) {
 
 export function stopCurrent(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowDisable(componentInstance.current.FlowUuid);
@@ -177,11 +177,11 @@ export function stopCurrent(this: Value) {
   
 }
 
-export function stopFlow(this: Value, flowUuidValue) {
+export function stopFlow(this: Value, flowUuidValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstanceSource = __viewContext;
+    var componentInstanceSource: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowDisable(flowUuidValue.FlowUuid);
@@ -196,11 +196,11 @@ export function stopFlow(this: Value, flowUuidValue) {
   
 }
 
-export function removeFlow(this: Value, flowUuidValue) {
+export function removeFlow(this: Value, flowUuidValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowDelete(flowUuidValue.FlowUuid);

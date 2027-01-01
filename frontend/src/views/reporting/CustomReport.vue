@@ -142,9 +142,9 @@ import { useI18nLocale } from "@/composables/useI18nLocale";
 import {
   customReportTemplates,
   customReportTemplate,
-  customReportTemplateTertiary as updateCustomReportTemplate,
+  updateCustomReportTemplate,
   customReportTemplateDelete,
-  customReportTemplateQuaternary as publishCustomReportTemplate,
+  publishCustomReportTemplate,
   customReportGroups,
   customReportDataSources
 } from "@/api/services/CustomReportApi";

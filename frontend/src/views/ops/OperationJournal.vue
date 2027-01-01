@@ -291,7 +291,7 @@ json_fields_cn.value = {
   "内容": {
     field: "Content",
     callback: function (splitValue?: DynamicValue) {
-      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? __state.$t(derivedList[numericValue]) : derivedList[numericValue];
       return textPayload;
     }
   },
@@ -306,24 +306,24 @@ json_fields_cn.value = {
     callback: function (fieldValue) {
       switch (fieldValue) {
         case "1001":
-          return componentInstance.$t("journal.JournalLevelInfo");
+          return __state.$t("journal.JournalLevelInfo");
         case "1002":
-          return componentInstance.$t("journal.JournalLevelError");
+          return __state.$t("journal.JournalLevelError");
         case "1003":
-          return componentInstance.$t("journal.JournalLevelWarning");
+          return __state.$t("journal.JournalLevelWarning");
       }
     }
   },
   "操作者": {
     field: "Operator",
     callback: function (entryValue?: DynamicValue) {
-      return componentInstance.$t(entryValue);
+      return __state.$t(entryValue);
     }
   },
   "请求信息": {
     field: "ClientInfo",
     callback: function (dataValue?: DynamicValue) {
-      return componentInstance.$t(dataValue);
+      return __state.$t(dataValue);
     }
   }
 };
@@ -331,7 +331,7 @@ json_fields_en.value = {
   Content: {
     field: "Content",
     callback: function (splitValue) {
-      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? __state.$t(derivedList[numericValue]) : derivedList[numericValue];
       return textPayload;
     }
   },
@@ -346,24 +346,24 @@ json_fields_en.value = {
     callback: function (inputValue?: DynamicValue) {
       switch (inputValue) {
         case "1001":
-          return componentInstance.$t("journal.JournalLevelInfo");
+          return __state.$t("journal.JournalLevelInfo");
         case "1002":
-          return componentInstance.$t("journal.JournalLevelError");
+          return __state.$t("journal.JournalLevelError");
         case "1003":
-          return componentInstance.$t("journal.JournalLevelWarning");
+          return __state.$t("journal.JournalLevelWarning");
       }
     }
   },
   Operator: {
     field: "Operator",
     callback: function (resultValue?: DynamicValue) {
-      return componentInstance.$t(resultValue);
+      return __state.$t(resultValue);
     }
   },
   RequestInfo: {
     field: "ClientInfo",
     callback: function (selectedValue?: DynamicValue) {
-      return componentInstance.$t(selectedValue);
+      return __state.$t(selectedValue);
     }
   }
 };

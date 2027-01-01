@@ -43,13 +43,13 @@ export function toDayjsObject(value?: unknown, format?: string): Dayjs {
 export function toDayjs(value: DateInput, format?: string): Dayjs | null {
   if (value === null || value === undefined || value === "") return null;
   if (dayjs.isDayjs(value)) return value;
-  const parsed = format ? dayjs(value as ConfigType, format) : dayjs(value as ConfigType);
+  const parsed: DynamicValue = format ? dayjs(value as ConfigType, format) : dayjs(value as ConfigType);
   return parsed.isValid() ? parsed : null;
 }
 
 /** 按模板格式化；空/无效输入返回空字符串。 */
 export function fromDayjs(value: DateInput, format?: string): string {
-  const parsed = toDayjs(value);
+  const parsed: DynamicValue = toDayjs(value);
   if (!parsed) return "";
   return format ? parsed.format(format) : parsed.toISOString();
 }
@@ -57,14 +57,14 @@ export function fromDayjs(value: DateInput, format?: string): string {
 /** 把表单记录中的日期字符串转换为 Day.js 实例，保留普通文本与数字不变。 */
 export function dayjsValue<T extends Record<string, unknown>>(values: T): T {
   const out: Record<string, unknown> = { ...values };
-  Object.keys(out).forEach((key) => {
-    const current = out[key];
+  Object.keys(out).forEach((key?: DynamicValue) => {
+    const current: DynamicValue = out[key];
     if (
       current !== null &&
       current !== undefined &&
       (typeof current === "string" || current instanceof Date || typeof current === "number")
     ) {
-      const parsed = toDayjs(current as DateInput);
+      const parsed: DynamicValue = toDayjs(current as DateInput);
       if (parsed && /^\d{4}-\d{2}-\d{2}/.test(String(current))) {
         out[key] = parsed;
       }
@@ -76,23 +76,23 @@ export function dayjsValue<T extends Record<string, unknown>>(values: T): T {
 /** 表格/导出单元格的日期时间格式化（本地时区）。 */
 export function formatDateTimeValue(fieldValue?: unknown, fmt?: string): string {
   if (fieldValue === undefined || fieldValue === null || fieldValue === "") return "";
-  const parsed = toDayjsObject(fieldValue);
+  const parsed: DynamicValue = toDayjsObject(fieldValue);
   if (!parsed.isValid()) return String(fieldValue);
-  const pattern = normalizeDatePattern(fmt || "YYYY-MM-DD HH:mm:ss");
+  const pattern: DynamicValue = normalizeDatePattern(fmt || "YYYY-MM-DD HH:mm:ss");
   return parsed.format(pattern);
 }
 
 /** 按指定时区（默认当前时区）格式化日期时间。 */
 export function formatDateTime(fieldValue?: unknown, fmt?: string, tz?: string): string {
-  const parsed = toDayjsObject(fieldValue);
+  const parsed: DynamicValue = toDayjsObject(fieldValue);
   if (!parsed.isValid()) return "";
-  const targetTimezone = tz || getCurrentTimezone();
+  const targetTimezone: DynamicValue = tz || getCurrentTimezone();
   return parsed.tz(targetTimezone).format(fmt || "YYYY-MM-DD HH:mm:ss");
 }
 
 /** 按当前时区解析日期时间（用于日期选择器的初始值/比较）。 */
 export function parseDateTimeInTimezone(value?: unknown): Dayjs {
-  const currentTimezone = getCurrentTimezone();
+  const currentTimezone: DynamicValue = getCurrentTimezone();
   if (value === undefined || value === null || value === "") {
     return dayjs().tz(currentTimezone);
   }

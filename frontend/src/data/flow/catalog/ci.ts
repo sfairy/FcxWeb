@@ -1,5 +1,5 @@
 // Flow component definitions: ci category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "ci/gitClone",
   category: "github.com/rulego/rulego-components-ci/ci/action",

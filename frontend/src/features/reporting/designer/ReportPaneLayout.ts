@@ -2,7 +2,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import { nextTick as __nextTick } from "vue";
 export function restorePanelLayout(this: DynamicValue) {
   try {
-    var parsedData = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
+    var parsedData: DynamicValue = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
     Number.isFinite(parsedData.leftPanelWidth) && (this.leftPanelWidth = Math.min(Math.max(parsedData.leftPanelWidth, 176), 420));
     Number.isFinite(parsedData.rightPanelWidth) && (this.rightPanelWidth = Math.min(Math.max(parsedData.rightPanelWidth, 260), 500));
     this.leftPanelCollapsed = Boolean(parsedData.leftPanelCollapsed);
@@ -35,10 +35,10 @@ export function startPanelResize(this: DynamicValue, dataValue?: DynamicValue, e
   event.button === 0 && this.$refs.designerBody && (event.preventDefault(), this.resizingPanel = dataValue, document.body.classList.add("report-panel-resizing"), document.addEventListener("mousemove", this.resizePanel), document.addEventListener("mouseup", this.stopPanelResize));
 }
 export function resizePanel(this: DynamicValue, eventInfo?: DynamicValue) {
-  var designerBodyValue = this.$refs.designerBody;
+  var designerBodyValue: DynamicValue = this.$refs.designerBody;
   if (designerBodyValue && this.resizingPanel) {
-    var widthValue = designerBodyValue.getBoundingClientRect().width,
-      combinedText = 360 + ("left" === this.resizingPanel ? this.rightPanelCollapsed ? 0 : this.rightPanelWidth : this.leftPanelCollapsed ? 0 : this.leftPanelWidth);
+    var widthValue: DynamicValue = designerBodyValue.getBoundingClientRect().width,
+      combinedText: DynamicValue = 360 + ("left" === this.resizingPanel ? this.rightPanelCollapsed ? 0 : this.rightPanelWidth : this.leftPanelCollapsed ? 0 : this.leftPanelWidth);
     "left" === this.resizingPanel ? this.leftPanelWidth = Math.min(Math.max(eventInfo.clientX - designerBodyValue.getBoundingClientRect().left, 176), Math.min(420, widthValue - combinedText)) : this.rightPanelWidth = Math.min(Math.max(designerBodyValue.getBoundingClientRect().right - eventInfo.clientX, 260), Math.min(500, widthValue - combinedText));
     this.refreshEditorLayout();
   }

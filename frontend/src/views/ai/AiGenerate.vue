@@ -409,7 +409,7 @@ var boxRecord: Record<string, DynamicValue> = {
   import: "gltf",
   gltf: "gltf"
 };
-function isFiniteResult(itemValue?: DynamicValue, fieldValue) {
+function isFiniteResult(itemValue?: DynamicValue, fieldValue?) {
   var numericValue = Number(itemValue);
   return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
@@ -961,7 +961,7 @@ analysisLoading.value = false;
 analysisError.value = "";
 analysisResult.value = null;
 __watch(() => __state["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  "analysis" !== fieldValueTertiary || __state.devicesLoaded || __state.loadDevices();
+  "analysis" !== newValue || __state.devicesLoaded || __state.loadDevices();
   __state.rawResult = "";
   __state.parsedScene = null;
   __state.parsedFlow = null;

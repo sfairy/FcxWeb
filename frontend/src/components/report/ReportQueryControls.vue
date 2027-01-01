@@ -462,7 +462,7 @@ __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: Dy
   __state.loadDataPoints(__state.deviceUuids, __state.dataUuids);
 });
 __watch(() => __getPath(__state, "reportQuery.deviceUuids"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  JSON.stringify(currentFieldValue || []) !== JSON.stringify(fieldValue || []) && __state.loadDataPoints(isArrayResult(currentFieldValue), __state.dataUuids);
+  JSON.stringify(newValue || []) !== JSON.stringify(oldValue || []) && __state.loadDataPoints(isArrayResult(newValue), __state.dataUuids);
 }, { deep: true });
 __onMounted(function () {
   __state.loadDevices();

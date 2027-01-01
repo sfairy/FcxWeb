@@ -19,27 +19,27 @@ function monitorAdd(payloadData?: DynamicValue) {
   });
 }
 export { monitorAdd };
-function ping(payloadData) {
+function ping(payloadData?: DynamicValue) {
   return request.request(ROUTES.PINGICMP, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { ping };
-function monitorEdit(payloadData) {
+function monitorEdit(payloadData?: DynamicValue) {
   return request.request(ROUTES.MONITOREDIT, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorEdit };
-function monitorDel(payloadData) {
+function monitorDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.MONITORDEL, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorDel };
-async function fetchMonitorRealData(payloadData) {
+async function fetchMonitorRealData(payloadData?: DynamicValue) {
   const snapshot: DynamicValue = authSnapshot();
-  const responseResult = await request.request(ROUTES.MONITORREALDATA, request.httpMethods.POST, payloadData);
+  const responseResult: DynamicValue = await request.request(ROUTES.MONITORREALDATA, request.httpMethods.POST, payloadData);
   return snapshot === authSnapshot() ? responseResult : Object.assign({}, responseResult, {
     data: {
       code: -1,
@@ -48,9 +48,9 @@ async function fetchMonitorRealData(payloadData) {
   });
 }
 export { fetchMonitorRealData };
-async function fetchMonitorRealDataByUuid(payloadData, config?: DynamicValue) {
+async function fetchMonitorRealDataByUuid(payloadData?: DynamicValue, config?: DynamicValue) {
   const snapshot: DynamicValue = authSnapshot();
-  const responseResult = await request.request(ROUTES.MONITORREALDATABYUUID, request.httpMethods.POST, payloadData, config);
+  const responseResult: DynamicValue = await request.request(ROUTES.MONITORREALDATABYUUID, request.httpMethods.POST, payloadData, config);
   return snapshot === authSnapshot() ? responseResult : Object.assign({}, responseResult, {
     data: {
       code: -1,
@@ -59,16 +59,16 @@ async function fetchMonitorRealDataByUuid(payloadData, config?: DynamicValue) {
   });
 }
 export { fetchMonitorRealDataByUuid };
-function supportDevice(payloadData) {
+function supportDevice(payloadData?: DynamicValue) {
   return request.request(ROUTES.SUPPORTDEVICELIST, request.httpMethods.POST, payloadData);
 }
 export { supportDevice };
-function setData(responseResult) {
+function setData(responseResult?: DynamicValue) {
   const body: DynamicValue = responseResult == null ? undefined : responseResult.data;
   return isHttpOk(responseResult) && (body == null ? undefined : body.code) === 0 && (body.WriteOutcome == null || body.WriteOutcome === "accepted");
 }
 export { setData };
-async function writeMonitorDeviceDataWithNotify(payloadData, componentContext?: DynamicValue) {
+async function writeMonitorDeviceDataWithNotify(payloadData?: DynamicValue, componentContext?: DynamicValue) {
   const notification: DynamicValue = componentContext && __notification;
   const entryKey: DynamicValue = `device-write-${Date.now()}`;
   const notify: DynamicValue = (status?: DynamicValue) => {
@@ -97,7 +97,7 @@ async function writeMonitorDeviceDataWithNotify(payloadData, componentContext?: 
   };
   notify("sending");
   try {
-    const responseResult = await request.request(ROUTES.SETDATA, request.httpMethods.POST, payloadData, {
+    const responseResult: DynamicValue = await request.request(ROUTES.SETDATA, request.httpMethods.POST, payloadData, {
       timeout: 10000
     });
     if (isHttpOk(responseResult) && typeof (responseResult.data && responseResult.data.code) === "number") {
@@ -113,27 +113,27 @@ async function writeMonitorDeviceDataWithNotify(payloadData, componentContext?: 
   }
 }
 export { writeMonitorDeviceDataWithNotify };
-function getDeviceModelDataList(payloadData) {
+function getDeviceModelDataList(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETDEVICEMODELDATALIST, request.httpMethods.POST, payloadData);
 }
 export { getDeviceModelDataList };
-function setDeviceStartOrStop(payloadData) {
+function setDeviceStartOrStop(payloadData?: DynamicValue) {
   return request.request(ROUTES.SETDEVICESTARTORSTOP, request.httpMethods.POST, payloadData);
 }
 export { setDeviceStartOrStop };
-function monitorCopy(payloadData) {
+function monitorCopy(payloadData?: DynamicValue) {
   return request.request(ROUTES.MONITORCOPY, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorCopy };
-function monitorAllDel(payloadData) {
+function monitorAllDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.MONITORDELALL, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });
 }
 export { monitorAllDel };
-function getRealDataByUuid(payloadData) {
+function getRealDataByUuid(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETREALDATATOTABLE, request.httpMethods.POST, payloadData, {
     timeout: 12000000
   });

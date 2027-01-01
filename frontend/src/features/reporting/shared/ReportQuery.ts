@@ -5,7 +5,7 @@ import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
 export function normaliseParameterOptions(this: DynamicValue, mapValue?: DynamicValue) {
-  return Array.isArray(mapValue) ? mapValue.map(function (this: DynamicValue, entryItem) {
+  return Array.isArray(mapValue) ? mapValue.map(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem && "object" === typeOfValue(entryItem) ? entryItem : {
       value: entryItem,
       label: entryItem
@@ -13,20 +13,20 @@ export function normaliseParameterOptions(this: DynamicValue, mapValue?: Dynamic
   }) : [];
 }
 export function initialiseParameters(this: DynamicValue) {
-  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+  var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
     resultRecord: Record<string, DynamicValue> = {};
-  this.parameterDefinitions.forEach(function (this: DynamicValue, entryItem) {
-    var selectedValue = void 0 !== selectedValue[entryItem.name] ? selectedValue[entryItem.name] : void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : entryItem.value;
-    "multiselect" === String(entryItem.type || "").toLowerCase() && "string" == typeof selectedValue ? resultRecord[entryItem.name] = selectedValue.split(/[,，\n]/).map(function (this: DynamicValue, entryItem) {
+  this.parameterDefinitions.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var selectedValue: DynamicValue = void 0 !== selectedValue[entryItem.name] ? selectedValue[entryItem.name] : void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : entryItem.value;
+    "multiselect" === String(entryItem.type || "").toLowerCase() && "string" == typeof selectedValue ? resultRecord[entryItem.name] = selectedValue.split(/[,，\n]/).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return entryItem.trim();
     }).filter(Boolean) : resultRecord[entryItem.name] = void 0 === selectedValue ? "boolean" !== String(entryItem.type || "").toLowerCase() && "" : selectedValue;
   });
   this.parameters = resultRecord;
 }
 export function parameterizedQuery(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return Object.keys(this.parameters || {}).reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
-    var currentItemValue = componentInstance.parameters[currentItem];
+    var currentItemValue: DynamicValue = componentInstance.parameters[currentItem];
     return null == currentItemValue || "" === currentItemValue ? accumulator : mergeRecords(mergeRecords({}, accumulator), {}, copyProperties({}, currentItem, currentItemValue));
   }, mergeRecords({}, this.query));
 }
@@ -44,10 +44,10 @@ export function cancelQueryDialog(this: DynamicValue) {
   this.showQueryModal = false;
 }
 export function applyQueryDialog(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return fieldValue = componentInstance.queryDialogSnapshot, loopCursor.next = 3, componentInstance.loadData();

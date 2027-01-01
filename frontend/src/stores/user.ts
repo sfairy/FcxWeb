@@ -2,10 +2,10 @@ import { defineStore } from "pinia";
 import { userLogin, getUserInfo } from "@/api/User";
 import type { DynamicRecord } from "@/types/dynamic";
 
-const TOKEN_KEY = "fcxweb-token";
-const USER_KEY = "fcxweb-user";
+const TOKEN_KEY: DynamicValue = "fcxweb-token";
+const USER_KEY: DynamicValue = "fcxweb-user";
 
-export const useUserStore = defineStore("user", {
+export const useUserStore: DynamicValue = defineStore("user", {
   state: () => ({
     token: localStorage.getItem(TOKEN_KEY) || "",
     info: JSON.parse(localStorage.getItem(USER_KEY) || "null") as DynamicRecord | null
@@ -22,13 +22,13 @@ export const useUserStore = defineStore("user", {
       else localStorage.removeItem(USER_KEY);
     },
     async login(payload: DynamicRecord) {
-      const body = {
+      const body: DynamicValue = {
         Username: payload.Username || payload.username,
         password: payload.password,
         appid: payload.appid || ""
       };
-      const response = (await userLogin(body)) as DynamicRecord;
-      const data = (response && (response.data || response)) as DynamicRecord;
+      const response: DynamicValue = (await userLogin(body)) as DynamicRecord;
+      const data: DynamicValue = (response && (response.data || response)) as DynamicRecord;
       if (!data || !data.token) {
         throw new Error((response && response.msg) || "登录失败");
       }
@@ -40,8 +40,8 @@ export const useUserStore = defineStore("user", {
       return data;
     },
     async fetchInfo() {
-      const response = (await getUserInfo()) as DynamicRecord;
-      const info = response && response.data;
+      const response: DynamicValue = (await getUserInfo()) as DynamicRecord;
+      const info: DynamicValue = response && response.data;
       if (info) this.setInfo(info);
       return info;
     },

@@ -20,14 +20,14 @@ export function getUserInfo() {
     method: "get"
   });
 }
-export function setUserInfo(payloadData) {
+export function setUserInfo(payloadData?: DynamicValue) {
   return request({
     url: "/SetUserInfo",
     method: "post",
     data: payloadData
   });
 }
-export function setUserPassword(payloadData) {
+export function setUserPassword(payloadData?: DynamicValue) {
   return request({
     url: "/SetUserPassword",
     method: "post",
@@ -41,49 +41,49 @@ export function systemUserList(requestParams?: DynamicValue) {
     params: requestParams
   });
 }
-export function systemUserAdd(payloadData) {
+export function systemUserAdd(payloadData?: DynamicValue) {
   return request({
     url: "/SystemUserAdd",
     method: "post",
     data: payloadData
   });
 }
-export function systemUserDel(payloadData) {
+export function systemUserDel(payloadData?: DynamicValue) {
   return request({
     url: "/SystemUserDel",
     method: "post",
     data: payloadData
   });
 }
-export function uploadAvatar(payloadData) {
+export function uploadAvatar(payloadData?: DynamicValue) {
   return request({
     url: "/uploadUserAvatar",
     method: "post",
     data: payloadData
   });
 }
-export function getAccessTokenList(requestParams) {
+export function getAccessTokenList(requestParams?: DynamicValue) {
   return request({
     url: "/GetAccessTokenList",
     method: "get",
     params: requestParams
   });
 }
-export function createAccessToken(payloadData) {
+export function createAccessToken(payloadData?: DynamicValue) {
   return request({
     url: "/CreateAccessToken",
     method: "post",
     data: payloadData
   });
 }
-export function delAccessToken(payloadData) {
+export function delAccessToken(payloadData?: DynamicValue) {
   return request({
     url: "/DelAccessToken",
     method: "post",
     data: payloadData
   });
 }
-export function projectMenuGet(requestParams) {
+export function projectMenuGet(requestParams?: DynamicValue) {
   return request({
     url: "/ProjectMenuGet",
     method: "get",
@@ -96,7 +96,7 @@ export function projectMenuGetPool() {
     method: "get"
   });
 }
-export function projectMenuSave(payloadData) {
+export function projectMenuSave(payloadData?: DynamicValue) {
   return request({
     url: "/ProjectMenuSave",
     method: "post",

@@ -132,7 +132,7 @@ function submit(event) {
         }
       }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
-    return function (itemValue?: DynamicValue, fieldValue) {
+    return function (itemValue?: DynamicValue, fieldValue?) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());

@@ -209,7 +209,7 @@ pagination.value = {
   pageSize: 15,
   showSizeChanger: true,
   showTotal: function (fieldValue) {
-    return "".concat(fieldValue, " ").concat(componentInstance.$t("VideoAlarm.records"));
+    return "".concat(fieldValue, " ").concat(__state.$t("VideoAlarm.records"));
   }
 };
 columnDefinitions.value = [{

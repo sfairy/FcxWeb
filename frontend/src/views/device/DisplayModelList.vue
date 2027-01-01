@@ -14,7 +14,7 @@
               </a-card-meta>
               <template #cover>
                 <vue-hover-mask>
-                  <img class="display-model-cover" :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage"/>
+                  <img class="display-model-cover" :src="''==slotScope.DisplayImage?'/static/images/brand/app-cover-default.svg':slotScope.DisplayImage"/>
                   <template #action>
                     <div class="display-model-upload-mask" @click="updateImageIndex(slotData)">
                       <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">

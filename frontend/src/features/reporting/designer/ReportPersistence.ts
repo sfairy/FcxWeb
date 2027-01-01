@@ -1,7 +1,7 @@
 
 import type { DynamicValue } from "@/types/dynamic";
 import { dayjs } from "@/utils/date";
-const computedValue = dayjs;
+const computedValue: DynamicValue = dayjs;
 function handleAction(this: DynamicValue) {
   return {
     range: "last24h",
@@ -40,10 +40,10 @@ import * as reportTemplateWorkbook from "@/utils/modules/ReportTemplateWorkbook"
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { nextTick as __nextTick } from "vue";
 export function save(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueRecord, fieldValueValue, fieldValueResult, fieldValueItem, fieldValue, fieldValueContext, fieldValueReference, fieldValueSummary;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueRecord: DynamicValue, fieldValueValue: DynamicValue, fieldValueResult: DynamicValue, fieldValueItem: DynamicValue, fieldValue: DynamicValue, fieldValueContext: DynamicValue, fieldValueReference: DynamicValue, fieldValueSummary: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.editor && !componentInstance.saving) {
@@ -69,7 +69,7 @@ export function save(this: DynamicValue) {
         case 10:
           if (fieldValueResult = loopCursor.sent, fieldValueItem = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItemSource?: DynamicValue) {
             return entryItemSource.name;
-          })), !(fieldValue = (fieldValueResult.bindings && fieldValueResult.bindings.fields || []).map(function (this: DynamicValue, entryItem) {
+          })), !(fieldValue = (fieldValueResult.bindings && fieldValueResult.bindings.fields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.field || entryItem.name || entryItem.key;
           }).filter(function (this: DynamicValue, entryItemTarget?: DynamicValue) {
             return entryItemTarget && !fieldValueItem.has(entryItemTarget);
@@ -79,9 +79,9 @@ export function save(this: DynamicValue) {
           }
           throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(fieldValue)).join("、")));
         case 15:
-          if (!(fieldValueContext = fieldValueValue.map(function (this: DynamicValue, entryItem) {
+          if (!(fieldValueContext = fieldValueValue.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.field;
-          }).filter(function (this: DynamicValue, entryItem) {
+          }).filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !fieldValueItem.has(entryItem);
           })).length) {
             loopCursor.next = 18;
@@ -89,10 +89,10 @@ export function save(this: DynamicValue) {
           }
           throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(fieldValueContext)).join("、")));
         case 18:
-          if (!(fieldValueReference = (fieldValueResult.charts || []).map(function (this: DynamicValue, entryItem) {
-            var derivedList = [entryItem.categoryField].concat(toArray(Array.isArray(entryItem.valueFields) ? entryItem.valueFields : [])).filter(function (this: DynamicValue, entryItem) {
+          if (!(fieldValueReference = (fieldValueResult.charts || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
+            var derivedList: DynamicValue = [entryItem.categoryField].concat(toArray(Array.isArray(entryItem.valueFields) ? entryItem.valueFields : [])).filter(function (this: DynamicValue, entryItem?: DynamicValue) {
               return entryItem;
-            }).filter(function (this: DynamicValue, entryItemEntry) {
+            }).filter(function (this: DynamicValue, entryItemEntry?: DynamicValue) {
               return !fieldValueItem.has(entryItemEntry);
             });
             return derivedList.length ? "“".concat(entryItem.title || entryItem.type || "未命名图表", "”缺少：").concat(Array.from(new Set(derivedList)).join("、")) : "";
@@ -102,7 +102,7 @@ export function save(this: DynamicValue) {
           }
           throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(fieldValueReference.join("；")));
         case 21:
-          return loopCursor.next = 23, customReportApi.customReportTemplateTertiary(componentInstance.report.uuid, {
+          return loopCursor.next = 23, customReportApi.updateCustomReportTemplate(componentInstance.report.uuid, {
             name: componentInstance.report.name,
             description: componentInstance.report.description,
             groupUuid: componentInstance.report.groupUuid || "",
@@ -149,10 +149,10 @@ export function save(this: DynamicValue) {
   }))();
 }
 export function publish(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueDetail, fieldValuePayload;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueDetail: DynamicValue, fieldValuePayload: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.editor && !componentInstance.saving && !componentInstance.publishing) {
@@ -169,7 +169,7 @@ export function publish(this: DynamicValue) {
           }
           return loopCursor.abrupt("return", false);
         case 7:
-          return componentInstance.publishing = true, loopCursor.prev = 8, loopCursor.next = 11, customReportApi.customReportTemplateQuaternary(componentInstance.report.uuid);
+          return componentInstance.publishing = true, loopCursor.prev = 8, loopCursor.next = 11, customReportApi.publishCustomReportTemplate(componentInstance.report.uuid);
         case 11:
           if ((fieldValueDetail = loopCursor.sent).data && Number(fieldValueDetail.data.code) === 0) {
             loopCursor.next = 14;
@@ -190,13 +190,13 @@ export function publish(this: DynamicValue) {
   }))();
 }
 export function openVersions(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueResponse, fieldValueRequest;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueResponse: DynamicValue, fieldValueRequest: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstance.versionsVisible = true, componentInstance.versionsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportTemplateQuinary(componentInstance.report.uuid);
+          return componentInstance.versionsVisible = true, componentInstance.versionsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.getCustomReportTemplateVersions(componentInstance.report.uuid);
         case 5:
           if (fieldValueResponse = loopCursor.sent, (fieldValueRequest = fieldValueResponse && fieldValueResponse.data) && Number(fieldValueRequest.code) === 0) {
             loopCursor.next = 9;
@@ -221,13 +221,13 @@ export function openVersions(this: DynamicValue) {
   }))();
 }
 export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueOption, fieldValueState, fieldValue, fieldValueHandle;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueOption: DynamicValue, fieldValueState: DynamicValue, fieldValue: DynamicValue, fieldValueHandle: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportTemplateSenary(componentInstance.report.uuid, recordEntry.uuid);
+          return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.getCustomReportTemplateVersion(componentInstance.report.uuid, recordEntry.uuid);
         case 3:
           if (fieldValueOption = loopCursor.sent, (fieldValueState = fieldValueOption && fieldValueOption.data) && Number(fieldValueState.code) === 0 && fieldValueState.data) {
             loopCursor.next = 7;
@@ -235,7 +235,7 @@ export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
           }
           throw new Error("版本读取失败");
         case 7:
-          return fieldValue = "string" == typeof fieldValueState.data.schema ? JSON.parse(fieldValueState.data.schema) : fieldValueState.data.schema, reportTemplateWorkbook.normalizeReportTemplate(fieldValue), reportTemplateWorkbook.validateReportTemplate(fieldValue), loopCursor.next = 12, customReportApi.customReportTemplateTertiary(componentInstance.report.uuid, {
+          return fieldValue = "string" == typeof fieldValueState.data.schema ? JSON.parse(fieldValueState.data.schema) : fieldValueState.data.schema, reportTemplateWorkbook.normalizeReportTemplate(fieldValue), reportTemplateWorkbook.validateReportTemplate(fieldValue), loopCursor.next = 12, customReportApi.updateCustomReportTemplate(componentInstance.report.uuid, {
             name: componentInstance.report.name,
             description: componentInstance.report.description,
             schema: fieldValue
@@ -257,7 +257,7 @@ export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
           }), componentInstance.schema.print || {}), componentInstance.printOptions.rowsPerPage = Number(componentInstance.printOptions.rowsPerPage) || 0, componentInstance.runtimeOptions = mergeRecords({
             autoRefresh: false,
             refreshSeconds: 10
-          }, componentInstance.schema.runtime || {}), componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (this: DynamicValue, entryItemRecord) {
+          }, componentInstance.schema.runtime || {}), componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (this: DynamicValue, entryItemRecord?: DynamicValue) {
             return mergeRecords({}, entryItemRecord);
           }) : [], componentInstance.charts = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts : [], loopCursor.next = 39, componentInstance.loadFields();
         case 39:
@@ -284,10 +284,10 @@ export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
   }))();
 }
 export function copyTemplate(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueBuffer, fieldValueList;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueBuffer: DynamicValue, fieldValueList: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.next = 2, componentInstance.save();
@@ -325,9 +325,9 @@ export function copyTemplate(this: DynamicValue) {
   }))();
 }
 export function exportTemplate(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.next = 2, componentInstance.save();
@@ -355,10 +355,10 @@ export function exportTemplate(this: DynamicValue) {
   }))();
 }
 export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueMap, fieldValueGroup, fieldValueNode, fieldValueField, fieldValueFlag;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueMap: DynamicValue, fieldValueGroup: DynamicValue, fieldValueNode: DynamicValue, fieldValueField: DynamicValue, fieldValueFlag: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (fieldValueMap = eventTarget.target, fieldValueGroup = fieldValueMap.files && fieldValueMap.files[0]) {
@@ -378,7 +378,7 @@ export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
             datasetOptions: mergeRecords(mergeRecords({}, fieldValueFlag.datasetOptions), componentInstance.datasetOptions),
             runtime: mergeRecords({}, componentInstance.runtimeOptions),
             print: mergeRecords({}, componentInstance.printOptions)
-          }), componentInstance.images = Array.isArray(fieldValueFlag.images) ? fieldValueFlag.images.map(function (this: DynamicValue, entryItemValue) {
+          }), componentInstance.images = Array.isArray(fieldValueFlag.images) ? fieldValueFlag.images.map(function (this: DynamicValue, entryItemValue?: DynamicValue) {
             return mergeRecords({}, entryItemValue);
           }) : [], componentInstance.parameters = componentInstance.normaliseParameters(componentInstance.schema.parameters), componentInstance.conditionRules = componentInstance.normaliseConditionRules(componentInstance.schema.conditionalRules), componentInstance.datasetOptions = mergeRecords(mergeRecords({}, componentInstance.datasetOptions), componentInstance.schema.datasetOptions), componentInstance.datasetOptions.deviceUuids = componentInstance.datasetOptions.deviceUuids || [], componentInstance.datasetOptions.dataUuids = componentInstance.datasetOptions.dataUuids || [], componentInstance.editor && componentInstance.editor.destroy(), componentInstance.editor = null, componentInstance.editorReady = false, loopCursor.next = 27, componentInstance.loadFields();
         case 27:
@@ -405,10 +405,10 @@ export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
   }))();
 }
 export function exportSchemaJson(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueMessage, fieldValueTask, fieldValueStep, fieldValueFrame;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueMessage: DynamicValue, fieldValueTask: DynamicValue, fieldValueStep: DynamicValue, fieldValueFrame: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.next = 2, componentInstance.save();
@@ -440,15 +440,15 @@ export function exportSchemaJson(this: DynamicValue) {
   }))();
 }
 export function importSchemaJson(this: DynamicValue, nodeEvent?: DynamicValue) {
-  var componentInstance = this,
-    targetValue = nodeEvent.target,
-    selectedValue = targetValue.files && targetValue.files[0];
+  var componentInstance: DynamicValue = this,
+    targetValue: DynamicValue = nodeEvent.target,
+    selectedValue: DynamicValue = targetValue.files && targetValue.files[0];
   if (selectedValue) {
     if (selectedValue.size > 8388608) return targetValue.value = "", void __message.error(this.$t("customReport.designerExcelSizeLimit"));
-    var fileReaderInstance = new FileReader();
+    var fileReaderInstance: DynamicValue = new FileReader();
     fileReaderInstance.onload = runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-      var fieldValueTab;
-      return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+      var fieldValueTab: DynamicValue;
+      return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, fieldValueTab = JSON.parse(String(fileReaderInstance.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(fieldValueTab), reportTemplateWorkbook.validateReportTemplate(fieldValueTab), componentInstance.clearRefreshTimer(), componentInstance.invalidatePreview(), componentInstance.schema = fieldValueTab, componentInstance.schemeParameterValues = {}, componentInstance.selectedSchemeUuid = void 0, componentInstance.parameters = componentInstance.normaliseParameters(fieldValueTab.parameters), componentInstance.conditionRules = componentInstance.normaliseConditionRules(fieldValueTab.conditionalRules), componentInstance.dataset = fieldValueTab.dataset || componentInstance.dataset, componentInstance.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), fieldValueTab.datasetOptions || {}), componentInstance.runtimeOptions = mergeRecords({

@@ -68,37 +68,37 @@ function createDefaultSystemInfo(): Value {
   };
 }
 
-function num(value: Value, fallback = 0): number {
-  const parsed = parseFloat(String(value));
+function num(value: Value, fallback: DynamicValue = 0): number {
+  const parsed: DynamicValue = parseFloat(String(value));
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
 export function useOpsDashboardLogic(__emitDecl?: Value) {
   const { t: __t, locale: __locale } = useI18nLocale();
-  const settingStore = useSettingStore();
+  const settingStore: DynamicValue = useSettingStore();
 
-  const cpuCharts = ref(null);
-  const memCharts = ref(null);
-  const viewDisk = ref(null);
-  const OptLoading = ref(true);
-  const echartsView = shallowRef<EChartsType | null>(null);
-  const echartsViewMem = shallowRef<EChartsType | null>(null);
-  const echartsViewDisk = shallowRef<EChartsType | null>(null);
-  const refreshTimer = ref<number | null>(null);
-  const cpuHistoryLimit = 20;
-  const cpuHistoryLabels = ref<string[]>([]);
-  const cpuHistoryValues = ref<number[]>([]);
-  const memHistoryLimit = 20;
-  const memHistoryLabels = ref<string[]>([]);
-  const memHistoryValues = ref<number[]>([]);
-  const SystemInfo = ref(createDefaultSystemInfo());
-  const IsLicense = ref(true);
-  const lastUpdatedLabel = ref("--");
+  const cpuCharts: DynamicValue = ref(null);
+  const memCharts: DynamicValue = ref(null);
+  const viewDisk: DynamicValue = ref(null);
+  const OptLoading: DynamicValue = ref(true);
+  const echartsView: DynamicValue = shallowRef<EChartsType | null>(null);
+  const echartsViewMem: DynamicValue = shallowRef<EChartsType | null>(null);
+  const echartsViewDisk: DynamicValue = shallowRef<EChartsType | null>(null);
+  const refreshTimer: DynamicValue = ref<number | null>(null);
+  const cpuHistoryLimit: DynamicValue = 20;
+  const cpuHistoryLabels: DynamicValue = ref<string[]>([]);
+  const cpuHistoryValues: DynamicValue = ref<number[]>([]);
+  const memHistoryLimit: DynamicValue = 20;
+  const memHistoryLabels: DynamicValue = ref<string[]>([]);
+  const memHistoryValues: DynamicValue = ref<number[]>([]);
+  const SystemInfo: DynamicValue = ref(createDefaultSystemInfo());
+  const IsLicense: DynamicValue = ref(true);
+  const lastUpdatedLabel: DynamicValue = ref("--");
 
-  const systemVersion = computed(() => settingStore.systemVersion || "");
-  const ProtectedID = computed(() => settingStore.ProtectedID || "--");
+  const systemVersion: DynamicValue = computed(() => settingStore.systemVersion || "");
+  const ProtectedID: DynamicValue = computed(() => settingStore.ProtectedID || "--");
 
-  const metricsList = [
+  const metricsList: DynamicValue = [
     { type: "info", i18nKey: "dashboard.APPCount", dataKey: "AppCount", unitI18nKey: "dashBoard.CountUnit", icon: "appstore" },
     { type: "info", i18nKey: "dashboard.DeviceCount", dataKey: "DeviceCount", unitI18nKey: "dashBoard.CountUnit", icon: "laptop" },
     { type: "danger", i18nKey: "dashboard.DeviceOfflineCount", dataKey: "DeviceOffCount", unitI18nKey: "dashBoard.CountUnit", icon: "wifi-off" },
@@ -108,7 +108,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   ];
 
   function currentT(key: string): string {
-    const translated = (__t as Value)(key);
+    const translated: DynamicValue = (__t as Value)(key);
     return translated === key ? key : translated;
   }
 
@@ -225,11 +225,11 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   };
 
   function formatSiteTimeZone(timeZone?: Value): string {
-    const zone = String(timeZone || "Asia/Shanghai");
+    const zone: DynamicValue = String(timeZone || "Asia/Shanghai");
     try {
-      const locale = String(__locale.value || "zh").startsWith("en") ? "en-US" : "zh-CN";
-      const parts = new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName: "long" }).formatToParts(new Date());
-      const zoneName = parts.find((part) => part.type === "timeZoneName")?.value || zone;
+      const locale: DynamicValue = String(__locale.value || "zh").startsWith("en") ? "en-US" : "zh-CN";
+      const parts: DynamicValue = new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName: "long" }).formatToParts(new Date());
+      const zoneName: DynamicValue = parts.find((part?: DynamicValue) => part.type === "timeZoneName")?.value || zone;
       return `${zoneName} (${zone})`;
     } catch {
       return zone;
@@ -241,7 +241,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   }
 
   function updateCpuChart(value: Value) {
-    const numeric = Number(parseFloat(String(value)).toFixed(2));
+    const numeric: DynamicValue = Number(parseFloat(String(value)).toFixed(2));
     cpuHistoryLabels.value.push(getCurrentTimeLabel());
     cpuHistoryValues.value.push(numeric);
     if (cpuHistoryLabels.value.length > cpuHistoryLimit) {
@@ -254,7 +254,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   }
 
   function updateMemChart(value: Value) {
-    const numeric = Number(parseFloat(String(value)).toFixed(2));
+    const numeric: DynamicValue = Number(parseFloat(String(value)).toFixed(2));
     memHistoryLabels.value.push(getCurrentTimeLabel());
     memHistoryValues.value.push(numeric);
     if (memHistoryLabels.value.length > memHistoryLimit) {
@@ -301,8 +301,8 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
     return systemApi
       .getSystemParams()
       .then((response: Value) => {
-        const payload = extractList(response);
-        const isOem = payload.IsOEM;
+        const payload: DynamicValue = extractList(response);
+        const isOem: DynamicValue = payload.IsOEM;
         settingStore.IsOEM = isOem === undefined ? settingStore.IsOEM : Boolean(isOem);
         IsLicense.value = settingStore.IsOEM;
         if (payload.ProtectedID && !settingStore.ProtectedID) settingStore.ProtectedID = String(payload.ProtectedID);
@@ -310,14 +310,14 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
       .catch(() => {});
   }
 
-  function GetSystemAnalysis(showLoading = false) {
+  function GetSystemAnalysis(showLoading: DynamicValue = false) {
     if (showLoading) OptLoading.value = true;
     return systemApi
       .getSystemAnalysis()
       .then((response: Value) => {
-        const raw = extractList(response);
-        const defaults = createDefaultSystemInfo();
-        const next = Object.assign({}, defaults, raw);
+        const raw: DynamicValue = extractList(response);
+        const defaults: DynamicValue = createDefaultSystemInfo();
+        const next: DynamicValue = Object.assign({}, defaults, raw);
         next.CpuInfo = Object.assign({}, defaults.CpuInfo, raw.CpuInfo || {});
         next.CpuInfo.Load = Object.assign({}, defaults.CpuInfo.Load, (raw.CpuInfo && raw.CpuInfo.Load) || {});
         next.CpuInfo.UsedPercent = Array.isArray(next.CpuInfo.UsedPercent) && next.CpuInfo.UsedPercent.length

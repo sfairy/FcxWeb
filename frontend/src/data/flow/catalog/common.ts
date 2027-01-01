@@ -1,5 +1,5 @@
 // Flow component definitions: common category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "break",
   category: "common",

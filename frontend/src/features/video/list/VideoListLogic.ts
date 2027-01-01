@@ -18,47 +18,47 @@ type Value = ReturnType<typeof JSON.parse>;
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 
 export function useVideoVideoListLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_AddForm = __ref(null);
-  const __form_ref_EditForm = __ref(null);
-  const __form_ref_localCameraForm = __ref(null);
-  const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, Value>;
-  const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
-  const localCameraForm = __createLegacyForm({ formRef: __form_ref_localCameraForm }) as unknown as Record<string, Value>;
-  const editVisible = __ref<Value>(undefined);
-  const radioValue = __ref<Value>(undefined);
-  const visible = __ref<Value>(undefined);
-  const addVisible = __ref<Value>(undefined);
-  const messageShowLoad = __ref<Value>(undefined);
-  const videoList = __ref<Value>(undefined);
-  const analysisModelList = __ref<Value>(undefined);
-  const loadingAnalysisModels = __ref<Value>(undefined);
-  const savingEditVideo = __ref<Value>(undefined);
-  const editAnalysisModels = __ref<Value>(undefined);
-  const editUuid = __ref<Value>(undefined);
-  const IsRecord = __ref<Value>(undefined);
-  const localCameraVisible = __ref<Value>(undefined);
-  const loadingLocalCameras = __ref<Value>(undefined);
-  const addingLocalCamera = __ref<Value>(undefined);
-  const localCameraList = __ref<Value>(undefined);
-  const selectedLocalDevice = __ref<Value>(undefined);
-  const localCameraNameEdited = __ref<Value>(undefined);
-  const localRecordEnabled = __ref<Value>(undefined);
-  const localResolutionOptions = __ref<Value>(undefined);
-  const localCameraColumns = __ref<Value>(undefined);
-  const columns = __ref<Value>(undefined);
-  const pagination = __ref<Value>(undefined);
-  const videoServer = __computed(() => __vuex.state["setting"]["videoServer"]);
-  const enabledAnalysisModels = __computed(function () {
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_AddForm: DynamicValue = __ref(null);
+  const __form_ref_EditForm: DynamicValue = __ref(null);
+  const __form_ref_localCameraForm: DynamicValue = __ref(null);
+  const AddForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, Value>;
+  const EditForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
+  const localCameraForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_localCameraForm }) as unknown as Record<string, Value>;
+  const editVisible: DynamicValue = __ref<Value>(undefined);
+  const radioValue: DynamicValue = __ref<Value>(undefined);
+  const visible: DynamicValue = __ref<Value>(undefined);
+  const addVisible: DynamicValue = __ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const videoList: DynamicValue = __ref<Value>(undefined);
+  const analysisModelList: DynamicValue = __ref<Value>(undefined);
+  const loadingAnalysisModels: DynamicValue = __ref<Value>(undefined);
+  const savingEditVideo: DynamicValue = __ref<Value>(undefined);
+  const editAnalysisModels: DynamicValue = __ref<Value>(undefined);
+  const editUuid: DynamicValue = __ref<Value>(undefined);
+  const IsRecord: DynamicValue = __ref<Value>(undefined);
+  const localCameraVisible: DynamicValue = __ref<Value>(undefined);
+  const loadingLocalCameras: DynamicValue = __ref<Value>(undefined);
+  const addingLocalCamera: DynamicValue = __ref<Value>(undefined);
+  const localCameraList: DynamicValue = __ref<Value>(undefined);
+  const selectedLocalDevice: DynamicValue = __ref<Value>(undefined);
+  const localCameraNameEdited: DynamicValue = __ref<Value>(undefined);
+  const localRecordEnabled: DynamicValue = __ref<Value>(undefined);
+  const localResolutionOptions: DynamicValue = __ref<Value>(undefined);
+  const localCameraColumns: DynamicValue = __ref<Value>(undefined);
+  const columns: DynamicValue = __ref<Value>(undefined);
+  const pagination: DynamicValue = __ref<Value>(undefined);
+  const videoServer: DynamicValue = __computed(() => __vuex.state["setting"]["videoServer"]);
+  const enabledAnalysisModels: DynamicValue = __computed(function () {
     return __state.analysisModelList.filter(function (entryItem?: Value) {
       return entryItem.enabled;
     });
   });
-  function validateEditIp(fieldValue, itemValue: Value, fieldValue2) {
+  function validateEditIp(fieldValue?: DynamicValue, itemValue?: Value, fieldValue2?: DynamicValue) {
     (__state.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != itemValue && "" !== String(itemValue).trim() ? fieldValue2() : fieldValue2(new Error(__state.$t("configComponent.video.TableVideoIP") + " is required")) : fieldValue2();
   }
   function validateEditPort(fieldValue: Value, entryValue: Value, dataValue: Value) {
@@ -66,22 +66,22 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
   }
   function onGBEnableChange(optionValue: Value, inputValue: Value) {
     if (optionValue) {
-      var selectedValue = "edit" === inputValue ? __state.EditForm : __state.AddForm;
+      var selectedValue: DynamicValue = "edit" === inputValue ? __state.EditForm : __state.AddForm;
       selectedValue && selectedValue.getFieldValue && selectedValue.getFieldValue("GBCode") || __state.genGBCode(inputValue);
     }
   }
   function genGBCode(resultValue: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     systemApi.getGb28181Data().then(function (response?: Value) {
       if (response.data.code == 0 && response.data.result) {
-        var endpointMap = response.data.result.codePrefix || "";
+        var endpointMap: DynamicValue = response.data.result.codePrefix || "";
         if (endpointMap.length == 13) {
           var resultRecord: Value = {};
-          componentInstance.videoList.forEach(function (entryItem) {
+          componentInstance.videoList.forEach(function (entryItem?: DynamicValue) {
             entryItem.GBCode && (resultRecord[entryItem.GBCode] = true);
           });
-          for (var textPayload = "", numericValue = 0; numericValue < 50; numericValue++) {
-            var padStartValue = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
+          for (var textPayload: DynamicValue = "", numericValue: DynamicValue = 0; numericValue < 50; numericValue++) {
+            var padStartValue: DynamicValue = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
             if (!resultRecord[textPayload = endpointMap + padStartValue]) break;
           }
           ("edit" === resultValue ? componentInstance.EditForm : componentInstance.AddForm).setFieldsValue({
@@ -94,7 +94,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     });
   }
   function loadAnalysisModels() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
@@ -126,28 +126,28 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     }))();
   }
   function applyDefaultChannelModels() {
-    var componentInstance = __state,
-      derivedList = __state.enabledAnalysisModels.map(function (entryItem) {
+    var componentInstance: DynamicValue = __state,
+      derivedList: DynamicValue = __state.enabledAnalysisModels.map(function (entryItem?: DynamicValue) {
         return entryItem.name;
       });
-    __state.videoList.forEach(function (entryItem) {
+    __state.videoList.forEach(function (entryItem?: DynamicValue) {
       entryItem.AnalysisModelsConfigured || __setProperty(entryItem, "AnalysisModels", derivedList.slice());
     });
   }
   function updateChannelModelSelection(rowValue: Value, sliceValue: Value) {
     __setProperty(rowValue, "AnalysisModels", sliceValue.slice());
   }
-  function saveChannelModels(payloadValue: Value, fieldValue) {
-    var fieldValue2 = arguments,
-      componentInstance = __state;
+  function saveChannelModels(payloadValue: Value, fieldValue?: DynamicValue) {
+    var fieldValue2: DynamicValue = arguments,
+      componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return fieldValue = !(fieldValue2.length > 2 && void 0 !== fieldValue2[2]) || fieldValue2[2], fieldValue2 = new Set(componentInstance.enabledAnalysisModels.map(function (entryItem) {
+            return fieldValue = !(fieldValue2.length > 2 && void 0 !== fieldValue2[2]) || fieldValue2[2], fieldValue2 = new Set(componentInstance.enabledAnalysisModels.map(function (entryItem?: DynamicValue) {
               return entryItem.name;
-            })), fieldValue3 = (fieldValue || []).filter(function (entryItem) {
+            })), fieldValue3 = (fieldValue || []).filter(function (entryItem?: DynamicValue) {
               return fieldValue2.has(entryItem);
             }), loopCursor.prev = 3, loopCursor.next = 6, videoApi.videoAnalysisChannelModels({
               uuid: payloadValue,
@@ -158,7 +158,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
               loopCursor.next = 14;
               break;
             }
-            return (fieldValue5 = componentInstance.videoList.find(function (entryItem) {
+            return (fieldValue5 = componentInstance.videoList.find(function (entryItem?: DynamicValue) {
               return entryItem.uuid === payloadValue;
             })) && (__setProperty(fieldValue5, "AnalysisModels", fieldValue3.slice()), __setProperty(fieldValue5, "SavedAnalysisModels", fieldValue3.slice()), __setProperty(fieldValue5, "AnalysisModelsConfigured", true)), fieldValue && __message.success(componentInstance.$t("VideoAI.saveSuccess")), loopCursor.abrupt("return", true);
           case 14:
@@ -181,7 +181,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
   }
   function goToEdit(requestConfig: Value) {
     __state.editUuid = requestConfig.uuid;
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.editVisible = true;
     __state.loadAnalysisModels();
     __state.IsRecord = requestConfig.IsRecord;
@@ -203,9 +203,9 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     }, 500);
   }
   function editVideoAction() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.EditForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.EditForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
         if (componentInstance.EditForm.getFieldValue("GBEnable") && !componentInstance.EditForm.getFieldValue("GBCode")) return void __message.warning(componentInstance2.$t("configComponent.video.GBCodeRequired"), 3);
         componentInstance2.savingEditVideo = true;
@@ -226,8 +226,8 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
           }
         };
         videoApi.editVideo(uuidRecord).then(function () {
-          var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(response) {
-            return getTaskRuntime().wrap(function (loopCursor) {
+          var resolvedValue: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(response?: DynamicValue) {
+            return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
               for (;;) switch (loopCursor.prev = loopCursor.next) {
                 case 0:
                   if (response.data.code != 0) {
@@ -255,7 +255,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
               }
             }, resolveValue);
           }));
-          return function (fieldValue) {
+          return function (fieldValue?: DynamicValue) {
             return resolvedValue.apply(__state, arguments as Value);
           };
         }()).catch(function () {
@@ -267,9 +267,9 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     });
   }
   function AddVideoAction() {
-    var componentInstance = __state,
-      componentInstance2 = __state;
-    __state.AddForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state,
+      componentInstance2: DynamicValue = __state;
+    __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
         if (componentInstance.AddForm.getFieldValue("GBEnable") && !componentInstance.AddForm.getFieldValue("GBCode")) return void __message.warning(componentInstance.$t("configComponent.video.GBCodeRequired"), 3);
         var entityRecord: Record<string, Value> = {
@@ -285,19 +285,19 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
           GBEnable: componentInstance.AddForm.getFieldValue("GBEnable") ? 1 : 0,
           GBCodec: componentInstance.AddForm.getFieldValue("GBCodec") || "h264"
         };
-        videoApi.addVideo(entityRecord).then(function (response) {
+        videoApi.addVideo(entityRecord).then(function (response?: DynamicValue) {
           response.data.code == 0 ? (componentInstance2.getSystemVideoList(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
         });
       }
     });
   }
   function getSystemVideoList() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     componentInstance.messageShowLoad = true;
     componentInstance.videoList = [];
-    videoApi.getVideoList().then(function (response) {
+    videoApi.getVideoList().then(function (response?: DynamicValue) {
       if (null != response.data.list) {
-        for (var resultRecord = {}, numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        for (var resultRecord: DynamicValue = {}, numericValue: DynamicValue = 0; numericValue < response.data.list.length; numericValue++) {
           resultRecord.key = response.data.list[numericValue].Uuid;
           resultRecord.ip = response.data.list[numericValue].Ip;
           resultRecord.Name = response.data.list[numericValue].Name;
@@ -317,7 +317,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
           resultRecord.isLocalCamera = (response.data.list[numericValue].StreamURL || "").indexOf("localcam://") === 0;
           resultRecord.AnalysisModelsConfigured = !!response.data.list[numericValue].AnalysisModelsConfigured;
           resultRecord.SavedAnalysisModels = (response.data.list[numericValue].AnalysisModels || []).slice();
-          resultRecord.AnalysisModels = resultRecord.AnalysisModelsConfigured ? resultRecord.SavedAnalysisModels.slice() : componentInstance.enabledAnalysisModels.map(function (entryItem) {
+          resultRecord.AnalysisModels = resultRecord.AnalysisModelsConfigured ? resultRecord.SavedAnalysisModels.slice() : componentInstance.enabledAnalysisModels.map(function (entryItem?: DynamicValue) {
             return entryItem.name;
           });
           componentInstance.videoList.push(resultRecord);
@@ -326,15 +326,15 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
         componentInstance.applyDefaultChannelModels();
       }
       componentInstance.messageShowLoad = false;
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
     });
   }
   function showModal() {
     __state.visible = true;
   }
-  function selectVideo(fieldValue, fieldValue2, fieldValue3) {
-    var textPayload = "";
+  function selectVideo(fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue) {
+    var textPayload: DynamicValue = "";
     textPayload = fieldValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer, fieldValue2) : fieldValue2;
     __state.$emit("onSelectVideo", {
       type: fieldValue,
@@ -344,24 +344,24 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     });
     __state.visible = false;
   }
-  function delVideo(fieldValue) {
-    var componentInstance = __state,
-      uuidRecord = {
+  function delVideo(fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
+      uuidRecord: DynamicValue = {
         uuid: fieldValue
       };
-    videoApi.delVideo(uuidRecord).then(function (response) {
+    videoApi.delVideo(uuidRecord).then(function (response?: DynamicValue) {
       response.data.code == 0 ? (componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess"))) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
     });
   }
-  function StopOrStartVideo(fieldValue, fieldValue2) {
-    var componentInstance = __state,
-      uuidRecord = {
+  function StopOrStartVideo(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
+      uuidRecord: DynamicValue = {
         uuid: fieldValue2,
         data: {
           IsUsed: fieldValue
         }
       };
-    videoApi.setVideoStopOrStart(uuidRecord).then(function (response) {
+    videoApi.setVideoStopOrStart(uuidRecord).then(function (response?: DynamicValue) {
       response.data.code == 0 ? (componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("monitor.OptResultSuccess"))) : __message.success(componentInstance.$t("monitor.OptResultFailed"));
     });
   }
@@ -377,10 +377,10 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     __state.loadLocalCameras();
   }
   function loadLocalCameras() {
-    var cachedComponentState = __state;
+    var cachedComponentState: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return cachedComponentState.loadingLocalCameras = true, loopCursor.prev = 1, loopCursor.next = 4, videoApi.getLocalCameras();
@@ -401,7 +401,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
       }, resolveValue, null, [[1, 8, 11, 14]]);
     }))();
   }
-  function selectLocalDevice(recordItem) {
+  function selectLocalDevice(recordItem?: DynamicValue) {
     __state.selectedLocalDevice = recordItem;
     recordItem && !__state.localCameraNameEdited && __state.localCameraForm.setFieldsValue({
       name: recordItem.name || recordItem.id
@@ -410,8 +410,8 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
   function onLocalCameraNameChange() {
     __state.localCameraNameEdited = true;
   }
-  function selectLocalCameraRow(fieldValue) {
-    var componentInstance = __state;
+  function selectLocalCameraRow(fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state;
     return {
       on: {
         click: function () {
@@ -424,10 +424,10 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     return __state.selectedLocalDevice && __state.selectedLocalDevice.id === recordData.id ? "local-camera-row-selected" : "";
   }
   function addLocalCameraAction() {
-    var componentInstance = __state;
-    __state.selectedLocalDevice ? __state.localCameraForm.validateFields(function (fieldValue, recordItem?: Value) {
+    var componentInstance: DynamicValue = __state;
+    __state.selectedLocalDevice ? __state.localCameraForm.validateFields(function (fieldValue?: DynamicValue, recordItem?: Value) {
       if (!fieldValue) {
-        var derivedList = (recordItem.resolution || "640x480").split("x"),
+        var derivedList: DynamicValue = (recordItem.resolution || "640x480").split("x"),
           nameRecord: Record<string, Value> = {
             Name: recordItem.name,
             DeviceID: componentInstance.selectedLocalDevice.id,
@@ -439,7 +439,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
             RecordInter: recordItem.IsRecord && Number(recordItem.RecordInter) || 60
           };
         componentInstance.addingLocalCamera = true;
-        videoApi.addLocalCamera(nameRecord).then(function (response) {
+        videoApi.addLocalCamera(nameRecord).then(function (response?: DynamicValue) {
           response.data && response.data.code === 0 ? (componentInstance.localCameraVisible = false, componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("configComponent.video.LocalCameraAddSuccess"))) : __message.error(response.data && response.data.msg ? response.data.msg : componentInstance.$t("alarm.trigger.AddFailed"));
         }).catch(function () {
           __message.error(componentInstance.$t("alarm.trigger.AddFailed"));
@@ -449,13 +449,13 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
       }
     }) : __message.warning(__state.$t("configComponent.video.LocalCameraSelectDevice"));
   }
-  function setVideoRecord(recordInfo: Value, fieldValue) {
-    var componentInstance = __state;
+  function setVideoRecord(recordInfo: Value, fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state;
     videoApi.setVideoRecord({
       uuid: recordInfo.uuid,
       IsRecord: fieldValue,
       RecordInter: Number(recordInfo.RecordInter) || 60
-    }).then(function (response) {
+    }).then(function (response?: DynamicValue) {
       response.data && response.data.code === 0 ? (componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("monitor.OptResultSuccess"))) : __message.error(componentInstance.$t("monitor.OptResultFailed"));
     }).catch(function () {
       __message.error(componentInstance.$t("monitor.OptResultFailed"));
@@ -540,7 +540,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     setVideoRecord: setVideoRecord
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   editVisible.value = false;
   radioValue.value = 1;
@@ -661,7 +661,7 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     __state._justMounted = true;
   });
   __onActivated(function () {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state._justMounted ? __state._justMounted = false : __state.loadAnalysisModels().then(function () {
       return componentInstance.getSystemVideoList();
     });

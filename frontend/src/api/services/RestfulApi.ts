@@ -21,10 +21,10 @@ function addrestfulData(selectedValue?: DynamicValue) {
 function delrestfulData(rowValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDATADEL, request.httpMethods.POST, rowValue);
 }
-function editrestfulData(fieldValue) {
+function editrestfulData(fieldValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDATAEDIT, request.httpMethods.POST, fieldValue);
 }
-function getrestfulDataList(fieldValue) {
+function getrestfulDataList(fieldValue?: DynamicValue) {
   return request.request(routes.RESTFulMODELDATALIST, request.httpMethods.POST, fieldValue);
 }
 export { addrestfulModel };

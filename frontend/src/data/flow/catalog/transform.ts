@@ -1,5 +1,5 @@
 // Flow component definitions: transform category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "exprTransform",
   category: "transform",

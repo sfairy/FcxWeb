@@ -3,35 +3,35 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as routes from "@/constants/Routes";
-var handleAction: DynamicValue = function (fieldValue) {
+var handleAction: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  getCOMLIModelList = function (itemValue?: DynamicValue) {
+  getCOMLIModelList: DynamicValue = function (itemValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_LIST, request.httpMethods.POST, itemValue);
   },
-  delCOMLIModel = function (fieldValue) {
+  delCOMLIModel: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_DEL, request.httpMethods.POST, fieldValue);
   },
-  editCOMLIModel = function (fieldValue?: DynamicValue) {
+  editCOMLIModel: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.COMLI_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  addCOMLIData = function (entryValue?: DynamicValue) {
+  addCOMLIData: DynamicValue = function (entryValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  delCOMLIData = function (dataValue?: DynamicValue) {
+  delCOMLIData: DynamicValue = function (dataValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  editCOMLIData = function (optionValue?: DynamicValue) {
+  editCOMLIData: DynamicValue = function (optionValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  getCOMLIDataList = function (inputValue?: DynamicValue) {
+  getCOMLIDataList: DynamicValue = function (inputValue?: DynamicValue) {
     return request.request(routes.COMLI_DATA_LIST, request.httpMethods.POST, inputValue);
   };
 export { handleAction as addCOMLIModel };
-export { getCOMLIModelList as getCOMLIModelList };
-export { delCOMLIModel as delCOMLIModel };
-export { editCOMLIModel as editCOMLIModel };
-export { addCOMLIData as addCOMLIData };
-export { delCOMLIData as delCOMLIData };
-export { editCOMLIData as editCOMLIData };
-export { getCOMLIDataList as getCOMLIDataList };
+export { getCOMLIModelList };
+export { delCOMLIModel };
+export { editCOMLIModel };
+export { addCOMLIData };
+export { delCOMLIData };
+export { editCOMLIData };
+export { getCOMLIDataList };

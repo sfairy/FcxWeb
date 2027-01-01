@@ -1,5 +1,5 @@
 // Flow component definitions: iotSerial group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/serialControl",
   category: "github.com/rulego/rulego-components-iot/external/serial",

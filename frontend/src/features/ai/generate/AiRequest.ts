@@ -8,9 +8,9 @@ import * as scriptApi from "@/api/services/ScriptApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function loadDevices(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -21,9 +21,9 @@ export function loadDevices(this: DynamicValue) {
           fieldValue3 = fieldValue2 && Array.isArray(fieldValue2.list) ? fieldValue2.list : [];
           fieldValue4 = [];
           (fieldValue5 = function (this: DynamicValue, forEachValue?: DynamicValue) {
-            Array.isArray(forEachValue) && forEachValue.forEach(function (this: DynamicValue, entryItem) {
+            Array.isArray(forEachValue) && forEachValue.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
               if (entryItem) {
-                var selectedValue = Array.isArray(entryItem.children) ? entryItem.children : [];
+                var selectedValue: DynamicValue = Array.isArray(entryItem.children) ? entryItem.children : [];
                 selectedValue.length ? fieldValue5(selectedValue) : entryItem.key && fieldValue4.push({
                   value: entryItem.key,
                   label: entryItem.text || entryItem.key
@@ -49,9 +49,9 @@ export function loadDevices(this: DynamicValue) {
   }))();
 }
 export function loadDataPoints(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3;
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
@@ -65,11 +65,11 @@ export function loadDataPoints(this: DynamicValue) {
           loopCursor.prev = 5;
           fieldValue = [];
           fieldValue2 = getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-            var fieldValue, fieldValue2, fieldValue3, fieldValue4;
-            return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+            var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
+            return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
               for (;;) switch (loopCursor.prev = loopCursor.next) {
                 case 0:
-                  return fieldValue = componentInstance.selectedDevices[fieldValue3], fieldValue2 = (componentInstance.devices.filter(function (this: DynamicValue, entryItem) {
+                  return fieldValue = componentInstance.selectedDevices[fieldValue3], fieldValue2 = (componentInstance.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
                     return entryItem.value === fieldValue;
                   })[0] || {}).label || "", loopCursor.next = 4, monitorApi.getDeviceModelDataList({
                     SelectDevice: [fieldValue],
@@ -78,10 +78,10 @@ export function loadDataPoints(this: DynamicValue) {
                 case 4:
                   fieldValue3 = loopCursor.sent;
                   fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3;
-                  (fieldValue4 && Array.isArray(fieldValue4.list) ? fieldValue4.list : []).forEach(function (this: DynamicValue, entryItem) {
-                    (entryItem && Array.isArray(entryItem.DataList) ? entryItem.DataList : []).forEach(function (this: DynamicValue, entryItem) {
+                  (fieldValue4 && Array.isArray(fieldValue4.list) ? fieldValue4.list : []).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+                    (entryItem && Array.isArray(entryItem.DataList) ? entryItem.DataList : []).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
                       if (entryItem && entryItem.uuid) {
-                        var selectedValue = entryItem.name || entryItem.uuid;
+                        var selectedValue: DynamicValue = entryItem.name || entryItem.uuid;
                         fieldValue.push({
                           value: entryItem.uuid,
                           label: fieldValue2 ? fieldValue2 + " · " + selectedValue : selectedValue,
@@ -130,8 +130,8 @@ export function loadDataPoints(this: DynamicValue) {
 }
 export function fetchDataSources(this: DynamicValue) {
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.next = 3, aiApi.aiScriptDataSources();
@@ -157,10 +157,10 @@ export function fetchDataSources(this: DynamicValue) {
   }))();
 }
 export function fetchFlowContext(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return fieldValue = {
@@ -168,8 +168,8 @@ export function fetchFlowContext(this: DynamicValue) {
             dataSources: []
           }, loopCursor.next = 3, Promise.allSettled([flowApi.flowComponents(), componentInstance.fetchDataSources()]);
         case 3:
-          return "fulfilled" === (fieldValue2 = loopCursor.sent)[0].status && (fieldValue3 = fieldValue2[0].value, fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3, fieldValue5 = fieldValue4 && Array.isArray(fieldValue4.data) ? fieldValue4.data : [], fieldValue.components = fieldValue5.map(function (this: DynamicValue, entryItem) {
-            var entityRecord = {
+          return "fulfilled" === (fieldValue2 = loopCursor.sent)[0].status && (fieldValue3 = fieldValue2[0].value, fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3, fieldValue5 = fieldValue4 && Array.isArray(fieldValue4.data) ? fieldValue4.data : [], fieldValue.components = fieldValue5.map(function (this: DynamicValue, entryItem?: DynamicValue) {
+            var entityRecord: DynamicValue = {
               type: entryItem.type,
               label: entryItem.labelCn || entryItem.label || entryItem.type,
               description: entryItem.descCn || entryItem.desc || "",
@@ -179,7 +179,7 @@ export function fetchFlowContext(this: DynamicValue) {
               unsafe: Boolean(entryItem.unsafe),
               notInput: Boolean(entryItem.notInput),
               notOutput: Boolean(entryItem.notOutput),
-              fields: (entryItem.fields || []).map(function (this: DynamicValue, entryItem) {
+              fields: (entryItem.fields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
                 return componentInstance.flowPromptField(entryItem);
               }),
               routerForm: entryItem.routerForm || entryItem.router || null
@@ -194,10 +194,10 @@ export function fetchFlowContext(this: DynamicValue) {
   }))();
 }
 export function generate(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.errorMsg = "", componentInstance.prompt.trim()) {
@@ -298,11 +298,11 @@ export function generate(this: DynamicValue) {
     }, resolveValue, null, [[13, 47, 50, 53]]);
   }))();
 }
-export function fetchDefaultPageId(this: DynamicValue, fieldValue) {
-  var componentInstance = this;
+export function fetchDefaultPageId(this: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.next = 3, displayModelApi.getDisplayModelLayerData({
@@ -326,9 +326,9 @@ export function fetchDefaultPageId(this: DynamicValue, fieldValue) {
   }))();
 }
 export function saveScript(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.rawResult.trim()) {

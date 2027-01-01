@@ -23,17 +23,17 @@ function makeDraggable(el: DraggableElement) {
     target: null
   };
 
-  const onMouseDown = (event: MouseEvent) => {
-    const target = event.target as HTMLElement | null;
-    const header = target?.closest(".ant-modal-header, .ant-drawer-header") as HTMLElement | null;
-    const container = el.closest(".ant-modal-content, .ant-modal, .ant-drawer-content-wrapper") as HTMLElement | null;
+  const onMouseDown: DynamicValue = (event: MouseEvent) => {
+    const target: DynamicValue = event.target as HTMLElement | null;
+    const header: DynamicValue = target?.closest(".ant-modal-header, .ant-drawer-header") as HTMLElement | null;
+    const container: DynamicValue = el.closest(".ant-modal-content, .ant-modal, .ant-drawer-content-wrapper") as HTMLElement | null;
     if (!header || !container) return;
     if ((event.target as HTMLElement).closest(".ant-modal-close, .ant-drawer-close, button")) return;
     state.dragging = true;
     state.target = container;
     state.startX = event.clientX;
     state.startY = event.clientY;
-    const rect = container.getBoundingClientRect();
+    const rect: DynamicValue = container.getBoundingClientRect();
     state.left = rect.left;
     state.top = rect.top;
     container.style.position = "fixed";
@@ -43,15 +43,15 @@ function makeDraggable(el: DraggableElement) {
     event.preventDefault();
   };
 
-  const onMouseMove = (event: MouseEvent) => {
+  const onMouseMove: DynamicValue = (event: MouseEvent) => {
     if (!state.dragging || !state.target) return;
-    const dx = event.clientX - state.startX;
-    const dy = event.clientY - state.startY;
+    const dx: DynamicValue = event.clientX - state.startX;
+    const dy: DynamicValue = event.clientY - state.startY;
     state.target.style.left = state.left + dx + "px";
     state.target.style.top = state.top + dy + "px";
   };
 
-  const onMouseUp = () => {
+  const onMouseUp: DynamicValue = () => {
     state.dragging = false;
     state.target = null;
   };
@@ -68,10 +68,10 @@ function makeDraggable(el: DraggableElement) {
 }
 
 export const dragModalDirective: Directive = {
-  mounted(el) {
+  mounted(el?: DynamicValue) {
     makeDraggable(el as DraggableElement);
   },
-  unmounted(el) {
+  unmounted(el?: DynamicValue) {
     (el as DraggableElement).__fcxwebDragCleanup?.();
   }
 };

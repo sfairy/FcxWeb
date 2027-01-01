@@ -6,11 +6,11 @@ function alarmTriggerAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.ALARMTRIGGERADD, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerAdd };
-function alarmTriggerEdit(payloadData) {
+function alarmTriggerEdit(payloadData?: DynamicValue) {
   return request.request(ROUTES.ALARMTRIGGEREDIT, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerEdit };
-function alarmTriggerDel(payloadData) {
+function alarmTriggerDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.ALARMTRIGGERDEL, request.httpMethods.POST, payloadData);
 }
 export { alarmTriggerDel };
@@ -18,15 +18,15 @@ function getAlarmTriggerList() {
   return request.request(ROUTES.ALARMTRIGGERLIST, request.httpMethods.POST);
 }
 export { getAlarmTriggerList };
-function getCurrentAlarmList(payloadData) {
+function getCurrentAlarmList(payloadData?: DynamicValue) {
   return request.request(ROUTES.CURRENTALARMLIST, request.httpMethods.POST, payloadData);
 }
 export { getCurrentAlarmList };
-function alarmOpt(payloadData) {
+function alarmOpt(payloadData?: DynamicValue) {
   return request.request(ROUTES.UPDATECURRENTALARM, request.httpMethods.POST, payloadData);
 }
 export { alarmOpt };
-function alarmShieldList(payloadData) {
+function alarmShieldList(payloadData?: DynamicValue) {
   return request.request(ROUTES.SHIELDALARMLIST, request.httpMethods.POST, payloadData);
 }
 export { alarmShieldList };

@@ -6,7 +6,7 @@ class EventBus {
 
   $on(event: string, handler: Handler): void {
     if (!event || typeof handler !== "function") return;
-    let set = this.listeners.get(event);
+    let set: DynamicValue = this.listeners.get(event);
     if (!set) {
       set = new Set();
       this.listeners.set(event, set);
@@ -40,7 +40,7 @@ class EventBus {
   emit(event: string, ...args: DynamicValue[]): void { this.$emit(event, ...args); }
 
   $emit(event: string, ...args: DynamicValue[]): void {
-    const set = this.listeners.get(event);
+    const set: DynamicValue = this.listeners.get(event);
     if (!set) return;
     for (const handler of [...set]) {
       try {
@@ -52,5 +52,5 @@ class EventBus {
   }
 }
 
-export const eventBus = new EventBus();
+export const eventBus: DynamicValue = new EventBus();
 export default eventBus;

@@ -154,17 +154,17 @@ func iec104APCU(payloadBytes []byte) (iec104APDU, int, error) {
 		return iec104APDU{}, 0, errIEC104ShortAPDU
 	}
 	ctrl := payloadBytes[2:6]
-	currentFieldValue := uint32(ctrl[0]) | uint32(ctrl[1])<<8 | uint32(ctrl[2])<<16 | uint32(ctrl[3])<<24
+	controlWord := uint32(ctrl[0]) | uint32(ctrl[1])<<8 | uint32(ctrl[2])<<16 | uint32(ctrl[3])<<24
 	var iec104APDU2 iec104APDU
 	iec104APDU2.Len = numberValue
 	switch {
 	case ctrl[0]&0x01 == 0: // I 格式
 		iec104APDU2.Kind = 'I'
-		iec104APDU2.Snd = uint16((currentFieldValue >> 17) & 0x7FFF)
-		iec104APDU2.Rcv = uint16((currentFieldValue >> 1) & 0x7FFF)
+		iec104APDU2.Snd = uint16((controlWord >> 17) & 0x7FFF)
+		iec104APDU2.Rcv = uint16((controlWord >> 1) & 0x7FFF)
 	case ctrl[0]&0x03 == 0x01: // S 格式
 		iec104APDU2.Kind = 'S'
-		iec104APDU2.Rcv = uint16((currentFieldValue >> 1) & 0x7FFF)
+		iec104APDU2.Rcv = uint16((controlWord >> 1) & 0x7FFF)
 	default: // U 格式
 		iec104APDU2.Kind = 'U'
 		iec104APDU2.U = ctrl[0]

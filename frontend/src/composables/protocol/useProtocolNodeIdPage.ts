@@ -30,36 +30,36 @@ interface TableColumn extends ProtocolColumnConfig {
 }
 
 export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
-  const route = useRoute();
-  const router = useRouter();
+  const route: DynamicValue = useRoute();
+  const router: DynamicValue = useRouter();
   const { t } = useI18nLocale();
 
-  const formRef = ref<FormExpose | null>(null);
-  const form = reactive<Record<string, ProtocolFormValue>>({});
-  const rows = ref<ProtocolRecord[]>([]);
-  const loading = ref(false);
-  const drawerVisible = ref(false);
-  const isEdit = ref(false);
-  const editingKey = ref<string | undefined>(undefined);
-  const alarmStatus = ref(0);
-  const recordStatus = ref(0);
-  const dataRecordType = ref(0);
-  const searchText = ref("");
-  const searchedColumn = ref("");
-  const searchInput = ref<{ focus?: () => void } | null>(null);
-  const templateData = ref<ProtocolTemplateOption[]>([]);
-  const templateKeyword = ref("");
+  const formRef: DynamicValue = ref<FormExpose | null>(null);
+  const form: DynamicValue = reactive<Record<string, ProtocolFormValue>>({});
+  const rows: DynamicValue = ref<ProtocolRecord[]>([]);
+  const loading: DynamicValue = ref(false);
+  const drawerVisible: DynamicValue = ref(false);
+  const isEdit: DynamicValue = ref(false);
+  const editingKey: DynamicValue = ref<string | undefined>(undefined);
+  const alarmStatus: DynamicValue = ref(0);
+  const recordStatus: DynamicValue = ref(0);
+  const dataRecordType: DynamicValue = ref(0);
+  const searchText: DynamicValue = ref("");
+  const searchedColumn: DynamicValue = ref("");
+  const searchInput: DynamicValue = ref<{ focus?: () => void } | null>(null);
+  const templateData: DynamicValue = ref<ProtocolTemplateOption[]>([]);
+  const templateKeyword: DynamicValue = ref("");
 
-  const pagination = { pageSize: 15, showSizeChanger: true };
-  const uid = computed(() => String(route.params.uid ?? ""));
-  const localUpgradeUrl = computed(() => `${routes.LOCALUPGATEDATAMODEL}/${uid.value}`);
-  const nodeImportUrl = computed(() =>
+  const pagination: DynamicValue = { pageSize: 15, showSizeChanger: true };
+  const uid: DynamicValue = computed(() => String(route.params.uid ?? ""));
+  const localUpgradeUrl: DynamicValue = computed(() => `${routes.LOCALUPGATEDATAMODEL}/${uid.value}`);
+  const nodeImportUrl: DynamicValue = computed(() =>
     config.nodeImport ? `${config.nodeImport.routePath}/${uid.value}` : ""
   );
 
-  const tableColumns = computed<TableColumn[]>(() =>
-    config.columns.map((column) => {
-      const title = t(column.titleKey);
+  const tableColumns: DynamicValue = computed<TableColumn[]>(() =>
+    config.columns.map((column?: DynamicValue) => {
+      const title: DynamicValue = t(column.titleKey);
       const built: TableColumn = {
         ...column,
         title,
@@ -88,7 +88,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function clearForm() {
-    Object.keys(form).forEach((key) => {
+    Object.keys(form).forEach((key?: DynamicValue) => {
       delete form[key];
     });
   }
@@ -115,10 +115,10 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function onTemplateNameChange(value: unknown) {
-    const name = String(value ?? "");
-    const matched =
-      templateData.value.find((item) => String(item.name) === name) ||
-      templateData.value.find((item) => name && String(item.name).includes(name));
+    const name: DynamicValue = String(value ?? "");
+    const matched: DynamicValue =
+      templateData.value.find((item?: DynamicValue) => String(item.name) === name) ||
+      templateData.value.find((item?: DynamicValue) => name && String(item.name).includes(name));
     if (!matched) return;
     form.Identifier = matched.code;
     form.NodeIDDataType = String(matched.type).toLowerCase() === "float" ? "3" : "1";
@@ -126,9 +126,9 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function onTemplateSourceOptions() {
-    const keyword = templateKeyword.value;
-    const source = keyword
-      ? templateData.value.filter((item) => String(item.name ?? "").includes(keyword))
+    const keyword: DynamicValue = templateKeyword.value;
+    const source: DynamicValue = keyword
+      ? templateData.value.filter((item?: DynamicValue) => String(item.name ?? "").includes(keyword))
       : templateData.value;
     return source;
   }
@@ -139,21 +139,21 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function onTemplatePopupScroll(event: Event) {
-    const target = event.target as HTMLElement | null;
+    const target: DynamicValue = event.target as HTMLElement | null;
     if (!target) return;
-    const nearBottom = target.scrollHeight - target.scrollTop < target.clientHeight + 5;
+    const nearBottom: DynamicValue = target.scrollHeight - target.scrollTop < target.clientHeight + 5;
     if (!nearBottom) return;
-    const source = onTemplateSourceOptions();
+    const source: DynamicValue = onTemplateSourceOptions();
     if (visibleTemplateCount.value >= source.length) return;
     visibleTemplateCount.value = Math.min(source.length, visibleTemplateCount.value + 100);
   }
 
-  const visibleTemplateCount = ref(100);
+  const visibleTemplateCount: DynamicValue = ref(100);
 
-  const templateOptions = computed(() => onTemplateSourceOptions().slice(0, visibleTemplateCount.value));
+  const templateOptions: DynamicValue = computed(() => onTemplateSourceOptions().slice(0, visibleTemplateCount.value));
 
   function fieldRules(field: ProtocolFormField) {
-    const messageText = t(field.messageKey || field.labelKey);
+    const messageText: DynamicValue = t(field.messageKey || field.labelKey);
     if (field.noSpecialCharacters) {
       return [
         {
@@ -166,8 +166,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
             callback: (error?: Error) => void
           ) => {
             if (value !== null && value !== undefined && value !== "") {
-              const first = value.charAt(0);
-              const invalid =
+              const first: DynamicValue = value.charAt(0);
+              const invalid: DynamicValue =
                 /[~!@#$%^&*<>|'-]/gi.test(value) ||
                 value.indexOf(" ") !== -1 ||
                 (!isNaN(parseFloat(first)) && isFinite(Number(first)));
@@ -215,14 +215,14 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function highlightParts(value: string) {
-    const needle = searchText.value;
+    const needle: DynamicValue = searchText.value;
     if (!needle) return [{ text: value, match: false }];
-    const lowerValue = value.toLowerCase();
-    const lowerNeedle = needle.toLowerCase();
+    const lowerValue: DynamicValue = value.toLowerCase();
+    const lowerNeedle: DynamicValue = needle.toLowerCase();
     const parts: Array<{ text: string; match: boolean }> = [];
-    let cursor = 0;
+    let cursor: DynamicValue = 0;
     while (cursor < value.length) {
-      const index = lowerValue.indexOf(lowerNeedle, cursor);
+      const index: DynamicValue = lowerValue.indexOf(lowerNeedle, cursor);
       if (index === -1) {
         parts.push({ text: value.slice(cursor), match: false });
         break;
@@ -255,14 +255,14 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function handleExport() {
-    const exportRows = rows.value.map((record) => {
+    const exportRows: DynamicValue = rows.value.map((record?: DynamicValue) => {
       const mapped: Record<string, unknown> = {};
       for (const header of Object.keys(config.exportFields)) {
-        const spec = config.exportFields[header];
+        const spec: DynamicValue = config.exportFields[header];
         if (typeof spec === "string") {
           mapped[header] = record[spec];
         } else {
-          const raw = record[spec.field];
+          const raw: DynamicValue = record[spec.field];
           mapped[header] = spec.callback ? spec.callback(raw) : raw;
         }
       }
@@ -285,8 +285,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function nodeidImport(file: { file?: { status?: string; response?: Record<string, unknown>; name?: string } }) {
-    const status = file?.file?.status;
-    const response = file?.file?.response;
+    const status: DynamicValue = file?.file?.status;
+    const response: DynamicValue = file?.file?.response;
     loading.value = true;
     if (status === "done") {
       message.destroy();
@@ -305,7 +305,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   function localUpgradeCharge(file: { file?: { status?: string; response?: Record<string, unknown>; name?: string } }) {
     loading.value = true;
     if (file?.file?.status === "done") {
-      const response = file.file.response;
+      const response: DynamicValue = file.file.response;
       message.destroy();
       if (response && Number(response.Code) === 0) {
         message.success(`${file.file.name ?? ""} ${t("dataModel.importSuccess")}`);
@@ -337,10 +337,10 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
     isEdit.value = true;
     editingKey.value = record.uuid;
     resetForm();
-    const alarm = parseInt(String(record.alarm ?? 0), 10) || 0;
-    const recordFlag = parseInt(String(record.record ?? 0), 10) || 0;
-    const recordType = parseInt(String(record.RecordType ?? 0), 10) || 0;
-    const recordInterval =
+    const alarm: DynamicValue = parseInt(String(record.alarm ?? 0), 10) || 0;
+    const recordFlag: DynamicValue = parseInt(String(record.record ?? 0), 10) || 0;
+    const recordType: DynamicValue = parseInt(String(record.RecordType ?? 0), 10) || 0;
+    const recordInterval: DynamicValue =
       record.recordInterval === undefined || Number(record.recordInterval) === 0
         ? 1
         : Number(record.recordInterval);
@@ -385,8 +385,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function buildBasePayload() {
-    const protocolFields = config.payloadBeforeAuth(form);
-    const extraTypeFields = config.payloadAfterType ? config.payloadAfterType(form) : {};
+    const protocolFields: DynamicValue = config.payloadBeforeAuth(form);
+    const extraTypeFields: DynamicValue = config.payloadAfterType ? config.payloadAfterType(form) : {};
     return {
       ...protocolFields,
       ...extraTypeFields,
@@ -404,7 +404,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   async function addNode() {
     if (!(await validateForm())) return;
     loading.value = true;
-    const base = buildBasePayload();
+    const base: DynamicValue = buildBasePayload();
     const data: Record<string, unknown> = {
       muid: uid.value,
       modeltype: config.modelType,
@@ -418,8 +418,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
     };
     if (config.payloadRecordExtra) Object.assign(data, config.payloadRecordExtra(form));
     try {
-      const response = await config.api.add(data);
-      const code = responseData(response).code;
+      const response: DynamicValue = await config.api.add(data);
+      const code: DynamicValue = responseData(response).code;
       if (code === 2002) {
         drawerVisible.value = false;
         message.success(t("dataModel.saveSuccess"));
@@ -452,7 +452,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
       if (config.payloadRecordExtra) Object.assign(data, config.payloadRecordExtra(form));
     }
     try {
-      const response = await config.api.edit({
+      const response: DynamicValue = await config.api.edit({
         uuid: editingKey.value,
         muid: uid.value,
         data
@@ -472,7 +472,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function deleteRecord(uuid: string | undefined, muid: string | undefined) {
-    config.api.del({ uuid, muid }).then((response) => {
+    config.api.del({ uuid, muid }).then((response?: DynamicValue) => {
       if (responseData(response).code === 200) {
         message.success(t("dataModel.deleteSuccess"));
         loadList();
@@ -491,7 +491,7 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   }
 
   function zoneLabel(value: unknown): string {
-    const zone = config.zoneLabels?.find((item) => item.value === String(value));
+    const zone: DynamicValue = config.zoneLabels?.find((item?: DynamicValue) => item.value === String(value));
     return zone ? t(zone.labelKey) : String(value ?? "");
   }
 
@@ -500,8 +500,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
     drawerVisible.value = false;
     rows.value = [];
     try {
-      const response = await config.api.list({ muid: uid.value });
-      const data = responseData(response);
+      const response: DynamicValue = await config.api.list({ muid: uid.value });
+      const data: DynamicValue = responseData(response);
       if (data.code === 0) {
         rows.value = Array.isArray(data.list) ? data.list : [];
       }
@@ -515,8 +515,8 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
   async function loadTemplates() {
     if (!config.templateSelect) return;
     try {
-      const response = await config.templateSelect.load();
-      const data = responseData(response);
+      const response: DynamicValue = await config.templateSelect.load();
+      const data: DynamicValue = responseData(response);
       if (data.code === 0 && Array.isArray(data.list)) {
         templateData.value = data.list as unknown as ProtocolTemplateOption[];
       }

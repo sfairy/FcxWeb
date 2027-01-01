@@ -21,10 +21,10 @@ function addVirtualDeviceData(selectedValue?: DynamicValue) {
 function delVirtualDeviceData(rowValue?: DynamicValue) {
   return request.request(routes.VIRTUALDEVICEMODELDATADEL, request.httpMethods.POST, rowValue);
 }
-function editVirtualDeviceData(fieldValue) {
+function editVirtualDeviceData(fieldValue?: DynamicValue) {
   return request.request(routes.VIRTUALDEVICEMODELDATAEDIT, request.httpMethods.POST, fieldValue);
 }
-function getVirtualDeviceDataList(fieldValue) {
+function getVirtualDeviceDataList(fieldValue?: DynamicValue) {
   return request.request(routes.VIRTUALDEVICEMODELDATALIST, request.httpMethods.POST, fieldValue);
 }
 export { addVirtualDeviceModel };

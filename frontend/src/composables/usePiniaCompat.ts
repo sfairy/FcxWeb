@@ -26,16 +26,16 @@ function getStore(ns: StoreKey) {
 
 function resolveAction(ns: StoreKey, key: string) {
   if (ns === "permission" && key === "setVariant") {
-    const permission = usePermissionStore();
+    const permission: DynamicValue = usePermissionStore();
     return (variant: DynamicValue) => permission.loadVariant(variant);
   }
-  const store = getStore(ns) as DynamicValue;
+  const store: DynamicValue = getStore(ns) as DynamicValue;
   if (typeof store[key] === "function") return store[key].bind(store);
   return () => undefined;
 }
 
 function resolveStateValue(ns: StoreKey, key: string): DynamicValue {
-  const store = getStore(ns) as DynamicValue;
+  const store: DynamicValue = getStore(ns) as DynamicValue;
   if (ns === "project") {
     if (key === "projects") return store.list || [];
     if (key === "currentProject") return store.uuid || "";
@@ -44,7 +44,7 @@ function resolveStateValue(ns: StoreKey, key: string): DynamicValue {
 }
 
 function resolveGetterValue(ns: StoreKey, key: string): DynamicValue {
-  const store = getStore(ns) as DynamicValue;
+  const store: DynamicValue = getStore(ns) as DynamicValue;
   if (ns === "account") {
     if (key === "user") return store.user || {};
     if (key === "roles") return store.roles || [];
@@ -58,20 +58,20 @@ function resolveGetterValue(ns: StoreKey, key: string): DynamicValue {
 }
 
 export function createPiniaCompat() {
-  const stateProxy = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
-  const gettersProxy = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
+  const stateProxy: DynamicValue = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
+  const gettersProxy: DynamicValue = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
 
   // Proxy object resolved lazily via computed getters
   const storeProxy: Record<string, DynamicValue> = {};
-  const state = new Proxy(stateProxy, {
-    get(_target, prop) {
+  const state: DynamicValue = new Proxy(stateProxy, {
+    get(_target?: DynamicValue, prop?: DynamicValue) {
       if (typeof prop !== "string") return undefined;
       const [rawNs, key] = prop.includes("/") ? prop.split("/") : [prop, undefined];
       if (key) return resolveStateValue(rawNs as StoreKey, key);
       return new Proxy(
         {},
         {
-          get(_t, k) {
+          get(_t?: DynamicValue, k?: DynamicValue) {
             if (typeof k !== "string") return undefined;
             return resolveStateValue(rawNs as StoreKey, k);
           }
@@ -86,8 +86,8 @@ export function createPiniaCompat() {
     }
   });
 
-  const getters = new Proxy(gettersProxy, {
-    get(_target, prop) {
+  const getters: DynamicValue = new Proxy(gettersProxy, {
+    get(_target?: DynamicValue, prop?: DynamicValue) {
       if (typeof prop !== "string") return undefined;
       const [rawNs, key] = prop.includes("/") ? prop.split("/") : ["setting", prop];
       return resolveGetterValue(rawNs as StoreKey, key);
@@ -97,7 +97,7 @@ export function createPiniaCompat() {
   function dispatch(type: string, payload?: DynamicValue) {
     const [ns, key] = type.split("/");
     if (!ns || !key) return Promise.resolve(undefined);
-    const fn = resolveAction(ns as StoreKey, key);
+    const fn: DynamicValue = resolveAction(ns as StoreKey, key);
     try {
       return Promise.resolve(fn(payload));
     } catch (err) {
@@ -109,7 +109,7 @@ export function createPiniaCompat() {
     const [ns, key] = type.split("/");
     if (!ns || !key) return;
     try {
-      const fn = resolveAction(ns as StoreKey, key);
+      const fn: DynamicValue = resolveAction(ns as StoreKey, key);
       fn(payload);
     } catch {
 

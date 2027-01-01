@@ -31,9 +31,9 @@ type Value = ReturnType<typeof JSON.parse>;
 
 export function openDebug(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return componentInstance.debugVisible = true, componentInstance.debugTrace = "debug-".concat(Date.now()), componentInstance.debugStatus = "", componentInstance.debugEvents = [], componentInstance.debugResponse = null, componentInstance.clearDebugPlayback(), loopCursor.next = 8, componentInstance.refreshDebugInputs();
@@ -68,18 +68,18 @@ export function stopDebugRealtimeListener(this: Value) {
 
 export function handleDebugRealtimePush(this: Value, deviceUuidValue: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext,
-      selectedValue = deviceUuidValue && (deviceUuidValue.DeviceUuid || deviceUuidValue.deviceUuid),
-      selectedValue2 = deviceUuidValue && (deviceUuidValue.Data || deviceUuidValue.data);
+    var componentInstance: Value = __viewContext,
+      selectedValue: Value = deviceUuidValue && (deviceUuidValue.DeviceUuid || deviceUuidValue.deviceUuid),
+      selectedValue2: Value = deviceUuidValue && (deviceUuidValue.Data || deviceUuidValue.data);
     if (selectedValue && Array.isArray(selectedValue2) && __viewContext.debugInputs.length) {
-      var formatDateTimeValue = __viewContext.formatDateTime(new Date());
-      __viewContext.debugInputs = __viewContext.debugInputs.map(function (entryItem) {
+      var formatDateTimeValue: Value = __viewContext.formatDateTime(new Date());
+      __viewContext.debugInputs = __viewContext.debugInputs.map(function (entryItem?: Value) {
         if (entryItem.deviceUuid !== selectedValue) return entryItem;
-        var findValue = selectedValue2.find(function (entryItem) {
+        var findValue: Value = selectedValue2.find(function (entryItem?: Value) {
           return (entryItem && (entryItem.ModelDataUuid || entryItem.modelDataUuid || entryItem.Uuid || entryItem.uuid)) === entryItem.dataUuid || entryItem && (entryItem.Uuid === entryItem.dataUuid || entryItem.uuid === entryItem.dataUuid);
         });
         if (!findValue) return entryItem;
-        var selectedValue = Object.prototype.hasOwnProperty.call(findValue, "Value") ? findValue.Value : findValue.value;
+        var selectedValue: Value = Object.prototype.hasOwnProperty.call(findValue, "Value") ? findValue.Value : findValue.value;
         return mergeRecords(mergeRecords({}, entryItem), {}, {
           value: componentInstance.normalizeRealtimeValue(selectedValue),
           rawValue: selectedValue,
@@ -92,14 +92,14 @@ export function handleDebugRealtimePush(this: Value, deviceUuidValue: Value) {
   
 }
 
-export function handleDebugRealtimeAlarm(this: Value, deviceUuidValue) {
+export function handleDebugRealtimeAlarm(this: Value, deviceUuidValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext,
-      selectedValue = deviceUuidValue && (deviceUuidValue.DeviceUuid || deviceUuidValue.deviceUuid),
-      selectedValue2 = deviceUuidValue && (deviceUuidValue.ModelDataUuid || deviceUuidValue.modelDataUuid || deviceUuidValue.DataUuid || deviceUuidValue.dataUuid);
-    selectedValue && selectedValue2 && __viewContext.debugInputs.length && (__viewContext.debugInputs = __viewContext.debugInputs.map(function (entryItem) {
+    var componentInstance: Value = __viewContext,
+      selectedValue: Value = deviceUuidValue && (deviceUuidValue.DeviceUuid || deviceUuidValue.deviceUuid),
+      selectedValue2: Value = deviceUuidValue && (deviceUuidValue.ModelDataUuid || deviceUuidValue.modelDataUuid || deviceUuidValue.DataUuid || deviceUuidValue.dataUuid);
+    selectedValue && selectedValue2 && __viewContext.debugInputs.length && (__viewContext.debugInputs = __viewContext.debugInputs.map(function (entryItem?: Value) {
       if ("alarm" !== entryItem.sourceType || entryItem.deviceUuid !== selectedValue || entryItem.dataUuid !== selectedValue2) return entryItem;
-      var alarmDebugPayloadValue = componentInstance.alarmDebugPayload(deviceUuidValue, entryItem);
+      var alarmDebugPayloadValue: Value = componentInstance.alarmDebugPayload(deviceUuidValue, entryItem);
       return mergeRecords(mergeRecords({}, entryItem), {}, {
         deviceName: alarmDebugPayloadValue.deviceName || entryItem.deviceName,
         dataName: alarmDebugPayloadValue.dataName || entryItem.dataName,
@@ -114,14 +114,14 @@ export function handleDebugRealtimeAlarm(this: Value, deviceUuidValue) {
   
 }
 
-export function alarmDebugPayload(this: Value, fieldValue, dataUuidValue: Value, fieldValue2) {
+export function alarmDebugPayload(this: Value, fieldValue?: Value, dataUuidValue?: Value, fieldValue2?: Value) {
   const __viewContext: Value = this;
-    var handleAction = function (fieldValue, fieldValue2) {
-        var selectedValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
+    var handleAction: Value = function (fieldValue?: Value, fieldValue2?: Value) {
+        var selectedValue: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
         return fieldValue && Object.prototype.hasOwnProperty.call(fieldValue, fieldValue) ? fieldValue[fieldValue] : fieldValue && Object.prototype.hasOwnProperty.call(fieldValue, fieldValue2) ? fieldValue[fieldValue2] : selectedValue;
       },
-      computedValue = handleAction("ModelDataUuid", "modelDataUuid", handleAction("DataUuid", "dataUuid", dataUuidValue.dataUuid)),
-      computedValue2 = handleAction("RealValue", "realValue", null == fieldValue2 ? "" : fieldValue2);
+      computedValue: Value = handleAction("ModelDataUuid", "modelDataUuid", handleAction("DataUuid", "dataUuid", dataUuidValue.dataUuid)),
+      computedValue2: Value = handleAction("RealValue", "realValue", null == fieldValue2 ? "" : fieldValue2);
     return {
       deviceUuid: handleAction("DeviceUuid", "deviceUuid", dataUuidValue.deviceUuid),
       deviceName: handleAction("DeviceName", "deviceName", dataUuidValue.deviceName || ""),
@@ -140,15 +140,15 @@ export function alarmDebugPayload(this: Value, fieldValue, dataUuidValue: Value,
 
 export function debugInputBindings(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     if (!__viewContext.graph) return [];
-    var aiEmbeddingProviders = [];
-    return __viewContext.graph.getNodes().forEach(function (entryItem) {
-      var selectedValue = entryItem.getData() || {},
-        selectedValue2 = selectedValue.configuration || {},
-        selectedValue3 = Array.isArray(selectedValue2.dataUuids) ? selectedValue2.dataUuids : selectedValue2.dataUuid ? [selectedValue2.dataUuid] : [],
-        selectedValue4 = selectedValue.additionalInfo || {},
-        selectedValue5 = selectedValue4.deviceDataBinding || selectedValue4.deviceOutputBinding || {};
+    var aiEmbeddingProviders: Value = [];
+    return __viewContext.graph.getNodes().forEach(function (entryItem?: Value) {
+      var selectedValue: Value = entryItem.getData() || {},
+        selectedValue2: Value = selectedValue.configuration || {},
+        selectedValue3: Value = Array.isArray(selectedValue2.dataUuids) ? selectedValue2.dataUuids : selectedValue2.dataUuid ? [selectedValue2.dataUuid] : [],
+        selectedValue4: Value = selectedValue.additionalInfo || {},
+        selectedValue5: Value = selectedValue4.deviceDataBinding || selectedValue4.deviceOutputBinding || {};
       if (["fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/historyStats"].includes(selectedValue.type)) {
         if ((componentInstance.graph.getIncomingEdges(entryItem) || []).length || !selectedValue2.deviceUuid || !selectedValue3.filter(Boolean).length) return;
         aiEmbeddingProviders.push({
@@ -159,7 +159,7 @@ export function debugInputBindings(this: Value) {
           deviceName: selectedValue5.deviceName || "",
           dataUuid: selectedValue3.filter(Boolean)[0],
           dataUuids: selectedValue3.filter(Boolean),
-          dataName: (selectedValue5.dataPoints || []).map(function (entryItem) {
+          dataName: (selectedValue5.dataPoints || []).map(function (entryItem?: Value) {
             return entryItem && entryItem.dataName;
           }).filter(Boolean).join("、"),
           unit: "",
@@ -174,8 +174,8 @@ export function debugInputBindings(this: Value) {
         dataUuid: "device-status",
         dataName: componentInstance.$t("FlowManager.deviceStatusSource"),
         unit: ""
-      }) : ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/staleDetector"].includes(selectedValue.type) && selectedValue3.filter(Boolean).forEach(function (entryItem) {
-        var selectedValue = (selectedValue5.dataPoints || []).find(function (entryItem) {
+      }) : ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/staleDetector"].includes(selectedValue.type) && selectedValue3.filter(Boolean).forEach(function (entryItem?: Value) {
+        var selectedValue: Value = (selectedValue5.dataPoints || []).find(function (entryItem?: Value) {
           return entryItem && entryItem.dataUuid === entryItem;
         }) || {};
         aiEmbeddingProviders.push({
@@ -189,7 +189,7 @@ export function debugInputBindings(this: Value) {
           unit: selectedValue.unit || (selectedValue3.length === 1 ? selectedValue5.unit : "") || ""
         });
       });
-    }), aiEmbeddingProviders.filter(function (entryItem) {
+    }), aiEmbeddingProviders.filter(function (entryItem?: Value) {
       return entryItem.deviceUuid && entryItem.dataUuid;
     });
   
@@ -197,10 +197,10 @@ export function debugInputBindings(this: Value) {
 
 export function refreshDebugInputs(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12, fieldValue13;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value, fieldValue5: Value, fieldValue6: Value, fieldValue7: Value, fieldValue8: Value, fieldValue9: Value, fieldValue10: Value, fieldValue11: Value, fieldValue12: Value, fieldValue13: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (!componentInstance.debugInputLoading) {
@@ -221,14 +221,14 @@ export function refreshDebugInputs(this: Value) {
             }
             return loopCursor.next = 13, componentInstance.loadOutputDeviceTree();
           case 13:
-            return fieldValue3 = {}, fieldValue4 = fieldValue.filter(function (entryItem) {
+            return fieldValue3 = {}, fieldValue4 = fieldValue.filter(function (entryItem?: Value) {
               return ["device", "alarm"].includes(entryItem.sourceType);
-            }), loopCursor.next = 17, Promise.all(toArray(new Set(fieldValue4.map(function (entryItem) {
+            }), loopCursor.next = 17, Promise.all(toArray(new Set(fieldValue4.map(function (entryItem?: Value) {
               return entryItem.deviceUuid;
             }))).map(function () {
-              var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue6) {
-                var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
-                return getTaskRuntime().wrap(function (loopCursor) {
+              var resolvedValue: Value = runTask(getTaskRuntime().mark(function resolveValue(fieldValue6?: Value) {
+                var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value, fieldValue5: Value;
+                return getTaskRuntime().wrap(function (loopCursor?: Value) {
                   for (;;) switch (loopCursor.prev = loopCursor.next) {
                     case 0:
                       return fieldValue = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, fieldValue6), fieldValue2 = fieldValue && fieldValue.value || {}, loopCursor.prev = 2, loopCursor.next = 5, monitorApi.fetchMonitorRealData({
@@ -261,22 +261,22 @@ export function refreshDebugInputs(this: Value) {
                   }
                 }, resolveValue, null, [[2, 10]]);
               }));
-              return function (fieldValue) {
+              return function (fieldValue?: Value) {
                 return resolvedValue.apply(__viewContext, arguments as Value);
               };
             }()));
           case 17:
-            if (fieldValue5 = fieldValue.filter(function (entryItem) {
+            if (fieldValue5 = fieldValue.filter(function (entryItem?: Value) {
               return "alarm" === entryItem.sourceType;
             }), fieldValue6 = [], fieldValue7 = "", !fieldValue5.length) {
               loopCursor.next = 32;
               break;
             }
             return loopCursor.prev = 21, loopCursor.next = 24, alarmApi.getCurrentAlarmList({
-              deviceList: toArray(new Set(fieldValue5.map(function (entryItem) {
+              deviceList: toArray(new Set(fieldValue5.map(function (entryItem?: Value) {
                 return entryItem.deviceUuid;
               }))),
-              dataList: toArray(new Set(fieldValue5.map(function (entryItem) {
+              dataList: toArray(new Set(fieldValue5.map(function (entryItem?: Value) {
                 return entryItem.dataUuid;
               })))
             });
@@ -290,9 +290,9 @@ export function refreshDebugInputs(this: Value) {
             fieldValue9 = loopCursor.t0.response && loopCursor.t0.response.data;
             fieldValue7 = fieldValue9 && fieldValue9.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.alarmReadFailed");
           case 32:
-            componentInstance.debugInputs = fieldValue.map(function (entryItem) {
+            componentInstance.debugInputs = fieldValue.map(function (entryItem?: Value) {
               if (["historyData", "historyAlarm", "historyStats"].includes(entryItem.sourceType)) {
-                var findOutputDeviceValue = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, entryItem.deviceUuid);
+                var findOutputDeviceValue: Value = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, entryItem.deviceUuid);
                 return mergeRecords(mergeRecords({}, entryItem), {}, {
                   deviceName: entryItem.deviceName || findOutputDeviceValue && findOutputDeviceValue.text || entryItem.deviceUuid,
                   dataName: entryItem.dataName || componentInstance.$t("FlowManager.selectedDataPoints", {
@@ -307,9 +307,9 @@ export function refreshDebugInputs(this: Value) {
                 });
               }
               if (["status", "stale"].includes(entryItem.sourceType)) {
-                var findOutputDeviceValue2 = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, entryItem.deviceUuid),
-                  selectedValue = entryItem.deviceName || findOutputDeviceValue2 && findOutputDeviceValue2.text || entryItem.deviceUuid,
-                  selectedValue2 = "status" === entryItem.sourceType ? {
+                var findOutputDeviceValue2: Value = componentInstance.findOutputDevice(componentInstance.outputDeviceTree, entryItem.deviceUuid),
+                  selectedValue: Value = entryItem.deviceName || findOutputDeviceValue2 && findOutputDeviceValue2.text || entryItem.deviceUuid,
+                  selectedValue2: Value = "status" === entryItem.sourceType ? {
                     deviceUuid: entryItem.deviceUuid,
                     deviceName: selectedValue,
                     status: "online",
@@ -331,20 +331,20 @@ export function refreshDebugInputs(this: Value) {
                   error: ""
                 });
               }
-              var selectedValue3 = fieldValue3[entryItem.deviceUuid] || {
+              var selectedValue3: Value = fieldValue3[entryItem.deviceUuid] || {
                   data: []
                 },
-                selectedValue4 = selectedValue3.data.find(function (entryItem) {
+                selectedValue4: Value = selectedValue3.data.find(function (entryItem?: Value) {
                   return entryItem.mduid === entryItem.dataUuid || entryItem.uuid === entryItem.dataUuid || entryItem.ModelDataUuid === entryItem.dataUuid;
                 }) || null,
-                selectedValue5 = selectedValue4 && Object.prototype.hasOwnProperty.call(selectedValue4, "value") ? selectedValue4.value : selectedValue4 && selectedValue4.Value,
-                selectedValue6 = "alarm" === entryItem.sourceType && fieldValue6.find(function (entryItem) {
-                  var selectedValueTarget = entryItem.DeviceUuid || entryItem.deviceUuid,
-                    selectedValue = entryItem.ModelDataUuid || entryItem.modelDataUuid || entryItem.DataUuid || entryItem.dataUuid;
+                selectedValue5: Value = selectedValue4 && Object.prototype.hasOwnProperty.call(selectedValue4, "value") ? selectedValue4.value : selectedValue4 && selectedValue4.Value,
+                selectedValue6: Value = "alarm" === entryItem.sourceType && fieldValue6.find(function (entryItem?: Value) {
+                  var selectedValueTarget: Value = entryItem.DeviceUuid || entryItem.deviceUuid,
+                    selectedValue: Value = entryItem.ModelDataUuid || entryItem.modelDataUuid || entryItem.DataUuid || entryItem.dataUuid;
                   return selectedValueTarget === entryItem.deviceUuid && selectedValue === entryItem.dataUuid;
                 }) || null,
-                selectedValueSource = selectedValue6 ? componentInstance.alarmDebugPayload(selectedValue6, entryItem, selectedValue5) : null,
-                selectedValue7 = "alarm" === entryItem.sourceType ? Boolean(selectedValue6) : Boolean(selectedValue4);
+                selectedValueSource: Value = selectedValue6 ? componentInstance.alarmDebugPayload(selectedValue6, entryItem, selectedValue5) : null,
+                selectedValue7: Value = "alarm" === entryItem.sourceType ? Boolean(selectedValue6) : Boolean(selectedValue4);
               return mergeRecords(mergeRecords({}, entryItem), {}, {
                 deviceName: entryItem.deviceName || selectedValue3.device && selectedValue3.device.text || entryItem.deviceUuid,
                 dataName: selectedValue4 && (selectedValue4.name || selectedValue4.DataName) || entryItem.dataName || entryItem.dataUuid,
@@ -357,10 +357,10 @@ export function refreshDebugInputs(this: Value) {
                 error: "alarm" === entryItem.sourceType ? fieldValue7 || (selectedValue6 ? "" : componentInstance.$t("FlowManager.noActiveAlarm")) : selectedValue3.error || ""
               });
             });
-            fieldValue10 = componentInstance.debugInputs.find(function (entryItem) {
+            fieldValue10 = componentInstance.debugInputs.find(function (entryItem?: Value) {
               return entryItem.key === fieldValue2 && entryItem.available;
             });
-            fieldValue11 = componentInstance.debugInputs.find(function (entryItem) {
+            fieldValue11 = componentInstance.debugInputs.find(function (entryItem?: Value) {
               return entryItem.available;
             });
             componentInstance.debugInputKey = (fieldValue10 || fieldValue11 || componentInstance.debugInputs[0] || {}).key || "";
@@ -371,7 +371,7 @@ export function refreshDebugInputs(this: Value) {
             loopCursor.t1 = loopCursor.catch(9);
             fieldValue12 = loopCursor.t1.response && loopCursor.t1.response.data;
             fieldValue13 = fieldValue12 && fieldValue12.msg || loopCursor.t1.message || componentInstance.$t("FlowManager.realtimeReadFailed");
-            componentInstance.debugInputs = fieldValue.map(function (entryItem) {
+            componentInstance.debugInputs = fieldValue.map(function (entryItem?: Value) {
               return mergeRecords(mergeRecords({}, entryItem), {}, {
                 value: null,
                 rawValue: null,
@@ -395,15 +395,15 @@ export function refreshDebugInputs(this: Value) {
 export function normalizeRealtimeValue(this: Value, trimValue: Value) {
   const __viewContext: Value = this;
     if ("string" != typeof trimValue) return trimValue;
-    var normalizedText = trimValue.trim();
+    var normalizedText: Value = trimValue.trim();
     return "true" === normalizedText || "false" !== normalizedText && (/^-?\d+$/.test(normalizedText) ? Number.parseInt(normalizedText, 10) : /^-?(?:\d+\.\d*|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(normalizedText) ? Number.parseFloat(normalizedText) : trimValue);
   
 }
 
 export function debugInputLabel(this: Value, deviceNameValue: Value) {
   const __viewContext: Value = this;
-    var derivedList = "".concat(deviceNameValue.deviceName || deviceNameValue.deviceUuid, " / ").concat(deviceNameValue.dataName || deviceNameValue.dataUuid),
-      selectedValue = ({
+    var derivedList: Value = "".concat(deviceNameValue.deviceName || deviceNameValue.deviceUuid, " / ").concat(deviceNameValue.dataName || deviceNameValue.dataUuid),
+      selectedValue: Value = ({
         alarm: "realtimeAlarmSource",
         historyData: "historyDataSource",
         historyAlarm: "historyAlarmSource",
@@ -411,7 +411,7 @@ export function debugInputLabel(this: Value, deviceNameValue: Value) {
         status: "deviceStatusSource",
         stale: "staleSource"
       } as Record<string, Value>)[deviceNameValue.sourceType] || "deviceDataSource",
-      $tValue = __viewContext.$t("FlowManager.".concat(selectedValue));
+      $tValue: Value = __viewContext.$t("FlowManager.".concat(selectedValue));
     return deviceNameValue.available ? "[".concat($tValue, "] ").concat(derivedList, " = ").concat(__viewContext.displayRealtimeValue(deviceNameValue)).concat(deviceNameValue.unit ? " ".concat(deviceNameValue.unit) : "") : "[".concat($tValue, "] ").concat(derivedList, " (").concat(deviceNameValue.error || __viewContext.$t("FlowManager.realtimeUnavailable"), ")");
   
 }
@@ -430,11 +430,11 @@ export function debugInputValueLabel(this: Value, sourceTypeValue: Value) {
 
 export function realtimeDebugRequest(this: Value) {
   const __viewContext: Value = this;
-    var fieldValue = arguments,
-      componentInstance = __viewContext;
+    var fieldValue: Value = arguments,
+      componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value, fieldValue5: Value, fieldValue6: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : "debug", loopCursor.next = 3, componentInstance.refreshDebugInputs();
@@ -471,15 +471,15 @@ export function realtimeDebugRequest(this: Value) {
 
 export function aggregateDebugRequests(this: Value, traceIdValue: Value) {
   const __viewContext: Value = this;
-    var selectedValue = __viewContext.graph && __viewContext.graph.getNodes().some(function (entryItem) {
+    var selectedValue: Value = __viewContext.graph && __viewContext.graph.getNodes().some(function (entryItem?: Value) {
         return "fcxweb/dataAggregate" === (entryItem.getData() || {}).type;
       }),
-      debugSelectedInputValue = __viewContext.debugSelectedInput;
+      debugSelectedInputValue: Value = __viewContext.debugSelectedInput;
     if (!selectedValue || !debugSelectedInputValue || !["device", "alarm"].includes(debugSelectedInputValue.sourceType)) return [];
-    var derivedList = __viewContext.debugInputs.filter(function (entryItem) {
+    var derivedList: Value = __viewContext.debugInputs.filter(function (entryItem?: Value) {
       return entryItem.nodeId === debugSelectedInputValue.nodeId && entryItem.sourceType === debugSelectedInputValue.sourceType && entryItem.available;
     });
-    return derivedList.length < 2 ? [] : derivedList.map(function (entryItem) {
+    return derivedList.length < 2 ? [] : derivedList.map(function (entryItem?: Value) {
       var msgTypeRecord: Record<string, Value> = {
         msgType: "alarm" === entryItem.sourceType ? "FCXWEB_REALTIME_ALARM" : "FCXWEB_DEVICE_DATA",
         traceId: traceIdValue.traceId,
@@ -497,10 +497,10 @@ export function aggregateDebugRequests(this: Value, traceIdValue: Value) {
 
 export function runDebug(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value, fieldValue5: Value, fieldValue6: Value, fieldValue7: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.current && !componentInstance.debugging) {
@@ -523,7 +523,7 @@ export function runDebug(this: Value) {
             fieldValue4 = fieldValue3.data || {};
             fieldValue5 = fieldValue4.data || {};
             componentInstance.debugEvents = Array.isArray(fieldValue5.events) ? fieldValue5.events : [];
-            fieldValue4.code === 0 ? (fieldValue6 = componentInstance.debugEvents.slice().reverse().find(function (entryItem) {
+            fieldValue4.code === 0 ? (fieldValue6 = componentInstance.debugEvents.slice().reverse().find(function (entryItem?: Value) {
               return "OUT" === String(entryItem.flowType || "").toUpperCase();
             }), componentInstance.debugStatus = "success", componentInstance.debugResponse = {
               message: fieldValue4.msg || componentInstance.$t("FlowManager.debugSuccess"),
@@ -554,7 +554,7 @@ export function runDebug(this: Value) {
   
 }
 
-export function parseDebugPayload(this: Value, fieldValue) {
+export function parseDebugPayload(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     if (null == fieldValue || "" === fieldValue) return null == fieldValue ? null : fieldValue;
     if ("string" != typeof fieldValue) return fieldValue;
@@ -566,13 +566,13 @@ export function parseDebugPayload(this: Value, fieldValue) {
   
 }
 
-export function formatDebugPayload(this: Value, fieldValue) {
+export function formatDebugPayload(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return null == fieldValue || "" === fieldValue ? __viewContext.$t("FlowManager.noData") : __viewContext.formatDebugValue(__viewContext.parseDebugPayload(fieldValue));
   
 }
 
-export function formatDebugValue(this: Value, fieldValue) {
+export function formatDebugValue(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     try {
       return JSON.stringify(fieldValue, null, 2);
@@ -582,20 +582,20 @@ export function formatDebugValue(this: Value, fieldValue) {
   
 }
 
-export function debugNodeData(this: Value, fieldValue) {
+export function debugNodeData(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
-    var selectedValue = __viewContext.graph && __viewContext.graph.getCellById(fieldValue);
+    var selectedValue: Value = __viewContext.graph && __viewContext.graph.getCellById(fieldValue);
     return selectedValue && selectedValue.isNode && selectedValue.isNode() && selectedValue.getData() || {};
   
 }
 
-export function debugNodeName(this: Value, fieldValue) {
+export function debugNodeName(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return __viewContext.debugNodeData(fieldValue).name || fieldValue || __viewContext.$t("FlowManager.unknownNode");
   
 }
 
-export function debugNodeType(this: Value, fieldValue) {
+export function debugNodeType(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return __viewContext.debugNodeData(fieldValue).type || "";
   
@@ -613,13 +613,13 @@ export function debugTraceIcon(this: Value, errorValue: Value) {
   
 }
 
-export function debugTraceClass(this: Value, errorValue) {
+export function debugTraceClass(this: Value, errorValue?: Value) {
   const __viewContext: Value = this;
     return errorValue.error ? "debug-trace-error" : errorValue.output ? "debug-trace-success" : "debug-trace-running";
   
 }
 
-export function debugRelationColor(this: Value, fieldValue, fieldValue2) {
+export function debugRelationColor(this: Value, fieldValue?: Value, fieldValue2?: Value) {
   const __viewContext: Value = this;
     return flowdebugplaybackMod.debugRelationColor.apply(__viewContext, arguments as Value);
   
@@ -631,13 +631,13 @@ export function buildDebugPlaybackSteps(this: Value) {
   
 }
 
-export function debugPlaybackColor(this: Value, errorValue) {
+export function debugPlaybackColor(this: Value, errorValue?: Value) {
   const __viewContext: Value = this;
     return flowdebugplaybackMod.debugPlaybackColor.apply(__viewContext, arguments as Value);
   
 }
 
-export function debugCellView(this: Value, fieldValue) {
+export function debugCellView(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return flowdebugplaybackMod.debugCellView.apply(__viewContext, arguments as Value);
   
@@ -673,7 +673,7 @@ export function playNextDebugStep(this: Value) {
   
 }
 
-export function applyDebugPlaybackStep(this: Value, recordItem) {
+export function applyDebugPlaybackStep(this: Value, recordItem?: Value) {
   const __viewContext: Value = this;
     return flowdebugplaybackMod.applyDebugPlaybackStep.apply(__viewContext, arguments as Value);
   
@@ -685,7 +685,7 @@ export function settleDebugPlaybackStep(this: Value, nodeIdValue: Value) {
   
 }
 
-export function setDebugPlaybackPaused(this: Value, fieldValue) {
+export function setDebugPlaybackPaused(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return flowdebugplaybackMod.setDebugPlaybackPaused.apply(__viewContext, arguments as Value);
   

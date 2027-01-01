@@ -14,11 +14,11 @@ export function destroyUniverPreview(this: RuntimeContext): void {
 }
 
 export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   if (!component.isUniverSchema) return;
   await __nextTick();
   if (!component.$refs.univerPreviewContainer) return;
-  const previewGeneration = component.previewGeneration + 1;
+  const previewGeneration: DynamicValue = component.previewGeneration + 1;
   component.previewGeneration = previewGeneration;
   if (component.univerPreviewEditor) {
     component.univerPreviewEditor.destroy();
@@ -27,9 +27,9 @@ export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
   component.univerReady = false;
   component.$refs.univerPreviewContainer.innerHTML = "";
   try {
-    const editorModule = await import("@/utils/modules/UniverReportEditor");
-    const createReportPreview = editorModule.createReportPreview;
-    const editorSchema =
+    const editorModule: DynamicValue = await import("@/utils/modules/UniverReportEditor");
+    const createReportPreview: DynamicValue = editorModule.createReportPreview;
+    const editorSchema: DynamicValue =
       component.runtimeLayoutSnapshot || component.runtimeWorkbook
         ? mergeRecords(mergeRecords(mergeRecords({}, component.schema), component.runtimeLayoutSnapshot || {}), {}, {
             workbook:
@@ -39,7 +39,7 @@ export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
             previewExpanded: true
           })
         : component.schema;
-    const candidate = await createReportPreview(
+    const candidate: DynamicValue = await createReportPreview(
       component.$refs.univerPreviewContainer,
       editorSchema,
       component.rows,
@@ -63,13 +63,13 @@ export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
 }
 
 export async function toggleRuntimeEditing(this: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   if (!component.runtimeEditing) {
     component.runtimeWorkbook = JSON.parse(JSON.stringify(component.schema.workbook));
     component.runtimeLayoutSnapshot = JSON.parse(JSON.stringify(component.schema));
     component.runtimeEditing = true;
     await component.mountUniverPreview();
-    const captured = await component.captureRuntimeLayout();
+    const captured: DynamicValue = await component.captureRuntimeLayout();
     component.runtimeLayoutSnapshot = captured;
     component.runtimeWorkbook = captured.workbook;
     component.runtimeLayoutBaseline = JSON.stringify(captured);
@@ -82,10 +82,10 @@ export async function toggleRuntimeEditing(this: RuntimeContext): Promise<void> 
 }
 
 export async function captureRuntimeLayout(this: RuntimeContext): Promise<RuntimeContext> {
-  const component = this;
-  const editor = component.univerPreviewEditor;
+  const component: DynamicValue = this;
+  const editor: DynamicValue = component.univerPreviewEditor;
   if (editor && typeof editor.save === "function") {
-    const saved = await editor.save({
+    const saved: DynamicValue = await editor.save({
       dataset: component.dataset,
       datasetOptions: component.schema.datasetOptions,
       parameters: component.schema.parameters,
@@ -94,8 +94,8 @@ export async function captureRuntimeLayout(this: RuntimeContext): Promise<Runtim
     });
     if (saved && saved.workbook) return saved;
   }
-  const workbook = editor && editor.getWorkbook();
-  const savedWorkbook =
+  const workbook: DynamicValue = editor && editor.getWorkbook();
+  const savedWorkbook: DynamicValue =
     workbook && typeof workbook.save === "function"
       ? workbook.save()
       : component.runtimeWorkbook;
@@ -107,7 +107,7 @@ export async function captureRuntimeLayout(this: RuntimeContext): Promise<Runtim
 }
 
 export async function saveRuntimeLayout(this: RuntimeContext): Promise<void> {
-  const component = this;
+  const component: DynamicValue = this;
   if (
     component.savingLayout ||
     component.runtimeEditing ||
@@ -117,7 +117,7 @@ export async function saveRuntimeLayout(this: RuntimeContext): Promise<void> {
   ) {
     return;
   }
-  const schemaSnapshot = mergeRecords(
+  const schemaSnapshot: DynamicValue = mergeRecords(
     mergeRecords(mergeRecords({}, component.schema), component.runtimeLayoutSnapshot || {}),
     {},
     { workbook: component.runtimeWorkbook }
@@ -125,7 +125,7 @@ export async function saveRuntimeLayout(this: RuntimeContext): Promise<void> {
   delete schemaSnapshot.previewExpanded;
   component.savingLayout = true;
   try {
-    const response: RuntimeContext = await customReportApi.customReportTemplateTertiary(
+    const response: RuntimeContext = await customReportApi.updateCustomReportTemplate(
       component.report.uuid,
       {
         name: component.report.name,
@@ -135,7 +135,7 @@ export async function saveRuntimeLayout(this: RuntimeContext): Promise<void> {
         schema: schemaSnapshot
       }
     );
-    const body = response && response.data;
+    const body: DynamicValue = response && response.data;
     if (!body || Number(body.code) !== 0 || !body.data) {
       throw new Error(
         (body && (body.error || body.msg)) ||

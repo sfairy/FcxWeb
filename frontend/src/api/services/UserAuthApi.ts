@@ -10,15 +10,15 @@ function setUserInfo(payloadData?: DynamicValue) {
   return request.request(ROUTES.SETUSERINFO, request.httpMethods.POST, payloadData);
 }
 export { setUserInfo };
-function setUserPassword(payloadData) {
+function setUserPassword(payloadData?: DynamicValue) {
   return request.request(ROUTES.SETUSERPASSWORD, request.httpMethods.POST, payloadData);
 }
 export { setUserPassword };
-function systemUserAdd(payloadData) {
+function systemUserAdd(payloadData?: DynamicValue) {
   return request.request(ROUTES.SYSTEMUSERADD, request.httpMethods.POST, payloadData);
 }
 export { systemUserAdd };
-function systemUserDel(payloadData) {
+function systemUserDel(payloadData?: DynamicValue) {
   return request.request(ROUTES.SYSTEMUSERDEL, request.httpMethods.POST, payloadData);
 }
 export { systemUserDel };
@@ -26,7 +26,7 @@ function systemUserList() {
   return request.request(ROUTES.SYSTEMUSERLIST, request.httpMethods.POST);
 }
 export { systemUserList };
-function systemUserDeviceBinding(payloadData) {
+function systemUserDeviceBinding(payloadData?: DynamicValue) {
   return request.request(ROUTES.SYSTEMUSERDEVICEBINDING, request.httpMethods.POST, payloadData);
 }
 export { systemUserDeviceBinding };
@@ -34,19 +34,19 @@ function systemDisplayUserList() {
   return request.request(ROUTES.SYSTEMDISPLAYUSERLIST, request.httpMethods.POST);
 }
 export { systemDisplayUserList };
-function getAccessTokenList(payloadData) {
+function getAccessTokenList(payloadData?: DynamicValue) {
   return request.request(ROUTES.GETTOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { getAccessTokenList };
-function createAccessToken(payloadData) {
+function createAccessToken(payloadData?: DynamicValue) {
   return request.request(ROUTES.CREATETOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { createAccessToken };
-function delAccessToken(payloadData) {
+function delAccessToken(payloadData?: DynamicValue) {
   return request.request(ROUTES.DELTOKENLIST, request.httpMethods.POST, payloadData);
 }
 export { delAccessToken };
-function userUnlock(payloadData) {
+function userUnlock(payloadData?: DynamicValue) {
   return request.request(ROUTES.USERUNLOCK, request.httpMethods.POST, payloadData);
 }
 export { userUnlock };

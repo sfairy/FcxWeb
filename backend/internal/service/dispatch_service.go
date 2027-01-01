@@ -13,15 +13,15 @@ import (
 
 // Int64 把常见入参形式归一化为 int64（解析失败返回 0）
 func Int64(rawFieldValue interface{}) int64 {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case int:
-		return int64(currentFieldValueItem)
+		return int64(typedValue)
 	case int64:
-		return currentFieldValueItem
+		return typedValue
 	case float64:
-		return int64(currentFieldValueItem)
+		return int64(typedValue)
 	case string:
-		number, _ := strconv.ParseInt(strings.TrimSpace(currentFieldValueItem), 10, 64)
+		number, _ := strconv.ParseInt(strings.TrimSpace(typedValue), 10, 64)
 		return number
 	}
 	return 0
@@ -29,13 +29,13 @@ func Int64(rawFieldValue interface{}) int64 {
 
 // Bool 把常见入参形式归一化为 bool（"1"/"true"/"yes" 视为真）
 func Bool(rawFieldValue interface{}) bool {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case bool:
-		return currentFieldValueItem
+		return typedValue
 	case string:
-		return currentFieldValueItem == "1" || strings.EqualFold(currentFieldValueItem, "true") || strings.EqualFold(currentFieldValueItem, "yes")
+		return typedValue == "1" || strings.EqualFold(typedValue, "true") || strings.EqualFold(typedValue, "yes")
 	case float64:
-		return currentFieldValueItem != 0
+		return typedValue != 0
 	}
 	return false
 }

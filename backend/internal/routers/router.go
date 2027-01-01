@@ -96,12 +96,12 @@ func init() {
 	}
 
 	// 原始路由：按 ELF routers.init.0 恢复的 545 条 PascalCase 路径精确注册
-	for _, currentFieldValueItem := range originalRoutes {
-		currentItem, ok := ctrlMap[currentFieldValueItem.Controller]
+	for _, route := range originalRoutes {
+		currentItem, ok := ctrlMap[route.Controller]
 		if !ok {
 			continue
 		}
-		web.Router(currentFieldValueItem.Path, currentItem, currentFieldValueItem.Mapping)
+		web.Router(route.Path, currentItem, route.Mapping)
 	}
 
 	// 扩展路由：演示前端 GB28281List 页面调用（legacy 545 条原始路由之外新增契约）。

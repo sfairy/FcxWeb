@@ -1,5 +1,5 @@
 // Flow component definitions: ai category group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "ai/createImage",
   category: "github.com/rulego/rulego-components-ai/action",

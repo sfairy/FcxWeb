@@ -120,7 +120,7 @@ var endpointBeanstalkdTubesetRecord: DynamicValue = {
     "fcxweb/historyStats": "历史数据统计",
     simple_admission: "极简录取规则链"
   },
-  endpointBeanstalkdTubesetRecord2 = {
+  endpointBeanstalkdTubesetRecord2: DynamicValue = {
     "endpoint/beanstalkdTubeset": "Beanstalkd Tube Set",
     "endpoint/grpc/stream": "gRPC Stream Server",
     "endpoint/http": "HTTP Server",
@@ -362,13 +362,13 @@ var endpointBeanstalkdTubesetRecord: DynamicValue = {
     HK: computedValue
   };
 function normalizeEndpointLocale(fieldValue?: DynamicValue) {
-  var normalized = String(fieldValue || "").toLowerCase();
+  var normalized: DynamicValue = String(fieldValue || "").toLowerCase();
   if (normalized === "us" || normalized.startsWith("en")) return "US";
   if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
   return "CN";
 }
 function getEndpointLabel(fieldValue?: DynamicValue, itemValue?: DynamicValue) {
-  var localeKey = normalizeEndpointLocale(fieldValue);
+  var localeKey: DynamicValue = normalizeEndpointLocale(fieldValue);
   return (cNRecord[localeKey] || endpointBeanstalkdTubesetRecord2)[itemValue] || "";
 }
 export { getEndpointLabel };

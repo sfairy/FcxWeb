@@ -21,10 +21,10 @@ function iec61850ModelNodeIDAdd2(selectedValue?: DynamicValue) {
 function iec61850ModelNodeIDDel2(rowValue?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function iec61850ModelNodeIDEdit2(fieldValue) {
+function iec61850ModelNodeIDEdit2(fieldValue?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function iec61850ModelNodeIDList2(fieldValue) {
+function iec61850ModelNodeIDList2(fieldValue?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
 export { iec61850ModelAdd2 as iec61850ModelAdd };

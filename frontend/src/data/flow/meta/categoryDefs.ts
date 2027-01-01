@@ -1,6 +1,6 @@
 // Flow category labels and descriptions.
 type Value = ReturnType<typeof JSON.parse>;
-export const category = {
+export const category: Value = {
       endpoints: {
         label: "输入端",
         background: "#A6BBCFFF",
@@ -77,9 +77,9 @@ export const category = {
         nodeType: "simple-node"
       }
     };
-export const Input = "输入";
-export const inputNodeExistsMessage = "输入节点只能存在一个";
-export const relationTypes = {
+export const Input: Value = "输入";
+export const inputNodeExistsMessage: Value = "输入节点只能存在一个";
+export const relationTypes: Value = {
       Success: "成功",
       Failure: "失败",
       Filtered: "过滤",

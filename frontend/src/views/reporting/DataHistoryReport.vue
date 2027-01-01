@@ -604,7 +604,7 @@ __watch(() => __state["fitHeight"], function (newValue: DynamicValue, oldValue: 
   });
 });
 __watch(() => __locale.value, function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.json_fields = "CN" === inputValue ? mergeRecords({}, __state.json_fields_cn) : mergeRecords({}, __state.json_fields_en);
+  __state.json_fields = "CN" === newValue ? mergeRecords({}, __state.json_fields_cn) : mergeRecords({}, __state.json_fields_en);
   __state.syncExportFields();
 });
 __onMounted(function () {

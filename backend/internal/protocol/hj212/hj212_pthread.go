@@ -180,10 +180,10 @@ func (hJ212Ctl *HJ212Ctl) ParseCN2051Message(message *hj.Message) error {
 	}
 	now := time.Now()
 	for _, rawFieldValue := range hJ212_2051.Rtdata {
-		currentFieldValueItem := parseFloatValueOr(rawFieldValue.Value, 0)
+		parsedValue := parseFloatValueOr(rawFieldValue.Value, 0)
 		lookupKey := message.Header.MN + "|" + rawFieldValue.PolluteCode
-		hJ212Ctl.RealData[lookupKey] = currentFieldValueItem
-		common.SetRealPoint(message.Header.MN, rawFieldValue.PolluteCode, rawFieldValue.Value, currentFieldValueItem, common.QualityGood, now, false, 0)
+		hJ212Ctl.RealData[lookupKey] = parsedValue
+		common.SetRealPoint(message.Header.MN, rawFieldValue.PolluteCode, rawFieldValue.Value, parsedValue, common.QualityGood, now, false, 0)
 	}
 	return nil
 }

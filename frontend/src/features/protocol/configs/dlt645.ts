@@ -25,7 +25,7 @@ import {
 } from "@/features/protocol/legacyPresets";
 import type { LegacyProtocolConfig, ProtocolFieldOption } from "@/features/protocol/types";
 
-const dltTypeOptions: ProtocolFieldOption[] = ["8", "9", "10", "11"].map((value) => ({
+const dltTypeOptions: ProtocolFieldOption[] = ["8", "9", "10", "11"].map((value?: DynamicValue) => ({
   value,
   label: fullTypeMap[value]
 }));
@@ -33,10 +33,10 @@ const dltTypeOptions: ProtocolFieldOption[] = ["8", "9", "10", "11"].map((value)
 export const dlt645ModelDataConfig: LegacyProtocolConfig = createBaseLegacyConfig({
   key: "dlt645",
   api: {
-    list: (payload) => request.request(routes.CJT188MODELNODEIDLIST, request.httpMethods.POST, payload),
-    add: (payload) => request.request(routes.CJT188MODELNODEIDADD, request.httpMethods.POST, payload),
-    edit: (payload) => request.request(routes.CJT188MODELNODEIDEDIT, request.httpMethods.POST, payload),
-    del: (payload) => request.request(routes.CJT188MODELNODEIDDEL, request.httpMethods.POST, payload)
+    list: (payload?: DynamicValue) => request.request(routes.CJT188MODELNODEIDLIST, request.httpMethods.POST, payload),
+    add: (payload?: DynamicValue) => request.request(routes.CJT188MODELNODEIDADD, request.httpMethods.POST, payload),
+    edit: (payload?: DynamicValue) => request.request(routes.CJT188MODELNODEIDEDIT, request.httpMethods.POST, payload),
+    del: (payload?: DynamicValue) => request.request(routes.CJT188MODELNODEIDDEL, request.httpMethods.POST, payload)
   },
   modelType: 490,
   backRoute: "/DeviceModel/CJT188Model",
@@ -112,10 +112,10 @@ export const dlt645ModelDataConfig: LegacyProtocolConfig = createBaseLegacyConfi
     dataRecord: "0",
     dataRecordType: "0"
   },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     DataIdentification: form.DataFlag
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.DataFlag = record.DataIdentification === undefined ? "" : String(record.DataIdentification);
   }
 });

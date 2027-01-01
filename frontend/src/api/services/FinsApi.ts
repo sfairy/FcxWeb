@@ -3,42 +3,42 @@ import { mergeRecords } from "@/utils/common/collection"; // Recovered webpack m
 // Extracted shared module ea78
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/client";
-var handleAction: DynamicValue = function (fieldValue) {
+var handleAction: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_ADD, request.httpMethods.POST, fieldValue);
   },
-  delFinsModel = function (itemValue?: DynamicValue) {
+  delFinsModel: DynamicValue = function (itemValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_DEL, request.httpMethods.POST, itemValue);
   },
-  editFinsModel = function (fieldValue) {
+  editFinsModel: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_EDIT, request.httpMethods.POST, fieldValue);
   },
-  getFinsModelList = function (fieldValue?: DynamicValue) {
+  getFinsModelList: DynamicValue = function (fieldValue?: DynamicValue) {
     return request.request(routes.FINS_MODEL_LIST, request.httpMethods.POST, fieldValue);
   },
-  addFinsData = function (entryValue?: DynamicValue) {
+  addFinsData: DynamicValue = function (entryValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_ADD, request.httpMethods.POST, entryValue);
   },
-  delFinsData = function (dataValue?: DynamicValue) {
+  delFinsData: DynamicValue = function (dataValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_DEL, request.httpMethods.POST, dataValue);
   },
-  editFinsData = function (optionValue?: DynamicValue) {
+  editFinsData: DynamicValue = function (optionValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_EDIT, request.httpMethods.POST, optionValue);
   },
-  getFinsDataList = function (inputValue?: DynamicValue) {
+  getFinsDataList: DynamicValue = function (inputValue?: DynamicValue) {
     return request.request(routes.FINS_DATA_LIST, request.httpMethods.POST, inputValue);
   },
-  importFinsData = function (resultValue?: DynamicValue, cellValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  importFinsData: DynamicValue = function (resultValue?: DynamicValue, cellValue?: DynamicValue) {
     var selectedValue: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     return request.request("".concat(routes.FINS_DATA_IMPORT, "/").concat(encodeURIComponent(resultValue)), request.httpMethods.POST, cellValue, mergeRecords({
       timeout: 120000
     }, selectedValue));
   };
 export { handleAction as addFinsModel };
-export { delFinsModel as delFinsModel };
-export { editFinsModel as editFinsModel };
-export { getFinsModelList as getFinsModelList };
-export { addFinsData as addFinsData };
-export { delFinsData as delFinsData };
-export { editFinsData as editFinsData };
-export { getFinsDataList as getFinsDataList };
-export { importFinsData as importFinsData };
+export { delFinsModel };
+export { editFinsModel };
+export { getFinsModelList };
+export { addFinsData };
+export { delFinsData };
+export { editFinsData };
+export { getFinsDataList };
+export { importFinsData };

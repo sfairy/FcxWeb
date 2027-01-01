@@ -12,15 +12,15 @@ function importProject(formData?: DynamicValue) {
   return request.request(ROUTES.IMPORTPROJECT, request.httpMethods.POST, formData);
 }
 export { importProject };
-function addProject(payloadData) {
+function addProject(payloadData?: DynamicValue) {
   return request.request(ROUTES.PROJECTADD, request.httpMethods.POST, payloadData);
 }
 export { addProject };
-function deleteProject(payloadData) {
+function deleteProject(payloadData?: DynamicValue) {
   return request.request(ROUTES.PROJECTDEL, request.httpMethods.POST, payloadData);
 }
 export { deleteProject };
-function editProject(payloadData) {
+function editProject(payloadData?: DynamicValue) {
   return request.request(ROUTES.PROJECTEDIT, request.httpMethods.POST, payloadData);
 }
 export { editProject };

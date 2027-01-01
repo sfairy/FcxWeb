@@ -222,7 +222,7 @@ Anko 脚本（类 Go 语法）的编写与管理：
 
 ## 4.3 常用组件清单（名称 | 标识 | 用法）
 - **文本** | view-svg-text | 万能积木：标题、指标卡、状态行、简表都可用多行文本实现；配置 text（多行用 \n 换行）、字号、颜色、对齐、背景、边框。
-- **图片** | view-svg-image | 通过 style.diy 的 key="imageURL" 传图片地址；只能用内置素材路径：/static/FcxWeb/page/bigpic/1.png~7.png（整页背景）及 /static/FcxWeb/page/Illustration/、ElectricMachinery/、Fan/、Mercury/、Blender/、HVAC/、Conduit/ 下的设备插图。
+- **图片** | view-svg-image | 通过 style.diy 的 key="imageURL" 传图片地址；只能用内置素材路径：/static/images/ui/backgrounds/full/bg-full-01.png~bg-full-07.png（整页背景）及 /static/images/ui/illustrations/、/static/images/components/electric-machinery/、fan/、pump/、blender/、hvac/、conduit/ 下的设备插图。
 - **系统时间** | view-svg-time | 显示当前系统时间，常配页面标题旁。
 - **进度条** | view-progress-bars | 多条进度条组，绑定点位值展示百分比。
 - **科技风边框容器** | dv-border-box1 / dv-border-box8 | 面板分栏容器，标题 + 内容区；布局惯例：整页背景图 zIndex=-10，边框容器 zIndex=1，容器标题 7-8，内容 8-12。

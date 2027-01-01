@@ -31,22 +31,22 @@ export function openEvent(this: DynamicValue) {
   this.eventVisible = true;
 }
 export function editEvent(this: DynamicValue, timeZoneValue?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   this.editingEvent = true;
   this.eventDraft = mergeRecords(mergeRecords({}, timeZoneValue), {}, {
     timeZone: timeZoneValue.timeZone || "Asia/Shanghai",
     templateUuid: this.templateUuid
   });
   try {
-    var parsedData = JSON.parse(timeZoneValue.outputFormats || "[]");
-    this.eventFormats = Array.isArray(parsedData) ? parsedData.filter(function (this: DynamicValue, entryItem) {
+    var parsedData: DynamicValue = JSON.parse(timeZoneValue.outputFormats || "[]");
+    this.eventFormats = Array.isArray(parsedData) ? parsedData.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
       return componentInstance.supportedFormats.includes(entryItem);
     }) : ["xlsx"];
   } catch (fieldValue) {
     this.eventFormats = ["xlsx"];
   }
   try {
-    var endpointMap = JSON.parse(timeZoneValue.config || "{}") || {};
+    var endpointMap: DynamicValue = JSON.parse(timeZoneValue.config || "{}") || {};
     this.fillTargetPath = endpointMap.fill && endpointMap.fill.targetPath || endpointMap.target && endpointMap.target.path || endpointMap.fillTargetPath || endpointMap.targetPath || "";
     this.eventPeriodOffset = Number((endpointMap.parameters || endpointMap).periodOffset) || 0;
   } catch (fieldValue) {
@@ -57,12 +57,12 @@ export function editEvent(this: DynamicValue, timeZoneValue?: DynamicValue) {
   this.eventVisible = true;
 }
 export function parseSchedule(this: DynamicValue) {
-  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-    selectedValue2 = Number(selectedValue.intervalSeconds) || 0,
-    derivedList = String(selectedValue.cronExpression || "").trim().split(/\s+/);
+  var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+    selectedValue2: DynamicValue = Number(selectedValue.intervalSeconds) || 0,
+    derivedList: DynamicValue = String(selectedValue.cronExpression || "").trim().split(/\s+/);
   if (!selectedValue.cronExpression && selectedValue2 > 0) this.scheduleMode = "interval";else {
     if (derivedList.length === 6 && "0" === derivedList[0] && "*" === derivedList[3] && "*" === derivedList[4]) {
-      var derivedList2 = "".concat(String(derivedList[1]).padStart(2, "0"), ":").concat(String(derivedList[2]).padStart(2, "0")),
+      var derivedList2: DynamicValue = "".concat(String(derivedList[1]).padStart(2, "0"), ":").concat(String(derivedList[2]).padStart(2, "0")),
         sUNRecord: Record<string, DynamicValue> = {
           SUN: 7,
           MON: 1,
@@ -74,12 +74,12 @@ export function parseSchedule(this: DynamicValue) {
         };
       if ("*" === derivedList[5] && /^\d+$/.test(derivedList[1]) && /^\d+$/.test(derivedList[2])) return this.scheduleMode = "daily", void (this.scheduleTime = derivedList2);
       if ("*" !== derivedList[5]) {
-        var derivedList3 = derivedList[5].split(",").map(function (this: DynamicValue, entryItem) {
+        var derivedList3: DynamicValue = derivedList[5].split(",").map(function (this: DynamicValue, entryItem?: DynamicValue) {
           return /^\d+$/.test(entryItem) ? Number(entryItem) === 0 ? 7 : Number(entryItem) : sUNRecord[String(entryItem).toUpperCase()];
-        }).filter(function (this: DynamicValue, entryItem) {
+        }).filter(function (this: DynamicValue, entryItem?: DynamicValue) {
           return entryItem >= 1 && entryItem <= 7;
         });
-        if (derivedList3.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = toArray(new Set(derivedList3)).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2) {
+        if (derivedList3.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = toArray(new Set(derivedList3)).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2?: DynamicValue) {
           return leftItem - leftItem2;
         }), void (this.scheduleTime = derivedList2);
       }
@@ -89,13 +89,13 @@ export function parseSchedule(this: DynamicValue) {
   }
 }
 export function scheduleLabel(this: DynamicValue) {
-  var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+  var selectedValue: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
   if (!selectedValue.cronExpression && Number(selectedValue.intervalSeconds) > 0) return this.$t("customReport.runtimeScheduleLabelInterval", {
     seconds: selectedValue.intervalSeconds
   });
-  var derivedList = String(selectedValue.cronExpression || "").trim().split(/\s+/);
+  var derivedList: DynamicValue = String(selectedValue.cronExpression || "").trim().split(/\s+/);
   if (derivedList.length === 6 && "0" === derivedList[0] && "*" === derivedList[3] && "*" === derivedList[4] && /^\d+$/.test(derivedList[1]) && /^\d+$/.test(derivedList[2])) {
-    var derivedList2 = "".concat(String(derivedList[1]).padStart(2, "0"), ":").concat(String(derivedList[2]).padStart(2, "0"));
+    var derivedList2: DynamicValue = "".concat(String(derivedList[1]).padStart(2, "0"), ":").concat(String(derivedList[2]).padStart(2, "0"));
     if ("*" === derivedList[5]) return this.$t("customReport.runtimeScheduleLabelDaily", {
       time: derivedList2
     });
@@ -108,7 +108,7 @@ export function scheduleLabel(this: DynamicValue) {
         6: this.$t("customReport.saturday"),
         0: this.$t("customReport.sunday")
       },
-      derivedList3 = derivedList[5].split(",").map(function (this: DynamicValue, entryItem) {
+      derivedList3: DynamicValue = derivedList[5].split(",").map(function (this: DynamicValue, entryItem?: DynamicValue) {
         return /^\d+$/.test(entryItem) ? resultRecord[Number(entryItem) === 0 ? 0 : Number(entryItem)] : void 0;
       }).filter(Boolean);
     if (derivedList3.length) return this.$t("customReport.runtimeScheduleLabelWeekly", {
@@ -124,31 +124,31 @@ export function scheduleLabel(this: DynamicValue) {
 export function buildSchedule(this: DynamicValue) {
   if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), true) : (__message.warning(this.$t("customReport.runtimeIntervalInvalid")), false);
   if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (__message.warning(this.$t("customReport.runtimeCronInvalid")), false);
-  var execValue = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
+  var execValue: DynamicValue = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
   if (!execValue || Number(execValue[1]) > 23 || Number(execValue[2]) > 59) return __message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
-  var padStartValue = String(Number(execValue[2])).padStart(2, "0"),
-    padStartValue2 = String(Number(execValue[1])).padStart(2, "0");
+  var padStartValue: DynamicValue = String(Number(execValue[2])).padStart(2, "0"),
+    padStartValue2: DynamicValue = String(Number(execValue[1])).padStart(2, "0");
   if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " * * *"), true;
   if ("weekly" === this.scheduleMode) {
     if (!this.scheduleWeekdays.length) return __message.warning(this.$t("customReport.runtimeWeekdayRequired")), false;
-    var joinedText = toArray(new Set(this.scheduleWeekdays)).sort(function (this: DynamicValue, leftItem, leftItem2) {
+    var joinedText: DynamicValue = toArray(new Set(this.scheduleWeekdays)).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2?: DynamicValue) {
       return leftItem - leftItem2;
-    }).map(function (this: DynamicValue, entryItem) {
+    }).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return entryItem === 7 ? 0 : entryItem;
     }).join(",");
     return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " * * ").concat(joinedText), true;
   }
   if ("monthly" === this.scheduleMode) {
-    var minValue = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
+    var minValue: DynamicValue = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
     return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " ").concat(minValue, " * *"), true;
   }
   return true;
 }
 export function loadEvents(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return fieldValue = componentInstance.requestGeneration, componentInstance.eventsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportEvents(componentInstance.templateUuid);
@@ -182,10 +182,10 @@ export function loadEvents(this: DynamicValue) {
   }))();
 }
 export function saveEvent(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (!componentInstance.eventSaving) {
@@ -254,7 +254,7 @@ export function saveEvent(this: DynamicValue) {
             loopCursor.next = 39;
             break;
           }
-          return loopCursor.next = 36, customReportApi.customReportEventSecondary(componentInstance.eventDraft.uuid, fieldValue2);
+          return loopCursor.next = 36, customReportApi.updateCustomReportEvent(componentInstance.eventDraft.uuid, fieldValue2);
         case 36:
           loopCursor.t1 = loopCursor.sent;
           loopCursor.next = 42;
@@ -288,11 +288,11 @@ export function saveEvent(this: DynamicValue) {
     }, resolveValue, null, [[16, 24], [31, 52, 55, 58]]);
   }))();
 }
-export function toggleEvent(this: DynamicValue, recordItem) {
-  var componentInstance = this;
+export function toggleEvent(this: DynamicValue, recordItem?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (recordItem && !componentInstance.eventTogglingUuid) {
@@ -304,7 +304,7 @@ export function toggleEvent(this: DynamicValue, recordItem) {
           return componentInstance.eventTogglingUuid = recordItem.uuid, loopCursor.prev = 3, fieldValue = mergeRecords(mergeRecords({}, recordItem), {}, {
             enabled: !recordItem.enabled,
             templateUuid: componentInstance.templateUuid
-          }), loopCursor.next = 7, customReportApi.customReportEventSecondary(recordItem.uuid, fieldValue);
+          }), loopCursor.next = 7, customReportApi.updateCustomReportEvent(recordItem.uuid, fieldValue);
         case 7:
           if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
             loopCursor.next = 11;
@@ -332,10 +332,10 @@ export function toggleEvent(this: DynamicValue, recordItem) {
   }))();
 }
 export function removeEvent(this: DynamicValue, recordData?: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportEventDelete(recordData.uuid);

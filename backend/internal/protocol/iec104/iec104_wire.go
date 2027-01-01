@@ -228,12 +228,12 @@ func DecodeAPDU(payloadBytes []byte) (APDU, int, error) {
 		return aPDU, 0, err
 	}
 	ctrl := payloadBytes[apduLenField : apduLenField+apcuLen]
-	currentFieldValue := binary.LittleEndian.Uint32(ctrl)
+	controlWord := binary.LittleEndian.Uint32(ctrl)
 	switch {
 	case ctrl[0]&0x01 == 0:
 		aPDU.Kind = 'I'
-		aPDU.Snd = uint16((currentFieldValue >> 17) & maxSeq)
-		aPDU.Rcv = uint16((currentFieldValue >> 1) & maxSeq)
+		aPDU.Snd = uint16((controlWord >> 17) & maxSeq)
+		aPDU.Rcv = uint16((controlWord >> 1) & maxSeq)
 		rest := payloadBytes[apduLenField+apcuLen : apduLenField+int(numberValue)]
 		if len(rest) < 6 {
 			return aPDU, 0, ErrASDUShort
@@ -245,7 +245,7 @@ func DecodeAPDU(payloadBytes []byte) (APDU, int, error) {
 		aPDU.ASDU = asdu
 	case ctrl[0]&0x03 == 0x01:
 		aPDU.Kind = 'S'
-		aPDU.Rcv = uint16((currentFieldValue >> 1) & maxSeq)
+		aPDU.Rcv = uint16((controlWord >> 1) & maxSeq)
 	default:
 		aPDU.Kind = 'U'
 		aPDU.UFunc = ctrl[0]

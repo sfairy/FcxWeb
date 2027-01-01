@@ -30,7 +30,7 @@ import { getLocale as __getLocale } from "@/locales";
 export 
 type Value = ReturnType<typeof JSON.parse>;
 
-const computedValue = dayjs;
+const computedValue: Value = dayjs;
 function handleAction(): Value {
   return {
     range: "last24h",
@@ -77,9 +77,9 @@ export function translateFormulaGroup(this: Value, itemValue: Value) {
   
 }
 
-export function translateFormulaDesc(this: Value, fieldValue2, fieldValue: Value) {
+export function translateFormulaDesc(this: Value, fieldValue2?: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
-    var value3Value = ({
+    var value3Value: Value = ({
       SUM: {
         CN: "区间内数值求和",
         US: "Sum of values in range",
@@ -441,9 +441,9 @@ export function stopPanelResize(this: Value) {
   
 }
 
-export function handleDesignerMenu(this: Value, recordItem) {
+export function handleDesignerMenu(this: Value, recordItem?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext,
+    var componentInstance: Value = __viewContext,
       requestRecord: Record<string, Value> = {
         back: __viewContext.backToList,
         properties: __viewContext.openReportProperties,
@@ -474,9 +474,9 @@ export function handleDesignerMenu(this: Value, recordItem) {
 
 export function initializeDesigner(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
+      var fieldValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
@@ -538,14 +538,14 @@ export function initializeDesigner(this: Value) {
 
 export function load(this: Value) {
   const __viewContext: Value = this;
-    var fieldValue = arguments,
-      componentInstance = __viewContext;
+    var fieldValue: Value = arguments,
+      componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4;
+      var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : componentInstance.initializeGeneration, loopCursor.next = 3, customReportApi.customReportTemplateSecondary(componentInstance.$route.params.uuid);
+            return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : componentInstance.initializeGeneration, loopCursor.next = 3, customReportApi.getCustomReportTemplate(componentInstance.$route.params.uuid);
           case 3:
             if (fieldValue2 = loopCursor.sent, fieldValue === componentInstance.initializeGeneration) {
               loopCursor.next = 6;
@@ -580,7 +580,7 @@ export function load(this: Value) {
               refreshSeconds: 10
             }, componentInstance.schema.runtime || {});
             componentInstance.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(componentInstance.runtimeOptions.refreshSeconds) || 10, 1), 3600);
-            componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (entryItem) {
+            componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (entryItem?: Value) {
               return mergeRecords({}, entryItem);
             }) : [];
             componentInstance.printOptions = mergeRecords(mergeRecords({}, {
@@ -592,7 +592,7 @@ export function load(this: Value) {
               footerText: ""
             }), componentInstance.schema.print || {});
             componentInstance.printOptions.rowsPerPage = Number(componentInstance.printOptions.rowsPerPage) || 0;
-            componentInstance.charts = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts.map(function (entryItem) {
+            componentInstance.charts = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts.map(function (entryItem?: Value) {
               return mergeRecords({}, entryItem);
             }) : [];
             componentInstance.selectedChartId = "";

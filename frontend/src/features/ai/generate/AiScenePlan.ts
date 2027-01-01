@@ -21,12 +21,12 @@ var boxRecord: Record<string, DynamicValue> = {
 };
 function resolveValue2(this: DynamicValue, sceneValue?: DynamicValue) {
   if (!sceneValue || !sceneValue.scene || !Array.isArray(sceneValue.scene.objects)) return null;
-  var sceneValue2 = sceneValue.scene,
-    backgroundValue = sceneValue2.background,
-    derivedList = sceneValue2.objects.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+  var sceneValue2: DynamicValue = sceneValue.scene,
+    backgroundValue: DynamicValue = sceneValue2.background,
+    derivedList: DynamicValue = sceneValue2.objects.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
       return resolveValue(entryItem, itemIndex);
     }).filter(Boolean),
-    createDefaultSceneGridValue = sceneEnvironmentPresets.createDefaultSceneGrid();
+    createDefaultSceneGridValue: DynamicValue = sceneEnvironmentPresets.createDefaultSceneGrid();
   return formattedText(backgroundValue) && (createDefaultSceneGridValue.backgroundColor = backgroundValue, createDefaultSceneGridValue.backgroundColor2 = backgroundValue), {
     objects: derivedList,
     sceneSettings: createDefaultSceneGridValue
@@ -34,24 +34,24 @@ function resolveValue2(this: DynamicValue, sceneValue?: DynamicValue) {
 }
 function resolveValue(this: DynamicValue, recordItem?: DynamicValue, optionValue?: DynamicValue) {
   if (!recordItem || "object" !== typeOfValue(recordItem)) return null;
-  var selectedValue = recordItem.id || "ai_obj_".concat(optionValue + 1),
-    normalizedText = String(recordItem.type || "box").toLowerCase(),
-    endpointMap = boxRecord[normalizedText] || "box",
-    computedValue = isArrayResult(recordItem.position, 0),
-    computedValue2 = toPair(computedValue, 3),
-    memberValue = computedValue2[0],
-    memberValue2 = computedValue2[1],
-    memberValue3 = computedValue2[2],
-    computedValue3 = isArrayResult(recordItem.rotation, 0),
-    computedValue4 = toPair(computedValue3, 3),
-    memberValue4 = computedValue4[0],
-    memberValue5 = computedValue4[1],
-    memberValue6 = computedValue4[2],
-    computedValue5 = isArrayResult(recordItem.scale, 1),
-    computedValue6 = toPair(computedValue5, 3),
-    memberValue7 = computedValue6[0],
-    memberValue8 = computedValue6[1],
-    memberValue9 = computedValue6[2],
+  var selectedValue: DynamicValue = recordItem.id || "ai_obj_".concat(optionValue + 1),
+    normalizedText: DynamicValue = String(recordItem.type || "box").toLowerCase(),
+    endpointMap: DynamicValue = boxRecord[normalizedText] || "box",
+    computedValue: DynamicValue = isArrayResult(recordItem.position, 0),
+    computedValue2: DynamicValue = toPair(computedValue, 3),
+    memberValue: DynamicValue = computedValue2[0],
+    memberValue2: DynamicValue = computedValue2[1],
+    memberValue3: DynamicValue = computedValue2[2],
+    computedValue3: DynamicValue = isArrayResult(recordItem.rotation, 0),
+    computedValue4: DynamicValue = toPair(computedValue3, 3),
+    memberValue4: DynamicValue = computedValue4[0],
+    memberValue5: DynamicValue = computedValue4[1],
+    memberValue6: DynamicValue = computedValue4[2],
+    computedValue5: DynamicValue = isArrayResult(recordItem.scale, 1),
+    computedValue6: DynamicValue = toPair(computedValue5, 3),
+    memberValue7: DynamicValue = computedValue6[0],
+    memberValue8: DynamicValue = computedValue6[1],
+    memberValue9: DynamicValue = computedValue6[2],
     entityRecord: Record<string, DynamicValue> = {
       id: selectedValue,
       type: endpointMap,
@@ -69,7 +69,7 @@ function resolveValue(this: DynamicValue, recordItem?: DynamicValue, optionValue
       visible: true
     };
   if ("gltf" === endpointMap) {
-    var selectedValue2 = recordItem.assetUrl || "";
+    var selectedValue2: DynamicValue = recordItem.assetUrl || "";
     entityRecord.modelPath = selectedValue2;
     entityRecord.modelUrl = selectedValue2;
     entityRecord.isExternalModel = true;
@@ -83,29 +83,29 @@ function formattedText(this: DynamicValue, dataValue?: DynamicValue) {
 function isArrayResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
 }
-function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, fieldValue) {
-  var numericValue = Number(itemValue);
+function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, fieldValue?: DynamicValue) {
+  var numericValue: DynamicValue = Number(itemValue);
   return Number.isFinite(numericValue) ? numericValue : fieldValue;
 }
-export function parseScene(this: DynamicValue, fieldValue) {
+export function parseScene(this: DynamicValue, fieldValue?: DynamicValue) {
   try {
     return screenSizeUtils.parseAiJsonText(fieldValue);
-  } catch (fieldValue) {
+  } catch (fieldValue: any) {
     return null;
   }
 }
 export function validate2DScene(this: DynamicValue, layerValue?: DynamicValue) {
-  var selectedValue = layerValue && layerValue.layer ? layerValue.layer : {},
-    selectedValue2 = Number(selectedValue.width) || 1920,
-    selectedValue3 = Number(selectedValue.height) || 1080,
-    selectedValue4 = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [];
+  var selectedValue: DynamicValue = layerValue && layerValue.layer ? layerValue.layer : {},
+    selectedValue2: DynamicValue = Number(selectedValue.width) || 1920,
+    selectedValue3: DynamicValue = Number(selectedValue.height) || 1080,
+    selectedValue4: DynamicValue = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [];
   if (!Number.isFinite(selectedValue2) || !Number.isFinite(selectedValue3) || selectedValue2 <= 0 || selectedValue3 <= 0) return "AI 返回的画布尺寸无效";
-  for (var numericValue = 0; numericValue < selectedValue4.length; numericValue += 1) {
-    var selectedValue5 = selectedValue4[numericValue] || {},
-      numericValue2 = Number(selectedValue5.x),
-      numericValue3 = Number(selectedValue5.y),
-      numericValue4 = Number(selectedValue5.width),
-      numericValue5 = Number(selectedValue5.height);
+  for (var numericValue: DynamicValue = 0; numericValue < selectedValue4.length; numericValue += 1) {
+    var selectedValue5: DynamicValue = selectedValue4[numericValue] || {},
+      numericValue2: DynamicValue = Number(selectedValue5.x),
+      numericValue3: DynamicValue = Number(selectedValue5.y),
+      numericValue4: DynamicValue = Number(selectedValue5.width),
+      numericValue5: DynamicValue = Number(selectedValue5.height);
     if (!selectedValue5.shape || ![numericValue2, numericValue3, numericValue4, numericValue5].every(Number.isFinite) || numericValue4 <= 0 || numericValue5 <= 0) return "第 " + (numericValue + 1) + " 个组件的 shape、坐标或尺寸无效";
     if (numericValue2 < 0 || numericValue3 < 0 || numericValue2 + numericValue4 > selectedValue2 || numericValue3 + numericValue5 > selectedValue3) return "第 " + (numericValue + 1) + " 个组件超出画布边界";
   }
@@ -113,24 +113,24 @@ export function validate2DScene(this: DynamicValue, layerValue?: DynamicValue) {
 }
 export function applyParsedScene(this: DynamicValue) {
   if ("2d" === this.kind) {
-    var fieldValue;
+    var fieldValue: DynamicValue;
     try {
       fieldValue = screenSizeUtils.parseAiJsonText(this.rawResult);
-    } catch (fieldValue) {
+    } catch (fieldValue: any) {
       return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = fieldValue && fieldValue.message ? fieldValue.message : String(fieldValue));
     }
     if (!fieldValue || !fieldValue.components || !Array.isArray(fieldValue.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
-    var selectedValue = fieldValue.layer || {},
+    var selectedValue: DynamicValue = fieldValue.layer || {},
       widthRecord: Record<string, DynamicValue> = {
         width: Number(selectedValue.width) || 1920,
         height: Number(selectedValue.height) || 1080
       },
-      calculateScreenLayerSizeValue = screenSizeUtils.calculateScreenLayerSize(fieldValue, widthRecord),
-      clampedValue = calculateScreenLayerSizeValue.clamped,
-      droppedValue = calculateScreenLayerSizeValue.dropped;
+      calculateScreenLayerSizeValue: DynamicValue = screenSizeUtils.calculateScreenLayerSize(fieldValue, widthRecord),
+      clampedValue: DynamicValue = calculateScreenLayerSizeValue.clamped,
+      droppedValue: DynamicValue = calculateScreenLayerSizeValue.dropped;
     this.clampedCount = clampedValue.length;
     this.droppedCount = droppedValue.length;
-    var validate2DSceneValue = this.validate2DScene(fieldValue);
+    var validate2DSceneValue: DynamicValue = this.validate2DScene(fieldValue);
     if (validate2DSceneValue) return this.parsedScene = null, void (this.errorMsg = validate2DSceneValue);
     this.parsedScene = sceneDefaults.normalizeScene({
       layer: selectedValue,
@@ -140,9 +140,9 @@ export function applyParsedScene(this: DynamicValue) {
   } else this.parsedScene = null;
 }
 export function apply2D(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.parsedScene) {
@@ -159,11 +159,11 @@ export function apply2D(this: DynamicValue) {
     }, resolveValue);
   }))();
 }
-export function createAndOpen2D(this: DynamicValue, layerValue) {
-  var cachedComponentState = this;
+export function createAndOpen2D(this: DynamicValue, layerValue?: DynamicValue) {
+  var cachedComponentState: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValueSource, fieldValue3;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValueSource: DynamicValue, fieldValue3: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.next = 3, displayModelApi.displayModelAdd({
@@ -219,9 +219,9 @@ export function export2DJson(this: DynamicValue) {
           backgroundImage: this.parsedScene.layer.backgroundImage || ""
         }
       },
-      encryptSm4Value = sm4Crypto.encryptSm(JSON.stringify(graphViewRecord)),
-      combinedText = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(encryptSm4Value),
-      createElementValue = document.createElement("a");
+      encryptSm4Value: DynamicValue = sm4Crypto.encryptSm(JSON.stringify(graphViewRecord)),
+      combinedText: DynamicValue = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(encryptSm4Value),
+      createElementValue: DynamicValue = document.createElement("a");
     createElementValue.href = combinedText;
     createElementValue.download = (this.prompt.slice(0, 30) || "fcxweb-2d") + ".json";
     document.body.appendChild(createElementValue);
@@ -234,16 +234,16 @@ export function choiceImportFile(this: DynamicValue) {
   this.$refs.importFileElem.dispatchEvent(new MouseEvent("click"));
 }
 export function import2DJson(this: DynamicValue, event?: DynamicValue) {
-  var componentInstance = this,
-    selectedValue = event.target.files && event.target.files[0];
+  var componentInstance: DynamicValue = this,
+    selectedValue: DynamicValue = event.target.files && event.target.files[0];
   if (selectedValue) {
-    var fileReaderInstance = new FileReader();
+    var fileReaderInstance: DynamicValue = new FileReader();
     fileReaderInstance.onload = function (this: DynamicValue, eventInfo?: DynamicValue) {
       try {
-        var decryptSm4Value = sm4Crypto.decryptSm(eventInfo.target.result),
-          parsedData = JSON.parse(decryptSm4Value),
-          selectedValue = "GraphView" in parsedData ? parsedData.GraphView : parsedData.components || parsedData,
-          normalizeSceneValue = sceneDefaults.normalizeScene({
+        var decryptSm4Value: DynamicValue = sm4Crypto.decryptSm(eventInfo.target.result),
+          parsedData: DynamicValue = JSON.parse(decryptSm4Value),
+          selectedValue: DynamicValue = "GraphView" in parsedData ? parsedData.GraphView : parsedData.components || parsedData,
+          normalizeSceneValue: DynamicValue = sceneDefaults.normalizeScene({
             layer: parsedData.GraphElements || {},
             components: selectedValue
           });
@@ -252,7 +252,7 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
         componentInstance.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
         componentInstance.errorMsg = "";
         __message.success("已解密并载入 2D 场景，可导出或新建组态");
-      } catch (fieldValueTarget) {
+      } catch (fieldValueTarget: any) {
         __message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
       }
     };
@@ -261,10 +261,10 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
   }
 }
 export function apply3D(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValueEntry, fieldValueRecord, fieldValueValue, fieldValueResult, fieldValueItem, fieldValue2;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValueEntry: DynamicValue, fieldValueRecord: DynamicValue, fieldValueValue: DynamicValue, fieldValueResult: DynamicValue, fieldValueItem: DynamicValue, fieldValue2: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if ((fieldValue = componentInstance.parseScene(componentInstance.rawResult)) && fieldValue.scene) {
@@ -330,18 +330,18 @@ export function apply3D(this: DynamicValue) {
     }, resolveValue, null, [[12, 32]]);
   }))();
 }
-export function validate3DScene(this: DynamicValue, sceneValue) {
-  var selectedValue = sceneValue && sceneValue.scene;
+export function validate3DScene(this: DynamicValue, sceneValue?: DynamicValue) {
+  var selectedValue: DynamicValue = sceneValue && sceneValue.scene;
   if (!selectedValue || !Array.isArray(selectedValue.objects) || selectedValue.objects.length === 0) return "3D 场景缺少 objects";
   if (selectedValue.objects.length > 60) return "3D 场景对象数量不能超过 60 个";
   if (void 0 !== selectedValue.background && !/^#[0-9a-fA-F]{6}$/.test(String(selectedValue.background))) return "3D 场景 background 必须是六位十六进制颜色";
-  for (var itemList = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], valueSet = new Set(), numericValue = 0; numericValue < selectedValue.objects.length; numericValue += 1) {
-    var selectedValue2 = selectedValue.objects[numericValue] || {};
+  for (var itemList: DynamicValue = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], valueSet: DynamicValue = new Set(), numericValue: DynamicValue = 0; numericValue < selectedValue.objects.length; numericValue += 1) {
+    var selectedValue2: DynamicValue = selectedValue.objects[numericValue] || {};
     if (!selectedValue2.id || valueSet.has(selectedValue2.id)) return "3D 场景存在重复或缺失的对象 id";
     if (valueSet.add(selectedValue2.id), !itemList.includes(String(selectedValue2.type || "").toLowerCase())) return "第 " + (numericValue + 1) + " 个 3D 对象 type 无效";
     if (!Array.isArray(selectedValue2.position) || selectedValue2.position.length !== 3 || !selectedValue2.position.every(Number.isFinite)) return "第 " + (numericValue + 1) + " 个 3D 对象 position 无效";
     if (!Array.isArray(selectedValue2.rotation) || selectedValue2.rotation.length !== 3 || !selectedValue2.rotation.every(Number.isFinite)) return "第 " + (numericValue + 1) + " 个 3D 对象 rotation 无效";
-    if (!Array.isArray(selectedValue2.scale) || selectedValue2.scale.length !== 3 || !selectedValue2.scale.every(function (this: DynamicValue, entryItem) {
+    if (!Array.isArray(selectedValue2.scale) || selectedValue2.scale.length !== 3 || !selectedValue2.scale.every(function (this: DynamicValue, entryItem?: DynamicValue) {
       return Number.isFinite(entryItem) && entryItem > 0;
     })) return "第 " + (numericValue + 1) + " 个 3D 对象 scale 无效";
     if (!/^#[0-9a-fA-F]{6}$/.test(String(selectedValue2.color || ""))) return "第 " + (numericValue + 1) + " 个 3D 对象 color 无效";

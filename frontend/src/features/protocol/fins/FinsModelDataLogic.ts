@@ -152,16 +152,16 @@ const nameRecord: Record<string, string> = {
   "Data ID (Do Not Modify, Leave Empty to Add)": "uuid"
 };
 
-const areas = ["CIO", "DM", "WR", "HR", "AR", "EM"];
-const emBanks = Array.from({ length: 25 }, (_item, index) => ({
+const areas: DynamicValue = ["CIO", "DM", "WR", "HR", "AR", "EM"];
+const emBanks: DynamicValue = Array.from({ length: 25 }, (_item?: DynamicValue, index?: DynamicValue) => ({
   value: index,
   label: `E${index.toString(16).toUpperCase()}`
 }));
-const stringTypes = ["16", "17"];
-const maxStoredStringLength = 250;
-const byteTypes = ["1", "2", "5", "22"];
-const multiWordTypes = ["4", "7", "8", "9", "10", "18", "20", "21"];
-const numericTypes = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "18", "19", "20", "21"];
+const stringTypes: DynamicValue = ["16", "17"];
+const maxStoredStringLength: DynamicValue = 250;
+const byteTypes: DynamicValue = ["1", "2", "5", "22"];
+const multiWordTypes: DynamicValue = ["4", "7", "8", "9", "10", "18", "20", "21"];
+const numericTypes: DynamicValue = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "18", "19", "20", "21"];
 const types: Record<string, string> = {
   "0": "BOOL",
   "1": "BYTE",
@@ -187,7 +187,7 @@ const types: Record<string, string> = {
 function integerOrDefault(value: unknown, fallback: number): number {
   if (value === null || value === undefined) return fallback;
   if (typeof value === "string" && value.trim() === "") return fallback;
-  const numeric = Number(value);
+  const numeric: DynamicValue = Number(value);
   return Number.isInteger(numeric) ? numeric : fallback;
 }
 
@@ -206,23 +206,23 @@ function responseData(response: { data?: unknown } | undefined): Record<string, 
 }
 
 export function useFinsModelDataPage() {
-  const route = useRoute();
-  const router = useRouter();
+  const route: DynamicValue = useRoute();
+  const router: DynamicValue = useRouter();
   const { t } = useI18nLocale();
 
-  const form = reactive<FinsFormState>({ ...defaultForm });
-  const tableRows = ref<FinsPointRecord[]>([]);
-  const loading = ref(false);
-  const importing = ref(false);
-  const submitting = ref(false);
-  const visible = ref(false);
-  const editing = ref(false);
-  const recordStatus = ref(0);
-  const alarmStatus = ref(0);
-  const errors = ref<FinsFieldErrors>({});
-  const pagination = { pageSize: 15, showSizeChanger: true };
+  const form: DynamicValue = reactive<FinsFormState>({ ...defaultForm });
+  const tableRows: DynamicValue = ref<FinsPointRecord[]>([]);
+  const loading: DynamicValue = ref(false);
+  const importing: DynamicValue = ref(false);
+  const submitting: DynamicValue = ref(false);
+  const visible: DynamicValue = ref(false);
+  const editing: DynamicValue = ref(false);
+  const recordStatus: DynamicValue = ref(0);
+  const alarmStatus: DynamicValue = ref(0);
+  const errors: DynamicValue = ref<FinsFieldErrors>({});
+  const pagination: DynamicValue = { pageSize: 15, showSizeChanger: true };
 
-  const columns = computed(() => [
+  const columns: DynamicValue = computed(() => [
     { title: t("fins.name"), dataIndex: "name", key: "name" },
     { title: t("fins.address"), key: "address" },
     { title: t("fins.dataType"), dataIndex: "type", key: "type" },
@@ -230,10 +230,10 @@ export function useFinsModelDataPage() {
     { title: t("fins.action"), key: "action", width: 130 }
   ]);
 
-  const uid = computed(() => String(route.params.uid ?? ""));
+  const uid: DynamicValue = computed(() => String(route.params.uid ?? ""));
 
   function authName(value: unknown): string {
-    const key = ({
+    const key: DynamicValue = ({
       ReadOnly: "fins.readOnly",
       ReadWrite: "fins.readWrite",
       WriteOnly: "fins.writeOnly"
@@ -242,9 +242,9 @@ export function useFinsModelDataPage() {
   }
 
   function formatAddress(record: FinsPointRecord): string {
-    const bank = Number(record.emBank) || 0;
-    const prefix = record.area === "EM" ? `E${bank.toString(16).toUpperCase()}` : String(record.area ?? "");
-    const bitSuffix = String(record.type) === "0" ? `.${record.bit || 0}` : "";
+    const bank: DynamicValue = Number(record.emBank) || 0;
+    const prefix: DynamicValue = record.area === "EM" ? `E${bank.toString(16).toUpperCase()}` : String(record.area ?? "");
+    const bitSuffix: DynamicValue = String(record.type) === "0" ? `.${record.bit || 0}` : "";
     return `${prefix}:${record.address ?? ""}${bitSuffix}`;
   }
 
@@ -268,8 +268,8 @@ export function useFinsModelDataPage() {
   async function load() {
     loading.value = true;
     try {
-      const response = await finsApi.getFinsDataList({ muid: uid.value });
-      const data = responseData(response);
+      const response: DynamicValue = await finsApi.getFinsDataList({ muid: uid.value });
+      const data: DynamicValue = responseData(response);
       if (data.code === 0 && Array.isArray(data.list)) {
         tableRows.value = data.list as FinsPointRecord[];
       } else {
@@ -289,10 +289,10 @@ export function useFinsModelDataPage() {
       message.warning(t("fins.exportEmpty"));
       return;
     }
-    const mapped = tableRows.value.map((row) => {
+    const mapped: DynamicValue = tableRows.value.map((row?: DynamicValue) => {
       const record: Record<string, unknown> = {};
-      Object.keys(nameRecord).forEach((header) => {
-        const field = nameRecord[header];
+      Object.keys(nameRecord).forEach((header?: DynamicValue) => {
+        const field: DynamicValue = nameRecord[header];
         record[header] =
           field === "type"
             ? types[String(row.type)] || row.type
@@ -305,14 +305,14 @@ export function useFinsModelDataPage() {
   }
 
   function importPoints(options: FinsUploadOptions) {
-    const file = options.file;
+    const file: DynamicValue = options.file;
     if (!file || !/\.xlsx$/i.test(file.name || "") || !file.size || file.size > 10485760) {
-      const error = new Error(t("fins.invalidImportFile"));
+      const error: DynamicValue = new Error(t("fins.invalidImportFile"));
       message.error(error.message);
       options.onError?.(error);
       return;
     }
-    const formData = new FormData();
+    const formData: DynamicValue = new FormData();
     formData.append("file", file as unknown as Blob);
     importing.value = true;
     finsApi
@@ -327,13 +327,13 @@ export function useFinsModelDataPage() {
         }
       })
       .then((response: { data?: Record<string, unknown> }) => {
-        const data = response?.data || {};
+        const data: DynamicValue = response?.data || {};
         if (data.code === 0) {
           options.onSuccess?.(data, file);
           message.success(t("fins.importSuccess", { count: data.count || 0 }));
           load();
         } else {
-          const error = new Error(String(data.msg || t("fins.importFailed")));
+          const error: DynamicValue = new Error(String(data.msg || t("fins.importFailed")));
           message.error(error.message);
           options.onError?.(error);
         }
@@ -352,7 +352,7 @@ export function useFinsModelDataPage() {
     errors.value = {};
     recordStatus.value = record && Number(record.record) === 1 ? 1 : 0;
     alarmStatus.value = record && Number(record.alarm) === 1 ? 1 : 0;
-    const source = record || {};
+    const source: DynamicValue = record || {};
     Object.assign(form, {
       ...defaultForm,
       uuid: source.uuid,
@@ -390,16 +390,16 @@ export function useFinsModelDataPage() {
   }
 
   function changeDataType(type: unknown) {
-    const typeKey = String(type);
+    const typeKey: DynamicValue = String(type);
     if (numericTypes.includes(typeKey)) {
       form.conversionExpression = "";
       delete errors.value.conversionExpression;
     }
     if (stringTypes.includes(typeKey)) {
-      let length = Number(form.stringMaxLength);
+      let length: DynamicValue = Number(form.stringMaxLength);
       if (!Number.isInteger(length) || length < 1 || length > 250) length = 16;
-      const minWords = typeKey === "16" ? length : Math.ceil(length / 2);
-      let words = Number(form.wordCount);
+      const minWords: DynamicValue = typeKey === "16" ? length : Math.ceil(length / 2);
+      let words: DynamicValue = Number(form.wordCount);
       if (!Number.isInteger(words) || words < minWords || words > 65535) words = minWords;
       form.stringMaxLength = length;
       form.wordCount = words;
@@ -415,7 +415,7 @@ export function useFinsModelDataPage() {
 
   function validatePoint(payload: FinsPointPayload): boolean {
     const next: FinsFieldErrors = {};
-    const invalid = t("fins.invalidPoint");
+    const invalid: DynamicValue = t("fins.invalidPoint");
     if (!payload.name) {
       next.name = t("fins.required");
     } else if (charLength(payload.name) > 250) {
@@ -473,10 +473,10 @@ export function useFinsModelDataPage() {
       }
     }
     if (payload.conversionExpression) {
-      const match = payload.conversionExpression.match(
+      const match: DynamicValue = payload.conversionExpression.match(
         /^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i
       );
-      const coefficient = match ? Number(match[2]) : NaN;
+      const coefficient: DynamicValue = match ? Number(match[2]) : NaN;
       if (
         !numericTypes.includes(payload.type) ||
         !match ||
@@ -505,7 +505,7 @@ export function useFinsModelDataPage() {
         next.recordInterval = invalid;
       }
       if ([0, 3].includes(payload.RecordType)) {
-        const trigger = Number(payload.RecordDataCharge);
+        const trigger: DynamicValue = Number(payload.RecordDataCharge);
         if (
           String(payload.RecordDataCharge).trim() === "" ||
           !Number.isFinite(trigger) ||
@@ -515,7 +515,7 @@ export function useFinsModelDataPage() {
         }
       }
     }
-    const words = pointWordCount(payload);
+    const words: DynamicValue = pointWordCount(payload);
     if (
       Number.isInteger(payload.address) &&
       (words < 1 || words > 65535 || payload.address + words > 65536)
@@ -527,7 +527,7 @@ export function useFinsModelDataPage() {
   }
 
   function buildPayload(): FinsPointPayload {
-    const recordType = recordStatus.value ? requiredNumber(form.RecordType) : 0;
+    const recordType: DynamicValue = recordStatus.value ? requiredNumber(form.RecordType) : 0;
     return {
       name: String(form.name || "").trim(),
       muid: uid.value,
@@ -562,22 +562,22 @@ export function useFinsModelDataPage() {
 
   async function save() {
     if (submitting.value) return;
-    const payload = buildPayload();
+    const payload: DynamicValue = buildPayload();
     if (!validatePoint(payload)) {
       message.error(t("fins.invalidPoint"));
       return;
     }
     submitting.value = true;
     try {
-      const response = editing.value
+      const response: DynamicValue = editing.value
         ? await finsApi.editFinsData({
             muid: uid.value,
             uuid: form.uuid,
             data: payload
           })
         : await finsApi.addFinsData(payload);
-      const data = responseData(response);
-      const expected = editing.value ? 200 : 2002;
+      const data: DynamicValue = responseData(response);
+      const expected: DynamicValue = editing.value ? 200 : 2002;
       if (data.code === expected) {
         visible.value = false;
         message.success(t("fins.saveSuccess"));
@@ -594,8 +594,8 @@ export function useFinsModelDataPage() {
 
   async function remove(uuid: string | undefined) {
     try {
-      const response = await finsApi.delFinsData({ uuid });
-      const data = responseData(response);
+      const response: DynamicValue = await finsApi.delFinsData({ uuid });
+      const data: DynamicValue = responseData(response);
       if (data.code === 200) {
         message.success(t("fins.deleteSuccess"));
         await load();

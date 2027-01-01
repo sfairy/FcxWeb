@@ -592,7 +592,7 @@ json_fields_cn.value = {
   "名称": {
     field: "AlarmName",
     callback: function (fieldValue) {
-      return componentInstance.$t(fieldValue);
+      return __state.$t(fieldValue);
     }
   },
   "设备": "DeviceName",
@@ -605,7 +605,7 @@ json_fields_cn.value = {
   "告警信息": {
     field: "AlarmMessage",
     callback: function (dataValue?: DynamicValue) {
-      return componentInstance.$t(dataValue);
+      return __state.$t(dataValue);
     }
   },
   "清除时间": {
@@ -619,15 +619,15 @@ json_fields_cn.value = {
     callback: function (inputValue?: DynamicValue) {
       switch (inputValue) {
         case 0:
-          return componentInstance.$t("dataModel.alarm.Tips");
+          return __state.$t("dataModel.alarm.Tips");
         case 1:
-          return componentInstance.$t("dataModel.alarm.Minor");
+          return __state.$t("dataModel.alarm.Minor");
         case 2:
-          return componentInstance.$t("dataModel.alarm.Importance");
+          return __state.$t("dataModel.alarm.Importance");
         case 3:
-          return componentInstance.$t("dataModel.alarm.Urgency");
+          return __state.$t("dataModel.alarm.Urgency");
         case 4:
-          return componentInstance.$t("dataModel.alarm.Deadly");
+          return __state.$t("dataModel.alarm.Deadly");
       }
     }
   },
@@ -637,14 +637,14 @@ json_fields_en.value = {
   AlarmName: {
     field: "AlarmName",
     callback: function (resultValue?: DynamicValue) {
-      return componentInstance.$t(resultValue);
+      return __state.$t(resultValue);
     }
   },
   DeviceName: "DeviceName",
   AlarmMessage: {
     field: "AlarmMessage",
     callback: function (cellValue?: DynamicValue) {
-      return componentInstance.$t(cellValue);
+      return __state.$t(cellValue);
     }
   },
   HappenTime: {
@@ -664,15 +664,15 @@ json_fields_en.value = {
     callback: function (fieldValue) {
       switch (fieldValue) {
         case 0:
-          return componentInstance.$t("dataModel.alarm.Tips");
+          return __state.$t("dataModel.alarm.Tips");
         case 1:
-          return componentInstance.$t("dataModel.alarm.Minor");
+          return __state.$t("dataModel.alarm.Minor");
         case 2:
-          return componentInstance.$t("dataModel.alarm.Importance");
+          return __state.$t("dataModel.alarm.Importance");
         case 3:
-          return componentInstance.$t("dataModel.alarm.Urgency");
+          return __state.$t("dataModel.alarm.Urgency");
         case 4:
-          return componentInstance.$t("dataModel.alarm.Deadly");
+          return __state.$t("dataModel.alarm.Deadly");
       }
     }
   },

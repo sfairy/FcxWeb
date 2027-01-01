@@ -103,10 +103,10 @@ export const opcuaNodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
     ["dataAlarm", "dataRecord"]
   ],
   formInitialValues: { dataRecordType: "0" },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     NodeIDPath: form.NodeIDPath
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.NodeIDPath = record.NodeIDPath === undefined ? "" : String(record.NodeIDPath);
   }
 });

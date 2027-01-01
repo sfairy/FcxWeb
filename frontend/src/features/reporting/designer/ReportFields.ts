@@ -5,10 +5,10 @@ import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
 export function loadFields(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValueEntry, fieldValueRecord, fieldValueValue, fieldValueResult;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValueEntry: DynamicValue, fieldValueRecord: DynamicValue, fieldValueValue: DynamicValue, fieldValueResult: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return fieldValue = ++componentInstance.fieldsGeneration, componentInstance.fieldsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportDatasetFields(componentInstance.dataset, {
@@ -28,29 +28,29 @@ export function loadFields(this: DynamicValue) {
           throw new Error("字段读取失败");
         case 10:
           fieldValue3 = fieldValue2.data && Array.isArray(fieldValue2.data.fields) ? fieldValue2.data.fields : [];
-          componentInstance.fields = fieldValue3.filter(function (this: DynamicValue, entryItem) {
+          componentInstance.fields = fieldValue3.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !["deviceUuid", "modelDataUuid"].includes(String(entryItem.name));
           });
           !componentInstance.fields.length && componentInstance.schema && Array.isArray(componentInstance.schema.datasetFields) && componentInstance.schema.datasetFields.length && (componentInstance.fields = componentInstance.schema.datasetFields);
         case 13:
           return loopCursor.prev = 13, fieldValue === componentInstance.fieldsGeneration && (componentInstance.fieldsLoading = false), loopCursor.finish(13);
         case 16:
-          componentInstance.fields.some(function (this: DynamicValue, entryItem) {
+          componentInstance.fields.some(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name === componentInstance.chartDraft.categoryField;
-          }) || (fieldValueEntry = componentInstance.fields.find(function (this: DynamicValue, entryItem) {
+          }) || (fieldValueEntry = componentInstance.fields.find(function (this: DynamicValue, entryItem?: DynamicValue) {
             return /time|date/i.test(entryItem.name);
           }), componentInstance.chartDraft.categoryField = fieldValueEntry ? fieldValueEntry.name : componentInstance.fields[0] && componentInstance.fields[0].name || "");
-          componentInstance.numericFields.some(function (this: DynamicValue, entryItem) {
+          componentInstance.numericFields.some(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name === componentInstance.datasetOptions.aggregateField;
           }) || (componentInstance.datasetOptions.aggregateField = componentInstance.numericFields[0] ? componentInstance.numericFields[0].name : "");
-          fieldValueRecord = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItem) {
+          fieldValueRecord = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
           }));
-          (fieldValueValue = (componentInstance.chartDraft.valueFields || []).filter(function (this: DynamicValue, entryItem) {
+          (fieldValueValue = (componentInstance.chartDraft.valueFields || []).filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return fieldValueRecord.has(entryItem);
-          })).length ? componentInstance.chartDraft.valueFields = fieldValueValue : (fieldValueResult = componentInstance.fields.filter(function (this: DynamicValue, entryItem) {
+          })).length ? componentInstance.chartDraft.valueFields = fieldValueValue : (fieldValueResult = componentInstance.fields.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return "number" === entryItem.type || "numeric" === entryItem.type;
-          }).map(function (this: DynamicValue, entryItem) {
+          }).map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
           }), componentInstance.chartDraft.valueFields = fieldValueResult.length ? fieldValueResult.slice(0, 2) : componentInstance.fields[0] ? [componentInstance.fields[0].name] : []);
           componentInstance.pruneConditionRules();
@@ -61,25 +61,25 @@ export function loadFields(this: DynamicValue) {
     }, resolveValue, null, [[2,, 13, 16]]);
   }))();
 }
-export function applyExternalFields(this: DynamicValue, fieldValue) {
-  var componentInstance = this;
-  if (this.fields = Array.isArray(fieldValue) ? fieldValue : [], this.editor && "function" == typeof this.editor.setFields && this.editor.setFields(this.fields), !this.fields.some(function (this: DynamicValue, entryItem) {
+export function applyExternalFields(this: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
+  if (this.fields = Array.isArray(fieldValue) ? fieldValue : [], this.editor && "function" == typeof this.editor.setFields && this.editor.setFields(this.fields), !this.fields.some(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.name === componentInstance.chartDraft.categoryField;
   })) {
-    var findValue = this.fields.find(function (this: DynamicValue, entryItem) {
+    var findValue: DynamicValue = this.fields.find(function (this: DynamicValue, entryItem?: DynamicValue) {
       return /time|date/i.test(entryItem.name);
     });
     this.chartDraft.categoryField = findValue ? findValue.name : this.fields[0] && this.fields[0].name || "";
   }
-  this.numericFields.some(function (this: DynamicValue, entryItem) {
+  this.numericFields.some(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.name === componentInstance.datasetOptions.aggregateField;
   }) || (this.datasetOptions.aggregateField = this.numericFields[0] ? this.numericFields[0].name : "");
   this.pruneConditionRules();
 }
 export function changeDataset(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return componentInstance.invalidatePreview(), componentInstance.fieldSearch = "", componentInstance.selectedSchemeUuid = void 0, componentInstance.schemeParameterValues = {}, componentInstance.datasetOptions.dataUuids = [], componentInstance.isExternalDataset || (componentInstance.datasetOptions.externalTable = "", componentInstance.datasetOptions.externalColumns = [], componentInstance.datasetOptions.externalTimeColumn = "", componentInstance.datasetOptions.externalDeviceColumn = "", componentInstance.datasetOptions.externalDataColumn = "", componentInstance.datasetOptions.externalSql = "", componentInstance.datasetOptions.externalSqlMode = false), loopCursor.next = 8, componentInstance.loadFields();
@@ -95,10 +95,10 @@ export function changeDataset(this: DynamicValue) {
   }))();
 }
 export function loadPreviewRows(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValueMessage, fieldValueTask, fieldValueStep, fieldValueFrame, fieldValueTab;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValueMessage: DynamicValue, fieldValueTask: DynamicValue, fieldValueStep: DynamicValue, fieldValueFrame: DynamicValue, fieldValueTab: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (fieldValueMessage = ++componentInstance.previewQueryGeneration, componentInstance.previewLoading = true, componentInstance.previewError = "", loopCursor.prev = 3, fieldValueTask = chartRangeOptions.createChartRangeSelection(componentInstance.datasetOptions, componentInstance.serialiseParameters(), componentInstance.schemeParameterValues), !componentInstance.isExternalDataset || fieldValueTask.externalTable || fieldValueTask.externalSql) {
@@ -125,7 +125,7 @@ export function loadPreviewRows(this: DynamicValue) {
           }
           throw fieldValueTab = fieldValueFrame && void 0 !== fieldValueFrame.code ? "（错误码 ".concat(fieldValueFrame.code, "）") : "", new Error(fieldValueFrame && (fieldValueFrame.error || fieldValueFrame.msg) || "数据预览失败".concat(fieldValueTab));
         case 16:
-          if (componentInstance.rawPreviewRows = Array.isArray(fieldValueFrame.rows) ? fieldValueFrame.rows.map(function (this: DynamicValue, entryItem, itemIndex) {
+          if (componentInstance.rawPreviewRows = Array.isArray(fieldValueFrame.rows) ? fieldValueFrame.rows.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
             return mergeRecords(mergeRecords({}, entryItem), {}, {
               _row: itemIndex
             });

@@ -7,27 +7,27 @@ import type { DynamicValue } from "@/types/dynamic";
 
 const menuTitles: Record<string, string> = menuTitlesJson as Record<string, string>;
 const PATH_BY_NAME: Record<string, string> = {};
-(uiRoutes as DynamicValue[]).forEach((entry) => {
+(uiRoutes as DynamicValue[]).forEach((entry?: DynamicValue) => {
   if (entry && typeof entry === "object") PATH_BY_NAME[String(entry.router ?? "")] = String(entry.path ?? "");
 });
 
 function resolveTitle(node: DynamicValue): string {
-  const name = String(node?.router || node?.key || node?.name || "");
+  const name: DynamicValue = String(node?.router || node?.key || node?.name || "");
   return String(node?.title || node?.meta?.title || menuTitles[name] || name);
 }
 
 function resolvePath(node: DynamicValue): string {
-  const name = String(node?.router || node?.key || node?.name || "");
+  const name: DynamicValue = String(node?.router || node?.key || node?.name || "");
   return String(node?.path || PATH_BY_NAME[name] || (name ? "/" + name : ""));
 }
 
 function renderNodes(nodes: DynamicValue[]): VNode[] {
-  return (nodes || []).map((node) => {
+  return (nodes || []).map((node?: DynamicValue) => {
     if (!node) return null as unknown as VNode;
     const children: DynamicValue[] = node.children || node.subMenu || [];
-    const title = resolveTitle(node);
-    const key = resolvePath(node) || title;
-    const icon = node.icon ? h(AppIcon, { name: String(node.icon) }) : null;
+    const title: DynamicValue = resolveTitle(node);
+    const key: DynamicValue = resolvePath(node) || title;
+    const icon: DynamicValue = node.icon ? h(AppIcon, { name: String(node.icon) }) : null;
     if (children.length) {
       return h(
         SubMenu,
@@ -44,7 +44,7 @@ function renderNodes(nodes: DynamicValue[]): VNode[] {
   }).filter(Boolean);
 }
 
-export const IMenu = defineComponent({
+export const IMenu: DynamicValue = defineComponent({
   name: "IMenu",
   props: {
     theme: { type: String as PropType<"light" | "dark">, default: "light" as const },
@@ -56,8 +56,8 @@ export const IMenu = defineComponent({
     collapsed: { type: Boolean, default: false }
   },
   emits: ["select", "menuSelect"],
-  setup(props, { emit }) {
-    const items = computed(() => (props.options && props.options.length ? props.options : props.menuData) || []);
+  setup(props?: DynamicValue, { emit }: DynamicValue = { emit: () => undefined }) {
+    const items: DynamicValue = computed(() => (props.options && props.options.length ? props.options : props.menuData) || []);
     function onMenuEvent(detail: DynamicValue) {
       emit("select", detail);
       emit("menuSelect", detail);

@@ -3,35 +3,35 @@ import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-function pushResult(this: DynamicValue, lengthValue, fieldValue) {
+function pushResult(this: DynamicValue, lengthValue?: DynamicValue, fieldValue?: DynamicValue) {
   if (lengthValue.length <= fieldValue) return lengthValue;
-  for (var ceilValue = Math.ceil(lengthValue.length / fieldValue), secondaryUuidList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue += ceilValue) secondaryUuidList.push(lengthValue[numericValue]);
+  for (var ceilValue: DynamicValue = Math.ceil(lengthValue.length / fieldValue), secondaryUuidList: DynamicValue[] = [], numericValue: DynamicValue = 0; numericValue < lengthValue.length; numericValue += ceilValue) secondaryUuidList.push(lengthValue[numericValue]);
   return secondaryUuidList.push(lengthValue[lengthValue.length - 1]), secondaryUuidList;
 }
 function isFiniteResult(this: DynamicValue, payloadValue?: DynamicValue) {
-  var numericValue = Number(payloadValue);
+  var numericValue: DynamicValue = Number(payloadValue);
   return isFinite(numericValue) ? Math.abs(numericValue) >= 1000 ? numericValue.toFixed(0) : Number.isInteger(numericValue) ? String(numericValue) : numericValue.toFixed(2) : "-";
 }
-var handleAction = function (this: DynamicValue, cellValue?: DynamicValue) {
+var handleAction: DynamicValue = function (this: DynamicValue, cellValue?: DynamicValue) {
   return cellValue < 10 ? "0" + cellValue : "" + cellValue;
 };
 function resolveValue(this: DynamicValue, rowValue?: DynamicValue) {
-  var dateValue = new Date(rowValue);
+  var dateValue: DynamicValue = new Date(rowValue);
   return handleAction(dateValue.getMonth() + 1) + "-" + handleAction(dateValue.getDate()) + " " + handleAction(dateValue.getHours()) + ":" + handleAction(dateValue.getMinutes());
 }
-export function detectRange(this: DynamicValue, fieldValue) {
+export function detectRange(this: DynamicValue, fieldValue?: DynamicValue) {
   return fieldValue ? /(近|最近|过去)?\s*(30\s*天|30日|一个月)/.test(fieldValue) ? "30d" : /(近|最近|过去)?\s*(7\s*天|7日|七日|一周)/.test(fieldValue) ? "7d" : /(近|最近|过去)?\s*(24\s*小时|1\s*天|一天|今日|今天|昨天)/.test(fieldValue) ? "24h" : /(近|最近|过去)?\s*(1\s*小时|一小时|60\s*分钟)/.test(fieldValue) ? "1h" : "" : "";
 }
 export function autoMatchPoints(this: DynamicValue, indexOfValue?: DynamicValue) {
   if (!indexOfValue || !this.pointOptions.length) return [];
-  var derivedList = this.pointOptions.filter(function (this: DynamicValue, entryItem) {
+  var derivedList: DynamicValue = this.pointOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.name && indexOfValue.indexOf(entryItem.name) > -1;
   });
-  return derivedList.length ? derivedList.map(function (this: DynamicValue, entryItem) {
+  return derivedList.length ? derivedList.map(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.value;
-  }) : this.pointOptions.filter(function (this: DynamicValue, entryItem) {
+  }) : this.pointOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.label && indexOfValue.indexOf(entryItem.label.split(" · ")[0]) > -1;
-  }).slice(0, 3).map(function (this: DynamicValue, entryItem) {
+  }).slice(0, 3).map(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem.value;
   });
 }
@@ -39,10 +39,10 @@ export function rerunAnalysis(this: DynamicValue) {
   this.runAnalysis();
 }
 export function runAnalysis(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9;
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.analysisError = "", !componentInstance.analysisLoading) {
@@ -65,7 +65,7 @@ export function runAnalysis(this: DynamicValue) {
             loopCursor.next = 15;
             break;
           }
-          if (!(fieldValue2 = componentInstance.devices.filter(function (this: DynamicValue, entryItem) {
+          if (!(fieldValue2 = componentInstance.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return componentInstance.prompt.indexOf(entryItem.label) > -1;
           })[0])) {
             loopCursor.next = 15;
@@ -81,7 +81,7 @@ export function runAnalysis(this: DynamicValue) {
           }
           return __message.warning("请先选择要分析的数据点"), loopCursor.abrupt("return");
         case 20:
-          if ((fieldValue4 = componentInstance.pointOptions.filter(function (this: DynamicValue, entryItem) {
+          if ((fieldValue4 = componentInstance.pointOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return componentInstance.selectedPoints.indexOf(entryItem.value) > -1;
           })).length) {
             loopCursor.next = 24;
@@ -89,9 +89,9 @@ export function runAnalysis(this: DynamicValue) {
           }
           return __message.warning("所选数据点已失效，请重新选择"), loopCursor.abrupt("return");
         case 24:
-          return fieldValue5 = componentInstance.rangeOptions.filter(function (this: DynamicValue, entryItem) {
+          return fieldValue5 = componentInstance.rangeOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.key === componentInstance.rangeKey;
-          })[0] || componentInstance.rangeOptions[1], componentInstance.analysisLoading = true, loopCursor.prev = 26, fieldValue6 = fieldValue4.map(function (this: DynamicValue, entryItem) {
+          })[0] || componentInstance.rangeOptions[1], componentInstance.analysisLoading = true, loopCursor.prev = 26, fieldValue6 = fieldValue4.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return {
               DeviceUuid: entryItem.deviceUuid,
               ModelDataUuid: entryItem.modelDataUuid
@@ -127,11 +127,11 @@ export function runAnalysis(this: DynamicValue) {
     }, resolveValue, null, [[26, 41, 45, 48]]);
   }))();
 }
-export function buildAnalysis(this: DynamicValue, forEachValue, forEachValue2, textPayload?: DynamicValue) {
+export function buildAnalysis(this: DynamicValue, forEachValue?: DynamicValue, forEachValue2?: DynamicValue, textPayload?: DynamicValue) {
   var resultRecord: DynamicValue = {},
-    aiProviders = [];
-  forEachValue2.forEach(function (this: DynamicValue, entryItem) {
-    var combinedText = entryItem.deviceUuid + "|" + entryItem.modelDataUuid;
+    aiProviders: DynamicValue = [];
+  forEachValue2.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var combinedText: DynamicValue = entryItem.deviceUuid + "|" + entryItem.modelDataUuid;
     resultRecord[combinedText] = {
       key: combinedText,
       name: entryItem.label,
@@ -140,36 +140,36 @@ export function buildAnalysis(this: DynamicValue, forEachValue, forEachValue2, t
     };
     aiProviders.push(combinedText);
   });
-  forEachValue.forEach(function (this: DynamicValue, entryItem) {
+  forEachValue.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
     if (entryItem) {
-      var selectedValue = entryItem.DeviceUuid || entryItem.device_uuid,
-        selectedValue2 = entryItem.ModelDataUuid || entryItem.model_data_uuid,
-        memberValue = resultRecord[selectedValue + "|" + selectedValue2];
+      var selectedValue: DynamicValue = entryItem.DeviceUuid || entryItem.device_uuid,
+        selectedValue2: DynamicValue = entryItem.ModelDataUuid || entryItem.model_data_uuid,
+        memberValue: DynamicValue = resultRecord[selectedValue + "|" + selectedValue2];
       if (memberValue) {
-        var getTimeValue = new Date(entryItem.RecordTime || entryItem.record_time).getTime(),
-          selectedValue3 = void 0 !== entryItem.DataValue && null !== entryItem.DataValue ? entryItem.DataValue : entryItem.data_value,
-          numericValue = Number(selectedValue3);
+        var getTimeValue: DynamicValue = new Date(entryItem.RecordTime || entryItem.record_time).getTime(),
+          selectedValue3: DynamicValue = void 0 !== entryItem.DataValue && null !== entryItem.DataValue ? entryItem.DataValue : entryItem.data_value,
+          numericValue: DynamicValue = Number(selectedValue3);
         isFinite(getTimeValue) && isFinite(numericValue) && memberValue.values.push([getTimeValue, numericValue]);
       }
     }
   });
-  var aiEmbeddingProviders = [],
-    itemList = [],
-    numericValue = 0,
-    textPayload2 = "";
-  aiProviders.forEach(function (this: DynamicValue, entryItem) {
-    var item20Value = resultRecord[entryItem];
-    if (item20Value.values.sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2) {
+  var aiEmbeddingProviders: DynamicValue = [],
+    itemList: DynamicValue = [],
+    numericValue: DynamicValue = 0,
+    textPayload2: DynamicValue = "";
+  aiProviders.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var item20Value: DynamicValue = resultRecord[entryItem];
+    if (item20Value.values.sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2?: DynamicValue) {
       return leftItem[0] - leftItem2[0];
     }), item20Value.values.length) {
       numericValue += item20Value.values.length;
       !textPayload2 && item20Value.unit && (textPayload2 = item20Value.unit);
-      var numericValue = 0,
-        computedValue = -1 / 0,
-        computedValue2 = 1 / 0,
-        numericValue2 = 0,
-        numericValue3 = 0;
-      item20Value.values.forEach(function (this: DynamicValue, entryItem) {
+      var numericValue: DynamicValue = 0,
+        computedValue: DynamicValue = -1 / 0,
+        computedValue2: DynamicValue = 1 / 0,
+        numericValue2: DynamicValue = 0,
+        numericValue3: DynamicValue = 0;
+      item20Value.values.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
         numericValue += entryItem[1];
         entryItem[1] > computedValue && (computedValue = entryItem[1], numericValue2 = entryItem[0]);
         entryItem[1] < computedValue2 && (computedValue2 = entryItem[1], numericValue3 = entryItem[0]);
@@ -199,15 +199,15 @@ export function buildAnalysis(this: DynamicValue, forEachValue, forEachValue2, t
       });
     }
   });
-  var itemList2 = [],
-    itemList3 = [],
+  var itemList2: DynamicValue = [],
+    itemList3: DynamicValue = [],
     literalValue: DynamicValue = null;
-  if (aiProviders.forEach(function (this: DynamicValue, entryItem) {
+  if (aiProviders.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
     !literalValue && resultRecord[entryItem].values.length && (literalValue = resultRecord[entryItem]);
   }), literalValue) {
-    var statsValue = literalValue.stats,
-      computedValue = statsValue.max - statsValue.min,
-      selectedValue = statsValue.avg !== 0 ? computedValue / Math.abs(statsValue.avg) * 100 : 0;
+    var statsValue: DynamicValue = literalValue.stats,
+      computedValue: DynamicValue = statsValue.max - statsValue.min,
+      selectedValue: DynamicValue = statsValue.avg !== 0 ? computedValue / Math.abs(statsValue.avg) * 100 : 0;
     itemList2.push({
       label: "平均值",
       value: isFiniteResult(statsValue.avg),
@@ -236,8 +236,8 @@ export function buildAnalysis(this: DynamicValue, forEachValue, forEachValue2, t
       sub: "极差 " + isFiniteResult(computedValue) + (literalValue.unit || ""),
       tone: selectedValue > 30 ? "is-warn" : ""
     });
-    var selectedValue2 = statsValue.first !== 0 ? (statsValue.last - statsValue.first) / Math.abs(statsValue.first) * 100 : 0,
-      textPayload3 = "整体保持平稳";
+    var selectedValue2: DynamicValue = statsValue.first !== 0 ? (statsValue.last - statsValue.first) / Math.abs(statsValue.first) * 100 : 0,
+      textPayload3: DynamicValue = "整体保持平稳";
     selectedValue2 > 3 ? textPayload3 = "整体呈上升趋势" : selectedValue2 < -3 && (textPayload3 = "整体呈下降趋势");
     itemList3.push(textPayload.text + "共采集 " + statsValue.count + " 条记录，" + literalValue.name + " 平均 " + isFiniteResult(statsValue.avg) + (literalValue.unit || "") + "，区间" + textPayload3 + (Math.abs(selectedValue2) >= 0.1 ? "（" + (selectedValue2 > 0 ? "+" : "") + selectedValue2.toFixed(1) + "%）" : "") + "。");
     itemList3.push("峰值 " + isFiniteResult(statsValue.max) + (literalValue.unit || "") + " 出现在 " + resolveValue(statsValue.maxTime) + "，谷值 " + isFiniteResult(statsValue.min) + (literalValue.unit || "") + " 出现在 " + resolveValue(statsValue.minTime) + "。");

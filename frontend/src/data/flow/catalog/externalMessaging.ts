@@ -1,5 +1,5 @@
 // Flow component definitions: externalMessaging group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/mongodbClient",
   category: "external/mongodb",

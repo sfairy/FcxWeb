@@ -33,7 +33,7 @@ const hj212TypeDisplay: Record<string, string> = {
 };
 
 const hj212TypeOptions: ProtocolFieldOption[] = Object.entries(hj212TypeDisplay).map(
-  ([value, label]) => ({ value, label })
+  ([value, label]: DynamicValue) => ({ value, label })
 );
 
 export const hj212NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
@@ -110,10 +110,10 @@ export const hj212NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
     ]
   ],
   formInitialValues: { dataRecordType: "0" },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     EncodeID: form.Identifier
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.Identifier = record.EncodeID === undefined ? "" : String(record.EncodeID);
   },
   templateSelect: {

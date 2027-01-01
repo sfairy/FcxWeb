@@ -102,7 +102,7 @@ export function restoreVersion(this: Value, recordEntry: Value) {
   
 }
 
-export function formatDate(this: Value, fieldValue) {
+export function formatDate(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return fieldValue ? new Date(fieldValue).toLocaleString() : "-";
   
@@ -158,9 +158,9 @@ export function importSchemaJson(this: Value, nodeEvent: Value) {
 
 export function scheduleRefresh(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     if (__viewContext.clearRefreshTimer(), __viewContext.runtimeOptions.autoRefresh) {
-      var minValue = Math.min(Math.max(Number(__viewContext.runtimeOptions.refreshSeconds) || 10, 1), 3600);
+      var minValue: Value = Math.min(Math.max(Number(__viewContext.runtimeOptions.refreshSeconds) || 10, 1), 3600);
       __viewContext.refreshTimer = window.setInterval(function () {
         componentInstance.previewLoading || componentInstance.loadPreviewRows();
       }, 1000 * minValue);

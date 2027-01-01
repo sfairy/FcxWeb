@@ -55,7 +55,7 @@ const funTypeOptions: ProtocolFieldOption[] = [
   ["17", "BR"],
   ["18", "LG"],
   ["19", "GO"]
-].map(([value, label]) => ({ value, label }));
+].map(([value, label]: DynamicValue) => ({ value, label }));
 
 export const iec61850NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig({
   key: "iec61850",
@@ -114,7 +114,7 @@ export const iec61850NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig
       messageKey: "dataModel.opcuaModel.NodeIDPath"
     },
     NodeIDDataType: createTypeField(
-      Object.entries(iecTypeDisplay).map(([value, label]) => ({ value, label }))
+      Object.entries(iecTypeDisplay).map(([value, label]: DynamicValue) => ({ value, label }))
     ),
     NodeIDDataFunType: {
       labelKey: "dataModel.opcuaModel.NodeIDDataFunType",
@@ -150,13 +150,13 @@ export const iec61850NodeIdConfig: LegacyProtocolConfig = createBaseLegacyConfig
     ]
   ],
   formInitialValues: { dataRecordType: "0" },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     NodeIDPath: form.NodeIDPath
   }),
-  payloadAfterType: (form) => ({
+  payloadAfterType: (form?: DynamicValue) => ({
     FunType: form.NodeIDDataFunType
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.NodeIDPath = record.NodeIDPath === undefined ? "" : String(record.NodeIDPath);
     form.NodeIDDataFunType = record.FunType === undefined ? "" : String(record.FunType);
   }

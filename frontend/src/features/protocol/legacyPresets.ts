@@ -56,7 +56,7 @@ export const exactIntervalOptions: ProtocolFieldOption[] = [
 ];
 
 export function createTypeOptions(map: Record<string, string>): ProtocolFieldOption[] {
-  return Object.entries(map).map(([value, label]) => ({ value, label }));
+  return Object.entries(map).map(([value, label]: DynamicValue) => ({ value, label }));
 }
 
 export function createNameField(kind: "input" | "templateSelect" = "input"): ProtocolFormField {
@@ -198,7 +198,7 @@ export const descriptionField: ProtocolFormField = {
   messageKey: "dataModel.opcuaModel.NodeIDDec"
 };
 
-export function nameColumn(width = "15%", filterable = false): ProtocolColumnConfig {
+export function nameColumn(width: DynamicValue = "15%", filterable: DynamicValue = false): ProtocolColumnConfig {
   return {
     key: "name",
     dataIndex: "name",
@@ -209,7 +209,7 @@ export function nameColumn(width = "15%", filterable = false): ProtocolColumnCon
   };
 }
 
-export function typeColumn(width = "15%"): ProtocolColumnConfig {
+export function typeColumn(width: DynamicValue = "15%"): ProtocolColumnConfig {
   return {
     key: "type",
     dataIndex: "type",
@@ -220,7 +220,7 @@ export function typeColumn(width = "15%"): ProtocolColumnConfig {
   };
 }
 
-export function authColumn(width = "15%"): ProtocolColumnConfig {
+export function authColumn(width: DynamicValue = "15%"): ProtocolColumnConfig {
   return {
     key: "auth",
     dataIndex: "auth",
@@ -231,7 +231,7 @@ export function authColumn(width = "15%"): ProtocolColumnConfig {
   };
 }
 
-export function actionColumn(width = "15%"): ProtocolColumnConfig {
+export function actionColumn(width: DynamicValue = "15%"): ProtocolColumnConfig {
   return {
     key: "action",
     titleKey: "dataModel.modelTableOpt",
@@ -258,17 +258,17 @@ export function buildLegacyExportFields(options: {
   fields["权限(ReadOnly,ReadWrite)"] = "auth";
   fields["类型"] = {
     field: "type",
-    callback: (value) => mapValue(options.typeMap, value)
+    callback: (value?: DynamicValue) => mapValue(options.typeMap, value)
   };
   fields["单位"] = "unit";
   fields["转换关系"] = "conversionExpression";
   fields["是否告警(是,否)"] = {
     field: "alarm",
-    callback: (value) => mapValue({ "0": "否", "1": "是" }, value)
+    callback: (value?: DynamicValue) => mapValue({ "0": "否", "1": "是" }, value)
   };
   fields["告警等级(提示、次要、重要、紧急、致命)"] = {
     field: "alarmLevel",
-    callback: (value) =>
+    callback: (value?: DynamicValue) =>
       mapValue(
         { "0": "提示", "1": "次要", "2": "重要", "3": "紧急", "4": "致命" },
         value
@@ -278,11 +278,11 @@ export function buildLegacyExportFields(options: {
   fields["告警消除消息"] = "AlarmClearMessage";
   fields["是否存储(是,否)"] = {
     field: "record",
-    callback: (value) => mapValue({ "0": "否", "1": "是" }, value)
+    callback: (value?: DynamicValue) => mapValue({ "0": "否", "1": "是" }, value)
   };
   fields["存储类型(变化存储、定时存储、即时存储)"] = {
     field: "RecordType",
-    callback: (value) =>
+    callback: (value?: DynamicValue) =>
       mapValue({ "0": "变化存储", "1": "定时存储", "2": "即时存储" }, value)
   };
   fields["定时时间"] = "recordInterval";

@@ -1,8 +1,8 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { Modal, message as antdMessage, notification as antdNotification } from "ant-design-vue";
 
-export const message = antdMessage;
-export const notification = antdNotification;
+export const message: DynamicValue = antdMessage;
+export const notification: DynamicValue = antdNotification;
 
 export interface ConfirmOptions {
   title?: string;

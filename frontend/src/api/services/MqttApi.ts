@@ -21,10 +21,10 @@ function mqttModelNodeIDAdd(selectedValue?: DynamicValue) {
 function mqttModelNodeIDDel(rowValue?: DynamicValue) {
   return request.request(routes.MQTTMODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function mqttModelNodeIDEdit(fieldValue) {
+function mqttModelNodeIDEdit(fieldValue?: DynamicValue) {
   return request.request(routes.MQTTMODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function mqttModelNodeIDList(fieldValue) {
+function mqttModelNodeIDList(fieldValue?: DynamicValue) {
   return request.request(routes.MQTTMODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
 export { mqttModelAdd };

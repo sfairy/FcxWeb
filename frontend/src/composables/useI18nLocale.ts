@@ -3,8 +3,8 @@ import { useI18n } from "vue-i18n";
 import { getLocale, setLocale } from "@/locales";
 
 export function useI18nLocale() {
-  const i18n = useI18n({ useScope: "global" });
-  const locale = computed({
+  const i18n: DynamicValue = useI18n({ useScope: "global" });
+  const locale: DynamicValue = computed({
     get: () => getLocale(),
     set: (value: string) => setLocale(value)
   });

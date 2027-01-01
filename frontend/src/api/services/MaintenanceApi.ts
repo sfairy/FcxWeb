@@ -10,13 +10,13 @@ var optionsRecord: DynamicValue = {
   stats: function () {
     return request.request(routes.MAINTENANCESTATS, request.httpMethods.POST);
   },
-  planList: function (fieldValue) {
+  planList: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANLIST, request.httpMethods.POST, fieldValue);
   },
   planAdd: function (itemValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANADD, request.httpMethods.POST, itemValue);
   },
-  planEdit: function (fieldValue) {
+  planEdit: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANEDIT, request.httpMethods.POST, fieldValue);
   },
   planDelete: function (fieldValue?: DynamicValue) {
@@ -49,16 +49,16 @@ var optionsRecord: DynamicValue = {
   myWorkOrderEdit: function (payloadValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEMYWORKORDEREDIT, request.httpMethods.POST, payloadValue);
   },
-  archiveList: function (fieldValue) {
+  archiveList: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEARCHIVELIST, request.httpMethods.POST, fieldValue);
   },
-  archiveAdd: function (fieldValue) {
+  archiveAdd: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEARCHIVEADD, request.httpMethods.POST, fieldValue);
   },
-  archiveEdit: function (fieldValue) {
+  archiveEdit: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEARCHIVEEDIT, request.httpMethods.POST, fieldValue);
   },
-  archiveDelete: function (fieldValue) {
+  archiveDelete: function (fieldValue?: DynamicValue) {
     return request.request(routes.MAINTENANCEARCHIVEDELETE, request.httpMethods.POST, fieldValue);
   }
 };

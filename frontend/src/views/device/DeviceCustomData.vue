@@ -707,12 +707,12 @@ columns.value = [{
     title: "dataModel.static.DataName"
   },
   dataIndex: "Name",
-  onFilter: function (toLowerCaseValue?: DynamicValue, recordItem) {
+  onFilter: function (toLowerCaseValue?: DynamicValue, recordItem?) {
     return recordItem.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
   },
   onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
     itemValue && setTimeout(function () {
-      componentInstance.searchInput.focus();
+      __state.searchInput.focus();
     }, 0);
   }
 }, {

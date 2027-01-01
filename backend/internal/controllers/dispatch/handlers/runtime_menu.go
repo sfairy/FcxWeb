@@ -207,8 +207,8 @@ func handleGB28181Params(currentActionRequest *dispatch.Request) bool {
 		if valueList, ok := body.([]interface{}); ok {
 			count = len(valueList)
 		} else if mapping, ok := body.(map[string]interface{}); ok {
-			if currentFieldValueList, ok := mapping["devices"].([]interface{}); ok {
-				count = len(currentFieldValueList)
+			if deviceList, ok := mapping["devices"].([]interface{}); ok {
+				count = len(deviceList)
 			} else {
 				count = 1
 			}

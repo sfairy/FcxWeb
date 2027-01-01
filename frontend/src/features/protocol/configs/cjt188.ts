@@ -26,20 +26,20 @@ import {
 } from "@/features/protocol/legacyPresets";
 import type { LegacyProtocolConfig, ProtocolFieldOption } from "@/features/protocol/types";
 
-const cjtTypeOptions: ProtocolFieldOption[] = ["8", "9", "10", "11"].map((value) => ({
+const cjtTypeOptions: ProtocolFieldOption[] = ["8", "9", "10", "11"].map((value?: DynamicValue) => ({
   value,
   label: fullTypeMap[value]
 }));
 
-const formatNumberString = (value: unknown): string => (value ? String(value) : "");
+const formatNumberString: DynamicValue = (value: unknown): string => (value ? String(value) : "");
 
 export const cjt188ModelDataConfig: LegacyProtocolConfig = createBaseLegacyConfig({
   key: "cjt188",
   api: {
-    list: (payload) => request.request(routes.DLT645MODELNODEIDLIST, request.httpMethods.POST, payload),
-    add: (payload) => request.request(routes.DLT645MODELNODEIDADD, request.httpMethods.POST, payload),
-    edit: (payload) => request.request(routes.DLT645MODELNODEIDEDIT, request.httpMethods.POST, payload),
-    del: (payload) => request.request(routes.DLT645MODELNODEIDDEL, request.httpMethods.POST, payload)
+    list: (payload?: DynamicValue) => request.request(routes.DLT645MODELNODEIDLIST, request.httpMethods.POST, payload),
+    add: (payload?: DynamicValue) => request.request(routes.DLT645MODELNODEIDADD, request.httpMethods.POST, payload),
+    edit: (payload?: DynamicValue) => request.request(routes.DLT645MODELNODEIDEDIT, request.httpMethods.POST, payload),
+    del: (payload?: DynamicValue) => request.request(routes.DLT645MODELNODEIDDEL, request.httpMethods.POST, payload)
   },
   modelType: 30,
   backRoute: "/DeviceModel/DLT645Model",
@@ -117,13 +117,13 @@ export const cjt188ModelDataConfig: LegacyProtocolConfig = createBaseLegacyConfi
     dataRecordType: "0",
     dataRecordExactlyInterval: "5"
   },
-  payloadBeforeAuth: (form) => ({
+  payloadBeforeAuth: (form?: DynamicValue) => ({
     DataIdentification: form.DataFlag
   }),
-  payloadRecordExtra: (form) => ({
+  payloadRecordExtra: (form?: DynamicValue) => ({
     RecordDataTimely: formatNumberString(form.dataRecordExactlyInterval)
   }),
-  recordFormFields: (record, form) => {
+  recordFormFields: (record?: DynamicValue, form?: DynamicValue) => {
     form.DataFlag = record.DataIdentification === undefined ? "" : String(record.DataIdentification);
     form.dataRecordExactlyInterval =
       record.RecordDataTimely === undefined ? "" : String(record.RecordDataTimely);

@@ -947,13 +947,13 @@ function fromResult(itemValue?: DynamicValue) {
     return itemRecord[entryItem] || entryItem;
   }).join("");
 }
-function normalizeEndpointLocaleKey(fieldValue) {
-  var normalized = String(fieldValue || "").toLowerCase();
+function normalizeEndpointLocaleKey(fieldValue?: DynamicValue) {
+  var normalized: DynamicValue = String(fieldValue || "").toLowerCase();
   if (normalized === "us" || normalized.startsWith("en")) return "US";
   if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
   return "CN";
 }
-function localizeEndpointText(fieldValue2, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
+function localizeEndpointText(fieldValue2?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   fieldValue2 = normalizeEndpointLocaleKey(fieldValue2);
   if ("US" === fieldValue2) return null == entryValue ? "" : String(entryValue);
   var selectedValue: DynamicValue = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
@@ -962,7 +962,7 @@ function localizeEndpointText(fieldValue2, fieldValue?: DynamicValue, entryValue
 function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: DynamicValue, recordItem?: DynamicValue, inputValue?: DynamicValue) {
   dataValue = normalizeEndpointLocaleKey(dataValue);
   if ("US" === dataValue) {
-    var endpointMap = "label" === inputValue ? recordItem.label : recordItem.desc;
+    var endpointMap: DynamicValue = "label" === inputValue ? recordItem.label : recordItem.desc;
     return endpointMap && !/[\u3400-\u9fff]/.test(String(endpointMap)) ? endpointMap : "label" === inputValue ? function (recordData?: DynamicValue) {
       var apiRecord: DynamicValue = {
         api: "API",
@@ -995,7 +995,7 @@ function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: Dynamic
       });
     }(recordItem) : "";
   }
-  var selectedValue = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
+  var selectedValue: DynamicValue = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
   if (!selectedValue) return "";
   var memberValue: DynamicValue = selectedValue["label" === inputValue ? 0 : 1];
   return "HK" === dataValue ? fromResult(memberValue) : memberValue;

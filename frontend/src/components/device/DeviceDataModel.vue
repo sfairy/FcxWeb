@@ -150,6 +150,7 @@ const DeviceSN = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const supportDeviceList = __ref(undefined);
 const selectionDataInfo = __ref(undefined);
+const searchInput = __ref(undefined);
 function setRowClassName(fieldValue2, fieldValue) {
   return __state.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
 }
@@ -268,7 +269,7 @@ function getDeviceDataModel(fieldValue) {
   __state.dataSource = [];
   var componentInstance = __state;
   __state.messageShowLoad = true;
-  snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response) {
+  snmpApi.snmpmodelgetmibsForDevice(muidRecord).then(function (response) {
     if (componentInstance.messageShowLoad = false, null != response.data.mibs && response.data.mibs.length > 0) {
       for (var resultRecord = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
         resultRecord.id = numericValue.toString();
@@ -407,6 +408,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   set supportDeviceList(v: DynamicValue) {supportDeviceList.value = v;},
   get selectionDataInfo() {return selectionDataInfo.value;},
   set selectionDataInfo(v: DynamicValue) {selectionDataInfo.value = v;},
+  get searchInput() {return searchInput.value;},
+  set searchInput(v: DynamicValue) {searchInput.value = v;},
   get form() {return form;},
   setRowClassName: setRowClassName,
   rowClick: rowClick,
@@ -476,7 +479,7 @@ columns.value = [{
   },
   onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
     itemValue && setTimeout(function () {
-      componentInstance.searchInput.focus();
+      __state.searchInput.focus();
     }, 0);
   }
 }];

@@ -38,10 +38,10 @@ export function loadFields(this: Value) {
 
 export function loadDatasets(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueItem, fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueItem: Value, fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return componentInstance.datasetsLoading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDatasets();
@@ -80,10 +80,10 @@ export function loadDatasets(this: Value) {
 
 export function loadGroups(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueContext, fieldValueReference;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueContext: Value, fieldValueReference: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportGroups();
@@ -108,10 +108,10 @@ export function loadGroups(this: Value) {
 
 export function loadSchemes(this: Value) {
   const __viewContext: Value = this;
-    var cachedComponentState = __viewContext;
+    var cachedComponentState: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueSummary, fieldValueDetail;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueSummary: Value, fieldValueDetail: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (cachedComponentState.report.uuid) {
@@ -144,13 +144,13 @@ export function loadSchemes(this: Value) {
 
 export function applyScheme(this: Value, payloadValue: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValuePayload, fieldValueResponse, fieldValueRequest, fieldValueOption;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValuePayload: Value, fieldValueResponse: Value, fieldValueRequest: Value, fieldValueOption: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (fieldValuePayload = componentInstance.schemes.find(function (entryItem) {
+            if (fieldValuePayload = componentInstance.schemes.find(function (entryItem?: Value) {
               return entryItem.uuid === payloadValue;
             })) {
               loopCursor.next = 3;
@@ -185,10 +185,10 @@ export function openSchemeSave(this: Value) {
 
 export function saveScheme(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueState, fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueState: Value, fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.schemeName) {
@@ -239,13 +239,13 @@ export function saveScheme(this: Value) {
 
 export function removeScheme(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueHandle;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueHandle: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (fieldValueHandle = componentInstance.schemes.find(function (entryItem) {
+            if (fieldValueHandle = componentInstance.schemes.find(function (entryItem?: Value) {
               return entryItem.uuid === componentInstance.selectedSchemeUuid;
             })) {
               loopCursor.next = 3;
@@ -257,9 +257,9 @@ export function removeScheme(this: Value) {
               title: "删除方案“".concat(fieldValueHandle.name, "”？"),
               content: "删除后不可恢复",
               onOk: function () {
-                var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue() {
-                  var fieldValueBuffer, fieldValueList;
-                  return getTaskRuntime().wrap(function (loopCursor) {
+                var resolvedValue: Value = runTask(getTaskRuntime().mark(function resolveValue() {
+                  var fieldValueBuffer: Value, fieldValueList: Value;
+                  return getTaskRuntime().wrap(function (loopCursor?: Value) {
                     for (;;) switch (loopCursor.prev = loopCursor.next) {
                       case 0:
                         return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportSchemeDelete(fieldValueHandle.uuid, componentInstance.report.uuid);
@@ -298,15 +298,15 @@ export function removeScheme(this: Value) {
 
 export function onDataSourcesChanged(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueMap;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueMap: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return fieldValueMap = componentInstance.dataset, loopCursor.next = 3, componentInstance.loadDatasets();
           case 3:
-            if (componentInstance.datasets.some(function (entryItem) {
+            if (componentInstance.datasets.some(function (entryItem?: Value) {
               return entryItem.name === fieldValueMap;
             })) {
               loopCursor.next = 10;
@@ -347,7 +347,7 @@ export function pruneConditionRules(this: Value) {
   
 }
 
-export function applyExternalFields(this: Value, fieldValue) {
+export function applyExternalFields(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     return reportfieldsMod.applyExternalFields.apply(__viewContext, arguments as Value);
   
@@ -355,11 +355,11 @@ export function applyExternalFields(this: Value, fieldValue) {
 
 export function mountEditor(this: Value) {
   const __viewContext: Value = this;
-    var fieldValueGroup = arguments,
-      componentInstance = __viewContext;
+    var fieldValueGroup: Value = arguments,
+      componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValueNode, fieldValueField, fieldValueFlag;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValueNode: Value, fieldValueField: Value, fieldValueFlag: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return fieldValueNode = fieldValueGroup.length > 0 && void 0 !== fieldValueGroup[0] ? fieldValueGroup[0] : componentInstance.initializeGeneration, loopCursor.next = 3, Promise.resolve(univerEditorModule);
@@ -375,16 +375,16 @@ export function mountEditor(this: Value) {
               title: componentInstance.report.name,
               previewRows: componentInstance.previewRows,
               overlayContainer: componentInstance.$refs.chartOverlayContainer,
-              onChartSelect: function (fieldValue) {
+              onChartSelect: function (fieldValue?: Value) {
                 return componentInstance.selectChart(fieldValue);
               },
-              onChartsChange: function (fieldValue) {
+              onChartsChange: function (fieldValue?: Value) {
                 componentInstance.charts = fieldValue;
               },
-              onImagesChange: function (fieldValue) {
+              onImagesChange: function (fieldValue?: Value) {
                 componentInstance.images = fieldValue;
               },
-              onWarn: function (fieldValue) {
+              onWarn: function (fieldValue?: Value) {
                 return __message.warning(String(fieldValue || "").replace(/^\[Univer\] /, ""), 3);
               }
             });
@@ -412,9 +412,9 @@ export function loadPreviewRows(this: Value) {
 
 export function runDatasetQuery(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, componentInstance.loadPreviewRows();
@@ -435,12 +435,12 @@ export function runDatasetQuery(this: Value) {
 
 export function updatePreviewTransform(this: Value) {
   const __viewContext: Value = this;
-    var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : __viewContext.datasetOptions;
+    var selectedValue: Value = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : __viewContext.datasetOptions;
     if (!__viewContext.previewAggregated && __viewContext.previewComplete) {
-      var reduceValue = __viewContext.parameters.reduce(function (accumulator, currentItem) {
+      var reduceValue: Value = __viewContext.parameters.reduce(function (accumulator?: Value, currentItem?: Value) {
         return void 0 !== currentItem.defaultValue && "" !== currentItem.defaultValue && (accumulator[currentItem.name] = currentItem.defaultValue), accumulator;
       }, mergeRecords({}, __viewContext.schemeParameterValues));
-      __viewContext.previewRows = historyDataSeries.buildHistoryDataSeries(__viewContext.rawPreviewRows, selectedValue).map(function (entryItem) {
+      __viewContext.previewRows = historyDataSeries.buildHistoryDataSeries(__viewContext.rawPreviewRows, selectedValue).map(function (entryItem?: Value) {
         return mergeRecords(mergeRecords({}, entryItem), {}, {
           param: reduceValue,
           parameters: reduceValue
@@ -465,7 +465,7 @@ export function invalidatePreview(this: Value) {
   
 }
 
-export function insertField(this: Value, fieldValue) {
+export function insertField(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     __viewContext.editor && __viewContext.editor.insertField(fieldValue);
   
@@ -477,18 +477,18 @@ export function insertFormula(this: Value) {
   
 }
 
-export function adaptFormulaRows(this: Value, fieldValue) {
+export function adaptFormulaRows(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
-    var detailRowNumberValue = __viewContext.detailRowNumber;
-    return String(fieldValue || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem?: Value, leftItem2) {
+    var detailRowNumberValue: Value = __viewContext.detailRowNumber;
+    return String(fieldValue || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem?: Value, leftItem2?: Value) {
       return "".concat(leftItem2).concat(detailRowNumberValue);
     });
   
 }
 
-export function filterCatalogOption(this: Value, fieldValue, componentOptionsValue: Value) {
+export function filterCatalogOption(this: Value, fieldValue?: Value, componentOptionsValue?: Value) {
   const __viewContext: Value = this;
-    var selectedValue = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
+    var selectedValue: Value = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
     return (__viewContext.catalogTextMap[selectedValue] || "").includes(String(fieldValue || "").trim().toLowerCase());
   
 }
@@ -514,8 +514,8 @@ export function cancelFreeze(this: Value) {
 export function insertChart(this: Value) {
   const __viewContext: Value = this;
     if (__viewContext.editor) try {
-      var booleanValue = Boolean(__viewContext.selectedChartId),
-        selectedValue = __viewContext.selectedChartId ? __viewContext.editor.updateChart(__viewContext.selectedChartId, mergeRecords({}, __viewContext.chartDraft)) : __viewContext.editor.insertChart(mergeRecords({}, __viewContext.chartDraft));
+      var booleanValue: Value = Boolean(__viewContext.selectedChartId),
+        selectedValue: Value = __viewContext.selectedChartId ? __viewContext.editor.updateChart(__viewContext.selectedChartId, mergeRecords({}, __viewContext.chartDraft)) : __viewContext.editor.insertChart(mergeRecords({}, __viewContext.chartDraft));
       selectedValue ? (__viewContext.charts = __viewContext.editor.getCharts(), __viewContext.selectedChartId = selectedValue.id, __viewContext.chartDraft = mergeRecords(mergeRecords(mergeRecords({}, __viewContext.chartDraft), selectedValue), {}, {
         valueFields: selectedValue.valueFields.slice()
       }), __message.success(booleanValue ? __viewContext.$t("customReport.designerChartUpdated") : __viewContext.$t("customReport.designerChartInserted"))) : __message.warning(__viewContext.$t("customReport.designerSelectArea"));
@@ -527,7 +527,7 @@ export function insertChart(this: Value) {
 
 export function openChartProperties(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     __viewContext.propertyTab = "charts";
     window.innerWidth <= 1180 && __nextTick(function () {
       componentInstance.$refs.properties && componentInstance.$refs.properties.scrollIntoView({
@@ -540,7 +540,7 @@ export function openChartProperties(this: Value) {
 
 export function openReportProperties(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     __viewContext.propertyTab = "report";
     window.innerWidth <= 1180 && __nextTick(function () {
       componentInstance.$refs.properties && componentInstance.$refs.properties.scrollIntoView({

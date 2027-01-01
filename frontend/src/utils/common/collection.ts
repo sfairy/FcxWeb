@@ -2,7 +2,7 @@ import type { DynamicValue } from "@/types/dynamic";
 
 /** Merge own enumerable properties of one or more source records into target. */
 export function mergeRecords(target: DynamicValue, ...sources: DynamicValue[]): DynamicValue {
-  const base = target && typeof target === "object" ? target : {};
+  const base: DynamicValue = target && typeof target === "object" ? target : {};
   for (const source of sources) {
     if (source == null) continue;
     Object.assign(base, source);
@@ -22,9 +22,9 @@ export function toArray<T>(value: ArrayLike<T> | Iterable<T> | null | undefined)
 
 export function toPair<T>(value: ArrayLike<T> | Iterable<T> | null | undefined, count: number): T[] {
   if (value == null) return new Array(count);
-  const list = Array.isArray(value) ? value : Array.from(value as Iterable<T>);
+  const list: DynamicValue = Array.isArray(value) ? value : Array.from(value as Iterable<T>);
   const out: T[] = new Array(count);
-  for (let index = 0; index < count; index += 1) out[index] = list[index];
+  for (let index: DynamicValue = 0; index < count; index += 1) out[index] = list[index];
   return out;
 }
 
@@ -45,8 +45,8 @@ export function createIterator<T>(collection: Iterable<T> | ArrayLike<T> | null 
   if (typeof (collection as Iterable<T>)[Symbol.iterator] === "function") {
     iterator = (collection as Iterable<T>)[Symbol.iterator]();
   } else {
-    const arrayLike = collection as ArrayLike<T>;
-    let cursor = 0;
+    const arrayLike: DynamicValue = collection as ArrayLike<T>;
+    let cursor: DynamicValue = 0;
     iterator = {
       next(): IteratorResult<T> {
         if (cursor < arrayLike.length) return { value: arrayLike[cursor++], done: false };
@@ -54,7 +54,7 @@ export function createIterator<T>(collection: Iterable<T> | ArrayLike<T> | null 
       }
     };
   }
-  let didErr = false;
+  let didErr: DynamicValue = false;
   let err: unknown;
   return {
     s() {},

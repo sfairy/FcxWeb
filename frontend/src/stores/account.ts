@@ -11,7 +11,7 @@ function loadUser(): DynamicRecord | null {
 
 function loadList(key: string): DynamicValue[] {
   try {
-    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+    const parsed: DynamicValue = JSON.parse(localStorage.getItem(key) || "[]");
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -26,7 +26,7 @@ function saveList(key: string, value: DynamicValue[]): void {
   }
 }
 
-export const useAccountStore = defineStore("account", {
+export const useAccountStore: DynamicValue = defineStore("account", {
   state: () => ({
     user: loadUser(),
     roles: loadList("fcxweb-roles"),

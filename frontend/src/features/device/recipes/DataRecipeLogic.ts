@@ -24,66 +24,66 @@ import { setProperty as __setProperty, deleteProperty as __deleteProperty } from
 import * as dateUtils from "@/utils/date";
 
 export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const deviceDataModel = DeviceDataModelComponent;
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const deviceDataModel: DynamicValue = DeviceDataModelComponent;
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_form = __ref(null);
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const __ref_excelInput = __ref(null);
-  const __ref_deviceDataModel = __ref(null);
-  const loading = __ref<Value>(undefined);
-  const saving = __ref<Value>(undefined);
-  const recipes = __ref<Value>(undefined);
-  const editorVisible = __ref<Value>(undefined);
-  const editing = __ref<Value>(undefined);
-  const editingUuid = __ref<Value>(undefined);
-  const draft = __ref<Value>(undefined);
-  const feedbackTarget = __ref<Value>(undefined);
-  const executionVisible = __ref<Value>(undefined);
-  const executionLoading = __ref<Value>(undefined);
-  const executions = __ref<Value>(undefined);
-  const currentExecutionRecipe = __ref<Value>(undefined);
-  const versionVisible = __ref<Value>(undefined);
-  const versionLoading = __ref<Value>(undefined);
-  const versions = __ref<Value>(undefined);
-  const currentVersionRecipe = __ref<Value>(undefined);
-  const detailVisible = __ref<Value>(undefined);
-  const detailLoading = __ref<Value>(undefined);
-  const details = __ref<Value>(undefined);
-  const batchVisible = __ref<Value>(undefined);
-  const downloadBatchNo = __ref<Value>(undefined);
-  const currentDownloadRecipe = __ref<Value>(undefined);
-  const approvalVisible = __ref<Value>(undefined);
-  const approvalLoading = __ref<Value>(undefined);
-  const approvals = __ref<Value>(undefined);
-  const currentApprovalRecipe = __ref<Value>(undefined);
-  const scheduleVisible = __ref<Value>(undefined);
-  const scheduleLoading = __ref<Value>(undefined);
-  const schedules = __ref<Value>(undefined);
-  const currentScheduleRecipe = __ref<Value>(undefined);
-  const scheduleEditorVisible = __ref<Value>(undefined);
-  const scheduleSaving = __ref<Value>(undefined);
-  const scheduleDraft = __ref<Value>(undefined);
-  const chainVisible = __ref<Value>(undefined);
-  const chainReport = __ref<Value>(undefined);
-  const recipeColumns = __ref<Value>(undefined);
-  const parameterColumns = __ref<Value>(undefined);
-  const executionColumns = __ref<Value>(undefined);
-  const versionColumns = __ref<Value>(undefined);
-  const detailColumns = __ref<Value>(undefined);
-  const approvalColumns = __ref<Value>(undefined);
-  const scheduleColumns = __ref<Value>(undefined);
-  const chainColumns = __ref<Value>(undefined);
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_form: DynamicValue = __ref(null);
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const __ref_excelInput: DynamicValue = __ref(null);
+  const __ref_deviceDataModel: DynamicValue = __ref(null);
+  const loading: DynamicValue = __ref<Value>(undefined);
+  const saving: DynamicValue = __ref<Value>(undefined);
+  const recipes: DynamicValue = __ref<Value>(undefined);
+  const editorVisible: DynamicValue = __ref<Value>(undefined);
+  const editing: DynamicValue = __ref<Value>(undefined);
+  const editingUuid: DynamicValue = __ref<Value>(undefined);
+  const draft: DynamicValue = __ref<Value>(undefined);
+  const feedbackTarget: DynamicValue = __ref<Value>(undefined);
+  const executionVisible: DynamicValue = __ref<Value>(undefined);
+  const executionLoading: DynamicValue = __ref<Value>(undefined);
+  const executions: DynamicValue = __ref<Value>(undefined);
+  const currentExecutionRecipe: DynamicValue = __ref<Value>(undefined);
+  const versionVisible: DynamicValue = __ref<Value>(undefined);
+  const versionLoading: DynamicValue = __ref<Value>(undefined);
+  const versions: DynamicValue = __ref<Value>(undefined);
+  const currentVersionRecipe: DynamicValue = __ref<Value>(undefined);
+  const detailVisible: DynamicValue = __ref<Value>(undefined);
+  const detailLoading: DynamicValue = __ref<Value>(undefined);
+  const details: DynamicValue = __ref<Value>(undefined);
+  const batchVisible: DynamicValue = __ref<Value>(undefined);
+  const downloadBatchNo: DynamicValue = __ref<Value>(undefined);
+  const currentDownloadRecipe: DynamicValue = __ref<Value>(undefined);
+  const approvalVisible: DynamicValue = __ref<Value>(undefined);
+  const approvalLoading: DynamicValue = __ref<Value>(undefined);
+  const approvals: DynamicValue = __ref<Value>(undefined);
+  const currentApprovalRecipe: DynamicValue = __ref<Value>(undefined);
+  const scheduleVisible: DynamicValue = __ref<Value>(undefined);
+  const scheduleLoading: DynamicValue = __ref<Value>(undefined);
+  const schedules: DynamicValue = __ref<Value>(undefined);
+  const currentScheduleRecipe: DynamicValue = __ref<Value>(undefined);
+  const scheduleEditorVisible: DynamicValue = __ref<Value>(undefined);
+  const scheduleSaving: DynamicValue = __ref<Value>(undefined);
+  const scheduleDraft: DynamicValue = __ref<Value>(undefined);
+  const chainVisible: DynamicValue = __ref<Value>(undefined);
+  const chainReport: DynamicValue = __ref<Value>(undefined);
+  const recipeColumns: DynamicValue = __ref<Value>(undefined);
+  const parameterColumns: DynamicValue = __ref<Value>(undefined);
+  const executionColumns: DynamicValue = __ref<Value>(undefined);
+  const versionColumns: DynamicValue = __ref<Value>(undefined);
+  const detailColumns: DynamicValue = __ref<Value>(undefined);
+  const approvalColumns: DynamicValue = __ref<Value>(undefined);
+  const scheduleColumns: DynamicValue = __ref<Value>(undefined);
+  const chainColumns: DynamicValue = __ref<Value>(undefined);
   function loadRecipes() {
     return recipelifecycleMod.loadRecipes.apply(__state, arguments as Value);
   }
-  function normalizeRecipe(fieldValue) {
+  function normalizeRecipe(fieldValue?: DynamicValue) {
     return recipemodelMod.normalizeRecipe.apply(__state, arguments as Value);
   }
-  function normalizeItem(fieldValue, fieldValue2) {
+  function normalizeItem(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
     return recipemodelMod.normalizeItem.apply(__state, arguments as Value);
   }
   function openCreate() {
@@ -99,7 +99,7 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.feedbackTarget = null;
     __state.$refs.deviceDataModel.showDataModal();
   }
-  function pickFeedbackPoint(fieldValue) {
+  function pickFeedbackPoint(fieldValue?: DynamicValue) {
     __state.feedbackTarget = fieldValue;
     __state.$refs.deviceDataModel.showDataModal();
   }
@@ -110,10 +110,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function onPointSelected(recordInfo: Value) {
     if (recordInfo && -1 === recordInfo.DeviceType && recordInfo.DeviceSN && recordInfo.uuid) {
       if (__state.feedbackTarget) {
-        var feedbackTargetValue = __state.feedbackTarget;
+        var feedbackTargetValue: DynamicValue = __state.feedbackTarget;
         return __state.feedbackTarget = null, recordInfo.DeviceSN !== feedbackTargetValue.deviceKey ? void __message.error(__state.$t("recipe.feedbackDeviceMismatch")) : (__setProperty(feedbackTargetValue, "feedbackPointKey", recordInfo.uuid), __setProperty(feedbackTargetValue, "feedbackName", recordInfo.name), void __message.success(__state.$t("recipe.feedbackPointSelected")));
       }
-      __state.draft.items.some(function (entryItem) {
+      __state.draft.items.some(function (entryItem?: DynamicValue) {
         return entryItem.deviceKey === recordInfo.DeviceSN && entryItem.pointKey === recordInfo.uuid;
       }) ? __message.warning(__state.$t("recipe.parameterAlreadyAdded")) : __state.draft.items.push(__state.normalizeItem({
         parameterName: recordInfo.name,
@@ -132,10 +132,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     } else __message.error(__state.$t("recipe.selectRealtimeVariable"));
   }
   function removeParameter(keyValue: Value) {
-    __state.draft.items = __state.draft.items.filter(function (entryItem) {
+    __state.draft.items = __state.draft.items.filter(function (entryItem?: DynamicValue) {
       return entryItem._key !== keyValue._key;
     });
-    __state.draft.items.forEach(function (entryItem, itemIndex?: Value) {
+    __state.draft.items.forEach(function (entryItem?: DynamicValue, itemIndex?: Value) {
       entryItem.order = itemIndex + 1;
     });
   }
@@ -143,7 +143,7 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     return recipemodelMod.validateDraft.apply(__state, arguments as Value);
   }
   function ensureSuccess(response: Value) {
-    var selectedValue = response && response.data ? response.data : response;
+    var selectedValue: DynamicValue = response && response.data ? response.data : response;
     if (!selectedValue || selectedValue.code !== 0 && selectedValue.code !== 200) throw new Error(selectedValue && selectedValue.msg || __state.$t("recipe.operationFailed"));
     return selectedValue;
   }
@@ -159,10 +159,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.batchVisible = true;
   }
   function confirmDownload() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.currentDownloadRecipe) {
@@ -189,9 +189,9 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     }))();
   }
   function showExecutions(entityRecord: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      return getTaskRuntime().wrap(function (loopCursor) {
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return componentInstance.currentExecutionRecipe = entityRecord, componentInstance.executionVisible = true, componentInstance.executionLoading = true, loopCursor.prev = 3, loopCursor.t1 = componentInstance, loopCursor.next = 7, dataRecipeApi.dataRecipeExecutions(entityRecord.uuid);
@@ -219,10 +219,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     }))();
   }
   function showExecutionDetail(optionRecord: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.currentExecutionRecipe) {
@@ -258,11 +258,11 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function rollback(selectedRecord: Value) {
     return recipelifecycleMod.rollback.apply(__state, arguments as Value);
   }
-  function saveBlob(response, fieldValue) {
-    var selectedValue = response && void 0 !== response.data ? response.data : response,
-      selectedValue2 = selectedValue instanceof Blob ? selectedValue : new Blob([selectedValue]),
-      createObjectURLValue = URL.createObjectURL(selectedValue2),
-      createElementValue = document.createElement("a");
+  function saveBlob(response?: DynamicValue, fieldValue?: DynamicValue) {
+    var selectedValue: DynamicValue = response && void 0 !== response.data ? response.data : response,
+      selectedValue2: DynamicValue = selectedValue instanceof Blob ? selectedValue : new Blob([selectedValue]),
+      createObjectURLValue: DynamicValue = URL.createObjectURL(selectedValue2),
+      createElementValue: DynamicValue = document.createElement("a");
     createElementValue.href = createObjectURLValue;
     createElementValue.download = fieldValue;
     document.body.appendChild(createElementValue);
@@ -271,10 +271,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     URL.revokeObjectURL(createObjectURLValue);
   }
   function downloadTemplate() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, loopCursor.next = 3, dataRecipeApi.dataRecipeTemplate();
@@ -299,10 +299,10 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     __state.$refs.excelInput.click();
   }
   function onImportFile(event: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3, fieldValue4;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (fieldValue = event.target.files && event.target.files[0]) {
@@ -351,11 +351,11 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
       }, resolveValue, null, [[3, 18]]);
     }))();
   }
-  function exportRecipe(recordItem) {
-    var cachedComponentState = __state;
+  function exportRecipe(recordItem?: DynamicValue) {
+    var cachedComponentState: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, loopCursor.next = 3, dataRecipeApi.dataRecipeExport(recordItem.uuid);
@@ -378,13 +378,13 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function showChainReport() {
     return recipeapprovalsMod.showChainReport.apply(__state, arguments as Value);
   }
-  function showApprovals(recordItem) {
+  function showApprovals(recordItem?: DynamicValue) {
     return recipeapprovalsMod.showApprovals.apply(__state, arguments as Value);
   }
-  function decideApproval(versionUuidValue: Value, fieldValue) {
+  function decideApproval(versionUuidValue: Value, fieldValue?: DynamicValue) {
     return recipeapprovalsMod.decideApproval.apply(__state, arguments as Value);
   }
-  function showSchedules(fieldValue) {
+  function showSchedules(fieldValue?: DynamicValue) {
     return recipeschedulesMod.showSchedules.apply(__state, arguments as Value);
   }
   function refreshSchedules() {
@@ -396,31 +396,31 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
   function saveSchedule() {
     return recipeschedulesMod.saveSchedule.apply(__state, arguments as Value);
   }
-  function toggleSchedule(recordItem, fieldValue) {
+  function toggleSchedule(recordItem?: DynamicValue, fieldValue?: DynamicValue) {
     return recipeschedulesMod.toggleSchedule.apply(__state, arguments as Value);
   }
-  function removeSchedule(recordItem) {
+  function removeSchedule(recordItem?: DynamicValue) {
     return recipeschedulesMod.removeSchedule.apply(__state, arguments as Value);
   }
-  function recipeVerifyLabel(recordItem) {
+  function recipeVerifyLabel(recordItem?: DynamicValue) {
     return recordItem.value ? recordItem.verified ? __state.$t("recipe.verified") : __state.$t("recipe.verifyNo") : "-";
   }
-  function statusText(fieldValue) {
+  function statusText(fieldValue?: DynamicValue) {
     return fieldValue === 1 ? __state.$t("recipe.published") : fieldValue === 5 ? __state.$t("recipe.approvePending") : fieldValue === 2 ? __state.$t("recipe.failed") : fieldValue === 4 ? __state.$t("recipe.running") : __state.$t("recipe.draft");
   }
-  function statusColor(fieldValue) {
+  function statusColor(fieldValue?: DynamicValue) {
     return fieldValue === 1 ? "green" : fieldValue === 2 ? "red" : fieldValue === 5 ? "blue" : fieldValue === 4 ? "cyan" : "orange";
   }
-  function executionStatus(fieldValue) {
+  function executionStatus(fieldValue?: DynamicValue) {
     return fieldValue === 3 ? __state.$t("recipe.success") : fieldValue === 2 ? __state.$t("recipe.failed") : __state.$t("recipe.running");
   }
-  function formatDate(fieldValue) {
+  function formatDate(fieldValue?: DynamicValue) {
     return fieldValue ? dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss") : "-";
   }
-  function confirmRemove(fieldValue) {
+  function confirmRemove(fieldValue?: DynamicValue) {
     return recipelifecycleMod.confirmRemove.apply(__state, arguments as Value);
   }
-  function remove(recordItem) {
+  function remove(recordItem?: DynamicValue) {
     return recipelifecycleMod.remove.apply(__state, arguments as Value);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -555,7 +555,7 @@ export function useDeviceDataRecipeLogic(__emitDecl?: Value) {
     remove: remove
   };
   const __refsList: Record<string, Value> = { "excelInput": __ref_excelInput, "deviceDataModel": __ref_deviceDataModel };
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   loading.value = false;
   saving.value = false;

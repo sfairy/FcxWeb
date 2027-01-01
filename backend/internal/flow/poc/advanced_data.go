@@ -183,17 +183,17 @@ func replaceMessageData(alarmMessage Message, textContent string) Message {
 
 // toFloat64 将任意负载值转换为 float64。
 func toFloat64(rawFieldValue interface{}) (float64, bool) {
-	switch currentFieldValueItem := rawFieldValue.(type) {
+	switch typedValue := rawFieldValue.(type) {
 	case float64:
-		return currentFieldValueItem, true
+		return typedValue, true
 	case float32:
-		return float64(currentFieldValueItem), true
+		return float64(typedValue), true
 	case int:
-		return float64(currentFieldValueItem), true
+		return float64(typedValue), true
 	case int64:
-		return float64(currentFieldValueItem), true
+		return float64(typedValue), true
 	case string:
-		return parseLooseFloat(currentFieldValueItem)
+		return parseLooseFloat(typedValue)
 	default:
 		return 0, false
 	}

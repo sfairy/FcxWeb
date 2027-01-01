@@ -29,60 +29,60 @@ function saveReportQueryScheme(selectedValue?: DynamicValue) {
 function deleteReportQueryScheme(rowValue?: DynamicValue) {
   return request.request(routes.DELETEREPORTQUERYSCHEME, request.httpMethods.POST, rowValue);
 }
-function getReportQuerySchemeList(fieldValue) {
+function getReportQuerySchemeList(fieldValue?: DynamicValue) {
   return request.request(routes.GETREPORTQUERYSCHEMELIST, request.httpMethods.POST, fieldValue);
 }
-function getDataHistoryReport(fieldValue) {
+function getDataHistoryReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDATAREPORT, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getDiyDataHistoryList(fieldValue) {
+function getDiyDataHistoryList(fieldValue?: DynamicValue) {
   return request.request(routes.GETDIYHISTORYDATALIST, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getChartDataHistoryList(fieldValue) {
+function getChartDataHistoryList(fieldValue?: DynamicValue) {
   return request.request(routes.GETCHARTHISTORYDATALIST, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getTrendChartData(fieldValue) {
+function getTrendChartData(fieldValue?: DynamicValue) {
   return request.request(routes.GETCHARTHISTORYTRENDDATALIST, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryHour(fieldValue) {
+function getHistoryHour(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYHOUR, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryDayDifferenceReport(fieldValue) {
+function getHistoryDayDifferenceReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDIFFERENCEDAY, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryWeeklyDifferenceReport(fieldValue) {
+function getHistoryWeeklyDifferenceReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDIFFERENCEWEEKLY, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryMonthDifferenceReport(fieldValue) {
+function getHistoryMonthDifferenceReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDIFFERENCEMONTH, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryYearDifferenceReport(fieldValue) {
+function getHistoryYearDifferenceReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDIFFERENCEYEAR, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getHistoryDiyDifferenceReport(fieldValue) {
+function getHistoryDiyDifferenceReport(fieldValue?: DynamicValue) {
   return request.request(routes.GETHISTORYDIYDIFFERENCEREPORT, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
 }
-function getTrendChartDataByDate(fieldValue) {
+function getTrendChartDataByDate(fieldValue?: DynamicValue) {
   return request.request(routes.GETCHARTHISTORYTRENDDATABYDATE, request.httpMethods.POST, fieldValue, {
     timeout: 600000000
   });
@@ -90,7 +90,7 @@ function getTrendChartDataByDate(fieldValue) {
 export { getAlarmHistoryList };
 export { getVideoAlarmHistoryList };
 export { getDataHistoryList };
-export { getDataHistoryListWithShortTimeout as getDataHistoryListSecondary };
+export { getDataHistoryListWithShortTimeout };
 export { saveReportQueryScheme };
 export { deleteReportQueryScheme };
 export { getReportQuerySchemeList };

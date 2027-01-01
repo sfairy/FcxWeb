@@ -1,7 +1,7 @@
 import { ref } from "vue";
 
 export function usePopupContainer() {
-  const container = ref<HTMLDivElement | null>(null);
+  const container: DynamicValue = ref<HTMLDivElement | null>(null);
 
   function getUnscaledPopupContainer(parentNode?: HTMLElement): HTMLElement | null {
     if (typeof document === "undefined" || !document.body) {
@@ -10,7 +10,7 @@ export function usePopupContainer() {
     if (container.value && document.body.contains(container.value)) {
       return container.value;
     }
-    const div = document.createElement("div");
+    const div: DynamicValue = document.createElement("div");
     div.className = "fcxweb-unscaled-popup-container";
     div.style.position = "absolute";
     div.style.left = "0";
@@ -25,16 +25,16 @@ export function usePopupContainer() {
 
   function syncUnscaledPopupTheme() {
     if (!container.value) return;
-    const styles = window.getComputedStyle(document.documentElement);
-    const vars = [
+    const styles: DynamicValue = window.getComputedStyle(document.documentElement);
+    const vars: DynamicValue = [
       "--primary-color",
       "--border-radius-base",
       "--font-size-base",
       "--text-color",
       "--background-color-base"
     ];
-    vars.forEach((name) => {
-      const value = styles.getPropertyValue(name);
+    vars.forEach((name?: DynamicValue) => {
+      const value: DynamicValue = styles.getPropertyValue(name);
       if (value) container.value?.style.setProperty(name, value);
     });
   }

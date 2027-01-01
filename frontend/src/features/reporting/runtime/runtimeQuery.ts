@@ -6,8 +6,8 @@ import { message as __message } from "@/utils/feedback";
 import { type RuntimeContext, runtimeErrorMessage } from "./runtimeContext";
 
 export async function loadReport(this: RuntimeContext): Promise<void> {
-  const component = this;
-  const generation =
+  const component: DynamicValue = this;
+  const generation: DynamicValue =
     (component.reportLoadGeneration = component.reportLoadGeneration + 1);
   component.dataGeneration += 1;
   component.loading = false;
@@ -18,7 +18,7 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
   component.runtimeLayoutBaseline = "";
   component.showQueryModal = false;
   component.queryDialogSnapshot = null;
-  const loadingPromise = (async () => {
+  const loadingPromise: DynamicValue = (async () => {
     component.reportLoaded = false;
     component.dataLoaded = false;
     component.queryError = "";
@@ -28,7 +28,7 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
     component.rawRows = [];
     component.rows = [];
     component.destroyUniverPreview();
-    const templateResponse: RuntimeContext = await customReportApi.customReportTemplateSecondary(
+    const templateResponse: RuntimeContext = await customReportApi.getCustomReportTemplate(
       component.$route.params.uuid
     );
     if (generation !== component.reportLoadGeneration) return;
@@ -41,9 +41,9 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
     }
     if (component.$route.query.mode === "published") {
       const versionResponse: RuntimeContext =
-        await customReportApi.customReportTemplateSeptenary(component.report.uuid);
+        await customReportApi.getCustomReportTemplatePublishedVersion(component.report.uuid);
       if (generation !== component.reportLoadGeneration) return;
-      const versionData = versionResponse && versionResponse.data;
+      const versionData: DynamicValue = versionResponse && versionResponse.data;
       if (!versionData || Number(versionData.code) !== 0 || !versionData.data) {
         throw new Error(component.$t("customReport.previewVersionReadFailed"));
       }
@@ -53,7 +53,7 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
           : versionData.data.schema;
     }
     component.savedWorkbookSnapshot = "";
-    const datasetOptions = component.schema.datasetOptions || {};
+    const datasetOptions: DynamicValue = component.schema.datasetOptions || {};
     component.dataset = component.schema.dataset || "history";
     component.initialiseParameters(datasetOptions);
     component.query = mergeRecords(
@@ -101,11 +101,11 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
 }
 
 export async function loadData(this: RuntimeContext): Promise<boolean | undefined> {
-  const component = this;
+  const component: DynamicValue = this;
   if (component.loading) return false;
-  const generation = ++component.dataGeneration;
-  const effectiveQuery = component.parameterizedQuery();
-  const missingParameter = component.parameterDefinitions.find(
+  const generation: DynamicValue = ++component.dataGeneration;
+  const effectiveQuery: DynamicValue = component.parameterizedQuery();
+  const missingParameter: DynamicValue = component.parameterDefinitions.find(
     (definition: RuntimeContext) =>
       definition.required &&
       (component.parameters[definition.name] === undefined ||
@@ -155,9 +155,9 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
       })
     );
     if (generation !== component.dataGeneration) return;
-    const body = response && response.data;
+    const body: DynamicValue = response && response.data;
     if (!body || Number(body.code) !== 0) {
-      const failure =
+      const failure: DynamicValue =
         body && body.code !== undefined
           ? component.$t("customReport.previewFailedCode", { code: body.code })
           : "";
@@ -166,7 +166,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
     if (!Array.isArray(body.rows)) {
       throw new Error(component.$t("customReport.previewDataQueryNoRows"));
     }
-    const rows = body.rows.map((row: RuntimeContext, index: number) =>
+    const rows: DynamicValue = body.rows.map((row: RuntimeContext, index: number) =>
       mergeRecords(mergeRecords({}, row), {}, { _row: index })
     );
     if (
@@ -209,11 +209,11 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
 }
 
 export function scheduleRefresh(this: RuntimeContext): void {
-  const component = this;
+  const component: DynamicValue = this;
   this.clearRefreshTimer();
-  const runtime = this.schema.runtime || {};
+  const runtime: DynamicValue = this.schema.runtime || {};
   if (runtime.autoRefresh) {
-    const refreshSeconds = Math.min(Math.max(Number(runtime.refreshSeconds) || 10, 1), 3600);
+    const refreshSeconds: DynamicValue = Math.min(Math.max(Number(runtime.refreshSeconds) || 10, 1), 3600);
     this.refreshTimer = window.setInterval(() => {
       if (!component.showQueryModal && !component.loading) {
         component.loadData();

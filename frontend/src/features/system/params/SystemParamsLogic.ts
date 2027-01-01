@@ -14,38 +14,38 @@ type Value = ReturnType<typeof JSON.parse>;
 import * as dateUtils from "@/utils/date";
 
 export function useSystemSystemParamsLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const computedValue = dayjs;
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const computedValue: DynamicValue = dayjs;
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_form = __ref(null);
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const __data_moment = __ref<Value>(undefined);
-  const jump = __ref<Value>(undefined);
-  const time = __ref<Value>(undefined);
-  const labelCol = __ref<Value>(undefined);
-  const tabKey = __ref<Value>(undefined);
-  const HTTPPort = __ref<Value>(undefined);
-  const HTTPS_Port = __ref<Value>(undefined);
-  const HTTPSEnable = __ref<Value>(undefined);
-  const DebugEnable = __ref<Value>(undefined);
-  const HttpsKey = __ref<Value>(undefined);
-  const HttpsCert = __ref<Value>(undefined);
-  const WSPort = __ref<Value>(undefined);
-  const messageShowLoad = __ref<Value>(undefined);
-  const IECCallTime = __ref<Value>(undefined);
-  const mqtt = __ref<Value>(undefined);
-  const modbus = __ref<Value>(undefined);
-  const gb28181 = __ref<Value>(undefined);
-  const gbStatusList = __ref<Value>(undefined);
-  const gbStatusColumns = __ref<Value>(undefined);
-  const gbStatusTimer = __ref<Value>(undefined);
-  const opcua = __ref<Value>(undefined);
-  const wrapperCol = __ref<Value>(undefined);
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_form: DynamicValue = __ref(null);
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const __data_moment: DynamicValue = __ref<Value>(undefined);
+  const jump: DynamicValue = __ref<Value>(undefined);
+  const time: DynamicValue = __ref<Value>(undefined);
+  const labelCol: DynamicValue = __ref<Value>(undefined);
+  const tabKey: DynamicValue = __ref<Value>(undefined);
+  const HTTPPort: DynamicValue = __ref<Value>(undefined);
+  const HTTPS_Port: DynamicValue = __ref<Value>(undefined);
+  const HTTPSEnable: DynamicValue = __ref<Value>(undefined);
+  const DebugEnable: DynamicValue = __ref<Value>(undefined);
+  const HttpsKey: DynamicValue = __ref<Value>(undefined);
+  const HttpsCert: DynamicValue = __ref<Value>(undefined);
+  const WSPort: DynamicValue = __ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const IECCallTime: DynamicValue = __ref<Value>(undefined);
+  const mqtt: DynamicValue = __ref<Value>(undefined);
+  const modbus: DynamicValue = __ref<Value>(undefined);
+  const gb28181: DynamicValue = __ref<Value>(undefined);
+  const gbStatusList: DynamicValue = __ref<Value>(undefined);
+  const gbStatusColumns: DynamicValue = __ref<Value>(undefined);
+  const gbStatusTimer: DynamicValue = __ref<Value>(undefined);
+  const opcua: DynamicValue = __ref<Value>(undefined);
+  const wrapperCol: DynamicValue = __ref<Value>(undefined);
   function loadGB28181Status() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     systemApi.getGb28181Status().then(function (codeValue?: Value) {
       codeValue && codeValue.code === 0 && Array.isArray(codeValue.result) && (componentInstance.gbStatusList = codeValue.result);
     }).catch(function () {});
@@ -53,11 +53,11 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
   function SyncLocal() {
     __state.time.setDeviceTime = dateUtils.formatDateTime(Date.now(), "YYYY-MM-DD HH:mm:ss");
   }
-  function callback(fieldValue) {
+  function callback(fieldValue?: DynamicValue) {
     fieldValue == 1 || fieldValue == 0 ? __state.GetSystemWeb() : fieldValue == 2 ? __state.GetSystemMqtt() : fieldValue == 3 ? __state.GetSystemModbus() : fieldValue == 4 ? __state.GetSystemIec104() : fieldValue == 6 ? __state.GetSystemOpcua() : fieldValue == 7 && __state.GetSystemGB28181();
   }
   function GetSystemWeb() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       debugEnableRecord: Record<string, Value> = {
         DebugEnable: __state.DebugEnable
       };
@@ -82,9 +82,9 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function GetSystemMqtt() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.messageShowLoad = true;
-    systemApi.getSystemMqttData().then(function (response) {
+    systemApi.getSystemMqttData().then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       componentInstance.mqtt.isEnable = response.data.result.isEnable;
       componentInstance.mqtt.BrokerHost = response.data.result.BrokerHost;
@@ -96,13 +96,13 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
       componentInstance.mqtt.certPath = response.data.result.certPath;
       componentInstance.mqtt.SubscribeTopic = response.data.result.SubscribeTopic;
       componentInstance.mqtt.PublishTopic = response.data.result.PublishTopic;
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function SaveSystemWeb() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       hTTPPortRecord: Record<string, Value> = {
         HTTPPort: parseInt(componentInstance.HTTPPort),
         WSPort: parseInt(componentInstance.WSPort),
@@ -112,7 +112,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         HttpsCert: componentInstance.HttpsCert
       };
     __state.messageShowLoad = true;
-    systemApi.saveSystemWebData(hTTPPortRecord).then(function (response) {
+    systemApi.saveSystemWebData(hTTPPortRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
     }).catch(function (fieldValue?: Value) {
@@ -121,7 +121,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function SaveSystemMqtt() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     if (-1 != componentInstance.mqtt.SubscribeTopic.indexOf("${ClientID}") && -1 != componentInstance.mqtt.PublishTopic.indexOf("${ClientID}")) {
       var isEnableRecord: Record<string, Value> = {
         isEnable: componentInstance.mqtt.isEnable,
@@ -136,7 +136,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         PublishTopic: componentInstance.mqtt.PublishTopic
       };
       __state.messageShowLoad = true;
-      systemApi.saveSystemMqttData(isEnableRecord).then(function (response) {
+      systemApi.saveSystemMqttData(isEnableRecord).then(function (response?: DynamicValue) {
         componentInstance.messageShowLoad = false;
         response.data.code == 0 ? __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
       }).catch(function (entryValue?: Value) {
@@ -146,12 +146,12 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     } else __message.error(componentInstance.$t("SystemParams.Mqtt.TopicError"), 3);
   }
   function GetSystemModbus() {
-    var componentInstance = __state,
-      debugEnableRecord = {
+    var componentInstance: DynamicValue = __state,
+      debugEnableRecord: DynamicValue = {
         DebugEnable: __state.DebugEnable
       };
     __state.messageShowLoad = true;
-    systemApi.getSystemModbusData(debugEnableRecord).then(function (response) {
+    systemApi.getSystemModbusData(debugEnableRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       componentInstance.modbus.port = response.data.result.modbusServerPort;
     }).catch(function (dataValue?: Value) {
@@ -160,12 +160,12 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function SaveSystemModbus() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       modbusServerPortRecord: Record<string, Value> = {
         ModbusServerPort: parseInt(componentInstance.modbus.port)
       };
     __state.messageShowLoad = true;
-    systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (response) {
+    systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
     }).catch(function (optionValue?: Value) {
@@ -174,12 +174,12 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function GetSystemIec104() {
-    var componentInstance = __state,
-      debugEnableRecord = {
+    var componentInstance: DynamicValue = __state,
+      debugEnableRecord: DynamicValue = {
         DebugEnable: __state.DebugEnable
       };
     __state.messageShowLoad = true;
-    systemApi.getSystemModbusData(debugEnableRecord).then(function (response) {
+    systemApi.getSystemModbusData(debugEnableRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       componentInstance.IECCallTime = response.data.result.iec104calldelaytime;
     }).catch(function (inputValue?: Value) {
@@ -195,13 +195,13 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     __message.success(__state.$t("AlarmTips.SaveSuccess"));
   }
   function SaveSystemIec104() {
-    var componentInstance = __state,
-      modbusServerPortRecord = {
+    var componentInstance: DynamicValue = __state,
+      modbusServerPortRecord: DynamicValue = {
         ModbusServerPort: parseInt(componentInstance.modbus.port),
         iec104calldelaytime: parseInt(componentInstance.IECCallTime)
       };
     __state.messageShowLoad = true;
-    systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (response) {
+    systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
     }).catch(function (cellValue?: Value) {
@@ -210,9 +210,9 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function GetSystemOpcua() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.messageShowLoad = true;
-    systemApi.opcuaServerConfig().then(function (response) {
+    systemApi.opcuaServerConfig().then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       componentInstance.opcua.publish_enable = response.data.result.opcua_publish_enable;
       componentInstance.opcua.require_external_cert = response.data.result.opcua_publish_require_external_cert;
@@ -239,7 +239,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function SaveSystemOpcua() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       opcua_publish_enableRecord: Record<string, Value> = {
         opcua_publish_enable: componentInstance.opcua.publish_enable,
         opcua_publish_require_external_cert: componentInstance.opcua.require_external_cert,
@@ -262,7 +262,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         opcua_publish_password: componentInstance.opcua.password
       };
     __state.messageShowLoad = true;
-    systemApi.opcuaServerConfigSet(opcua_publish_enableRecord).then(function (response) {
+    systemApi.opcuaServerConfigSet(opcua_publish_enableRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
     }).catch(function (payloadValue?: Value) {
@@ -271,11 +271,11 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function GetSystemGB28181() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.messageShowLoad = true;
-    systemApi.getGb28181Data().then(function (response) {
+    systemApi.getGb28181Data().then(function (response?: DynamicValue) {
       if (componentInstance.messageShowLoad = false, response.data.code == 0 && response.data.result) {
-        var resultValue = response.data.result;
+        var resultValue: DynamicValue = response.data.result;
         componentInstance.gb28181.enable = true === resultValue.enable;
         componentInstance.gb28181.localSipPort = resultValue.localSipPort;
         componentInstance.gb28181.serverID = resultValue.serverID;
@@ -298,14 +298,14 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         componentInstance.gb28181.civilCode = resultValue.civilCode || "";
         componentInstance.gb28181.address = resultValue.address || "";
       }
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function SaveSystemGB28181() {
-    var cachedComponentState = __state,
-      enableRecord = {
+    var cachedComponentState: DynamicValue = __state,
+      enableRecord: DynamicValue = {
         enable: cachedComponentState.gb28181.enable,
         localSipPort: parseInt(cachedComponentState.gb28181.localSipPort),
         serverID: cachedComponentState.gb28181.serverID,
@@ -329,18 +329,18 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         address: cachedComponentState.gb28181.address
       };
     __state.messageShowLoad = true;
-    systemApi.saveGb28181Data(enableRecord).then(function (response) {
+    systemApi.saveGb28181Data(enableRecord).then(function (response?: DynamicValue) {
       if (cachedComponentState.messageShowLoad = false, response.data.code == 0) __message.success(cachedComponentState.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
-        var selectedValue = response.data && response.data.result ? response.data.result : "";
+        var selectedValue: DynamicValue = response.data && response.data.result ? response.data.result : "";
         __message.error(selectedValue || cachedComponentState.$t("NetWork.SystemNetwork.SaveFailed"), 5);
       }
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       cachedComponentState.messageShowLoad = false;
       __message.error(cachedComponentState.$t("loginPage.serverError"), 3);
     });
   }
   function SaveSysTime() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       timeZoneRecord: Record<string, Value> = {
         TimeZone: componentInstance.time.timeZone,
         CheckType: componentInstance.time.timeCheckType ? 1 : 0,
@@ -350,35 +350,35 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
         SetTime: componentInstance.time.setDeviceTime
       };
     __state.messageShowLoad = true;
-    systemApi.saveSystemTimeConfig(timeZoneRecord).then(function (response) {
+    systemApi.saveSystemTimeConfig(timeZoneRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? (componentInstance.$store.state.setting.siteTimeZone = componentInstance.time.timeZone, dateUtils.formatDateTimeLocalized(componentInstance.time.timeZone), __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3)) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.error(componentInstance.$t("loginPage.serverError"), 3);
     });
   }
   function TestNtpServer() {
-    var componentInstance = __state,
+    var componentInstance: DynamicValue = __state,
       nTPServerRecord: Record<string, Value> = {
         NTPServer: componentInstance.time.timeNTPServer,
         NTPPort: parseInt(componentInstance.time.timeNTPPort)
       };
     __state.messageShowLoad = true;
-    systemApi.testNtpServer(nTPServerRecord).then(function (response) {
+    systemApi.testNtpServer(nTPServerRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       response.data.code == 0 ? __message.success(componentInstance.$t("SystemParams.SystemTime.TestNtpSuccess"), 3) : __message.error(componentInstance.$t("SystemParams.SystemTime.TestNtpError"), 3);
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.error(componentInstance.$t("SystemParams.SystemTime.TestNtpError"), 3);
     });
   }
   function RebootSystemFunc() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     componentInstance.messageShowLoad = true;
-    systemApi.rebootFcxWebSystem().then(function (response) {
+    systemApi.rebootFcxWebSystem().then(function (response?: DynamicValue) {
       response.data.code == 0 || -5 == response.data.code ? __message.success(componentInstance.$t("NetWork.SystemNetwork.RebootSuccess")) : __message.error(componentInstance.$t("NetWork.SystemNetwork.RebootFailed"));
-    }).catch(function (fieldValue) {
+    }).catch(function (fieldValue?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       __message.success(componentInstance.$t("NetWork.SystemNetwork.RebootSuccess"));
     }).finally(function () {
@@ -452,7 +452,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     RebootSystemFunc: RebootSystemFunc
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   __data_moment.value = computedValue;
   jump.value = {
@@ -570,7 +570,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     __state.gbStatusTimer && (clearInterval(__state.gbStatusTimer), __state.gbStatusTimer = null);
   });
   (() => {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.GetSystemWeb();
     __state.loadGB28181Status();
     __state.gbStatusTimer = setInterval(function () {

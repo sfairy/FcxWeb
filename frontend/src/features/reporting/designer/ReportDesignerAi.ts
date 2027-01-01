@@ -47,18 +47,18 @@ export function onAiPromptEnter(this: Value, eventPayload: Value) {
 
 export function onAiPaste(this: Value, eventData: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext,
-      clipboardDataValue = eventData.clipboardData,
-      selectedValue = clipboardDataValue && clipboardDataValue.items;
+    var componentInstance: Value = __viewContext,
+      clipboardDataValue: Value = eventData.clipboardData,
+      selectedValue: Value = clipboardDataValue && clipboardDataValue.items;
     if (selectedValue && selectedValue.length) {
-      for (var secondaryUuidList: Value[] = [], numericValue = 0; numericValue < selectedValue.length; numericValue++) {
-        var numericValue2Value = selectedValue[numericValue];
+      for (var secondaryUuidList: Value[] = [], numericValue: Value = 0; numericValue < selectedValue.length; numericValue++) {
+        var numericValue2Value: Value = selectedValue[numericValue];
         if ("file" === numericValue2Value.kind && String(numericValue2Value.type || "").indexOf("image/") === 0) {
-          var getAsFileValue = numericValue2Value.getAsFile();
+          var getAsFileValue: Value = numericValue2Value.getAsFile();
           getAsFileValue && secondaryUuidList.push(getAsFileValue);
         }
       }
-      secondaryUuidList.length && (eventData.preventDefault(), secondaryUuidList.forEach(function (entryItem) {
+      secondaryUuidList.length && (eventData.preventDefault(), secondaryUuidList.forEach(function (entryItem?: Value) {
         return componentInstance.addAiImageFile(entryItem);
       }));
     }
@@ -73,8 +73,8 @@ export function aiPickImage(this: Value) {
 
 export function onAiImagePicked(this: Value, eventObject: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
-    (eventObject && eventObject.target && eventObject.target.files ? Array.from(eventObject.target.files) : []).forEach(function (entryItem) {
+    var componentInstance: Value = __viewContext;
+    (eventObject && eventObject.target && eventObject.target.files ? Array.from(eventObject.target.files) : []).forEach(function (entryItem?: Value) {
       return componentInstance.addAiImageFile(entryItem);
     });
     eventObject && eventObject.target && (eventObject.target.value = "");
@@ -83,12 +83,12 @@ export function onAiImagePicked(this: Value, eventObject: Value) {
 
 export function addAiImageFile(this: Value, recordData: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     if (recordData) {
       if (__viewContext.aiPendingImages.length >= __viewContext.maxImages) __message.warning("最多附带 " + __viewContext.maxImages + " 张图片");else {
         if (-1 !== ["image/png", "image/jpeg", "image/gif", "image/webp"].indexOf(recordData.type)) {
           if (recordData.size > __viewContext.maxImageBytes) __message.warning("单张图片不能超过 4MB，请压缩后重试");else {
-            var fileReaderInstance = new FileReader();
+            var fileReaderInstance: Value = new FileReader();
             fileReaderInstance.onload = function () {
               componentInstance.aiPendingImages.length >= componentInstance.maxImages ? __message.warning("最多附带 " + componentInstance.maxImages + " 张图片") : componentInstance.aiPendingImages.push({
                 id: "ai-img-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
@@ -109,7 +109,7 @@ export function addAiImageFile(this: Value, recordData: Value) {
 
 export function removeAiImage(this: Value, cellValue: Value) {
   const __viewContext: Value = this;
-    __viewContext.aiPendingImages = __viewContext.aiPendingImages.filter(function (entryItem) {
+    __viewContext.aiPendingImages = __viewContext.aiPendingImages.filter(function (entryItem?: Value) {
       return entryItem.id !== cellValue;
     });
   
@@ -145,16 +145,16 @@ export function openImageImport(this: Value) {
   
 }
 
-export function insertImageFile(this: Value, event) {
+export function insertImageFile(this: Value, event?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext,
-      targetValue = event.target,
-      selectedValue = targetValue.files && targetValue.files[0];
+    var componentInstance: Value = __viewContext,
+      targetValue: Value = event.target,
+      selectedValue: Value = targetValue.files && targetValue.files[0];
     if (selectedValue) {
-      if (__viewContext.images.reduce(function (accumulator, currentItem) {
+      if (__viewContext.images.reduce(function (accumulator?: Value, currentItem?: Value) {
         return accumulator + 0.75 * String(currentItem.dataUrl || "").length;
       }, 0) + selectedValue.size > 5242880) return __message.warning(__viewContext.$t("customReport.designerImageSizeLimit")), void (targetValue.value = "");
-      var fileReaderInstance = new FileReader();
+      var fileReaderInstance: Value = new FileReader();
       fileReaderInstance.onload = function () {
         componentInstance.editor && componentInstance.editor.insertImage && (componentInstance.editor.insertImage(fileReaderInstance.result, selectedValue.name), __message.success(componentInstance.$t("customReport.designerImageInserted")));
         targetValue.value = "";

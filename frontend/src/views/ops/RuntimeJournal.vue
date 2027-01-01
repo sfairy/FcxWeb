@@ -265,7 +265,7 @@ var localValue: DynamicValue,
         computedValue ? fieldValue.push(computedValue) : localValue[item2Value] || (localValue[item2Value] = itemValue);
       }
     });
-  }), fieldValue.sort(function (leftItem?: DynamicValue, leftItem2) {
+  }), fieldValue.sort(function (leftItem?: DynamicValue, leftItem2?) {
     return leftItem2.literalLength - leftItem.literalLength;
   }), {
     exact: localValue,

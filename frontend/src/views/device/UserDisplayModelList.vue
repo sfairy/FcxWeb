@@ -9,7 +9,7 @@
             <a-card-meta :title="item.name" :description="item.description">
             </a-card-meta>
             <template #cover>
-              <img class="u-width-298px-height-220px-cursor-pointer" :src="''==item.DisplayImage?'/static/images/pcDefaultCover.jpg':item.DisplayImage"/>
+              <img class="u-width-298px-height-220px-cursor-pointer" :src="''==item.DisplayImage?'/static/images/brand/display-cover-default.png':item.DisplayImage"/>
             </template>
           </a-card>
         </a-col>
@@ -115,7 +115,7 @@ pagination.value = ({
 });
 modelList.value = ([]);
 __watch(() => __getPath(__state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-fieldValue && (__state.modelList = [], __state.getModelList());
+newValue && (__state.modelList = [], __state.getModelList());
 });
 __onMounted(function() {
 

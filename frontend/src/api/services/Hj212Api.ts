@@ -21,10 +21,10 @@ function hj212ModelNodeIDAdd2(selectedValue?: DynamicValue) {
 function hj212ModelNodeIDDel2(rowValue?: DynamicValue) {
   return request.request(routes.HJ212MODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function hj212ModelNodeIDEdit2(fieldValue) {
+function hj212ModelNodeIDEdit2(fieldValue?: DynamicValue) {
   return request.request(routes.HJ212MODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function hj212ModelNodeIDList2(fieldValue) {
+function hj212ModelNodeIDList2(fieldValue?: DynamicValue) {
   return request.request(routes.HJ212MODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
 function hj212ModelDataTemplete2() {

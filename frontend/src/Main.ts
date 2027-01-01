@@ -12,7 +12,7 @@ import AppIcon from "./components/base/AppIcon.vue";
 import "ant-design-vue/dist/reset.css";
 import "./styles/index.scss";
 
-const app = createApp(App);
+const app: DynamicValue = createApp(App);
 
 installPinia(app);
 app.use(i18n);

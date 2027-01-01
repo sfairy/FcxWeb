@@ -21,10 +21,10 @@ function opcuaModelNodeIDAdd(selectedValue?: DynamicValue) {
 function opcuaModelNodeIDDel(rowValue?: DynamicValue) {
   return request.request(routes.OPCUAMODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function opcuaModelNodeIDEdit(fieldValue) {
+function opcuaModelNodeIDEdit(fieldValue?: DynamicValue) {
   return request.request(routes.OPCUAMODELNODEIDEDIT, request.httpMethods.POST, fieldValue);
 }
-function opcuaModelNodeIDList(fieldValue) {
+function opcuaModelNodeIDList(fieldValue?: DynamicValue) {
   return request.request(routes.OPCUAMODELNODEIDLIST, request.httpMethods.POST, fieldValue);
 }
 export { opcuaModelAdd };

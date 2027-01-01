@@ -31,9 +31,9 @@ type Value = ReturnType<typeof JSON.parse>;
 
 export function loadComponents(this: Value) {
   const __viewContext: Value = this;
-    var cachedComponentState = __viewContext;
+    var cachedComponentState: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
+      var fieldValue: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
@@ -41,7 +41,7 @@ export function loadComponents(this: Value) {
           case 3:
             fieldValue = loopCursor.sent;
             cachedComponentState.components = Array.isArray(fieldValue && fieldValue.data && fieldValue.data.data) ? fieldValue.data.data : [];
-            cachedComponentState.catalogCategories.some(function (entryItem) {
+            cachedComponentState.catalogCategories.some(function (entryItem?: Value) {
               return entryItem.category === cachedComponentState.selectedCategory;
             }) || (cachedComponentState.selectedCategory = cachedComponentState.catalogCategories[0] && cachedComponentState.catalogCategories[0].category || "other");
             loopCursor.next = 11;
@@ -61,10 +61,10 @@ export function loadComponents(this: Value) {
 
 export function refresh(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return componentInstance.loading = true, loopCursor.prev = 1, loopCursor.next = 4, flowApi.flowList();
@@ -82,9 +82,9 @@ export function refresh(this: Value) {
   
 }
 
-export function showEditor(this: Value, fieldValue) {
+export function showEditor(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     __viewContext.editorVisible = true;
     __nextTick(function () {
       componentInstance.graph || componentInstance.initGraph();
@@ -108,7 +108,7 @@ export function toggleProperties(this: Value) {
   
 }
 
-export function selectCategory(this: Value, fieldValue) {
+export function selectCategory(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
     __viewContext.selectedCategory = fieldValue;
     __viewContext.paletteSearch = "";
@@ -137,7 +137,7 @@ export function newFlow(this: Value) {
 
 export function createNewFlow(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     __viewContext.showEditor(function () {
       componentInstance.current = {
         FlowUuid: "",
@@ -162,12 +162,12 @@ export function openFlow(this: Value, flowUuidValue: Value) {
   
 }
 
-export function loadFlow(this: Value, flowUuidValue) {
+export function loadFlow(this: Value, flowUuidValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowGet(flowUuidValue.FlowUuid);
@@ -188,9 +188,9 @@ export function loadFlow(this: Value, flowUuidValue) {
   
 }
 
-export function openDesigner(this: Value, fieldValue) {
+export function openDesigner(this: Value, fieldValue?: Value) {
   const __viewContext: Value = this;
-    var resolveValue = __viewContext.$router.resolve({
+    var resolveValue: Value = __viewContext.$router.resolve({
       name: "FlowDesigner",
       params: {
         flowUuid: fieldValue || "new"
@@ -202,8 +202,8 @@ export function openDesigner(this: Value, fieldValue) {
 
 export function openHelp(this: Value) {
   const __viewContext: Value = this;
-    var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
-      resolveValue = __viewContext.$router.resolve({
+    var selectedValue: Value = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
+      resolveValue: Value = __viewContext.$router.resolve({
         name: "FlowDesignerHelp",
         query: selectedValue ? {
           component: selectedValue
@@ -213,12 +213,12 @@ export function openHelp(this: Value) {
   
 }
 
-export function openQuickEdit(this: Value, flowUuidValue) {
+export function openQuickEdit(this: Value, flowUuidValue?: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowGet(flowUuidValue.FlowUuid);
@@ -237,10 +237,10 @@ export function openQuickEdit(this: Value, flowUuidValue) {
 
 export function saveQuickEdit(this: Value) {
   const __viewContext: Value = this;
-    var componentInstance = __viewContext;
+    var componentInstance: Value = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (componentInstance.quickEditForm.Name && componentInstance.quickEditForm.Name.trim()) {
@@ -265,7 +265,7 @@ export function saveQuickEdit(this: Value) {
 
 export function deleteSelected(this: Value) {
   const __viewContext: Value = this;
-    var selectedValueBuffer = __viewContext.getGraphSelectedCell("node") || __viewContext.selectedNode;
+    var selectedValueBuffer: Value = __viewContext.getGraphSelectedCell("node") || __viewContext.selectedNode;
     selectedValueBuffer && __viewContext.graph && __viewContext.graph.getCellById(selectedValueBuffer.id) && (__viewContext.graph.removeNode(selectedValueBuffer), __viewContext.clearGraphSelection());
   
 }

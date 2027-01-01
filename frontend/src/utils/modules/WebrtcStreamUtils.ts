@@ -5,10 +5,10 @@ import type { DynamicValue } from "@/types/dynamic";
 function formattedText() {
   return "undefined" != typeof window && "https:" === window.location.protocol;
 }
-function stringResult(fieldValue) {
+function stringResult(fieldValue?: DynamicValue) {
   return String(fieldValue || "").replace(/\/+$/, "");
 }
-function buildWebrtcStreamUrl(itemValue?: DynamicValue, fieldValue) {
+function buildWebrtcStreamUrl(itemValue?: DynamicValue, fieldValue?: DynamicValue) {
   var normalizedText: DynamicValue = stringResult(itemValue || window.location.host).replace(/^(?:webrtcs?|https?):\/\//i, ""),
     selectedValue: DynamicValue = formattedText() ? "webrtcs" : "webrtc";
   return "".concat(selectedValue, "://").concat(normalizedText, "/webrtcstream/").concat(encodeURIComponent(fieldValue));
@@ -27,7 +27,7 @@ function buildGb28181HdlFlvUrl(fieldValue?: DynamicValue, entryValue?: DynamicVa
 function upgradeFlvStreamUrl(dataValue?: DynamicValue) {
   if (!formattedText() || "string" != typeof dataValue || !/^http:\/\//i.test(dataValue)) return dataValue;
   try {
-    var urlValue = new URL(dataValue),
+    var urlValue: DynamicValue = new URL(dataValue),
       matchValue: DynamicValue = urlValue.pathname.match(/\/hdl\/(.+?\.flv)$/i);
     return matchValue ? "".concat(window.location.origin, "/gb28181/hdl/").concat(matchValue[1]).concat(urlValue.search) : dataValue;
   } catch (localValue: DynamicValue) {

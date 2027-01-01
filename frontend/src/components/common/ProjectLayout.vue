@@ -155,13 +155,13 @@ collapsed.value = false;
 showSetting.value = false;
 drawerOpen.value = false;
 __watch(() => __getPath(__state, "$route"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.setActivated(optionValue);
+  __state.setActivated(newValue);
 });
 __watch(() => __state["layout"], function (newValue: DynamicValue, oldValue: DynamicValue) {
   __state.setActivated(__state.$route);
 });
 __watch(() => __state["isMobile"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  inputValue || (__state.drawerOpen = false);
+  newValue || (__state.drawerOpen = false);
 });
 __onBeforeUnmount(function () {
   __state.correctPageMinHeight(24 - __state.minHeight);

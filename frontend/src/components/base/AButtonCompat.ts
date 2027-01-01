@@ -10,7 +10,7 @@ import AppIcon from "./AppIcon.vue";
 export default defineComponent({
   name: "AButtonCompat",
   inheritAttrs: false,
-  setup(_props, { slots, attrs }) {
+  setup(_props?: DynamicValue, { slots, attrs }: DynamicValue = {}) {
     return () => {
       const { icon, ...rest } = attrs as Record<string, unknown>;
       const nextSlots: Record<string, unknown> = { ...slots };

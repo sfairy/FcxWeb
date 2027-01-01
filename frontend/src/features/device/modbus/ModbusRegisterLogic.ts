@@ -18,48 +18,48 @@ import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
 
 export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
   var itemList: Value[] = [];
-  const __route = __useRoute();
-  const __router = __useRouter();
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_EditForm = __ref(null);
-  const __form_ref_RegisterForm = __ref(null);
-  const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
-  const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, Value>;
-  const isEditRegisterTrue = __ref<Value>(undefined);
-  const isEditTrue = __ref<Value>(undefined);
-  const pagination = __ref<Value>(undefined);
-  const localUpgradeUrl = __ref<Value>(undefined);
-  const DataRecordType = __ref<Value>(undefined);
-  const dataRecordExactlyInterval = __ref<Value>(undefined);
-  const registerGroupListTable = __ref<Value>(undefined);
-  const error = __ref<Value>(undefined);
-  const ShowRegisterLoading = __ref<Value>(undefined);
-  const alarmStatus = __ref<Value>(undefined);
-  const recordStatus = __ref<Value>(undefined);
-  const searchText = __ref<Value>(undefined);
-  const searchInput = __ref<Value>(undefined);
-  const searchedColumn = __ref<Value>(undefined);
-  const selectDataTableUuid = __ref<Value>(undefined);
-  const rowSelection = __ref<Value>(undefined);
-  const registerUUID = __ref<Value>(undefined);
-  const RegisterVisible = __ref<Value>(undefined);
-  const editVisible = __ref<Value>(undefined);
-  const messageShowLoad = __ref<Value>(undefined);
-  const RegisterMessageShowLoad = __ref<Value>(undefined);
-  const json_fields_cn = __ref<Value>(undefined);
-  const json_meta = __ref<Value>(undefined);
-  const exportName = __ref<Value>(undefined);
-  const columns = __ref<Value>(undefined);
-  const registerGroupColumns = __ref<Value>(undefined);
-  const dataSource = __ref<Value>(undefined);
-  const dataType = __ref<Value>(undefined);
-  const registerGroupDataSource = __ref<Value>(undefined);
-  const selectedRows = __ref<Value>(undefined);
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_EditForm: DynamicValue = __ref(null);
+  const __form_ref_RegisterForm: DynamicValue = __ref(null);
+  const EditForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
+  const RegisterForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, Value>;
+  const isEditRegisterTrue: DynamicValue = __ref<Value>(undefined);
+  const isEditTrue: DynamicValue = __ref<Value>(undefined);
+  const pagination: DynamicValue = __ref<Value>(undefined);
+  const localUpgradeUrl: DynamicValue = __ref<Value>(undefined);
+  const DataRecordType: DynamicValue = __ref<Value>(undefined);
+  const dataRecordExactlyInterval: DynamicValue = __ref<Value>(undefined);
+  const registerGroupListTable: DynamicValue = __ref<Value>(undefined);
+  const error: DynamicValue = __ref<Value>(undefined);
+  const ShowRegisterLoading: DynamicValue = __ref<Value>(undefined);
+  const alarmStatus: DynamicValue = __ref<Value>(undefined);
+  const recordStatus: DynamicValue = __ref<Value>(undefined);
+  const searchText: DynamicValue = __ref<Value>(undefined);
+  const searchInput: DynamicValue = __ref<Value>(undefined);
+  const searchedColumn: DynamicValue = __ref<Value>(undefined);
+  const selectDataTableUuid: DynamicValue = __ref<Value>(undefined);
+  const rowSelection: DynamicValue = __ref<Value>(undefined);
+  const registerUUID: DynamicValue = __ref<Value>(undefined);
+  const RegisterVisible: DynamicValue = __ref<Value>(undefined);
+  const editVisible: DynamicValue = __ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const RegisterMessageShowLoad: DynamicValue = __ref<Value>(undefined);
+  const json_fields_cn: DynamicValue = __ref<Value>(undefined);
+  const json_meta: DynamicValue = __ref<Value>(undefined);
+  const exportName: DynamicValue = __ref<Value>(undefined);
+  const columns: DynamicValue = __ref<Value>(undefined);
+  const registerGroupColumns: DynamicValue = __ref<Value>(undefined);
+  const dataSource: DynamicValue = __ref<Value>(undefined);
+  const dataType: DynamicValue = __ref<Value>(undefined);
+  const registerGroupDataSource: DynamicValue = __ref<Value>(undefined);
+  const selectedRows: DynamicValue = __ref<Value>(undefined);
   function handleExport() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
@@ -68,10 +68,10 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
             return localValue = componentInstance.dataSource.map(function (entryItem?: Value) {
               var resultRecord: Value = {};
               for (var fieldValue in componentInstance.json_fields_cn) {
-                var localValue2Value = componentInstance.json_fields_cn[fieldValue];
+                var localValue2Value: DynamicValue = componentInstance.json_fields_cn[fieldValue];
                 if ("string" == typeof localValue2Value) resultRecord[fieldValue] = entryItem[localValue2Value];else {
                   if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
-                    var memberValue = entryItem[localValue2Value.field];
+                    var memberValue: DynamicValue = entryItem[localValue2Value.field];
                     localValue2Value.callback ? resultRecord[fieldValue] = localValue2Value.callback(memberValue) : resultRecord[fieldValue] = memberValue;
                   }
                 }
@@ -90,7 +90,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
   }
   function isValidateTxtNonSpec(inputValue: Value, charAtValue: Value, resultValue: Value) {
     if (null != charAtValue && "" !== charAtValue) {
-      var charAtValue2 = charAtValue.charAt(0);
+      var charAtValue2: DynamicValue = charAtValue.charAt(0);
       __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : resultValue();
     } else resultValue();
   }
@@ -105,7 +105,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
   }
   function localUpgradeCharge(fileValue: Value) {
     if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
-      var responseValue = fileValue.file.response;
+      var responseValue: DynamicValue = fileValue.file.response;
       responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.importSuccess")), __state.registerAddressList(__state.registerUUID)) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
     } else fileValue.file.status;
     __state.messageShowLoad = false;
@@ -128,11 +128,11 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
         recordInterval: recordItem.recordInterval,
         RecordDataCharge: recordItem.RecordDataCharge
       },
-      componentInstance = __state;
+      componentInstance: DynamicValue = __state;
     modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response?: Value) {
       if (response.data.code == 200) {
         var computedValue: Value[] = toArray<Value>(componentInstance.dataSource),
-          memberValue = computedValue.filter(function (entryItem) {
+          memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
             return componentInstance.editingKey === entryItem.uuid;
           })[0];
         memberValue && (memberValue.name = event.target.value, memberValue.auth = recordItem.auth, memberValue.type = recordItem.type, memberValue.ByteOrder = recordItem.ByteOrder, memberValue.unit = recordItem.unit, memberValue.conversionExpression = recordItem.conversionExpression, memberValue.alarm = recordItem.alarm, memberValue.alarmLevel = recordItem.alarmLevel, memberValue.AlarmMessage = recordItem.AlarmMessage, memberValue.AlarmClearMessage = recordItem.AlarmClearMessage, memberValue.record = recordItem.record, memberValue.RecordType = recordItem.RecordType, memberValue.recordInterval = recordItem.recordInterval, memberValue.RecordDataCharge = recordItem.RecordDataCharge, componentInstance.dataSource = computedValue);
@@ -140,27 +140,27 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
       } else __message.error(componentInstance.$t("dataModel.saveFailed"));
     });
   }
-  function changeDataType(fieldValue) {
+  function changeDataType(fieldValue?: DynamicValue) {
     __state.dataType = fieldValue;
   }
   function onClose() {
     __state.editVisible = false;
   }
-  function findDataTableSelectIndex(fieldValue) {
-    for (var numericValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == fieldValue) return numericValue;
+  function findDataTableSelectIndex(fieldValue?: DynamicValue) {
+    for (var numericValue: DynamicValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == fieldValue) return numericValue;
     return -1;
   }
-  function onDataTableSelect(recordInfo: Value, fieldValue, fieldValue2) {
+  function onDataTableSelect(recordInfo: Value, fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
     if (fieldValue) __state.selectDataTableUuid.push(recordInfo.uuid);else {
-      var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(recordInfo.uuid);
+      var findDataTableSelectIndexValue: DynamicValue = __state.findDataTableSelectIndex(recordInfo.uuid);
       -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
-  function onDataTableSelectAll(fieldValue, lengthValue: Value, lengthValue2) {
-    if (fieldValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
+  function onDataTableSelectAll(fieldValue?: DynamicValue, lengthValue?: Value, lengthValue2?: DynamicValue) {
+    if (fieldValue) for (var numericValue: DynamicValue = 0; numericValue < lengthValue.length; numericValue++) {
       -1 == __state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
-    } else for (var numericValue2 = 0; numericValue2 < lengthValue2.length; numericValue2++) {
-      var findDataTableSelectIndexValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+    } else for (var numericValue2: DynamicValue = 0; numericValue2 < lengthValue2.length; numericValue2++) {
+      var findDataTableSelectIndexValue: DynamicValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
       -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
@@ -169,7 +169,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     __state.editVisible = true;
   }
   function edit(recordEntry: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.isEditRegisterTrue = true;
     __state.editingKey = recordEntry.uuid;
     __state.alarmStatus = recordEntry.alarm;
@@ -214,10 +214,10 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     __state.editVisible = true;
   }
   function save() {
-    var componentInstance = __state;
-    if (__state.isEditRegisterTrue) __state.EditForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state;
+    if (__state.isEditRegisterTrue) __state.EditForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var entityRecord = {
+        var entityRecord: DynamicValue = {
             uuid: componentInstance.editingKey,
             name: componentInstance.EditForm.getFieldValue("name"),
             registerAddress: parseInt(componentInstance.EditForm.getFieldValue("registerAddress")),
@@ -237,11 +237,11 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
             RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
             RecordDataTimely: componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
           },
-          fieldValue2 = componentInstance;
-        modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response) {
+          fieldValue2: DynamicValue = componentInstance;
+        modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response?: DynamicValue) {
           if (response.data.code == 200) {
-            var computedValue = toArray<Value>(fieldValue2.dataSource),
-              memberValue = computedValue.filter(function (entryItem) {
+            var computedValue: DynamicValue = toArray<Value>(fieldValue2.dataSource),
+              memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
                 return fieldValue2.editingKey === entryItem.uuid;
               })[0];
             memberValue && (memberValue.name = fieldValue2.EditForm.getFieldValue("name"), memberValue.registerAddress = fieldValue2.EditForm.getFieldValue("registerAddress"), memberValue.auth = fieldValue2.EditForm.getFieldValue("dataAuth"), memberValue.type = fieldValue2.EditForm.getFieldValue("dataType"), memberValue.ByteOrder = fieldValue2.EditForm.getFieldValue("ByteOrder"), memberValue.unit = fieldValue2.EditForm.getFieldValue("dataUnit"), memberValue.conversionExpression = fieldValue2.EditForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(fieldValue2.EditForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(fieldValue2.EditForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = fieldValue2.EditForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = fieldValue2.EditForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(fieldValue2.EditForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(fieldValue2.EditForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(fieldValue2.EditForm.getFieldValue("dataRecordTime")), memberValue.FloatAccuracy = fieldValue2.EditForm.getFieldValue("FloatAccuracy"), memberValue.RecordDataCharge = fieldValue2.EditForm.getFieldValue("dataRecordChargeValue") ? fieldValue2.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", memberValue.RecordDataTimely = fieldValue2.EditForm.getFieldValue("dataRecordExactlyInterval") ? fieldValue2.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : "", fieldValue2.dataSource = computedValue);
@@ -251,8 +251,8 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
         });
       }
     });else {
-      var componentInstance2 = __state;
-      __state.EditForm.validateFields(function (fieldValue) {
+      var componentInstance2: DynamicValue = __state;
+      __state.EditForm.validateFields(function (fieldValue?: DynamicValue) {
         if (!fieldValue) {
           var registerGroupUuidRecord: Record<string, Value> = {
             registerGroupUuid: componentInstance.registerUUID,
@@ -275,7 +275,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
             RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
             RecordDataTimely: componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
           };
-          modbusApi.modbusModelRegisterAdd(registerGroupUuidRecord).then(function (response) {
+          modbusApi.modbusModelRegisterAdd(registerGroupUuidRecord).then(function (response?: DynamicValue) {
             response.data.code == 200 ? (componentInstance2.registerAddressList(componentInstance2.registerUUID), __message.success(componentInstance2.$t("dataModel.saveSuccess")), componentInstance2.editVisible = false) : __message.error(componentInstance2.$t("dataModel.saveFailed"));
           });
         }
@@ -283,23 +283,23 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     }
   }
   function addRegisterGroup() {
-    var componentInstance = __state;
-    __state.isEditTrue ? __state.RegisterForm.validateFields(function (fieldValue) {
+    var componentInstance: DynamicValue = __state;
+    __state.isEditTrue ? __state.RegisterForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var entityRecord = {
+        var entityRecord: DynamicValue = {
             uuid: componentInstance.registerUUID,
             name: componentInstance.RegisterForm.getFieldValue("RegisterGroupName"),
             function: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterFunction")),
             registerStart: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterStartAddress")),
             registerCount: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterCount"))
           },
-          patternValue = new RegExp(/^[0-9]*$/);
+          patternValue: DynamicValue = new RegExp(/^[0-9]*$/);
         if (!patternValue.test(entityRecord.registerCount) || !patternValue.test(entityRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.MustBeNumber"));
         if (entityRecord.registerCount > 125 || entityRecord.registerCount <= 0 || !patternValue.test(entityRecord.registerCount) || !patternValue.test(entityRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.RegisterQuantityError"));
         componentInstance.RegisterVisible = false;
-        var fieldValue2 = componentInstance;
+        var fieldValue2: DynamicValue = componentInstance;
         componentInstance.messageShowLoad = true;
-        modbusApi.modbusModelRegisterGroupEdit(entityRecord).then(function (response) {
+        modbusApi.modbusModelRegisterGroupEdit(entityRecord).then(function (response?: DynamicValue) {
           fieldValue2.messageShowLoad = false;
           response.data.code == 2002 ? (fieldValue2.registerGroupList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
@@ -307,7 +307,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
           __message.error(fieldValue2.$t("loginPage.serverError"), 3);
         });
       }
-    }) : __state.RegisterForm.validateFields(function (fieldValue) {
+    }) : __state.RegisterForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
         var muidRecord: Record<string, Value> = {
             muid: componentInstance.$route.params.uid,
@@ -316,13 +316,13 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
             registerStart: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterStartAddress")),
             registerCount: parseInt(componentInstance.RegisterForm.getFieldValue("RegisterCount"))
           },
-          patternValue = new RegExp(/^[0-9]*$/);
+          patternValue: DynamicValue = new RegExp(/^[0-9]*$/);
         if (!patternValue.test(muidRecord.registerCount) || !patternValue.test(muidRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.MustBeNumber"));
         if (muidRecord.registerCount > 125 || muidRecord.registerCount <= 0 || !patternValue.test(muidRecord.registerCount) || !patternValue.test(muidRecord.registerStart)) return void __message.error(componentInstance.$t("dataModel.modbusModel.RegisterQuantityError"));
         componentInstance.RegisterVisible = false;
-        var fieldValue2 = componentInstance;
+        var fieldValue2: DynamicValue = componentInstance;
         componentInstance.messageShowLoad = true;
-        modbusApi.modbusModelRegisterGroupAdd(muidRecord).then(function (response) {
+        modbusApi.modbusModelRegisterGroupAdd(muidRecord).then(function (response?: DynamicValue) {
           fieldValue2.messageShowLoad = false;
           response.data.code == 2002 ? (fieldValue2.registerGroupList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
         }).catch(function () {
@@ -333,33 +333,33 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     });
   }
   function registerGroupList() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __state.messageShowLoad = true;
     componentInstance.registerGroupDataSource = [];
-    var muidRecord = {
+    var muidRecord: DynamicValue = {
       muid: __state.$route.params.uid
     };
-    modbusApi.modbusModelRegisterGroupList(muidRecord).then(function (response) {
+    modbusApi.modbusModelRegisterGroupList(muidRecord).then(function (response?: DynamicValue) {
       componentInstance.messageShowLoad = false;
       componentInstance.registerGroupDataSource = null == response.data.list ? [] : response.data.list;
     });
   }
-  function deleteRegisterGroupRecord(fieldValue) {
-    var componentInstance = __state,
+  function deleteRegisterGroupRecord(fieldValue?: DynamicValue) {
+    var componentInstance: DynamicValue = __state,
       uuidRecord: Record<string, Value> = {
         uuid: fieldValue
       };
     __state.messageShowLoad = true;
-    modbusApi.modbusModelRegisterGroupDel(uuidRecord).then(function (response) {
-      response.data.code == 0 ? (componentInstance.registerGroupDataSource = componentInstance.registerGroupDataSource.filter(function (entryItem) {
+    modbusApi.modbusModelRegisterGroupDel(uuidRecord).then(function (response?: DynamicValue) {
+      response.data.code == 0 ? (componentInstance.registerGroupDataSource = componentInstance.registerGroupDataSource.filter(function (entryItem?: DynamicValue) {
         return entryItem.uuid !== fieldValue;
-      }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+      }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem?: DynamicValue) {
         return entryItem.uuid !== fieldValue;
       }), __message.success(componentInstance.$t("dataModel.modbusModel.RegisterDeLSuccess"))) : response.data.code == 2002 && __message.success(componentInstance.$t("dataModel.modbusModel.RegisterDeLFailed"));
       componentInstance.messageShowLoad = false;
     });
   }
-  function registerConfig(fieldValue) {
+  function registerConfig(fieldValue?: DynamicValue) {
     __state.registerGroupListTable = false;
     __state.registerUUID = fieldValue;
     __state.registerAddressList(fieldValue);
@@ -368,7 +368,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     __state.isEditTrue = true;
     __state.registerUUID = optionRecord.uuid;
     __state.RegisterVisible = true;
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     setTimeout(function () {
       componentInstance.RegisterForm.setFieldsValue({
         RegisterGroupName: optionRecord.name,
@@ -378,39 +378,39 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
       });
     }, 100);
   }
-  function registerAddressList(fieldValue) {
+  function registerAddressList(fieldValue?: DynamicValue) {
     __state.messageShowLoad = true;
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     componentInstance.dataSource = [];
-    var uuidRecord = {
+    var uuidRecord: DynamicValue = {
       uuid: fieldValue
     };
-    modbusApi.modbusModelRegisterList(uuidRecord).then(function (response) {
+    modbusApi.modbusModelRegisterList(uuidRecord).then(function (response?: DynamicValue) {
       componentInstance.dataSource = null == response.data.list ? [] : response.data.list;
       componentInstance.messageShowLoad = false;
     });
   }
   function deleteRecord() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __confirm({
       content: componentInstance.$t("dataModel.deleteConfirm"),
       okText: componentInstance.$t("displayModel.ConfirmOk"),
       onOk: function () {
         if (componentInstance.selectDataTableUuid.length != 0) {
-          var uuidRecord = {
+          var uuidRecord: DynamicValue = {
             uuid: componentInstance.selectDataTableUuid
           };
-          modbusApi.modbusModelRegisterDel(uuidRecord).then(function (response) {
+          modbusApi.modbusModelRegisterDel(uuidRecord).then(function (response?: DynamicValue) {
             if (response.data.code == 0) {
               __message.success(componentInstance.$t("dataModel.deleteSuccess"));
-              for (var handleAction = function (fieldValue) {
-                  componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem) {
+              for (var handleAction: DynamicValue = function (fieldValue?: DynamicValue) {
+                  componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
                     return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                  componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+                  componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem?: DynamicValue) {
                     return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
                   });
-                }, numericValue = 0; numericValue < componentInstance.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
+                }, numericValue: DynamicValue = 0; numericValue < componentInstance.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
               componentInstance.selectDataTableUuid = [];
             } else __message.error(componentInstance.$t("dataModel.deleteFailed"));
           });
@@ -423,19 +423,19 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
   function onBlackCLK() {
     __state.$router.push("/DeviceModel/ModbusModel");
   }
-  function alarmCharge(fieldValue) {
+  function alarmCharge(fieldValue?: DynamicValue) {
     __state.alarmStatus = parseInt(fieldValue);
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     __nextTick(function () {
       componentInstance.EditForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
-  function recordCharge(fieldValue) {
+  function recordCharge(fieldValue?: DynamicValue) {
     __state.recordStatus = parseInt(fieldValue);
   }
-  function chargeDataRecordType(fieldValue) {
+  function chargeDataRecordType(fieldValue?: DynamicValue) {
     __state.DataRecordType = parseInt(fieldValue);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -529,7 +529,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     chargeDataRecordType: chargeDataRecordType
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   isEditRegisterTrue.value = true;
   isEditTrue.value = false;
@@ -579,7 +579,7 @@ export function useDeviceModbusRegisterLogic(__emitDecl?: Value) {
     },
     "告警等级(提示、次要、重要、紧急、致命)": {
       field: "alarmLevel",
-      callback: function (fieldValue) {
+      callback: function (fieldValue?: DynamicValue) {
         switch (fieldValue) {
           case 0:
             return "提示";

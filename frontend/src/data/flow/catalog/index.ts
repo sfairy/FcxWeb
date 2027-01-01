@@ -18,7 +18,7 @@ import { items as endpointCoreItems } from "./endpointCore";
 import { items as endpointStreamItems } from "./endpointStream";
 import { items as endpointBrokersItems } from "./endpointBrokers";
 
-export const itemList = [
+export const itemList: DynamicValue = [
   ...actionItems,
   ...commonItems,
   ...customItems,

@@ -23,19 +23,19 @@ function snmpmodellist(selectedValue?: DynamicValue) {
 function snmpmodeldel(rowValue?: DynamicValue) {
   return request.request(routes.SNMPMODELDELETE, request.httpMethods.POST, rowValue);
 }
-function snmpmodelgetmibs(fieldValue) {
+function snmpmodelgetmibs(fieldValue?: DynamicValue) {
   return request.request(routes.GETMIBS, request.httpMethods.POST, fieldValue);
 }
-function snmpmodeldeletemibs(fieldValue) {
+function snmpmodeldeletemibs(fieldValue?: DynamicValue) {
   return request.request(routes.DELETEMIBS, request.httpMethods.POST, fieldValue);
 }
-function modelDataEdit(fieldValue) {
+function modelDataEdit(fieldValue?: DynamicValue) {
   return request.request(routes.MODELDATAEDIT, request.httpMethods.POST, fieldValue);
 }
-function snmpmodelgetmibsForDevice(fieldValue) {
+function snmpmodelgetmibsForDevice(fieldValue?: DynamicValue) {
   return request.request(routes.GETMIBS, request.httpMethods.POST, fieldValue);
 }
-function snmpmodelgethistorymibs(fieldValue) {
+function snmpmodelgethistorymibs(fieldValue?: DynamicValue) {
   return request.request(routes.GETHistoryMIBS, request.httpMethods.POST, fieldValue);
 }
 export { snmpmodeladd };
@@ -47,5 +47,5 @@ export { snmpmodeldel };
 export { snmpmodelgetmibs };
 export { snmpmodeldeletemibs };
 export { modelDataEdit };
-export { snmpmodelgetmibsForDevice as snmpmodelgetmibsSecondary };
+export { snmpmodelgetmibsForDevice };
 export { snmpmodelgethistorymibs };

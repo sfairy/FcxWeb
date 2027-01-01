@@ -1,7 +1,7 @@
 import { createI18n } from "vue-i18n";
 import zh from "./Zh";
 
-const storedLocale = (() => {
+const storedLocale: DynamicValue = (() => {
   try {
     return localStorage.getItem("fcxweb-locale") || "zh";
   } catch {
@@ -9,10 +9,10 @@ const storedLocale = (() => {
   }
 })();
 
-let englishMessagesLoaded = false;
+let englishMessagesLoaded: DynamicValue = false;
 let englishMessagesLoading: Promise<void> | null = null;
 
-export const i18n = createI18n({
+export const i18n: DynamicValue = createI18n({
   legacy: false,
   globalInjection: true,
   locale: storedLocale as "zh",
@@ -27,7 +27,7 @@ export const i18n = createI18n({
 function loadEnglishMessages(): Promise<void> {
   if (englishMessagesLoaded) return Promise.resolve();
   if (!englishMessagesLoading) {
-    englishMessagesLoading = import("./En").then((module) => {
+    englishMessagesLoading = import("./En").then((module?: DynamicValue) => {
       i18n.global.setLocaleMessage("en", module.default);
       englishMessagesLoaded = true;
     });
@@ -48,7 +48,7 @@ export function getLocale(): string {
 }
 
 export function setLocale(locale: string): void {
-  const next = locale || "zh";
+  const next: DynamicValue = locale || "zh";
   (i18n.global.locale as { value: string }).value = next;
   try {
     localStorage.setItem("fcxweb-locale", next);
@@ -59,11 +59,11 @@ export function setLocale(locale: string): void {
 }
 
 export function translate(key: string, ...args: unknown[]): string {
-  const t = i18n.global.t as unknown as (k: string, ...rest: unknown[]) => string;
+  const t: DynamicValue = i18n.global.t as unknown as (k: string, ...rest: unknown[]) => string;
   return t(key, ...args);
 }
 
-const i18nCompat = {
+const i18nCompat: DynamicValue = {
   get t() {
     return translate;
   },
@@ -74,7 +74,7 @@ const i18nCompat = {
     setLocale(value);
   },
   te(key: string): boolean {
-    const te = i18n.global.te as unknown as (k: string) => boolean;
+    const te: DynamicValue = i18n.global.te as unknown as (k: string) => boolean;
     return te(key);
   }
 };

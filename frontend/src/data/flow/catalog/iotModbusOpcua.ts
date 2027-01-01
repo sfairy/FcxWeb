@@ -1,5 +1,5 @@
 // Flow component definitions: iotModbusOpcua group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "x/modbus",
   category: "github.com/rulego/rulego-components-iot/external/modbus",

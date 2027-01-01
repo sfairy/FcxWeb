@@ -1,11 +1,12 @@
+type TaskContext = ReturnType<typeof JSON.parse>;
 export interface TaskRuntimeWrapper {
   mark<T extends (...args: never[]) => unknown>(fn: T): T;
   wrap(
-    innerFn: (this: unknown, context: unknown) => unknown,
+    innerFn: (this: TaskContext, context: TaskContext) => TaskContext,
     outerFn?: unknown,
     self?: unknown,
     tryLocsList?: unknown[]
-  ): Iterator<unknown>;
+  ): Iterator<TaskContext>;
   [key: string]: unknown;
 }
 

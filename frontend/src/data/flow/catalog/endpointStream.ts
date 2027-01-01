@@ -1,5 +1,5 @@
 // Flow component definitions: endpointStream group.
-export const items = [
+export const items: DynamicValue = [
 {
   type: "endpoint/schedule",
   category: "endpoint",

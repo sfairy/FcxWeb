@@ -13,17 +13,17 @@ const routes: RouteRecordRaw[] = [
   }
 ];
 
-const router = createRouter({
+const router: DynamicValue = createRouter({
   history: createWebHistory(),
   routes
 });
 
-router.beforeEach((to, _from, next) => {
-  const meta = to.meta || {};
-  const entityName = (meta.name as string) || (to.name as string);
-  const title = entityName === "login" ? "login" : menuTitles[entityName] || (meta.title as string) || (to.meta && (to.meta.pageTitle as string));
+router.beforeEach((to?: DynamicValue, _from?: DynamicValue, next?: DynamicValue) => {
+  const meta: DynamicValue = to.meta || {};
+  const entityName: DynamicValue = (meta.name as string) || (to.name as string);
+  const title: DynamicValue = entityName === "login" ? "login" : menuTitles[entityName] || (meta.title as string) || (to.meta && (to.meta.pageTitle as string));
   document.title = title ? `FcxWeb 组态监控软件 | ${title}` : "FcxWeb 组态监控软件";
-  const token = localStorage.getItem("fcxweb-token");
+  const token: DynamicValue = localStorage.getItem("fcxweb-token");
   if (meta.public) return next();
   if (!token && to.path !== "/login") {
     return next({

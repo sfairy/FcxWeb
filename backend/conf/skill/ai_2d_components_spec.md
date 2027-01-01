@@ -235,7 +235,7 @@ ViewPagerContainer 收到 readDataPush
   {
     "name": "displayConfig.Properties.ImageUrl",
     "type": 5,
-    "value": "/static/FcxWeb/page/Illustration/xxx.png",
+    "value": "/static/images/ui/illustrations/illustration-01.png",
     "key": "imageURL"
   }
 ]
@@ -247,14 +247,14 @@ ViewPagerContainer 收到 readDataPush
 
 **内置素材路径清单**（禁止臆造）：
 ```
-整页背景：  /static/FcxWeb/page/bigpic/1.png  ~  /static/FcxWeb/page/bigpic/7.png
-设备插图：  /static/FcxWeb/page/Illustration/
-电气设备：  /static/FcxWeb/ElectricMachinery/
-风机：     /static/FcxWeb/Fan/
-水泵：     /static/FcxWeb/Mercury/
-搅拌器：   /static/FcxWeb/Blender/
-暖通设备：  /static/FcxWeb/HVAC/
-管道：     /static/FcxWeb/Conduit/
+整页背景：  /static/images/ui/backgrounds/full/bg-full-01.png ~ bg-full-07.png
+设备插图：  /static/images/ui/illustrations/
+电气设备：  /static/images/components/electric-machinery/
+风机：     /static/images/components/fan/
+水泵：     /static/images/components/pump/
+搅拌器：   /static/images/components/blender/
+暖通设备：  /static/images/components/hvac/
+管道：     /static/images/components/conduit/
 ```
 
 ---

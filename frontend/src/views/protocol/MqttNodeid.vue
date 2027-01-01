@@ -791,7 +791,7 @@ registerGroupColumns.value = [{
   },
   onFilterDropdownVisibleChange: function (dataValue?: DynamicValue) {
     dataValue && setTimeout(function () {
-      componentInstance.searchInput.focus();
+      __state.searchInput.focus();
     }, 0);
   }
 }, {

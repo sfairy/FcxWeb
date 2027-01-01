@@ -1,13 +1,13 @@
 import { loadScriptOnce, loadStyleOnce } from "./loadAsset";
 
 // 重型第三方静态库按需加载（URL 与全局变量名保持与原 index.html 一致）。
-const LUCKYSHEET_STYLES = [
+const LUCKYSHEET_STYLES: DynamicValue = [
   "/static/luckysheet/plugins/css/pluginsCss.css",
   "/static/luckysheet/plugins/plugins.css",
   "/static/luckysheet/css/luckysheet.css",
   "/static/luckysheet/assets/iconfont/iconfont.css"
 ];
-const AMIS_STYLES = [
+const AMIS_STYLES: DynamicValue = [
   "/static/amis/sdk/sdk.css",
   "/static/amis/sdk/helper.css",
   "/static/amis/sdk/iconfont.css",
@@ -23,7 +23,7 @@ let livePlayerPromise: Promise<void> | null = null;
 export function ensureLuckysheetAssets(): Promise<void> {
   if (!luckysheetPromise) {
     luckysheetPromise = (async () => {
-      await Promise.all(LUCKYSHEET_STYLES.map((href) => loadStyleOnce(href)));
+      await Promise.all(LUCKYSHEET_STYLES.map((href?: DynamicValue) => loadStyleOnce(href)));
       await loadScriptOnce("/static/luckysheet/plugins/js/plugin.js");
       await loadScriptOnce("/static/luckysheet/luckysheet.umd.js", { globalName: "luckysheet" });
     })().catch((error: unknown) => {
@@ -49,7 +49,7 @@ export function ensureJessibucaAssets(): Promise<void> {
 export function ensureAmisAssets(): Promise<void> {
   if (!amisPromise) {
     amisPromise = (async () => {
-      await Promise.all(AMIS_STYLES.map((href) => loadStyleOnce(href)));
+      await Promise.all(AMIS_STYLES.map((href?: DynamicValue) => loadStyleOnce(href)));
       await loadScriptOnce("/static/amis/sdk/sdk.js", { globalName: "amisRequire" });
     })().catch((error: unknown) => {
       amisPromise = null;

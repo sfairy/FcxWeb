@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import request from "@/api/client";
 import type { DynamicValue } from "@/types/dynamic";
 
-export const useProjectStore = defineStore("project", {
+export const useProjectStore: DynamicValue = defineStore("project", {
   state: () => ({
     list: JSON.parse(localStorage.getItem("fcxweb-projects") || "[]") as DynamicValue[],
     uuid: localStorage.getItem("fcxweb-project") || ""
@@ -19,8 +19,8 @@ export const useProjectStore = defineStore("project", {
     },
     async loadProjects() {
       try {
-        const response = await request({ url: "/ProjectList", method: "get", params: { page: 1, size: 500 } });
-        const list = (response && response.data) || [];
+        const response: DynamicValue = await request({ url: "/ProjectList", method: "get", params: { page: 1, size: 500 } });
+        const list: DynamicValue = (response && response.data) || [];
         this.setList(list);
         if (!this.uuid && list.length) {
           this.setUuid(list[0].uuid || list[0].UUID || "");

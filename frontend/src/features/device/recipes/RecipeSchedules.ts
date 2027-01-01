@@ -3,10 +3,10 @@ import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-export function showSchedules(this: DynamicValue, fieldValue) {
-  var componentInstance = this;
+export function showSchedules(this: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return componentInstance.currentScheduleRecipe = fieldValue, componentInstance.scheduleVisible = true, loopCursor.next = 4, componentInstance.refreshSchedules();
@@ -18,9 +18,9 @@ export function showSchedules(this: DynamicValue, fieldValue) {
   }))();
 }
 export function refreshSchedules(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.currentScheduleRecipe) {
@@ -63,9 +63,9 @@ export function openScheduleCreate(this: DynamicValue) {
   this.scheduleEditorVisible = true;
 }
 export function saveSchedule(this: DynamicValue) {
-  var componentInstance = this;
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstance.currentScheduleRecipe) {
@@ -99,10 +99,10 @@ export function saveSchedule(this: DynamicValue) {
     }, resolveValue, null, [[6, 18, 21, 24]]);
   }))();
 }
-export function toggleSchedule(this: DynamicValue, recordItem, fieldValue) {
-  var componentInstance = this;
+export function toggleSchedule(this: DynamicValue, recordItem?: DynamicValue, fieldValue?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.t0 = componentInstance, loopCursor.next = 4, dataRecipeApi.dataRecipeScheduleUpdate(recordItem.uuid, recordItem.cronExpression, recordItem.name, recordItem.batchNo, fieldValue);
@@ -122,10 +122,10 @@ export function toggleSchedule(this: DynamicValue, recordItem, fieldValue) {
     }, resolveValue, null, [[0, 10]]);
   }))();
 }
-export function removeSchedule(this: DynamicValue, recordItem) {
-  var componentInstance = this;
+export function removeSchedule(this: DynamicValue, recordItem?: DynamicValue) {
+  var componentInstance: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           return loopCursor.prev = 0, loopCursor.t0 = componentInstance, loopCursor.next = 4, dataRecipeApi.dataRecipeScheduleDelete(recordItem.uuid);

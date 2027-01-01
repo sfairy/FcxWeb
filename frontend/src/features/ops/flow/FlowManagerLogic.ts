@@ -34,85 +34,85 @@ import * as flowManagerGraphEditingMod from "./FlowManagerGraphEditing";
 import * as flowManagerFormModelMod from "./FlowManagerFormModel";
 import * as flowManagerPersistenceMod from "./FlowManagerPersistence";
 export function useOpsFlowManagerLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_form = __ref(null);
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const __ref_designer = __ref(null);
-  const __ref_graph = __ref(null);
-  const graph = __ref<Value>(undefined);
-  const flows = __ref<Value>(undefined);
-  const components = __ref<Value>(undefined);
-  const current = __ref<Value>(undefined);
-  const selectedNode = __ref<Value>(undefined);
-  const selectedEdge = __ref<Value>(undefined);
-  const draggingComponent = __ref<Value>(undefined);
-  const editorVisible = __ref<Value>(undefined);
-  const nodeForm = __ref<Value>(undefined);
-  const loading = __ref<Value>(undefined);
-  const saving = __ref<Value>(undefined);
-  const paletteSearch = __ref<Value>(undefined);
-  const paletteCollapsed = __ref<Value>(undefined);
-  const selectedCategory = __ref<Value>(undefined);
-  const flowDrawer = __ref<Value>(undefined);
-  const propertiesVisible = __ref<Value>(undefined);
-  const debugVisible = __ref<Value>(undefined);
-  const debugging = __ref<Value>(undefined);
-  const debugStatus = __ref<Value>(undefined);
-  const debugEvents = __ref<Value>(undefined);
-  const debugResponse = __ref<Value>(undefined);
-  const debugTrace = __ref<Value>(undefined);
-  const debugInputLoading = __ref<Value>(undefined);
-  const debugInputs = __ref<Value>(undefined);
-  const debugInputKey = __ref<Value>(undefined);
-  const debugPlaybackSteps = __ref<Value>(undefined);
-  const debugPlaybackIndex = __ref<Value>(undefined);
-  const debugPlaybackState = __ref<Value>(undefined);
-  const debugPlaybackTimer = __ref<Value>(undefined);
-  const debugPlaybackActiveEdges = __ref<Value>(undefined);
-  const nodeActionStyle = __ref<Value>(undefined);
-  const nodeExecuting = __ref<Value>(undefined);
-  const nodeExecutionMode = __ref<Value>(undefined);
-  const quickEditVisible = __ref<Value>(undefined);
-  const quickEditing = __ref<Value>(undefined);
-  const quickEditForm = __ref<Value>(undefined);
-  const endpointRouterVisible = __ref<Value>(undefined);
-  const endpointRouterEditing = __ref<Value>(undefined);
-  const endpointRouterIndex = __ref<Value>(undefined);
-  const endpointRouterForm = __ref<Value>(undefined);
-  const devicePointVisible = __ref<Value>(undefined);
-  const deviceCatalogLoading = __ref<Value>(undefined);
-  const outputDeviceTree = __ref<Value>(undefined);
-  const outputDataPoints = __ref<Value>(undefined);
-  const devicePointForm = __ref<Value>(undefined);
-  const standaloneDesigner = __computed(function () {
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_form: DynamicValue = __ref(null);
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const __ref_designer: DynamicValue = __ref(null);
+  const __ref_graph: DynamicValue = __ref(null);
+  const graph: DynamicValue = __ref<Value>(undefined);
+  const flows: DynamicValue = __ref<Value>(undefined);
+  const components: DynamicValue = __ref<Value>(undefined);
+  const current: DynamicValue = __ref<Value>(undefined);
+  const selectedNode: DynamicValue = __ref<Value>(undefined);
+  const selectedEdge: DynamicValue = __ref<Value>(undefined);
+  const draggingComponent: DynamicValue = __ref<Value>(undefined);
+  const editorVisible: DynamicValue = __ref<Value>(undefined);
+  const nodeForm: DynamicValue = __ref<Value>(undefined);
+  const loading: DynamicValue = __ref<Value>(undefined);
+  const saving: DynamicValue = __ref<Value>(undefined);
+  const paletteSearch: DynamicValue = __ref<Value>(undefined);
+  const paletteCollapsed: DynamicValue = __ref<Value>(undefined);
+  const selectedCategory: DynamicValue = __ref<Value>(undefined);
+  const flowDrawer: DynamicValue = __ref<Value>(undefined);
+  const propertiesVisible: DynamicValue = __ref<Value>(undefined);
+  const debugVisible: DynamicValue = __ref<Value>(undefined);
+  const debugging: DynamicValue = __ref<Value>(undefined);
+  const debugStatus: DynamicValue = __ref<Value>(undefined);
+  const debugEvents: DynamicValue = __ref<Value>(undefined);
+  const debugResponse: DynamicValue = __ref<Value>(undefined);
+  const debugTrace: DynamicValue = __ref<Value>(undefined);
+  const debugInputLoading: DynamicValue = __ref<Value>(undefined);
+  const debugInputs: DynamicValue = __ref<Value>(undefined);
+  const debugInputKey: DynamicValue = __ref<Value>(undefined);
+  const debugPlaybackSteps: DynamicValue = __ref<Value>(undefined);
+  const debugPlaybackIndex: DynamicValue = __ref<Value>(undefined);
+  const debugPlaybackState: DynamicValue = __ref<Value>(undefined);
+  const debugPlaybackTimer: DynamicValue = __ref<Value>(undefined);
+  const debugPlaybackActiveEdges: DynamicValue = __ref<Value>(undefined);
+  const nodeActionStyle: DynamicValue = __ref<Value>(undefined);
+  const nodeExecuting: DynamicValue = __ref<Value>(undefined);
+  const nodeExecutionMode: DynamicValue = __ref<Value>(undefined);
+  const quickEditVisible: DynamicValue = __ref<Value>(undefined);
+  const quickEditing: DynamicValue = __ref<Value>(undefined);
+  const quickEditForm: DynamicValue = __ref<Value>(undefined);
+  const endpointRouterVisible: DynamicValue = __ref<Value>(undefined);
+  const endpointRouterEditing: DynamicValue = __ref<Value>(undefined);
+  const endpointRouterIndex: DynamicValue = __ref<Value>(undefined);
+  const endpointRouterForm: DynamicValue = __ref<Value>(undefined);
+  const devicePointVisible: DynamicValue = __ref<Value>(undefined);
+  const deviceCatalogLoading: DynamicValue = __ref<Value>(undefined);
+  const outputDeviceTree: DynamicValue = __ref<Value>(undefined);
+  const outputDataPoints: DynamicValue = __ref<Value>(undefined);
+  const devicePointForm: DynamicValue = __ref<Value>(undefined);
+  const standaloneDesigner: DynamicValue = __computed(function () {
     return __state.$route && "FlowDesigner" === __state.$route.name;
   });
-  const debugDrawerWidth = __computed(function () {
+  const debugDrawerWidth: DynamicValue = __computed(function () {
     return "undefined" != typeof window && window.innerWidth < 1100 ? "96%" : 920;
   });
-  const debugPlaybackLabel = __computed(function () {
-    var memberValue = __state.debugPlaybackSteps[__state.debugPlaybackIndex];
+  const debugPlaybackLabel: DynamicValue = __computed(function () {
+    var memberValue: DynamicValue = __state.debugPlaybackSteps[__state.debugPlaybackIndex];
     if (!memberValue) return __state.$t("FlowManager.playbackReady");
-    var debugNodeNameValue = __state.debugNodeName(memberValue.nodeId);
+    var debugNodeNameValue: DynamicValue = __state.debugNodeName(memberValue.nodeId);
     return "completed" === __state.debugPlaybackState ? __state.$t("FlowManager.playbackCompleted") : "route" === memberValue.type && memberValue.relation ? "".concat(debugNodeNameValue, " · ").concat(__state.relationText(memberValue.relation, memberValue.nodeId)) : __state.$t("FlowManager.playbackAtNode", {
       node: debugNodeNameValue
     });
   });
-  const debugResponseText = __computed(function () {
+  const debugResponseText: DynamicValue = __computed(function () {
     return __state.debugResponse ? __state.formatDebugValue(__state.debugResponse) : "";
   });
-  const debugSelectedInput = __computed(function () {
-    var componentInstance = __state;
+  const debugSelectedInput: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     return __state.debugInputs.find(function (entryItem?: Value) {
       return entryItem.key === componentInstance.debugInputKey;
     }) || null;
   });
-  const debugSelectedPayload = __computed(function () {
-    var debugSelectedInputValue = __state.debugSelectedInput;
+  const debugSelectedPayload: DynamicValue = __computed(function () {
+    var debugSelectedInputValue: DynamicValue = __state.debugSelectedInput;
     return debugSelectedInputValue && debugSelectedInputValue.available ? debugSelectedInputValue.eventPayload ? debugSelectedInputValue.eventPayload : {
       deviceUuid: debugSelectedInputValue.deviceUuid,
       deviceName: debugSelectedInputValue.deviceName || "",
@@ -121,19 +121,19 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
       value: debugSelectedInputValue.value
     } : null;
   });
-  const debugSelectedPreview = __computed(function () {
-    var debugSelectedInputValue = __state.debugSelectedInput;
+  const debugSelectedPreview: DynamicValue = __computed(function () {
+    var debugSelectedInputValue: DynamicValue = __state.debugSelectedInput;
     return debugSelectedInputValue ? ["historyData", "historyAlarm"].includes(debugSelectedInputValue.sourceType) ? {
       sourceNodeId: debugSelectedInputValue.nodeId,
       configuration: debugSelectedInputValue.queryConfiguration
     } : __state.debugSelectedPayload : null;
   });
-  const debugTraceGroups = __computed(function () {
+  const debugTraceGroups: DynamicValue = __computed(function () {
     var itemList: Value[] = [];
-    return (__state.debugEvents || []).forEach(function (entryItem) {
-      var normalizedText = String(entryItem.flowType || "").toUpperCase();
+    return (__state.debugEvents || []).forEach(function (entryItem?: DynamicValue) {
+      var normalizedText: DynamicValue = String(entryItem.flowType || "").toUpperCase();
       if ("IN" !== normalizedText) {
-        for (var literalValue: Value = null, computedValue = itemList.length - 1; computedValue >= 0; computedValue -= 1) if (itemList[computedValue].nodeId === entryItem.nodeId && !itemList[computedValue].output) {
+        for (var literalValue: Value = null, computedValue: DynamicValue = itemList.length - 1; computedValue >= 0; computedValue -= 1) if (itemList[computedValue].nodeId === entryItem.nodeId && !itemList[computedValue].output) {
           literalValue = itemList[computedValue];
           break;
         }
@@ -157,22 +157,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
       });
     }), itemList;
   });
-  const deviceDataBindingNode = __computed(function () {
+  const deviceDataBindingNode: DynamicValue = __computed(function () {
     return ["fcxweb/deviceInput", "fcxweb/deviceOutput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/writeAndConfirm", "fcxweb/deviceStatusInput", "fcxweb/staleDetector", "fcxweb/derivedDataOutput", "fcxweb/alarmAction", "fcxweb/historyStats"].includes(__state.nodeForm.type);
   });
-  const deviceDataMultiSelect = __computed(function () {
+  const deviceDataMultiSelect: DynamicValue = __computed(function () {
     return ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/staleDetector", "fcxweb/historyStats"].includes(__state.nodeForm.type);
   });
-  const deviceOnlyBindingNode = __computed(function () {
+  const deviceOnlyBindingNode: DynamicValue = __computed(function () {
     return "fcxweb/deviceStatusInput" === __state.nodeForm.type;
   });
-  const selectedNodeIsEndpoint = __computed(function () {
+  const selectedNodeIsEndpoint: DynamicValue = __computed(function () {
     return Boolean(__state.selectedNode && "ec" === (__state.selectedNode.getData() || {}).componentKind);
   });
-  const flowRuleChainOptions = __computed(function () {
-    return (__state.flows || []).map(function (entryItem) {
-      var selectedValue = entryItem.AdditionalInfo || entryItem.additionalInfo || {},
-        inputSchemaValue = selectedValue.inputSchema;
+  const flowRuleChainOptions: DynamicValue = __computed(function () {
+    return (__state.flows || []).map(function (entryItem?: DynamicValue) {
+      var selectedValue: DynamicValue = entryItem.AdditionalInfo || entryItem.additionalInfo || {},
+        inputSchemaValue: DynamicValue = selectedValue.inputSchema;
       return {
         value: entryItem.FlowUuid,
         label: entryItem.Name || entryItem.FlowUuid,
@@ -181,122 +181,122 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
       };
     });
   });
-  const flowNodeOptions = __computed(function () {
-    var componentInstance = __state;
-    return __state.graph ? __state.graph.getNodes().filter(function (entryItem) {
+  const flowNodeOptions: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
+    return __state.graph ? __state.graph.getNodes().filter(function (entryItem?: DynamicValue) {
       return !componentInstance.selectedNode || entryItem.id !== componentInstance.selectedNode.id;
-    }).map(function (entryItem) {
-      var endpointMap = entryItem.getData() || {};
+    }).map(function (entryItem?: DynamicValue) {
+      var endpointMap: DynamicValue = entryItem.getData() || {};
       return {
         value: entryItem.id,
         label: endpointMap.name || endpointMap.type || entryItem.id
       };
     }) : [];
   });
-  const endpointRouterFields = __computed(function () {
+  const endpointRouterFields: DynamicValue = __computed(function () {
     if (!__state.selectedNodeIsEndpoint || !__state.nodeForm.routerForm || __state.nodeForm.routerForm.hide) return [];
-    var routerFormValue = __state.nodeForm.routerForm,
+    var routerFormValue: DynamicValue = __state.nodeForm.routerForm,
       secondaryUuidList: Value[] = [];
     return routerFormValue.from && routerFormValue.from.path && routerFormValue.from.path.name && secondaryUuidList.push(routerFormValue.from.path), secondaryUuidList;
   });
-  const nodePrimaryRefField = __computed(function () {
-    return (__state.nodeForm.fields || []).find(function (entryItem) {
+  const nodePrimaryRefField: DynamicValue = __computed(function () {
+    return (__state.nodeForm.fields || []).find(function (entryItem?: DynamicValue) {
       return entryItem && "primary" === entryItem.ref;
     }) || null;
   });
-  const nodeRefMode = __computed(function () {
-    var nodePrimaryRefFieldValue = __state.nodePrimaryRefField,
-      selectedValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
+  const nodeRefMode: DynamicValue = __computed(function () {
+    var nodePrimaryRefFieldValue: DynamicValue = __state.nodePrimaryRefField,
+      selectedValue: DynamicValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
     return selectedValue && String(selectedValue).startsWith("ref://") ? "shared" : "custom";
   });
-  const sharedRefId = __computed(function () {
-    var nodePrimaryRefFieldValue = __state.nodePrimaryRefField,
-      selectedValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
+  const sharedRefId: DynamicValue = __computed(function () {
+    var nodePrimaryRefFieldValue: DynamicValue = __state.nodePrimaryRefField,
+      selectedValue: DynamicValue = nodePrimaryRefFieldValue && __state.nodeForm.configuration && __state.nodeForm.configuration[nodePrimaryRefFieldValue.name];
     return selectedValue && String(selectedValue).startsWith("ref://") ? String(selectedValue).slice(6) : "";
   });
-  const sharedRefOptions = __computed(function () {
-    var nodePrimaryRefFieldValue = __state.nodePrimaryRefField;
+  const sharedRefOptions: DynamicValue = __computed(function () {
+    var nodePrimaryRefFieldValue: DynamicValue = __state.nodePrimaryRefField;
     if (!nodePrimaryRefFieldValue) return [];
     if (Array.isArray(nodePrimaryRefFieldValue.refCanvasEndpoints) && nodePrimaryRefFieldValue.refCanvasEndpoints.length) return __state.fieldNodeOptions(nodePrimaryRefFieldValue);
-    var selectedValue = nodePrimaryRefFieldValue.component && nodePrimaryRefFieldValue.component.options;
-    return Array.isArray(selectedValue) ? selectedValue.map(function (entryItem) {
+    var selectedValue: DynamicValue = nodePrimaryRefFieldValue.component && nodePrimaryRefFieldValue.component.options;
+    return Array.isArray(selectedValue) ? selectedValue.map(function (entryItem?: DynamicValue) {
       return "object" === typeOfValue(entryItem) ? entryItem : {
         label: entryItem,
         value: entryItem
       };
     }) : [];
   });
-  const endpointRouterConfiguration = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0] || {};
+  const endpointRouterConfiguration: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0] || {};
     return {
       path: selectedValue.from && null != selectedValue.from.path ? selectedValue.from.path : "",
       params: Array.isArray(selectedValue.params) ? selectedValue.params : []
     };
   });
-  const endpointRouteVisible = __computed(function () {
+  const endpointRouteVisible: DynamicValue = __computed(function () {
     return Boolean(__state.selectedNodeIsEndpoint && __state.nodeForm.routerForm && !__state.nodeForm.routerForm.hide);
   });
-  const endpointRoutePathLabel = __computed(function () {
-    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.path;
+  const endpointRoutePathLabel: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.path;
     return __state.fieldText(selectedValue || {
       name: "path",
       label: "Path"
     }, "label") || "Path";
   });
-  const endpointHttpMethods = __computed(function () {
+  const endpointHttpMethods: DynamicValue = __computed(function () {
     return ["POST", "GET", "DELETE", "PUT", "PATCH"];
   });
-  const endpointMethod = __computed(function () {
+  const endpointMethod: DynamicValue = __computed(function () {
     return __state.endpointRouterConfiguration.params[0] || "POST";
   });
-  const endpointFromProcessors = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+  const endpointFromProcessors: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
     return selectedValue && selectedValue.from && Array.isArray(selectedValue.from.processors) ? selectedValue.from.processors : [];
   });
-  const endpointToProcessors = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+  const endpointToProcessors: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
     return selectedValue && selectedValue.to && Array.isArray(selectedValue.to.processors) ? selectedValue.to.processors : [];
   });
-  const endpointShowFromProcessors = __computed(function () {
-    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.processors;
+  const endpointShowFromProcessors: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.from && __state.nodeForm.routerForm.from.processors;
     return Boolean(__state.endpointRouteVisible && (!selectedValue || true !== selectedValue.hide));
   });
-  const endpointShowToProcessors = __computed(function () {
-    var selectedValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.to && __state.nodeForm.routerForm.to.processors;
+  const endpointShowToProcessors: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routerForm && __state.nodeForm.routerForm.to && __state.nodeForm.routerForm.to.processors;
     return Boolean(__state.endpointRouteVisible && (!selectedValue || true !== selectedValue.hide));
   });
-  const endpointWait = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+  const endpointWait: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
     return Boolean(selectedValue && selectedValue.to && selectedValue.to.wait);
   });
-  const endpointScheduleMessage = __computed(function () {
+  const endpointScheduleMessage: DynamicValue = __computed(function () {
     return __state.endpointRouterConfiguration.params[0] || "";
   });
-  const endpointScheduleType = __computed(function () {
+  const endpointScheduleType: DynamicValue = __computed(function () {
     return __state.endpointRouterConfiguration.params[1] || "";
   });
-  const endpointMcpDescription = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+  const endpointMcpDescription: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
     return selectedValue && (Array.isArray(selectedValue.params) && selectedValue.params[0] || selectedValue.from && selectedValue.from.desc || selectedValue.from && selectedValue.from.configuration && selectedValue.from.configuration.description) || "";
   });
-  const endpointMcpInputSchema = __computed(function () {
-    var selectedValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
+  const endpointMcpInputSchema: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = __state.nodeForm.routers && __state.nodeForm.routers[0];
     return selectedValue && (Array.isArray(selectedValue.params) && selectedValue.params[1] || selectedValue.from && selectedValue.from.inputSchema) || "";
   });
-  const fieldLabeler = __computed(function () {
-    var componentInstance = __state;
-    return function (fieldValue, fieldValue2) {
+  const fieldLabeler: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
+    return function (fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
       return componentInstance.fieldText(fieldValue, fieldValue2);
     };
   });
-  const fieldOptionLabeler = __computed(function () {
-    var componentInstance = __state;
-    return function (fieldValue, fieldValue2) {
+  const fieldOptionLabeler: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
+    return function (fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
       return componentInstance.fieldOptionText(fieldValue, fieldValue2);
     };
   });
-  const deviceDataPointFieldLabel = __computed(function () {
-    var selectedValue = ({
+  const deviceDataPointFieldLabel: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = ({
       "fcxweb/deviceInput": "inputDataPoint",
       "fcxweb/deviceOutput": "outputDataPoint",
       "fcxweb/realtimeAlarm": "alarmDataPoint",
@@ -308,8 +308,8 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     } as Record<string, Value>)[__state.nodeForm.type] || "targetDataPoint";
     return __state.$t("FlowManager.".concat(selectedValue));
   });
-  const deviceDataPointHelp = __computed(function () {
-    var selectedValue = ({
+  const deviceDataPointHelp: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = ({
       "fcxweb/deviceInput": "inputDataPointHelp",
       "fcxweb/deviceOutput": "outputDataPointHelp",
       "fcxweb/realtimeAlarm": "alarmDataPointHelp",
@@ -321,8 +321,8 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     } as Record<string, Value>)[__state.nodeForm.type] || "targetDataPointHelp";
     return __state.$t("FlowManager.".concat(selectedValue));
   });
-  const deviceDataPointPlaceholder = __computed(function () {
-    var selectedValue = ({
+  const deviceDataPointPlaceholder: DynamicValue = __computed(function () {
+    var selectedValue: DynamicValue = ({
       "fcxweb/deviceInput": "selectInputDataPoint",
       "fcxweb/deviceOutput": "selectOutputDataPoint",
       "fcxweb/realtimeAlarm": "selectAlarmDataPoint",
@@ -334,31 +334,31 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     } as Record<string, Value>)[__state.nodeForm.type] || "selectTargetDataPoint";
     return __state.$t("FlowManager.".concat(selectedValue));
   });
-  const visibleNodeFields = __computed(function () {
-    var componentInstance = __state,
-      derivedList = (__state.nodeForm.fields || []).filter(function (entryItem) {
+  const visibleNodeFields: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state,
+      derivedList: DynamicValue = (__state.nodeForm.fields || []).filter(function (entryItem?: DynamicValue) {
         return !entryItem.hide && componentInstance.isFieldVisible(entryItem) && (!componentInstance.isPrimaryRefField(entryItem) || "custom" === componentInstance.nodeRefMode);
       });
-    return __state.deviceDataBindingNode ? derivedList.filter(function (entryItem) {
+    return __state.deviceDataBindingNode ? derivedList.filter(function (entryItem?: DynamicValue) {
       return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItem.name);
     }) : derivedList;
   });
-  const deviceDataPointDisplay = __computed(function () {
-    var componentInstance = __state;
+  const deviceDataPointDisplay: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     if (!__state.deviceDataBindingNode) return "";
-    var selectedValue = __state.nodeForm.additionalInfo || {},
-      selectedValue2 = selectedValue.deviceDataBinding || selectedValue.deviceOutputBinding || {},
-      selectedValue3 = Array.isArray(selectedValue2.dataPoints) ? selectedValue2.dataPoints : [];
-    if (selectedValue2.deviceName && selectedValue3.length) return "".concat(selectedValue2.deviceName, " / ").concat(selectedValue3.map(function (entryItem) {
+    var selectedValue: DynamicValue = __state.nodeForm.additionalInfo || {},
+      selectedValue2: DynamicValue = selectedValue.deviceDataBinding || selectedValue.deviceOutputBinding || {},
+      selectedValue3: DynamicValue = Array.isArray(selectedValue2.dataPoints) ? selectedValue2.dataPoints : [];
+    if (selectedValue2.deviceName && selectedValue3.length) return "".concat(selectedValue2.deviceName, " / ").concat(selectedValue3.map(function (entryItem?: DynamicValue) {
       return componentInstance.dataPointName(entryItem.dataName);
     }).filter(Boolean).join("、"));
     if (selectedValue2.deviceName && selectedValue2.dataName) return "".concat(selectedValue2.deviceName, " / ").concat(__state.dataPointName(selectedValue2.dataName));
-    var selectedValue4 = __state.nodeForm.configuration || {};
+    var selectedValue4: DynamicValue = __state.nodeForm.configuration || {};
     return __state.deviceOnlyBindingNode && selectedValue4.deviceUuid ? selectedValue2.deviceName || __state.$t("FlowManager.selectedDevice") : selectedValue4.deviceUuid && Array.isArray(selectedValue4.dataUuids) && selectedValue4.dataUuids.length ? __state.$t("FlowManager.selectedDataPoints", {
       count: selectedValue4.dataUuids.length
     }) : selectedValue4.deviceUuid && selectedValue4.dataUuid ? __state.$t("FlowManager.selectedDataPoint") : "";
   });
-  const flowColumns = __computed(function () {
+  const flowColumns: DynamicValue = __computed(function () {
     return [{
       title: __state.$t("FlowManager.flowName"),
       dataIndex: "Name",
@@ -393,78 +393,78 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
       }
     }];
   });
-  const catalogCategories = __computed(function () {
-    var componentInstance = __state,
+  const catalogCategories: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state,
       resultRecord: Record<string, Value> = {};
-    __state.components.forEach(function (entryItem) {
-      var componentCategoryValue = componentInstance.componentCategory(entryItem);
+    __state.components.forEach(function (entryItem?: DynamicValue) {
+      var componentCategoryValue: DynamicValue = componentInstance.componentCategory(entryItem);
       resultRecord[componentCategoryValue] = (resultRecord[componentCategoryValue] || 0) + 1;
     });
-    var aiProviders = ["fcxweb", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
-    return Object.keys(resultRecord).sort(function (leftItem?: Value, leftItem2) {
-      var indexOfValue = aiProviders.indexOf(leftItem),
-        indexOfValue2 = aiProviders.indexOf(leftItem2);
+    var aiProviders: DynamicValue = ["fcxweb", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
+    return Object.keys(resultRecord).sort(function (leftItem?: Value, leftItem2?: DynamicValue) {
+      var indexOfValue: DynamicValue = aiProviders.indexOf(leftItem),
+        indexOfValue2: DynamicValue = aiProviders.indexOf(leftItem2);
       return (indexOfValue < 0 ? aiProviders.length : indexOfValue) - (indexOfValue2 < 0 ? aiProviders.length : indexOfValue2);
-    }).map(function (entryItem) {
+    }).map(function (entryItem?: DynamicValue) {
       return {
         category: entryItem,
         count: resultRecord[entryItem]
       };
     });
   });
-  const activeCatalogCategory = __computed(function () {
+  const activeCatalogCategory: DynamicValue = __computed(function () {
     return __state.selectedCategory || __state.catalogCategories[0] && __state.catalogCategories[0].category || "other";
   });
-  const activeCatalogTitle = __computed(function () {
+  const activeCatalogTitle: DynamicValue = __computed(function () {
     return __state.paletteSearch.trim() ? __state.$t("FlowManager.searchComponents") : __state.categoryLabel(__state.activeCatalogCategory);
   });
-  const visibleComponents = __computed(function () {
-    var componentInstance = __state,
-      normalizedText = __state.paletteSearch.trim().toLowerCase();
-    return __state.components.filter(function (entryItem) {
+  const visibleComponents: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state,
+      normalizedText: DynamicValue = __state.paletteSearch.trim().toLowerCase();
+    return __state.components.filter(function (entryItem?: DynamicValue) {
       return !(!normalizedText && componentInstance.componentCategory(entryItem) !== componentInstance.activeCatalogCategory) && (!normalizedText || "".concat(componentInstance.componentLabel(entryItem), " ").concat(entryItem.type, " ").concat(entryItem.category, " ").concat(entryItem.sourceCategory).toLowerCase().includes(normalizedText));
-    }).sort(function (leftItem, leftItem2) {
+    }).sort(function (leftItem?: DynamicValue, leftItem2?: DynamicValue) {
       return componentInstance.componentLabel(leftItem).localeCompare(componentInstance.componentLabel(leftItem2));
     });
   });
-  const edgeRelation = __computed(function () {
+  const edgeRelation: DynamicValue = __computed(function () {
     return __state.selectedEdge ? (__state.selectedEdge.getData() || {}).relation || "Success" : "";
   });
-  const edgeRelations = __computed(function () {
-    var componentInstance = __state;
+  const edgeRelations: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     if (!__state.selectedEdge) return [];
-    var getCellByIdValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
-      selectedValue = getCellByIdValue && (getCellByIdValue.getData() || {});
+    var getCellByIdValue: DynamicValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
+      selectedValue: DynamicValue = getCellByIdValue && (getCellByIdValue.getData() || {});
     if (selectedValue && "ec" === selectedValue.componentKind) {
-      var valueSet = new Set(__state.graph.getEdges().filter(function (entryItem) {
+      var valueSet: DynamicValue = new Set(__state.graph.getEdges().filter(function (entryItem?: DynamicValue) {
           return entryItem !== componentInstance.selectedEdge && entryItem.getSourceCellId() === getCellByIdValue.id;
-        }).map(function (entryItem) {
+        }).map(function (entryItem?: DynamicValue) {
           return (entryItem.getData() || {}).routerId;
         }).filter(Boolean)),
-        selectedValue2 = Array.isArray(selectedValue.routers) ? selectedValue.routers.map(function (entryItem) {
+        selectedValue2: DynamicValue = Array.isArray(selectedValue.routers) ? selectedValue.routers.map(function (entryItem?: DynamicValue) {
           return entryItem && entryItem.id;
-        }).filter(function (entryItem) {
+        }).filter(function (entryItem?: DynamicValue) {
           return entryItem && !valueSet.has(entryItem);
         }) : [];
       return __state.edgeRelation && !selectedValue2.includes(__state.edgeRelation) && selectedValue2.push(__state.edgeRelation), selectedValue2;
     }
-    var selectedValue3 = selectedValue && selectedValue.relationTypes,
-      selectedValue4 = selectedValue3 && selectedValue3.length ? toArray(selectedValue3) : ["Success", "Failure"];
+    var selectedValue3: DynamicValue = selectedValue && selectedValue.relationTypes,
+      selectedValue4: DynamicValue = selectedValue3 && selectedValue3.length ? toArray(selectedValue3) : ["Success", "Failure"];
     return __state.edgeRelation && !selectedValue4.includes(__state.edgeRelation) && selectedValue4.push(__state.edgeRelation), selectedValue4;
   });
-  const edgeRelationAllowCreate = __computed(function () {
+  const edgeRelationAllowCreate: DynamicValue = __computed(function () {
     if (!__state.selectedEdge || !__state.graph) return false;
-    var getCellByIdValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
-      selectedValue = getCellByIdValue && (getCellByIdValue.getData() || {});
+    var getCellByIdValue: DynamicValue = __state.graph.getCellById(__state.selectedEdge.getSourceCellId()),
+      selectedValue: DynamicValue = getCellByIdValue && (getCellByIdValue.getData() || {});
     return Boolean(selectedValue && (selectedValue.relationTypeAllowCreate || !Array.isArray(selectedValue.relationTypes) || !selectedValue.relationTypes.length));
   });
     function clearGraphSelection() {
     return flowManagerGraphEditingMod.clearGraphSelection.apply(__state, arguments as Value);
   }
-    function getGraphSelectedCell(fieldValue) {
+    function getGraphSelectedCell(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.getGraphSelectedCell.apply(__state, arguments as Value);
   }
-    function handleFlowKeydown(event) {
+    function handleFlowKeydown(event?: DynamicValue) {
     return flowManagerGraphEditingMod.handleFlowKeydown.apply(__state, arguments as Value);
   }
     function initGraph() {
@@ -476,7 +476,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function refresh() {
     return flowManagerWorkspaceMod.refresh.apply(__state, arguments as Value);
   }
-    function showEditor(fieldValue) {
+    function showEditor(fieldValue?: DynamicValue) {
     return flowManagerWorkspaceMod.showEditor.apply(__state, arguments as Value);
   }
     function resizeGraph() {
@@ -488,7 +488,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function toggleProperties() {
     return flowManagerWorkspaceMod.toggleProperties.apply(__state, arguments as Value);
   }
-    function selectCategory(fieldValue) {
+    function selectCategory(fieldValue?: DynamicValue) {
     return flowManagerWorkspaceMod.selectCategory.apply(__state, arguments as Value);
   }
     function closeEditor() {
@@ -503,10 +503,10 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function openFlow(flowUuidValue: Value) {
     return flowManagerWorkspaceMod.openFlow.apply(__state, arguments as Value);
   }
-    function loadFlow(flowUuidValue) {
+    function loadFlow(flowUuidValue?: DynamicValue) {
     return flowManagerWorkspaceMod.loadFlow.apply(__state, arguments as Value);
   }
-    function openDesigner(fieldValue) {
+    function openDesigner(fieldValue?: DynamicValue) {
     return flowManagerWorkspaceMod.openDesigner.apply(__state, arguments as Value);
   }
     function openHelp() {
@@ -527,10 +527,10 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function handleDebugRealtimePush(deviceUuidValue: Value) {
     return flowManagerDebuggerMod.handleDebugRealtimePush.apply(__state, arguments as Value);
   }
-    function handleDebugRealtimeAlarm(deviceUuidValue) {
+    function handleDebugRealtimeAlarm(deviceUuidValue?: DynamicValue) {
     return flowManagerDebuggerMod.handleDebugRealtimeAlarm.apply(__state, arguments as Value);
   }
-    function alarmDebugPayload(fieldValue, dataUuidValue: Value, fieldValue2) {
+    function alarmDebugPayload(fieldValue?: DynamicValue, dataUuidValue?: Value, fieldValue2?: DynamicValue) {
     return flowManagerDebuggerMod.alarmDebugPayload.apply(__state, arguments as Value);
   }
     function debugInputBindings() {
@@ -560,22 +560,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function runDebug() {
     return flowManagerDebuggerMod.runDebug.apply(__state, arguments as Value);
   }
-    function parseDebugPayload(fieldValue) {
+    function parseDebugPayload(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.parseDebugPayload.apply(__state, arguments as Value);
   }
-    function formatDebugPayload(fieldValue) {
+    function formatDebugPayload(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.formatDebugPayload.apply(__state, arguments as Value);
   }
-    function formatDebugValue(fieldValue) {
+    function formatDebugValue(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.formatDebugValue.apply(__state, arguments as Value);
   }
-    function debugNodeData(fieldValue) {
+    function debugNodeData(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugNodeData.apply(__state, arguments as Value);
   }
-    function debugNodeName(fieldValue) {
+    function debugNodeName(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugNodeName.apply(__state, arguments as Value);
   }
-    function debugNodeType(fieldValue) {
+    function debugNodeType(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugNodeType.apply(__state, arguments as Value);
   }
     function debugDuration(inputValue: Value) {
@@ -584,19 +584,19 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function debugTraceIcon(errorValue: Value) {
     return flowManagerDebuggerMod.debugTraceIcon.apply(__state, arguments as Value);
   }
-    function debugTraceClass(errorValue) {
+    function debugTraceClass(errorValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugTraceClass.apply(__state, arguments as Value);
   }
-    function debugRelationColor(fieldValue, fieldValue2) {
+    function debugRelationColor(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
     return flowManagerDebuggerMod.debugRelationColor.apply(__state, arguments as Value);
   }
     function buildDebugPlaybackSteps() {
     return flowManagerDebuggerMod.buildDebugPlaybackSteps.apply(__state, arguments as Value);
   }
-    function debugPlaybackColor(errorValue) {
+    function debugPlaybackColor(errorValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugPlaybackColor.apply(__state, arguments as Value);
   }
-    function debugCellView(fieldValue) {
+    function debugCellView(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.debugCellView.apply(__state, arguments as Value);
   }
     function clearDebugPlaybackClasses() {
@@ -614,13 +614,13 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function playNextDebugStep() {
     return flowManagerDebuggerMod.playNextDebugStep.apply(__state, arguments as Value);
   }
-    function applyDebugPlaybackStep(recordItem) {
+    function applyDebugPlaybackStep(recordItem?: DynamicValue) {
     return flowManagerDebuggerMod.applyDebugPlaybackStep.apply(__state, arguments as Value);
   }
     function settleDebugPlaybackStep(nodeIdValue: Value) {
     return flowManagerDebuggerMod.settleDebugPlaybackStep.apply(__state, arguments as Value);
   }
-    function setDebugPlaybackPaused(fieldValue) {
+    function setDebugPlaybackPaused(fieldValue?: DynamicValue) {
     return flowManagerDebuggerMod.setDebugPlaybackPaused.apply(__state, arguments as Value);
   }
     function toggleDebugPlayback() {
@@ -632,7 +632,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function clearDebugPlayback() {
     return flowManagerDebuggerMod.clearDebugPlayback.apply(__state, arguments as Value);
   }
-    function openQuickEdit(flowUuidValue) {
+    function openQuickEdit(flowUuidValue?: DynamicValue) {
     return flowManagerWorkspaceMod.openQuickEdit.apply(__state, arguments as Value);
   }
     function saveQuickEdit() {
@@ -653,22 +653,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function loadDemo() {
     return flowManagerGraphEditingMod.loadDemo.apply(__state, arguments as Value);
   }
-    function addDemoEdge(recordItem, recordItem2, fieldValue) {
+    function addDemoEdge(recordItem?: DynamicValue, recordItem2?: DynamicValue, fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.addDemoEdge.apply(__state, arguments as Value);
   }
-    function addCatalogNode(recordItem) {
+    function addCatalogNode(recordItem?: DynamicValue) {
     return flowManagerGraphEditingMod.addCatalogNode.apply(__state, arguments as Value);
   }
-    function startComponentDrag(recordItem, event) {
+    function startComponentDrag(recordItem?: DynamicValue, event?: DynamicValue) {
     return flowManagerGraphEditingMod.startComponentDrag.apply(__state, arguments as Value);
   }
-    function dropComponent(event) {
+    function dropComponent(event?: DynamicValue) {
     return flowManagerGraphEditingMod.dropComponent.apply(__state, arguments as Value);
   }
-    function addNode(fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, relationTypesValue: Value, fieldValue7) {
+    function addNode(fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue, fieldValue4?: DynamicValue, fieldValue5?: DynamicValue, fieldValue6?: DynamicValue, relationTypesValue?: Value, fieldValue7?: DynamicValue) {
     return flowManagerGraphEditingMod.addNode.apply(__state, arguments as Value);
   }
-    function selectNode(getDataValue) {
+    function selectNode(getDataValue?: DynamicValue) {
     return flowManagerGraphEditingMod.selectNode.apply(__state, arguments as Value);
   }
     function updateNodeActionPosition() {
@@ -677,22 +677,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function editSelectedNode() {
     return flowManagerGraphEditingMod.editSelectedNode.apply(__state, arguments as Value);
   }
-    function runSelectedNode(fieldValue) {
+    function runSelectedNode(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.runSelectedNode.apply(__state, arguments as Value);
   }
     function applyNodeForm() {
     return flowManagerGraphEditingMod.applyNodeForm.apply(__state, arguments as Value);
   }
-    function resolveNodeRelationTypes(fieldValue, casesValue: Value, fieldValue2, fieldValue3) {
+    function resolveNodeRelationTypes(fieldValue?: DynamicValue, casesValue?: Value, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue) {
     return flowManagerGraphEditingMod.resolveNodeRelationTypes.apply(__state, arguments as Value);
   }
-    function isMultiDataPointType(fieldValue) {
+    function isMultiDataPointType(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.isMultiDataPointType.apply(__state, arguments as Value);
   }
-    function dataPointName(fieldValue) {
+    function dataPointName(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.dataPointName.apply(__state, arguments as Value);
   }
-    function normalizeDataPointConfiguration(fieldValue, fieldValue2) {
+    function normalizeDataPointConfiguration(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
     return flowManagerGraphEditingMod.normalizeDataPointConfiguration.apply(__state, arguments as Value);
   }
     function openDevicePointSelector() {
@@ -701,19 +701,19 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function loadOutputDeviceTree() {
     return flowManagerGraphEditingMod.loadOutputDeviceTree.apply(__state, arguments as Value);
   }
-    function prepareOutputDeviceTree(fieldValue) {
+    function prepareOutputDeviceTree(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.prepareOutputDeviceTree.apply(__state, arguments as Value);
   }
-    function findOutputDevice(fieldValue, fieldValue2) {
+    function findOutputDevice(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
     return flowManagerGraphEditingMod.findOutputDevice.apply(__state, arguments as Value);
   }
-    function selectOutputDevice(fieldValue) {
+    function selectOutputDevice(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.selectOutputDevice.apply(__state, arguments as Value);
   }
-    function loadOutputDataPoints(fieldValue) {
+    function loadOutputDataPoints(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.loadOutputDataPoints.apply(__state, arguments as Value);
   }
-    function selectOutputPoint(fieldValue) {
+    function selectOutputPoint(fieldValue?: DynamicValue) {
     return flowManagerGraphEditingMod.selectOutputPoint.apply(__state, arguments as Value);
   }
     function confirmDevicePoint() {
@@ -725,7 +725,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function buildDSL() {
     return flowManagerPersistenceMod.buildDSL.apply(__state, arguments as Value);
   }
-    function loadDSL(fieldValue) {
+    function loadDSL(fieldValue?: DynamicValue) {
     return flowManagerPersistenceMod.loadDSL.apply(__state, arguments as Value);
   }
     function saveCurrent() {
@@ -740,22 +740,22 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function stopCurrent() {
     return flowManagerPersistenceMod.stopCurrent.apply(__state, arguments as Value);
   }
-    function stopFlow(flowUuidValue) {
+    function stopFlow(flowUuidValue?: DynamicValue) {
     return flowManagerPersistenceMod.stopFlow.apply(__state, arguments as Value);
   }
-    function removeFlow(flowUuidValue) {
+    function removeFlow(flowUuidValue?: DynamicValue) {
     return flowManagerPersistenceMod.removeFlow.apply(__state, arguments as Value);
   }
-    function componentLabel(recordItem) {
+    function componentLabel(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.componentLabel.apply(__state, arguments as Value);
   }
-    function componentCategory(recordItem) {
+    function componentCategory(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.componentCategory.apply(__state, arguments as Value);
   }
-    function componentSourceLabel(recordItem) {
+    function componentSourceLabel(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.componentSourceLabel.apply(__state, arguments as Value);
   }
-    function componentIcon(recordItem) {
+    function componentIcon(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.componentIcon.apply(__state, arguments as Value);
   }
     function fieldIsRequired(requiredValue: Value) {
@@ -764,58 +764,58 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function fieldRulesValid(rulesValue: Value, fieldValueSource: Value) {
     return flowManagerFormModelMod.fieldRulesValid.apply(__state, arguments as Value);
   }
-    function validJson(fieldValue) {
+    function validJson(fieldValue?: DynamicValue) {
     return flowManagerFormModelMod.validJson.apply(__state, arguments as Value);
   }
-    function fieldValidationIssue(fieldValueTarget: Value, fieldValue) {
+    function fieldValidationIssue(fieldValueTarget: Value, fieldValue?: DynamicValue) {
     return flowManagerFormModelMod.fieldValidationIssue.apply(__state, arguments as Value);
   }
-    function toolValidationIssue(fieldsValue, fieldValue) {
+    function toolValidationIssue(fieldsValue?: DynamicValue, fieldValue?: DynamicValue) {
     return flowManagerFormModelMod.toolValidationIssue.apply(__state, arguments as Value);
   }
-    function isFieldVisible(fieldValueRecord) {
+    function isFieldVisible(fieldValueRecord?: DynamicValue) {
     return flowManagerFormModelMod.isFieldVisible.apply(__state, arguments as Value);
   }
-    function isFieldVisibleForConfiguration(showWhenRefValue: Value, fieldValueValue) {
+    function isFieldVisibleForConfiguration(showWhenRefValue: Value, fieldValueValue?: DynamicValue) {
     return flowManagerFormModelMod.isFieldVisibleForConfiguration.apply(__state, arguments as Value);
   }
-    function isPrimaryRefField(recordItem) {
+    function isPrimaryRefField(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.isPrimaryRefField.apply(__state, arguments as Value);
   }
-    function fieldText(recordItem, fieldValueResult) {
+    function fieldText(recordItem?: DynamicValue, fieldValueResult?: DynamicValue) {
     return flowManagerFormModelMod.fieldText.apply(__state, arguments as Value);
   }
     function fieldNodeOptions(refCanvasEndpointsValue: Value) {
     return flowManagerFormModelMod.fieldNodeOptions.apply(__state, arguments as Value);
   }
-    function fieldOptionText(recordItem, recordItem2) {
+    function fieldOptionText(recordItem?: DynamicValue, recordItem2?: DynamicValue) {
     return flowManagerFormModelMod.fieldOptionText.apply(__state, arguments as Value);
   }
-    function relationText(fieldValueItem) {
+    function relationText(fieldValueItem?: DynamicValue) {
     return flowManagerFormModelMod.relationText.apply(__state, arguments as Value);
   }
-    function setNodeField(fieldValue, fieldValueContext) {
+    function setNodeField(fieldValue?: DynamicValue, fieldValueContext?: DynamicValue) {
     return flowManagerFormModelMod.setNodeField.apply(__state, arguments as Value);
   }
-    function setNodeRefMode(fieldValueReference) {
+    function setNodeRefMode(fieldValueReference?: DynamicValue) {
     return flowManagerFormModelMod.setNodeRefMode.apply(__state, arguments as Value);
   }
-    function setSharedRef(fieldValueSummary) {
+    function setSharedRef(fieldValueSummary?: DynamicValue) {
     return flowManagerFormModelMod.setSharedRef.apply(__state, arguments as Value);
   }
-    function syncProviderModelOptions(fieldValueDetail) {
+    function syncProviderModelOptions(fieldValueDetail?: DynamicValue) {
     return flowManagerFormModelMod.syncProviderModelOptions.apply(__state, arguments as Value);
   }
-    function setEndpointRouterField(fieldValuePayload, fieldValueResponse) {
+    function setEndpointRouterField(fieldValuePayload?: DynamicValue, fieldValueResponse?: DynamicValue) {
     return flowManagerFormModelMod.setEndpointRouterField.apply(__state, arguments as Value);
   }
-    function setEndpointRouteProperty(fieldValueRequest, fieldValueOption) {
+    function setEndpointRouteProperty(fieldValueRequest?: DynamicValue, fieldValueOption?: DynamicValue) {
     return flowManagerFormModelMod.setEndpointRouteProperty.apply(__state, arguments as Value);
   }
-    function endpointProcessorOptions(fieldValueState) {
+    function endpointProcessorOptions(fieldValueState?: DynamicValue) {
     return flowManagerFormModelMod.endpointProcessorOptions.apply(__state, arguments as Value);
   }
-    function endpointRouterShowProcessors(fieldValue) {
+    function endpointRouterShowProcessors(fieldValue?: DynamicValue) {
     return flowManagerFormModelMod.endpointRouterShowProcessors.apply(__state, arguments as Value);
   }
     function blankEndpointRouter() {
@@ -824,10 +824,10 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function addEndpointRouter() {
     return flowManagerFormModelMod.addEndpointRouter.apply(__state, arguments as Value);
   }
-    function editEndpointRouter(recordItem) {
+    function editEndpointRouter(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.editEndpointRouter.apply(__state, arguments as Value);
   }
-    function removeEndpointRouter(recordItem) {
+    function removeEndpointRouter(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.removeEndpointRouter.apply(__state, arguments as Value);
   }
     function saveEndpointRouter() {
@@ -836,61 +836,61 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     function validateRequiredFields() {
     return flowManagerFormModelMod.validateRequiredFields.apply(__state, arguments as Value);
   }
-    function categoryLabel(fieldValueBuffer) {
+    function categoryLabel(fieldValueBuffer?: DynamicValue) {
     return flowManagerFormModelMod.categoryLabel.apply(__state, arguments as Value);
   }
-    function categoryIcon(fieldValueList) {
+    function categoryIcon(fieldValueList?: DynamicValue) {
     return flowManagerFormModelMod.categoryIcon.apply(__state, arguments as Value);
   }
-    function categoryClass(fieldValueMap) {
+    function categoryClass(fieldValueMap?: DynamicValue) {
     return flowManagerFormModelMod.categoryClass.apply(__state, arguments as Value);
   }
-    function nodeColor(fieldValueGroup, fieldValueNode) {
+    function nodeColor(fieldValueGroup?: DynamicValue, fieldValueNode?: DynamicValue) {
     return flowManagerFormModelMod.nodeColor.apply(__state, arguments as Value);
   }
-    function defaultFieldValue(recordItem) {
+    function defaultFieldValue(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.defaultFieldValue.apply(__state, arguments as Value);
   }
-    function hasOfficialDefault(fieldValueField) {
+    function hasOfficialDefault(fieldValueField?: DynamicValue) {
     return flowManagerFormModelMod.hasOfficialDefault.apply(__state, arguments as Value);
   }
-    function cloneFieldValue(fieldValueFlag) {
+    function cloneFieldValue(fieldValueFlag?: DynamicValue) {
     return flowManagerFormModelMod.cloneFieldValue.apply(__state, arguments as Value);
   }
-    function isNumberField(recordItem) {
+    function isNumberField(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.isNumberField.apply(__state, arguments as Value);
   }
-    function isComplexField(recordItem) {
+    function isComplexField(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.isComplexField.apply(__state, arguments as Value);
   }
     function isCodeField(componentValue: Value) {
     return flowManagerFormModelMod.isCodeField.apply(__state, arguments as Value);
   }
-    function complexFieldValue(recordItem) {
+    function complexFieldValue(recordItem?: DynamicValue) {
     return flowManagerFormModelMod.complexFieldValue.apply(__state, arguments as Value);
   }
-    function setComplexField(recordItem, fieldValueMessage) {
+    function setComplexField(recordItem?: DynamicValue, fieldValueMessage?: DynamicValue) {
     return flowManagerFormModelMod.setComplexField.apply(__state, arguments as Value);
   }
-    function updateEdgeLabel(getSourceCellIdValue: Value, fieldValueTask) {
+    function updateEdgeLabel(getSourceCellIdValue: Value, fieldValueTask?: DynamicValue) {
     return flowManagerGraphEditingMod.updateEdgeLabel.apply(__state, arguments as Value);
   }
-    function endpointRouterLabel(recordItem, fieldValueStep) {
+    function endpointRouterLabel(recordItem?: DynamicValue, fieldValueStep?: DynamicValue) {
     return flowManagerFormModelMod.endpointRouterLabel.apply(__state, arguments as Value);
   }
-    function ensureEndpointEdgeRouter(getSourceCellIdValue) {
+    function ensureEndpointEdgeRouter(getSourceCellIdValue?: DynamicValue) {
     return flowManagerGraphEditingMod.ensureEndpointEdgeRouter.apply(__state, arguments as Value);
   }
-    function endpointPathTargets(fieldValueFrame, fieldValueTab) {
+    function endpointPathTargets(fieldValueFrame?: DynamicValue, fieldValueTab?: DynamicValue) {
     return flowManagerGraphEditingMod.endpointPathTargets.apply(__state, arguments as Value);
   }
-    function setEdgeRelation(fieldValueEntry) {
+    function setEdgeRelation(fieldValueEntry?: DynamicValue) {
     return flowManagerGraphEditingMod.setEdgeRelation.apply(__state, arguments as Value);
   }
     function deleteSelectedEdge() {
     return flowManagerGraphEditingMod.deleteSelectedEdge.apply(__state, arguments as Value);
   }
-    function formatDateTime(fieldValueRecord) {
+    function formatDateTime(fieldValueRecord?: DynamicValue) {
     return flowManagerFormModelMod.formatDateTime.apply(__state, arguments as Value);
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -1180,7 +1180,7 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     formatDateTime: formatDateTime
   };
   const __refsList: Record<string, Value> = { "designer": __ref_designer, "graph": __ref_graph };
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   graph.value = null;
   flows.value = [];
@@ -1252,14 +1252,14 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
     dataPoints: []
   };
   __watch(() => __locale.value, function (newValue: Value, oldValue: Value) {
-    var componentInstance = __state;
-    __state.graph && __state.graph.getEdges().forEach(function (entryItem) {
-      var selectedValue = (entryItem.getData() || {}).relation || "Success";
+    var componentInstance: DynamicValue = __state;
+    __state.graph && __state.graph.getEdges().forEach(function (entryItem?: DynamicValue) {
+      var selectedValue: DynamicValue = (entryItem.getData() || {}).relation || "Success";
       componentInstance.updateEdgeLabel(entryItem, selectedValue);
     });
   });
   __onMounted(function () {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var localValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {

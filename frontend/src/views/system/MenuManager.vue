@@ -282,7 +282,7 @@ function save() {
   var componentInstance = __state;
   if (componentInstance.projectUuid) {
     componentInstance.saving = true;
-    var derivedList = componentInstance.checkedKeys.concat(componentInstance.halfKeys).filter(function (entryItem, itemIndex?: DynamicValue, itemIndex2) {
+    var derivedList = componentInstance.checkedKeys.concat(componentInstance.halfKeys).filter(function (entryItem, itemIndex?: DynamicValue, itemIndex2?) {
       return !!entryItem && itemIndex2.indexOf(entryItem) === itemIndex;
     });
     systemApi.projectMenuSave({

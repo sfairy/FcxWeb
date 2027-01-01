@@ -19,50 +19,50 @@ import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
 
 export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
-  function __getPath(obj: Value, pathValue: string): Value {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-  const __route = __useRoute();
-  const __router = __useRouter();
+  function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+  const __route: DynamicValue = __useRoute();
+  const __router: DynamicValue = __useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex = __createPiniaCompat();
-  const __form_ref_form = __ref(null);
-  const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const visible = __ref<Value>(undefined);
-  const activeTab = __ref<Value>(undefined);
-  const templateUuid = __ref<Value>(undefined);
-  const templateName = __ref<Value>(undefined);
-  const events = __ref<Value>(undefined);
-  const runs = __ref<Value>(undefined);
-  const retention = __ref<Value>(undefined);
-  const eventsLoading = __ref<Value>(undefined);
-  const runsLoading = __ref<Value>(undefined);
-  const retentionSaving = __ref<Value>(undefined);
-  const eventVisible = __ref<Value>(undefined);
-  const eventSaving = __ref<Value>(undefined);
-  const editingEvent = __ref<Value>(undefined);
-  const executing = __ref<Value>(undefined);
-  const runFormat = __ref<Value>(undefined);
-  const runParametersText = __ref<Value>(undefined);
-  const runParameterVisible = __ref<Value>(undefined);
-  const runParameterDefinitions = __ref<Value>(undefined);
-  const runParameterValues = __ref<Value>(undefined);
-  const supportedFormats = __ref<Value>(undefined);
-  const requestGeneration = __ref<Value>(undefined);
-  const fillTargetPath = __ref<Value>(undefined);
-  const eventPeriodOffset = __ref<Value>(undefined);
-  const eventTogglingUuid = __ref<Value>(undefined);
-  const jsonHelpVisible = __ref<Value>(undefined);
-  const jsonHelpTarget = __ref<Value>(undefined);
-  const runsPagination = __ref<Value>(undefined);
-  const archiveDirs = __ref<Value>(undefined);
-  const archiveParent = __ref<Value>(undefined);
-  const archiveDirsLoading = __ref<Value>(undefined);
-  const scheduleMode = __ref<Value>(undefined);
-  const scheduleTime = __ref<Value>(undefined);
-  const scheduleWeekdays = __ref<Value>(undefined);
-  const scheduleMonthDay = __ref<Value>(undefined);
-  const eventFormats = __ref<Value>(undefined);
-  const eventDraft = __ref<Value>(undefined);
-  const weekdayOptions = __computed(function () {
+  const __vuex: DynamicValue = __createPiniaCompat();
+  const __form_ref_form: DynamicValue = __ref(null);
+  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const visible: DynamicValue = __ref<Value>(undefined);
+  const activeTab: DynamicValue = __ref<Value>(undefined);
+  const templateUuid: DynamicValue = __ref<Value>(undefined);
+  const templateName: DynamicValue = __ref<Value>(undefined);
+  const events: DynamicValue = __ref<Value>(undefined);
+  const runs: DynamicValue = __ref<Value>(undefined);
+  const retention: DynamicValue = __ref<Value>(undefined);
+  const eventsLoading: DynamicValue = __ref<Value>(undefined);
+  const runsLoading: DynamicValue = __ref<Value>(undefined);
+  const retentionSaving: DynamicValue = __ref<Value>(undefined);
+  const eventVisible: DynamicValue = __ref<Value>(undefined);
+  const eventSaving: DynamicValue = __ref<Value>(undefined);
+  const editingEvent: DynamicValue = __ref<Value>(undefined);
+  const executing: DynamicValue = __ref<Value>(undefined);
+  const runFormat: DynamicValue = __ref<Value>(undefined);
+  const runParametersText: DynamicValue = __ref<Value>(undefined);
+  const runParameterVisible: DynamicValue = __ref<Value>(undefined);
+  const runParameterDefinitions: DynamicValue = __ref<Value>(undefined);
+  const runParameterValues: DynamicValue = __ref<Value>(undefined);
+  const supportedFormats: DynamicValue = __ref<Value>(undefined);
+  const requestGeneration: DynamicValue = __ref<Value>(undefined);
+  const fillTargetPath: DynamicValue = __ref<Value>(undefined);
+  const eventPeriodOffset: DynamicValue = __ref<Value>(undefined);
+  const eventTogglingUuid: DynamicValue = __ref<Value>(undefined);
+  const jsonHelpVisible: DynamicValue = __ref<Value>(undefined);
+  const jsonHelpTarget: DynamicValue = __ref<Value>(undefined);
+  const runsPagination: DynamicValue = __ref<Value>(undefined);
+  const archiveDirs: DynamicValue = __ref<Value>(undefined);
+  const archiveParent: DynamicValue = __ref<Value>(undefined);
+  const archiveDirsLoading: DynamicValue = __ref<Value>(undefined);
+  const scheduleMode: DynamicValue = __ref<Value>(undefined);
+  const scheduleTime: DynamicValue = __ref<Value>(undefined);
+  const scheduleWeekdays: DynamicValue = __ref<Value>(undefined);
+  const scheduleMonthDay: DynamicValue = __ref<Value>(undefined);
+  const eventFormats: DynamicValue = __ref<Value>(undefined);
+  const eventDraft: DynamicValue = __ref<Value>(undefined);
+  const weekdayOptions: DynamicValue = __computed(function () {
     return [{
       value: 1,
       label: __state.$t("customReport.runtimeMonday")
@@ -86,8 +86,8 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
       label: __state.$t("customReport.runtimeSunday")
     }];
   });
-  const eventColumns = __computed(function () {
-    var componentInstance = __state;
+  const eventColumns: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     return [{
       title: __state.$t("customReport.runtimeEventName"),
       dataIndex: "name",
@@ -103,7 +103,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }, {
       title: __state.$t("customReport.runtimeSchedule"),
       key: "schedule",
-      customRender: function (itemValue?: Value, fieldValue) {
+      customRender: function (itemValue?: Value, fieldValue?: DynamicValue) {
         return componentInstance.scheduleLabel(fieldValue);
       },
       width: 120,
@@ -127,7 +127,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
       align: "center"
     }];
   });
-  const runColumns = __computed(function () {
+  const runColumns: DynamicValue = __computed(function () {
     return [{
       title: __state.$t("customReport.runtimeStartTime"),
       dataIndex: "startedAt",
@@ -184,15 +184,15 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
       ellipsis: true
     }];
   });
-  const jsonHelpExampleText = __computed(function () {
-    var componentInstance = __state;
+  const jsonHelpExampleText: DynamicValue = __computed(function () {
+    var componentInstance: DynamicValue = __state;
     if (!__state.runParameterDefinitions.length) return null;
-    var derivedList = __state.runParameterDefinitions.map(function (entryItem?: Value) {
+    var derivedList: DynamicValue = __state.runParameterDefinitions.map(function (entryItem?: Value) {
       return "    ".concat(JSON.stringify(entryItem.name), ": ").concat(JSON.stringify(componentInstance.parameterExampleValue(entryItem)));
     });
     return "event" === __state.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(derivedList.join(",\n"), "\n  }\n}") : "{\n".concat(derivedList.join(",\n"), ",\n  \"periodOffset\": -1\n}");
   });
-  const timeZoneOptions = __computed(function () {
+  const timeZoneOptions: DynamicValue = __computed(function () {
     return [{
       value: "Asia/Shanghai",
       label: __state.$t("customReport.timezoneAsiaShanghai")
@@ -256,7 +256,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }];
   });
   function open(dataValue: Value, optionValue: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
@@ -279,13 +279,13 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }))();
   }
   function loadRunParameters() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var localValue: Value, fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5;
+      var localValue: Value, fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return localValue = componentInstance.requestGeneration, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportTemplateSeptenary(componentInstance.templateUuid);
+            return localValue = componentInstance.requestGeneration, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.getCustomReportTemplatePublishedVersion(componentInstance.templateUuid);
           case 4:
             if (fieldValue = loopCursor.sent, localValue === componentInstance.requestGeneration) {
               loopCursor.next = 7;
@@ -300,14 +300,14 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
             return loopCursor.abrupt("return");
           case 10:
             fieldValue3 = "string" == typeof fieldValue2.data.schema ? JSON.parse(fieldValue2.data.schema) : fieldValue2.data.schema;
-            fieldValue4 = Array.isArray(fieldValue3 && fieldValue3.parameters) ? fieldValue3.parameters.filter(function (entryItem) {
+            fieldValue4 = Array.isArray(fieldValue3 && fieldValue3.parameters) ? fieldValue3.parameters.filter(function (entryItem?: DynamicValue) {
               return entryItem && entryItem.name;
             }) : [];
             fieldValue5 = {};
-            fieldValue4.forEach(function (entryItem) {
-              var selectedValue = void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : entryItem.value,
-                normalizedText = String(entryItem.type || "").toLowerCase();
-              fieldValue5[entryItem.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (entryItem) {
+            fieldValue4.forEach(function (entryItem?: DynamicValue) {
+              var selectedValue: DynamicValue = void 0 !== entryItem.defaultValue ? entryItem.defaultValue : void 0 !== entryItem.default ? entryItem.default : entryItem.value,
+                normalizedText: DynamicValue = String(entryItem.type || "").toLowerCase();
+              fieldValue5[entryItem.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (entryItem?: DynamicValue) {
                 return entryItem.trim();
               }).filter(Boolean) : [] : "boolean" === normalizedText ? true === selectedValue || selectedValue === 1 || "true" === selectedValue || "1" === selectedValue : "number" === normalizedText && void 0 !== selectedValue && "" !== selectedValue ? Number(selectedValue) : void 0 !== selectedValue ? selectedValue : "";
             });
@@ -330,10 +330,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     return reportscheduleMod.loadEvents.apply(__state, arguments as Value);
   }
   function loadRuns() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return fieldValue = componentInstance.requestGeneration, componentInstance.runsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportRuns(componentInstance.templateUuid, componentInstance.runsPagination.current, componentInstance.runsPagination.pageSize);
@@ -372,10 +372,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }))();
   }
   function loadRetention() {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.prev = 0, loopCursor.next = 3, customReportApi.customReportRetention();
@@ -396,10 +396,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }))();
   }
   function loadArchiveDirs(inputValue: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue, fieldValue2, fieldValue3;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return componentInstance.archiveDirsLoading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportArchiveDirs(inputValue || "");
@@ -430,10 +430,10 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     }))();
   }
   function changeArchivePath(resultValue: Value) {
-    var componentInstance = __state;
+    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
-      var fieldValue;
-      return getTaskRuntime().wrap(function (loopCursor) {
+      var fieldValue: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (void 0 !== resultValue && "" !== resultValue) {
@@ -484,7 +484,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
   function saveEvent() {
     return reportscheduleMod.saveEvent.apply(__state, arguments as Value);
   }
-  function toggleEvent(recordItem) {
+  function toggleEvent(recordItem?: DynamicValue) {
     return reportscheduleMod.toggleEvent.apply(__state, arguments as Value);
   }
   function removeEvent(recordData: Value) {
@@ -509,19 +509,19 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     return "success" === rowValue ? __state.$t("customReport.runtimeRunStatusSuccess") : "running" === rowValue ? __state.$t("customReport.runtimeRunStatusRunning") : __state.$t("customReport.runtimeRunStatusFailed");
   }
   function friendlyError(messageValue: Value, payloadValue: Value) {
-    var selectedValue = messageValue && messageValue.message || messageValue || "";
+    var selectedValue: DynamicValue = messageValue && messageValue.message || messageValue || "";
     if (/published version/i.test(selectedValue)) return __state.$t("customReport.runtimeRunNotPublished");
-    var matchValue = selectedValue.match(/more than the configured (\d+) detail rows/i);
+    var matchValue: DynamicValue = selectedValue.match(/more than the configured (\d+) detail rows/i);
     return matchValue ? __state.$t("customReport.runtimeRunLimitExceeded", {
       limit: matchValue[1]
     }) : selectedValue || payloadValue;
   }
-  function openJsonHelp(fieldValue) {
+  function openJsonHelp(fieldValue?: DynamicValue) {
     __state.jsonHelpTarget = fieldValue;
     __state.jsonHelpVisible = true;
   }
-  function parameterTypeText(fieldValue) {
-    var normalizedText = String(fieldValue || "text").toLowerCase();
+  function parameterTypeText(fieldValue?: DynamicValue) {
+    var normalizedText: DynamicValue = String(fieldValue || "text").toLowerCase();
     return ({
       text: __state.$t("customReport.parameterTypeText"),
       number: __state.$t("customReport.parameterTypeNumber"),
@@ -533,7 +533,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     } as Record<string, Value>)[normalizedText] || __state.$t("customReport.parameterTypeText");
   }
   function parameterOptionsText(optionsValue: Value) {
-    return optionsValue.options.map(function (entryItem) {
+    return optionsValue.options.map(function (entryItem?: DynamicValue) {
       return entryItem && "object" === typeOfValue(entryItem) ? String(void 0 !== entryItem.label ? entryItem.label : entryItem.value) : String(entryItem);
     }).join("、");
   }
@@ -541,9 +541,9 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     return void 0 !== defaultValueValue.defaultValue ? defaultValueValue.defaultValue : defaultValueValue.default;
   }
   function parameterExampleValue(recordEntry: Value) {
-    var normalizedText = String(recordEntry.type || "text").toLowerCase(),
-      selectedValue = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeOfValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
-      parameterDefaultValue = __state.parameterDefault(recordEntry);
+    var normalizedText: DynamicValue = String(recordEntry.type || "text").toLowerCase(),
+      selectedValue: DynamicValue = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeOfValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
+      parameterDefaultValue: DynamicValue = __state.parameterDefault(recordEntry);
     return "number" === normalizedText ? "number" == typeof parameterDefaultValue ? parameterDefaultValue : 100 : "boolean" === normalizedText ? "boolean" != typeof parameterDefaultValue || parameterDefaultValue : "date" === normalizedText ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23" : "datetime" === normalizedText ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23 08:00:00" : "multiselect" === normalizedText ? [void 0 !== selectedValue ? selectedValue : __state.$t("customReport.parameterValueOptionOne")] : "select" === normalizedText ? void 0 !== selectedValue ? selectedValue : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueOptionOne") : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : __state.$t("customReport.parameterValueExample");
   }
   const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -655,7 +655,7 @@ export function useReportingReportTemplateContentLogic(__emitDecl?: Value) {
     parameterExampleValue: parameterExampleValue
   };
   const __refsList: Record<string, Value> = {};
-  const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   visible.value = false;
   activeTab.value = "events";

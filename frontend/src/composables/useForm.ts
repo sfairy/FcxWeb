@@ -27,15 +27,15 @@ export interface AntdFormRef {
 }
 
 export function useAntdForm(options?: { initialValues?: Record<string, unknown> }) {
-  const formRef = ref<AntdFormRef | null>(null);
+  const formRef: DynamicValue = ref<AntdFormRef | null>(null);
   let initialValues: Record<string, unknown> = { ...(options?.initialValues || {}) };
-  const formState = reactive<Record<string, unknown>>({ ...initialValues });
+  const formState: DynamicValue = reactive<Record<string, unknown>>({ ...initialValues });
 
   function validateFields(callback?: (errors: unknown, values?: Record<string, unknown>) => void) {
-    const perform = async (): Promise<Record<string, unknown>> => {
+    const perform: DynamicValue = async (): Promise<Record<string, unknown>> => {
       if (formRef.value && typeof formRef.value.validateFields === "function") {
         try {
-          const values = await formRef.value.validateFields();
+          const values: DynamicValue = await formRef.value.validateFields();
           return values || { ...formState };
         } catch (error) {
           return Promise.reject(error);
@@ -44,11 +44,11 @@ export function useAntdForm(options?: { initialValues?: Record<string, unknown> 
       return { ...formState };
     };
 
-    const promise = perform();
+    const promise: DynamicValue = perform();
     if (typeof callback === "function") {
       promise.then(
-        (values) => callback(null, values),
-        (error) => callback(error)
+        (values?: DynamicValue) => callback(null, values),
+        (error?: DynamicValue) => callback(error)
       );
     }
     return promise;
@@ -79,13 +79,13 @@ export function useAntdForm(options?: { initialValues?: Record<string, unknown> 
     if (formRef.value && typeof formRef.value.resetFields === "function") {
       formRef.value.resetFields();
     }
-    Object.keys(formState).forEach((key) => {
+    Object.keys(formState).forEach((key?: DynamicValue) => {
       formState[key] = initialValues[key];
     });
   }
 
   function setFields(fields: Record<string, { value?: unknown; errors?: unknown[] }>) {
-    Object.keys(fields).forEach((key) => {
+    Object.keys(fields).forEach((key?: DynamicValue) => {
       if (fields[key] && "value" in fields[key]) formState[key] = fields[key].value;
     });
   }
@@ -114,32 +114,32 @@ export function createLegacyForm(options?: {
   rules?: Record<string, FormFieldRules>;
   formRef?: { value: AntdFormRef | null };
 }): LegacyFormController {
-  const controller = useAntdForm({ initialValues: options?.initialValues });
-  const refProxy = options?.formRef || controller.formRef;
-  const model = controller.formState;
-  const rules = options?.rules || {};
+  const controller: DynamicValue = useAntdForm({ initialValues: options?.initialValues });
+  const refProxy: DynamicValue = options?.formRef || controller.formRef;
+  const model: DynamicValue = controller.formState;
+  const rules: DynamicValue = options?.rules || {};
 
   return {
     model,
     rules,
     ref: refProxy,
     formRef: refProxy,
-    validateFields: (callback) => {
+    validateFields: (callback?: DynamicValue) => {
       if (refProxy.value && typeof refProxy.value.validateFields === "function") {
-        const promise = Promise.resolve(refProxy.value.validateFields());
+        const promise: DynamicValue = Promise.resolve(refProxy.value.validateFields());
         if (typeof callback === "function") {
           promise.then(
-            (values) => callback(null, (values as Record<string, unknown>) || { ...model }),
-            (error) => callback(error)
+            (values?: DynamicValue) => callback(null, (values as Record<string, unknown>) || { ...model }),
+            (error?: DynamicValue) => callback(error)
           );
         }
         return promise as Promise<Record<string, unknown>>;
       }
-      const values = { ...model };
+      const values: DynamicValue = { ...model };
       if (typeof callback === "function") callback(null, values);
       return Promise.resolve(values);
     },
-    validateFieldsAndScroll: (callback) =>
+    validateFieldsAndScroll: (callback?: DynamicValue) =>
       (createLegacyFormRefValidator(controller, callback) as Promise<Record<string, unknown>>),
     setFieldsValue: controller.setFieldsValue,
     setInitialValues: controller.setInitialValues,
@@ -158,15 +158,15 @@ function createLegacyFormRefValidator(
   return controller.validateFields(callback);
 }
 
-export function useModal<T = boolean>(initial = false) {
-  const visible = ref<boolean>(initial);
-  const open = () => {
+export function useModal<T = boolean>(initial: DynamicValue = false) {
+  const visible: DynamicValue = ref<boolean>(initial);
+  const open: DynamicValue = () => {
     visible.value = true;
   };
-  const close = () => {
+  const close: DynamicValue = () => {
     visible.value = false;
   };
-  const toggle = (value?: boolean) => {
+  const toggle: DynamicValue = (value?: boolean) => {
     visible.value = typeof value === "boolean" ? value : !visible.value;
   };
   return { visible, open, close, toggle, modelValue: visible } as unknown as {
@@ -179,9 +179,9 @@ export function useModal<T = boolean>(initial = false) {
 }
 
 export function usePagedList() {
-  const loading = ref(false);
-  const page = ref({ page: 1, size: 20, total: 0 });
-  const pageParams = (current?: number, size?: number) => ({
+  const loading: DynamicValue = ref(false);
+  const page: DynamicValue = ref({ page: 1, size: 20, total: 0 });
+  const pageParams: DynamicValue = (current?: number, size?: number) => ({
     page: current ?? page.value.page,
     size: size ?? page.value.size
   });

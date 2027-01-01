@@ -3,9 +3,9 @@ import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function normaliseParameters(this: DynamicValue, filterValue?: DynamicValue) {
-  return Array.isArray(filterValue) ? filterValue.filter(function (this: DynamicValue, entryItem) {
+  return Array.isArray(filterValue) ? filterValue.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem && entryItem.name;
-  }).map(function (this: DynamicValue, entryItem, itemIndex?: DynamicValue) {
+  }).map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
     return {
       name: String(entryItem.name),
       label: entryItem.label || entryItem.name,
@@ -18,9 +18,9 @@ export function normaliseParameters(this: DynamicValue, filterValue?: DynamicVal
   }) : [];
 }
 export function serialiseParameters(this: DynamicValue) {
-  var valueSet = new Set();
-  return this.parameters.map(function (this: DynamicValue, entryItem) {
-    var normalizedText = String(entryItem.name || "").trim();
+  var valueSet: DynamicValue = new Set();
+  return this.parameters.map(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var normalizedText: DynamicValue = String(entryItem.name || "").trim();
     if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText)) throw new Error("参数名无效：".concat(normalizedText || "空名称"));
     if (valueSet.has(normalizedText)) throw new Error("参数名重复：".concat(normalizedText));
     valueSet.add(normalizedText);
@@ -31,13 +31,13 @@ export function serialiseParameters(this: DynamicValue) {
       required: Boolean(entryItem.required),
       defaultValue: entryItem.defaultValue
     };
-    return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(entryItem.optionsText || "").split(/[，,\n]/).map(function (this: DynamicValue, entryItem) {
+    return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(entryItem.optionsText || "").split(/[，,\n]/).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return entryItem.trim();
     }).filter(Boolean)), entityRecord;
   });
 }
 export function normaliseConditionRules(this: DynamicValue, optionValue?: DynamicValue) {
-  return (Array.isArray(optionValue) ? optionValue : []).map(function (this: DynamicValue, entryItem, itemIndex) {
+  return (Array.isArray(optionValue) ? optionValue : []).map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
     return {
       field: String(entryItem.field || ""),
       operator: entryItem.operator || "eq",
@@ -55,7 +55,7 @@ export function normaliseConditionRules(this: DynamicValue, optionValue?: Dynami
   });
 }
 export function serialiseConditionRules(this: DynamicValue) {
-  return this.conditionRules.map(function (this: DynamicValue, entryItem, itemIndex) {
+  return this.conditionRules.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
     if (!entryItem.field) throw new Error("第 ".concat(itemIndex + 1, " 条条件格式请选择字段"));
     return {
       field: entryItem.field,
@@ -87,7 +87,7 @@ export function removeConditionRule(this: DynamicValue, inputValue?: DynamicValu
   this.conditionRules.splice(inputValue, 1);
 }
 export function addParameter(this: DynamicValue) {
-  var combinedText = this.parameters.length + 1;
+  var combinedText: DynamicValue = this.parameters.length + 1;
   this.parameters.push({
     name: "parameter".concat(combinedText),
     label: "参数".concat(combinedText),
@@ -103,11 +103,11 @@ export function removeParameter(this: DynamicValue, resultValue?: DynamicValue) 
 }
 export function pruneConditionRules(this: DynamicValue) {
   if (this.conditionRules.length && this.fields.length) {
-    var valueSet = new Set(this.fields.map(function (this: DynamicValue, entryItem) {
+    var valueSet: DynamicValue = new Set(this.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
         return entryItem.name;
       })),
-      aiEmbeddingProviders = [];
-    this.conditionRules = this.conditionRules.filter(function (this: DynamicValue, entryItem) {
+      aiEmbeddingProviders: DynamicValue = [];
+    this.conditionRules = this.conditionRules.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
       return !(entryItem.field && !valueSet.has(entryItem.field)) || (aiEmbeddingProviders.push(entryItem.field), false);
     });
     aiEmbeddingProviders.length && __message.warning(this.$t("customReport.designerConditionFieldRemoved", {
