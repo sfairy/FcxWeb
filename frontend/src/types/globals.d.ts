@@ -1,24 +1,25 @@
-export {}
+export {};
 
 declare global {
-  const require: any
+  type DynamicValue = ReturnType<typeof JSON.parse>;
+  const require: DynamicValue;
   interface Window {
-    amisRequire?: (name: string) => any
-    luckysheet?: any
-    Jessibuca?: any
-    __ISMPlayerLibLoaded?: boolean
-    Hls?: any
-    flvjs?: any
-    THREE?: any
-    CodeMirror?: any
-    ECharts?: any
-    echarts?: any
-    smCrypto?: any
-    XLSX?: any
-    JSEncrypt?: any
-    [globalKey: string]: any
+    amisRequire?: (name: string) => DynamicValue;
+    luckysheet?: DynamicValue;
+    Jessibuca?: DynamicValue;
+    __ISMPlayerLibLoaded?: boolean;
+    Hls?: DynamicValue;
+    flvjs?: DynamicValue;
+    THREE?: DynamicValue;
+    CodeMirror?: DynamicValue;
+    ECharts?: DynamicValue;
+    echarts?: DynamicValue;
+    smCrypto?: DynamicValue;
+    XLSX?: DynamicValue;
+    JSEncrypt?: DynamicValue;
+    [globalKey: string]: DynamicValue;
   }
-  const luckysheet: any
+  const luckysheet: DynamicValue;
   interface Document {
     webkitCancelFullScreen?: () => void;
     webkitExitFullscreen?: () => void;
@@ -34,7 +35,7 @@ declare global {
     msRequestFullscreen?: () => void;
   }
   interface String {
-    concat(...values: any[]): string;
+    concat(...values: DynamicValue[]): string;
   }
 
 }

@@ -1,4 +1,5 @@
 <template>
+
 <a-card>
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="HJ212Add()">
@@ -8,29 +9,24 @@
       </a-space>
       <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(item, index) in columns">
-            <template :slot="item.slotName">
-              <span :key="index">
-                {{ $t(item.slotName) }}</span>
-              </template>
-            </template>
+          <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #action="slotScope, slotData">
               <div>
                 <router-link style="color: #13C2C2" :to="'/DeviceModel/HJ212Detail/'.concat(slotData.key)">
-                  <a-icon type="edit">
-                  </a-icon>
+                  <AppIcon name="edit">
+                  </AppIcon>
                   {{ $t('dataModel.modelDetail') }}</router-link>
                   |
                   <router-link style="color: darkorange" :to="'/DeviceModel/HJ212Nodeid/'.concat(slotData.key)">
-                    <a-icon type="unordered-list">
-                    </a-icon>
+                    <AppIcon name="unordered-list">
+                    </AppIcon>
                     {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
                     |
                     <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
-                      <a-icon style="color: red" type="question-circle-o" slot="icon">
-                      </a-icon>
-                      <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                      </a-icon>
+                      <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                      </AppIcon></template>
+                      <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
+                      </AppIcon>
                       <a style="color: #eb2f96">
                         {{ $t('dataModel.delete') }}</a>
                       </a-popconfirm>
@@ -39,118 +35,177 @@
                 </a-table>
               </a-spin>
             </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as hj212Api from "@/api/services/Hj212Api";
-export default defineLooseComponent({
-  name: "HJ212ModelList",
-  data: function(this: any) {
-    return {
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      messageShowLoad: false,
-      advanced: true,
-      refIconLoading: false,
-      columns: [{
-        width: "10%",
-        slotName: "dataModel.modelTableIndex",
-        scopedSlots: {
-          customRender: "no",
-          title: "dataModel.modelTableIndex"
-        },
-        dataIndex: "no"
-      }, {
-        width: "25%",
-        slotName: "dataModel.modelName",
-        scopedSlots: {
-          customRender: "modelName",
-          title: "dataModel.modelName"
-        },
-        dataIndex: "modelName"
-      }, {
-        slotName: "dataModel.modelDec",
-        width: "40%",
-        scopedSlots: {
-          customRender: "modelDec",
-          title: "dataModel.modelDec"
-        },
-        dataIndex: "modelDec"
-      }, {
-        slotName: "dataModel.modelTableOpt",
-        scopedSlots: {
-          customRender: "action",
-          title: "dataModel.modelTableOpt"
-        }
-      }],
-      dataSource: [],
-      selectedRows: []
-    };
-  },
-  authorize: {
-    deleteRecord: "delete"
-  },
-  mounted: function(this: any) {},
-  created: function(this: any) {
-    this.dataSource = [];
-    this.getModelList();
-  },
-  activated: function(this: any) {
-    this._hasBeenActivated && (this.dataSource = [], this.getModelList());
-    this._hasBeenActivated = true;
-  },
-  methods: {
-    refresh: function(this: any) {
-      this.refIconLoading = true;
-      this.getModelList();
-    },
-    getModelList: function(this: any) {
-      this.dataSource = [];
-      var componentInstance = this;
-      this.messageShowLoad = true;
-      hj212Api.hj212ModelList({
-        type: 470
-      }).then(function(this: any, response?: any) {
-        var resultRecord: any = {};
-        if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
-          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
-            resultRecord.key = response.data.list[numericValue].uuid;
-            resultRecord.no = response.data.list[numericValue].ID;
-            resultRecord.modelName = response.data.list[numericValue].name;
-            resultRecord.modelDec = response.data.list[numericValue].dec;
-            resultRecord.OPCUAConnectType = response.data.list[numericValue].OPCUAConnectType;
-            resultRecord.OPCUAAuthModes = response.data.list[numericValue].OPCUAAuthModes;
-            componentInstance.dataSource.push(resultRecord);
-            resultRecord = {};
-          }
-        }
-      }).catch(function(this: any) {
-        componentInstance.messageShowLoad = false;
-        componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
-      });
-    },
-    deleteRecord: function(this: any, fieldValue?: any) {
-      var uuidRecord: Record<string, any> = {
-          uuid: fieldValue
-        },
-        componentInstanceSecondary = this;
-      hj212Api.hj212ModelDel(uuidRecord).then(function(this: any, responseSecondary?: any) {
-        responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function(this: any, entryItem?: any) {
-          return entryItem.key !== fieldValue;
-        }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
-          return entryItemSecondary.key !== fieldValue;
-        })) : responseSecondary.data.code == 2004 && componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("dataModel.modelBand"));
-      });
-    },
-    HJ212Add: function(this: any) {
-      this.$router.push("/DeviceModel/HJ212Add");
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "HJ212ModelList" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const pagination = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const advanced = __ref(undefined);
+const refIconLoading = __ref(undefined);
+const columns = __ref(undefined);
+const dataSource = __ref(undefined);
+const selectedRows = __ref(undefined);
+function refresh() {
+  __vm.refIconLoading = true;
+  __vm.getModelList();
+}
+function getModelList() {
+  __vm.dataSource = [];
+  var componentInstance = __vm;
+  __vm.messageShowLoad = true;
+  hj212Api.hj212ModelList({
+    type: 470
+  }).then(function (response?: DynamicValue) {
+    var resultRecord: DynamicValue = {};
+    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+        resultRecord.key = response.data.list[numericValue].uuid;
+        resultRecord.no = response.data.list[numericValue].ID;
+        resultRecord.modelName = response.data.list[numericValue].name;
+        resultRecord.modelDec = response.data.list[numericValue].dec;
+        resultRecord.OPCUAConnectType = response.data.list[numericValue].OPCUAConnectType;
+        resultRecord.OPCUAAuthModes = response.data.list[numericValue].OPCUAAuthModes;
+        componentInstance.dataSource.push(resultRecord);
+        resultRecord = {};
+      }
     }
+  }).catch(function () {
+    componentInstance.messageShowLoad = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+  });
+}
+function deleteRecord(fieldValue) {
+  var uuidRecord: Record<string, DynamicValue> = {
+      uuid: fieldValue
+    },
+    componentInstanceSecondary = __vm;
+  hj212Api.hj212ModelDel(uuidRecord).then(function (responseSecondary?: DynamicValue) {
+    responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function (entryItem?: DynamicValue) {
+      return entryItem.key !== fieldValue;
+    }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
+      return entryItemSecondary.key !== fieldValue;
+    })) : responseSecondary.data.code == 2004 && __message.error(componentInstanceSecondary.$t("dataModel.modelBand"));
+  });
+}
+function HJ212Add() {
+  __vm.$router.push("/DeviceModel/HJ212Add");
+}
+const __state: Record<string, DynamicValue> = {
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get advanced() {return advanced.value;},
+  set advanced(v: DynamicValue) {advanced.value = v;},
+  get refIconLoading() {return refIconLoading.value;},
+  set refIconLoading(v: DynamicValue) {refIconLoading.value = v;},
+  get columns() {return columns.value;},
+  set columns(v: DynamicValue) {columns.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get selectedRows() {return selectedRows.value;},
+  set selectedRows(v: DynamicValue) {selectedRows.value = v;},
+  refresh: refresh,
+  getModelList: getModelList,
+  deleteRecord: deleteRecord,
+  HJ212Add: HJ212Add
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
-<style src="@/styles/views/protocol/Hj212Model.css"></style>
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+messageShowLoad.value = false;
+advanced.value = true;
+refIconLoading.value = false;
+columns.value = [{
+  width: "10%",
+  slotName: "dataModel.modelTableIndex",
+  scopedSlots: {
+    customRender: "no",
+    title: "dataModel.modelTableIndex"
+  },
+  dataIndex: "no"
+}, {
+  width: "25%",
+  slotName: "dataModel.modelName",
+  scopedSlots: {
+    customRender: "modelName",
+    title: "dataModel.modelName"
+  },
+  dataIndex: "modelName"
+}, {
+  slotName: "dataModel.modelDec",
+  width: "40%",
+  scopedSlots: {
+    customRender: "modelDec",
+    title: "dataModel.modelDec"
+  },
+  dataIndex: "modelDec"
+}, {
+  slotName: "dataModel.modelTableOpt",
+  scopedSlots: {
+    customRender: "action",
+    title: "dataModel.modelTableOpt"
+  }
+}];
+dataSource.value = [];
+selectedRows.value = [];
+__onMounted(function () {
 
+});
+__onActivated(function () {
+  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getModelList());
+  __vm._hasBeenActivated = true;
+});
+(() => {
+  __vm.dataSource = [];
+  __vm.getModelList();
+})();
+defineExpose(__vm);</script>
+<style src="@/styles/views/protocol/Hj212Model.css"></style>

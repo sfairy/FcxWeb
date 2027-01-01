@@ -1,4 +1,5 @@
 <template>
+
 <div class="report-query-controls" :class="['history'===dataset||'realtime'===dataset||String(dataset).startsWith('fill:')?'is-standard-dataset':'is-other-dataset','history'===dataset?'has-sampling':'']">
   <template v-if="!(isExternal)">
     <div class="query-control query-device">
@@ -13,8 +14,8 @@
         <label>
           {{ $t('customReport.queryDataPoint') }}</label>
           <a-select :value="dataUuids" mode="multiple" show-search="" option-filter-prop="children" allow-clear="" :max-tag-count="1" :loading="pointsLoading" :disabled="!deviceUuids.length" :placeholder="$t('customReport.queryDataPointPlaceholder')" @change="changeDataPoints">
-            <template v-for="item in dataPoints">
-              <a-select-option :value="item.uuid" :key="item.uuid">
+            <template :key="item.uuid" v-for="item in dataPoints">
+              <a-select-option :value="item.uuid" >
                 {{ item.label }}</a-select-option>
               </template>
             </a-select>
@@ -116,317 +117,386 @@
                                         </div>
                                       </template>
                                     </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { copyProperties } from "@/utils/common/collection";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
+import { toPair } from "@/utils/common/collection";
+import { mergeRecords } from "@/utils/common/collection";
 import moment from "moment";
 import * as monitorApi from "@/api/services/MonitorApi";
-const computedValue: any = moment;
-function isArrayResult(this: any, filterValue?: any) {
-  return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function(this: any, entryItem?: any) {
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "ReportQueryControls" });
+const __propsDecl = defineProps({
+  dataset: {
+    type: String,
+    default: "history"
+  },
+  reportQuery: {
+    type: Object,
+    default: function (this: DynamicValue) {
+      return {};
+    }
+  }
+});
+const __emitDecl = defineEmits(["input"]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const computedValue: DynamicValue = moment;
+function isArrayResult(filterValue?: DynamicValue) {
+  return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function (entryItem?: DynamicValue) {
     return entryItem.trim();
   }).filter(Boolean);
 }
-function extendsHelperResult(this: any, itemValue?: any): any {
-  return (Array.isArray(itemValue) ? itemValue : []).map(function(this: any, entryItemSecondary?: any) {
-    var computedValueSecondary: any = extendsHelperResult(entryItemSecondary.children),
+function extendsHelperResult(itemValue?: DynamicValue): DynamicValue {
+  return (Array.isArray(itemValue) ? itemValue : []).map(function (entryItemSecondary?: DynamicValue) {
+    var computedValueSecondary: DynamicValue = extendsHelperResult(entryItemSecondary.children),
       computedValueTertiary = Number(entryItemSecondary.value && entryItemSecondary.value.type) === 1;
-    return extendsHelper(extendsHelper({}, entryItemSecondary), {}, {
+    return mergeRecords(mergeRecords({}, entryItemSecondary), {}, {
       disabled: !computedValueTertiary,
       children: computedValueSecondary
     });
   });
 }
-export default defineLooseComponent({
-  model: {
-    prop: "reportQuery",
-    event: "input"
-  },
-  name: "ReportQueryControls",
-  props: {
-    dataset: {
-      type: String,
-      default: "history"
-    },
-    reportQuery: {
-      type: Object,
-      default: function(this: any) {
-        return {};
-      }
-    }
-  },
-  data: function(this: any) {
-    return {
-      deviceTree: [],
-      dataPoints: [],
-      devicesLoading: false,
-      pointsLoading: false,
-      requestGeneration: 0,
-      yearPickerOpen: false
-    };
-  },
-  computed: {
-    previousPeriodLabel: function(this: any) {
-      return ({
-        shift: this.$t("customReport.periodPreviousShift"),
-        day: this.$t("customReport.periodPreviousDay"),
-        week: this.$t("customReport.periodPreviousWeek"),
-        month: this.$t("customReport.periodPreviousMonth"),
-        quarter: this.$t("customReport.periodPreviousQuarter"),
-        year: this.$t("customReport.periodPreviousYear")
-      } as Record<string, any>)[this.reportQuery.periodType || "day"];
-    },
-    isExternal: function(this: any) {
-      return String(this.dataset || "").startsWith("external:");
-    },
-    deviceUuids: function(this: any) {
-      return isArrayResult(this.reportQuery.deviceUuids || this.reportQuery.deviceUuidsText);
-    },
-    dataUuids: function(this: any) {
-      return isArrayResult(this.reportQuery.dataUuids || this.reportQuery.dataUuidsText);
-    },
-    rangePickerValue: function(this: any) {
-      var selectedValue = this.reportQuery.startTime ? computedValue.a(this.reportQuery.startTime) : null,
-        selectedValueSecondary = this.reportQuery.endTime ? computedValue.a(this.reportQuery.endTime) : null;
-      return selectedValue && selectedValueSecondary && selectedValue.isValid() && selectedValueSecondary.isValid() ? [selectedValue, selectedValueSecondary] : [];
-    },
-    periodDateValue: function(this: any) {
-      var selectedValueTertiary = this.reportQuery.periodDate ? computedValue.a(this.reportQuery.periodDate) : computedValue.a();
-      return selectedValueTertiary.isValid() ? selectedValueTertiary : null;
-    },
-    shiftStartValue: function(this: any) {
-      return this.reportQuery.shift && this.reportQuery.shift.start ? computedValue.a(this.reportQuery.shift.start, "HH:mm") : null;
-    },
-    shiftEndValue: function(this: any) {
-      return this.reportQuery.shift && this.reportQuery.shift.end ? computedValue.a(this.reportQuery.shift.end, "HH:mm") : null;
-    }
-  },
-  watch: {
-    dataset: function(this: any) {
-      this.loadDataPoints(this.deviceUuids, this.dataUuids);
-    },
-    "reportQuery.deviceUuids": {
-      deep: true,
-      handler: function(this: any, currentValue?: any, fieldValue?: any) {
-        JSON.stringify(currentValue || []) !== JSON.stringify(fieldValue || []) && this.loadDataPoints(isArrayResult(currentValue), this.dataUuids);
-      }
-    }
-  },
-  mounted: function(this: any) {
-    this.loadDevices();
-  },
-  beforeDestroy: function(this: any) {
-    this.requestGeneration += 1;
-  },
-  methods: {
-    emitValue: function(this: any, entryValue?: any) {
-      this.$emit("input", extendsHelper(extendsHelper({}, this.reportQuery), entryValue));
-    },
-    loadDevices: function(this: any) {
-      var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
-        var localValue: any, currentValueSecondary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-          for (;;) switch (prevValue.prev = prevValue.next) {
-            case 0:
-              return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
-            case 4:
-              if (localValue = prevValue.sent, (currentValueSecondary = localValue && localValue.data) && Number(currentValueSecondary.code) === 0) {
-                prevValue.next = 8;
-                break;
-              }
-              throw new Error(componentInstance.$t("customReport.operationFailed"));
-            case 8:
-              return componentInstance.deviceTree = extendsHelperResult(currentValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
-            case 11:
-              prevValue.next = 16;
-              break;
-            case 13:
-              prevValue.prev = 13;
-              prevValue.t0 = prevValue.catch(1);
-              componentInstance.$message.error(prevValue.t0.message || componentInstance.$t("customReport.operationFailed"));
-            case 16:
-              return prevValue.prev = 16, componentInstance.devicesLoading = false, prevValue.finish(16);
-            case 19:
-            case "end":
-              return prevValue.stop();
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const dataset = __computed(() => __propsDecl["dataset"]);
+const reportQuery = __computed(() => __propsDecl["reportQuery"]);
+const deviceTree = __ref(undefined);
+const dataPoints = __ref(undefined);
+const devicesLoading = __ref(undefined);
+const pointsLoading = __ref(undefined);
+const requestGeneration = __ref(undefined);
+const yearPickerOpen = __ref(undefined);
+const previousPeriodLabel = __computed(function () {
+  return ({
+    shift: __vm.$t("customReport.periodPreviousShift"),
+    day: __vm.$t("customReport.periodPreviousDay"),
+    week: __vm.$t("customReport.periodPreviousWeek"),
+    month: __vm.$t("customReport.periodPreviousMonth"),
+    quarter: __vm.$t("customReport.periodPreviousQuarter"),
+    year: __vm.$t("customReport.periodPreviousYear")
+  } as Record<string, DynamicValue>)[__vm.reportQuery.periodType || "day"];
+});
+const isExternal = __computed(function () {
+  return String(__vm.dataset || "").startsWith("external:");
+});
+const deviceUuids = __computed(function () {
+  return isArrayResult(__vm.reportQuery.deviceUuids || __vm.reportQuery.deviceUuidsText);
+});
+const dataUuids = __computed(function () {
+  return isArrayResult(__vm.reportQuery.dataUuids || __vm.reportQuery.dataUuidsText);
+});
+const rangePickerValue = __computed(function () {
+  var selectedValue = __vm.reportQuery.startTime ? computedValue(__vm.reportQuery.startTime) : null,
+    selectedValueSecondary = __vm.reportQuery.endTime ? computedValue(__vm.reportQuery.endTime) : null;
+  return selectedValue && selectedValueSecondary && selectedValue.isValid() && selectedValueSecondary.isValid() ? [selectedValue, selectedValueSecondary] : [];
+});
+const periodDateValue = __computed(function () {
+  var selectedValueTertiary = __vm.reportQuery.periodDate ? computedValue(__vm.reportQuery.periodDate) : computedValue();
+  return selectedValueTertiary.isValid() ? selectedValueTertiary : null;
+});
+const shiftStartValue = __computed(function () {
+  return __vm.reportQuery.shift && __vm.reportQuery.shift.start ? computedValue(__vm.reportQuery.shift.start, "HH:mm") : null;
+});
+const shiftEndValue = __computed(function () {
+  return __vm.reportQuery.shift && __vm.reportQuery.shift.end ? computedValue(__vm.reportQuery.shift.end, "HH:mm") : null;
+});
+function emitValue(entryValue) {
+  __vm.$emit("input", mergeRecords(mergeRecords({}, __vm.reportQuery), entryValue));
+}
+function loadDevices() {
+  var componentInstance = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+    var localValue: DynamicValue, currentValueSecondary: DynamicValue;
+    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
+        case 0:
+          return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
+        case 4:
+          if (localValue = prevValue.sent, (currentValueSecondary = localValue && localValue.data) && Number(currentValueSecondary.code) === 0) {
+            prevValue.next = 8;
+            break;
           }
-        }, resolveValue, null, [[1, 13, 16, 19]]);
-      }))();
-    },
-    loadDataPoints: function(this: any, lengthValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-      var currentValueTertiary = arguments,
-        componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
-        var currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any, currentValueSeptenary: any, currentValueOctonary: any, currentValueNonary: any, currentValueDenary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
-          for (;;) switch (iteratorState.prev = iteratorState.next) {
-            case 0:
-              if (currentValueQuaternary = currentValueTertiary.length > 1 && void 0 !== currentValueTertiary[1] ? currentValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
-                iteratorState.next = 6;
-                break;
-              }
-              return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, iteratorState.abrupt("return");
-            case 6:
-              return currentValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, iteratorState.prev = 9, iteratorState.next = 12, monitorApi.getDeviceModelDataList({
-                SelectDevice: lengthValue,
-                getType: 2
-              });
-            case 12:
-              if (currentValueSenary = iteratorState.sent, (currentValueSeptenary = currentValueSenary && currentValueSenary.data) && Number(currentValueSeptenary.code) === 0) {
-                iteratorState.next = 16;
-                break;
-              }
-              throw new Error(componentInstanceSecondary.$t("customReport.operationFailed"));
-            case 16:
-              if (currentValueOctonary = [], (currentValueSeptenary.list || []).forEach(function(this: any, entryItemTertiary?: any) {
-                (entryItemTertiary.DataList || []).forEach(function(this: any, entryItemQuaternary?: any) {
-                  var selectedValueQuaternary = entryItemQuaternary.uuid || entryItemQuaternary.Uuid;
-                  selectedValueQuaternary && currentValueOctonary.push({
-                    uuid: selectedValueQuaternary,
-                    label: "".concat(entryItemTertiary.lable || entryItemTertiary.label || componentInstanceSecondary.$t("customReport.queryDevice"), " / ").concat(entryItemQuaternary.name || entryItemQuaternary.Name || componentInstanceSecondary.$t("customReport.unnamedDataPoint"))
-                  });
-                });
-              }), currentValueQuinary === componentInstanceSecondary.requestGeneration) {
-                iteratorState.next = 21;
-                break;
-              }
-              return iteratorState.abrupt("return");
-            case 21:
-              currentValueNonary = new Set();
-              componentInstanceSecondary.dataPoints = currentValueOctonary.filter(function(this: any, entryItemQuinary?: any) {
-                return !currentValueNonary.has(entryItemQuinary.uuid) && (currentValueNonary.add(entryItemQuinary.uuid), true);
-              });
-              currentValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function(this: any, entryItemSenary?: any) {
-                return entryItemSenary.uuid;
-              }));
-              componentInstanceSecondary.emitValue({
-                dataUuids: currentValueQuaternary.filter(function(this: any, entryItemSeptenary?: any) {
-                  return currentValueDenary.has(entryItemSeptenary);
-                })
-              });
-              iteratorState.next = 30;
-              break;
-            case 27:
-              iteratorState.prev = 27;
-              iteratorState.t0 = iteratorState.catch(9);
-              currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.$message.error(iteratorState.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
-            case 30:
-              return iteratorState.prev = 30, currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), iteratorState.finish(30);
-            case 33:
-            case "end":
-              return iteratorState.stop();
-          }
-        }, resolveValueSecondary, null, [[9, 27, 30, 33]]);
-      }))();
-    },
-    changeDevices: function(this: any, dataValue?: any) {
-      var computedValueQuaternary = isArrayResult(dataValue);
-      this.emitValue({
-        deviceUuids: computedValueQuaternary,
-        dataUuids: []
-      });
-      this.loadDataPoints(computedValueQuaternary, []);
-    },
-    changeDataPoints: function(this: any, optionValue?: any) {
-      this.emitValue({
-        dataUuids: isArrayResult(optionValue)
-      });
-    },
-    changeRange: function(this: any, inputValue?: any) {
-      if ("custom" !== inputValue || this.reportQuery.startTime) this.emitValue({
-        range: inputValue,
-        startTime: "custom" === inputValue ? this.reportQuery.startTime : "",
-        endTime: "custom" === inputValue ? this.reportQuery.endTime : ""
-      });else {
-        var resolvedValue = computedValue.a();
-        this.emitValue({
-          range: inputValue,
-          startTime: resolvedValue.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-          endTime: resolvedValue.format("YYYY-MM-DD HH:mm:ss")
-        });
+          throw new Error(componentInstance.$t("customReport.operationFailed"));
+        case 8:
+          return componentInstance.deviceTree = extendsHelperResult(currentValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
+        case 11:
+          prevValue.next = 16;
+          break;
+        case 13:
+          prevValue.prev = 13;
+          prevValue.t0 = prevValue.catch(1);
+          __message.error(prevValue.t0.message || componentInstance.$t("customReport.operationFailed"));
+        case 16:
+          return prevValue.prev = 16, componentInstance.devicesLoading = false, prevValue.finish(16);
+        case 19:
+        case "end":
+          return prevValue.stop();
       }
-    },
-    changeCustomRange: function(this: any, resultValue?: any) {
-      var selectedValueQuinary = resultValue || [],
-        computedValueQuinary = slicedToArray(selectedValueQuinary, 2),
-        memberValue = computedValueQuinary[0],
-        memberValueSecondary = computedValueQuinary[1];
-      this.emitValue({
-        periodType: "custom",
-        range: "custom",
-        startTime: memberValue ? memberValue.format("YYYY-MM-DD HH:mm:ss") : "",
-        endTime: memberValueSecondary ? memberValueSecondary.format("YYYY-MM-DD HH:mm:ss") : ""
-      });
-    },
-    changePeriodType: function(this: any, cellValue?: any) {
-      var resolvedValueSecondary = computedValue.a();
-      "custom" !== cellValue || this.reportQuery.startTime ? this.emitValue({
-        periodType: cellValue,
-        periodDate: this.reportQuery.periodDate || resolvedValueSecondary.format("YYYY-MM-DD"),
-        shiftName: this.reportQuery.shiftName || "day",
-        shift: this.reportQuery.shift || {
-          start: "08:00",
-          end: "20:00"
-        }
-      }) : this.emitValue({
-        periodType: cellValue,
-        startTime: resolvedValueSecondary.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-        endTime: resolvedValueSecondary.format("YYYY-MM-DD HH:mm:ss")
-      });
-    },
-    changePeriodDate: function(this: any, formatValue?: any) {
-      formatValue && this.emitValue({
-        periodDate: formatValue.format("YYYY-MM-DD")
-      });
-    },
-    changeYear: function(this: any, rowValue?: any) {
-      this.yearPickerOpen = false;
-      this.changePeriodDate(rowValue);
-    },
-    changeShift: function(this: any, payloadValue?: any) {
-      this.emitValue({
-        shiftName: payloadValue,
-        shift: "custom" === payloadValue ? this.reportQuery.shift || {
-          start: "08:00",
-          end: "20:00"
-        } : ({
-          day: {
-            start: "08:00",
-            end: "20:00"
-          },
-          night: {
-            start: "20:00",
-            end: "08:00"
+    }, resolveValue, null, [[1, 13, 16, 19]]);
+  }))();
+}
+function loadDataPoints(lengthValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
+  var currentValueTertiary = arguments,
+    componentInstanceSecondary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+    var currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+      for (;;) switch (iteratorState.prev = iteratorState.next) {
+        case 0:
+          if (currentValueQuaternary = currentValueTertiary.length > 1 && void 0 !== currentValueTertiary[1] ? currentValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
+            iteratorState.next = 6;
+            break;
           }
-        } as Record<string, any>)[payloadValue]
-      });
-    },
-    changeShiftTime: function(this: any, fieldValueSecondary?: any, formatValueSecondary?: any) {
-      formatValueSecondary && this.emitValue({
-        shift: extendsHelper(extendsHelper({}, this.reportQuery.shift || {}), {}, objectSpread({}, fieldValueSecondary, formatValueSecondary.format("HH:mm")))
-      });
-    },
-    changeLimit: function(this: any, fieldValueTertiary?: any) {
-      this.emitValue({
-        limit: Number(fieldValueTertiary) || 200
-      });
-    },
-    changeSampleInterval: function(this: any, fieldValueQuaternary?: any) {
-      this.emitValue({
-        sampleIntervalSeconds: Number(fieldValueQuaternary) || 0
-      });
+          return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, iteratorState.abrupt("return");
+        case 6:
+          return currentValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, iteratorState.prev = 9, iteratorState.next = 12, monitorApi.getDeviceModelDataList({
+            SelectDevice: lengthValue,
+            getType: 2
+          });
+        case 12:
+          if (currentValueSenary = iteratorState.sent, (currentValueSeptenary = currentValueSenary && currentValueSenary.data) && Number(currentValueSeptenary.code) === 0) {
+            iteratorState.next = 16;
+            break;
+          }
+          throw new Error(componentInstanceSecondary.$t("customReport.operationFailed"));
+        case 16:
+          if (currentValueOctonary = [], (currentValueSeptenary.list || []).forEach(function (entryItemTertiary?: DynamicValue) {
+            (entryItemTertiary.DataList || []).forEach(function (entryItemQuaternary?: DynamicValue) {
+              var selectedValueQuaternary = entryItemQuaternary.uuid || entryItemQuaternary.Uuid;
+              selectedValueQuaternary && currentValueOctonary.push({
+                uuid: selectedValueQuaternary,
+                label: "".concat(entryItemTertiary.lable || entryItemTertiary.label || componentInstanceSecondary.$t("customReport.queryDevice"), " / ").concat(entryItemQuaternary.name || entryItemQuaternary.Name || componentInstanceSecondary.$t("customReport.unnamedDataPoint"))
+              });
+            });
+          }), currentValueQuinary === componentInstanceSecondary.requestGeneration) {
+            iteratorState.next = 21;
+            break;
+          }
+          return iteratorState.abrupt("return");
+        case 21:
+          currentValueNonary = new Set();
+          componentInstanceSecondary.dataPoints = currentValueOctonary.filter(function (entryItemQuinary?: DynamicValue) {
+            return !currentValueNonary.has(entryItemQuinary.uuid) && (currentValueNonary.add(entryItemQuinary.uuid), true);
+          });
+          currentValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function (entryItemSenary?: DynamicValue) {
+            return entryItemSenary.uuid;
+          }));
+          componentInstanceSecondary.emitValue({
+            dataUuids: currentValueQuaternary.filter(function (entryItemSeptenary?: DynamicValue) {
+              return currentValueDenary.has(entryItemSeptenary);
+            })
+          });
+          iteratorState.next = 30;
+          break;
+        case 27:
+          iteratorState.prev = 27;
+          iteratorState.t0 = iteratorState.catch(9);
+          currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], __message.error(iteratorState.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
+        case 30:
+          return iteratorState.prev = 30, currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), iteratorState.finish(30);
+        case 33:
+        case "end":
+          return iteratorState.stop();
+      }
+    }, resolveValueSecondary, null, [[9, 27, 30, 33]]);
+  }))();
+}
+function changeDevices(dataValue) {
+  var computedValueQuaternary = isArrayResult(dataValue);
+  __vm.emitValue({
+    deviceUuids: computedValueQuaternary,
+    dataUuids: []
+  });
+  __vm.loadDataPoints(computedValueQuaternary, []);
+}
+function changeDataPoints(optionValue) {
+  __vm.emitValue({
+    dataUuids: isArrayResult(optionValue)
+  });
+}
+function changeRange(inputValue) {
+  if ("custom" !== inputValue || __vm.reportQuery.startTime) __vm.emitValue({
+    range: inputValue,
+    startTime: "custom" === inputValue ? __vm.reportQuery.startTime : "",
+    endTime: "custom" === inputValue ? __vm.reportQuery.endTime : ""
+  });else {
+    var resolvedValue = computedValue();
+    __vm.emitValue({
+      range: inputValue,
+      startTime: resolvedValue.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+      endTime: resolvedValue.format("YYYY-MM-DD HH:mm:ss")
+    });
+  }
+}
+function changeCustomRange(resultValue) {
+  var selectedValueQuinary = resultValue || [],
+    computedValueQuinary = toPair(selectedValueQuinary, 2),
+    memberValue = computedValueQuinary[0],
+    memberValueSecondary = computedValueQuinary[1];
+  __vm.emitValue({
+    periodType: "custom",
+    range: "custom",
+    startTime: memberValue ? memberValue.format("YYYY-MM-DD HH:mm:ss") : "",
+    endTime: memberValueSecondary ? memberValueSecondary.format("YYYY-MM-DD HH:mm:ss") : ""
+  });
+}
+function changePeriodType(cellValue) {
+  var resolvedValueSecondary = computedValue();
+  "custom" !== cellValue || __vm.reportQuery.startTime ? __vm.emitValue({
+    periodType: cellValue,
+    periodDate: __vm.reportQuery.periodDate || resolvedValueSecondary.format("YYYY-MM-DD"),
+    shiftName: __vm.reportQuery.shiftName || "day",
+    shift: __vm.reportQuery.shift || {
+      start: "08:00",
+      end: "20:00"
     }
+  }) : __vm.emitValue({
+    periodType: cellValue,
+    startTime: resolvedValueSecondary.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+    endTime: resolvedValueSecondary.format("YYYY-MM-DD HH:mm:ss")
+  });
+}
+function changePeriodDate(formatValue) {
+  formatValue && __vm.emitValue({
+    periodDate: formatValue.format("YYYY-MM-DD")
+  });
+}
+function changeYear(rowValue) {
+  __vm.yearPickerOpen = false;
+  __vm.changePeriodDate(rowValue);
+}
+function changeShift(payloadValue) {
+  __vm.emitValue({
+    shiftName: payloadValue,
+    shift: "custom" === payloadValue ? __vm.reportQuery.shift || {
+      start: "08:00",
+      end: "20:00"
+    } : ({
+      day: {
+        start: "08:00",
+        end: "20:00"
+      },
+      night: {
+        start: "20:00",
+        end: "08:00"
+      }
+    } as Record<string, DynamicValue>)[payloadValue]
+  });
+}
+function changeShiftTime(fieldValueSecondary, formatValueSecondary) {
+  formatValueSecondary && __vm.emitValue({
+    shift: mergeRecords(mergeRecords({}, __vm.reportQuery.shift || {}), {}, copyProperties({}, fieldValueSecondary, formatValueSecondary.format("HH:mm")))
+  });
+}
+function changeLimit(fieldValueTertiary) {
+  __vm.emitValue({
+    limit: Number(fieldValueTertiary) || 200
+  });
+}
+function changeSampleInterval(fieldValueQuaternary) {
+  __vm.emitValue({
+    sampleIntervalSeconds: Number(fieldValueQuaternary) || 0
+  });
+}
+const __state: Record<string, DynamicValue> = {
+  get dataset() {return dataset.value;},
+  get reportQuery() {return reportQuery.value;},
+  get deviceTree() {return deviceTree.value;},
+  set deviceTree(v: DynamicValue) {deviceTree.value = v;},
+  get dataPoints() {return dataPoints.value;},
+  set dataPoints(v: DynamicValue) {dataPoints.value = v;},
+  get devicesLoading() {return devicesLoading.value;},
+  set devicesLoading(v: DynamicValue) {devicesLoading.value = v;},
+  get pointsLoading() {return pointsLoading.value;},
+  set pointsLoading(v: DynamicValue) {pointsLoading.value = v;},
+  get requestGeneration() {return requestGeneration.value;},
+  set requestGeneration(v: DynamicValue) {requestGeneration.value = v;},
+  get yearPickerOpen() {return yearPickerOpen.value;},
+  set yearPickerOpen(v: DynamicValue) {yearPickerOpen.value = v;},
+  get previousPeriodLabel() {return previousPeriodLabel.value;},
+  get isExternal() {return isExternal.value;},
+  get deviceUuids() {return deviceUuids.value;},
+  get dataUuids() {return dataUuids.value;},
+  get rangePickerValue() {return rangePickerValue.value;},
+  get periodDateValue() {return periodDateValue.value;},
+  get shiftStartValue() {return shiftStartValue.value;},
+  get shiftEndValue() {return shiftEndValue.value;},
+  emitValue: emitValue,
+  loadDevices: loadDevices,
+  loadDataPoints: loadDataPoints,
+  changeDevices: changeDevices,
+  changeDataPoints: changeDataPoints,
+  changeRange: changeRange,
+  changeCustomRange: changeCustomRange,
+  changePeriodType: changePeriodType,
+  changePeriodDate: changePeriodDate,
+  changeYear: changeYear,
+  changeShift: changeShift,
+  changeShiftTime: changeShiftTime,
+  changeLimit: changeLimit,
+  changeSampleInterval: changeSampleInterval
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+deviceTree.value = [];
+dataPoints.value = [];
+devicesLoading.value = false;
+pointsLoading.value = false;
+requestGeneration.value = 0;
+yearPickerOpen.value = false;
+__watch(() => __vm["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  __vm.loadDataPoints(__vm.deviceUuids, __vm.dataUuids);
+});
+__watch(() => __getPath(__vm, "reportQuery.deviceUuids"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+  JSON.stringify(currentValue || []) !== JSON.stringify(fieldValue || []) && __vm.loadDataPoints(isArrayResult(currentValue), __vm.dataUuids);
+}, { deep: true });
+__onMounted(function () {
+  __vm.loadDevices();
+});
+__onBeforeUnmount(function () {
+  __vm.requestGeneration += 1;
+});
+defineExpose(__vm);</script>
 <style>
-.report-query-controls[data-v-70e03240]{display:grid;width:100%;max-width:100%;gap:10px 12px;-webkit-box-align:start;-ms-flex-align:start;align-items:start;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box}.report-query-controls.is-standard-dataset[data-v-70e03240]{grid-template-columns:repeat(12,minmax(0,1fr))}.report-query-controls.is-other-dataset[data-v-70e03240]{grid-template-columns:minmax(280px,1fr) 112px}.query-control[data-v-70e03240]{display:grid;min-width:0;grid-template-rows:18px 32px;-ms-flex-line-pack:start;align-content:start;align-self:start}.query-control label[data-v-70e03240]{display:block;height:18px;margin:0 0 2px;overflow:hidden;color:#5b6a73;font-size:12px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}.query-control[data-v-70e03240] .ant-calendar-picker,.query-control[data-v-70e03240] .ant-input-number,.query-control[data-v-70e03240] .ant-select,.query-control[data-v-70e03240] .ant-time-picker{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;display:block;height:32px!important;min-height:32px;max-height:32px;-ms-flex-item-align:start;align-self:start}.query-control[data-v-70e03240] .ant-select-selection{height:32px;min-height:32px;max-height:32px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.query-control[data-v-70e03240] .ant-select-selection--single{height:32px;line-height:30px}.query-control[data-v-70e03240] .ant-select-selection--multiple{height:32px!important;min-height:32px;max-height:32px;overflow:hidden;padding:1px 26px 1px 4px;-webkit-box-sizing:border-box;box-sizing:border-box}.query-control[data-v-70e03240] .ant-select-selection__rendered{line-height:30px}.query-control[data-v-70e03240] .ant-select-selection--multiple .ant-select-selection__rendered{height:28px;max-height:28px;margin-right:4px;margin-left:0;overflow:hidden;line-height:28px;white-space:nowrap}.query-control[data-v-70e03240] .ant-select-selection--multiple .ant-select-selection__rendered>ul{display:-webkit-box;display:-ms-flexbox;display:flex;height:28px;-ms-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;overflow:hidden;white-space:nowrap}.query-control[data-v-70e03240] .ant-select-selection--multiple .ant-select-selection__rendered>ul>li{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.query-control[data-v-70e03240] .ant-select-selection--multiple .ant-select-selection__choice{height:24px;max-width:180px;margin:2px 4px 0 0;overflow:hidden;line-height:22px;text-overflow:ellipsis;white-space:nowrap}.query-device[data-v-70e03240] .ant-select-selection--multiple .ant-select-selection__choice{max-width:min(240px,calc(100% - 58px))}.query-control[data-v-70e03240] .ant-calendar-picker-input,.query-control[data-v-70e03240] .ant-time-picker-input{height:32px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.query-control[data-v-70e03240] .ant-input-number-input{height:30px!important;line-height:30px}.period-controls[data-v-70e03240]{display:grid;grid-template-columns:minmax(84px,.72fr) minmax(128px,1.28fr) minmax(100px,.9fr);gap:8px;min-width:0}.period-controls>[data-v-70e03240]{min-width:0}.query-device[data-v-70e03240]{grid-column:span 4}.query-data[data-v-70e03240]{grid-column:span 8}.query-range[data-v-70e03240]{grid-column:span 8;grid-template-rows:18px auto}.query-limit[data-v-70e03240],.query-sampling[data-v-70e03240]{grid-column:span 2;width:auto;max-width:none}.query-limit[data-v-70e03240] .ant-input-number{width:100%!important}@media (max-width:1040px){.report-query-controls.is-other-dataset[data-v-70e03240],.report-query-controls.is-standard-dataset[data-v-70e03240]{grid-template-columns:repeat(2,minmax(0,1fr))}.query-data[data-v-70e03240],.query-device[data-v-70e03240],.query-limit[data-v-70e03240],.query-range[data-v-70e03240],.query-sampling[data-v-70e03240]{grid-column:span 1}.query-limit[data-v-70e03240] .ant-input-number{width:100%!important}.period-controls[data-v-70e03240]{grid-template-columns:minmax(78px,.7fr) minmax(120px,1.3fr)}}@media (max-width:560px){.report-query-controls.is-other-dataset[data-v-70e03240],.report-query-controls.is-standard-dataset[data-v-70e03240]{grid-template-columns:minmax(0,1fr)}}.external-controls[data-v-397f9c67]{display:grid;gap:10px;margin-top:12px;padding:12px 0 0;background:transparent;border:0;border-top:1px dashed #dde6e9;border-radius:0}.external-mode-row[data-v-397f9c67]{-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.external-mode-row[data-v-397f9c67],.sql-toolbar[data-v-397f9c67]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;-ms-flex-wrap:wrap;flex-wrap:wrap}.sql-hint[data-v-397f9c67]{color:#8a949c;font-size:12px}.sql-success[data-v-397f9c67]{color:#2f855a;font-size:12px}.sql-error[data-v-397f9c67]{color:#c53030;font-size:12px}.external-control[data-v-397f9c67] textarea.ant-input{font-family:Consolas,Monaco,monospace;font-size:12px}.external-control-row[data-v-397f9c67]{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(240px,1.7fr);gap:12px;min-width:0}.mappings-row[data-v-397f9c67],.values-row[data-v-397f9c67]{grid-template-columns:repeat(3,minmax(0,1fr))}.values-row[data-v-397f9c67]{grid-template-columns:repeat(2,minmax(0,1fr))}.external-control[data-v-397f9c67]{min-width:0}.external-control label[data-v-397f9c67]{display:block;height:18px;margin-bottom:2px;overflow:hidden;color:#5b6a73;font-size:12px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}.external-control[data-v-397f9c67] .ant-select{width:100%}.external-control[data-v-397f9c67] .ant-select-selection--single{height:32px;line-height:30px}.external-control[data-v-397f9c67] .ant-select-selection--multiple{height:32px!important;min-height:32px;max-height:32px;overflow:hidden;padding:1px 24px 1px 4px;-webkit-box-sizing:border-box;box-sizing:border-box}.external-control[data-v-397f9c67] .ant-select-selection__rendered{line-height:30px}.external-control[data-v-397f9c67] .ant-select-selection--multiple .ant-select-selection__rendered{height:30px;max-height:30px;margin-right:4px;margin-left:0;overflow:hidden;line-height:30px;white-space:nowrap}.external-control[data-v-397f9c67] .ant-select-selection--multiple .ant-select-selection__rendered>ul{height:30px;overflow:hidden;white-space:nowrap}.external-control[data-v-397f9c67] .ant-select-selection__choice{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.external-control[data-v-397f9c67] .ant-select-selection__choice__content{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.external-empty[data-v-397f9c67]{color:#8a949c;font-size:12px}@media (max-width:760px){.external-control-row[data-v-397f9c67],.mappings-row[data-v-397f9c67],.values-row[data-v-397f9c67]{grid-template-columns:1fr}}
+.report-query-controls{display:grid;width:100%;max-width:100%;gap:10px 12px;-webkit-box-align:start;-ms-flex-align:start;align-items:start;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box}.report-query-controls.is-standard-dataset{grid-template-columns:repeat(12,minmax(0,1fr))}.report-query-controls.is-other-dataset{grid-template-columns:minmax(280px,1fr) 112px}.query-control{display:grid;min-width:0;grid-template-rows:18px 32px;-ms-flex-line-pack:start;align-content:start;align-self:start}.query-control label{display:block;height:18px;margin:0 0 2px;overflow:hidden;color:#5b6a73;font-size:12px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}.query-control .ant-calendar-picker,.query-control .ant-input-number,.query-control .ant-select,.query-control .ant-time-picker{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;display:block;height:32px!important;min-height:32px;max-height:32px;-ms-flex-item-align:start;align-self:start}.query-control .ant-select-selection{height:32px;min-height:32px;max-height:32px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.query-control .ant-select-selection--single{height:32px;line-height:30px}.query-control .ant-select-selection--multiple{height:32px!important;min-height:32px;max-height:32px;overflow:hidden;padding:1px 26px 1px 4px;-webkit-box-sizing:border-box;box-sizing:border-box}.query-control .ant-select-selection__rendered{line-height:30px}.query-control .ant-select-selection--multiple .ant-select-selection__rendered{height:28px;max-height:28px;margin-right:4px;margin-left:0;overflow:hidden;line-height:28px;white-space:nowrap}.query-control .ant-select-selection--multiple .ant-select-selection__rendered>ul{display:-webkit-box;display:-ms-flexbox;display:flex;height:28px;-ms-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;overflow:hidden;white-space:nowrap}.query-control .ant-select-selection--multiple .ant-select-selection__rendered>ul>li{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.query-control .ant-select-selection--multiple .ant-select-selection__choice{height:24px;max-width:180px;margin:2px 4px 0 0;overflow:hidden;line-height:22px;text-overflow:ellipsis;white-space:nowrap}.query-device .ant-select-selection--multiple .ant-select-selection__choice{max-width:min(240px,calc(100% - 58px))}.query-control .ant-calendar-picker-input,.query-control .ant-time-picker-input{height:32px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.query-control .ant-input-number-input{height:30px!important;line-height:30px}.period-controls{display:grid;grid-template-columns:minmax(84px,.72fr) minmax(128px,1.28fr) minmax(100px,.9fr);gap:8px;min-width:0}.period-controls>*{min-width:0}.query-device{grid-column:span 4}.query-data{grid-column:span 8}.query-range{grid-column:span 8;grid-template-rows:18px auto}.query-limit,.query-sampling{grid-column:span 2;width:auto;max-width:none}.query-limit .ant-input-number{width:100%!important}@media (max-width:1040px){.report-query-controls.is-other-dataset,.report-query-controls.is-standard-dataset{grid-template-columns:repeat(2,minmax(0,1fr))}.query-data,.query-device,.query-limit,.query-range,.query-sampling{grid-column:span 1}.query-limit .ant-input-number{width:100%!important}.period-controls{grid-template-columns:minmax(78px,.7fr) minmax(120px,1.3fr)}}@media (max-width:560px){.report-query-controls.is-other-dataset,.report-query-controls.is-standard-dataset{grid-template-columns:minmax(0,1fr)}}.external-controls{display:grid;gap:10px;margin-top:12px;padding:12px 0 0;background:transparent;border:0;border-top:1px dashed #dde6e9;border-radius:0}.external-mode-row{-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.external-mode-row,.sql-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;-ms-flex-wrap:wrap;flex-wrap:wrap}.sql-hint{color:#8a949c;font-size:12px}.sql-success{color:#2f855a;font-size:12px}.sql-error{color:#c53030;font-size:12px}.external-control textarea.ant-input{font-family:Consolas,Monaco,monospace;font-size:12px}.external-control-row{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(240px,1.7fr);gap:12px;min-width:0}.mappings-row,.values-row{grid-template-columns:repeat(3,minmax(0,1fr))}.values-row{grid-template-columns:repeat(2,minmax(0,1fr))}.external-control{min-width:0}.external-control label{display:block;height:18px;margin-bottom:2px;overflow:hidden;color:#5b6a73;font-size:12px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}.external-control .ant-select{width:100%}.external-control .ant-select-selection--single{height:32px;line-height:30px}.external-control .ant-select-selection--multiple{height:32px!important;min-height:32px;max-height:32px;overflow:hidden;padding:1px 24px 1px 4px;-webkit-box-sizing:border-box;box-sizing:border-box}.external-control .ant-select-selection__rendered{line-height:30px}.external-control .ant-select-selection--multiple .ant-select-selection__rendered{height:30px;max-height:30px;margin-right:4px;margin-left:0;overflow:hidden;line-height:30px;white-space:nowrap}.external-control .ant-select-selection--multiple .ant-select-selection__rendered>ul{height:30px;overflow:hidden;white-space:nowrap}.external-control .ant-select-selection__choice{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.external-control .ant-select-selection__choice__content{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.external-empty{color:#8a949c;font-size:12px}@media (max-width:760px){.external-control-row,.mappings-row,.values-row{grid-template-columns:1fr}}
 </style>

@@ -1,111 +1,83 @@
-// any-boundary: restored decompiled module surface
-// IMenu component recovered from original webpack module 301a.
-// Consumes the menu tree from the permission/setting store and renders ant-design-vue menu items.
+import { computed, defineComponent, h, type PropType, type VNode } from "vue";
+import { Menu, MenuItem, SubMenu } from "ant-design-vue";
+import AppIcon from "@/components/base/AppIcon.vue";
 import uiRoutes from "@/config/UiRoutes.json";
 import menuTitlesJson from "@/config/MenuTitles.json";
+import type { DynamicValue } from "@/types/dynamic";
+
 const menuTitles: Record<string, string> = menuTitlesJson as Record<string, string>;
-const PATH_BY_NAME: any = {};
-uiRoutes.forEach((menuPathEntry?: any) => {
-  PATH_BY_NAME[menuPathEntry.router] = menuPathEntry.path;
+const PATH_BY_NAME: Record<string, string> = {};
+(uiRoutes as DynamicValue[]).forEach((entry) => {
+  if (entry && typeof entry === "object") PATH_BY_NAME[String(entry.router ?? "")] = String(entry.path ?? "");
 });
-function resolveTitle(node?: any) {
-  const entityName: any = node.router || node.key || node.name || "";
-  return node.title || node.meta && node.meta.title || menuTitles[entityName] || entityName;
+
+function resolveTitle(node: DynamicValue): string {
+  const name = String(node?.router || node?.key || node?.name || "");
+  return String(node?.title || node?.meta?.title || menuTitles[name] || name);
 }
-const IMenu: any = {
+
+function resolvePath(node: DynamicValue): string {
+  const name = String(node?.router || node?.key || node?.name || "");
+  return String(node?.path || PATH_BY_NAME[name] || (name ? "/" + name : ""));
+}
+
+function renderNodes(nodes: DynamicValue[]): VNode[] {
+  return (nodes || []).map((node) => {
+    if (!node) return null as unknown as VNode;
+    const children: DynamicValue[] = node.children || node.subMenu || [];
+    const title = resolveTitle(node);
+    const key = resolvePath(node) || title;
+    const icon = node.icon ? h(AppIcon, { name: String(node.icon) }) : null;
+    if (children.length) {
+      return h(
+        SubMenu,
+        { key },
+        {
+          title: () => title,
+          default: () => renderNodes(children)
+        }
+      );
+    }
+    return h(MenuItem, { key }, {
+      default: () => [icon, h("span", title)]
+    });
+  }).filter(Boolean);
+}
+
+export const IMenu = defineComponent({
   name: "IMenu",
   props: {
-    theme: {
-      type: String,
-      default: "light"
-    },
-    mode: {
-      type: String,
-      default: "inline"
-    },
-    options: {
-      type: Array,
-      default: () => []
-    },
-    menuData: {
-      type: Array,
-      default: () => []
-    },
-    openKeys: {
-      type: Array,
-      default: () => []
-    },
-    selectedKeys: {
-      type: Array,
-      default: () => []
-    },
-    collapsed: {
-      type: Boolean,
-      default: false
-    }
+    theme: { type: String as PropType<"light" | "dark">, default: "light" as const },
+    mode: { type: String as PropType<"vertical" | "horizontal" | "inline">, default: "inline" as const },
+    options: { type: Array as PropType<DynamicValue[]>, default: () => [] },
+    menuData: { type: Array as PropType<DynamicValue[]>, default: () => [] },
+    openKeys: { type: Array as PropType<string[]>, default: () => [] },
+    selectedKeys: { type: Array as PropType<string[]>, default: () => [] },
+    collapsed: { type: Boolean, default: false }
   },
-  computed: {
-    items(this: any) {
-      const source: any = this.options && this.options.length ? this.options : this.menuData;
-      return source || [];
+  emits: ["select", "menuSelect"],
+  setup(props, { emit }) {
+    const items = computed(() => (props.options && props.options.length ? props.options : props.menuData) || []);
+    function onMenuEvent(detail: DynamicValue) {
+      emit("select", detail);
+      emit("menuSelect", detail);
     }
-  },
-  methods: {
-    resolvePath(node?: any) {
-      const entityNameSecondary: any = node.router || node.key || node.name || "";
-      return node.path || PATH_BY_NAME[entityNameSecondary] || (entityNameSecondary ? "/" + entityNameSecondary : "");
-    },
-    renderNodes(this: any, createElement?: any, entryItems?: any) {
-      return (entryItems || []).map((entryItem?: any) => {
-        if (!entryItem) return null;
-        const children: any = entryItem.children || entryItem.subMenu || [];
-        const entityNameTertiary: any = entryItem.router || entryItem.key || entryItem.name || "";
-        const path: any = this.resolvePath(entryItem);
-        const title: any = resolveTitle(entryItem);
-        const entryKey: any = path || entityNameTertiary || title;
-        if (children && children.length) {
-          return createElement("a-sub-menu", {
-            key: entryKey,
-            props: {
-              title: title
-            }
-          }, [createElement("span", {
-            slot: "title"
-          }, [entryItem.icon ? createElement("a-icon", {
-            props: {
-              type: entryItem.icon
-            }
-          }) : null, createElement("span", [title])]), ...this.renderNodes(createElement, children)]);
-        }
-        return createElement("a-menu-item", {
-          key: entryKey
-        }, [entryItem.icon ? createElement("a-icon", {
-          props: {
-            type: entryItem.icon
-          }
-        }) : null, createElement("span", [title])]);
-      });
-    }
-  },
-  render(this: any, createElementSecondary?: any) {
-    return createElementSecondary("a-menu", {
-      class: "i-menu",
-      props: {
-        theme: this.theme,
-        mode: this.mode,
-        inlineCollapsed: this.collapsed,
-        openKeys: this.openKeys && this.openKeys.length ? this.openKeys : undefined,
-        selectedKeys: this.selectedKeys
-      },
-      on: {
-        select: (detailInfo?: any) => {
-          this.$emit("select", detailInfo);
-          this.$emit("menuSelect", detailInfo);
+    return () =>
+      h(
+        Menu,
+        {
+          class: "i-menu",
+          theme: props.theme,
+          mode: props.mode,
+          inlineCollapsed: props.collapsed,
+          openKeys: props.openKeys && props.openKeys.length ? props.openKeys : undefined,
+          selectedKeys: props.selectedKeys,
+          onSelect: onMenuEvent,
+          onClick: onMenuEvent
         },
-        ...this.$listeners
-      }
-    }, this.renderNodes(createElementSecondary, this.items));
+        { default: () => renderNodes(items.value) }
+      );
   }
-};
-export { IMenu };
+});
+
 export default IMenu;

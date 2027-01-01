@@ -1,4 +1,3 @@
-// any-boundary: restored decompiled module surface
 // 流程组件目录数据（从 flowApi.js 拆分，保持组件定义与顺序不变）。
 export const itemList = [{
   type: "delay",

@@ -1,35 +1,35 @@
 /* 页面样式：frontend/src/views/ai/AiConfig.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.ai-config-page[data-v-be04cdec] {
+.ai-config-page {
   padding: 16px;
   height: 100%;
   overflow: auto;
 }
-.ai-config-form[data-v-be04cdec] .ant-form-item {
+.ai-config-form .ant-form-item {
   margin-bottom: 10px;
 }
-.ai-config-form[data-v-be04cdec] .ant-divider {
+.ai-config-form .ant-divider {
   margin: 10px 0 14px;
 }
-.page-alert[data-v-be04cdec] {
+.page-alert {
   margin-bottom: 10px;
 }
-.hint[data-v-be04cdec] {
+.hint {
   margin-top: 2px;
   font-size: 12px;
   color: #8c8c8c;
 }
-.hint.warn[data-v-be04cdec] {
+.hint.warn {
   color: #cf1322;
 }
-.timeout-input[data-v-be04cdec] {
+.timeout-input {
   width: 110px;
 }
-.basic-config-row[data-v-be04cdec] .ant-form-item {
+.basic-config-row .ant-form-item {
   margin-bottom: 6px;
 }
-.field-hints[data-v-be04cdec] {
+.field-hints {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -41,7 +41,7 @@
   line-height: 1.6;
   color: #8c8c8c;
 }
-.ai-budget-note[data-v-be04cdec] {
+.ai-budget-note {
   margin: 0 0 14px;
   padding: 8px 12px;
   background: #f6f8fa;
@@ -54,7 +54,7 @@
   word-break: break-word;
 }
 @media (max-width: 991px) {
-  .field-hints[data-v-be04cdec] {
+  .field-hints {
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
     -ms-flex-direction: column;
@@ -62,7 +62,7 @@
     gap: 2px;
   }
 }
-.model-selector[data-v-be04cdec] {
+.model-selector {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -71,18 +71,18 @@
   align-items: center;
   gap: 8px;
 }
-.model-selector .ant-select[data-v-be04cdec] {
+.model-selector .ant-select {
   -webkit-box-flex: 1;
   -ms-flex: 1;
   flex: 1;
   min-width: 0;
 }
 @media (max-width: 767px) {
-  .model-selector[data-v-be04cdec] {
+  .model-selector {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap;
   }
-  .model-selector .ant-select[data-v-be04cdec] {
+  .model-selector .ant-select {
     -webkit-box-flex: 1;
     -ms-flex: 1 1 100%;
     flex: 1 1 100%;

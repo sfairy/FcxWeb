@@ -1,4 +1,5 @@
 <template>
+
 <a-card>
   <a-button type="primary" @click="(event) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
     {{ $t('configComponent.video.AddVideo') }}</a-button>
@@ -8,12 +9,7 @@
       {{ $t('configComponent.video.VideoRefresh') }}</a-button>
       <div style="margin-top: 5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(item, index) in columns">
-            <template :slot="item.slotName">
-              <span :key="index">
-                {{ $t(item.slotName) }}</span>
-              </template>
-            </template>
+          <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #Status="slotScope">
               <span>
                 <template v-if="1==slotScope">
@@ -31,29 +27,29 @@
                 <template #Opt="slotScope, slotData">
                   <div>
                     <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
-                      <a-icon type="edit">
-                      </a-icon>
+                      <AppIcon name="edit">
+                      </AppIcon>
                       <span style="margin-left: 2px">
                         {{ $t('monitor.nodeEdit') }}</span>
                       </a-button>
                       |
                       <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="HandExport(slotData)">
-                        <a-icon type="export">
-                        </a-icon>
+                        <AppIcon name="export">
+                        </AppIcon>
                         <span style="margin-left: 2px">
                           {{ $t('diyReportTemplete.HandExport') }}</span>
                         </a-button>
                         |
                         <router-link style="color: darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)">
-                          <a-icon type="file-excel">
-                          </a-icon>
+                          <AppIcon name="file-excel">
+                          </AppIcon>
                           {{ $t('diyReportTemplete.TempleteContent') }}</router-link>
                           |
                           <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelTemplateAction(slotData.Uuid)">
-                            <a-icon style="color: red" type="question-circle-o" slot="icon">
-                            </a-icon>
-                            <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                            </a-icon>
+                            <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                            </AppIcon></template>
+                            <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
+                            </AppIcon>
                             <a style="color: #eb2f96">
                               {{ $t('configComponent.video.DelVideo') }}</a>
                             </a-popconfirm>
@@ -61,301 +57,387 @@
                         </template>
                       </a-table>
                     </div>
-                    <a-modal :title="$t('configComponent.video.AddVideo')" v-model="addVisible" @ok="AddTemplateAction">
-                      <a-form :form="AddForm" :label-col="{span:4}" :wrapper-col="{span:19}">
-                        <a-form-item :label="$t('diyReportTemplete.Name')">
-                          <a-input v-decorator="['Name',{rules:[{required:true}]}]">
+                    <a-modal :title="$t('configComponent.video.AddVideo')" v-model:open="addVisible" @ok="AddTemplateAction">
+                      <a-form ref="__form_ref_AddForm" :model="AddForm.model"  :label-col="{span:4}" :wrapper-col="{span:19}">
+                        <a-form-item :name="'Name'" :rules="[{required:true}]" :label="$t('diyReportTemplete.Name')">
+                          <a-input v-model:value="AddForm.model['Name']" >
                           </a-input>
                         </a-form-item>
                         <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                          <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice">
+                          <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                           </a-tree-select>
                         </a-form-item>
                         <a-form-item :label="$t('diyReport.TimeGe')">
-                          <a-select style="width: 100%" v-model="SelectAlarmData">
-                            <template v-for="(item, index) in TimeGeList">
-                              <a-select-option :value="item.value" :key="index">
+                          <a-select style="width: 100%" v-model:value="SelectAlarmData">
+                            <template :key="index" v-for="(item, index) in TimeGeList">
+                              <a-select-option :value="item.value" >
                                 {{ $t(item.name) }}</a-select-option>
                               </template>
                             </a-select>
                           </a-form-item>
                           <a-form-item :label="$t('diyReportTemplete.Period')">
-                            <a-select style="width: 100%" v-model="SelectPeriod">
-                              <template v-for="(item, index) in Period">
-                                <a-select-option :value="item.value" :key="index">
+                            <a-select style="width: 100%" v-model:value="SelectPeriod">
+                              <template :key="index" v-for="(item, index) in Period">
+                                <a-select-option :value="item.value" >
                                   {{ $t(item.name) }}</a-select-option>
                                 </template>
                               </a-select>
                             </a-form-item>
-                            <a-form-item :label="$t('diyReportTemplete.Describe')">
-                              <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
+                            <a-form-item :name="'Describe'" :rules="[{required:true,message:$t('diyReportTemplete.Describe')}]" :label="$t('diyReportTemplete.Describe')">
+                              <Mtextarea v-model="AddForm.model['Describe']" rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
                               </Mtextarea>
                             </a-form-item>
                           </a-form>
                         </a-modal>
-                        <a-modal :title="$t('configComponent.video.AddVideo')" v-model="editVisible" @ok="EditTempleteAction">
-                          <a-form :form="EditForm" :label-col="{span:4}" :wrapper-col="{span:19}">
-                            <a-form-item :label="$t('diyReportTemplete.Name')">
-                              <a-input v-decorator="['Name',{rules:[{required:true}]}]">
+                        <a-modal :title="$t('configComponent.video.AddVideo')" v-model:open="editVisible" @ok="EditTempleteAction">
+                          <a-form ref="__form_ref_EditForm" :model="EditForm.model"  :label-col="{span:4}" :wrapper-col="{span:19}">
+                            <a-form-item :name="'Name'" :rules="[{required:true}]" :label="$t('diyReportTemplete.Name')">
+                              <a-input v-model:value="EditForm.model['Name']" >
                               </a-input>
                             </a-form-item>
                             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice">
+                              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                               </a-tree-select>
                             </a-form-item>
                             <a-form-item :label="$t('diyReport.TimeGe')">
-                              <a-select style="width: 100%" v-model="SelectAlarmData">
-                                <template v-for="(item, index) in TimeGeList">
-                                  <a-select-option :value="item.value" :key="index">
+                              <a-select style="width: 100%" v-model:value="SelectAlarmData">
+                                <template :key="index" v-for="(item, index) in TimeGeList">
+                                  <a-select-option :value="item.value" >
                                     {{ $t(item.name) }}</a-select-option>
                                   </template>
                                 </a-select>
                               </a-form-item>
                               <a-form-item :label="$t('diyReportTemplete.Period')">
-                                <a-select style="width: 100%" v-model="SelectPeriod">
-                                  <template v-for="(item, index) in Period">
-                                    <a-select-option :value="item.value" :key="index">
+                                <a-select style="width: 100%" v-model:value="SelectPeriod">
+                                  <template :key="index" v-for="(item, index) in Period">
+                                    <a-select-option :value="item.value" >
                                       {{ $t(item.name) }}</a-select-option>
                                     </template>
                                   </a-select>
                                 </a-form-item>
-                                <a-form-item :label="$t('diyReportTemplete.Describe')">
-                                  <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
+                                <a-form-item :name="'Describe'" :rules="[{required:true,message:$t('diyReportTemplete.Describe')}]" :label="$t('diyReportTemplete.Describe')">
+                                  <Mtextarea v-model="EditForm.model['Describe']" rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
                                   </Mtextarea>
                                 </a-form-item>
                               </a-form>
                             </a-modal>
                           </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import * as monitorApi from "@/api/services/MonitorApi";
-export default defineLooseComponent({
-  name: "diyDataHistoryTemplete",
-  components: {
-    Mtextarea: TextareaWithCountComponent
-  },
-  data: function(this: any) {
-    return {
-      messageShowLoad: false,
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      textAreValue: "",
-      editVisible: false,
-      addVisible: false,
-      SelectAlarmData: 7,
-      SelectPeriod: 3,
-      IsExport: false,
-      TimeGeList: [{
-        value: 1,
-        name: "diyReport.TimeGeOneMin"
-      }, {
-        value: 2,
-        name: "diyReport.TimeGeFiveMin"
-      }, {
-        value: 3,
-        name: "diyReport.TimeGeTenMin"
-      }, {
-        value: 4,
-        name: "diyReport.TimeGeTenFiveMin"
-      }, {
-        value: 5,
-        name: "diyReport.TimeGeTenThreeMin"
-      }, {
-        value: 6,
-        name: "diyReport.TimeGeTenOneHour"
-      }, {
-        value: 7,
-        name: "diyReport.TimeGeTenOneDay"
-      }],
-      Period: [{
-        value: 1,
-        name: "diyReportTemplete.PeriodList.oneDay"
-      }, {
-        value: 2,
-        name: "diyReportTemplete.PeriodList.threeDay"
-      }, {
-        value: 3,
-        name: "diyReportTemplete.PeriodList.sevenDay"
-      }, {
-        value: 4,
-        name: "diyReportTemplete.PeriodList.fivethDay"
-      }, {
-        value: 5,
-        name: "diyReportTemplete.PeriodList.onemonth"
-      }],
-      AddForm: this.$form.createForm(this),
-      EditForm: this.$form.createForm(this),
-      columns: [{
-        slotName: "diyReportTemplete.Name",
-        width: "15%",
-        scopedSlots: {
-          customRender: "Name",
-          title: "diyReportTemplete.Name"
-        },
-        dataIndex: "Name"
-      }, {
-        width: "20%",
-        slotName: "diyReportTemplete.Describe",
-        scopedSlots: {
-          customRender: "Describe",
-          title: "diyReportTemplete.Describe"
-        },
-        dataIndex: "Describe"
-      }, {
-        slotName: "configComponent.video.TableVideoOpt",
-        width: "20%",
-        scopedSlots: {
-          customRender: "Opt",
-          title: "configComponent.video.TableVideoOpt"
-        }
-      }],
-      dataSource: [],
-      SelectDevice: [],
-      deviceTreeData: []
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "diyDataHistoryTemplete" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const Mtextarea = TextareaWithCountComponent;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_AddForm = __ref(null);
+const __form_ref_EditForm = __ref(null);
+const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const messageShowLoad = __ref(undefined);
+const pagination = __ref(undefined);
+const textAreValue = __ref(undefined);
+const editVisible = __ref(undefined);
+const addVisible = __ref(undefined);
+const SelectAlarmData = __ref(undefined);
+const SelectPeriod = __ref(undefined);
+const IsExport = __ref(undefined);
+const TimeGeList = __ref(undefined);
+const Period = __ref(undefined);
+const columns = __ref(undefined);
+const dataSource = __ref(undefined);
+const SelectDevice = __ref(undefined);
+const deviceTreeData = __ref(undefined);
+function getMonitorTree() {
+  var componentInstance = __vm;
+  __vm.deviceTreeData = [];
+  monitorApi.monitorTree().then(function (response?: DynamicValue) {
+    response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
+  });
+}
+function HandExport(uuidValue) {
+  var componentInstanceSecondary = __vm,
+    uuidRecord: Record<string, DynamicValue> = {
+      uuid: uuidValue.Uuid
     };
-  },
-  authorize: {
-    DelTemplateAction: "delete"
-  },
-  mounted: function(this: any) {
-    this.getMonitorTree();
-    this.GetReportTempletes();
-  },
-  activated: function(this: any) {},
-  filters: {
-    formatDate: function(this: any, itemValue?: any) {
-      return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+  __message.loading({
+    content: componentInstanceSecondary.$t("diyReportTemplete.ExportLoading"),
+    duration: 0
+  });
+  componentInstanceSecondary.IsExport = true;
+  reportTemplateApi.handExport(uuidRecord).then(function (responseSecondary?: DynamicValue) {
+    if (responseSecondary.data.code == 0) {
+      __message.destroy();
+      var createElementValue = document.createElement("a");
+      createElementValue.href = responseSecondary.data.path;
+      createElementValue.setAttribute("download", uuidValue.Name + ".zip");
+      createElementValue.style.display = "none";
+      document.body.appendChild(createElementValue);
+      setTimeout(function () {
+        createElementValue.click();
+        document.body.removeChild(createElementValue);
+      }, 66);
+    } else {
+      componentInstanceSecondary.IsExport = false;
+      __message.destroy();
+      __message.error(componentInstanceSecondary.$t("diyReportTemplete.HandExportFailed"));
     }
-  },
-  created: function(this: any) {},
-  watch: {},
-  methods: {
-    getMonitorTree: function(this: any) {
-      var componentInstance = this;
-      this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function(this: any, response?: any) {
-        response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
-      });
-    },
-    HandExport: function(this: any, uuidValue?: any) {
-      var componentInstanceSecondary = this,
-        uuidRecord: Record<string, any> = {
-          uuid: uuidValue.Uuid
-        };
-      componentInstanceSecondary.$message.loading({
-        content: componentInstanceSecondary.$t("diyReportTemplete.ExportLoading"),
-        duration: 0
-      });
-      componentInstanceSecondary.IsExport = true;
-      reportTemplateApi.handExport(uuidRecord).then(function(this: any, responseSecondary?: any) {
-        if (responseSecondary.data.code == 0) {
-          componentInstanceSecondary.$message.destroy();
-          var createElementValue = document.createElement("a");
-          createElementValue.href = responseSecondary.data.path;
-          createElementValue.setAttribute("download", uuidValue.Name + ".zip");
-          createElementValue.style.display = "none";
-          document.body.appendChild(createElementValue);
-          setTimeout(function(this: any) {
-            createElementValue.click();
-            document.body.removeChild(createElementValue);
-          }, 66);
-        } else {
-          componentInstanceSecondary.IsExport = false;
-          componentInstanceSecondary.$message.destroy();
-          componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("diyReportTemplete.HandExportFailed"));
-        }
-      }).finally(function(this: any) {
-        componentInstanceSecondary.IsExport = false;
-      });
-    },
-    AddTemplateAction: function(this: any) {
-      var componentInstanceTertiary = this,
-        componentInstanceQuaternary = this;
-      this.AddForm.validateFields(function(this: any, fieldValue?: any) {
-        if (!fieldValue) {
-          var nameRecord: Record<string, any> = {
-            Name: componentInstanceTertiary.AddForm.getFieldValue("Name"),
-            DeviceUuids: JSON.stringify(componentInstanceTertiary.SelectDevice),
-            TimeGe: componentInstanceTertiary.SelectAlarmData,
-            Period: componentInstanceTertiary.SelectPeriod,
-            Describe: componentInstanceTertiary.textAreValue
-          };
-          reportTemplateApi.addReportTemplete(nameRecord).then(function(this: any, responseTertiary?: any) {
-            responseTertiary.data.code == 0 ? (componentInstanceQuaternary.GetReportTempletes(), componentInstanceQuaternary.addVisible = false) : componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("alarm.trigger.AddFailed"));
-          });
-        }
-      });
-    },
-    EditTempleteAction: function(this: any) {
-      var componentInstanceQuinary = this,
-        componentInstanceSenary = this;
-      this.EditForm.validateFields(function(this: any, entryValue?: any) {
-        if (!entryValue) {
-          var uuidRecordSecondary: Record<string, any> = {
-            uuid: componentInstanceSenary.editUuid,
-            data: {
-              Name: componentInstanceQuinary.EditForm.getFieldValue("Name"),
-              DeviceUuids: JSON.stringify(componentInstanceQuinary.SelectDevice),
-              TimeGe: componentInstanceQuinary.SelectAlarmData,
-              Period: componentInstanceQuinary.SelectPeriod,
-              Describe: componentInstanceQuinary.textAreValue
-            }
-          };
-          reportTemplateApi.editReportTemplete(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
-            responseQuaternary.data.code == 0 ? (componentInstanceSenary.GetReportTempletes(), componentInstanceSenary.$message.success(componentInstanceSenary.$t("alarm.trigger.EditSuccess")), componentInstanceSenary.editVisible = false) : componentInstanceSenary.$message.success(componentInstanceSenary.$t("VideoManager.EditFailed"));
-          });
-        }
-      });
-    },
-    goToEdit: function(this: any, uuidValueSecondary?: any) {
-      this.editUuid = uuidValueSecondary.Uuid;
-      this.textAreValue = uuidValueSecondary.Describe;
-      uuidValueSecondary.TimeGe == 0 ? this.SelectAlarmData = 7 : this.SelectAlarmData = uuidValueSecondary.TimeGe;
-      uuidValueSecondary.Period == 0 ? this.SelectPeriod = 3 : this.SelectPeriod = uuidValueSecondary.Period;
-      try {
-        this.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
-      } catch (localValue: any) {
-        this.SelectDevice = [];
-      }
-      var componentInstanceSeptenary = this;
-      this.editVisible = true;
-      this.$message.loading(this.$t("monitor.loading"), 0.5);
-      setTimeout(function(this: any) {
-        componentInstanceSeptenary.EditForm.setFieldsValue({
-          Name: uuidValueSecondary.Name,
-          Describe: uuidValueSecondary.Describe
-        });
-      }, 200);
-    },
-    DelTemplateAction: function(this: any, dataValue?: any) {
-      var componentInstanceOctonary = this,
-        uuidRecordTertiary: Record<string, any> = {
-          Uuid: dataValue
-        };
-      reportTemplateApi.delReportTemplete(uuidRecordTertiary).then(function(this: any, responseQuinary?: any) {
-        responseQuinary.data.code == 0 ? (componentInstanceOctonary.GetReportTempletes(), componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("component.systemImageModel.delImageSuccess")), componentInstanceOctonary.addVisible = false) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("component.systemImageModel.delImageFailed"));
-      });
-    },
-    GetReportTempletes: function(this: any) {
-      var componentInstanceNonary = this;
-      componentInstanceNonary.loading = true;
-      this.dataSource = [];
-      reportTemplateApi.getReportTemplete().then(function(this: any, responseSenary?: any) {
-        componentInstanceNonary.loading = false;
-        responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceNonary.dataSource = [] : componentInstanceNonary.dataSource = responseSenary.data.list);
-      }).finally(function(this: any) {
-        componentInstanceNonary.loading = false;
+  }).finally(function () {
+    componentInstanceSecondary.IsExport = false;
+  });
+}
+function AddTemplateAction() {
+  var componentInstanceTertiary = __vm,
+    componentInstanceQuaternary = __vm;
+  __vm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+    if (!fieldValue) {
+      var nameRecord: Record<string, DynamicValue> = {
+        Name: componentInstanceTertiary.AddForm.getFieldValue("Name"),
+        DeviceUuids: JSON.stringify(componentInstanceTertiary.SelectDevice),
+        TimeGe: componentInstanceTertiary.SelectAlarmData,
+        Period: componentInstanceTertiary.SelectPeriod,
+        Describe: componentInstanceTertiary.textAreValue
+      };
+      reportTemplateApi.addReportTemplete(nameRecord).then(function (responseTertiary?: DynamicValue) {
+        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.GetReportTempletes(), componentInstanceQuaternary.addVisible = false) : __message.success(componentInstanceQuaternary.$t("alarm.trigger.AddFailed"));
       });
     }
+  });
+}
+function EditTempleteAction() {
+  var componentInstanceQuinary = __vm,
+    componentInstanceSenary = __vm;
+  __vm.EditForm.validateFields(function (entryValue?: DynamicValue) {
+    if (!entryValue) {
+      var uuidRecordSecondary: Record<string, DynamicValue> = {
+        uuid: componentInstanceSenary.editUuid,
+        data: {
+          Name: componentInstanceQuinary.EditForm.getFieldValue("Name"),
+          DeviceUuids: JSON.stringify(componentInstanceQuinary.SelectDevice),
+          TimeGe: componentInstanceQuinary.SelectAlarmData,
+          Period: componentInstanceQuinary.SelectPeriod,
+          Describe: componentInstanceQuinary.textAreValue
+        }
+      };
+      reportTemplateApi.editReportTemplete(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
+        responseQuaternary.data.code == 0 ? (componentInstanceSenary.GetReportTempletes(), __message.success(componentInstanceSenary.$t("alarm.trigger.EditSuccess")), componentInstanceSenary.editVisible = false) : __message.success(componentInstanceSenary.$t("VideoManager.EditFailed"));
+      });
+    }
+  });
+}
+function goToEdit(uuidValueSecondary) {
+  __vm.editUuid = uuidValueSecondary.Uuid;
+  __vm.textAreValue = uuidValueSecondary.Describe;
+  uuidValueSecondary.TimeGe == 0 ? __vm.SelectAlarmData = 7 : __vm.SelectAlarmData = uuidValueSecondary.TimeGe;
+  uuidValueSecondary.Period == 0 ? __vm.SelectPeriod = 3 : __vm.SelectPeriod = uuidValueSecondary.Period;
+  try {
+    __vm.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
+  } catch (localValue: DynamicValue) {
+    __vm.SelectDevice = [];
+  }
+  var componentInstanceSeptenary = __vm;
+  __vm.editVisible = true;
+  __message.loading(__vm.$t("monitor.loading"), 0.5);
+  setTimeout(function () {
+    componentInstanceSeptenary.EditForm.setFieldsValue({
+      Name: uuidValueSecondary.Name,
+      Describe: uuidValueSecondary.Describe
+    });
+  }, 200);
+}
+function DelTemplateAction(dataValue) {
+  var componentInstanceOctonary = __vm,
+    uuidRecordTertiary: Record<string, DynamicValue> = {
+      Uuid: dataValue
+    };
+  reportTemplateApi.delReportTemplete(uuidRecordTertiary).then(function (responseQuinary?: DynamicValue) {
+    responseQuinary.data.code == 0 ? (componentInstanceOctonary.GetReportTempletes(), __message.success(componentInstanceOctonary.$t("component.systemImageModel.delImageSuccess")), componentInstanceOctonary.addVisible = false) : __message.error(componentInstanceOctonary.$t("component.systemImageModel.delImageFailed"));
+  });
+}
+function GetReportTempletes() {
+  var componentInstanceNonary = __vm;
+  componentInstanceNonary.loading = true;
+  __vm.dataSource = [];
+  reportTemplateApi.getReportTemplete().then(function (responseSenary?: DynamicValue) {
+    componentInstanceNonary.loading = false;
+    responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceNonary.dataSource = [] : componentInstanceNonary.dataSource = responseSenary.data.list);
+  }).finally(function () {
+    componentInstanceNonary.loading = false;
+  });
+}
+function formatDate(itemValue) {
+  return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+}
+const __state: Record<string, DynamicValue> = {
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get textAreValue() {return textAreValue.value;},
+  set textAreValue(v: DynamicValue) {textAreValue.value = v;},
+  get editVisible() {return editVisible.value;},
+  set editVisible(v: DynamicValue) {editVisible.value = v;},
+  get addVisible() {return addVisible.value;},
+  set addVisible(v: DynamicValue) {addVisible.value = v;},
+  get SelectAlarmData() {return SelectAlarmData.value;},
+  set SelectAlarmData(v: DynamicValue) {SelectAlarmData.value = v;},
+  get SelectPeriod() {return SelectPeriod.value;},
+  set SelectPeriod(v: DynamicValue) {SelectPeriod.value = v;},
+  get IsExport() {return IsExport.value;},
+  set IsExport(v: DynamicValue) {IsExport.value = v;},
+  get TimeGeList() {return TimeGeList.value;},
+  set TimeGeList(v: DynamicValue) {TimeGeList.value = v;},
+  get Period() {return Period.value;},
+  set Period(v: DynamicValue) {Period.value = v;},
+  get columns() {return columns.value;},
+  set columns(v: DynamicValue) {columns.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get SelectDevice() {return SelectDevice.value;},
+  set SelectDevice(v: DynamicValue) {SelectDevice.value = v;},
+  get deviceTreeData() {return deviceTreeData.value;},
+  set deviceTreeData(v: DynamicValue) {deviceTreeData.value = v;},
+  get AddForm() {return AddForm;},
+  get EditForm() {return EditForm;},
+  getMonitorTree: getMonitorTree,
+  HandExport: HandExport,
+  AddTemplateAction: AddTemplateAction,
+  EditTempleteAction: EditTempleteAction,
+  goToEdit: goToEdit,
+  DelTemplateAction: DelTemplateAction,
+  GetReportTempletes: GetReportTempletes,
+  formatDate: formatDate
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+messageShowLoad.value = false;
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+textAreValue.value = "";
+editVisible.value = false;
+addVisible.value = false;
+SelectAlarmData.value = 7;
+SelectPeriod.value = 3;
+IsExport.value = false;
+TimeGeList.value = [{
+  value: 1,
+  name: "diyReport.TimeGeOneMin"
+}, {
+  value: 2,
+  name: "diyReport.TimeGeFiveMin"
+}, {
+  value: 3,
+  name: "diyReport.TimeGeTenMin"
+}, {
+  value: 4,
+  name: "diyReport.TimeGeTenFiveMin"
+}, {
+  value: 5,
+  name: "diyReport.TimeGeTenThreeMin"
+}, {
+  value: 6,
+  name: "diyReport.TimeGeTenOneHour"
+}, {
+  value: 7,
+  name: "diyReport.TimeGeTenOneDay"
+}];
+Period.value = [{
+  value: 1,
+  name: "diyReportTemplete.PeriodList.oneDay"
+}, {
+  value: 2,
+  name: "diyReportTemplete.PeriodList.threeDay"
+}, {
+  value: 3,
+  name: "diyReportTemplete.PeriodList.sevenDay"
+}, {
+  value: 4,
+  name: "diyReportTemplete.PeriodList.fivethDay"
+}, {
+  value: 5,
+  name: "diyReportTemplete.PeriodList.onemonth"
+}];
+columns.value = [{
+  slotName: "diyReportTemplete.Name",
+  width: "15%",
+  scopedSlots: {
+    customRender: "Name",
+    title: "diyReportTemplete.Name"
+  },
+  dataIndex: "Name"
+}, {
+  width: "20%",
+  slotName: "diyReportTemplete.Describe",
+  scopedSlots: {
+    customRender: "Describe",
+    title: "diyReportTemplete.Describe"
+  },
+  dataIndex: "Describe"
+}, {
+  slotName: "configComponent.video.TableVideoOpt",
+  width: "20%",
+  scopedSlots: {
+    customRender: "Opt",
+    title: "configComponent.video.TableVideoOpt"
+  }
+}];
+dataSource.value = [];
+SelectDevice.value = [];
+deviceTreeData.value = [];
+__onMounted(function () {
+  __vm.getMonitorTree();
+  __vm.GetReportTempletes();
+});
+__onActivated(function () {
+
+});
+(() => {
+
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/reporting/DiyReportTemplate.css"></style>

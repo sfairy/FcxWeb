@@ -1,24 +1,20 @@
 <template>
+
 <div>
   <a-card style="min-height: 400px">
     <a-space class="operator">
       <a-button type="primary" @click="(event) => { RegisterVisible=true,isEdit=false; }">
-        <a-icon type="plus">
-        </a-icon>
+        <AppIcon name="plus">
+        </AppIcon>
         {{ $t('dataModel.RESTFulData.AddModelData') }}</a-button>
         <a-button type="default" @click="onBlackCLK()">
-          <a-icon type="backward">
-          </a-icon>
+          <AppIcon name="backward">
+          </AppIcon>
           {{ $t('dataModel.opcuaModel.Back') }}</a-button>
         </a-space>
         <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
           <a-table class="ant-table-tbody" :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
-            <template v-for="(item, index) in registerGroupColumns">
-              <template :slot="item.slotName">
-                <span :key="index">
-                  {{ $t(item.slotName) }}</span>
-                </template>
-              </template>
+            <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
               <template #NodeIDDataType="slotScope">
                 <template v-if="1==slotScope">
                   <span>
@@ -113,15 +109,15 @@
                                               <div class="editable-row-operations">
                                                 <span>
                                                   <a @click="edit(slotData)">
-                                                    <a-icon type="edit">
-                                                    </a-icon>
+                                                    <AppIcon name="edit">
+                                                    </AppIcon>
                                                     {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                                   </span>
                                                   <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
-                                                    <a-icon style="color: red" type="question-circle-o" slot="icon">
-                                                    </a-icon>
-                                                    <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                                    </a-icon>
+                                                    <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                    </AppIcon></template>
+                                                    <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                                    </AppIcon>
                                                     <a style="color: #eb2f96">
                                                       {{ $t('dataModel.delete') }}</a>
                                                     </a-popconfirm>
@@ -130,27 +126,27 @@
                                               </a-table>
                                             </a-spin>
                                           </a-card>
-                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :visible="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :open="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                                             <a-spin style="padding: 1px" :spinning="ShowRegisterLoading" tip="Loading...">
-                                              <a-form :form="RegisterForm" layout="vertical" @submit="AddNodeId">
+                                              <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="AddNodeId">
                                                 <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                                 </a-alert>
                                                 <a-row :gutter="16">
                                                   <a-col :span="12">
-                                                    <a-form-item :label="$t('dataModel.opcuaModel.NodeIDName')">
-                                                      <a-input autocomplete="autocomplete" v-decorator="['NodeIDName',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]}]">
+                                                    <a-form-item :name="'NodeIDName'" :rules="[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDName')">
+                                                      <a-input v-model:value="RegisterForm.model['NodeIDName']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col style="display: none" :span="12">
-                                                    <a-form-item :label="$t('dataModel.RESTFulData.NodeIDPath')">
-                                                      <a-input autocomplete="autocomplete" v-decorator="['NodeIDPath',{rules:[{required:false,message:$t('dataModel.opcuaModel.NodeIDPath'),whitespace:true}]}]">
+                                                    <a-form-item :name="'NodeIDPath'" :rules="[{required:false,message:$t('dataModel.opcuaModel.NodeIDPath'),whitespace:true}]" :label="$t('dataModel.RESTFulData.NodeIDPath')">
+                                                      <a-input v-model:value="RegisterForm.model['NodeIDPath']" autocomplete="autocomplete" >
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                   <a-col :span="12">
-                                                    <a-form-item :label="$t('dataModel.opcuaModel.NodeIDDataType')">
-                                                      <a-select class="DataType" autocomplete="autocomplete" v-decorator="['NodeIDDataType',{rules:[{required:true,message:$t('dataModel.opcuaModel.NodeIDDataType'),whitespace:true}]}]">
+                                                    <a-form-item :name="'NodeIDDataType'" :rules="[{required:true,message:$t('dataModel.opcuaModel.NodeIDDataType'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDDataType')">
+                                                      <a-select v-model:value="RegisterForm.model['NodeIDDataType']" class="DataType" autocomplete="autocomplete" >
                                                         <a-select-option value="1">
                                                           Boolean</a-select-option>
                                                           <a-select-option value="3">
@@ -177,8 +173,8 @@
                                                                           </a-form-item>
                                                                         </a-col>
                                                                         <a-col :span="12">
-                                                                          <a-form-item :label="$t('dataModel.opcuaModel.NodeIDAccessLevel')">
-                                                                            <a-select class="DataType" autocomplete="autocomplete" v-decorator="['NodeIDAccessLevel',{rules:[{required:true,message:$t('dataModel.opcuaModel.NodeIDAccessLevel'),whitespace:true}]}]">
+                                                                          <a-form-item :name="'NodeIDAccessLevel'" :rules="[{required:true,message:$t('dataModel.opcuaModel.NodeIDAccessLevel'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDAccessLevel')">
+                                                                            <a-select v-model:value="RegisterForm.model['NodeIDAccessLevel']" class="DataType" autocomplete="autocomplete" >
                                                                               <a-select-option value="ReadOnly">
                                                                                 ReadOnly</a-select-option>
                                                                                 <a-select-option value="ReadWrite">
@@ -189,31 +185,31 @@
                                                                                 </a-form-item>
                                                                               </a-col>
                                                                               <a-col :span="12">
-                                                                                <a-form-item :label="$t('dataModel.modbusModel.ConversionExpression')">
+                                                                                <a-form-item :name="'ConversionExpression'" :rules="[{required:false,message:$t('dataModel.modbusModel.ConversionExpression')}]" :label="$t('dataModel.modbusModel.ConversionExpression')">
                                                                                   <a-tooltip placement="top">
-                                                                                    <template slot="title">
+                                                                                    <template #title>
                                                                                       <span>
                                                                                         {{ $t('dataModel.modbusModel.ConversionExpressionTips') }}</span>
                                                                                       </template>
-                                                                                      <a-input autocomplete="autocomplete" v-decorator="['ConversionExpression',{rules:[{required:false,message:$t('dataModel.modbusModel.ConversionExpression')}]}]">
+                                                                                      <a-input v-model:value="RegisterForm.model['ConversionExpression']" autocomplete="autocomplete" >
                                                                                       </a-input>
                                                                                     </a-tooltip>
                                                                                   </a-form-item>
                                                                                 </a-col>
                                                                                 <a-col :span="12">
-                                                                                  <a-form-item :label="$t('dataModel.editData.dataUnit')">
-                                                                                    <a-input autocomplete="autocomplete" v-decorator="['dataUnit',{rules:[{required:false,message:$t('dataModel.editData.dataUnit')}]}]">
+                                                                                  <a-form-item :name="'dataUnit'" :rules="[{required:false,message:$t('dataModel.editData.dataUnit')}]" :label="$t('dataModel.editData.dataUnit')">
+                                                                                    <a-input v-model:value="RegisterForm.model['dataUnit']" autocomplete="autocomplete" >
                                                                                     </a-input>
                                                                                   </a-form-item>
                                                                                 </a-col>
                                                                                 <a-col :span="12">
-                                                                                  <a-form-item :label="$t('dataModel.editData.dataAlarm')">
+                                                                                  <a-form-item :name="'dataAlarm'" :rules="[{required:true,message:$t('dataModel.editData.dataAlarm')}]" :label="$t('dataModel.editData.dataAlarm')">
                                                                                     <a-tooltip placement="top">
-                                                                                      <template slot="title">
+                                                                                      <template #title>
                                                                                         <span>
                                                                                           {{ $t('dataModel.editData.dataAlarmTips') }}</span>
                                                                                         </template>
-                                                                                        <a-select autocomplete="autocomplete" v-decorator="['dataAlarm',{rules:[{required:true,message:$t('dataModel.editData.dataAlarm')}]}]" @change="alarmCharge">
+                                                                                        <a-select v-model:value="RegisterForm.model['dataAlarm']" autocomplete="autocomplete"  @change="alarmCharge">
                                                                                           <a-select-option value="1">
                                                                                             {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                                                                             <a-select-option value="0">
@@ -224,8 +220,8 @@
                                                                                       </a-col>
                                                                                       <template v-if="!(alarmStatus)">
                                                                                         <a-col :span="12">
-                                                                                          <a-form-item :label="$t('dataModel.editData.dataRecord')">
-                                                                                            <a-select autocomplete="autocomplete" v-decorator="['dataRecord',{rules:[{required:true,message:$t('dataModel.editData.dataRecord')}]}]" @change="recordCharge">
+                                                                                          <a-form-item :name="'dataRecord'" :rules="[{required:true,message:$t('dataModel.editData.dataRecord')}]" :label="$t('dataModel.editData.dataRecord')">
+                                                                                            <a-select v-model:value="RegisterForm.model['dataRecord']" autocomplete="autocomplete"  @change="recordCharge">
                                                                                               <a-select-option value="1" selectd="">
                                                                                                 {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                                                                                 <a-select-option value="0">
@@ -237,8 +233,8 @@
                                                                                           <template v-if="alarmStatus">
                                                                                             <div>
                                                                                               <a-col :span="12">
-                                                                                                <a-form-item :label="$t('dataModel.AlarmLevel')">
-                                                                                                  <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
+                                                                                                <a-form-item :name="'AlarmLevel'" :rules="[{required:true,message:$t('dataModel.AlarmLevel')}]" :label="$t('dataModel.AlarmLevel')">
+                                                                                                  <a-select v-model:value="RegisterForm.model['AlarmLevel']" autocomplete="autocomplete" >
                                                                                                     <a-select-option value="0">
                                                                                                       {{ $t('dataModel.alarm.Tips') }}</a-select-option>
                                                                                                       <a-select-option value="1">
@@ -253,14 +249,14 @@
                                                                                                           </a-form-item>
                                                                                                         </a-col>
                                                                                                         <a-col :span="12">
-                                                                                                          <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
-                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['AlarmMessage',{rules:[{required:true,message:$t('dataModel.editData.AlarmMessage')}]}]">
+                                                                                                          <a-form-item :name="'AlarmMessage'" :rules="[{required:true,message:$t('dataModel.editData.AlarmMessage')}]" :label="$t('dataModel.editData.AlarmMessage')">
+                                                                                                            <a-input v-model:value="RegisterForm.model['AlarmMessage']" autocomplete="autocomplete" >
                                                                                                             </a-input>
                                                                                                           </a-form-item>
                                                                                                         </a-col>
                                                                                                         <a-col :span="12">
-                                                                                                          <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
-                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['AlarmClearMessage',{rules:[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]}]">
+                                                                                                          <a-form-item :name="'AlarmClearMessage'" :rules="[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]" :label="$t('dataModel.editData.AlarmClearMessage')">
+                                                                                                            <a-input v-model:value="RegisterForm.model['AlarmClearMessage']" autocomplete="autocomplete" >
                                                                                                             </a-input>
                                                                                                           </a-form-item>
                                                                                                         </a-col>
@@ -270,8 +266,8 @@
                                                                                                       <div>
                                                                                                         <template v-if="recordStatus">
                                                                                                           <a-col :span="12">
-                                                                                                            <a-form-item :label="$t('dataModel.dataRecordType')">
-                                                                                                              <a-select autocomplete="autocomplete" v-decorator="['dataRecordType',{rules:[{required:true,message:$t('dataModel.dataRecordType')}],initialValue:'0'}]" @change="chargeDataRecordType">
+                                                                                                            <a-form-item :name="'dataRecordType'" :rules="[{required:true,message:$t('dataModel.dataRecordType')}]" :label="$t('dataModel.dataRecordType')">
+                                                                                                              <a-select v-model:value="RegisterForm.model['dataRecordType']" autocomplete="autocomplete"  @change="chargeDataRecordType">
                                                                                                                 <a-select-option value="1">
                                                                                                                   {{ $t('dataModel.dataRecordTimely') }}</a-select-option>
                                                                                                                   <a-select-option value="0">
@@ -286,16 +282,16 @@
                                                                                                                 </template>
                                                                                                                 <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                                   <a-col :span="12">
-                                                                                                                    <a-form-item :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                                      <a-input style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordChargeValue',{rules:[{required:true,message:$t('dataModel.dataRecordChargeValue')}]}]">
+                                                                                                                    <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
+                                                                                                                      <a-input v-model:value="RegisterForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                                                                       </a-input>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
                                                                                                                 </template>
                                                                                                                 <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                                   <a-col :span="12">
-                                                                                                                    <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                                      <a-input-number style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordTime',{rules:[{required:true,message:$t('dataModel.editData.dataRecordTime')}]}]">
+                                                                                                                    <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
+                                                                                                                      <a-input-number v-model:value="RegisterForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                                                                       </a-input-number>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
@@ -305,8 +301,8 @@
                                                                                                           </a-row>
                                                                                                           <a-row :gutter="16">
                                                                                                             <a-col :span="24">
-                                                                                                              <a-form-item :label="$t('dataModel.opcuaModel.NodeIDDec')">
-                                                                                                                <a-textarea autocomplete="autocomplete" v-decorator="['NodeIDDec',{rules:[{required:false,message:$t('dataModel.opcuaModel.NodeIDDec'),whitespace:true}]}]">
+                                                                                                              <a-form-item :name="'NodeIDDec'" :rules="[{required:false,message:$t('dataModel.opcuaModel.NodeIDDec'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDDec')">
+                                                                                                                <a-textarea v-model:value="RegisterForm.model['NodeIDDec']" autocomplete="autocomplete" >
                                                                                                                 </a-textarea>
                                                                                                               </a-form-item>
                                                                                                             </a-col>
@@ -327,267 +323,377 @@
                                                                                                             </div>
                                                                                                           </a-drawer>
                                                                                                         </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { toArray } from "@/utils/common/collection";
 import * as restfulApi from "@/api/services/RestfulApi";
-var itemList: any[] = [];
-export default defineLooseComponent({
-  name: "RESTFulDataList",
-  data: function(this: any) {
-    return {
-      isEdit: false,
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      DataRecordType: 0,
-      registerGroupListTable: true,
-      error: "",
-      NodeIDAccessLevel: [],
-      ShowRegisterLoading: false,
-      alarmStatus: 0,
-      recordStatus: 0,
-      EditForm: this.$form.createForm(this),
-      RegisterForm: this.$form.createForm(this),
-      selectDataTableUuid: [],
-      rowSelection: {
-        onSelect: this.onDataTableSelect,
-        onSelectAll: this.onDataTableSelectAll
-      },
-      RegisterVisible: false,
-      editVisible: false,
-      messageShowLoad: false,
-      RegisterMessageShowLoad: false,
-      registerGroupColumns: [{
-        slotName: this.$t("dataModel.opcuaModel.NodeIDName"),
-        scopedSlots: {
-          customRender: "name",
-          title: this.$t("dataModel.opcuaModel.NodeIDName")
-        },
-        width: "15%",
-        dataIndex: "name"
-      }, {
-        slotName: this.$t("dataModel.RESTFulData.NodeIDPath"),
-        scopedSlots: {
-          customRender: "uuid",
-          title: this.$t("dataModel.RESTFulData.NodeIDPath")
-        },
-        width: "20%",
-        align: "left",
-        dataIndex: "uuid"
-      }, {
-        slotName: this.$t("dataModel.opcuaModel.NodeIDDataType"),
-        scopedSlots: {
-          customRender: "NodeIDDataType",
-          title: this.$t("dataModel.opcuaModel.NodeIDDataType")
-        },
-        width: "10%",
-        align: "center",
-        dataIndex: "type"
-      }, {
-        slotName: this.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
-        scopedSlots: {
-          customRender: "NodeIDAccessLevel",
-          title: this.$t("dataModel.opcuaModel.NodeIDAccessLevel")
-        },
-        width: "15%",
-        align: "center",
-        dataIndex: "auth"
-      }, {
-        title: this.$t("dataModel.modelTableOpt"),
-        width: "15%",
-        scopedSlots: {
-          customRender: "action"
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "RESTFulDataList" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+var itemList: DynamicValue[] = [];
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_RegisterForm = __ref(null);
+const __form_ref_EditForm = __ref(null);
+const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const isEdit = __ref(undefined);
+const pagination = __ref(undefined);
+const DataRecordType = __ref(undefined);
+const registerGroupListTable = __ref(undefined);
+const error = __ref(undefined);
+const NodeIDAccessLevel = __ref(undefined);
+const ShowRegisterLoading = __ref(undefined);
+const alarmStatus = __ref(undefined);
+const recordStatus = __ref(undefined);
+const selectDataTableUuid = __ref(undefined);
+const rowSelection = __ref(undefined);
+const RegisterVisible = __ref(undefined);
+const editVisible = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const RegisterMessageShowLoad = __ref(undefined);
+const registerGroupColumns = __ref(undefined);
+const dataSource = __ref(undefined);
+const registerGroupDataSource = __ref(undefined);
+const selectedRows = __ref(undefined);
+function isSpec(fieldValueSecondary) {
+  return /[~!@#$%^&*<>|'-]/gi.test(fieldValueSecondary);
+}
+function isValidateTxtNonSpec(itemValue, charAtValue, currentValue) {
+  if (null != charAtValue && "" !== charAtValue) {
+    var charAtValueSecondary = charAtValue.charAt(0);
+    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : currentValue();
+  } else currentValue();
+}
+function chargeDataRecordType(fieldValue) {
+  __vm.DataRecordType = parseInt(fieldValue);
+}
+function onClose() {
+  __vm.RegisterVisible = false;
+}
+function edit(recordData) {
+  var componentInstance = __vm;
+  __vm.isEdit = true;
+  __vm.RegisterVisible = true;
+  __vm.editingKey = recordData.uuid;
+  __vm.alarmStatus = recordData.alarm;
+  __vm.recordStatus = recordData.record;
+  __vm.ShowRegisterLoading = true;
+  __vm.DataRecordType = recordData.RecordType;
+  recordData.recordInterval == 0 && (recordData.recordInterval = 1);
+  setTimeout(function () {
+    componentInstance.RegisterForm.setFieldsValue({
+      NodeIDName: recordData.name,
+      NodeIDPath: recordData.NodeIDPath,
+      NodeIDDataType: recordData.type,
+      NodeIDAccessLevel: recordData.auth,
+      dataUnit: recordData.unit,
+      ConversionExpression: recordData.conversionExpression
+    });
+    recordData.alarm == 1 ? componentInstance.RegisterForm.setFieldsValue({
+      dataAlarm: recordData.alarm.toString(),
+      AlarmLevel: recordData.alarmLevel.toString(),
+      dataRecord: recordData.record.toString(),
+      AlarmMessage: recordData.AlarmMessage,
+      AlarmClearMessage: recordData.AlarmClearMessage
+    }) : recordData.record == 1 ? componentInstance.RegisterForm.setFieldsValue({
+      dataAlarm: recordData.alarm.toString(),
+      dataRecord: recordData.record.toString(),
+      dataRecordType: recordData.RecordType.toString(),
+      dataRecordChargeValue: recordData.RecordDataCharge.toString(),
+      dataRecordTime: recordData.recordInterval.toString()
+    }) : componentInstance.RegisterForm.setFieldsValue({
+      dataRecord: recordData.record.toString(),
+      dataAlarm: recordData.alarm.toString()
+    });
+    componentInstance.ShowRegisterLoading = false;
+  }, 500);
+  __vm.editVisible = true;
+}
+function save() {
+  var componentInstanceSecondary = __vm;
+  __vm.RegisterForm.validateFields(function (entryValue?: DynamicValue) {
+    if (!entryValue) {
+      var uuidRecord: Record<string, DynamicValue> = {
+        uuid: componentInstanceSecondary.editingKey,
+        muid: componentInstanceSecondary.$route.params.uid,
+        data: {
+          name: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDName"),
+          NodeIDPath: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDPath"),
+          auth: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+          type: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDDataType"),
+          unit: componentInstanceSecondary.RegisterForm.getFieldValue("dataUnit"),
+          conversionExpression: componentInstanceSecondary.RegisterForm.getFieldValue("ConversionExpression"),
+          alarm: parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataAlarm")),
+          record: parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecord")),
+          Description: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDDec")
         }
-      }],
-      dataSource: itemList,
-      registerGroupDataSource: [],
-      selectedRows: []
-    };
-  },
-  created: function(this: any) {
-    this.RESTFulDataList();
-    this.registerGroupListTable = true;
-  },
-  activated: function(this: any) {},
-  mounted: function(this: any) {},
-  computed: {},
-  authorize: {
-    deleteRecord: "delete"
-  },
-  methods: {
-    isSpec: function(this: any, fieldValueSecondary?: any) {
-      return /[~!@#$%^&*<>|'-]/gi.test(fieldValueSecondary);
-    },
-    isValidateTxtNonSpec: function(this: any, itemValue?: any, charAtValue?: any, currentValue?: any) {
-      if (null != charAtValue && "" !== charAtValue) {
-        var charAtValueSecondary = charAtValue.charAt(0);
-        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : currentValue();
-      } else currentValue();
-    },
-    chargeDataRecordType: function(this: any, fieldValue?: any) {
-      this.DataRecordType = parseInt(fieldValue);
-    },
-    onClose: function(this: any) {
-      this.RegisterVisible = false;
-    },
-    edit: function(this: any, recordData?: any) {
-      var componentInstance = this;
-      this.isEdit = true;
-      this.RegisterVisible = true;
-      this.editingKey = recordData.uuid;
-      this.alarmStatus = recordData.alarm;
-      this.recordStatus = recordData.record;
-      this.ShowRegisterLoading = true;
-      this.DataRecordType = recordData.RecordType;
-      recordData.recordInterval == 0 && (recordData.recordInterval = 1);
-      setTimeout(function(this: any) {
-        componentInstance.RegisterForm.setFieldsValue({
-          NodeIDName: recordData.name,
-          NodeIDPath: recordData.NodeIDPath,
-          NodeIDDataType: recordData.type,
-          NodeIDAccessLevel: recordData.auth,
-          dataUnit: recordData.unit,
-          ConversionExpression: recordData.conversionExpression
-        });
-        recordData.alarm == 1 ? componentInstance.RegisterForm.setFieldsValue({
-          dataAlarm: recordData.alarm.toString(),
-          AlarmLevel: recordData.alarmLevel.toString(),
-          dataRecord: recordData.record.toString(),
-          AlarmMessage: recordData.AlarmMessage,
-          AlarmClearMessage: recordData.AlarmClearMessage
-        }) : recordData.record == 1 ? componentInstance.RegisterForm.setFieldsValue({
-          dataAlarm: recordData.alarm.toString(),
-          dataRecord: recordData.record.toString(),
-          dataRecordType: recordData.RecordType.toString(),
-          dataRecordChargeValue: recordData.RecordDataCharge.toString(),
-          dataRecordTime: recordData.recordInterval.toString()
-        }) : componentInstance.RegisterForm.setFieldsValue({
-          dataRecord: recordData.record.toString(),
-          dataAlarm: recordData.alarm.toString()
-        });
-        componentInstance.ShowRegisterLoading = false;
-      }, 500);
-      this.editVisible = true;
-    },
-    save: function(this: any) {
-      var componentInstanceSecondary = this;
-      this.RegisterForm.validateFields(function(this: any, entryValue?: any) {
-        if (!entryValue) {
-          var uuidRecord: Record<string, any> = {
-            uuid: componentInstanceSecondary.editingKey,
-            muid: componentInstanceSecondary.$route.params.uid,
-            data: {
-              name: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDName"),
-              NodeIDPath: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDPath"),
-              auth: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-              type: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDDataType"),
-              unit: componentInstanceSecondary.RegisterForm.getFieldValue("dataUnit"),
-              conversionExpression: componentInstanceSecondary.RegisterForm.getFieldValue("ConversionExpression"),
-              alarm: parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataAlarm")),
-              record: parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecord")),
-              Description: componentInstanceSecondary.RegisterForm.getFieldValue("NodeIDDec")
-            }
-          };
-          uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmClearMessage"));
-          uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-          var localValue = componentInstanceSecondary;
-          restfulApi.editrestfulData(uuidRecord).then(function(this: any, response?: any) {
-            if (response.data.code == 2002) {
-              var computedValue = toConsumableArray(localValue.registerGroupDataSource),
-                memberValue = computedValue.filter(function(this: any, entryItem?: any) {
-                  return localValue.editingKey === entryItem.uuid;
-                })[0];
-              memberValue && (memberValue.name = localValue.RegisterForm.getFieldValue("NodeIDName"), memberValue.NodeIDPath = localValue.RegisterForm.getFieldValue("NodeIDPath"), memberValue.auth = localValue.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = localValue.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = localValue.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = localValue.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(localValue.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(localValue.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = localValue.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = localValue.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(localValue.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(localValue.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(localValue.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = localValue.RegisterForm.getFieldValue("dataRecordChargeValue") ? localValue.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.registerGroupDataSource = computedValue);
-              localValue.$message.success(localValue.$t("dataModel.saveSuccess"));
-              localValue.RegisterVisible = false;
-            } else response.data.code == 2001 ? localValue.$message.error(localValue.$t("dataModel.RESTFulData.RegisterExist")) : localValue.$message.error(localValue.$t("dataModel.saveFailed"));
-          });
-        }
-      });
-    },
-    RESTFulDataList: function(this: any) {
-      this.messageShowLoad = true;
-      var muidRecord: Record<string, any> = {
-        muid: this.$route.params.uid
       };
-      this.RegisterVisible = false;
-      var componentInstanceTertiary = this;
-      componentInstanceTertiary.registerGroupDataSource = [];
-      restfulApi.getrestfulDataList(muidRecord).then(function(this: any, responseSecondary?: any) {
-        componentInstanceTertiary.messageShowLoad = false;
-        responseSecondary.data.code == 0 && (componentInstanceTertiary.registerGroupDataSource = responseSecondary.data.list);
-      }).catch(function(this: any) {
-        componentInstanceTertiary.messageShowLoad = false;
-        componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("loginPage.serverError"), 3);
+      uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmClearMessage"));
+      uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
+      var localValue = componentInstanceSecondary;
+      restfulApi.editrestfulData(uuidRecord).then(function (response?: DynamicValue) {
+        if (response.data.code == 2002) {
+          var computedValue = toArray(localValue.registerGroupDataSource),
+            memberValue = computedValue.filter(function (entryItem?: DynamicValue) {
+              return localValue.editingKey === entryItem.uuid;
+            })[0];
+          memberValue && (memberValue.name = localValue.RegisterForm.getFieldValue("NodeIDName"), memberValue.NodeIDPath = localValue.RegisterForm.getFieldValue("NodeIDPath"), memberValue.auth = localValue.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = localValue.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = localValue.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = localValue.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(localValue.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(localValue.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = localValue.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = localValue.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(localValue.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(localValue.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(localValue.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = localValue.RegisterForm.getFieldValue("dataRecordChargeValue") ? localValue.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.registerGroupDataSource = computedValue);
+          __message.success(localValue.$t("dataModel.saveSuccess"));
+          localValue.RegisterVisible = false;
+        } else response.data.code == 2001 ? __message.error(localValue.$t("dataModel.RESTFulData.RegisterExist")) : __message.error(localValue.$t("dataModel.saveFailed"));
       });
-    },
-    AddNodeId: function(this: any) {
-      var componentInstanceQuaternary = this;
-      this.RegisterForm.validateFields(function(this: any, dataValue?: any) {
-        if (!dataValue) {
-          componentInstanceQuaternary.messageShowLoad = true;
-          var muidRecordSecondary: Record<string, any> = {
-            muid: componentInstanceQuaternary.$route.params.uid,
-            modeltype: 3,
-            name: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDName"),
-            NodeIDPath: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDPath"),
-            auth: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-            type: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDataType"),
-            unit: componentInstanceQuaternary.RegisterForm.getFieldValue("dataUnit"),
-            conversionExpression: componentInstanceQuaternary.RegisterForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataAlarm")),
-            alarmLevel: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")),
-            AlarmMessage: componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"),
-            AlarmClearMessage: componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"),
-            record: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecord")),
-            RecordType: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")) : 0,
-            recordInterval: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")) : 0,
-            RecordDataCharge: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
-            Description: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDec")
-          };
-          componentInstanceQuaternary.RegisterVisible = false;
-          var currentValueSecondary = componentInstanceQuaternary;
-          restfulApi.addrestfulData(muidRecordSecondary).then(function(this: any, responseTertiary?: any) {
-            currentValueSecondary.messageShowLoad = false;
-            responseTertiary.data.code == 2002 ? (currentValueSecondary.RESTFulDataList(), currentValueSecondary.$message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.RESTFulData.RegisterExist")) : currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.saveFailed"));
-          }).catch(function(this: any) {
-            currentValueSecondary.messageShowLoad = false;
-            currentValueSecondary.$message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
-          });
-        }
-      });
-    },
-    deleteRecord: function(this: any, optionValue?: any, inputValue?: any) {
-      var componentInstanceQuinary = this,
-        uuidRecordSecondary: Record<string, any> = {
-          uuid: optionValue,
-          muid: inputValue
-        };
-      restfulApi.delrestfulData(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
-        responseQuaternary.data.code == 200 ? (componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("dataModel.deleteSuccess")), componentInstanceQuinary.RESTFulDataList()) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("dataModel.deleteFailed"));
-      });
-    },
-    onBlackCLK: function(this: any) {
-      this.$router.push("/DeviceModel/RestFulModel");
-    },
-    alarmCharge: function(this: any, resultValue?: any) {
-      this.alarmStatus = parseInt(resultValue);
-      var componentInstanceSenary = this;
-      this.$nextTick(function(this: any) {
-        componentInstanceSenary.RegisterForm.setFieldsValue({
-          AlarmLevel: "0"
-        });
-      });
-    },
-    recordCharge: function(this: any, selectedValue?: any) {
-      this.recordStatus = parseInt(selectedValue);
     }
+  });
+}
+function RESTFulDataList() {
+  __vm.messageShowLoad = true;
+  var muidRecord: Record<string, DynamicValue> = {
+    muid: __vm.$route.params.uid
+  };
+  __vm.RegisterVisible = false;
+  var componentInstanceTertiary = __vm;
+  componentInstanceTertiary.registerGroupDataSource = [];
+  restfulApi.getrestfulDataList(muidRecord).then(function (responseSecondary?: DynamicValue) {
+    componentInstanceTertiary.messageShowLoad = false;
+    responseSecondary.data.code == 0 && (componentInstanceTertiary.registerGroupDataSource = responseSecondary.data.list);
+  }).catch(function () {
+    componentInstanceTertiary.messageShowLoad = false;
+    __message.error(componentInstanceTertiary.$t("loginPage.serverError"), 3);
+  });
+}
+function AddNodeId() {
+  var componentInstanceQuaternary = __vm;
+  __vm.RegisterForm.validateFields(function (dataValue?: DynamicValue) {
+    if (!dataValue) {
+      componentInstanceQuaternary.messageShowLoad = true;
+      var muidRecordSecondary: Record<string, DynamicValue> = {
+        muid: componentInstanceQuaternary.$route.params.uid,
+        modeltype: 3,
+        name: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDName"),
+        NodeIDPath: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDPath"),
+        auth: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+        type: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDataType"),
+        unit: componentInstanceQuaternary.RegisterForm.getFieldValue("dataUnit"),
+        conversionExpression: componentInstanceQuaternary.RegisterForm.getFieldValue("ConversionExpression"),
+        alarm: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataAlarm")),
+        alarmLevel: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")),
+        AlarmMessage: componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"),
+        AlarmClearMessage: componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"),
+        record: parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecord")),
+        RecordType: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")) : 0,
+        recordInterval: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")) : 0,
+        RecordDataCharge: componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
+        Description: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDec")
+      };
+      componentInstanceQuaternary.RegisterVisible = false;
+      var currentValueSecondary = componentInstanceQuaternary;
+      restfulApi.addrestfulData(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
+        currentValueSecondary.messageShowLoad = false;
+        responseTertiary.data.code == 2002 ? (currentValueSecondary.RESTFulDataList(), __message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueSecondary.$t("dataModel.RESTFulData.RegisterExist")) : __message.error(currentValueSecondary.$t("dataModel.saveFailed"));
+      }).catch(function () {
+        currentValueSecondary.messageShowLoad = false;
+        __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
+      });
+    }
+  });
+}
+function deleteRecord(optionValue, inputValue) {
+  var componentInstanceQuinary = __vm,
+    uuidRecordSecondary: Record<string, DynamicValue> = {
+      uuid: optionValue,
+      muid: inputValue
+    };
+  restfulApi.delrestfulData(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
+    responseQuaternary.data.code == 200 ? (__message.success(componentInstanceQuinary.$t("dataModel.deleteSuccess")), componentInstanceQuinary.RESTFulDataList()) : __message.error(componentInstanceQuinary.$t("dataModel.deleteFailed"));
+  });
+}
+function onBlackCLK() {
+  __vm.$router.push("/DeviceModel/RestFulModel");
+}
+function alarmCharge(resultValue) {
+  __vm.alarmStatus = parseInt(resultValue);
+  var componentInstanceSenary = __vm;
+  __nextTick(function () {
+    componentInstanceSenary.RegisterForm.setFieldsValue({
+      AlarmLevel: "0"
+    });
+  });
+}
+function recordCharge(selectedValue) {
+  __vm.recordStatus = parseInt(selectedValue);
+}
+const __state: Record<string, DynamicValue> = {
+  get isEdit() {return isEdit.value;},
+  set isEdit(v: DynamicValue) {isEdit.value = v;},
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get DataRecordType() {return DataRecordType.value;},
+  set DataRecordType(v: DynamicValue) {DataRecordType.value = v;},
+  get registerGroupListTable() {return registerGroupListTable.value;},
+  set registerGroupListTable(v: DynamicValue) {registerGroupListTable.value = v;},
+  get error() {return error.value;},
+  set error(v: DynamicValue) {error.value = v;},
+  get NodeIDAccessLevel() {return NodeIDAccessLevel.value;},
+  set NodeIDAccessLevel(v: DynamicValue) {NodeIDAccessLevel.value = v;},
+  get ShowRegisterLoading() {return ShowRegisterLoading.value;},
+  set ShowRegisterLoading(v: DynamicValue) {ShowRegisterLoading.value = v;},
+  get alarmStatus() {return alarmStatus.value;},
+  set alarmStatus(v: DynamicValue) {alarmStatus.value = v;},
+  get recordStatus() {return recordStatus.value;},
+  set recordStatus(v: DynamicValue) {recordStatus.value = v;},
+  get selectDataTableUuid() {return selectDataTableUuid.value;},
+  set selectDataTableUuid(v: DynamicValue) {selectDataTableUuid.value = v;},
+  get rowSelection() {return rowSelection.value;},
+  set rowSelection(v: DynamicValue) {rowSelection.value = v;},
+  get RegisterVisible() {return RegisterVisible.value;},
+  set RegisterVisible(v: DynamicValue) {RegisterVisible.value = v;},
+  get editVisible() {return editVisible.value;},
+  set editVisible(v: DynamicValue) {editVisible.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get RegisterMessageShowLoad() {return RegisterMessageShowLoad.value;},
+  set RegisterMessageShowLoad(v: DynamicValue) {RegisterMessageShowLoad.value = v;},
+  get registerGroupColumns() {return registerGroupColumns.value;},
+  set registerGroupColumns(v: DynamicValue) {registerGroupColumns.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get registerGroupDataSource() {return registerGroupDataSource.value;},
+  set registerGroupDataSource(v: DynamicValue) {registerGroupDataSource.value = v;},
+  get selectedRows() {return selectedRows.value;},
+  set selectedRows(v: DynamicValue) {selectedRows.value = v;},
+  get RegisterForm() {return RegisterForm;},
+  get EditForm() {return EditForm;},
+  isSpec: isSpec,
+  isValidateTxtNonSpec: isValidateTxtNonSpec,
+  chargeDataRecordType: chargeDataRecordType,
+  onClose: onClose,
+  edit: edit,
+  save: save,
+  RESTFulDataList: RESTFulDataList,
+  AddNodeId: AddNodeId,
+  deleteRecord: deleteRecord,
+  onBlackCLK: onBlackCLK,
+  alarmCharge: alarmCharge,
+  recordCharge: recordCharge
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+isEdit.value = false;
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+DataRecordType.value = 0;
+registerGroupListTable.value = true;
+error.value = "";
+NodeIDAccessLevel.value = [];
+ShowRegisterLoading.value = false;
+alarmStatus.value = 0;
+recordStatus.value = 0;
+selectDataTableUuid.value = [];
+rowSelection.value = {
+  onSelect: __vm.onDataTableSelect,
+  onSelectAll: __vm.onDataTableSelectAll
+};
+RegisterVisible.value = false;
+editVisible.value = false;
+messageShowLoad.value = false;
+RegisterMessageShowLoad.value = false;
+registerGroupColumns.value = [{
+  slotName: __vm.$t("dataModel.opcuaModel.NodeIDName"),
+  scopedSlots: {
+    customRender: "name",
+    title: __vm.$t("dataModel.opcuaModel.NodeIDName")
+  },
+  width: "15%",
+  dataIndex: "name"
+}, {
+  slotName: __vm.$t("dataModel.RESTFulData.NodeIDPath"),
+  scopedSlots: {
+    customRender: "uuid",
+    title: __vm.$t("dataModel.RESTFulData.NodeIDPath")
+  },
+  width: "20%",
+  align: "left",
+  dataIndex: "uuid"
+}, {
+  slotName: __vm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  scopedSlots: {
+    customRender: "NodeIDDataType",
+    title: __vm.$t("dataModel.opcuaModel.NodeIDDataType")
+  },
+  width: "10%",
+  align: "center",
+  dataIndex: "type"
+}, {
+  slotName: __vm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  scopedSlots: {
+    customRender: "NodeIDAccessLevel",
+    title: __vm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+  },
+  width: "15%",
+  align: "center",
+  dataIndex: "auth"
+}, {
+  title: __vm.$t("dataModel.modelTableOpt"),
+  width: "15%",
+  scopedSlots: {
+    customRender: "action"
+  }
+}];
+dataSource.value = itemList;
+registerGroupDataSource.value = [];
+selectedRows.value = [];
+(RegisterForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "dataRecordType": '0' });
+__onMounted(function () {
+
+});
+__onActivated(function () {
+
+});
+(() => {
+  __vm.RESTFulDataList();
+  __vm.registerGroupListTable = true;
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/device/RestfulData.css"></style>

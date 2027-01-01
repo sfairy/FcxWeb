@@ -1,30 +1,30 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module 95ad from chunk-9d01ef58.
 // Extracted shared module 95ad
+import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
-function iec61850ModelAdd2(itemValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelAdd2(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELADD, request.httpMethods.POST, itemValue);
 }
-function iec61850ModelDel2(fieldValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelDel2(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELDEL, request.httpMethods.POST, fieldValue);
 }
-function iec61850ModelEdit2(dataValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelEdit2(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELEDIT, request.httpMethods.POST, dataValue);
 }
-function iec61850ModelList2(inputValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelList2(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELLIST, request.httpMethods.POST, inputValue);
 }
-function iec61850ModelNodeIDAdd2(selectedValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelNodeIDAdd2(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDADD, request.httpMethods.POST, selectedValue);
 }
-function iec61850ModelNodeIDDel2(rowValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelNodeIDDel2(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDDEL, request.httpMethods.POST, rowValue);
 }
-function iec61850ModelNodeIDEdit2(fieldValueTertiary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelNodeIDEdit2(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDEDIT, request.httpMethods.POST, fieldValueTertiary);
 }
-function iec61850ModelNodeIDList2(fieldValueQuinary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function iec61850ModelNodeIDList2(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELNODEIDLIST, request.httpMethods.POST, fieldValueQuinary);
 }
 export { iec61850ModelAdd2 as iec61850ModelAdd };

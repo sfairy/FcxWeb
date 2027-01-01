@@ -1,9 +1,9 @@
-// any-boundary: restored decompiled module surface
 // Scene options normalization helpers (semantic replacement for webpack module b20c).
-export function normalizeScene(scene?: any) {
+import type { DynamicValue } from "@/types/dynamic";
+export function normalizeScene(scene?: DynamicValue) {
   return scene || {};
 }
-export function resolveScene(scene?: any) {
+export function resolveScene(scene?: DynamicValue) {
   return scene || {};
 }
 export default {

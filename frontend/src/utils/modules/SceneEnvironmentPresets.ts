@@ -1,7 +1,7 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module 6aea from chunk-21f27fea.
 // Extracted shared module 6aea
 
+import type { DynamicValue } from "@/types/dynamic";
 function createDefaultSceneGrid() {
   return {
     size: 260,
@@ -37,8 +37,8 @@ function createDefaultSceneGrid() {
     }
   };
 }
-function createSceneGridPreset(fieldValue?: any, itemValue?: any) {
-  var  sizeRecord: any = {
+function createSceneGridPreset(fieldValue?: DynamicValue, itemValue?: DynamicValue) {
+  var sizeRecord: DynamicValue = {
       size: 260,
       divisions: 100,
       colorCenterLine: "#74d9ef",
@@ -70,18 +70,18 @@ function createSceneGridPreset(fieldValue?: any, itemValue?: any) {
         directionalColor: "#ffffff",
         directionalIntensity: 0.9
       }
-    }, 
-    selectedValue: any = itemValue || {}, 
-    mergedObject: any = Object.assign({}, sizeRecord, fieldValue || {}), 
-    selectedValueSecondary: any = selectedValue.gridSize === 100 || selectedValue.size === 100, 
-    selectedValueTertiary: any = selectedValue.gridDivisions === 50 || selectedValue.divisions === 50, 
-    selectedValueQuaternary: any = "#cfd9d3" === selectedValue.gridColorGrid || "#cfd9d3" === selectedValue.colorGrid || "#dbe2df" === selectedValue.gridColorGrid || "#dbe2df" === selectedValue.colorGrid || "#cccccc" === selectedValue.gridColorGrid || "#cccccc" === selectedValue.colorGrid, 
-    selectedValueQuinary: any = "#b8c3bd" === selectedValue.gridColorCenterLine || "#b8c3bd" === selectedValue.colorCenterLine || "#c8d1ce" === selectedValue.gridColorCenterLine || "#c8d1ce" === selectedValue.colorCenterLine || "#111111" === selectedValue.gridColorCenterLine || "#111111" === selectedValue.colorCenterLine, 
-    computedValue: any = "#9daf9f" === selectedValue.backgroundColor2;
+    },
+    selectedValue: DynamicValue = itemValue || {},
+    mergedObject: DynamicValue = Object.assign({}, sizeRecord, fieldValue || {}),
+    selectedValueSecondary: DynamicValue = selectedValue.gridSize === 100 || selectedValue.size === 100,
+    selectedValueTertiary: DynamicValue = selectedValue.gridDivisions === 50 || selectedValue.divisions === 50,
+    selectedValueQuaternary: DynamicValue = "#cfd9d3" === selectedValue.gridColorGrid || "#cfd9d3" === selectedValue.colorGrid || "#dbe2df" === selectedValue.gridColorGrid || "#dbe2df" === selectedValue.colorGrid || "#cccccc" === selectedValue.gridColorGrid || "#cccccc" === selectedValue.colorGrid,
+    selectedValueQuinary: DynamicValue = "#b8c3bd" === selectedValue.gridColorCenterLine || "#b8c3bd" === selectedValue.colorCenterLine || "#c8d1ce" === selectedValue.gridColorCenterLine || "#c8d1ce" === selectedValue.colorCenterLine || "#111111" === selectedValue.gridColorCenterLine || "#111111" === selectedValue.colorCenterLine,
+    computedValue: DynamicValue = "#9daf9f" === selectedValue.backgroundColor2;
   return (selectedValue.backgroundColor && (mergedObject.backgroundColor = selectedValue.backgroundColor), selectedValue.backgroundColor2 && (mergedObject.backgroundColor2 = computedValue ? sizeRecord.backgroundColor2 : selectedValue.backgroundColor2), void 0 !== selectedValue.backgroundImage && (mergedObject.backgroundImage = selectedValue.backgroundImage), selectedValue.backgroundMode && (mergedObject.backgroundMode = selectedValue.backgroundMode), selectedValue.sceneEnvironmentPreset && (mergedObject.sceneEnvironmentPreset = selectedValue.sceneEnvironmentPreset), selectedValue.environmentPreset && (mergedObject.environmentPreset = selectedValue.environmentPreset), void 0 !== selectedValue.skyboxEnabled && (mergedObject.skyboxEnabled = selectedValue.skyboxEnabled), selectedValue.skyboxPreset) && (mergedObject.skyboxPreset = ["blueSky", "sunsetGlow", "deepNight", "customImage", "customHdri"].indexOf(selectedValue.skyboxPreset) >= 0 ? selectedValue.skyboxPreset : sizeRecord.skyboxPreset), (void 0 !== selectedValue.skyboxImage && (mergedObject.skyboxImage = selectedValue.skyboxImage), void 0 !== selectedValue.skyboxHdri && (mergedObject.skyboxHdri = selectedValue.skyboxHdri), void 0 !== selectedValue.groundEnabled && (mergedObject.groundEnabled = selectedValue.groundEnabled), selectedValue.groundStyle) && (mergedObject.groundStyle = ["slate", "sand", "oceanDark"].indexOf(selectedValue.groundStyle) >= 0 ? selectedValue.groundStyle : sizeRecord.groundStyle), void 0 !== selectedValue.sectionLength && (mergedObject.sectionLength = selectedValue.sectionLength), void 0 !== selectedValue.sectionWidth && (mergedObject.sectionWidth = selectedValue.sectionWidth), void 0 !== selectedValue.sectionHeight && (mergedObject.sectionHeight = selectedValue.sectionHeight), void 0 !== selectedValue.tunnelRadius && (mergedObject.tunnelRadius = selectedValue.tunnelRadius), selectedValue.lightingPreset && (mergedObject.lightingPreset = selectedValue.lightingPreset), selectedValue.floorReflection && (mergedObject.floorReflection = selectedValue.floorReflection), void 0 !== selectedValue.enhanceDepth && (mergedObject.enhanceDepth = selectedValue.enhanceDepth), void 0 !== selectedValue.modelOptimize && (mergedObject.modelOptimize = selectedValue.modelOptimize), void 0 !== selectedValue.size && (mergedObject.size = selectedValueSecondary ? sizeRecord.size : selectedValue.size), void 0 !== selectedValue.divisions && (mergedObject.divisions = selectedValueTertiary ? sizeRecord.divisions : selectedValue.divisions), selectedValue.colorCenterLine && (mergedObject.colorCenterLine = selectedValueQuinary ? sizeRecord.colorCenterLine : selectedValue.colorCenterLine), selectedValue.colorGrid && (mergedObject.colorGrid = selectedValueQuaternary ? sizeRecord.colorGrid : selectedValue.colorGrid), void 0 !== selectedValue.gridSize && (mergedObject.size = selectedValueSecondary ? sizeRecord.size : selectedValue.gridSize), void 0 !== selectedValue.gridDivisions && (mergedObject.divisions = selectedValueTertiary ? sizeRecord.divisions : selectedValue.gridDivisions), selectedValue.gridColorCenterLine && (mergedObject.colorCenterLine = selectedValueQuinary ? sizeRecord.colorCenterLine : selectedValue.gridColorCenterLine), selectedValue.gridColorGrid && (mergedObject.colorGrid = selectedValueQuaternary ? sizeRecord.colorGrid : selectedValue.gridColorGrid), selectedValue.lightSettings && (mergedObject.lightSettings = selectedValue.lightSettings), mergedObject;
 }
-function createSceneEnvironmentPreset(currentValue?: any) {
-  var  skyRecord: any = {
+function createSceneEnvironmentPreset(currentValue?: DynamicValue) {
+  var skyRecord: DynamicValue = {
     sky: {
       backgroundColor: "#e8f5ff",
       backgroundColor2: "#b7ddff"
@@ -124,10 +124,10 @@ function createDefaultSceneCamera() {
     cameraFov: 45
   };
 }
-function isDefaultSceneCamera(cameraPositionValue?: any) {
+function isDefaultSceneCamera(cameraPositionValue?: DynamicValue) {
   if (!cameraPositionValue || !cameraPositionValue.cameraPosition) return true;
-  var  cameraPositionValueSecondary: any = cameraPositionValue.cameraPosition, 
-    selectedValueSenary: any = cameraPositionValue.cameraTarget || {};
+  var cameraPositionValueSecondary: DynamicValue = cameraPositionValue.cameraPosition,
+    selectedValueSenary: DynamicValue = cameraPositionValue.cameraTarget || {};
   return Math.abs(Number(cameraPositionValueSecondary.x) - 6) < 0.001 && Math.abs(Number(cameraPositionValueSecondary.y) - 5) < 0.001 && Math.abs(Number(cameraPositionValueSecondary.z) - 8) < 0.001 && Math.abs(Number(selectedValueSenary.x || 0)) < 0.001 && Math.abs(Number(selectedValueSenary.y || 0)) < 0.001 && Math.abs(Number(selectedValueSenary.z || 0)) < 0.001;
 }
 export { createDefaultSceneGrid };

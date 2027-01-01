@@ -1,10 +1,10 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module 12a53 from chunk-6a3298eb.
 // Extracted shared module 12a53
+import type { DynamicValue } from "@/types/dynamic";
 export const version = 1;
 export const defaultLang = "zh-CN";
 export const notes = "前端独立维护的运行日志多语言目录。占位符 {0} {1} 使用运行日志接口 contextJson.params 中的参数。";
-export const messages: Record<string, any> = {
+export const messages: Record<string, DynamicValue> = {
   "alarm.alarm_notice_script_execute": {
     "zh-CN": "{0}，告警通知脚本执行错误：{1}",
     "zh-HK": "{0}，告警通知腳本執行錯誤：{1}",

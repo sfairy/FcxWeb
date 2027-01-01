@@ -1,69 +1,69 @@
-// any-boundary: restored decompiled module surface
-import extendsHelper from "@babel/runtime/helpers/esm/extends"; // Recovered webpack module 41b1 from chunk-f30b4c2c.
+import type { DynamicValue } from "@/types/dynamic";
+import { mergeRecords } from "@/utils/common/collection"; // Recovered webpack module 41b1 from chunk-f30b4c2c.
 // Extracted shared module 41b1
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
-function customReportTemplates(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplates(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTLIST, request.httpMethods.GET, {});
 }
-function customReportTemplate(fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplate(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTCREATE, request.httpMethods.POST, fieldValueSecondary);
 }
-function customReportTemplateSecondary(itemValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateSecondary(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTGET, "/").concat(encodeURIComponent(itemValue)), request.httpMethods.GET, {});
 }
-function customReportTemplateTertiary(currentValue?: any, fieldValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return request.request("".concat(routes.CUSTOMREPORTUPDATE, "/").concat(encodeURIComponent(currentValue)), request.httpMethods.POST, extendsHelper(extendsHelper({}, fieldValue), {}, {
+function customReportTemplateTertiary(currentValue?: DynamicValue, fieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return request.request("".concat(routes.CUSTOMREPORTUPDATE, "/").concat(encodeURIComponent(currentValue)), request.httpMethods.POST, mergeRecords(mergeRecords({}, fieldValue), {}, {
     uuid: currentValue
   }));
 }
-function customReportTemplateDelete(entryValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateDelete(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDELETE, request.httpMethods.POST, {
     uuid: entryValue
   });
 }
-function customReportDatasets(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDatasets(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASETS, request.httpMethods.GET, {});
 }
-function customReportDatasetFields(dataValue?: any, ..._extraArgs: any[]) {
-  var  selectedValue: any = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {}, 
-    urlParams: any = new URLSearchParams({
+function customReportDatasetFields(dataValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  var selectedValue: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+    urlParams: DynamicValue = new URLSearchParams({
       dataset: dataValue || "history"
     });
   return selectedValue.table && urlParams.set("table", selectedValue.table), request.request("".concat(routes.CUSTOMREPORTFIELDS, "?").concat(urlParams.toString()), request.httpMethods.GET, {});
 }
-function customReportDatasetPreview(optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDatasetPreview(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTPREVIEW, request.httpMethods.POST, optionValue, {
     timeout: 120000
   });
 }
-function customReportDataSources(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSources(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASOURCES, request.httpMethods.GET, {});
 }
-function customReportDataSource(inputValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSource(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASOURCE, request.httpMethods.POST, inputValue);
 }
-function customReportDataSourceSecondary(resultValue?: any, cellValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return request.request("".concat(routes.CUSTOMREPORTDATASOURCE, "/").concat(encodeURIComponent(resultValue)), request.httpMethods.POST, extendsHelper(extendsHelper({}, cellValue), {}, {
+function customReportDataSourceSecondary(resultValue?: DynamicValue, cellValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return request.request("".concat(routes.CUSTOMREPORTDATASOURCE, "/").concat(encodeURIComponent(resultValue)), request.httpMethods.POST, mergeRecords(mergeRecords({}, cellValue), {}, {
     uuid: resultValue
   }));
 }
-function customReportDataSourceDelete(rowValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSourceDelete(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASOURCEDELETE, request.httpMethods.POST, {
     uuid: rowValue
   });
 }
-function customReportDataSourceTest(payloadValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSourceTest(payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASOURCETEST, request.httpMethods.POST, payloadValue);
 }
-function customReportDataSourceTables(fieldValueTertiary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSourceTables(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTDATASOURCETABLES, "?uuid=").concat(encodeURIComponent(fieldValueTertiary)), request.httpMethods.GET, {});
 }
-function customReportDataSourceColumns(fieldValueQuaternary?: any, fieldValueQuinary?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSourceColumns(fieldValueQuaternary?: DynamicValue, fieldValueQuinary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTDATASOURCECOLUMNS, "?uuid=").concat(encodeURIComponent(fieldValueQuaternary), "&table=").concat(encodeURIComponent(fieldValueQuinary || "")), request.httpMethods.GET, {});
 }
-function customReportDataSourceValues(fieldValueSenary?: any, fieldValueSeptenary?: any, fieldValueOctonary?: any, fieldValueNonary?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  var  urlParamsSecondary: any = new URLSearchParams({
+function customReportDataSourceValues(fieldValueSenary?: DynamicValue, fieldValueSeptenary?: DynamicValue, fieldValueOctonary?: DynamicValue, fieldValueNonary?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  var urlParamsSecondary: DynamicValue = new URLSearchParams({
     uuid: fieldValueSenary,
     table: fieldValueSeptenary,
     column: fieldValueOctonary,
@@ -71,93 +71,93 @@ function customReportDataSourceValues(fieldValueSenary?: any, fieldValueSeptenar
   });
   return request.request("".concat(routes.CUSTOMREPORTDATASOURCEVALUES, "?").concat(urlParamsSecondary.toString()), request.httpMethods.GET, {});
 }
-function customReportDataSourceSQLPreview(fieldValueDenary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportDataSourceSQLPreview(fieldValueDenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTDATASOURCESQLPREVIEW, request.httpMethods.POST, fieldValueDenary, {
     timeout: 120000
   });
 }
-function customReportTemplateQuaternary(fieldValueAuxiliary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateQuaternary(fieldValueAuxiliary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTPUBLISH, "/").concat(encodeURIComponent(fieldValueAuxiliary), "/Publish"), request.httpMethods.POST, {});
 }
-function customReportTemplateQuinary(fieldValueAlternate?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateQuinary(fieldValueAlternate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTVERSIONS, "/").concat(encodeURIComponent(fieldValueAlternate), "/Versions"), request.httpMethods.GET, {});
 }
-function customReportTemplateSenary(fieldValueBackup?: any, fieldValueCached?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateSenary(fieldValueBackup?: DynamicValue, fieldValueCached?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTVERSIONS, "/").concat(encodeURIComponent(fieldValueBackup), "/Version/").concat(encodeURIComponent(fieldValueCached)), request.httpMethods.GET, {});
 }
-function customReportTemplateSeptenary(fieldValueCandidate?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportTemplateSeptenary(fieldValueCandidate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTVERSIONS, "/").concat(encodeURIComponent(fieldValueCandidate), "/PublishedVersion"), request.httpMethods.GET, {});
 }
-function customReportGroups(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportGroups(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTGROUPS, request.httpMethods.GET, {});
 }
-function customReportGroup(fieldValueCaptured?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportGroup(fieldValueCaptured?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTGROUP, request.httpMethods.POST, fieldValueCaptured);
 }
-function customReportGroupSecondary(fieldValueCombined?: any, fieldValueCompact?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return request.request("".concat(routes.CUSTOMREPORTGROUP, "/").concat(encodeURIComponent(fieldValueCombined)), request.httpMethods.POST, extendsHelper(extendsHelper({}, fieldValueCompact), {}, {
+function customReportGroupSecondary(fieldValueCombined?: DynamicValue, fieldValueCompact?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return request.request("".concat(routes.CUSTOMREPORTGROUP, "/").concat(encodeURIComponent(fieldValueCombined)), request.httpMethods.POST, mergeRecords(mergeRecords({}, fieldValueCompact), {}, {
     uuid: fieldValueCombined
   }));
 }
-function customReportGroupDelete(fieldValueComputed?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportGroupDelete(fieldValueComputed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTGROUPDELETE, request.httpMethods.POST, {
     uuid: fieldValueComputed
   });
 }
-function customReportEvents(fieldValueContextual?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  var  selectedValueSecondary: any = fieldValueContextual ? "?templateUuid=".concat(encodeURIComponent(fieldValueContextual)) : "";
+function customReportEvents(fieldValueContextual?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  var selectedValueSecondary: DynamicValue = fieldValueContextual ? "?templateUuid=".concat(encodeURIComponent(fieldValueContextual)) : "";
   return request.request("".concat(routes.CUSTOMREPORTEVENTS).concat(selectedValueSecondary), request.httpMethods.GET, {});
 }
-function customReportEvent(fieldValueCurrent?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportEvent(fieldValueCurrent?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTEVENT, request.httpMethods.POST, fieldValueCurrent);
 }
-function customReportEventSecondary(fieldValueDerived?: any, fieldValueDetailed?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return request.request("".concat(routes.CUSTOMREPORTEVENT, "/").concat(encodeURIComponent(fieldValueDerived)), request.httpMethods.POST, extendsHelper(extendsHelper({}, fieldValueDetailed), {}, {
+function customReportEventSecondary(fieldValueDerived?: DynamicValue, fieldValueDetailed?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return request.request("".concat(routes.CUSTOMREPORTEVENT, "/").concat(encodeURIComponent(fieldValueDerived)), request.httpMethods.POST, mergeRecords(mergeRecords({}, fieldValueDetailed), {}, {
     uuid: fieldValueDerived
   }));
 }
-function customReportEventDelete(fieldValueEffective?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportEventDelete(fieldValueEffective?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTEVENTDELETE, request.httpMethods.POST, {
     uuid: fieldValueEffective
   });
 }
-function customReportRuns(fieldValueExpanded?: any, ..._extraArgs: any[]) {
-  var  selectedValueTertiary: any = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 8, 
-    urlParamsTertiary: any = new URLSearchParams({
+function customReportRuns(fieldValueExpanded?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  var selectedValueTertiary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 8,
+    urlParamsTertiary: DynamicValue = new URLSearchParams({
       page: String(arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1),
       pageSize: String(selectedValueTertiary)
     });
   return fieldValueExpanded && urlParamsTertiary.set("templateUuid", fieldValueExpanded), request.request("".concat(routes.CUSTOMREPORTRUNS, "?").concat(urlParamsTertiary.toString()), request.httpMethods.GET, {});
 }
-function customReportRun(fieldValueExtended?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportRun(fieldValueExtended?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTRUNDOWNLOAD, "/").concat(encodeURIComponent(fieldValueExtended), "/Download"), request.httpMethods.GET, {}, {
     responseType: "blob"
   });
 }
-function customReportTemplateOctonary(fieldValueFallback?: any, ..._extraArgs: any[]) {
-  var  selectedValueQuaternary: any = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+function customReportTemplateOctonary(fieldValueFallback?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  var selectedValueQuaternary: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
   return request.request("".concat(routes.CUSTOMREPORTUPDATE, "/").concat(encodeURIComponent(fieldValueFallback), "/Run"), request.httpMethods.POST, selectedValueQuaternary);
 }
-function customReportRunsSecondary(fieldValueFiltered?: any, ..._extraArgs: any[]) {
-  var  selectedValueQuinary: any = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+function customReportRunsSecondary(fieldValueFiltered?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  var selectedValueQuinary: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
   return request.request("".concat(routes.CUSTOMREPORTRUNS.replace(/Runs$/, "Run"), "/").concat(encodeURIComponent(fieldValueFiltered), "/Retry"), request.httpMethods.POST, selectedValueQuinary);
 }
-function customReportRetention(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportRetention(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTRETENTION, request.httpMethods.GET, {});
 }
-function customReportRetentionSecondary(fieldValueGrouped?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportRetentionSecondary(fieldValueGrouped?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTRETENTION, request.httpMethods.POST, fieldValueGrouped);
 }
-function customReportArchiveDirs(fieldValueHandled?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportArchiveDirs(fieldValueHandled?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTARCHIVEDIRS, "?path=").concat(encodeURIComponent(fieldValueHandled || "")), request.httpMethods.GET, {});
 }
-function customReportSchemes(fieldValueIncoming?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportSchemes(fieldValueIncoming?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTSCHEMES, "?templateUuid=").concat(encodeURIComponent(fieldValueIncoming || "")), request.httpMethods.GET, {});
 }
-function customReportScheme(fieldValueIndexed?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportScheme(fieldValueIndexed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTSCHEME, request.httpMethods.POST, fieldValueIndexed);
 }
-function customReportSchemeDelete(fieldValueJoined?: any, fieldValueKeyed?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function customReportSchemeDelete(fieldValueJoined?: DynamicValue, fieldValueKeyed?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTSCHEMEDELETE, request.httpMethods.POST, {
     uuid: fieldValueJoined,
     templateUuid: fieldValueKeyed

@@ -1,7 +1,7 @@
-// any-boundary: restored decompiled module surface
 // Vue 2 component options normalizer recovered from original webpack module 2877.
-export function normalizeComponent(componentOptions?: any, render?: any, staticRenderFns?: any, functionalTemplate?: any, injectStyles?: any, scopeId?: any, ..._extraArgs: any[]) {
-  const options: any = componentOptions || {};
+import type { DynamicValue } from "@/types/dynamic";
+export function normalizeComponent(componentOptions?: DynamicValue, render?: DynamicValue, staticRenderFns?: DynamicValue, functionalTemplate?: DynamicValue, injectStyles?: DynamicValue, scopeId?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  const options: DynamicValue = componentOptions || {};
   if (render) options.render = render;
   if (staticRenderFns && staticRenderFns.length) options.staticRenderFns = staticRenderFns;
   if (scopeId) options._scopeId = scopeId;

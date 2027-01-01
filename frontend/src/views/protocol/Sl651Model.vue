@@ -1,4 +1,5 @@
 <template>
+
 <a-card :title="$t('sl651.modelList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth:role="'add'" @click="$router.push('/DeviceModel/SL651ModelAdd')">
@@ -23,111 +24,151 @@
               </template>
             </a-table>
           </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
 import * as sl651Api from "@/api/services/Sl651Api";
-export default defineLooseComponent({
-  name: "SL651Model",
-  authorize: {
-    remove: "delete"
-  },
-  data: function(this: any) {
-    return {
-      tableRows: [],
-      loading: false
-    };
-  },
-  computed: {
-    columns: function(this: any) {
-      return [{
-        title: this.$t("sl651.name"),
-        dataIndex: "name"
-      }, {
-        title: this.$t("sl651.description"),
-        dataIndex: "dec"
-      }, {
-        title: this.$t("sl651.action"),
-        key: "action",
-        width: 220,
-        scopedSlots: {
-          customRender: "action"
-        }
-      }];
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "SL651Model" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const tableRows = __ref(undefined);
+const loading = __ref(undefined);
+const columns = __computed(function () {
+  return [{
+    title: __vm.$t("sl651.name"),
+    dataIndex: "name"
+  }, {
+    title: __vm.$t("sl651.description"),
+    dataIndex: "dec"
+  }, {
+    title: __vm.$t("sl651.action"),
+    key: "action",
+    width: 220,
+    scopedSlots: {
+      customRender: "action"
     }
-  },
-  created: function(this: any) {
-    this.load();
-  },
-  activated: function(this: any) {
-    this.load();
-  },
-  methods: {
-    load: function(this: any) {
-      var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
-        var localValue: any;
-        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-          for (;;) switch (prevValue.prev = prevValue.next) {
-            case 0:
-              return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651ModelList({});
-            case 4:
-              localValue = prevValue.sent;
-              componentInstance.tableRows = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list) ? localValue.data.list : [];
-              localValue.data && localValue.data.code === 0 || componentInstance.$message.error(localValue.data && localValue.data.msg || componentInstance.$t("sl651.loadFailed"));
-              prevValue.next = 13;
-              break;
-            case 9:
-              prevValue.prev = 9;
-              prevValue.t0 = prevValue.catch(1);
-              componentInstance.tableRows = [];
-              componentInstance.$message.error(componentInstance.$t("sl651.loadFailed"));
-            case 13:
-              return prevValue.prev = 13, componentInstance.loading = false, prevValue.finish(13);
-            case 16:
-            case "end":
-              return prevValue.stop();
+  }];
+});
+function load() {
+  var componentInstance = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+    var localValue: DynamicValue;
+    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
+        case 0:
+          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651ModelList({});
+        case 4:
+          localValue = prevValue.sent;
+          componentInstance.tableRows = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list) ? localValue.data.list : [];
+          localValue.data && localValue.data.code === 0 || __message.error(localValue.data && localValue.data.msg || componentInstance.$t("sl651.loadFailed"));
+          prevValue.next = 13;
+          break;
+        case 9:
+          prevValue.prev = 9;
+          prevValue.t0 = prevValue.catch(1);
+          componentInstance.tableRows = [];
+          __message.error(componentInstance.$t("sl651.loadFailed"));
+        case 13:
+          return prevValue.prev = 13, componentInstance.loading = false, prevValue.finish(13);
+        case 16:
+        case "end":
+          return prevValue.stop();
+      }
+    }, resolveValue, null, [[1, 9, 13, 16]]);
+  }))();
+}
+function remove(fieldValue) {
+  var componentInstanceSecondary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+    var currentValue: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+      for (;;) switch (iteratorState.prev = iteratorState.next) {
+        case 0:
+          return iteratorState.prev = 0, iteratorState.next = 3, sl651Api.delSL651Model({
+            uuid: fieldValue
+          });
+        case 3:
+          if ((currentValue = iteratorState.sent).data && currentValue.data.code === 200) {
+            iteratorState.next = 7;
+            break;
           }
-        }, resolveValue, null, [[1, 9, 13, 16]]);
-      }))();
-    },
-    remove: function(this: any, fieldValue?: any) {
-      var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
-        var currentValue: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
-          for (;;) switch (iteratorState.prev = iteratorState.next) {
-            case 0:
-              return iteratorState.prev = 0, iteratorState.next = 3, sl651Api.delSL651Model({
-                uuid: fieldValue
-              });
-            case 3:
-              if ((currentValue = iteratorState.sent).data && currentValue.data.code === 200) {
-                iteratorState.next = 7;
-                break;
-              }
-              return componentInstanceSecondary.$message.error(currentValue.data && currentValue.data.msg || componentInstanceSecondary.$t("sl651.deleteFailed")), iteratorState.abrupt("return");
-            case 7:
-              return componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("sl651.deleteSuccess")), iteratorState.next = 10, componentInstanceSecondary.load();
-            case 10:
-              iteratorState.next = 15;
-              break;
-            case 12:
-              iteratorState.prev = 12;
-              iteratorState.t0 = iteratorState.catch(0);
-              componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("sl651.deleteFailed"));
-            case 15:
-            case "end":
-              return iteratorState.stop();
-          }
-        }, resolveValueSecondary, null, [[0, 12]]);
-      }))();
+          return __message.error(currentValue.data && currentValue.data.msg || componentInstanceSecondary.$t("sl651.deleteFailed")), iteratorState.abrupt("return");
+        case 7:
+          return __message.success(componentInstanceSecondary.$t("sl651.deleteSuccess")), iteratorState.next = 10, componentInstanceSecondary.load();
+        case 10:
+          iteratorState.next = 15;
+          break;
+        case 12:
+          iteratorState.prev = 12;
+          iteratorState.t0 = iteratorState.catch(0);
+          __message.error(componentInstanceSecondary.$t("sl651.deleteFailed"));
+        case 15:
+        case "end":
+          return iteratorState.stop();
+      }
+    }, resolveValueSecondary, null, [[0, 12]]);
+  }))();
+}
+const __state: Record<string, DynamicValue> = {
+  get tableRows() {return tableRows.value;},
+  set tableRows(v: DynamicValue) {tableRows.value = v;},
+  get loading() {return loading.value;},
+  set loading(v: DynamicValue) {loading.value = v;},
+  get columns() {return columns.value;},
+  load: load,
+  remove: remove
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
     }
+    return true;
   }
 });
-</script>
+tableRows.value = [];
+loading.value = false;
+__onActivated(function () {
+  __vm.load();
+});
+(() => {
+  __vm.load();
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/protocol/Sl651Model.css"></style>

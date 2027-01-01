@@ -1,13 +1,14 @@
 <template>
-<div ref="dataModel">
-  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" :footer="null" :title="$t('component.deviceDataModel.title')" v-drag-modal @cancel="(event) => { dataModelDialog=false; }">
+
+<div ref="__ref_dataModel">
+  <a-modal :open="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" :footer="null" :title="$t('component.deviceDataModel.title')" v-drag-modal @cancel="(event) => { dataModelDialog=false; }">
     <div style="margin: 6px">
       <a-card size="small" :title="$t('component.deviceDataModel.DataFrom')">
         <a-form layout="inline" :label-col="{span:8}" :wrapper-col="{span:16}">
           <a-form-item :label="$t('component.deviceDataModel.DataFrom')">
             <a-select style="width: 200px" :dropdownStyle="{'z-index':9999999}" @change="changeDataFromType">
-              <template v-for="(item, index) in FromList">
-                <a-select-option :value="item.value" :key="index">
+              <template :key="index" v-for="(item, index) in FromList">
+                <a-select-option :value="item.value" >
                   {{ $t(item.title) }}</a-select-option>
                 </template>
               </a-select>
@@ -21,8 +22,8 @@
             <template v-if="1==fromType">
               <a-form-item :label="$t('component.deviceDataModel.selectDeviceType')">
                 <a-select style="width: 230px" :dropdownStyle="{'z-index':9999999}" @change="changeDeviceType">
-                  <template v-for="(item, index) in supportDeviceList">
-                    <a-select-option :value="item.type" :key="index">
+                  <template :key="index" v-for="(item, index) in supportDeviceList">
+                    <a-select-option :value="item.type" >
                       {{ $t(item.name) }}</a-select-option>
                     </template>
                   </a-select>
@@ -44,12 +45,7 @@
               </template>
               <a-layout-content style="background: #fff" :bodyStyle="{padding:'2px','min-height':'300px'}" :panelStyle="{width:1==fromType&amp;&amp;6!=DeviceType&amp;&amp;7!=DeviceType?'500px':'700px',height:'100%',minWidth:'100px'}">
                 <a-table row-key="uuid" :customRow="rowClick" :columns="columns" size="small" :rowClassName="setRowClassName" :data-source="dataSource" :pagination="pagination" :scroll="{y:340,x:0}">
-                  <template v-for="(item, index) in columns">
-                    <template :slot="item.slotName">
-                      <span :key="index">
-                        {{ $t(item.slotName) }}</span>
-                      </template>
-                    </template>
+                  <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                     <template #name="slotScope">
                       {{ $t(slotScope) }}</template>
                       <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
@@ -63,8 +59,8 @@
                             </div>
                           </template>
                           <template #filterIcon="slotScope">
-                            <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
-                            </a-icon>
+                            <AppIcon :style="{color:slotScope?'#108ee9':void 0}" name="search">
+                            </AppIcon>
                           </template>
                           <template #customRender="slotScope, slotData, slotPosition, slotMeta">
                             <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
@@ -97,305 +93,444 @@
                           </div>
                         </a-modal>
                       </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as systemApi from "@/api/services/SystemApi";
-export default defineLooseComponent({
-  name: "deviceDataModel",
-  props: {
-    modalZIndex: {
-      type: Number,
-      default: void 0
-    }
-  },
-  data: function(this: any) {
-    var componentInstance = this;
-    return {
-      dataModelDialog: false,
-      visible: false,
-      pageSize: 10,
-      DeviceType: -1,
-      searchText: "",
-      searchedColumn: "",
-      selectedRowsIndex: -1,
-      selectNodeInfo: {},
-      rowSelection: {
-        onSelect: this.onDataTableSelect,
-        onSelectAll: this.onDataTableSelectAll
-      },
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      selectDataModelUUid: "",
-      pagePosition: "bottom",
-      pageOptions: [{
-        value: "bottom",
-        text: "Bottom"
-      }, {
-        value: "top",
-        text: "Top"
-      }, {
-        value: "both",
-        text: "Both"
-      }],
-      columns: [{
-        width: "20%",
-        slotName: "readData.tableName",
-        scopedSlots: {
-          filterDropdown: "filterDropdown",
-          filterIcon: "filterIcon",
-          customRender: "customRender",
-          title: "readData.tableName"
-        },
-        dataIndex: "name",
-        onFilter: function(this: any, toLowerCaseValue?: any, recordItem?: any) {
-          return recordItem.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
-        },
-        onFilterDropdownVisibleChange: function(this: any, itemValue?: any) {
-          itemValue && setTimeout(function(this: any) {
-            componentInstance.searchInput.focus();
-          }, 0);
-        }
-      }],
-      deviceTreeData: [],
-      fromType: 2,
-      FromList: [{
-        value: 2,
-        title: "component.deviceDataModel.deviceData"
-      }, {
-        value: 1,
-        title: "component.deviceDataModel.deviceModel"
-      }, {
-        value: 3,
-        title: "component.deviceDataModel.SystemData"
-      }],
-      deviceName: "",
-      modelList: [],
-      dataSource: [],
-      IsDevice: false,
-      DeviceSN: "",
-      messageShowLoad: false,
-      supportDeviceList: [],
-      selectionDataInfo: {}
-    };
-  },
-  mounted: function(this: any) {
-    this.fromType == 2 && this.getMonitorTree();
-    this.getSupportDevice();
-  },
-  methods: {
-    setRowClassName: function(this: any, currentValue?: any, fieldValue?: any) {
-      return this.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
-    },
-    rowClick: function(this: any, entryValue?: any, dataValue?: any) {
-      var componentInstanceSecondary = this;
-      return {
-        on: {
-          click: function(this: any) {
-            componentInstanceSecondary.selectionDataInfo = entryValue;
-            componentInstanceSecondary.selectedRowsIndex = dataValue;
-          },
-          dblclick: function(this: any) {
-            componentInstanceSecondary.selectionDataInfo = entryValue;
-            componentInstanceSecondary.selectedRowsIndex = dataValue;
-          }
-        }
-      };
-    },
-    handleSearch: function(this: any, optionValue?: any, inputValue?: any, resultValue?: any) {
-      inputValue();
-      this.searchText = optionValue[0];
-      this.searchedColumn = resultValue;
-    },
-    handleReset: function(this: any, selectedValue?: any) {
-      selectedValue();
-      this.searchText = "";
-    },
-    onDataTableSelect: function(this: any, recordData?: any, cellValue?: any, rowValue?: any) {
-      if (cellValue) this.selectDataTableUuid.push(recordData.uuid);else {
-        var findDataTableSelectIndexValue = this.findDataTableSelectIndex(recordData.uuid);
-        -1 != findDataTableSelectIndexValue && this.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
-      }
-    },
-    onDataTableSelectAll: function(this: any, payloadValue?: any, lengthValue?: any, lengthValueSecondary?: any) {
-      if (payloadValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
-        -1 == this.findDataTableSelectIndex(lengthValue[numericValue].uuid) && this.selectDataTableUuid.push(lengthValue[numericValue].uuid);
-      } else for (var numericValueSecondary = 0; numericValueSecondary < lengthValueSecondary.length; numericValueSecondary++) {
-        var findDataTableSelectIndexValueSecondary = this.findDataTableSelectIndex(lengthValueSecondary[numericValueSecondary].uuid);
-        -1 != findDataTableSelectIndexValueSecondary && this.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
-      }
-    },
-    getRealData: function(this: any, fieldValueSecondary?: any) {
-      var componentInstanceTertiary = this,
-        uuidRecord: Record<string, any> = {
-          uuid: fieldValueSecondary,
-          IsRemoveGW: this.selectNodeInfo.IsRemoteGw,
-          ProjectUuid: this.selectNodeInfo.ProjectUUID
-        };
-      this.dataSource = [];
-      this.messageShowLoad = true;
-      this.getReadDataResponse = false;
-      monitorApi.fetchMonitorRealData(uuidRecord).then(function(this: any, response?: any) {
-        if (componentInstanceTertiary.getReadDataResponse = true, componentInstanceTertiary.messageShowLoad = false, response.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < response.data.realData.length; numericValueTertiary++) {
-          var resultRecord: any = {};
-          resultRecord.id = numericValueTertiary.toString();
-          resultRecord.name = response.data.realData[numericValueTertiary].name;
-          resultRecord.uuid = response.data.realData[numericValueTertiary].mduid;
-          resultRecord.unit = response.data.realData[numericValueTertiary].unit;
-          componentInstanceTertiary.dataSource.push(resultRecord);
-          resultRecord = {};
-        }
-      });
-    },
-    GetSystemData: function(this: any, fieldValueTertiary?: any) {
-      var componentInstanceQuaternary = this,
-        uuidRecordSecondary: Record<string, any> = {
-          uuid: fieldValueTertiary
-        };
-      this.dataSource = [];
-      this.messageShowLoad = true;
-      this.getReadDataResponse = false;
-      systemApi.getSystemDataModel(uuidRecordSecondary).then(function(this: any, responseSecondary?: any) {
-        if (componentInstanceQuaternary.getReadDataResponse = true, componentInstanceQuaternary.messageShowLoad = false, responseSecondary.data.code == 0) for (var numericValueQuaternary = 0; numericValueQuaternary < responseSecondary.data.list.length; numericValueQuaternary++) {
-          var resultRecordSecondary: any = {};
-          resultRecordSecondary.id = numericValueQuaternary.toString();
-          resultRecordSecondary.name = responseSecondary.data.list[numericValueQuaternary].name;
-          resultRecordSecondary.uuid = responseSecondary.data.list[numericValueQuaternary].uuid;
-          resultRecordSecondary.unit = responseSecondary.data.list[numericValueQuaternary].unit;
-          componentInstanceQuaternary.dataSource.push(resultRecordSecondary);
-          resultRecordSecondary = {};
-        }
-      });
-    },
-    GetDataModelData: function(this: any, fieldValueQuaternary?: any) {
-      var componentInstanceQuinary = this,
-        entityRecord: Record<string, any> = {
-          type: fieldValueQuaternary
-        };
-      this.dataSource = [];
-      this.messageShowLoad = true;
-      this.getReadDataResponse = false;
-      systemApi.getDataModelData(entityRecord).then(function(this: any, responseTertiary?: any) {
-        if (componentInstanceQuinary.getReadDataResponse = true, componentInstanceQuinary.messageShowLoad = false, responseTertiary.data.code == 0) for (var numericValueQuinary = 0; numericValueQuinary < responseTertiary.data.list.length; numericValueQuinary++) {
-          var resultRecordTertiary: any = {};
-          resultRecordTertiary.id = numericValueQuinary.toString();
-          resultRecordTertiary.name = responseTertiary.data.list[numericValueQuinary].name;
-          resultRecordTertiary.uuid = responseTertiary.data.list[numericValueQuinary].uuid;
-          resultRecordTertiary.unit = responseTertiary.data.list[numericValueQuinary].unit;
-          componentInstanceQuinary.dataSource.push(resultRecordTertiary);
-          resultRecordTertiary = {};
-        }
-      });
-    },
-    getMonitorTree: function(this: any) {
-      var componentInstanceSenary = this;
-      this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function(this: any, responseQuaternary?: any) {
-        responseQuaternary.data.code == 0 && (componentInstanceSenary.deviceTreeData = null == responseQuaternary.data.list ? [] : responseQuaternary.data.list);
-      });
-    },
-    getDeviceDataModel: function(this: any, fieldValueQuinary?: any) {
-      var muidRecord: Record<string, any> = {
-        muid: void 0 === fieldValueQuinary ? "" : fieldValueQuinary,
-        type: this.DeviceType
-      };
-      this.dataSource = [];
-      var componentInstanceSeptenary = this;
-      this.messageShowLoad = true;
-      snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function(this: any, responseQuinary?: any) {
-        if (componentInstanceSeptenary.messageShowLoad = false, null != responseQuinary.data.mibs && responseQuinary.data.mibs.length > 0) {
-          for (var resultRecordQuaternary: any = {}, numericValueSenary = 0; numericValueSenary < responseQuinary.data.mibs.length; numericValueSenary++) {
-            resultRecordQuaternary.id = numericValueSenary.toString();
-            resultRecordQuaternary.name = responseQuinary.data.mibs[numericValueSenary].name;
-            resultRecordQuaternary.uuid = responseQuinary.data.mibs[numericValueSenary].uuid;
-            resultRecordQuaternary.unit = responseQuinary.data.mibs[numericValueSenary].unit;
-            componentInstanceSeptenary.dataSource.push(resultRecordQuaternary);
-            resultRecordQuaternary = {};
-          }
-        }
-      });
-    },
-    changeDataFromType: function(this: any, fieldValueSenary?: any) {
-      this.dataSource = [];
-      this.fromType = fieldValueSenary;
-      fieldValueSenary == 2 ? (this.IsDevice = true, this.getMonitorTree()) : fieldValueSenary == 1 ? this.IsDevice = false : fieldValueSenary == 3 && this.GetSystemData();
-    },
-    changeDeviceType: function(this: any, fieldValueSeptenary?: any) {
-      this.dataSource = [];
-      this.IsDevice = false;
-      this.DeviceSN = "";
-      this.DeviceType = fieldValueSeptenary;
-      fieldValueSeptenary != 6 && fieldValueSeptenary != 7 ? this.getModelList() : this.GetDataModelData(fieldValueSeptenary);
-    },
-    getModelList: function(this: any) {
-      var componentInstanceOctonary = this;
-      this.modelList = [];
-      var entityRecordSecondary: Record<string, any> = {
-        type: this.DeviceType
-      };
-      snmpApi.snmpmodellist(entityRecordSecondary).then(function(this: any, responseSenary?: any) {
-        var resultRecordQuinary: any = {};
-        if (null != responseSenary.data.list) {
-          for (var numericValueSeptenary = 0; numericValueSeptenary < responseSenary.data.list.length; numericValueSeptenary++) {
-            resultRecordQuinary.id = numericValueSeptenary;
-            resultRecordQuinary.uuid = responseSenary.data.list[numericValueSeptenary].uuid;
-            resultRecordQuinary.text = responseSenary.data.list[numericValueSeptenary].name;
-            componentInstanceOctonary.modelList.push(resultRecordQuinary);
-            resultRecordQuinary = {};
-          }
-        }
-      });
-    },
-    getSupportDevice: function(this: any) {
-      var componentInstanceNonary = this;
-      monitorApi.supportDevice().then(function(this: any, responseSeptenary?: any) {
-        componentInstanceNonary.supportDeviceList = null == responseSeptenary.data.list ? [] : responseSeptenary.data.list;
-        var entityRecordTertiary: Record<string, any> = {
-          type: 6,
-          name: componentInstanceNonary.$t("component.deviceDataModel.SystemVar")
-        };
-        componentInstanceNonary.supportDeviceList.push(entityRecordTertiary);
-        var entityRecordQuaternary: Record<string, any> = {
-          type: 7,
-          name: componentInstanceNonary.$t("device.CustomDevice")
-        };
-        componentInstanceNonary.supportDeviceList.push(entityRecordQuaternary);
-      });
-    },
-    selectData: function(this: any, fieldValueOctonary?: any) {},
-    SelectDevice: function(this: any, fieldValueNonary?: any, $optionsValue?: any) {
-      this.deviceName = $optionsValue.$options.propsData.title;
-      this.IsDevice = true;
-      this.dataSource = [];
-      this.DeviceSN = fieldValueNonary;
-      this.selectNodeInfo = $optionsValue.$options.propsData.dataRef.value;
-      this.getRealData(fieldValueNonary);
-    },
-    changeDeviceModel: function(this: any, fieldValueDenary?: any, fieldValueAuxiliary?: any) {
-      this.dataSource = [];
-      this.selectDataModelUUid = fieldValueDenary[0];
-      this.getDeviceDataModel(fieldValueDenary[0]);
-    },
-    handleCancel: function(this: any) {
-      this.dataModelDialog = false;
-    },
-    showDataModal: function(this: any) {
-      this.selectedRowsIndex = -1;
-      this.dataModelDialog = true;
-      this.visible = true;
-    },
-    onSelectData: function(this: any) {
-      -1 != this.selectedRowsIndex ? (this.IsDevice ? (this.selectionDataInfo.DeviceName = this.deviceName, this.selectionDataInfo.IsDevice = true, this.selectionDataInfo.DeviceSN = this.DeviceSN) : (this.selectionDataInfo.DeviceType = this.DeviceType, this.selectionDataInfo.IsDevice = false, this.selectionDataInfo.DeviceSN = ""), this.fromType != 1 ? (this.selectionDataInfo.DeviceType = -1, this.selectionDataInfo.selectDataModelUUid = "") : (this.selectionDataInfo.selectDataModelUUid = this.selectDataModelUUid, this.selectionDataInfo.DeviceType = this.DeviceType), this.selectionDataInfo.name = this.$t(this.selectionDataInfo.name), this.$emit("onSelectDataModel", this.selectionDataInfo), this.dataModelDialog = false) : this.$message.error(this.$t("component.deviceDataModel.SelectError"), 3);
-    }
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "deviceDataModel" });
+const __propsDecl = defineProps({
+  modalZIndex: {
+    type: Number,
+    default: void 0
   }
 });
-</script>
+const __emitDecl = defineEmits(["onSelectDataModel"]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_form = __ref(null);
+const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const __ref_dataModel = __ref(null);
+const modalZIndex = __computed(() => __propsDecl["modalZIndex"]);
+const dataModelDialog = __ref(undefined);
+const visible = __ref(undefined);
+const pageSize = __ref(undefined);
+const DeviceType = __ref(undefined);
+const searchText = __ref(undefined);
+const searchedColumn = __ref(undefined);
+const selectedRowsIndex = __ref(undefined);
+const selectNodeInfo = __ref(undefined);
+const rowSelection = __ref(undefined);
+const pagination = __ref(undefined);
+const selectDataModelUUid = __ref(undefined);
+const pagePosition = __ref(undefined);
+const pageOptions = __ref(undefined);
+const columns = __ref(undefined);
+const deviceTreeData = __ref(undefined);
+const fromType = __ref(undefined);
+const FromList = __ref(undefined);
+const deviceName = __ref(undefined);
+const modelList = __ref(undefined);
+const dataSource = __ref(undefined);
+const IsDevice = __ref(undefined);
+const DeviceSN = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const supportDeviceList = __ref(undefined);
+const selectionDataInfo = __ref(undefined);
+function setRowClassName(currentValue, fieldValue) {
+  return __vm.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
+}
+function rowClick(entryValue, dataValue) {
+  var componentInstanceSecondary = __vm;
+  return {
+    on: {
+      click: function () {
+        componentInstanceSecondary.selectionDataInfo = entryValue;
+        componentInstanceSecondary.selectedRowsIndex = dataValue;
+      },
+      dblclick: function () {
+        componentInstanceSecondary.selectionDataInfo = entryValue;
+        componentInstanceSecondary.selectedRowsIndex = dataValue;
+      }
+    }
+  };
+}
+function handleSearch(optionValue, inputValue, resultValue) {
+  inputValue();
+  __vm.searchText = optionValue[0];
+  __vm.searchedColumn = resultValue;
+}
+function handleReset(selectedValue) {
+  selectedValue();
+  __vm.searchText = "";
+}
+function onDataTableSelect(recordData, cellValue, rowValue) {
+  if (cellValue) __vm.selectDataTableUuid.push(recordData.uuid);else {
+    var findDataTableSelectIndexValue = __vm.findDataTableSelectIndex(recordData.uuid);
+    -1 != findDataTableSelectIndexValue && __vm.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
+  }
+}
+function onDataTableSelectAll(payloadValue, lengthValue, lengthValueSecondary) {
+  if (payloadValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
+    -1 == __vm.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __vm.selectDataTableUuid.push(lengthValue[numericValue].uuid);
+  } else for (var numericValueSecondary = 0; numericValueSecondary < lengthValueSecondary.length; numericValueSecondary++) {
+    var findDataTableSelectIndexValueSecondary = __vm.findDataTableSelectIndex(lengthValueSecondary[numericValueSecondary].uuid);
+    -1 != findDataTableSelectIndexValueSecondary && __vm.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
+  }
+}
+function getRealData(fieldValueSecondary) {
+  var componentInstanceTertiary = __vm,
+    uuidRecord: Record<string, DynamicValue> = {
+      uuid: fieldValueSecondary,
+      IsRemoveGW: __vm.selectNodeInfo.IsRemoteGw,
+      ProjectUuid: __vm.selectNodeInfo.ProjectUUID
+    };
+  __vm.dataSource = [];
+  __vm.messageShowLoad = true;
+  __vm.getReadDataResponse = false;
+  monitorApi.fetchMonitorRealData(uuidRecord).then(function (response?: DynamicValue) {
+    if (componentInstanceTertiary.getReadDataResponse = true, componentInstanceTertiary.messageShowLoad = false, response.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < response.data.realData.length; numericValueTertiary++) {
+      var resultRecord: DynamicValue = {};
+      resultRecord.id = numericValueTertiary.toString();
+      resultRecord.name = response.data.realData[numericValueTertiary].name;
+      resultRecord.uuid = response.data.realData[numericValueTertiary].mduid;
+      resultRecord.unit = response.data.realData[numericValueTertiary].unit;
+      componentInstanceTertiary.dataSource.push(resultRecord);
+      resultRecord = {};
+    }
+  });
+}
+function GetSystemData(fieldValueTertiary) {
+  var componentInstanceQuaternary = __vm,
+    uuidRecordSecondary: Record<string, DynamicValue> = {
+      uuid: fieldValueTertiary
+    };
+  __vm.dataSource = [];
+  __vm.messageShowLoad = true;
+  __vm.getReadDataResponse = false;
+  systemApi.getSystemDataModel(uuidRecordSecondary).then(function (responseSecondary?: DynamicValue) {
+    if (componentInstanceQuaternary.getReadDataResponse = true, componentInstanceQuaternary.messageShowLoad = false, responseSecondary.data.code == 0) for (var numericValueQuaternary = 0; numericValueQuaternary < responseSecondary.data.list.length; numericValueQuaternary++) {
+      var resultRecordSecondary: DynamicValue = {};
+      resultRecordSecondary.id = numericValueQuaternary.toString();
+      resultRecordSecondary.name = responseSecondary.data.list[numericValueQuaternary].name;
+      resultRecordSecondary.uuid = responseSecondary.data.list[numericValueQuaternary].uuid;
+      resultRecordSecondary.unit = responseSecondary.data.list[numericValueQuaternary].unit;
+      componentInstanceQuaternary.dataSource.push(resultRecordSecondary);
+      resultRecordSecondary = {};
+    }
+  });
+}
+function GetDataModelData(fieldValueQuaternary) {
+  var componentInstanceQuinary = __vm,
+    entityRecord: Record<string, DynamicValue> = {
+      type: fieldValueQuaternary
+    };
+  __vm.dataSource = [];
+  __vm.messageShowLoad = true;
+  __vm.getReadDataResponse = false;
+  systemApi.getDataModelData(entityRecord).then(function (responseTertiary?: DynamicValue) {
+    if (componentInstanceQuinary.getReadDataResponse = true, componentInstanceQuinary.messageShowLoad = false, responseTertiary.data.code == 0) for (var numericValueQuinary = 0; numericValueQuinary < responseTertiary.data.list.length; numericValueQuinary++) {
+      var resultRecordTertiary: DynamicValue = {};
+      resultRecordTertiary.id = numericValueQuinary.toString();
+      resultRecordTertiary.name = responseTertiary.data.list[numericValueQuinary].name;
+      resultRecordTertiary.uuid = responseTertiary.data.list[numericValueQuinary].uuid;
+      resultRecordTertiary.unit = responseTertiary.data.list[numericValueQuinary].unit;
+      componentInstanceQuinary.dataSource.push(resultRecordTertiary);
+      resultRecordTertiary = {};
+    }
+  });
+}
+function getMonitorTree() {
+  var componentInstanceSenary = __vm;
+  __vm.deviceTreeData = [];
+  monitorApi.monitorTree().then(function (responseQuaternary?: DynamicValue) {
+    responseQuaternary.data.code == 0 && (componentInstanceSenary.deviceTreeData = null == responseQuaternary.data.list ? [] : responseQuaternary.data.list);
+  });
+}
+function getDeviceDataModel(fieldValueQuinary) {
+  var muidRecord: Record<string, DynamicValue> = {
+    muid: void 0 === fieldValueQuinary ? "" : fieldValueQuinary,
+    type: __vm.DeviceType
+  };
+  __vm.dataSource = [];
+  var componentInstanceSeptenary = __vm;
+  __vm.messageShowLoad = true;
+  snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (responseQuinary?: DynamicValue) {
+    if (componentInstanceSeptenary.messageShowLoad = false, null != responseQuinary.data.mibs && responseQuinary.data.mibs.length > 0) {
+      for (var resultRecordQuaternary: DynamicValue = {}, numericValueSenary = 0; numericValueSenary < responseQuinary.data.mibs.length; numericValueSenary++) {
+        resultRecordQuaternary.id = numericValueSenary.toString();
+        resultRecordQuaternary.name = responseQuinary.data.mibs[numericValueSenary].name;
+        resultRecordQuaternary.uuid = responseQuinary.data.mibs[numericValueSenary].uuid;
+        resultRecordQuaternary.unit = responseQuinary.data.mibs[numericValueSenary].unit;
+        componentInstanceSeptenary.dataSource.push(resultRecordQuaternary);
+        resultRecordQuaternary = {};
+      }
+    }
+  });
+}
+function changeDataFromType(fieldValueSenary) {
+  __vm.dataSource = [];
+  __vm.fromType = fieldValueSenary;
+  fieldValueSenary == 2 ? (__vm.IsDevice = true, __vm.getMonitorTree()) : fieldValueSenary == 1 ? __vm.IsDevice = false : fieldValueSenary == 3 && __vm.GetSystemData();
+}
+function changeDeviceType(fieldValueSeptenary) {
+  __vm.dataSource = [];
+  __vm.IsDevice = false;
+  __vm.DeviceSN = "";
+  __vm.DeviceType = fieldValueSeptenary;
+  fieldValueSeptenary != 6 && fieldValueSeptenary != 7 ? __vm.getModelList() : __vm.GetDataModelData(fieldValueSeptenary);
+}
+function getModelList() {
+  var componentInstanceOctonary = __vm;
+  __vm.modelList = [];
+  var entityRecordSecondary: Record<string, DynamicValue> = {
+    type: __vm.DeviceType
+  };
+  snmpApi.snmpmodellist(entityRecordSecondary).then(function (responseSenary?: DynamicValue) {
+    var resultRecordQuinary: DynamicValue = {};
+    if (null != responseSenary.data.list) {
+      for (var numericValueSeptenary = 0; numericValueSeptenary < responseSenary.data.list.length; numericValueSeptenary++) {
+        resultRecordQuinary.id = numericValueSeptenary;
+        resultRecordQuinary.uuid = responseSenary.data.list[numericValueSeptenary].uuid;
+        resultRecordQuinary.text = responseSenary.data.list[numericValueSeptenary].name;
+        componentInstanceOctonary.modelList.push(resultRecordQuinary);
+        resultRecordQuinary = {};
+      }
+    }
+  });
+}
+function getSupportDevice() {
+  var componentInstanceNonary = __vm;
+  monitorApi.supportDevice().then(function (responseSeptenary?: DynamicValue) {
+    componentInstanceNonary.supportDeviceList = null == responseSeptenary.data.list ? [] : responseSeptenary.data.list;
+    var entityRecordTertiary: Record<string, DynamicValue> = {
+      type: 6,
+      name: componentInstanceNonary.$t("component.deviceDataModel.SystemVar")
+    };
+    componentInstanceNonary.supportDeviceList.push(entityRecordTertiary);
+    var entityRecordQuaternary: Record<string, DynamicValue> = {
+      type: 7,
+      name: componentInstanceNonary.$t("device.CustomDevice")
+    };
+    componentInstanceNonary.supportDeviceList.push(entityRecordQuaternary);
+  });
+}
+function selectData(fieldValueOctonary) {
+
+}
+function SelectDevice(fieldValueNonary, $optionsValue) {
+  __vm.deviceName = $optionsValue.$options.propsData.title;
+  __vm.IsDevice = true;
+  __vm.dataSource = [];
+  __vm.DeviceSN = fieldValueNonary;
+  __vm.selectNodeInfo = $optionsValue.$options.propsData.dataRef.value;
+  __vm.getRealData(fieldValueNonary);
+}
+function changeDeviceModel(fieldValueDenary, fieldValueAuxiliary) {
+  __vm.dataSource = [];
+  __vm.selectDataModelUUid = fieldValueDenary[0];
+  __vm.getDeviceDataModel(fieldValueDenary[0]);
+}
+function handleCancel() {
+  __vm.dataModelDialog = false;
+}
+function showDataModal() {
+  __vm.selectedRowsIndex = -1;
+  __vm.dataModelDialog = true;
+  __vm.visible = true;
+}
+function onSelectData() {
+  -1 != __vm.selectedRowsIndex ? (__vm.IsDevice ? (__vm.selectionDataInfo.DeviceName = __vm.deviceName, __vm.selectionDataInfo.IsDevice = true, __vm.selectionDataInfo.DeviceSN = __vm.DeviceSN) : (__vm.selectionDataInfo.DeviceType = __vm.DeviceType, __vm.selectionDataInfo.IsDevice = false, __vm.selectionDataInfo.DeviceSN = ""), __vm.fromType != 1 ? (__vm.selectionDataInfo.DeviceType = -1, __vm.selectionDataInfo.selectDataModelUUid = "") : (__vm.selectionDataInfo.selectDataModelUUid = __vm.selectDataModelUUid, __vm.selectionDataInfo.DeviceType = __vm.DeviceType), __vm.selectionDataInfo.name = __vm.$t(__vm.selectionDataInfo.name), __vm.$emit("onSelectDataModel", __vm.selectionDataInfo), __vm.dataModelDialog = false) : __message.error(__vm.$t("component.deviceDataModel.SelectError"), 3);
+}
+const __state: Record<string, DynamicValue> = {
+  get modalZIndex() {return modalZIndex.value;},
+  get dataModelDialog() {return dataModelDialog.value;},
+  set dataModelDialog(v: DynamicValue) {dataModelDialog.value = v;},
+  get visible() {return visible.value;},
+  set visible(v: DynamicValue) {visible.value = v;},
+  get pageSize() {return pageSize.value;},
+  set pageSize(v: DynamicValue) {pageSize.value = v;},
+  get DeviceType() {return DeviceType.value;},
+  set DeviceType(v: DynamicValue) {DeviceType.value = v;},
+  get searchText() {return searchText.value;},
+  set searchText(v: DynamicValue) {searchText.value = v;},
+  get searchedColumn() {return searchedColumn.value;},
+  set searchedColumn(v: DynamicValue) {searchedColumn.value = v;},
+  get selectedRowsIndex() {return selectedRowsIndex.value;},
+  set selectedRowsIndex(v: DynamicValue) {selectedRowsIndex.value = v;},
+  get selectNodeInfo() {return selectNodeInfo.value;},
+  set selectNodeInfo(v: DynamicValue) {selectNodeInfo.value = v;},
+  get rowSelection() {return rowSelection.value;},
+  set rowSelection(v: DynamicValue) {rowSelection.value = v;},
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get selectDataModelUUid() {return selectDataModelUUid.value;},
+  set selectDataModelUUid(v: DynamicValue) {selectDataModelUUid.value = v;},
+  get pagePosition() {return pagePosition.value;},
+  set pagePosition(v: DynamicValue) {pagePosition.value = v;},
+  get pageOptions() {return pageOptions.value;},
+  set pageOptions(v: DynamicValue) {pageOptions.value = v;},
+  get columns() {return columns.value;},
+  set columns(v: DynamicValue) {columns.value = v;},
+  get deviceTreeData() {return deviceTreeData.value;},
+  set deviceTreeData(v: DynamicValue) {deviceTreeData.value = v;},
+  get fromType() {return fromType.value;},
+  set fromType(v: DynamicValue) {fromType.value = v;},
+  get FromList() {return FromList.value;},
+  set FromList(v: DynamicValue) {FromList.value = v;},
+  get deviceName() {return deviceName.value;},
+  set deviceName(v: DynamicValue) {deviceName.value = v;},
+  get modelList() {return modelList.value;},
+  set modelList(v: DynamicValue) {modelList.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get IsDevice() {return IsDevice.value;},
+  set IsDevice(v: DynamicValue) {IsDevice.value = v;},
+  get DeviceSN() {return DeviceSN.value;},
+  set DeviceSN(v: DynamicValue) {DeviceSN.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get supportDeviceList() {return supportDeviceList.value;},
+  set supportDeviceList(v: DynamicValue) {supportDeviceList.value = v;},
+  get selectionDataInfo() {return selectionDataInfo.value;},
+  set selectionDataInfo(v: DynamicValue) {selectionDataInfo.value = v;},
+  get form() {return form;},
+  setRowClassName: setRowClassName,
+  rowClick: rowClick,
+  handleSearch: handleSearch,
+  handleReset: handleReset,
+  onDataTableSelect: onDataTableSelect,
+  onDataTableSelectAll: onDataTableSelectAll,
+  getRealData: getRealData,
+  GetSystemData: GetSystemData,
+  GetDataModelData: GetDataModelData,
+  getMonitorTree: getMonitorTree,
+  getDeviceDataModel: getDeviceDataModel,
+  changeDataFromType: changeDataFromType,
+  changeDeviceType: changeDeviceType,
+  getModelList: getModelList,
+  getSupportDevice: getSupportDevice,
+  selectData: selectData,
+  SelectDevice: SelectDevice,
+  changeDeviceModel: changeDeviceModel,
+  handleCancel: handleCancel,
+  showDataModal: showDataModal,
+  onSelectData: onSelectData
+};
+const __refsList: Record<string, DynamicValue> = { "dataModel": __ref_dataModel };
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
+  }
+});
+dataModelDialog.value = false;
+visible.value = false;
+pageSize.value = 10;
+DeviceType.value = -1;
+searchText.value = "";
+searchedColumn.value = "";
+selectedRowsIndex.value = -1;
+selectNodeInfo.value = {};
+rowSelection.value = {
+  onSelect: __vm.onDataTableSelect,
+  onSelectAll: __vm.onDataTableSelectAll
+};
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+selectDataModelUUid.value = "";
+pagePosition.value = "bottom";
+pageOptions.value = [{
+  value: "bottom",
+  text: "Bottom"
+}, {
+  value: "top",
+  text: "Top"
+}, {
+  value: "both",
+  text: "Both"
+}];
+columns.value = [{
+  width: "20%",
+  slotName: "readData.tableName",
+  scopedSlots: {
+    filterDropdown: "filterDropdown",
+    filterIcon: "filterIcon",
+    customRender: "customRender",
+    title: "readData.tableName"
+  },
+  dataIndex: "name",
+  onFilter: function (toLowerCaseValue?: DynamicValue, recordItem?: DynamicValue) {
+    return recordItem.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
+  },
+  onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
+    itemValue && setTimeout(function () {
+      componentInstance.searchInput.focus();
+    }, 0);
+  }
+}];
+deviceTreeData.value = [];
+fromType.value = 2;
+FromList.value = [{
+  value: 2,
+  title: "component.deviceDataModel.deviceData"
+}, {
+  value: 1,
+  title: "component.deviceDataModel.deviceModel"
+}, {
+  value: 3,
+  title: "component.deviceDataModel.SystemData"
+}];
+deviceName.value = "";
+modelList.value = [];
+dataSource.value = [];
+IsDevice.value = false;
+DeviceSN.value = "";
+messageShowLoad.value = false;
+supportDeviceList.value = [];
+selectionDataInfo.value = {};
+__onMounted(function () {
+  __vm.fromType == 2 && __vm.getMonitorTree();
+  __vm.getSupportDevice();
+});
+defineExpose(__vm);</script>
 <style>
-.week-mode[data-v-49f16246]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-49f16246]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-49f16246]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-49f16246]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-49f16246]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-49f16246],.ant-select-dropdown-menu[data-v-49f16246],.ant-select-tree[data-v-49f16246]{-ms-overflow-style:none}.ant-cascader-menu[data-v-49f16246]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-49f16246]::-webkit-scrollbar,.ant-select-tree[data-v-49f16246]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-49f16246]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-49f16246]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-49f16246]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-49f16246]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-49f16246]::-webkit-scrollbar-track,.ant-select-tree[data-v-49f16246]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-49f16246]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-49f16246]::-webkit-scrollbar-button,.ant-select-tree[data-v-49f16246]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-49f16246]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-49f16246]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-49f16246]{pointer-events:none}#nprogress .bar[data-v-49f16246]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-49f16246]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-49f16246]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-49f16246]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-49f16246 .4s linear infinite;animation:nprogress-spinner-49f16246 .4s linear infinite}.nprogress-custom-parent[data-v-49f16246]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-49f16246],.nprogress-custom-parent #nprogress .spinner[data-v-49f16246]{position:absolute}@-webkit-keyframes nprogress-spinner-49f16246{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-49f16246{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-49f16246] .ant-dropdown .ant-table-filter-dropdown{z-index:9001}[data-v-49f16246] .ant-divider-horizontal{margin:5px 0}[data-v-49f16246] .dialog-button{text-align:right}[data-v-49f16246] .ant-card-body{padding:1px}[data-v-49f16246] .ant-card-head{padding:0 10px}[data-v-49f16246] .clickRowStyle{background-color:#00ccff}[data-v-49f16246] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-49f16246] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-49f16246] .ant-table-tbody>tr.ant-table-row:hover>td{background:none!important}[data-v-49f16246] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}[data-v-49f16246] .ant-modal-body{padding:5px}[data-v-49f16246] .ant-select-dropdown{z-index:900000}#DataGrid .datagrid-field-td[data-v-49f16246]{display:none}#DataGrid .datagrid-header[data-v-49f16246]{border-style:unset}
+.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-49f16246 .4s linear infinite;animation:nprogress-spinner-49f16246 .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner-49f16246{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-49f16246{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}} .ant-dropdown .ant-table-filter-dropdown{z-index:9001} .ant-divider-horizontal{margin:5px 0} .dialog-button{text-align:right} .ant-card-body{padding:1px} .ant-card-head{padding:0 10px} .clickRowStyle{background-color:#00ccff} .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word} .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word} .ant-table-tbody>tr.ant-table-row:hover>td{background:none!important} .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease} .ant-modal-body{padding:5px} .ant-select-dropdown{z-index:900000}#DataGrid .datagrid-field-td{display:none}#DataGrid .datagrid-header{border-style:unset}
 </style>

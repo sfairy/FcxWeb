@@ -1,8 +1,8 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module a790 from chunk-1ce8e6ca.
 // Extracted shared module a790
 
-var  cronEditorI18nModule: any = {
+import type { DynamicValue } from "@/types/dynamic";
+var cronEditorI18nModule: DynamicValue = {
   messages: {
     CN: {
       cronEditor: cronLabelRecord
@@ -65,7 +65,7 @@ var  cronEditorI18nModule: any = {
     }
   }
 };
-var  cronLabelRecord: any = {
+var cronLabelRecord: DynamicValue = {
   cronLabel: "重复频率",
   everyMinute: "每分钟",
   everyHour: "每小时",

@@ -1,4 +1,5 @@
 <template>
+
 <a-card>
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true; }">
@@ -8,12 +9,7 @@
       </a-space>
       <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="no" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(item, index) in columns">
-            <template :slot="item.slotName">
-              <span :key="index">
-                {{ $t(item.slotName) }}</span>
-              </template>
-            </template>
+          <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
               <div style="padding: 8px">
                 <a-input style="width: 188px; margin-bottom: 8px; display: block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
@@ -25,8 +21,8 @@
                   </div>
                 </template>
                 <template #filterIcon="slotScope">
-                  <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
-                  </a-icon>
+                  <AppIcon :style="{color:slotScope?'#108ee9':void 0}" name="search">
+                  </AppIcon>
                 </template>
                 <template #Name="slotScope, slotData, slotPosition, slotMeta">
                   <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
@@ -67,15 +63,15 @@
                           <template #action="slotScope, slotData">
                             <div>
                               <a style="color: #13C2C2" @click="GoToEdit(slotData)">
-                                <a-icon type="edit">
-                                </a-icon>
+                                <AppIcon name="edit">
+                                </AppIcon>
                                 {{ $t('dataModel.modelDetail') }}</a>
                                 |
                                 <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
-                                  <a-icon style="color: red" type="question-circle-o" slot="icon">
-                                  </a-icon>
-                                  <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                  </a-icon>
+                                  <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                  </AppIcon></template>
+                                  <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                  </AppIcon>
                                   <a style="color: #eb2f96">
                                     {{ $t('dataModel.delete') }}</a>
                                   </a-popconfirm>
@@ -83,55 +79,55 @@
                               </template>
                             </a-table>
                           </a-spin>
-                          <a-modal :title="$t('configComponent.video.AddVideo')" v-drag-modal v-model="addVisible" @ok="addCustomData">
-                            <a-form :form="form" :label-col="{span:7}" :wrapper-col="{span:15}">
+                          <a-modal :title="$t('configComponent.video.AddVideo')" v-drag-modal v-model:open="addVisible" @ok="addCustomData">
+                            <a-form ref="__form_ref_form" :model="form.model"  :label-col="{span:7}" :wrapper-col="{span:15}">
                               <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                               </a-alert>
-                              <a-form-item :label="$t('dataModel.static.DataName')">
-                                <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]}]">
+                              <a-form-item :name="'name'" :rules="[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]" :label="$t('dataModel.static.DataName')">
+                                <a-input v-model:value="form.model['name']" autocomplete="autocomplete" >
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t('dataModel.static.DataType')">
-                                <a-select autocomplete="autocomplete" v-decorator="['DataType',{initialValue:'1',rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
-                                  <template v-for="item in DataTypeList">
-                                    <a-select-option :value="item.value.toString()" :key="item.value">
+                              <a-form-item :name="'DataType'" :rules="[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]" :label="$t('dataModel.static.DataType')">
+                                <a-select v-model:value="form.model['DataType']" autocomplete="autocomplete" >
+                                  <template :key="item.value" v-for="item in DataTypeList">
+                                    <a-select-option :value="item.value.toString()" >
                                       {{ $t(item.name) }}</a-select-option>
                                     </template>
                                   </a-select>
                                 </a-form-item>
-                                <a-form-item :label="$t('dataModel.CustomData.DataFrom')">
-                                  <a-input v-decorator="['DataFrom',{rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
-                                    <a-tooltip placement="top" slot="addonAfter">
-                                      <template slot="title">
+                                <a-form-item :name="'DataFrom'" :rules="[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]" :label="$t('dataModel.CustomData.DataFrom')">
+                                  <a-input v-model:value="form.model['DataFrom']" >
+                                    <template #addonAfter><a-tooltip placement="top" >
+                                      <template #title>
                                         <span>
                                           {{ $t('displayConfig.Properties.SelectValue') }}</span>
                                         </template>
                                         <icon-font type="icon-xuanzeshuju" @click="ShowDeviceDataModel()">
                                         </icon-font>
-                                      </a-tooltip>
+                                      </a-tooltip></template>
                                     </a-input>
                                   </a-form-item>
-                                  <a-form-item :label="$t('dataModel.modbusModel.ConversionExpression')">
+                                  <a-form-item :name="'ConversionExpression'" :rules="[{required:true,message:$t('dataModel.modbusModel.ConversionExpression')}]" :label="$t('dataModel.modbusModel.ConversionExpression')">
                                     <a-tooltip placement="top">
-                                      <template slot="title">
+                                      <template #title>
                                         <span>
                                           {{ $t('dataModel.CustomData.ExpressTips') }}</span>
                                         </template>
-                                        <a-input autocomplete="autocomplete" v-decorator="['ConversionExpression',{rules:[{required:true,message:$t('dataModel.modbusModel.ConversionExpression')}]}]">
+                                        <a-input v-model:value="form.model['ConversionExpression']" autocomplete="autocomplete" >
                                         </a-input>
                                       </a-tooltip>
                                     </a-form-item>
-                                    <a-form-item :label="$t('dataModel.static.DataDefaultValue')">
-                                      <a-input autocomplete="autocomplete" v-decorator="['DataDefaultValue',{rules:[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]}]">
+                                    <a-form-item :name="'DataDefaultValue'" :rules="[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]" :label="$t('dataModel.static.DataDefaultValue')">
+                                      <a-input v-model:value="form.model['DataDefaultValue']" autocomplete="autocomplete" >
                                       </a-input>
                                     </a-form-item>
-                                    <a-form-item :label="$t('dataModel.editData.dataAlarm')">
+                                    <a-form-item :name="'dataAlarm'" :rules="[{required:true,message:$t('dataModel.editData.dataAlarm')}]" :label="$t('dataModel.editData.dataAlarm')">
                                       <a-tooltip placement="top">
-                                        <template slot="title">
+                                        <template #title>
                                           <span>
                                             {{ $t('dataModel.editData.dataAlarmTips') }}</span>
                                           </template>
-                                          <a-select autocomplete="autocomplete" v-decorator="['dataAlarm',{rules:[{required:true,message:$t('dataModel.editData.dataAlarm')}]}]" @change="alarmCharge">
+                                          <a-select v-model:value="form.model['dataAlarm']" autocomplete="autocomplete"  @change="alarmCharge">
                                             <a-select-option value="1">
                                               {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                               <a-select-option value="0">
@@ -141,8 +137,8 @@
                                           </a-form-item>
                                           <template v-if="1==alarmStatus">
                                             <div>
-                                              <a-form-item :label="$t('dataModel.AlarmLevel')">
-                                                <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
+                                              <a-form-item :name="'AlarmLevel'" :rules="[{required:true,message:$t('dataModel.AlarmLevel')}]" :label="$t('dataModel.AlarmLevel')">
+                                                <a-select v-model:value="form.model['AlarmLevel']" autocomplete="autocomplete" >
                                                   <a-select-option value="0">
                                                     {{ $t('dataModel.alarm.Tips') }}</a-select-option>
                                                     <a-select-option value="1">
@@ -155,20 +151,20 @@
                                                             {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
                                                           </a-select>
                                                         </a-form-item>
-                                                        <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['AlarmMessage',{rules:[{required:true,message:$t('dataModel.editData.AlarmMessage')}]}]">
+                                                        <a-form-item :name="'AlarmMessage'" :rules="[{required:true,message:$t('dataModel.editData.AlarmMessage')}]" :label="$t('dataModel.editData.AlarmMessage')">
+                                                          <a-input v-model:value="form.model['AlarmMessage']" autocomplete="autocomplete" >
                                                           </a-input>
                                                         </a-form-item>
-                                                        <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['AlarmClearMessage',{rules:[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]}]">
+                                                        <a-form-item :name="'AlarmClearMessage'" :rules="[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]" :label="$t('dataModel.editData.AlarmClearMessage')">
+                                                          <a-input v-model:value="form.model['AlarmClearMessage']" autocomplete="autocomplete" >
                                                           </a-input>
                                                         </a-form-item>
                                                       </div>
                                                     </template>
                                                     <template v-if="0==alarmStatus">
                                                       <div>
-                                                        <a-form-item :label="$t('dataModel.editData.dataRecord')">
-                                                          <a-select autocomplete="autocomplete" v-decorator="['dataRecord',{rules:[{required:true,message:$t('dataModel.editData.dataRecord')}]}]" @change="recordCharge">
+                                                        <a-form-item :name="'dataRecord'" :rules="[{required:true,message:$t('dataModel.editData.dataRecord')}]" :label="$t('dataModel.editData.dataRecord')">
+                                                          <a-select v-model:value="form.model['dataRecord']" autocomplete="autocomplete"  @change="recordCharge">
                                                             <a-select-option value="1" selectd="">
                                                               {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                                               <a-select-option value="0">
@@ -177,8 +173,8 @@
                                                             </a-form-item>
                                                             <template v-if="recordStatus">
                                                               <div>
-                                                                <a-form-item :label="$t('dataModel.dataRecordType')">
-                                                                  <a-select autocomplete="autocomplete" v-decorator="['dataRecordType',{rules:[{required:true,message:$t('dataModel.dataRecordType')}],initialValue:'0'}]" @change="chargeDataRecordType">
+                                                                <a-form-item :name="'dataRecordType'" :rules="[{required:true,message:$t('dataModel.dataRecordType')}]" :label="$t('dataModel.dataRecordType')">
+                                                                  <a-select v-model:value="form.model['dataRecordType']" autocomplete="autocomplete"  @change="chargeDataRecordType">
                                                                     <a-select-option value="1">
                                                                       {{ $t('dataModel.dataRecordTimely') }}</a-select-option>
                                                                       <a-select-option value="0">
@@ -193,81 +189,81 @@
                                                                     </template>
                                                                     <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                       <div :span="12">
-                                                                        <a-form-item :label="$t('dataModel.dataRecordChargeValue')">
-                                                                          <a-input style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordChargeValue',{rules:[{required:true,message:$t('dataModel.dataRecordChargeValue')}]}]">
+                                                                        <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="$t('dataModel.dataRecordChargeValue')">
+                                                                          <a-input v-model:value="form.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                           </a-input>
                                                                         </a-form-item>
                                                                       </div>
                                                                     </template>
                                                                     <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                       <div>
-                                                                        <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
-                                                                          <a-input-number style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordTime',{rules:[{required:true,message:$t('dataModel.editData.dataRecordTime')}]}]">
+                                                                        <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
+                                                                          <a-input-number v-model:value="form.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                           </a-input-number>
                                                                         </a-form-item>
                                                                       </div>
                                                                     </template>
                                                                   </div>
                                                                 </template>
-                                                                <a-form-item :label="$t('dataModel.static.DataUnit')">
-                                                                  <a-input autocomplete="autocomplete" v-decorator="['DataUnit',{rules:[{required:false,message:$t('dataModel.static.DataUnit'),whitespace:true}]}]">
+                                                                <a-form-item :name="'DataUnit'" :rules="[{required:false,message:$t('dataModel.static.DataUnit'),whitespace:true}]" :label="$t('dataModel.static.DataUnit')">
+                                                                  <a-input v-model:value="form.model['DataUnit']" autocomplete="autocomplete" >
                                                                   </a-input>
                                                                 </a-form-item>
-                                                                <a-form-item :label="$t('dataModel.static.DataDec')">
-                                                                  <Mtextarea rows="2" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]" v-model="textAreValue">
+                                                                <a-form-item :name="'description'" :rules="[{required:true,message:$t('dataModel.static.DataDec')}]" :label="$t('dataModel.static.DataDec')">
+                                                                  <Mtextarea v-model="form.model['description']" rows="2" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
                                                                   </Mtextarea>
                                                                 </a-form-item>
                                                               </a-form>
                                                             </a-modal>
-                                                            <a-modal :title="$t('dataModel.static.EditTitle')" v-model="editVisible" @ok="onEditSubmit">
-                                                              <a-form :form="editForm" :label-col="{span:7}" :wrapper-col="{span:15}">
+                                                            <a-modal :title="$t('dataModel.static.EditTitle')" v-model:open="editVisible" @ok="onEditSubmit">
+                                                              <a-form ref="__form_ref_editForm" :model="editForm.model"  :label-col="{span:7}" :wrapper-col="{span:15}">
                                                                 <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                                                 </a-alert>
-                                                                <a-form-item :label="$t('dataModel.static.DataName')">
-                                                                  <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]}]">
+                                                                <a-form-item :name="'name'" :rules="[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]" :label="$t('dataModel.static.DataName')">
+                                                                  <a-input v-model:value="editForm.model['name']" autocomplete="autocomplete" >
                                                                   </a-input>
                                                                 </a-form-item>
-                                                                <a-form-item :label="$t('dataModel.static.DataType')">
-                                                                  <a-select autocomplete="autocomplete" v-decorator="['DataType',{initialValue:'1',rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
-                                                                    <template v-for="item in DataTypeList">
-                                                                      <a-select-option :value="item.value.toString()" :key="item.value">
+                                                                <a-form-item :name="'DataType'" :rules="[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]" :label="$t('dataModel.static.DataType')">
+                                                                  <a-select v-model:value="editForm.model['DataType']" autocomplete="autocomplete" >
+                                                                    <template :key="item.value" v-for="item in DataTypeList">
+                                                                      <a-select-option :value="item.value.toString()" >
                                                                         {{ $t(item.name) }}</a-select-option>
                                                                       </template>
                                                                     </a-select>
                                                                   </a-form-item>
-                                                                  <a-form-item :label="$t('dataModel.CustomData.DataFrom')">
-                                                                    <a-input disabled="" v-decorator="['DataFrom',{rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
-                                                                      <a-tooltip placement="top" slot="addonAfter">
-                                                                        <template slot="title">
+                                                                  <a-form-item :name="'DataFrom'" :rules="[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]" :label="$t('dataModel.CustomData.DataFrom')">
+                                                                    <a-input v-model:value="editForm.model['DataFrom']" disabled="" >
+                                                                      <template #addonAfter><a-tooltip placement="top" >
+                                                                        <template #title>
                                                                           <span>
                                                                             {{ $t('displayConfig.Properties.SelectValue') }}</span>
                                                                           </template>
                                                                           <icon-font type="icon-xuanzeshuju" @click="ShowDeviceDataModel()">
                                                                           </icon-font>
-                                                                        </a-tooltip>
+                                                                        </a-tooltip></template>
                                                                       </a-input>
                                                                     </a-form-item>
-                                                                    <a-form-item :label="$t('dataModel.modbusModel.ConversionExpression')">
+                                                                    <a-form-item :name="'ConversionExpression'" :rules="[{required:true,message:$t('dataModel.modbusModel.ConversionExpression')}]" :label="$t('dataModel.modbusModel.ConversionExpression')">
                                                                       <a-tooltip placement="top">
-                                                                        <template slot="title">
+                                                                        <template #title>
                                                                           <span>
                                                                             {{ $t('dataModel.CustomData.ExpressTips') }}</span>
                                                                           </template>
-                                                                          <a-input autocomplete="autocomplete" v-decorator="['ConversionExpression',{rules:[{required:true,message:$t('dataModel.modbusModel.ConversionExpression')}]}]">
+                                                                          <a-input v-model:value="editForm.model['ConversionExpression']" autocomplete="autocomplete" >
                                                                           </a-input>
                                                                         </a-tooltip>
                                                                       </a-form-item>
-                                                                      <a-form-item :label="$t('dataModel.static.DataDefaultValue')">
-                                                                        <a-input autocomplete="autocomplete" v-decorator="['DataDefaultValue',{rules:[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]}]">
+                                                                      <a-form-item :name="'DataDefaultValue'" :rules="[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]" :label="$t('dataModel.static.DataDefaultValue')">
+                                                                        <a-input v-model:value="editForm.model['DataDefaultValue']" autocomplete="autocomplete" >
                                                                         </a-input>
                                                                       </a-form-item>
-                                                                      <a-form-item :label="$t('dataModel.editData.dataAlarm')">
+                                                                      <a-form-item :name="'dataAlarm'" :rules="[{required:true,message:$t('dataModel.editData.dataAlarm')}]" :label="$t('dataModel.editData.dataAlarm')">
                                                                         <a-tooltip placement="top">
-                                                                          <template slot="title">
+                                                                          <template #title>
                                                                             <span>
                                                                               {{ $t('dataModel.editData.dataAlarmTips') }}</span>
                                                                             </template>
-                                                                            <a-select autocomplete="autocomplete" v-decorator="['dataAlarm',{rules:[{required:true,message:$t('dataModel.editData.dataAlarm')}]}]" @change="alarmCharge">
+                                                                            <a-select v-model:value="editForm.model['dataAlarm']" autocomplete="autocomplete"  @change="alarmCharge">
                                                                               <a-select-option value="1">
                                                                                 {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                                                                 <a-select-option value="0">
@@ -277,8 +273,8 @@
                                                                             </a-form-item>
                                                                             <template v-if="1==alarmStatus">
                                                                               <div>
-                                                                                <a-form-item :label="$t('dataModel.AlarmLevel')">
-                                                                                  <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
+                                                                                <a-form-item :name="'AlarmLevel'" :rules="[{required:true,message:$t('dataModel.AlarmLevel')}]" :label="$t('dataModel.AlarmLevel')">
+                                                                                  <a-select v-model:value="editForm.model['AlarmLevel']" autocomplete="autocomplete" >
                                                                                     <a-select-option value="0">
                                                                                       {{ $t('dataModel.alarm.Tips') }}</a-select-option>
                                                                                       <a-select-option value="1">
@@ -291,20 +287,20 @@
                                                                                               {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
                                                                                             </a-select>
                                                                                           </a-form-item>
-                                                                                          <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
-                                                                                            <a-input autocomplete="autocomplete" v-decorator="['AlarmMessage',{rules:[{required:true,message:$t('dataModel.editData.AlarmMessage')}]}]">
+                                                                                          <a-form-item :name="'AlarmMessage'" :rules="[{required:true,message:$t('dataModel.editData.AlarmMessage')}]" :label="$t('dataModel.editData.AlarmMessage')">
+                                                                                            <a-input v-model:value="editForm.model['AlarmMessage']" autocomplete="autocomplete" >
                                                                                             </a-input>
                                                                                           </a-form-item>
-                                                                                          <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
-                                                                                            <a-input autocomplete="autocomplete" v-decorator="['AlarmClearMessage',{rules:[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]}]">
+                                                                                          <a-form-item :name="'AlarmClearMessage'" :rules="[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]" :label="$t('dataModel.editData.AlarmClearMessage')">
+                                                                                            <a-input v-model:value="editForm.model['AlarmClearMessage']" autocomplete="autocomplete" >
                                                                                             </a-input>
                                                                                           </a-form-item>
                                                                                         </div>
                                                                                       </template>
                                                                                       <template v-if="0==alarmStatus">
                                                                                         <div>
-                                                                                          <a-form-item :label="$t('dataModel.editData.dataRecord')">
-                                                                                            <a-select autocomplete="autocomplete" v-decorator="['dataRecord',{rules:[{required:true,message:$t('dataModel.editData.dataRecord')}]}]" @change="recordCharge">
+                                                                                          <a-form-item :name="'dataRecord'" :rules="[{required:true,message:$t('dataModel.editData.dataRecord')}]" :label="$t('dataModel.editData.dataRecord')">
+                                                                                            <a-select v-model:value="editForm.model['dataRecord']" autocomplete="autocomplete"  @change="recordCharge">
                                                                                               <a-select-option value="1" selectd="">
                                                                                                 {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
                                                                                                 <a-select-option value="0">
@@ -313,8 +309,8 @@
                                                                                               </a-form-item>
                                                                                               <template v-if="recordStatus">
                                                                                                 <div>
-                                                                                                  <a-form-item :label="$t('dataModel.dataRecordType')">
-                                                                                                    <a-select autocomplete="autocomplete" v-decorator="['dataRecordType',{rules:[{required:true,message:$t('dataModel.dataRecordType')}],initialValue:'0'}]" @change="chargeDataRecordType">
+                                                                                                  <a-form-item :name="'dataRecordType'" :rules="[{required:true,message:$t('dataModel.dataRecordType')}]" :label="$t('dataModel.dataRecordType')">
+                                                                                                    <a-select v-model:value="editForm.model['dataRecordType']" autocomplete="autocomplete"  @change="chargeDataRecordType">
                                                                                                       <a-select-option value="1">
                                                                                                         {{ $t('dataModel.dataRecordTimely') }}</a-select-option>
                                                                                                         <a-select-option value="0">
@@ -329,374 +325,497 @@
                                                                                                       </template>
                                                                                                       <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                         <div>
-                                                                                                          <a-form-item :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                            <a-input style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordChargeValue',{rules:[{required:true,message:$t('dataModel.dataRecordChargeValue')}]}]">
+                                                                                                          <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
+                                                                                                            <a-input v-model:value="editForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                                                             </a-input>
                                                                                                           </a-form-item>
                                                                                                         </div>
                                                                                                       </template>
                                                                                                       <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                         <div>
-                                                                                                          <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                            <a-input-number style="width: 100%" :min="1" autocomplete="autocomplete" v-decorator="['dataRecordTime',{rules:[{required:true,message:$t('dataModel.editData.dataRecordTime')}]}]">
+                                                                                                          <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
+                                                                                                            <a-input-number v-model:value="editForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
                                                                                                             </a-input-number>
                                                                                                           </a-form-item>
                                                                                                         </div>
                                                                                                       </template>
                                                                                                     </div>
                                                                                                   </template>
-                                                                                                  <a-form-item :label="$t('dataModel.static.DataUnit')">
-                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['DataUnit',{rules:[{required:false,message:$t('dataModel.static.DataUnit'),whitespace:true}]}]">
+                                                                                                  <a-form-item :name="'DataUnit'" :rules="[{required:false,message:$t('dataModel.static.DataUnit'),whitespace:true}]" :label="$t('dataModel.static.DataUnit')">
+                                                                                                    <a-input v-model:value="editForm.model['DataUnit']" autocomplete="autocomplete" >
                                                                                                     </a-input>
                                                                                                   </a-form-item>
-                                                                                                  <a-form-item :label="$t('dataModel.static.DataDec')">
-                                                                                                    <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]" v-model="textAreValue">
+                                                                                                  <a-form-item :name="'description'" :rules="[{required:true,message:$t('dataModel.static.DataDec')}]" :label="$t('dataModel.static.DataDec')">
+                                                                                                    <Mtextarea v-model="editForm.model['description']" rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
                                                                                                     </Mtextarea>
                                                                                                   </a-form-item>
                                                                                                 </a-form>
                                                                                               </a-modal>
-                                                                                              <device-data-model ref="deviceDataModel" @onSelectDataModel="onSelectData">
+                                                                                              <device-data-model ref="__ref_deviceDataModel" @onSelectDataModel="onSelectData">
                                                                                               </device-data-model>
                                                                                             </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as customDataApi from "@/api/services/CustomDataApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
-export default defineLooseComponent({
-  name: "CustomDataModel",
-  data: function(this: any) {
-    var componentInstance = this;
-    return {
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      DataRecordType: 0,
-      DataFromInfo: {
-        DeviceSN: "",
-        IsDevice: false,
-        name: this.$t("dataModel.custom.powerOnOff"),
-        uuid: ""
-      },
-      searchText: "",
-      searchInput: null,
-      searchedColumn: "",
-      alarmStatus: 2,
-      recordStatus: 0,
-      messageShowLoad: false,
-      advanced: true,
-      refIconLoading: false,
-      columns: [{
-        width: "10%",
-        slotName: "dataModel.modelTableIndex",
-        scopedSlots: {
-          customRender: "serial",
-          title: "dataModel.modelTableIndex"
-        },
-        dataIndex: "no"
-      }, {
-        width: "20%",
-        slotName: "dataModel.static.DataName",
-        scopedSlots: {
-          filterDropdown: "filterDropdown",
-          filterIcon: "filterIcon",
-          customRender: "Name",
-          title: "dataModel.static.DataName"
-        },
-        dataIndex: "Name",
-        onFilter: function(this: any, toLowerCaseValue?: any, recordItemSecondary?: any) {
-          return recordItemSecondary.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
-        },
-        onFilterDropdownVisibleChange: function(this: any, itemValue?: any) {
-          itemValue && setTimeout(function(this: any) {
-            componentInstance.searchInput.focus();
-          }, 0);
-        }
-      }, {
-        slotName: "dataModel.static.DataDeviceType",
-        width: "10%",
-        scopedSlots: {
-          customRender: "DataDeviceType",
-          title: "dataModel.static.DataDeviceType"
-        },
-        dataIndex: "DataDeviceType"
-      }, {
-        width: "10%",
-        slotName: "dataModel.static.DataType",
-        scopedSlots: {
-          customRender: "DataType",
-          title: "dataModel.static.DataType"
-        },
-        dataIndex: "DataType"
-      }, {
-        width: "8%",
-        slotName: "dataModel.static.DataUnit",
-        scopedSlots: {
-          customRender: "DataUnit",
-          title: "dataModel.static.DataUnit"
-        },
-        dataIndex: "DataUnit"
-      }, {
-        width: "15%",
-        slotName: "dataModel.static.DataDefaultValue",
-        scopedSlots: {
-          customRender: "DataDefaultValue",
-          title: "dataModel.static.DataDefaultValue"
-        },
-        dataIndex: "DataDefaultValue"
-      }, {
-        width: "15%",
-        slotName: "dataModel.modelTableOpt",
-        scopedSlots: {
-          customRender: "action",
-          title: "dataModel.modelTableOpt"
-        }
-      }],
-      DataTypeList: [{
-        name: this.$t("dataModel.static.DataTypeBool"),
-        value: 2
-      }, {
-        name: this.$t("dataModel.static.DataTypeBit"),
-        value: 3
-      }, {
-        name: this.$t("dataModel.static.DataTypeInt"),
-        value: 1
-      }, {
-        name: this.$t("dataModel.static.DataTypeDouble"),
-        value: 4
-      }],
-      supportDeviceList: [],
-      dataSource: [],
-      selectedRows: [],
-      addVisible: false,
-      error: "",
-      editUuid: "",
-      editVisible: false,
-      form: this.$form.createForm(this),
-      editForm: this.$form.createForm(this),
-      textAreValue: "",
-      fieldValue: 1
-    };
-  },
-  components: {
-    Mtextarea: TextareaWithCountComponent,
-    deviceDataModel: DeviceDataModelComponent
-  },
-  authorize: {
-    deleteRecord: "delete"
-  },
-  mounted: function(this: any) {},
-  activated: function(this: any) {
-    this._hasBeenActivated && (this.dataSource = [], this.getModelList());
-    this._hasBeenActivated = true;
-  },
-  created: function(this: any) {
-    this.getSupportDevice();
-    this.dataSource = [];
-    this.getModelList();
-  },
-  methods: {
-    isSpec: function(this: any, currentValue?: any) {
-      return /[~!@#$%^&*<>|'-]/gi.test(currentValue);
-    },
-    isValidateTxtNonSpec: function(this: any, fieldValue?: any, charAtValue?: any, entryValue?: any) {
-      if (null != charAtValue && "" !== charAtValue) {
-        var charAtValueSecondary = charAtValue.charAt(0);
-        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? entryValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : entryValue();
-      } else entryValue();
-    },
-    handleSearch: function(this: any, dataValue?: any, optionValue?: any, inputValue?: any) {
-      optionValue();
-      this.searchText = dataValue[0];
-      this.searchedColumn = inputValue;
-    },
-    handleReset: function(this: any, resultValue?: any) {
-      resultValue();
-      this.searchText = "";
-    },
-    chargeDataRecordType: function(this: any, selectedValue?: any) {
-      this.DataRecordType = parseInt(selectedValue);
-    },
-    alarmCharge: function(this: any, cellValue?: any) {
-      this.alarmStatus = parseInt(cellValue);
-    },
-    recordCharge: function(this: any, rowValue?: any) {
-      this.recordStatus = parseInt(rowValue);
-    },
-    getSupportDevice: function(this: any) {
-      var componentInstanceSecondary = this;
-      monitorApi.supportDevice().then(function(this: any, response?: any) {
-        componentInstanceSecondary.supportDeviceList = response.data.list;
-        componentInstanceSecondary.supportDeviceList.push({
-          name: "dataModel.static.DataDevicePublic",
-          type: "158"
-        });
-      });
-    },
-    refresh: function(this: any) {
-      this.refIconLoading = true;
-      this.getModelList();
-    },
-    getModelList: function(this: any) {
-      this.dataSource = [];
-      var componentInstanceTertiary = this;
-      this.messageShowLoad = true;
-      customDataApi.getCustomDataList({
-        DisplayType: 1
-      }).then(function(this: any, responseSecondary?: any) {
-        var resultRecord: any = {};
-        if (componentInstanceTertiary.refIconLoading = false, componentInstanceTertiary.messageShowLoad = false, null != responseSecondary.data.list) {
-          for (var numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
-            resultRecord.key = responseSecondary.data.list[numericValue].uuid;
-            resultRecord.no = responseSecondary.data.list[numericValue].ID;
-            resultRecord.Name = responseSecondary.data.list[numericValue].name;
-            resultRecord.DataType = responseSecondary.data.list[numericValue].DataType;
-            resultRecord.DataDeviceType = responseSecondary.data.list[numericValue].DeviceType.toString();
-            resultRecord.DataUnit = responseSecondary.data.list[numericValue].unit;
-            resultRecord.DataDefaultValue = responseSecondary.data.list[numericValue].DataDefaultValue;
-            resultRecord.DataDescription = responseSecondary.data.list[numericValue].DataDescription;
-            resultRecord.tag = responseSecondary.data.list[numericValue];
-            componentInstanceTertiary.dataSource.push(resultRecord);
-            resultRecord = {};
-          }
-        }
-      });
-    },
-    deleteRecord: function(this: any, payloadValue?: any) {
-      var uuidRecord: Record<string, any> = {
-          uuid: payloadValue
-        },
-        componentInstanceQuaternary = this;
-      customDataApi.delCustomData(uuidRecord).then(function(this: any, responseTertiary?: any) {
-        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function(this: any, entryItem?: any) {
-          return entryItem.key !== payloadValue;
-        }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
-          return entryItemSecondary.key !== payloadValue;
-        })) : componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
-      });
-    },
-    addCustomData: function(this: any, event?: any) {
-      var componentInstanceQuinary = this;
-      event.preventDefault();
-      this.form.validateFields(function(this: any, fieldValueSecondary?: any) {
-        if (!fieldValueSecondary) {
-          componentInstanceQuinary.logging = true;
-          var nameRecord: Record<string, any> = {
-            Name: componentInstanceQuinary.form.getFieldValue("name"),
-            DataType: parseInt(componentInstanceQuinary.form.getFieldValue("DataType")),
-            DataDefaultValue: componentInstanceQuinary.form.getFieldValue("DataDefaultValue"),
-            unit: componentInstanceQuinary.form.getFieldValue("DataUnit"),
-            DataFromName: componentInstanceQuinary.form.getFieldValue("DataFrom"),
-            conversionExpression: componentInstanceQuinary.form.getFieldValue("ConversionExpression"),
-            DataDescription: componentInstanceQuinary.form.getFieldValue("description"),
-            DeviceSN: componentInstanceQuinary.DataFromInfo.DeviceSN,
-            IsDevice: componentInstanceQuinary.DataFromInfo.IsDevice ? 1 : 0,
-            DataUuid: componentInstanceQuinary.DataFromInfo.DataUuid,
-            DeviceType: componentInstanceQuinary.DataFromInfo.DeviceType,
-            SelectDataModelUUid: componentInstanceQuinary.DataFromInfo.selectDataModelUUid
-          };
-          componentInstanceQuinary.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(componentInstanceQuinary.form.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(componentInstanceQuinary.form.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = componentInstanceQuinary.form.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = componentInstanceQuinary.form.getFieldValue("AlarmClearMessage")) : componentInstanceQuinary.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.DataRecord = parseInt(componentInstanceQuinary.form.getFieldValue("dataRecord")), nameRecord.recordInterval = componentInstanceQuinary.form.getFieldValue("dataRecordTime") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = componentInstanceQuinary.form.getFieldValue("dataRecordType") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue") ? componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue") : "0") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
-          customDataApi.addCustomData(nameRecord).then(componentInstanceQuinary.addResponse);
-        }
-      });
-    },
-    onEditSubmit: function(this: any, eventInfo?: any) {
-      var componentInstanceSenary = this;
-      eventInfo.preventDefault();
-      var componentInstanceSeptenary = this;
-      this.editForm.validateFields(function(this: any, fieldValueTertiary?: any) {
-        if (!fieldValueTertiary) {
-          componentInstanceSenary.logging = true;
-          var nameRecordSecondary: Record<string, any> = {
-            Name: componentInstanceSenary.editForm.getFieldValue("name"),
-            DataType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataType")),
-            DataDefaultValue: componentInstanceSenary.editForm.getFieldValue("DataDefaultValue"),
-            unit: componentInstanceSenary.editForm.getFieldValue("DataUnit"),
-            DataFromName: componentInstanceSenary.editForm.getFieldValue("DataFrom"),
-            conversionExpression: componentInstanceSenary.editForm.getFieldValue("ConversionExpression"),
-            DataDescription: componentInstanceSenary.editForm.getFieldValue("description")
-          };
-          componentInstanceSenary.alarmStatus == 1 ? (nameRecordSecondary.dataAlarm = parseInt(componentInstanceSenary.editForm.getFieldValue("dataAlarm")), nameRecordSecondary.AlarmLevel = parseInt(componentInstanceSenary.editForm.getFieldValue("AlarmLevel")), nameRecordSecondary.dataRecord = 0, nameRecordSecondary.AlarmMessage = componentInstanceSenary.editForm.getFieldValue("AlarmMessage"), nameRecordSecondary.AlarmClearMessage = componentInstanceSenary.editForm.getFieldValue("AlarmClearMessage")) : componentInstanceSenary.recordStatus == 1 ? (nameRecordSecondary.dataAlarm = 0, nameRecordSecondary.dataRecord = parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecord")), nameRecordSecondary.recordInterval = componentInstanceSenary.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordTime")) : 0, nameRecordSecondary.RecordType = componentInstanceSenary.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordType")) : 0, nameRecordSecondary.RecordDataCharge = componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecordSecondary.dataRecord = 0, nameRecordSecondary.dataAlarm = 0);
-          var uuidRecordSecondary: Record<string, any> = {
-            uuid: componentInstanceSeptenary.editUuid,
-            Data: nameRecordSecondary
-          };
-          customDataApi.editCustomData(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
-            componentInstanceSeptenary.logging = false;
-            responseQuaternary.data.code == 0 ? (componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("dataModel.static.EditSuccess"), 2), componentInstanceSeptenary.getModelList(), componentInstanceSeptenary.editVisible = false) : responseQuaternary.data.code == 3001 ? componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.modelNameRepeat"), 2) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.static.EditFailed"), 2);
-          });
-        }
-      });
-    },
-    addResponse: function(this: any, responseQuinary?: any) {
-      this.logging = false;
-      responseQuinary.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.getModelList(), this.addVisible = false) : responseQuinary.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
-    },
-    handleMenuClick: function(this: any, recordData?: any) {
-      "delete" === recordData.key && this.remove();
-    },
-    GoToEdit: function(this: any, recordItem?: any) {
-      this.editVisible = true;
-      this.editUuid = recordItem.key;
-      var componentInstanceOctonary = this;
-      this.$message.loading(this.$t("monitor.loading"), 0.2);
-      this.alarmStatus = recordItem.tag.dataAlarm;
-      this.recordStatus = recordItem.tag.dataRecord;
-      this.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
-      setTimeout(function(this: any) {
-        componentInstanceOctonary.textAreValue = recordItem.DataDescription;
-        componentInstanceOctonary.editForm.setFieldsValue({
-          name: recordItem.Name,
-          DataFrom: recordItem.tag.DataFromName,
-          DataType: recordItem.DataType.toString(),
-          DataDefaultValue: recordItem.DataDefaultValue,
-          DataUnit: recordItem.DataUnit,
-          ConversionExpression: recordItem.tag.conversionExpression,
-          dataAlarm: recordItem.tag.dataAlarm.toString(),
-          AlarmLevel: recordItem.tag.AlarmLevel.toString(),
-          AlarmMessage: recordItem.tag.AlarmMessage,
-          AlarmClearMessage: recordItem.tag.AlarmClearMessage,
-          dataRecord: recordItem.tag.dataRecord.toString(),
-          dataRecordTime: recordItem.tag.recordInterval,
-          description: recordItem.tag.DataDescription
-        });
-        recordItem.tag.dataAlarm == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
-          dataAlarm: recordItem.tag.dataAlarm.toString(),
-          AlarmLevel: recordItem.tag.AlarmLevel.toString(),
-          dataRecord: recordItem.tag.dataRecord.toString(),
-          AlarmMessage: recordItem.tag.AlarmMessage,
-          AlarmClearMessage: recordItem.tag.AlarmClearMessage
-        }) : recordItem.tag.dataRecord == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
-          dataAlarm: recordItem.tag.dataAlarm.toString(),
-          dataRecord: recordItem.tag.dataRecord.toString(),
-          dataRecordType: recordItem.tag.RecordType.toString(),
-          dataRecordChargeValue: recordItem.tag.RecordDataCharge.toString(),
-          dataRecordTime: recordItem.tag.recordInterval.toString()
-        }) : componentInstanceOctonary.editForm.setFieldsValue({
-          dataRecord: recordItem.tag.dataRecord.toString(),
-          dataAlarm: recordItem.tag.dataAlarm.toString()
-        });
-      }, 500);
-    },
-    onSelectData: function(this: any, recordInfo?: any) {
-      this.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
-      this.DataFromInfo.IsDevice = recordInfo.IsDevice;
-      this.DataFromInfo.DataUuid = recordInfo.uuid;
-      this.DataFromInfo.DeviceType = recordInfo.DeviceType;
-      this.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
-      -1 != recordInfo.DeviceType ? this.form.setFieldsValue({
-        DataFrom: recordInfo.name
-      }) : this.$message.error(this.$t("dataModel.CustomData.DataErrorTips"), 3);
-    },
-    ShowDeviceDataModel: function(this: any, fieldValueQuaternary?: any, fieldValueQuinary?: any) {
-      this.$refs.deviceDataModel.showDataModal();
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "CustomDataModel" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const Mtextarea = TextareaWithCountComponent;
+const deviceDataModel = DeviceDataModelComponent;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_form = __ref(null);
+const __form_ref_editForm = __ref(null);
+const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const editForm = __createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
+const __ref_deviceDataModel = __ref(null);
+const pagination = __ref(undefined);
+const DataRecordType = __ref(undefined);
+const DataFromInfo = __ref(undefined);
+const searchText = __ref(undefined);
+const searchInput = __ref(undefined);
+const searchedColumn = __ref(undefined);
+const alarmStatus = __ref(undefined);
+const recordStatus = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const advanced = __ref(undefined);
+const refIconLoading = __ref(undefined);
+const columns = __ref(undefined);
+const DataTypeList = __ref(undefined);
+const supportDeviceList = __ref(undefined);
+const dataSource = __ref(undefined);
+const selectedRows = __ref(undefined);
+const addVisible = __ref(undefined);
+const error = __ref(undefined);
+const editUuid = __ref(undefined);
+const editVisible = __ref(undefined);
+const textAreValue = __ref(undefined);
+const fieldValue = __ref(undefined);
+function isSpec(currentValue) {
+  return /[~!@#$%^&*<>|'-]/gi.test(currentValue);
+}
+function isValidateTxtNonSpec(fieldValue, charAtValue, entryValue) {
+  if (null != charAtValue && "" !== charAtValue) {
+    var charAtValueSecondary = charAtValue.charAt(0);
+    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? entryValue(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : entryValue();
+  } else entryValue();
+}
+function handleSearch(dataValue, optionValue, inputValue) {
+  optionValue();
+  __vm.searchText = dataValue[0];
+  __vm.searchedColumn = inputValue;
+}
+function handleReset(resultValue) {
+  resultValue();
+  __vm.searchText = "";
+}
+function chargeDataRecordType(selectedValue) {
+  __vm.DataRecordType = parseInt(selectedValue);
+}
+function alarmCharge(cellValue) {
+  __vm.alarmStatus = parseInt(cellValue);
+}
+function recordCharge(rowValue) {
+  __vm.recordStatus = parseInt(rowValue);
+}
+function getSupportDevice() {
+  var componentInstanceSecondary = __vm;
+  monitorApi.supportDevice().then(function (response?: DynamicValue) {
+    componentInstanceSecondary.supportDeviceList = response.data.list;
+    componentInstanceSecondary.supportDeviceList.push({
+      name: "dataModel.static.DataDevicePublic",
+      type: "158"
+    });
+  });
+}
+function refresh() {
+  __vm.refIconLoading = true;
+  __vm.getModelList();
+}
+function getModelList() {
+  __vm.dataSource = [];
+  var componentInstanceTertiary = __vm;
+  __vm.messageShowLoad = true;
+  customDataApi.getCustomDataList({
+    DisplayType: 1
+  }).then(function (responseSecondary?: DynamicValue) {
+    var resultRecord: DynamicValue = {};
+    if (componentInstanceTertiary.refIconLoading = false, componentInstanceTertiary.messageShowLoad = false, null != responseSecondary.data.list) {
+      for (var numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
+        resultRecord.key = responseSecondary.data.list[numericValue].uuid;
+        resultRecord.no = responseSecondary.data.list[numericValue].ID;
+        resultRecord.Name = responseSecondary.data.list[numericValue].name;
+        resultRecord.DataType = responseSecondary.data.list[numericValue].DataType;
+        resultRecord.DataDeviceType = responseSecondary.data.list[numericValue].DeviceType.toString();
+        resultRecord.DataUnit = responseSecondary.data.list[numericValue].unit;
+        resultRecord.DataDefaultValue = responseSecondary.data.list[numericValue].DataDefaultValue;
+        resultRecord.DataDescription = responseSecondary.data.list[numericValue].DataDescription;
+        resultRecord.tag = responseSecondary.data.list[numericValue];
+        componentInstanceTertiary.dataSource.push(resultRecord);
+        resultRecord = {};
+      }
     }
+  });
+}
+function deleteRecord(payloadValue) {
+  var uuidRecord: Record<string, DynamicValue> = {
+      uuid: payloadValue
+    },
+    componentInstanceQuaternary = __vm;
+  customDataApi.delCustomData(uuidRecord).then(function (responseTertiary?: DynamicValue) {
+    responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
+      return entryItem.key !== payloadValue;
+    }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function (entryItemSecondary?: DynamicValue) {
+      return entryItemSecondary.key !== payloadValue;
+    })) : __message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
+  });
+}
+function addCustomData(event) {
+  var componentInstanceQuinary = __vm;
+  event.preventDefault();
+  __vm.form.validateFields(function (fieldValueSecondary?: DynamicValue) {
+    if (!fieldValueSecondary) {
+      componentInstanceQuinary.logging = true;
+      var nameRecord: Record<string, DynamicValue> = {
+        Name: componentInstanceQuinary.form.getFieldValue("name"),
+        DataType: parseInt(componentInstanceQuinary.form.getFieldValue("DataType")),
+        DataDefaultValue: componentInstanceQuinary.form.getFieldValue("DataDefaultValue"),
+        unit: componentInstanceQuinary.form.getFieldValue("DataUnit"),
+        DataFromName: componentInstanceQuinary.form.getFieldValue("DataFrom"),
+        conversionExpression: componentInstanceQuinary.form.getFieldValue("ConversionExpression"),
+        DataDescription: componentInstanceQuinary.form.getFieldValue("description"),
+        DeviceSN: componentInstanceQuinary.DataFromInfo.DeviceSN,
+        IsDevice: componentInstanceQuinary.DataFromInfo.IsDevice ? 1 : 0,
+        DataUuid: componentInstanceQuinary.DataFromInfo.DataUuid,
+        DeviceType: componentInstanceQuinary.DataFromInfo.DeviceType,
+        SelectDataModelUUid: componentInstanceQuinary.DataFromInfo.selectDataModelUUid
+      };
+      componentInstanceQuinary.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(componentInstanceQuinary.form.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(componentInstanceQuinary.form.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = componentInstanceQuinary.form.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = componentInstanceQuinary.form.getFieldValue("AlarmClearMessage")) : componentInstanceQuinary.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.DataRecord = parseInt(componentInstanceQuinary.form.getFieldValue("dataRecord")), nameRecord.recordInterval = componentInstanceQuinary.form.getFieldValue("dataRecordTime") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = componentInstanceQuinary.form.getFieldValue("dataRecordType") ? parseInt(componentInstanceQuinary.form.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue") ? componentInstanceQuinary.form.getFieldValue("dataRecordChargeValue") : "0") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
+      customDataApi.addCustomData(nameRecord).then(componentInstanceQuinary.addResponse);
+    }
+  });
+}
+function onEditSubmit(eventInfo) {
+  var componentInstanceSenary = __vm;
+  eventInfo.preventDefault();
+  var componentInstanceSeptenary = __vm;
+  __vm.editForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
+    if (!fieldValueTertiary) {
+      componentInstanceSenary.logging = true;
+      var nameRecordSecondary: Record<string, DynamicValue> = {
+        Name: componentInstanceSenary.editForm.getFieldValue("name"),
+        DataType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataType")),
+        DataDefaultValue: componentInstanceSenary.editForm.getFieldValue("DataDefaultValue"),
+        unit: componentInstanceSenary.editForm.getFieldValue("DataUnit"),
+        DataFromName: componentInstanceSenary.editForm.getFieldValue("DataFrom"),
+        conversionExpression: componentInstanceSenary.editForm.getFieldValue("ConversionExpression"),
+        DataDescription: componentInstanceSenary.editForm.getFieldValue("description")
+      };
+      componentInstanceSenary.alarmStatus == 1 ? (nameRecordSecondary.dataAlarm = parseInt(componentInstanceSenary.editForm.getFieldValue("dataAlarm")), nameRecordSecondary.AlarmLevel = parseInt(componentInstanceSenary.editForm.getFieldValue("AlarmLevel")), nameRecordSecondary.dataRecord = 0, nameRecordSecondary.AlarmMessage = componentInstanceSenary.editForm.getFieldValue("AlarmMessage"), nameRecordSecondary.AlarmClearMessage = componentInstanceSenary.editForm.getFieldValue("AlarmClearMessage")) : componentInstanceSenary.recordStatus == 1 ? (nameRecordSecondary.dataAlarm = 0, nameRecordSecondary.dataRecord = parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecord")), nameRecordSecondary.recordInterval = componentInstanceSenary.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordTime")) : 0, nameRecordSecondary.RecordType = componentInstanceSenary.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordType")) : 0, nameRecordSecondary.RecordDataCharge = componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecordSecondary.dataRecord = 0, nameRecordSecondary.dataAlarm = 0);
+      var uuidRecordSecondary: Record<string, DynamicValue> = {
+        uuid: componentInstanceSeptenary.editUuid,
+        Data: nameRecordSecondary
+      };
+      customDataApi.editCustomData(uuidRecordSecondary).then(function (responseQuaternary?: DynamicValue) {
+        componentInstanceSeptenary.logging = false;
+        responseQuaternary.data.code == 0 ? (__message.success(componentInstanceSeptenary.$t("dataModel.static.EditSuccess"), 2), componentInstanceSeptenary.getModelList(), componentInstanceSeptenary.editVisible = false) : responseQuaternary.data.code == 3001 ? __message.error(componentInstanceSeptenary.$t("dataModel.modelNameRepeat"), 2) : __message.error(componentInstanceSeptenary.$t("dataModel.static.EditFailed"), 2);
+      });
+    }
+  });
+}
+function addResponse(responseQuinary) {
+  __vm.logging = false;
+  responseQuinary.data.code == 0 ? (__message.success(__vm.$t("dataModel.modelAddSuccess"), 3), __vm.getModelList(), __vm.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(__vm.$t("dataModel.modelNameRepeat"), 3) : __message.error(__vm.$t("dataModel.modelAddFailed"), 3);
+}
+function handleMenuClick(recordData) {
+  "delete" === recordData.key && __vm.remove();
+}
+function GoToEdit(recordItem) {
+  __vm.editVisible = true;
+  __vm.editUuid = recordItem.key;
+  var componentInstanceOctonary = __vm;
+  __message.loading(__vm.$t("monitor.loading"), 0.2);
+  __vm.alarmStatus = recordItem.tag.dataAlarm;
+  __vm.recordStatus = recordItem.tag.dataRecord;
+  __vm.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
+  setTimeout(function () {
+    componentInstanceOctonary.textAreValue = recordItem.DataDescription;
+    componentInstanceOctonary.editForm.setFieldsValue({
+      name: recordItem.Name,
+      DataFrom: recordItem.tag.DataFromName,
+      DataType: recordItem.DataType.toString(),
+      DataDefaultValue: recordItem.DataDefaultValue,
+      DataUnit: recordItem.DataUnit,
+      ConversionExpression: recordItem.tag.conversionExpression,
+      dataAlarm: recordItem.tag.dataAlarm.toString(),
+      AlarmLevel: recordItem.tag.AlarmLevel.toString(),
+      AlarmMessage: recordItem.tag.AlarmMessage,
+      AlarmClearMessage: recordItem.tag.AlarmClearMessage,
+      dataRecord: recordItem.tag.dataRecord.toString(),
+      dataRecordTime: recordItem.tag.recordInterval,
+      description: recordItem.tag.DataDescription
+    });
+    recordItem.tag.dataAlarm == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
+      dataAlarm: recordItem.tag.dataAlarm.toString(),
+      AlarmLevel: recordItem.tag.AlarmLevel.toString(),
+      dataRecord: recordItem.tag.dataRecord.toString(),
+      AlarmMessage: recordItem.tag.AlarmMessage,
+      AlarmClearMessage: recordItem.tag.AlarmClearMessage
+    }) : recordItem.tag.dataRecord == 1 ? componentInstanceOctonary.editForm.setFieldsValue({
+      dataAlarm: recordItem.tag.dataAlarm.toString(),
+      dataRecord: recordItem.tag.dataRecord.toString(),
+      dataRecordType: recordItem.tag.RecordType.toString(),
+      dataRecordChargeValue: recordItem.tag.RecordDataCharge.toString(),
+      dataRecordTime: recordItem.tag.recordInterval.toString()
+    }) : componentInstanceOctonary.editForm.setFieldsValue({
+      dataRecord: recordItem.tag.dataRecord.toString(),
+      dataAlarm: recordItem.tag.dataAlarm.toString()
+    });
+  }, 500);
+}
+function onSelectData(recordInfo) {
+  __vm.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
+  __vm.DataFromInfo.IsDevice = recordInfo.IsDevice;
+  __vm.DataFromInfo.DataUuid = recordInfo.uuid;
+  __vm.DataFromInfo.DeviceType = recordInfo.DeviceType;
+  __vm.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
+  -1 != recordInfo.DeviceType ? __vm.form.setFieldsValue({
+    DataFrom: recordInfo.name
+  }) : __message.error(__vm.$t("dataModel.CustomData.DataErrorTips"), 3);
+}
+function ShowDeviceDataModel(fieldValueQuaternary, fieldValueQuinary) {
+  __vm.$refs.deviceDataModel.showDataModal();
+}
+const __state: Record<string, DynamicValue> = {
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get DataRecordType() {return DataRecordType.value;},
+  set DataRecordType(v: DynamicValue) {DataRecordType.value = v;},
+  get DataFromInfo() {return DataFromInfo.value;},
+  set DataFromInfo(v: DynamicValue) {DataFromInfo.value = v;},
+  get searchText() {return searchText.value;},
+  set searchText(v: DynamicValue) {searchText.value = v;},
+  get searchInput() {return searchInput.value;},
+  set searchInput(v: DynamicValue) {searchInput.value = v;},
+  get searchedColumn() {return searchedColumn.value;},
+  set searchedColumn(v: DynamicValue) {searchedColumn.value = v;},
+  get alarmStatus() {return alarmStatus.value;},
+  set alarmStatus(v: DynamicValue) {alarmStatus.value = v;},
+  get recordStatus() {return recordStatus.value;},
+  set recordStatus(v: DynamicValue) {recordStatus.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get advanced() {return advanced.value;},
+  set advanced(v: DynamicValue) {advanced.value = v;},
+  get refIconLoading() {return refIconLoading.value;},
+  set refIconLoading(v: DynamicValue) {refIconLoading.value = v;},
+  get columns() {return columns.value;},
+  set columns(v: DynamicValue) {columns.value = v;},
+  get DataTypeList() {return DataTypeList.value;},
+  set DataTypeList(v: DynamicValue) {DataTypeList.value = v;},
+  get supportDeviceList() {return supportDeviceList.value;},
+  set supportDeviceList(v: DynamicValue) {supportDeviceList.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get selectedRows() {return selectedRows.value;},
+  set selectedRows(v: DynamicValue) {selectedRows.value = v;},
+  get addVisible() {return addVisible.value;},
+  set addVisible(v: DynamicValue) {addVisible.value = v;},
+  get error() {return error.value;},
+  set error(v: DynamicValue) {error.value = v;},
+  get editUuid() {return editUuid.value;},
+  set editUuid(v: DynamicValue) {editUuid.value = v;},
+  get editVisible() {return editVisible.value;},
+  set editVisible(v: DynamicValue) {editVisible.value = v;},
+  get textAreValue() {return textAreValue.value;},
+  set textAreValue(v: DynamicValue) {textAreValue.value = v;},
+  get fieldValue() {return fieldValue.value;},
+  set fieldValue(v: DynamicValue) {fieldValue.value = v;},
+  get form() {return form;},
+  get editForm() {return editForm;},
+  isSpec: isSpec,
+  isValidateTxtNonSpec: isValidateTxtNonSpec,
+  handleSearch: handleSearch,
+  handleReset: handleReset,
+  chargeDataRecordType: chargeDataRecordType,
+  alarmCharge: alarmCharge,
+  recordCharge: recordCharge,
+  getSupportDevice: getSupportDevice,
+  refresh: refresh,
+  getModelList: getModelList,
+  deleteRecord: deleteRecord,
+  addCustomData: addCustomData,
+  onEditSubmit: onEditSubmit,
+  addResponse: addResponse,
+  handleMenuClick: handleMenuClick,
+  GoToEdit: GoToEdit,
+  onSelectData: onSelectData,
+  ShowDeviceDataModel: ShowDeviceDataModel
+};
+const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+DataRecordType.value = 0;
+DataFromInfo.value = {
+  DeviceSN: "",
+  IsDevice: false,
+  name: __vm.$t("dataModel.custom.powerOnOff"),
+  uuid: ""
+};
+searchText.value = "";
+searchInput.value = null;
+searchedColumn.value = "";
+alarmStatus.value = 2;
+recordStatus.value = 0;
+messageShowLoad.value = false;
+advanced.value = true;
+refIconLoading.value = false;
+columns.value = [{
+  width: "10%",
+  slotName: "dataModel.modelTableIndex",
+  scopedSlots: {
+    customRender: "serial",
+    title: "dataModel.modelTableIndex"
+  },
+  dataIndex: "no"
+}, {
+  width: "20%",
+  slotName: "dataModel.static.DataName",
+  scopedSlots: {
+    filterDropdown: "filterDropdown",
+    filterIcon: "filterIcon",
+    customRender: "Name",
+    title: "dataModel.static.DataName"
+  },
+  dataIndex: "Name",
+  onFilter: function (toLowerCaseValue?: DynamicValue, recordItemSecondary?: DynamicValue) {
+    return recordItemSecondary.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
+  },
+  onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
+    itemValue && setTimeout(function () {
+      componentInstance.searchInput.focus();
+    }, 0);
+  }
+}, {
+  slotName: "dataModel.static.DataDeviceType",
+  width: "10%",
+  scopedSlots: {
+    customRender: "DataDeviceType",
+    title: "dataModel.static.DataDeviceType"
+  },
+  dataIndex: "DataDeviceType"
+}, {
+  width: "10%",
+  slotName: "dataModel.static.DataType",
+  scopedSlots: {
+    customRender: "DataType",
+    title: "dataModel.static.DataType"
+  },
+  dataIndex: "DataType"
+}, {
+  width: "8%",
+  slotName: "dataModel.static.DataUnit",
+  scopedSlots: {
+    customRender: "DataUnit",
+    title: "dataModel.static.DataUnit"
+  },
+  dataIndex: "DataUnit"
+}, {
+  width: "15%",
+  slotName: "dataModel.static.DataDefaultValue",
+  scopedSlots: {
+    customRender: "DataDefaultValue",
+    title: "dataModel.static.DataDefaultValue"
+  },
+  dataIndex: "DataDefaultValue"
+}, {
+  width: "15%",
+  slotName: "dataModel.modelTableOpt",
+  scopedSlots: {
+    customRender: "action",
+    title: "dataModel.modelTableOpt"
+  }
+}];
+DataTypeList.value = [{
+  name: __vm.$t("dataModel.static.DataTypeBool"),
+  value: 2
+}, {
+  name: __vm.$t("dataModel.static.DataTypeBit"),
+  value: 3
+}, {
+  name: __vm.$t("dataModel.static.DataTypeInt"),
+  value: 1
+}, {
+  name: __vm.$t("dataModel.static.DataTypeDouble"),
+  value: 4
+}];
+supportDeviceList.value = [];
+dataSource.value = [];
+selectedRows.value = [];
+addVisible.value = false;
+error.value = "";
+editUuid.value = "";
+editVisible.value = false;
+textAreValue.value = "";
+fieldValue.value = 1;
+(form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "dataRecordType": '0' });
+(editForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "dataRecordType": '0' });
+__onMounted(function () {
+
+});
+__onActivated(function () {
+  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getModelList());
+  __vm._hasBeenActivated = true;
+});
+(() => {
+  __vm.getSupportDevice();
+  __vm.dataSource = [];
+  __vm.getModelList();
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/device/DeviceCustomData.css"></style>

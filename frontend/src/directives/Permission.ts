@@ -1,21 +1,41 @@
-// any-boundary: restored decompiled module surface
-import Vue from "vue";
-import store from "@/store/Index";
+import type { Directive, DirectiveBinding } from "vue";
+import { getActivePinia } from "pinia";
+import { useUserStore } from "@/stores/user";
 
-// v-permission="'add'" / v-permission="['edit','delete']" 按钮级权限指令。
-function check(elementNode?: any, binding?: any) {
-  const need: any = Array.isArray(binding.value) ? binding.value : [binding.value];
-  const user: any = ((store.state as any).user && (store.state as any).user.info) || {};
-  const perms: any = (user.permissions || user.Permissions || []).map((permissionEntry?: any) => String(permissionEntry).toLowerCase());
-  const roles: any = (user.roles || user.Roles || []).map((roleEntry?: any) => String(roleEntry).toLowerCase());
-  if (roles.indexOf("admin") >= 0 || perms.indexOf("*") >= 0) return true;
-  return need.some((permissionEntrySecondary?: any) => perms.indexOf(String(permissionEntrySecondary).toLowerCase()) >= 0);
-}
-Vue.directive("permission", {
-  inserted(elementNodeSecondary?: any, binding?: any) {
-    if (!check(elementNodeSecondary, binding)) {
-      elementNodeSecondary.parentNode && elementNodeSecondary.parentNode.removeChild(elementNodeSecondary);
+function checkPermission(binding: DirectiveBinding): boolean {
+  let info: Record<string, unknown> = {};
+  if (getActivePinia()) {
+    try {
+      const userStore = useUserStore();
+      const user = userStore.info as Record<string, unknown> | null;
+      const infoSource = (user && (user.info as Record<string, unknown>)) || user || {};
+      info = infoSource;
+    } catch {
+      info = {};
     }
   }
-});
-export default Vue;
+  const need: unknown[] = Array.isArray(binding.value) ? binding.value : [binding.value];
+  const permsSource = (info.permissions || info.Permissions || []) as unknown[];
+  const rolesSource = (info.roles || info.Roles || []) as unknown[];
+  const perms = permsSource.map((entry) => String(entry).toLowerCase());
+  const roles = rolesSource.map((entry) => String(entry).toLowerCase());
+  if (roles.indexOf("admin") >= 0 || perms.indexOf("*") >= 0) return true;
+  return need.some((entry) => perms.indexOf(String(entry).toLowerCase()) >= 0);
+}
+
+function apply(el: HTMLElement, binding: DirectiveBinding) {
+  if (!checkPermission(binding)) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }
+}
+
+export const permissionDirective: Directive = {
+  mounted(el, binding) {
+    apply(el as HTMLElement, binding);
+  },
+  updated(el, binding) {
+    apply(el as HTMLElement, binding);
+  }
+};
+
+export default permissionDirective;

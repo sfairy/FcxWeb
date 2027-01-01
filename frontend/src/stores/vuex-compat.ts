@@ -1,0 +1,130 @@
+import type { DynamicValue } from "@/types/dynamic";
+import { reactive, computed } from "vue";
+import type { ComputedRef } from "vue";
+import { useSettingStore } from "./setting";
+import { useUserStore } from "./user";
+import { useAccountStore } from "./account";
+import { useProjectStore } from "./project";
+import { usePermissionStore } from "./permission";
+
+type StoreKey = "setting" | "user" | "account" | "project" | "permission";
+
+function getStore(ns: StoreKey) {
+  switch (ns) {
+    case "setting":
+      return useSettingStore();
+    case "user":
+      return useUserStore();
+    case "account":
+      return useAccountStore();
+    case "project":
+      return useProjectStore();
+    case "permission":
+      return usePermissionStore();
+  }
+}
+
+function resolveAction(ns: StoreKey, key: string) {
+  if (ns === "permission" && key === "setVariant") {
+    const permission = usePermissionStore();
+    return (variant: DynamicValue) => permission.loadVariant(variant);
+  }
+  const store = getStore(ns) as DynamicValue;
+  if (typeof store[key] === "function") return store[key].bind(store);
+  return () => undefined;
+}
+
+function resolveStateValue(ns: StoreKey, key: string): DynamicValue {
+  const store = getStore(ns) as DynamicValue;
+  if (ns === "project") {
+    if (key === "projects") return store.list || [];
+    if (key === "currentProject") return store.uuid || "";
+  }
+  return store[key];
+}
+
+function resolveGetterValue(ns: StoreKey, key: string): DynamicValue {
+  const store = getStore(ns) as DynamicValue;
+  if (ns === "account") {
+    if (key === "user") return store.user || {};
+    if (key === "roles") return store.roles || [];
+    if (key === "permissions") return store.permissions || [];
+    if (key === "routesConfig") return store.routesConfig || [];
+    return store[key] || {};
+  }
+  if (ns === "permission" && key === "menus") return store.menus || {};
+  if (ns === "user" && key === "info") return store.info || {};
+  return store[key];
+}
+
+export function createVuexCompatible() {
+  const stateProxy = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
+  const gettersProxy = reactive<Record<string, DynamicValue>>({}) as Record<string, DynamicValue>;
+
+  // Proxy object resolved lazily via computed getters
+  const storeProxy: Record<string, DynamicValue> = {};
+  const state = new Proxy(stateProxy, {
+    get(_target, prop) {
+      if (typeof prop !== "string") return undefined;
+      const [rawNs, key] = prop.includes("/") ? prop.split("/") : [prop, undefined];
+      if (key) return resolveStateValue(rawNs as StoreKey, key);
+      return new Proxy(
+        {},
+        {
+          get(_t, k) {
+            if (typeof k !== "string") return undefined;
+            return resolveStateValue(rawNs as StoreKey, k);
+          }
+        }
+      );
+    },
+    ownKeys() {
+      return ["setting", "user", "account", "project", "permission"];
+    },
+    getOwnPropertyDescriptor() {
+      return { enumerable: true, configurable: true };
+    }
+  });
+
+  const getters = new Proxy(gettersProxy, {
+    get(_target, prop) {
+      if (typeof prop !== "string") return undefined;
+      const [rawNs, key] = prop.includes("/") ? prop.split("/") : ["setting", prop];
+      return resolveGetterValue(rawNs as StoreKey, key);
+    }
+  });
+
+  function dispatch(type: string, payload?: DynamicValue) {
+    const [ns, key] = type.split("/");
+    if (!ns || !key) return Promise.resolve(undefined);
+    const fn = resolveAction(ns as StoreKey, key);
+    try {
+      return Promise.resolve(fn(payload));
+    } catch (err) {
+      return Promise.reject(err);
+    }
+  }
+
+  function commit(type: string, payload?: DynamicValue) {
+    const [ns, key] = type.split("/");
+    if (!ns || !key) return;
+    try {
+      const fn = resolveAction(ns as StoreKey, key);
+      fn(payload);
+    } catch {
+
+      // ignore unknown mutations
+    }}
+
+  Object.assign(storeProxy, { state, getters, dispatch, commit });
+
+  return {
+    store: storeProxy,
+    state,
+    getters,
+    dispatch,
+    commit
+  };
+}
+
+export type { StoreKey };

@@ -25,30 +25,30 @@
   background: #87e8de;
 }
 .ant-cascader-menu,
-.ant-select-dropdown-menu,
+.ant-select-dropdown,
 .ant-select-tree {
   -ms-overflow-style: none;
 }
 .ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
 .ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
 .ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
 .ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
 .ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
 .ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
 .ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
 .ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
@@ -220,30 +220,30 @@
   background: #87e8de;
 }
 .ant-cascader-menu,
-.ant-select-dropdown-menu,
+.ant-select-dropdown,
 .ant-select-tree {
   -ms-overflow-style: none;
 }
 .ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
 .ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
 .ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
 .ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
 .ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
 .ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
 .ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
 .ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;

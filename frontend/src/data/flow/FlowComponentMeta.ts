@@ -1,8 +1,8 @@
-// any-boundary: restored decompiled module surface
 // 流程组件元数据与选项表（从 flowApi.js 拆分，保持全部数据定义不变）。
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import type { DynamicValue } from "@/types/dynamic";
+import { mergeRecords } from "@/utils/common/collection";
 import { itemList } from "./FlowComponentCatalog";
-var  aiToolsRecord: any = {
+var aiToolsRecord: DynamicValue = {
     "ai/tools": {
       tools: [{
         category: "AI Tool",
@@ -463,9 +463,9 @@ var  aiToolsRecord: any = {
     "x/serialRequest": {
       port: []
     }
-  }, 
-  itemListSecondary: any = [], 
-  itemListTertiary: any = [{
+  },
+  itemListSecondary: DynamicValue = [],
+  itemListTertiary: DynamicValue = [{
     id: "gitee_ai",
     label: "Gitee AI",
     url: "https://ai.gitee.com/v1",
@@ -828,8 +828,8 @@ var  aiToolsRecord: any = {
       label: "codellama",
       value: "codellama"
     }]
-  }], 
-  itemListQuaternary: any = [{
+  }],
+  itemListQuaternary: DynamicValue = [{
     id: "gitee_ai",
     label: "Gitee AI",
     url: "https://ai.gitee.com/v1",
@@ -946,8 +946,8 @@ var  aiToolsRecord: any = {
       label: "all-MiniLM-L6-v2",
       value: "sentence-transformers/all-MiniLM-L6-v2"
     }]
-  }], 
-  categoryRecord: any = {
+  }],
+  categoryRecord: DynamicValue = {
     category: {
       endpoints: {
         label: "输入端",
@@ -5284,13 +5284,13 @@ var  aiToolsRecord: any = {
       window_event: "窗口事件",
       stream_event: "流事件"
     }
-  }, 
-  valueMap: any = new Map(itemList.map(function(entryItem?: any) {
+  },
+  valueMap: DynamicValue = new Map(itemList.map(function (entryItem?: DynamicValue) {
     return [entryItem.type, entryItem];
-  })), 
-  selectedValue: any = categoryRecord.component && categoryRecord.component.nodes || {}, 
-  selectedValueSecondary: any = categoryRecord.component && categoryRecord.component.endpoints || {}, 
-  dataBitsRecord: any = {
+  })),
+  selectedValue: DynamicValue = categoryRecord.component && categoryRecord.component.nodes || {},
+  selectedValueSecondary: DynamicValue = categoryRecord.component && categoryRecord.component.endpoints || {},
+  dataBitsRecord: DynamicValue = {
     dataBits: [5, 6, 7, 8],
     stopBits: ["1", "1.5", "2"],
     parity: [{
@@ -5309,13 +5309,13 @@ var  aiToolsRecord: any = {
       label: "S - Space",
       value: "S"
     }]
-  }, 
-  computedValue: any = extendsHelper(extendsHelper({}, dataBitsRecord), {}, {
+  },
+  computedValue: DynamicValue = mergeRecords(mergeRecords({}, dataBitsRecord), {}, {
     splitType: ["char", "timeout", "fixed"],
     dataType: ["text", "binary", "hex", "base64"]
-  }), 
-  valueSet: any = new Set(["groupAction.matchRelationType", "x/serialControl.action"]), 
-  groupActionRecord: any = {
+  }),
+  valueSet: DynamicValue = new Set(["groupAction.matchRelationType", "x/serialControl.action"]),
+  groupActionRecord: DynamicValue = {
     groupAction: {
       matchRelationType: ["Success", "Failure", "True", "False"]
     },
@@ -5406,11 +5406,11 @@ var  aiToolsRecord: any = {
         value: 2
       }]
     },
-    "x/serialControl": extendsHelper(extendsHelper({}, dataBitsRecord), {}, {
+    "x/serialControl": mergeRecords(mergeRecords({}, dataBitsRecord), {}, {
       action: ["open", "close", "dtr=1", "dtr=0", "rts=1", "rts=0", "flush", "flush_in", "flush_out"]
     }),
     "x/serialIn": computedValue,
-    "x/serialOut": extendsHelper(extendsHelper({}, dataBitsRecord), {}, {
+    "x/serialOut": mergeRecords(mergeRecords({}, dataBitsRecord), {}, {
       dataType: ["text", "hex", "base64"]
     }),
     "x/serialRequest": computedValue

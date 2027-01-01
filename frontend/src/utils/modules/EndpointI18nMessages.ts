@@ -1,8 +1,8 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module b369 from chunk-2d20f38a.
 // Extracted shared module b369
 
-var  componentOptions: any = {
+import type { DynamicValue } from "@/types/dynamic";
+var componentOptions: DynamicValue = {
     action: ["操作", "选择要执行的操作。"],
     addChar: ["追加字符", "发送数据时在末尾追加的字符，例如 \\r\\n。"],
     address: ["地址", "目标地址或寄存器地址。"],
@@ -266,8 +266,8 @@ var  componentOptions: any = {
     dataUuids: ["数据点 UUID 列表", "选择一个或多个 ISM 数据点。"],
     min: ["最小值", "低于该值时判定为质量异常；留空表示不限制。"],
     max: ["最大值", "高于该值时判定为质量异常；留空表示不限制。"]
-  }, 
-  aiAgentRecord: any = {
+  },
+  aiAgentRecord: DynamicValue = {
     "ai/agent": {
       key: ["API 密钥", "访问模型服务使用的 API 密钥。"],
       params: ["模型参数", "模型生成参数，例如温度和最大令牌数。"]
@@ -318,8 +318,8 @@ var  componentOptions: any = {
     "x/opcuaWrite": {
       mode: ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
     }
-  }, 
-  itemRecord: any = {
+  },
+  itemRecord: DynamicValue = {
     "万": "萬",
     "与": "與",
     "专": "專",
@@ -942,21 +942,21 @@ var  componentOptions: any = {
     "里": "裡",
     "台": "臺"
   };
-function fromResult(itemValue?: any) {
-  return Array.from(itemValue || "").map(function(entryItem?: any) {
+function fromResult(itemValue?: DynamicValue) {
+  return Array.from(itemValue || "").map(function (entryItem?: DynamicValue) {
     return itemRecord[entryItem] || entryItem;
   }).join("");
 }
-function localizeEndpointText(currentValue?: any, fieldValue?: any, entryValue?: any) {
+function localizeEndpointText(currentValue?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   if ("US" === currentValue) return null == entryValue ? "" : String(entryValue);
-  var  selectedValue: any = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
+  var selectedValue: DynamicValue = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
   return "HK" === currentValue ? fromResult(selectedValue) : selectedValue;
 }
-function localizeEndpointMessage(dataValue?: any, optionValue?: any, recordItem?: any, inputValue?: any) {
+function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: DynamicValue, recordItem?: DynamicValue, inputValue?: DynamicValue) {
   if ("US" === dataValue) {
-    var  selectedValueSecondary: any = "label" === inputValue ? recordItem.label : recordItem.desc;
-    return selectedValueSecondary && !/[\u3400-\u9fff]/.test(String(selectedValueSecondary)) ? selectedValueSecondary : "label" === inputValue ? function(recordData?: any) {
-      var  apiRecord: any = {
+    var selectedValueSecondary: DynamicValue = "label" === inputValue ? recordItem.label : recordItem.desc;
+    return selectedValueSecondary && !/[\u3400-\u9fff]/.test(String(selectedValueSecondary)) ? selectedValueSecondary : "label" === inputValue ? function (recordData?: DynamicValue) {
+      var apiRecord: DynamicValue = {
         api: "API",
         authPemFile: "Auth PEM File",
         caFile: "CA File",
@@ -982,14 +982,14 @@ function localizeEndpointMessage(dataValue?: any, optionValue?: any, recordItem?
         unitId: "Unit ID",
         url: "API URL"
       };
-      return apiRecord[recordData.name] ? apiRecord[recordData.name] : String(recordData.name || "").replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/\b\w/g, function(leftItem?: any) {
+      return apiRecord[recordData.name] ? apiRecord[recordData.name] : String(recordData.name || "").replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/\b\w/g, function (leftItem?: DynamicValue) {
         return leftItem.toUpperCase();
       });
     }(recordItem) : "";
   }
-  var  selectedValueTertiary: any = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
+  var selectedValueTertiary: DynamicValue = aiAgentRecord[optionValue] && aiAgentRecord[optionValue][recordItem.name] || componentOptions[recordItem.name];
   if (!selectedValueTertiary) return "";
-  var  memberValue: any = selectedValueTertiary["label" === inputValue ? 0 : 1];
+  var memberValue: DynamicValue = selectedValueTertiary["label" === inputValue ? 0 : 1];
   return "HK" === dataValue ? fromResult(memberValue) : memberValue;
 }
 export { localizeEndpointText };

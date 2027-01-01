@@ -1,4 +1,5 @@
 <template>
+
 <div class="ai-generate-page" @keydown.enter.ctrl="onPrimaryAction">
   <div class="ag-head">
     <div class="ag-head-main">
@@ -23,8 +24,8 @@
                   步骤 1 / 2</span>
                 </header>
                 <div class="ag-tabs" role="tablist">
-                  <template v-for="item in kindOptions">
-                    <button class="ag-tab" :class="{'is-active':kind===item.value}" type="button" role="tab" :aria-selected="kind===item.value" :key="item.value" @click="(event) => { kind=item.value; }">
+                  <template :key="item.value" v-for="item in kindOptions">
+                    <button class="ag-tab" :class="{'is-active':kind===item.value}" type="button" role="tab" :aria-selected="kind===item.value"  @click="(event) => { kind=item.value; }">
                       {{ item.label }}</button>
                     </template>
                   </div>
@@ -35,7 +36,7 @@
                         <span class="ag-count" :class="{'is-warn':charCount>500}">
                           {{ charCount }} / 500</span>
                         </div>
-                        <a-textarea class="ag-textarea" :rows="isAnalysis?3:7" :maxlength="500" :placeholder="placeholder" v-model="prompt">
+                        <a-textarea class="ag-textarea" :rows="isAnalysis?3:7" :maxlength="500" :placeholder="placeholder" v-model:value="prompt">
                         </a-textarea>
                       </div>
                       <template v-if="'flow'===kind">
@@ -51,8 +52,8 @@
                                 {{ selectedDevices.length }} 台</span>
                               </div>
                               <a-select class="ag-select" mode="multiple" :value="selectedDevices" :loading="devicesLoading" :max-tag-count="1" allow-clear="" placeholder="选择设备" :not-found-content="devicesLoading?'加载中…':'暂无设备'" @change="onDevicesChange">
-                                <template v-for="item in devices">
-                                  <a-select-option :value="item.value" :key="item.value">
+                                <template :key="item.value" v-for="item in devices">
+                                  <a-select-option :value="item.value" >
                                     {{ item.label }}</a-select-option>
                                   </template>
                                 </a-select>
@@ -65,8 +66,8 @@
                                       {{ selectedPoints.length }} 个</span>
                                     </div>
                                     <a-select class="ag-select" mode="multiple" :value="selectedPoints" :loading="pointsLoading" :disabled="!selectedDevices.length" :max-tag-count="1" allow-clear="" :placeholder="selectedDevices.length?'仅列出已开启记录的数据点':'请先选择设备'" :not-found-content="pointsLoading?'加载中…':'该设备没有开启记录的数据点'" @change="onPointsChange">
-                                      <template v-for="item in pointOptions">
-                                        <a-select-option :value="item.value" :key="item.value">
+                                      <template :key="item.value" v-for="item in pointOptions">
+                                        <a-select-option :value="item.value" >
                                           {{ item.label }}</a-select-option>
                                         </template>
                                       </a-select>
@@ -77,16 +78,16 @@
                                           时间范围</label>
                                         </div>
                                         <div class="ag-ranges">
-                                          <template v-for="item in rangeOptions">
-                                            <button class="ag-range" :class="{'is-active':rangeKey===item.key}" type="button" :key="item.key" @click="(event) => { rangeKey=item.key; }">
+                                          <template :key="item.key" v-for="item in rangeOptions">
+                                            <button class="ag-range" :class="{'is-active':rangeKey===item.key}" type="button"  @click="(event) => { rangeKey=item.key; }">
                                               {{ item.label }}</button>
                                             </template>
                                           </div>
                                         </div>
                                         <div class="ag-tips">
                                           <div class="ag-tips-head">
-                                            <a-icon type="info-circle" theme="filled">
-                                            </a-icon>
+                                            <AppIcon name="info-circle" theme="filled">
+                                            </AppIcon>
                                             <span>
                                               分析说明</span>
                                             </div>
@@ -102,8 +103,8 @@
                                                 <div class="ag-examples">
                                                   <span class="ag-examples-label">
                                                     试试这些</span>
-                                                    <template v-for="(item, index) in examples">
-                                                      <button class="ag-chip" type="button" :key="index" @click="useExample(item)">
+                                                    <template :key="index" v-for="(item, index) in examples">
+                                                      <button class="ag-chip" type="button"  @click="useExample(item)">
                                                         {{ item }}</button>
                                                       </template>
                                                     </div>
@@ -112,8 +113,8 @@
                                                     <div class="ag-examples">
                                                       <span class="ag-examples-label">
                                                         试试这些</span>
-                                                        <template v-for="(item, index) in examples">
-                                                          <button class="ag-chip" type="button" :key="index" @click="useExample(item)">
+                                                        <template :key="index" v-for="(item, index) in examples">
+                                                          <button class="ag-chip" type="button"  @click="useExample(item)">
                                                             {{ item }}</button>
                                                           </template>
                                                         </div>
@@ -187,8 +188,8 @@
                                                                                   <template v-else>
                                                                                     <template v-if="analysisResult">
                                                                                       <div class="ag-kpis">
-                                                                                        <template v-for="item in analysisResult.kpis">
-                                                                                          <div class="ag-kpi" :key="item.label">
+                                                                                        <template :key="item.label" v-for="item in analysisResult.kpis">
+                                                                                          <div class="ag-kpi" >
                                                                                             <span class="ag-kpi-label">
                                                                                               {{ item.label }}</span>
                                                                                               <span class="ag-kpi-value" :class="item.tone">
@@ -226,8 +227,8 @@
                                                                                                             <span>
                                                                                                               样本</span>
                                                                                                             </div>
-                                                                                                            <template v-for="item in analysisResult.table">
-                                                                                                              <div class="ag-table-row" :key="item.key">
+                                                                                                            <template :key="item.key" v-for="item in analysisResult.table">
+                                                                                                              <div class="ag-table-row" >
                                                                                                                 <span class="ag-col-name" :title="item.name">
                                                                                                                   {{ item.name }}</span>
                                                                                                                   <span>
@@ -247,8 +248,8 @@
                                                                                                                         </i>
                                                                                                                         分析结论</div>
                                                                                                                         <ul>
-                                                                                                                          <template v-for="(item, index) in analysisResult.insights">
-                                                                                                                            <li :key="index">
+                                                                                                                          <template :key="index" v-for="(item, index) in analysisResult.insights">
+                                                                                                                            <li >
                                                                                                                               {{ item }}</li>
                                                                                                                             </template>
                                                                                                                           </ul>
@@ -257,8 +258,8 @@
                                                                                                                       <template v-else>
                                                                                                                         <div class="ag-empty">
                                                                                                                           <div class="ag-empty-icon">
-                                                                                                                            <a-icon type="bar-chart">
-                                                                                                                            </a-icon>
+                                                                                                                            <AppIcon name="bar-chart">
+                                                                                                                            </AppIcon>
                                                                                                                           </div>
                                                                                                                           <p class="ag-empty-title">
                                                                                                                             还没有分析结果</p>
@@ -341,8 +342,8 @@
                                                                                                                                                         <template v-else>
                                                                                                                                                           <div class="ag-empty">
                                                                                                                                                             <div class="ag-empty-icon">
-                                                                                                                                                              <a-icon type="thunderbolt">
-                                                                                                                                                              </a-icon>
+                                                                                                                                                              <AppIcon name="thunderbolt">
+                                                                                                                                                              </AppIcon>
                                                                                                                                                             </div>
                                                                                                                                                             <p class="ag-empty-title">
                                                                                                                                                               还没有生成结果</p>
@@ -371,20 +372,34 @@
                                                                                                                                                                           </template>
                                                                                                                                                                         </div>
                                                                                                                                                                       </template>
-                                                                                                                                                                      <input style="display: none" type="file" accept=".json" ref="importFileElem" @change="(event) => { return import2DJson(event); }"/>
+                                                                                                                                                                      <input style="display: none" type="file" accept=".json" ref="__ref_importFileElem" @change="(event) => { return import2DJson(event); }"/>
                                                                                                                                                                     </section>
                                                                                                                                                                   </div>
                                                                                                                                                                 </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import typeofValue from "@babel/runtime/helpers/esm/typeof";
-import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
+<script setup lang="ts">
+import { ref as __ref, shallowRef as __shallowRef, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { typeOfValue } from "@/utils/common/collection";
+import { toPair } from "@/utils/common/collection";
 import * as echarts from "echarts";
 import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var boxRecord: Record<string, any> = {
+import * as aianalysisMod from "@/features/ai/generate/AiAnalysis";
+import * as airequestMod from "@/features/ai/generate/AiRequest";
+import * as aiflowplanMod from "@/features/ai/generate/AiFlowPlan";
+import * as aisceneplanMod from "@/features/ai/generate/AiScenePlan";
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "AIGenerate" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+var boxRecord: Record<string, DynamicValue> = {
   box: "box",
   sphere: "sphere",
   cylinder: "cylinder",
@@ -394,26 +409,26 @@ var boxRecord: Record<string, any> = {
   import: "gltf",
   gltf: "gltf"
 };
-function isFiniteResult(this: any, itemValue?: any, currentValue?: any) {
+function isFiniteResult(itemValue?: DynamicValue, currentValue?: DynamicValue) {
   var numericValue = Number(itemValue);
   return Number.isFinite(numericValue) ? numericValue : currentValue;
 }
-function isArrayResult(this: any, fieldValue?: any, entryValue?: any) {
+function isArrayResult(fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
 }
-function formattedText(this: any, dataValue?: any) {
+function formattedText(dataValue?: DynamicValue) {
   return "string" == typeof dataValue && /^#[0-9a-fA-F]{6}$/.test(dataValue);
 }
-var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#ff9d4d"],
-  handleAction = function(this: any, inputValue?: any) {
+var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#ff9d4d"],
+  handleAction = function (inputValue?: DynamicValue) {
     return inputValue < 10 ? "0" + inputValue : "" + inputValue;
   },
-  componentOptions: Record<string, any> = {
+  componentOptions: Record<string, DynamicValue> = {
     name: "AnalysisTrendChart",
     props: {
       series: {
         type: Array,
-        default: function(this: any) {
+        default: function () {
           return [];
         }
       },
@@ -422,7 +437,7 @@ var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#
         default: ""
       }
     },
-    data: function(this: any) {
+    data: function () {
       return {
         chart: null
       };
@@ -430,37 +445,34 @@ var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#
     watch: {
       series: {
         deep: true,
-        handler: function(this: any) {
-          this.render();
+        handler: function () {
+          __vm.render();
         }
       }
     },
-    mounted: function(this: any) {
-      this.$refs.chartEl && (this.chart = echarts.init(this.$refs.chartEl), this.render(), window.addEventListener("resize", this.onResize));
+    mounted: function () {
+      __vm.$refs.chartEl && (__vm.chart = echarts.init(__vm.$refs.chartEl), __vm.render(), window.addEventListener("resize", __vm.onResize));
     },
-    beforeUnmount: function(this: any) {
-      this.disposeChart();
-    },
-    beforeDestroy: function(this: any) {
-      this.disposeChart();
+    beforeUnmount: function () {
+      __vm.disposeChart();
     },
     methods: {
-      onResize: function(this: any) {
-        this.chart && this.chart.resize();
+      onResize: function () {
+        __vm.chart && __vm.chart.resize();
       },
-      disposeChart: function(this: any) {
-        window.removeEventListener("resize", this.onResize);
-        this.chart && (this.chart.dispose(), this.chart = null);
+      disposeChart: function () {
+        window.removeEventListener("resize", __vm.onResize);
+        __vm.chart && (__vm.chart.dispose(), __vm.chart = null);
       },
-      render: function(this: any) {
-        var componentInstance = this;
-        if (this.chart) {
-          var derivedListSecondary = (this.series || []).filter(function(this: any, entryItemSecondary?: any) {
+      render: function () {
+        var componentInstance = __vm;
+        if (__vm.chart) {
+          var derivedListSecondary = (__vm.series || []).filter(function (entryItemSecondary?: DynamicValue) {
             return entryItemSecondary && entryItemSecondary.data && entryItemSecondary.data.length;
           });
           if (derivedListSecondary.length) {
             var computedValueSeptenary = derivedListSecondary.length > 1;
-            this.chart.setOption({
+            __vm.chart.setOption({
               color: itemList,
               grid: {
                 left: 8,
@@ -485,12 +497,12 @@ var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#
                     color: "rgba(19,194,194,0.5)"
                   }
                 },
-                formatter: function(this: any, lengthValue?: any) {
-                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], currentValueSecondary = new Date(localValue), handleAction(currentValueSecondary.getMonth() + 1) + "-" + handleAction(currentValueSecondary.getDate()) + " " + handleAction(currentValueSecondary.getHours()) + ":" + handleAction(currentValueSecondary.getMinutes())) + "<br/>" + lengthValue.map(function(this: any, entryItemTertiary?: any) {
+                formatter: function (lengthValue?: DynamicValue) {
+                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], currentValueSecondary = new Date(localValue), handleAction(currentValueSecondary.getMonth() + 1) + "-" + handleAction(currentValueSecondary.getDate()) + " " + handleAction(currentValueSecondary.getHours()) + ":" + handleAction(currentValueSecondary.getMinutes())) + "<br/>" + lengthValue.map(function (entryItemTertiary?: DynamicValue) {
                     var selectedValueQuaternary = Array.isArray(entryItemTertiary.value) ? entryItemTertiary.value[1] : entryItemTertiary.value;
                     return entryItemTertiary.marker + entryItemTertiary.seriesName + "：<b>" + componentInstance.formatNumber(selectedValueQuaternary) + (componentInstance.unit || "") + "</b>";
                   }).join("<br/>") : "";
-                  var localValue: any, currentValueSecondary: any;
+                  var localValue: DynamicValue, currentValueSecondary: DynamicValue;
                 }
               },
               legend: computedValueSeptenary ? {
@@ -546,7 +558,7 @@ var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#
                   }
                 }
               },
-              series: derivedListSecondary.map(function(this: any, entryItemQuaternary?: any, itemIndexSecondary?: any) {
+              series: derivedListSecondary.map(function (entryItemQuaternary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
                 return {
                   name: entryItemQuaternary.name,
                   type: "line",
@@ -570,283 +582,417 @@ var itemList: any[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#
                 };
               })
             }, true);
-          } else this.chart.clear();
+          } else __vm.chart.clear();
         }
       },
-      formatNumber: function(this: any, resultValue?: any) {
+      formatNumber: function (resultValue?: DynamicValue) {
         var numericValueSecondary = Number(resultValue);
         return isFinite(numericValueSecondary) ? Math.abs(numericValueSecondary) >= 10000 ? numericValueSecondary.toFixed(0) : Number.isInteger(numericValueSecondary) ? String(numericValueSecondary) : numericValueSecondary.toFixed(2) : "-";
       }
     }
   },
-  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function(this: any) {
-    return this._self._c("div", {
+  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
+    return __vm._self._c("div", {
       ref: "chartEl",
       staticClass: "analysis-trend-chart"
     });
   }, [], false, null, "622a219a", null).exports;
-import * as aianalysisMod from "@/features/ai/generate/AiAnalysis";
-import * as airequestMod from "@/features/ai/generate/AiRequest";
-import * as aiflowplanMod from "@/features/ai/generate/AiFlowPlan";
-import * as aisceneplanMod from "@/features/ai/generate/AiScenePlan";
-export default defineLooseComponent({
-  name: "AIGenerate",
-  components: {
-    AnalysisTrendChart: componentOptionsSecondary
+const AnalysisTrendChart = componentOptionsSecondary;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __ref_importFileElem = __ref(null);
+const __ref_chartEl = __ref(null);
+const kind = __ref(undefined);
+const prompt = __ref(undefined);
+const loading = __ref(undefined);
+const rawResult = __ref(undefined);
+const parsedScene = __ref(undefined);
+const parsedFlow = __ref(undefined);
+const flowWarnings = __ref(undefined);
+const applyingFlow = __ref(undefined);
+const errorMsg = __ref(undefined);
+const clampedCount = __ref(undefined);
+const droppedCount = __ref(undefined);
+const kindOptions = __ref(undefined);
+const devices = __ref(undefined);
+const devicesLoading = __ref(undefined);
+const devicesLoaded = __ref(undefined);
+const selectedDevices = __ref(undefined);
+const pointOptions = __ref(undefined);
+const selectedPoints = __ref(undefined);
+const pointsLoading = __ref(undefined);
+const rangeKey = __ref(undefined);
+const rangeOptions = __ref(undefined);
+const analysisLoading = __ref(undefined);
+const analysisError = __ref(undefined);
+const analysisResult = __ref(undefined);
+const isAnalysis = __computed(function () {
+  return "analysis" === __vm.kind;
+});
+const primaryActionText = __computed(function () {
+  return __vm.isAnalysis ? __vm.analysisLoading ? "分析中" : "开始分析" : __vm.loading ? "生成中" : "生成";
+});
+const rangeText = __computed(function () {
+  var componentInstanceSecondary = __vm,
+    memberValueDenary = __vm.rangeOptions.filter(function (entryItemQuinary?: DynamicValue) {
+      return entryItemQuinary.key === componentInstanceSecondary.rangeKey;
+    })[0];
+  return memberValueDenary ? memberValueDenary.text : "";
+});
+const placeholder = __computed(function () {
+  return "2d" === __vm.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === __vm.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === __vm.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === __vm.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
+});
+const kindLabel = __computed(function () {
+  return "3d" === __vm.kind ? "3D 场景" : "script" === __vm.kind ? "脚本" : "flow" === __vm.kind ? "流程编排" : "analysis" === __vm.kind ? "数据分析" : "2D 画面";
+});
+const charCount = __computed(function () {
+  return __vm.prompt ? __vm.prompt.length : 0;
+});
+const examples = __computed(function () {
+  return "analysis" === __vm.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === __vm.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === __vm.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === __vm.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
+});
+const resultMeta = __computed(function () {
+  if (!__vm.displayResult) return "";
+  var selectedValueQuinary = __vm.parsedScene && __vm.parsedScene.components && __vm.parsedScene.components.cells;
+  if ("2d" === __vm.kind && Array.isArray(selectedValueQuinary)) return selectedValueQuinary.length + " 个组件";
+  if ("flow" === __vm.kind && __vm.parsedFlow) {
+    var selectedValueSenary = __vm.parsedFlow.metadata || {};
+    return (selectedValueSenary.nodes || []).length + (selectedValueSenary.endpoints || []).length + " 个节点 · " + (selectedValueSenary.connections || []).length + " 条连线";
+  }
+  return __vm.displayResult.length + " 字符";
+});
+const displayResult = __computed(function () {
+  return "2d" === __vm.kind && __vm.parsedScene ? JSON.stringify(__vm.parsedScene, null, 2) : "flow" === __vm.kind && __vm.parsedFlow ? JSON.stringify(__vm.parsedFlow, null, 2) : __vm.rawResult;
+});
+const canExport2D = __computed(function () {
+  return "2d" === __vm.kind && __vm.parsedScene && Array.isArray(__vm.parsedScene.components.cells) && __vm.parsedScene.components.cells.length > 0;
+});
+const flowSummaryMessage = __computed(function () {
+  if (!__vm.parsedFlow) return "";
+  var selectedValueSeptenary = __vm.parsedFlow.metadata || {};
+  return "已识别 " + (Array.isArray(selectedValueSeptenary.nodes) ? selectedValueSeptenary.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValueSeptenary.endpoints) ? selectedValueSeptenary.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValueSeptenary.connections) ? selectedValueSeptenary.connections.length : 0) + " 条连线";
+});
+function onPrimaryAction() {
+  __vm.isAnalysis ? __vm.runAnalysis() : __vm.generate();
+}
+function useExample(fieldValueQuaternary) {
+  __vm.prompt = fieldValueQuaternary;
+}
+function copyResult() {
+  var componentInstanceTertiary = __vm,
+    displayResultValue = __vm.displayResult;
+  if (displayResultValue) {
+    var handleActionTertiary = function () {
+        return __message.success("已复制到剪贴板");
+      },
+      handleActionQuaternary = function () {
+        var createElementValue = document.createElement("textarea");
+        createElementValue.value = displayResultValue;
+        createElementValue.style.position = "fixed";
+        createElementValue.style.opacity = "0";
+        document.body.appendChild(createElementValue);
+        createElementValue.select();
+        try {
+          document.execCommand("copy");
+          handleActionTertiary();
+        } catch (currentValueTertiary: DynamicValue) {
+          __message.error("复制失败，请手动选择内容复制");
+        }
+        document.body.removeChild(createElementValue);
+      };
+    navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(displayResultValue).then(handleActionTertiary).catch(handleActionQuaternary) : handleActionQuaternary();
+  }
+}
+function loadDevices() {
+  return airequestMod.loadDevices.apply(__vm, arguments as DynamicValue);
+}
+function onDevicesChange(fieldValueQuinary) {
+  __vm.selectedDevices = Array.isArray(fieldValueQuinary) ? fieldValueQuinary : [];
+  __vm.loadDataPoints();
+}
+function onPointsChange(fieldValueSenary) {
+  __vm.selectedPoints = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
+}
+function loadDataPoints() {
+  return airequestMod.loadDataPoints.apply(__vm, arguments as DynamicValue);
+}
+function detectRange(fieldValueSeptenary) {
+  return aianalysisMod.detectRange.apply(__vm, arguments as DynamicValue);
+}
+function autoMatchPoints(indexOfValue) {
+  return aianalysisMod.autoMatchPoints.apply(__vm, arguments as DynamicValue);
+}
+function rerunAnalysis() {
+  return aianalysisMod.rerunAnalysis.apply(__vm, arguments as DynamicValue);
+}
+function runAnalysis() {
+  return aianalysisMod.runAnalysis.apply(__vm, arguments as DynamicValue);
+}
+function buildAnalysis(forEachValueSecondary, forEachValueTertiary, textValue) {
+  return aianalysisMod.buildAnalysis.apply(__vm, arguments as DynamicValue);
+}
+function fetchDataSources() {
+  return airequestMod.fetchDataSources.apply(__vm, arguments as DynamicValue);
+}
+function fetchFlowContext() {
+  return airequestMod.fetchFlowContext.apply(__vm, arguments as DynamicValue);
+}
+function flowPromptField(componentValue) {
+  return aiflowplanMod.flowPromptField.apply(__vm, arguments as DynamicValue);
+}
+function generate() {
+  return airequestMod.generate.apply(__vm, arguments as DynamicValue);
+}
+function parseJsonResult(fieldValueOctonary) {
+  return aiflowplanMod.parseJsonResult.apply(__vm, arguments as DynamicValue);
+}
+function applyParsedFlow() {
+  return aiflowplanMod.applyParsedFlow.apply(__vm, arguments as DynamicValue);
+}
+function validateFlowDsl(fieldValueNonary) {
+  return aiflowplanMod.validateFlowDsl.apply(__vm, arguments as DynamicValue);
+}
+function isFlowPlaceholder(someValue) {
+  return aiflowplanMod.isFlowPlaceholder.apply(__vm, arguments as DynamicValue);
+}
+function applyFlow() {
+  return aiflowplanMod.applyFlow.apply(__vm, arguments as DynamicValue);
+}
+function parseScene(fieldValueDenary) {
+  return aisceneplanMod.parseScene.apply(__vm, arguments as DynamicValue);
+}
+function validate2DScene(layerValue) {
+  return aisceneplanMod.validate2DScene.apply(__vm, arguments as DynamicValue);
+}
+function applyParsedScene() {
+  return aisceneplanMod.applyParsedScene.apply(__vm, arguments as DynamicValue);
+}
+function apply2D() {
+  return aisceneplanMod.apply2D.apply(__vm, arguments as DynamicValue);
+}
+function createAndOpen2D(layerValueSecondary) {
+  return aisceneplanMod.createAndOpen2D.apply(__vm, arguments as DynamicValue);
+}
+function export2DJson() {
+  return aisceneplanMod.export2DJson.apply(__vm, arguments as DynamicValue);
+}
+function choiceImportFile() {
+  return aisceneplanMod.choiceImportFile.apply(__vm, arguments as DynamicValue);
+}
+function import2DJson(event) {
+  return aisceneplanMod.import2DJson.apply(__vm, arguments as DynamicValue);
+}
+function fetchDefaultPageId(fieldValueAuxiliary) {
+  return airequestMod.fetchDefaultPageId.apply(__vm, arguments as DynamicValue);
+}
+function apply3D() {
+  return aisceneplanMod.apply3D.apply(__vm, arguments as DynamicValue);
+}
+function validate3DScene(sceneValueTertiary) {
+  return aisceneplanMod.validate3DScene.apply(__vm, arguments as DynamicValue);
+}
+function goWorkbench() {
+  return aisceneplanMod.goWorkbench.apply(__vm, arguments as DynamicValue);
+}
+function saveScript() {
+  return airequestMod.saveScript.apply(__vm, arguments as DynamicValue);
+}
+const __state: Record<string, DynamicValue> = {
+  get kind() {return kind.value;},
+  set kind(v: DynamicValue) {kind.value = v;},
+  get prompt() {return prompt.value;},
+  set prompt(v: DynamicValue) {prompt.value = v;},
+  get loading() {return loading.value;},
+  set loading(v: DynamicValue) {loading.value = v;},
+  get rawResult() {return rawResult.value;},
+  set rawResult(v: DynamicValue) {rawResult.value = v;},
+  get parsedScene() {return parsedScene.value;},
+  set parsedScene(v: DynamicValue) {parsedScene.value = v;},
+  get parsedFlow() {return parsedFlow.value;},
+  set parsedFlow(v: DynamicValue) {parsedFlow.value = v;},
+  get flowWarnings() {return flowWarnings.value;},
+  set flowWarnings(v: DynamicValue) {flowWarnings.value = v;},
+  get applyingFlow() {return applyingFlow.value;},
+  set applyingFlow(v: DynamicValue) {applyingFlow.value = v;},
+  get errorMsg() {return errorMsg.value;},
+  set errorMsg(v: DynamicValue) {errorMsg.value = v;},
+  get clampedCount() {return clampedCount.value;},
+  set clampedCount(v: DynamicValue) {clampedCount.value = v;},
+  get droppedCount() {return droppedCount.value;},
+  set droppedCount(v: DynamicValue) {droppedCount.value = v;},
+  get kindOptions() {return kindOptions.value;},
+  set kindOptions(v: DynamicValue) {kindOptions.value = v;},
+  get devices() {return devices.value;},
+  set devices(v: DynamicValue) {devices.value = v;},
+  get devicesLoading() {return devicesLoading.value;},
+  set devicesLoading(v: DynamicValue) {devicesLoading.value = v;},
+  get devicesLoaded() {return devicesLoaded.value;},
+  set devicesLoaded(v: DynamicValue) {devicesLoaded.value = v;},
+  get selectedDevices() {return selectedDevices.value;},
+  set selectedDevices(v: DynamicValue) {selectedDevices.value = v;},
+  get pointOptions() {return pointOptions.value;},
+  set pointOptions(v: DynamicValue) {pointOptions.value = v;},
+  get selectedPoints() {return selectedPoints.value;},
+  set selectedPoints(v: DynamicValue) {selectedPoints.value = v;},
+  get pointsLoading() {return pointsLoading.value;},
+  set pointsLoading(v: DynamicValue) {pointsLoading.value = v;},
+  get rangeKey() {return rangeKey.value;},
+  set rangeKey(v: DynamicValue) {rangeKey.value = v;},
+  get rangeOptions() {return rangeOptions.value;},
+  set rangeOptions(v: DynamicValue) {rangeOptions.value = v;},
+  get analysisLoading() {return analysisLoading.value;},
+  set analysisLoading(v: DynamicValue) {analysisLoading.value = v;},
+  get analysisError() {return analysisError.value;},
+  set analysisError(v: DynamicValue) {analysisError.value = v;},
+  get analysisResult() {return analysisResult.value;},
+  set analysisResult(v: DynamicValue) {analysisResult.value = v;},
+  get isAnalysis() {return isAnalysis.value;},
+  get primaryActionText() {return primaryActionText.value;},
+  get rangeText() {return rangeText.value;},
+  get placeholder() {return placeholder.value;},
+  get kindLabel() {return kindLabel.value;},
+  get charCount() {return charCount.value;},
+  get examples() {return examples.value;},
+  get resultMeta() {return resultMeta.value;},
+  get displayResult() {return displayResult.value;},
+  get canExport2D() {return canExport2D.value;},
+  get flowSummaryMessage() {return flowSummaryMessage.value;},
+  onPrimaryAction: onPrimaryAction,
+  useExample: useExample,
+  copyResult: copyResult,
+  loadDevices: loadDevices,
+  onDevicesChange: onDevicesChange,
+  onPointsChange: onPointsChange,
+  loadDataPoints: loadDataPoints,
+  detectRange: detectRange,
+  autoMatchPoints: autoMatchPoints,
+  rerunAnalysis: rerunAnalysis,
+  runAnalysis: runAnalysis,
+  buildAnalysis: buildAnalysis,
+  fetchDataSources: fetchDataSources,
+  fetchFlowContext: fetchFlowContext,
+  flowPromptField: flowPromptField,
+  generate: generate,
+  parseJsonResult: parseJsonResult,
+  applyParsedFlow: applyParsedFlow,
+  validateFlowDsl: validateFlowDsl,
+  isFlowPlaceholder: isFlowPlaceholder,
+  applyFlow: applyFlow,
+  parseScene: parseScene,
+  validate2DScene: validate2DScene,
+  applyParsedScene: applyParsedScene,
+  apply2D: apply2D,
+  createAndOpen2D: createAndOpen2D,
+  export2DJson: export2DJson,
+  choiceImportFile: choiceImportFile,
+  import2DJson: import2DJson,
+  fetchDefaultPageId: fetchDefaultPageId,
+  apply3D: apply3D,
+  validate3DScene: validate3DScene,
+  goWorkbench: goWorkbench,
+  saveScript: saveScript
+};
+const __refsList: Record<string, DynamicValue> = { "importFileElem": __ref_importFileElem, "chartEl": __ref_chartEl };
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
   },
-  data: function(this: any) {
-    return {
-      kind: "2d",
-      prompt: "",
-      loading: false,
-      rawResult: "",
-      parsedScene: null,
-      parsedFlow: null,
-      flowWarnings: [],
-      applyingFlow: false,
-      errorMsg: "",
-      clampedCount: 0,
-      droppedCount: 0,
-      kindOptions: [{
-        value: "2d",
-        label: "2D 画面"
-      }, {
-        value: "3d",
-        label: "3D 场景"
-      }, {
-        value: "script",
-        label: "脚本"
-      }, {
-        value: "flow",
-        label: "流程编排"
-      }, {
-        value: "analysis",
-        label: "数据分析"
-      }],
-      devices: [],
-      devicesLoading: false,
-      devicesLoaded: false,
-      selectedDevices: [],
-      pointOptions: [],
-      selectedPoints: [],
-      pointsLoading: false,
-      rangeKey: "24h",
-      rangeOptions: [{
-        key: "1h",
-        label: "近 1 小时",
-        minutes: 60,
-        bucket: 1,
-        text: "近 1 小时"
-      }, {
-        key: "24h",
-        label: "近 24 小时",
-        minutes: 1440,
-        bucket: 10,
-        text: "近 24 小时"
-      }, {
-        key: "7d",
-        label: "近 7 天",
-        minutes: 10080,
-        bucket: 60,
-        text: "近 7 天"
-      }, {
-        key: "30d",
-        label: "近 30 天",
-        minutes: 43200,
-        bucket: 240,
-        text: "近 30 天"
-      }],
-      analysisLoading: false,
-      analysisError: "",
-      analysisResult: null
-    };
-  },
-  computed: {
-    isAnalysis: function(this: any) {
-      return "analysis" === this.kind;
-    },
-    primaryActionText: function(this: any) {
-      return this.isAnalysis ? this.analysisLoading ? "分析中" : "开始分析" : this.loading ? "生成中" : "生成";
-    },
-    rangeText: function(this: any) {
-      var componentInstanceSecondary = this,
-        memberValueDenary = this.rangeOptions.filter(function(this: any, entryItemQuinary?: any) {
-          return entryItemQuinary.key === componentInstanceSecondary.rangeKey;
-        })[0];
-      return memberValueDenary ? memberValueDenary.text : "";
-    },
-    placeholder: function(this: any) {
-      return "2d" === this.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === this.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === this.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === this.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
-    },
-    kindLabel: function(this: any) {
-      return "3d" === this.kind ? "3D 场景" : "script" === this.kind ? "脚本" : "flow" === this.kind ? "流程编排" : "analysis" === this.kind ? "数据分析" : "2D 画面";
-    },
-    charCount: function(this: any) {
-      return this.prompt ? this.prompt.length : 0;
-    },
-    examples: function(this: any) {
-      return "analysis" === this.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === this.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === this.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === this.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
-    },
-    resultMeta: function(this: any) {
-      if (!this.displayResult) return "";
-      var selectedValueQuinary = this.parsedScene && this.parsedScene.components && this.parsedScene.components.cells;
-      if ("2d" === this.kind && Array.isArray(selectedValueQuinary)) return selectedValueQuinary.length + " 个组件";
-      if ("flow" === this.kind && this.parsedFlow) {
-        var selectedValueSenary = this.parsedFlow.metadata || {};
-        return (selectedValueSenary.nodes || []).length + (selectedValueSenary.endpoints || []).length + " 个节点 · " + (selectedValueSenary.connections || []).length + " 条连线";
-      }
-      return this.displayResult.length + " 字符";
-    },
-    displayResult: function(this: any) {
-      return "2d" === this.kind && this.parsedScene ? JSON.stringify(this.parsedScene, null, 2) : "flow" === this.kind && this.parsedFlow ? JSON.stringify(this.parsedFlow, null, 2) : this.rawResult;
-    },
-    canExport2D: function(this: any) {
-      return "2d" === this.kind && this.parsedScene && Array.isArray(this.parsedScene.components.cells) && this.parsedScene.components.cells.length > 0;
-    },
-    flowSummaryMessage: function(this: any) {
-      if (!this.parsedFlow) return "";
-      var selectedValueSeptenary = this.parsedFlow.metadata || {};
-      return "已识别 " + (Array.isArray(selectedValueSeptenary.nodes) ? selectedValueSeptenary.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValueSeptenary.endpoints) ? selectedValueSeptenary.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValueSeptenary.connections) ? selectedValueSeptenary.connections.length : 0) + " 条连线";
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
     }
-  },
-  watch: {
-    kind: function(this: any, fieldValueTertiary?: any) {
-      "analysis" !== fieldValueTertiary || this.devicesLoaded || this.loadDevices();
-      this.rawResult = "";
-      this.parsedScene = null;
-      this.parsedFlow = null;
-      this.flowWarnings = [];
-      this.errorMsg = "";
-    }
-  },
-  methods: {
-    onPrimaryAction: function(this: any) {
-      this.isAnalysis ? this.runAnalysis() : this.generate();
-    },
-    useExample: function(this: any, fieldValueQuaternary?: any) {
-      this.prompt = fieldValueQuaternary;
-    },
-    copyResult: function(this: any) {
-      var componentInstanceTertiary = this,
-        displayResultValue = this.displayResult;
-      if (displayResultValue) {
-        var handleActionTertiary = function(this: any) {
-            return componentInstanceTertiary.$message.success("已复制到剪贴板");
-          },
-          handleActionQuaternary = function(this: any) {
-            var createElementValue = document.createElement("textarea");
-            createElementValue.value = displayResultValue;
-            createElementValue.style.position = "fixed";
-            createElementValue.style.opacity = "0";
-            document.body.appendChild(createElementValue);
-            createElementValue.select();
-            try {
-              document.execCommand("copy");
-              handleActionTertiary();
-            } catch (currentValueTertiary: any) {
-              componentInstanceTertiary.$message.error("复制失败，请手动选择内容复制");
-            }
-            document.body.removeChild(createElementValue);
-          };
-        navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(displayResultValue).then(handleActionTertiary).catch(handleActionQuaternary) : handleActionQuaternary();
-      }
-    },
-    loadDevices: function(this: any) {
-      return airequestMod.loadDevices.apply(this, arguments as any);
-    },
-    onDevicesChange: function(this: any, fieldValueQuinary?: any) {
-      this.selectedDevices = Array.isArray(fieldValueQuinary) ? fieldValueQuinary : [];
-      this.loadDataPoints();
-    },
-    onPointsChange: function(this: any, fieldValueSenary?: any) {
-      this.selectedPoints = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
-    },
-    loadDataPoints: function(this: any) {
-      return airequestMod.loadDataPoints.apply(this, arguments as any);
-    },
-    detectRange: function(this: any, fieldValueSeptenary?: any) {
-      return aianalysisMod.detectRange.apply(this, arguments as any);
-    },
-    autoMatchPoints: function(this: any, indexOfValue?: any) {
-      return aianalysisMod.autoMatchPoints.apply(this, arguments as any);
-    },
-    rerunAnalysis: function(this: any) {
-      return aianalysisMod.rerunAnalysis.apply(this, arguments as any);
-    },
-    runAnalysis: function(this: any) {
-      return aianalysisMod.runAnalysis.apply(this, arguments as any);
-    },
-    buildAnalysis: function(this: any, forEachValueSecondary?: any, forEachValueTertiary?: any, textValue?: any) {
-      return aianalysisMod.buildAnalysis.apply(this, arguments as any);
-    },
-    fetchDataSources: function(this: any) {
-      return airequestMod.fetchDataSources.apply(this, arguments as any);
-    },
-    fetchFlowContext: function(this: any) {
-      return airequestMod.fetchFlowContext.apply(this, arguments as any);
-    },
-    flowPromptField: function(this: any, componentValue?: any) {
-      return aiflowplanMod.flowPromptField.apply(this, arguments as any);
-    },
-    generate: function(this: any) {
-      return airequestMod.generate.apply(this, arguments as any);
-    },
-    parseJsonResult: function(this: any, fieldValueOctonary?: any) {
-      return aiflowplanMod.parseJsonResult.apply(this, arguments as any);
-    },
-    applyParsedFlow: function(this: any) {
-      return aiflowplanMod.applyParsedFlow.apply(this, arguments as any);
-    },
-    validateFlowDsl: function(this: any, fieldValueNonary?: any) {
-      return aiflowplanMod.validateFlowDsl.apply(this, arguments as any);
-    },
-    isFlowPlaceholder: function(this: any, someValue?: any) {
-      return aiflowplanMod.isFlowPlaceholder.apply(this, arguments as any);
-    },
-    applyFlow: function(this: any) {
-      return aiflowplanMod.applyFlow.apply(this, arguments as any);
-    },
-    parseScene: function(this: any, fieldValueDenary?: any) {
-      return aisceneplanMod.parseScene.apply(this, arguments as any);
-    },
-    validate2DScene: function(this: any, layerValue?: any) {
-      return aisceneplanMod.validate2DScene.apply(this, arguments as any);
-    },
-    applyParsedScene: function(this: any) {
-      return aisceneplanMod.applyParsedScene.apply(this, arguments as any);
-    },
-    apply2D: function(this: any) {
-      return aisceneplanMod.apply2D.apply(this, arguments as any);
-    },
-    createAndOpen2D: function(this: any, layerValueSecondary?: any) {
-      return aisceneplanMod.createAndOpen2D.apply(this, arguments as any);
-    },
-    export2DJson: function(this: any) {
-      return aisceneplanMod.export2DJson.apply(this, arguments as any);
-    },
-    choiceImportFile: function(this: any) {
-      return aisceneplanMod.choiceImportFile.apply(this, arguments as any);
-    },
-    import2DJson: function(this: any, event?: any) {
-      return aisceneplanMod.import2DJson.apply(this, arguments as any);
-    },
-    fetchDefaultPageId: function(this: any, fieldValueAuxiliary?: any) {
-      return airequestMod.fetchDefaultPageId.apply(this, arguments as any);
-    },
-    apply3D: function(this: any) {
-      return aisceneplanMod.apply3D.apply(this, arguments as any);
-    },
-    validate3DScene: function(this: any, sceneValueTertiary?: any) {
-      return aisceneplanMod.validate3DScene.apply(this, arguments as any);
-    },
-    goWorkbench: function(this: any) {
-      return aisceneplanMod.goWorkbench.apply(this, arguments as any);
-    },
-    saveScript: function(this: any) {
-      return airequestMod.saveScript.apply(this, arguments as any);
-    },
+    return true;
   }
 });
-</script>
+kind.value = "2d";
+prompt.value = "";
+loading.value = false;
+rawResult.value = "";
+parsedScene.value = null;
+parsedFlow.value = null;
+flowWarnings.value = [];
+applyingFlow.value = false;
+errorMsg.value = "";
+clampedCount.value = 0;
+droppedCount.value = 0;
+kindOptions.value = [{
+  value: "2d",
+  label: "2D 画面"
+}, {
+  value: "3d",
+  label: "3D 场景"
+}, {
+  value: "script",
+  label: "脚本"
+}, {
+  value: "flow",
+  label: "流程编排"
+}, {
+  value: "analysis",
+  label: "数据分析"
+}];
+devices.value = [];
+devicesLoading.value = false;
+devicesLoaded.value = false;
+selectedDevices.value = [];
+pointOptions.value = [];
+selectedPoints.value = [];
+pointsLoading.value = false;
+rangeKey.value = "24h";
+rangeOptions.value = [{
+  key: "1h",
+  label: "近 1 小时",
+  minutes: 60,
+  bucket: 1,
+  text: "近 1 小时"
+}, {
+  key: "24h",
+  label: "近 24 小时",
+  minutes: 1440,
+  bucket: 10,
+  text: "近 24 小时"
+}, {
+  key: "7d",
+  label: "近 7 天",
+  minutes: 10080,
+  bucket: 60,
+  text: "近 7 天"
+}, {
+  key: "30d",
+  label: "近 30 天",
+  minutes: 43200,
+  bucket: 240,
+  text: "近 30 天"
+}];
+analysisLoading.value = false;
+analysisError.value = "";
+analysisResult.value = null;
+__watch(() => __vm["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  "analysis" !== fieldValueTertiary || __vm.devicesLoaded || __vm.loadDevices();
+  __vm.rawResult = "";
+  __vm.parsedScene = null;
+  __vm.parsedFlow = null;
+  __vm.flowWarnings = [];
+  __vm.errorMsg = "";
+});
+defineExpose(__vm);</script>
 <style src="@/styles/views/ai/AiGenerate.css"></style>
-

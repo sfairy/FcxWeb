@@ -1,34 +1,30 @@
 <template>
+
 <div>
   <a-card style="min-height: 400px">
     <a-space class="operator">
       <a-button type="primary" @click="(event) => { RegisterVisible=true,isEdit=false; }">
-        <a-icon type="plus">
-        </a-icon>
+        <AppIcon name="plus">
+        </AppIcon>
         {{ $t('dataModel.DLT645Model.AddData') }}</a-button>
         <a-button type="link" @click="handleExport">
-          <a-icon type="export">
-          </a-icon>
+          <AppIcon name="export">
+          </AppIcon>
           {{ $t('dataModel.export') }}</a-button>
           <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
             <a-button type="link">
-              <a-icon type="import">
-              </a-icon>
+              <AppIcon name="import">
+              </AppIcon>
               {{ $t('dataModel.import') }}</a-button>
             </a-upload>
             <a-button type="link" @click="onBlackCLK()">
-              <a-icon type="backward">
-              </a-icon>
+              <AppIcon name="backward">
+              </AppIcon>
               {{ $t('dataModel.opcuaModel.Back') }}</a-button>
             </a-space>
             <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
               <a-table class="ant-table-tbody" :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
-                <template v-for="(item, index) in registerGroupColumns">
-                  <template :slot="item.slotName">
-                    <span :key="index">
-                      {{ $t(item.slotName) }}</span>
-                    </template>
-                  </template>
+                <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                   <template #FunctionCode="slotScope">
                     <template v-if="1==slotScope">
                       <span>
@@ -83,15 +79,15 @@
                                 <div class="editable-row-operations">
                                   <span>
                                     <a @click="edit(slotData)">
-                                      <a-icon type="edit">
-                                      </a-icon>
+                                      <AppIcon name="edit">
+                                      </AppIcon>
                                       {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                     </span>
                                     <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
-                                      <a-icon style="color: red" type="question-circle-o" slot="icon">
-                                      </a-icon>
-                                      <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                      </a-icon>
+                                      <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                      </AppIcon></template>
+                                      <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                      </AppIcon>
                                       <a style="color: #eb2f96">
                                         {{ $t('dataModel.delete') }}</a>
                                       </a-popconfirm>
@@ -100,27 +96,27 @@
                                 </a-table>
                               </a-spin>
                             </a-card>
-                            <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :zIndex="100" :visible="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                            <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :zIndex="100" :open="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                               <a-spin style="padding: 1px" :spinning="ShowRegisterLoading" tip="Loading...">
-                                <a-form :form="RegisterForm" layout="vertical" @submit="AddNodeId">
+                                <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="AddNodeId">
                                   <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                   </a-alert>
                                   <a-row :gutter="16">
                                     <a-col :span="12">
-                                      <a-form-item :label="$t('dataModel.opcuaModel.NodeIDName')">
-                                        <a-input autocomplete="autocomplete" v-decorator="['NodeIDName',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]}]">
+                                      <a-form-item :name="'NodeIDName'" :rules="[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDName')">
+                                        <a-input v-model:value="RegisterForm.model['NodeIDName']" autocomplete="autocomplete" >
                                         </a-input>
                                       </a-form-item>
                                     </a-col>
                                     <a-col :span="12">
-                                      <a-form-item :label="$t('dataModel.modbusModel.RegisterAddr')">
-                                        <a-input autocomplete="autocomplete" v-decorator="['RegisterAddr',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterAddr'),whitespace:true}]}]">
+                                      <a-form-item :name="'RegisterAddr'" :rules="[{required:true,message:$t('dataModel.modbusModel.RegisterAddr'),whitespace:true}]" :label="$t('dataModel.modbusModel.RegisterAddr')">
+                                        <a-input v-model:value="RegisterForm.model['RegisterAddr']" autocomplete="autocomplete" >
                                         </a-input>
                                       </a-form-item>
                                     </a-col>
                                     <a-col :span="12">
-                                      <a-form-item :label="$t('dataModel.modbusModel.RegisterFunction')">
-                                        <a-select class="DataType" autocomplete="autocomplete" v-decorator="['RegisterFunction',{initialValue:'1',rules:[{required:true,message:$t('dataModel.modbusModel.RegisterFunction'),whitespace:true}]}]">
+                                      <a-form-item :name="'RegisterFunction'" :rules="[{required:true,message:$t('dataModel.modbusModel.RegisterFunction'),whitespace:true}]" :label="$t('dataModel.modbusModel.RegisterFunction')">
+                                        <a-select v-model:value="RegisterForm.model['RegisterFunction']" class="DataType" autocomplete="autocomplete" >
                                           <a-select-option value="1">
                                             01 {{ $t('dataModel.modbusModel.FunctionReadCoils') }}</a-select-option>
                                             <a-select-option value="2">
@@ -135,8 +131,8 @@
                                           </a-form-item>
                                         </a-col>
                                         <a-col :span="12">
-                                          <a-form-item :label="$t('dataModel.editData.dataType')">
-                                            <a-select autocomplete="autocomplete" v-decorator="['dataType',{rules:[{required:true,message:$t('dataModel.editData.dataType')}]}]" @change="changeDataType">
+                                          <a-form-item :name="'dataType'" :rules="[{required:true,message:$t('dataModel.editData.dataType')}]" :label="$t('dataModel.editData.dataType')">
+                                            <a-select v-model:value="RegisterForm.model['dataType']" autocomplete="autocomplete"  @change="changeDataType">
                                               <a-select-option value="Short">
                                                 Signed</a-select-option>
                                                 <a-select-option value="Unsigned short">
@@ -149,24 +145,24 @@
                                                   </a-form-item>
                                                 </a-col>
                                                 <a-col :span="12">
-                                                  <a-form-item :label="$t('ISMDataTemplete.TempleteBandData')">
-                                                    <a-input v-decorator="['TempleteBandData',{rules:[{required:true,message:$t('ISMDataTemplete.TempleteBandData'),whitespace:true}]}]">
-                                                      <a-tooltip placement="top" slot="addonAfter">
-                                                        <template slot="title">
+                                                  <a-form-item :name="'TempleteBandData'" :rules="[{required:true,message:$t('ISMDataTemplete.TempleteBandData'),whitespace:true}]" :label="$t('ISMDataTemplete.TempleteBandData')">
+                                                    <a-input v-model:value="RegisterForm.model['TempleteBandData']" >
+                                                      <template #addonAfter><a-tooltip placement="top" >
+                                                        <template #title>
                                                           <span>
                                                             {{ $t('displayConfig.Properties.SelectValue') }}</span>
                                                           </template>
                                                           <icon-font type="icon-xuanzeshuju" @click="ShowDeviceDataModel()">
                                                           </icon-font>
-                                                        </a-tooltip>
+                                                        </a-tooltip></template>
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
                                                 </a-row>
                                                 <a-row :gutter="16">
                                                   <a-col :span="24">
-                                                    <a-form-item :label="$t('dataModel.opcuaModel.NodeIDDec')">
-                                                      <a-textarea autocomplete="autocomplete" v-decorator="['NodeIDDec',{rules:[{required:false,message:$t('dataModel.opcuaModel.NodeIDDec'),whitespace:true}]}]">
+                                                    <a-form-item :name="'NodeIDDec'" :rules="[{required:false,message:$t('dataModel.opcuaModel.NodeIDDec'),whitespace:true}]" :label="$t('dataModel.opcuaModel.NodeIDDec')">
+                                                      <a-textarea v-model:value="RegisterForm.model['NodeIDDec']" autocomplete="autocomplete" >
                                                       </a-textarea>
                                                     </a-form-item>
                                                   </a-col>
@@ -186,385 +182,522 @@
                                                     {{ $t('component.deviceDataModel.cancel') }}</a-button>
                                                   </div>
                                                 </a-drawer>
-                                                <device-data-model style="z-index: 999999999" ref="deviceDataModel" @onSelectDataModel="onSelectData">
+                                                <device-data-model style="z-index: 999999999" ref="__ref_deviceDataModel" @onSelectDataModel="onSelectData">
                                                 </device-data-model>
                                               </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { toArray } from "@/utils/common/collection";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
-function resolveValue(this: any, fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return aResult.apply(this, arguments as any);
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "ModbusTcpPushData" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResult.apply(__vm, arguments as DynamicValue);
 }
-var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any, itemValue?: any) {
-    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-      for (;;) switch (prevValue.prev = prevValue.next) {
-        case 0:
-          return prevValue.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHADD, request.httpMethods.POST, itemValue));
-        case 1:
-        case "end":
-          return prevValue.stop();
-      }
-    }, resolveValueQuinary);
-  }));
-function resolveValueSecondary(this: any, currentValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return aResultSecondary.apply(this, arguments as any);
-}
-var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any, fieldValue?: any) {
-    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
-        case 0:
-          return iteratorState.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHDEL, request.httpMethods.POST, fieldValue));
-        case 1:
-        case "end":
-          return iteratorState.stop();
-      }
-    }, resolveValueSenary);
-  }));
-function resolveValueTertiary(this: any, entryValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return aResultTertiary.apply(this, arguments as any);
-}
-var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any, dataValue?: any) {
-    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
-        case 0:
-          return iteratorStateSecondary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
-        case 1:
-        case "end":
-          return iteratorStateSecondary.stop();
-      }
-    }, resolveValueSeptenary);
-  }));
-function resolveValueQuaternary(this: any, optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return aResultQuaternary.apply(this, arguments as any);
-}
-var aResultQuaternary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any, inputValue?: any) {
-    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
-        case 0:
-          return iteratorStateTertiary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
-        case 1:
-        case "end":
-          return iteratorStateTertiary.stop();
-      }
-    }, resolveValueOctonary);
-  }));
-var itemList: any[] = [];
-export default defineLooseComponent({
-  name: "ModbusTcpPushData",
-  data: function(this: any) {
-    return {
-      dataType: "Short",
-      isEdit: false,
-      pagination: {
-        pageSize: 15,
-        showSizeChanger: true
-      },
-      DataRecordType: 0,
-      importUrl: routes.ImportNodeID + "/" + this.$route.params.uid,
-      registerGroupListTable: true,
-      error: "",
-      NodeIDAccessLevel: [],
-      ShowRegisterLoading: false,
-      alarmStatus: 0,
-      recordStatus: 0,
-      EditForm: this.$form.createForm(this),
-      RegisterForm: this.$form.createForm(this),
-      selectDataTableUuid: [],
-      rowSelection: {
-        onSelect: this.onDataTableSelect,
-        onSelectAll: this.onDataTableSelectAll
-      },
-      RegisterVisible: false,
-      editVisible: false,
-      messageShowLoad: false,
-      SelectDataCategory: 1,
-      DataCategoryYaoTiaoType: 3,
-      RegisterMessageShowLoad: false,
-      json_fields_cn: {
-        "数据名称": "name",
-        "功能码": {
-          field: "FunctionCode",
-          callback: function(this: any, resultValue?: any) {
-            switch (resultValue) {
-              case 1:
-                return "01";
-              case 2:
-                return "02";
-              case 3:
-                return "03";
-              case 4:
-                return "04";
-            }
-          }
-        },
-        "寄存器地址": "registerAddress",
-        "绑定数据": "BandData",
-        "类型": {
-          field: "type",
-          callback: function(this: any, selectedValue?: any) {
-            switch (selectedValue) {
-              case "Short":
-                return "Signed";
-              case "Unsigned short":
-                return "Unsigned";
-              case "Long":
-                return "Long";
-              case "Float":
-                return "Float";
-            }
-          }
-        },
-        "模版数据ID(勿修改)": "uuid"
-      },
-      json_meta: [[{
-        " key ": " charset ",
-        " value ": " utf- 8 "
-      }]],
-      exportName: "ModbusTCP数据点表模板",
-      localUpgradeUrl: routes.LOCALUPGATEDATAMODBUSTCPDATA + "/" + this.$route.params.uid,
-      registerGroupColumns: [{
-        slotName: this.$t("dataModel.opcuaModel.NodeIDName"),
-        scopedSlots: {
-          customRender: "name",
-          title: this.$t("dataModel.opcuaModel.NodeIDName")
-        },
-        width: "15%",
-        dataIndex: "name"
-      }, {
-        slotName: this.$t("dataModel.modbusModel.RegisterFunction"),
-        scopedSlots: {
-          customRender: "FunctionCode",
-          title: this.$t("dataModel.modbusModel.RegisterFunction")
-        },
-        width: "15%",
-        align: "left",
-        dataIndex: "FunctionCode"
-      }, {
-        slotName: this.$t("dataModel.modbusModel.RegisterAddr"),
-        scopedSlots: {
-          customRender: "registerAddress",
-          title: this.$t("dataModel.modbusModel.RegisterAddr")
-        },
-        width: "10%",
-        align: "left",
-        dataIndex: "registerAddress"
-      }, {
-        slotName: this.$t("ISMDataTemplete.TempleteBandData"),
-        scopedSlots: {
-          customRender: "BandData",
-          title: this.$t("ISMDataTemplete.TempleteBandData")
-        },
-        width: "15%",
-        align: "left",
-        dataIndex: "BandData"
-      }, {
-        slotName: this.$t("dataModel.opcuaModel.NodeIDDataType"),
-        scopedSlots: {
-          customRender: "NodeIDDataType",
-          title: this.$t("dataModel.opcuaModel.NodeIDDataType")
-        },
-        width: "15%",
-        align: "center",
-        dataIndex: "type"
-      }, {
-        title: this.$t("dataModel.modelTableOpt"),
-        width: "15%",
-        scopedSlots: {
-          customRender: "action"
-        }
-      }],
-      dataSource: itemList,
-      registerGroupDataSource: [],
-      selectedRows: []
-    };
-  },
-  components: {
-    deviceDataModel: DeviceDataModelComponent
-  },
-  created: function(this: any) {
-    this.NodeIdList();
-    this.registerGroupListTable = true;
-  },
-  activated: function(this: any) {},
-  mounted: function(this: any) {},
-  computed: {},
-  authorize: {
-    deleteRecord: "delete"
-  },
-  methods: {
-    handleExport: function(this: any) {
-      var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(this: any) {
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
-          for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
-            case 0:
-              return iteratorStateQuaternary.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
-            case 2:
-            case "end":
-              return iteratorStateQuaternary.stop();
-          }
-        }, resolveValueNonary);
-      }))();
-    },
-    changeDataType: function(this: any, cellValue?: any) {
-      this.dataType = cellValue;
-    },
-    ShowDeviceDataModel: function(this: any) {
-      this.$refs.deviceDataModel.showDataModal();
-    },
-    onSelectData: function(this: any, recordItem?: any) {
-      var combinedText = recordItem.DeviceName + "->" + recordItem.name;
-      this.RegisterForm.setFieldsValue({
-        TempleteBandData: combinedText
-      });
-    },
-    isSpec: function(this: any, rowValue?: any) {
-      return /[~!@#$%^&*<>|'-]/gi.test(rowValue);
-    },
-    isValidateTxtNonSpec: function(this: any, payloadValue?: any, charAtValue?: any, fieldValueTertiary?: any) {
-      if (null != charAtValue && "" !== charAtValue) {
-        var charAtValueSecondary = charAtValue.charAt(0);
-        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValueTertiary(new Error(this.$t("status.noSpecialCharOrSpace"))) : fieldValueTertiary();
-      } else fieldValueTertiary();
-    },
-    chargeDataRecordType: function(this: any, fieldValueQuaternary?: any) {
-      this.DataRecordType = parseInt(fieldValueQuaternary);
-    },
-    beforeUpload: function(this: any) {
-      this.$message.loading({
-        content: this.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
-        loadingKey: "updatable",
-        duration: 0
-      });
-    },
-    localUpgradeCharge: function(this: any, fileValue?: any) {
-      if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
-        var responseValue = fileValue.file.response;
-        this.$message.destroy();
-        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.importSuccess")), this.NodeIdList()) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else fileValue.file.status;
-      this.messageShowLoad = false;
-    },
-    onClose: function(this: any) {
-      this.RegisterVisible = false;
-    },
-    edit: function(this: any, recordData?: any) {
-      var componentInstanceSecondary = this;
-      this.isEdit = true;
-      this.RegisterVisible = true;
-      this.editingKey = recordData.uuid;
-      this.ShowRegisterLoading = true;
-      setTimeout(function(this: any) {
-        componentInstanceSecondary.RegisterForm.setFieldsValue({
-          NodeIDName: recordData.name,
-          RegisterAddr: recordData.registerAddress.toString(),
-          RegisterFunction: recordData.FunctionCode.toString(),
-          ByteOrder: recordData.ByteOrder,
-          dataType: recordData.type,
-          TempleteBandData: recordData.BandData,
-          NodeIDDec: recordData.Description
-        });
-        componentInstanceSecondary.ShowRegisterLoading = false;
-      }, 500);
-      this.editVisible = true;
-    },
-    save: function(this: any) {
-      var componentInstanceTertiary = this;
-      this.RegisterForm.validateFields(function(this: any, fieldValueQuinary?: any) {
-        if (!fieldValueQuinary) {
-          var uuidRecord: Record<string, any> = {
-              uuid: componentInstanceTertiary.editingKey,
-              muid: componentInstanceTertiary.$route.params.uid,
-              data: {
-                name: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDName"),
-                registerAddress: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterAddr")),
-                FunctionCode: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterFunction")),
-                ByteOrder: componentInstanceTertiary.RegisterForm.getFieldValue("ByteOrder"),
-                type: componentInstanceTertiary.RegisterForm.getFieldValue("dataType"),
-                BandData: componentInstanceTertiary.RegisterForm.getFieldValue("TempleteBandData"),
-                Description: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDDec")
-              }
-            },
-            localValue = componentInstanceTertiary;
-          resolveValueTertiary(uuidRecord).then(function(this: any, response?: any) {
-            if (response.data.code == 2002) {
-              var computedValue = toConsumableArray(localValue.registerGroupDataSource),
-                memberValue = computedValue.filter(function(this: any, entryItem?: any) {
-                  return localValue.editingKey === entryItem.uuid;
-                })[0];
-              memberValue && (memberValue.name = localValue.RegisterForm.getFieldValue("NodeIDName"), memberValue.registerAddress = localValue.RegisterForm.getFieldValue("RegisterAddr"), memberValue.FunctionCode = localValue.RegisterForm.getFieldValue("RegisterFunction"), memberValue.ByteOrder = localValue.RegisterForm.getFieldValue("ByteOrder"), memberValue.type = localValue.RegisterForm.getFieldValue("dataType"), memberValue.BandData = localValue.RegisterForm.getFieldValue("TempleteBandData"), memberValue.Description = localValue.RegisterForm.getFieldValue("NodeIDDec"), localValue.registerGroupDataSource = computedValue);
-              localValue.$message.success(localValue.$t("dataModel.saveSuccess"));
-              localValue.RegisterVisible = false;
-            } else localValue.$message.error(localValue.$t("dataModel.saveFailed"));
-          });
-        }
-      });
-    },
-    NodeIdList: function(this: any) {
-      this.messageShowLoad = true;
-      var muidRecord: Record<string, any> = {
-        muid: this.$route.params.uid
-      };
-      this.RegisterVisible = false;
-      var componentInstanceQuaternary = this;
-      componentInstanceQuaternary.registerGroupDataSource = [];
-      resolveValueQuaternary(muidRecord).then(function(this: any, responseSecondary?: any) {
-        componentInstanceQuaternary.messageShowLoad = false;
-        responseSecondary.data.code == 0 && (componentInstanceQuaternary.registerGroupDataSource = responseSecondary.data.list);
-      }).catch(function(this: any) {
-        componentInstanceQuaternary.messageShowLoad = false;
-        componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
-      });
-    },
-    AddNodeId: function(this: any) {
-      var componentInstanceQuinary = this;
-      this.RegisterForm.validateFields(function(this: any, fieldValueSenary?: any) {
-        if (!fieldValueSenary) {
-          componentInstanceQuinary.messageShowLoad = true;
-          var muidRecordSecondary: Record<string, any> = {
-            muid: componentInstanceQuinary.$route.params.uid,
-            name: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDName"),
-            registerAddress: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterAddr")),
-            FunctionCode: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterFunction")),
-            ByteOrder: componentInstanceQuinary.RegisterForm.getFieldValue("ByteOrder"),
-            type: componentInstanceQuinary.RegisterForm.getFieldValue("dataType"),
-            BandData: componentInstanceQuinary.RegisterForm.getFieldValue("TempleteBandData"),
-            Description: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDDec")
-          };
-          componentInstanceQuinary.RegisterVisible = false;
-          var currentValueSecondary = componentInstanceQuinary;
-          resolveValue(muidRecordSecondary).then(function(this: any, responseTertiary?: any) {
-            currentValueSecondary.messageShowLoad = false;
-            responseTertiary.data.code == 2002 ? (currentValueSecondary.NodeIdList(), currentValueSecondary.$message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.IEC104Model.IsErrorExist")) : currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.saveFailed"));
-          }).catch(function(this: any) {
-            currentValueSecondary.messageShowLoad = false;
-            currentValueSecondary.$message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
-          });
-        }
-      });
-    },
-    deleteRecord: function(this: any, fieldValueSeptenary?: any, fieldValueOctonary?: any) {
-      var componentInstanceSenary = this;
-      resolveValueSecondary({
-        uuid: fieldValueSeptenary,
-        muid: fieldValueOctonary
-      }).then(function(this: any, responseQuaternary?: any) {
-        responseQuaternary.data.code == 200 ? (componentInstanceSenary.$message.success(componentInstanceSenary.$t("dataModel.deleteSuccess")), componentInstanceSenary.NodeIdList()) : componentInstanceSenary.$message.error(componentInstanceSenary.$t("dataModel.deleteFailed"));
-      });
-    },
-    onBlackCLK: function(this: any) {
-      this.$router.push("/DataPush/ModbusDataTemplete");
+var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary(itemValue?: DynamicValue) {
+  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    for (;;) switch (prevValue.prev = prevValue.next) {
+      case 0:
+        return prevValue.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHADD, request.httpMethods.POST, itemValue));
+      case 1:
+      case "end":
+        return prevValue.stop();
     }
+  }, resolveValueQuinary);
+}));
+function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+}
+var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(fieldValue?: DynamicValue) {
+  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    for (;;) switch (iteratorState.prev = iteratorState.next) {
+      case 0:
+        return iteratorState.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHDEL, request.httpMethods.POST, fieldValue));
+      case 1:
+      case "end":
+        return iteratorState.stop();
+    }
+  }, resolveValueSenary);
+}));
+function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+}
+var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(dataValue?: DynamicValue) {
+  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+      case 0:
+        return iteratorStateSecondary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
+      case 1:
+      case "end":
+        return iteratorStateSecondary.stop();
+    }
+  }, resolveValueSeptenary);
+}));
+function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResultQuaternary.apply(__vm, arguments as DynamicValue);
+}
+var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(inputValue?: DynamicValue) {
+  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+    for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+      case 0:
+        return iteratorStateTertiary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
+      case 1:
+      case "end":
+        return iteratorStateTertiary.stop();
+    }
+  }, resolveValueOctonary);
+}));
+var itemList: DynamicValue[] = [];
+const deviceDataModel = DeviceDataModelComponent;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_RegisterForm = __ref(null);
+const __form_ref_EditForm = __ref(null);
+const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const __ref_deviceDataModel = __ref(null);
+const dataType = __ref(undefined);
+const isEdit = __ref(undefined);
+const pagination = __ref(undefined);
+const DataRecordType = __ref(undefined);
+const importUrl = __ref(undefined);
+const registerGroupListTable = __ref(undefined);
+const error = __ref(undefined);
+const NodeIDAccessLevel = __ref(undefined);
+const ShowRegisterLoading = __ref(undefined);
+const alarmStatus = __ref(undefined);
+const recordStatus = __ref(undefined);
+const selectDataTableUuid = __ref(undefined);
+const rowSelection = __ref(undefined);
+const RegisterVisible = __ref(undefined);
+const editVisible = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const SelectDataCategory = __ref(undefined);
+const DataCategoryYaoTiaoType = __ref(undefined);
+const RegisterMessageShowLoad = __ref(undefined);
+const json_fields_cn = __ref(undefined);
+const json_meta = __ref(undefined);
+const exportName = __ref(undefined);
+const localUpgradeUrl = __ref(undefined);
+const registerGroupColumns = __ref(undefined);
+const dataSource = __ref(undefined);
+const registerGroupDataSource = __ref(undefined);
+const selectedRows = __ref(undefined);
+function handleExport() {
+  var componentInstance = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueNonary() {
+    return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+        case 0:
+          return iteratorStateQuaternary.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
+        case 2:
+        case "end":
+          return iteratorStateQuaternary.stop();
+      }
+    }, resolveValueNonary);
+  }))();
+}
+function changeDataType(cellValue) {
+  __vm.dataType = cellValue;
+}
+function ShowDeviceDataModel() {
+  __vm.$refs.deviceDataModel.showDataModal();
+}
+function onSelectData(recordItem) {
+  var combinedText = recordItem.DeviceName + "->" + recordItem.name;
+  __vm.RegisterForm.setFieldsValue({
+    TempleteBandData: combinedText
+  });
+}
+function isSpec(rowValue) {
+  return /[~!@#$%^&*<>|'-]/gi.test(rowValue);
+}
+function isValidateTxtNonSpec(payloadValue, charAtValue, fieldValueTertiary) {
+  if (null != charAtValue && "" !== charAtValue) {
+    var charAtValueSecondary = charAtValue.charAt(0);
+    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValueTertiary(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : fieldValueTertiary();
+  } else fieldValueTertiary();
+}
+function chargeDataRecordType(fieldValueQuaternary) {
+  __vm.DataRecordType = parseInt(fieldValueQuaternary);
+}
+function beforeUpload() {
+  __message.loading({
+    content: __vm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    loadingKey: "updatable",
+    duration: 0
+  });
+}
+function localUpgradeCharge(fileValue) {
+  if (__vm.dataSource = [], __vm.messageShowLoad = true, "done" === fileValue.file.status) {
+    var responseValue = fileValue.file.response;
+    __message.destroy();
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.importSuccess")), __vm.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileSaveError"));
+  } else fileValue.file.status;
+  __vm.messageShowLoad = false;
+}
+function onClose() {
+  __vm.RegisterVisible = false;
+}
+function edit(recordData) {
+  var componentInstanceSecondary = __vm;
+  __vm.isEdit = true;
+  __vm.RegisterVisible = true;
+  __vm.editingKey = recordData.uuid;
+  __vm.ShowRegisterLoading = true;
+  setTimeout(function () {
+    componentInstanceSecondary.RegisterForm.setFieldsValue({
+      NodeIDName: recordData.name,
+      RegisterAddr: recordData.registerAddress.toString(),
+      RegisterFunction: recordData.FunctionCode.toString(),
+      ByteOrder: recordData.ByteOrder,
+      dataType: recordData.type,
+      TempleteBandData: recordData.BandData,
+      NodeIDDec: recordData.Description
+    });
+    componentInstanceSecondary.ShowRegisterLoading = false;
+  }, 500);
+  __vm.editVisible = true;
+}
+function save() {
+  var componentInstanceTertiary = __vm;
+  __vm.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
+    if (!fieldValueQuinary) {
+      var uuidRecord: Record<string, DynamicValue> = {
+          uuid: componentInstanceTertiary.editingKey,
+          muid: componentInstanceTertiary.$route.params.uid,
+          data: {
+            name: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDName"),
+            registerAddress: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterAddr")),
+            FunctionCode: parseInt(componentInstanceTertiary.RegisterForm.getFieldValue("RegisterFunction")),
+            ByteOrder: componentInstanceTertiary.RegisterForm.getFieldValue("ByteOrder"),
+            type: componentInstanceTertiary.RegisterForm.getFieldValue("dataType"),
+            BandData: componentInstanceTertiary.RegisterForm.getFieldValue("TempleteBandData"),
+            Description: componentInstanceTertiary.RegisterForm.getFieldValue("NodeIDDec")
+          }
+        },
+        localValue = componentInstanceTertiary;
+      resolveValueTertiary(uuidRecord).then(function (response?: DynamicValue) {
+        if (response.data.code == 2002) {
+          var computedValue = toArray(localValue.registerGroupDataSource),
+            memberValue = computedValue.filter(function (entryItem?: DynamicValue) {
+              return localValue.editingKey === entryItem.uuid;
+            })[0];
+          memberValue && (memberValue.name = localValue.RegisterForm.getFieldValue("NodeIDName"), memberValue.registerAddress = localValue.RegisterForm.getFieldValue("RegisterAddr"), memberValue.FunctionCode = localValue.RegisterForm.getFieldValue("RegisterFunction"), memberValue.ByteOrder = localValue.RegisterForm.getFieldValue("ByteOrder"), memberValue.type = localValue.RegisterForm.getFieldValue("dataType"), memberValue.BandData = localValue.RegisterForm.getFieldValue("TempleteBandData"), memberValue.Description = localValue.RegisterForm.getFieldValue("NodeIDDec"), localValue.registerGroupDataSource = computedValue);
+          __message.success(localValue.$t("dataModel.saveSuccess"));
+          localValue.RegisterVisible = false;
+        } else __message.error(localValue.$t("dataModel.saveFailed"));
+      });
+    }
+  });
+}
+function NodeIdList() {
+  __vm.messageShowLoad = true;
+  var muidRecord: Record<string, DynamicValue> = {
+    muid: __vm.$route.params.uid
+  };
+  __vm.RegisterVisible = false;
+  var componentInstanceQuaternary = __vm;
+  componentInstanceQuaternary.registerGroupDataSource = [];
+  resolveValueQuaternary(muidRecord).then(function (responseSecondary?: DynamicValue) {
+    componentInstanceQuaternary.messageShowLoad = false;
+    responseSecondary.data.code == 0 && (componentInstanceQuaternary.registerGroupDataSource = responseSecondary.data.list);
+  }).catch(function () {
+    componentInstanceQuaternary.messageShowLoad = false;
+    __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+  });
+}
+function AddNodeId() {
+  var componentInstanceQuinary = __vm;
+  __vm.RegisterForm.validateFields(function (fieldValueSenary?: DynamicValue) {
+    if (!fieldValueSenary) {
+      componentInstanceQuinary.messageShowLoad = true;
+      var muidRecordSecondary: Record<string, DynamicValue> = {
+        muid: componentInstanceQuinary.$route.params.uid,
+        name: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDName"),
+        registerAddress: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterAddr")),
+        FunctionCode: parseInt(componentInstanceQuinary.RegisterForm.getFieldValue("RegisterFunction")),
+        ByteOrder: componentInstanceQuinary.RegisterForm.getFieldValue("ByteOrder"),
+        type: componentInstanceQuinary.RegisterForm.getFieldValue("dataType"),
+        BandData: componentInstanceQuinary.RegisterForm.getFieldValue("TempleteBandData"),
+        Description: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDDec")
+      };
+      componentInstanceQuinary.RegisterVisible = false;
+      var currentValueSecondary = componentInstanceQuinary;
+      resolveValue(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
+        currentValueSecondary.messageShowLoad = false;
+        responseTertiary.data.code == 2002 ? (currentValueSecondary.NodeIdList(), __message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueSecondary.$t("dataModel.IEC104Model.IsErrorExist")) : __message.error(currentValueSecondary.$t("dataModel.saveFailed"));
+      }).catch(function () {
+        currentValueSecondary.messageShowLoad = false;
+        __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
+      });
+    }
+  });
+}
+function deleteRecord(fieldValueSeptenary, fieldValueOctonary) {
+  var componentInstanceSenary = __vm;
+  resolveValueSecondary({
+    uuid: fieldValueSeptenary,
+    muid: fieldValueOctonary
+  }).then(function (responseQuaternary?: DynamicValue) {
+    responseQuaternary.data.code == 200 ? (__message.success(componentInstanceSenary.$t("dataModel.deleteSuccess")), componentInstanceSenary.NodeIdList()) : __message.error(componentInstanceSenary.$t("dataModel.deleteFailed"));
+  });
+}
+function onBlackCLK() {
+  __vm.$router.push("/DataPush/ModbusDataTemplete");
+}
+const __state: Record<string, DynamicValue> = {
+  get dataType() {return dataType.value;},
+  set dataType(v: DynamicValue) {dataType.value = v;},
+  get isEdit() {return isEdit.value;},
+  set isEdit(v: DynamicValue) {isEdit.value = v;},
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get DataRecordType() {return DataRecordType.value;},
+  set DataRecordType(v: DynamicValue) {DataRecordType.value = v;},
+  get importUrl() {return importUrl.value;},
+  set importUrl(v: DynamicValue) {importUrl.value = v;},
+  get registerGroupListTable() {return registerGroupListTable.value;},
+  set registerGroupListTable(v: DynamicValue) {registerGroupListTable.value = v;},
+  get error() {return error.value;},
+  set error(v: DynamicValue) {error.value = v;},
+  get NodeIDAccessLevel() {return NodeIDAccessLevel.value;},
+  set NodeIDAccessLevel(v: DynamicValue) {NodeIDAccessLevel.value = v;},
+  get ShowRegisterLoading() {return ShowRegisterLoading.value;},
+  set ShowRegisterLoading(v: DynamicValue) {ShowRegisterLoading.value = v;},
+  get alarmStatus() {return alarmStatus.value;},
+  set alarmStatus(v: DynamicValue) {alarmStatus.value = v;},
+  get recordStatus() {return recordStatus.value;},
+  set recordStatus(v: DynamicValue) {recordStatus.value = v;},
+  get selectDataTableUuid() {return selectDataTableUuid.value;},
+  set selectDataTableUuid(v: DynamicValue) {selectDataTableUuid.value = v;},
+  get rowSelection() {return rowSelection.value;},
+  set rowSelection(v: DynamicValue) {rowSelection.value = v;},
+  get RegisterVisible() {return RegisterVisible.value;},
+  set RegisterVisible(v: DynamicValue) {RegisterVisible.value = v;},
+  get editVisible() {return editVisible.value;},
+  set editVisible(v: DynamicValue) {editVisible.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get SelectDataCategory() {return SelectDataCategory.value;},
+  set SelectDataCategory(v: DynamicValue) {SelectDataCategory.value = v;},
+  get DataCategoryYaoTiaoType() {return DataCategoryYaoTiaoType.value;},
+  set DataCategoryYaoTiaoType(v: DynamicValue) {DataCategoryYaoTiaoType.value = v;},
+  get RegisterMessageShowLoad() {return RegisterMessageShowLoad.value;},
+  set RegisterMessageShowLoad(v: DynamicValue) {RegisterMessageShowLoad.value = v;},
+  get json_fields_cn() {return json_fields_cn.value;},
+  set json_fields_cn(v: DynamicValue) {json_fields_cn.value = v;},
+  get json_meta() {return json_meta.value;},
+  set json_meta(v: DynamicValue) {json_meta.value = v;},
+  get exportName() {return exportName.value;},
+  set exportName(v: DynamicValue) {exportName.value = v;},
+  get localUpgradeUrl() {return localUpgradeUrl.value;},
+  set localUpgradeUrl(v: DynamicValue) {localUpgradeUrl.value = v;},
+  get registerGroupColumns() {return registerGroupColumns.value;},
+  set registerGroupColumns(v: DynamicValue) {registerGroupColumns.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get registerGroupDataSource() {return registerGroupDataSource.value;},
+  set registerGroupDataSource(v: DynamicValue) {registerGroupDataSource.value = v;},
+  get selectedRows() {return selectedRows.value;},
+  set selectedRows(v: DynamicValue) {selectedRows.value = v;},
+  get RegisterForm() {return RegisterForm;},
+  get EditForm() {return EditForm;},
+  handleExport: handleExport,
+  changeDataType: changeDataType,
+  ShowDeviceDataModel: ShowDeviceDataModel,
+  onSelectData: onSelectData,
+  isSpec: isSpec,
+  isValidateTxtNonSpec: isValidateTxtNonSpec,
+  chargeDataRecordType: chargeDataRecordType,
+  beforeUpload: beforeUpload,
+  localUpgradeCharge: localUpgradeCharge,
+  onClose: onClose,
+  edit: edit,
+  save: save,
+  NodeIdList: NodeIdList,
+  AddNodeId: AddNodeId,
+  deleteRecord: deleteRecord,
+  onBlackCLK: onBlackCLK
+};
+const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+dataType.value = "Short";
+isEdit.value = false;
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true
+};
+DataRecordType.value = 0;
+importUrl.value = routes.ImportNodeID + "/" + __vm.$route.params.uid;
+registerGroupListTable.value = true;
+error.value = "";
+NodeIDAccessLevel.value = [];
+ShowRegisterLoading.value = false;
+alarmStatus.value = 0;
+recordStatus.value = 0;
+selectDataTableUuid.value = [];
+rowSelection.value = {
+  onSelect: __vm.onDataTableSelect,
+  onSelectAll: __vm.onDataTableSelectAll
+};
+RegisterVisible.value = false;
+editVisible.value = false;
+messageShowLoad.value = false;
+SelectDataCategory.value = 1;
+DataCategoryYaoTiaoType.value = 3;
+RegisterMessageShowLoad.value = false;
+json_fields_cn.value = {
+  "数据名称": "name",
+  "功能码": {
+    field: "FunctionCode",
+    callback: function (resultValue?: DynamicValue) {
+      switch (resultValue) {
+        case 1:
+          return "01";
+        case 2:
+          return "02";
+        case 3:
+          return "03";
+        case 4:
+          return "04";
+      }
+    }
+  },
+  "寄存器地址": "registerAddress",
+  "绑定数据": "BandData",
+  "类型": {
+    field: "type",
+    callback: function (selectedValue?: DynamicValue) {
+      switch (selectedValue) {
+        case "Short":
+          return "Signed";
+        case "Unsigned short":
+          return "Unsigned";
+        case "Long":
+          return "Long";
+        case "Float":
+          return "Float";
+      }
+    }
+  },
+  "模版数据ID(勿修改)": "uuid"
+};
+json_meta.value = [[{
+  " key ": " charset ",
+  " value ": " utf- 8 "
+}]];
+exportName.value = "ModbusTCP数据点表模板";
+localUpgradeUrl.value = routes.LOCALUPGATEDATAMODBUSTCPDATA + "/" + __vm.$route.params.uid;
+registerGroupColumns.value = [{
+  slotName: __vm.$t("dataModel.opcuaModel.NodeIDName"),
+  scopedSlots: {
+    customRender: "name",
+    title: __vm.$t("dataModel.opcuaModel.NodeIDName")
+  },
+  width: "15%",
+  dataIndex: "name"
+}, {
+  slotName: __vm.$t("dataModel.modbusModel.RegisterFunction"),
+  scopedSlots: {
+    customRender: "FunctionCode",
+    title: __vm.$t("dataModel.modbusModel.RegisterFunction")
+  },
+  width: "15%",
+  align: "left",
+  dataIndex: "FunctionCode"
+}, {
+  slotName: __vm.$t("dataModel.modbusModel.RegisterAddr"),
+  scopedSlots: {
+    customRender: "registerAddress",
+    title: __vm.$t("dataModel.modbusModel.RegisterAddr")
+  },
+  width: "10%",
+  align: "left",
+  dataIndex: "registerAddress"
+}, {
+  slotName: __vm.$t("ISMDataTemplete.TempleteBandData"),
+  scopedSlots: {
+    customRender: "BandData",
+    title: __vm.$t("ISMDataTemplete.TempleteBandData")
+  },
+  width: "15%",
+  align: "left",
+  dataIndex: "BandData"
+}, {
+  slotName: __vm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  scopedSlots: {
+    customRender: "NodeIDDataType",
+    title: __vm.$t("dataModel.opcuaModel.NodeIDDataType")
+  },
+  width: "15%",
+  align: "center",
+  dataIndex: "type"
+}, {
+  title: __vm.$t("dataModel.modelTableOpt"),
+  width: "15%",
+  scopedSlots: {
+    customRender: "action"
+  }
+}];
+dataSource.value = itemList;
+registerGroupDataSource.value = [];
+selectedRows.value = [];
+(RegisterForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "RegisterFunction": '1' });
+__onMounted(function () {
+
+});
+__onActivated(function () {
+
+});
+(() => {
+  __vm.NodeIdList();
+  __vm.registerGroupListTable = true;
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/device/ModbusTemplateData.css"></style>

@@ -1,4 +1,3 @@
-// any-boundary: restored decompiled module surface
 // External webpack module 9612 (id referenced by recovered chunks; definition absent from all 149 chunks).
 // Evidence: docs/analysis/module-destinations.json records sourceMeta.chunk = "external" and no
 // docs/analysis/chunks/deobf/chunk-*.js defines it; frontend-modules.json lists it under external_modules.

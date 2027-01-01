@@ -1,10 +1,10 @@
 /* 页面样式：frontend/src/views/protocol/Gb28181Server.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.gb28181-form[data-v-88d6c7ca] {
+.gb28181-form {
   padding: 20px 24px 8px;
   max-width: 920px;
 }
-.gb28181-form .ant-form-item[data-v-88d6c7ca] {
+.gb28181-form .ant-form-item {
   margin-bottom: 18px;
 }

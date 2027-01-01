@@ -1,4 +1,5 @@
 <template>
+
 <a-card class="video-analysis-page">
   <div class="model-page-header">
     <div class="model-page-title">
@@ -58,12 +59,7 @@
                                           </section>
                                         </template>
                                         <a-table class="model-table" row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}">
-                                          <template v-for="(item, index) in modelColumns">
-                                            <template :slot="item.slotName">
-                                              <span :key="index">
-                                                {{ $t(item.slotName) }}</span>
-                                              </template>
-                                            </template>
+                                          <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                             <template #inputShape="slotScope">
                                               {{ formatShape(slotScope) }}</template>
                                               <template #engine="slotScope, slotData">
@@ -104,361 +100,443 @@
                                                             </div>
                                                           </template>
                                                         </a-table>
-                                                        <a-modal :visible="rknnModalVisible" :title="$t('VideoAI.rknnRawTitle')" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
+                                                        <a-modal :open="rknnModalVisible" :title="$t('VideoAI.rknnRawTitle')" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
                                                           <p class="rknn-file-name">
                                                             {{ rknnPendingFile?rknnPendingFile.name:'' }}</p>
                                                             <a-form layout="vertical">
                                                               <a-form-item :label="$t('VideoAI.modelName')">
-                                                                <a-input v-model="rknnForm.name">
+                                                                <a-input v-model:value="rknnForm.name">
                                                                 </a-input>
                                                               </a-form-item>
                                                               <a-form-item :label="$t('VideoAI.rknnClassNames')">
-                                                                <a-textarea :rows="3" :placeholder="$t('VideoAI.rknnClassNamesPlaceholder')" v-model="rknnForm.classNames">
+                                                                <a-textarea :rows="3" :placeholder="$t('VideoAI.rknnClassNamesPlaceholder')" v-model:value="rknnForm.classNames">
                                                                 </a-textarea>
                                                               </a-form-item>
                                                               <a-form-item :label="$t('VideoAI.rknnChip')">
-                                                                <a-input :placeholder="$t('VideoAI.rknnChipPlaceholder')" v-model="rknnForm.chip">
+                                                                <a-input :placeholder="$t('VideoAI.rknnChipPlaceholder')" v-model:value="rknnForm.chip">
                                                                 </a-input>
                                                               </a-form-item>
                                                             </a-form>
                                                           </a-modal>
                                                         </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
 import * as videoApi from "@/api/services/VideoApi";
-export default defineLooseComponent({
-  name: "VideoAnalysis",
-  data: function(this: any) {
-    return {
-      aiModelList: [],
-      uploadOutputFormat: "",
-      uploadingModel: false,
-      loadingModels: false,
-      lastAnalyzedModel: null,
-      rknnModalVisible: false,
-      rknnPendingFile: null,
-      rknnForm: {
-        name: "",
-        classNames: "",
-        chip: ""
-      },
-      modelColumns: [{
-        slotName: "VideoAI.modelName",
-        dataIndex: "name",
-        scopedSlots: {
-          title: "VideoAI.modelName"
-        }
-      }, {
-        slotName: "VideoAI.engine",
-        dataIndex: "engine",
-        scopedSlots: {
-          title: "VideoAI.engine",
-          customRender: "engine"
-        }
-      }, {
-        slotName: "VideoAI.outputFormat",
-        dataIndex: "outputFormat",
-        scopedSlots: {
-          title: "VideoAI.outputFormat"
-        }
-      }, {
-        slotName: "VideoAI.classCount",
-        dataIndex: "classCount",
-        scopedSlots: {
-          title: "VideoAI.classCount"
-        }
-      }, {
-        slotName: "VideoAI.classNames",
-        dataIndex: "classNames",
-        scopedSlots: {
-          title: "VideoAI.classNames",
-          customRender: "classNames"
-        }
-      }, {
-        slotName: "VideoAI.confidence",
-        dataIndex: "confidence",
-        scopedSlots: {
-          title: "VideoAI.confidence",
-          customRender: "confidence"
-        }
-      }, {
-        slotName: "VideoAI.alarmPush",
-        dataIndex: "allowAlerts",
-        scopedSlots: {
-          title: "VideoAI.alarmPush",
-          customRender: "allowAlerts"
-        }
-      }, {
-        slotName: "VideoAI.status",
-        dataIndex: "enabled",
-        scopedSlots: {
-          title: "VideoAI.status",
-          customRender: "enabled"
-        }
-      }, {
-        slotName: "VideoAI.settings",
-        dataIndex: "name",
-        scopedSlots: {
-          title: "VideoAI.settings",
-          customRender: "settings"
-        }
-      }]
-    };
-  },
-  computed: {
-    uploadedModels: function(this: any) {
-      return this.aiModelList.filter(function(this: any, entryItem?: any) {
-        return entryItem.uploaded;
-      });
-    }
-  },
-  created: function(this: any) {
-    this.loadAIModels();
-    this._justCreated = true;
-  },
-  activated: function(this: any) {
-    this._justCreated ? this._justCreated = false : this.loadAIModels();
-  },
-  methods: {
-    loadAIModels: function(this: any) {
-      var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
-        var localValue: any;
-        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-          for (;;) switch (prevValue.prev = prevValue.next) {
-            case 0:
-              return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
-            case 4:
-              (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function(this: any, entryItemSecondary?: any) {
-                return componentInstance.prepareModel(entryItemSecondary);
-              }) : componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
-              prevValue.next = 11;
-              break;
-            case 8:
-              prevValue.prev = 8;
-              prevValue.t0 = prevValue.catch(1);
-              componentInstance.$message.error(componentInstance.$t("VideoAI.operationFailed"));
-            case 11:
-              return prevValue.prev = 11, componentInstance.loadingModels = false, prevValue.finish(11);
-            case 14:
-            case "end":
-              return prevValue.stop();
-          }
-        }, resolveValue, null, [[1, 8, 11, 14]]);
-      }))();
-    },
-    selectModelFile: function(this: any, recordItemSecondary?: any) {
-      return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (this.rknnPendingFile = recordItemSecondary, this.rknnForm = {
-        name: recordItemSecondary.name.replace(/\.rknn$/i, ""),
-        classNames: "",
-        chip: ""
-      }, this.rknnModalVisible = true, false) : (this.uploadAIModel(recordItemSecondary), false) : (this.$message.error(this.$t("VideoAI.unsupportedFormat")), false);
-    },
-    splitClassNames: function(this: any, fieldValueSecondary?: any) {
-      return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function(this: any, entryItemTertiary?: any) {
-        return entryItemTertiary.trim();
-      }).filter(function(this: any, entryItemQuaternary?: any) {
-        return entryItemQuaternary;
-      });
-    },
-    confirmRKNNUpload: function(this: any) {
-      if (this.rknnPendingFile && !this.uploadingModel) {
-        var splitClassNamesValue = this.splitClassNames(this.rknnForm.classNames);
-        if (splitClassNamesValue.length) {
-          var output_formatRecord: Record<string, any> = {
-            output_format: "yolov8",
-            class_names: JSON.stringify(splitClassNamesValue),
-            chip: String(this.rknnForm.chip || "").trim(),
-            name: String(this.rknnForm.name || "").trim()
-          };
-          this.uploadAIModel(this.rknnPendingFile, output_formatRecord);
-        } else this.$message.error(this.$t("VideoAI.rknnClassNamesRequired"));
+import type { DynamicValue } from "@/types/dynamic";
+import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
+defineOptions({ name: "VideoAnalysis" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_form = __ref(null);
+const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const aiModelList = __ref(undefined);
+const uploadOutputFormat = __ref(undefined);
+const uploadingModel = __ref(undefined);
+const loadingModels = __ref(undefined);
+const lastAnalyzedModel = __ref(undefined);
+const rknnModalVisible = __ref(undefined);
+const rknnPendingFile = __ref(undefined);
+const rknnForm = __ref(undefined);
+const modelColumns = __ref(undefined);
+const uploadedModels = __computed(function () {
+  return __vm.aiModelList.filter(function (entryItem?: DynamicValue) {
+    return entryItem.uploaded;
+  });
+});
+function loadAIModels() {
+  var componentInstance = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+    var localValue: DynamicValue;
+    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
+        case 0:
+          return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
+        case 4:
+          (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (entryItemSecondary?: DynamicValue) {
+            return componentInstance.prepareModel(entryItemSecondary);
+          }) : __message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          prevValue.next = 11;
+          break;
+        case 8:
+          prevValue.prev = 8;
+          prevValue.t0 = prevValue.catch(1);
+          __message.error(componentInstance.$t("VideoAI.operationFailed"));
+        case 11:
+          return prevValue.prev = 11, componentInstance.loadingModels = false, prevValue.finish(11);
+        case 14:
+        case "end":
+          return prevValue.stop();
       }
-    },
-    cancelRKNNUpload: function(this: any) {
-      this.rknnModalVisible = false;
-      this.rknnPendingFile = null;
-    },
-    uploadAIModel: function(this: any, itemValue?: any, recordData?: any) {
-      var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
-        var currentValueSecondary: any, currentValueTertiary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
-          for (;;) switch (iteratorState.prev = iteratorState.next) {
-            case 0:
-              if (itemValue && !componentInstanceSecondary.uploadingModel) {
-                iteratorState.next = 2;
-                break;
-              }
-              return iteratorState.abrupt("return");
-            case 2:
-              return (currentValueSecondary = new FormData()).append("file", itemValue), currentValueSecondary.append("output_format", recordData ? recordData.output_format : componentInstanceSecondary.uploadOutputFormat), recordData && (recordData.class_names && currentValueSecondary.append("class_names", recordData.class_names), recordData.chip && currentValueSecondary.append("chip", recordData.chip), recordData.name && currentValueSecondary.append("name", recordData.name)), componentInstanceSecondary.uploadingModel = true, iteratorState.prev = 7, iteratorState.next = 10, videoApi.videoAnalysisModelUpload(currentValueSecondary);
-            case 10:
-              if (!(currentValueTertiary = iteratorState.sent).data || currentValueTertiary.data.code !== 0) {
-                iteratorState.next = 20;
-                break;
-              }
-              return componentInstanceSecondary.lastAnalyzedModel = currentValueTertiary.data.model || null, componentInstanceSecondary.rknnModalVisible = false, componentInstanceSecondary.rknnPendingFile = null, componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("VideoAI.uploadSuccess")), iteratorState.next = 18, componentInstanceSecondary.loadAIModels();
-            case 18:
-              iteratorState.next = 21;
-              break;
-            case 20:
-              componentInstanceSecondary.$message.error(currentValueTertiary.data && currentValueTertiary.data.msg ? currentValueTertiary.data.msg : componentInstanceSecondary.$t("VideoAI.uploadFailed"));
-            case 21:
-              iteratorState.next = 26;
-              break;
-            case 23:
-              iteratorState.prev = 23;
-              iteratorState.t0 = iteratorState.catch(7);
-              componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("VideoAI.uploadFailed"));
-            case 26:
-              return iteratorState.prev = 26, componentInstanceSecondary.uploadingModel = false, iteratorState.finish(26);
-            case 29:
-            case "end":
-              return iteratorState.stop();
+    }, resolveValue, null, [[1, 8, 11, 14]]);
+  }))();
+}
+function selectModelFile(recordItemSecondary) {
+  return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (__vm.rknnPendingFile = recordItemSecondary, __vm.rknnForm = {
+    name: recordItemSecondary.name.replace(/\.rknn$/i, ""),
+    classNames: "",
+    chip: ""
+  }, __vm.rknnModalVisible = true, false) : (__vm.uploadAIModel(recordItemSecondary), false) : (__message.error(__vm.$t("VideoAI.unsupportedFormat")), false);
+}
+function splitClassNames(fieldValueSecondary) {
+  return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function (entryItemTertiary?: DynamicValue) {
+    return entryItemTertiary.trim();
+  }).filter(function (entryItemQuaternary?: DynamicValue) {
+    return entryItemQuaternary;
+  });
+}
+function confirmRKNNUpload() {
+  if (__vm.rknnPendingFile && !__vm.uploadingModel) {
+    var splitClassNamesValue = __vm.splitClassNames(__vm.rknnForm.classNames);
+    if (splitClassNamesValue.length) {
+      var output_formatRecord: Record<string, DynamicValue> = {
+        output_format: "yolov8",
+        class_names: JSON.stringify(splitClassNamesValue),
+        chip: String(__vm.rknnForm.chip || "").trim(),
+        name: String(__vm.rknnForm.name || "").trim()
+      };
+      __vm.uploadAIModel(__vm.rknnPendingFile, output_formatRecord);
+    } else __message.error(__vm.$t("VideoAI.rknnClassNamesRequired"));
+  }
+}
+function cancelRKNNUpload() {
+  __vm.rknnModalVisible = false;
+  __vm.rknnPendingFile = null;
+}
+function uploadAIModel(itemValue, recordData) {
+  var componentInstanceSecondary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+    var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+      for (;;) switch (iteratorState.prev = iteratorState.next) {
+        case 0:
+          if (itemValue && !componentInstanceSecondary.uploadingModel) {
+            iteratorState.next = 2;
+            break;
           }
-        }, resolveValueSecondary, null, [[7, 23, 26, 29]]);
-      }))();
-    },
-    formatEngine: function(this: any, engineValue?: any) {
-      if (!engineValue) return "-";
-      var normalizedText = String(engineValue.engine || "onnx").toLowerCase();
-      return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
-    },
-    toggleAIModel: function(this: any, recordItem?: any, currentValue?: any) {
-      var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
-        var currentValueQuaternary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
-          for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
-            case 0:
-              return componentInstanceTertiary.$set(recordItem, "toggling", true), iteratorStateSecondary.prev = 1, iteratorStateSecondary.next = 4, videoApi.videoAnalysisModelEnable({
-                name: recordItem.name,
-                enabled: currentValue
-              });
-            case 4:
-              (currentValueQuaternary = iteratorStateSecondary.sent).data && currentValueQuaternary.data.code === 0 ? (recordItem.enabled = currentValue, componentInstanceTertiary.$message.success(componentInstanceTertiary.$t(currentValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : componentInstanceTertiary.$message.error(currentValueQuaternary.data && currentValueQuaternary.data.msg ? currentValueQuaternary.data.msg : componentInstanceTertiary.$t("VideoAI.operationFailed"));
-              iteratorStateSecondary.next = 11;
-              break;
-            case 8:
-              iteratorStateSecondary.prev = 8;
-              iteratorStateSecondary.t0 = iteratorStateSecondary.catch(1);
-              componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("VideoAI.operationFailed"));
-            case 11:
-              return iteratorStateSecondary.prev = 11, componentInstanceTertiary.$set(recordItem, "toggling", false), iteratorStateSecondary.finish(11);
-            case 14:
-            case "end":
-              return iteratorStateSecondary.stop();
+          return iteratorState.abrupt("return");
+        case 2:
+          return (currentValueSecondary = new FormData()).append("file", itemValue), currentValueSecondary.append("output_format", recordData ? recordData.output_format : componentInstanceSecondary.uploadOutputFormat), recordData && (recordData.class_names && currentValueSecondary.append("class_names", recordData.class_names), recordData.chip && currentValueSecondary.append("chip", recordData.chip), recordData.name && currentValueSecondary.append("name", recordData.name)), componentInstanceSecondary.uploadingModel = true, iteratorState.prev = 7, iteratorState.next = 10, videoApi.videoAnalysisModelUpload(currentValueSecondary);
+        case 10:
+          if (!(currentValueTertiary = iteratorState.sent).data || currentValueTertiary.data.code !== 0) {
+            iteratorState.next = 20;
+            break;
           }
-        }, resolveValueTertiary, null, [[1, 8, 11, 14]]);
-      }))();
-    },
-    prepareModel: function(this: any, confidenceValue?: any) {
-      var selectedValue = Number(confidenceValue.confidence) || 0.45,
-        booleanValue = Boolean(confidenceValue.allowAlerts);
-      return Object.assign({}, confidenceValue, {
-        engine: String(confidenceValue.engine || "onnx").toLowerCase(),
-        confidence: selectedValue,
-        allowAlerts: booleanValue,
-        savedConfidence: selectedValue,
-        savedAllowAlerts: booleanValue
-      });
-    },
-    setModelConfidence: function(this: any, fieldValue?: any, entryValue?: any) {
-      null != entryValue && this.$set(fieldValue, "confidence", entryValue);
-    },
-    setModelAllowAlerts: function(this: any, dataValue?: any, optionValue?: any) {
-      this.$set(dataValue, "allowAlerts", optionValue);
-    },
-    modelSettingsChanged: function(this: any, confidenceValueSecondary?: any) {
-      return Number(confidenceValueSecondary.confidence) !== Number(confidenceValueSecondary.savedConfidence) || confidenceValueSecondary.allowAlerts !== confidenceValueSecondary.savedAllowAlerts;
-    },
-    saveAIModelSettings: function(this: any, recordInfo?: any) {
-      var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
-        var currentValueQuinary: any, currentValueSenary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
-          for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
-            case 0:
-              if (componentInstanceQuaternary.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
-                iteratorStateTertiary.next = 2;
-                break;
-              }
-              return iteratorStateTertiary.abrupt("return");
-            case 2:
-              return componentInstanceQuaternary.$set(recordInfo, "savingSettings", true), iteratorStateTertiary.prev = 3, iteratorStateTertiary.next = 6, videoApi.videoAnalysisModelSettings({
-                name: recordInfo.name,
-                confidence: Number(recordInfo.confidence),
-                allowAlerts: recordInfo.allowAlerts
-              });
-            case 6:
-              (currentValueQuinary = iteratorStateTertiary.sent).data && currentValueQuinary.data.code === 0 ? (currentValueSenary = currentValueQuinary.data.model || recordInfo, componentInstanceQuaternary.$set(recordInfo, "confidence", Number(currentValueSenary.confidence)), componentInstanceQuaternary.$set(recordInfo, "allowAlerts", Boolean(currentValueSenary.allowAlerts)), componentInstanceQuaternary.$set(recordInfo, "savedConfidence", Number(currentValueSenary.confidence)), componentInstanceQuaternary.$set(recordInfo, "savedAllowAlerts", Boolean(currentValueSenary.allowAlerts)), componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("VideoAI.settingsSaved"))) : componentInstanceQuaternary.$message.error(currentValueQuinary.data && currentValueQuinary.data.msg ? currentValueQuinary.data.msg : componentInstanceQuaternary.$t("VideoAI.operationFailed"));
-              iteratorStateTertiary.next = 13;
-              break;
-            case 10:
-              iteratorStateTertiary.prev = 10;
-              iteratorStateTertiary.t0 = iteratorStateTertiary.catch(3);
-              componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("VideoAI.operationFailed"));
-            case 13:
-              return iteratorStateTertiary.prev = 13, componentInstanceQuaternary.$set(recordInfo, "savingSettings", false), iteratorStateTertiary.finish(13);
-            case 16:
-            case "end":
-              return iteratorStateTertiary.stop();
+          return componentInstanceSecondary.lastAnalyzedModel = currentValueTertiary.data.model || null, componentInstanceSecondary.rknnModalVisible = false, componentInstanceSecondary.rknnPendingFile = null, __message.success(componentInstanceSecondary.$t("VideoAI.uploadSuccess")), iteratorState.next = 18, componentInstanceSecondary.loadAIModels();
+        case 18:
+          iteratorState.next = 21;
+          break;
+        case 20:
+          __message.error(currentValueTertiary.data && currentValueTertiary.data.msg ? currentValueTertiary.data.msg : componentInstanceSecondary.$t("VideoAI.uploadFailed"));
+        case 21:
+          iteratorState.next = 26;
+          break;
+        case 23:
+          iteratorState.prev = 23;
+          iteratorState.t0 = iteratorState.catch(7);
+          __message.error(componentInstanceSecondary.$t("VideoAI.uploadFailed"));
+        case 26:
+          return iteratorState.prev = 26, componentInstanceSecondary.uploadingModel = false, iteratorState.finish(26);
+        case 29:
+        case "end":
+          return iteratorState.stop();
+      }
+    }, resolveValueSecondary, null, [[7, 23, 26, 29]]);
+  }))();
+}
+function formatEngine(engineValue) {
+  if (!engineValue) return "-";
+  var normalizedText = String(engineValue.engine || "onnx").toLowerCase();
+  return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
+}
+function toggleAIModel(recordItem, currentValue) {
+  var componentInstanceTertiary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+    var currentValueQuaternary: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+        case 0:
+          return __setProperty(recordItem, "toggling", true), iteratorStateSecondary.prev = 1, iteratorStateSecondary.next = 4, videoApi.videoAnalysisModelEnable({
+            name: recordItem.name,
+            enabled: currentValue
+          });
+        case 4:
+          (currentValueQuaternary = iteratorStateSecondary.sent).data && currentValueQuaternary.data.code === 0 ? (recordItem.enabled = currentValue, __message.success(componentInstanceTertiary.$t(currentValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : __message.error(currentValueQuaternary.data && currentValueQuaternary.data.msg ? currentValueQuaternary.data.msg : componentInstanceTertiary.$t("VideoAI.operationFailed"));
+          iteratorStateSecondary.next = 11;
+          break;
+        case 8:
+          iteratorStateSecondary.prev = 8;
+          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(1);
+          __message.error(componentInstanceTertiary.$t("VideoAI.operationFailed"));
+        case 11:
+          return iteratorStateSecondary.prev = 11, __setProperty(recordItem, "toggling", false), iteratorStateSecondary.finish(11);
+        case 14:
+        case "end":
+          return iteratorStateSecondary.stop();
+      }
+    }, resolveValueTertiary, null, [[1, 8, 11, 14]]);
+  }))();
+}
+function prepareModel(confidenceValue) {
+  var selectedValue = Number(confidenceValue.confidence) || 0.45,
+    booleanValue = Boolean(confidenceValue.allowAlerts);
+  return Object.assign({}, confidenceValue, {
+    engine: String(confidenceValue.engine || "onnx").toLowerCase(),
+    confidence: selectedValue,
+    allowAlerts: booleanValue,
+    savedConfidence: selectedValue,
+    savedAllowAlerts: booleanValue
+  });
+}
+function setModelConfidence(fieldValue, entryValue) {
+  null != entryValue && __setProperty(fieldValue, "confidence", entryValue);
+}
+function setModelAllowAlerts(dataValue, optionValue) {
+  __setProperty(dataValue, "allowAlerts", optionValue);
+}
+function modelSettingsChanged(confidenceValueSecondary) {
+  return Number(confidenceValueSecondary.confidence) !== Number(confidenceValueSecondary.savedConfidence) || confidenceValueSecondary.allowAlerts !== confidenceValueSecondary.savedAllowAlerts;
+}
+function saveAIModelSettings(recordInfo) {
+  var componentInstanceQuaternary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
+    var currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+        case 0:
+          if (componentInstanceQuaternary.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
+            iteratorStateTertiary.next = 2;
+            break;
           }
-        }, resolveValueQuaternary, null, [[3, 10, 13, 16]]);
-      }))();
-    },
-    deleteAIModel: function(this: any, recordEntry?: any) {
-      var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
-        var currentValueSeptenary: any;
-        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
-          for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
-            case 0:
-              if (recordEntry && !recordEntry.deleting) {
-                iteratorStateQuaternary.next = 2;
-                break;
-              }
-              return iteratorStateQuaternary.abrupt("return");
-            case 2:
-              return componentInstanceQuinary.$set(recordEntry, "deleting", true), iteratorStateQuaternary.prev = 3, iteratorStateQuaternary.next = 6, videoApi.videoAnalysisModelDelete({
-                name: recordEntry.name
-              });
-            case 6:
-              (currentValueSeptenary = iteratorStateQuaternary.sent).data && currentValueSeptenary.data.code === 0 ? (componentInstanceQuinary.aiModelList = componentInstanceQuinary.aiModelList.filter(function(this: any, entryItemQuinary?: any) {
-                return entryItemQuinary.name !== recordEntry.name;
-              }), componentInstanceQuinary.lastAnalyzedModel && componentInstanceQuinary.lastAnalyzedModel.name === recordEntry.name && (componentInstanceQuinary.lastAnalyzedModel = null), componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("VideoAI.deleteSuccess"))) : currentValueSeptenary.data && "model_in_use" === currentValueSeptenary.data.msg ? componentInstanceQuinary.$message.warning(componentInstanceQuinary.$t("VideoAI.modelInUse")) : componentInstanceQuinary.$message.error(currentValueSeptenary.data && currentValueSeptenary.data.msg ? currentValueSeptenary.data.msg : componentInstanceQuinary.$t("VideoAI.deleteFailed"));
-              iteratorStateQuaternary.next = 13;
-              break;
-            case 10:
-              iteratorStateQuaternary.prev = 10;
-              iteratorStateQuaternary.t0 = iteratorStateQuaternary.catch(3);
-              componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("VideoAI.deleteFailed"));
-            case 13:
-              return iteratorStateQuaternary.prev = 13, componentInstanceQuinary.$set(recordEntry, "deleting", false), iteratorStateQuaternary.finish(13);
-            case 16:
-            case "end":
-              return iteratorStateQuaternary.stop();
+          return iteratorStateTertiary.abrupt("return");
+        case 2:
+          return __setProperty(recordInfo, "savingSettings", true), iteratorStateTertiary.prev = 3, iteratorStateTertiary.next = 6, videoApi.videoAnalysisModelSettings({
+            name: recordInfo.name,
+            confidence: Number(recordInfo.confidence),
+            allowAlerts: recordInfo.allowAlerts
+          });
+        case 6:
+          (currentValueQuinary = iteratorStateTertiary.sent).data && currentValueQuinary.data.code === 0 ? (currentValueSenary = currentValueQuinary.data.model || recordInfo, __setProperty(recordInfo, "confidence", Number(currentValueSenary.confidence)), __setProperty(recordInfo, "allowAlerts", Boolean(currentValueSenary.allowAlerts)), __setProperty(recordInfo, "savedConfidence", Number(currentValueSenary.confidence)), __setProperty(recordInfo, "savedAllowAlerts", Boolean(currentValueSenary.allowAlerts)), __message.success(componentInstanceQuaternary.$t("VideoAI.settingsSaved"))) : __message.error(currentValueQuinary.data && currentValueQuinary.data.msg ? currentValueQuinary.data.msg : componentInstanceQuaternary.$t("VideoAI.operationFailed"));
+          iteratorStateTertiary.next = 13;
+          break;
+        case 10:
+          iteratorStateTertiary.prev = 10;
+          iteratorStateTertiary.t0 = iteratorStateTertiary.catch(3);
+          __message.error(componentInstanceQuaternary.$t("VideoAI.operationFailed"));
+        case 13:
+          return iteratorStateTertiary.prev = 13, __setProperty(recordInfo, "savingSettings", false), iteratorStateTertiary.finish(13);
+        case 16:
+        case "end":
+          return iteratorStateTertiary.stop();
+      }
+    }, resolveValueQuaternary, null, [[3, 10, 13, 16]]);
+  }))();
+}
+function deleteAIModel(recordEntry) {
+  var componentInstanceQuinary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
+    var currentValueSeptenary: DynamicValue;
+    return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+        case 0:
+          if (recordEntry && !recordEntry.deleting) {
+            iteratorStateQuaternary.next = 2;
+            break;
           }
-        }, resolveValueQuinary, null, [[3, 10, 13, 16]]);
-      }))();
-    },
-    formatShape: function(this: any, joinValue?: any) {
-      return Array.isArray(joinValue) ? "[" + joinValue.join(", ") + "]" : "-";
-    },
-    hasMetadata: function(this: any, inputValue?: any) {
-      return inputValue && Object.keys(inputValue).length > 0;
-    },
-    formatMetadata: function(this: any, resultValue?: any) {
-      return JSON.stringify(resultValue, null, 2);
+          return iteratorStateQuaternary.abrupt("return");
+        case 2:
+          return __setProperty(recordEntry, "deleting", true), iteratorStateQuaternary.prev = 3, iteratorStateQuaternary.next = 6, videoApi.videoAnalysisModelDelete({
+            name: recordEntry.name
+          });
+        case 6:
+          (currentValueSeptenary = iteratorStateQuaternary.sent).data && currentValueSeptenary.data.code === 0 ? (componentInstanceQuinary.aiModelList = componentInstanceQuinary.aiModelList.filter(function (entryItemQuinary?: DynamicValue) {
+            return entryItemQuinary.name !== recordEntry.name;
+          }), componentInstanceQuinary.lastAnalyzedModel && componentInstanceQuinary.lastAnalyzedModel.name === recordEntry.name && (componentInstanceQuinary.lastAnalyzedModel = null), __message.success(componentInstanceQuinary.$t("VideoAI.deleteSuccess"))) : currentValueSeptenary.data && "model_in_use" === currentValueSeptenary.data.msg ? __message.warning(componentInstanceQuinary.$t("VideoAI.modelInUse")) : __message.error(currentValueSeptenary.data && currentValueSeptenary.data.msg ? currentValueSeptenary.data.msg : componentInstanceQuinary.$t("VideoAI.deleteFailed"));
+          iteratorStateQuaternary.next = 13;
+          break;
+        case 10:
+          iteratorStateQuaternary.prev = 10;
+          iteratorStateQuaternary.t0 = iteratorStateQuaternary.catch(3);
+          __message.error(componentInstanceQuinary.$t("VideoAI.deleteFailed"));
+        case 13:
+          return iteratorStateQuaternary.prev = 13, __setProperty(recordEntry, "deleting", false), iteratorStateQuaternary.finish(13);
+        case 16:
+        case "end":
+          return iteratorStateQuaternary.stop();
+      }
+    }, resolveValueQuinary, null, [[3, 10, 13, 16]]);
+  }))();
+}
+function formatShape(joinValue) {
+  return Array.isArray(joinValue) ? "[" + joinValue.join(", ") + "]" : "-";
+}
+function hasMetadata(inputValue) {
+  return inputValue && Object.keys(inputValue).length > 0;
+}
+function formatMetadata(resultValue) {
+  return JSON.stringify(resultValue, null, 2);
+}
+const __state: Record<string, DynamicValue> = {
+  get aiModelList() {return aiModelList.value;},
+  set aiModelList(v: DynamicValue) {aiModelList.value = v;},
+  get uploadOutputFormat() {return uploadOutputFormat.value;},
+  set uploadOutputFormat(v: DynamicValue) {uploadOutputFormat.value = v;},
+  get uploadingModel() {return uploadingModel.value;},
+  set uploadingModel(v: DynamicValue) {uploadingModel.value = v;},
+  get loadingModels() {return loadingModels.value;},
+  set loadingModels(v: DynamicValue) {loadingModels.value = v;},
+  get lastAnalyzedModel() {return lastAnalyzedModel.value;},
+  set lastAnalyzedModel(v: DynamicValue) {lastAnalyzedModel.value = v;},
+  get rknnModalVisible() {return rknnModalVisible.value;},
+  set rknnModalVisible(v: DynamicValue) {rknnModalVisible.value = v;},
+  get rknnPendingFile() {return rknnPendingFile.value;},
+  set rknnPendingFile(v: DynamicValue) {rknnPendingFile.value = v;},
+  get rknnForm() {return rknnForm.value;},
+  set rknnForm(v: DynamicValue) {rknnForm.value = v;},
+  get modelColumns() {return modelColumns.value;},
+  set modelColumns(v: DynamicValue) {modelColumns.value = v;},
+  get form() {return form;},
+  get uploadedModels() {return uploadedModels.value;},
+  loadAIModels: loadAIModels,
+  selectModelFile: selectModelFile,
+  splitClassNames: splitClassNames,
+  confirmRKNNUpload: confirmRKNNUpload,
+  cancelRKNNUpload: cancelRKNNUpload,
+  uploadAIModel: uploadAIModel,
+  formatEngine: formatEngine,
+  toggleAIModel: toggleAIModel,
+  prepareModel: prepareModel,
+  setModelConfidence: setModelConfidence,
+  setModelAllowAlerts: setModelAllowAlerts,
+  modelSettingsChanged: modelSettingsChanged,
+  saveAIModelSettings: saveAIModelSettings,
+  deleteAIModel: deleteAIModel,
+  formatShape: formatShape,
+  hasMetadata: hasMetadata,
+  formatMetadata: formatMetadata
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
     }
+    return true;
   }
 });
-</script>
+aiModelList.value = [];
+uploadOutputFormat.value = "";
+uploadingModel.value = false;
+loadingModels.value = false;
+lastAnalyzedModel.value = null;
+rknnModalVisible.value = false;
+rknnPendingFile.value = null;
+rknnForm.value = {
+  name: "",
+  classNames: "",
+  chip: ""
+};
+modelColumns.value = [{
+  slotName: "VideoAI.modelName",
+  dataIndex: "name",
+  scopedSlots: {
+    title: "VideoAI.modelName"
+  }
+}, {
+  slotName: "VideoAI.engine",
+  dataIndex: "engine",
+  scopedSlots: {
+    title: "VideoAI.engine",
+    customRender: "engine"
+  }
+}, {
+  slotName: "VideoAI.outputFormat",
+  dataIndex: "outputFormat",
+  scopedSlots: {
+    title: "VideoAI.outputFormat"
+  }
+}, {
+  slotName: "VideoAI.classCount",
+  dataIndex: "classCount",
+  scopedSlots: {
+    title: "VideoAI.classCount"
+  }
+}, {
+  slotName: "VideoAI.classNames",
+  dataIndex: "classNames",
+  scopedSlots: {
+    title: "VideoAI.classNames",
+    customRender: "classNames"
+  }
+}, {
+  slotName: "VideoAI.confidence",
+  dataIndex: "confidence",
+  scopedSlots: {
+    title: "VideoAI.confidence",
+    customRender: "confidence"
+  }
+}, {
+  slotName: "VideoAI.alarmPush",
+  dataIndex: "allowAlerts",
+  scopedSlots: {
+    title: "VideoAI.alarmPush",
+    customRender: "allowAlerts"
+  }
+}, {
+  slotName: "VideoAI.status",
+  dataIndex: "enabled",
+  scopedSlots: {
+    title: "VideoAI.status",
+    customRender: "enabled"
+  }
+}, {
+  slotName: "VideoAI.settings",
+  dataIndex: "name",
+  scopedSlots: {
+    title: "VideoAI.settings",
+    customRender: "settings"
+  }
+}];
+__onActivated(function () {
+  __vm._justCreated ? __vm._justCreated = false : __vm.loadAIModels();
+});
+(() => {
+  __vm.loadAIModels();
+  __vm._justCreated = true;
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/video/VideoAnalysis.css"></style>
-

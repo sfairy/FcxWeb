@@ -1,70 +1,70 @@
 /* 页面样式：frontend/src/views/video/VideoList.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.week-mode[data-v-f9a13b60] {
+.week-mode {
   overflow: hidden;
   -webkit-filter: invert(80%);
   filter: invert(80%);
 }
-.beauty-scroll[data-v-f9a13b60] {
+.beauty-scroll {
   -ms-overflow-style: none;
   position: relative;
 }
-.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar {
+.beauty-scroll::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar-thumb {
+.beauty-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar-track {
+.beauty-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-f9a13b60],
-.ant-select-dropdown-menu[data-v-f9a13b60],
-.ant-select-tree[data-v-f9a13b60] {
+.ant-cascader-menu,
+.ant-select-dropdown,
+.ant-select-tree {
   -ms-overflow-style: none;
 }
-.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar,
-.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar,
-.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar {
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-thumb,
-.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-thumb {
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-track,
-.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-track,
-.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-track {
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-button,
-.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-button,
-.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-button {
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-.split-right[data-v-f9a13b60]:not(:last-child) {
+.split-right:not(:last-child) {
   border-right: 1px solid rgba(98, 98, 98, 0.2);
 }
-.disabled[data-v-f9a13b60] {
+.disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
-#nprogress[data-v-f9a13b60] {
+#nprogress {
   pointer-events: none;
 }
-#nprogress .bar[data-v-f9a13b60] {
+#nprogress .bar {
   background: #13c2c2;
   position: fixed;
   z-index: 1031;
@@ -73,7 +73,7 @@
   width: 100%;
   height: 2px;
 }
-#nprogress .peg[data-v-f9a13b60] {
+#nprogress .peg {
   display: block;
   position: absolute;
   right: 0;
@@ -85,14 +85,14 @@
   -webkit-transform: rotate(3deg) translateY(-4px);
   transform: rotate(3deg) translateY(-4px);
 }
-#nprogress .spinner[data-v-f9a13b60] {
+#nprogress .spinner {
   display: block;
   position: fixed;
   z-index: 1031;
   top: 15px;
   right: 15px;
 }
-#nprogress .spinner-icon[data-v-f9a13b60] {
+#nprogress .spinner-icon {
   width: 18px;
   height: 18px;
   -webkit-box-sizing: border-box;
@@ -104,12 +104,12 @@
   -webkit-animation: nprogress-spinner-f9a13b60 0.4s linear infinite;
   animation: nprogress-spinner-f9a13b60 0.4s linear infinite;
 }
-.nprogress-custom-parent[data-v-f9a13b60] {
+.nprogress-custom-parent {
   overflow: hidden;
   position: relative;
 }
-.nprogress-custom-parent #nprogress .bar[data-v-f9a13b60],
-.nprogress-custom-parent #nprogress .spinner[data-v-f9a13b60] {
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
   position: absolute;
 }
 @-webkit-keyframes nprogress-spinner-f9a13b60 {
@@ -130,10 +130,10 @@
     transform: rotate(1turn);
   }
 }
-.video-manager-card[data-v-f9a13b60] {
+.video-manager-card {
   min-height: 100%;
 }
-.video-toolbar[data-v-f9a13b60] {
+.video-toolbar {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -143,29 +143,29 @@
   gap: 10px;
   margin-bottom: 14px;
 }
-.video-table-wrap[data-v-f9a13b60] {
+.video-table-wrap {
   overflow-x: auto;
 }
-[data-v-f9a13b60] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   padding: 11px 12px;
   overflow-wrap: break-word;
 }
-[data-v-f9a13b60] .ant-table-tbody > tr > td {
+ .ant-table-tbody > tr > td {
   padding: 10px 12px;
   overflow-wrap: break-word;
   vertical-align: top;
 }
-[data-v-f9a13b60] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   color: #526170;
   font-weight: 600;
   text-align: left;
   -webkit-transition: background 0.3s ease;
   transition: background 0.3s ease;
 }
-[data-v-f9a13b60] .ant-form-item {
+ .ant-form-item {
   margin-bottom: 5px;
 }
-.video-actions[data-v-f9a13b60] {
+.video-actions {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -178,21 +178,21 @@
   min-width: 220px;
   white-space: nowrap;
 }
-.local-camera-body[data-v-f9a13b60] {
+.local-camera-body {
   padding-top: 4px;
 }
-[data-v-f9a13b60] .local-camera-table table {
+ .local-camera-table table {
   table-layout: fixed;
   width: 100%;
 }
-[data-v-f9a13b60] .local-camera-table .ant-table-tbody > tr > td,
-[data-v-f9a13b60] .local-camera-table .ant-table-thead > tr > th {
+ .local-camera-table .ant-table-tbody > tr > td,
+ .local-camera-table .ant-table-thead > tr > th {
   overflow: hidden;
   overflow-wrap: normal;
   word-break: keep-all;
   white-space: nowrap;
 }
-.local-camera-toolbar[data-v-f9a13b60] {
+.local-camera-toolbar {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -204,11 +204,11 @@
   justify-content: space-between;
   margin-bottom: 10px;
 }
-.local-camera-title[data-v-f9a13b60] {
+.local-camera-title {
   color: #526170;
   font-weight: 600;
 }
-.local-camera-path[data-v-f9a13b60] {
+.local-camera-path {
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
@@ -218,51 +218,51 @@
   color: #71808f;
   font-size: 12px;
 }
-.local-camera-form[data-v-f9a13b60] {
+.local-camera-form {
   margin-top: 16px;
 }
-.local-camera-unit[data-v-f9a13b60] {
+.local-camera-unit {
   margin-left: 8px;
   color: #8b98a5;
 }
-[data-v-f9a13b60] .local-camera-table .ant-table-tbody > tr > td {
+ .local-camera-table .ant-table-tbody > tr > td {
   cursor: pointer;
 }
-[data-v-f9a13b60] .local-camera-table tr.local-camera-row-selected > td {
+ .local-camera-table tr.local-camera-row-selected > td {
   background: #e6f7ff;
 }
-.local-camera-check[data-v-f9a13b60] {
+.local-camera-check {
   color: #1890ff;
   margin-right: 6px;
 }
-.local-camera-body[data-v-f9a13b60] .ant-table-tbody > tr > td {
+.local-camera-body .ant-table-tbody > tr > td {
   padding: 6px 10px;
   cursor: pointer;
 }
-.video-actions[data-v-f9a13b60] .ant-btn {
+.video-actions .ant-btn {
   height: 28px;
   padding: 0 3px;
 }
-.video-actions .danger-action[data-v-f9a13b60] {
+.video-actions .danger-action {
   color: #eb2f96;
 }
-.video-actions .warning-action[data-v-f9a13b60] {
+.video-actions .warning-action {
   color: #d48806;
 }
-.video-actions .success-action[data-v-f9a13b60] {
+.video-actions .success-action {
   color: #389e0d;
 }
-.channel-model-cell[data-v-f9a13b60] {
+.channel-model-cell {
   min-width: 230px;
 }
-.model-display[data-v-f9a13b60] {
+.model-display {
   gap: 8px;
   min-width: 220px;
   overflow: hidden;
   white-space: nowrap;
 }
-.model-display[data-v-f9a13b60],
-.model-display-head[data-v-f9a13b60] {
+.model-display,
+.model-display-head {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -270,17 +270,17 @@
   -ms-flex-align: center;
   align-items: center;
 }
-.model-display-head[data-v-f9a13b60] {
+.model-display-head {
   gap: 7px;
   -webkit-box-flex: 0;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
 }
-.model-display-label[data-v-f9a13b60] {
+.model-display-label {
   color: #71808f;
   font-size: 12px;
 }
-.model-display-count[data-v-f9a13b60] {
+.model-display-count {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -299,7 +299,7 @@
   font-size: 12px;
   line-height: 20px;
 }
-.model-display-list[data-v-f9a13b60] {
+.model-display-list {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -312,32 +312,32 @@
   gap: 4px;
   overflow: hidden;
 }
-.model-display-list[data-v-f9a13b60] .ant-tag {
+.model-display-list .ant-tag {
   margin: 0;
   -webkit-box-flex: 0;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
   line-height: 22px;
 }
-.model-display-empty[data-v-f9a13b60] {
+.model-display-empty {
   display: inline-block;
   padding: 5px 0;
   color: #9aa7b2;
   font-size: 12px;
 }
-.edit-model-selection[data-v-f9a13b60] {
+.edit-model-selection {
   padding: 9px 11px;
   border: 1px solid #e3ebf1;
   border-radius: 4px;
   background: #f8fafc;
 }
-.edit-model-selection[data-v-f9a13b60] .ant-checkbox-group {
+.edit-model-selection .ant-checkbox-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px 12px;
   width: 100%;
 }
-.edit-model-selection[data-v-f9a13b60] .ant-checkbox-wrapper {
+.edit-model-selection .ant-checkbox-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -349,17 +349,17 @@
   color: #354656;
   line-height: 22px;
 }
-.edit-model-selection[data-v-f9a13b60] .ant-checkbox + span {
+.edit-model-selection .ant-checkbox + span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.edit-model-disabled[data-v-f9a13b60] {
+.edit-model-disabled {
   margin-left: 5px;
   color: #a3adb6;
   font-size: 12px;
 }
-.edit-model-hint[data-v-f9a13b60] {
+.edit-model-hint {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid #e8eef3;
@@ -367,7 +367,7 @@
   font-size: 12px;
 }
 @media (max-width: 640px) {
-  .edit-model-selection[data-v-f9a13b60] .ant-checkbox-group {
+  .edit-model-selection .ant-checkbox-group {
     grid-template-columns: 1fr;
   }
 }

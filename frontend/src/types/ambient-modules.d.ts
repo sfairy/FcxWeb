@@ -1,93 +1,79 @@
+type DynamicValue = ReturnType<typeof JSON.parse>;
 declare module "*.scss" {
-  const content: string
-  export default content
+  const content: string;
+  export default content;
 }
 
 declare module "*.css" {
-  const content: string
-  export default content
-}
-
-declare module "@babel/runtime/helpers/*" {
-  const helper: any
-  export = helper
-}
-
-declare module "regenerator-runtime/runtime" {
-  const runtime: any
-  export = runtime
+  const content: string;
+  export default content;
 }
 
 declare module "sm-crypto" {
-  const sm: any
-  export = sm
+  const sm: DynamicValue;
+  export = sm;
 }
 
-declare const Buffer: any;
+declare const Buffer: DynamicValue;
 
 declare module "file-saver" {
-  export function saveAs(blob: Blob | string, filename?: string): void
+  export function saveAs(blob: Blob | string, filename?: string): void;
 }
 
 declare module "codemirror" {
-  const CodeMirror: any
-  export default CodeMirror
+  const CodeMirror: DynamicValue;
+  export default CodeMirror;
 }
 
 declare module "cropperjs" {
-  const Cropper: any
-  export default Cropper
+  const Cropper: DynamicValue;
+  export default Cropper;
 }
 
 declare module "opentype.js" {
-  const opentype: any
-  export default opentype
+  const opentype: DynamicValue;
+  export default opentype;
 }
 
 declare module "uuid" {
-  export function v4(): string
-  export function v1(): string
-  const uuid: { v4(): string; v1(): string }
-  export default uuid
+  export function v4(): string;
+  export function v1(): string;
+  const uuid: {v4(): string;v1(): string;};
+  export default uuid;
 }
 
 declare module "luckysheet" {
-  const luckysheet: any
-  export default luckysheet
+  const luckysheet: DynamicValue;
+  export default luckysheet;
 }
 
 declare module "@univerjs/*" {
-  const univer: any
-  export = univer
+  const univer: DynamicValue;
+  export = univer;
 }
 
 declare module "js-cookie" {
-  const cookie: any
-  export default cookie
+  const cookie: DynamicValue;
+  export default cookie;
 }
 
 declare module "three" {
-  const THREE: any
-  export default THREE
-}
-
-declare module "@babel/runtime/helpers/esm/extends" {
-  function _extends<T extends Record<string, any>>(target: T & ThisType<any>, ...sources: Array<Record<string, any> & ThisType<any>>): T
-  export default _extends
+  const THREE: DynamicValue;
+  export default THREE;
 }
 
 declare module "@univerjs/presets" {
-  export const createUniver: any
+  export const createUniver: DynamicValue;
 }
 declare module "@univerjs/preset-sheets-core" {
-  export const UniverSheetsCorePreset: any
+  export const UniverSheetsCorePreset: DynamicValue;
 }
 declare module "@univerjs/preset-sheets-core/locales/zh-CN" {
-  const locale: any
-  export default locale
+  const locale: DynamicValue;
+  export default locale;
 }
 
 declare module "exceljs" {
-  const ExcelJS: any
-  export default ExcelJS
+  const ExcelJS: DynamicValue;
+  export default ExcelJS;
 }

@@ -1,42 +1,38 @@
-// any-boundary: restored decompiled module surface
-// HeaderAvatar component recovered from original webpack module 2b49.
-// Renders the signed-in user's avatar and display name in the layout header.
-const HeaderAvatar: any = {
+import { computed, defineComponent, h } from "vue";
+import { Avatar } from "ant-design-vue";
+import { UserOutlined } from "@ant-design/icons-vue";
+import { useAccountStore } from "@/stores/account";
+import { useUserStore } from "@/stores/user";
+import type { DynamicValue } from "@/types/dynamic";
+
+export const HeaderAvatar = defineComponent({
   name: "HeaderAvatar",
-  computed: {
-    userInfo(this: any) {
-      const store: any = this.$store;
-      if (store) {
-        const accountUser: any = store.getters && store.getters["account/user"];
-        if (accountUser && (accountUser.name || accountUser.Username || accountUser.username)) return accountUser;
-        const stateUser: any = store.state && store.state.user && store.state.user.info;
-        if (stateUser) return stateUser;
-      }
-      return {};
-    },
-    avatarUrl(this: any) {
-      const userRecord: any = this.userInfo || {};
-      return userRecord.avatar || userRecord.Avatar || userRecord.headImg || "";
-    },
-    displayName(this: any) {
-      const userRecordSecondary: any = this.userInfo || {};
-      return userRecordSecondary.name || userRecordSecondary.Username || userRecordSecondary.username || userRecordSecondary.UserName || "";
-    }
-  },
-  render(this: any, createElement?: any) {
-    return createElement("div", {
-      staticClass: "header-avatar"
-    }, [createElement("a-avatar", {
-      staticClass: "avatar",
-      props: {
-        size: "small",
-        src: this.avatarUrl || undefined,
-        icon: this.avatarUrl ? undefined : "user"
-      }
-    }), createElement("span", {
-      staticClass: "name"
-    }, this.displayName)]);
+  setup() {
+    const account = useAccountStore();
+    const user = useUserStore();
+    const userInfo = computed<DynamicValue>(() => {
+      const accountUser = (account as DynamicValue).user;
+      if (accountUser && (accountUser.name || accountUser.Username || accountUser.username)) return accountUser;
+      return user.info || {};
+    });
+    const avatarUrl = computed(() => {
+      const record = userInfo.value || {};
+      return String(record.avatar || record.Avatar || record.headImg || "");
+    });
+    const displayName = computed(() => {
+      const record = userInfo.value || {};
+      return String(record.name || record.Username || record.username || record.UserName || "");
+    });
+    return () =>
+      h("div", { class: "header-avatar" }, [
+        h(
+          Avatar,
+          { class: "avatar", size: "small", src: avatarUrl.value || undefined },
+          avatarUrl.value ? undefined : { icon: () => h(UserOutlined) }
+        ),
+        h("span", { class: "name" }, displayName.value)
+      ]);
   }
-};
-export { HeaderAvatar };
+});
+
 export default HeaderAvatar;

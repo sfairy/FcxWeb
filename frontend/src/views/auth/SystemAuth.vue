@@ -1,20 +1,21 @@
 <template>
+
 <a-card :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
   <a-list item-layout="horizontal">
     <a-list-item>
       <a-list-item-meta :description="currentVersionDes">
-        <a slot="title">
-          {{ systemName }}</a>
-          <a-avatar :src="systemLogo" slot="avatar">
-          </a-avatar>
+        <template #title><a >
+          {{ systemName }}</a></template>
+          <template #avatar><a-avatar :src="systemLogo" >
+          </a-avatar></template>
         </a-list-item-meta>
       </a-list-item>
     </a-list>
     <template v-if="IsAuthTimeLimit">
       <div style="margin: 16px 0; padding: 20px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffccc7">
         <div style="display: flex; align-items: center">
-          <a-icon style="color: #ff4d4f; font-size: 20px; margin-right: 10px" type="exclamation-circle">
-          </a-icon>
+          <AppIcon style="color: #ff4d4f; font-size: 20px; margin-right: 10px" name="exclamation-circle">
+          </AppIcon>
           <div>
             <h4 style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #2d3748">
               {{ $t('SystemUpgrade.AuthExpiredTitle') }}</h4>
@@ -27,8 +28,8 @@
         <template v-if="IsAuthLimit&amp;&amp;!IsAuthTimeLimit">
           <div style="margin: 16px 0; padding: 20px; background: #f0f7ff; border-radius: 8px; border: 1px solid #dee2e6">
             <div style="display: flex; align-items: center; margin-bottom: 16px">
-              <a-icon style="color: #40a9ff; font-size: 20px; margin-right: 10px" type="clock-circle">
-              </a-icon>
+              <AppIcon style="color: #40a9ff; font-size: 20px; margin-right: 10px" name="clock-circle">
+              </AppIcon>
               <h4 style="margin: 0; font-size: 15px; font-weight: 600; color: #2d3748">
                 {{ $t('SystemUpgrade.RemainingLicenseTime') }}</h4>
               </div>
@@ -79,136 +80,240 @@
                                         {{ $t('SystemUpgrade.OnlineCheck') }}</a-button>
                                         <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
                                           <a-button type="default">
-                                            <a-icon type="upload">
-                                            </a-icon>
+                                            <AppIcon name="upload">
+                                            </AppIcon>
                                             {{ $t('SystemUpgrade.localUpgrade') }}</a-button>
                                           </a-upload>
                                         </p>
                                       </a-card>
                                     </a-spin>
                                   </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { mergeRecords } from "@/utils/common/collection";
 import * as systemApi from "@/api/services/SystemApi";
-import * as vuexHelpers from "vuex";
 import * as routes from "@/constants/Routes";
 import { fireUpgradeAlert } from "@/utils/modules/UpgradeAlert";
-export default defineLooseComponent({
-  name: "SystemParams",
-  data: function(this: any) {
-    return {
-      currentVersionDes: "",
-      RemoteVersionDes: "",
-      remoteVersion: "",
-      localUpgradeUrl: routes.LOCALUPGRADE,
-      remoteDate: "",
-      remoteVersionLog: "",
-      remoteIsBete: false,
-      messageShowLoad: false,
-      licenseRemainDays: 0,
-      licenseRemainHours: 0,
-      licenseRemainMinutes: 0,
-      licenseStatus: "",
-      IsAuthLimit: false,
-      IsAuthTimeLimit: false
-    };
-  },
-  components: {},
-  created: function(this: any) {
-    this.currentVersionDes = this.$t("SystemUpgrade.Version") + ":" + this.systemVersion + "  (" + (this.versionBete ? this.$t("SystemUpgrade.BeteVersion") : this.$t("SystemUpgrade.RCVersion")) + ")    " + this.$t("SystemUpgrade.VersionDate") + ":" + this.versionDate + "    (x64)";
-    this.OnlineUpgrade();
-    this.GetSystemParams();
-  },
-  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "theme", "layout", "footerLinks", "systemName", "copyright", "fixedHeader", "fixedSideBar", "fixedTabs", "versionDate", "versionBete", "systemVersion"])), {}, {
-    systemLogo: function(this: any) {
-      return this.$store.state.setting.SystemLogo;
-    }
-  }),
-  methods: {
-    beforeUpload: function(this: any) {
-      this.$message.loading({
-        content: this.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
-        duration: 0
-      });
-    },
-    BeginUpgrade: function(this: any) {
-      var componentInstance = this;
-      this.$confirm({
-        title: this.$t("SystemUpgrade.UpgradeConfirm"),
-        content: this.$t("SystemUpgrade.UpgradeContent"),
-        okText: this.$t("SystemUpgrade.ConfirmUpgrade"),
-        cancelText: this.$t("SystemUpgrade.ConfirmCancel"),
-        onOk: function(this: any) {
-          componentInstance.$message.loading(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
-          systemApi.beginUpgrade().then(function(this: any, response?: any) {
-            componentInstance.$message.destroy();
-            response.data.code == 0 ? (componentInstance.remoteVersion = response.data.Result.currentVersion, componentInstance.remoteIsBete = response.data.Result.IsBete, componentInstance.remoteDate = response.data.Result.versionData, componentInstance.remoteVersionLog = response.data.Result.currentVersionDescribeCH, componentInstance.RemoteVersionDes = componentInstance.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstance.remoteVersion + "  (" + (componentInstance.remoteIsBete ? componentInstance.$t("SystemUpgrade.BeteVersion") : componentInstance.$t("SystemUpgrade.RCVersion")) + ")    " + componentInstance.$t("SystemUpgrade.VersionDate") + ":" + componentInstance.remoteDate + "    (x64)") : response.data.code == 4006 ? componentInstance.$message.error(componentInstance.$t("SystemUpgrade.OnlineCheckNoAuth")) : componentInstance.$message.error(componentInstance.$t("SystemUpgrade.OnlineCheckError"));
-            setTimeout(function(this: any) {
-              componentInstance.$message.destroy();
-            }, 5000);
-            componentInstance.messageShowLoad = false;
-          }).catch(function(this: any, fieldValue?: any) {
-            componentInstance.messageShowLoad = false;
-            componentInstance.$message.success(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"));
-            setTimeout(function(this: any) {
-              location.reload();
-            }, 10000);
-          });
-        }
-      });
-    },
-    OnlineUpgrade: function(this: any) {
-      var componentInstanceSecondary = this,
-        debugEnableRecord: Record<string, any> = {
-          DebugEnable: this.DebugEnable
-        };
-      this.messageShowLoad = true;
-      systemApi.onlineCheckUpgrade(debugEnableRecord).then(function(this: any, responseSecondary?: any) {
-        responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH, componentInstanceSecondary.RemoteVersionDes = componentInstanceSecondary.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstanceSecondary.remoteVersion + " (" + (componentInstanceSecondary.remoteIsBete ? componentInstanceSecondary.$t("SystemUpgrade.BeteVersion") : componentInstanceSecondary.$t("SystemUpgrade.RCVersion")) + ") " + componentInstanceSecondary.$t("SystemUpgrade.VersionDate") + ":" + componentInstanceSecondary.remoteDate + " (x64)", componentInstanceSecondary.remoteVersion != componentInstanceSecondary.systemVersion && fireUpgradeAlert({
-          title: componentInstanceSecondary.$t("SystemUpgrade.HaveNewVersion"),
-          text: componentInstanceSecondary.RemoteVersionDes,
-          html: "<div style=\"white-space: pre-wrap;text-align:left\" >" + componentInstanceSecondary.RemoteVersionDes + "\n\n" + componentInstanceSecondary.$t("SystemUpgrade.UpgradeLogger") + "\n" + componentInstanceSecondary.remoteVersionLog + "</div>",
-          icon: "success",
-          showCancelButton: true,
-          cancelButtonText: componentInstanceSecondary.$t("SystemUpgrade.ConfirmCancel"),
-          confirmButtonText: componentInstanceSecondary.$t("SystemUpgrade.BeginUpgrade"),
-          preConfirm: function(this: any) {
-            componentInstanceSecondary.BeginUpgrade();
-          }
-        })) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("SystemUpgrade.OnlineCheckError"));
-        componentInstanceSecondary.messageShowLoad = false;
-      }).catch(function(this: any, itemValue?: any) {
-        componentInstanceSecondary.messageShowLoad = false;
-        componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
-      });
-    },
-    localUpgradeCharge: function(this: any, fileValue?: any) {
-      if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
-        var responseValue = fileValue.file.response;
-        this.$message.destroy();
-        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.BeginUpgradeLoading")), this.OnlineUpgrade()) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else {
-        if ("uploading" === fileValue.file.status) {}else "error" === fileValue.file.status && (this.$message.loading(this.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function(this: any) {
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "SystemParams" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const currentVersionDes = __ref(undefined);
+const RemoteVersionDes = __ref(undefined);
+const remoteVersion = __ref(undefined);
+const localUpgradeUrl = __ref(undefined);
+const remoteDate = __ref(undefined);
+const remoteVersionLog = __ref(undefined);
+const remoteIsBete = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const licenseRemainDays = __ref(undefined);
+const licenseRemainHours = __ref(undefined);
+const licenseRemainMinutes = __ref(undefined);
+const licenseStatus = __ref(undefined);
+const IsAuthLimit = __ref(undefined);
+const IsAuthTimeLimit = __ref(undefined);
+const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
+const theme = __computed(() => __vuex.state["setting"]["theme"]);
+const layout = __computed(() => __vuex.state["setting"]["layout"]);
+const footerLinks = __computed(() => __vuex.state["setting"]["footerLinks"]);
+const systemName = __computed(() => __vuex.state["setting"]["systemName"]);
+const copyright = __computed(() => __vuex.state["setting"]["copyright"]);
+const fixedHeader = __computed(() => __vuex.state["setting"]["fixedHeader"]);
+const fixedSideBar = __computed(() => __vuex.state["setting"]["fixedSideBar"]);
+const fixedTabs = __computed(() => __vuex.state["setting"]["fixedTabs"]);
+const versionDate = __computed(() => __vuex.state["setting"]["versionDate"]);
+const versionBete = __computed(() => __vuex.state["setting"]["versionBete"]);
+const systemVersion = __computed(() => __vuex.state["setting"]["systemVersion"]);
+const systemLogo = __computed(function () {
+  return __vm.$store.state.setting.SystemLogo;
+});
+function beforeUpload() {
+  __message.loading({
+    content: __vm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    duration: 0
+  });
+}
+function BeginUpgrade() {
+  var componentInstance = __vm;
+  __confirm({
+    title: __vm.$t("SystemUpgrade.UpgradeConfirm"),
+    content: __vm.$t("SystemUpgrade.UpgradeContent"),
+    okText: __vm.$t("SystemUpgrade.ConfirmUpgrade"),
+    cancelText: __vm.$t("SystemUpgrade.ConfirmCancel"),
+    onOk: function () {
+      __message.loading(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
+      systemApi.beginUpgrade().then(function (response?: DynamicValue) {
+        __message.destroy();
+        response.data.code == 0 ? (componentInstance.remoteVersion = response.data.Result.currentVersion, componentInstance.remoteIsBete = response.data.Result.IsBete, componentInstance.remoteDate = response.data.Result.versionData, componentInstance.remoteVersionLog = response.data.Result.currentVersionDescribeCH, componentInstance.RemoteVersionDes = componentInstance.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstance.remoteVersion + "  (" + (componentInstance.remoteIsBete ? componentInstance.$t("SystemUpgrade.BeteVersion") : componentInstance.$t("SystemUpgrade.RCVersion")) + ")    " + componentInstance.$t("SystemUpgrade.VersionDate") + ":" + componentInstance.remoteDate + "    (x64)") : response.data.code == 4006 ? __message.error(componentInstance.$t("SystemUpgrade.OnlineCheckNoAuth")) : __message.error(componentInstance.$t("SystemUpgrade.OnlineCheckError"));
+        setTimeout(function () {
+          __message.destroy();
+        }, 5000);
+        componentInstance.messageShowLoad = false;
+      }).catch(function (fieldValue?: DynamicValue) {
+        componentInstance.messageShowLoad = false;
+        __message.success(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"));
+        setTimeout(function () {
           location.reload();
-        }, 10000));
-      }
-      this.messageShowLoad = false;
-    },
-    GetSystemParams: function(this: any) {
-      var componentInstanceTertiary = this;
-      systemApi.getSystemParams().then(function(this: any, responseTertiary?: any) {
-        componentInstanceTertiary.licenseRemainDays = responseTertiary.data.list.AuthRemainingTimeDays;
-        componentInstanceTertiary.licenseRemainHours = responseTertiary.data.list.AuthRemainingTimeHours;
-        componentInstanceTertiary.licenseRemainMinutes = responseTertiary.data.list.AuthRemainingTimeMinutes;
-        componentInstanceTertiary.IsAuthLimit = responseTertiary.data.list.IsAuthLimit;
-        componentInstanceTertiary.IsAuthTimeLimit = responseTertiary.data.list.IsAuthTimeLimit;
-      }).catch(function(this: any, currentValue?: any) {});
+        }, 10000);
+      });
     }
+  });
+}
+function OnlineUpgrade() {
+  var componentInstanceSecondary = __vm,
+    debugEnableRecord: Record<string, DynamicValue> = {
+      DebugEnable: __vm.DebugEnable
+    };
+  __vm.messageShowLoad = true;
+  systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (responseSecondary?: DynamicValue) {
+    responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH, componentInstanceSecondary.RemoteVersionDes = componentInstanceSecondary.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstanceSecondary.remoteVersion + " (" + (componentInstanceSecondary.remoteIsBete ? componentInstanceSecondary.$t("SystemUpgrade.BeteVersion") : componentInstanceSecondary.$t("SystemUpgrade.RCVersion")) + ") " + componentInstanceSecondary.$t("SystemUpgrade.VersionDate") + ":" + componentInstanceSecondary.remoteDate + " (x64)", componentInstanceSecondary.remoteVersion != componentInstanceSecondary.systemVersion && fireUpgradeAlert({
+      title: componentInstanceSecondary.$t("SystemUpgrade.HaveNewVersion"),
+      text: componentInstanceSecondary.RemoteVersionDes,
+      html: "<div style=\"white-space: pre-wrap;text-align:left\" >" + componentInstanceSecondary.RemoteVersionDes + "\n\n" + componentInstanceSecondary.$t("SystemUpgrade.UpgradeLogger") + "\n" + componentInstanceSecondary.remoteVersionLog + "</div>",
+      icon: "success",
+      showCancelButton: true,
+      cancelButtonText: componentInstanceSecondary.$t("SystemUpgrade.ConfirmCancel"),
+      confirmButtonText: componentInstanceSecondary.$t("SystemUpgrade.BeginUpgrade"),
+      preConfirm: function () {
+        componentInstanceSecondary.BeginUpgrade();
+      }
+    })) : __message.error(componentInstanceSecondary.$t("SystemUpgrade.OnlineCheckError"));
+    componentInstanceSecondary.messageShowLoad = false;
+  }).catch(function (itemValue?: DynamicValue) {
+    componentInstanceSecondary.messageShowLoad = false;
+    __message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
+  });
+}
+function localUpgradeCharge(fileValue) {
+  if (__vm.dataSource = [], __vm.messageShowLoad = true, "done" === fileValue.file.status) {
+    var responseValue = fileValue.file.response;
+    __message.destroy();
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.BeginUpgradeLoading")), __vm.OnlineUpgrade()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileSaveError"));
+  } else {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__vm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+      location.reload();
+    }, 10000));
+  }
+  __vm.messageShowLoad = false;
+}
+function GetSystemParams() {
+  var componentInstanceTertiary = __vm;
+  systemApi.getSystemParams().then(function (responseTertiary?: DynamicValue) {
+    componentInstanceTertiary.licenseRemainDays = responseTertiary.data.list.AuthRemainingTimeDays;
+    componentInstanceTertiary.licenseRemainHours = responseTertiary.data.list.AuthRemainingTimeHours;
+    componentInstanceTertiary.licenseRemainMinutes = responseTertiary.data.list.AuthRemainingTimeMinutes;
+    componentInstanceTertiary.IsAuthLimit = responseTertiary.data.list.IsAuthLimit;
+    componentInstanceTertiary.IsAuthTimeLimit = responseTertiary.data.list.IsAuthTimeLimit;
+  }).catch(function (currentValue?: DynamicValue) {});
+}
+const __state: Record<string, DynamicValue> = {
+  get currentVersionDes() {return currentVersionDes.value;},
+  set currentVersionDes(v: DynamicValue) {currentVersionDes.value = v;},
+  get RemoteVersionDes() {return RemoteVersionDes.value;},
+  set RemoteVersionDes(v: DynamicValue) {RemoteVersionDes.value = v;},
+  get remoteVersion() {return remoteVersion.value;},
+  set remoteVersion(v: DynamicValue) {remoteVersion.value = v;},
+  get localUpgradeUrl() {return localUpgradeUrl.value;},
+  set localUpgradeUrl(v: DynamicValue) {localUpgradeUrl.value = v;},
+  get remoteDate() {return remoteDate.value;},
+  set remoteDate(v: DynamicValue) {remoteDate.value = v;},
+  get remoteVersionLog() {return remoteVersionLog.value;},
+  set remoteVersionLog(v: DynamicValue) {remoteVersionLog.value = v;},
+  get remoteIsBete() {return remoteIsBete.value;},
+  set remoteIsBete(v: DynamicValue) {remoteIsBete.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get licenseRemainDays() {return licenseRemainDays.value;},
+  set licenseRemainDays(v: DynamicValue) {licenseRemainDays.value = v;},
+  get licenseRemainHours() {return licenseRemainHours.value;},
+  set licenseRemainHours(v: DynamicValue) {licenseRemainHours.value = v;},
+  get licenseRemainMinutes() {return licenseRemainMinutes.value;},
+  set licenseRemainMinutes(v: DynamicValue) {licenseRemainMinutes.value = v;},
+  get licenseStatus() {return licenseStatus.value;},
+  set licenseStatus(v: DynamicValue) {licenseStatus.value = v;},
+  get IsAuthLimit() {return IsAuthLimit.value;},
+  set IsAuthLimit(v: DynamicValue) {IsAuthLimit.value = v;},
+  get IsAuthTimeLimit() {return IsAuthTimeLimit.value;},
+  set IsAuthTimeLimit(v: DynamicValue) {IsAuthTimeLimit.value = v;},
+  get isMobile() {return isMobile.value;},
+  get theme() {return theme.value;},
+  get layout() {return layout.value;},
+  get footerLinks() {return footerLinks.value;},
+  get systemName() {return systemName.value;},
+  get copyright() {return copyright.value;},
+  get fixedHeader() {return fixedHeader.value;},
+  get fixedSideBar() {return fixedSideBar.value;},
+  get fixedTabs() {return fixedTabs.value;},
+  get versionDate() {return versionDate.value;},
+  get versionBete() {return versionBete.value;},
+  get systemVersion() {return systemVersion.value;},
+  get systemLogo() {return systemLogo.value;},
+  beforeUpload: beforeUpload,
+  BeginUpgrade: BeginUpgrade,
+  OnlineUpgrade: OnlineUpgrade,
+  localUpgradeCharge: localUpgradeCharge,
+  GetSystemParams: GetSystemParams
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+currentVersionDes.value = "";
+RemoteVersionDes.value = "";
+remoteVersion.value = "";
+localUpgradeUrl.value = routes.LOCALUPGRADE;
+remoteDate.value = "";
+remoteVersionLog.value = "";
+remoteIsBete.value = false;
+messageShowLoad.value = false;
+licenseRemainDays.value = 0;
+licenseRemainHours.value = 0;
+licenseRemainMinutes.value = 0;
+licenseStatus.value = "";
+IsAuthLimit.value = false;
+IsAuthTimeLimit.value = false;
+(() => {
+  __vm.currentVersionDes = __vm.$t("SystemUpgrade.Version") + ":" + __vm.systemVersion + "  (" + (__vm.versionBete ? __vm.$t("SystemUpgrade.BeteVersion") : __vm.$t("SystemUpgrade.RCVersion")) + ")    " + __vm.$t("SystemUpgrade.VersionDate") + ":" + __vm.versionDate + "    (x64)";
+  __vm.OnlineUpgrade();
+  __vm.GetSystemParams();
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/auth/SystemAuth.css"></style>

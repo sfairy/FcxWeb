@@ -1,6 +1,6 @@
-// any-boundary: restored decompiled module surface
 // API 聚合入口：按业务域命名空间聚合 services/* 的全部具名导出。
 // 调用方优先 `import { xxx } from "@/api/Index"`；需要底层 HTTP 能力时使用 request。
+import type { DynamicValue } from "@/types/dynamic";
 import * as aiApi from "./services/AiApi";
 import * as alarmApi from "./services/AlarmApi";
 import * as bacnetApi from "./services/BacnetApi";
@@ -39,7 +39,7 @@ import * as virtualDeviceApi from "./services/VirtualDeviceApi";
 export * as request from "./services/Request";
 export * as flowComponentCatalog from "@/data/flow/FlowComponentCatalog";
 export * as flowComponentMeta from "@/data/flow/FlowComponentMeta";
-export const apiServices: any = {
+export const apiServices: DynamicValue = {
   aiApi,
   alarmApi,
   bacnetApi,

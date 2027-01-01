@@ -1,7 +1,7 @@
 /* 页面样式：frontend/src/views/ops/Maintenance.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.maintenance-toolbar[data-v-7dca67dc] {
+.maintenance-toolbar {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -11,53 +11,53 @@
   gap: 12px;
   margin-bottom: 16px;
 }
-.maintenance-summary[data-v-7dca67dc] {
+.maintenance-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
-.maintenance-summary-item[data-v-7dca67dc] {
+.maintenance-summary-item {
   padding: 12px 16px;
   border: 1px solid #e8e8e8;
   border-radius: 4px;
   background: #fff;
 }
-.maintenance-summary-label[data-v-7dca67dc] {
+.maintenance-summary-label {
   color: #8c8c8c;
   font-size: 12px;
 }
-.maintenance-summary-value[data-v-7dca67dc] {
+.maintenance-summary-value {
   margin-top: 4px;
   color: #262626;
   font-size: 24px;
   font-weight: 600;
   line-height: 30px;
 }
-.maintenance-summary-value.is-pending_repairs[data-v-7dca67dc] {
+.maintenance-summary-value.is-pending_repairs {
   color: #d48806;
 }
-.maintenance-summary-value.is-open_orders[data-v-7dca67dc] {
+.maintenance-summary-value.is-open_orders {
   color: #1890ff;
 }
-.maintenance-summary-value.is-overdue_plans[data-v-7dca67dc] {
+.maintenance-summary-value.is-overdue_plans {
   color: #cf1322;
 }
-.maintenance-unit-control[data-v-7dca67dc] {
+.maintenance-unit-control {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 8px;
 }
-.maintenance-unit-control .ant-input-number[data-v-7dca67dc] {
+.maintenance-unit-control .ant-input-number {
   -webkit-box-flex: 1;
   -ms-flex: 1;
   flex: 1;
 }
-.maintenance-unit-control .ant-select[data-v-7dca67dc] {
+.maintenance-unit-control .ant-select {
   width: 108px;
 }
-.maintenance-drawer-footer[data-v-7dca67dc] {
+.maintenance-drawer-footer {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -67,16 +67,16 @@
   background: #fff;
   border-top: 1px solid #e8e8e8;
 }
-.maintenance-drawer-footer .ant-btn + .ant-btn[data-v-7dca67dc] {
+.maintenance-drawer-footer .ant-btn + .ant-btn {
   margin-left: 8px;
 }
-.repair-description-counter[data-v-7dca67dc] {
+.repair-description-counter {
   color: #8c8c8c;
   font-size: 12px;
   line-height: 20px;
   text-align: right;
 }
-.repair-upload-list[data-v-7dca67dc] {
+.repair-upload-list {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -84,8 +84,8 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.repair-image-item[data-v-7dca67dc],
-.repair-upload-entry[data-v-7dca67dc] {
+.repair-image-item,
+.repair-upload-entry {
   position: relative;
   width: 96px;
   height: 96px;
@@ -93,7 +93,7 @@
   border-radius: 2px;
   background: #fafafa;
 }
-.repair-upload-entry[data-v-7dca67dc] {
+.repair-upload-entry {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -106,16 +106,16 @@
   color: #8c8c8c;
   font-size: 28px;
 }
-.repair-image-item[data-v-7dca67dc] {
+.repair-image-item {
   overflow: hidden;
 }
-.repair-image-item img[data-v-7dca67dc] {
+.repair-image-item img {
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
   object-fit: cover;
 }
-.repair-image-remove[data-v-7dca67dc] {
+.repair-image-remove {
   position: absolute;
   top: 2px;
   right: 2px;
@@ -124,12 +124,12 @@
   line-height: 20px;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
-.repair-upload-tip[data-v-7dca67dc] {
+.repair-upload-tip {
   margin-top: 8px;
   color: #8c8c8c;
   font-size: 12px;
   line-height: 20px;
 }
-.danger-link[data-v-7dca67dc] {
+.danger-link {
   color: #f5222d;
 }

@@ -1,116 +1,116 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module 32e4 from chunk-1ce8e6ca.
 // Extracted shared module 32e4
+import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
-var  handleAction: any = function(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+var handleAction: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPELIST, request.httpMethods.POST);
-  }, 
-  handleActionSecondary: any = function(fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionSecondary: DynamicValue = function (fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPECREATE, request.httpMethods.POST, {
       definition: fieldValueSecondary
     });
-  }, 
-  handleActionTertiary: any = function(itemValue?: any, currentValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionTertiary: DynamicValue = function (itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESAVE, request.httpMethods.POST, {
       recipeUuid: itemValue,
       definition: currentValue
     });
-  }, 
-  handleActionQuaternary: any = function(fieldValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEPUBLISH, request.httpMethods.POST, {
       recipeUuid: fieldValue
     });
-  }, 
-  handleActionQuinary: any = function(entryValue?: any, dataValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionQuinary: DynamicValue = function (entryValue?: DynamicValue, dataValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEEXECUTE, request.httpMethods.POST, {
       recipeUuid: entryValue,
       batchNo: dataValue
     });
-  }, 
-  handleActionSenary: any = function(optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionSenary: DynamicValue = function (optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEEXECUTIONS, request.httpMethods.POST, {
       recipeUuid: optionValue
     });
-  }, 
-  handleActionSeptenary: any = function(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionSeptenary: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPECURRENTRUNTIMEGET, request.httpMethods.POST, {});
-  }, 
-  handleActionOctonary: any = function(inputValue?: any, resultValue?: any, selectedValue?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionOctonary: DynamicValue = function (inputValue?: DynamicValue, resultValue?: DynamicValue, selectedValue?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPECURRENTRUNTIMESET, request.httpMethods.POST, {
       recipeUuids: inputValue,
       recipeNames: resultValue,
       batchNo: selectedValue
     });
-  }, 
-  handleActionNonary: any = function(cellValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionNonary: DynamicValue = function (cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEDELETE, request.httpMethods.POST, {
       recipeUuid: cellValue
     });
-  }, 
-  handleActionDenary: any = function(rowValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionDenary: DynamicValue = function (rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEVERSIONS, request.httpMethods.POST, {
       recipeUuid: rowValue
     });
-  }, 
-  handleActionAuxiliary: any = function(payloadValue?: any, fieldValueTertiary?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionAuxiliary: DynamicValue = function (payloadValue?: DynamicValue, fieldValueTertiary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEROLLBACK, request.httpMethods.POST, {
       recipeUuid: payloadValue,
       versionUuid: fieldValueTertiary
     });
-  }, 
-  handleActionAlternate: any = function(fieldValueQuaternary?: any, fieldValueQuinary?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionAlternate: DynamicValue = function (fieldValueQuaternary?: DynamicValue, fieldValueQuinary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEGETEXECUTION, request.httpMethods.POST, {
       recipeUuid: fieldValueQuaternary,
       executionUuid: fieldValueQuinary
     });
-  }, 
-  handleActionBackup: any = function(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionBackup: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPETEMPLATE, request.httpMethods.POST, {}, {
       responseType: "blob"
     });
-  }, 
-  handleActionCached: any = function(fieldValueSenary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-    var formData: any = new FormData();
+  },
+  handleActionCached: DynamicValue = function (fieldValueSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var formData: DynamicValue = new FormData();
     return formData.append("file", fieldValueSenary), request.request(routes.DATARECIPEIMPORT, request.httpMethods.POST, formData, {
       headers: {
         "Content-Type": "multipart/form-data"
       }
     });
-  }, 
-  handleActionCandidate: any = function(fieldValueSeptenary?: any, fieldValueOctonary?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionCandidate: DynamicValue = function (fieldValueSeptenary?: DynamicValue, fieldValueOctonary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEEXPORT, request.httpMethods.POST, {
       recipeUuid: fieldValueSeptenary,
       versionUuid: fieldValueOctonary
     }, {
       responseType: "blob"
     });
-  }, 
-  handleActionCaptured: any = function(fieldValueNonary?: any, fieldValueDenary?: any, fieldValueAuxiliary?: any, fieldValueAlternate?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionCaptured: DynamicValue = function (fieldValueNonary?: DynamicValue, fieldValueDenary?: DynamicValue, fieldValueAuxiliary?: DynamicValue, fieldValueAlternate?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEAPPROVE, request.httpMethods.POST, {
       recipeUuid: fieldValueNonary,
       versionUuid: fieldValueDenary,
       decision: fieldValueAuxiliary,
       comment: fieldValueAlternate
     });
-  }, 
-  handleActionCombined: any = function(fieldValueBackup?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionCombined: DynamicValue = function (fieldValueBackup?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEAPPROVALS, request.httpMethods.POST, {
       recipeUuid: fieldValueBackup
     });
-  }, 
-  handleActionCompact: any = function(_extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionCompact: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPEVERIFYCHAIN, request.httpMethods.POST, {});
-  }, 
-  handleActionComputed: any = function(fieldValueCached?: any, fieldValueCandidate?: any, fieldValueCaptured?: any, fieldValueCombined?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionComputed: DynamicValue = function (fieldValueCached?: DynamicValue, fieldValueCandidate?: DynamicValue, fieldValueCaptured?: DynamicValue, fieldValueCombined?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESCHEDULECREATE, request.httpMethods.POST, {
       recipeUuid: fieldValueCached,
       cronExpression: fieldValueCandidate,
       scheduleName: fieldValueCaptured,
       batchNo: fieldValueCombined
     });
-  }, 
-  handleActionContextual: any = function(fieldValueCompact?: any, fieldValueComputed?: any, fieldValueContextual?: any, fieldValueCurrent?: any, fieldValueDerived?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionContextual: DynamicValue = function (fieldValueCompact?: DynamicValue, fieldValueComputed?: DynamicValue, fieldValueContextual?: DynamicValue, fieldValueCurrent?: DynamicValue, fieldValueDerived?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESCHEDULEUPDATE, request.httpMethods.POST, {
       scheduleUuid: fieldValueCompact,
       cronExpression: fieldValueComputed,
@@ -118,13 +118,13 @@ var  handleAction: any = function(_extraArg1?: any, _extraArg2?: any, _extraArg3
       batchNo: fieldValueCurrent,
       enabled: fieldValueDerived
     });
-  }, 
-  handleActionCurrent: any = function(fieldValueDetailed?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionCurrent: DynamicValue = function (fieldValueDetailed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESCHEDULES, request.httpMethods.POST, {
       recipeUuid: fieldValueDetailed
     });
-  }, 
-  handleActionDerived: any = function(fieldValueEffective?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  },
+  handleActionDerived: DynamicValue = function (fieldValueEffective?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESCHEDULEDELETE, request.httpMethods.POST, {
       scheduleUuid: fieldValueEffective
     });

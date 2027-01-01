@@ -1,70 +1,70 @@
 /* 页面样式：frontend/src/views/ops/Redundancy.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.week-mode[data-v-86639b9e] {
+.week-mode {
   overflow: hidden;
   -webkit-filter: invert(80%);
   filter: invert(80%);
 }
-.beauty-scroll[data-v-86639b9e] {
+.beauty-scroll {
   -ms-overflow-style: none;
   position: relative;
 }
-.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar {
+.beauty-scroll::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar-thumb {
+.beauty-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar-track {
+.beauty-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-86639b9e],
-.ant-select-dropdown-menu[data-v-86639b9e],
-.ant-select-tree[data-v-86639b9e] {
+.ant-cascader-menu,
+.ant-select-dropdown,
+.ant-select-tree {
   -ms-overflow-style: none;
 }
-.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar,
-.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar,
-.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar {
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-thumb,
-.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-thumb {
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-track,
-.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-track,
-.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-track {
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-button,
-.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-button,
-.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-button {
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-.split-right[data-v-86639b9e]:not(:last-child) {
+.split-right:not(:last-child) {
   border-right: 1px solid rgba(98, 98, 98, 0.2);
 }
-.disabled[data-v-86639b9e] {
+.disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
-#nprogress[data-v-86639b9e] {
+#nprogress {
   pointer-events: none;
 }
-#nprogress .bar[data-v-86639b9e] {
+#nprogress .bar {
   background: #13c2c2;
   position: fixed;
   z-index: 1031;
@@ -73,7 +73,7 @@
   width: 100%;
   height: 2px;
 }
-#nprogress .peg[data-v-86639b9e] {
+#nprogress .peg {
   display: block;
   position: absolute;
   right: 0;
@@ -85,14 +85,14 @@
   -webkit-transform: rotate(3deg) translateY(-4px);
   transform: rotate(3deg) translateY(-4px);
 }
-#nprogress .spinner[data-v-86639b9e] {
+#nprogress .spinner {
   display: block;
   position: fixed;
   z-index: 1031;
   top: 15px;
   right: 15px;
 }
-#nprogress .spinner-icon[data-v-86639b9e] {
+#nprogress .spinner-icon {
   width: 18px;
   height: 18px;
   -webkit-box-sizing: border-box;
@@ -104,12 +104,12 @@
   -webkit-animation: nprogress-spinner-86639b9e 0.4s linear infinite;
   animation: nprogress-spinner-86639b9e 0.4s linear infinite;
 }
-.nprogress-custom-parent[data-v-86639b9e] {
+.nprogress-custom-parent {
   overflow: hidden;
   position: relative;
 }
-.nprogress-custom-parent #nprogress .bar[data-v-86639b9e],
-.nprogress-custom-parent #nprogress .spinner[data-v-86639b9e] {
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
   position: absolute;
 }
 @-webkit-keyframes nprogress-spinner-86639b9e {
@@ -130,12 +130,12 @@
     transform: rotate(1turn);
   }
 }
-.redundancy-page[data-v-86639b9e] {
+.redundancy-page {
   min-height: 100%;
   padding: 10px;
   background: #f5f7fa;
 }
-.page-actions[data-v-86639b9e] {
+.page-actions {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -145,13 +145,13 @@
   gap: 8px;
   margin-bottom: 8px;
 }
-.settings-section[data-v-86639b9e] {
+.settings-section {
   background: #fff;
   margin-bottom: 8px;
   padding: 12px 18px 8px;
   border: 1px solid #e3e7eb;
 }
-.settings-section h2[data-v-86639b9e] {
+.settings-section h2 {
   margin: 0 0 10px;
   padding-left: 10px;
   border-left: 4px solid #52c41a;
@@ -160,7 +160,7 @@
   font-weight: 500;
   line-height: 24px;
 }
-.section-content[data-v-86639b9e] {
+.section-content {
   display: grid;
   grid-template-columns: repeat(2, minmax(320px, 1fr));
   -webkit-column-gap: 24px;
@@ -169,21 +169,21 @@
   max-width: 1080px;
   margin: 0 auto;
 }
-.section-content[data-v-86639b9e] .ant-form-item {
+.section-content .ant-form-item {
   margin-bottom: 10px;
 }
-.section-content[data-v-86639b9e] .ant-input,
-.section-content[data-v-86639b9e] .ant-input-number,
-.section-content[data-v-86639b9e] .ant-select {
+.section-content .ant-input,
+.section-content .ant-input-number,
+.section-content .ant-select {
   width: 100%;
 }
-.switch-button[data-v-86639b9e] {
+.switch-button {
   -ms-flex-item-align: start;
   align-self: start;
   justify-self: start;
   margin: 4px 0 10px;
 }
-.status-grid[data-v-86639b9e] {
+.status-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(260px, 1fr));
   gap: 12px 32px;
@@ -191,29 +191,29 @@
   margin: 12px auto 6px;
   font-size: 16px;
 }
-.status-grid strong[data-v-86639b9e] {
+.status-grid strong {
   margin-left: 12px;
 }
-.status-ok[data-v-86639b9e] {
+.status-ok {
   color: #52c41a;
 }
-.status-muted[data-v-86639b9e] {
+.status-muted {
   color: #8c8c8c;
 }
 @media (max-width: 767px) {
-  .redundancy-page[data-v-86639b9e] {
+  .redundancy-page {
     padding: 8px;
   }
-  .settings-section[data-v-86639b9e] {
+  .settings-section {
     padding: 12px 12px 6px;
   }
-  .section-content[data-v-86639b9e] {
+  .section-content {
     grid-template-columns: 1fr;
   }
-  .switch-button[data-v-86639b9e] {
+  .switch-button {
     width: 100%;
   }
-  .status-grid[data-v-86639b9e] {
+  .status-grid {
     grid-template-columns: 1fr;
     font-size: 16px;
   }

@@ -1,70 +1,70 @@
 /* 页面样式：frontend/src/views/video/VideoScreen.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.week-mode[data-v-0cb3bd88] {
+.week-mode {
   overflow: hidden;
   -webkit-filter: invert(80%);
   filter: invert(80%);
 }
-.beauty-scroll[data-v-0cb3bd88] {
+.beauty-scroll {
   -ms-overflow-style: none;
   position: relative;
 }
-.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar {
+.beauty-scroll::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar-thumb {
+.beauty-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar-track {
+.beauty-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-0cb3bd88],
-.ant-select-dropdown-menu[data-v-0cb3bd88],
-.ant-select-tree[data-v-0cb3bd88] {
+.ant-cascader-menu,
+.ant-select-dropdown,
+.ant-select-tree {
   -ms-overflow-style: none;
 }
-.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar,
-.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar,
-.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar {
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-thumb,
-.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-thumb {
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-track,
-.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-track,
-.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-track {
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-button,
-.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-button,
-.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-button {
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-.split-right[data-v-0cb3bd88]:not(:last-child) {
+.split-right:not(:last-child) {
   border-right: 1px solid rgba(98, 98, 98, 0.2);
 }
-.disabled[data-v-0cb3bd88] {
+.disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
-#nprogress[data-v-0cb3bd88] {
+#nprogress {
   pointer-events: none;
 }
-#nprogress .bar[data-v-0cb3bd88] {
+#nprogress .bar {
   background: #13c2c2;
   position: fixed;
   z-index: 1031;
@@ -73,7 +73,7 @@
   width: 100%;
   height: 2px;
 }
-#nprogress .peg[data-v-0cb3bd88] {
+#nprogress .peg {
   display: block;
   position: absolute;
   right: 0;
@@ -85,14 +85,14 @@
   -webkit-transform: rotate(3deg) translateY(-4px);
   transform: rotate(3deg) translateY(-4px);
 }
-#nprogress .spinner[data-v-0cb3bd88] {
+#nprogress .spinner {
   display: block;
   position: fixed;
   z-index: 1031;
   top: 15px;
   right: 15px;
 }
-#nprogress .spinner-icon[data-v-0cb3bd88] {
+#nprogress .spinner-icon {
   width: 18px;
   height: 18px;
   -webkit-box-sizing: border-box;
@@ -104,12 +104,12 @@
   -webkit-animation: nprogress-spinner-0cb3bd88 0.4s linear infinite;
   animation: nprogress-spinner-0cb3bd88 0.4s linear infinite;
 }
-.nprogress-custom-parent[data-v-0cb3bd88] {
+.nprogress-custom-parent {
   overflow: hidden;
   position: relative;
 }
-.nprogress-custom-parent #nprogress .bar[data-v-0cb3bd88],
-.nprogress-custom-parent #nprogress .spinner[data-v-0cb3bd88] {
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
   position: absolute;
 }
 @-webkit-keyframes nprogress-spinner-0cb3bd88 {
@@ -130,18 +130,18 @@
     transform: rotate(1turn);
   }
 }
-[data-v-0cb3bd88] .ant-card-body {
+ .ant-card-body {
   padding: 0;
   zoom: 1;
 }
-[data-v-0cb3bd88] .ant-card-bordered {
+ .ant-card-bordered {
   border: 1px solid #f0f0f0;
 }
-[data-v-0cb3bd88] .ant-list-grid .ant-col > .ant-list-item {
+ .ant-list-grid .ant-col > .ant-list-item {
   margin-bottom: 0;
 }
-.video-close[data-v-0cb3bd88],
-.video-title[data-v-0cb3bd88] {
+.video-close,
+.video-title {
   position: absolute;
   top: 5px;
   color: #fff;
@@ -153,30 +153,30 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.view-list .video-show[data-v-0cb3bd88] {
+.view-list .video-show {
   border-left-color: transparent;
 }
-.video-close[data-v-0cb3bd88] {
+.video-close {
   font-size: 12px;
   cursor: pointer;
 }
-.h5video[data-v-0cb3bd88] {
+.h5video {
   position: relative;
   border: 1px solid black;
   background-color: #000000;
 }
-.h5video1[data-v-0cb3bd88] {
+.h5video1 {
   width: 100%;
   height: 100%;
   border: 1px solid black;
   background-color: #000000;
 }
-.h5videodiv[data-v-0cb3bd88] {
+.h5videodiv {
   border: 1px solid black;
   background-color: #000000;
   position: relative;
 }
-.s-full[data-v-0cb3bd88] {
+.s-full {
   position: absolute;
   left: 35%;
   top: 45%;
@@ -185,27 +185,27 @@
   font-size: 20px;
   cursor: pointer;
 }
-.h5videodiv1[data-v-0cb3bd88] {
+.h5videodiv1 {
   width: 100%;
   height: 100%;
   position: relative;
   background-color: #000000;
 }
-.video-cell-card[data-v-0cb3bd88] {
+.video-cell-card {
   position: relative;
   overflow: hidden;
 }
-[data-v-0cb3bd88] .video-cell-card > .ant-card-body {
+ .video-cell-card > .ant-card-body {
   height: 100%;
 }
-[data-v-0cb3bd88] .video-cell-card .player-wrapper,
-[data-v-0cb3bd88] .video-cell-card .video-inner,
-[data-v-0cb3bd88] .video-cell-card .video-js,
-[data-v-0cb3bd88] .video-cell-card .video-wrapper {
+ .video-cell-card .player-wrapper,
+ .video-cell-card .video-inner,
+ .video-cell-card .video-js,
+ .video-cell-card .video-wrapper {
   width: 100% !important;
   height: 100% !important;
 }
-.detection-overlay[data-v-0cb3bd88] {
+.detection-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -213,13 +213,13 @@
   z-index: 2;
   pointer-events: none;
 }
-.detection-box[data-v-0cb3bd88] {
+.detection-box {
   fill: none;
   stroke: #00ff00;
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-.detection-label[data-v-0cb3bd88] {
+.detection-label {
   fill: #00ff00;
   stroke: #111;
   stroke-width: 0.5;

@@ -1,21 +1,21 @@
-// any-boundary: restored decompiled module surface
-import typeofValue from "@babel/runtime/helpers/esm/typeof"; // Recovered webpack module 8999 from chunk-21f27fea.
+import type { DynamicValue } from "@/types/dynamic";
+import { typeOfValue } from "@/utils/common/collection"; // Recovered webpack module 8999 from chunk-21f27fea.
 // Extracted shared module 8999
-var  numericValue: any = 1920, 
-  numericValueSecondary: any = 1080;
-function resolveValue(fieldValue?: any, ..._extraArgs: any[]) {
-  var  selectedValue: any = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 200, 
-    normalizedText: any = String(null == fieldValue ? "" : fieldValue).replace(/\s+/g, " ").trim();
+var numericValue: DynamicValue = 1920,
+  numericValueSecondary: DynamicValue = 1080;
+function resolveValue(fieldValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+  var selectedValue: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 200,
+    normalizedText: DynamicValue = String(null == fieldValue ? "" : fieldValue).replace(/\s+/g, " ").trim();
   return normalizedText.length > selectedValue ? normalizedText.slice(0, selectedValue) + "…" : normalizedText;
 }
-function parseAiJsonText(itemValue?: any) {
-  var  stringValue: any = String(null == itemValue ? "" : itemValue), 
-    computedValue: any = function(currentValue?: any) {
-      var normalizedTextSecondary: any = String(null == currentValue ? "" : currentValue).replace(/```(?:json)?/gi, "").replace(/```/g, ""), 
-        indexOfValue: any = normalizedTextSecondary.indexOf("{");
+function parseAiJsonText(itemValue?: DynamicValue) {
+  var stringValue: DynamicValue = String(null == itemValue ? "" : itemValue),
+    computedValue: DynamicValue = function (currentValue?: DynamicValue) {
+      var normalizedTextSecondary: DynamicValue = String(null == currentValue ? "" : currentValue).replace(/```(?:json)?/gi, "").replace(/```/g, ""),
+        indexOfValue: DynamicValue = normalizedTextSecondary.indexOf("{");
       if (indexOfValue < 0) return null;
-      for (var numericValueTertiary: any = 0, flagValue = false, flagValueSecondary = false, localValue = indexOfValue; localValue < normalizedTextSecondary.length; localValue += 1) {
-        var localValueValue: any = normalizedTextSecondary[localValue];
+      for (var numericValueTertiary: DynamicValue = 0, flagValue = false, flagValueSecondary = false, localValue = indexOfValue; localValue < normalizedTextSecondary.length; localValue += 1) {
+        var localValueValue: DynamicValue = normalizedTextSecondary[localValue];
         if (flagValue) flagValueSecondary ? flagValueSecondary = false : "\\" === localValueValue ? flagValueSecondary = true : "\"" === localValueValue && (flagValue = false);else {
           if ("\"" === localValueValue) flagValue = true;else {
             if ("{" === localValueValue) numericValueTertiary += 1;else {
@@ -29,18 +29,18 @@ function parseAiJsonText(itemValue?: any) {
   if (!computedValue) throw new Error("AI 输出没有完整的 JSON 对象（可能被长度上限截断或返回了非 JSON 文本）：" + resolveValue(stringValue));
   try {
     return JSON.parse(computedValue);
-  } catch (currentValueSecondary: any) {
+  } catch (currentValueSecondary: DynamicValue) {
     try {
-      var  computedValueSecondary: any = function(lengthValue?: any) {
-        for (var textValue: any = "", flagValueTertiary = false, flagValueQuaternary = false, numericValueQuaternary = 0; numericValueQuaternary < lengthValue.length; numericValueQuaternary += 1) {
-          var numericValue4Value: any = lengthValue[numericValueQuaternary];
+      var computedValueSecondary: DynamicValue = function (lengthValue?: DynamicValue) {
+        for (var textValue: DynamicValue = "", flagValueTertiary = false, flagValueQuaternary = false, numericValueQuaternary = 0; numericValueQuaternary < lengthValue.length; numericValueQuaternary += 1) {
+          var numericValue4Value: DynamicValue = lengthValue[numericValueQuaternary];
           if (flagValueTertiary) {
             textValue += numericValue4Value;
             flagValueQuaternary ? flagValueQuaternary = false : "\\" === numericValue4Value ? flagValueQuaternary = true : "\"" === numericValue4Value && (flagValueTertiary = false);
           } else {
             if ("\"" !== numericValue4Value) {
               if ("," === numericValue4Value) {
-                for (var combinedText: any = numericValueQuaternary + 1; combinedText < lengthValue.length && /\s/.test(lengthValue[combinedText]);) combinedText += 1;
+                for (var combinedText: DynamicValue = numericValueQuaternary + 1; combinedText < lengthValue.length && /\s/.test(lengthValue[combinedText]);) combinedText += 1;
                 if ("}" === lengthValue[combinedText] || "]" === lengthValue[combinedText]) continue;
               }
               textValue += numericValue4Value;
@@ -53,48 +53,48 @@ function parseAiJsonText(itemValue?: any) {
         return textValue;
       }(computedValue);
       return JSON.parse(computedValueSecondary);
-    } catch (currentValueTertiary: any) {}
-    var  selectedValueSecondary: any = currentValueSecondary && currentValueSecondary.message ? currentValueSecondary.message : String(currentValueSecondary);
+    } catch (currentValueTertiary: DynamicValue) {}
+    var selectedValueSecondary: DynamicValue = currentValueSecondary && currentValueSecondary.message ? currentValueSecondary.message : String(currentValueSecondary);
     throw new Error("AI 输出 JSON 语法错误：" + selectedValueSecondary + "；片段：" + resolveValue(computedValue));
   }
 }
-function parseAiScreenResponse(response?: any) {
-  var  selectedValueTertiary: any = response && response.data && "object" === typeofValue(response.data) ? response.data : response || {};
+function parseAiScreenResponse(response?: DynamicValue) {
+  var selectedValueTertiary: DynamicValue = response && response.data && "object" === typeOfValue(response.data) ? response.data : response || {};
   if (void 0 !== selectedValueTertiary.code && selectedValueTertiary.code !== 0 && "0" !== selectedValueTertiary.code) throw new Error(selectedValueTertiary.msg || "后端返回错误码 " + selectedValueTertiary.code);
-  var  selectedValueQuaternary: any = void 0 !== selectedValueTertiary.result ? selectedValueTertiary.result : selectedValueTertiary;
-  if ("string" == typeof selectedValueQuaternary && (selectedValueQuaternary = parseAiJsonText(selectedValueQuaternary)), !selectedValueQuaternary || "object" !== typeofValue(selectedValueQuaternary)) throw new Error("AI 返回内容为空");
+  var selectedValueQuaternary: DynamicValue = void 0 !== selectedValueTertiary.result ? selectedValueTertiary.result : selectedValueTertiary;
+  if ("string" == typeof selectedValueQuaternary && (selectedValueQuaternary = parseAiJsonText(selectedValueQuaternary)), !selectedValueQuaternary || "object" !== typeOfValue(selectedValueQuaternary)) throw new Error("AI 返回内容为空");
   if (selectedValueQuaternary.components && Array.isArray(selectedValueQuaternary.components.cells) || !selectedValueQuaternary.data || !selectedValueQuaternary.data.components || !Array.isArray(selectedValueQuaternary.data.components.cells) || (selectedValueQuaternary = selectedValueQuaternary.data), !selectedValueQuaternary.components || !Array.isArray(selectedValueQuaternary.components.cells) || selectedValueQuaternary.components.cells.length === 0) throw new Error("AI 返回内容缺少 components.cells");
   return selectedValueQuaternary;
 }
-function calculateScreenLayerSize(layerValue?: any, widthValue?: any) {
-  var  selectedValueQuinary: any = layerValue && layerValue.layer || {}, 
-    selectedValueSenary: any = Number(widthValue && widthValue.width) || Number(selectedValueQuinary.width) || numericValue, 
-    selectedValueSeptenary: any = Number(widthValue && widthValue.height) || Number(selectedValueQuinary.height) || numericValueSecondary, 
-    selectedValueOctonary: any = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [], 
-    itemList: any = [], 
-    itemListSecondary: any = [], 
-    itemListTertiary: any = [];
-  return selectedValueOctonary.forEach(function(entryItem?: any, itemIndex?: any) {
-    var  selectedValueNonary: any = entryItem && (entryItem.name || entryItem.shape) || "第 " + (itemIndex + 1) + " 个组件";
-    if (entryItem && "object" === typeofValue(entryItem) && entryItem.shape) {
-      var  numericValueQuinary: any = Number(entryItem.x), 
-        numericValueSenary: any = Number(entryItem.y), 
-        numericValueSeptenary: any = Number(entryItem.width), 
-        numericValueOctonary: any = Number(entryItem.height);
+function calculateScreenLayerSize(layerValue?: DynamicValue, widthValue?: DynamicValue) {
+  var selectedValueQuinary: DynamicValue = layerValue && layerValue.layer || {},
+    selectedValueSenary: DynamicValue = Number(widthValue && widthValue.width) || Number(selectedValueQuinary.width) || numericValue,
+    selectedValueSeptenary: DynamicValue = Number(widthValue && widthValue.height) || Number(selectedValueQuinary.height) || numericValueSecondary,
+    selectedValueOctonary: DynamicValue = layerValue && layerValue.components && Array.isArray(layerValue.components.cells) ? layerValue.components.cells : [],
+    itemList: DynamicValue = [],
+    itemListSecondary: DynamicValue = [],
+    itemListTertiary: DynamicValue = [];
+  return selectedValueOctonary.forEach(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+    var selectedValueNonary: DynamicValue = entryItem && (entryItem.name || entryItem.shape) || "第 " + (itemIndex + 1) + " 个组件";
+    if (entryItem && "object" === typeOfValue(entryItem) && entryItem.shape) {
+      var numericValueQuinary: DynamicValue = Number(entryItem.x),
+        numericValueSenary: DynamicValue = Number(entryItem.y),
+        numericValueSeptenary: DynamicValue = Number(entryItem.width),
+        numericValueOctonary: DynamicValue = Number(entryItem.height);
       if (![numericValueQuinary, numericValueSenary, numericValueSeptenary, numericValueOctonary].every(Number.isFinite) || numericValueSeptenary <= 0 || numericValueOctonary <= 0) itemListTertiary.push(selectedValueNonary);else {
-        var  minValue: any = Math.min(numericValueSeptenary, selectedValueSenary), 
-          minValueSecondary: any = Math.min(numericValueOctonary, selectedValueSeptenary), 
-          minValueTertiary: any = Math.min(Math.max(0, numericValueQuinary), selectedValueSenary - minValue), 
-          minValueQuaternary: any = Math.min(Math.max(0, numericValueSenary), selectedValueSeptenary - minValueSecondary);
+        var minValue: DynamicValue = Math.min(numericValueSeptenary, selectedValueSenary),
+          minValueSecondary: DynamicValue = Math.min(numericValueOctonary, selectedValueSeptenary),
+          minValueTertiary: DynamicValue = Math.min(Math.max(0, numericValueQuinary), selectedValueSenary - minValue),
+          minValueQuaternary: DynamicValue = Math.min(Math.max(0, numericValueSenary), selectedValueSeptenary - minValueSecondary);
         minValueTertiary === numericValueQuinary && minValueQuaternary === numericValueSenary && minValue === numericValueSeptenary && minValueSecondary === numericValueOctonary || itemListSecondary.push(selectedValueNonary);
         entryItem.x = minValueTertiary;
         entryItem.y = minValueQuaternary;
         entryItem.width = minValue;
         entryItem.height = minValueSecondary;
-        entryItem.position && "object" === typeofValue(entryItem.position) && (entryItem.position.x = minValueTertiary, entryItem.position.y = minValueQuaternary);
-        entryItem.size && "object" === typeofValue(entryItem.size) && (entryItem.size.width = minValue, entryItem.size.height = minValueSecondary);
-        var  selectedValueDenary: any = entryItem.data && entryItem.data.detail && entryItem.data.detail.style ? entryItem.data.detail.style.position : null;
-        selectedValueDenary && "object" === typeofValue(selectedValueDenary) && (selectedValueDenary.x = minValueTertiary, selectedValueDenary.y = minValueQuaternary, selectedValueDenary.w = minValue, selectedValueDenary.h = minValueSecondary);
+        entryItem.position && "object" === typeOfValue(entryItem.position) && (entryItem.position.x = minValueTertiary, entryItem.position.y = minValueQuaternary);
+        entryItem.size && "object" === typeOfValue(entryItem.size) && (entryItem.size.width = minValue, entryItem.size.height = minValueSecondary);
+        var selectedValueDenary: DynamicValue = entryItem.data && entryItem.data.detail && entryItem.data.detail.style ? entryItem.data.detail.style.position : null;
+        selectedValueDenary && "object" === typeOfValue(selectedValueDenary) && (selectedValueDenary.x = minValueTertiary, selectedValueDenary.y = minValueQuaternary, selectedValueDenary.w = minValue, selectedValueDenary.h = minValueSecondary);
         itemList.push(entryItem);
       }
     } else itemListTertiary.push(selectedValueNonary);

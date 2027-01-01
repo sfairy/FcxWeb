@@ -1,23 +1,23 @@
-// any-boundary: restored decompiled module surface
 // Recovered webpack module 569c from chunk-2d0c8aa1.
 // Extracted shared module 569c
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
-import typeofValue from "@babel/runtime/helpers/esm/typeof";
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import type { DynamicValue } from "@/types/dynamic";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
+import { toArray } from "@/utils/common/collection";
+import { typeOfValue } from "@/utils/common/collection";
+import { mergeRecords } from "@/utils/common/collection";
 import exceljsModule from "exceljs";
-var excelTemplateImporterModule: Record<string, any> = {
+var excelTemplateImporterModule: Record<string, DynamicValue> = {
   importExcelTemplate: importExcelTemplate
 };
-function stringResult(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function stringResult(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new Date(),
-    handleAction = function (this: any, currentValue?: any) {
+    handleAction = function (this: DynamicValue, currentValue?: DynamicValue) {
       return String(currentValue).padStart(2, "0");
     };
   return "".concat(selectedValue.getFullYear(), "-").concat(handleAction(selectedValue.getMonth() + 1), "-").concat(handleAction(selectedValue.getDate()));
 }
-function formattedText(this: any, argbValue?: any) {
+function formattedText(this: DynamicValue, argbValue?: DynamicValue) {
   if (!argbValue) return "";
   if (argbValue.argb) {
     var stringValue = String(argbValue.argb);
@@ -25,10 +25,10 @@ function formattedText(this: any, argbValue?: any) {
   }
   return argbValue.rgb ? String(argbValue.rgb).startsWith("#") ? argbValue.rgb : "#".concat(argbValue.rgb) : "";
 }
-function getResult(this: any, fieldValue?: any, entryValue?: any, hasValue?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  var computedValue = function (this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function getResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue, hasValue?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  var computedValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var selectedValueSecondary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-      resultRecord: Record<string, any> = {};
+      resultRecord: Record<string, DynamicValue> = {};
     if (selectedValueSecondary.font) {
       selectedValueSecondary.font.name && (resultRecord.ff = selectedValueSecondary.font.name);
       selectedValueSecondary.font.size && (resultRecord.fs = Number(selectedValueSecondary.font.size));
@@ -52,16 +52,16 @@ function getResult(this: any, fieldValue?: any, entryValue?: any, hasValue?: any
       left: 1,
       center: 2,
       right: 3
-    } as Record<string, any>)[selectedValueSecondary.alignment.horizontal] || 1, resultRecord.vt = ({
+    } as Record<string, DynamicValue>)[selectedValueSecondary.alignment.horizontal] || 1, resultRecord.vt = ({
       top: 1,
       middle: 2,
       bottom: 3
-    } as Record<string, any>)[selectedValueSecondary.alignment.vertical] || 2, selectedValueSecondary.alignment.wrapText && (resultRecord.tb = 3), selectedValueSecondary.alignment.shrinkToFit && (resultRecord.stf = 1), selectedValueSecondary.alignment.textRotation && (resultRecord.tr = {
+    } as Record<string, DynamicValue>)[selectedValueSecondary.alignment.vertical] || 2, selectedValueSecondary.alignment.wrapText && (resultRecord.tb = 3), selectedValueSecondary.alignment.shrinkToFit && (resultRecord.stf = 1), selectedValueSecondary.alignment.textRotation && (resultRecord.tr = {
       a: Number(selectedValueSecondary.alignment.textRotation)
     })), selectedValueSecondary.numFmt && (resultRecord.n = {
       pattern: selectedValueSecondary.numFmt
     }), selectedValueSecondary.border) {
-      var thinRecord: Record<string, any> = {
+      var thinRecord: Record<string, DynamicValue> = {
         thin: 1,
         hair: 2,
         dotted: 3,
@@ -82,7 +82,7 @@ function getResult(this: any, fieldValue?: any, entryValue?: any, hasValue?: any
         right: "r",
         bottom: "b",
         left: "l"
-      }).forEach(function (this: any, entryItem?: any) {
+      }).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
         var itemValue = selectedValueSecondary.border[entryItem];
         if (itemValue && thinRecord[itemValue.style]) {
           var computedValueQuaternary = formattedText(itemValue.color);
@@ -91,7 +91,7 @@ function getResult(this: any, fieldValue?: any, entryValue?: any, hasValue?: any
             right: "r",
             bottom: "b",
             left: "l"
-          } as Record<string, any>)[entryItem]] = extendsHelper({
+          } as Record<string, DynamicValue>)[entryItem]] = mergeRecords({
             s: thinRecord[itemValue.style]
           }, computedValueQuaternary ? {
             cl: {
@@ -111,29 +111,29 @@ function getResult(this: any, fieldValue?: any, entryValue?: any, hasValue?: any
     return hasValue.set(serializedData, stringValueSecondary), entryValue[stringValueSecondary] = computedValue, stringValueSecondary;
   }
 }
-function resolveValue(this: any, toISOStringValue?: any) {
-  return null == toISOStringValue ? "" : toISOStringValue instanceof Date ? toISOStringValue.toISOString() : "object" === typeofValue(toISOStringValue) ? toISOStringValue.error ? toISOStringValue.error : Object.prototype.hasOwnProperty.call(toISOStringValue, "text") ? toISOStringValue.text : Object.prototype.hasOwnProperty.call(toISOStringValue, "result") ? toISOStringValue.result : Array.isArray(toISOStringValue.richText) ? toISOStringValue.richText.map(function (this: any, entryItemSecondary?: any) {
+function resolveValue(this: DynamicValue, toISOStringValue?: DynamicValue) {
+  return null == toISOStringValue ? "" : toISOStringValue instanceof Date ? toISOStringValue.toISOString() : "object" === typeOfValue(toISOStringValue) ? toISOStringValue.error ? toISOStringValue.error : Object.prototype.hasOwnProperty.call(toISOStringValue, "text") ? toISOStringValue.text : Object.prototype.hasOwnProperty.call(toISOStringValue, "result") ? toISOStringValue.result : Array.isArray(toISOStringValue.richText) ? toISOStringValue.richText.map(function (this: DynamicValue, entryItemSecondary?: DynamicValue) {
     return entryItemSecondary.text || "";
   }).join("") : toISOStringValue.hyperlink ? toISOStringValue.text || toISOStringValue.hyperlink : JSON.stringify(toISOStringValue) : toISOStringValue;
 }
-function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, dataValue?: any, optionValue?: any, inputValue?: any) {
-  var resultRecordSecondary: Record<string, any> = {},
-    resultRecordTertiary: Record<string, any> = {},
-    resultRecordQuaternary: Record<string, any> = {},
-    itemList: any[] = [],
+function btoaResult(this: DynamicValue, recordItemSecondary?: DynamicValue, getImageValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue, inputValue?: DynamicValue) {
+  var resultRecordSecondary: Record<string, DynamicValue> = {},
+    resultRecordTertiary: Record<string, DynamicValue> = {},
+    resultRecordQuaternary: Record<string, DynamicValue> = {},
+    itemList: DynamicValue[] = [],
     numericValue = 0,
     numericValueSecondary = 0;
   recordItemSecondary.eachRow({
     includeEmpty: true
-  }, function (this: any, eachCellValue?: any, itemIndex?: any) {
-    var resultRecordQuinary: Record<string, any> = {};
+  }, function (this: DynamicValue, eachCellValue?: DynamicValue, itemIndex?: DynamicValue) {
+    var resultRecordQuinary: Record<string, DynamicValue> = {};
     eachCellValue.eachCell({
       includeEmpty: true
-    }, function (this: any, recordData?: any, itemIndexSecondary?: any) {
+    }, function (this: DynamicValue, recordData?: DynamicValue, itemIndexSecondary?: DynamicValue) {
       var formulaValue = recordData.formula,
         selectedValueQuaternary = formulaValue ? void 0 === recordData.result ? "" : resolveValue(recordData.result) : resolveValue(recordData.value),
         computedValueSeptenary = getResult(recordData.style, optionValue, inputValue),
-        resultRecordSenary: Record<string, any> = {};
+        resultRecordSenary: Record<string, DynamicValue> = {};
       "" !== selectedValueQuaternary && (resultRecordSenary.v = selectedValueQuaternary);
       void 0 !== computedValueSeptenary && (resultRecordSenary.s = computedValueSeptenary);
       formulaValue && (resultRecordSenary.f = "=".concat(formulaValue));
@@ -142,7 +142,7 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
     });
     Object.keys(resultRecordQuinary).length && (resultRecordSecondary[itemIndex - 1] = resultRecordQuinary);
     var computedValueSenary = getResult(eachCellValue.style, optionValue, inputValue);
-    (eachCellValue.height || eachCellValue.hidden || void 0 !== computedValueSenary) && (resultRecordTertiary[itemIndex - 1] = extendsHelper(extendsHelper(extendsHelper({}, eachCellValue.height ? {
+    (eachCellValue.height || eachCellValue.hidden || void 0 !== computedValueSenary) && (resultRecordTertiary[itemIndex - 1] = mergeRecords(mergeRecords(mergeRecords({}, eachCellValue.height ? {
       h: Math.round(4 * eachCellValue.height / 3)
     } : {}), eachCellValue.hidden ? {
       hd: 1
@@ -154,7 +154,7 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
   for (var numericValueTertiary = 1; numericValueTertiary <= recordItemSecondary.columnCount; numericValueTertiary += 1) {
     var getColumnValue = recordItemSecondary.getColumn(numericValueTertiary),
       computedValueQuinary = getResult(getColumnValue.style, optionValue, inputValue);
-    (getColumnValue.width || getColumnValue.hidden || void 0 !== computedValueQuinary) && (resultRecordQuaternary[numericValueTertiary - 1] = extendsHelper(extendsHelper(extendsHelper({}, getColumnValue.width ? {
+    (getColumnValue.width || getColumnValue.hidden || void 0 !== computedValueQuinary) && (resultRecordQuaternary[numericValueTertiary - 1] = mergeRecords(mergeRecords(mergeRecords({}, getColumnValue.width ? {
       w: Math.round(7 * getColumnValue.width)
     } : {}), getColumnValue.hidden ? {
       hd: 1
@@ -163,8 +163,8 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
     } : {}));
     numericValueSecondary = Math.max(numericValueSecondary, numericValueTertiary);
   }
-  var itemListSecondary: any[] = [];
-  Object.keys(recordItemSecondary._merges || {}).forEach(function (this: any, entryItemTertiary?: any) {
+  var itemListSecondary: DynamicValue[] = [];
+  Object.keys(recordItemSecondary._merges || {}).forEach(function (this: DynamicValue, entryItemTertiary?: DynamicValue) {
     var modelValue = recordItemSecondary._merges[entryItemTertiary].model;
     itemListSecondary.push({
       startRow: modelValue.top - 1,
@@ -177,11 +177,11 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
   });
   var derivedList = "sheet-".concat(dataValue + 1),
     selectedValueTertiary = Array.isArray(recordItemSecondary.views) && recordItemSecondary.views[0] || {};
-  return recordItemSecondary.getImages().forEach(function (this: any, entryItemQuaternary?: any, itemIndexTertiary?: any) {
+  return recordItemSecondary.getImages().forEach(function (this: DynamicValue, entryItemQuaternary?: DynamicValue, itemIndexTertiary?: DynamicValue) {
     var getImageValueSecondary = getImageValue.getImage(Number(entryItemQuaternary.imageId)),
       selectedValueQuinary = getImageValueSecondary && getImageValueSecondary.buffer,
-      selectedValueSenary = getImageValueSecondary && getImageValueSecondary.base64 ? getImageValueSecondary.base64.replace(/^data:image\/[^;]+;base64,/i, "") : selectedValueQuinary ? function (this: any, resultValue?: any) {
-        for (var selectedValueOctonary = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textValue = "", numericValueQuaternary = 0; numericValueQuaternary < selectedValueOctonary.length; numericValueQuaternary += 8192) textValue += String.fromCharCode.apply(String, toConsumableArray(selectedValueOctonary.subarray(numericValueQuaternary, numericValueQuaternary + 8192)));
+      selectedValueSenary = getImageValueSecondary && getImageValueSecondary.base64 ? getImageValueSecondary.base64.replace(/^data:image\/[^;]+;base64,/i, "") : selectedValueQuinary ? function (this: DynamicValue, resultValue?: DynamicValue) {
+        for (var selectedValueOctonary = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textValue = "", numericValueQuaternary = 0; numericValueQuaternary < selectedValueOctonary.length; numericValueQuaternary += 8192) textValue += String.fromCharCode.apply(String, toArray(selectedValueOctonary.subarray(numericValueQuaternary, numericValueQuaternary + 8192)));
         return btoa(textValue);
       }(selectedValueQuinary) : "";
     if (selectedValueSenary && getImageValueSecondary.extension && entryItemQuaternary.range && entryItemQuaternary.range.tl) {
@@ -192,7 +192,7 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
         name: "图片 ".concat(itemIndexTertiary + 1),
         dataUrl: "data:image/".concat("jpg" === getImageValueSecondary.extension ? "jpeg" : getImageValueSecondary.extension, ";base64,").concat(selectedValueSenary),
         sheetId: derivedList,
-        anchor: extendsHelper({
+        anchor: mergeRecords({
           row: Math.max(Number(void 0 !== tlValue.row ? tlValue.row : tlValue.nativeRow) || 0, 0),
           column: Math.max(Number(void 0 !== tlValue.col ? tlValue.col : tlValue.nativeCol) || 0, 0),
           rowSpan: Math.max((Number(void 0 !== selectedValueSeptenary.row ? selectedValueSeptenary.row : selectedValueSeptenary.nativeRow) || 0) - (Number(void 0 !== tlValue.row ? tlValue.row : tlValue.nativeRow) || 0), 1),
@@ -240,13 +240,13 @@ function btoaResult(this: any, recordItemSecondary?: any, getImageValue?: any, d
     images: itemList
   };
 }
-function importExcelTemplate(this: any, cellValue?: any, rowValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+function importExcelTemplate(this: DynamicValue, cellValue?: DynamicValue, rowValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return aResult.apply(this, arguments);
 }
-var aResult: any = function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
-  return aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any, recordItem?: any, itemIndexQuaternary?: any) {
-    var localValue: any, currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any, currentValueSeptenary: any, currentValueOctonary: any, currentValueNonary: any, currentValueDenary: any, currentValueAuxiliary: any, currentValueAlternate: any, currentValueBackup: any;
-    return regeneratorRuntime.a().wrap(function (this: any, prevValue?: any) {
+var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResult = runAsync(getAsyncRuntime().mark(function resolveValueSecondary(this: DynamicValue, recordItem?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
+    var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue;
+    return getAsyncRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           if (recordItem) {
@@ -255,7 +255,7 @@ var aResult: any = function(this: any, _extraArg1?: any, _extraArg2?: any, _extr
           }
           throw new Error("请选择 Excel 文件");
         case 2:
-          return prevValue.next = 4, Promise.resolve().then(function (this: any) {
+          return prevValue.next = 4, Promise.resolve().then(function (this: DynamicValue) {
             return exceljsModule;
           });
         case 4:
@@ -269,12 +269,12 @@ var aResult: any = function(this: any, _extraArg1?: any, _extraArg2?: any, _extr
           }
           throw new Error("Excel 文件中没有工作表");
         case 15:
-          if (currentValueQuaternary = {}, currentValueQuinary = [], currentValueSenary = {}, currentValueSeptenary = new Map(), currentValueOctonary = [], currentValueTertiary.worksheets.forEach(function (this: any, entryItemQuinary?: any, itemIndexQuinary?: any) {
+          if (currentValueQuaternary = {}, currentValueQuinary = [], currentValueSenary = {}, currentValueSeptenary = new Map(), currentValueOctonary = [], currentValueTertiary.worksheets.forEach(function (this: DynamicValue, entryItemQuinary?: DynamicValue, itemIndexQuinary?: DynamicValue) {
             var computedValueOctonary = btoaResult(entryItemQuinary, currentValueTertiary, itemIndexQuinary, currentValueSenary, currentValueSeptenary);
             currentValueQuaternary[computedValueOctonary.sheetId] = computedValueOctonary.sheet;
             currentValueQuinary.push(computedValueOctonary.sheetId);
-            currentValueOctonary.push.apply(currentValueOctonary, toConsumableArray(computedValueOctonary.images));
-          }), !(currentValueOctonary.reduce(function (this: any, accumulator?: any, currentItem?: any) {
+            currentValueOctonary.push.apply(currentValueOctonary, toArray(computedValueOctonary.images));
+          }), !(currentValueOctonary.reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
             return accumulator + String(currentItem.dataUrl || "").length;
           }, 0) > 7340032)) {
             prevValue.next = 24;
@@ -289,7 +289,7 @@ var aResult: any = function(this: any, _extraArg1?: any, _extraArg2?: any, _extr
             9: "A4",
             11: "A5",
             70: "A6"
-          } as Record<string, any>)[Number(currentValueAuxiliary.pageSetup && currentValueAuxiliary.pageSetup.paperSize)] || "A4", currentValueBackup = currentValueAuxiliary.headerFooter || {}, prevValue.abrupt("return", {
+          } as Record<string, DynamicValue>)[Number(currentValueAuxiliary.pageSetup && currentValueAuxiliary.pageSetup.paperSize)] || "A4", currentValueBackup = currentValueAuxiliary.headerFooter || {}, prevValue.abrupt("return", {
             version: 3,
             editor: "univer",
             dataset: "history",
@@ -330,6 +330,6 @@ var aResult: any = function(this: any, _extraArg1?: any, _extraArg2?: any, _extr
       }
     }, resolveValueSecondary);
   })), aResult.apply(this, arguments);
-}
+};
 export default excelTemplateImporterModule;
 export { importExcelTemplate };

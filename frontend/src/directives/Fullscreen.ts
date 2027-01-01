@@ -1,17 +1,27 @@
-// any-boundary: restored decompiled module surface
-import Vue from "vue";
-Vue.directive("fullscreen", {
-  bind(elementNode?: any) {
-    elementNode.__ismFullscreenHandler = () => {
+import type { Directive } from "vue";
+
+interface FullscreenElement extends HTMLElement {
+  __ismFullscreenHandler?: () => void;
+}
+
+export const fullscreenDirective: Directive = {
+  mounted(el) {
+    const node = el as FullscreenElement;
+    node.__ismFullscreenHandler = () => {
       if (!document.fullscreenElement) {
-        elementNode.requestFullscreen && elementNode.requestFullscreen();
+        node.requestFullscreen && node.requestFullscreen();
       } else {
         document.exitFullscreen && document.exitFullscreen();
       }
     };
-    elementNode.addEventListener("dblclick", elementNode.__ismFullscreenHandler);
+    node.addEventListener("dblclick", node.__ismFullscreenHandler);
   },
-  unbind(elementNodeSecondary?: any) {
-    if (elementNodeSecondary.__ismFullscreenHandler) elementNodeSecondary.removeEventListener("dblclick", elementNodeSecondary.__ismFullscreenHandler);
+  unmounted(el) {
+    const node = el as FullscreenElement;
+    if (node.__ismFullscreenHandler) {
+      node.removeEventListener("dblclick", node.__ismFullscreenHandler);
+    }
   }
-});
+};
+
+export default fullscreenDirective;

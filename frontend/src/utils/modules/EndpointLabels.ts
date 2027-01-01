@@ -1,7 +1,7 @@
-// any-boundary: restored decompiled module surface
-import extendsHelper from "@babel/runtime/helpers/esm/extends"; // Recovered webpack module d27a from chunk-413b5da0.
+import type { DynamicValue } from "@/types/dynamic";
+import { mergeRecords } from "@/utils/common/collection"; // Recovered webpack module d27a from chunk-413b5da0.
 // Extracted shared module d27a
-var  endpointBeanstalkdTubesetRecord: any = {
+var endpointBeanstalkdTubesetRecord: DynamicValue = {
     "endpoint/beanstalkdTubeset": "Beanstalkd 管道集",
     "endpoint/grpc/stream": "gRPC 流服务",
     "endpoint/http": "HTTP 服务",
@@ -119,8 +119,8 @@ var  endpointBeanstalkdTubesetRecord: any = {
     "ism/alarmAction": "告警操作",
     "ism/historyStats": "历史数据统计",
     simple_admission: "极简录取规则链"
-  }, 
-  endpointBeanstalkdTubesetRecordSecondary: any = {
+  },
+  endpointBeanstalkdTubesetRecordSecondary: DynamicValue = {
     "endpoint/beanstalkdTubeset": "Beanstalkd Tube Set",
     "endpoint/grpc/stream": "gRPC Stream Server",
     "endpoint/http": "HTTP Server",
@@ -238,8 +238,8 @@ var  endpointBeanstalkdTubesetRecord: any = {
     "ism/alarmAction": "Alarm Action",
     "ism/historyStats": "History Statistics",
     simple_admission: "Simple Admission Rule Chain"
-  }, 
-  computedValue: any = extendsHelper(extendsHelper({}, endpointBeanstalkdTubesetRecord), {}, {
+  },
+  computedValue: DynamicValue = mergeRecords(mergeRecords({}, endpointBeanstalkdTubesetRecord), {}, {
     "endpoint/beanstalkdTubeset": "Beanstalkd 管道集",
     "endpoint/grpc/stream": "gRPC 串流服務",
     "endpoint/http": "HTTP 服務",
@@ -355,13 +355,13 @@ var  endpointBeanstalkdTubesetRecord: any = {
     "ism/dataQuality": "數據質量判斷",
     "ism/alarmAction": "告警操作",
     "ism/historyStats": "歷史數據統計"
-  }), 
-  cNRecord: any = {
+  }),
+  cNRecord: DynamicValue = {
     CN: endpointBeanstalkdTubesetRecord,
     US: endpointBeanstalkdTubesetRecordSecondary,
     HK: computedValue
   };
-function getEndpointLabel(fieldValue?: any, itemValue?: any) {
+function getEndpointLabel(fieldValue?: DynamicValue, itemValue?: DynamicValue) {
   return (cNRecord[fieldValue] || endpointBeanstalkdTubesetRecordSecondary)[itemValue] || "";
 }
 export { getEndpointLabel };

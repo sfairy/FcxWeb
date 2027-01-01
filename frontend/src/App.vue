@@ -1,15 +1,33 @@
 <template>
-  <div id="app">
-    <!-- 全站唯一出口，页面由路由组件渲染 -->
+  <a-config-provider :locale="antdLocale" :theme="themeConfig">
     <router-view />
-  </div>
+  </a-config-provider>
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+<script setup lang="ts">
+import { computed, watchEffect } from "vue";
+import { useI18n } from "vue-i18n";
+import zhCN from "ant-design-vue/es/locale/zh_CN";
+import enUS from "ant-design-vue/es/locale/en_US";
+import dayjs from "dayjs";
+import "dayjs/locale/zh-cn";
+import "dayjs/locale/en";
 
-// any-boundary: restored decompiled component script
-export default defineLooseComponent({
-  name: "app"
+defineOptions({ name: "App" });
+
+const { locale } = useI18n();
+const antdLocale = computed(() => (String(locale.value).startsWith("en") ? enUS : zhCN));
+const themeConfig = {
+  token: {
+    colorPrimary: "#1890ff",
+    borderRadius: 4,
+    fontSize: 14
+  }
+};
+
+watchEffect(() => {
+  const next = String(locale.value || "zh").startsWith("en") ? "en" : "zh-cn";
+  dayjs.locale(next);
 });
 </script>
 

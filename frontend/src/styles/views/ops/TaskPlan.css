@@ -1,70 +1,70 @@
 /* 页面样式：frontend/src/views/ops/TaskPlan.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.week-mode[data-v-2f3c0900] {
+.week-mode {
   overflow: hidden;
   -webkit-filter: invert(80%);
   filter: invert(80%);
 }
-.beauty-scroll[data-v-2f3c0900] {
+.beauty-scroll {
   -ms-overflow-style: none;
   position: relative;
 }
-.beauty-scroll[data-v-2f3c0900]::-webkit-scrollbar {
+.beauty-scroll::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.beauty-scroll[data-v-2f3c0900]::-webkit-scrollbar-thumb {
+.beauty-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.beauty-scroll[data-v-2f3c0900]::-webkit-scrollbar-track {
+.beauty-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-2f3c0900],
-.ant-select-dropdown-menu[data-v-2f3c0900],
-.ant-select-tree[data-v-2f3c0900] {
+.ant-cascader-menu,
+.ant-select-dropdown,
+.ant-select-tree {
   -ms-overflow-style: none;
 }
-.ant-cascader-menu[data-v-2f3c0900]::-webkit-scrollbar,
-.ant-select-dropdown-menu[data-v-2f3c0900]::-webkit-scrollbar,
-.ant-select-tree[data-v-2f3c0900]::-webkit-scrollbar {
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.ant-cascader-menu[data-v-2f3c0900]::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu[data-v-2f3c0900]::-webkit-scrollbar-thumb,
-.ant-select-tree[data-v-2f3c0900]::-webkit-scrollbar-thumb {
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.ant-cascader-menu[data-v-2f3c0900]::-webkit-scrollbar-track,
-.ant-select-dropdown-menu[data-v-2f3c0900]::-webkit-scrollbar-track,
-.ant-select-tree[data-v-2f3c0900]::-webkit-scrollbar-track {
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-2f3c0900]::-webkit-scrollbar-button,
-.ant-select-dropdown-menu[data-v-2f3c0900]::-webkit-scrollbar-button,
-.ant-select-tree[data-v-2f3c0900]::-webkit-scrollbar-button {
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-.split-right[data-v-2f3c0900]:not(:last-child) {
+.split-right:not(:last-child) {
   border-right: 1px solid rgba(98, 98, 98, 0.2);
 }
-.disabled[data-v-2f3c0900] {
+.disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
-#nprogress[data-v-2f3c0900] {
+#nprogress {
   pointer-events: none;
 }
-#nprogress .bar[data-v-2f3c0900] {
+#nprogress .bar {
   background: #13c2c2;
   position: fixed;
   z-index: 1031;
@@ -73,7 +73,7 @@
   width: 100%;
   height: 2px;
 }
-#nprogress .peg[data-v-2f3c0900] {
+#nprogress .peg {
   display: block;
   position: absolute;
   right: 0;
@@ -85,14 +85,14 @@
   -webkit-transform: rotate(3deg) translateY(-4px);
   transform: rotate(3deg) translateY(-4px);
 }
-#nprogress .spinner[data-v-2f3c0900] {
+#nprogress .spinner {
   display: block;
   position: fixed;
   z-index: 1031;
   top: 15px;
   right: 15px;
 }
-#nprogress .spinner-icon[data-v-2f3c0900] {
+#nprogress .spinner-icon {
   width: 18px;
   height: 18px;
   -webkit-box-sizing: border-box;
@@ -104,12 +104,12 @@
   -webkit-animation: nprogress-spinner-2f3c0900 0.4s linear infinite;
   animation: nprogress-spinner-2f3c0900 0.4s linear infinite;
 }
-.nprogress-custom-parent[data-v-2f3c0900] {
+.nprogress-custom-parent {
   overflow: hidden;
   position: relative;
 }
-.nprogress-custom-parent #nprogress .bar[data-v-2f3c0900],
-.nprogress-custom-parent #nprogress .spinner[data-v-2f3c0900] {
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
   position: absolute;
 }
 @-webkit-keyframes nprogress-spinner-2f3c0900 {
@@ -130,44 +130,44 @@
     transform: rotate(1turn);
   }
 }
-[data-v-2f3c0900] .search {
+ .search {
   margin-bottom: 54px;
 }
-[data-v-2f3c0900] .ant-form-item,
-[data-v-2f3c0900] .ant-row .ant-form-item {
+ .ant-form-item,
+ .ant-row .ant-form-item {
   margin-bottom: 1px;
 }
-[data-v-2f3c0900] .fold {
+ .fold {
   width: calc(100% - 216px);
   display: inline-block;
 }
-[data-v-2f3c0900] .operator {
+ .operator {
   margin-bottom: 18px;
 }
 @media screen and (max-width: 900px) {
-  .fold[data-v-2f3c0900] {
+  .fold {
     width: 100%;
   }
 }
-[data-v-2f3c0900] .ant-form-item {
+ .ant-form-item {
   margin-bottom: 10px;
 }
-[data-v-2f3c0900] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   padding: 10px 10px;
   overflow-wrap: break-word;
 }
-[data-v-2f3c0900] .ant-table-tbody > tr > td {
+ .ant-table-tbody > tr > td {
   padding: 7px 5px;
   overflow-wrap: break-word;
 }
-[data-v-2f3c0900] .task-exec-plan-select .ant-select-selection--multiple {
+ .task-exec-plan-select .ant-select-selector--multiple {
   min-height: 32px;
   max-height: 32px;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered {
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered {
   height: 30px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -176,10 +176,10 @@
   scrollbar-width: thin;
   scrollbar-color: #b8c0c8 transparent;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered
   ul {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
@@ -191,10 +191,10 @@
   width: max-content;
   max-width: none;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__choice {
+  .ant-select-selector--multiple
+  .ant-select-selector__choice {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
@@ -206,42 +206,42 @@
   font-size: 13px;
   white-space: nowrap;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__choice__remove {
+  .ant-select-selector--multiple
+  .ant-select-selector__choice__remove {
   margin-left: 2px;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered::-webkit-scrollbar {
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered::-webkit-scrollbar {
   width: 3px;
   height: 3px;
   background: transparent;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered::-webkit-scrollbar-track {
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered::-webkit-scrollbar-track {
   background: transparent;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered::-webkit-scrollbar-thumb {
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered::-webkit-scrollbar-thumb {
   background: #b8c0c8;
   border-radius: 2px;
 }
-[data-v-2f3c0900]
+
   .task-exec-plan-select
-  .ant-select-selection--multiple
-  .ant-select-selection__rendered::-webkit-scrollbar-button {
+  .ant-select-selector--multiple
+  .ant-select-selector__rendered::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-[data-v-2f3c0900] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   color: #909399;
   font-weight: 500;
   text-align: left;

@@ -1,4 +1,5 @@
 <template>
+
 <a-card>
   <div class="hist-query-form">
     <a-form layout="horizontal">
@@ -6,15 +7,15 @@
         <a-row>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" :getPopupContainer="getPopupContainer" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" @change="SelectTreeDevice">
+              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" :getPopupContainer="getPopupContainer" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice" @change="SelectTreeDevice">
               </a-tree-select>
             </a-form-item>
           </a-col>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-select style="width: 100%" :getPopupContainer="getPopupContainer" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
-                <template v-for="(item, index) in frontDataZ">
-                  <a-select-option :value="item.uuid" :key="index">
+              <a-select style="width: 100%" :getPopupContainer="getPopupContainer" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model:value="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+                <template :key="index" v-for="(item, index) in frontDataZ">
+                  <a-select-option :value="item.uuid" >
                     {{ $t(item.name) }}</a-select-option>
                   </template>
                 </a-select>
@@ -22,7 +23,7 @@
             </a-col>
             <a-col :md="8" :sm="24">
               <a-form-item :label="$t('reporting.AlarmHistory.DateType')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-                <a-radio-group v-model="SelectDateType" @change="chargeDateType">
+                <a-radio-group v-model:value="SelectDateType" @change="chargeDateType">
                   <a-radio-button value="Day">
                     {{ $t('reporting.AlarmHistory.DateDayType') }}</a-radio-button>
                     <a-radio-button value="Weekly">
@@ -39,26 +40,26 @@
                     <a-col :md="8" :sm="24">
                       <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
                         <template v-if="'Day'==SelectDateType">
-                          <a-date-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getCalendarContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" @change="onDateChange">
+                          <a-date-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getPopupContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" @change="onDateChange">
                           </a-date-picker>
                         </template>
                         <template v-if="'Month'==SelectDateType">
-                          <a-month-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getCalendarContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" @change="onDateChange">
+                          <a-month-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getPopupContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" @change="onDateChange">
                           </a-month-picker>
                         </template>
                         <template v-if="'Weekly'==SelectDateType">
-                          <a-week-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getCalendarContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" @change="onWeeklyDateChange">
+                          <a-week-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" :getPopupContainer="getPopupContainer" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" @change="onWeeklyDateChange">
                           </a-week-picker>
                         </template>
                         <template v-if="'Diy'==SelectDateType">
-                          <a-range-picker dropdownClassName="data-history-date-picker-dropdown" :getCalendarContainer="getPopupContainer" :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" v-model="DiyDateValue" @change="onCustomDateChange">
+                          <a-range-picker popupClassName="data-history-date-picker-dropdown" :getPopupContainer="getPopupContainer" :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" v-model:value="DiyDateValue" @change="onCustomDateChange">
                           </a-range-picker>
                         </template>
                       </a-form-item>
                     </a-col>
                     <a-col style="margin-left: 10px" :md="getWindowColMd" :sm="24">
                       <a-form-item :label="$t('reporting.AlarmHistory.TimeWindows')" :labelCol="{span:6}" :wrapperCol="{span:10,offset:1}">
-                        <a-input v-model="dataWindows">
+                        <a-input v-model:value="dataWindows">
                         </a-input>
                       </a-form-item>
                     </a-col>
@@ -91,15 +92,10 @@
                   <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('diyReport.QueryLoading')">
                     <template v-if="dataSource.length||messageShowLoad">
                       <a-table :pagination="tablePagination" :columns="columns" :data-source="dataSource" :rowKey="function(value){return value.key;}" :scroll="tableScroll" bo="">
-                        <template v-for="(item, index) in columns">
-                          <template :slot="item.slotName">
-                            <span :key="index">
-                              {{ $t(item.slotName) }}</span>
-                            </template>
-                          </template>
+                        <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                           <template #MainTime="slotScope">
                             <span>
-                              {{ slotScope | formatDate }}</span>
+                              {{formatDate(slotScope)}}</span>
                             </template>
                           </a-table>
                         </template>
@@ -109,15 +105,22 @@
                           </template>
                         </a-spin>
                       </a-card>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { usePopupContainer } from "@/composables/usePopupContainer";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
+import { toArray } from "@/utils/common/collection";
+import { mergeRecords } from "@/utils/common/collection";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import moment from "moment";
@@ -125,391 +128,540 @@ import * as dateTime from "@/utils/modules/DateTime";
 import * as dateRangeUtils from "@/utils/modules/DateRangeUtils";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as popupContainerModule from "@/mixins/PopupContainer";
-const computedValue: any = moment;
-export default defineLooseComponent({
-  mixins: [popupContainerModule.popupContainerMixin],
-  name: "DataHistoryQueryReport",
-  components: {},
-  props: {
-    tablePagination: {
-      type: Object,
-      default: function(this: any) {
-        return {
-          pageSize: 15,
-          showSizeChanger: true,
-          showTotal: function(this: any, itemValue?: any) {
-            return "".concat(itemValue);
-          }
-        };
-      },
-      required: true
-    },
-    fitHeight: {
-      type: Number,
-      default: 0
-    }
-  },
-  computed: {
-    tableScroll: function(this: any) {
-      var selectedValue = this.fitHeight > 0 ? this.fitScrollY : 0;
-      return extendsHelper(extendsHelper({
-        x: "max-content"
-      }, selectedValue > 0 ? {
-        y: selectedValue
-      } : {}), {}, {
-        scrollToFirstRowOnChange: true
-      });
-    },
-    getWindowColMd: function(this: any) {
-      return "Diy" === this.SelectDateType ? 10 : 8;
-    },
-    getWindowInputWidth: function(this: any) {
-      return window.innerWidth < 992 ? "100%" : "Diy" === this.SelectDateType ? "180px" : "100%";
-    }
-  },
-  data: function(this: any) {
-    return {
-      moment: computedValue.a,
-      dataWindows: 30,
-      pagination: {
+import type { DynamicValue } from "@/types/dynamic";
+import { getLocale as __getLocale } from "@/locales";
+defineOptions({ name: "DataHistoryQueryReport" });
+const __propsDecl = defineProps({
+  tablePagination: {
+    type: Object,
+    default: function (this: DynamicValue) {
+      return {
         pageSize: 15,
         showSizeChanger: true,
-        showTotal: null
-      },
-      dataZ: [],
-      valueData: "",
-      treePageSize: 100,
-      scrollPage: 1,
-      frontDataZ: [],
-      fitScrollY: 0,
-      loadExecl: null,
-      isLoadExecl: false,
-      exportName: "",
-      json_fields_cn: {
-        "记录时间": {
-          field: "MainTime",
-          callback: function(this: any, currentValue?: any) {
-            return dateFormat.formatDateTimeValue(currentValue, "yyyy-MM-dd hh:mm:ss");
-          }
+        showTotal: function (this: DynamicValue, itemValue?: DynamicValue) {
+          return "".concat(itemValue);
         }
-      },
-      json_fields_en: {
-        "Record Time": {
-          field: "MainTime",
-          callback: function(this: any, entryValue?: any) {
-            return dateFormat.formatDateTimeValue(entryValue, "yyyy-MM-dd hh:mm:ss");
-          }
-        }
-      },
-      json_fields: {},
-      json_meta: [[{
-        key: "charset",
-        value: "utf-8"
-      }]],
-      SelectDateType: "Day",
-      SelectDevice: [],
-      SelectDateRange: dateTime.formatDateTime(Date.now(), "YYYY-MM-DD"),
-      DiyDateValue: dateRangeUtils.getDayDateRange(),
-      SelectAlarmData: [],
-      deviceTreeData: [],
-      AlarmDataTree: [],
-      form: this.$form.createForm(this),
-      messageShowLoad: false,
-      advanced: true,
-      refIconLoading: false,
-      baseColumns: [{
-        width: "180px",
-        slotName: "reporting.DataHistory.RecordTime",
-        scopedSlots: {
-          customRender: "MainTime",
-          title: "reporting.DataHistory.RecordTime"
-        },
-        dataIndex: "MainTime",
-        fixed: "left",
-        align: "center",
-        customCell: function(this: any) {
-          return {
-            style: {
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis"
-            }
-          };
-        }
-      }],
-      columns: [],
-      dataSource: [],
-      conditionExpress: "",
-      selectedRows: [],
-      rawApiData: [],
-      cacheDeviceNames: [],
-      cacheDataNames: []
-    };
-  },
-  authorize: {
-    deleteRecord: "delete"
-  },
-  mounted: function(this: any) {
-    var componentInstance = this;
-    this.pagination.showTotal = function(this: any, dataValue?: any) {
-      return "".concat(componentInstance.$t("reporting.AlarmHistory.Total"), " ").concat(dataValue, " ").concat(componentInstance.$t("reporting.AlarmHistory.Records"));
-    };
-    this.json_fields = "CN" === this.$i18n.locale ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
-    this.exportName = "".concat(this.$t("reporting.AlarmHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
-    this.fitHeight > 0 && (this.$nextTick(function(this: any) {
-      return componentInstance.updateFitScrollY();
-    }), "undefined" != typeof ResizeObserver && (this._fitResizeObserver = new ResizeObserver(function(this: any) {
-      return componentInstance.updateFitScrollY();
-    }), this.$el && this._fitResizeObserver.observe(this.$el)), window.addEventListener("resize", this.updateFitScrollY));
-  },
-  activated: function(this: any) {
-    this._hasBeenActivated && this.getMonitorTree();
-    this._hasBeenActivated = true;
-  },
-  filters: {
-    formatDate: function(this: any, optionValue?: any) {
-      return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
-    }
-  },
-  created: function(this: any) {
-    this.getMonitorTree();
-    this.columns = toConsumableArray(this.baseColumns);
-  },
-  updated: function(this: any) {
-    this.fitHeight > 0 && this.updateFitScrollY();
-  },
-  beforeDestroy: function(this: any) {
-    this._fitResizeObserver && (this._fitResizeObserver.disconnect(), this._fitResizeObserver = null);
-    window.removeEventListener("resize", this.updateFitScrollY);
-  },
-  watch: {
-    fitHeight: function(this: any) {
-      var componentInstanceSecondary = this;
-      this.$nextTick(function(this: any) {
-        return componentInstanceSecondary.updateFitScrollY();
-      });
-    },
-    "$i18n.locale": function(this: any, inputValue?: any) {
-      this.json_fields = "CN" === inputValue ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
-      this.syncExportFields();
-    }
-  },
-  methods: {
-    formatChartTime: dateTime.formatDateTime,
-    updateFitScrollY: function(this: any) {
-      var componentInstanceTertiary = this;
-      if (this.fitHeight > 0 && this.$el && !this._fitUpdating) {
-        this._fitUpdating = true;
-        this.$nextTick(function(this: any) {
-          componentInstanceTertiary._fitUpdating = false;
-        });
-        var $elValue = this.$el,
-          querySelectorValue = $elValue.querySelector(".hist-query-form"),
-          querySelectorValueSecondary = $elValue.querySelector(".ant-pagination"),
-          querySelectorValueTertiary = $elValue.querySelector(".ant-card-body"),
-          numericValue = 0;
-        if (querySelectorValueTertiary) {
-          var getComputedStyleValue = window.getComputedStyle(querySelectorValueTertiary);
-          numericValue = (parseFloat(getComputedStyleValue.paddingTop) || 0) + (parseFloat(getComputedStyleValue.paddingBottom) || 0);
-        }
-        var selectedValueSecondary = querySelectorValue ? querySelectorValue.offsetHeight : 0,
-          selectedValueTertiary = querySelectorValueSecondary ? querySelectorValueSecondary.offsetHeight : 0,
-          querySelectorValueQuaternary = $elValue.querySelector(".ant-table-thead"),
-          selectedValueQuaternary = querySelectorValueQuaternary ? querySelectorValueQuaternary.offsetHeight : 39,
-          floorValue = Math.floor(this.fitHeight - numericValue - selectedValueSecondary - selectedValueQuaternary - selectedValueTertiary - 14),
-          selectedValueQuinary = floorValue > 40 ? floorValue : 0;
-        selectedValueQuinary !== this.fitScrollY && (this.fitScrollY = selectedValueQuinary);
-      }
-    },
-    getPopupContainer: function(this: any, resultValue?: any) {
-      return this.getUnscaledPopupContainer(resultValue);
-    },
-    chargeDateType: function(this: any, event?: any) {
-      var fieldValue = event.target.value;
-      "Day" === fieldValue ? this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD") : "Weekly" === fieldValue ? this.SelectDateRange = dateRangeUtils.getWeekDateRange() : "Month" === fieldValue ? this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM") : (this.DiyDateValue = dateRangeUtils.getDayDateRange(), this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue));
-    },
-    SelectTreeDevice: function(this: any, cellValue?: any, rowValue?: any, payloadValue?: any) {
-      this.GetDeviceModelDataList();
-    },
-    handleSearch: function(this: any, fieldValueSecondary?: any) {
-      var componentInstanceQuaternary = this;
-      this.valueData = fieldValueSecondary;
-      fieldValueSecondary ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function(this: any, entryItem?: any) {
-        entryItem.name.indexOf(fieldValueSecondary) >= 0 && componentInstanceQuaternary.frontDataZ.push(entryItem);
-      }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
-    },
-    handlePopupScroll: function(this: any, eventInfo?: any) {
-      var targetValue = eventInfo.target,
-        computedValueSecondary = targetValue.scrollHeight - targetValue.scrollTop,
-        clientHeightValue = targetValue.clientHeight;
-      if (computedValueSecondary === 0 && clientHeightValue === 0) this.scrollPage = 1;else {
-        if (computedValueSecondary < clientHeightValue + 5) {
-          this.scrollPage += 1;
-          var minValue = Math.min(this.treePageSize * this.scrollPage, this.dataZ.length),
-            selectedValueSenary = this.valueData ? this.allDataZ.slice(0, minValue) : this.dataZ.slice(0, minValue);
-          this.frontDataZ = selectedValueSenary;
-        }
-      }
-    },
-    handleExport: function(this: any) {
-      var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
-        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-          for (;;) switch (prevValue.prev = prevValue.next) {
-            case 0:
-              return componentInstanceQuinary.isLoadExecl = true, componentInstanceQuinary.loadExecl = componentInstanceQuinary.$message.loading(componentInstanceQuinary.$t("reporting.AlarmHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceQuinary.dataSource, componentInstanceQuinary.json_fields, componentInstanceQuinary.exportName.replace(".xls", ""));
-            case 5:
-              return prevValue.prev = 5, componentInstanceQuinary.$message.destroy(componentInstanceQuinary.loadExecl), componentInstanceQuinary.isLoadExecl = false, prevValue.finish(5);
-            case 9:
-            case "end":
-              return prevValue.stop();
-          }
-        }, resolveValue, null, [[2,, 5, 9]]);
-      }))();
-    },
-    filterOption: function(this: any, toLowerCaseValue?: any, componentOptionsValue?: any) {
-      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
-    },
-    GetDeviceModelDataList: function(this: any, fieldValueTertiary?: any) {
-      var componentInstanceSenary = this;
-      this.AlarmDataTree = [];
-      componentInstanceSenary.dataZ = [];
-      componentInstanceSenary.frontDataZ = [];
-      var selectDeviceRecord: Record<string, any> = {
-        SelectDevice: this.SelectDevice,
-        getType: 2
-      };
-      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function(this: any, response?: any) {
-        response.data.code === 0 && (response.data.list.forEach(function(this: any, entryItemSecondary?: any) {
-          entryItemSecondary.DataList && entryItemSecondary.DataList.length && entryItemSecondary.DataList.forEach(function(this: any, entryItemTertiary?: any) {
-            componentInstanceSenary.dataZ.push(entryItemTertiary);
-            componentInstanceSenary.AlarmDataTree.push(entryItemTertiary);
-          });
-        }), componentInstanceSenary.frontDataZ = componentInstanceSenary.dataZ.slice(0, 100));
-      });
-    },
-    onDateChange: function(this: any, fieldValueQuaternary?: any, fieldValueQuinary?: any) {
-      this.SelectDateRange = fieldValueQuinary;
-    },
-    onCustomDateChange: function(this: any, fieldValueSenary?: any) {
-      this.DiyDateValue = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
-      this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
-    },
-    onWeeklyDateChange: function(this: any, fieldValueSeptenary?: any, fieldValueOctonary?: any) {
-      this.SelectDateRange = fieldValueSeptenary ? dateRangeUtils.getWeekDateRange(fieldValueSeptenary) : [];
-    },
-    getMonitorTree: function(this: any) {
-      var componentInstanceSeptenary = this;
-      this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function(this: any, responseSecondary?: any) {
-        responseSecondary.data.code === 0 && (componentInstanceSeptenary.deviceTreeData = responseSecondary.data.list);
-      });
-    },
-    handleApiData: function(this: any, lengthValue?: any) {
-      if (!lengthValue || !lengthValue.length) return {
-        tableData: [],
-        deviceNames: [],
-        dataNames: []
-      };
-      var normalizedList = Array.from(new Set(lengthValue.flatMap(function(this: any, itemsValue?: any) {
-          return itemsValue.Items.map(function(this: any, entryItemQuaternary?: any) {
-            return entryItemQuaternary.DeviceName;
-          });
-        }))),
-        sortValue = Array.from(new Set(lengthValue.flatMap(function(this: any, itemsValueSecondary?: any) {
-          return itemsValueSecondary.Items.map(function(this: any, entryItemQuinary?: any) {
-            return entryItemQuinary.DataName;
-          });
-        }))).sort(),
-        derivedList = lengthValue.map(function(this: any, entryItemSenary?: any, itemIndex?: any) {
-          var entityRecord: Record<string, any> = {
-            key: "row_".concat(itemIndex, "_").concat(entryItemSenary.MainTime),
-            MainTime: entryItemSenary.MainTime
-          };
-          return normalizedList.forEach(function(this: any, entryItemSeptenary?: any) {
-            sortValue.forEach(function(this: any, entryItemOctonary?: any) {
-              var findValue = entryItemSenary.Items.find(function(this: any, entryItemNonary?: any) {
-                return entryItemNonary.DeviceName === entryItemSeptenary && entryItemNonary.DataName === entryItemOctonary;
-              });
-              entityRecord["".concat(entryItemSeptenary, "_").concat(entryItemOctonary)] = findValue ? findValue.DataValue : "-";
-            });
-          }), entityRecord;
-        });
-      return {
-        tableData: derivedList,
-        deviceNames: normalizedList,
-        dataNames: sortValue
       };
     },
-    generateDynamicColumns: function(this: any, lengthValueSecondary?: any, lengthValueTertiary?: any) {
-      return lengthValueSecondary.length && lengthValueTertiary.length ? lengthValueSecondary.flatMap(function(this: any, fieldValueNonary?: any) {
-        return lengthValueTertiary.map(function(this: any, entryItemDenary?: any) {
-          return {
-            width: "".concat(88 / (lengthValueSecondary.length * lengthValueTertiary.length), "%"),
-            dataIndex: "".concat(fieldValueNonary, "_").concat(entryItemDenary),
-            key: "".concat(fieldValueNonary, "_").concat(entryItemDenary),
-            title: "".concat(fieldValueNonary, "(").concat(entryItemDenary, ")"),
-            ellipsis: true,
-            tooltip: true,
-            sortable: true,
-            align: "center",
-            sortMethod: function(this: any, fieldValueDenary?: any, fieldValueAuxiliary?: any) {
-              return ("-" === fieldValueDenary ? 0 : Number(fieldValueDenary)) - ("-" === fieldValueAuxiliary ? 0 : Number(fieldValueAuxiliary));
-            }
-          };
-        });
-      }) : [];
-    },
-    syncExportFields: function(this: any) {
-      var componentInstanceOctonary = this;
-      if (this.cacheDeviceNames.length && this.cacheDataNames.length) {
-        var computedValueTertiary = "CN" === this.$i18n.locale;
-        this.json_fields = computedValueTertiary ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
-        this.cacheDeviceNames.forEach(function(this: any, entryItemAuxiliary?: any) {
-          componentInstanceOctonary.cacheDataNames.forEach(function(this: any, entryItemAlternate?: any) {
-            var derivedListSecondary = "".concat(entryItemAuxiliary, "_").concat(entryItemAlternate),
-              derivedListTertiary = "".concat(entryItemAuxiliary, "(").concat(entryItemAlternate, ")");
-            componentInstanceOctonary.json_fields[derivedListTertiary] = derivedListSecondary;
-          });
-        });
-      }
-    },
-    QueryHistoryDataList: function(this: any) {
-      var componentInstanceNonary = this;
-      componentInstanceNonary.dataSource = [];
-      componentInstanceNonary.columns = toConsumableArray(componentInstanceNonary.baseColumns);
-      var deviceListRecord: Record<string, any> = {
-        deviceList: this.SelectDevice,
-        dataList: this.SelectAlarmData,
-        dateType: this.SelectDateType,
-        dateRange: "Diy" === this.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue) : this.SelectDateRange,
-        dataWindows: parseInt(this.dataWindows)
-      };
-      "" === deviceListRecord.dateRange || Array.isArray(deviceListRecord.dateRange) && !deviceListRecord.dateRange[0] ? this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError")) : (this.messageShowLoad = true, dataHistoryApi.getDataHistoryReport(deviceListRecord).then(function(this: any, responseTertiary?: any) {
-        if (responseTertiary.data.code === 0) {
-          componentInstanceNonary.rawApiData = responseTertiary.data.list;
-          var handleApiDataValue = componentInstanceNonary.handleApiData(componentInstanceNonary.rawApiData),
-            tableDataValue = handleApiDataValue.tableData,
-            deviceNamesValue = handleApiDataValue.deviceNames,
-            dataNamesValue = handleApiDataValue.dataNames;
-          componentInstanceNonary.cacheDeviceNames = deviceNamesValue;
-          componentInstanceNonary.cacheDataNames = dataNamesValue;
-          componentInstanceNonary.dataSource = tableDataValue;
-          var generateDynamicColumnsValue = componentInstanceNonary.generateDynamicColumns(deviceNamesValue, dataNamesValue);
-          componentInstanceNonary.columns = ([] as any[]).concat(toConsumableArray(componentInstanceNonary.baseColumns), toConsumableArray(generateDynamicColumnsValue));
-          componentInstanceNonary.syncExportFields();
-          componentInstanceNonary.pagination.total = componentInstanceNonary.dataSource.length;
-          componentInstanceNonary.exportName = "".concat(componentInstanceNonary.$t("reporting.DataHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
-        } else componentInstanceNonary.$message.error(responseTertiary.data.msg || componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
-        componentInstanceNonary.messageShowLoad = false;
-      }).catch(function(this: any, fieldValueAlternate?: any) {
-        componentInstanceNonary.messageShowLoad = false;
-        componentInstanceNonary.$message.error(componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
-      }));
-    }
+    required: true
+  },
+  fitHeight: {
+    type: Number,
+    default: 0
   }
 });
-</script>
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const computedValue: DynamicValue = moment;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const { getUnscaledPopupContainer } = usePopupContainer();
+const __form_ref_form = __ref(null);
+const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const tablePagination = __computed(() => __propsDecl["tablePagination"]);
+const fitHeight = __computed(() => __propsDecl["fitHeight"]);
+const __data_moment = __ref(undefined);
+const dataWindows = __ref(undefined);
+const pagination = __ref(undefined);
+const dataZ = __ref(undefined);
+const valueData = __ref(undefined);
+const treePageSize = __ref(undefined);
+const scrollPage = __ref(undefined);
+const frontDataZ = __ref(undefined);
+const fitScrollY = __ref(undefined);
+const loadExecl = __ref(undefined);
+const isLoadExecl = __ref(undefined);
+const exportName = __ref(undefined);
+const json_fields_cn = __ref(undefined);
+const json_fields_en = __ref(undefined);
+const json_fields = __ref(undefined);
+const json_meta = __ref(undefined);
+const SelectDateType = __ref(undefined);
+const SelectDevice = __ref(undefined);
+const SelectDateRange = __ref(undefined);
+const DiyDateValue = __ref(undefined);
+const SelectAlarmData = __ref(undefined);
+const deviceTreeData = __ref(undefined);
+const AlarmDataTree = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const advanced = __ref(undefined);
+const refIconLoading = __ref(undefined);
+const baseColumns = __ref(undefined);
+const columns = __ref(undefined);
+const dataSource = __ref(undefined);
+const conditionExpress = __ref(undefined);
+const selectedRows = __ref(undefined);
+const rawApiData = __ref(undefined);
+const cacheDeviceNames = __ref(undefined);
+const cacheDataNames = __ref(undefined);
+const tableScroll = __computed(function () {
+  var selectedValue = __vm.fitHeight > 0 ? __vm.fitScrollY : 0;
+  return mergeRecords(mergeRecords({
+    x: "max-content"
+  }, selectedValue > 0 ? {
+    y: selectedValue
+  } : {}), {}, {
+    scrollToFirstRowOnChange: true
+  });
+});
+const getWindowColMd = __computed(function () {
+  return "Diy" === __vm.SelectDateType ? 10 : 8;
+});
+const getWindowInputWidth = __computed(function () {
+  return window.innerWidth < 992 ? "100%" : "Diy" === __vm.SelectDateType ? "180px" : "100%";
+});
+const formatChartTime = dateTime.formatDateTime;
+function updateFitScrollY() {
+  var componentInstanceTertiary = __vm;
+  if (__vm.fitHeight > 0 && __vm.$el && !__vm._fitUpdating) {
+    __vm._fitUpdating = true;
+    __nextTick(function () {
+      componentInstanceTertiary._fitUpdating = false;
+    });
+    var $elValue = __vm.$el,
+      querySelectorValue = $elValue.querySelector(".hist-query-form"),
+      querySelectorValueSecondary = $elValue.querySelector(".ant-pagination"),
+      querySelectorValueTertiary = $elValue.querySelector(".ant-card-body"),
+      numericValue = 0;
+    if (querySelectorValueTertiary) {
+      var getComputedStyleValue = window.getComputedStyle(querySelectorValueTertiary);
+      numericValue = (parseFloat(getComputedStyleValue.paddingTop) || 0) + (parseFloat(getComputedStyleValue.paddingBottom) || 0);
+    }
+    var selectedValueSecondary = querySelectorValue ? querySelectorValue.offsetHeight : 0,
+      selectedValueTertiary = querySelectorValueSecondary ? querySelectorValueSecondary.offsetHeight : 0,
+      querySelectorValueQuaternary = $elValue.querySelector(".ant-table-thead"),
+      selectedValueQuaternary = querySelectorValueQuaternary ? querySelectorValueQuaternary.offsetHeight : 39,
+      floorValue = Math.floor(__vm.fitHeight - numericValue - selectedValueSecondary - selectedValueQuaternary - selectedValueTertiary - 14),
+      selectedValueQuinary = floorValue > 40 ? floorValue : 0;
+    selectedValueQuinary !== __vm.fitScrollY && (__vm.fitScrollY = selectedValueQuinary);
+  }
+}
+function getPopupContainer(resultValue) {
+  return getUnscaledPopupContainer(resultValue);
+}
+function chargeDateType(event) {
+  var fieldValue = event.target.value;
+  "Day" === fieldValue ? __vm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD") : "Weekly" === fieldValue ? __vm.SelectDateRange = dateRangeUtils.getWeekDateRange() : "Month" === fieldValue ? __vm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM") : (__vm.DiyDateValue = dateRangeUtils.getDayDateRange(), __vm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue));
+}
+function SelectTreeDevice(cellValue, rowValue, payloadValue) {
+  __vm.GetDeviceModelDataList();
+}
+function handleSearch(fieldValueSecondary) {
+  var componentInstanceQuaternary = __vm;
+  __vm.valueData = fieldValueSecondary;
+  fieldValueSecondary ? (__vm.frontDataZ = [], __vm.scrollPage = 1, __vm.dataZ.forEach(function (entryItem?: DynamicValue) {
+    entryItem.name.indexOf(fieldValueSecondary) >= 0 && componentInstanceQuaternary.frontDataZ.push(entryItem);
+  }), __vm.allDataZ = __vm.frontDataZ, __vm.frontDataZ = __vm.frontDataZ.slice(0, 100)) : __vm.GetDeviceModelDataList();
+}
+function handlePopupScroll(eventInfo) {
+  var targetValue = eventInfo.target,
+    computedValueSecondary = targetValue.scrollHeight - targetValue.scrollTop,
+    clientHeightValue = targetValue.clientHeight;
+  if (computedValueSecondary === 0 && clientHeightValue === 0) __vm.scrollPage = 1;else {
+    if (computedValueSecondary < clientHeightValue + 5) {
+      __vm.scrollPage += 1;
+      var minValue = Math.min(__vm.treePageSize * __vm.scrollPage, __vm.dataZ.length),
+        selectedValueSenary = __vm.valueData ? __vm.allDataZ.slice(0, minValue) : __vm.dataZ.slice(0, minValue);
+      __vm.frontDataZ = selectedValueSenary;
+    }
+  }
+}
+function handleExport() {
+  var componentInstanceQuinary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
+        case 0:
+          return componentInstanceQuinary.isLoadExecl = true, componentInstanceQuinary.loadExecl = __message.loading(componentInstanceQuinary.$t("reporting.AlarmHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceQuinary.dataSource, componentInstanceQuinary.json_fields, componentInstanceQuinary.exportName.replace(".xls", ""));
+        case 5:
+          return prevValue.prev = 5, __message.destroy(componentInstanceQuinary.loadExecl), componentInstanceQuinary.isLoadExecl = false, prevValue.finish(5);
+        case 9:
+        case "end":
+          return prevValue.stop();
+      }
+    }, resolveValue, null, [[2,, 5, 9]]);
+  }))();
+}
+function filterOption(toLowerCaseValue, componentOptionsValue) {
+  return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
+}
+function GetDeviceModelDataList(fieldValueTertiary) {
+  var componentInstanceSenary = __vm;
+  __vm.AlarmDataTree = [];
+  componentInstanceSenary.dataZ = [];
+  componentInstanceSenary.frontDataZ = [];
+  var selectDeviceRecord: Record<string, DynamicValue> = {
+    SelectDevice: __vm.SelectDevice,
+    getType: 2
+  };
+  monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response?: DynamicValue) {
+    response.data.code === 0 && (response.data.list.forEach(function (entryItemSecondary?: DynamicValue) {
+      entryItemSecondary.DataList && entryItemSecondary.DataList.length && entryItemSecondary.DataList.forEach(function (entryItemTertiary?: DynamicValue) {
+        componentInstanceSenary.dataZ.push(entryItemTertiary);
+        componentInstanceSenary.AlarmDataTree.push(entryItemTertiary);
+      });
+    }), componentInstanceSenary.frontDataZ = componentInstanceSenary.dataZ.slice(0, 100));
+  });
+}
+function onDateChange(fieldValueQuaternary, fieldValueQuinary) {
+  __vm.SelectDateRange = fieldValueQuinary;
+}
+function onCustomDateChange(fieldValueSenary) {
+  __vm.DiyDateValue = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
+  __vm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue);
+}
+function onWeeklyDateChange(fieldValueSeptenary, fieldValueOctonary) {
+  __vm.SelectDateRange = fieldValueSeptenary ? dateRangeUtils.getWeekDateRange(fieldValueSeptenary) : [];
+}
+function getMonitorTree() {
+  var componentInstanceSeptenary = __vm;
+  __vm.deviceTreeData = [];
+  monitorApi.monitorTree().then(function (responseSecondary?: DynamicValue) {
+    responseSecondary.data.code === 0 && (componentInstanceSeptenary.deviceTreeData = responseSecondary.data.list);
+  });
+}
+function handleApiData(lengthValue) {
+  if (!lengthValue || !lengthValue.length) return {
+    tableData: [],
+    deviceNames: [],
+    dataNames: []
+  };
+  var normalizedList = Array.from(new Set(lengthValue.flatMap(function (itemsValue?: DynamicValue) {
+      return itemsValue.Items.map(function (entryItemQuaternary?: DynamicValue) {
+        return entryItemQuaternary.DeviceName;
+      });
+    }))),
+    sortValue = Array.from(new Set(lengthValue.flatMap(function (itemsValueSecondary?: DynamicValue) {
+      return itemsValueSecondary.Items.map(function (entryItemQuinary?: DynamicValue) {
+        return entryItemQuinary.DataName;
+      });
+    }))).sort(),
+    derivedList = lengthValue.map(function (entryItemSenary?: DynamicValue, itemIndex?: DynamicValue) {
+      var entityRecord: Record<string, DynamicValue> = {
+        key: "row_".concat(itemIndex, "_").concat(entryItemSenary.MainTime),
+        MainTime: entryItemSenary.MainTime
+      };
+      return normalizedList.forEach(function (entryItemSeptenary?: DynamicValue) {
+        sortValue.forEach(function (entryItemOctonary?: DynamicValue) {
+          var findValue = entryItemSenary.Items.find(function (entryItemNonary?: DynamicValue) {
+            return entryItemNonary.DeviceName === entryItemSeptenary && entryItemNonary.DataName === entryItemOctonary;
+          });
+          entityRecord["".concat(entryItemSeptenary, "_").concat(entryItemOctonary)] = findValue ? findValue.DataValue : "-";
+        });
+      }), entityRecord;
+    });
+  return {
+    tableData: derivedList,
+    deviceNames: normalizedList,
+    dataNames: sortValue
+  };
+}
+function generateDynamicColumns(lengthValueSecondary, lengthValueTertiary) {
+  return lengthValueSecondary.length && lengthValueTertiary.length ? lengthValueSecondary.flatMap(function (fieldValueNonary?: DynamicValue) {
+    return lengthValueTertiary.map(function (entryItemDenary?: DynamicValue) {
+      return {
+        width: "".concat(88 / (lengthValueSecondary.length * lengthValueTertiary.length), "%"),
+        dataIndex: "".concat(fieldValueNonary, "_").concat(entryItemDenary),
+        key: "".concat(fieldValueNonary, "_").concat(entryItemDenary),
+        title: "".concat(fieldValueNonary, "(").concat(entryItemDenary, ")"),
+        ellipsis: true,
+        tooltip: true,
+        sortable: true,
+        align: "center",
+        sortMethod: function (fieldValueDenary?: DynamicValue, fieldValueAuxiliary?: DynamicValue) {
+          return ("-" === fieldValueDenary ? 0 : Number(fieldValueDenary)) - ("-" === fieldValueAuxiliary ? 0 : Number(fieldValueAuxiliary));
+        }
+      };
+    });
+  }) : [];
+}
+function syncExportFields() {
+  var componentInstanceOctonary = __vm;
+  if (__vm.cacheDeviceNames.length && __vm.cacheDataNames.length) {
+    var computedValueTertiary = "CN" === __getLocale();
+    __vm.json_fields = computedValueTertiary ? mergeRecords({}, __vm.json_fields_cn) : mergeRecords({}, __vm.json_fields_en);
+    __vm.cacheDeviceNames.forEach(function (entryItemAuxiliary?: DynamicValue) {
+      componentInstanceOctonary.cacheDataNames.forEach(function (entryItemAlternate?: DynamicValue) {
+        var derivedListSecondary = "".concat(entryItemAuxiliary, "_").concat(entryItemAlternate),
+          derivedListTertiary = "".concat(entryItemAuxiliary, "(").concat(entryItemAlternate, ")");
+        componentInstanceOctonary.json_fields[derivedListTertiary] = derivedListSecondary;
+      });
+    });
+  }
+}
+function QueryHistoryDataList() {
+  var componentInstanceNonary = __vm;
+  componentInstanceNonary.dataSource = [];
+  componentInstanceNonary.columns = toArray(componentInstanceNonary.baseColumns);
+  var deviceListRecord: Record<string, DynamicValue> = {
+    deviceList: __vm.SelectDevice,
+    dataList: __vm.SelectAlarmData,
+    dateType: __vm.SelectDateType,
+    dateRange: "Diy" === __vm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue) : __vm.SelectDateRange,
+    dataWindows: parseInt(__vm.dataWindows)
+  };
+  "" === deviceListRecord.dateRange || Array.isArray(deviceListRecord.dateRange) && !deviceListRecord.dateRange[0] ? __message.error(__vm.$t("reporting.AlarmHistory.SelectDateError")) : (__vm.messageShowLoad = true, dataHistoryApi.getDataHistoryReport(deviceListRecord).then(function (responseTertiary?: DynamicValue) {
+    if (responseTertiary.data.code === 0) {
+      componentInstanceNonary.rawApiData = responseTertiary.data.list;
+      var handleApiDataValue = componentInstanceNonary.handleApiData(componentInstanceNonary.rawApiData),
+        tableDataValue = handleApiDataValue.tableData,
+        deviceNamesValue = handleApiDataValue.deviceNames,
+        dataNamesValue = handleApiDataValue.dataNames;
+      componentInstanceNonary.cacheDeviceNames = deviceNamesValue;
+      componentInstanceNonary.cacheDataNames = dataNamesValue;
+      componentInstanceNonary.dataSource = tableDataValue;
+      var generateDynamicColumnsValue = componentInstanceNonary.generateDynamicColumns(deviceNamesValue, dataNamesValue);
+      componentInstanceNonary.columns = ([] as DynamicValue[]).concat(toArray(componentInstanceNonary.baseColumns), toArray(generateDynamicColumnsValue));
+      componentInstanceNonary.syncExportFields();
+      componentInstanceNonary.pagination.total = componentInstanceNonary.dataSource.length;
+      componentInstanceNonary.exportName = "".concat(componentInstanceNonary.$t("reporting.DataHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
+    } else __message.error(responseTertiary.data.msg || componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
+    componentInstanceNonary.messageShowLoad = false;
+  }).catch(function (fieldValueAlternate?: DynamicValue) {
+    componentInstanceNonary.messageShowLoad = false;
+    __message.error(componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
+  }));
+}
+function formatDate(optionValue) {
+  return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
+}
+const __state: Record<string, DynamicValue> = {
+  get tablePagination() {return tablePagination.value;},
+  get fitHeight() {return fitHeight.value;},
+  get moment() {return __data_moment.value;},
+  set moment(v: DynamicValue) {__data_moment.value = v;},
+  get dataWindows() {return dataWindows.value;},
+  set dataWindows(v: DynamicValue) {dataWindows.value = v;},
+  get pagination() {return pagination.value;},
+  set pagination(v: DynamicValue) {pagination.value = v;},
+  get dataZ() {return dataZ.value;},
+  set dataZ(v: DynamicValue) {dataZ.value = v;},
+  get valueData() {return valueData.value;},
+  set valueData(v: DynamicValue) {valueData.value = v;},
+  get treePageSize() {return treePageSize.value;},
+  set treePageSize(v: DynamicValue) {treePageSize.value = v;},
+  get scrollPage() {return scrollPage.value;},
+  set scrollPage(v: DynamicValue) {scrollPage.value = v;},
+  get frontDataZ() {return frontDataZ.value;},
+  set frontDataZ(v: DynamicValue) {frontDataZ.value = v;},
+  get fitScrollY() {return fitScrollY.value;},
+  set fitScrollY(v: DynamicValue) {fitScrollY.value = v;},
+  get loadExecl() {return loadExecl.value;},
+  set loadExecl(v: DynamicValue) {loadExecl.value = v;},
+  get isLoadExecl() {return isLoadExecl.value;},
+  set isLoadExecl(v: DynamicValue) {isLoadExecl.value = v;},
+  get exportName() {return exportName.value;},
+  set exportName(v: DynamicValue) {exportName.value = v;},
+  get json_fields_cn() {return json_fields_cn.value;},
+  set json_fields_cn(v: DynamicValue) {json_fields_cn.value = v;},
+  get json_fields_en() {return json_fields_en.value;},
+  set json_fields_en(v: DynamicValue) {json_fields_en.value = v;},
+  get json_fields() {return json_fields.value;},
+  set json_fields(v: DynamicValue) {json_fields.value = v;},
+  get json_meta() {return json_meta.value;},
+  set json_meta(v: DynamicValue) {json_meta.value = v;},
+  get SelectDateType() {return SelectDateType.value;},
+  set SelectDateType(v: DynamicValue) {SelectDateType.value = v;},
+  get SelectDevice() {return SelectDevice.value;},
+  set SelectDevice(v: DynamicValue) {SelectDevice.value = v;},
+  get SelectDateRange() {return SelectDateRange.value;},
+  set SelectDateRange(v: DynamicValue) {SelectDateRange.value = v;},
+  get DiyDateValue() {return DiyDateValue.value;},
+  set DiyDateValue(v: DynamicValue) {DiyDateValue.value = v;},
+  get SelectAlarmData() {return SelectAlarmData.value;},
+  set SelectAlarmData(v: DynamicValue) {SelectAlarmData.value = v;},
+  get deviceTreeData() {return deviceTreeData.value;},
+  set deviceTreeData(v: DynamicValue) {deviceTreeData.value = v;},
+  get AlarmDataTree() {return AlarmDataTree.value;},
+  set AlarmDataTree(v: DynamicValue) {AlarmDataTree.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get advanced() {return advanced.value;},
+  set advanced(v: DynamicValue) {advanced.value = v;},
+  get refIconLoading() {return refIconLoading.value;},
+  set refIconLoading(v: DynamicValue) {refIconLoading.value = v;},
+  get baseColumns() {return baseColumns.value;},
+  set baseColumns(v: DynamicValue) {baseColumns.value = v;},
+  get columns() {return columns.value;},
+  set columns(v: DynamicValue) {columns.value = v;},
+  get dataSource() {return dataSource.value;},
+  set dataSource(v: DynamicValue) {dataSource.value = v;},
+  get conditionExpress() {return conditionExpress.value;},
+  set conditionExpress(v: DynamicValue) {conditionExpress.value = v;},
+  get selectedRows() {return selectedRows.value;},
+  set selectedRows(v: DynamicValue) {selectedRows.value = v;},
+  get rawApiData() {return rawApiData.value;},
+  set rawApiData(v: DynamicValue) {rawApiData.value = v;},
+  get cacheDeviceNames() {return cacheDeviceNames.value;},
+  set cacheDeviceNames(v: DynamicValue) {cacheDeviceNames.value = v;},
+  get cacheDataNames() {return cacheDataNames.value;},
+  set cacheDataNames(v: DynamicValue) {cacheDataNames.value = v;},
+  get form() {return form;},
+  get tableScroll() {return tableScroll.value;},
+  get getWindowColMd() {return getWindowColMd.value;},
+  get getWindowInputWidth() {return getWindowInputWidth.value;},
+  formatChartTime: formatChartTime,
+  updateFitScrollY: updateFitScrollY,
+  getPopupContainer: getPopupContainer,
+  chargeDateType: chargeDateType,
+  SelectTreeDevice: SelectTreeDevice,
+  handleSearch: handleSearch,
+  handlePopupScroll: handlePopupScroll,
+  handleExport: handleExport,
+  filterOption: filterOption,
+  GetDeviceModelDataList: GetDeviceModelDataList,
+  onDateChange: onDateChange,
+  onCustomDateChange: onCustomDateChange,
+  onWeeklyDateChange: onWeeklyDateChange,
+  getMonitorTree: getMonitorTree,
+  handleApiData: handleApiData,
+  generateDynamicColumns: generateDynamicColumns,
+  syncExportFields: syncExportFields,
+  QueryHistoryDataList: QueryHistoryDataList,
+  formatDate: formatDate
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
+  }
+});
+__data_moment.value = computedValue;
+dataWindows.value = 30;
+pagination.value = {
+  pageSize: 15,
+  showSizeChanger: true,
+  showTotal: null
+};
+dataZ.value = [];
+valueData.value = "";
+treePageSize.value = 100;
+scrollPage.value = 1;
+frontDataZ.value = [];
+fitScrollY.value = 0;
+loadExecl.value = null;
+isLoadExecl.value = false;
+exportName.value = "";
+json_fields_cn.value = {
+  "记录时间": {
+    field: "MainTime",
+    callback: function (currentValue?: DynamicValue) {
+      return dateFormat.formatDateTimeValue(currentValue, "yyyy-MM-dd hh:mm:ss");
+    }
+  }
+};
+json_fields_en.value = {
+  "Record Time": {
+    field: "MainTime",
+    callback: function (entryValue?: DynamicValue) {
+      return dateFormat.formatDateTimeValue(entryValue, "yyyy-MM-dd hh:mm:ss");
+    }
+  }
+};
+json_fields.value = {};
+json_meta.value = [[{
+  key: "charset",
+  value: "utf-8"
+}]];
+SelectDateType.value = "Day";
+SelectDevice.value = [];
+SelectDateRange.value = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD");
+DiyDateValue.value = dateRangeUtils.getDayDateRange();
+SelectAlarmData.value = [];
+deviceTreeData.value = [];
+AlarmDataTree.value = [];
+messageShowLoad.value = false;
+advanced.value = true;
+refIconLoading.value = false;
+baseColumns.value = [{
+  width: "180px",
+  slotName: "reporting.DataHistory.RecordTime",
+  scopedSlots: {
+    customRender: "MainTime",
+    title: "reporting.DataHistory.RecordTime"
+  },
+  dataIndex: "MainTime",
+  fixed: "left",
+  align: "center",
+  customCell: function () {
+    return {
+      style: {
+        whiteSpace: "nowrap",
+        overflow: "hidden",
+        textOverflow: "ellipsis"
+      }
+    };
+  }
+}];
+columns.value = [];
+dataSource.value = [];
+conditionExpress.value = "";
+selectedRows.value = [];
+rawApiData.value = [];
+cacheDeviceNames.value = [];
+cacheDataNames.value = [];
+__watch(() => __vm["fitHeight"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  var componentInstanceSecondary = __vm;
+  __nextTick(function () {
+    return componentInstanceSecondary.updateFitScrollY();
+  });
+});
+__watch(() => __locale.value, function (newValue: DynamicValue, oldValue: DynamicValue) {
+  __vm.json_fields = "CN" === inputValue ? mergeRecords({}, __vm.json_fields_cn) : mergeRecords({}, __vm.json_fields_en);
+  __vm.syncExportFields();
+});
+__onMounted(function () {
+  var componentInstance = __vm;
+  __vm.pagination.showTotal = function (dataValue?: DynamicValue) {
+    return "".concat(componentInstance.$t("reporting.AlarmHistory.Total"), " ").concat(dataValue, " ").concat(componentInstance.$t("reporting.AlarmHistory.Records"));
+  };
+  __vm.json_fields = "CN" === __getLocale() ? mergeRecords({}, __vm.json_fields_cn) : mergeRecords({}, __vm.json_fields_en);
+  __vm.exportName = "".concat(__vm.$t("reporting.AlarmHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
+  __vm.fitHeight > 0 && (__nextTick(function () {
+    return componentInstance.updateFitScrollY();
+  }), "undefined" != typeof ResizeObserver && (__vm._fitResizeObserver = new ResizeObserver(function () {
+    return componentInstance.updateFitScrollY();
+  }), __vm.$el && __vm._fitResizeObserver.observe(__vm.$el)), window.addEventListener("resize", __vm.updateFitScrollY));
+});
+__onActivated(function () {
+  __vm._hasBeenActivated && __vm.getMonitorTree();
+  __vm._hasBeenActivated = true;
+});
+__onBeforeUnmount(function () {
+  __vm._fitResizeObserver && (__vm._fitResizeObserver.disconnect(), __vm._fitResizeObserver = null);
+  window.removeEventListener("resize", __vm.updateFitScrollY);
+});
+__onUpdated(function () {
+  __vm.fitHeight > 0 && __vm.updateFitScrollY();
+});
+(() => {
+  __vm.getMonitorTree();
+  __vm.columns = toArray(__vm.baseColumns);
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/reporting/DataHistoryReport.css"></style>
-

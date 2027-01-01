@@ -1,22 +1,23 @@
 <template>
+
 <div class="help-page" :class="{'standalone-help':standaloneHelp}">
   <header class="help-header">
     <a-button icon="arrow-left" @click="closeHelp">
       {{ $t('FlowHelp.back') }}</a-button>
       <strong>
         {{ $t('FlowHelp.title') }}</strong>
-        <a-input class="help-search" allow-clear="" :placeholder="$t('FlowHelp.search')" v-model="keyword">
-          <a-icon type="search" slot="prefix">
-          </a-icon>
+        <a-input class="help-search" allow-clear="" :placeholder="$t('FlowHelp.search')" v-model:value="keyword">
+          <template #prefix><AppIcon name="search" >
+          </AppIcon></template>
         </a-input>
       </header>
       <div class="help-body">
         <nav class="help-nav">
-          <template v-for="item in groups">
-            <div class="nav-title" :key="''.concat(item.category,'-title')">
+          <template :key="''.concat(item.category,'-title')" v-for="item in groups">
+            <div class="nav-title" >
               {{ categoryName(item.category) }}</div>
-              <template v-for="item in item.components">
-                <button class="nav-item" :class="{active:selected&amp;&amp;selected.type===item.type}" :key="item.type" @click="(event) => { selected=item; }">
+              <template :key="item.type" v-for="item in item.components">
+                <button class="nav-item" :class="{active:selected&amp;&amp;selected.type===item.type}"  @click="(event) => { selected=item; }">
                   <span>
                     {{ componentName(item) }}</span>
                   </button>
@@ -88,8 +89,8 @@
                                               <h2>
                                                 {{ $t('FlowHelp.relations') }}</h2>
                                                 <div class="relations">
-                                                  <template v-for="item in relations(selected)">
-                                                    <a-tag color="blue" :key="item">
+                                                  <template :key="item" v-for="item in relations(selected)">
+                                                    <a-tag color="blue" >
                                                       {{ relationText(selected,item) }}</a-tag>
                                                     </template>
                                                   </div>
@@ -97,8 +98,8 @@
                                                     {{ $t('FlowHelp.relationHint') }}</p>
                                                     <template v-if="componentGuide">
                                                       <dl class="relation-detail">
-                                                        <template v-for="item in componentGuide.relations">
-                                                          <div :key="item.name">
+                                                        <template :key="item.name" v-for="item in componentGuide.relations">
+                                                          <div >
                                                             <dt>
                                                               <code>
                                                                 {{ item.name }}</code>
@@ -158,19 +159,30 @@
                                                                           </template>
                                                                         </div>
                                                                       </div>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import typeofValue from "@babel/runtime/helpers/esm/typeof";
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
-import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { typeOfValue } from "@/utils/common/collection";
+import { getAsyncRuntime } from "@/utils/common/async-state";
+import { runAsync } from "@/utils/common/async-runner";
+import { mergeRecords } from "@/utils/common/collection";
 import * as flowApi from "@/api/services/FlowApi";
 import * as endpointLabels from "@/utils/modules/EndpointLabels";
 import * as endpointI18nMessages from "@/utils/modules/EndpointI18nMessages";
-var delayRecord: Record<string, any> = {
+import type { DynamicValue } from "@/types/dynamic";
+import { getLocale as __getLocale } from "@/locales";
+defineOptions({ name: "FlowHelp" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+var delayRecord: Record<string, DynamicValue> = {
     delay: ["延迟消息后再继续执行，适合等待设备响应或流程节流。", "设置延迟时间和最大等待消息数；延迟结束后从 Success 关系继续。", "延迟会占用待处理队列，不要设置过大的等待数量。"],
     exec: ["在服务器上执行受控命令。", "配置允许执行的命令及参数，仅用于可信的运维流程。", "高风险组件。命令权限和白名单必须由管理员严格限制。"],
     fetchNodeOutput: ["获取指定节点最近一次输出，供后续节点复用。", "填写目标节点 ID，并决定找不到输出时是否使用当前消息。", "目标节点必须已经执行，否则可能只能取得当前消息或空结果。"],
@@ -225,7 +237,7 @@ var delayRecord: Record<string, any> = {
     "ism/alarmAction": ["对指定告警数据点执行清除、屏蔽或取消屏蔽。", "选择设备和告警数据点，再选择操作类型。", "目标不存在走 NotFound；数据库操作失败走 Failure，成功走 Success。"],
     "ism/historyStats": ["直接计算多个数据点历史数值的统计结果。", "选择数据点并设置回看分钟数和最大记录数。", "每个点输出 count、min、max、sum、average、first、last；没有数值记录走 Empty。"]
   },
-  deviceUuidRecord: Record<string, any> = {
+  deviceUuidRecord: Record<string, DynamicValue> = {
     deviceUuid: "device-001",
     deviceName: "Cooling unit",
     dataUuid: "temperature-uuid",
@@ -259,7 +271,7 @@ var delayRecord: Record<string, any> = {
     complete: true,
     updatedAt: 1784606400000
   },
-  itemList: any[] = [{
+  itemList: DynamicValue[] = [{
     name: "Success",
     CN: "所有已选数据点都至少收到一次数据后，输出完整的最新值快照；之后任一点更新都会再次输出。",
     US: "Emits a complete latest-value snapshot after every selected point has reported once; every later update emits again.",
@@ -275,7 +287,7 @@ var delayRecord: Record<string, any> = {
     US: "The input is not JSON, dataUuid/value is missing, or the point is not in the upstream selection.",
     HK: "輸入不是 JSON、缺少 dataUuid/value，或數據點不在上游選擇列表中。"
   }],
-  itemListSecondary: any[] = [{
+  itemListSecondary: DynamicValue[] = [{
     name: "deviceUuid / deviceName",
     type: "string",
     CN: "当前设备的 UUID 和名称。",
@@ -342,7 +354,7 @@ var delayRecord: Record<string, any> = {
     US: "UUID metadata for the point that triggered this update.",
     HK: "本次觸發更新的數據點 UUID 元數據。"
   }],
-  cNRecord: Record<string, any> = {
+  cNRecord: Record<string, DynamicValue> = {
     CN: {
       purpose: "汇总同一设备的多个实时数据点，输出一份包含各点最新值的完整快照。",
       usage: "在设备数据输入中选择多个点，将 Success 连接到聚合节点，再把聚合节点的 Success 连接到条件判断或输出节点。",
@@ -371,344 +383,398 @@ var delayRecord: Record<string, any> = {
       conditions: "msg.values[\"temperature-uuid\"] > 50 && msg.values[\"pressure-uuid\"] > 1.2\n\n// 名稱唯一時也可以使用：\nmsg.byName[\"Temperature\"] > 50 && msg.byName[\"Pressure\"] > 1.2"
     }
   };
-export default defineLooseComponent({
-  name: "FlowHelp",
-  data: function(this: any) {
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const components = __ref(undefined);
+const selected = __ref(undefined);
+const keyword = __ref(undefined);
+const standaloneHelp = __computed(function () {
+  return __vm.$route && "FlowDesignerHelp" === __vm.$route.name;
+});
+const fieldColumns = __computed(function () {
+  return [{
+    title: __vm.$t("FlowHelp.fieldName"),
+    dataIndex: "name",
+    width: 180
+  }, {
+    title: __vm.$t("FlowHelp.fieldDescription"),
+    dataIndex: "label",
+    scopedSlots: {
+      customRender: "label"
+    }
+  }, {
+    title: __vm.$t("FlowHelp.fieldType"),
+    dataIndex: "type",
+    width: 150
+  }, {
+    title: __vm.$t("FlowHelp.fieldRequired"),
+    dataIndex: "required",
+    width: 80,
+    scopedSlots: {
+      customRender: "required"
+    }
+  }, {
+    title: __vm.$t("FlowHelp.fieldDefault"),
+    dataIndex: "defaultValue",
+    width: 160,
+    scopedSlots: {
+      customRender: "defaultValue"
+    }
+  }];
+});
+const outputColumns = __computed(function () {
+  return [{
+    title: __vm.$t("FlowHelp.outputField"),
+    dataIndex: "name",
+    width: 250
+  }, {
+    title: __vm.$t("FlowHelp.outputType"),
+    dataIndex: "type",
+    width: 160
+  }, {
+    title: __vm.$t("FlowHelp.outputDescription"),
+    dataIndex: "description"
+  }];
+});
+const componentGuide = __computed(function () {
+  return __vm.guideFor(__vm.selected);
+});
+const aggregateOutputExample = __computed(function () {
+  return JSON.stringify(deviceUuidRecord, null, 2);
+});
+const groups = __computed(function () {
+  var componentInstance = __vm,
+    normalizedText = __vm.keyword.trim().toLowerCase(),
+    resultRecord: Record<string, DynamicValue> = {};
+  return __vm.components.filter(function (entryItem?: DynamicValue) {
+    return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
+  }).forEach(function (entryItemSecondary?: DynamicValue) {
+    (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
+  }), Object.keys(resultRecord).map(function (entryItemTertiary?: DynamicValue) {
     return {
-      components: [],
-      selected: null,
-      keyword: ""
+      category: entryItemTertiary,
+      components: resultRecord[entryItemTertiary]
     };
-  },
-  computed: {
-    standaloneHelp: function(this: any) {
-      return this.$route && "FlowDesignerHelp" === this.$route.name;
-    },
-    fieldColumns: function(this: any) {
-      return [{
-        title: this.$t("FlowHelp.fieldName"),
-        dataIndex: "name",
-        width: 180
-      }, {
-        title: this.$t("FlowHelp.fieldDescription"),
-        dataIndex: "label",
-        scopedSlots: {
-          customRender: "label"
-        }
-      }, {
-        title: this.$t("FlowHelp.fieldType"),
-        dataIndex: "type",
-        width: 150
-      }, {
-        title: this.$t("FlowHelp.fieldRequired"),
-        dataIndex: "required",
-        width: 80,
-        scopedSlots: {
-          customRender: "required"
-        }
-      }, {
-        title: this.$t("FlowHelp.fieldDefault"),
-        dataIndex: "defaultValue",
-        width: 160,
-        scopedSlots: {
-          customRender: "defaultValue"
-        }
-      }];
-    },
-    outputColumns: function(this: any) {
-      return [{
-        title: this.$t("FlowHelp.outputField"),
-        dataIndex: "name",
-        width: 250
-      }, {
-        title: this.$t("FlowHelp.outputType"),
-        dataIndex: "type",
-        width: 160
-      }, {
-        title: this.$t("FlowHelp.outputDescription"),
-        dataIndex: "description"
-      }];
-    },
-    componentGuide: function(this: any) {
-      return this.guideFor(this.selected);
-    },
-    aggregateOutputExample: function(this: any) {
-      return JSON.stringify(deviceUuidRecord, null, 2);
-    },
-    groups: function(this: any) {
-      var componentInstance = this,
-        normalizedText = this.keyword.trim().toLowerCase(),
-        resultRecord: Record<string, any> = {};
-      return this.components.filter(function(this: any, entryItem?: any) {
-        return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
-      }).forEach(function(this: any, entryItemSecondary?: any) {
-        (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
-      }), Object.keys(resultRecord).map(function(this: any, entryItemTertiary?: any) {
-        return {
-          category: entryItemTertiary,
-          components: resultRecord[entryItemTertiary]
-        };
-      });
-    }
-  },
-  mounted: function(this: any) {
-    var componentInstanceSecondary = this;
-    return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
-      var localValue: any, currentValueSecondary: any;
-      return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
-        for (;;) switch (prevValue.prev = prevValue.next) {
-          case 0:
-            return prevValue.next = 2, flowApi.flowComponents();
-          case 2:
-            localValue = prevValue.sent;
-            componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
-            currentValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
-            componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function(this: any, entryItemQuaternary?: any) {
-              return entryItemQuaternary.type === currentValueSecondary;
-            }) || componentInstanceSecondary.components[0] || null;
-          case 6:
-          case "end":
-            return prevValue.stop();
-        }
-      }, resolveValue);
-    }))();
-  },
-  methods: {
-    closeHelp: function(this: any) {
-      this.standaloneHelp && window.opener && !window.opener.closed ? window.close() : this.standaloneHelp ? this.$router.push({
-        name: "FlowManager"
-      }) : this.$router.back();
-    },
-    componentName: function(this: any, recordItemSecondary?: any) {
-      var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, recordItemSecondary.type);
-      if (getEndpointLabelValue) return getEndpointLabelValue;
-      if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, recordItemSecondary.labelCn, recordItemSecondary.label);
-      var derivedList = "FlowManager.components.".concat(recordItemSecondary.type),
-        $tValue = this.$t(derivedList);
-      return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
-    },
-    componentDescription: function(this: any, descValue?: any) {
-      var docForValue = this.docFor(descValue);
-      return this.plainHelpText("US" === this.$i18n.locale && descValue.desc || docForValue.usage);
-    },
-    fieldText: function(this: any, recordData?: any, itemValue?: any) {
-      var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(this.$i18n.locale, this.selected && this.selected.type, recordData, itemValue);
-      if (localizeEndpointMessageValue) return "desc" === itemValue ? this.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
-      var selectedValue = "label" === itemValue ? recordData.labelCn : recordData.descCn;
-      if (selectedValue) {
-        var localizeEndpointTextValue = endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue, "label" === itemValue ? recordData.label : recordData.desc);
-        return "desc" === itemValue ? this.plainHelpText(localizeEndpointTextValue) : localizeEndpointTextValue;
-      }
-      return "label" === itemValue ? recordData.label || recordData.name : this.plainHelpText(recordData.desc || "");
-    },
-    categoryName: function(this: any, currentValue?: any) {
-      var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
-        $tValueSecondary = this.$t(derivedListSecondary);
-      return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
-    },
-    categoryColor: function(this: any, fieldValue?: any) {
-      return ({
-        action: "green",
-        common: "purple",
-        flow: "purple",
-        filter: "gold",
-        transform: "blue",
-        external: "orange",
-        ai: "blue",
-        ci: "green",
-        iot: "orange",
-        stats: "purple",
-        storage: "cyan",
-        file: "gold",
-        knowledge: "purple",
-        ism: "cyan"
-      } as Record<string, any>)[fieldValue] || "default";
-    },
-    guideFor: function(this: any, recordItem?: any) {
-      if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
-      var selectedValueSecondary = cNRecord[this.$i18n.locale] ? this.$i18n.locale : "US";
-      return extendsHelper(extendsHelper({}, cNRecord[selectedValueSecondary]), {}, {
-        relations: itemList.map(function(this: any, entryItemQuinary?: any) {
-          return {
-            name: entryItemQuinary.name,
-            description: entryItemQuinary[selectedValueSecondary]
-          };
-        }),
-        fields: itemListSecondary.map(function(this: any, entryItemSenary?: any) {
-          return {
-            name: entryItemSenary.name,
-            type: entryItemSenary.type,
-            description: entryItemSenary[selectedValueSecondary]
-          };
-        })
-      });
-    },
-    docFor: function(this: any, recordInfo?: any) {
-      var guideForValue = this.guideFor(recordInfo);
-      if (guideForValue) return {
-        purpose: guideForValue.purpose,
-        usage: guideForValue.usage,
-        note: guideForValue.note
+  });
+});
+function closeHelp() {
+  __vm.standaloneHelp && window.opener && !window.opener.closed ? window.close() : __vm.standaloneHelp ? __vm.$router.push({
+    name: "FlowManager"
+  }) : __vm.$router.back();
+}
+function componentName(recordItemSecondary) {
+  var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItemSecondary.type);
+  if (getEndpointLabelValue) return getEndpointLabelValue;
+  if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItemSecondary.labelCn, recordItemSecondary.label);
+  var derivedList = "FlowManager.components.".concat(recordItemSecondary.type),
+    $tValue = __vm.$t(derivedList);
+  return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
+}
+function componentDescription(descValue) {
+  var docForValue = __vm.docFor(descValue);
+  return __vm.plainHelpText("US" === __getLocale() && descValue.desc || docForValue.usage);
+}
+function fieldText(recordData, itemValue) {
+  var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(__getLocale(), __vm.selected && __vm.selected.type, recordData, itemValue);
+  if (localizeEndpointMessageValue) return "desc" === itemValue ? __vm.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
+  var selectedValue = "label" === itemValue ? recordData.labelCn : recordData.descCn;
+  if (selectedValue) {
+    var localizeEndpointTextValue = endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue, "label" === itemValue ? recordData.label : recordData.desc);
+    return "desc" === itemValue ? __vm.plainHelpText(localizeEndpointTextValue) : localizeEndpointTextValue;
+  }
+  return "label" === itemValue ? recordData.label || recordData.name : __vm.plainHelpText(recordData.desc || "");
+}
+function categoryName(currentValue) {
+  var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
+    $tValueSecondary = __vm.$t(derivedListSecondary);
+  return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
+}
+function categoryColor(fieldValue) {
+  return ({
+    action: "green",
+    common: "purple",
+    flow: "purple",
+    filter: "gold",
+    transform: "blue",
+    external: "orange",
+    ai: "blue",
+    ci: "green",
+    iot: "orange",
+    stats: "purple",
+    storage: "cyan",
+    file: "gold",
+    knowledge: "purple",
+    ism: "cyan"
+  } as Record<string, DynamicValue>)[fieldValue] || "default";
+}
+function guideFor(recordItem) {
+  if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
+  var selectedValueSecondary = cNRecord[__getLocale()] ? __getLocale() : "US";
+  return mergeRecords(mergeRecords({}, cNRecord[selectedValueSecondary]), {}, {
+    relations: itemList.map(function (entryItemQuinary?: DynamicValue) {
+      return {
+        name: entryItemQuinary.name,
+        description: entryItemQuinary[selectedValueSecondary]
       };
-      var selectedValueTertiary = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
-      return "US" === this.$i18n.locale ? {
-        purpose: this.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
-        usage: "Configure the parameters below, then connect the output relation to the next node.",
-        note: "Validate the flow with representative input before publishing it."
-      } : {
-        purpose: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[0], selectedValueTertiary[0]),
-        usage: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[1], selectedValueTertiary[1]),
-        note: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[2], selectedValueTertiary[2])
+    }),
+    fields: itemListSecondary.map(function (entryItemSenary?: DynamicValue) {
+      return {
+        name: entryItemSenary.name,
+        type: entryItemSenary.type,
+        description: entryItemSenary[selectedValueSecondary]
       };
+    })
+  });
+}
+function docFor(recordInfo) {
+  var guideForValue = __vm.guideFor(recordInfo);
+  if (guideForValue) return {
+    purpose: guideForValue.purpose,
+    usage: guideForValue.usage,
+    note: guideForValue.note
+  };
+  var selectedValueTertiary = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
+  return "US" === __getLocale() ? {
+    purpose: __vm.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
+    usage: "Configure the parameters below, then connect the output relation to the next node.",
+    note: "Validate the flow with representative input before publishing it."
+  } : {
+    purpose: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[0], selectedValueTertiary[0]),
+    usage: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[1], selectedValueTertiary[1]),
+    note: endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueTertiary[2], selectedValueTertiary[2])
+  };
+}
+function relations(relationTypesValue) {
+  return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
+}
+function relationText(relationTypeLabelsValue, entryValue) {
+  var selectedValueQuaternary = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
+  return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueQuaternary && selectedValueQuaternary[entryValue] || ({
+    Success: "成功",
+    Pending: "等待",
+    Failure: "失败",
+    PartialFailure: "部分失败",
+    Changed: "已变化",
+    Unchanged: "未变化",
+    Ready: "就绪",
+    Confirmed: "已确认",
+    Timeout: "超时",
+    Online: "在线",
+    Offline: "离线",
+    Inactive: "未激活",
+    Disabled: "已禁用",
+    Stale: "数据超时",
+    Recovered: "已恢复",
+    Good: "质量正常",
+    Bad: "质量异常",
+    Uncertain: "质量不确定",
+    NotFound: "未找到",
+    Empty: "无数据"
+  } as Record<string, DynamicValue>)[entryValue] || entryValue, entryValue);
+}
+function plainHelpText(dataValue) {
+  return String(dataValue || "").replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ").replace(/https?:\/\/[^\s"'<>]+/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+}
+function displayValue(optionValue) {
+  return null == optionValue || "" === optionValue ? "-" : "object" === typeOfValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
+}
+function exampleFor(recordEntry) {
+  if ("ism/dataAggregate" === recordEntry.type) return __vm.aggregateDslExample();
+  var resultRecordSecondary: DynamicValue = {};
+  (recordEntry.fields || []).forEach(function (entryItemSeptenary?: DynamicValue) {
+    void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
+      deviceUuid: "device-uuid",
+      dataUuid: "data-point-uuid",
+      value: "${msg.value}"
+    }] : resultRecordSecondary[entryItemSeptenary.name] = "array" === entryItemSeptenary.type || String(entryItemSeptenary.type).startsWith("[]") ? [] : "required-value") : resultRecordSecondary[entryItemSeptenary.name] = entryItemSeptenary.defaultValue;
+  });
+  var derivedListTertiary = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
+  return JSON.stringify({
+    ruleChain: {
+      id: "".concat(derivedListTertiary, "_example"),
+      name: "".concat(__vm.componentName(recordEntry), " Example"),
+      root: true
     },
-    relations: function(this: any, relationTypesValue?: any) {
-      return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
-    },
-    relationText: function(this: any, relationTypeLabelsValue?: any, entryValue?: any) {
-      var selectedValueQuaternary = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
-      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueQuaternary && selectedValueQuaternary[entryValue] || ({
-        Success: "成功",
-        Pending: "等待",
-        Failure: "失败",
-        PartialFailure: "部分失败",
-        Changed: "已变化",
-        Unchanged: "未变化",
-        Ready: "就绪",
-        Confirmed: "已确认",
-        Timeout: "超时",
-        Online: "在线",
-        Offline: "离线",
-        Inactive: "未激活",
-        Disabled: "已禁用",
-        Stale: "数据超时",
-        Recovered: "已恢复",
-        Good: "质量正常",
-        Bad: "质量异常",
-        Uncertain: "质量不确定",
-        NotFound: "未找到",
-        Empty: "无数据"
-      } as Record<string, any>)[entryValue] || entryValue, entryValue);
-    },
-    plainHelpText: function(this: any, dataValue?: any) {
-      return String(dataValue || "").replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ").replace(/https?:\/\/[^\s"'<>]+/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
-    },
-    displayValue: function(this: any, optionValue?: any) {
-      return null == optionValue || "" === optionValue ? "-" : "object" === typeofValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
-    },
-    exampleFor: function(this: any, recordEntry?: any) {
-      if ("ism/dataAggregate" === recordEntry.type) return this.aggregateDslExample();
-      var resultRecordSecondary: any = {};
-      (recordEntry.fields || []).forEach(function(this: any, entryItemSeptenary?: any) {
-        void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
-          deviceUuid: "device-uuid",
-          dataUuid: "data-point-uuid",
-          value: "${msg.value}"
-        }] : resultRecordSecondary[entryItemSeptenary.name] = "array" === entryItemSeptenary.type || String(entryItemSeptenary.type).startsWith("[]") ? [] : "required-value") : resultRecordSecondary[entryItemSeptenary.name] = entryItemSeptenary.defaultValue;
-      });
-      var derivedListTertiary = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
-      return JSON.stringify({
-        ruleChain: {
-          id: "".concat(derivedListTertiary, "_example"),
-          name: "".concat(this.componentName(recordEntry), " Example"),
-          root: true
-        },
-        metadata: {
-          nodes: [{
-            id: derivedListTertiary,
-            type: recordEntry.type,
-            name: this.componentName(recordEntry),
-            debugMode: true,
-            configuration: resultRecordSecondary,
-            x: 240,
-            y: 180
-          }],
-          connections: []
-        }
-      }, null, 2);
-    },
-    aggregateDslExample: function(this: any) {
-      return JSON.stringify({
-        ruleChain: {
-          id: "multi_point_condition",
-          name: "Multi-point condition",
-          root: true
-        },
-        metadata: {
-          nodes: [{
-            id: "input",
-            type: "ism/deviceInput",
-            name: "Device data input",
-            configuration: {
-              deviceUuid: "source-device-uuid",
-              dataUuids: ["temperature-uuid", "pressure-uuid"]
-            },
-            x: 100,
-            y: 220
-          }, {
-            id: "aggregate",
-            type: "ism/dataAggregate",
-            name: "Multi-point data aggregate",
-            configuration: {},
-            x: 380,
-            y: 220
-          }, {
-            id: "condition",
-            type: "exprFilter",
-            name: "Condition",
-            configuration: {
-              expr: "msg.values[\"temperature-uuid\"] > 50 && msg.values[\"pressure-uuid\"] > 1.2"
-            },
-            x: 680,
-            y: 220
-          }, {
-            id: "high-output",
-            type: "ism/deviceOutput",
-            name: "High output",
-            configuration: {
-              deviceUuid: "target-device-uuid",
-              dataUuid: "target-point-uuid",
-              value: "1"
-            },
-            x: 960,
-            y: 140
-          }, {
-            id: "normal-output",
-            type: "ism/deviceOutput",
-            name: "Normal output",
-            configuration: {
-              deviceUuid: "target-device-uuid",
-              dataUuid: "target-point-uuid",
-              value: "0"
-            },
-            x: 960,
-            y: 300
-          }],
-          connections: [{
-            fromId: "input",
-            toId: "aggregate",
-            type: "Success"
-          }, {
-            fromId: "aggregate",
-            toId: "condition",
-            type: "Success"
-          }, {
-            fromId: "condition",
-            toId: "high-output",
-            type: "True"
-          }, {
-            fromId: "condition",
-            toId: "normal-output",
-            type: "False"
-          }]
-        }
-      }, null, 2);
-    },
-    defaultFor: function(this: any, entityRecord?: any) {
-      return "bool" !== entityRecord.type && (/^(u?int|float)/.test(entityRecord.type || "") ? 0 : /^map/.test(entityRecord.type || "") ? {} : /^\[/.test(entityRecord.type || "") ? [] : "");
+    metadata: {
+      nodes: [{
+        id: derivedListTertiary,
+        type: recordEntry.type,
+        name: __vm.componentName(recordEntry),
+        debugMode: true,
+        configuration: resultRecordSecondary,
+        x: 240,
+        y: 180
+      }],
+      connections: []
     }
+  }, null, 2);
+}
+function aggregateDslExample() {
+  return JSON.stringify({
+    ruleChain: {
+      id: "multi_point_condition",
+      name: "Multi-point condition",
+      root: true
+    },
+    metadata: {
+      nodes: [{
+        id: "input",
+        type: "ism/deviceInput",
+        name: "Device data input",
+        configuration: {
+          deviceUuid: "source-device-uuid",
+          dataUuids: ["temperature-uuid", "pressure-uuid"]
+        },
+        x: 100,
+        y: 220
+      }, {
+        id: "aggregate",
+        type: "ism/dataAggregate",
+        name: "Multi-point data aggregate",
+        configuration: {},
+        x: 380,
+        y: 220
+      }, {
+        id: "condition",
+        type: "exprFilter",
+        name: "Condition",
+        configuration: {
+          expr: "msg.values[\"temperature-uuid\"] > 50 && msg.values[\"pressure-uuid\"] > 1.2"
+        },
+        x: 680,
+        y: 220
+      }, {
+        id: "high-output",
+        type: "ism/deviceOutput",
+        name: "High output",
+        configuration: {
+          deviceUuid: "target-device-uuid",
+          dataUuid: "target-point-uuid",
+          value: "1"
+        },
+        x: 960,
+        y: 140
+      }, {
+        id: "normal-output",
+        type: "ism/deviceOutput",
+        name: "Normal output",
+        configuration: {
+          deviceUuid: "target-device-uuid",
+          dataUuid: "target-point-uuid",
+          value: "0"
+        },
+        x: 960,
+        y: 300
+      }],
+      connections: [{
+        fromId: "input",
+        toId: "aggregate",
+        type: "Success"
+      }, {
+        fromId: "aggregate",
+        toId: "condition",
+        type: "Success"
+      }, {
+        fromId: "condition",
+        toId: "high-output",
+        type: "True"
+      }, {
+        fromId: "condition",
+        toId: "normal-output",
+        type: "False"
+      }]
+    }
+  }, null, 2);
+}
+function defaultFor(entityRecord) {
+  return "bool" !== entityRecord.type && (/^(u?int|float)/.test(entityRecord.type || "") ? 0 : /^map/.test(entityRecord.type || "") ? {} : /^\[/.test(entityRecord.type || "") ? [] : "");
+}
+const __state: Record<string, DynamicValue> = {
+  get components() {return components.value;},
+  set components(v: DynamicValue) {components.value = v;},
+  get selected() {return selected.value;},
+  set selected(v: DynamicValue) {selected.value = v;},
+  get keyword() {return keyword.value;},
+  set keyword(v: DynamicValue) {keyword.value = v;},
+  get standaloneHelp() {return standaloneHelp.value;},
+  get fieldColumns() {return fieldColumns.value;},
+  get outputColumns() {return outputColumns.value;},
+  get componentGuide() {return componentGuide.value;},
+  get aggregateOutputExample() {return aggregateOutputExample.value;},
+  get groups() {return groups.value;},
+  closeHelp: closeHelp,
+  componentName: componentName,
+  componentDescription: componentDescription,
+  fieldText: fieldText,
+  categoryName: categoryName,
+  categoryColor: categoryColor,
+  guideFor: guideFor,
+  docFor: docFor,
+  relations: relations,
+  relationText: relationText,
+  plainHelpText: plainHelpText,
+  displayValue: displayValue,
+  exampleFor: exampleFor,
+  aggregateDslExample: aggregateDslExample,
+  defaultFor: defaultFor
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+components.value = [];
+selected.value = null;
+keyword.value = "";
+__onMounted(function () {
+  var componentInstanceSecondary = __vm;
+  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+    var localValue: DynamicValue, currentValueSecondary: DynamicValue;
+    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
+        case 0:
+          return prevValue.next = 2, flowApi.flowComponents();
+        case 2:
+          localValue = prevValue.sent;
+          componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
+          currentValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
+          componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function (entryItemQuaternary?: DynamicValue) {
+            return entryItemQuaternary.type === currentValueSecondary;
+          }) || componentInstanceSecondary.components[0] || null;
+        case 6:
+        case "end":
+          return prevValue.stop();
+      }
+    }, resolveValue);
+  }))();
+});
+defineExpose(__vm);</script>
 <style>
-.help-page[data-v-40bacef4]{height:calc(100vh - 122px);min-height:620px;background:#fff;overflow:hidden}.help-page.standalone-help[data-v-40bacef4]{height:100vh;min-height:560px}.help-header[data-v-40bacef4]{height:52px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #dfe5ea}.help-header strong[data-v-40bacef4]{font-size:15px}.help-search[data-v-40bacef4]{width:320px;margin-left:auto}.help-body[data-v-40bacef4]{height:calc(100% - 52px);display:grid;grid-template-columns:260px minmax(0,1fr)}.help-nav[data-v-40bacef4]{overflow-y:auto;border-right:1px solid #dfe5ea;background:#f7f9fb;padding:8px}.nav-title[data-v-40bacef4]{padding:8px 9px 5px;font-size:12px;font-weight:600;color:#596b78}.nav-item[data-v-40bacef4]{width:100%;border:0;background:transparent;padding:7px 9px;cursor:pointer;text-align:left}.nav-item.active[data-v-40bacef4],.nav-item[data-v-40bacef4]:hover{background:#e6f7ff;color:#0759a5}.help-detail[data-v-40bacef4]{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;padding:18px 24px 40px}.detail-title[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;border-bottom:1px solid #e5e9ec;padding-bottom:12px}.detail-title h1[data-v-40bacef4]{display:inline;margin:0 12px 0 0;font-size:22px}.detail-title code[data-v-40bacef4]{color:#607d8b}.example-page section[data-v-40bacef4],.help-detail section[data-v-40bacef4]{margin-top:22px}.example-page h2[data-v-40bacef4],.help-detail h2[data-v-40bacef4]{font-size:15px;margin:0 0 9px}.example-page li[data-v-40bacef4],.example-page p[data-v-40bacef4],.help-detail li[data-v-40bacef4],.help-detail p[data-v-40bacef4]{font-size:13px;line-height:1.8}.muted[data-v-40bacef4]{color:#6f7f89}.relations[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;gap:6px}.example-page pre[data-v-40bacef4],.help-detail pre[data-v-40bacef4]{margin:0;padding:14px;background:#17212b;color:#e8edf1;border-radius:4px;overflow:auto;font-size:12px;line-height:1.6}.example-page[data-v-40bacef4]{width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(100% - 52px);overflow-y:auto;padding:18px 28px 48px}.example-intro[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;border-bottom:1px solid #e5e9ec;padding-bottom:14px}.example-intro h1[data-v-40bacef4]{font-size:22px;margin:0 0 6px}.sample-flow[data-v-40bacef4]{display:grid;grid-template-columns:auto auto auto auto auto auto auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;padding:18px;background:#f7f9fb;border:1px solid #dfe5ea}.sample-flow span[data-v-40bacef4]{padding:8px 12px;border:1px solid #91b7cf;background:#fff;border-radius:4px}.sample-flow em[data-v-40bacef4]{grid-column:3/8;font-style:normal;color:#5b6f7d}.example-page .ant-alert[data-v-40bacef4]{margin-top:8px}.relation-detail[data-v-40bacef4]{margin:10px 0 0;border-top:1px solid #e5e9ec}.relation-detail>div[data-v-40bacef4]{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid #e5e9ec;padding:8px 0}.relation-detail dd[data-v-40bacef4],.relation-detail dt[data-v-40bacef4]{margin:0;font-size:13px;line-height:1.7}.relation-detail code[data-v-40bacef4]{color:#135f52}.flow-route[data-v-40bacef4]{white-space:pre-wrap}.help-detail h3[data-v-40bacef4]{margin:18px 0 8px;font-size:13px}.help-detail[data-v-40bacef4] .ant-table{font-size:12px}.help-detail[data-v-40bacef4] .ant-table-tbody>tr>td,.help-detail[data-v-40bacef4] .ant-table-thead>tr>th{padding:8px 10px}
+.help-page{height:calc(100vh - 122px);min-height:620px;background:#fff;overflow:hidden}.help-page.standalone-help{height:100vh;min-height:560px}.help-header{height:52px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #dfe5ea}.help-header strong{font-size:15px}.help-search{width:320px;margin-left:auto}.help-body{height:calc(100% - 52px);display:grid;grid-template-columns:260px minmax(0,1fr)}.help-nav{overflow-y:auto;border-right:1px solid #dfe5ea;background:#f7f9fb;padding:8px}.nav-title{padding:8px 9px 5px;font-size:12px;font-weight:600;color:#596b78}.nav-item{width:100%;border:0;background:transparent;padding:7px 9px;cursor:pointer;text-align:left}.nav-item.active,.nav-item:hover{background:#e6f7ff;color:#0759a5}.help-detail{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;padding:18px 24px 40px}.detail-title{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;border-bottom:1px solid #e5e9ec;padding-bottom:12px}.detail-title h1{display:inline;margin:0 12px 0 0;font-size:22px}.detail-title code{color:#607d8b}.example-page section,.help-detail section{margin-top:22px}.example-page h2,.help-detail h2{font-size:15px;margin:0 0 9px}.example-page li,.example-page p,.help-detail li,.help-detail p{font-size:13px;line-height:1.8}.muted{color:#6f7f89}.relations{display:-webkit-box;display:-ms-flexbox;display:flex;gap:6px}.example-page pre,.help-detail pre{margin:0;padding:14px;background:#17212b;color:#e8edf1;border-radius:4px;overflow:auto;font-size:12px;line-height:1.6}.example-page{width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(100% - 52px);overflow-y:auto;padding:18px 28px 48px}.example-intro{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;border-bottom:1px solid #e5e9ec;padding-bottom:14px}.example-intro h1{font-size:22px;margin:0 0 6px}.sample-flow{display:grid;grid-template-columns:auto auto auto auto auto auto auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;padding:18px;background:#f7f9fb;border:1px solid #dfe5ea}.sample-flow span{padding:8px 12px;border:1px solid #91b7cf;background:#fff;border-radius:4px}.sample-flow em{grid-column:3/8;font-style:normal;color:#5b6f7d}.example-page .ant-alert{margin-top:8px}.relation-detail{margin:10px 0 0;border-top:1px solid #e5e9ec}.relation-detail>div{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid #e5e9ec;padding:8px 0}.relation-detail dd,.relation-detail dt{margin:0;font-size:13px;line-height:1.7}.relation-detail code{color:#135f52}.flow-route{white-space:pre-wrap}.help-detail h3{margin:18px 0 8px;font-size:13px}.help-detail .ant-table{font-size:12px}.help-detail .ant-table-tbody>tr>td,.help-detail .ant-table-thead>tr>th{padding:8px 10px}
 </style>

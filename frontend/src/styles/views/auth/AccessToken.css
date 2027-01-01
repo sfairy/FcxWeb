@@ -1,70 +1,70 @@
 /* 页面样式：frontend/src/views/auth/AccessToken.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.week-mode[data-v-5acc47fa] {
+.week-mode {
   overflow: hidden;
   -webkit-filter: invert(80%);
   filter: invert(80%);
 }
-.beauty-scroll[data-v-5acc47fa] {
+.beauty-scroll {
   -ms-overflow-style: none;
   position: relative;
 }
-.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar {
+.beauty-scroll::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar-thumb {
+.beauty-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar-track {
+.beauty-scroll::-webkit-scrollbar-track {
   -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-5acc47fa],
-.ant-select-dropdown-menu[data-v-5acc47fa],
-.ant-select-tree[data-v-5acc47fa] {
+.ant-cascader-menu,
+.ant-select-dropdown,
+.ant-select-tree {
   -ms-overflow-style: none;
 }
-.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar,
-.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar,
-.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar {
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
   width: 3px;
   height: 1px;
 }
-.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-thumb,
-.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-thumb {
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: #13c2c2;
 }
-.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-track,
-.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-track,
-.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-track {
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
   border-radius: 3px;
   background: #87e8de;
 }
-.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-button,
-.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-button,
-.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-button {
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
-.split-right[data-v-5acc47fa]:not(:last-child) {
+.split-right:not(:last-child) {
   border-right: 1px solid rgba(98, 98, 98, 0.2);
 }
-.disabled[data-v-5acc47fa] {
+.disabled {
   cursor: not-allowed;
   color: rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
-#nprogress[data-v-5acc47fa] {
+#nprogress {
   pointer-events: none;
 }
-#nprogress .bar[data-v-5acc47fa] {
+#nprogress .bar {
   background: #13c2c2;
   position: fixed;
   z-index: 1031;
@@ -73,7 +73,7 @@
   width: 100%;
   height: 2px;
 }
-#nprogress .peg[data-v-5acc47fa] {
+#nprogress .peg {
   display: block;
   position: absolute;
   right: 0;
@@ -85,14 +85,14 @@
   -webkit-transform: rotate(3deg) translateY(-4px);
   transform: rotate(3deg) translateY(-4px);
 }
-#nprogress .spinner[data-v-5acc47fa] {
+#nprogress .spinner {
   display: block;
   position: fixed;
   z-index: 1031;
   top: 15px;
   right: 15px;
 }
-#nprogress .spinner-icon[data-v-5acc47fa] {
+#nprogress .spinner-icon {
   width: 18px;
   height: 18px;
   -webkit-box-sizing: border-box;
@@ -104,12 +104,12 @@
   -webkit-animation: nprogress-spinner-5acc47fa 0.4s linear infinite;
   animation: nprogress-spinner-5acc47fa 0.4s linear infinite;
 }
-.nprogress-custom-parent[data-v-5acc47fa] {
+.nprogress-custom-parent {
   overflow: hidden;
   position: relative;
 }
-.nprogress-custom-parent #nprogress .bar[data-v-5acc47fa],
-.nprogress-custom-parent #nprogress .spinner[data-v-5acc47fa] {
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
   position: absolute;
 }
 @-webkit-keyframes nprogress-spinner-5acc47fa {
@@ -130,18 +130,18 @@
     transform: rotate(1turn);
   }
 }
-.operator[data-v-5acc47fa] {
+.operator {
   margin-bottom: 18px;
 }
-[data-v-5acc47fa] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   padding: 10px 10px;
   overflow-wrap: break-word;
 }
-[data-v-5acc47fa] .ant-table-tbody > tr > td {
+ .ant-table-tbody > tr > td {
   padding: 7px 5px;
   overflow-wrap: break-word;
 }
-[data-v-5acc47fa] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   color: #909399;
   font-weight: 500;
   text-align: left;

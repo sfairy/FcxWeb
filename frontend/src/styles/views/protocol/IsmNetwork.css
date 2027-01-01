@@ -1,27 +1,27 @@
 /* 页面样式：frontend/src/views/protocol/IsmNetwork.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.ant-form-item[data-v-7c49f944] {
+.ant-form-item {
   margin-bottom: 2px;
 }
-.operator[data-v-7c49f944] {
+.operator {
   margin-bottom: 18px;
 }
-[data-v-7c49f944] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   padding: 10px 10px;
   overflow-wrap: break-word;
 }
-[data-v-7c49f944] .ant-table-tbody > tr > td {
+ .ant-table-tbody > tr > td {
   padding: 7px 5px;
   overflow-wrap: break-word;
 }
-[data-v-7c49f944] .ant-table-thead > tr > th {
+ .ant-table-thead > tr > th {
   color: #909399;
   font-weight: 500;
   text-align: left;
   -webkit-transition: background 0.3s ease;
   transition: background 0.3s ease;
 }
-[data-v-7c49f944] .ant-form-item {
+ .ant-form-item {
   margin-bottom: 5px;
 }

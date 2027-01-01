@@ -1,18 +1,19 @@
 <template>
+
 <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
   <div class="account-settings-info-view">
     <a-row :gutter="16" type="flex" justify="center">
       <a-col :order="isMobile?2:1" :md="24" :lg="16">
         <a-card>
-          <a-form :form="EditForm" layout="vertical">
-            <a-form-item :label="$t('account.settings.basic.UserName')">
-              <a-input :placeholder="$t('account.settings.basic.name-message')" v-decorator="['UserName',{rules:[{required:true,message:$t('account.settings.basic.UserName-message')}]}]">
+          <a-form ref="__form_ref_EditForm" :model="EditForm.model"  layout="vertical">
+            <a-form-item :name="'UserName'" :rules="[{required:true,message:$t('account.settings.basic.UserName-message')}]" :label="$t('account.settings.basic.UserName')">
+              <a-input v-model:value="EditForm.model['UserName']" :placeholder="$t('account.settings.basic.name-message')" >
               </a-input>
             </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.Role')">
-              <a-select v-decorator="['Role',{rules:[{required:true,message:$t('account.settings.basic.Role'),whitespace:true}]}]">
-                <template v-for="item in RoleList">
-                  <a-select-option :value="item.RoleId" :key="item.RoleId">
+            <a-form-item :name="'Role'" :rules="[{required:true,message:$t('account.settings.basic.Role'),whitespace:true}]" :label="$t('account.settings.basic.Role')">
+              <a-select v-model:value="EditForm.model['Role']" >
+                <template :key="item.RoleId" v-for="item in RoleList">
+                  <a-select-option :value="item.RoleId" >
                     <template v-if="'Operator'==item.RoleId">
                       <span>
                         {{ $t('account.settings.UserList.RoleOperator') }}</span>
@@ -29,32 +30,32 @@
                       </template>
                     </a-select>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.security.NewPassword')">
-                    <a-input-password :placeholder="$t('account.settings.security.NewPassword')" v-decorator="['NewPassword',{rules:[{required:true,message:$t('account.settings.security.NewPassword')},{validator:validatePasswordComplexityRule},{validator:validateToNextPassword}]}]">
+                  <a-form-item :name="'NewPassword'" :rules="[{required:true,message:$t('account.settings.security.NewPassword')},{validator:validatePasswordComplexityRule},{validator:validateToNextPassword}]" :label="$t('account.settings.security.NewPassword')">
+                    <a-input-password v-model:value="EditForm.model['NewPassword']" :placeholder="$t('account.settings.security.NewPassword')" >
                     </a-input-password>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.security.ConfirmNewPassword')">
-                    <a-input-password type="password" :placeholder="$t('account.settings.security.ConfirmNewPassword')" v-decorator="['ConfirmPassword',{rules:[{required:true,message:$t('account.settings.security.ConfirmNewPassword-description')},{validator:compareToFirstPassword}]}]" @blur="handleConfirmBlur">
+                  <a-form-item :name="'ConfirmPassword'" :rules="[{required:true,message:$t('account.settings.security.ConfirmNewPassword-description')},{validator:compareToFirstPassword}]" :label="$t('account.settings.security.ConfirmNewPassword')">
+                    <a-input-password v-model:value="EditForm.model['ConfirmPassword']" type="password" :placeholder="$t('account.settings.security.ConfirmNewPassword')"  @blur="handleConfirmBlur">
                     </a-input-password>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.basic.name')">
-                    <a-input :placeholder="$t('account.settings.basic.name-message')" v-decorator="['name',{rules:[{required:true,message:$t('account.settings.basic.name-message')}]}]">
+                  <a-form-item :name="'name'" :rules="[{required:true,message:$t('account.settings.basic.name-message')}]" :label="$t('account.settings.basic.name')">
+                    <a-input v-model:value="EditForm.model['name']" :placeholder="$t('account.settings.basic.name-message')" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.basic.position')">
-                    <a-input :placeholder="$t('account.settings.basic.position-message')" v-decorator="['job',{rules:[{required:true,message:$t('account.settings.basic.position-message')}]}]">
+                  <a-form-item :name="'job'" :rules="[{required:true,message:$t('account.settings.basic.position-message')}]" :label="$t('account.settings.basic.position')">
+                    <a-input v-model:value="EditForm.model['job']" :placeholder="$t('account.settings.basic.position-message')" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.basic.phone')">
-                    <a-input :placeholder="$t('account.settings.basic.phone-message')" v-decorator="['phone',{rules:[{required:true,message:$t('account.settings.basic.phone-message')}]}]">
+                  <a-form-item :name="'phone'" :rules="[{required:true,message:$t('account.settings.basic.phone-message')}]" :label="$t('account.settings.basic.phone')">
+                    <a-input v-model:value="EditForm.model['phone']" :placeholder="$t('account.settings.basic.phone-message')" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.basic.email')">
-                    <a-input :placeholder="$t('account.settings.basic.email-placeholder')" v-decorator="['email',{rules:[{required:true,message:$t('account.settings.basic.email-message')},{type:'email',message:$t('account.settings.basic.email-invalid')}]}]">
+                  <a-form-item :name="'email'" :rules="[{required:true,message:$t('account.settings.basic.email-message')},{type:'email',message:$t('account.settings.basic.email-invalid')}]" :label="$t('account.settings.basic.email')">
+                    <a-input v-model:value="EditForm.model['email']" :placeholder="$t('account.settings.basic.email-placeholder')" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t('account.settings.basic.profile')">
-                    <a-textarea rows="4" :placeholder="$t('account.settings.basic.profile-message')" v-decorator="['profile',{rules:[{required:true,message:$t('account.settings.basic.profile-message')}]}]">
+                  <a-form-item :name="'profile'" :rules="[{required:true,message:$t('account.settings.basic.profile-message')}]" :label="$t('account.settings.basic.profile')">
+                    <a-textarea v-model:value="EditForm.model['profile']" rows="4" :placeholder="$t('account.settings.basic.profile-message')" >
                     </a-textarea>
                   </a-form-item>
                   <a-form-item>
@@ -69,108 +70,167 @@
               </a-row>
             </div>
           </a-spin>
+
 </template>
 
-<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
-
-// any-boundary: restored decompiled component script
-import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script setup lang="ts">
+import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
+import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
+import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { eventBus as __eventBus } from "@/utils/event-bus";
+import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { mergeRecords } from "@/utils/common/collection";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as systemApi from "@/api/services/SystemApi";
 import md5 from "js-md5";
-import * as vuexHelpers from "vuex";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
-const computedValue: any = md5;
-export default defineLooseComponent({
-  name: "UserAdd",
-  data: function(this: any) {
-    return {
-      RoleList: [],
-      EditForm: this.$form.createForm(this),
-      messageShowLoad: false,
-      preview: {},
-      option: {
-        img: "/avatar2.jpg",
-        info: true,
-        size: 1,
-        outputType: "jpeg",
-        canScale: false,
-        autoCrop: true,
-        autoCropWidth: 180,
-        autoCropHeight: 180,
-        fixedBox: true,
-        fixed: true,
-        fixedNumber: [1, 1]
-      }
-    };
-  },
-  created: function(this: any) {
-    this.SystemRolesList();
-  },
-  activated: function(this: any) {
-    this.SystemRolesList();
-  },
-  computed: extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "systemName"])),
-  methods: {
-    SystemRolesList: function(this: any) {
-      var componentInstance = this;
-      componentInstance.RoleList = [];
-      this.messageShowLoad = true;
-      systemApi.systemRolesList().then(function(this: any, response?: any) {
-        response.data.code == 0 && (componentInstance.RoleList = response.data.list);
-      }).finally(function(this: any) {
-        componentInstance.messageShowLoad = false;
+import type { DynamicValue } from "@/types/dynamic";
+defineOptions({ name: "UserAdd" });
+const __emitDecl = defineEmits([]);
+function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
+const computedValue: DynamicValue = md5;
+const __route = __useRoute();
+const __router = __useRouter();
+const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
+const __vuex = __createVuexCompatible();
+const __form_ref_EditForm = __ref(null);
+const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const RoleList = __ref(undefined);
+const messageShowLoad = __ref(undefined);
+const preview = __ref(undefined);
+const option = __ref(undefined);
+const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
+const systemName = __computed(() => __vuex.state["setting"]["systemName"]);
+function SystemRolesList() {
+  var componentInstance = __vm;
+  componentInstance.RoleList = [];
+  __vm.messageShowLoad = true;
+  systemApi.systemRolesList().then(function (response?: DynamicValue) {
+    response.data.code == 0 && (componentInstance.RoleList = response.data.list);
+  }).finally(function () {
+    componentInstance.messageShowLoad = false;
+  });
+}
+function AddUser() {
+  var componentInstanceSecondary = __vm,
+    componentInstanceTertiary = __vm;
+  __vm.EditForm.validateFields(function (currentValue?: DynamicValue) {
+    if (!currentValue) {
+      var usernameRecord: Record<string, DynamicValue> = {
+        Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
+        password: computedValue(componentInstanceSecondary.EditForm.getFieldValue("NewPassword")),
+        name: componentInstanceSecondary.EditForm.getFieldValue("name"),
+        phone: componentInstanceSecondary.EditForm.getFieldValue("phone"),
+        email: componentInstanceSecondary.EditForm.getFieldValue("email"),
+        job: componentInstanceSecondary.EditForm.getFieldValue("job"),
+        profile: componentInstanceSecondary.EditForm.getFieldValue("profile"),
+        role: componentInstanceSecondary.EditForm.getFieldValue("Role")
+      };
+      componentInstanceTertiary.messageShowLoad = true;
+      userAuthApi.systemUserAdd(usernameRecord).then(function (responseSecondary?: DynamicValue) {
+        responseSecondary.data.code == 200 ? (__message.success(componentInstanceTertiary.$t("account.settings.UserAdd.AddSuccess")), componentInstanceTertiary.$router.push("/Setting/UserManager")) : responseSecondary.data.code == 1009 ? __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddUserExist")) : __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
+      }).catch(function (entryValue?: DynamicValue) {
+        componentInstanceTertiary.messageShowLoad = false;
+        __message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
+      }).finally(function () {
+        componentInstanceTertiary.messageShowLoad = false;
       });
-    },
-    AddUser: function(this: any) {
-      var componentInstanceSecondary = this,
-        componentInstanceTertiary = this;
-      this.EditForm.validateFields(function(this: any, currentValue?: any) {
-        if (!currentValue) {
-          var usernameRecord: Record<string, any> = {
-            Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
-            password: computedValue.a(componentInstanceSecondary.EditForm.getFieldValue("NewPassword")),
-            name: componentInstanceSecondary.EditForm.getFieldValue("name"),
-            phone: componentInstanceSecondary.EditForm.getFieldValue("phone"),
-            email: componentInstanceSecondary.EditForm.getFieldValue("email"),
-            job: componentInstanceSecondary.EditForm.getFieldValue("job"),
-            profile: componentInstanceSecondary.EditForm.getFieldValue("profile"),
-            role: componentInstanceSecondary.EditForm.getFieldValue("Role")
-          };
-          componentInstanceTertiary.messageShowLoad = true;
-          userAuthApi.systemUserAdd(usernameRecord).then(function(this: any, responseSecondary?: any) {
-            responseSecondary.data.code == 200 ? (componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("account.settings.UserAdd.AddSuccess")), componentInstanceTertiary.$router.push("/Setting/UserManager")) : responseSecondary.data.code == 1009 ? componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddUserExist")) : componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
-          }).catch(function(this: any, entryValue?: any) {
-            componentInstanceTertiary.messageShowLoad = false;
-            componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
-          }).finally(function(this: any) {
-            componentInstanceTertiary.messageShowLoad = false;
-          });
-        }
-      });
-    },
-    handleConfirmBlur: function(this: any, event?: any) {
-      var fieldValue = event.target.value;
-      this.confirmDirty = this.confirmDirty || !!fieldValue;
-    },
-    compareToFirstPassword: function(this: any, optionValue?: any, inputValue?: any, resultValue?: any) {
-      var editFormValue = this.EditForm;
-      inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(this.$t("account.settings.security.PasswordNotSame")) : resultValue();
-    },
-    validateToNextPassword: function(this: any, selectedValue?: any, cellValue?: any, rowValue?: any) {
-      var editFormValueSecondary = this.EditForm;
-      cellValue && this.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
-        force: true
-      });
-      rowValue();
-    },
-    validatePasswordComplexityRule: function(this: any, payloadValue?: any, fieldValueSecondary?: any, fieldValueTertiary?: any) {
-      fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(this.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
-    },
-    Back: function(this: any) {
-      this.$router.push("/Setting/UserManager");
     }
+  });
+}
+function handleConfirmBlur(event) {
+  var fieldValue = event.target.value;
+  __vm.confirmDirty = __vm.confirmDirty || !!fieldValue;
+}
+function compareToFirstPassword(optionValue, inputValue, resultValue) {
+  var editFormValue = __vm.EditForm;
+  inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(__vm.$t("account.settings.security.PasswordNotSame")) : resultValue();
+}
+function validateToNextPassword(selectedValue, cellValue, rowValue) {
+  var editFormValueSecondary = __vm.EditForm;
+  cellValue && __vm.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
+    force: true
+  });
+  rowValue();
+}
+function validatePasswordComplexityRule(payloadValue, fieldValueSecondary, fieldValueTertiary) {
+  fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(__vm.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
+}
+function Back() {
+  __vm.$router.push("/Setting/UserManager");
+}
+const __state: Record<string, DynamicValue> = {
+  get RoleList() {return RoleList.value;},
+  set RoleList(v: DynamicValue) {RoleList.value = v;},
+  get messageShowLoad() {return messageShowLoad.value;},
+  set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
+  get preview() {return preview.value;},
+  set preview(v: DynamicValue) {preview.value = v;},
+  get option() {return option.value;},
+  set option(v: DynamicValue) {option.value = v;},
+  get EditForm() {return EditForm;},
+  get isMobile() {return isMobile.value;},
+  get systemName() {return systemName.value;},
+  SystemRolesList: SystemRolesList,
+  AddUser: AddUser,
+  handleConfirmBlur: handleConfirmBlur,
+  compareToFirstPassword: compareToFirstPassword,
+  validateToNextPassword: validateToNextPassword,
+  validatePasswordComplexityRule: validatePasswordComplexityRule,
+  Back: Back
+};
+const __refsList: Record<string, DynamicValue> = {};
+const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
+const __vm: DynamicValue = new Proxy(__state, {
+  get(target, key) {
+    if (typeof key !== "string") return undefined;
+    if (key in target) return target[key];
+    if (key === "$route") return __route;
+    if (key === "$router") return __router;
+    if (key === "$store") return __vuex.store;
+    if (key === "$refs") return __refs;
+    if (key === "$t") return __t;
+    if (key === "$te") return __te;
+    if (key === "$tc") return __t;
+    if (key === "$i18n") return __i18nProxy;
+    if (key === "$EventBus") return __eventBus;
+    if (key === "$emit") return __emitDecl;
+    if (key === "$form") return { createForm: () => __createLegacyForm() };
+    return undefined;
+  },
+  set(target, key, value) {
+    if (typeof key === "string") {
+      const desc = Object.getOwnPropertyDescriptor(target, key);
+      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
+      if (!(key in target)) {target[key] = value;return true;}
+    }
+    return true;
   }
 });
-</script>
+RoleList.value = [];
+messageShowLoad.value = false;
+preview.value = {};
+option.value = {
+  img: "/avatar2.jpg",
+  info: true,
+  size: 1,
+  outputType: "jpeg",
+  canScale: false,
+  autoCrop: true,
+  autoCropWidth: 180,
+  autoCropHeight: 180,
+  fixedBox: true,
+  fixed: true,
+  fixedNumber: [1, 1]
+};
+__onActivated(function () {
+  __vm.SystemRolesList();
+});
+(() => {
+  __vm.SystemRolesList();
+})();
+defineExpose(__vm);</script>
 <style src="@/styles/views/system/UserManager.css"></style>

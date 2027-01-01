@@ -1,13 +1,13 @@
 /* 页面样式：frontend/src/views/protocol/ComliModelData.vue（从 SFC 内联 <style> 分离） */
 
 /* @style-block: 1 */
-.operator[data-v-36545e6e] {
+.operator {
   margin-bottom: 16px;
 }
-.full[data-v-36545e6e] {
+.full {
   width: 100%;
 }
-.footer[data-v-36545e6e] {
+.footer {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -17,6 +17,6 @@
   background: #fff;
   border-top: 1px solid #e8e8e8;
 }
-.save[data-v-36545e6e] {
+.save {
   margin-right: 8px;
 }
