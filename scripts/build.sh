@@ -106,7 +106,7 @@ stage_fcxweb_host() {
   done
   for item in sys_script vendorBin yolomodels; do
     if [ -d "$FCXWEB_BACKEND/$item" ]; then
-      rm -rf "$out_dir/$item"
+      rm -rf "${out_dir:?}/$item"
       cp -R "$FCXWEB_BACKEND/$item" "$out_dir/$item"
     fi
   done

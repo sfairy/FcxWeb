@@ -197,7 +197,7 @@ wait_http "http://127.0.0.1:8081/healthz" "FcxWeb" "$SMOKE_DIR/fcxweb.log"
 
 echo "==> check store frontend and default admin login"
 STORE_PAGE="$(curl -fsS "http://127.0.0.1:5566/login")"
-printf '%s' "$STORE_PAGE" | grep -q '<div id="app"' || { echo "store /login page not served" >&2; exit 1; }
+grep -q '<div id="app"' <<< "$STORE_PAGE" || { echo "store /login page not served" >&2; exit 1; }
 
 LOGIN_RESP="$(curl -fsS -X POST "http://127.0.0.1:5566/login" \
   -H 'Content-Type: application/json' \
@@ -211,7 +211,7 @@ PHYS_RESP="$(curl -fsS -X POST "http://127.0.0.1:8081/GetPhysicalIDCheck" \
   -H 'Content-Type: application/json' -d '{}')"
 json_assert "$PHYS_RESP" 'data.get("code") == -1'
 MACHINE_CODE="$(json_get "$PHYS_RESP" 'data.get("ProtectedID") or data.get("id")')"
-printf '%s' "$MACHINE_CODE" | grep -Eq '^[0-9A-F]{16}$' || { echo "unexpected machine code: $MACHINE_CODE" >&2; exit 1; }
+grep -Eq '^[0-9A-F]{16}$' <<< "$MACHINE_CODE" || { echo "unexpected machine code: $MACHINE_CODE" >&2; exit 1; }
 echo "machine code: $MACHINE_CODE"
 
 CHECK_RESP="$(curl -fsS "http://127.0.0.1:8081/checkLicense")"
@@ -254,7 +254,7 @@ INFO_OK="$(curl -fsS -X POST "http://127.0.0.1:8081/GetAuthLicenseInfo" \
 json_assert "$INFO_OK" 'data.get("Code") == 0 and data["list"].get("IsLicense") is True and data["list"].get("IsAuthLimit") is True and data["list"].get("AuthRemainingTimeDays", -1) >= 0'
 GATE_OK="$(curl -sS -X POST "http://127.0.0.1:8081/supportDevice" \
   -H 'Content-Type: application/json' -d '{}')"
-if printf '%s' "$GATE_OK" | grep -q '"code":4030'; then
+if grep -q '"code":4030' <<< "$GATE_OK"; then
   echo "license gate still blocks API after activation: $GATE_OK" >&2
   exit 1
 fi
@@ -294,7 +294,7 @@ json_assert "$INFO_OEM" 'data.get("Code") == 0 and data["list"].get("IsOEM") is 
 
 echo "==> check main app /license page"
 APP_PAGE="$(curl -fsS "http://127.0.0.1:8081/license")"
-printf '%s' "$APP_PAGE" | grep -q '<div id="app"' || { echo "main app /license page not served" >&2; exit 1; }
+grep -q '<div id="app"' <<< "$APP_PAGE" || { echo "main app /license page not served" >&2; exit 1; }
 
 cleanup
 STORE_PID=""
