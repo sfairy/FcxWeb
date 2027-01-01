@@ -4,7 +4,7 @@ package controllers
 //
 // 背景：分发链在 handleGenericAction 中，当 controllerTable(controller) 返回空串时
 // 会直接 respondOK({"handled": true})，无任何 DB/文件/协议副作用（「假成功」）。
-// 本测试对 routers/RoutesTable.go 的全部 545 条路由做静态可达性判定，
+// 本测试对 routers/routes_table.go 的全部 545 条路由做静态可达性判定，
 // 断言没有任何一条最终落到「handleGenericAction 且 controllerTable 为空」。
 //
 // 纯 go/ast 静态判定，不启动数据库、不发起网络请求。
@@ -36,7 +36,7 @@ type parityMethod struct {
 
 func TestParityNoFakeSuccessResponses(t *testing.T) {
 	ctlDir := "."
-	routesFile := filepath.Join("..", "routers", "RoutesTable.go")
+	routesFile := filepath.Join("..", "routers", "routes_table.go")
 
 	pkgs, routes := parityParse(ctlDir, routesFile)
 	methods, byRecv := parityIndexMethods(pkgs)
@@ -45,7 +45,7 @@ func TestParityNoFakeSuccessResponses(t *testing.T) {
 	tableOf := parityControllerTable(pkgs)
 
 	if len(routes) == 0 {
-		t.Fatal("未能解析 routers/RoutesTable.go 中的 originalRoutes")
+		t.Fatal("未能解析 routers/routes_table.go 中的 originalRoutes")
 	}
 
 	gaps := []string{}

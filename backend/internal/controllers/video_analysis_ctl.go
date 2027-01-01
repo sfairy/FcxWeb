@@ -11,8 +11,8 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/protocol/videoserver"
 	"fcxweb/backend/internal/protocol/videoanalysis"
+	"fcxweb/backend/internal/protocol/videoserver"
 )
 
 // ==================== 内部辅助 ====================

@@ -15,8 +15,8 @@ import (
 	"time"
 
 	"fcxweb/backend/internal/models"
-	hj "fcxweb/backend/internal/protocol/hj212/protocol"
 	common "fcxweb/backend/internal/protocol/common"
+	hj "fcxweb/backend/internal/protocol/hj212/protocol"
 )
 
 // HJ212Ctl 为 HJ212 协议控制器。

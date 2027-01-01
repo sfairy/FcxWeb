@@ -2,10 +2,10 @@
 package controllers
 
 import (
+	"encoding/json"
 	"fcxweb/backend/internal/protocol/common"
 	gb "fcxweb/backend/internal/protocol/gb28181server"
 	gbconfig "fcxweb/backend/internal/protocol/gb28181server/config"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"

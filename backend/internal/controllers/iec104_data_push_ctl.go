@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"fcxweb/backend/internal/models"
 	"encoding/json"
+	"fcxweb/backend/internal/models"
 )
 
 // ModelDataAdd 新增 IEC104 数据上送点位
