@@ -1,0 +1,130 @@
+# FcxWeb —— 管理员 / 开发者部署：授权商店 + 主应用同机（自包含，不需要 .env）
+# 首次启动前先产出根 dist 前端与 linux-amd64 后端：
+#   ./scripts/build.sh --docker
+# 然后启动：
+#   docker compose up -d --build
+
+name: fcxweb
+
+services:
+  fcxweb-store:
+    image: ${FCXWEB_STORE_IMAGE:-fcxweb-store:latest}
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: store
+    container_name: fcxweb-store
+    restart: unless-stopped
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # 默认仅绑定回环地址；需要局域网/隧道访问时显式设置 STORE_BIND=0.0.0.0。
+      - "${STORE_BIND:-127.0.0.1}:5566:5566"
+    environment:
+      TZ: Asia/Shanghai
+      STORE_DATA_DIR: /data
+      STORE_HOST: 0.0.0.0
+      STORE_PORT: "5566"
+      STORE_FRONTEND_DIR: /app/dist
+      # 首启种子管理员与欢迎码（生产请通过环境变量覆盖默认密码/欢迎码）。
+      STORE_ADMIN_USERNAME: ${STORE_ADMIN_USERNAME:-sfairy}
+      STORE_ADMIN_PASSWORD: ${STORE_ADMIN_PASSWORD:-fcx6041246}
+      STORE_ADMIN_EMAIL: ${STORE_ADMIN_EMAIL:-sfairy@fcxweb.local}
+      STORE_WELCOME_CODE: ${STORE_WELCOME_CODE:-fcxweb}
+      STORE_JWT_SECRET: ${STORE_JWT_SECRET:-fcxweb-store-jwt-secret-change-in-production}
+      STORE_TOKEN_TTL_HOURS: ${STORE_TOKEN_TTL_HOURS:-168}
+    volumes:
+      - fcxweb-store-data:/data
+    networks:
+      - fcxweb-net
+    # 资源/日志上限，均可用 FCXWEB_STORE_* 环境变量覆盖。
+    mem_limit: ${FCXWEB_STORE_MEM_LIMIT:-512m}
+    cpus: ${FCXWEB_STORE_CPUS:-1.0}
+    pids_limit: ${FCXWEB_STORE_PIDS_LIMIT:-512}
+    logging:
+      driver: json-file
+      options:
+        max-size: ${FCXWEB_LOG_MAX_SIZE:-10m}
+        max-file: ${FCXWEB_LOG_MAX_FILE:-3}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5566/healthz >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  fcxweb:
+    image: ${FCXWEB_IMAGE:-fcxweb:latest}
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    container_name: fcxweb
+    # 固定 hostname：机器码回退/派生时也把它作为稳定身份来源之一。
+    hostname: fcxweb
+    restart: unless-stopped
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      fcxweb-store:
+        condition: service_healthy
+    ports:
+      # 默认仅发布 8081；6060（调试/健康检查）与 8083（视频）保留容器内部暴露。
+      - "${APP_BIND:-127.0.0.1}:8081:8081"
+    environment:
+      TZ: Asia/Shanghai
+      FCXWEB_DATA_DIR: /app/data
+      FCXWEB_CONF_DIR: /app/conf
+      FCXWEB_STATIC_DIR: /app/frontend/static
+      FCXWEB_ASSETS_DIR: /app/frontend/assets
+      FCXWEB_FRONTEND_INDEX: /app/frontend/index.html
+      # 同项目商店服务名，勿改。
+      FCXWEB_LICENSE_SERVER_URL: ${FCXWEB_LICENSE_SERVER_URL:-http://fcxweb-store:5566}
+      # 浏览器跳转的商店入口；局域网可按需覆盖为 http://<宿主IP>:5566。
+      FCXWEB_STORE_URL: ${FCXWEB_STORE_URL:-http://127.0.0.1:5566}
+      # 机器码覆盖项：留空则由下方 /host 挂载（/host/etc/machine-id 等）派生。
+      FCXWEB_MACHINE_ID: ${FCXWEB_MACHINE_ID:-}
+    volumes:
+      # SQLite、会话、证书、模板、备份与授权文件（active.dat/license.lic）
+      - fcxweb-data:/app/data
+      # 宿主机器身份只读挂载，保证容器重建后机器码不变。
+      # macOS / Docker Desktop 无 /etc/machine-id 时可设置 FCXWEB_MACHINE_ID 固定身份。
+      - ${FCXWEB_MACHINE_ID_PATH:-/etc/machine-id}:/host/etc/machine-id:ro
+      - ${FCXWEB_DMI_PATH:-/sys/class/dmi/id}:/host/sys/class/dmi/id:ro
+    networks:
+      - fcxweb-net
+    # 资源/日志上限，均可用 FCXWEB_APP_* 覆盖。
+    mem_limit: ${FCXWEB_APP_MEM_LIMIT:-1g}
+    cpus: ${FCXWEB_APP_CPUS:-2.0}
+    pids_limit: ${FCXWEB_APP_PIDS_LIMIT:-512}
+    ulimits:
+      nofile:
+        soft: ${FCXWEB_APP_NOFILE:-65536}
+        hard: ${FCXWEB_APP_NOFILE:-65536}
+    logging:
+      driver: json-file
+      options:
+        max-size: ${FCXWEB_LOG_MAX_SIZE:-10m}
+        max-file: ${FCXWEB_LOG_MAX_FILE:-3}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:6060/debug/healthz >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: ${FCXWEB_APP_HEALTH_START_PERIOD:-90s}
+
+networks:
+  fcxweb-net:
+    name: fcxweb-net
+    # 固定子网，便于后续按需配置防火墙/可信代理规则。
+    ipam:
+      config:
+        - subnet: ${FCXWEB_NET_SUBNET:-172.30.0.0/24}
+
+volumes:
+  fcxweb-store-data:   # 商店：SQLite 库、用户、授权码与 OEM license 配置
+  fcxweb-data:         # 主应用数据（SQLite、授权文件 active.dat/license.lic 等）

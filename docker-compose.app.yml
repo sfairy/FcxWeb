@@ -1,0 +1,71 @@
+# FcxWeb —— 客户机部署（发给客户，自包含，不需要 .env）
+# 首次使用前先构建并打标镜像：
+#   ./scripts/build.sh --docker
+#   docker build --platform linux/amd64 --target app -t fcxweb:latest .
+# 然后启动：
+#   docker compose -f docker-compose.app.yml up -d
+
+name: fcxweb
+
+services:
+  fcxweb:
+    image: ${FCXWEB_IMAGE:-fcxweb:latest}
+    platform: linux/amd64
+    container_name: fcxweb
+    # 固定 hostname：机器码回退/派生时也把它作为稳定身份来源之一。
+    hostname: fcxweb
+    restart: unless-stopped
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # 客户机主应用入口；如仅本机访问可改为 "127.0.0.1:8081:8081"。
+      - "8081:8081"
+    environment:
+      TZ: Asia/Shanghai
+      FCXWEB_DATA_DIR: /app/data
+      FCXWEB_CONF_DIR: /app/conf
+      FCXWEB_STATIC_DIR: /app/frontend/static
+      FCXWEB_ASSETS_DIR: /app/frontend/assets
+      FCXWEB_FRONTEND_INDEX: /app/frontend/index.html
+      # 授权商店地址（容器出站拉取 OEM license.lic），默认已部署的商店，可按需覆盖为新域名。
+      FCXWEB_LICENSE_SERVER_URL: ${FCXWEB_LICENSE_SERVER_URL:-http://auth.ismctl.cn:5566}
+      # 浏览器商店入口，供激活页跳转申请授权码。
+      FCXWEB_STORE_URL: ${FCXWEB_STORE_URL:-http://auth.ismctl.cn:5566}
+      # 机器码覆盖项：留空则由下方 /host 挂载（/host/etc/machine-id 等）派生。
+      FCXWEB_MACHINE_ID: ${FCXWEB_MACHINE_ID:-}
+    volumes:
+      - fcxweb-data:/app/data
+      # 授权指纹来源：宿主 machine-id / DMI 只读挂载，容器重建后机器码不变。
+      # macOS / Docker Desktop 无 /etc/machine-id 时可设置 FCXWEB_MACHINE_ID 固定身份。
+      - ${FCXWEB_MACHINE_ID_PATH:-/etc/machine-id}:/host/etc/machine-id:ro
+      - ${FCXWEB_DMI_PATH:-/sys/class/dmi/id}:/host/sys/class/dmi/id:ro
+    # 资源/日志上限，均可用 FCXWEB_APP_* 覆盖，与 docker-compose.yml 保持一致。
+    mem_limit: ${FCXWEB_APP_MEM_LIMIT:-1g}
+    cpus: ${FCXWEB_APP_CPUS:-2.0}
+    pids_limit: ${FCXWEB_APP_PIDS_LIMIT:-512}
+    ulimits:
+      nofile:
+        soft: ${FCXWEB_APP_NOFILE:-65536}
+        hard: ${FCXWEB_APP_NOFILE:-65536}
+    logging:
+      driver: json-file
+      options:
+        max-size: ${FCXWEB_LOG_MAX_SIZE:-10m}
+        max-file: ${FCXWEB_LOG_MAX_FILE:-3}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:6060/debug/healthz >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: ${FCXWEB_APP_HEALTH_START_PERIOD:-90s}
+
+volumes:
+  fcxweb-data:         # 主应用数据（SQLite、授权文件 active.dat/license.lic 等）
+
+networks:
+  default:
+    # 固定子网，便于后续按需配置防火墙/可信代理规则。
+    ipam:
+      config:
+        - subnet: ${FCXWEB_NET_SUBNET:-172.31.0.0/24}

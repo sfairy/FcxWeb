@@ -4,7 +4,7 @@
 # 用法：scripts/sync_native_assets.sh [目标目录，默认 backend]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="${1:-$ROOT/backend}"
+DEST="${1:-$ROOT/FcxWeb/backend}"
 SRC="$ROOT/原项目"
 mkdir -p "$DEST/vendorBin/.m7s" "$DEST/yolomodels"
 

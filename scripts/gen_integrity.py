@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 重新生成 conf/integrity.json：以最终部署根（包含 static/ 与 assets/）为基准，
 # 覆盖 /static/** 素材与 Vite 构建产物 /assets/**（全量 md5）。
-# 用法：python3 scripts/gen_integrity.py [部署根目录，默认 dist/backend] [输出文件]
+# 用法：python3 scripts/gen_integrity.py [部署根目录，默认 dist/FcxWeb/backend/linux-amd64] [输出文件]
 import datetime
 import hashlib
 import json
@@ -9,8 +9,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEPLOY_ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist", "backend")
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "backend", "conf", "integrity.json")
+DEPLOY_ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist", "FcxWeb", "backend", "linux-amd64")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "FcxWeb", "backend", "conf", "integrity.json")
 PREFIXES = ("static", "assets")
 
 

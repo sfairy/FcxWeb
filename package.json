@@ -1,0 +1,25 @@
+{
+  "name": "fcxweb-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "description": "FcxWeb 主项目与 FcxWeb-Store 授权商店 Monorepo",
+  "workspaces": [
+    "FcxWeb/frontend",
+    "FcxWeb-Store/frontend"
+  ],
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "build:frontend": "bun run --cwd FcxWeb/frontend build && bun run --cwd FcxWeb-Store/frontend build",
+    "build:backend": "bash scripts/build.sh --skip-frontend",
+    "dev:app": "bun run --cwd FcxWeb/frontend dev",
+    "dev:store": "bun run --cwd FcxWeb-Store/frontend dev",
+    "type-check": "bun run --cwd FcxWeb/frontend type-check && bun run --cwd FcxWeb-Store/frontend type-check",
+    "verify": "bash scripts/verify.sh"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "vue-demi"
+  ]
+}

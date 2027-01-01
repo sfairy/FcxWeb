@@ -1,0 +1,42 @@
+# 版本控制与本地开发环境
+.git
+.github
+.gitignore
+.gitattributes
+.vscode
+.vs
+.graphflow
+.runtime
+原项目
+docs
+**/.DS_Store
+**/._*
+
+# 依赖目录（镜像内如需构建前端由 frontend-build 阶段重新安装）
+**/node_modules
+FcxWeb/frontend/dist
+FcxWeb/frontend/.vite
+FcxWeb-Store/frontend/dist
+FcxWeb-Store/frontend/.vite
+
+# 临时文件与缓存
+*.log
+*.tmp
+*.tsbuildinfo
+**/__pycache__
+*.pyc
+
+# 后端运行期产物（镜像使用仓库内基线数据，运行期数据落卷）
+FcxWeb/backend/logs
+FcxWeb/backend/data/db
+FcxWeb/backend/data/sessionon
+FcxWeb/backend/data/historyData.db
+FcxWeb/backend/conf/skill/backup_*
+FcxWeb-Store/backend/logs
+FcxWeb-Store/backend/data/*.db
+FcxWeb-Store/backend/data/*.db-*
+
+# 注意：工作区根 dist/ 必须进入构建上下文：
+#   - app/store 运行目标直接 COPY dist/FcxWeb 与 dist/FcxWeb-Store；
+#   - backend-export 由 scripts/build.sh --docker 使用。
+# packages/license 也必须进入上下文（两个后端的 go.mod replace 指向它）。

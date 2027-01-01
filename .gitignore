@@ -2,8 +2,10 @@
 node_modules/
 /dist/
 dist/
-frontend/dist/
-frontend/.vite/
+FcxWeb/frontend/dist/
+FcxWeb/frontend/.vite/
+FcxWeb-Store/frontend/dist/
+FcxWeb-Store/frontend/.vite/
 
 # 原项目（仅本地只读参考，不纳入仓库管理）
 /原项目/
@@ -17,16 +19,18 @@ frontend/.vite/
 *.pyc
 
 # 后端运行期产物
-backend/logs/
-backend/data/sessionon/
-backend/data/db/fcxweb.db
-backend/data/historyData.db
-/backend/vendorBin/*
-!/backend/vendorBin/.gitkeep
-!/backend/vendorBin/.m7s
-!/backend/vendorBin/.m7s/.gitkeep
-/backend/yolomodels/*
-backend/conf/skill/backup_*/
+FcxWeb/backend/logs/
+FcxWeb/backend/data/sessionon/
+FcxWeb/backend/data/db/fcxweb.db
+FcxWeb/backend/data/historyData.db
+/FcxWeb/backend/vendorBin/*
+!/FcxWeb/backend/vendorBin/.gitkeep
+!/FcxWeb/backend/vendorBin/.m7s
+!/FcxWeb/backend/vendorBin/.m7s/.gitkeep
+/FcxWeb/backend/yolomodels/*
+FcxWeb/backend/conf/skill/backup_*
+FcxWeb-Store/backend/data/*.db
+FcxWeb-Store/backend/logs/
 
 # 编辑器与系统
 .DS_Store

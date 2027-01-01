@@ -1,5 +1,51 @@
 # FcxWeb 升级重构迁移记录
 
+> 说明：本文档前半部分记录 Vue 2 → 3、TS 4.9 → 7.1.2、Vite/Bun 与 Go 1.27 的历史迁移，其中 `frontend/`、`backend/`、`dist/frontend`、`dist/backend` 等路径已在 2027-01-01 的 Monorepo 重组中迁移到 `FcxWeb/frontend`、`FcxWeb/backend`、`dist/FcxWeb/...` 与 `dist/FcxWeb-Store/...`。最新目录、授权链路与 Store 契约请以本节及 `README.md`、`docs/architecture.md`、`docs/license.md` 为准。
+
+## 2027-01-01：Monorepo 重组、主项目授权重构与 FcxWeb-Store 新建
+
+### 1. 工作区与目录迁移
+
+- `frontend/` → `FcxWeb/frontend/`，`backend/` → `FcxWeb/backend/`。
+- 原 `frontend/node_modules` 提升至工作区根 `node_modules/`，根 `bun.lock` 统一承载两个前端依赖；根 `package.json` 配置 Bun workspaces：
+  - `FcxWeb/frontend`（主项目 Vue 3 + TS 7.1.2 + Vite 8 + Ant Design Vue 4）
+  - `FcxWeb-Store/frontend`（授权商店 Vue 3 + TS + Vite 8 + Pinia + Ant Design Vue 4）
+- 构建产物统一写入根 `dist/`：
+  - `dist/FcxWeb/frontend/`、`dist/FcxWeb/backend/<platform>/`
+  - `dist/FcxWeb-Store/frontend/`、`dist/FcxWeb-Store/backend/<platform>/`
+  - 清理旧 `dist/frontend`、`dist/backend`。
+- Vite 输出路径更新为 `../../../dist/FcxWeb/frontend` 与 `../../../dist/FcxWeb-Store/frontend`；开发端口分别为 8080 / 5567，代理分别指向 8081 / 5566。
+
+### 2. 共享授权协议包 `packages/license`
+
+按原 `FcxServer/FcxWebServer` 反汇编与真实样本还原并集中维护协议：
+
+- `active.dat` / `AuthCode`：256 字符 Hex（128 字节）→ SM4-CBC/PKCS7(JSON)，Key `eJ#fw@8ezaayeC#b`，IV `rewf*kNT2jh^5Gx8`；JSON 字段 `ISMProtectedID/CreateDate/IsBatch/AuthorizationDays/IsAuthLimit`。
+- `license.lic`：`Base64(AES-128-ECB/PKCS7(JSON))`，Key `abcdsxyzhkj12345`；包含 `AuthSecretContent/AuthSecretKey/AuthCode` 与 OEM 品牌字段。
+- 机器码：稳定机器标识（`FCXWEB_MACHINE_ID` → `/host/etc/machine-id` → `/etc/machine-id` → 数据目录持久化 `data/auth/machine-id` → IOPlatformUUID/主机名）→ `HMAC-SHA256(key=machineID, msg=FcxWeb)` → `MD5Upper(...)[8:24]`。
+- 单元测试覆盖真实 `active.dat` 样本（`B2C451737492755E`、`910A58D4D5B86BDD`）、SM4/AES 往返、授权期限/机器码不匹配/批量授权/OEM 校验与机器码确定性。
+
+### 3. 主项目授权体系接入
+
+- 重写 `FcxWeb/backend/internal/license/manager.go`：加载/缓存 `data/auth/active.dat` 与 `data/auth/license.lic`，文件变化自动刷新；支持 `FCXWEB_DATA_DIR` 与 `FCXWEB_LICENSE_SERVER_URL` 在线同步 OEM 授权。
+- 新增 `dispatch/handlers/license.go` 完整实现 `/GetPhysicalIDCheck`、`/WitePhysicalID`、`/GetAuthLicenseInfo`、`/AuthUpload`；`auth_license.go` 实现 `/checkLicense`、`/saveLicense`。
+- 业务控制器 `GetSystemParams` / `GetSystemParamsList` 改为动态读取授权状态；新增授权门禁中间件 `routers/license_gate.go`（未授权仅放行登录/授权/静态/SPA/健康检查）。
+- 前端新增 `src/api/services/LicenseApi.ts` 与 `views/auth/` 授权页改造；`router/index.ts` 增加授权守卫；`Login.vue`、`DashboardLogic.ts`、`SystemAuth.vue` 展示真实机器码/剩余时间/OEM 信息，支持 multipart 上传 `.lic`。
+
+### 4. 新建 FcxWeb-Store
+
+- 后端：Go 1.27.5 + Beego v2 + GORM/SQLite，端口 5566，数据目录 `STORE_DATA_DIR`（容器 `/data`），首启种子管理员 `sfairy / fcx6041246`。
+- 接口兼容演示站：`/login`、`/register`、`/GetUserInfo`、`/GetSystemAuthCode`、`/AddSystemAuthCode`、`/EditSystemAuthCode`、`/DeleteSystemAuthCode`、`/GetCompanyLicense`、`/SaveCompanyLicense`、`/UploadCompanyLicense`、`/static/company/license.lic`、`/healthz` 与 SPA 托管。
+- 前端：`/login`、`/register`、`/AuthCode`（授权码列表/新增/编辑/复制/下载）、`/Profile`（OEM 品牌配置与 `.lic` 上传/下载）。
+- 商店生成授权码直接复用 `packages/license.EncryptActiveCode`，`license.lic` 使用共享 AES 格式，与主项目协议一致。
+
+### 5. 统一构建与多目标部署
+
+- `scripts/build.sh` 重写为统一入口，支持 `--skip-frontend`、`--skip-backend`、`--host`、`--docker`、`--with-runtime`，产出根 `dist/FcxWeb` 与 `dist/FcxWeb-Store`；`--docker` 通过 `Dockerfile` 的 `backend-export` 产出 `linux-amd64` 后端并刷新 `conf/integrity.json`。
+- 根 `Dockerfile` 重写为多目标：`frontend-build`（可选）、`backend-build`、`backend-export`、`app`、`store`，固定 Go 1.27.5 / Bun 1.5.0 / Node 26 / Debian bookworm-slim 与 `linux/amd64`。
+- `docker-compose.yml` 部署 `fcxweb-store`（5566）+ `fcxweb`（8081），`docker-compose.app.yml` 为客户端单应用部署（默认商店 `http://auth.ismctl.cn:5566`）；对齐 HomeOS-3D 的固定 hostname、只读宿主 machine-id/DMI 挂载、命名卷、固定子网、资源/日志上限与健康检查。
+- `scripts/verify.sh` 更新到新路径并执行 Store → FcxWeb 端到端授权/OEM 冒烟。
+
 ## 基线（重构前，分支 `refactor/vue3-ts7-go127`）
 
 - 分支起点：`main` @ `f14baf5`
