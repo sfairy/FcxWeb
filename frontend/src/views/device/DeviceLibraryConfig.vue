@@ -17,7 +17,7 @@
           <a-button type="danger" icon="delete" :disabled="selectedRowKeys.length === 0" @click="removeSelected">
             {{ $t("monitor.DelAllDevice") }}
           </a-button>
-          <a-input-search v-model:value="keyword" placeholder="Search" style="width: 220px" />
+          <a-input-search class="u-width-220px" v-model:value="keyword" placeholder="Search" />
         </a-space>
         <a-table
           :row-key="rowKey"

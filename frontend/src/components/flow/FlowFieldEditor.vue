@@ -7,9 +7,9 @@
       <a-input-number v-if="component.showInput !== false" :value="numberValue" :min="component.min" :max="component.max" :step="component.step" :disabled="field?.disabled" @change="emitValue" />
     </div>
 
-    <a-input-number v-else-if="editorType === 'number'" :value="numberValue" :min="component.min" :max="component.max" :step="component.step" :disabled="field?.disabled" style="width: 100%" @change="emitValue" />
+    <a-input-number class="u-width-100pct" v-else-if="editorType === 'number'" :value="numberValue" :min="component.min" :max="component.max" :step="component.step" :disabled="field?.disabled" @change="emitValue" />
 
-    <a-select
+    <a-select class="u-width-100pct"
       v-else-if="editorType === 'select'"
       :value="selectValue"
       :mode="selectMode"
@@ -18,7 +18,6 @@
       :disabled="field?.disabled"
       :placeholder="component.placeholder || field?.label"
       option-filter-prop="children"
-      style="width: 100%"
       @change="handleSelect"
     >
       <a-select-option v-for="item in selectOptions" :key="String(item.value)" :value="item.value">
@@ -26,7 +25,7 @@
       </a-select-option>
     </a-select>
 
-    <a-select v-else-if="editorType === 'ruleChainSelector'" :value="value" show-search allow-clear option-filter-prop="children" :disabled="field?.disabled" style="width: 100%" @change="emitValue">
+    <a-select class="u-width-100pct" v-else-if="editorType === 'ruleChainSelector'" :value="value" show-search allow-clear option-filter-prop="children" :disabled="field?.disabled" @change="emitValue">
       <a-select-option v-for="item in ruleChainOptions || []" :key="item.value" :value="item.value">
         {{ item.label }}
       </a-select-option>
@@ -62,24 +61,23 @@
     <div v-else-if="editorType === 'tools'" class="tools-editor">
       <div v-for="(recordInfo, index) in toolsValue" :key="index" class="tool-row-card">
         <div class="tool-row-head">
-          <a-select :value="recordInfo.type || 'builtin'" style="width: 110px" @change="(val) => setTool(index, 'type', val)">
+          <a-select class="u-width-110px" :value="recordInfo.type || 'builtin'" @change="(val) => setTool(index, 'type', val)">
             <a-select-option value="builtin">{{ t("FlowManager.toolBuiltin") }}</a-select-option>
             <a-select-option value="rulechain">{{ t("FlowManager.toolRuleChain") }}</a-select-option>
           </a-select>
-          <a-select
+          <a-select class="u-flex-1"
             v-if="(recordInfo.type || 'builtin') === 'builtin'"
             :value="recordInfo.name"
             show-search
             allow-clear
             option-filter-prop="children"
-            style="flex: 1"
             @change="(val) => setBuiltinTool(index, val)"
           >
             <a-select-option v-for="item in toolOptions || []" :key="toolOptionValue(item)" :value="toolOptionValue(item)">
               {{ toolOptionLabel(item) }}
             </a-select-option>
           </a-select>
-          <a-select v-else :value="recordInfo.targetId" show-search allow-clear option-filter-prop="children" style="flex: 1" @change="(val) => setRuleChainToolTarget(index, val)">
+          <a-select class="u-flex-1" v-else :value="recordInfo.targetId" show-search allow-clear option-filter-prop="children" @change="(val) => setRuleChainToolTarget(index, val)">
             <a-select-option v-for="item in ruleChainOptions || []" :key="item.value" :value="item.value">
               {{ item.label }}
             </a-select-option>
@@ -143,7 +141,7 @@
       <a-button block @click="addArrayRow">{{ addText }}</a-button>
     </div>
 
-    <a-select v-else-if="editorType === 'array'" :value="arrayValue" mode="tags" :disabled="field?.disabled" style="width: 100%" @change="emitValue" />
+    <a-select class="u-width-100pct" v-else-if="editorType === 'array'" :value="arrayValue" mode="tags" :disabled="field?.disabled" @change="emitValue" />
 
     <div v-else-if="editorType === 'map'" class="map-editor">
       <div v-for="(entry, index) in mapEntries" :key="`${entry.key}-${index}`" class="map-row">

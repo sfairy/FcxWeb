@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/repository"
+	opsrepo "fcxweb/backend/internal/repository/ops"
 )
 
 // PermissionList 尝试把权限字符串按 JSON 数组解析为 []string（失败返回 nil）
@@ -34,7 +34,7 @@ type AlarmQuerySummary struct {
 
 // ExecuteAlarmQuery 执行报警查询：按项目返回当前报警计数与最近报警摘要（最多 10 条）
 func ExecuteAlarmQuery(projectUuid string) AlarmQuerySummary {
-	alarms, _ := repository.GetCurrentAlarmList(projectUuid)
+	alarms, _ := opsrepo.GetCurrentAlarmList(projectUuid)
 	summary := AlarmQuerySummary{CurrentCount: len(alarms), Recent: make([]string, 0, len(alarms))}
 	for i, alarmValue := range alarms {
 		if i >= 10 {

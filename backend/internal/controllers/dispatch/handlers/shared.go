@@ -1,0 +1,480 @@
+package handlers
+
+import (
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+
+	dispatch "fcxweb/backend/internal/controllers/dispatch"
+	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/native"
+	"fcxweb/backend/internal/service"
+	ismscript "fcxweb/backend/internal/task/ismscript"
+)
+
+// tableColumns 表结构列映射委托 service（Task 6 数据访问收口，语义一致）。
+func tableColumns(db *service.DispatchDB, table string) map[string]string {
+	if db == nil {
+		return map[string]string{}
+	}
+	return service.TableColumns(table)
+}
+
+func hasColumn(db *service.DispatchDB, table, col string) bool {
+	return service.HasColumn(table, col)
+}
+
+func int64Of(valueItem interface{}) int64 {
+	return service.Int64(valueItem)
+}
+
+func boolOf(valueItem interface{}, _ bool) bool {
+	return service.Bool(valueItem)
+}
+
+// listTable 通用分页列表：自动处理 project_uuid、搜索、排序与软删除。
+func listTable(currentActionRequest *dispatch.Request, table string, extra map[string]interface{}) {
+	db := currentActionRequest.DB()
+	if db == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
+	}
+	cols := tableColumns(db, table)
+	if len(cols) == 0 {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据表不存在: "+table)
+		return
+	}
+	tableValue := db.From(table)
+	if _, ok := cols["deleted_at"]; ok {
+		tableValue = tableValue.Filter("deleted_at IS NULL")
+	}
+	if _, ok := cols["project_uuid"]; ok {
+		if currentTableValue := currentActionRequest.ProjectUUID(); currentTableValue != "" {
+			tableValue = tableValue.Filter("project_uuid = ?", currentTableValue)
+		}
+	}
+	for tableKey, previousTableValue := range extra {
+		if previousTableValue != nil && previousTableValue != "" {
+			tableValue = tableValue.Filter(tableKey+" = ?", previousTableValue)
+		}
+	}
+	filters := map[string][]string{
+		"muid": {"muid"}, "model_id": {"model_id"}, "device_id": {"device_id", "device_uuid"},
+		"template_uuid": {"template_uuid"}, "event_uuid": {"event_uuid"}, "recipe_uuid": {"recipe_uuid"},
+		"flow_uuid": {"flow_uuid"}, "task_uuid": {"task_uuid"}, "script_uuid": {"script_uuid"},
+		"status": {"status"}, "device_uuid": {"device_uuid"}, "target_uuid": {"target_uuid"},
+		"group_uuid": {"group_uuid"}, "interface_uuid": {"interface_uuid"},
+	}
+	for col, keys := range filters {
+		if _, ok := cols[col]; !ok {
+			continue
+		}
+		if nextTableValue := currentActionRequest.Str(keys...); nextTableValue != "" {
+			tableValue = tableValue.Filter(col+" = ?", nextTableValue)
+		}
+	}
+	listQuery := currentActionRequest.ListQuery()
+	search := listQuery.Search
+	if search != "" {
+		for _, col := range []string{"name", "title", "script_name", "task_name", "interface_name", "templete_name", "device_name", "role_name", "username", "login_name", "recipe_name"} {
+			if _, ok := cols[col]; ok {
+				tableValue = tableValue.Filter(col+" LIKE ?", "%"+search+"%")
+				break
+			}
+		}
+	}
+	var total int64
+	tableValue.Total(&total)
+	page := listQuery.Page
+	size := listQuery.PageSize
+	order := "rowid DESC"
+	if _, ok := cols["id"]; ok {
+		order = "id DESC"
+	}
+	if _, ok := cols["created_at"]; ok {
+		order = "created_at DESC"
+	}
+	tableRows := make([]map[string]interface{}, 0)
+	if err := tableValue.Sort(order).Skip((page - 1) * size).LimitN(size).All(&tableRows).Error; err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "查询失败: "+err.Error())
+		return
+	}
+	dispatch.RespondJSON(currentActionRequest.Controller, 200, map[string]interface{}{
+		"code": 1000, "msg": "ok", "total": total,
+		"data": map[string]interface{}{
+			"items": tableRows, "list": tableRows, "rows": tableRows, "total": total, "page": page, "page_size": size,
+		},
+	})
+}
+
+// sanitizeRow 仅保留真实列，并处理大小写别名与默认 uuid/timestamps/project。
+func sanitizeRow(currentActionRequest *dispatch.Request, table string, raw map[string]interface{}, creating bool) map[string]interface{} {
+	db := currentActionRequest.DB()
+	cols := tableColumns(db, table)
+	out := map[string]interface{}{}
+	for sanitizeKey, sanitizeValue := range raw {
+		if strings.HasPrefix(sanitizeKey, ":") {
+			continue
+		}
+		ck := strings.ToLower(sanitizeKey)
+		if actual, ok := cols[ck]; ok {
+			out[actual] = sanitizeValue
+		}
+	}
+	now := time.Now()
+	if creating {
+		if actual, ok := cols["uuid"]; ok {
+			if text, _ := out[actual].(string); strings.TrimSpace(text) == "" {
+				out[actual] = newUUID()
+			}
+		}
+		for _, currentSanitizeKey := range []string{"recipe_uuid", "flow_uuid", "script_uuid", "task_uuid", "templete_uuid", "interface_uuid", "version_uuid"} {
+			if actual, ok := cols[currentSanitizeKey]; ok {
+				if currentText, _ := out[actual].(string); strings.TrimSpace(currentText) == "" {
+					out[actual] = newUUID()
+				}
+			}
+		}
+		if actual, ok := cols["project_uuid"]; ok {
+			if previousText, _ := out[actual].(string); strings.TrimSpace(previousText) == "" {
+				if currentSanitizeValue := currentActionRequest.ProjectUUID(); currentSanitizeValue != "" {
+					out[actual] = currentSanitizeValue
+				}
+			}
+		}
+		if actual, ok := cols["owner_uuid"]; ok {
+			if nextText, _ := out[actual].(string); strings.TrimSpace(nextText) == "" {
+				out[actual] = currentActionRequest.UserUUID()
+			}
+		}
+		if actual, ok := cols["created_at"]; ok {
+			if _, has := out[actual]; !has {
+				out[actual] = now
+			}
+		}
+	}
+	if actual, ok := cols["updated_at"]; ok {
+		out[actual] = now
+	}
+	delete(out, "id")
+	return out
+}
+
+// queryRow 按 uuid/id 定位记录。
+func queryRow(currentActionRequest *dispatch.Request, table string) (*dispatch.Request, map[string]interface{}, bool) {
+	db := currentActionRequest.DB()
+	if db == nil {
+		return currentActionRequest, nil, false
+	}
+	cols := tableColumns(db, table)
+	var queryText string
+	for _, currentQueryText := range []string{"uuid", "Uuid", "id", "ID", "muid", "suid"} {
+		if valueItem := currentActionRequest.Str(currentQueryText); valueItem != "" {
+			queryText = valueItem
+			break
+		}
+	}
+	if queryText == "" {
+		return currentActionRequest, nil, false
+	}
+	currentValueItem := db.From(table)
+	if _, ok := cols["deleted_at"]; ok {
+		currentValueItem = currentValueItem.Filter("deleted_at IS NULL")
+	}
+	databaseRow := map[string]interface{}{}
+	switch {
+	case cols["uuid"] != "":
+		currentValueItem = currentValueItem.Filter("uuid = ?", queryText)
+	case cols["recipe_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("recipe_uuid = ?", queryText)
+	case cols["flow_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("flow_uuid = ?", queryText)
+	case cols["script_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("script_uuid = ?", queryText)
+	case cols["task_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("task_uuid = ?", queryText)
+	case cols["templete_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("templete_uuid = ?", queryText)
+	case cols["interface_uuid"] != "":
+		currentValueItem = currentValueItem.Filter("interface_uuid = ?", queryText)
+	case cols["muid"] != "":
+		currentValueItem = currentValueItem.Filter("muid = ?", queryText)
+	default:
+		currentValueItem = currentValueItem.Filter("id = ?", queryText)
+	}
+	if err := currentValueItem.FirstOne(&databaseRow).Error; err != nil {
+		return currentActionRequest, nil, false
+	}
+	return currentActionRequest, databaseRow, true
+}
+
+func getTable(currentActionRequest *dispatch.Request, table string) {
+	_, tableRow, operationSucceeded := queryRow(currentActionRequest, table)
+	if !operationSucceeded {
+		dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
+		return
+	}
+	dispatch.RespondOK(currentActionRequest.Controller, tableRow)
+}
+
+func createTable(currentActionRequest *dispatch.Request, table string) {
+	if currentActionRequest.DB() == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
+	}
+	tableRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, true)
+	if err := currentActionRequest.DB().From(table).Insert(tableRow).Error; err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "创建失败: "+err.Error())
+		return
+	}
+	dispatch.RespondOK(currentActionRequest.Controller, tableRow)
+}
+
+func updateTable(currentActionRequest *dispatch.Request, table string) {
+	if currentActionRequest.DB() == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
+	}
+	_, existing, operationSucceeded := queryRow(currentActionRequest, table)
+	if !operationSucceeded {
+		dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
+		return
+	}
+	tableRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, false)
+	if len(tableRow) == 0 {
+		dispatch.RespondErr(currentActionRequest.Controller, "无有效更新字段")
+		return
+	}
+	tableValue := currentActionRequest.DB().From(table)
+	if _, has := existing["uuid"]; has {
+		tableValue = tableValue.Filter("uuid = ?", existing["uuid"])
+	} else if _, has := existing["id"]; has {
+		tableValue = tableValue.Filter("id = ?", existing["id"])
+	} else {
+		dispatch.RespondErr(currentActionRequest.Controller, "记录无主键")
+		return
+	}
+	if err := tableValue.Modify(tableRow).Error; err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "更新失败: "+err.Error())
+		return
+	}
+	_, updated, _ := queryRow(currentActionRequest, table)
+	dispatch.RespondOK(currentActionRequest.Controller, updated)
+}
+
+func deleteTable(currentActionRequest *dispatch.Request, table string) {
+	db := currentActionRequest.DB()
+	if db == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
+	}
+	rawIDs := []string{}
+	for _, tableKey := range []string{"uuid", "uuids", "uuid_list", "ids", "id_list", "IDList"} {
+		if tableValue, ok := dispatch.LookupParam(currentActionRequest.Params, tableKey); ok {
+			if valueList, ok := tableValue.([]interface{}); ok {
+				for _, it := range valueList {
+					rawIDs = append(rawIDs, fmt.Sprint(it))
+				}
+			} else if text := fmt.Sprint(tableValue); strings.TrimSpace(text) != "" {
+				for _, part := range strings.Split(text, ",") {
+					if currentText := strings.TrimSpace(part); currentText != "" {
+						rawIDs = append(rawIDs, currentText)
+					}
+				}
+			}
+		}
+	}
+	if len(rawIDs) == 0 {
+		dispatch.RespondErr(currentActionRequest.Controller, "缺少删除标识")
+		return
+	}
+	cols := tableColumns(db, table)
+	keyCol := "id"
+	for _, cand := range []string{"uuid", "recipe_uuid", "flow_uuid", "script_uuid", "task_uuid", "templete_uuid", "interface_uuid"} {
+		if _, ok := cols[cand]; ok {
+			keyCol = cand
+			break
+		}
+	}
+	affected := int64(0)
+	for _, recordID := range rawIDs {
+		currentTableValue := db.From(table)
+		if keyCol == "id" {
+			number, _ := strconv.ParseInt(recordID, 10, 64)
+			currentTableValue = currentTableValue.Filter("id = ?", number)
+		} else {
+			currentTableValue = currentTableValue.Filter(keyCol+" = ?", recordID)
+		}
+		if _, ok := cols["deleted_at"]; ok {
+			tx := currentTableValue.Change("deleted_at", time.Now())
+			affected += tx.RowsAffected
+		} else {
+			tx := currentTableValue.Remove(map[string]interface{}{})
+			affected += tx.RowsAffected
+		}
+	}
+	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"deleted": affected})
+}
+
+// replaceOrCreateByUUID 在表中按 uuid 新建或更新一条记录。
+func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string, uuidCols ...string) map[string]interface{} {
+	db := currentActionRequest.DB()
+	uuidRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, false)
+	uuidCol := "uuid"
+	if len(uuidCols) > 0 {
+		uuidCol = uuidCols[0]
+	}
+	uuidKey := currentActionRequest.Str(uuidCol, "uuid", "id")
+	if uuidKey != "" && hasColumn(db, table, uuidCol) {
+		uuidRow[uuidCol] = uuidKey
+		var existing map[string]interface{}
+		if err := db.From(table).Filter(uuidCol+" = ?", uuidKey).One(&existing).Error; err == nil {
+			if hasColumn(db, table, "updated_at") {
+				uuidRow["updated_at"] = time.Now()
+			}
+			_ = db.From(table).Filter(uuidCol+" = ?", uuidKey).Modify(uuidRow).Error
+			var out map[string]interface{}
+			_ = db.From(table).Filter(uuidCol+" = ?", uuidKey).One(&out).Error
+			dispatch.RespondOK(currentActionRequest.Controller, out)
+			return out
+		}
+	}
+	if uuidCol != "uuid" || currentActionRequest.Str("uuid") == "" {
+		if hasColumn(db, table, uuidCol) && currentActionRequest.Str(uuidCol) == "" {
+			uuidRow[uuidCol] = newUUID()
+		}
+	}
+	if hasColumn(db, table, "project_uuid") && currentActionRequest.ProjectUUID() != "" {
+		uuidRow["project_uuid"] = currentActionRequest.ProjectUUID()
+	}
+	if hasColumn(db, table, "created_at") {
+		uuidRow["created_at"] = time.Now()
+	}
+	if hasColumn(db, table, "updated_at") {
+		uuidRow["updated_at"] = time.Now()
+	}
+	if err := db.From(table).Insert(uuidRow).Error; err != nil {
+		dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+		return nil
+	}
+	dispatch.RespondOK(currentActionRequest.Controller, uuidRow)
+	return uuidRow
+}
+
+func deleteByUUID(currentActionRequest *dispatch.Request, table, col string) {
+	recordID := currentActionRequest.Str(col, "uuid", "id")
+	db := currentActionRequest.DB()
+	if recordID == "" {
+		dispatch.RespondErr(currentActionRequest.Controller, "缺少 "+col)
+		return
+	}
+	uuidValue := db.From(table).Filter(col+" = ?", recordID)
+	if hasColumn(db, table, "deleted_at") {
+		tx := uuidValue.Change("deleted_at", time.Now())
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"deleted": tx.RowsAffected})
+		return
+	}
+	tx := uuidValue.Remove(nil)
+	dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"deleted": tx.RowsAffected})
+}
+
+func readJSONFile(path string, def interface{}) interface{} {
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return def
+	}
+	var fileValue interface{}
+	if err := json.Unmarshal(content, &fileValue); err != nil {
+		return def
+	}
+	return fileValue
+}
+
+func writeJSONFile(path string, valueItem interface{}) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	writeBuffer, err := native.SonicMarshal(valueItem)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, writeBuffer, 0o644)
+}
+
+// WriteSystemJournal 写系统级日志（journal_type=1 系统）
+func WriteSystemJournal(operator, content string) {
+	systemJournal := &models.SystemJournal{
+		Content:     content,
+		Time:        time.Now(),
+		JournalType: 1,
+		Operator:    operator,
+		UserName:    operator,
+	}
+	_ = service.WriteJournalModel(systemJournal)
+}
+
+// newUUID 生成去横线 UUID v4。
+func newUUID() string {
+	uuidList := make([]byte, 16)
+	if _, err := rand.Read(uuidList); err != nil {
+		return fmt.Sprintf("%d", time.Now().UnixNano())
+	}
+	uuidList[6] = (uuidList[6] & 0x0f) | 0x40
+	uuidList[8] = (uuidList[8] & 0x3f) | 0x80
+	return hex.EncodeToString(uuidList)
+}
+
+var (
+	// CallAIService 由 controllers 包在初始化时接线到真实 AI 模型调用。
+	CallAIService = func(system, user string) (string, error) {
+		return "", errors.New("AI 服务未初始化")
+	}
+	// LoadHelpSystemPrompt 由 controllers 包在初始化时接线到帮助提示词加载器。
+	LoadHelpSystemPrompt = func() string { return SystemSkillPrompt("help") }
+	// SystemSkillPrompt 返回内置技能提示词。
+	SystemSkillPrompt = func(kind string) string {
+		switch kind {
+		case "report":
+			return "你是工业监控平台的报表分析助手，请基于提供的数据生成结构化中文报告。"
+		case "2d":
+			return "你是组态页面生成助手，请输出合法的 2D 组态画布 JSON。"
+		case "3d":
+			return "你是 3D 场景生成助手，请输出合法的 3D 场景描述 JSON。"
+		case "flow":
+			return "你是流程编排助手，请输出合法的流程 DSL JSON。"
+		case "script":
+			return "你是脚本生成助手，请生成安全的 ISM 数据脚本。"
+		default:
+			return "你是工业监控平台（ISM）的智能助手，请简洁、准确地用中文回答平台使用问题。"
+		}
+	}
+	// ReadMenuCatalog 由 controllers 包在初始化时接线到全局菜单目录读取器。
+	ReadMenuCatalog = func() interface{} { return nil }
+	// ExecuteISMScript 由 controllers 包在初始化时接线到 ISM 脚本引擎。
+	ExecuteISMScript = func(projectUUID, script string, extra map[string]interface{}) (ismscript.ScriptResult, error) {
+		return ismscript.ScriptResult{}, errors.New("ISM 脚本引擎未初始化")
+	}
+	// CallAi2DGenerateAPIWithMeta 由 controllers 包接线到 2D 大屏生成入口。
+	CallAi2DGenerateAPIWithMeta = func(prompt string, canvasW, canvasH int) (map[string]interface{}, interface{}, error) {
+		return nil, nil, errors.New("AI 服务未初始化")
+	}
+	// CallAi3DGenerateAPI 由 controllers 包接线到 3D 场景生成入口。
+	CallAi3DGenerateAPI = func(prompt string) (map[string]interface{}, error) {
+		return nil, errors.New("AI 服务未初始化")
+	}
+	// CallAiFlowGenerateAPI 由 controllers 包接线到流程生成入口。
+	CallAiFlowGenerateAPI = func(prompt string) (string, error) {
+		return "", errors.New("AI 服务未初始化")
+	}
+	// CallAiReportGenerateAPI 由 controllers 包接线到报表生成入口。
+	CallAiReportGenerateAPI = func(prompt string, fields []map[string]interface{}) (map[string]interface{}, error) {
+		return nil, errors.New("AI 服务未初始化")
+	}
+)

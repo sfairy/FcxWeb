@@ -1,7 +1,7 @@
 <template>
 
-<div class="page-header-index-wide">
-  <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
+<div class="page-header-index-wide view-database">
+  <a-card class="u-height-100pct" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3" @change="callback">
       <a-tab-pane :tab="$t('DbBack.DbConfig')" key="3">
         <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
@@ -52,12 +52,12 @@
               <template v-if="3!=DbType">
                 <a-tab-pane :tab="$t('DbBack.Backups')" key="1">
                   <a-spin :tip="$t('DbBack.BackingUp')" :spinning="messageShowLoad">
-                    <a-checkbox-group style="margin-bottom: 10px" v-model:value="GetTables" @change="onChange">
+                    <a-checkbox-group class="u-margin-bottom-10px" v-model:value="GetTables" @change="onChange">
                       <a-row>
                         <template :key="index" v-for="(item, index) in SystemTables">
                           <a-col :span="8" >
                             <a-checkbox :value="item">
-                              <span style="font-size: 20px; font-weight: 400">
+                              <span class="u-font-size-20px-font-weight-400">
                                 {{ item }}</span>
                               </a-checkbox>
                             </a-col>
@@ -66,7 +66,7 @@
                       </a-checkbox-group>
                       <a-button type="default" :loading="messageShowLoad" @click="BackUp">
                         {{ $t('DbBack.Backups') }}</a-button>
-                        <a-checkbox style="margin-left: 20px" :indeterminate="indeterminate" :checked="checkAll" @change="onCheckAllChange">
+                        <a-checkbox class="u-margin-left-20px" :indeterminate="indeterminate" :checked="checkAll" @change="onCheckAllChange">
                           {{ $t('DbBack.CheckAll') }}</a-checkbox>
                         </a-spin>
                       </a-tab-pane>
@@ -84,18 +84,18 @@
                               <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                 <template #Opt="slotScope, slotData">
                                   <div>
-                                    <a style="cursor: pointer; color: #13C2C2" type="link" @click="DbRestore(slotData.FilePath)">
+                                    <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbRestore(slotData.FilePath)">
                                       <AppIcon name="reload">
                                       </AppIcon>
-                                      <span style="margin-left: 2px">
+                                      <span class="u-margin-left-2px">
                                         {{ $t('DbBack.Restore') }}</span>
                                       </a>
                                       <a-divider type="vertical">
                                       </a-divider>
-                                      <a style="cursor: pointer; color: #13C2C2" type="link" @click="DbDown(slotData.FilePath)">
+                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbDown(slotData.FilePath)">
                                         <AppIcon name="download">
                                         </AppIcon>
-                                        <span style="margin-left: 2px">
+                                        <span class="u-margin-left-2px">
                                           {{ $t('DbBack.download') }}</span>
                                         </a>
                                       </div>
@@ -118,18 +118,18 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(sfcVm, arguments as DynamicValue);
+  return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(itemValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(itemValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         return prevValue.abrupt("return", request.request(routes.DBBACKUP, request.httpMethods.POST, itemValue, {
@@ -142,10 +142,10 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueOctonary);
 }));
 function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueNonary(fieldValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(fieldValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         return iteratorState.abrupt("return", request.request(routes.GETTABLESLIST, request.httpMethods.POST, fieldValue, {
@@ -158,10 +158,10 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueNonary);
 }));
 function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
+  return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueDenary(dataValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(dataValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         return iteratorStateSecondary.abrupt("return", request.request(routes.GETBACKUPLIST, request.httpMethods.POST, dataValue, {
@@ -174,10 +174,10 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueDenary);
 }));
 function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(inputValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAuxiliary(inputValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
     for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
       case 0:
         return iteratorStateTertiary.abrupt("return", request.request(routes.DBRESTORE, request.httpMethods.POST, inputValue, {
@@ -190,10 +190,10 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
   }, resolveValueAuxiliary);
 }));
 function resolveValueQuinary(resultValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuinary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(selectedValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAlternate(selectedValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
     for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
       case 0:
         return iteratorStateQuaternary.abrupt("return", request.request(routes.DBDOWN, request.httpMethods.POST, selectedValue, {
@@ -206,10 +206,10 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
   }, resolveValueAlternate);
 }));
 function resolveValueSenary(cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSenary.apply(__state, arguments as DynamicValue);
 }
-var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueBackup(rowValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
+var aResultSenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueBackup(rowValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
     for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
       case 0:
         return iteratorStateQuinary.abrupt("return", request.request(routes.GETDBCONFIG, request.httpMethods.POST, rowValue, {
@@ -222,10 +222,10 @@ var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resol
   }, resolveValueBackup);
 }));
 function resolveValueSeptenary(payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSeptenary.apply(__state, arguments as DynamicValue);
 }
-var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCached(fieldValueTertiary?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
+var aResultSeptenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCached(fieldValueTertiary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
     for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
       case 0:
         return iteratorStateSenary.abrupt("return", request.request(routes.SETDBCONFIG, request.httpMethods.POST, fieldValueTertiary, {
@@ -256,26 +256,26 @@ const BackupList = __ref(undefined);
 const pagination = __ref(undefined);
 const columns = __ref(undefined);
 function chargeDb(fieldValueQuaternary) {
-  sfcVm.DbType = fieldValueQuaternary;
+  __state.DbType = fieldValueQuaternary;
 }
 function onCheckAllChange(event) {
-  Object.assign(sfcVm, {
-    GetTables: event.target.checked ? sfcVm.SystemTables : [],
+  Object.assign(__state, {
+    GetTables: event.target.checked ? __state.SystemTables : [],
     indeterminate: false,
     checkAll: event.target.checked
   });
 }
 function onChange(lengthValue) {
-  sfcVm.indeterminate = !!lengthValue.length && lengthValue.length < sfcVm.SystemTables.length;
-  sfcVm.checkAll = lengthValue.length === sfcVm.SystemTables.length;
+  __state.indeterminate = !!lengthValue.length && lengthValue.length < __state.SystemTables.length;
+  __state.checkAll = lengthValue.length === __state.SystemTables.length;
 }
 function BackUp() {
-  var componentInstance = sfcVm;
-  if (sfcVm.GetTables.length != 0) {
+  var componentInstance = __state;
+  if (__state.GetTables.length != 0) {
     var tablesRecord: Record<string, DynamicValue> = {
-      tables: sfcVm.GetTables
+      tables: __state.GetTables
     };
-    sfcVm.messageShowLoad = true;
+    __state.messageShowLoad = true;
     resolveValue(tablesRecord).then(function (response?: DynamicValue) {
       response.data.code == 0 ? __message.success(componentInstance.$t("DbBack.BackupsSuccess")) : __message.error(componentInstance.$t("DbBack.BackupsFailed"));
     }).finally(function () {
@@ -284,8 +284,8 @@ function BackUp() {
   } else __message.error(componentInstance.$t("DbBack.BackupsTips"));
 }
 function GetDbConfig() {
-  var componentInstanceSecondary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceSecondary = __state;
+  __state.messageShowLoad = true;
   resolveValueSenary({}).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 && (componentInstanceSecondary.DbConfig = responseSecondary.data.config, componentInstanceSecondary.DbType = componentInstanceSecondary.DbConfig.DbType, componentInstanceSecondary.form.setFieldsValue({
       DbType: componentInstanceSecondary.DbConfig.DbType.toString()
@@ -304,9 +304,9 @@ function GetDbConfig() {
   });
 }
 function SetDbConfig() {
-  var componentInstanceTertiary = sfcVm,
-    componentInstanceQuaternary = sfcVm;
-  sfcVm.form.validateFields(function (fieldValueSeptenary?: DynamicValue) {
+  var componentInstanceTertiary = __state,
+    componentInstanceQuaternary = __state;
+  __state.form.validateFields(function (fieldValueSeptenary?: DynamicValue) {
     if (!fieldValueSeptenary) {
       var dbTypeRecord: Record<string, DynamicValue> = {
         DbType: parseInt(componentInstanceTertiary.form.getFieldValue("DbType"))
@@ -322,11 +322,11 @@ function SetDbConfig() {
   });
 }
 function callback(fieldValueNonary) {
-  "2" == fieldValueNonary ? sfcVm.GetBackUpList() : "1" == fieldValueNonary ? sfcVm.GetTablesList() : "3" == fieldValueNonary && sfcVm.GetDbConfig();
+  "2" == fieldValueNonary ? __state.GetBackUpList() : "1" == fieldValueNonary ? __state.GetTablesList() : "3" == fieldValueNonary && __state.GetDbConfig();
 }
 function GetTablesList() {
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceQuinary = __state;
+  __state.messageShowLoad = true;
   componentInstanceQuinary.SystemTables = [];
   resolveValueSecondary().then(function (responseQuaternary?: DynamicValue) {
     if (null == responseQuaternary.data.code) {
@@ -339,8 +339,8 @@ function GetTablesList() {
   });
 }
 function GetBackUpList() {
-  var componentInstanceSenary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceSenary = __state;
+  __state.messageShowLoad = true;
   componentInstanceSenary.BackupList = [];
   resolveValueTertiary().then(function (responseQuinary?: DynamicValue) {
     responseQuinary.data.code == 0 && (componentInstanceSenary.BackupList = responseQuinary.data.list);
@@ -349,8 +349,8 @@ function GetBackUpList() {
   });
 }
 function DbRestore(fieldValueAlternate) {
-  var componentInstanceSeptenary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceSeptenary = __state;
+  __state.messageShowLoad = true;
   resolveValueQuaternary({
     DbFilePath: fieldValueAlternate
   }).then(function (responseSenary?: DynamicValue) {
@@ -361,25 +361,25 @@ function DbRestore(fieldValueAlternate) {
 }
 function beforeUpload() {
   __message.loading({
-    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function localUpgradeCharge(fileValue) {
-  sfcVm.dataSource = [];
-  if (sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
+  __state.dataSource = [];
+  if (__state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.AuthUploadLoading")), sfcVm.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.AuthUploadLoading")), __state.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else {
-    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(sfcVm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__state.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
       location.reload();
     }, 10000));
   }
-  sfcVm.messageShowLoad = false;
+  __state.messageShowLoad = false;
 }
 function DbDown(fieldValueCached) {
-  var componentInstanceOctonary = sfcVm;
+  var componentInstanceOctonary = __state;
   resolveValueQuinary({
     DbFilePath: fieldValueCached
   }).then(function (responseSeptenary?: DynamicValue) {
@@ -395,7 +395,7 @@ function DbDown(fieldValueCached) {
     componentInstanceOctonary.messageShowLoad = false;
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get checkAll() {return checkAll.value;},
   set checkAll(v: DynamicValue) {checkAll.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -437,33 +437,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 checkAll.value = true;
 messageShowLoad.value = false;
 indeterminate.value = false;
@@ -511,7 +485,7 @@ columns.value = [{
   }
 }];
 __onMounted(function () {
-  sfcVm.GetDbConfig();
+  __state.GetDbConfig();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/reporting/Database.css"></style>

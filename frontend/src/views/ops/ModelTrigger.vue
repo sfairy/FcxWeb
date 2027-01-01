@@ -1,12 +1,12 @@
 <template>
 
-<a-card>
-  <a-spin style="z-index: 9999; margin-right: -300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
-    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :open="visible" :body-style="{paddingBottom:'80px'}" :after-visible-change="afterVisibleChange" @close="onClose">
+<a-card class="view-model-trigger">
+  <a-spin class="u-z-index-9999-margin-right-neg300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
+    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :open="visible" root-class-name="drawer-body-bottom-80" :after-visible-change="afterVisibleChange" @close="onClose">
       <a-form ref="__form_ref_form" :model="form.model"  layout="vertical">
         <a-row :gutter="16">
           <a-col :span="24">
-            <a-form-item :name="'TriggerAddName'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAddName'),whitespace:true}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerAddName')">
+            <a-form-item class="u-margin-bottom-5px" :name="'TriggerAddName'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAddName'),whitespace:true}]" :label="$t('alarm.trigger.TriggerAddName')">
               <a-input v-model:value="form.model['TriggerAddName']" autocomplete="autocomplete" >
               </a-input>
             </a-form-item>
@@ -14,7 +14,7 @@
         </a-row>
         <a-row :gutter="16">
           <a-col :span="8">
-            <a-form-item :name="'DeviceType'" :rules="[{required:true,message:$t('alarm.trigger.DeviceType')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceType')">
+            <a-form-item class="u-margin-bottom-5px" :name="'DeviceType'" :rules="[{required:true,message:$t('alarm.trigger.DeviceType')}]" :label="$t('alarm.trigger.DeviceType')">
               <a-select v-model:value="form.model['DeviceType']" :disabled="isEdit"  @change="changeDeviceType">
                 <template :key="index" v-for="(item, index) in supportDeviceList">
                   <a-select-option :value="item.type" >
@@ -24,7 +24,7 @@
               </a-form-item>
             </a-col>
             <a-col :span="8">
-              <a-form-item :name="'DeviceModel'" :rules="[{required:true,message:$t('alarm.trigger.DeviceModel')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceModel')">
+              <a-form-item class="u-margin-bottom-5px" :name="'DeviceModel'" :rules="[{required:true,message:$t('alarm.trigger.DeviceModel')}]" :label="$t('alarm.trigger.DeviceModel')">
                 <a-select v-model:value="form.model['DeviceModel']" allowClear="" :disabled="isEdit"  @change="changeDeviceModel">
                   <template :key="index" v-for="(item, index) in supportDeviceModelList">
                     <a-select-option :value="item.uuid" >
@@ -34,7 +34,7 @@
                 </a-form-item>
               </a-col>
               <a-col :span="8">
-                <a-form-item :name="'DeviceModelData'" :rules="[{required:true,message:$t('alarm.trigger.DeviceModel')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceModelData')">
+                <a-form-item class="u-margin-bottom-5px" :name="'DeviceModelData'" :rules="[{required:true,message:$t('alarm.trigger.DeviceModel')}]" :label="$t('alarm.trigger.DeviceModelData')">
                   <a-select v-model:value="form.model['DeviceModelData']" show-search="" option-filter-prop="children" :filter-option="filterOption" >
                     <template :key="index" v-for="(item, index) in dataModelList">
                       <a-select-option :value="item.uuid" >
@@ -46,7 +46,7 @@
               </a-row>
               <a-row :gutter="16">
                 <a-col :span="8">
-                  <a-form-item :name="'TriggerCondition'" :rules="[{required:true,message:$t('alarm.trigger.TriggerCondition')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerCondition')">
+                  <a-form-item class="u-margin-bottom-5px" :name="'TriggerCondition'" :rules="[{required:true,message:$t('alarm.trigger.TriggerCondition')}]" :label="$t('alarm.trigger.TriggerCondition')">
                     <a-select v-model:value="form.model['TriggerCondition']" show-search="" option-filter-prop="children"  @change="changeCondition">
                       <a-select-option value=">">
                         {{ $t('alarm.trigger.TriggerConditionGreater') }}</a-select-option>
@@ -68,14 +68,14 @@
                                   </a-form-item>
                                 </a-col>
                                 <a-col :span="8">
-                                  <a-form-item :name="'XValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerConditionXValue'),whitespace:true}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerConditionXValue')">
+                                  <a-form-item class="u-margin-bottom-5px" :name="'XValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerConditionXValue'),whitespace:true}]" :label="$t('alarm.trigger.TriggerConditionXValue')">
                                     <a-input v-model:value="form.model['XValue']" autocomplete="autocomplete" >
                                     </a-input>
                                   </a-form-item>
                                 </a-col>
                                 <template v-if="'&amp;&amp;'==conditionExpress||'||'==conditionExpress">
                                   <a-col :span="8">
-                                    <a-form-item :name="'YValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerConditionYValue'),whitespace:true}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerConditionYValue')">
+                                    <a-form-item class="u-margin-bottom-5px" :name="'YValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerConditionYValue'),whitespace:true}]" :label="$t('alarm.trigger.TriggerConditionYValue')">
                                       <a-input v-model:value="form.model['YValue']" autocomplete="autocomplete" >
                                       </a-input>
                                     </a-form-item>
@@ -84,15 +84,15 @@
                               </a-row>
                               <a-row :gutter="16">
                                 <a-col :span="24">
-                                  <a-form-item :name="'TriggerKeepTime'" :rules="[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerKeepTime')" :tooltip="$t('alarm.trigger.TriggerKeepTimeTips')">
-                                    <a-input-number v-model:value="form.model['TriggerKeepTime']" style="width: 100%" :min="500" >
+                                  <a-form-item class="u-margin-bottom-5px" :name="'TriggerKeepTime'" :rules="[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]" :label="$t('alarm.trigger.TriggerKeepTime')" :tooltip="$t('alarm.trigger.TriggerKeepTimeTips')">
+                                    <a-input-number class="u-width-100pct" v-model:value="form.model['TriggerKeepTime']" :min="500" >
                                     </a-input-number>
                                   </a-form-item>
                                 </a-col>
                               </a-row>
                               <a-row :gutter="16">
                                 <a-col :span="12">
-                                  <a-form-item :name="'TriggerAlarmSwitch'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAlarmSwitch')}]" style="margin-bottom: 20px" :label="$t('alarm.trigger.TriggerAlarmSwitch')">
+                                  <a-form-item class="u-margin-bottom-20px" :name="'TriggerAlarmSwitch'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAlarmSwitch')}]" :label="$t('alarm.trigger.TriggerAlarmSwitch')">
                                     <a-switch v-model:checked="form.model['TriggerAlarmSwitch']"  @change="onTriggerAlarmSwitchChange">
                                       <template #checkedChildren><AppIcon name="check" >
                                       </AppIcon></template>
@@ -127,13 +127,13 @@
                                                         </a-form-item>
                                                       </a-col>
                                                       <a-col :span="12">
-                                                        <a-form-item :name="'TriggerAlarmShowText'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAlarmShowText')}]" style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerAlarmShowText')">
+                                                        <a-form-item class="u-margin-bottom-0px" :name="'TriggerAlarmShowText'" :rules="[{required:true,message:$t('alarm.trigger.TriggerAlarmShowText')}]" :label="$t('alarm.trigger.TriggerAlarmShowText')">
                                                           <a-textarea v-model:value="form.model['TriggerAlarmShowText']" :rows="4" >
                                                           </a-textarea>
                                                         </a-form-item>
                                                       </a-col>
                                                       <a-col :span="12">
-                                                        <a-form-item :name="'TriggerAlarmHideText'" :rules="[{required:false,message:$t('alarm.trigger.TriggerAlarmHideText')}]" style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerAlarmHideText')">
+                                                        <a-form-item class="u-margin-bottom-0px" :name="'TriggerAlarmHideText'" :rules="[{required:false,message:$t('alarm.trigger.TriggerAlarmHideText')}]" :label="$t('alarm.trigger.TriggerAlarmHideText')">
                                                           <a-textarea v-model:value="form.model['TriggerAlarmHideText']" :rows="4" >
                                                           </a-textarea>
                                                         </a-form-item>
@@ -146,7 +146,7 @@
                                           </transition>
                                           <a-row :gutter="16">
                                             <a-col :span="12">
-                                              <a-form-item :name="'TriggerLinkageSwitch'" :rules="[{required:true,message:$t('alarm.trigger.TriggerLinkageSwitch')}]" style="margin-bottom: 20px" :label="$t('alarm.trigger.TriggerLinkageSwitch')">
+                                              <a-form-item class="u-margin-bottom-20px" :name="'TriggerLinkageSwitch'" :rules="[{required:true,message:$t('alarm.trigger.TriggerLinkageSwitch')}]" :label="$t('alarm.trigger.TriggerLinkageSwitch')">
                                                 <a-switch v-model:checked="form.model['TriggerLinkageSwitch']"  @change="onTriggerLinkageSwitch">
                                                   <template #checkedChildren><AppIcon name="check" >
                                                   </AppIcon></template>
@@ -165,7 +165,7 @@
                                                       {{ $t('alarm.trigger.TriggerLinkageSwitch') }}</h4>
                                                       <div class="code-box-actions">
                                                         <a-col :span="24">
-                                                          <a-form-item :name="'DeviceLinkModelData'" :rules="[{required:true,message:$t('alarm.trigger.DeviceLinkModelData')}]" style="margin-bottom: 0px" :label="$t('alarm.trigger.DeviceLinkModelData')">
+                                                          <a-form-item class="u-margin-bottom-0px" :name="'DeviceLinkModelData'" :rules="[{required:true,message:$t('alarm.trigger.DeviceLinkModelData')}]" :label="$t('alarm.trigger.DeviceLinkModelData')">
                                                             <a-select v-model:value="form.model['DeviceLinkModelData']" show-search="" option-filter-prop="children" :filter-option="filterOption" >
                                                               <template :key="index" v-for="(item, index) in dataModelList">
                                                                 <a-select-option :value="item.uuid" >
@@ -175,13 +175,13 @@
                                                             </a-form-item>
                                                           </a-col>
                                                           <a-col :span="24">
-                                                            <a-form-item :name="'TriggerLinkageAlarmValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerLinkageAlarmValue')}]" style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerLinkageAlarmValue')">
+                                                            <a-form-item class="u-margin-bottom-0px" :name="'TriggerLinkageAlarmValue'" :rules="[{required:true,message:$t('alarm.trigger.TriggerLinkageAlarmValue')}]" :label="$t('alarm.trigger.TriggerLinkageAlarmValue')">
                                                               <a-input v-model:value="form.model['TriggerLinkageAlarmValue']" >
                                                               </a-input>
                                                             </a-form-item>
                                                           </a-col>
                                                           <a-col :span="24">
-                                                            <a-form-item :name="'TriggerLinkageAlarmClearValue'" :rules="[{required:false,message:$t('alarm.trigger.TriggerLinkageAlarmClearValue')}]" style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerLinkageAlarmClearValue')">
+                                                            <a-form-item class="u-margin-bottom-0px" :name="'TriggerLinkageAlarmClearValue'" :rules="[{required:false,message:$t('alarm.trigger.TriggerLinkageAlarmClearValue')}]" :label="$t('alarm.trigger.TriggerLinkageAlarmClearValue')">
                                                               <a-input v-model:value="form.model['TriggerLinkageAlarmClearValue']" >
                                                               </a-input>
                                                             </a-form-item>
@@ -193,13 +193,13 @@
                                                 </template>
                                               </transition>
                                             </a-form>
-                                            <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                            <div class="drawer-footer-bar">
                                               <template v-if="isEdit">
-                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="EditTriggerBtn">
+                                                <a-button class="u-margin-right-8px" type="primary" @click="EditTriggerBtn">
                                                   {{ $t('alarm.trigger.EditTriggerBtn') }}</a-button>
                                                 </template>
                                                 <template v-else>
-                                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="AddTriggerBtn">
+                                                  <a-button class="u-margin-right-8px" type="primary" @click="AddTriggerBtn">
                                                     {{ $t('alarm.trigger.AddTriggerBtn') }}</a-button>
                                                   </template>
                                                   <a-button @click="onClose">
@@ -214,7 +214,7 @@
                                                     {{ $t('dataModel.refModel') }}</a-button>
                                                   </a-space>
                                                   <div>
-                                                    <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                    <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                       <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
                                                         <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                           <template #TriggerType="slotScope">
@@ -245,19 +245,19 @@
                                                                   </template>
                                                                   <template #action="slotScope, slotData">
                                                                     <div>
-                                                                      <a style="cursor: pointer; color: #13C2C2" type="link" @click="gotoEditTrigger(slotData)">
+                                                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="gotoEditTrigger(slotData)">
                                                                         <AppIcon name="edit">
                                                                         </AppIcon>
-                                                                        <span style="margin-left: 2px">
+                                                                        <span class="u-margin-left-2px">
                                                                           {{ $t('alarm.trigger.Detail') }}</span>
                                                                         </a>
                                                                         |
                                                                         <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData)">
-                                                                          <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                                          <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                           </AppIcon></template>
                                                                           <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                                           </AppIcon>
-                                                                          <a style="color: #eb2f96">
+                                                                          <a class="u-color-eb2f96">
                                                                             {{ $t('dataModel.delete') }}</a>
                                                                           </a-popconfirm>
                                                                         </div>
@@ -280,8 +280,8 @@ import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as alarmApi from "@/api/services/AlarmApi";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "trigger" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -313,19 +313,19 @@ const dataSource = __ref(undefined);
 const conditionExpress = __ref(undefined);
 const selectedRows = __ref(undefined);
 function onTriggerAlarmSwitchChange(itemValue) {
-  sfcVm.TriggerAlarmSwitchStatus = itemValue;
+  __state.TriggerAlarmSwitchStatus = itemValue;
 }
 function onTriggerLinkageSwitch(currentValue) {
-  sfcVm.TriggerLinkageSwitchStatus = currentValue;
+  __state.TriggerLinkageSwitchStatus = currentValue;
 }
 function getDeviceDataModel(fieldValue, entryValue) {
   var muidRecord: Record<string, DynamicValue> = {
     muid: entryValue,
-    type: sfcVm.DeviceType
+    type: __state.DeviceType
   };
-  fieldValue == 1 ? sfcVm.dataModelList = [] : sfcVm.dataLinkModelList = [];
-  var componentInstance = sfcVm;
-  return sfcVm.messageShowLoad = true, snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response?: DynamicValue) {
+  fieldValue == 1 ? __state.dataModelList = [] : __state.dataLinkModelList = [];
+  var componentInstance = __state;
+  return __state.messageShowLoad = true, snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response?: DynamicValue) {
     if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
       for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
         resultRecord.id = numericValue.toString();
@@ -338,31 +338,31 @@ function getDeviceDataModel(fieldValue, entryValue) {
   });
 }
 function changeDeviceType(dataValue) {
-  return sfcVm.DeviceType = dataValue, sfcVm.dataModelList = [], sfcVm.supportDeviceModelList = [], sfcVm.isEdit != 1 && sfcVm.form.setFieldsValue({
+  return __state.DeviceType = dataValue, __state.dataModelList = [], __state.supportDeviceModelList = [], __state.isEdit != 1 && __state.form.setFieldsValue({
     DeviceModel: "",
     DeviceModelData: ""
-  }), sfcVm.getModelList(1);
+  }), __state.getModelList(1);
 }
 function changeDeviceModel(optionValue) {
-  return sfcVm.dataModelList = [], sfcVm.isEdit != 1 && sfcVm.form.setFieldsValue({
+  return __state.dataModelList = [], __state.isEdit != 1 && __state.form.setFieldsValue({
     DeviceModelData: ""
-  }), sfcVm.getDeviceDataModel(1, optionValue);
+  }), __state.getDeviceDataModel(1, optionValue);
 }
 function changeCondition(inputValue) {
-  sfcVm.conditionExpress = inputValue;
+  __state.conditionExpress = inputValue;
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   monitorApi.supportDevice().then(function (responseSecondary?: DynamicValue) {
     componentInstanceSecondary.supportDeviceList = responseSecondary.data.list;
     componentInstanceSecondary.supportLinkDeviceList = responseSecondary.data.list;
   });
 }
 function getModelList(resultValue) {
-  var componentInstanceTertiary = sfcVm;
-  resultValue == 1 ? sfcVm.supportDeviceModelList = [] : (resultValue == 2 || (sfcVm.supportDeviceModelList = []), sfcVm.supportLinkDeviceModelList = []);
+  var componentInstanceTertiary = __state;
+  resultValue == 1 ? __state.supportDeviceModelList = [] : (resultValue == 2 || (__state.supportDeviceModelList = []), __state.supportLinkDeviceModelList = []);
   var entityRecord: Record<string, DynamicValue> = {
-    type: sfcVm.DeviceType
+    type: __state.DeviceType
   };
   return snmpApi.snmpmodellist(entityRecord).then(function (responseTertiary?: DynamicValue) {
     var resultRecordSecondary: DynamicValue = {};
@@ -384,7 +384,7 @@ function deleteRecord(iDValue) {
       ID: parseInt(iDValue.ID),
       name: iDValue.TriggerName
     },
-    componentInstanceQuaternary = sfcVm;
+    componentInstanceQuaternary = __state;
   alarmApi.alarmTriggerDel(iDRecord).then(function (responseQuaternary?: DynamicValue) {
     responseQuaternary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.ID !== iDValue.ID;
@@ -396,7 +396,7 @@ function deleteRecord(iDValue) {
   });
 }
 function ShowAddTrigger() {
-  sfcVm.form.setFieldsValue({
+  __state.form.setFieldsValue({
     TriggerAddName: "",
     DeviceType: "",
     DeviceModel: "",
@@ -408,14 +408,14 @@ function ShowAddTrigger() {
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: false
   });
-  sfcVm.TriggerAlarmSwitchStatus = false;
-  sfcVm.TriggerLinkageSwitchStatus = false;
-  sfcVm.visible = true;
-  sfcVm.isEdit = false;
+  __state.TriggerAlarmSwitchStatus = false;
+  __state.TriggerLinkageSwitchStatus = false;
+  __state.visible = true;
+  __state.isEdit = false;
 }
 function AddTriggerBtn() {
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.TriggerAlarmSwitchStatus != 0 || sfcVm.TriggerLinkageSwitchStatus != 0 ? sfcVm.form.validateFields(function (selectedValue?: DynamicValue) {
+  var componentInstanceQuinary = __state;
+  __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
       var triggerNameRecord: Record<string, DynamicValue> = {
         TriggerName: componentInstanceQuinary.form.getFieldValue("TriggerAddName"),
@@ -439,11 +439,11 @@ function AddTriggerBtn() {
         __message.error(localValue.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(sfcVm.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function EditTriggerBtn() {
-  var componentInstanceSenary = sfcVm;
-  sfcVm.TriggerAlarmSwitchStatus != 0 || sfcVm.TriggerLinkageSwitchStatus != 0 ? sfcVm.form.validateFields(function (cellValue?: DynamicValue) {
+  var componentInstanceSenary = __state;
+  __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
       var iDRecordSecondary: Record<string, DynamicValue> = {
         ID: parseInt(componentInstanceSenary.editTriggerID),
@@ -466,12 +466,12 @@ function EditTriggerBtn() {
         __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(sfcVm.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function GetTriggerList() {
-  var componentInstanceSeptenary = sfcVm;
-  sfcVm.dataSource = [];
-  sfcVm.messageShowLoad = true;
+  var componentInstanceSeptenary = __state;
+  __state.dataSource = [];
+  __state.messageShowLoad = true;
   alarmApi.getAlarmTriggerList().then(function (responseSeptenary?: DynamicValue) {
     componentInstanceSeptenary.messageShowLoad = false;
     responseSeptenary.data.code == 0 && (componentInstanceSeptenary.dataSource = responseSeptenary.data.list);
@@ -481,14 +481,14 @@ function GetTriggerList() {
   });
 }
 function gotoEditTrigger(iDValueSecondary) {
-  var componentInstanceOctonary = sfcVm;
-  sfcVm.isEdit = true;
-  sfcVm.editTriggerID = iDValueSecondary.ID;
-  sfcVm.ShowRegisterLoading = true;
-  iDValueSecondary.TriggerType == 3 ? (sfcVm.TriggerAlarmSwitchStatus = true, sfcVm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 1 ? (sfcVm.TriggerAlarmSwitchStatus = false, sfcVm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 2 && (sfcVm.TriggerLinkageSwitchStatus = false, sfcVm.TriggerAlarmSwitchStatus = true);
-  sfcVm.conditionExpress = iDValueSecondary.TriggerCondition;
-  sfcVm.visible = true;
-  sfcVm.changeDeviceType(iDValueSecondary.TriggerDeviceType).then(function () {
+  var componentInstanceOctonary = __state;
+  __state.isEdit = true;
+  __state.editTriggerID = iDValueSecondary.ID;
+  __state.ShowRegisterLoading = true;
+  iDValueSecondary.TriggerType == 3 ? (__state.TriggerAlarmSwitchStatus = true, __state.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 1 ? (__state.TriggerAlarmSwitchStatus = false, __state.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 2 && (__state.TriggerLinkageSwitchStatus = false, __state.TriggerAlarmSwitchStatus = true);
+  __state.conditionExpress = iDValueSecondary.TriggerCondition;
+  __state.visible = true;
+  __state.changeDeviceType(iDValueSecondary.TriggerDeviceType).then(function () {
     return componentInstanceOctonary.changeDeviceModel(iDValueSecondary.TriggerDeviceModelUuid);
   }).then(function () {
     componentInstanceOctonary.applyEditFormValues(iDValueSecondary);
@@ -497,7 +497,7 @@ function gotoEditTrigger(iDValueSecondary) {
   });
 }
 function applyEditFormValues(triggerNameValue) {
-  sfcVm.form.setFieldsValue({
+  __state.form.setFieldsValue({
     TriggerAddName: triggerNameValue.TriggerName,
     DeviceType: triggerNameValue.TriggerDeviceType,
     DeviceModel: triggerNameValue.TriggerDeviceModelUuid,
@@ -506,10 +506,10 @@ function applyEditFormValues(triggerNameValue) {
     XValue: triggerNameValue.TriggerXValue,
     TriggerKeepTime: triggerNameValue.TriggerKeepTime.toString()
   });
-  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || sfcVm.form.setFieldsValue({
+  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || __state.form.setFieldsValue({
     YValue: triggerNameValue.TriggerYValue
   });
-  triggerNameValue.TriggerType == 3 ? sfcVm.form.setFieldsValue({
+  triggerNameValue.TriggerType == 3 ? __state.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: true,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
@@ -518,31 +518,31 @@ function applyEditFormValues(triggerNameValue) {
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 1 ? sfcVm.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 1 ? __state.form.setFieldsValue({
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: true,
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 2 && sfcVm.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 2 && __state.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: false,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
     TriggerAlarmHideText: triggerNameValue.TriggerAlarmHideText,
     AlarmLevel: triggerNameValue.TriggerAlarmLevel.toString()
   });
-  sfcVm.ShowRegisterLoading = false;
+  __state.ShowRegisterLoading = false;
 }
 function afterVisibleChange(rowValue) {
-  rowValue || (sfcVm.edit = false);
+  rowValue || (__state.edit = false);
 }
 function onClose() {
-  sfcVm.visible = false;
+  __state.visible = false;
 }
 function formatDate(fieldValueSecondary) {
-  return dateFormat.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get editTriggerID() {return editTriggerID.value;},
@@ -608,33 +608,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true
@@ -700,16 +674,16 @@ conditionExpress.value = "";
 selectedRows.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "TriggerAlarmSwitch": false, "TriggerLinkageSwitch": false });
 __onMounted(function () {
-  sfcVm.getSupportDevice();
+  __state.getSupportDevice();
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && sfcVm.getSupportDevice();
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && __state.getSupportDevice();
+  __state._hasBeenActivated = true;
 });
 (() => {
-  sfcVm.dataSource = [];
-  sfcVm.getModelList(0);
-  sfcVm.GetTriggerList();
+  __state.dataSource = [];
+  __state.getModelList(0);
+  __state.GetTriggerList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/ModelTrigger.css"></style>

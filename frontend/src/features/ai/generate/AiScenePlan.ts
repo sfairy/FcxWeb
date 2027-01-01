@@ -1,6 +1,6 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import * as sm4Crypto from "@/utils/modules/Sm4Crypto";
 import * as sceneDefaults from "@/utils/modules/SceneDefaults";
@@ -141,8 +141,8 @@ export function applyParsedScene(this: DynamicValue) {
 }
 export function apply2D(this: DynamicValue) {
   var componentInstanceBackup = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
       for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
         case 0:
           if (componentInstanceBackup.parsedScene) {
@@ -161,9 +161,9 @@ export function apply2D(this: DynamicValue) {
 }
 export function createAndOpen2D(this: DynamicValue, layerValueSecondary?: DynamicValue) {
   var componentInstanceCached = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueBackup(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueBackup(this: DynamicValue) {
     var currentValueSelected: DynamicValue, currentValueShared: DynamicValue, currentValueSource: DynamicValue, currentValueStaged: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateNonary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateNonary?: DynamicValue) {
       for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
         case 0:
           return iteratorStateNonary.prev = 0, iteratorStateNonary.next = 3, displayModelApi.displayModelAdd({
@@ -262,9 +262,9 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
 }
 export function apply3D(this: DynamicValue) {
   var componentInstanceCombined = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
     var currentValueWorking: DynamicValue, currentValueSecondaryEntry: DynamicValue, currentValueSecondaryRecord: DynamicValue, currentValueSecondaryValue: DynamicValue, currentValueSecondaryResult: DynamicValue, currentValueSecondaryItem: DynamicValue, currentValueSecondaryCandidate: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
       for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
         case 0:
           if ((currentValueWorking = componentInstanceCombined.parseScene(componentInstanceCombined.rawResult)) && currentValueWorking.scene) {

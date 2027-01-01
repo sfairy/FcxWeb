@@ -111,7 +111,7 @@ const VUE2_PATTERNS: Array<[string, RegExp]> = [
   ["native modifier", /\.native\b/]
 ];
 for (const file of codeFiles) {
-  if (rel(file).startsWith("src/utils/event-bus.ts") || rel(file).startsWith("src/composables/useEventBus.ts")) continue;
+  if (rel(file).startsWith("src/utils/event-bus.ts")) continue;
   const text = read(file);
   const code = stripCommentsAndStrings(text);
   for (const [label, re] of VUE2_PATTERNS) {
@@ -126,8 +126,11 @@ for (const removedFile of ["vue.config.js", "babel.config.js", "package-lock.jso
 }
 
 // 5. 路由视图存在性与路由数量
-const routerFile = path.join(SRC, "router/routes/index.ts");
-const routerText = read(routerFile);
+const routerRoutesDir = path.join(SRC, "router/routes");
+const routerText = walk(routerRoutesDir)
+  .filter((file) => file.endsWith(".ts"))
+  .map((file) => read(file))
+  .join("\n");
 const viewImports = [...routerText.matchAll(/import\("@\/views\/([^"]+)\.vue"\)/g)].map((m) => m[1]);
 for (const viewRel of viewImports) {
   if (!fs.existsSync(path.join(SRC, "views", `${viewRel}.vue`))) {
@@ -194,6 +197,97 @@ for (const file of cssFiles) {
   for (const [label, re] of OLD_STYLE_PATTERNS) {
     if (re.test(text)) fail(`${label} in ${rel(file)}`);
   }
+}
+
+// 8. 架构债务 ratchet 基线：存量只减不增（新增违规或超基线即失败）。
+interface ArchitectureBaseline {
+  tsNocheck: string[];
+  asyncRuntime: string[];
+  sfcVm: Record<string, number>;
+  dynamicValue: Record<string, number>;
+  moment: string[];
+  staticInlineStyle: Record<string, number>;
+  dynamicStyle: Record<string, number>;
+  apiIndexImporters: string[];
+  apiIndexBarrel: boolean;
+  largeFiles: Record<string, number>;
+}
+const baselinePath = path.join(ROOT, "scripts/architecture-baseline.json");
+const baseline = JSON.parse(read(baselinePath)) as ArchitectureBaseline;
+const baselineSet = (values: string[]) => new Set(values);
+const tsNocheckBaseline = baselineSet(baseline.tsNocheck);
+const asyncRuntimeBaseline = baselineSet(baseline.asyncRuntime);
+const momentBaseline = baselineSet(baseline.moment);
+const apiIndexImporterBaseline = baselineSet(baseline.apiIndexImporters);
+const countMatches = (source: string, pattern: RegExp) => (source.match(pattern) || []).length;
+const lineCount = (text: string) => (text.endsWith("\n") ? text.split("\n").length - 1 : text.split("\n").length);
+
+// 动态内联样式白名单：仅允许绑定 CSS 自定义属性（对象字面量键均以 -- 开头），
+// 或已确认只返回 CSS 自定义属性的计算属性/辅助函数。
+const STYLE_VAR_BINDINGS = new Set([
+  "styleVar",
+  "headerStyle",
+  "sheetStyle",
+  "designerPaneStyle",
+  "nodeActionStyle"
+]);
+function isAllowedStyleExpression(raw: string): boolean {
+  const expr = raw.trim();
+  if (STYLE_VAR_BINDINGS.has(expr)) return true;
+  if (/^cellStyle\([^)]*\)$/.test(expr)) return true;
+  if (!expr.startsWith("{") || !expr.endsWith("}")) return false;
+  const inner = expr.slice(1, -1).trim();
+  if (!inner) return true;
+  const keys = [...inner.matchAll(/(?:^|,)\s*(['"]?)([A-Za-z0-9_-]+)\1\s*:/g)];
+  if (!keys.length) return false;
+  return keys.every((match) => match[2].startsWith("--"));
+}
+const checkRatchetCount = (file: string, category: string, current: number, allowed: number | undefined, defaultAllowed: number) => {
+  const limit = allowed === undefined ? defaultAllowed : allowed;
+  if (current > limit) fail(`ratchet ${category} increased in ${file}: ${current} > ${limit}`);
+};
+for (const file of codeFiles) {
+  const relative = rel(file);
+  const text = read(file);
+  if (/@ts-nocheck/.test(text) && !tsNocheckBaseline.has(relative)) fail(`ratchet @ts-nocheck added: ${relative}`);
+  if (/getAsyncRuntime|async-state|async-runner/.test(text) && !asyncRuntimeBaseline.has(relative)) {
+    fail(`ratchet async runtime added: ${relative}`);
+  }
+  checkRatchetCount(relative, "sfcVm", countMatches(text, /\bsfcVm\b/g), baseline.sfcVm[relative], 0);
+  checkRatchetCount(relative, "DynamicValue", countMatches(text, /\bDynamicValue\b/g), baseline.dynamicValue[relative], 0);
+  if (/from\s+["']moment/.test(text) && !momentBaseline.has(relative)) fail(`ratchet moment import added: ${relative}`);
+  if (/from\s+["']@\/api\/Index["']/.test(text) && !apiIndexImporterBaseline.has(relative)) {
+    fail(`ratchet api/Index barrel import added: ${relative}`);
+  }
+  if (file.endsWith(".vue")) {
+    checkRatchetCount(relative, "static inline style", countMatches(text, /(?<!:)style="/g), baseline.staticInlineStyle[relative], 0);
+    for (const match of text.matchAll(/:style="([^"]*)"/g)) {
+      if (!isAllowedStyleExpression(match[1])) {
+        fail(`dynamic inline style must only bind CSS custom properties: ${relative}: ${match[1]}`);
+      }
+    }
+  }
+  if (file.endsWith(".vue") || file.endsWith(".ts")) {
+    const lines = lineCount(text);
+    const allowedLines = baseline.largeFiles[relative] ?? 1000;
+    if (lines > allowedLines) fail(`ratchet giant frontend file grew: ${relative} (${lines} > ${allowedLines})`);
+  }
+}
+if (fs.existsSync(path.join(SRC, "api/Index.ts")) && !baseline.apiIndexBarrel) {
+  fail("ratchet api/Index barrel recreated");
+}
+const backendGoFiles = walk(path.join(ROOT, "..", "backend", "internal")).filter(
+  (file) => file.endsWith(".go") && !file.endsWith("_test.go")
+);
+const backendBaseline = JSON.parse(
+  read(path.join(ROOT, "scripts/architecture-baseline-backend.json"))
+) as { largeFiles: Record<string, number> };
+const repoRoot = path.join(ROOT, "..");
+for (const file of backendGoFiles) {
+  const relative = path.relative(repoRoot, file).split(path.sep).join("/");
+  const lines = lineCount(read(file));
+  const allowedLines = backendBaseline.largeFiles[relative] ?? 800;
+  if (lines > allowedLines) fail(`ratchet giant backend file grew: ${relative} (${lines} > ${allowedLines})`);
 }
 
 if (errors.length) {

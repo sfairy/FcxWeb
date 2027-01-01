@@ -3,6 +3,7 @@ package models
 
 import (
 	"errors"
+	"fcxweb/backend/internal/utils/randutil"
 	"fmt"
 	"gorm.io/gorm"
 	"sort"
@@ -34,8 +35,8 @@ func opcuaNormalizeNodeId(nodeid string) (string, error) {
 	return "ns=" + strconv.Itoa(nodeIndex) + ";" + ident, nil
 }
 
-// opcuaNormalize 校验并归一化 OPC UA 点位
-func opcuaNormalize(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
+// OpcuaNormalize 校验并归一化 OPC UA 点位
+func OpcuaNormalize(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
 	if opcuaDevicesDataModel == nil {
 		return errors.New("OPC UA: 点位为空")
 	}
@@ -50,38 +51,14 @@ func opcuaNormalize(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
 	if err := protoValidateConversion(opcuaDevicesDataModel.ConversionExpression); err != nil {
 		return fmt.Errorf("OPC UA: %w", err)
 	}
-	protoEnsureUUID(opcuaDevicesDataModel)
-	protoTrimName(opcuaDevicesDataModel)
+	ProtoEnsureUUID(opcuaDevicesDataModel)
+	ProtoTrimName(opcuaDevicesDataModel)
 	return nil
-}
-
-// OpcuaModelAdd 新增 OPC UA 数据模型点位
-func OpcuaModelAdd(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
-	if err := opcuaNormalize(opcuaDevicesDataModel); err != nil {
-		return err
-	}
-	return ensureDB().Create(opcuaDevicesDataModel).Error
-}
-
-// OpcuaModelUpdate 更新 OPC UA 数据模型点位
-func OpcuaModelUpdate(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
-	if err := opcuaNormalize(opcuaDevicesDataModel); err != nil {
-		return err
-	}
-	return ensureDB().Save(opcuaDevicesDataModel).Error
-}
-
-// OpcuaModelDel 删除 OPC UA 点位
-func OpcuaModelDel(recordID interface{}) error { return protoRowDel[OpcuaDevicesDataModel](recordID) }
-
-// OpcuaModelList 分页查询 OPC UA 点位
-func OpcuaModelList(page, size int, muid string) ([]*OpcuaDevicesDataModel, int64, error) {
-	return protoMuidList[OpcuaDevicesDataModel](page, size, muid, "")
 }
 
 // OpcuaNodeAdd 新增 OPC UA 点表节点（同 NodeId 去重）
 func OpcuaNodeAdd(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
-	if err := opcuaNormalize(opcuaDevicesDataModel); err != nil {
+	if err := OpcuaNormalize(opcuaDevicesDataModel); err != nil {
 		return err
 	}
 	var count int64
@@ -96,21 +73,13 @@ func OpcuaNodeAdd(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
 	return ensureDB().Create(opcuaDevicesDataModel).Error
 }
 
-// OpcuaNodeEdit 更新 OPC UA 点表节点
-func OpcuaNodeEdit(opcuaDevicesDataModel *OpcuaDevicesDataModel) error {
-	return OpcuaModelUpdate(opcuaDevicesDataModel)
-}
-
-// OpcuaNodeDel 删除 OPC UA 点表节点
-func OpcuaNodeDel(recordID interface{}) error { return OpcuaModelDel(recordID) }
-
 // OpcuaNodeList 分页查询 OPC UA 点表节点
 func OpcuaNodeList(page, size int, muid string) ([]*OpcuaDevicesDataModel, int64, error) {
-	return protoMuidList[OpcuaDevicesDataModel](page, size, muid, "")
+	return ProtoMuidList[OpcuaDevicesDataModel](page, size, muid, "")
 }
 
-// snmpNormalize 校验并归一化 SNMP 点位：OID 必须以 "." 或 "1.3.6" 开头且仅含点分数字
-func snmpNormalize(snmpDevicesDataModel *SnmpDevicesDataModel) error {
+// SnmpNormalize 校验并归一化 SNMP 点位：OID 必须以 "." 或 "1.3.6" 开头且仅含点分数字
+func SnmpNormalize(snmpDevicesDataModel *SnmpDevicesDataModel) error {
 	if snmpDevicesDataModel == nil {
 		return errors.New("SNMP: 点位为空")
 	}
@@ -134,38 +103,9 @@ func snmpNormalize(snmpDevicesDataModel *SnmpDevicesDataModel) error {
 	if err := protoValidateConversion(snmpDevicesDataModel.ConversionExpression); err != nil {
 		return fmt.Errorf("SNMP: %w", err)
 	}
-	protoEnsureUUID(snmpDevicesDataModel)
-	protoTrimName(snmpDevicesDataModel)
+	ProtoEnsureUUID(snmpDevicesDataModel)
+	ProtoTrimName(snmpDevicesDataModel)
 	return nil
-}
-
-// SnmpModelAdd 新增 SNMP 数据模型点位
-func SnmpModelAdd(snmpDevicesDataModel *SnmpDevicesDataModel) error {
-	if err := snmpNormalize(snmpDevicesDataModel); err != nil {
-		return err
-	}
-	return ensureDB().Create(snmpDevicesDataModel).Error
-}
-
-// SnmpModelUpdate 更新 SNMP 数据模型点位
-func SnmpModelUpdate(snmpDevicesDataModel *SnmpDevicesDataModel) error {
-	if err := snmpNormalize(snmpDevicesDataModel); err != nil {
-		return err
-	}
-	return ensureDB().Save(snmpDevicesDataModel).Error
-}
-
-// SnmpModelDel 删除 SNMP 点位
-func SnmpModelDel(recordID interface{}) error { return protoRowDel[SnmpDevicesDataModel](recordID) }
-
-// SnmpModelGet 按主键查询 SNMP 点位
-func SnmpModelGet(recordID interface{}) (*SnmpDevicesDataModel, error) {
-	return FindSnmpDevicesDataModelByID(recordID)
-}
-
-// SnmpModelList 分页查询 SNMP 点位
-func SnmpModelList(page, size int, muid string) ([]*SnmpDevicesDataModel, int64, error) {
-	return protoMuidList[SnmpDevicesDataModel](page, size, muid, "")
 }
 
 // ==================== SNMP MIB ====================
@@ -176,85 +116,6 @@ type SnmpMibEntry struct {
 	Name    string `gorm:"column:name"`
 	OID     string `gorm:"column:oid"`
 	OidType string `gorm:"column:oid_type"`
-}
-
-// SnmpModelMibsGet 查询某设备模型下的 MIB 条目（按 oid_type 归组，仅返回带 MIB 归属的点位）
-func SnmpModelMibsGet(muid string) ([]*SnmpMibEntry, error) {
-	var snmpMibEntryList []*SnmpMibEntry
-	err := ensureDB().Model(&SnmpDevicesDataModel{}).
-		Where("muid = ? AND oid_type <> ''", muid).
-		Order("oid asc").
-		Find(&snmpMibEntryList).Error
-	return snmpMibEntryList, err
-}
-
-// SnmpModelMibsDel 删除指定 MIB 名称下的全部点位
-func SnmpModelMibsDel(muid, mibName string) error {
-	if muid == "" || mibName == "" {
-		return errors.New("SNMP: muid 与 mib 名称均不能为空")
-	}
-	var uuids []string
-	err := ensureDB().Model(&SnmpDevicesDataModel{}).
-		Where("muid = ? AND oid_type = ?", muid, mibName).
-		Pluck("uuid", &uuids).Error
-	if err != nil {
-		return err
-	}
-	return ensureDB().Transaction(func(tx *gorm.DB) error {
-		if len(uuids) > 0 {
-			if err := tx.Where("model_data_uuid IN ?", uuids).Delete(&DeviceRealData{}).Error; err != nil {
-				return err
-			}
-		}
-		return tx.Where("muid = ? AND oid_type = ?", muid, mibName).Delete(&SnmpDevicesDataModel{}).Error
-	})
-}
-
-// SnmpModelMibSave 批量保存 MIB 条目（覆盖式：先删同名 MIB 下点位再写入）
-func SnmpModelMibSave(snmpDevicesDataModelList []*SnmpDevicesDataModel) error {
-	if len(snmpDevicesDataModelList) == 0 {
-		return errors.New("SNMP: MIB 条目为空")
-	}
-	muid, mib := "", ""
-	for _, mibValue := range snmpDevicesDataModelList {
-		if err := snmpNormalize(mibValue); err != nil {
-			return err
-		}
-		if mibValue.OidType == "" {
-			return errors.New("SNMP: oid_type（MIB 名称）不能为空")
-		}
-		if muid == "" {
-			muid, mib = mibValue.Muid, mibValue.OidType
-		} else if mibValue.Muid != muid || mibValue.OidType != mib {
-			return errors.New("SNMP: 单次仅能保存一个设备模型的同一 MIB")
-		}
-	}
-	return ensureDB().Transaction(func(tx *gorm.DB) error {
-		var uuids []string
-		if err := tx.Model(&SnmpDevicesDataModel{}).
-			Where("muid = ? AND oid_type = ?", muid, mib).Pluck("uuid", &uuids).Error; err != nil {
-			return err
-		}
-		if len(uuids) > 0 {
-			if err := tx.Where("model_data_uuid IN ?", uuids).Delete(&DeviceRealData{}).Error; err != nil {
-				return err
-			}
-		}
-		if err := tx.Where("muid = ? AND oid_type = ?", muid, mib).Delete(&SnmpDevicesDataModel{}).Error; err != nil {
-			return err
-		}
-		return tx.Create(snmpDevicesDataModelList).Error
-	})
-}
-
-// SnmpModelHistoryMibsGet 查询历史（devices_history_data_list 侧）引用过的 MIB 名称
-func SnmpModelHistoryMibsGet(muid string) ([]string, error) {
-	var names []string
-	err := ensureDB().Model(&SnmpDevicesDataModel{}).
-		Where("muid = ? AND oid_type <> ''", muid).
-		Distinct().Pluck("oid_type", &names).Error
-	sortStrings(names)
-	return names, err
 }
 
 // ==================== SimS7（西门子 S7） ====================
@@ -272,8 +133,8 @@ func simS7DataFromType(count int) (string, error) {
 	return "", fmt.Errorf("SimS7: 非法数据来源类型 %d（1=M 2=DB 3=I/Q）", count)
 }
 
-// simS7Normalize 校验并归一化 SimS7 点位：DB 区必须带 db_index，偏移非负
-func simS7Normalize(simS7DataModel *SimS7DataModel) error {
+// SimS7Normalize 校验并归一化 SimS7 点位：DB 区必须带 db_index，偏移非负
+func SimS7Normalize(simS7DataModel *SimS7DataModel) error {
 	if simS7DataModel == nil {
 		return errors.New("SimS7: 点位为空")
 	}
@@ -299,73 +160,13 @@ func simS7Normalize(simS7DataModel *SimS7DataModel) error {
 	if err := protoValidateConversion(simS7DataModel.ConversionExpression); err != nil {
 		return fmt.Errorf("SimS7: %w", err)
 	}
-	protoEnsureUUID(simS7DataModel)
-	protoTrimName(simS7DataModel)
+	ProtoEnsureUUID(simS7DataModel)
+	ProtoTrimName(simS7DataModel)
 	return nil
 }
 
-// SimS7ModelAdd 新增 SimS7 数据模型点位
-func SimS7ModelAdd(simS7DataModel *SimS7DataModel) error {
-	if err := simS7Normalize(simS7DataModel); err != nil {
-		return err
-	}
-	return ensureDB().Create(simS7DataModel).Error
-}
-
-// SimS7ModelUpdate 更新 SimS7 数据模型点位
-func SimS7ModelUpdate(simS7DataModel *SimS7DataModel) error {
-	if err := simS7Normalize(simS7DataModel); err != nil {
-		return err
-	}
-	return ensureDB().Save(simS7DataModel).Error
-}
-
 // SimS7ModelDel 删除 SimS7 点位
-func SimS7ModelDel(recordID interface{}) error { return protoRowDel[SimS7DataModel](recordID) }
-
-// SimS7ModelList 分页查询 SimS7 点位
-func SimS7ModelList(page, size int, muid string) ([]*SimS7DataModel, int64, error) {
-	return protoMuidList[SimS7DataModel](page, size, muid, "")
-}
-
-// SimS7ModelDataAdd 批量新增 SimS7 点位（同区/偏移去重）
-func SimS7ModelDataAdd(simS7DataModelList []*SimS7DataModel) error {
-	if len(simS7DataModelList) == 0 {
-		return errors.New("SimS7: 数据模型无点位")
-	}
-	for _, modelValue := range simS7DataModelList {
-		if err := simS7Normalize(modelValue); err != nil {
-			return err
-		}
-		var count int64
-		err := ensureDB().Model(&SimS7DataModel{}).
-			Where("muid = ? AND db_index = ? AND db_offset = ?", modelValue.Muid, modelValue.DbIndex, modelValue.DbOffset).
-			Count(&count).Error
-		if err != nil {
-			return err
-		}
-		if count > 0 {
-			return fmt.Errorf("SimS7: DB%d 偏移 %s 已占用", modelValue.DbIndex, modelValue.DbOffset)
-		}
-	}
-	return ensureDB().Create(simS7DataModelList).Error
-}
-
-// SimS7ModelDataEdit 更新 SimS7 点位
-func SimS7ModelDataEdit(recordID interface{}, simS7DataModel *SimS7DataModel) error {
-	if err := simS7Normalize(simS7DataModel); err != nil {
-		return err
-	}
-	return protoRowEdit(recordID, simS7DataModel, cfgSimS7)
-}
-
-// SimS7ModelDataDel 删除 SimS7 点位
-func SimS7ModelDataDel(recordID interface{}) error { return protoRowDel[SimS7DataModel](recordID) }
-
-// SimS7ModelDataList 按设备模型 uuid 分页查询 SimS7 点位
-func SimS7ModelDataList(page, size int, muid string) ([]*SimS7DataModel, int64, error) {
-	return protoMuidList[SimS7DataModel](page, size, muid, "")
-}
+func SimS7ModelDel(recordID interface{}) error { return ProtoRowDel[SimS7DataModel](recordID) }
 
 // ==================== COMLI ====================
 
@@ -386,7 +187,7 @@ func COMLIModelUpdate(comliDevicesDataModel *ComliDevicesDataModel) error {
 }
 
 // COMLIModelDel 删除 COMLI 点位
-func COMLIModelDel(recordID interface{}) error { return protoRowDel[ComliDevicesDataModel](recordID) }
+func COMLIModelDel(recordID interface{}) error { return ProtoRowDel[ComliDevicesDataModel](recordID) }
 
 // COMLIModelList 分页查询 COMLI 点位（站.区.地址 排序）
 func COMLIModelList(page, size int, muid string) ([]*ComliDevicesDataModel, int64, error) {
@@ -431,17 +232,17 @@ func COMLIModelDataEdit(recordID interface{}, comliDevicesDataModel *ComliDevice
 	if err := normalizeCOMLIModel(comliDevicesDataModel); err != nil {
 		return err
 	}
-	return protoRowEdit(recordID, comliDevicesDataModel, cfgComli)
+	return ProtoRowEdit(recordID, comliDevicesDataModel, cfgComli)
 }
 
 // COMLIModelDataDel 删除 COMLI 点位
 func COMLIModelDataDel(recordID interface{}) error {
-	return protoRowDel[ComliDevicesDataModel](recordID)
+	return ProtoRowDel[ComliDevicesDataModel](recordID)
 }
 
 // COMLIModelDataList 按设备模型 uuid 分页查询 COMLI 点位
 func COMLIModelDataList(page, size int, muid string) ([]*ComliDevicesDataModel, int64, error) {
-	return protoMuidList[ComliDevicesDataModel](page, size, muid, "")
+	return ProtoMuidList[ComliDevicesDataModel](page, size, muid, "")
 }
 
 // ==================== Fins ====================
@@ -482,12 +283,12 @@ func FinsModelDel(recordID interface{}) error {
 			return fmt.Errorf("Fins: 字符串点位 %s 正被实时数据引用", finsDevicesDataModel.Uuid)
 		}
 	}
-	return protoRowDel[FinsDevicesDataModel](recordID)
+	return ProtoRowDel[FinsDevicesDataModel](recordID)
 }
 
 // FinsModelList 分页查询 Fins 点位
 func FinsModelList(page, size int, muid string) ([]*FinsDevicesDataModel, int64, error) {
-	return protoMuidList[FinsDevicesDataModel](page, size, muid, "")
+	return ProtoMuidList[FinsDevicesDataModel](page, size, muid, "")
 }
 
 // FinsModelDataAdd 批量新增 Fins 点位（同存储区/地址/bit 去重）
@@ -514,7 +315,7 @@ func FinsModelDataEdit(recordID interface{}, finsDevicesDataModel *FinsDevicesDa
 	if err := NormalizeAndValidateFinsModel(finsDevicesDataModel); err != nil {
 		return err
 	}
-	return protoRowEdit(recordID, finsDevicesDataModel, cfgFins)
+	return ProtoRowEdit(recordID, finsDevicesDataModel, cfgFins)
 }
 
 // FinsModelDataDel 删除 Fins 点位
@@ -522,49 +323,7 @@ func FinsModelDataDel(recordID interface{}) error { return FinsModelDel(recordID
 
 // FinsModelDataList 按设备模型 uuid 分页查询 Fins 点位
 func FinsModelDataList(page, size int, muid string) ([]*FinsDevicesDataModel, int64, error) {
-	return protoMuidList[FinsDevicesDataModel](page, size, muid, "")
-}
-
-// ImportFinsModelData 导入 Fins 点表（事务：整表校验通过后覆盖写入，并清理失效实时数据）
-func ImportFinsModelData(muid string, finsDevicesDataModelList []*FinsDevicesDataModel) error {
-	if muid == "" {
-		return errors.New("Fins: muid 不能为空")
-	}
-	if len(finsDevicesDataModelList) == 0 {
-		return errors.New("Fins: 导入点表为空")
-	}
-	for _, modelValue := range finsDevicesDataModelList {
-		if modelValue == nil {
-			return errors.New("Fins: 导入点表含空点位")
-		}
-		if err := NormalizeAndValidateFinsModel(modelValue); err != nil {
-			return err
-		}
-		modelValue.Muid = muid
-		protoEnsureUUID(modelValue)
-	}
-	var old []string
-	return ensureDB().Transaction(func(tx *gorm.DB) error {
-		if err := tx.Model(&FinsDevicesDataModel{}).Where("muid = ?", muid).Pluck("uuid", &old).Error; err != nil {
-			return err
-		}
-		if err := tx.Where("muid = ?", muid).Delete(&FinsDevicesDataModel{}).Error; err != nil {
-			return err
-		}
-		if err := tx.Create(finsDevicesDataModelList).Error; err != nil {
-			return err
-		}
-		if len(old) == 0 {
-			return nil
-		}
-		// 保留导入后仍存在的点位，清理已消失的实时数据
-		keep := make([]string, 0, len(finsDevicesDataModelList))
-		for _, currentModelValue := range finsDevicesDataModelList {
-			keep = append(keep, currentModelValue.Uuid)
-		}
-		return tx.Where("model_data_uuid = ? AND model_data_uuid NOT IN ?", old, keep).
-			Delete(&DeviceRealData{}).Error
-	})
+	return ProtoMuidList[FinsDevicesDataModel](page, size, muid, "")
 }
 
 // ==================== EtherNet/IP ====================
@@ -587,7 +346,7 @@ func EthernetIPModelUpdate(ethernetipDevicesDataModel *EthernetipDevicesDataMode
 
 // EthernetIPModelDel 删除 EtherNet/IP 点位
 func EthernetIPModelDel(recordID interface{}) error {
-	return protoRowDel[EthernetipDevicesDataModel](recordID)
+	return ProtoRowDel[EthernetipDevicesDataModel](recordID)
 }
 
 // EthernetIPModelList 分页查询 EtherNet/IP 点位（按标签名排序）
@@ -618,17 +377,17 @@ func EthernetIPModelDataEdit(recordID interface{}, ethernetipDevicesDataModel *E
 	if err := NormalizeAndValidateEthernetIPModel(ethernetipDevicesDataModel); err != nil {
 		return err
 	}
-	return protoRowEdit(recordID, ethernetipDevicesDataModel, cfgEthernetIP)
+	return ProtoRowEdit(recordID, ethernetipDevicesDataModel, cfgEthernetIP)
 }
 
 // EthernetIPModelDataDel 删除 EtherNet/IP 点位
 func EthernetIPModelDataDel(recordID interface{}) error {
-	return protoRowDel[EthernetipDevicesDataModel](recordID)
+	return ProtoRowDel[EthernetipDevicesDataModel](recordID)
 }
 
 // EthernetIPModelDataList 按设备模型 uuid 分页查询 EtherNet/IP 点位
 func EthernetIPModelDataList(page, size int, muid string) ([]*EthernetipDevicesDataModel, int64, error) {
-	return protoMuidList[EthernetipDevicesDataModel](page, size, muid, "")
+	return ProtoMuidList[EthernetipDevicesDataModel](page, size, muid, "")
 }
 
 // ==================== RESTFul ====================
@@ -654,8 +413,8 @@ func restFulNormalize(restFulDataModel *RestFulDataModel) error {
 	if err := protoValidateConversion(restFulDataModel.ConversionExpression); err != nil {
 		return fmt.Errorf("RESTFul: %w", err)
 	}
-	protoEnsureUUID(restFulDataModel)
-	protoTrimName(restFulDataModel)
+	ProtoEnsureUUID(restFulDataModel)
+	ProtoTrimName(restFulDataModel)
 	return nil
 }
 
@@ -676,11 +435,11 @@ func RESTFulModelUpdate(restFulDataModel *RestFulDataModel) error {
 }
 
 // RESTFulModelDel 删除 RESTFul 数据模型
-func RESTFulModelDel(recordID interface{}) error { return protoRowDel[RestFulDataModel](recordID) }
+func RESTFulModelDel(recordID interface{}) error { return ProtoRowDel[RestFulDataModel](recordID) }
 
 // RESTFulModelList 分页查询 RESTFul 数据模型
 func RESTFulModelList(page, size int, muid string) ([]*RestFulDataModel, int64, error) {
-	return protoMuidList[RestFulDataModel](page, size, muid, "")
+	return ProtoMuidList[RestFulDataModel](page, size, muid, "")
 }
 
 // RESTFulDataAdd 新增 RESTFul 数据点位
@@ -694,7 +453,7 @@ func RESTFulDataEdit(restFulDataModel *RestFulDataModel) error {
 }
 
 // RESTFulDataDel 删除 RESTFul 数据点位
-func RESTFulDataDel(recordID interface{}) error { return protoRowDel[RestFulDataModel](recordID) }
+func RESTFulDataDel(recordID interface{}) error { return ProtoRowDel[RestFulDataModel](recordID) }
 
 // RESTFulDataList 分页查询 RESTFul 数据点位
 func RESTFulDataList(page, size int, muid string) ([]*RestFulDataModel, int64, error) {
@@ -774,8 +533,8 @@ func virtualNormalize(virtualDeviceDataModel *VirtualDeviceDataModel) error {
 	if err := protoValidateConversion(virtualDeviceDataModel.ConversionExpression); err != nil {
 		return fmt.Errorf("VirtualDevice: %w", err)
 	}
-	protoEnsureUUID(virtualDeviceDataModel)
-	protoTrimName(virtualDeviceDataModel)
+	ProtoEnsureUUID(virtualDeviceDataModel)
+	ProtoTrimName(virtualDeviceDataModel)
 	return nil
 }
 
@@ -797,12 +556,12 @@ func VirtualDeviceModelUpdate(virtualDeviceDataModel *VirtualDeviceDataModel) er
 
 // VirtualDeviceModelDel 删除虚拟设备数据模型
 func VirtualDeviceModelDel(recordID interface{}) error {
-	return protoRowDel[VirtualDeviceDataModel](recordID)
+	return ProtoRowDel[VirtualDeviceDataModel](recordID)
 }
 
 // VirtualDeviceModelList 分页查询虚拟设备数据模型
 func VirtualDeviceModelList(page, size int, muid string) ([]*VirtualDeviceDataModel, int64, error) {
-	return protoMuidList[VirtualDeviceDataModel](page, size, muid, "")
+	return ProtoMuidList[VirtualDeviceDataModel](page, size, muid, "")
 }
 
 // VirtualDeviceDataAdd 新增虚拟设备数据点位
@@ -817,7 +576,7 @@ func VirtualDeviceDataEdit(virtualDeviceDataModel *VirtualDeviceDataModel) error
 
 // VirtualDeviceDataDel 删除虚拟设备数据点位
 func VirtualDeviceDataDel(recordID interface{}) error {
-	return protoRowDel[VirtualDeviceDataModel](recordID)
+	return ProtoRowDel[VirtualDeviceDataModel](recordID)
 }
 
 // VirtualDeviceDataList 分页查询虚拟设备数据点位
@@ -837,7 +596,7 @@ func ProjectModelAdd(projectLists *ProjectLists) error {
 	}
 	projectLists.Name = strings.Join(strings.Fields(projectLists.Name), " ")
 	if projectLists.Uuid == "" {
-		projectLists.Uuid = RandString(16)
+		projectLists.Uuid = randutil.RandString(16)
 	}
 	var count int64
 	if err := ensureDB().Model(&ProjectLists{}).Where("uuid = ?", projectLists.Uuid).Count(&count).Error; err != nil {

@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('comli.modelList')">
+<a-card class="view-comli-model" :title="$t('comli.modelList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth:role="'add'" @click="$router.push('/DeviceModel/COMLIModelAdd')">
       {{ $t('comli.addModel') }}</a-button>
@@ -35,8 +35,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as comliApi from "@/api/services/ComliApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "COMLIModel" });
@@ -50,13 +50,13 @@ const tableRows = __ref(undefined);
 const loading = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: sfcVm.$t("comli.name"),
+    title: __state.$t("comli.name"),
     dataIndex: "name"
   }, {
-    title: sfcVm.$t("comli.description"),
+    title: __state.$t("comli.description"),
     dataIndex: "dec"
   }, {
-    title: sfcVm.$t("comli.action"),
+    title: __state.$t("comli.action"),
     key: "action",
     width: 250,
     scopedSlots: {
@@ -65,10 +65,10 @@ const columns = __computed(function () {
   }];
 });
 function load() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIModelList({});
@@ -93,10 +93,10 @@ function load() {
   }))();
 }
 function remove(fieldValue) {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValue: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.prev = 0, iteratorState.next = 3, comliApi.delCOMLIModel({
@@ -124,7 +124,7 @@ function remove(fieldValue) {
     }, resolveValueSecondary, null, [[0, 12]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -135,40 +135,14 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
 __onActivated(function () {
-  sfcVm.load();
+  __state.load();
 });
 (() => {
-  sfcVm.load();
+  __state.load();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/ComliModel.css"></style>

@@ -20,7 +20,7 @@
               {{ question }}
             </button>
           </div>
-          <textarea style="display: none" />
+          <textarea class="u-display-none" />
           <div v-for="(item, index) in messages" :key="index" class="ism-assistant__message" :class="item.role">
             {{ item.content }}
           </div>
@@ -32,7 +32,7 @@
             :auto-size="{ minRows: 1, maxRows: 3 }"
             @pressEnter="send"
           />
-          <input type="file" style="display: none" accept="image/*" />
+          <input class="u-display-none" type="file" accept="image/*" />
           <a-button type="primary" size="small" @click="send"><span>发送</span></a-button>
         </div>
       </div>

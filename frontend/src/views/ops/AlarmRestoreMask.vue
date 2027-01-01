@@ -5,13 +5,12 @@
         <a-row>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{ span: 5 }" :wrapperCol="{ span: 18, offset: 1 }">
-              <a-tree-select
-                style="width: 100%"
+              <a-tree-select class="u-width-100pct"
                 show-search
                 tree-node-filter-prop="title"
                 tree-checkable
                 allow-clear
-                :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+                popup-class-name="tree-dropdown-scroll-400"
                 :tree-data="deviceTreeData"
                 :replace-fields="{ value: 'key', title: 'text' }"
                 :placeholder="$t('reporting.AlarmHistory.DeviceList')"
@@ -23,14 +22,13 @@
           </a-col>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{ span: 5 }" :wrapperCol="{ span: 18, offset: 1 }">
-              <a-select
-                style="width: 100%"
+              <a-select class="u-width-100pct"
                 allow-clear
                 show-search
                 option-filter-prop="children"
                 mode="multiple"
                 :token-separators="[',']"
-                :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+                popup-class-name="tree-dropdown-scroll-400"
                 v-model:value="SelectAlarmData"
                 @dropdown-visible-change="GetDeviceModelDataList"
                 @search="handleSearch"
@@ -42,7 +40,7 @@
             </a-form-item>
           </a-col>
           <a-col :md="2" :sm="24">
-            <span style="float: right; margin-top: 3px">
+            <span class="u-float-right-margin-top-3px">
               <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
                 {{ $t('reporting.AlarmHistory.Query') }}
               </a-button>
@@ -51,7 +49,7 @@
         </a-row>
       </a-form>
     </div>
-    <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+    <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
       <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
         <template #headerCell="{ column }">
           <span>{{ column.title || $t(column.slotName) }}</span>
@@ -64,17 +62,17 @@
         </template>
         <template #AlarmLevel="slotScope">
           <span>
-            <a-tag v-if="0 == slotScope" style="background-color: #0099ff">{{ $t('dataModel.alarm.Tips') }}</a-tag>
-            <a-tag v-if="1 == slotScope" style="background-color: #0099ff">{{ $t('dataModel.alarm.Minor') }}</a-tag>
-            <a-tag v-if="2 == slotScope" style="background-color: yellow">{{ $t('dataModel.alarm.Importance') }}</a-tag>
-            <a-tag v-if="3 == slotScope" style="background-color: orange">{{ $t('dataModel.alarm.Urgency') }}</a-tag>
-            <a-tag v-if="4 == slotScope" style="background-color: red">{{ $t('dataModel.alarm.Deadly') }}</a-tag>
+            <a-tag class="u-background-color-0099ff-1" v-if="0 == slotScope">{{ $t('dataModel.alarm.Tips') }}</a-tag>
+            <a-tag class="u-background-color-0099ff-1" v-if="1 == slotScope">{{ $t('dataModel.alarm.Minor') }}</a-tag>
+            <a-tag class="u-background-color-yellow" v-if="2 == slotScope">{{ $t('dataModel.alarm.Importance') }}</a-tag>
+            <a-tag class="u-background-color-orange" v-if="3 == slotScope">{{ $t('dataModel.alarm.Urgency') }}</a-tag>
+            <a-tag class="u-background-color-red" v-if="4 == slotScope">{{ $t('dataModel.alarm.Deadly') }}</a-tag>
           </span>
         </template>
         <template #action="slotScope, slotData">
           <div>
             <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="ShieldAlarm(slotData, 0)">
-              <template #icon><AppIcon style="color: red" name="question-circle-o" /></template>
+              <template #icon><AppIcon class="u-color-red" name="question-circle-o" /></template>
               <a>
                 <AppIcon name="alert" />
                 {{ $t('alarm.current.Restore') }}
@@ -89,7 +87,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import { message } from "@/utils/feedback";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as monitorApi from "@/api/services/MonitorApi";
@@ -117,7 +115,7 @@ const columns = [
 ];
 
 function formatDate(value: DynamicValue) {
-  return value ? moment(value).format("YYYY-MM-DD HH:mm:ss") : "";
+  return value ? dayjs(value).format("YYYY-MM-DD HH:mm:ss") : "";
 }
 
 function getMonitorTree() {

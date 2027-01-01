@@ -1,8 +1,8 @@
 // Recovered webpack module 569c from chunk-2d0c8aa1.
 // Extracted shared module 569c
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { toArray } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
@@ -244,9 +244,9 @@ function importExcelTemplate(this: DynamicValue, cellValue?: DynamicValue, rowVa
   return aResult.apply(this, arguments);
 }
 var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult = runAsync(getAsyncRuntime().mark(function resolveValueSecondary(this: DynamicValue, recordItem?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
+  return aResult = runTask(getTaskRuntime().mark(function resolveValueSecondary(this: DynamicValue, recordItem?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           if (recordItem) {

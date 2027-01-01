@@ -1,6 +1,6 @@
 <template>
 
-<div class="recipe-page">
+<div class="recipe-page view-data-recipe">
   <a-card class="recipe-list-card">
     <template #title><span class="card-title" >
       <AppIcon name="appstore">
@@ -22,7 +22,7 @@
                 <a-button icon="reload" :loading="loading" @click="loadRecipes">
                   {{ $t('recipe.refresh') }}</a-button>
                 </div>
-                <input style="display: none" type="file" accept=".xlsx" ref="__ref_excelInput" @change="onImportFile"/>
+                <input class="u-display-none" type="file" accept=".xlsx" ref="__ref_excelInput" @change="onImportFile"/>
                 <a-table row-key="uuid" :columns="recipeColumns" :data-source="recipes" :loading="loading" :pagination="{pageSize:10,showSizeChanger:true}" bordered="">
                   <template #status="slotScope">
                     <a-tag :color="statusColor(slotScope)">
@@ -223,15 +223,15 @@
                                                                             </a-input>
                                                                           </template>
                                                                           <template #verifyDelayMs="slotScope, slotData">
-                                                                            <a-input-number style="width: 100%" :min="0" :max="5000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.verifyDelayMs">
+                                                                            <a-input-number class="u-width-100pct" :min="0" :max="5000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.verifyDelayMs">
                                                                             </a-input-number>
                                                                           </template>
                                                                           <template #timeoutMs="slotScope, slotData">
-                                                                            <a-input-number style="width: 100%" :min="0" :max="30000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.timeoutMs">
+                                                                            <a-input-number class="u-width-100pct" :min="0" :max="30000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.timeoutMs">
                                                                             </a-input-number>
                                                                           </template>
                                                                           <template #retryCount="slotScope, slotData">
-                                                                            <a-input-number style="width: 100%" :min="0" :max="5" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.retryCount">
+                                                                            <a-input-number class="u-width-100pct" :min="0" :max="5" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model:value="slotData.retryCount">
                                                                             </a-input-number>
                                                                           </template>
                                                                           <template #parameterActions="slotScope, slotData">
@@ -393,7 +393,7 @@
                                                                                                                                 {{ chainReport.issues?chainReport.issues.length:0 }}</a-descriptions-item>
                                                                                                                               </a-descriptions>
                                                                                                                               <template v-if="chainReport.issues&amp;&amp;chainReport.issues.length">
-                                                                                                                                <a-table style="margin-top: 12px" size="small" row-key="executionUuid" :columns="chainColumns" :data-source="chainReport.issues" :pagination="false">
+                                                                                                                                <a-table class="u-margin-top-12px" size="small" row-key="executionUuid" :columns="chainColumns" :data-source="chainReport.issues" :pagination="false">
                                                                                                                                 </a-table>
                                                                                                                               </template>
                                                                                                                             </a-modal>
@@ -404,7 +404,7 @@
 </template>
 
 <script setup lang="ts">
-import { useDeviceDataRecipeLogic } from "@/composables/legacy/device/DataRecipeLogic";
+import { useDeviceDataRecipeLogic } from "@/features/device/recipes/DataRecipeLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -412,23 +412,23 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
 import CronEditor from "@/components/device/CronEditor.vue";
 import { toPair } from "@/utils/common/collection";
 import { toArray } from "@/utils/common/collection";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import * as recipemodelMod from "@/features/device/recipes/RecipeModel";
 import * as recipelifecycleMod from "@/features/device/recipes/RecipeLifecycle";
 import * as recipeapprovalsMod from "@/features/device/recipes/RecipeApprovals";
 import * as recipeschedulesMod from "@/features/device/recipes/RecipeSchedules";
 import type { DynamicValue } from "@/types/dynamic";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "DataRecipeManager" });
 const __emitDecl = defineEmits(["input"]);
-const { __getPath, deviceDataModel, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __ref_excelInput, __ref_deviceDataModel, loading, saving, recipes, editorVisible, editing, editingUuid, draft, feedbackTarget, executionVisible, executionLoading, executions, currentExecutionRecipe, versionVisible, versionLoading, versions, currentVersionRecipe, detailVisible, detailLoading, details, batchVisible, downloadBatchNo, currentDownloadRecipe, approvalVisible, approvalLoading, approvals, currentApprovalRecipe, scheduleVisible, scheduleLoading, schedules, currentScheduleRecipe, scheduleEditorVisible, scheduleSaving, scheduleDraft, chainVisible, chainReport, recipeColumns, parameterColumns, executionColumns, versionColumns, detailColumns, approvalColumns, scheduleColumns, chainColumns, loadRecipes, normalizeRecipe, normalizeItem, openCreate, openEdit, closeEditor, openPointPicker, pickFeedbackPoint, clearFeedbackPoint, onPointSelected, removeParameter, validateDraft, ensureSuccess, saveRecipe, publish, download, confirmDownload, showExecutions, showExecutionDetail, showVersions, rollback, saveBlob, downloadTemplate, openImport, onImportFile, exportRecipe, showChainReport, showApprovals, decideApproval, showSchedules, refreshSchedules, openScheduleCreate, saveSchedule, toggleSchedule, removeSchedule, recipeVerifyLabel, statusText, statusColor, executionStatus, formatDate, confirmRemove, remove, __state, __refsList, __refs, __i18nProxy, sfcVm } = useDeviceDataRecipeLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, deviceDataModel, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __ref_excelInput, __ref_deviceDataModel, loading, saving, recipes, editorVisible, editing, editingUuid, draft, feedbackTarget, executionVisible, executionLoading, executions, currentExecutionRecipe, versionVisible, versionLoading, versions, currentVersionRecipe, detailVisible, detailLoading, details, batchVisible, downloadBatchNo, currentDownloadRecipe, approvalVisible, approvalLoading, approvals, currentApprovalRecipe, scheduleVisible, scheduleLoading, schedules, currentScheduleRecipe, scheduleEditorVisible, scheduleSaving, scheduleDraft, chainVisible, chainReport, recipeColumns, parameterColumns, executionColumns, versionColumns, detailColumns, approvalColumns, scheduleColumns, chainColumns, loadRecipes, normalizeRecipe, normalizeItem, openCreate, openEdit, closeEditor, openPointPicker, pickFeedbackPoint, clearFeedbackPoint, onPointSelected, removeParameter, validateDraft, ensureSuccess, saveRecipe, publish, download, confirmDownload, showExecutions, showExecutionDetail, showVersions, rollback, saveBlob, downloadTemplate, openImport, onImportFile, exportRecipe, showChainReport, showApprovals, decideApproval, showSchedules, refreshSchedules, openScheduleCreate, saveSchedule, toggleSchedule, removeSchedule, recipeVerifyLabel, statusText, statusColor, executionStatus, formatDate, confirmRemove, remove, __refsList, __refs, __i18nProxy, __state} = useDeviceDataRecipeLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/device/DataRecipe.css"></style>

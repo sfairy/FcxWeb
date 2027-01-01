@@ -1,6 +1,7 @@
 package tests
 
 import (
+	"encoding/json"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -93,6 +94,170 @@ func TestControllerLayerArchitecture(t *testing.T) {
 	for _, violation := range violations {
 		t.Errorf("architecture violation: %s", violation)
 	}
+	checkArchitectureRatchet(t, root, modelTypes, modelConsts)
+}
+
+// architectureRatchetBaseline 记录存量债务上限：仅允许下降，禁止新增或增长。
+type architectureRatchetBaseline struct {
+	DirectDBAccess      map[string]int `json:"directDBAccess"`
+	ModelsReferences    map[string]int `json:"modelsReferences"`
+	RepositoryDelegates map[string]int `json:"repositoryDelegates"`
+}
+
+func collectRatchetCounts(t *testing.T, root string, modelTypes, modelConsts map[string]bool) architectureRatchetBaseline {
+	t.Helper()
+	counts := architectureRatchetBaseline{
+		DirectDBAccess:      map[string]int{},
+		ModelsReferences:    map[string]int{},
+		RepositoryDelegates: map[string]int{},
+	}
+	fset := token.NewFileSet()
+	for _, packageName := range []string{"controllers", "routers", "service"} {
+		dir := filepath.Join(root, "internal", packageName)
+		_ = filepath.WalkDir(dir, func(path string, entry os.DirEntry, walkErr error) error {
+			if walkErr != nil || entry.IsDir() || !strings.HasSuffix(entry.Name(), ".go") || strings.HasSuffix(entry.Name(), "_test.go") {
+				return nil
+			}
+			file, err := parser.ParseFile(fset, path, nil, 0)
+			if err != nil {
+				t.Fatalf("parse %s: %v", path, err)
+			}
+			relative, _ := filepath.Rel(filepath.Join(root, ".."), path)
+			relative = filepath.ToSlash(relative)
+			modelsAliases := map[string]bool{}
+			for _, imp := range file.Imports {
+				importPath, err := strconv.Unquote(imp.Path.Value)
+				if err != nil || importPath != modelsImportPath {
+					continue
+				}
+				alias := "models"
+				if imp.Name != nil {
+					alias = imp.Name.Name
+				}
+				modelsAliases[alias] = true
+			}
+			ast.Inspect(file, func(node ast.Node) bool {
+				call, ok := node.(*ast.CallExpr)
+				if ok {
+					if selector, ok := call.Fun.(*ast.SelectorExpr); ok {
+						if ident, ok := selector.X.(*ast.Ident); ok && (ident.Name == "sql" || ident.Name == "gorm") && selector.Sel.Name == "Open" {
+							counts.DirectDBAccess[relative]++
+						}
+						if selector.Sel.Name == "EnsureDB" {
+							counts.DirectDBAccess[relative]++
+						}
+					} else if ident, ok := call.Fun.(*ast.Ident); ok && ident.Name == "EnsureDB" {
+						counts.DirectDBAccess[relative]++
+					}
+				}
+				if selector, ok := node.(*ast.SelectorExpr); ok {
+					if ident, ok := selector.X.(*ast.Ident); ok && modelsAliases[ident.Name] {
+						if !modelTypes[selector.Sel.Name] && !modelConsts[selector.Sel.Name] {
+							counts.ModelsReferences[relative]++
+						}
+					}
+				}
+				return true
+			})
+			return nil
+		})
+	}
+	repositoryDir := filepath.Join(root, "internal", "repository")
+	_ = filepath.WalkDir(repositoryDir, func(path string, entry os.DirEntry, walkErr error) error {
+		if walkErr != nil || entry.IsDir() || !strings.HasSuffix(entry.Name(), ".go") || strings.HasSuffix(entry.Name(), "_test.go") {
+			return nil
+		}
+		file, err := parser.ParseFile(fset, path, nil, 0)
+		if err != nil {
+			t.Fatalf("parse %s: %v", path, err)
+		}
+		modelsAliases := map[string]bool{}
+		for _, imp := range file.Imports {
+			importPath, err := strconv.Unquote(imp.Path.Value)
+			if err != nil || importPath != modelsImportPath {
+				continue
+			}
+			alias := "models"
+			if imp.Name != nil {
+				alias = imp.Name.Name
+			}
+			modelsAliases[alias] = true
+		}
+		relative, _ := filepath.Rel(filepath.Join(root, ".."), path)
+		relative = filepath.ToSlash(relative)
+		for _, decl := range file.Decls {
+			fn, ok := decl.(*ast.FuncDecl)
+			if !ok || fn.Body == nil || len(fn.Body.List) != 1 {
+				continue
+			}
+			ret, ok := fn.Body.List[0].(*ast.ReturnStmt)
+			if !ok || len(ret.Results) != 1 {
+				continue
+			}
+			call, ok := ret.Results[0].(*ast.CallExpr)
+			if !ok {
+				continue
+			}
+			selector, ok := call.Fun.(*ast.SelectorExpr)
+			if !ok {
+				continue
+			}
+			if ident, ok := selector.X.(*ast.Ident); ok && modelsAliases[ident.Name] {
+				counts.RepositoryDelegates[relative]++
+			}
+		}
+		return nil
+	})
+	return counts
+}
+
+func checkArchitectureRatchet(t *testing.T, root string, modelTypes, modelConsts map[string]bool) {
+	t.Helper()
+	current := collectRatchetCounts(t, root, modelTypes, modelConsts)
+	baselinePath := filepath.Join(root, "internal", "tests", "architecture_baseline.json")
+	if os.Getenv("UPDATE_ARCH_BASELINE") == "1" {
+		data, err := json.MarshalIndent(current, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(baselinePath, data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("architecture baseline updated: %s", baselinePath)
+		return
+	}
+	raw, err := os.ReadFile(baselinePath)
+	if err != nil {
+		t.Fatalf("read architecture baseline: %v (run UPDATE_ARCH_BASELINE=1 go test ./internal/tests -run TestControllerLayerArchitecture to create)", err)
+	}
+	var baseline architectureRatchetBaseline
+	if err := json.Unmarshal(raw, &baseline); err != nil {
+		t.Fatalf("parse architecture baseline: %v", err)
+	}
+	compare := func(category string, baselineCounts, currentCounts map[string]int) {
+		keys := map[string]bool{}
+		for key := range baselineCounts {
+			keys[key] = true
+		}
+		for key := range currentCounts {
+			keys[key] = true
+		}
+		sortedKeys := make([]string, 0, len(keys))
+		for key := range keys {
+			sortedKeys = append(sortedKeys, key)
+		}
+		sort.Strings(sortedKeys)
+		for _, key := range sortedKeys {
+			allowed := baselineCounts[key]
+			actual := currentCounts[key]
+			if actual > allowed {
+				t.Errorf("architecture ratchet %s increased in %s: %d > %d", category, key, actual, allowed)
+			}
+		}
+	}
+	compare("directDBAccess", baseline.DirectDBAccess, current.DirectDBAccess)
+	compare("modelsReferences", baseline.ModelsReferences, current.ModelsReferences)
+	compare("repositoryDelegates", baseline.RepositoryDelegates, current.RepositoryDelegates)
 }
 
 // collectModelDeclarations 收集 models 包声明的类型与常量名，控制器仅允许引用这些标识符。

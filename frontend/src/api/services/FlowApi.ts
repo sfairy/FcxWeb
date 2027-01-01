@@ -1,27 +1,34 @@
 // Recovered webpack module a069 from chunk-2d2073e8.
 // Extracted shared module a069
 import type { DynamicValue } from "@/types/dynamic";
+type Value = ReturnType<typeof JSON.parse>;
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import { toPair } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
-import { aiToolsRecord, itemListSecondary, itemListTertiary, itemListQuaternary, valueMap, selectedValue, selectedValueSecondary, valueSet, groupActionRecord } from "@/data/flow/FlowComponentMeta";
-function entriesResult(itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+import { loadFlowComponentMeta } from "@/data/flow/loader";
+type FlowComponentMetaModule = Awaited<ReturnType<typeof loadFlowComponentMeta>>;
+let loadedFlowComponentMeta: FlowComponentMetaModule | null = null;
+function requireFlowComponentMeta(): FlowComponentMetaModule {
+  if (!loadedFlowComponentMeta) throw new Error("Flow component metadata has not been loaded");
+  return loadedFlowComponentMeta;
+}
+function entriesResult(itemValue?: Value, currentValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
   if (!currentValue || "object" !== typeOfValue(currentValue) || Array.isArray(currentValue)) return void 0 === currentValue ? itemValue : currentValue;
-  var computedValueSecondary: DynamicValue = mergeRecords({}, itemValue || {});
-  return Object.entries(currentValue).forEach(function (entryItem?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var computedValueTertiary: DynamicValue = toPair(entryItem, 2),
-      memberValue: DynamicValue = computedValueTertiary[0],
-      memberValueSecondary: DynamicValue = computedValueTertiary[1];
+  var computedValueSecondary: Value = mergeRecords({}, itemValue || {});
+  return Object.entries(currentValue).forEach(function (entryItem?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    var computedValueTertiary: Value = toPair(entryItem, 2),
+      memberValue: Value = computedValueTertiary[0],
+      memberValueSecondary: Value = computedValueTertiary[1];
     computedValueSecondary[memberValue] = memberValueSecondary && "object" === typeOfValue(memberValueSecondary) && !Array.isArray(memberValueSecondary) ? entriesResult(computedValueSecondary[memberValue], memberValueSecondary) : memberValueSecondary;
   }), computedValueSecondary;
 }
-function resolveValue(componentValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueTertiary: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-    computedValueQuaternary: DynamicValue = mergeRecords({}, componentValue);
-  ["type", "widget", "ref", "tableColumn", "placeholder", "hide", "rows", "caseType", "refCanvasEndpoints", "showWhenRef", "strategy", "providerType", "unique"].forEach(function (entryItemSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValue(componentValue?: Value, ..._extraArgs: Value[]) {
+  var selectedValueTertiary: Value = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+    computedValueQuaternary: Value = mergeRecords({}, componentValue);
+  ["type", "widget", "ref", "tableColumn", "placeholder", "hide", "rows", "caseType", "refCanvasEndpoints", "showWhenRef", "strategy", "providerType", "unique"].forEach(function (entryItemSecondary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     void 0 !== selectedValueTertiary[entryItemSecondary] && (computedValueQuaternary[entryItemSecondary] = selectedValueTertiary[entryItemSecondary]);
   });
   selectedValueTertiary.label && (computedValueQuaternary.labelCn = selectedValueTertiary.label);
@@ -41,38 +48,38 @@ function resolveValue(componentValue?: DynamicValue, ..._extraArgs: DynamicValue
     pattern: "^-?\\d+(\\.\\d+)?$",
     message: "必须是浮点类型"
   }]);
-  var selectedValueQuaternary: DynamicValue = Array.isArray(selectedValueTertiary.fields) ? selectedValueTertiary.fields : null;
+  var selectedValueQuaternary: Value = Array.isArray(selectedValueTertiary.fields) ? selectedValueTertiary.fields : null;
   if (componentValue.fields || selectedValueQuaternary) {
-    var selectedValueQuinary: DynamicValue = componentValue.fields && componentValue.fields.length ? componentValue.fields : selectedValueQuaternary;
-    computedValueQuaternary.fields = function (fieldValue?: DynamicValue, itemIndex?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      return (fieldValue || []).map(function (entryItemTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var selectedValueQuinary: Value = componentValue.fields && componentValue.fields.length ? componentValue.fields : selectedValueQuaternary;
+    computedValueQuaternary.fields = function (fieldValue?: Value, itemIndex?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+      return (fieldValue || []).map(function (entryItemTertiary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return resolveValue(entryItemTertiary, itemIndex && itemIndex[entryItemTertiary.name]);
       });
     }(selectedValueQuinary, selectedValueTertiary);
   }
   return computedValueQuaternary;
 }
-function entriesResultSecondary(entryValue?: DynamicValue, dataValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var derivedList: DynamicValue = (entryValue || []).map(function (entryItemQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function entriesResultSecondary(entryValue?: Value, dataValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  var derivedList: Value = (entryValue || []).map(function (entryItemQuaternary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return resolveValue(entryItemQuaternary, dataValue && dataValue[entryItemQuaternary.name]);
     }),
-    valueSetSecondary: DynamicValue = new Set(derivedList.map(function (entryItemQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    valueSetSecondary: Value = new Set(derivedList.map(function (entryItemQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return entryItemQuinary.name;
     }));
-  return Object.entries(dataValue || {}).forEach(function (entryItemSenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var computedValueQuinary: DynamicValue = toPair(entryItemSenary, 2),
-      memberValueTertiary: DynamicValue = computedValueQuinary[0],
-      memberValueQuaternary: DynamicValue = computedValueQuinary[1];
+  return Object.entries(dataValue || {}).forEach(function (entryItemSenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    var computedValueQuinary: Value = toPair(entryItemSenary, 2),
+      memberValueTertiary: Value = computedValueQuinary[0],
+      memberValueQuaternary: Value = computedValueQuinary[1];
     if (!valueSetSecondary.has(memberValueTertiary)) {
-      var computedValueSenary: DynamicValue = function (optionValue?: DynamicValue, recordItem?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      var computedValueSenary: Value = function (optionValue?: Value, recordItem?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         if (!recordItem || "object" !== typeOfValue(recordItem) || Array.isArray(recordItem) || !recordItem.component) return null;
-        var entityRecord: DynamicValue = {
+        var entityRecord: Value = {
           name: optionValue,
           type: recordItem.type || "string",
           label: recordItem.label || optionValue,
           desc: recordItem.desc || ""
         };
-        return ["defaultValue", "rules", "required", "disabled", "group", "dependsOn", "fields", "component"].forEach(function (entryItemSeptenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+        return ["defaultValue", "rules", "required", "disabled", "group", "dependsOn", "fields", "component"].forEach(function (entryItemSeptenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           void 0 !== recordItem[entryItemSeptenary] && (entityRecord[entryItemSeptenary] = recordItem[entryItemSeptenary]);
         }), resolveValue(entityRecord, recordItem);
       }(memberValueTertiary, memberValueQuaternary);
@@ -80,38 +87,39 @@ function entriesResultSecondary(entryValue?: DynamicValue, dataValue?: DynamicVa
     }
   }), derivedList;
 }
-function isArrayResult(inputValue?: DynamicValue, resultValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-  var selectedValueSenary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
-  return (resultValue || []).map(function (entryItemOctonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var localValue: DynamicValue,
-      currentValueSecondary: DynamicValue,
-      currentValueTertiary: DynamicValue,
-      currentValueQuaternary: DynamicValue,
-      selectedValueSeptenary: DynamicValue = selectedValueSenary ? "".concat(selectedValueSenary, ".").concat(entryItemOctonary.name) : entryItemOctonary.name,
-      currentValueQuinary: DynamicValue = (localValue = inputValue, currentValueSecondary = entryItemOctonary.name, currentValueQuaternary = (currentValueTertiary = aiToolsRecord && aiToolsRecord[localValue]) && currentValueTertiary[currentValueSecondary], (Array.isArray(currentValueQuaternary) && currentValueQuaternary.length ? currentValueQuaternary.map(function (entryItemNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function isArrayResult(inputValue?: Value, resultValue?: Value, ..._extraArgs: Value[]) {
+  const meta = requireFlowComponentMeta();
+  var selectedValueSenary: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
+  return (resultValue || []).map(function (entryItemOctonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    var localValue: Value,
+      currentValueSecondary: Value,
+      currentValueTertiary: Value,
+      currentValueQuaternary: Value,
+      selectedValueSeptenary: Value = selectedValueSenary ? "".concat(selectedValueSenary, ".").concat(entryItemOctonary.name) : entryItemOctonary.name,
+      currentValueQuinary: Value = (localValue = inputValue, currentValueSecondary = entryItemOctonary.name, currentValueQuaternary = (currentValueTertiary = meta.aiToolsRecord && meta.aiToolsRecord[localValue]) && currentValueTertiary[currentValueSecondary], (Array.isArray(currentValueQuaternary) && currentValueQuaternary.length ? currentValueQuaternary.map(function (entryItemNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return "object" === typeOfValue(entryItemNonary) ? entryItemNonary : {
           label: entryItemNonary,
           value: entryItemNonary
         };
-      }) : null) || function (cellValue?: DynamicValue, itemIndexSecondary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        var selectedValueNonary: DynamicValue = groupActionRecord[cellValue] && groupActionRecord[cellValue][itemIndexSecondary];
-        return Array.isArray(selectedValueNonary) && selectedValueNonary.length ? selectedValueNonary.map(function (entryItemDenary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      }) : null) || function (cellValue?: Value, itemIndexSecondary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        var selectedValueNonary: Value = meta.groupActionRecord[cellValue] && meta.groupActionRecord[cellValue][itemIndexSecondary];
+        return Array.isArray(selectedValueNonary) && selectedValueNonary.length ? selectedValueNonary.map(function (entryItemDenary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           return "object" === typeOfValue(entryItemDenary) ? entryItemDenary : {
             label: String(entryItemDenary),
             value: entryItemDenary
           };
         }) : null;
-      }(inputValue, selectedValueSeptenary) || function (rowValue?: DynamicValue, itemIndexTertiary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      }(inputValue, selectedValueSeptenary) || function (rowValue?: Value, itemIndexTertiary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         if (!["x/opcuaRead", "x/opcuaWrite"].includes(rowValue)) return null;
-        var selectedValueDenary: DynamicValue = selectedValueSecondary["endpoint/opcua"] && selectedValueSecondary["endpoint/opcua"][itemIndexTertiary],
-          selectedValueAuxiliary: DynamicValue = selectedValueDenary && selectedValueDenary.component && selectedValueDenary.component.options;
+        var selectedValueDenary: Value = meta.selectedValueSecondary["endpoint/opcua"] && meta.selectedValueSecondary["endpoint/opcua"][itemIndexTertiary],
+          selectedValueAuxiliary: Value = selectedValueDenary && selectedValueDenary.component && selectedValueDenary.component.options;
         return Array.isArray(selectedValueAuxiliary) && selectedValueAuxiliary.length ? selectedValueAuxiliary : null;
       }(inputValue, selectedValueSeptenary)),
-      selectedValueOctonary: DynamicValue = currentValueQuinary ? mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
+      selectedValueOctonary: Value = currentValueQuinary ? mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
         component: entriesResult(entryItemOctonary.component, {
           type: "select",
           filterable: true,
-          allowCreate: valueSet.has("".concat(inputValue, ".").concat(selectedValueSeptenary)),
+          allowCreate: meta.valueSet.has("".concat(inputValue, ".").concat(selectedValueSeptenary)),
           multiple: false,
           options: currentValueQuinary
         })
@@ -121,25 +129,26 @@ function isArrayResult(inputValue?: DynamicValue, resultValue?: DynamicValue, ..
     })), selectedValueOctonary;
   });
 }
-function extendsHelperResult(payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return (payloadValue || []).map(function (entryItemAuxiliary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var getValue: DynamicValue = valueMap.get(entryItemAuxiliary.type);
+function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  const meta = requireFlowComponentMeta();
+  return (payloadValue || []).map(function (entryItemAuxiliary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    var getValue: Value = meta.valueMap.get(entryItemAuxiliary.type);
     if (!getValue) return entryItemAuxiliary;
-    var currentValueSenary: DynamicValue,
-      currentValueSeptenary: DynamicValue,
-      currentValueOctonary: DynamicValue,
-      selectedValueAlternate: DynamicValue = getValue.componentKind || entryItemAuxiliary.componentKind,
-      selectedValueBackup: DynamicValue = function (fieldValueSecondary?: DynamicValue, itemIndexQuaternary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        return "ec" === itemIndexQuaternary ? selectedValueSecondary[fieldValueSecondary] : selectedValue[fieldValueSecondary];
+    var currentValueSenary: Value,
+      currentValueSeptenary: Value,
+      currentValueOctonary: Value,
+      selectedValueAlternate: Value = getValue.componentKind || entryItemAuxiliary.componentKind,
+      selectedValueBackup: Value = function (fieldValueSecondary?: Value, itemIndexQuaternary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        return "ec" === itemIndexQuaternary ? meta.selectedValueSecondary[fieldValueSecondary] : meta.selectedValue[fieldValueSecondary];
       }(entryItemAuxiliary.type, selectedValueAlternate) || {},
-      currentValueNonary: DynamicValue = (currentValueSenary = getValue.router || entryItemAuxiliary.routerForm, currentValueSeptenary = selectedValueBackup.router, currentValueOctonary = entriesResult(currentValueSenary || {}, currentValueSeptenary || {}), ["from", "to"].forEach(function (entryItemAlternate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        var selectedValueCompact: DynamicValue = currentValueSenary && currentValueSenary[entryItemAlternate],
-          selectedValueComputed: DynamicValue = currentValueSeptenary && currentValueSeptenary[entryItemAlternate];
-        (selectedValueCompact || selectedValueComputed) && (currentValueOctonary[entryItemAlternate] = currentValueOctonary[entryItemAlternate] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItemBackup?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-          var selectedValueContextual: DynamicValue = selectedValueCompact && selectedValueCompact[entryItemBackup],
-            selectedValueCurrent: DynamicValue = selectedValueComputed && selectedValueComputed[entryItemBackup];
+      currentValueNonary: Value = (currentValueSenary = getValue.router || entryItemAuxiliary.routerForm, currentValueSeptenary = selectedValueBackup.router, currentValueOctonary = entriesResult(currentValueSenary || {}, currentValueSeptenary || {}), ["from", "to"].forEach(function (entryItemAlternate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        var selectedValueCompact: Value = currentValueSenary && currentValueSenary[entryItemAlternate],
+          selectedValueComputed: Value = currentValueSeptenary && currentValueSeptenary[entryItemAlternate];
+        (selectedValueCompact || selectedValueComputed) && (currentValueOctonary[entryItemAlternate] = currentValueOctonary[entryItemAlternate] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItemBackup?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+          var selectedValueContextual: Value = selectedValueCompact && selectedValueCompact[entryItemBackup],
+            selectedValueCurrent: Value = selectedValueComputed && selectedValueComputed[entryItemBackup];
           if (selectedValueContextual || selectedValueCurrent) {
-            var item14Value: DynamicValue = ({ path: "Path", desc: "Description", inputSchema: "Input JSON Schema" } as Record<string, DynamicValue>)[entryItemBackup];
+            var item14Value: Value = ({ path: "Path", desc: "Description", inputSchema: "Input JSON Schema" } as Record<string, Value>)[entryItemBackup];
             currentValueOctonary[entryItemAlternate][entryItemBackup] = resolveValue(mergeRecords(mergeRecords({}, selectedValueContextual || {
               name: entryItemBackup,
               type: "string",
@@ -156,36 +165,36 @@ function extendsHelperResult(payloadValue?: DynamicValue, _extraArg2?: DynamicVa
     selectedValueBackup.router && selectedValueBackup.router.hide && (currentValueNonary = entriesResult(currentValueNonary, {
       hide: true
     }));
-    "ec" === selectedValueAlternate && aiToolsRecord && aiToolsRecord.endpoints && (currentValueNonary = entriesResult(currentValueNonary || {}, {
-      options: aiToolsRecord.endpoints
+    "ec" === selectedValueAlternate && meta.aiToolsRecord && meta.aiToolsRecord.endpoints && (currentValueNonary = entriesResult(currentValueNonary || {}, {
+      options: meta.aiToolsRecord.endpoints
     }));
-    var selectedValueCached: DynamicValue = selectedValueBackup.relationTypes || getValue.relationTypes || entryItemAuxiliary.relationTypes,
-      selectedValueCandidate: DynamicValue = Array.isArray(selectedValueCached) ? selectedValueCached.map(function (entryItemCached?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var selectedValueCached: Value = selectedValueBackup.relationTypes || getValue.relationTypes || entryItemAuxiliary.relationTypes,
+      selectedValueCandidate: Value = Array.isArray(selectedValueCached) ? selectedValueCached.map(function (entryItemCached?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return "object" === typeOfValue(entryItemCached) ? entryItemCached.value : entryItemCached;
       }).filter(Boolean) : selectedValueCached,
-      selectedValueCaptured: DynamicValue = Array.isArray(selectedValueCached) ? selectedValueCached.reduce(function (accumulator?: DynamicValue, currentItem?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      selectedValueCaptured: Value = Array.isArray(selectedValueCached) ? selectedValueCached.reduce(function (accumulator?: Value, currentItem?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return currentItem && "object" === typeOfValue(currentItem) && null != currentItem.value && null != currentItem.label && (accumulator[currentItem.value] = currentItem.label), accumulator;
       }, {}) : {},
-      reduceValue: DynamicValue = Object.entries(selectedValueBackup).reduce(function (accumulatorSecondary?: DynamicValue, currentItemSecondary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        var computedValueOctonary: DynamicValue = toPair(currentItemSecondary, 2),
-          memberValueQuinary: DynamicValue = computedValueOctonary[0],
-          memberValueSenary: DynamicValue = computedValueOctonary[1];
-        return ["fields", "relationTypes", "label", "desc"].includes(memberValueQuinary) || memberValueSenary && "object" === typeOfValue(memberValueSenary) && !Array.isArray(memberValueSenary) && memberValueQuinary in (getValue.fields || []).reduce(function (accumulatorTertiary?: DynamicValue, currentItemTertiary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      reduceValue: Value = Object.entries(selectedValueBackup).reduce(function (accumulatorSecondary?: Value, currentItemSecondary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        var computedValueOctonary: Value = toPair(currentItemSecondary, 2),
+          memberValueQuinary: Value = computedValueOctonary[0],
+          memberValueSenary: Value = computedValueOctonary[1];
+        return ["fields", "relationTypes", "label", "desc"].includes(memberValueQuinary) || memberValueSenary && "object" === typeOfValue(memberValueSenary) && !Array.isArray(memberValueSenary) && memberValueQuinary in (getValue.fields || []).reduce(function (accumulatorTertiary?: Value, currentItemTertiary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           return accumulatorTertiary[currentItemTertiary.name] = true, accumulatorTertiary;
         }, {}) || (accumulatorSecondary[memberValueQuinary] = memberValueSenary), accumulatorSecondary;
       }, {}),
-      computedValueSeptenary: DynamicValue = isArrayResult(entryItemAuxiliary.type, entriesResultSecondary(getValue.fields, selectedValueBackup));
-    if (!computedValueSeptenary.some(function (entryItemCandidate?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      computedValueSeptenary: Value = isArrayResult(entryItemAuxiliary.type, entriesResultSecondary(getValue.fields, selectedValueBackup));
+    if (!computedValueSeptenary.some(function (entryItemCandidate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return "provider" === entryItemCandidate.name;
-    }) && computedValueSeptenary.some(function (entryItemCaptured?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    }) && computedValueSeptenary.some(function (entryItemCaptured?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return "url" === entryItemCaptured.name;
-    }) && computedValueSeptenary.some(function (entryItemCombined?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    }) && computedValueSeptenary.some(function (entryItemCombined?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return "model" === entryItemCombined.name;
     })) {
-      var findIndexValue: DynamicValue = computedValueSeptenary.findIndex(function (entryItemCompact?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      var findIndexValue: Value = computedValueSeptenary.findIndex(function (entryItemCompact?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           return "url" === entryItemCompact.name;
         }),
-        selectedValueCombined: DynamicValue = "embedding" === (selectedValueBackup.provider && selectedValueBackup.provider.providerType) ? itemListQuaternary : itemListTertiary;
+        selectedValueCombined: Value = "embedding" === (selectedValueBackup.provider && selectedValueBackup.provider.providerType) ? meta.itemListQuaternary : meta.itemListTertiary;
       computedValueSeptenary.splice(findIndexValue, 0, {
         name: "provider",
         type: "string",
@@ -201,7 +210,7 @@ function extendsHelperResult(payloadValue?: DynamicValue, _extraArg2?: DynamicVa
           options: [{
             label: "自定义",
             value: "custom"
-          }].concat(toArray((selectedValueCombined || []).map(function (entryItemComputed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+          }].concat(toArray((selectedValueCombined || []).map(function (entryItemComputed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
             return {
               label: entryItemComputed.label,
               value: entryItemComputed.id
@@ -220,20 +229,21 @@ function extendsHelperResult(payloadValue?: DynamicValue, _extraArg2?: DynamicVa
       unsafe: entryItemAuxiliary.unsafe,
       relationTypes: selectedValueCandidate,
       relationTypeLabels: selectedValueCaptured,
-      toolOptions: aiToolsRecord && aiToolsRecord["ai/tools"] && aiToolsRecord["ai/tools"].tools || itemListSecondary || [],
-      aiProviders: itemListTertiary || [],
-      aiEmbeddingProviders: itemListQuaternary || [],
+      toolOptions: meta.aiToolsRecord && meta.aiToolsRecord["ai/tools"] && meta.aiToolsRecord["ai/tools"].tools || meta.itemListSecondary || [],
+      aiProviders: meta.itemListTertiary || [],
+      aiEmbeddingProviders: meta.itemListQuaternary || [],
       fields: computedValueSeptenary
     });
   });
 }
-var handleAction: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+var handleAction: Value = function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
   return request.request(routes.FLOWLIST, request.httpMethods.POST);
 };
-async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue;
-  const currentValueDenary: DynamicValue = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
-  return currentValueAuxiliary = currentValueDenary.data && Array.isArray(currentValueDenary.data.data) ? currentValueDenary.data.data : [], currentValueAlternate = extendsHelperResult(currentValueAuxiliary), currentValueBackup = currentValueAlternate.find(function (entryItemContextual?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  var currentValueAuxiliary: Value, currentValueAlternate: Value, currentValueBackup: Value, currentValueCached: Value, currentValueCandidate: Value, currentValueCaptured: Value, currentValueCombined: Value, currentValueCompact: Value, currentValueComputed: Value, currentValueContextual: Value, currentValueCurrent: Value, currentValueDerived: Value;
+  const currentValueDenary: Value = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
+  loadedFlowComponentMeta = await loadFlowComponentMeta();
+  return currentValueAuxiliary = currentValueDenary.data && Array.isArray(currentValueDenary.data.data) ? currentValueDenary.data.data : [], currentValueAlternate = extendsHelperResult(currentValueAuxiliary), currentValueBackup = currentValueAlternate.find(function (entryItemContextual?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return "ism/deviceOutput" === entryItemContextual.type;
   }) || {}, currentValueCached = (currentValueBackup.fields || [{
     name: "deviceUuid",
@@ -245,11 +255,11 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "string",
     label: "Data point UUID",
     required: true
-  }]).filter(function (entryItemCurrent?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }]).filter(function (entryItemCurrent?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return ["deviceUuid", "dataUuid"].includes(entryItemCurrent.name);
-  }).map(function (entryItemDerived?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }).map(function (entryItemDerived?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return mergeRecords({}, entryItemDerived);
-  }), currentValueCandidate = currentValueCached.find(function (entryItemDetailed?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }), currentValueCandidate = currentValueCached.find(function (entryItemDetailed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return "deviceUuid" === entryItemDetailed.name;
   }) || {
     name: "deviceUuid",
@@ -294,7 +304,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/historyData",
     label: "History data",
     desc: "Query historical values for selected ISM device data points",
-    fields: ([] as DynamicValue[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -309,7 +319,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/historyAlarm",
     label: "History alarm",
     desc: "Query historical alarms for selected ISM device data points",
-    fields: ([] as DynamicValue[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -450,7 +460,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/writeAndConfirm",
     label: "Write and confirm",
     desc: "Write a command and wait for feedback confirmation",
-    fields: ([] as DynamicValue[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
       name: "value",
       type: "string",
       label: "Command value",
@@ -511,7 +521,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/staleDetector",
     label: "Data stale detector",
     desc: "Trigger when selected points stop updating or recover",
-    fields: ([] as DynamicValue[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentValueCaptured, [{
       name: "timeoutSeconds",
       type: "int",
       label: "Stale timeout (seconds)",
@@ -524,7 +534,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/derivedDataOutput",
     label: "Derived data output",
     desc: "Write a calculated value to a device data point",
-    fields: ([] as DynamicValue[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
       name: "value",
       type: "string",
       label: "Derived value",
@@ -569,7 +579,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/alarmAction",
     label: "Alarm action",
     desc: "Clear, shield or unshield an alarm data point",
-    fields: ([] as DynamicValue[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
       name: "action",
       type: "string",
       label: "Action",
@@ -593,7 +603,7 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
     type: "ism/historyStats",
     label: "History statistics",
     desc: "Calculate numeric statistics from history data",
-    fields: ([] as DynamicValue[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -605,13 +615,13 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
       defaultValue: 1000
     }]),
     relationTypes: ["Success", "Empty", "Failure"]
-  }], currentValueCompact = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"]), currentValueComputed = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"]), currentValueContextual = new Set(["ism/deviceOutput", "ism/derivedDataOutput", "ism/writeAndConfirm"]), currentValueCurrent = currentValueAlternate.map(function (entryItemEffective?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }], currentValueCompact = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"]), currentValueComputed = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"]), currentValueContextual = new Set(["ism/deviceOutput", "ism/derivedDataOutput", "ism/writeAndConfirm"]), currentValueCurrent = currentValueAlternate.map(function (entryItemEffective?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     if (!currentValueCompact.has(entryItemEffective.type)) {
-      var selectedValueDerived: DynamicValue = currentValueComputed.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, entryItemEffective), {}, {
+      var selectedValueDerived: Value = currentValueComputed.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, entryItemEffective), {}, {
         notInput: true
       }) : entryItemEffective;
       return currentValueContextual.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, selectedValueDerived), {}, {
-        fields: (selectedValueDerived.fields || []).map(function (entryItemExpanded?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+        fields: (selectedValueDerived.fields || []).map(function (entryItemExpanded?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           return "value" === entryItemExpanded.name ? mergeRecords(mergeRecords({}, entryItemExpanded), {}, {
             defaultValue: "${msg.value}",
             desc: entryItemExpanded.desc || "Static value or ${msg.value} / ${metadata.key}; empty forwards the message payload"
@@ -619,61 +629,61 @@ async function flowComponents(_extraArg1?: DynamicValue, _extraArg2?: DynamicVal
         })
       }) : selectedValueDerived;
     }
-    var derivedListSecondary: DynamicValue = (entryItemEffective.fields || []).filter(function (entryItemExtended?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var derivedListSecondary: Value = (entryItemEffective.fields || []).filter(function (entryItemExtended?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItemExtended.name);
     });
     return mergeRecords(mergeRecords({}, entryItemEffective), {}, {
       notInput: currentValueComputed.has(entryItemEffective.type) || entryItemEffective.notInput,
-      fields: ([] as DynamicValue[]).concat(toArray(currentValueCaptured.map(function (entryItemFallback?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+      fields: ([] as Value[]).concat(toArray(currentValueCaptured.map(function (entryItemFallback?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return mergeRecords({}, entryItemFallback);
       })), toArray(derivedListSecondary))
     });
-  }), currentValueDerived = currentValueCombined.filter(function (entryItemFiltered?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return !currentValueCurrent.some(function (entryItemGrouped?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }), currentValueDerived = currentValueCombined.filter(function (entryItemFiltered?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    return !currentValueCurrent.some(function (entryItemGrouped?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return entryItemGrouped.type === entryItemFiltered.type;
     });
-  }).map(function (entryItemHandled?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  }).map(function (entryItemHandled?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return mergeRecords(mergeRecords(mergeRecords({}, currentValueBackup), entryItemHandled), {}, {
       category: entryItemHandled.category || "ism",
       sourceCategory: entryItemHandled.category || "ism",
       componentKind: "nc",
       unsafe: false
     });
-  }), currentValueDenary.data.data = ([] as DynamicValue[]).concat(toArray(currentValueCurrent), toArray(currentValueDerived)), currentValueDenary;
+  }), currentValueDenary.data.data = ([] as Value[]).concat(toArray(currentValueCurrent), toArray(currentValueDerived)), currentValueDenary;
 }
 
-var handleActionSecondary: DynamicValue = function (fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+var handleActionSecondary: Value = function (fieldValueTertiary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWGET, request.httpMethods.POST, {
       FlowUuid: fieldValueTertiary
     });
   },
-  handleActionTertiary: DynamicValue = function (fieldValueQuaternary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionTertiary: Value = function (fieldValueQuaternary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWSAVE, request.httpMethods.POST, fieldValueQuaternary);
   },
-  handleActionQuaternary: DynamicValue = function (fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionQuaternary: Value = function (fieldValueQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWDELETE, request.httpMethods.POST, {
       FlowUuid: fieldValueQuinary
     });
   },
-  handleActionQuinary: DynamicValue = function (fieldValueSenary?: DynamicValue, fieldValueSeptenary?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionQuinary: Value = function (fieldValueSenary?: Value, fieldValueSeptenary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWVALIDATE, request.httpMethods.POST, {
       FlowUuid: fieldValueSenary,
       Definition: fieldValueSeptenary
     });
   },
-  handleActionSenary: DynamicValue = function (fieldValueOctonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionSenary: Value = function (fieldValueOctonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWPUBLISH, request.httpMethods.POST, {
       FlowUuid: fieldValueOctonary
     });
   },
-  handleActionSeptenary: DynamicValue = function (fieldValueNonary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionSeptenary: Value = function (fieldValueNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return request.request(routes.FLOWDISABLE, request.httpMethods.POST, {
       FlowUuid: fieldValueNonary
     });
   },
-  handleActionOctonary: DynamicValue = function (fieldValueDenary?: DynamicValue, fieldValueAuxiliary?: DynamicValue, ..._extraArgs: DynamicValue[]) {
-    var selectedValueDetailed: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
-      selectedValueEffective: DynamicValue = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [];
+  handleActionOctonary: Value = function (fieldValueDenary?: Value, fieldValueAuxiliary?: Value, ..._extraArgs: Value[]) {
+    var selectedValueDetailed: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "",
+      selectedValueEffective: Value = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : [];
     return request.request(routes.FLOWTRIGGER, request.httpMethods.POST, {
       FlowUuid: fieldValueDenary,
       Input: fieldValueAuxiliary,

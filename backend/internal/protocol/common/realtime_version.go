@@ -5,9 +5,22 @@
 // 实现位于 Realtime.go / Historybuffer.go，本文件仅保留版本屏障辅助。
 package common
 
-import "time"
+import (
+	"sync/atomic"
+	"time"
+)
 
 // versionBarrier 版本屏障：记录订阅端已消费版本，用于增量同步对账
+// nextRealDataVersion 生成下一个全局写版本（原子自增）
+func nextRealDataVersion() int64 {
+	return atomic.AddInt64(&busVersion, 1)
+}
+
+// CurrentRealDataVersion 返回当前实时数据版本（供订阅者判断是否需要同步）
+func CurrentRealDataVersion() int64 {
+	return atomic.LoadInt64(&busVersion)
+}
+
 type versionBarrier struct {
 	consumed int64
 }

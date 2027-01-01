@@ -2,7 +2,7 @@
 // Extracted shared module c2ec
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 function getAlarmHistoryList(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.GETHISTORYALARMLIST, request.httpMethods.POST, itemValue, {
     timeout: 600000000

@@ -1,8 +1,8 @@
 <template>
 
-<a-card :body-style="{padding:'24px 32px'}" :bordered="false">
+<a-card class="view-static-data-add card-body-padding-24-32" :bordered="false">
   <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
-    <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+    <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
     </a-alert>
     <a-form-item :name="'name'" :rules="[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]" :label="$t('dataModel.static.DataName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
       <a-input v-model:value="form.model['name']" autocomplete="autocomplete" >
@@ -36,10 +36,10 @@
           <Mtextarea v-model="form.model['description']" rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false"  >
           </Mtextarea>
         </a-form-item>
-        <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+        <a-form-item class="u-margin-top-24px" :wrapperCol="{span:10,offset:7}">
           <a-button type="primary" htmlType="submit">
             {{ $t('dataModel.add') }}</a-button>
-            <a-button style="margin-left: 8px" @click="onBlackCLK()">
+            <a-button class="u-margin-left-8px" @click="onBlackCLK()">
               {{ $t('dataModel.back') }}</a-button>
             </a-form-item>
           </a-form>
@@ -76,10 +76,10 @@ const supportDeviceList = __ref(undefined);
 const securityLevel = __ref(undefined);
 const DataTypeList = __ref(undefined);
 const desc = __computed(function () {
-  return sfcVm.$t("pageDesc");
+  return __state.$t("pageDesc");
 });
 function getSupportDevice() {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
     for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
     if (!componentInstance.supportDeviceList.some((it: DynamicValue) => String(it.type) === "158")) {
@@ -88,9 +88,9 @@ function getSupportDevice() {
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   event.preventDefault();
-  sfcVm.form.validateFields(function (itemValue?: DynamicValue) {
+  __state.form.validateFields(function (itemValue?: DynamicValue) {
     if (!itemValue) {
       componentInstanceSecondary.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
@@ -106,13 +106,13 @@ function onSubmit(event) {
   });
 }
 function onBlackCLK() {
-  sfcVm.$router.push("/DeviceModel/SystemData");
+  __state.$router.push("/DeviceModel/SystemData");
 }
 function addResponse(responseSecondary) {
-  sfcVm.logging = false;
-  responseSecondary.data.code == 0 ? (__message.success(sfcVm.$t("dataModel.modelAddSuccess"), 3), sfcVm.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? __message.error(sfcVm.$t("dataModel.modelNameRepeat"), 3) : __message.error(sfcVm.$t("dataModel.modelAddFailed"), 3);
+  __state.logging = false;
+  responseSecondary.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get version() {return version.value;},
@@ -134,33 +134,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 version.value = 1;
 textAreValue.value = "";
@@ -169,20 +143,20 @@ securityLevel.value = 1;
 DataTypeList.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "DataDeviceType": '158' });
 __onMounted(function () {
-  sfcVm.DataTypeList = [{
-    name: sfcVm.$t("dataModel.static.DataTypeInt"),
+  __state.DataTypeList = [{
+    name: __state.$t("dataModel.static.DataTypeInt"),
     value: 1
   }, {
-    name: sfcVm.$t("dataModel.static.DataTypeString"),
+    name: __state.$t("dataModel.static.DataTypeString"),
     value: 2
   }, {
-    name: sfcVm.$t("dataModel.static.DataTypeDouble"),
+    name: __state.$t("dataModel.static.DataTypeDouble"),
     value: 3
   }, {
-    name: sfcVm.$t("dataModel.static.DataTypeJson"),
+    name: __state.$t("dataModel.static.DataTypeJson"),
     value: 4
   }];
-  sfcVm.getSupportDevice();
+  __state.getSupportDevice();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/device/StaticDataAdd.css"></style>

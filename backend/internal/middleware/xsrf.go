@@ -15,6 +15,7 @@ package middleware
 
 import (
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/hex"
 	"net/http"
 	"strings"
@@ -93,7 +94,7 @@ func XSRFCheck(ctx *bctx.Context) {
 		return
 	default:
 		req := requestXSRFToken(ctx.Request)
-		if cookie == "" || req == "" || cookie != req {
+		if cookie == "" || req == "" || subtle.ConstantTimeCompare([]byte(cookie), []byte(req)) != 1 {
 			ctx.Output.SetStatus(http.StatusForbidden)
 			_ = ctx.Output.JSON(map[string]interface{}{
 				"status": 403,

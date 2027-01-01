@@ -1,8 +1,8 @@
 // Recovered webpack module 447a from chunk-2d0c0e80.
 // Extracted shared module 447a
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { typeOfValue } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import { copyProperties } from "@/utils/common/collection";
@@ -581,10 +581,10 @@ function resolveValueSeptenary(this: DynamicValue, fieldValueMerged?: DynamicVal
   return aResult.apply(this, arguments);
 }
 var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult = runAsync(getAsyncRuntime().mark(function resolveValueNonary(this: DynamicValue, executeCommandValue?: DynamicValue, itemIndexCandidate?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResult = runTask(getTaskRuntime().mark(function resolveValueNonary(this: DynamicValue, executeCommandValue?: DynamicValue, itemIndexCandidate?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var currentValueQuinary: DynamicValue,
       currentValueSenary = arguments;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           if (currentValueQuinary = currentValueSenary.length > 2 && void 0 !== currentValueSenary[2] ? currentValueSenary[2] : function (this: DynamicValue) {}, executeCommandValue && "function" == typeof executeCommandValue.executeCommand && itemIndexCandidate && "function" == typeof itemIndexCandidate.getId) {
@@ -615,11 +615,11 @@ function resolveValueOctonary(this: DynamicValue, fieldValueNormalized?: Dynamic
   return aResultSecondary.apply(this, arguments);
 }
 var aResultSecondary: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary = runAsync(getAsyncRuntime().mark(function resolveValueDenary(this: DynamicValue, getFormulaValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return aResultSecondary = runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue, getFormulaValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var currentValueSeptenary: DynamicValue,
       currentValueOctonary: DynamicValue,
       currentValueNonary = arguments;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if (currentValueSeptenary = currentValueNonary.length > 1 && void 0 !== currentValueNonary[1] ? currentValueNonary[1] : function (this: DynamicValue) {}, (currentValueOctonary = getFormulaValue && "function" == typeof getFormulaValue.getFormula ? getFormulaValue.getFormula() : null) && "function" == typeof currentValueOctonary.executeCalculation) {
@@ -1131,9 +1131,9 @@ function createReportEditor(this: DynamicValue, fieldValueOrdered?: DynamicValue
     },
     save: function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
       var currentValueFiltered = arguments;
-      return runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
+      return runTask(getTaskRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
         var currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue, currentValueIncoming: DynamicValue;
-        return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+        return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return currentValueGrouped = currentValueFiltered.length > 0 && void 0 !== currentValueFiltered[0] ? currentValueFiltered[0] : {}, iteratorStateSecondary.next = 3, resolveValueSeptenary(univerAPIValueSecondary, computedValueCombined, computedValueBackup);
@@ -1195,7 +1195,7 @@ function createReportPreview(this: DynamicValue, fieldValueStaged?: DynamicValue
   return extendsHelperResult.apply(this, arguments);
 }
 var extendsHelperResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return extendsHelperResult = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(this: DynamicValue, fieldValueUpdated?: DynamicValue, itemIndexContextual?: DynamicValue, itemIndexCurrent?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return extendsHelperResult = runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue, fieldValueUpdated?: DynamicValue, itemIndexContextual?: DynamicValue, itemIndexCurrent?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var currentValueIndexed: DynamicValue,
       currentValueJoined: DynamicValue,
       currentValueKeyed: DynamicValue,
@@ -1225,7 +1225,7 @@ var extendsHelperResult: DynamicValue = function (this: DynamicValue, _extraArg1
       currentValueWorking: DynamicValue,
       currentValueSecondaryEntry: DynamicValue,
       currentValueSecondaryRecord = arguments;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (currentValueIndexed = currentValueSecondaryRecord.length > 3 && void 0 !== currentValueSecondaryRecord[3] ? currentValueSecondaryRecord[3] : {}, currentValueJoined = spreadsheetFormulaEngine.buildSheetRenderState(itemIndexContextual, itemIndexCurrent)) {

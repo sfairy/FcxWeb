@@ -1,6 +1,6 @@
 <template>
 
-<div class="report-designer report-workbench">
+<div class="report-designer report-workbench view-custom-report-designer">
   <div class="designer-topbar">
     <div class="designer-brand">
       <a-tooltip :title="$t('customReport.designerBack')">
@@ -784,7 +784,7 @@
 </template>
 
 <script setup lang="ts">
-import { useReportingCustomReportDesignerLogic } from "@/composables/legacy/reporting/CustomReportDesignerLogic";
+import { useReportingCustomReportDesignerLogic } from "@/features/reporting/designer/CustomReportDesignerLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -793,14 +793,14 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as module_447a from "@/utils/modules/UniverReportEditor";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import ReportQueryControlsComponent from "@/components/report/ReportQueryControls.vue";
 import CustomReportExternalControlsComponent from "@/components/report/CustomReportExternalControls.vue";
 import CustomReportDataSourceManagerComponent from "@/components/report/CustomReportDataSourceManager.vue";
 import IndexComponent from "@/views/reporting/Reporting.vue";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as historyDataSeries from "@/utils/modules/HistoryDataSeries";
 import * as reportTemplateWorkbook from "@/utils/modules/ReportTemplateWorkbook";
@@ -814,7 +814,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import { getLocale as __getLocale } from "@/locales";
 defineOptions({ name: "CustomReportDesigner" });
 const __emitDecl = defineEmits([]);
-const { __getPath, computedValue, handleAction, ReportQueryControls, CustomReportExternalControls, CustomReportDataSourceManager, CustomReportRuntimePanel, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __ref_designerBody, __ref_univerContainer, __ref_chartOverlayContainer, __ref_properties, __ref_importInput, __ref_jsonInput, __ref_imageInput, __ref_dataSourceManager, __ref_runtimePanel, __ref_aiImageInput, report, schema, fields, fieldSearch, fieldsLoading, datasets, groups, datasetsLoading, schemesLoading, schemes, selectedSchemeUuid, schemeSaveVisible, schemeName, schemeSaving, previewLoading, previewQueryGeneration, fieldsGeneration, previewComplete, previewAggregated, previewSourceRows, previewError, refreshTimer, initializeGeneration, rawPreviewRows, previewRows, saving, publishing, editorReady, editor, charts, selectedChartId, formulaDraft, printOptions, versionsVisible, versionsLoading, versions, dataset, datasetOptions, chartDraft, showDataSourcePanel, propertyTab, leftPanelWidth, rightPanelWidth, leftPanelCollapsed, rightPanelCollapsed, resizingPanel, runtimeOptions, images, parameters, conditionRules, schemeParameterValues, aiPromptVisible, aiPrompt, aiLoading, aiError, aiPlan, aiApplied, aiPendingImages, maxImages, maxImageBytes, detailRowNumber, aiContextText, aiPlanCellCount, aiPlanLayoutText, aiPlanChartCount, aiPlanRuleCount, aiPlanParamCount, aiPlanJson, formulaCatalogGroups, catalogTextMap, selectedFormulaDoc, selectedFormulaSyntax, filteredFields, numericFields, datasetLabel, isExternalDataset, periodLabel, versionColumns, designerPaneStyle, restorePanelLayout, translateFormulaGroup, translateFormulaDesc, savePanelLayout, refreshEditorLayout, togglePanel, startPanelResize, resizePanel, stopPanelResize, handleDesignerMenu, initializeDesigner, load, normaliseParameters, serialiseParameters, normaliseConditionRules, serialiseConditionRules, addConditionRule, removeConditionRule, addParameter, removeParameter, openAiPrompt, onAiPromptEnter, onAiPaste, aiPickImage, onAiImagePicked, addAiImageFile, removeAiImage, buildAiContext, generateAiReport, parseAiPlan, applyAiReport, loadFields, loadDatasets, loadGroups, loadSchemes, applyScheme, openSchemeSave, saveScheme, removeScheme, onDataSourcesChanged, pruneConditionRules, applyExternalFields, mountEditor, changeDataset, loadPreviewRows, runDatasetQuery, updatePreviewTransform, invalidatePreview, insertField, insertFormula, adaptFormulaRows, filterCatalogOption, freezeRows, freezeColumns, cancelFreeze, insertChart, openChartProperties, openReportProperties, selectChart, selectChartFromPanel, clearChartSelection, save, publish, openVersions, restoreVersion, formatDate, backToList, copyTemplate, openImport, importTemplate, exportTemplate, openJsonImport, exportSchemaJson, importSchemaJson, openImageImport, insertImageFile, scheduleRefresh, clearRefreshTimer, preview, __state, __refsList, __refs, __i18nProxy, sfcVm } = useReportingCustomReportDesignerLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, computedValue, handleAction, ReportQueryControls, CustomReportExternalControls, CustomReportDataSourceManager, CustomReportRuntimePanel, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __ref_designerBody, __ref_univerContainer, __ref_chartOverlayContainer, __ref_properties, __ref_importInput, __ref_jsonInput, __ref_imageInput, __ref_dataSourceManager, __ref_runtimePanel, __ref_aiImageInput, report, schema, fields, fieldSearch, fieldsLoading, datasets, groups, datasetsLoading, schemesLoading, schemes, selectedSchemeUuid, schemeSaveVisible, schemeName, schemeSaving, previewLoading, previewQueryGeneration, fieldsGeneration, previewComplete, previewAggregated, previewSourceRows, previewError, refreshTimer, initializeGeneration, rawPreviewRows, previewRows, saving, publishing, editorReady, editor, charts, selectedChartId, formulaDraft, printOptions, versionsVisible, versionsLoading, versions, dataset, datasetOptions, chartDraft, showDataSourcePanel, propertyTab, leftPanelWidth, rightPanelWidth, leftPanelCollapsed, rightPanelCollapsed, resizingPanel, runtimeOptions, images, parameters, conditionRules, schemeParameterValues, aiPromptVisible, aiPrompt, aiLoading, aiError, aiPlan, aiApplied, aiPendingImages, maxImages, maxImageBytes, detailRowNumber, aiContextText, aiPlanCellCount, aiPlanLayoutText, aiPlanChartCount, aiPlanRuleCount, aiPlanParamCount, aiPlanJson, formulaCatalogGroups, catalogTextMap, selectedFormulaDoc, selectedFormulaSyntax, filteredFields, numericFields, datasetLabel, isExternalDataset, periodLabel, versionColumns, designerPaneStyle, restorePanelLayout, translateFormulaGroup, translateFormulaDesc, savePanelLayout, refreshEditorLayout, togglePanel, startPanelResize, resizePanel, stopPanelResize, handleDesignerMenu, initializeDesigner, load, normaliseParameters, serialiseParameters, normaliseConditionRules, serialiseConditionRules, addConditionRule, removeConditionRule, addParameter, removeParameter, openAiPrompt, onAiPromptEnter, onAiPaste, aiPickImage, onAiImagePicked, addAiImageFile, removeAiImage, buildAiContext, generateAiReport, parseAiPlan, applyAiReport, loadFields, loadDatasets, loadGroups, loadSchemes, applyScheme, openSchemeSave, saveScheme, removeScheme, onDataSourcesChanged, pruneConditionRules, applyExternalFields, mountEditor, changeDataset, loadPreviewRows, runDatasetQuery, updatePreviewTransform, invalidatePreview, insertField, insertFormula, adaptFormulaRows, filterCatalogOption, freezeRows, freezeColumns, cancelFreeze, insertChart, openChartProperties, openReportProperties, selectChart, selectChartFromPanel, clearChartSelection, save, publish, openVersions, restoreVersion, formatDate, backToList, copyTemplate, openImport, importTemplate, exportTemplate, openJsonImport, exportSchemaJson, importSchemaJson, openImageImport, insertImageFile, scheduleRefresh, clearRefreshTimer, preview, __refsList, __refs, __i18nProxy, __state} = useReportingCustomReportDesignerLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/reporting/CustomReportDesigner.css"></style>

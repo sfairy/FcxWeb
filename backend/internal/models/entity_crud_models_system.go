@@ -15,13 +15,6 @@ func (outConnectList *OutConnectList) Delete() error {
 	return ensureDB().Delete(outConnectList).Error
 }
 
-// FindOutConnectListByID 按主键查询 OutConnectList 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindOutConnectListByID(recordID interface{}) (*OutConnectList, error) {
-	var outConnectList OutConnectList
-	err := ensureDB().Where("id = ?", recordID).First(&outConnectList).Error
-	return &outConnectList, err
-}
-
 // ListOutConnectList 分页查询 OutConnectList 列表，filters 为可选条件，total 为满足条件的总条数
 func ListOutConnectList(page, size int, filters map[string]interface{}) ([]*OutConnectList, int64, error) {
 	var outConnectListList []*OutConnectList
@@ -290,17 +283,6 @@ func FindGb28181AlarmEventByID(recordID interface{}) (*Gb28181AlarmEvent, error)
 	var gb28181AlarmEvent Gb28181AlarmEvent
 	err := ensureDB().Where("id = ?", recordID).First(&gb28181AlarmEvent).Error
 	return &gb28181AlarmEvent, err
-}
-
-// ListGb28181AlarmEvent 分页查询 Gb28181AlarmEvent 列表，filters 为可选条件，total 为满足条件的总条数
-func ListGb28181AlarmEvent(page, size int, filters map[string]interface{}) ([]*Gb28181AlarmEvent, int64, error) {
-	var gb28181AlarmEventList []*Gb28181AlarmEvent
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Gb28181AlarmEvent{}), filters)
-	if err := listPage(tx, page, size, &gb28181AlarmEventList, &total); err != nil {
-		return nil, 0, err
-	}
-	return gb28181AlarmEventList, total, nil
 }
 
 // ==================== videoModel ====================

@@ -1,6 +1,5 @@
-/* 页面样式：frontend/src/views/protocol/FinsModelData.vue（从 SFC 内联 <style> 分离） */
-
-/* @style-block: 1 */
+/* 全局浮层选择器（挂载到 body 或独立 popup 容器）：按约束保留全局作用域，纳入视觉回归验证 */
+/* 页面样式：frontend/src/views/protocol/FinsModelData.vue（从 SFC 内联 \3c style> 分离） */
 .operator {
   margin-bottom: 16px;
 }
@@ -20,4 +19,8 @@
 }
 .footer-action {
   margin-right: 8px;
+}
+
+.fins-drawer .ant-drawer-body {
+  padding-bottom: 80px;
 }

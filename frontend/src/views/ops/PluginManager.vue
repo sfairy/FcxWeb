@@ -1,24 +1,24 @@
 <template>
 
-<div class="plugin-manager">
+<div class="plugin-manager view-plugin-manager">
   <a-card>
-    <template #title><div style="font-size: 16px; font-weight: 600" >
+    <template #title><div class="u-font-size-16px-font-weight-600" >
       插件管理
-      <span style="font-size: 12px; font-weight: 400; color: #999; margin-left: 12px">
+      <span class="u-font-size-12px-font-weight-400-color-999-margin-left-12px">
         启用状态下上传新版本会自动热加载（插件动态库常驻，不卸载）</span>
       </div></template>
-      <a-row style="margin-bottom: 12px">
+      <a-row class="u-margin-bottom-12px">
         <a-col :span="24">
           <a-button icon="reload" :loading="loading" @click="loadList">
             刷新</a-button>
-            <a-button style="margin-left: 8px" type="primary" icon="upload" @click="openUpload">
+            <a-button class="u-margin-left-8px" type="primary" icon="upload" @click="openUpload">
               上传插件</a-button>
-              <a-button style="margin-left: 8px" :loading="loading" @click="loadList">
+              <a-button class="u-margin-left-8px" :loading="loading" @click="loadList">
                 查询状态</a-button>
               </a-col>
             </a-row>
             <template v-if="!(0!==dataList.length||loading)">
-              <a-alert style="margin-bottom: 12px" message="暂无插件，点击“上传插件”添加动态库" type="info" show-icon="">
+              <a-alert class="u-margin-bottom-12px" message="暂无插件，点击“上传插件”添加动态库" type="info" show-icon="">
               </a-alert>
             </template>
             <a-table :columns="columns" :dataSource="dataList" rowKey="id" :pagination="false" :loading="loading" size="middle" :scroll="{x:1180}">
@@ -39,7 +39,7 @@
                         {{ slotData.describe||'-' }}</span>
                       </template>
                       <template #lastError="slotScope, slotData">
-                        <span style="color: #f5222d" :title="slotData.lastError">
+                        <span class="u-color-f5222d" :title="slotData.lastError">
                           {{ slotData.lastError||'-' }}</span>
                         </template>
                         <template #action="slotScope, slotData">
@@ -63,7 +63,7 @@
                             </a-table>
                           </a-card>
                           <a-modal :open="uploadVisible" title="上传插件" :width="640" :confirmLoading="uploading" okText="上传" cancelText="取消" @cancel="(event) => { uploadVisible=false; }" @ok="submitUpload">
-                            <a-alert style="margin-bottom: 12px" message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。ISM 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="">
+                            <a-alert class="u-margin-bottom-12px" message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。ISM 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="">
                             </a-alert>
                             <a-form :label-col="{span:4}" :wrapper-col="{span:19}">
                               <a-form-item label="插件 ID" required="">
@@ -111,8 +111,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
@@ -120,10 +120,10 @@ defineOptions({ name: "PluginManager" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(sfcVm, arguments as DynamicValue);
+  return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary() {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary() {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         return prevValue.abrupt("return", request.request(routes.PLUGIN_LIST, request.httpMethods.GET));
@@ -134,10 +134,10 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueSenary);
 }));
 function resolveValueSecondary(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(itemValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(itemValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         return iteratorState.abrupt("return", request.request(routes.PLUGIN_UPLOAD, request.httpMethods.POST, itemValue, {
@@ -153,10 +153,10 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueSeptenary);
 }));
 function resolveValueTertiary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
+  return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(fieldValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(fieldValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         return iteratorStateSecondary.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
@@ -167,10 +167,10 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueOctonary);
 }));
 function resolveValueQuaternary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueNonary(dataValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(dataValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
     for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
       case 0:
         return iteratorStateTertiary.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
@@ -181,10 +181,10 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
   }, resolveValueNonary);
 }));
 function resolveValueQuinary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuinary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueDenary(inputValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(inputValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
     for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
       case 0:
         return iteratorStateQuaternary.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
@@ -213,9 +213,9 @@ const activeVersionRecord = __ref(undefined);
 const versionRows = __ref(undefined);
 const versionColumns = __ref(undefined);
 const uploadFileList = __computed(function () {
-  return sfcVm.uploadFile ? [{
+  return __state.uploadFile ? [{
     uid: "-1",
-    name: sfcVm.uploadFile.name,
+    name: __state.uploadFile.name,
     status: "done"
   }] : [];
 });
@@ -241,8 +241,8 @@ function formatSize(rowValue) {
   return rowValue || rowValue === 0 ? rowValue < 1024 ? rowValue + " B" : rowValue < 1048576 ? (rowValue / 1024).toFixed(1) + " KB" : (rowValue / 1024 / 1024).toFixed(1) + " MB" : "-";
 }
 function loadList() {
-  var componentInstance = sfcVm;
-  return sfcVm.loading = true, resolveValue().then(function (responseSecondary?: DynamicValue) {
+  var componentInstance = __state;
+  return __state.loading = true, resolveValue().then(function (responseSecondary?: DynamicValue) {
     componentInstance.loading = false;
     componentInstance.ok(responseSecondary) && (componentInstance.dataList = responseSecondary.data.data && responseSecondary.data.data.list || []);
   }).catch(function (payloadValue?: DynamicValue) {
@@ -251,32 +251,32 @@ function loadList() {
   });
 }
 function openUpload() {
-  sfcVm.uploadForm = {
+  __state.uploadForm = {
     id: "",
     name: ""
   };
-  sfcVm.uploadFile = null;
-  sfcVm.uploadVisible = true;
+  __state.uploadFile = null;
+  __state.uploadVisible = true;
 }
 function beforeUpload(recordItem) {
   var selectedValueSecondary = recordItem && (recordItem.name || recordItem.originFileObj && recordItem.originFileObj.name) || "",
     popValue: DynamicValue = String(selectedValueSecondary).replace(/\\/g, "/").split("/").pop(),
     selectedValueTertiary = popValue.includes(".") ? popValue.split(".").pop().toLowerCase() : "";
-  return "dll" !== selectedValueTertiary && "so" !== selectedValueTertiary && "zip" !== selectedValueTertiary ? (__message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (__message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (sfcVm.uploadFile = recordItem.originFileObj || recordItem, false);
+  return "dll" !== selectedValueTertiary && "so" !== selectedValueTertiary && "zip" !== selectedValueTertiary ? (__message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (__message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (__state.uploadFile = recordItem.originFileObj || recordItem, false);
 }
 function removeUploadFile() {
-  return sfcVm.uploadFile = null, true;
+  return __state.uploadFile = null, true;
 }
 function submitUpload() {
-  var componentInstanceSecondary = sfcVm,
-    normalizedText = (sfcVm.uploadForm.id || "").trim();
+  var componentInstanceSecondary = __state,
+    normalizedText = (__state.uploadForm.id || "").trim();
   if (literalValue.test(normalizedText)) {
-    if (sfcVm.uploadFile) {
+    if (__state.uploadFile) {
       var formData = new FormData();
       formData.append("id", normalizedText);
-      formData.append("name", (sfcVm.uploadForm.name || "").trim());
-      formData.append("file", sfcVm.uploadFile, sfcVm.uploadFile.name);
-      sfcVm.uploading = true;
+      formData.append("name", (__state.uploadForm.name || "").trim());
+      formData.append("file", __state.uploadFile, __state.uploadFile.name);
+      __state.uploading = true;
       resolveValueSecondary(formData).then(function (responseTertiary?: DynamicValue) {
         if (componentInstanceSecondary.uploading = false, componentInstanceSecondary.ok(responseTertiary)) {
           var selectedValueQuaternary = (responseTertiary.data.data || {}).hotLoaded ? "上传成功，已热加载新版本" : "上传成功（插件当前未启用）";
@@ -292,7 +292,7 @@ function submitUpload() {
   } else __message.error("插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）");
 }
 function handleEnable(recordInfo) {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   resolveValueTertiary({
     id: recordInfo.id
   }).then(function (fieldValueQuaternary?: DynamicValue) {
@@ -302,7 +302,7 @@ function handleEnable(recordInfo) {
   });
 }
 function handleDisable(recordEntry) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   resolveValueQuaternary({
     id: recordEntry.id
   }).then(function (fieldValueSenary?: DynamicValue) {
@@ -312,7 +312,7 @@ function handleDisable(recordEntry) {
   });
 }
 function handleDelete(entityRecord) {
-  var componentInstanceQuinary = sfcVm;
+  var componentInstanceQuinary = __state;
   resolveValueQuinary({
     id: entityRecord.id
   }).then(function (fieldValueOctonary?: DynamicValue) {
@@ -322,14 +322,14 @@ function handleDelete(entityRecord) {
   });
 }
 function openVersions(versionsValue) {
-  sfcVm.activeVersionRecord = versionsValue;
-  sfcVm.versionRows = (versionsValue.versions || []).slice().reverse();
-  sfcVm.versionVisible = true;
+  __state.activeVersionRecord = versionsValue;
+  __state.versionRows = (versionsValue.versions || []).slice().reverse();
+  __state.versionVisible = true;
 }
 function enableVersion(fileValue) {
-  var componentInstanceSenary = sfcVm;
+  var componentInstanceSenary = __state;
   resolveValueTertiary({
-    id: sfcVm.activeVersionRecord.id,
+    id: __state.activeVersionRecord.id,
     version: fileValue.file
   }).then(function (fieldValueDenary?: DynamicValue) {
     componentInstanceSenary.ok(fieldValueDenary, "已切换到版本 " + componentInstanceSenary.baseName(fileValue.file)) && (componentInstanceSenary.versionVisible = false, componentInstanceSenary.loadList());
@@ -337,7 +337,7 @@ function enableVersion(fileValue) {
     return componentInstanceSenary.fail(fieldValueAuxiliary);
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get dataList() {return dataList.value;},
@@ -381,33 +381,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 dataList.value = [];
 columns.value = [{
@@ -507,7 +481,7 @@ versionColumns.value = [{
   width: 110
 }];
 __onMounted(function () {
-  sfcVm.loadList();
+  __state.loadList();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/PluginManager.css"></style>

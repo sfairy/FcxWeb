@@ -1,13 +1,13 @@
 <template>
 
-<a-card>
+<a-card class="view-task-plan">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
       {{ $t('dataModel.newModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="TaskName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #CronExpression="slotScope, slotData">
@@ -48,24 +48,24 @@
                     </template>
                     <template #action="slotScope, slotData">
                       <div>
-                        <a style="color: #13C2C2" @click="GoToEdit(slotData)">
+                        <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
                           <AppIcon name="edit">
                           </AppIcon>
                           {{ $t('dataModel.modelDetail') }}</a>
                           |
                           <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.TaskUuid)">
-                            <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                            <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                             </AppIcon></template>
                             <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                             </AppIcon>
-                            <a style="color: #eb2f96">
+                            <a class="u-color-eb2f96">
                               {{ $t('dataModel.delete') }}</a>
                             </a-popconfirm>
                           </div>
                         </template>
                       </a-table>
                     </a-spin>
-                    <a-drawer :title="isEdit?$t('TaskPlan.TaskEdit'):$t('TaskPlan.AddTaskTitle')" :width="720" :zIndex="900" :open="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                    <a-drawer :title="isEdit?$t('TaskPlan.TaskEdit'):$t('TaskPlan.AddTaskTitle')" :width="720" :zIndex="900" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                       <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                         <a-row :gutter="16">
                           <a-col :span="12">
@@ -100,14 +100,14 @@
                                     <a-tooltip>
                                       <template #title>
                                         {{ $t('TaskPlan.CronExplain') }}</template>
-                                        <a-input v-model:value="PlanForm.model['TaskTime']" style="width: 100%" >
+                                        <a-input class="u-width-100pct" v-model:value="PlanForm.model['TaskTime']" >
                                         </a-input>
                                       </a-tooltip>
                                     </a-col>
                                   </template>
                                   <template v-else>
                                     <a-col :span="12">
-                                      <a-time-picker v-model:value="PlanForm.model['TaskTime']" style="width: 100%" >
+                                      <a-time-picker class="u-width-100pct" v-model:value="PlanForm.model['TaskTime']" >
                                       </a-time-picker>
                                     </a-col>
                                   </template>
@@ -151,7 +151,7 @@
                                           </a-col>
                                           <a-col :span="2">
                                             <a-form-item :label="$t('tableCommon.operation')">
-                                              <icon-font style="margin-top: 5px; font-size: 20px" type="icon-shanchu" @click="DelDeviceList(index)">
+                                              <icon-font class="u-margin-top-5px-font-size-20px" type="icon-shanchu" @click="DelDeviceList(index)">
                                               </icon-font>
                                             </a-form-item>
                                           </a-col>
@@ -226,13 +226,13 @@
                                           </a-col>
                                         </a-row>
                                       </a-form>
-                                      <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                      <div class="drawer-footer-bar">
                                         <template v-if="!(isEdit)">
-                                          <a-button :style="{marginRight:'8px'}" type="primary" @click="AddTaskPlan()">
+                                          <a-button class="u-margin-right-8px" type="primary" @click="AddTaskPlan()">
                                             {{ $t('TaskPlan.TaskAdd') }}</a-button>
                                           </template>
                                           <template v-if="isEdit">
-                                            <a-button :style="{marginRight:'8px'}" type="primary" @click="EditTaskPlan()">
+                                            <a-button class="u-margin-right-8px" type="primary" @click="EditTaskPlan()">
                                               {{ $t('TaskPlan.TaskEdit') }}</a-button>
                                             </template>
                                             <a-button @click="onClose">
@@ -254,25 +254,25 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
-import moment from "moment";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
+import { dayjs } from "@/utils/date";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import * as scriptApi from "@/api/services/ScriptApi";
 import * as sqlReportApi from "@/api/services/SqlReportApi";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "TaskPlan" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = moment;
+const computedValue = dayjs;
 function resolveValue(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(sfcVm, arguments as DynamicValue);
+  return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary(currentValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuinary(currentValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         return prevValue.abrupt("return", request.request(routes.TASKPLANAADD, request.httpMethods.POST, currentValue));
@@ -283,10 +283,10 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueQuinary);
 }));
 function resolveValueSecondary(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(entryValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary(entryValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         return iteratorState.abrupt("return", request.request(routes.TASKPLANDEL, request.httpMethods.POST, entryValue));
@@ -297,10 +297,10 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueSenary);
 }));
 function resolveValueTertiary(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
+  return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(optionValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(optionValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         return iteratorStateSecondary.abrupt("return", request.request(routes.TASKPLANEDIT, request.httpMethods.POST, optionValue));
@@ -311,10 +311,10 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueSeptenary);
 }));
 function resolveValueQuaternary(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary() {
-  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary() {
+  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
     for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
       case 0:
         return iteratorStateTertiary.abrupt("return", request.request(routes.TASKPLANLIST, request.httpMethods.POST));
@@ -368,17 +368,17 @@ const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
 function GetScriptList() {
-  var componentInstance = sfcVm;
-  sfcVm.scriptList = [];
+  var componentInstance = __state;
+  __state.scriptList = [];
   scriptApi.getScriptList().then(function (response?: DynamicValue) {
     componentInstance.refIconLoading = false;
     response.data.code == 200 ? (componentInstance.scriptList = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function GetReportTempletes() {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   componentInstanceSecondary.loading = true;
-  sfcVm.reportTempleteList = [];
+  __state.reportTempleteList = [];
   reportTemplateApi.getReportTemplete().then(function (responseSecondary?: DynamicValue) {
     componentInstanceSecondary.loading = false;
     responseSecondary.data.code == 0 && (null == responseSecondary.data.list ? componentInstanceSecondary.reportTempleteList = [] : componentInstanceSecondary.reportTempleteList = responseSecondary.data.list);
@@ -387,13 +387,13 @@ function GetReportTempletes() {
   });
 }
 function onClose() {
-  sfcVm.addVisible = false;
+  __state.addVisible = false;
 }
 function DelDeviceList(cellValue) {
-  sfcVm.SetDeviceList.splice(cellValue, 1);
+  __state.SetDeviceList.splice(cellValue, 1);
 }
 function AddDeviceList() {
-  sfcVm.SetDeviceList.push({
+  __state.SetDeviceList.push({
     deviceSN: "",
     dataName: "",
     DataSN: "",
@@ -401,14 +401,14 @@ function AddDeviceList() {
   });
 }
 function refresh() {
-  sfcVm.refIconLoading = true;
-  sfcVm.getTaskList();
+  __state.refIconLoading = true;
+  __state.getTaskList();
 }
 function ChargeTaskContent(rowValue) {
-  sfcVm.TaskContent = rowValue;
+  __state.TaskContent = rowValue;
 }
 function onChangeStatus(payloadValue, statusValue) {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   statusValue.Status = payloadValue ? 1 : 0;
   resolveValueTertiary({
     uuid: statusValue.TaskUuid,
@@ -418,8 +418,8 @@ function onChangeStatus(payloadValue, statusValue) {
   });
 }
 function GoToEdit(statusValueSecondary) {
-  var componentInstanceQuaternary = sfcVm;
-  if (sfcVm.isEdit = true, sfcVm.addVisible = true, sfcVm.taskStatus = statusValueSecondary.Status, componentInstanceQuaternary.EditUUid = statusValueSecondary.TaskUuid, componentInstanceQuaternary.TaskExecPlan = [], componentInstanceQuaternary.SetDeviceList = [], "" == statusValueSecondary.SetDeviceList) componentInstanceQuaternary.SetDeviceList = [];else try {
+  var componentInstanceQuaternary = __state;
+  if (__state.isEdit = true, __state.addVisible = true, __state.taskStatus = statusValueSecondary.Status, componentInstanceQuaternary.EditUUid = statusValueSecondary.TaskUuid, componentInstanceQuaternary.TaskExecPlan = [], componentInstanceQuaternary.SetDeviceList = [], "" == statusValueSecondary.SetDeviceList) componentInstanceQuaternary.SetDeviceList = [];else try {
     componentInstanceQuaternary.SetDeviceList = JSON.parse(statusValueSecondary.SetDeviceList);
   } catch (currentValueTertiary: DynamicValue) {
     componentInstanceQuaternary.SetDeviceList = [];
@@ -472,8 +472,8 @@ function GoToEdit(statusValueSecondary) {
   }, 200);
 }
 function EditTaskPlan() {
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
+  var componentInstanceQuinary = __state;
+  __state.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
     if (!fieldValueSecondary) {
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceQuinary.EditUUid,
@@ -516,16 +516,16 @@ function EditTaskPlan() {
   });
 }
 function getTaskList() {
-  var componentInstanceSenary = sfcVm;
+  var componentInstanceSenary = __state;
   resolveValueQuaternary().then(function (responseQuinary?: DynamicValue) {
     componentInstanceSenary.refIconLoading = false;
     responseQuinary.data.code == 200 ? componentInstanceSenary.dataSource = responseQuinary.data.list : responseQuinary.data.code == 2004 ? __message.error(componentInstanceSenary.$t("displayModel.modelHavedBind"), 3) : __message.error(componentInstanceSenary.$t("displayModel.DelModelFailed"), 3);
   });
 }
 function AddTaskPlan() {
-  var componentInstanceSeptenary = sfcVm;
-  sfcVm.isEdit = false;
-  sfcVm.PlanForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
+  var componentInstanceSeptenary = __state;
+  __state.isEdit = false;
+  __state.PlanForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
     if (!fieldValueTertiary) {
       var taskNameRecord: Record<string, DynamicValue> = {
         TaskName: componentInstanceSeptenary.PlanForm.getFieldValue("TaskName"),
@@ -574,10 +574,10 @@ function AddTaskPlan() {
   });
 }
 function ShowDeviceDataModel(fieldValueQuaternary, fieldValueQuinary) {
-  sfcVm.$refs.deviceDataModel.showDataModal();
+  __state.$refs.deviceDataModel.showDataModal();
 }
 function deleteRecord(fieldValueSenary) {
-  var componentInstanceOctonary = sfcVm;
+  var componentInstanceOctonary = __state;
   resolveValueSecondary({
     TaskUuid: fieldValueSenary
   }).then(function (responseSeptenary?: DynamicValue) {
@@ -586,12 +586,12 @@ function deleteRecord(fieldValueSenary) {
   });
 }
 function onSelectData(recordItem) {
-  -1 == recordItem.DeviceType ? (sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].Value = "", sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].DataSN = recordItem.uuid) : __message.error(sfcVm.$t("TaskPlan.SelectError"), 3);
+  -1 == recordItem.DeviceType ? (__state.SetDeviceList[__state.SelectDeviceIndex].Value = "", __state.SetDeviceList[__state.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, __state.SetDeviceList[__state.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, __state.SetDeviceList[__state.SelectDeviceIndex].DataSN = recordItem.uuid) : __message.error(__state.$t("TaskPlan.SelectError"), 3);
 }
 function GetSQLReportTemplates() {
-  var componentInstanceNonary = sfcVm;
+  var componentInstanceNonary = __state;
   componentInstanceNonary.loading = true;
-  sfcVm.SqlTemplateSource = [];
+  __state.SqlTemplateSource = [];
   sqlReportApi.getSQLReportTemplete().then(function (responseOctonary?: DynamicValue) {
     componentInstanceNonary.loading = false;
     responseOctonary.data.code == 0 && (null == responseOctonary.data.list ? componentInstanceNonary.SqlTemplateSource = [] : componentInstanceNonary.SqlTemplateSource = responseOctonary.data.list);
@@ -600,7 +600,7 @@ function GetSQLReportTemplates() {
   });
 }
 function formatDate(inputValue) {
-  return dateFormat.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
 }
 function TaskPlanFilters(resultValue, taskExecPlanListValue) {
   var localValue = resultValue,
@@ -613,7 +613,7 @@ function TaskPlanFilters(resultValue, taskExecPlanListValue) {
   }
   return textValue;
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get SqlTemplateSource() {return SqlTemplateSource.value;},
   set SqlTemplateSource(v: DynamicValue) {SqlTemplateSource.value = v;},
   get scriptListSave() {return scriptListSave.value;},
@@ -703,33 +703,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 SqlTemplateSource.value = [];
 scriptListSave.value = [];
 pagination.value = {
@@ -865,16 +839,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: sfcVm.$t("dataModel.static.DataTypeBool"),
+  name: __state.$t("dataModel.static.DataTypeBool"),
   value: 2
 }, {
-  name: sfcVm.$t("dataModel.static.DataTypeBit"),
+  name: __state.$t("dataModel.static.DataTypeBit"),
   value: 3
 }, {
-  name: sfcVm.$t("dataModel.static.DataTypeInt"),
+  name: __state.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: sfcVm.$t("dataModel.static.DataTypeDouble"),
+  name: __state.$t("dataModel.static.DataTypeDouble"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -890,18 +864,18 @@ textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
 __onMounted(function () {
-  sfcVm.GetReportTempletes();
-  sfcVm.GetSQLReportTemplates();
-  sfcVm.dataSource = [];
-  sfcVm.getTaskList();
-  sfcVm.GetScriptList();
+  __state.GetReportTempletes();
+  __state.GetSQLReportTemplates();
+  __state.dataSource = [];
+  __state.getTaskList();
+  __state.GetScriptList();
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getTaskList(), sfcVm.GetScriptList());
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && (__state.dataSource = [], __state.getTaskList(), __state.GetScriptList());
+  __state._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/TaskPlan.css"></style>

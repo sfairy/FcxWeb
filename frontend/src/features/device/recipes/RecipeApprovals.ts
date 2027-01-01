@@ -1,12 +1,12 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function showChainReport(this: DynamicValue) {
   var componentInstanceCandidate = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
       for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
         case 0:
           return componentInstanceCandidate.chainVisible = true, componentInstanceCandidate.chainReport = {}, iteratorStateAuxiliary.prev = 2, iteratorStateAuxiliary.t1 = componentInstanceCandidate, iteratorStateAuxiliary.next = 6, dataRecipeApi.dataRecipeVerifyChain();
@@ -33,9 +33,9 @@ export function showChainReport(this: DynamicValue) {
 }
 export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
   var componentInstanceDenary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
     var currentValueAlternate: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSenary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSenary?: DynamicValue) {
       for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
         case 0:
           return componentInstanceDenary.currentVersionRecipe = currentRecord, componentInstanceDenary.versionVisible = true, componentInstanceDenary.versionLoading = true, iteratorStateSenary.prev = 3, iteratorStateSenary.t0 = componentInstanceDenary, iteratorStateSenary.next = 7, dataRecipeApi.dataRecipeVersions(currentRecord.uuid);
@@ -61,8 +61,8 @@ export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
 }
 export function showApprovals(this: DynamicValue, recordItemQuaternary?: DynamicValue) {
   var componentInstanceCaptured = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueBackup(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueBackup(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
       for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
         case 0:
           return componentInstanceCaptured.currentApprovalRecipe = recordItemQuaternary, componentInstanceCaptured.approvalVisible = true, componentInstanceCaptured.approvalLoading = true, iteratorStateAlternate.prev = 3, iteratorStateAlternate.t1 = componentInstanceCaptured, iteratorStateAlternate.next = 7, dataRecipeApi.dataRecipeApprovals(recordItemQuaternary.uuid);
@@ -92,8 +92,8 @@ export function showApprovals(this: DynamicValue, recordItemQuaternary?: Dynamic
 }
 export function decideApproval(this: DynamicValue, versionUuidValue?: DynamicValue, fieldValueSeptenary?: DynamicValue) {
   var componentInstanceCombined = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCached(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateBackup?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCached(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateBackup?: DynamicValue) {
       for (;;) switch (iteratorStateBackup.prev = iteratorStateBackup.next) {
         case 0:
           if (componentInstanceCombined.currentApprovalRecipe) {

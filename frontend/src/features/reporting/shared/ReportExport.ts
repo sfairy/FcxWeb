@@ -15,8 +15,8 @@ var a2Record: Record<string, DynamicValue> = {
     A6: 148,
     Letter: 279
   };
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { toArray } from "@/utils/common/collection";
 import * as spreadsheetFormulaEngine from "@/utils/modules/SpreadsheetFormulaEngine";
 import * as reportExcelExporter from "@/utils/modules/ReportExcelExporter";
@@ -153,9 +153,9 @@ export function exportMatrixForText(this: DynamicValue) {
 export function exportReport(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   var currentValueHandled = arguments,
     componentInstanceBackup = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueDenary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue) {
     var currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
       for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
         case 0:
           if (currentValueIncoming = currentValueHandled.length > 0 && void 0 !== currentValueHandled[0] ? currentValueHandled[0] : "xlsx", componentInstanceBackup.exporting = true, iteratorStateOctonary.prev = 2, currentValueIndexed = componentInstanceBackup.exportMatrixForText(), "json" !== currentValueIncoming) {

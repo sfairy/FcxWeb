@@ -1,11 +1,11 @@
 <template>
-  <div class="page-header-index-wide">
-    <a-card :style="{ height: '100%' }" :bordered="false" :styles="{ body: { padding: '16px 0', height: '100%' } }">
+  <div class="page-header-index-wide view-account">
+    <a-card class="u-height-100pct" :bordered="false" :styles="{ body: { padding: '16px 0', height: '100%' } }">
       <div class="account-settings-info-main" :class="{ mobile: isMobile }">
         <div class="account-settings-info-left">
           <a-menu
-            :class="['avatar-menu']"
-            :style="{ border: '0', width: isMobile ? '560px' : 'auto' }"
+            :class="['avatar-menu', 'menu-borderless']"
+            :style="{ '--avatar-menu-width': isMobile ? '560px' : 'auto' }"
             :mode="isMobile ? 'horizontal' : 'inline'"
             :selectedKeys="selectedKeys"
             type="inner"

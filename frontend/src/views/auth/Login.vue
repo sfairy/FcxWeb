@@ -1,13 +1,13 @@
 <template>
 
-<div class="boxer" :style="styleVar">
+<div class="boxer view-login" :style="styleVar">
   <div class="header">
     <div class="inner-header flex">
       <div class="box1">
         <div class="middle1">
           <div class="middle_left">
             <a-skeleton :loading="skeletonLoading" active="">
-              <img style="width: 670px; height: 600px; object-fit: cover" :src="systemLoginBg"/>
+              <img class="u-width-670px-height-600px-object-fit-cover" :src="systemLoginBg"/>
             </a-skeleton>
           </div>
           <div class="middle_right">
@@ -15,33 +15,33 @@
               <div>
                 <div>
                   <a-skeleton :loading="skeletonLoading" active="">
-                    <img style="width: 128px; height: 128px" :src="systemLogo" alt="logo"/>
+                    <img class="u-width-128px-height-128px" :src="systemLogo" alt="logo"/>
                   </a-skeleton>
                 </div>
                 <h2>
                   {{ $t('loginPage.logonBtn') }}</h2>
                 </div>
                 <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
-                  <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                  <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                   </a-alert>
                   <a-form-item :name="'name'" :rules="[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]">
                     <a-input v-model:value="form.model['name']" class="form-control" autocomplete="autocomplete" size="large" >
-                      <template #prefix><AppIcon style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px" name="user" >
+                      <template #prefix><AppIcon class="u-position-absolute-top-neg5px-right-neg15px-color-13c2c2-font-size-20px" name="user" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]" style="margin-bottom: 5px">
+                  <a-form-item class="u-margin-bottom-5px" :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]">
                     <a-input v-model:value="form.model['password']" class="form-control" size="large" autocomplete="autocomplete" type="password" >
-                      <template #prefix><AppIcon style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px" name="lock" size="large" >
+                      <template #prefix><AppIcon class="u-position-absolute-top-neg5px-right-neg15px-color-13c2c2-font-size-20px" name="lock" size="large" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item :name="'autologin'" style="margin-bottom: 5px">
-                    <a-checkbox v-model:checked="form.model['autologin']" style="float: left" >
+                  <a-form-item class="u-margin-bottom-5px" :name="'autologin'">
+                    <a-checkbox class="u-float-left" v-model:checked="form.model['autologin']" >
                       {{ $t('loginPage.AutoLogin') }}</a-checkbox>
                     </a-form-item>
                     <a-form-item>
-                      <a-button class="login" style="width: 100%; margin-top: 2px" :loading="logging" size="large" htmlType="submit" type="primary">
+                      <a-button class="login u-width-100pct-margin-top-2px" :loading="logging" size="large" htmlType="submit" type="primary">
                         {{ $t('loginPage.logonBtn') }}</a-button>
                       </a-form-item>
                       <div>
@@ -116,17 +116,17 @@ const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 const lang = __computed(() => __vuex.state["setting"]["lang"]);
 const skeletonLoading = __computed(() => __vuex.state["setting"]["skeletonLoading"]);
 const systemName = __computed(function () {
-  return sfcVm.$store.state.setting.systemName;
+  return __state.$store.state.setting.systemName;
 });
 const systemLogo = __computed(function () {
-  return sfcVm.$store.state.setting.SystemLogo;
+  return __state.$store.state.setting.SystemLogo;
 });
 const systemLoginBg = __computed(function () {
-  return sfcVm.$store.state.setting.systemLoginBg;
+  return __state.$store.state.setting.systemLoginBg;
 });
 const styleVar = __computed(function () {
   return {
-    "--bgImage": "url('".concat(sfcVm.$store.state.setting.systemBg, "')")
+    "--bgImage": "url('".concat(__state.$store.state.setting.systemBg, "')")
   };
 });
 function setLang(...args: DynamicValue[]) {return __vuex.dispatch("setting/setLang", ...args);}
@@ -135,18 +135,18 @@ function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("accoun
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
 function autoLogin(itemValue, currentValue) {
-  var componentInstance = sfcVm,
+  var componentInstance = __state,
     localValue = itemValue,
     currentValueSecondary = currentValue;
-  userAuthApi.login(localValue, currentValueSecondary).then(sfcVm.afterLogin).catch(function () {
+  userAuthApi.login(localValue, currentValueSecondary).then(__state.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   event.preventDefault();
-  sfcVm.form.validateFields(function (entryValue?: DynamicValue) {
+  __state.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       componentInstanceSecondary.logging = true;
       var currentValueTertiary = componentInstanceSecondary,
@@ -195,7 +195,7 @@ function getFirstMenuPath(inputValue) {
   return handleActionSecondary(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
-  sfcVm.logging = false;
+  __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
     var dataValueSecondary = dataValue.data,
@@ -203,20 +203,20 @@ function afterLogin(response) {
       rolesValue = dataValueSecondary.roles,
       permissionsValue = dataValueSecondary.permissions,
       selectedValueSecondary = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
-      hasBackendMenuValue = sfcVm.hasBackendMenu(userValue.Menu);
-    if (sfcVm.setUser(userValue), sfcVm.setRoles(rolesValue), sfcVm.setPermissions(permissionsValue || []), sfcVm.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
+      hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
+    if (__state.setUser(userValue), __state.setRoles(rolesValue), __state.setPermissions(permissionsValue || []), __state.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
       token: dataValue.data.token,
       expireAt: dataValue.data.expireAt
-    }), "Admin" === selectedValueSecondary) return request.clearAuthTokens(request.authModes.AUTH1), sfcVm.$router.push("/project"), void __message.success(sfcVm.$t("loginPage.logonSuccess"), 3);
+    }), "Admin" === selectedValueSecondary) return request.clearAuthTokens(request.authModes.AUTH1), __state.$router.push("/project"), void __message.success(__state.$t("loginPage.logonSuccess"), 3);
     "Admin" !== selectedValueSecondary && userValue.ProjectUUID && request.setAuthToken({
       token: userValue.ProjectUUID
     }, request.authModes.AUTH1);
-    hasBackendMenuValue ? sfcVm.$router.push(sfcVm.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? sfcVm.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValueSecondary ? sfcVm.$router.push("/dashboard") : sfcVm.$router.push("/project");
-    __message.success(sfcVm.$t("loginPage.logonSuccess"), 3);
-  } else __message.error(sfcVm.$t("loginPage.logonFailed"), 3);
+    hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? __state.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValueSecondary ? __state.$router.push("/dashboard") : __state.$router.push("/project");
+    __message.success(__state.$t("loginPage.logonSuccess"), 3);
+  } else __message.error(__state.$t("loginPage.logonFailed"), 3);
 }
 function GetSystemCas() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   systemApi.getSystemParams().then(function (responseSecondary?: DynamicValue) {
     if (request.hasAuthToken() && null != responseSecondary.data.list.UserData) {
       var userDataValue = responseSecondary.data.list.UserData,
@@ -230,7 +230,7 @@ function GetSystemCas() {
     }
   }).catch(function (rowValue?: DynamicValue) {});
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get logging() {return logging.value;},
   set logging(v: DynamicValue) {logging.value = v;},
   get error() {return error.value;},
@@ -258,45 +258,19 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 logging.value = false;
 error.value = "";
 __onMounted(function () {
 
 });
 (() => {
-  sfcVm.isMobile && sfcVm.$router.push("/loginPhone");
-  sfcVm.GetSystemCas();
+  __state.isMobile && __state.$router.push("/loginPhone");
+  __state.GetSystemCas();
   var cachedValue = localStorage.getItem("autologin"),
     cachedValueSecondary = localStorage.getItem("User"),
     cachedValueTertiary = localStorage.getItem("Password");
-  cachedValue && cachedValueSecondary && cachedValueTertiary && sfcVm.autoLogin(cachedValueSecondary, cachedValueTertiary);
+  cachedValue && cachedValueSecondary && cachedValueTertiary && __state.autoLogin(cachedValueSecondary, cachedValueTertiary);
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/auth/Login.css"></style>

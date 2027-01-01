@@ -1,6 +1,6 @@
 <template>
 
-<a-card>
+<a-card class="view-operation-journal">
   <div>
     <a-form layout="horizontal">
       <div :class="advanced?null:'fold'">
@@ -22,26 +22,26 @@
                   <a-col :md="8" :sm="24">
                     <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
                       <template v-if="'Day'==SelectDateType">
-                        <a-date-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onDateChange">
+                        <a-date-picker class="u-width-100pct" :defaultValue="dayjs()" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onDateChange">
                         </a-date-picker>
                       </template>
                       <template v-if="'Month'==SelectDateType">
-                        <a-month-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onDateChange">
+                        <a-month-picker class="u-width-100pct" :defaultValue="dayjs()" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onDateChange">
                         </a-month-picker>
                       </template>
                       <template v-if="'Weekly'==SelectDateType">
-                        <a-week-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onWeeklyDateChange">
+                        <a-week-picker class="u-width-100pct" :defaultValue="dayjs()" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" @change="onWeeklyDateChange">
                         </a-week-picker>
                       </template>
                       <template v-if="'Diy'==SelectDateType">
-                        <a-range-picker :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" v-model:value="DiyDateValue" @change="onCustomDateChange">
+                        <a-range-picker :showTime="{defaultValue:[dayjs('00:00:00','HH:mm:ss'),dayjs('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" popupClassName="operation-log-date-picker" :getPopupContainer="getCalendarContainer" v-model:value="DiyDateValue" @change="onCustomDateChange">
                         </a-range-picker>
                       </template>
                     </a-form-item>
                   </a-col>
                   <template v-if="'Diy'==SelectDateType">
                     <a-col :md="4" :sm="24">
-                      <span style="float: right; margin-top: 3px">
+                      <span class="u-float-right-margin-top-3px">
                         <a-button :disabled="messageShowLoad" type="primary" @click="QueryJournal">
                           {{ $t('reporting.AlarmHistory.Query') }}</a-button>
                         </span>
@@ -49,15 +49,15 @@
                     </template>
                     <template v-else>
                       <a-col :md="2" :sm="24">
-                        <span style="float: right; margin-top: 3px">
+                        <span class="u-float-right-margin-top-3px">
                           <a-button :disabled="messageShowLoad" type="primary" @click="QueryJournal">
                             {{ $t('reporting.AlarmHistory.Query') }}</a-button>
                           </span>
                         </a-col>
                       </template>
                       <a-col :md="2" :sm="24">
-                        <span style="float: left; margin-top: 3px">
-                          <a-button style="margin-left: 5px" :disabled="isLoadExecl" type="default" @click="handleExport">
+                        <span class="u-float-left-margin-top-3px">
+                          <a-button class="u-margin-left-5px" :disabled="isLoadExecl" type="default" @click="handleExport">
                             {{ $t('reporting.AlarmHistory.Export') }}</a-button>
                           </span>
                         </a-col>
@@ -65,7 +65,7 @@
                     </div>
                   </a-form>
                 </div>
-                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                   <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="Time">
                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                       <template #Content="slotScope">
@@ -79,17 +79,17 @@
                           <template #JournalLevel="slotScope">
                             <span>
                               <template v-if="1001==slotScope">
-                                <span style="color: #44aaff">
+                                <span class="u-color-44aaff">
                                   {{ $t('journal.JournalLevelInfo') }}</span>
                                 </template>
                                 <template v-else>
                                   <template v-if="1003==slotScope">
-                                    <span style="color: #ed1329">
+                                    <span class="u-color-ed1329">
                                       {{ $t('journal.JournalLevelError') }}</span>
                                     </template>
                                     <template v-else>
                                       <template v-if="1002==slotScope">
-                                        <span style="color: yellow">
+                                        <span class="u-color-yellow">
                                           {{ $t('journal.JournalLevelWarning') }}</span>
                                         </template>
                                       </template>
@@ -110,15 +110,14 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as runtimeLogApi from "@/api/services/RuntimeLogApi";
-import moment from "moment";
-import * as dateRangeUtils from "@/utils/modules/DateRangeUtils";
-import * as dateFormat from "@/utils/modules/DateFormat";
+import { dayjs } from "@/utils/date";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
 import { getLocale as __getLocale } from "@/locales";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "OperationLogger" });
 const __propsDecl = defineProps({
   ShowPageCount: {
@@ -132,7 +131,7 @@ const __propsDecl = defineProps({
 });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = moment;
+const computedValue = dayjs;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
@@ -168,12 +167,12 @@ function getCalendarContainer(closestValue) {
 }
 function chargeDateType(event) {
   var fieldValue = event.target.value;
-  sfcVm.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateRangeUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
+  __state.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
 }
 function handleExport() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstanceSecondary.isLoadExecl = true, componentInstanceSecondary.loadExecl = __message.loading(componentInstanceSecondary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSecondary.dataSource, componentInstanceSecondary.json_fields, componentInstanceSecondary.exportName.replace(".xls", ""));
@@ -190,39 +189,39 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
 function onDateChange(rowValue, payloadValue) {
-  sfcVm.SelectDateRange = payloadValue;
+  __state.SelectDateRange = payloadValue;
 }
 function onCustomDateChange(fieldValueSecondary) {
-  sfcVm.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
-  sfcVm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue);
+  __state.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
+  __state.SelectDateRange = dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue);
 }
 function onWeeklyDateChange(fieldValueTertiary, fieldValueQuaternary) {
-  sfcVm.SelectDateRange = fieldValueTertiary ? dateRangeUtils.getWeekDateRange(fieldValueTertiary) : [];
+  __state.SelectDateRange = fieldValueTertiary ? dateUtils.getWeekDateRange(fieldValueTertiary) : [];
 }
 function QueryJournal() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   componentInstanceTertiary.dataSource = [];
   var dateTypeRecord: Record<string, DynamicValue> = {
-    dateType: sfcVm.SelectDateType,
-    dateRange: "Diy" === sfcVm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue) : sfcVm.SelectDateRange
+    dateType: __state.SelectDateType,
+    dateRange: "Diy" === __state.SelectDateType ? dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue) : __state.SelectDateRange
   };
-  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (sfcVm.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
+  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (__state.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstanceTertiary.dataSource = response.data.list);
     componentInstanceTertiary.messageShowLoad = false;
-  })) : __message.error(sfcVm.$t("reporting.AlarmHistory.SelectDateError"));
+  })) : __message.error(__state.$t("reporting.AlarmHistory.SelectDateError"));
 }
 function formatDate(cellValue) {
-  return dateFormat.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
 }
 function ContentSplit(splitValueTertiary, $tValue) {
   for (var derivedListTertiary = splitValueTertiary.split("&"), textValueTertiary = "", numericValueTertiary = 0; numericValueTertiary < derivedListTertiary.length; numericValueTertiary++) textValueTertiary += numericValueTertiary % 2 == 0 ? $tValue.$t(derivedListTertiary[numericValueTertiary]) : derivedListTertiary[numericValueTertiary];
   return textValueTertiary;
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get ShowPageCount() {return ShowPageCount.value;},
   get themeName() {return themeName.value;},
-  get moment() {return __data_moment.value;},
-  set moment(v: DynamicValue) {__data_moment.value = v;},
+  get dayjs() {return __data_moment.value;},
+  set dayjs(v: DynamicValue) {__data_moment.value = v;},
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get loadExecl() {return loadExecl.value;},
@@ -279,33 +278,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 __data_moment.value = computedValue;
 pagination.value = {
   pageSize: 15,
@@ -325,7 +298,7 @@ json_fields_cn.value = {
   "时间": {
     field: "Time",
     callback: function (itemValue?: DynamicValue) {
-      return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+      return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   "等级": {
@@ -365,7 +338,7 @@ json_fields_en.value = {
   Time: {
     field: "Time",
     callback: function (optionValue?: DynamicValue) {
-      return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
+      return dateUtils.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   Level: {
@@ -402,7 +375,7 @@ json_meta.value = [[{
 SelectDateType.value = "Day";
 SelectDevice.value = [];
 SelectDateRange.value = computedValue().format("YYYY-MM-DD");
-DiyDateValue.value = dateRangeUtils.getDayDateRange();
+DiyDateValue.value = dateUtils.getDayDateRange();
 SelectAlarmData.value = [];
 messageShowLoad.value = false;
 advanced.value = true;
@@ -453,9 +426,9 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 __onMounted(function () {
-  "CN" == __getLocale() ? sfcVm.json_fields = sfcVm.json_fields_cn : sfcVm.json_fields = sfcVm.json_fields_en;
-  sfcVm.pagination.pageSize = sfcVm.ShowPageCount;
-  sfcVm.exportName = sfcVm.$t("journal.title") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+  "CN" == __getLocale() ? __state.json_fields = __state.json_fields_cn : __state.json_fields = __state.json_fields_en;
+  __state.pagination.pageSize = __state.ShowPageCount;
+  __state.exportName = __state.$t("journal.title") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
 });
 __onActivated(function () {
 
@@ -463,5 +436,5 @@ __onActivated(function () {
 (() => {
 
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/OperationJournal.css"></style>

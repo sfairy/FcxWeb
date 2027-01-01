@@ -1,7 +1,7 @@
 <template>
 
   <div class="luckysheet-panel">
-    <div ref="__ref_sheet" class="luckysheet-panel__sheet" :style="{ height: height }"></div>
+    <div ref="__ref_sheet" class="luckysheet-panel__sheet" :style="{ '--panel-height': height }"></div>
   </div>
 
 </template>
@@ -15,6 +15,7 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import type { DynamicValue } from "@/types/dynamic";
+import { ensureLuckysheetAssets } from "@/utils/appLibraries";
 defineOptions({ name: "LuckysheetPanel" });
 const __propsDecl = defineProps({
   sheetData: {
@@ -45,12 +46,20 @@ const sheetData = __computed(() => __propsDecl["sheetData"]);
 const title = __computed(() => __propsDecl["title"]);
 const height = __computed(() => __propsDecl["height"]);
 const containerId = __computed(() => __propsDecl["containerId"]);
-function render() {
+let disposed = false;
+async function render() {
+if (disposed) return;
+try {
+  await ensureLuckysheetAssets();
+} catch {
+  return;
+}
+if (disposed) return;
 if (!window.luckysheet || !window.luckysheet.create) return;
-const elementNode = sfcVm.$refs.sheet;
-if (elementNode && elementNode.id !== sfcVm.containerId) elementNode.id = sfcVm.containerId;
-const sheets = sfcVm.sheetData && sfcVm.sheetData.length ? sfcVm.sheetData : [{
-  name: sfcVm.title,
+const elementNode = __state.$refs.sheet;
+if (elementNode && elementNode.id !== __state.containerId) elementNode.id = __state.containerId;
+const sheets = __state.sheetData && __state.sheetData.length ? __state.sheetData : [{
+  name: __state.title,
   celldata: [{
     r: 0,
     c: 0,
@@ -62,7 +71,7 @@ const sheets = sfcVm.sheetData && sfcVm.sheetData.length ? sfcVm.sheetData : [{
   status: 1
 }];
 window.luckysheet.create({
-  container: sfcVm.containerId,
+  container: __state.containerId,
   lang: "zh",
   data: sheets,
   showinfobar: false,
@@ -70,7 +79,7 @@ window.luckysheet.create({
   enableAddRow: false
 });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get sheetData() { return sheetData.value; },
   get title() { return title.value; },
   get height() { return height.value; },
@@ -79,46 +88,21 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "sheet": __ref_sheet };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 __onMounted(function() {
-sfcVm.render();
+__state.render();
 });
 __onBeforeUnmount(function() {
+disposed = true;
 if (window.luckysheet && window.luckysheet.destroy) {
   try {
     window.luckysheet.destroy();
   } catch (caughtError: DynamicValue) {/* ignore */}
 }
 });
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style>
 .luckysheet-panel { width: 100%; position: relative; }
-.luckysheet-panel__sheet { position: relative; width: 100%; margin: 0 auto; }
+.luckysheet-panel__sheet { position: relative; width: 100%; margin: 0 auto; height: var(--panel-height); }
 </style>

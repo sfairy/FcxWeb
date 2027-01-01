@@ -1,6 +1,6 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { typeOfValue } from "@/utils/common/collection";
 import * as bindingExpressionResolver from "@/utils/modules/BindingExpressionResolver";
 import * as aiApi from "@/api/services/AiApi";
@@ -27,9 +27,9 @@ export function buildAiContext(this: DynamicValue) {
 }
 export function generateAiReport(this: DynamicValue) {
   var componentInstanceNonary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
     var currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           if (currentValueAuxiliary = (componentInstanceNonary.aiPrompt || "").trim(), componentInstanceNonary.aiError = "", componentInstanceNonary.aiApplied = "", currentValueAuxiliary) {
@@ -92,9 +92,9 @@ export function parseAiPlan(this: DynamicValue, rowValue?: DynamicValue) {
 }
 export function applyAiReport(this: DynamicValue) {
   var componentInstanceDenary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
     var currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue, currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue, currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue, currentValueLocal: DynamicValue, currentValueMapped: DynamicValue, currentValueMerged: DynamicValue, currentValueNested: DynamicValue, currentValueNormalized: DynamicValue, currentValueOrdered: DynamicValue, currentValueOutgoing: DynamicValue, currentValuePending: DynamicValue, currentValuePreferred: DynamicValue, currentValuePrepared: DynamicValue, currentValuePrimary: DynamicValue, currentValueQueued: DynamicValue, currentValueReceived: DynamicValue, currentValueResolved: DynamicValue, currentValueSelected: DynamicValue, currentValueShared: DynamicValue, currentValueSource: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (currentValueCompact = componentInstanceDenary.aiPlan) {

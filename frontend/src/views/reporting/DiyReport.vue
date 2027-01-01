@@ -6,12 +6,11 @@
           <a-row>
             <a-col :md="8" :sm="24">
               <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{ span: 5 }" :wrapperCol="{ span: 18, offset: 1 }">
-                <a-tree-select
-                  style="width: 100%"
+                <a-tree-select class="u-width-100pct"
                   show-search
                   tree-node-filter-prop="title"
                   allow-clear
-                  :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }"
+                  popup-class-name="tree-dropdown-scroll-400"
                   :tree-data="deviceTreeData"
                   :replace-fields="{ value: 'key', title: 'text' }"
                   :placeholder="$t('reporting.AlarmHistory.DeviceList')"
@@ -22,7 +21,7 @@
             </a-col>
             <a-col :md="8" :sm="24">
               <a-form-item :label="$t('diyReport.TimeGe')" :labelCol="{ span: 5 }" :wrapperCol="{ span: 18, offset: 1 }">
-                <a-select style="width: 100%" v-model:value="SelectAlarmData">
+                <a-select class="u-width-100pct" v-model:value="SelectAlarmData">
                   <a-select-option v-for="(item, index) in TimeGeList" :key="index" :value="item.value">
                     {{ $t(item.name) }}
                   </a-select-option>
@@ -43,29 +42,29 @@
           <a-row>
             <a-col :md="8" :sm="24">
               <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{ span: 5 }" :wrapperCol="{ span: 18, offset: 1 }">
-                <a-date-picker v-if="'Day' == SelectDateType" style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" @change="onDateChange" />
-                <a-month-picker v-if="'Month' == SelectDateType" style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" @change="onDateChange" />
-                <a-week-picker v-if="'Weekly' == SelectDateType" style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" @change="onWeeklyDateChange" />
-                <a-range-picker v-if="'Diy' == SelectDateType" popupClassName="report-date-picker-dropdown" :showTime="{ defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('23:59:59', 'HH:mm:ss')] }" format="YYYY-MM-DD HH:mm:ss" size="default" v-model:value="DiyDateValue" @change="onCustomDateChange" />
+                <a-date-picker class="u-width-100pct" v-if="'Day' == SelectDateType" :defaultValue="dayjs(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" @change="onDateChange" />
+                <a-month-picker class="u-width-100pct" v-if="'Month' == SelectDateType" :defaultValue="dayjs(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" @change="onDateChange" />
+                <a-week-picker class="u-width-100pct" v-if="'Weekly' == SelectDateType" :defaultValue="dayjs(formatChartTime(Date.now(), 'YYYY-MM-DD'), 'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" @change="onWeeklyDateChange" />
+                <a-range-picker v-if="'Diy' == SelectDateType" popupClassName="report-date-picker-dropdown" :showTime="{ defaultValue: [dayjs('00:00:00', 'HH:mm:ss'), dayjs('23:59:59', 'HH:mm:ss')] }" format="YYYY-MM-DD HH:mm:ss" size="default" v-model:value="DiyDateValue" @change="onCustomDateChange" />
               </a-form-item>
             </a-col>
             <a-col v-if="'Diy' == SelectDateType" :md="4" :sm="24">
-              <span style="float: right; margin-top: 3px">
+              <span class="u-float-right-margin-top-3px">
                 <a-button :disabled="messageShowLoad" type="primary" @click="QueryHistoryDataList">{{ $t('reporting.AlarmHistory.Query') }}</a-button>
               </span>
             </a-col>
             <a-col v-else :md="2" :sm="24">
-              <span style="float: right; margin-top: 3px">
+              <span class="u-float-right-margin-top-3px">
                 <a-button :disabled="messageShowLoad" type="primary" @click="QueryHistoryDataList">{{ $t('reporting.AlarmHistory.Query') }}</a-button>
               </span>
             </a-col>
             <a-col :md="2" :sm="24">
-              <span style="margin-left: 10px; float: left; margin-top: 3px">
+              <span class="u-margin-left-10px-float-left-margin-top-3px">
                 <a-button type="default" @click="loadTemplete">{{ $t('diyReportTemplete.Load') }}</a-button>
               </span>
             </a-col>
             <a-col :md="10" :sm="24">
-              <span style="float: right; margin-top: 3px">
+              <span class="u-float-right-margin-top-3px">
                 <a-alert v-if="'' != TempleteName" :message="TempleteName" type="info" show-icon />
               </span>
             </a-col>
@@ -74,15 +73,15 @@
       </a-form>
     </div>
     <div class="hello">
-      <div id="luckysheetQuery" style="margin: 0px; padding: 0px; height: 600px; width: 100%; left: 0px; top: 100px; bottom: 0px"></div>
+      <div class="u-margin-0px-padding-0px-height-600px-width-100pct-left-0px-top-100px-bottom-0px" id="luckysheetQuery"></div>
       <a-modal v-model:open="templateVisible" :title="$t('diyReportTemplete.TempleteList')" :footer="null" width="800px" wrapClassName="report-template-modal">
         <a-spin tip="Loading..." :spinning="templateLoading">
           <a-table rowKey="Name" :pagination="pagination" :columns="templateColumns" :data-source="templateList">
             <template #bodyCell="{ column, record }">
               <template v-if="column.slotName === 'diyReportTemplete.TempleteList'">
-                <a style="cursor: pointer; color: #13c2c2" @click="onSelectTemplete(record)">
+                <a class="u-cursor-pointer-color-13c2c2-1" @click="onSelectTemplete(record)">
                   <AppIcon name="download" />
-                  <span style="margin-left: 2px">{{ $t('diyReportTemplete.Load') }}</span>
+                  <span class="u-margin-left-2px">{{ $t('diyReportTemplete.Load') }}</span>
                 </a>
               </template>
             </template>
@@ -95,13 +94,14 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import { message } from "@/utils/feedback";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { ensureLuckysheetAssets } from "@/utils/appLibraries";
 
 defineOptions({ name: "DiyReport" });
 
@@ -138,34 +138,41 @@ const templateColumns = [
 ];
 
 function formatChartTime(value: DynamicValue, format: string) {
-  return moment(value).format(format);
+  return dayjs(value).format(format);
 }
 
-function initLuckysheet() {
-  nextTick(() => {
-    const luckysheet = window.luckysheet;
-    if (!luckysheet || !luckysheet.create) return;
-    try {
-      luckysheet.destroy?.();
-    } catch (_error) {
-      // ignore
-    }
-    luckysheet.create({
-      container: "luckysheetQuery",
-      lang: locale.value === "en" ? "en" : "zh",
-      plugins: ["chart"],
-      allowEdit: false,
-      showinfobar: false,
-      showtoolbar: false
-    });
+let luckysheetDisposed = false;
+async function initLuckysheet() {
+  try {
+    await ensureLuckysheetAssets();
+  } catch {
+    return;
+  }
+  if (luckysheetDisposed) return;
+  await nextTick();
+  if (luckysheetDisposed) return;
+  const luckysheet = window.luckysheet;
+  if (!luckysheet || !luckysheet.create) return;
+  try {
+    luckysheet.destroy?.();
+  } catch (_error) {
+    // ignore
+  }
+  luckysheet.create({
+    container: "luckysheetQuery",
+    lang: locale.value === "en" ? "en" : "zh",
+    plugins: ["chart"],
+    allowEdit: false,
+    showinfobar: false,
+    showtoolbar: false
   });
 }
 
 function chargeDateType() {
   if (SelectDateType.value === "Day") SelectDateRange.value = formatChartTime(Date.now(), "YYYY-MM-DD");
-  else if (SelectDateType.value === "Weekly") SelectDateRange.value = [moment().startOf("isoWeek").format("YYYY-MM-DD"), moment().endOf("isoWeek").format("YYYY-MM-DD")];
+  else if (SelectDateType.value === "Weekly") SelectDateRange.value = [dayjs().startOf("isoWeek").format("YYYY-MM-DD"), dayjs().endOf("isoWeek").format("YYYY-MM-DD")];
   else if (SelectDateType.value === "Month") SelectDateRange.value = formatChartTime(Date.now(), "YYYY-MM");
-  else SelectDateRange.value = [moment().subtract(1, "day").format("YYYY-MM-DD"), moment().format("YYYY-MM-DD")];
+  else SelectDateRange.value = [dayjs().subtract(1, "day").format("YYYY-MM-DD"), dayjs().format("YYYY-MM-DD")];
 }
 
 function onDateChange(_value: DynamicValue, dateString: DynamicValue) {
@@ -173,12 +180,12 @@ function onDateChange(_value: DynamicValue, dateString: DynamicValue) {
 }
 
 function onWeeklyDateChange(value: DynamicValue) {
-  SelectDateRange.value = value ? [moment(value).startOf("isoWeek").format("YYYY-MM-DD"), moment(value).endOf("isoWeek").format("YYYY-MM-DD")] : [];
+  SelectDateRange.value = value ? [dayjs(value).startOf("isoWeek").format("YYYY-MM-DD"), dayjs(value).endOf("isoWeek").format("YYYY-MM-DD")] : [];
 }
 
 function onCustomDateChange(value: DynamicValue) {
   DiyDateValue.value = Array.isArray(value) ? value : [];
-  SelectDateRange.value = DiyDateValue.value.length === 2 ? [moment(DiyDateValue.value[0]).format("YYYY-MM-DD HH:mm:ss"), moment(DiyDateValue.value[1]).format("YYYY-MM-DD HH:mm:ss")] : [];
+  SelectDateRange.value = DiyDateValue.value.length === 2 ? [dayjs(DiyDateValue.value[0]).format("YYYY-MM-DD HH:mm:ss"), dayjs(DiyDateValue.value[1]).format("YYYY-MM-DD HH:mm:ss")] : [];
 }
 
 function getMonitorTree() {
@@ -261,10 +268,11 @@ function QueryHistoryDataList() {
 onMounted(() => {
   chargeDateType();
   getMonitorTree();
-  initLuckysheet();
+  void initLuckysheet();
 });
 
 onBeforeUnmount(() => {
+  luckysheetDisposed = true;
   try {
     window.luckysheet?.destroy?.();
   } catch (_error) {

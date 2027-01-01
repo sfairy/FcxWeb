@@ -1,14 +1,14 @@
 <template>
 
-<a-card>
+<a-card class="view-system-params">
   <a-spin :spinning="messageShowLoad">
     <a-tabs default-active-key="0" @change="callback">
       <a-tab-pane key="0">
-        <template #tab><span style="font-size: 20px" >
+        <template #tab><span class="u-font-size-20px" >
           <icon-font type="icon-shijian-copy">
           </icon-font>
           {{ $t('SystemParams.SystemTime.title') }}</span></template>
-          <a-form style="padding: 10px" layout="vertical">
+          <a-form class="u-padding-10px" layout="vertical">
             <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.SystemTime.TimeZone')">
               <a-select v-model:value="time.timeZone">
                 <a-select-option value="Etc/UTC">
@@ -132,7 +132,7 @@
                                                                                                                 <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.SystemTime.SetTime')">
                                                                                                                   <a-row :gutter="24">
                                                                                                                     <a-col :span="18">
-                                                                                                                      <a-date-picker style="width: 100%" show-time="" :defaultValue="moment()" valueFormat="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" v-model:value="time.setDeviceTime">
+                                                                                                                      <a-date-picker class="u-width-100pct" show-time="" :defaultValue="dayjs()" valueFormat="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" v-model:value="time.setDeviceTime">
                                                                                                                       </a-date-picker>
                                                                                                                     </a-col>
                                                                                                                     <a-col :span="4">
@@ -144,17 +144,17 @@
                                                                                                                   <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                     <a-button type="primary" @click="SaveSysTime">
                                                                                                                       {{ $t('SystemParams.SystemTime.SaveTime') }}</a-button>
-                                                                                                                      <a-button style="margin-left: 8px" type="default" @click="TestNtpServer">
+                                                                                                                      <a-button class="u-margin-left-8px" type="default" @click="TestNtpServer">
                                                                                                                         {{ $t('SystemParams.SystemTime.TestNtp') }}</a-button>
                                                                                                                       </a-form-item>
                                                                                                                     </a-form>
                                                                                                                   </a-tab-pane>
                                                                                                                   <a-tab-pane key="1">
-                                                                                                                    <template #tab><span style="font-size: 20px" >
+                                                                                                                    <template #tab><span class="u-font-size-20px" >
                                                                                                                       <icon-font type="icon-xitongshezhi">
                                                                                                                       </icon-font>
                                                                                                                       {{ $t('SystemParams.System.title') }}</span></template>
-                                                                                                                      <a-form style="padding: 10px" layout="vertical">
+                                                                                                                      <a-form class="u-padding-10px" layout="vertical">
                                                                                                                         <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.System.WebSocketPort')">
                                                                                                                           <a-input v-model:value="WSPort">
                                                                                                                           </a-input>
@@ -182,17 +182,17 @@
                                                                                                                         <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                           <a-button type="primary" @click="SaveSystemWeb">
                                                                                                                             {{ $t('AlarmTips.Save') }}</a-button>
-                                                                                                                            <a-button style="margin-left: 8px" type="default" @click="RebootSystemFunc">
+                                                                                                                            <a-button class="u-margin-left-8px" type="default" @click="RebootSystemFunc">
                                                                                                                               {{ $t('NetWork.SystemNetwork.Reboot') }}</a-button>
                                                                                                                             </a-form-item>
                                                                                                                           </a-form>
                                                                                                                         </a-tab-pane>
                                                                                                                         <a-tab-pane key="2">
-                                                                                                                          <template #tab><span style="font-size: 20px" >
+                                                                                                                          <template #tab><span class="u-font-size-20px" >
                                                                                                                             <icon-font type="icon-mqttx">
                                                                                                                             </icon-font>
                                                                                                                             {{ $t('SystemParams.Mqtt.title') }}</span></template>
-                                                                                                                            <a-form style="padding: 10px" layout="vertical">
+                                                                                                                            <a-form class="u-padding-10px" layout="vertical">
                                                                                                                               <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.Mqtt.mqttCloudPlat')">
                                                                                                                                 <a-input :disabled="true" :value="$t('SystemParams.Mqtt.supportedBrokerOnly')">
                                                                                                                                 </a-input>
@@ -236,17 +236,17 @@
                                                                                                                               <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                                 <a-button type="primary" @click="SaveSystemMqtt">
                                                                                                                                   {{ $t('AlarmTips.Save') }}</a-button>
-                                                                                                                                  <a-button style="margin-left: 8px" type="default" @click="RebootSystemFunc">
+                                                                                                                                  <a-button class="u-margin-left-8px" type="default" @click="RebootSystemFunc">
                                                                                                                                     {{ $t('NetWork.SystemNetwork.Reboot') }}</a-button>
                                                                                                                                   </a-form-item>
                                                                                                                                 </a-form>
                                                                                                                               </a-tab-pane>
                                                                                                                               <a-tab-pane key="3">
-                                                                                                                                <template #tab><span style="font-size: 20px" >
+                                                                                                                                <template #tab><span class="u-font-size-20px" >
                                                                                                                                   <icon-font type="icon-DTUkongzhiqi">
                                                                                                                                   </icon-font>
                                                                                                                                   {{ $t('SystemParams.Modbus.title') }}</span></template>
-                                                                                                                                  <a-form style="padding: 10px" layout="vertical">
+                                                                                                                                  <a-form class="u-padding-10px" layout="vertical">
                                                                                                                                     <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.Modbus.DTUPort')">
                                                                                                                                       <a-input v-model:value="modbus.port">
                                                                                                                                       </a-input>
@@ -254,17 +254,17 @@
                                                                                                                                     <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                                       <a-button type="primary" @click="SaveSystemModbus">
                                                                                                                                         {{ $t('AlarmTips.Save') }}</a-button>
-                                                                                                                                        <a-button style="margin-left: 8px" type="default" @click="RebootSystemFunc">
+                                                                                                                                        <a-button class="u-margin-left-8px" type="default" @click="RebootSystemFunc">
                                                                                                                                           {{ $t('NetWork.SystemNetwork.Reboot') }}</a-button>
                                                                                                                                         </a-form-item>
                                                                                                                                       </a-form>
                                                                                                                                     </a-tab-pane>
                                                                                                                                     <a-tab-pane key="4">
-                                                                                                                                      <template #tab><span style="font-size: 20px" >
+                                                                                                                                      <template #tab><span class="u-font-size-20px" >
                                                                                                                                         <icon-font type="icon-zhaohuan">
                                                                                                                                         </icon-font>
                                                                                                                                         {{ $t('SystemParams.IEC104.title') }}</span></template>
-                                                                                                                                        <a-form style="padding: 10px" layout="vertical">
+                                                                                                                                        <a-form class="u-padding-10px" layout="vertical">
                                                                                                                                           <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.IEC104.CallTime')">
                                                                                                                                             <a-input v-model:value="IECCallTime">
                                                                                                                                             </a-input>
@@ -272,17 +272,17 @@
                                                                                                                                           <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                                             <a-button type="primary" @click="SaveSystemIec104">
                                                                                                                                               {{ $t('AlarmTips.Save') }}</a-button>
-                                                                                                                                              <a-button style="margin-left: 8px" type="default" @click="RebootSystemFunc">
+                                                                                                                                              <a-button class="u-margin-left-8px" type="default" @click="RebootSystemFunc">
                                                                                                                                                 {{ $t('NetWork.SystemNetwork.Reboot') }}</a-button>
                                                                                                                                               </a-form-item>
                                                                                                                                             </a-form>
                                                                                                                                           </a-tab-pane>
                                                                                                                                           <a-tab-pane key="5">
-                                                                                                                                            <template #tab><span style="font-size: 20px" >
+                                                                                                                                            <template #tab><span class="u-font-size-20px" >
                                                                                                                                               <icon-font type="icon-tiaozhuanjiedian">
                                                                                                                                               </icon-font>
                                                                                                                                               {{ $t('SystemParams.PageJump.title') }}</span></template>
-                                                                                                                                              <a-form style="padding: 10px" layout="vertical">
+                                                                                                                                              <a-form class="u-padding-10px" layout="vertical">
                                                                                                                                                 <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.PageJump.jump')">
                                                                                                                                                   <a-switch :checked-children="$t('SystemParams.PageJump.jumpEnable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model:checked="jump.enable">
                                                                                                                                                   </a-switch>
@@ -294,11 +294,11 @@
                                                                                                                                                 </a-form>
                                                                                                                                               </a-tab-pane>
                                                                                                                                               <a-tab-pane key="6">
-                                                                                                                                                <template #tab><span style="font-size: 20px" >
+                                                                                                                                                <template #tab><span class="u-font-size-20px" >
                                                                                                                                                   <icon-font type="icon-opcUa">
                                                                                                                                                   </icon-font>
                                                                                                                                                   {{ $t('SystemParams.Opcua.title') }}</span></template>
-                                                                                                                                                  <a-form style="padding: 10px" layout="vertical">
+                                                                                                                                                  <a-form class="u-padding-10px" layout="vertical">
                                                                                                                                                     <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.Opcua.publish_enable')">
                                                                                                                                                       <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model:checked="opcua.publish_enable">
                                                                                                                                                       </a-switch>
@@ -396,23 +396,23 @@
                                                                                                                                                                       <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
                                                                                                                                                                         <a-button type="primary" @click="SaveSystemOpcua">
                                                                                                                                                                           {{ $t('AlarmTips.Save') }}</a-button>
-                                                                                                                                                                          <a-button style="margin-left: 8px" type="default" @click="RebootSystemFunc">
+                                                                                                                                                                          <a-button class="u-margin-left-8px" type="default" @click="RebootSystemFunc">
                                                                                                                                                                             {{ $t('NetWork.SystemNetwork.Reboot') }}</a-button>
                                                                                                                                                                           </a-form-item>
                                                                                                                                                                         </a-form>
                                                                                                                                                                       </a-tab-pane>
                                                                                                                                                                       <a-tab-pane key="7">
-                                                                                                                                                                        <template #tab><span style="font-size: 20px" >
+                                                                                                                                                                        <template #tab><span class="u-font-size-20px" >
                                                                                                                                                                           <icon-font type="icon-shipin">
                                                                                                                                                                           </icon-font>
                                                                                                                                                                           {{ $t('SystemParams.GB28181.title') }}</span></template>
-                                                                                                                                                                          <a-form style="padding: 10px" layout="vertical">
+                                                                                                                                                                          <a-form class="u-padding-10px" layout="vertical">
                                                                                                                                                                             <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181.Enable')">
                                                                                                                                                                               <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model:checked="gb28181.enable">
                                                                                                                                                                               </a-switch>
                                                                                                                                                                             </a-form-item>
                                                                                                                                                                             <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181.EnableTip')">
-                                                                                                                                                                              <span style="color: #999">
+                                                                                                                                                                              <span class="u-color-999">
                                                                                                                                                                                 {{ $t('SystemParams.GB28181.EnableTipDesc') }}</span>
                                                                                                                                                                               </a-form-item>
                                                                                                                                                                               <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181.LocalSipPort')">
@@ -484,14 +484,14 @@
                                                                                                                                                                                     </a-input>
                                                                                                                                                                                   </a-form-item>
                                                                                                                                                                                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:20}" :label="$t('SystemParams.GB28181.Status')">
-                                                                                                                                                                                    <a-table style="margin-top: 8px" :columns="gbStatusColumns" :data-source="gbStatusList" row-key="projectUuid" size="small" :pagination="false">
+                                                                                                                                                                                    <a-table class="u-margin-top-8px" :columns="gbStatusColumns" :data-source="gbStatusList" row-key="projectUuid" size="small" :pagination="false">
                                                                                                                                                                                       <template #registered="slotScope">
                                                                                                                                                                                         <a-tag :color="slotScope?'green':'red'">
                                                                                                                                                                                           {{ slotScope?$t('SystemParams.GB28181.Online'):$t('SystemParams.GB28181.Offline') }}
                                                                                                                                                                                         </a-tag>
                                                                                                                                                                                       </template>
                                                                                                                                                                                     </a-table>
-                                                                                                                                                                                    <span style="color: #999">
+                                                                                                                                                                                    <span class="u-color-999">
                                                                                                                                                                                       {{ $t('SystemParams.GB28181.StatusTip') }}</span>
                                                                                                                                                                                     </a-form-item>
                                                                                                                                                                                     <a-form-item :label-col="{span:4}" :wrapper-col="{span:7}" label="    ">
@@ -507,7 +507,7 @@
 </template>
 
 <script setup lang="ts">
-import { useSystemSystemParamsLogic } from "@/composables/legacy/system/SystemParamsLogic";
+import { useSystemSystemParamsLogic } from "@/features/system/params/SystemParamsLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -516,12 +516,12 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
-import * as dateTime from "@/utils/modules/DateTime";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "SystemParams" });
 const __emitDecl = defineEmits([]);
-const { __getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __data_moment, jump, time, labelCol, tabKey, HTTPPort, HTTPS_Port, HTTPSEnable, DebugEnable, HttpsKey, HttpsCert, WSPort, messageShowLoad, IECCallTime, mqtt, modbus, gb28181, gbStatusList, gbStatusColumns, gbStatusTimer, opcua, wrapperCol, loadGB28181Status, SyncLocal, callback, GetSystemWeb, GetSystemMqtt, SaveSystemWeb, SaveSystemMqtt, GetSystemModbus, SaveSystemModbus, GetSystemIec104, saveJumpWindows, SaveSystemIec104, GetSystemOpcua, SaveSystemOpcua, GetSystemGB28181, SaveSystemGB28181, SaveSysTime, TestNtpServer, RebootSystemFunc, __state, __refsList, __refs, __i18nProxy, sfcVm } = useSystemSystemParamsLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __data_moment, jump, time, labelCol, tabKey, HTTPPort, HTTPS_Port, HTTPSEnable, DebugEnable, HttpsKey, HttpsCert, WSPort, messageShowLoad, IECCallTime, mqtt, modbus, gb28181, gbStatusList, gbStatusColumns, gbStatusTimer, opcua, wrapperCol, loadGB28181Status, SyncLocal, callback, GetSystemWeb, GetSystemMqtt, SaveSystemWeb, SaveSystemMqtt, GetSystemModbus, SaveSystemModbus, GetSystemIec104, saveJumpWindows, SaveSystemIec104, GetSystemOpcua, SaveSystemOpcua, GetSystemGB28181, SaveSystemGB28181, SaveSysTime, TestNtpServer, RebootSystemFunc, __refsList, __refs, __i18nProxy, __state} = useSystemSystemParamsLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/system/SystemParams.css"></style>

@@ -1,8 +1,8 @@
 <template>
 
-<div>
+<div class="view-modbus-register">
   <template v-if="!(registerGroupListTable)">
-    <a-card style="min-height: 400px">
+    <a-card class="u-min-height-400px">
       <a-space class="operator">
         <a-button type="primary" @click="addRegister">
           <AppIcon name="folder-add">
@@ -35,21 +35,21 @@
                   </AppIcon>
                   {{ $t('dataModel.modbusModel.Back') }}</a-button>
                 </a-space>
-                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                   <a-table class="ant-table-tbody" :loading="false" :pagination="pagination" row-key="uuid" :row-selection="rowSelection" :columns="columns" :data-source="dataSource">
                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                       <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
-                        <div style="padding: 8px">
-                          <a-input style="width: 188px; margin-bottom: 8px; display: block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                        <div class="u-padding-8px">
+                          <a-input class="u-width-188px-margin-bottom-8px-display-block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
                           </a-input>
-                          <a-button style="width: 90px; margin-right: 8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                          <a-button class="u-width-90px-margin-right-8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
                             {{ $t('readData.Search') }}</a-button>
-                            <a-button style="width: 90px" size="small" @click="handleReset(clearFilters)">
+                            <a-button class="u-width-90px" size="small" @click="handleReset(clearFilters)">
                               {{ $t('readData.Reset') }}</a-button>
                             </div>
                           </template>
                           <template #filterIcon="slotScope">
-                            <AppIcon :style="{color:slotScope?'#108ee9':void 0}" name="search">
+                            <AppIcon :class="{'is-active-color':slotScope}" name="search">
                             </AppIcon>
                           </template>
                           <template #oidName="slotScope, slotData, slotPosition, slotMeta">
@@ -81,8 +81,8 @@
                                 </a-table>
                               </a-spin>
                               <div>
-                                <a-spin style="z-index: 9999; margin-top: -600px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
-                                  <a-drawer :title="isEditRegisterTrue?$t('dataModel.EditDataModel'):$t('dataModel.modbusModel.add')" :width="720" :open="editVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                                <a-spin class="u-z-index-9999-margin-top-neg600px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
+                                  <a-drawer :title="isEditRegisterTrue?$t('dataModel.EditDataModel'):$t('dataModel.modbusModel.add')" :width="720" :open="editVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                                     <a-form ref="__form_ref_EditForm" :model="EditForm.model"  layout="vertical">
                                       <a-row :gutter="16">
                                         <a-col :span="10">
@@ -266,7 +266,7 @@
                                                                                                             <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                               <a-col :span="12">
                                                                                                                 <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                                  <a-input v-model:value="EditForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                  <a-input class="u-width-100pct" v-model:value="EditForm.model['dataRecordChargeValue']" :min="1" autocomplete="autocomplete" >
                                                                                                                   </a-input>
                                                                                                                 </a-form-item>
                                                                                                               </a-col>
@@ -274,7 +274,7 @@
                                                                                                             <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                               <a-col :span="12">
                                                                                                                 <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                                  <a-input-number v-model:value="EditForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                  <a-input-number class="u-width-100pct" v-model:value="EditForm.model['dataRecordTime']" :min="1" autocomplete="autocomplete" >
                                                                                                                   </a-input-number>
                                                                                                                 </a-form-item>
                                                                                                               </a-col>
@@ -301,8 +301,8 @@
                                                                                                                   </template>
                                                                                                                 </a-row>
                                                                                                               </a-form>
-                                                                                                              <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                                                                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="save()">
+                                                                                                              <div class="drawer-footer-bar">
+                                                                                                                <a-button class="u-margin-right-8px" type="primary" @click="save()">
                                                                                                                   {{ isEditRegisterTrue?$t('device.EditButton'):$t('dataModel.modbusModel.add') }}
                                                                                                                 </a-button>
                                                                                                                 <a-button @click="onClose">
@@ -314,7 +314,7 @@
                                                                                                         </a-card>
                                                                                                       </template>
                                                                                                       <template v-if="registerGroupListTable">
-                                                                                                        <a-card style="min-height: 400px">
+                                                                                                        <a-card class="u-min-height-400px">
                                                                                                           <a-space class="operator">
                                                                                                             <a-button type="primary" @click="(event) => { RegisterVisible=true,isEditTrue=false; }">
                                                                                                               <AppIcon name="plus">
@@ -325,7 +325,7 @@
                                                                                                                 </AppIcon>
                                                                                                                 {{ $t('dataModel.modbusModel.Back') }}</a-button>
                                                                                                               </a-space>
-                                                                                                              <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                                                                              <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                                                                                 <a-table class="ant-table-tbody" :pagination="pagination" row-key="uuid" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
                                                                                                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                                                                                     <template #function="slotScope">
@@ -375,11 +375,11 @@
                                                                                                                             <a-divider type="vertical">
                                                                                                                             </a-divider>
                                                                                                                             <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRegisterGroupRecord(slotData.uuid)">
-                                                                                                                              <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                                                                                              <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                                                                               </AppIcon></template>
                                                                                                                               <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                                                                                               </AppIcon>
-                                                                                                                              <a style="color: #eb2f96">
+                                                                                                                              <a class="u-color-eb2f96">
                                                                                                                                 {{ $t('dataModel.delete') }}</a>
                                                                                                                               </a-popconfirm>
                                                                                                                             </div>
@@ -398,7 +398,7 @@
                                                                                                                           </div>
                                                                                                                         </template>
                                                                                                                         <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="addRegisterGroup">
-                                                                                                                          <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                                                                                                                          <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                                                                                                           </a-alert>
                                                                                                                           <a-form-item :name="'RegisterGroupName'" :rules="[{required:true,message:$t('dataModel.modbusModel.RegisterGroupName'),whitespace:true}]" :label="$t('dataModel.modbusModel.RegisterGroupName')" :labelCol="{span:4}" :wrapperCol="{span:10}">
                                                                                                                             <a-input v-model:value="RegisterForm.model['RegisterGroupName']" autocomplete="autocomplete" >
@@ -433,7 +433,7 @@
 </template>
 
 <script setup lang="ts">
-import { useDeviceModbusRegisterLogic } from "@/composables/legacy/device/ModbusRegisterLogic";
+import { useDeviceModbusRegisterLogic } from "@/features/device/modbus/ModbusRegisterLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -442,8 +442,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { typeOfValue } from "@/utils/common/collection";
 import * as modbusApi from "@/api/services/ModbusApi";
 import * as routes from "@/constants/Routes";
@@ -451,7 +451,7 @@ import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ModbusModelRegister" });
 const __emitDecl = defineEmits([]);
-const { __getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_EditForm, __form_ref_RegisterForm, EditForm, RegisterForm, isEditRegisterTrue, isEditTrue, pagination, localUpgradeUrl, DataRecordType, dataRecordExactlyInterval, registerGroupListTable, error, ShowRegisterLoading, alarmStatus, recordStatus, searchText, searchInput, searchedColumn, selectDataTableUuid, rowSelection, registerUUID, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, json_fields_cn, json_meta, exportName, columns, registerGroupColumns, dataSource, dataType, registerGroupDataSource, selectedRows, handleExport, isSpec, isValidateTxtNonSpec, handleSearch, handleReset, localUpgradeCharge, onCellChange, changeDataType, onClose, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, addRegister, edit, save, addRegisterGroup, registerGroupList, deleteRegisterGroupRecord, registerConfig, editRegisterConfig, registerAddressList, deleteRecord, onBlackCLK, alarmCharge, recordCharge, chargeDataRecordType, __state, __refsList, __refs, __i18nProxy, sfcVm } = useDeviceModbusRegisterLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_EditForm, __form_ref_RegisterForm, EditForm, RegisterForm, isEditRegisterTrue, isEditTrue, pagination, localUpgradeUrl, DataRecordType, dataRecordExactlyInterval, registerGroupListTable, error, ShowRegisterLoading, alarmStatus, recordStatus, searchText, searchInput, searchedColumn, selectDataTableUuid, rowSelection, registerUUID, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, json_fields_cn, json_meta, exportName, columns, registerGroupColumns, dataSource, dataType, registerGroupDataSource, selectedRows, handleExport, isSpec, isValidateTxtNonSpec, handleSearch, handleReset, localUpgradeCharge, onCellChange, changeDataType, onClose, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, addRegister, edit, save, addRegisterGroup, registerGroupList, deleteRegisterGroupRecord, registerConfig, editRegisterConfig, registerAddressList, deleteRecord, onBlackCLK, alarmCharge, recordCharge, chargeDataRecordType, __refsList, __refs, __i18nProxy, __state} = useDeviceModbusRegisterLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/device/ModbusRegister.css"></style>

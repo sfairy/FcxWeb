@@ -1,16 +1,6 @@
 // 按业务域拆分自 EntityCrud.go，保持全部对外符号与行为不变。
 package models
 
-func ListMqttDevicesDataModel(page, size int, filters map[string]interface{}) ([]*MqttDevicesDataModel, int64, error) {
-	var mqttDevicesDataModelList []*MqttDevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&MqttDevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &mqttDevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return mqttDevicesDataModelList, total, nil
-}
-
 // ==================== opcuaDeviceModel ====================
 
 // Create 新增一条 OpcuaDevicesDataModel 记录
@@ -26,24 +16,6 @@ func (opcuaDevicesDataModel *OpcuaDevicesDataModel) Update() error {
 // Delete 按主键删除 OpcuaDevicesDataModel 记录
 func (opcuaDevicesDataModel *OpcuaDevicesDataModel) Delete() error {
 	return ensureDB().Delete(opcuaDevicesDataModel).Error
-}
-
-// FindOpcuaDevicesDataModelByID 按主键查询 OpcuaDevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindOpcuaDevicesDataModelByID(recordID interface{}) (*OpcuaDevicesDataModel, error) {
-	var opcuaDevicesDataModel OpcuaDevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&opcuaDevicesDataModel).Error
-	return &opcuaDevicesDataModel, err
-}
-
-// ListOpcuaDevicesDataModel 分页查询 OpcuaDevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListOpcuaDevicesDataModel(page, size int, filters map[string]interface{}) ([]*OpcuaDevicesDataModel, int64, error) {
-	var opcuaDevicesDataModelList []*OpcuaDevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&OpcuaDevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &opcuaDevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return opcuaDevicesDataModelList, total, nil
 }
 
 // ==================== projectMenuModel ====================
@@ -682,17 +654,6 @@ func FindSystemDataModelByID(recordID interface{}) (*SystemDataModel, error) {
 	var systemDataModel SystemDataModel
 	err := ensureDB().Where("id = ?", recordID).First(&systemDataModel).Error
 	return &systemDataModel, err
-}
-
-// ListSystemDataModel 分页查询 SystemDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListSystemDataModel(page, size int, filters map[string]interface{}) ([]*SystemDataModel, int64, error) {
-	var systemDataModelList []*SystemDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&SystemDataModel{}), filters)
-	if err := listPage(tx, page, size, &systemDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return systemDataModelList, total, nil
 }
 
 // ==================== systemDataTempleteModel ====================

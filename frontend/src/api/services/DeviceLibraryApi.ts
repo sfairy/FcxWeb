@@ -1,5 +1,5 @@
 import type { DynamicValue } from "@/types/dynamic";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 
 function supportDeviceList(payloadData?: DynamicValue) {

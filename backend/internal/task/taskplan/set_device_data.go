@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"fcxweb/backend/internal/runstate"
+	"fcxweb/backend/internal/lifecycle"
 )
 
 // taskServerOnce 任务服务单例标记（幂等启动）。
@@ -48,9 +48,9 @@ func startTask() {
 // watchTaskRole 监视任务角色变化：主备切换（runstate）时重启任务调度，
 // 备机停机/主机接管后由新主机重新拉起任务循环。
 func watchTaskRole() {
-	last := runstate.Active()
+	last := lifecycle.Active()
 	for {
-		cur := runstate.Active()
+		cur := lifecycle.Active()
 		if cur != last {
 			last = cur
 			log.Printf("[task] 运行态切换: %s，重启任务调度", cur)

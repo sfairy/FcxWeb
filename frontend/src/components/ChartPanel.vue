@@ -1,6 +1,6 @@
 <template>
 
-  <div ref="__ref_chart" class="chart-panel" :style="{ height: height }"></div>
+  <div ref="__ref_chart" class="chart-panel" :style="{ '--panel-height': height }"></div>
 
 </template>
 
@@ -12,7 +12,92 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import * as echarts from "echarts";
+import * as echarts from "echarts/core";
+import {
+  BarChart,
+  BoxplotChart,
+  CandlestickChart,
+  CustomChart,
+  EffectScatterChart,
+  FunnelChart,
+  GaugeChart,
+  GraphChart,
+  HeatmapChart,
+  LineChart,
+  LinesChart,
+  PieChart,
+  RadarChart,
+  SankeyChart,
+  ScatterChart,
+  TreeChart
+} from "echarts/charts";
+import {
+  AxisPointerComponent,
+  BrushComponent,
+  CalendarComponent,
+  DataZoomComponent,
+  DatasetComponent,
+  GeoComponent,
+  GraphicComponent,
+  GridComponent,
+  LegendComponent,
+  MarkAreaComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  ParallelComponent,
+  PolarComponent,
+  RadarComponent,
+  SingleAxisComponent,
+  TimelineComponent,
+  TitleComponent,
+  ToolboxComponent,
+  TooltipComponent,
+  TransformComponent,
+  VisualMapComponent
+} from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
+
+echarts.use([
+  BarChart,
+  BoxplotChart,
+  CandlestickChart,
+  CustomChart,
+  EffectScatterChart,
+  FunnelChart,
+  GaugeChart,
+  GraphChart,
+  HeatmapChart,
+  LineChart,
+  LinesChart,
+  PieChart,
+  RadarChart,
+  SankeyChart,
+  ScatterChart,
+  TreeChart,
+  AxisPointerComponent,
+  BrushComponent,
+  CalendarComponent,
+  DataZoomComponent,
+  DatasetComponent,
+  GeoComponent,
+  GraphicComponent,
+  GridComponent,
+  LegendComponent,
+  MarkAreaComponent,
+  MarkLineComponent,
+  MarkPointComponent,
+  ParallelComponent,
+  PolarComponent,
+  RadarComponent,
+  SingleAxisComponent,
+  TimelineComponent,
+  TitleComponent,
+  ToolboxComponent,
+  TooltipComponent,
+  TransformComponent,
+  VisualMapComponent,
+  CanvasRenderer
+]);
 
 // 通用 ECharts 图表容器：option 变更自动重绘，窗口尺寸变化自适应。
 import type { DynamicValue } from "@/types/dynamic";
@@ -38,12 +123,12 @@ const option = __computed(() => __propsDecl["option"]);
 const height = __computed(() => __propsDecl["height"]);
 const chart = __shallowRef(undefined);
 function render() {
-if (sfcVm.chart && sfcVm.option) sfcVm.chart.setOption(sfcVm.option, true);
+if (__state.chart && __state.option) __state.chart.setOption(__state.option, true);
 }
 function resize() {
-if (sfcVm.chart) sfcVm.chart.resize();
+if (__state.chart) __state.chart.resize();
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get option() { return option.value; },
   get height() { return height.value; },
   get chart() { return chart.value; },
@@ -53,48 +138,22 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "chart": __ref_chart };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 chart.value = (null);
 __onMounted(function() {
-sfcVm.chart = echarts.init(sfcVm.$refs.chart);
-sfcVm.render();
-window.addEventListener("resize", sfcVm.resize);
+__state.chart = echarts.init(__state.$refs.chart);
+__state.render();
+window.addEventListener("resize", __state.resize);
 });
 __onBeforeUnmount(function() {
-window.removeEventListener("resize", sfcVm.resize);
-if (sfcVm.chart) {
-  sfcVm.chart.dispose();
-  sfcVm.chart = null;
+window.removeEventListener("resize", __state.resize);
+if (__state.chart) {
+  __state.chart.dispose();
+  __state.chart = null;
 }
 });
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style>
-.chart-panel { width: 100%; min-height: 200px; }
+.chart-panel { width: 100%; min-height: 200px; height: var(--panel-height); }
 </style>

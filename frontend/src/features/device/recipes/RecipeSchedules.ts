@@ -1,12 +1,12 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function showSchedules(this: DynamicValue, fieldValueOctonary?: DynamicValue) {
   var componentInstanceCompact = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
       for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
         case 0:
           return componentInstanceCompact.currentScheduleRecipe = fieldValueOctonary, componentInstanceCompact.scheduleVisible = true, iteratorStateCached.next = 4, componentInstanceCompact.refreshSchedules();
@@ -19,8 +19,8 @@ export function showSchedules(this: DynamicValue, fieldValueOctonary?: DynamicVa
 }
 export function refreshSchedules(this: DynamicValue) {
   var componentInstanceComputed = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
       for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
         case 0:
           if (componentInstanceComputed.currentScheduleRecipe) {
@@ -64,8 +64,8 @@ export function openScheduleCreate(this: DynamicValue) {
 }
 export function saveSchedule(this: DynamicValue) {
   var componentInstanceContextual = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCombined(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCaptured?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCombined(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCaptured?: DynamicValue) {
       for (;;) switch (iteratorStateCaptured.prev = iteratorStateCaptured.next) {
         case 0:
           if (componentInstanceContextual.currentScheduleRecipe) {
@@ -101,8 +101,8 @@ export function saveSchedule(this: DynamicValue) {
 }
 export function toggleSchedule(this: DynamicValue, recordItemQuinary?: DynamicValue, fieldValueNonary?: DynamicValue) {
   var componentInstanceCurrent = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCompact(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCombined?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCombined?: DynamicValue) {
       for (;;) switch (iteratorStateCombined.prev = iteratorStateCombined.next) {
         case 0:
           return iteratorStateCombined.prev = 0, iteratorStateCombined.t0 = componentInstanceCurrent, iteratorStateCombined.next = 4, dataRecipeApi.dataRecipeScheduleUpdate(recordItemQuinary.uuid, recordItemQuinary.cronExpression, recordItemQuinary.name, recordItemQuinary.batchNo, fieldValueNonary);
@@ -124,8 +124,8 @@ export function toggleSchedule(this: DynamicValue, recordItemQuinary?: DynamicVa
 }
 export function removeSchedule(this: DynamicValue, recordItemSenary?: DynamicValue) {
   var componentInstanceDerived = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueComputed(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCompact?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueComputed(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCompact?: DynamicValue) {
       for (;;) switch (iteratorStateCompact.prev = iteratorStateCompact.next) {
         case 0:
           return iteratorStateCompact.prev = 0, iteratorStateCompact.t0 = componentInstanceDerived, iteratorStateCompact.next = 4, dataRecipeApi.dataRecipeScheduleDelete(recordItemSenary.uuid);

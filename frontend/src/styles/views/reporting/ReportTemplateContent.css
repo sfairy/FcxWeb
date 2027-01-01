@@ -1,6 +1,4 @@
-/* 页面样式：frontend/src/views/reporting/ReportTemplateContent.vue（从 SFC 内联 <style> 分离） */
-
-/* @style-block: 1 */
+/* 页面样式：frontend/src/views/reporting/ReportTemplateContent.vue（从 SFC 内联 \3c style> 分离） */
 /* 反编译自原项目编译样式 chunk-195292e5.css */
 .source-manager-toolbar {
   display: -webkit-box;
@@ -26,10 +24,10 @@
 .source-form-grid-3 {
   grid-template-columns: 1fr 0.65fr 1fr;
 }
-.source-form .ant-form-item {
+.view-report-template-content .source-form .ant-form-item {
   margin-bottom: 12px;
 }
-.source-form .ant-checkbox-wrapper {
+.view-report-template-content .source-form .ant-checkbox-wrapper {
   margin-top: 2px;
   color: #5b6a73;
   font-size: 12px;
@@ -96,7 +94,7 @@
 .runtime-mail-hint {
   margin-bottom: 10px;
 }
-.runtime-mail-hint .ant-alert-message {
+.view-report-template-content .runtime-mail-hint .ant-alert-message {
   font-size: 12px;
 }
 .panel-actions {
@@ -110,14 +108,14 @@
   align-items: center;
   gap: 8px;
 }
-.panel-actions .ant-input {
+.view-report-template-content .panel-actions .ant-input {
   max-width: 100%;
 }
 .run-parameter-form {
   max-height: min(60vh, 540px);
   overflow-y: auto;
 }
-.run-parameter-form .ant-form-item {
+.view-report-template-content .run-parameter-form .ant-form-item {
   margin-bottom: 12px;
 }
 .retention-form {
@@ -136,7 +134,7 @@
 .retention-row:last-child {
   margin-bottom: 0;
 }
-.retention-row .ant-checkbox-wrapper {
+.view-report-template-content .retention-row .ant-checkbox-wrapper {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
@@ -144,7 +142,7 @@
   color: #5b6a73;
   font-size: 12px;
 }
-.retention-row .ant-btn {
+.view-report-template-content .retention-row .ant-btn {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;

@@ -1,6 +1,6 @@
 <template>
 
-<div class="ai-config-page">
+<div class="ai-config-page view-ai-config">
   <a-card title="AI 服务配置">
     <a-alert class="page-alert" type="info" show-icon="" message="配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。">
     </a-alert>
@@ -69,7 +69,7 @@
                           <div class="hint">
                             默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。</div>
                             <template v-if="modelError">
-                              <a-alert style="margin-top: 6px" type="error" :message="modelError" show-icon="">
+                              <a-alert class="u-margin-top-6px" type="error" :message="modelError" show-icon="">
                               </a-alert>
                             </template>
                           </a-form-item>
@@ -98,13 +98,13 @@
                             <a-form-item class="actions" :wrapper-col="{span:19,offset:5}">
                               <a-button type="primary" :loading="saving" @click="save">
                                 保存配置</a-button>
-                                <a-button style="margin-left: 8px" @click="load">
+                                <a-button class="u-margin-left-8px" @click="load">
                                   重新加载</a-button>
                                 </a-form-item>
                               </a-form>
                             </a-spin>
                             <template v-if="errorMsg">
-                              <a-alert style="margin-top: 12px" type="error" :message="errorMsg" show-icon="">
+                              <a-alert class="u-margin-top-12px" type="error" :message="errorMsg" show-icon="">
                               </a-alert>
                             </template>
                           </a-card>
@@ -120,8 +120,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as aiApi from "@/api/services/AiApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "AIConfig" });
@@ -154,10 +154,10 @@ const modelLoading = __ref(undefined);
 const modelError = __ref(undefined);
 const modelOptions = __ref(undefined);
 function load() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, currentValue: DynamicValue, currentValueSecondary: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.loading = true, componentInstance.errorMsg = "", prevValue.prev = 2, prevValue.next = 5, aiApi.getAiConfig({});
@@ -198,10 +198,10 @@ function load() {
   }))();
 }
 function save() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if (componentInstanceSecondary.form.model) {
@@ -258,10 +258,10 @@ function save() {
   }))();
 }
 function fetchModels() {
-  var componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+  var componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return componentInstanceTertiary.modelLoading = true, componentInstanceTertiary.modelError = "", currentValueSeptenary = componentInstanceTertiary.form.baseUrl, currentValueOctonary = componentInstanceTertiary.form.apiKey, iteratorStateSecondary.prev = 4, iteratorStateSecondary.next = 7, aiApi.getAiModels({
@@ -319,7 +319,7 @@ function fetchModels() {
   }))();
 }
 function resetModelOptions() {
-  sfcVm.saving || (sfcVm.modelOptions = sfcVm.builtinModelOptions(sfcVm.form.model), sfcVm.modelError = "");
+  __state.saving || (__state.modelOptions = __state.builtinModelOptions(__state.form.model), __state.modelError = "");
 }
 function builtinModelOptions(fieldValue) {
   var itemList: DynamicValue[] = [];
@@ -331,7 +331,7 @@ function builtinModelOptions(fieldValue) {
     label: fieldValue + "（当前配置）"
   }), itemList;
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get saving() {return saving.value;},
@@ -355,33 +355,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 saving.value = false;
 errorMsg.value = "";
@@ -389,14 +363,14 @@ apiKeyConfigured.value = false;
 modelLoading.value = false;
 modelError.value = "";
 modelOptions.value = [];
-__watch(() => __getPath(sfcVm, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+__watch(() => __getPath(__state, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
-__watch(() => __getPath(sfcVm, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+__watch(() => __getPath(__state, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
 __onMounted(function () {
-  sfcVm.load();
+  __state.load();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ai/AiConfig.css"></style>

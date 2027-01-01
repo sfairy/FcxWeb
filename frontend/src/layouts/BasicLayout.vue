@@ -9,7 +9,7 @@
       />
       <a-layout-content class="ism-content">
         <transition :name="transitionName" mode="out-in">
-          <router-view :key="route.fullPath" />
+          <router-view :key="route.path" />
         </transition>
         <FooterBar />
       </a-layout-content>

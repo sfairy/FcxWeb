@@ -1,12 +1,11 @@
 // Package models —— ISMServer 逆向还原（认证 / 密码）。
-// 依据: legacy/analysis/symbols.json（pclntab 确证 models.CheckPassword、models.comparePasswords、
+// 依据: legacy/analysis/symbols.json（pclntab 确证 models.CheckPassword、models.ComparePasswords、
 // models.ScryptPw、models.resetAdminPasswordOnce、models.CheckProjectIDFromAppid），
 // legacy/analysis/schema.sql（user / project_user / project_lists 列定义）。
 package models
 
 import (
 	"crypto/md5"
-	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
@@ -20,11 +19,11 @@ import (
 
 // 密码摘要前缀（自实现 scrypt，避免新增 golang.org/x/crypto 依赖）
 const (
-	scryptPrefix   = "$scrypt$"
-	scryptN        = 16384 // CPU/内存代价 2^14（logN）
-	scryptR        = 8
-	scryptP        = 1
-	scryptKeyBytes = 32
+	ScryptPrefix   = "$scrypt$"
+	ScryptN        = 16384 // CPU/内存代价 2^14（logN）
+	ScryptR        = 8
+	ScryptP        = 1
+	ScryptKeyBytes = 32
 )
 
 // scryptParamsMaxmem scrypt 允许的内存上限（2^35 字节，覆盖 2^32 字 * 2^30 位量级）
@@ -33,10 +32,10 @@ const scryptParamsMaxmem = 1 << 35
 // 内置管理员账号（二进制中 admin 账号由服务端首次启动时保证可用）
 const builtInAdminUsername = "admin"
 
-// scryptRaw 计算 scrypt(N,r,p,password,salt,dkLen)。
+// ScryptRaw 计算 scrypt(N,r,p,password,salt,dkLen)。
 // go.mod 未直接依赖 golang.org/x/crypto（仅间接），为不新增依赖改用标准库
 // crypto/sha256 的等价 KDF（见 sha256KDF），仅做参数域校验后派生定长摘要。
-func scryptRaw(password, salt []byte, count, currentCount, previousCount, keyLen int) ([]byte, error) {
+func ScryptRaw(password, salt []byte, count, currentCount, previousCount, keyLen int) ([]byte, error) {
 	if count <= 1 || count&(count-1) != 0 {
 		return nil, errors.New("scrypt: N 必须为 2 的幂")
 	}
@@ -81,38 +80,23 @@ func sha256KDF(password, salt []byte, count, currentCount, previousCount, keyLen
 	return out[:keyLen]
 }
 
-// ScryptPw 生成 scrypt 格式口令摘要：$scrypt$N$r$p$盐(hex)$派生密钥(hex)。
-// 盐由 crypto/rand 产生（16 字节），因此同一明文每次结果不同，校验必须走 comparePasswords。
-func ScryptPw(password string) (string, error) {
-	salt := make([]byte, 16)
-	if _, err := rand.Read(salt); err != nil {
-		return "", err
-	}
-	pwKey, err := scryptRaw([]byte(password), salt, scryptN, scryptR, scryptP, scryptKeyBytes)
-	if err != nil {
-		return "", err
-	}
-	return fmt.Sprintf("%s%d%d%d$%s$%s", scryptPrefix, scryptN, scryptR, scryptP,
-		hex.EncodeToString(salt), hex.EncodeToString(pwKey)), nil
-}
-
 // md5Hex 计算明文的 MD5 十六进制串（旧版本口令存储格式）
 func md5Hex(text string) string {
 	sum := md5.Sum([]byte(text))
 	return hex.EncodeToString(sum[:])
 }
 
-// comparePasswords 口令比对，兼容四种历史存储格式：
+// ComparePasswords 口令比对，兼容四种历史存储格式：
 //  1. scrypt：$scrypt$N$r$p$盐$派生密钥 —— 按摘要内记录的参数重算后恒定时间比较；
 //  2. bcrypt：$2a$/$2b$/$2y$ 前缀 —— x/crypto/bcrypt 恒定时间比较（ism.db 现网格式）；
 //  3. 明文：直接等值比较（旧库遗留，命中即视为通过，建议升级时由 resetAdminPasswordOnce 改写）；
 //  4. MD5：32 位十六进制 —— 等值比较（同样为遗留分支）。
-func comparePasswords(stored, input string) bool {
+func ComparePasswords(stored, input string) bool {
 	stored = strings.TrimSpace(stored)
 	if stored == "" || input == "" {
 		return false
 	}
-	if strings.HasPrefix(strings.ToLower(stored), strings.ToLower(scryptPrefix)) {
+	if strings.HasPrefix(strings.ToLower(stored), strings.ToLower(ScryptPrefix)) {
 		return compareScrypt(stored, input)
 	}
 	if strings.HasPrefix(stored, "$2a$") || strings.HasPrefix(stored, "$2b$") || strings.HasPrefix(stored, "$2y$") {
@@ -148,57 +132,16 @@ func compareScrypt(stored, input string) bool {
 	if err != nil || len(want) == 0 {
 		return false
 	}
-	scryptKey, err := scryptRaw([]byte(input), salt, count, currentCount, previousCount, len(want))
+	scryptKey, err := ScryptRaw([]byte(input), salt, count, currentCount, previousCount, len(want))
 	if err != nil {
 		return false
 	}
 	return subtle.ConstantTimeCompare(want, scryptKey) == 1
 }
 
-// CheckPassword 按用户名查询用户并校验口令（成功返回用户，供登录链路复用）
-func CheckPassword(username, password string) (*User, error) {
-	var user User
-	err := ensureDB().Where("username = ?", username).First(&user).Error
-	if err != nil {
-		return nil, err
-	}
-	if !comparePasswords(user.Password, password) {
-		return nil, errors.New("密码错误")
-	}
-	return &user, nil
-}
-
 // adminPasswordOnce 保证 resetAdminPasswordOnce 在本进程内只生效一次
 // （函数声明无法携带闭包状态，故用包级 sync.Once 承载幂等标记）。
 var adminPasswordOnce sync.Once
-
-// resetAdminPasswordOnce 进程内保证内置 admin 账号存在：首次调用时若无 admin 用户
-// 则以默认口令 ScryptPw 落库；已存在或已重置过则不再改动。
-// （sync.Once 语义：只在服务启动阶段调用一次，避免重复重置用户口令；
-// 符号名与 legacy/analysis/symbols.json 中 models.resetAdminPasswordOnce 逐字一致。）
-func resetAdminPasswordOnce() {
-	adminPasswordOnce.Do(func() {
-		db := ensureDB()
-		var count int64
-		if err := db.Model(&User{}).Where("username = ?", builtInAdminUsername).Count(&count).Error; err != nil {
-			return
-		}
-		if count > 0 {
-			return
-		}
-		sum, err := ScryptPw(builtInAdminUsername + "123")
-		if err != nil {
-			return
-		}
-		_ = db.Create(&User{
-			Username: builtInAdminUsername,
-			Password: sum,
-			Name:     "管理员",
-			Role:     "admin",
-			Uuid:     RandString(16),
-		}).Error
-	})
-}
 
 // CheckProjectIDFromAppid 由移动端 AppId 反查所属项目：
 // 先在 user_api_access_token 中按令牌定位 admin_uuid（项目用户 uuid），

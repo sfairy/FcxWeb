@@ -1,6 +1,4 @@
-/* 页面样式：frontend/src/views/reporting/CustomReportDesigner.vue（从 SFC 内联 <style> 分离） */
-
-/* @style-block: 1 */
+/* 页面样式：frontend/src/views/reporting/CustomReportDesigner.vue（从 SFC 内联 \3c style> 分离） */
 .report-workbench {
   --cr-border: #dfe7e9;
   --cr-panel: #fff;
@@ -114,7 +112,7 @@
   border-radius: 6px;
   background: #f8fbfb;
 }
-.designer-menus .ant-btn {
+.view-custom-report-designer .designer-menus .ant-btn {
   height: 30px;
   padding: 0 11px;
   border-radius: 5px;
@@ -122,8 +120,8 @@
   font-size: 13px;
   line-height: 30px;
 }
-.designer-menus .ant-btn:focus,
-.designer-menus .ant-btn:hover {
+.view-custom-report-designer .designer-menus .ant-btn:focus,
+.view-custom-report-designer .designer-menus .ant-btn:hover {
   color: var(--cr-accent);
   background: #eef8f6;
 }
@@ -144,13 +142,13 @@
   align-items: center;
   gap: 8px;
 }
-.designer-quick-actions .ant-btn {
+.view-custom-report-designer .designer-quick-actions .ant-btn {
   height: 32px;
   padding: 0 14px;
   border-radius: 5px;
   font-size: 13px;
 }
-.designer-quick-actions .ant-btn-primary {
+.view-custom-report-designer .designer-quick-actions .ant-btn-primary {
   -webkit-box-shadow: 0 2px 6px rgba(15, 138, 128, 0.2);
   box-shadow: 0 2px 6px rgba(15, 138, 128, 0.2);
 }
@@ -204,14 +202,14 @@
   font-weight: 700;
   letter-spacing: 0.2px;
 }
-.side-heading .ant-btn {
+.view-custom-report-designer .side-heading .ant-btn {
   width: 24px;
   height: 24px;
   padding: 0;
   color: #6f7f86;
   line-height: 22px;
 }
-.side-heading .ant-btn:hover {
+.view-custom-report-designer .side-heading .ant-btn:hover {
   color: #087f78;
   background: #edf7f5;
 }
@@ -249,7 +247,7 @@
   -ms-flex-align: center;
   align-items: center;
 }
-.parameter-editor-row:not(.parameter-editor-row-secondary)
+.view-custom-report-designer .parameter-editor-row:not(.parameter-editor-row-secondary)
   > .ant-input:first-child {
   grid-column: 1/-1;
 }
@@ -257,8 +255,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   margin-top: 6px;
 }
-.parameter-editor-row .ant-input,
-.parameter-editor-row .ant-select {
+.view-custom-report-designer .parameter-editor-row .ant-input,
+.view-custom-report-designer .parameter-editor-row .ant-select {
   min-width: 0;
 }
 .condition-editor-item {
@@ -326,11 +324,11 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.scheme-controls > .ant-select {
+.view-custom-report-designer .scheme-controls > .ant-select {
   width: 180px;
 }
-.scheme-controls .ant-btn,
-.scheme-controls .ant-select-selector--single {
+.view-custom-report-designer .scheme-controls .ant-btn,
+.view-custom-report-designer .scheme-controls .ant-select-selector--single {
   height: 32px;
   line-height: 30px;
 }
@@ -369,7 +367,7 @@
   flex: 0 0 auto;
   color: #178b83;
 }
-.explorer-dataset .ant-btn {
+.view-custom-report-designer .explorer-dataset .ant-btn {
   width: 24px;
   height: 24px;
   padding: 0;
@@ -434,10 +432,10 @@
   justify-self: end;
   border-radius: 5px 0 0 5px;
 }
-.explorer-tabs .ant-tabs-bar {
+.view-custom-report-designer .explorer-tabs .ant-tabs-bar {
   margin: 0 12px 8px;
 }
-.explorer-tabs .ant-tabs-tab {
+.view-custom-report-designer .explorer-tabs .ant-tabs-tab {
   padding: 9px 10px;
   font-size: 12px;
 }
@@ -449,7 +447,7 @@
   width: calc(100% - 24px);
   margin: 0 12px 8px;
 }
-.field-search .ant-input {
+.view-custom-report-designer .field-search .ant-input {
   height: 30px;
   border-radius: 4px;
 }
@@ -470,7 +468,7 @@
   -ms-flex-pack: justify;
   justify-content: space-between;
 }
-.field-heading .ant-btn {
+.view-custom-report-designer .field-heading .ant-btn {
   padding: 0 5px;
 }
 .resource-field {
@@ -669,22 +667,22 @@
   font-size: 12px;
   line-height: 32px;
 }
-.dataset-select .ant-select {
+.view-custom-report-designer .dataset-select .ant-select {
   width: 180px;
   height: 32px !important;
 }
-.dataset-select .ant-select-selector {
+.view-custom-report-designer .dataset-select .ant-select-selector {
   height: 32px;
   min-height: 32px;
   max-height: 32px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
-.dataset-select .ant-select-selector--single {
+.view-custom-report-designer .dataset-select .ant-select-selector--single {
   height: 32px;
   line-height: 30px;
 }
-.dataset-select .ant-select-selector__rendered {
+.view-custom-report-designer .dataset-select .ant-select-selector__rendered {
   line-height: 30px;
 }
 .summary-controls {
@@ -708,23 +706,23 @@
   font-size: 12px;
   line-height: 18px;
 }
-.summary-controls .ant-select {
+.view-custom-report-designer .summary-controls .ant-select {
   display: block;
   width: 100%;
   height: 32px !important;
 }
-.summary-controls .ant-select-selector {
+.view-custom-report-designer .summary-controls .ant-select-selector {
   height: 32px;
   min-height: 32px;
   max-height: 32px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
-.summary-controls .ant-select-selector--single {
+.view-custom-report-designer .summary-controls .ant-select-selector--single {
   height: 32px;
   line-height: 30px;
 }
-.summary-controls .ant-select-selector__rendered {
+.view-custom-report-designer .summary-controls .ant-select-selector__rendered {
   line-height: 30px;
 }
 .preview-count {
@@ -754,7 +752,7 @@
 .source-modal-actions {
   gap: 8px;
 }
-.source-modal-actions .ant-btn {
+.view-custom-report-designer .source-modal-actions .ant-btn {
   height: 32px;
   padding: 0 18px;
   border-radius: 4px;
@@ -812,7 +810,7 @@
   align-items: center;
   gap: 4px;
 }
-.sheet-tools .ant-btn {
+.view-custom-report-designer .sheet-tools .ant-btn {
   width: 28px;
   height: 26px;
   padding: 0;
@@ -820,7 +818,7 @@
   color: #59676d;
   line-height: 24px;
 }
-.sheet-tools .ant-btn:hover {
+.view-custom-report-designer .sheet-tools .ant-btn:hover {
   color: #147d77;
 }
 .editor-surface {
@@ -880,13 +878,13 @@
   -ms-flex-align: center;
   align-items: center;
 }
-.chart-tools-controls > .ant-input,
-.chart-tools-controls > .ant-select {
+.view-custom-report-designer .chart-tools-controls > .ant-input,
+.view-custom-report-designer .chart-tools-controls > .ant-select {
   width: 100%;
   min-width: 0;
 }
-.chart-tools-controls > .ant-btn,
-.chart-tools-controls > .ant-checkbox-wrapper {
+.view-custom-report-designer .chart-tools-controls > .ant-btn,
+.view-custom-report-designer .chart-tools-controls > .ant-checkbox-wrapper {
   grid-column: 1/-1;
 }
 .chart-list {
@@ -896,7 +894,7 @@
   padding-top: 12px;
   border-top: 1px solid #e4e9e7;
 }
-.chart-list .ant-btn {
+.view-custom-report-designer .chart-list .ant-btn {
   width: 100%;
   overflow: hidden;
   text-align: left;
@@ -905,55 +903,55 @@
 .property-form {
   padding: 0 12px 14px;
 }
-.property-form .ant-form-item {
+.view-custom-report-designer .property-form .ant-form-item {
   margin-bottom: 12px;
 }
-.property-form .ant-form-item-label {
+.view-custom-report-designer .property-form .ant-form-item-label {
   padding: 0 0 3px;
   line-height: 18px;
 }
-.property-form .ant-form-item-label label {
+.view-custom-report-designer .property-form .ant-form-item-label label {
   color: #5b6a73;
   font-size: 11px;
 }
-.property-form .ant-input-number,
-.property-form .ant-select {
+.view-custom-report-designer .property-form .ant-input-number,
+.view-custom-report-designer .property-form .ant-select {
   width: 100%;
 }
-.property-form .ant-input,
-.property-form .ant-input-number,
-.property-form .ant-select-selector {
+.view-custom-report-designer .property-form .ant-input,
+.view-custom-report-designer .property-form .ant-input-number,
+.view-custom-report-designer .property-form .ant-select-selector {
   height: 28px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   border-radius: 4px;
 }
-.property-form .ant-select-selector--single,
-.property-form .ant-select-selector__rendered {
+.view-custom-report-designer .property-form .ant-select-selector--single,
+.view-custom-report-designer .property-form .ant-select-selector__rendered {
   line-height: 26px;
 }
-.property-form .ant-input-number-input {
+.view-custom-report-designer .property-form .ant-input-number-input {
   height: 26px;
 }
-.property-form textarea.ant-input {
+.view-custom-report-designer .property-form textarea.ant-input {
   height: auto;
   padding: 4px 8px;
   line-height: 18px;
 }
-.property-form .ant-radio-button-wrapper {
+.view-custom-report-designer .property-form .ant-radio-button-wrapper {
   height: 28px;
   line-height: 26px;
 }
-.property-form .ant-switch + .ant-input-number {
+.view-custom-report-designer .property-form .ant-switch + .ant-input-number {
   width: 96px;
   margin-left: 8px;
 }
-.property-form .ant-radio-group {
+.view-custom-report-designer .property-form .ant-radio-group {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
 }
-.property-form .ant-radio-button-wrapper {
+.view-custom-report-designer .property-form .ant-radio-button-wrapper {
   -webkit-box-flex: 1;
   -ms-flex: 1;
   flex: 1;
@@ -968,7 +966,7 @@
   align-items: center;
   gap: 8px;
 }
-.runtime-refresh-control .ant-input-number {
+.view-custom-report-designer .runtime-refresh-control .ant-input-number {
   width: 92px;
 }
 .property-suffix {
@@ -976,54 +974,54 @@
   color: #748089;
   font-size: 11px;
 }
-.report-properties .ant-tabs-bar {
+.view-custom-report-designer .report-properties .ant-tabs-bar {
   margin: 0 12px 10px;
 }
-.report-properties .ant-tabs-nav {
+.view-custom-report-designer .report-properties .ant-tabs-nav {
   max-width: 100%;
 }
-.report-properties .ant-tabs-tab {
+.view-custom-report-designer .report-properties .ant-tabs-tab {
   padding: 9px 7px;
   font-size: 12px;
   white-space: nowrap;
 }
-.report-properties .ant-input-number,
-.report-properties .ant-input:not(textarea),
-.report-properties .ant-select-selector {
+.view-custom-report-designer .report-properties .ant-input-number,
+.view-custom-report-designer .report-properties .ant-input:not(textarea),
+.view-custom-report-designer .report-properties .ant-select-selector {
   height: 28px;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   border-radius: 4px;
 }
-.report-properties textarea.ant-input {
+.view-custom-report-designer .report-properties textarea.ant-input {
   height: auto;
 }
-.report-properties .ant-select-selector--single,
-.report-properties .ant-select-selector__rendered {
+.view-custom-report-designer .report-properties .ant-select-selector--single,
+.view-custom-report-designer .report-properties .ant-select-selector__rendered {
   line-height: 26px;
 }
-.report-properties .ant-select-selector--multiple {
+.view-custom-report-designer .report-properties .ant-select-selector--multiple {
   height: 28px;
   overflow: hidden;
   padding: 1px 24px 1px 4px;
 }
-.report-properties
+.view-custom-report-designer .report-properties
   .ant-select-selector--multiple
   .ant-select-selector__rendered {
   height: 24px;
   line-height: 24px;
 }
-.report-properties
+.view-custom-report-designer .report-properties
   .ant-select-selector--multiple
   .ant-select-selector__choice {
   height: 22px;
   margin-top: 1px;
   line-height: 20px;
 }
-.report-properties .ant-input-number-input {
+.view-custom-report-designer .report-properties .ant-input-number-input {
   height: 26px;
 }
-.report-properties .ant-btn:not(.ant-btn-link) {
+.view-custom-report-designer .report-properties .ant-btn:not(.ant-btn-link) {
   height: 28px;
   padding: 0 11px;
   border-radius: 4px;
@@ -1180,7 +1178,7 @@
     -ms-flex-preferred-size: 220px;
     flex-basis: 220px;
   }
-  .designer-quick-actions .ant-btn {
+  .view-custom-report-designer .designer-quick-actions .ant-btn {
     padding: 0 10px;
   }
 }
@@ -1241,10 +1239,10 @@
     -ms-flex-preferred-size: auto;
     flex-basis: auto;
   }
-  .designer-quick-actions .ant-btn span {
+  .view-custom-report-designer .designer-quick-actions .ant-btn span {
     display: none;
   }
-  .designer-quick-actions .ant-btn {
+  .view-custom-report-designer .designer-quick-actions .ant-btn {
     width: 32px;
     padding: 0;
   }
@@ -1304,7 +1302,7 @@
   .dataset-select {
     width: 100%;
   }
-  .dataset-select .ant-select {
+  .view-custom-report-designer .dataset-select .ant-select {
     width: auto;
     -webkit-box-flex: 1;
     -ms-flex: 1 1 auto;

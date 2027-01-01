@@ -33,23 +33,21 @@ type MyClaims struct {
 	jwtgo.RegisteredClaims
 }
 
-// jwtKey 签名密钥缓存（init 时从 configuredJWTKey 读取）。
-var jwtKey []byte
-
-func init() {
-	jwtKey = []byte(configuredJWTKey())
-}
-
-// configuredJWTKey 返回 JWT 签名密钥：优先环境变量 JWT_KEY，其次 app.conf jwtkey，
-// 最后回退默认值（func1 为原始实现中的 ini 读取闭包，此处内联）。
+// configuredJWTKey 返回 JWT 签名密钥：优先环境变量 JWT_KEY，其次 app.conf jwtkey。
+// 未配置时返回空串，禁止静默回退默认密钥。
 func configuredJWTKey() string {
 	if text := strings.TrimSpace(os.Getenv("JWT_KEY")); text != "" {
 		return text
 	}
-	if currentText := strings.TrimSpace(config.AppString("jwtkey", "")); currentText != "" {
-		return currentText
+	return strings.TrimSpace(config.AppString("jwtkey", ""))
+}
+
+func signingKey() ([]byte, error) {
+	key := configuredJWTKey()
+	if key == "" {
+		return nil, errors.New("JWT 签名密钥未配置（请设置 JWT_KEY 或 conf/app.conf jwtkey）")
 	}
-	return "ism-jwt-default"
+	return []byte(key), nil
 }
 
 // SetToken 生成 JWT token（登录成功后调用）。
@@ -72,7 +70,11 @@ func SetToken(username, uuid, role, projectUUID string, admin bool) (string, err
 		},
 	}
 	tok := jwtgo.NewWithClaims(jwtgo.SigningMethodHS256, claims)
-	return tok.SignedString(jwtKey)
+	key, err := signingKey()
+	if err != nil {
+		return "", err
+	}
+	return tok.SignedString(key)
 }
 
 // JwtToken 从请求中提取 token：原程序使用 authorization: <jwt>（无 Bearer），
@@ -87,10 +89,37 @@ func JwtToken(ctx *bctx.Context) string {
 			return text
 		}
 	}
-	if currentText := strings.TrimSpace(ctx.Input.Query("access_token")); currentText != "" {
-		return currentText
+	if accessTokenQueryAllowed(ctx) {
+		if currentText := strings.TrimSpace(ctx.Input.Query("access_token")); currentText != "" {
+			return currentText
+		}
 	}
 	return ""
+}
+
+// accessTokenQueryAllowed 控制 access_token 查询参数鉴权：
+// 默认仅允许下载/媒体/流媒体等必要路由；ISM_ALLOW_ACCESS_TOKEN_QUERY=1 恢复全路由兼容，
+// =0 或 false 完全禁用查询参数令牌。
+func accessTokenQueryAllowed(ctx *bctx.Context) bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("ISM_ALLOW_ACCESS_TOKEN_QUERY"))) {
+	case "0", "false", "off", "no":
+		return false
+	case "1", "true", "on", "yes":
+		return true
+	}
+	path := ctx.Request.URL.Path
+	for _, prefix := range []string{
+		"/PlayVideo/", "/gb28181/", "/whepstream/", "/webrtcstream/", "/ws/",
+		"/video", "/Video", "/Download", "/download", "/Export", "/export",
+		"/SnapToJpg", "/GetSnapTree", "/GetRecordVideoTree", "/LocalUpgrade",
+		"/AuthUpload", "/BackupUpload", "/DiyUpload", "/systemImageUpload",
+		"/static/", "/assets/",
+	} {
+		if strings.HasPrefix(path, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 // claimsKeyType 上下文键类型，避免冲突。
@@ -128,11 +157,15 @@ func GetClaims(request *http.Request) *MyClaims {
 
 // ParseToken 解析并校验 JWT。
 func ParseToken(tokenStr string) (*MyClaims, error) {
+	key, err := signingKey()
+	if err != nil {
+		return nil, err
+	}
 	token, err := jwtgo.ParseWithClaims(tokenStr, &MyClaims{}, func(currentToken *jwtgo.Token) (interface{}, error) {
 		if _, ok := currentToken.Method.(*jwtgo.SigningMethodHMAC); !ok {
 			return nil, errors.New("unexpected signing method")
 		}
-		return jwtKey, nil
+		return key, nil
 	})
 	if err != nil {
 		return nil, err

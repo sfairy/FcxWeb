@@ -1,9 +1,9 @@
 <template>
 
-<a-card v-if="1==defaultTabKey">
-  <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+<a-card class="view-snmp-detail" v-if="1==defaultTabKey">
+  <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
-      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+      <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
       <a-form-item :name="'name'" :rules="[{required:true,message:$t('dataModel.modelName'),whitespace:true}]" :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-input v-model:value="form.model['name']" autocomplete="autocomplete" >
@@ -105,16 +105,16 @@
                                       </a-form-item>
                                     </div>
                                   </template>
-                                  <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+                                  <a-form-item class="u-margin-top-24px" :wrapperCol="{span:10,offset:7}">
                                     <a-button type="primary" htmlType="submit">
                                       {{ $t('dataModel.edit') }}</a-button>
-                                      <a-button style="margin-left: 8px" @click="onBlackCLK()">
+                                      <a-button class="u-margin-left-8px" @click="onBlackCLK()">
                                         {{ $t('dataModel.back') }}</a-button>
                                       </a-form-item>
                                     </a-form>
                                   </a-spin>
                                 </a-card>
-                                <a-card v-else-if="2==defaultTabKey">
+                                <a-card class="view-snmp-detail" v-else-if="2==defaultTabKey">
                                   <a-space class="operator">
                                     <a-upload name="file" :multiple="false" :action="importUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="mibImport">
                                       <a-button type="primary">
@@ -145,21 +145,21 @@
                                                   {{ $t('dataModel.SnmpTempleteFile') }}</a>
                                                 </a-button>
                                               </a-space>
-                                              <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                              <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                 <a-table class="ant-table-tbody" rowKey="oidPath" :pagination="pagination" :row-selection="rowSelection" :columns="columns" :data-source="dataSource">
                                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                     <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
-                                                      <div style="padding: 8px">
-                                                        <a-input style="width: 188px; margin-bottom: 8px; display: block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                                                      <div class="u-padding-8px">
+                                                        <a-input class="u-width-188px-margin-bottom-8px-display-block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
                                                         </a-input>
-                                                        <a-button style="width: 90px; margin-right: 8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                                                        <a-button class="u-width-90px-margin-right-8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
                                                           {{ $t('readData.Search') }}</a-button>
-                                                          <a-button style="width: 90px" size="small" @click="handleReset(clearFilters)">
+                                                          <a-button class="u-width-90px" size="small" @click="handleReset(clearFilters)">
                                                             {{ $t('readData.Reset') }}</a-button>
                                                           </div>
                                                         </template>
                                                         <template #filterIcon="slotScope">
-                                                          <AppIcon :style="{color:slotScope?'#108ee9':void 0}" name="search">
+                                                          <AppIcon :class="{'is-active-color':slotScope}" name="search">
                                                           </AppIcon>
                                                         </template>
                                                         <template #customRender="slotScope, slotData, slotPosition, slotMeta">
@@ -189,8 +189,8 @@
                                                                   </div>
                                                                 </template>
                                                               </a-table>
-                                                              <a-drawer :title="$t('dataModel.EditDataModel')" :width="720" :open="editVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
-                                                                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                              <a-drawer :title="$t('dataModel.EditDataModel')" :width="720" :open="editVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+                                                                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                                   <a-form ref="__form_ref_EditForm" :model="EditForm.model"  layout="vertical">
                                                                     <a-row :gutter="16">
                                                                       <a-col :span="12">
@@ -344,7 +344,7 @@
                                                                                                                                     <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                                                       <a-col :span="12">
                                                                                                                                         <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                                                          <a-input v-model:value="EditForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                                          <a-input class="u-width-100pct" v-model:value="EditForm.model['dataRecordChargeValue']" :min="1" autocomplete="autocomplete" >
                                                                                                                                           </a-input>
                                                                                                                                         </a-form-item>
                                                                                                                                       </a-col>
@@ -352,7 +352,7 @@
                                                                                                                                     <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                                                       <a-col :span="12">
                                                                                                                                         <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                                                          <a-input-number v-model:value="EditForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                                          <a-input-number class="u-width-100pct" v-model:value="EditForm.model['dataRecordTime']" :min="1" autocomplete="autocomplete" >
                                                                                                                                           </a-input-number>
                                                                                                                                         </a-form-item>
                                                                                                                                       </a-col>
@@ -362,8 +362,8 @@
                                                                                                                               </a-row>
                                                                                                                             </a-form>
                                                                                                                           </a-spin>
-                                                                                                                          <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                                                                                                            <a-button :style="{marginRight:'8px'}" type="primary" @click="save()">
+                                                                                                                          <div class="drawer-footer-bar">
+                                                                                                                            <a-button class="u-margin-right-8px" type="primary" @click="save()">
                                                                                                                               {{ $t('device.EditButton') }}</a-button>
                                                                                                                               <a-button @click="onClose">
                                                                                                                                 {{ $t('device.CancelButton') }}</a-button>
@@ -375,7 +375,7 @@
 </template>
 
 <script setup lang="ts">
-import { useProtocolSnmpDetailLogic } from "@/composables/legacy/protocol/SnmpDetailLogic";
+import { useProtocolSnmpDetailLogic } from "@/features/protocol/snmp/SnmpDetailLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -392,7 +392,7 @@ import * as displayModelApi from "@/api/services/DisplayModelApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "SnmpModelImport" });
 const __emitDecl = defineEmits([]);
-const { __getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, __form_ref_EditForm, form, EditForm, pagination, DataRecordType, configurationModel, displayPageList, searchText, searchInput, searchedColumn, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, editVisible, error, editingKey, importUrl, importXML, defaultTabKey, messageShowLoad, version, columns, dataSource, selectedRows, value, desc, refreshRouteData, beforeUpload, getConfigurationModel, GetDisplayPage, handleSearch, handleReset, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, onClose, getAllMibs, handleChange, selectChange, edit, save, saveMibData, mibImport, mibImportxml, getSingleModelDetail, onSubmit, afterLogin, onBlackCLK, handleSelectChange, deleteRecord, alarmCharge, recordCharge, backToList, chargeDataRecordType, __state, __refsList, __refs, __i18nProxy, sfcVm } = useProtocolSnmpDetailLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, __form_ref_EditForm, form, EditForm, pagination, DataRecordType, configurationModel, displayPageList, searchText, searchInput, searchedColumn, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, editVisible, error, editingKey, importUrl, importXML, defaultTabKey, messageShowLoad, version, columns, dataSource, selectedRows, value, desc, refreshRouteData, beforeUpload, getConfigurationModel, GetDisplayPage, handleSearch, handleReset, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, onClose, getAllMibs, handleChange, selectChange, edit, save, saveMibData, mibImport, mibImportxml, getSingleModelDetail, onSubmit, afterLogin, onBlackCLK, handleSelectChange, deleteRecord, alarmCharge, recordCharge, backToList, chargeDataRecordType, __refsList, __refs, __i18nProxy, __state} = useProtocolSnmpDetailLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/protocol/SnmpDetail.css"></style>

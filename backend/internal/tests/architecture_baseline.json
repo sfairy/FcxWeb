@@ -1,0 +1,21 @@
+{
+  "directDBAccess": {
+    "backend/internal/routers/api_permission.go": 1,
+    "backend/internal/service/aihelp_service.go": 5,
+    "backend/internal/service/maintenance_service.go": 9,
+    "backend/internal/service/schema_service.go": 1
+  },
+  "modelsReferences": {
+    "backend/internal/service/aihelp_service.go": 5,
+    "backend/internal/service/maintenance_service.go": 8,
+    "backend/internal/service/schema_service.go": 1
+  },
+  "repositoryDelegates": {
+    "backend/internal/repository/device_repository.go": 10,
+    "backend/internal/repository/extra_repository.go": 2,
+    "backend/internal/repository/ops_repository.go": 4,
+    "backend/internal/repository/protocol_repository.go": 84,
+    "backend/internal/repository/system_repository.go": 8,
+    "backend/internal/repository/video_repository.go": 5
+  }
+}

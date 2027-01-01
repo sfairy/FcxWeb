@@ -6,7 +6,8 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
-	"time"
+
+	"fcxweb/backend/internal/controllers/dispatch"
 )
 
 func (CustomReportController *CustomReportController) ArchiveDirs() {
@@ -187,102 +188,18 @@ func safeCustomReportProjectPath(text string) string {
 func (customReportController *CustomReportController) saveEvent() {
 	defer func() {
 		if eventValue := recover(); eventValue != nil {
-			respondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("保存事件失败: %v", eventValue)})
+			dispatch.RespondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("保存事件失败: %v", eventValue)})
 		}
 	}()
-	req := parseActionRequest(&customReportController.Controller)
-	req.controller, req.action = "CustomReport", "EventCreate"
-	customReportSaveEvent(req)
+	dispatchControllerAction(&customReportController.Controller, "CustomReport", "EventCreate")
 }
 
 // executeReport 立即执行报表模板并生成运行记录（返回运行结果与预览数据）。
 func (customReportController *CustomReportController) executeReport() {
 	defer func() {
 		if reportValue := recover(); reportValue != nil {
-			respondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("执行报表失败: %v", reportValue)})
+			dispatch.RespondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("执行报表失败: %v", reportValue)})
 		}
 	}()
-	req := parseActionRequest(&customReportController.Controller)
-	req.controller, req.action = "CustomReport", "TemplateRun"
-	customReportExecuteReport(req)
-}
-
-// customReportSaveEvent 事件保存公共实现（控制器与统一分发器共用）。
-func customReportSaveEvent(currentActionRequest *actionRequest) {
-	db := currentActionRequest.db()
-	if currentActionRequest.str("project_uuid", "projectUuid") == "" && currentActionRequest.projectUUID() != "" {
-		currentActionRequest.requestParams["project_uuid"] = currentActionRequest.projectUUID()
-	}
-	if currentActionRequest.str("owner_uuid") == "" && currentActionRequest.userUUID() != "" {
-		currentActionRequest.requestParams["owner_uuid"] = currentActionRequest.userUUID()
-	}
-	if tplUUID := currentActionRequest.str("template_uuid", "templateUuid"); tplUUID != "" {
-		var cnt int64
-		if hasColumn(db, "custom_report_template", "uuid") {
-			db.From("custom_report_template").Filter("uuid = ?", tplUUID).Total(&cnt)
-			if cnt == 0 {
-				respondErr(currentActionRequest.currentValue, "报表模板不存在")
-				return
-			}
-		} else if currentActionRequest.action == "EventCreate" {
-			respondErr(currentActionRequest.currentValue, "custom_report_template 表不存在")
-			return
-		}
-	}
-	if currentActionRequest.action == "EventCreate" {
-		if currentActionRequest.str("name") == "" {
-			respondErr(currentActionRequest.currentValue, "缺少事件名称")
-			return
-		}
-		if currentActionRequest.str("template_uuid", "templateUuid") == "" {
-			respondErr(currentActionRequest.currentValue, "缺少 template_uuid")
-			return
-		}
-		if currentActionRequest.str("event_type", "eventType") == "" {
-			currentActionRequest.requestParams["event_type"] = "cron"
-		}
-		if _, ok := currentActionRequest.requestParams["enabled"]; !ok {
-			currentActionRequest.requestParams["enabled"] = 1
-		}
-	}
-	replaceOrCreateByUUID(currentActionRequest, "custom_report_event", "uuid")
-}
-
-// customReportExecuteReport 立即执行报表公共实现。
-func customReportExecuteReport(currentActionRequest *actionRequest) {
-	db := currentActionRequest.db()
-	tplUUID := currentActionRequest.str("template_uuid", "templateUuid", "uuid")
-	if tplUUID == "" {
-		respondErr(currentActionRequest.currentValue, "缺少 template_uuid")
-		return
-	}
-	var tpl map[string]interface{}
-	if err := db.From("custom_report_template").Filter("uuid = ?", tplUUID).One(&tpl).Error; err != nil {
-		respondErr(currentActionRequest.currentValue, "模板不存在")
-		return
-	}
-	now := time.Now()
-	preview := previewDataset(currentActionRequest)
-	rowsCount := int64Of(preview["total"])
-	runUUID := newUUID()
-	run := map[string]interface{}{
-		"uuid": runUUID, "template_uuid": tplUUID, "project_uuid": currentActionRequest.projectUUID(),
-		"owner_uuid": currentActionRequest.userUUID(), "status": "success", "started_at": now, "finished_at": now,
-		"duration_ms": 0, "rows": rowsCount, "output_format": currentActionRequest.str("output_format", "format"),
-		"parameters": currentActionRequest.str("parameters"), "created_at": now, "updated_at": now,
-	}
-	if run["output_format"] == "" {
-		run["output_format"] = "json"
-	}
-	if err := db.From("custom_report_run").Insert(run).Error; err != nil {
-		respondErr(currentActionRequest.currentValue, err.Error())
-		return
-	}
-	// 事件执行时更新 last_run_at。
-	if evUUID := currentActionRequest.str("event_uuid", "eventUuid"); evUUID != "" {
-		_ = db.From("custom_report_event").Filter("uuid = ?", evUUID).Modify(map[string]interface{}{
-			"last_run_at": now, "updated_at": now,
-		}).Error
-	}
-	respondOK(currentActionRequest.currentValue, map[string]interface{}{"run": run, "rows": preview["rows"], "columns": preview["columns"], "template": tpl})
+	dispatchControllerAction(&customReportController.Controller, "CustomReport", "TemplateRun")
 }

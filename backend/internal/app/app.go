@@ -27,22 +27,18 @@ import (
 	"github.com/beego/beego/v2/server/web"
 	bctx "github.com/beego/beego/v2/server/web/context"
 	"github.com/beego/beego/v2/server/web/session"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/prometheus/client_golang/prometheus/collectors"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
 
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/license"
-	"fcxweb/backend/internal/middleware"
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
-	"fcxweb/backend/internal/runstate"
 	"fcxweb/backend/internal/security/devicecert"
 	"fcxweb/backend/internal/task"
 	"fcxweb/backend/internal/utils/frontendintegrity"
 
 	// 路由注册：routers.init 挂 XSRF/权限过滤器与全部 /v1 控制器
-	"fcxweb/backend/internal/routers"
+	_ "fcxweb/backend/internal/routers"
 )
 
 // compileDateTime 编译时间（构建时经 -ldflags "-X main.compileDateTime=..." 注入）。
@@ -138,7 +134,7 @@ func debugServer() {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/debug/healthz", func(writer http.ResponseWriter, request *http.Request) {
-		fmt.Fprintf(writer, `{"status":"ok","runstate":%q,"compile":%q}`, runstate.Active(), compileDateTime)
+		fmt.Fprintf(writer, `{"status":"ok","runstate":%q,"compile":%q}`, lifecycle.Active(), compileDateTime)
 	})
 	srv := &http.Server{Addr: ":" + port, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {
@@ -221,11 +217,13 @@ func setupBeego() {
 		}
 		// 完整性清单以最终部署根（包含 static/ 与 assets/）生成，/static 与 /assets 均校验。
 		frontendintegrity.InitGlobal("conf/integrity.json", filepath.Dir(filepath.Clean(staticDir)))
-		if currentBeegoValue := frontendintegrity.GetGlobal(); currentBeegoValue != nil {
-			if bad := currentBeegoValue.VerifyAll(); len(bad) > 0 {
-				log.Printf("[static] 完整性清单存在 %d 项差异，示例: %v", len(bad), bad[:min(len(bad), 5)])
+		go func() {
+			if currentBeegoValue := frontendintegrity.GetGlobal(); currentBeegoValue != nil {
+				if bad := currentBeegoValue.VerifyAll(); len(bad) > 0 {
+					log.Printf("[static] 完整性清单存在 %d 项差异，示例: %v", len(bad), bad[:min(len(bad), 5)])
+				}
 			}
-		}
+		}()
 	}
 	frontendIndex := resolveFrontendIndex(staticDir)
 	if frontendIndex != "" || staticDir != "" {
@@ -233,152 +231,6 @@ func setupBeego() {
 			spaFallback(ctx, frontendIndex)
 		})
 	}
-}
-
-// resolveAssetsDir 返回 Vue CLI 构建产物 assets 目录（默认与 static 同级）。
-func resolveAssetsDir(staticDir string) string {
-	dir := strings.TrimSpace(os.Getenv("ISM_ASSETS_DIR"))
-	if dir == "" {
-		dir = config.AppString("assetsdir", "")
-	}
-	if dir == "" && staticDir != "" {
-		candidate := filepath.Join(filepath.Dir(filepath.Clean(staticDir)), "assets")
-		if st, err := os.Stat(candidate); err == nil && st.IsDir() {
-			dir = candidate
-		}
-	}
-	if dir == "" {
-		return ""
-	}
-	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
-		log.Printf("[static] assets 目录不存在，跳过 /assets 托管: %s", dir)
-		return ""
-	}
-	return dir
-}
-
-// resolveStaticDir 解析静态资源目录：优先环境变量/conf/app.conf，其次按部署布局
-// 自动探测（dist/frontend/static、frontend/static、static 以及可执行文件同级的
-// ../frontend/static、../dist/frontend/static）。找不到任何有效目录时返回空。
-func resolveStaticDir() string {
-	dir := strings.TrimSpace(os.Getenv("ISM_STATIC_DIR"))
-	if dir == "" {
-		dir = config.AppString("staticdir", "")
-	}
-	if dir != "" {
-		if st, err := os.Stat(dir); err != nil || !st.IsDir() {
-			log.Printf("[static] 静态目录不存在，跳过挂载: %s", dir)
-			return ""
-		}
-		return dir
-	}
-	candidates := []string{
-		filepath.Join("dist", "frontend", "static"),
-		filepath.Join("frontend", "public", "static"),
-		filepath.Join("frontend", "static"),
-		"static",
-		filepath.Join("..", "frontend", "static"),
-		filepath.Join("..", "dist", "frontend", "static"),
-	}
-	if exe, err := os.Executable(); err == nil {
-		exeDir := filepath.Dir(exe)
-		candidates = append(candidates,
-			filepath.Join(exeDir, "..", "frontend", "static"),
-			filepath.Join(exeDir, "..", "dist", "frontend", "static"),
-			filepath.Join(exeDir, "static"),
-		)
-	}
-	for _, candidate := range candidates {
-		if st, err := os.Stat(candidate); err == nil && st.IsDir() {
-			return candidate
-		}
-	}
-	return ""
-}
-
-// resolveFrontendIndex 返回 SPA 入口 HTML：优先环境变量/conf/app.conf，其次由
-// 静态目录反推同级 index.html，再探测 views/index.html 与 index.html。
-func resolveFrontendIndex(staticDir string) string {
-	frontendIndex := strings.TrimSpace(os.Getenv("ISM_FRONTEND_INDEX"))
-	if frontendIndex == "" {
-		frontendIndex = config.AppString("frontendindex", "")
-	}
-	candidates := []string{}
-	if frontendIndex != "" {
-		candidates = append(candidates, frontendIndex)
-	}
-	if staticDir != "" {
-		candidates = append(candidates, filepath.Join(filepath.Dir(filepath.Clean(staticDir)), "index.html"))
-	}
-	candidates = append(candidates,
-		filepath.Join("views", "index.html"),
-		"index.html",
-		filepath.Join("frontend", "public", "index.html"),
-		filepath.Join("dist", "frontend", "index.html"),
-		filepath.Join("..", "frontend", "public", "index.html"),
-		filepath.Join("..", "dist", "frontend", "index.html"),
-	)
-	if staticDir != "" {
-		// dist/frontend/static -> dist/frontend/index.html
-		parent := filepath.Dir(filepath.Clean(staticDir))
-		if filepath.Base(parent) == "dist" || filepath.Base(parent) == "frontend" {
-			candidates = append(candidates, filepath.Join(parent, "index.html"))
-		}
-	}
-	for _, candidate := range candidates {
-		if candidate == "" {
-			continue
-		}
-		if st, err := os.Stat(candidate); err == nil && !st.IsDir() {
-			return candidate
-		}
-	}
-	return ""
-}
-
-// spaFallback SPA 单页应用路由兜底：仅对 GET 且非 API/静态/健康/指标路径生效，
-// 返回显式配置的前端入口 HTML；未配置时放行给 beego 默认 404（前后端分离）。
-func spaFallback(ctx *bctx.Context, itemIndex string) {
-	if itemIndex == "" {
-		return
-	}
-	if ctx.Input.Method() != http.MethodGet {
-		return
-	}
-	fallbackValue := ctx.Input.URI()
-	for _, prefix := range []string{"/v1/", "/static/", "/assets/", "/health", "/metrics", "/debug/"} {
-		if strings.HasPrefix(fallbackValue, prefix) {
-			return
-		}
-	}
-	if routers.IsAPIRoute(fallbackValue, http.MethodGet) {
-		return
-	}
-	middleware.EnsureXSRFCookie(ctx)
-	fallbackData, err := os.ReadFile(itemIndex)
-	if err != nil {
-		return
-	}
-	ctx.Output.SetStatus(http.StatusOK)
-	ctx.Output.Header("Content-Type", "text/html; charset=utf-8")
-	ctx.ResponseWriter.Write(fallbackData)
-	// 标记已响应，阻止 beego 继续走 404 路由
-	ctx.ResponseWriter.Started = true
-}
-
-// setupMetrics 注册 /metrics Prometheus 指标端点（Go 运行时 + 进程指标）。
-// beego 无导出 mux 变量，经 web.InsertFilter 无法挂外部 handler，
-// 故以 web.Get 注册（beego 内部 router 直接服务该路径，不经业务过滤器）。
-func setupMetrics() {
-	reg := prometheus.NewRegistry()
-	reg.MustRegister(
-		collectors.NewGoCollector(),
-		collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
-	)
-	metricsValue := promhttp.HandlerFor(reg, promhttp.HandlerOpts{ErrorLog: log.New(os.Stderr, "[metrics] ", log.LstdFlags)})
-	web.Get("/metrics", func(ctx *bctx.Context) {
-		metricsValue.ServeHTTP(ctx.ResponseWriter, ctx.Request)
-	})
 }
 
 // initORM 初始化数据库：models.InitDB（GORM）+ beego orm 注册（RBAC 直查）。
@@ -390,16 +242,13 @@ func initORM() {
 	if err := orm.RegisterDriver("sqlite3", orm.DRSqlite); err != nil {
 		log.Printf("[main] orm driver 注册: %v", err)
 	}
-	if err := orm.RegisterDataBase("default", "sqlite3", "file:"+path+"?cache=shared&_busy_timeout=5000"); err != nil {
+	if err := orm.RegisterDataBase("default", "sqlite3", config.SQLiteDSN(path)); err != nil {
 		log.Printf("[main] orm 数据库注册失败: %v（RBAC 直查不可用）", err)
 	}
 }
 
 func ormDatabasePath() string {
-	if pathValue := os.Getenv("ISM_DB_PATH"); pathValue != "" {
-		return pathValue
-	}
-	return "data/db/ism.db"
+	return config.DBPath()
 }
 
 // Open 打开主服务监听（beego 之外保留的底层入口，供测试/嵌入式调用）。
@@ -407,9 +256,6 @@ func Open(addr string, handler http.Handler) error {
 	srv := &http.Server{Addr: addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	return srv.ListenAndServe()
 }
-
-// 确保 bctx 被引用（过滤器签名一致性）。
-var _ = bctx.Context{}
 
 // Main 启动 ISMServer 主进程（由 cmd/ismserver 与根 main 调用）。
 func Main() {

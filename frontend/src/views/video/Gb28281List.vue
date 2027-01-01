@@ -1,7 +1,7 @@
 <template>
   <a-card class="gb28281-list-page">
     <a-button :disabled="loading" type="default" @click="loadVideoList">{{ t("configComponent.video.VideoRefresh") }}</a-button>
-    <div style="margin-top: 5px">
+    <div class="u-margin-top-5px">
       <a-table
         row-key="TableVideoIndex"
         :pagination="pagination"
@@ -20,9 +20,9 @@
           <template v-else-if="column.key === 'RegisterTime'">{{ record.RegisterTime }}</template>
           <template v-else-if="column.key === 'UpdateTime'">{{ record.UpdateTime }}</template>
           <template v-else-if="column.key === 'Opt'">
-            <a style="cursor: pointer; color: #13c2c2" @click="openPlayer(record)">
+            <a class="u-cursor-pointer-color-13c2c2-1" @click="openPlayer(record)">
               <AppIcon name="youtube" />
-              <span style="margin-left: 2px">{{ t("configComponent.video.Play") }}</span>
+              <span class="u-margin-left-2px">{{ t("configComponent.video.Play") }}</span>
             </a>
           </template>
         </template>

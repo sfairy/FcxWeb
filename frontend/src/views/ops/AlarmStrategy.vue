@@ -1,19 +1,19 @@
 <template>
 
-<a-card>
+<a-card class="view-alarm-strategy">
   <div>
     <a-form layout="horizontal">
       <div :class="advanced?null:'fold'">
         <a-row>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice" @change="SelectTreeDevice">
+              <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice" @change="SelectTreeDevice">
               </a-tree-select>
             </a-form-item>
           </a-col>
           <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-select style="width: 100%" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model:value="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+              <a-select class="u-width-100pct" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model:value="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
                 <template :key="index" v-for="(item, index) in frontDataZ">
                   <a-select-option :value="item.uuid" >
                     {{ $t(item.name) }}</a-select-option>
@@ -22,7 +22,7 @@
               </a-form-item>
             </a-col>
             <a-col :md="2" :sm="24">
-              <span style="float: right; margin-top: 3px">
+              <span class="u-float-right-margin-top-3px">
                 <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
                   {{ $t('reporting.AlarmHistory.Query') }}</a-button>
                 </span>
@@ -33,7 +33,7 @@
           </div>
         </a-form>
       </div>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #UpdatedAt="slotScope">
@@ -47,24 +47,24 @@
                 <template #AlarmLevel="slotScope">
                   <span>
                     <template v-if="0==slotScope">
-                      <a-tag style="background-color: #0099FF">
+                      <a-tag class="u-background-color-0099ff">
                         {{ $t('dataModel.alarm.Tips') }}</a-tag>
                       </template>
                       <template v-if="1==slotScope">
-                        <a-tag style="background-color: #0099FF">
+                        <a-tag class="u-background-color-0099ff">
                           {{ $t('dataModel.alarm.Minor') }}</a-tag>
                         </template>
                         <template v-if="2==slotScope">
-                          <a-tag style="background-color: yellow">
+                          <a-tag class="u-background-color-yellow">
                             {{ $t('dataModel.alarm.Importance') }}</a-tag>
                           </template>
                           <template v-if="3==slotScope">
-                            <a-tag style="background-color: orange">
+                            <a-tag class="u-background-color-orange">
                               {{ $t('dataModel.alarm.Urgency') }}</a-tag>
                             </template>
                             <template v-else>
                               <template v-if="4==slotScope">
-                                <a-tag style="background-color: red">
+                                <a-tag class="u-background-color-red">
                                   {{ $t('dataModel.alarm.Deadly') }}</a-tag>
                                 </template>
                               </template>
@@ -73,7 +73,7 @@
                           <template #action="slotScope, slotData">
                             <div>
                               <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="ShieldAlarm(slotData,0)">
-                                <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                 </AppIcon></template>
                                 <a>
                                   <AppIcon name="alert">
@@ -98,8 +98,8 @@ import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as alarmApi from "@/api/services/AlarmApi";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "CurrentAlarm" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -129,7 +129,7 @@ const dataSource = __ref(undefined);
 const conditionExpress = __ref(undefined);
 const selectedRows = __ref(undefined);
 function ShieldAlarm(recordItem, itemValue) {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   componentInstance.dataSource = [];
   var entityRecord: Record<string, DynamicValue> = {
     type: 2,
@@ -139,7 +139,7 @@ function ShieldAlarm(recordItem, itemValue) {
       AlarmShield: itemValue
     }
   };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   alarmApi.alarmOpt(entityRecord).then(function (response?: DynamicValue) {
     response.data.code == 0 && componentInstance.QueryAlarmList();
     componentInstance.messageShowLoad = false;
@@ -151,43 +151,43 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
 function handleSearch(currentValue) {
-  var componentInstanceSecondary = sfcVm;
-  sfcVm.valueData = currentValue;
-  currentValue ? (sfcVm.frontDataZ = [], sfcVm.scrollPage = 1, sfcVm.dataZ.forEach(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  __state.valueData = currentValue;
+  currentValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
     entryItem.name.indexOf(currentValue) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
-  }), sfcVm.allDataZ = sfcVm.frontDataZ, sfcVm.frontDataZ = sfcVm.frontDataZ.slice(0, 100)) : sfcVm.GetDeviceModelDataList();
+  }), __state.allDataZ = __state.frontDataZ, __state.frontDataZ = __state.frontDataZ.slice(0, 100)) : __state.GetDeviceModelDataList();
 }
 function handlePopupScroll(event) {
   var targetValue = event.target,
     computedValue = targetValue.scrollHeight - targetValue.scrollTop,
     clientHeightValue = targetValue.clientHeight;
-  if (computedValue === 0 && clientHeightValue === 0) sfcVm.scrollPage = 1;else {
+  if (computedValue === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
     if (computedValue < clientHeightValue + 5) {
-      sfcVm.scrollPage = sfcVm.scrollPage + 1;
-      var scrollPageValue = sfcVm.scrollPage,
-        computedValueSecondary = sfcVm.treePageSize * (scrollPageValue || 1),
+      __state.scrollPage = __state.scrollPage + 1;
+      var scrollPageValue = __state.scrollPage,
+        computedValueSecondary = __state.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
         textValue = "";
-      textValue = sfcVm.dataZ.length > computedValueSecondary ? computedValueSecondary : sfcVm.dataZ.length;
-      sfcVm.valueData ? sfcVm.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
+      textValue = __state.dataZ.length > computedValueSecondary ? computedValueSecondary : __state.dataZ.length;
+      __state.valueData ? __state.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
         itemIndex < textValue && itemList.push(entryItemSecondary);
-      }) : sfcVm.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
+      }) : __state.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
         itemIndexSecondary < textValue && itemList.push(entryItemTertiary);
       });
-      sfcVm.frontDataZ = itemList;
+      __state.frontDataZ = itemList;
     }
   }
 }
 function SelectTreeDevice(fieldValue, entryValue, dataValue) {
-  sfcVm.GetDeviceModelDataList();
+  __state.GetDeviceModelDataList();
 }
 function GetDeviceModelDataList() {
-  var componentInstanceTertiary = sfcVm;
-  sfcVm.AlarmDataTree = [];
+  var componentInstanceTertiary = __state;
+  __state.AlarmDataTree = [];
   componentInstanceTertiary.dataZ = [];
   componentInstanceTertiary.frontDataZ = [];
   var selectDeviceRecord: Record<string, DynamicValue> = {
-    SelectDevice: sfcVm.SelectDevice,
+    SelectDevice: __state.SelectDevice,
     getType: 1
   };
   monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseSecondary?: DynamicValue) {
@@ -203,20 +203,20 @@ function GetDeviceModelDataList() {
   });
 }
 function getMonitorTree() {
-  var componentInstanceQuaternary = sfcVm;
-  sfcVm.deviceTreeData = [];
+  var componentInstanceQuaternary = __state;
+  __state.deviceTreeData = [];
   monitorApi.monitorTree().then(function (responseTertiary?: DynamicValue) {
     responseTertiary.data.code == 0 && (componentInstanceQuaternary.deviceTreeData = responseTertiary.data.list);
   });
 }
 function QueryAlarmList() {
-  var componentInstanceQuinary = sfcVm;
+  var componentInstanceQuinary = __state;
   componentInstanceQuinary.dataSource = [];
   var deviceListRecord: Record<string, DynamicValue> = {
-    deviceList: sfcVm.SelectDevice,
-    dataList: sfcVm.SelectAlarmData
+    deviceList: __state.SelectDevice,
+    dataList: __state.SelectAlarmData
   };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   alarmApi.alarmShieldList(deviceListRecord).then(function (responseQuaternary?: DynamicValue) {
     responseQuaternary.data.code == 0 && (componentInstanceQuinary.dataSource = responseQuaternary.data.list);
     componentInstanceQuinary.messageShowLoad = false;
@@ -225,9 +225,9 @@ function QueryAlarmList() {
   });
 }
 function formatDate(fieldValueSecondary) {
-  return dateFormat.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get dataZ() {return dataZ.value;},
   set dataZ(v: DynamicValue) {dataZ.value = v;},
   get valueData() {return valueData.value;},
@@ -279,33 +279,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 dataZ.value = [];
 valueData.value = "";
 treePageSize.value = 100;
@@ -368,15 +342,15 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 __onMounted(function () {
-  sfcVm.getMonitorTree();
+  __state.getMonitorTree();
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && sfcVm.getMonitorTree();
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && __state.getMonitorTree();
+  __state._hasBeenActivated = true;
 });
 (() => {
-  sfcVm.GetDeviceModelDataList();
-  sfcVm.QueryAlarmList();
+  __state.GetDeviceModelDataList();
+  __state.QueryAlarmList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/AlarmStrategy.css"></style>

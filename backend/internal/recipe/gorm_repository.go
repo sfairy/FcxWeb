@@ -12,6 +12,7 @@ import (
 
 	"fcxweb/backend/internal/models"
 
+	opsrepo "fcxweb/backend/internal/repository/ops"
 	"gorm.io/gorm"
 )
 
@@ -36,7 +37,7 @@ func (gormRepository *GormRepository) Create(definition *Definition) (*models.Da
 	}
 	db := gormRepository.db()
 	if strings.TrimSpace(definition.RecipeUUID) == "" {
-		definition.RecipeUUID = models.RandString(24)
+		definition.RecipeUUID = opsrepo.RandString(24)
 	}
 	definition.Normalize()
 	dataRecipe := &models.DataRecipe{
@@ -223,7 +224,7 @@ func (gormRepository *GormRepository) Publish(recipeUUID, version string, stopOn
 	hash := VersionContentHash(itemList)
 
 	dataRecipeVersion := &models.DataRecipeVersion{
-		VersionUuid: models.RandString(24),
+		VersionUuid: opsrepo.RandString(24),
 		RecipeUuid:  recipeUUID,
 		ProjectUuid: recipe.ProjectUuid,
 		Version:     version,
@@ -320,7 +321,7 @@ func (gormRepository *GormRepository) Approve(recipeUUID, versionUUID string, de
 		return nil, err
 	}
 	dataRecipeApproval := &models.DataRecipeApproval{
-		ApprovalUuid: models.RandString(24),
+		ApprovalUuid: opsrepo.RandString(24),
 		RecipeUuid:   recipeUUID,
 		VersionUuid:  versionUUID,
 		ProjectUuid:  recipe.ProjectUuid,
@@ -385,7 +386,7 @@ func (gormRepository *GormRepository) CreateSchedule(schedule *Schedule) (*model
 		return nil, err
 	}
 	dataRecipeSchedule := &models.DataRecipeSchedule{
-		ScheduleUuid:   models.RandString(24),
+		ScheduleUuid:   opsrepo.RandString(24),
 		RecipeUuid:     schedule.RecipeUUID,
 		ProjectUuid:    schedule.ProjectUUID,
 		Name:           schedule.Name,
@@ -464,7 +465,7 @@ func (gormRepository *GormRepository) CreateExecution(execution *Execution) (*mo
 		return nil, errors.New("recipe: recipe_uuid/version_uuid 不能为空")
 	}
 	if strings.TrimSpace(execution.ExecutionUUID) == "" {
-		execution.ExecutionUUID = models.RandString(24)
+		execution.ExecutionUUID = opsrepo.RandString(24)
 	}
 	prev, err := gormRepository.LastExecutionHash(execution.RecipeUUID)
 	if err != nil {

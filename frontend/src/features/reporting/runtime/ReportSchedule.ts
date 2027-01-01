@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { typeOfValue } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
@@ -146,9 +146,9 @@ export function buildSchedule(this: DynamicValue) {
 }
 export function loadEvents(this: DynamicValue) {
   var componentInstanceQuinary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
     var currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return currentValueSeptenary = componentInstanceQuinary.requestGeneration, componentInstanceQuinary.eventsLoading = true, iteratorStateSecondary.prev = 2, iteratorStateSecondary.next = 5, customReportApi.customReportEvents(componentInstanceQuinary.templateUuid);
@@ -183,9 +183,9 @@ export function loadEvents(this: DynamicValue) {
 }
 export function saveEvent(this: DynamicValue) {
   var componentInstanceAuxiliary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
     var currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
       for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
         case 0:
           if (!componentInstanceAuxiliary.eventSaving) {
@@ -290,9 +290,9 @@ export function saveEvent(this: DynamicValue) {
 }
 export function toggleEvent(this: DynamicValue, recordItemSecondary?: DynamicValue) {
   var componentInstanceAlternate = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueNonary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueNonary(this: DynamicValue) {
     var currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
       for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
         case 0:
           if (recordItemSecondary && !componentInstanceAlternate.eventTogglingUuid) {
@@ -333,9 +333,9 @@ export function toggleEvent(this: DynamicValue, recordItemSecondary?: DynamicVal
 }
 export function removeEvent(this: DynamicValue, recordData?: DynamicValue) {
   var componentInstanceBackup = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueDenary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue) {
     var currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateNonary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateNonary?: DynamicValue) {
       for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
         case 0:
           return iteratorStateNonary.prev = 0, iteratorStateNonary.next = 3, customReportApi.customReportEventDelete(recordData.uuid);

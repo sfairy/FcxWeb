@@ -171,24 +171,6 @@ func (dlt645DevicesDataModel *Dlt645DevicesDataModel) Delete() error {
 	return ensureDB().Delete(dlt645DevicesDataModel).Error
 }
 
-// FindDlt645DevicesDataModelByID 按主键查询 Dlt645DevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindDlt645DevicesDataModelByID(recordID interface{}) (*Dlt645DevicesDataModel, error) {
-	var dlt645DevicesDataModel Dlt645DevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&dlt645DevicesDataModel).Error
-	return &dlt645DevicesDataModel, err
-}
-
-// ListDlt645DevicesDataModel 分页查询 Dlt645DevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListDlt645DevicesDataModel(page, size int, filters map[string]interface{}) ([]*Dlt645DevicesDataModel, int64, error) {
-	var dlt645DevicesDataModelList []*Dlt645DevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Dlt645DevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &dlt645DevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return dlt645DevicesDataModelList, total, nil
-}
-
 // ==================== dnp3DeviceModel ====================
 
 // Create 新增一条 Dnp3DevicesDataModel 记录
@@ -379,24 +361,6 @@ func (hj212DevicesDataModel *Hj212DevicesDataModel) Delete() error {
 	return ensureDB().Delete(hj212DevicesDataModel).Error
 }
 
-// FindHj212DevicesDataModelByID 按主键查询 Hj212DevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindHj212DevicesDataModelByID(recordID interface{}) (*Hj212DevicesDataModel, error) {
-	var hj212DevicesDataModel Hj212DevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&hj212DevicesDataModel).Error
-	return &hj212DevicesDataModel, err
-}
-
-// ListHj212DevicesDataModel 分页查询 Hj212DevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListHj212DevicesDataModel(page, size int, filters map[string]interface{}) ([]*Hj212DevicesDataModel, int64, error) {
-	var hj212DevicesDataModelList []*Hj212DevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Hj212DevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &hj212DevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return hj212DevicesDataModelList, total, nil
-}
-
 // ==================== iec104DataPushModel ====================
 
 // Create 新增一条 Iec104DataPushModel 记录
@@ -414,24 +378,6 @@ func (iec104DataPushModel *Iec104DataPushModel) Delete() error {
 	return ensureDB().Delete(iec104DataPushModel).Error
 }
 
-// FindIec104DataPushModelByID 按主键查询 Iec104DataPushModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindIec104DataPushModelByID(recordID interface{}) (*Iec104DataPushModel, error) {
-	var iec104DataPushModel Iec104DataPushModel
-	err := ensureDB().Where("id = ?", recordID).First(&iec104DataPushModel).Error
-	return &iec104DataPushModel, err
-}
-
-// ListIec104DataPushModel 分页查询 Iec104DataPushModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListIec104DataPushModel(page, size int, filters map[string]interface{}) ([]*Iec104DataPushModel, int64, error) {
-	var iec104DataPushModelList []*Iec104DataPushModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Iec104DataPushModel{}), filters)
-	if err := listPage(tx, page, size, &iec104DataPushModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return iec104DataPushModelList, total, nil
-}
-
 // ==================== iec104DeviceModel ====================
 
 // Create 新增一条 Iec104DevicesDataModel 记录
@@ -447,24 +393,6 @@ func (iec104DevicesDataModel *Iec104DevicesDataModel) Update() error {
 // Delete 按主键删除 Iec104DevicesDataModel 记录
 func (iec104DevicesDataModel *Iec104DevicesDataModel) Delete() error {
 	return ensureDB().Delete(iec104DevicesDataModel).Error
-}
-
-// FindIec104DevicesDataModelByID 按主键查询 Iec104DevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindIec104DevicesDataModelByID(recordID interface{}) (*Iec104DevicesDataModel, error) {
-	var iec104DevicesDataModel Iec104DevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&iec104DevicesDataModel).Error
-	return &iec104DevicesDataModel, err
-}
-
-// ListIec104DevicesDataModel 分页查询 Iec104DevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListIec104DevicesDataModel(page, size int, filters map[string]interface{}) ([]*Iec104DevicesDataModel, int64, error) {
-	var iec104DevicesDataModelList []*Iec104DevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Iec104DevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &iec104DevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return iec104DevicesDataModelList, total, nil
 }
 
 // ==================== journalModel ====================
@@ -726,17 +654,6 @@ func FindModbusDevicesDataModelByID(recordID interface{}) (*ModbusDevicesDataMod
 	return &modbusDevicesDataModel, err
 }
 
-// ListModbusDevicesDataModel 分页查询 ModbusDevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListModbusDevicesDataModel(page, size int, filters map[string]interface{}) ([]*ModbusDevicesDataModel, int64, error) {
-	var modbusDevicesDataModelList []*ModbusDevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&ModbusDevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &modbusDevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return modbusDevicesDataModelList, total, nil
-}
-
 // Create 新增一条 ModbusDevicesRegisterGroup 记录
 func (modbusDevicesRegisterGroup *ModbusDevicesRegisterGroup) Create() error {
 	return ensureDB().Create(modbusDevicesRegisterGroup).Error
@@ -785,13 +702,6 @@ func (mqttDevicesDataModel *MqttDevicesDataModel) Update() error {
 // Delete 按主键删除 MqttDevicesDataModel 记录
 func (mqttDevicesDataModel *MqttDevicesDataModel) Delete() error {
 	return ensureDB().Delete(mqttDevicesDataModel).Error
-}
-
-// FindMqttDevicesDataModelByID 按主键查询 MqttDevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindMqttDevicesDataModelByID(recordID interface{}) (*MqttDevicesDataModel, error) {
-	var mqttDevicesDataModel MqttDevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&mqttDevicesDataModel).Error
-	return &mqttDevicesDataModel, err
 }
 
 // ListMqttDevicesDataModel 分页查询 MqttDevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数

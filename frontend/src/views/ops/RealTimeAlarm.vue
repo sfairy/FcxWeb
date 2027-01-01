@@ -1,15 +1,14 @@
 <template>
-  <div class="alarm-page">
+  <div class="alarm-page view-real-time-alarm">
     <a-card :bordered="false">
       <a-form layout="inline" class="alarm-filter">
         <a-form-item label="选择设备">
-          <a-tree-select
-            style="width: 190px"
+          <a-tree-select class="u-width-190px"
             show-search
             tree-node-filter-prop="title"
             tree-checkable
             allow-clear
-            :dropdown-style="{ maxHeight: '360px', overflow: 'auto' }"
+            popup-class-name="tree-dropdown-scroll-360"
             :tree-data="deviceTreeData"
             :replace-fields="{ value: 'key', title: 'text' }"
             placeholder="选择设备"
@@ -19,8 +18,7 @@
           />
         </a-form-item>
         <a-form-item label="选择数据">
-          <a-select
-            style="width: 190px"
+          <a-select class="u-width-190px"
             allow-clear
             show-search
             option-filter-prop="children"
@@ -43,9 +41,8 @@
         </a-form-item>
       </a-form>
 
-      <a-table
+      <a-table class="u-margin-top-12px"
         row-key="uuid"
-        style="margin-top: 12px"
         :loading="messageShowLoad"
         :columns="alarmColumns"
         :data-source="filteredAlarms"
@@ -72,11 +69,11 @@
 </template>
 
 <script setup lang="ts">
-import { useOpsRealTimeAlarmLogic } from "@/composables/legacy/ops/RealTimeAlarmLogic";
+import { useOpsRealTimeAlarmLogic } from "@/features/ops/alarms/RealTimeAlarmLogic";
 
 defineOptions({ name: "RealTimeAlarm" });
 const __emitDecl = defineEmits([]);
-const { alarmText, formatTime, levelInfo, handleExport, QueryAlarmList, GetDeviceModelDataList, handlePopupScroll, handleSearch, onFilterChange, selectAlarm, ShieldAlarm, SelectDevice, SelectAlarmData, deviceTreeData, frontDataZ, messageShowLoad, isLoadExecl, filteredAlarms, sfcVm } = useOpsRealTimeAlarmLogic(__emitDecl);
+const { alarmText, formatTime, levelInfo, handleExport, QueryAlarmList, GetDeviceModelDataList, handlePopupScroll, handleSearch, onFilterChange, selectAlarm, ShieldAlarm, SelectDevice, SelectAlarmData, deviceTreeData, frontDataZ, messageShowLoad, isLoadExecl, filteredAlarms, __state } = useOpsRealTimeAlarmLogic(__emitDecl);
 
 const alarmColumns = [
   { title: "设备名称", key: "device", dataIndex: "DeviceName" },
@@ -87,7 +84,7 @@ const alarmColumns = [
   { title: "关联工单", key: "order", dataIndex: "WorkOrderNo" },
   { title: "操作", key: "action" }
 ];
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 
 <style src="@/styles/views/ops/RealTimeAlarm.css"></style>

@@ -3,6 +3,7 @@ package models
 
 import (
 	"errors"
+	"fcxweb/backend/internal/utils/randutil"
 	"fmt"
 	"gorm.io/gorm"
 	"strconv"
@@ -140,69 +141,6 @@ func DataModelGet(uuid string) (*ProtoNodeData, error) {
 	}, nil
 }
 
-// ModelDataEdit 统一入口：按协议编码更新点位配置
-// （protoCode 对应 1=Modbus 2=IEC104 3=IEC61850 4=HJ212 5=CJT188 6=DLT645
-//
-//	7=BACnet 8=MQTT 9=OPC UA 10=SNMP 11=SimS7 12=SL651 13=RESTFul 14=VirtualDevice
-//	15=COMLI 16=EtherNet/IP 17=Fins）
-func ModelDataEdit(protoCode int, recordID interface{}, payload interface{}) error {
-	switch protoCode {
-	case 1:
-		modbusDevicesDataModel, _ := payload.(*ModbusDevicesDataModel)
-		return ModbusModelUpdate(modbusDevicesDataModel)
-	case 2:
-		iec104DevicesDataModel, _ := payload.(*Iec104DevicesDataModel)
-		return IEC104NodeEdit(iec104DevicesDataModel)
-	case 3:
-		iec61850DevicesDataModel, _ := payload.(*Iec61850DevicesDataModel)
-		return IEC61850NodeEdit(iec61850DevicesDataModel)
-	case 4:
-		hj212DevicesDataModel, _ := payload.(*Hj212DevicesDataModel)
-		return HJ212NodeEdit(hj212DevicesDataModel)
-	case 5:
-		cjt188DevicesDataModel, _ := payload.(*Cjt188DevicesDataModel)
-		return CJT188NodeEdit(cjt188DevicesDataModel)
-	case 6:
-		dlt645DevicesDataModel, _ := payload.(*Dlt645DevicesDataModel)
-		return DLT645NodeEdit(dlt645DevicesDataModel)
-	case 7:
-		bacnetDevicesDataModel, _ := payload.(*BacnetDevicesDataModel)
-		return BACnetNodeEdit(bacnetDevicesDataModel)
-	case 8:
-		mqttDevicesDataModel, _ := payload.(*MqttDevicesDataModel)
-		return MqttNodeEdit(mqttDevicesDataModel)
-	case 9:
-		opcuaDevicesDataModel, _ := payload.(*OpcuaDevicesDataModel)
-		return OpcuaNodeEdit(opcuaDevicesDataModel)
-	case 10:
-		snmpDevicesDataModel, _ := payload.(*SnmpDevicesDataModel)
-		return SnmpModelUpdate(snmpDevicesDataModel)
-	case 11:
-		simS7DataModel, _ := payload.(*SimS7DataModel)
-		return SimS7ModelUpdate(simS7DataModel)
-	case 12:
-		sl651DevicesDataModel, _ := payload.(*Sl651DevicesDataModel)
-		return SL651ModelUpdate(sl651DevicesDataModel)
-	case 13:
-		restFulDataModel, _ := payload.(*RestFulDataModel)
-		return RESTFulDataEdit(restFulDataModel)
-	case 14:
-		virtualDeviceDataModel, _ := payload.(*VirtualDeviceDataModel)
-		return VirtualDeviceDataEdit(virtualDeviceDataModel)
-	case 15:
-		comliDevicesDataModel, _ := payload.(*ComliDevicesDataModel)
-		return normalizeCOMLIModel(comliDevicesDataModel)
-	case 16:
-		ethernetipDevicesDataModel, _ := payload.(*EthernetipDevicesDataModel)
-		return NormalizeAndValidateEthernetIPModel(ethernetipDevicesDataModel)
-	case 17:
-		finsDevicesDataModel, _ := payload.(*FinsDevicesDataModel)
-		return NormalizeAndValidateFinsModel(finsDevicesDataModel)
-	default:
-		return fmt.Errorf("未知协议编码 %d", protoCode)
-	}
-}
-
 // ==================== 项目视频列表（GB28181 扩展列） ====================
 
 // gbVideoColumns GB28181 相关列：不存在时由 ALTER TABLE 补齐（幂等）
@@ -257,7 +195,7 @@ func ProjectVideoListAdd(projectVideoList *ProjectVideoList) error {
 	if projectVideoList.Port <= 0 {
 		projectVideoList.Port = 554
 	}
-	protoEnsureUUID(projectVideoList)
+	ProtoEnsureUUID(projectVideoList)
 	return ensureDB().Create(projectVideoList).Error
 }
 
@@ -299,7 +237,7 @@ func GetProjectVideoListByProject(page, size int, projectUuid string) ([]*Projec
 	if projectUuid != "" {
 		filters["project_uuid"] = projectUuid
 	}
-	return protoRowsList[ProjectVideoList](page, size, filters)
+	return ProtoRowsList[ProjectVideoList](page, size, filters)
 }
 
 // ==================== 设备 / 分区（zone）事务化增删改 ====================
@@ -317,7 +255,7 @@ func addDeviceOrZoneInTransaction(tx *gorm.DB, devicesModel *DevicesModel, inter
 		return errors.New("device: 设备为空")
 	}
 	if devicesModel.Uuid == "" {
-		devicesModel.Uuid = RandString(16)
+		devicesModel.Uuid = randutil.RandString(16)
 	}
 	var count int64
 	if err := tx.Model(&DevicesModel{}).Where("uuid = ?", devicesModel.Uuid).Count(&count).Error; err != nil {
@@ -377,7 +315,7 @@ func addDeviceOrZone(devicesModel *DevicesModel, isZone bool, interval int) erro
 	return ensureDB().Transaction(func(tx *gorm.DB) error {
 		if isZone {
 			if devicesModel.Uuid == "" {
-				devicesModel.Uuid = RandString(16)
+				devicesModel.Uuid = randutil.RandString(16)
 			}
 			return tx.Create(devicesModel).Error
 		}
@@ -408,7 +346,7 @@ func AddCopiedDevices(srcIds []uint, projectUuid string, count int) ([]*DevicesM
 				currentDevicesValue.ID = 0
 				currentDevicesValue.CreatedAt = time.Time{}
 				currentDevicesValue.UpdatedAt = time.Time{}
-				currentDevicesValue.Uuid = RandString(16)
+				currentDevicesValue.Uuid = randutil.RandString(16)
 				currentDevicesValue.Name = devicesValue.Name + "_" + strconv.Itoa(i+1)
 				if projectUuid != "" {
 					currentDevicesValue.ProjectUuid = projectUuid

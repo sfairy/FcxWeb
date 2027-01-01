@@ -22,6 +22,7 @@ import (
 	"github.com/jakecoffman/cron"
 
 	"fcxweb/backend/internal/models"
+	opsrepo "fcxweb/backend/internal/repository/ops"
 	"fcxweb/backend/internal/task/alarm"
 )
 
@@ -394,7 +395,7 @@ func eventParameters(currentReportJob *reportJob) map[string]interface{} {
 // createRun 创建运行记录。
 func createRun(projectUuid, eventUuid, templateUuid, status string) (*models.CustomReportRun, error) {
 	run := &models.CustomReportRun{
-		Uuid:         models.RandString(16),
+		Uuid:         opsrepo.RandString(16),
 		ProjectUuid:  projectUuid,
 		TemplateUuid: templateUuid,
 		EventUuid:    eventUuid,
@@ -519,7 +520,7 @@ func persistFillRows(currentReportJob *reportJob, run *models.CustomReportRun, q
 	for i, fillRow := range queryRows {
 		payload, _ := json.Marshal(fillRow)
 		rec := &models.CustomReportFillRecord{
-			Uuid:         models.RandString(16),
+			Uuid:         opsrepo.RandString(16),
 			ProjectUuid:  currentReportJob.ProjectUUID,
 			EventUuid:    currentReportJob.EventUUID,
 			RecordKey:    fillRecordKeyValue(currentReportJob.EventUUID, run.Uuid, i),

@@ -1,12 +1,12 @@
 <template>
   <a-layout-header :class="[headerTheme, 'admin-header']">
-    <div :class="['admin-header-wide', layout, pageWidth]" style="position: relative">
+    <div class="u-position-relative" :class="['admin-header-wide', layout, pageWidth]">
       <router-link :class="['logo', isMobile ? null : 'pc', headerTheme]" to="/Project">
         <img width="32" :src="systemLogo" alt="logo" />
         <h1>{{ systemName }}</h1>
       </router-link>
       <a-divider v-if="isMobile" type="vertical" />
-      <div v-if="layout !== 'side' && !isMobile" class="admin-header-menu" :style="{ width: menuWidth }">
+      <div v-if="layout !== 'side' && !isMobile" class="admin-header-menu" :style="{ '--header-menu-width': menuWidth }">
         <IMenu
           class="head-menu"
           :theme="headerTheme"
@@ -43,12 +43,12 @@ import { useSettingStore } from "@/stores/setting";
 import { notification } from "@/utils/feedback";
 import { eventBus } from "@/utils/event-bus";
 import { AlarmCardAggregator } from "@/utils/modules/AlarmCardAggregator";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import * as i18nMessageUtils from "@/utils/modules/I18nMessageUtils";
 import AppIcon from "@/components/base/AppIcon.vue";
 import IMenu from "@/utils/modules/IMenu";
 import HeaderAvatar from "@/utils/modules/HeaderAvatar";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 
 defineOptions({ name: "ProjectHeader" });
 
@@ -115,7 +115,7 @@ function handleRealAlarm(localValue: DynamicValue) {
   let textValueSecondary = "";
   let textValueTertiary = "";
   let textValueQuaternary = "";
-  const formatDateTimeValue = dateFormat.formatDateTimeValue(localValue.HappenTime, "yyyy-MM-dd hh:mm:ss");
+  const formatDateTimeValue = dateUtils.formatDateTimeValue(localValue.HappenTime, "yyyy-MM-dd hh:mm:ss");
   const currentLocale = locale.value;
   if (String(localValue.Value) === "1") {
     textValue = t("monitor.Notification.MessageAlarmTitle");

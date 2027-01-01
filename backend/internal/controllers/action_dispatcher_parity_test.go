@@ -144,7 +144,7 @@ func parityGenericHit(body *ast.BlockStmt, action string) bool {
 			return true
 		}
 		if se, ok := sw.Tag.(*ast.SelectorExpr); ok {
-			if _, ok := se.X.(*ast.Ident); ok && se.Sel.Name == "action" {
+			if _, ok := se.X.(*ast.Ident); ok && se.Sel.Name == "Action" {
 				for _, cs := range sw.Body.List {
 					cc, ok := cs.(*ast.CaseClause)
 					if !ok {
@@ -272,7 +272,7 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 		if ce, ok := as.Rhs[0].(*ast.CallExpr); ok {
 			if sel, operationSucceeded := ce.Fun.(*ast.SelectorExpr); operationSucceeded && sel.Sel.Name == "ToLower" && len(ce.Args) > 0 {
 				if se, currentOperationSucceeded := ce.Args[0].(*ast.SelectorExpr); currentOperationSucceeded {
-					if _, previousOperationSucceeded := se.X.(*ast.Ident); previousOperationSucceeded && se.Sel.Name == "action" {
+					if _, previousOperationSucceeded := se.X.(*ast.Ident); previousOperationSucceeded && se.Sel.Name == "Action" {
 						out[routeID.Name] = true
 						lower[routeID.Name] = true
 					}
@@ -281,7 +281,7 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 			return true
 		}
 		if se, nextOperationSucceeded := as.Rhs[0].(*ast.SelectorExpr); nextOperationSucceeded {
-			if _, selectedOperationSucceeded := se.X.(*ast.Ident); selectedOperationSucceeded && se.Sel.Name == "action" {
+			if _, selectedOperationSucceeded := se.X.(*ast.Ident); selectedOperationSucceeded && se.Sel.Name == "Action" {
 				out[routeID.Name] = true
 			}
 		}
@@ -336,11 +336,17 @@ func parseGoString(text string) (string, bool) {
 
 func parityParse(ctlDir, routesFile string) (map[string]*ast.Package, []parityRoute) {
 	fset := token.NewFileSet()
-	pkgs, err := parser.ParseDir(fset, ctlDir, func(fi fs.FileInfo) bool {
-		return !strings.HasSuffix(fi.Name(), "_test.go")
-	}, 0)
-	if err != nil {
-		panic(err)
+	pkgs := map[string]*ast.Package{}
+	for _, dir := range []string{ctlDir, filepath.Join(ctlDir, "dispatch"), filepath.Join(ctlDir, "dispatch", "handlers")} {
+		parsed, err := parser.ParseDir(fset, dir, func(fi fs.FileInfo) bool {
+			return !strings.HasSuffix(fi.Name(), "_test.go")
+		}, 0)
+		if err != nil {
+			panic(err)
+		}
+		for name, pkg := range parsed {
+			pkgs[dir+":"+name] = pkg
+		}
 	}
 	rf, err := parser.ParseFile(fset, routesFile, nil, 0)
 	if err != nil {
@@ -503,64 +509,52 @@ func parityCanonicalAction(pkgs map[string]*ast.Package) map[string]map[string]s
 	return out
 }
 
-// parityHandleAction 解析 handleAction 的 controller -> handler / controller -> protocol 表映射。
+// parityHandleAction 解析 dispatch.RegisterHandler/RegisterFallbackHandler/RegisterProtocol 的注册映射。
 func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[string]string) {
 	handlerOf, protoOf := map[string]string{}, map[string]string{}
-	parityEachFunc(pkgs, "handleAction", func(fd *ast.FuncDecl) {
-		ast.Inspect(fd.Body, func(node ast.Node) bool {
-			sw, ok := node.(*ast.SwitchStmt)
-			if !ok {
-				return true
-			}
-			se, ok := sw.Tag.(*ast.SelectorExpr)
-			if !ok {
-				return true
-			}
-			if _, ok := se.X.(*ast.Ident); !ok || se.Sel.Name != "controller" {
-				return true
-			}
-			for _, cs := range sw.Body.List {
-				cc, ok := cs.(*ast.CaseClause)
-				if !ok || len(cc.List) == 0 {
+	for _, pkg := range pkgs {
+		for _, file := range pkg.Files {
+			for _, decl := range file.Decls {
+				fd, ok := decl.(*ast.FuncDecl)
+				if !ok || fd.Body == nil {
 					continue
 				}
-				var ctrls []string
-				for _, actionValue := range cc.List {
-					if currentActionValue, ok := parityUnquote(actionValue); ok {
-						ctrls = append(ctrls, currentActionValue)
+				ast.Inspect(fd.Body, func(node ast.Node) bool {
+					ce, ok := node.(*ast.CallExpr)
+					if !ok || len(ce.Args) != 2 {
+						return true
 					}
-				}
-				for _, st := range cc.Body {
-					var ce *ast.CallExpr
-					switch previousActionValue := st.(type) {
-					case *ast.ReturnStmt:
-						if len(previousActionValue.Results) == 1 {
-							ce, _ = previousActionValue.Results[0].(*ast.CallExpr)
+					sel, ok := ce.Fun.(*ast.SelectorExpr)
+					if !ok {
+						return true
+					}
+					ident, ok := sel.X.(*ast.Ident)
+					if !ok || ident.Name != "dispatch" {
+						return true
+					}
+					switch sel.Sel.Name {
+					case "RegisterHandler", "RegisterFallbackHandler":
+						ctrl, ok := parityUnquote(ce.Args[0])
+						if !ok {
+							return true
 						}
-					case *ast.ExprStmt:
-						ce, _ = previousActionValue.X.(*ast.CallExpr)
-					}
-					if ce == nil {
-						continue
-					}
-					routeID, ok := ce.Fun.(*ast.Ident)
-					if !ok || !strings.HasPrefix(routeID.Name, "handle") {
-						continue
-					}
-					for _, nextActionValue := range ctrls {
-						if len(ce.Args) == 2 {
-							if tbl, ok := parityUnquote(ce.Args[1]); ok {
-								protoOf[nextActionValue] = tbl
-							}
-						} else {
-							handlerOf[nextActionValue] = routeID.Name
+						if handler, ok := ce.Args[1].(*ast.Ident); ok {
+							handlerOf[ctrl] = handler.Name
+						}
+					case "RegisterProtocol":
+						ctrl, ok := parityUnquote(ce.Args[0])
+						if !ok {
+							return true
+						}
+						if tbl, ok := parityUnquote(ce.Args[1]); ok {
+							protoOf[ctrl] = tbl
 						}
 					}
-				}
+					return true
+				})
 			}
-			return true
-		})
-	})
+		}
+	}
 	return handlerOf, protoOf
 }
 

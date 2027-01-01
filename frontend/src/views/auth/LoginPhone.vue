@@ -1,6 +1,6 @@
 <template>
 
-<common-layout>
+<common-layout class="view-login-phone">
   <div class="top">
     <div class="header">
       <img class="logo" alt="logo" :src="systemLogo"/>
@@ -8,26 +8,26 @@
   </div>
   <div class="login">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
-      <a-tabs style="padding: 0 2px" size="large" :tabBarStyle="{textAlign:'center'}">
+      <a-tabs class="u-padding-0-2px" size="large" :tabBarStyle="{textAlign:'center'}">
         <a-tab-pane :tab="$t('loginPage.loginTab')" key="1">
-          <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+          <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
           </a-alert>
           <a-form-item :name="'name'" :rules="[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]">
             <a-input v-model:value="form.model['name']" class="form-control" autocomplete="autocomplete" size="large" >
-              <template #prefix><AppIcon style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px" name="user" >
+              <template #prefix><AppIcon class="u-position-absolute-right-neg15px-color-13c2c2-font-size-20px" name="user" >
               </AppIcon></template>
             </a-input>
           </a-form-item>
           <a-form-item :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]">
             <a-input v-model:value="form.model['password']" class="form-control" size="large" autocomplete="autocomplete" type="password" >
-              <template #prefix><AppIcon style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px" name="lock" size="large" >
+              <template #prefix><AppIcon class="u-position-absolute-right-neg15px-color-13c2c2-font-size-20px" name="lock" size="large" >
               </AppIcon></template>
             </a-input>
           </a-form-item>
         </a-tab-pane>
       </a-tabs>
       <a-form-item>
-        <a-button class="login" style="width: 100%; margin-top: 2px" :loading="logging" size="large" htmlType="submit" type="primary">
+        <a-button class="login u-width-100pct-margin-top-2px" :loading="logging" size="large" htmlType="submit" type="primary">
           {{ $t('loginPage.logonBtn') }}</a-button>
         </a-form-item>
       </a-form>
@@ -79,10 +79,10 @@ const langList = __computed(() => __vuex.state["setting"]["langList"]);
 const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 const lang = __computed(() => __vuex.state["setting"]["lang"]);
 const systemName = __computed(function () {
-  return sfcVm.$store.state.setting.systemName;
+  return __state.$store.state.setting.systemName;
 });
 const systemLogo = __computed(function () {
-  return sfcVm.$store.state.setting.SystemLogo;
+  return __state.$store.state.setting.SystemLogo;
 });
 function setLang(...args: DynamicValue[]) {return __vuex.dispatch("setting/setLang", ...args);}
 function setUser(...args: DynamicValue[]) {return __vuex.dispatch("account/setUser", ...args);}
@@ -90,18 +90,18 @@ function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("accoun
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
 function autoLogin(itemValue, currentValue) {
-  var componentInstance = sfcVm,
+  var componentInstance = __state,
     localValue = itemValue,
     currentValueSecondary = currentValue;
-  userAuthApi.login(localValue, currentValueSecondary).then(sfcVm.afterLogin).catch(function () {
+  userAuthApi.login(localValue, currentValueSecondary).then(__state.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   event.preventDefault();
-  sfcVm.form.validateFields(function (entryValue?: DynamicValue) {
+  __state.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       componentInstanceSecondary.logging = true;
       var currentValueTertiary = componentInstanceSecondary,
@@ -152,18 +152,18 @@ function getFirstMenuPath(inputValue) {
   return handleActionSecondary(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
-  sfcVm.logging = false;
+  __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
     var dataValueSecondary = dataValue.data,
       userValue = dataValueSecondary.user,
       rolesValue = dataValueSecondary.roles,
       permissionsValue = dataValueSecondary.permissions,
-      hasBackendMenuValue = sfcVm.hasBackendMenu(userValue.Menu);
-    sfcVm.setUser(userValue);
-    sfcVm.setRoles(rolesValue);
-    sfcVm.setPermissions(permissionsValue || []);
-    sfcVm.setRoutesConfig(userValue.Menu);
+      hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
+    __state.setUser(userValue);
+    __state.setRoles(rolesValue);
+    __state.setPermissions(permissionsValue || []);
+    __state.setRoutesConfig(userValue.Menu);
     menuStorage.saveMenuStorage(userValue.Menu);
     request.setAuthToken({
       token: dataValue.data.token,
@@ -171,14 +171,14 @@ function afterLogin(response) {
     });
     userValue.ProjectUUID ? (request.setAuthToken({
       token: userValue.ProjectUUID
-    }, request.authModes.AUTH1), hasBackendMenuValue ? sfcVm.$router.push(sfcVm.getFirstMenuPath(userValue.Menu)) : sfcVm.$router.push("/UserDisplayList/" + userValue.Uuid), __message.success(sfcVm.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), __message.error(sfcVm.$t("loginPage.userLoginTips"), 3));
+    }, request.authModes.AUTH1), hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : __state.$router.push("/UserDisplayList/" + userValue.Uuid), __message.success(__state.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), __message.error(__state.$t("loginPage.userLoginTips"), 3));
   } else {
     localStorage.removeItem("phoneUser");
     localStorage.removeItem("phonePassword");
-    __message.error(sfcVm.$t("loginPage.logonFailed"), 3);
+    __message.error(__state.$t("loginPage.logonFailed"), 3);
   }
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get logging() {return logging.value;},
   set logging(v: DynamicValue) {logging.value = v;},
   get error() {return error.value;},
@@ -202,41 +202,15 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 logging.value = false;
 error.value = "";
 (() => {
-  if (sfcVm.isMobile) {
+  if (__state.isMobile) {
     var cachedValue = localStorage.getItem("phoneUser"),
       cachedValueSecondary = localStorage.getItem("phonePassword");
-    cachedValue && cachedValueSecondary && sfcVm.autoLogin(cachedValue, cachedValueSecondary);
-  } else sfcVm.$router.push("/login");
+    cachedValue && cachedValueSecondary && __state.autoLogin(cachedValue, cachedValueSecondary);
+  } else __state.$router.push("/login");
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/auth/LoginPhone.css"></style>

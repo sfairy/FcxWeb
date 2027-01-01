@@ -3,8 +3,10 @@
 package models
 
 import (
-	"path/filepath"
 	"sync"
+	"time"
+
+	"fcxweb/backend/internal/config"
 
 	xorm "github.com/xormplus/xorm"
 	"gorm.io/driver/sqlite"
@@ -27,19 +29,26 @@ func OpenXorm(path string) (*xorm.Engine, error) {
 
 var dbOnce sync.Once
 
-// DefaultDBPath 默认数据库文件路径（相对服务端运行目录）
-var DefaultDBPath = func() string {
-	return filepath.Join("data", "db", "ism.db")
-}
+// DefaultDBPath 默认数据库文件路径（统一解析，支持 ISM_DB_PATH）。
+var DefaultDBPath = config.DBPath
 
-// InitDB 初始化 SQLite 数据库连接（幂等，重复调用只初始化一次）
+// InitDB 初始化 SQLite 数据库连接（幂等，重复调用只初始化一次）。
+// 统一使用 config.SQLiteDSN 的 busy timeout/WAL 参数并配置连接池。
 func InitDB(path string) (*gorm.DB, error) {
 	var initErr error
 	dbOnce.Do(func() {
-		db, err := gorm.Open(sqlite.Open(path), &gorm.Config{})
+		if path == "" {
+			path = DefaultDBPath()
+		}
+		db, err := gorm.Open(sqlite.Open(config.SQLiteDSN(path)), &gorm.Config{})
 		if err != nil {
 			initErr = err
 			return
+		}
+		if sqlDB, err := db.DB(); err == nil {
+			sqlDB.SetMaxOpenConns(4)
+			sqlDB.SetMaxIdleConns(4)
+			sqlDB.SetConnMaxLifetime(time.Hour)
 		}
 		DB = db
 		if dbValue, xerr := OpenXorm(path); xerr == nil {

@@ -1,7 +1,7 @@
 <template>
   <div class="cron-editor">
     <a-form-item :label="t('cronEditor.cronLabel')" required>
-      <a-select v-model:value="mode" style="width: 100%" @change="onModeChange">
+      <a-select class="u-width-100pct" v-model:value="mode" @change="onModeChange">
         <a-select-option v-for="item in modeOptions" :key="item.value" :value="item.value">
           {{ t("cronEditor." + item.label) }}
         </a-select-option>
@@ -11,7 +11,7 @@
     <a-form-item v-if="mode === 'minute'" :label="t('cronEditor.every')">
       <a-row :gutter="8">
         <a-col :span="12">
-          <a-input-number v-model:value="minuteStep" :min="1" :max="59" style="width: 100%" />
+          <a-input-number class="u-width-100pct" v-model:value="minuteStep" :min="1" :max="59" />
         </a-col>
         <a-col :span="12" class="cron-static">{{ t('cronEditor.minutes') }}</a-col>
       </a-row>
@@ -20,25 +20,24 @@
     <a-form-item v-else-if="mode === 'hour'" :label="t('cronEditor.every')">
       <a-row :gutter="8">
         <a-col :span="8">
-          <a-input-number v-model:value="hourStep" :min="1" :max="23" style="width: 100%" />
+          <a-input-number class="u-width-100pct" v-model:value="hourStep" :min="1" :max="23" />
         </a-col>
         <a-col :span="4" class="cron-static">{{ t('cronEditor.hours') }}</a-col>
         <a-col :span="8">
-          <a-input-number v-model:value="atMinute" :min="0" :max="59" style="width: 100%" />
+          <a-input-number class="u-width-100pct" v-model:value="atMinute" :min="0" :max="59" />
         </a-col>
         <a-col :span="4" class="cron-static">{{ t('cronEditor.minuteLabel') }}</a-col>
       </a-row>
     </a-form-item>
 
     <a-form-item v-else-if="mode === 'day' || mode === 'week'" :label="t('cronEditor.atTime')">
-      <a-time-picker v-model:value="timeValue" format="HH:mm" style="width: 100%" />
+      <a-time-picker class="u-width-100pct" v-model:value="timeValue" format="HH:mm" />
     </a-form-item>
 
     <a-form-item v-if="mode === 'week'" :label="t('cronEditor.onWeekday')">
-      <a-select
+      <a-select class="u-width-100pct"
         v-model:value="weekdays"
         mode="multiple"
-        style="width: 100%"
         :placeholder="t('cronEditor.selectWeekday')"
       >
         <a-select-option v-for="item in weekdayOptions" :key="item.value" :value="item.value">
@@ -50,14 +49,14 @@
     <a-form-item v-else-if="mode === 'month'" :label="t('cronEditor.onDayOfMonth')">
       <a-row :gutter="8">
         <a-col :span="12">
-          <a-input-number v-model:value="monthDay" :min="1" :max="31" style="width: 100%" />
+          <a-input-number class="u-width-100pct" v-model:value="monthDay" :min="1" :max="31" />
         </a-col>
         <a-col :span="12" class="cron-static">{{ t('cronEditor.daySuffix') }}</a-col>
       </a-row>
     </a-form-item>
 
     <a-form-item v-if="mode === 'month'" :label="t('cronEditor.atTime')">
-      <a-time-picker v-model:value="timeValue" format="HH:mm" style="width: 100%" />
+      <a-time-picker class="u-width-100pct" v-model:value="timeValue" format="HH:mm" />
     </a-form-item>
 
     <a-form-item>
@@ -73,7 +72,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import type { Dayjs } from "dayjs";
-import { dayjs, toDayjs } from "@/utils/date/dayjsCompat";
+import { dayjs, toDayjs } from "@/utils/date";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import { toArray, toPair } from "@/utils/common/collection";
 

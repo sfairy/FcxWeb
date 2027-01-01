@@ -1,6 +1,4 @@
-/* 页面样式：frontend/src/views/ops/Maintenance.vue（从 SFC 内联 <style> 分离） */
-
-/* @style-block: 1 */
+/* 页面样式：frontend/src/views/ops/Maintenance.vue（从 SFC 内联 \3c style> 分离） */
 .maintenance-toolbar {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -49,12 +47,12 @@
   display: flex;
   gap: 8px;
 }
-.maintenance-unit-control .ant-input-number {
+.view-maintenance .maintenance-unit-control .ant-input-number {
   -webkit-box-flex: 1;
   -ms-flex: 1;
   flex: 1;
 }
-.maintenance-unit-control .ant-select {
+.view-maintenance .maintenance-unit-control .ant-select {
   width: 108px;
 }
 .maintenance-drawer-footer {
@@ -67,7 +65,7 @@
   background: #fff;
   border-top: 1px solid #e8e8e8;
 }
-.maintenance-drawer-footer .ant-btn + .ant-btn {
+.view-maintenance .maintenance-drawer-footer .ant-btn + .ant-btn {
   margin-left: 8px;
 }
 .repair-description-counter {

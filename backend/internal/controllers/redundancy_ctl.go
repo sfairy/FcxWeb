@@ -8,9 +8,9 @@ import (
 
 	"github.com/beego/beego/v2/server/web"
 
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/middleware"
 	"fcxweb/backend/internal/redundancy"
-	"fcxweb/backend/internal/runstate"
 )
 
 type RedundancyController struct {
@@ -35,11 +35,11 @@ func (redundancyController *RedundancyController) Live() {
 		mode = redundancy.RolePrimary
 	}
 	status := "running"
-	if !runstate.IsActive() {
+	if !lifecycle.IsActive() {
 		status = "standby"
 	}
 	redundancyController.Data["json"] = map[string]interface{}{
-		"active": runstate.IsActive(),
+		"active": lifecycle.IsActive(),
 		"mode":   mode,
 		"status": status,
 		"time":   time.Now().Format(time.RFC3339Nano),
@@ -50,13 +50,13 @@ func (redundancyController *RedundancyController) Live() {
 // Ready 就绪探测：原契约返回 {"active","status"} 扁平结构。
 func (redundancyController *RedundancyController) Ready() {
 	cfg := redundancy.LoadConfig()
-	ready := !cfg.Enabled || runstate.IsActive()
+	ready := !cfg.Enabled || lifecycle.IsActive()
 	status := "ready"
 	if !ready {
 		status = "not_ready"
 	}
 	redundancyController.Data["json"] = map[string]interface{}{
-		"active": runstate.IsActive(),
+		"active": lifecycle.IsActive(),
 		"status": status,
 	}
 	redundancyController.ServeJSON()

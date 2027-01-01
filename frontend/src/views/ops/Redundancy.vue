@@ -1,6 +1,6 @@
 <template>
 
-<section class="redundancy-page">
+<section class="redundancy-page view-redundancy">
   <div class="page-actions">
     <a-button icon="reload" :loading="loading" @click="loadStatus">
       {{ $t('redundancy.refresh') }}</a-button>
@@ -111,8 +111,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
@@ -120,10 +120,10 @@ defineOptions({ name: "RedundancySettings" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(sfcVm, arguments as DynamicValue);
+  return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         return prevValue.abrupt("return", request.request(routes.REDUNDANCYSTATUS, request.httpMethods.GET, {}));
@@ -134,10 +134,10 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueQuaternary);
 }));
 function resolveValueSecondary(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQuinary() {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         return iteratorState.abrupt("return", request.request(routes.REDUNDANCYSWITCHOVER, request.httpMethods.POST, {}));
@@ -148,10 +148,10 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueQuinary);
 }));
 function resolveValueTertiary(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
+  return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(itemValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary(itemValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         return iteratorStateSecondary.abrupt("return", request.request(routes.REDUNDANCYCONFIG, request.httpMethods.POST, itemValue, {
@@ -179,20 +179,20 @@ const status = __ref(undefined);
 const formLayout = __ref(undefined);
 const rules = __ref(undefined);
 function startRefresh() {
-  var componentInstanceSecondary = sfcVm;
-  null === sfcVm.refreshTimer && (sfcVm.loadStatus(), sfcVm.refreshTimer = window.setInterval(function () {
+  var componentInstanceSecondary = __state;
+  null === __state.refreshTimer && (__state.loadStatus(), __state.refreshTimer = window.setInterval(function () {
     return componentInstanceSecondary.loadStatus(false);
   }, 3000));
 }
 function stopRefresh() {
-  null !== sfcVm.refreshTimer && (window.clearInterval(sfcVm.refreshTimer), sfcVm.refreshTimer = null);
+  null !== __state.refreshTimer && (window.clearInterval(__state.refreshTimer), __state.refreshTimer = null);
 }
 function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
   var localValue = arguments,
-    componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary() {
+    componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
     var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (currentValueSecondary = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !componentInstanceTertiary.loading) {
@@ -237,11 +237,11 @@ function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, 
   }))();
 }
 function saveConfig(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceQuaternary = sfcVm;
-  sfcVm.$refs.form.validate(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var resolvedValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(resultValue?: DynamicValue) {
+  var componentInstanceQuaternary = __state;
+  __state.$refs.form.validate(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(resultValue?: DynamicValue) {
       var currentValueQuaternary: DynamicValue;
-      return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+      return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
         for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
           case 0:
             if (resultValue) {
@@ -274,15 +274,15 @@ function saveConfig(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, 
       }, resolveValueOctonary, null, [[3, 12, 15, 18]]);
     }));
     return function (selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      return resolvedValue.apply(sfcVm, arguments as DynamicValue);
+      return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());
 }
 function switchRole() {
-  var componentInstanceQuinary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueNonary() {
+  var componentInstanceQuinary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueNonary() {
     var currentValueQuinary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
       for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
         case 0:
           return componentInstanceQuinary.switching = true, iteratorStateQuinary.prev = 1, iteratorStateQuinary.next = 4, resolveValueSecondary();
@@ -313,7 +313,7 @@ function switchRole() {
 function statusClass(cellValue) {
   return "Running" === cellValue || "Connected" === cellValue ? "status-ok" : "status-muted";
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get saving() {return saving.value;},
@@ -339,33 +339,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "form": __ref_form };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 saving.value = false;
 switching.value = false;
@@ -417,12 +391,12 @@ function handleAction(_rule: DynamicValue, value: DynamicValue, callback: (error
 rules.value = {
   mode: [{
     required: true,
-    message: sfcVm.$t("redundancy.modeRequired"),
+    message: __state.$t("redundancy.modeRequired"),
     trigger: "change"
   }],
   primary_address: [{
     required: true,
-    message: sfcVm.$t("redundancy.addressRequired"),
+    message: __state.$t("redundancy.addressRequired"),
     trigger: "blur"
   }],
   primary_port: [{
@@ -455,20 +429,20 @@ rules.value = {
   }]
 };
 __onActivated(function () {
-  sfcVm.startRefresh();
+  __state.startRefresh();
 });
 __onBeforeUnmount(function () {
-  sfcVm.stopRefresh();
+  __state.stopRefresh();
 });
 __onDeactivated(function () {
-  sfcVm.stopRefresh();
+  __state.stopRefresh();
 });
 __onBeforeRouteLeave(function (dataValue, optionValue, inputValue) {
-  sfcVm.stopRefresh();
+  __state.stopRefresh();
   inputValue();
 });
 (() => {
-  sfcVm.startRefresh();
+  __state.startRefresh();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/Redundancy.css"></style>

@@ -1,6 +1,6 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 function pushResult(this: DynamicValue, lengthValueSecondary?: DynamicValue, fieldValueSecondary?: DynamicValue) {
@@ -40,9 +40,9 @@ export function rerunAnalysis(this: DynamicValue) {
 }
 export function runAnalysis(this: DynamicValue) {
   var componentInstanceSenary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
     var currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (componentInstanceSenary.analysisError = "", !componentInstanceSenary.analysisLoading) {

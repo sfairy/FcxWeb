@@ -1,14 +1,14 @@
 <template>
 
-<div>
+<div class="view-ism-network">
   <a-card>
     <a-spin :spinning="messageShowLoad">
       <a-tabs default-active-key="1" @change="callback">
         <a-tab-pane key="1">
-          <template #tab><span style="font-size: 20px" >
+          <template #tab><span class="u-font-size-20px" >
             {{ $t('ISMNode.General') }}</span></template>
             <template v-if="1==tabKey">
-              <a-form ref="__form_ref_GeneralFrom" :model="GeneralFrom.model" style="margin: 0"  layout="vertical">
+              <a-form class="u-margin-0" ref="__form_ref_GeneralFrom" :model="GeneralFrom.model"  layout="vertical">
                 <a-form-item :name="'ISMNodeName'" :rules="[{required:true,message:$t('ISMNode.NodeName'),whitespace:true}]" :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodeName')">
                   <a-input v-model:value="GeneralFrom.model['ISMNodeName']" autocomplete="autocomplete" >
                   </a-input>
@@ -31,7 +31,7 @@
                     <a-input v-model:value="GeneralFrom.model['pingOutTimeCount']" autocomplete="autocomplete" >
                     </a-input>
                   </a-form-item>
-                  <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                  <a-form-item class="u-margin-left-100px" :label-col="{span:3}" :wrapper-col="{span:7}">
                     <a-button type="primary" v-auth:role="'edit'" @click="SetNodeConfig">
                       {{ $t('AlarmTips.Save') }}</a-button>
                     </a-form-item>
@@ -39,27 +39,27 @@
                 </template>
               </a-tab-pane>
               <a-tab-pane force-render="" key="2">
-                <template #tab><span style="font-size: 20px" >
+                <template #tab><span class="u-font-size-20px" >
                   {{ $t('ISMNode.OutConnect') }}</span></template>
                   <template v-if="2==tabKey">
-                    <div style="padding: 5px">
+                    <div class="u-padding-5px">
                       <a-space class="operator">
                         <a-button type="primary" icon="plus" v-auth:role="'add'" @click="(event) => { ModelVisible=true; }">
                           {{ $t('dataModel.newModel') }}</a-button>
                           <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectOut">
                             {{ $t('dataModel.refModel') }}</a-button>
                           </a-space>
-                          <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                          <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                             <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="OutConnectName">
                               <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                 <template #ConnectStatus="slotScope, slotData">
                                   <div>
                                     <template v-if="2==slotData.IsEnable">
-                                      <span style="margin-left: 2px">
+                                      <span class="u-margin-left-2px">
                                         {{ $t('NetWork.NodeWork.Disable') }}</span>
                                       </template>
                                       <template v-else>
-                                        <span style="margin-left: 2px">
+                                        <span class="u-margin-left-2px">
                                           <template v-if="2==slotScope">
                                             {{ $t('NetWork.NodeWork.ConnFailed') }}</template>
                                             <template v-else>
@@ -74,36 +74,36 @@
                                         </template>
                                         <template #action="slotScope, slotData">
                                           <div>
-                                            <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
+                                            <a class="u-cursor-pointer-color-13c2c2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
                                               <AppIcon name="edit">
                                               </AppIcon>
-                                              <span style="margin-left: 2px">
+                                              <span class="u-margin-left-2px">
                                                 {{ $t('dataModel.modelDetail') }}</span>
                                               </a>
                                               |
                                               <template v-if="1==slotData.IsEnable">
-                                                <a style="cursor: pointer; color: #0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
+                                                <a class="u-cursor-pointer-color-0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
                                                   <AppIcon name="stop">
                                                   </AppIcon>
-                                                  <span style="margin-left: 2px">
+                                                  <span class="u-margin-left-2px">
                                                     {{ $t('monitor.NotUse') }}</span>
                                                   </a>
                                                 </template>
                                                 <template v-else>
-                                                  <a style="cursor: pointer; color: #f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
+                                                  <a class="u-cursor-pointer-color-f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
                                                     <AppIcon name="play-circle">
                                                     </AppIcon>
-                                                    <span style="margin-left: 2px">
+                                                    <span class="u-margin-left-2px">
                                                       {{ $t('monitor.HadUse') }}</span>
                                                     </a>
                                                   </template>
                                                   |
                                                   <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="DelConnectOut(slotData)">
-                                                    <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                    <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                     </AppIcon></template>
                                                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                     </AppIcon>
-                                                    <a style="color: #eb2f96">
+                                                    <a class="u-color-eb2f96">
                                                       {{ $t('dataModel.delete') }}</a>
                                                     </a-popconfirm>
                                                   </div>
@@ -114,25 +114,25 @@
                                         </template>
                                       </a-tab-pane>
                                       <a-tab-pane key="3">
-                                        <template #tab><span style="font-size: 20px" >
+                                        <template #tab><span class="u-font-size-20px" >
                                           {{ $t('ISMNode.inConnect') }}</span></template>
                                           <template v-if="3==tabKey">
-                                            <div style="padding: 5px">
+                                            <div class="u-padding-5px">
                                               <a-space class="operator">
                                                 <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectIn">
                                                   {{ $t('dataModel.refModel') }}</a-button>
                                                 </a-space>
-                                                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                   <a-table :pagination="pagination" :columns="Incolumns" :data-source="ConnectIn" rowKey="OutConnectName">
                                                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                                                       <template #ConnectStatus="slotScope, slotData">
                                                         <div>
                                                           <template v-if="2==slotData.IsEnable">
-                                                            <span style="margin-left: 2px">
+                                                            <span class="u-margin-left-2px">
                                                               {{ $t('NetWork.NodeWork.Disable') }}</span>
                                                             </template>
                                                             <template v-else>
-                                                              <span style="margin-left: 2px">
+                                                              <span class="u-margin-left-2px">
                                                                 <template v-if="2==slotScope">
                                                                   {{ $t('NetWork.NodeWork.ConnFailed') }}</template>
                                                                   <template v-else>
@@ -147,36 +147,36 @@
                                                               </template>
                                                               <template #action="slotScope, slotData">
                                                                 <div>
-                                                                  <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
+                                                                  <a class="u-cursor-pointer-color-13c2c2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
                                                                     <AppIcon name="edit">
                                                                     </AppIcon>
-                                                                    <span style="margin-left: 2px">
+                                                                    <span class="u-margin-left-2px">
                                                                       {{ $t('dataModel.modelDetail') }}</span>
                                                                     </a>
                                                                     |
                                                                     <template v-if="1==slotData.IsEnable">
-                                                                      <a style="cursor: pointer; color: #0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
+                                                                      <a class="u-cursor-pointer-color-0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
                                                                         <AppIcon name="stop">
                                                                         </AppIcon>
-                                                                        <span style="margin-left: 2px">
+                                                                        <span class="u-margin-left-2px">
                                                                           {{ $t('monitor.NotUse') }}</span>
                                                                         </a>
                                                                       </template>
                                                                       <template v-else>
-                                                                        <a style="cursor: pointer; color: #f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
+                                                                        <a class="u-cursor-pointer-color-f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
                                                                           <AppIcon name="play-circle">
                                                                           </AppIcon>
-                                                                          <span style="margin-left: 2px">
+                                                                          <span class="u-margin-left-2px">
                                                                             {{ $t('monitor.HadUse') }}</span>
                                                                           </a>
                                                                         </template>
                                                                         |
                                                                         <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="DelConnectOut(slotData)">
-                                                                          <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                                          <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                           </AppIcon></template>
                                                                           <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                                           </AppIcon>
-                                                                          <a style="color: #eb2f96">
+                                                                          <a class="u-color-eb2f96">
                                                                             {{ $t('dataModel.delete') }}</a>
                                                                           </a-popconfirm>
                                                                         </div>
@@ -257,21 +257,21 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ISMNode" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = moment;
+const computedValue = dayjs;
 function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(sfcVm, arguments as DynamicValue);
+  return aResult.apply(__state, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueNonary(itemValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(itemValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         return prevValue.abrupt("return", request.request(routes.GETNODECONFIG, request.httpMethods.POST, itemValue));
@@ -282,10 +282,10 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueNonary);
 }));
 function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueDenary(fieldValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(fieldValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         return iteratorState.abrupt("return", request.request(routes.SETNODECONFIG, request.httpMethods.POST, fieldValue));
@@ -296,10 +296,10 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueDenary);
 }));
 function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
+  return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(optionValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAuxiliary(optionValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         return iteratorStateSecondary.abrupt("return", request.request(routes.ADDOUTCONNECT, request.httpMethods.POST, optionValue));
@@ -310,10 +310,10 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueAuxiliary);
 }));
 function resolveValueQuaternary(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(resultValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAlternate(resultValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
     for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
       case 0:
         return iteratorStateTertiary.abrupt("return", request.request(routes.EDITOUTCONNECT, request.httpMethods.POST, resultValue));
@@ -324,10 +324,10 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
   }, resolveValueAlternate);
 }));
 function resolveValueQuinary(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(sfcVm, arguments as DynamicValue);
+  return aResultQuinary.apply(__state, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueBackup(cellValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueBackup(cellValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
     for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
       case 0:
         return iteratorStateQuaternary.abrupt("return", request.request(routes.DELOUTCONNECT, request.httpMethods.POST, cellValue));
@@ -338,10 +338,10 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
   }, resolveValueBackup);
 }));
 function resolveValueSenary(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSenary.apply(__state, arguments as DynamicValue);
 }
-var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCached(payloadValue?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
+var aResultSenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCached(payloadValue?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
     for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
       case 0:
         return iteratorStateQuinary.abrupt("return", request.request(routes.OPTOUTCONNECT, request.httpMethods.POST, payloadValue));
@@ -352,10 +352,10 @@ var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resol
   }, resolveValueCached);
 }));
 function resolveValueSeptenary(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(sfcVm, arguments as DynamicValue);
+  return aResultSeptenary.apply(__state, arguments as DynamicValue);
 }
-var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCandidate(fieldValueQuaternary?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
+var aResultSeptenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCandidate(fieldValueQuaternary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
     for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
       case 0:
         return iteratorStateSenary.abrupt("return", request.request(routes.GETOUTCONNECT, request.httpMethods.POST, fieldValueQuaternary));
@@ -366,10 +366,10 @@ var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueCandidate);
 }));
 function resolveValueOctonary(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultOctonary.apply(sfcVm, arguments as DynamicValue);
+  return aResultOctonary.apply(__state, arguments as DynamicValue);
 }
-var aResultOctonary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCaptured(fieldValueSenary?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (iteratorStateSeptenary?: DynamicValue) {
+var aResultOctonary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCaptured(fieldValueSenary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSeptenary?: DynamicValue) {
     for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
       case 0:
         return iteratorStateSeptenary.abrupt("return", request.request(routes.GETINCONNECT, request.httpMethods.POST, fieldValueSenary));
@@ -402,8 +402,8 @@ const Incolumns = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const wrapperCol = __ref(undefined);
 function GetNodeConfig() {
-  var componentInstance = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstance = __state;
+  __state.messageShowLoad = true;
   __message.destroy();
   resolveValue().then(function (response?: DynamicValue) {
     if (response.data.code == 0) {
@@ -423,9 +423,9 @@ function GetNodeConfig() {
   });
 }
 function SetNodeConfig() {
-  var componentInstanceSecondary = sfcVm,
-    componentInstanceTertiary = sfcVm;
-  sfcVm.GeneralFrom.validateFields(function (fieldValueOctonary?: DynamicValue) {
+  var componentInstanceSecondary = __state,
+    componentInstanceTertiary = __state;
+  __state.GeneralFrom.validateFields(function (fieldValueOctonary?: DynamicValue) {
     if (!fieldValueOctonary) {
       var nodeNameRecord: Record<string, DynamicValue> = {
         NodeName: componentInstanceSecondary.GeneralFrom.getFieldValue("ISMNodeName"),
@@ -447,7 +447,7 @@ function SetNodeConfig() {
   });
 }
 function GetConnectOut() {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   componentInstanceQuaternary.dataSource = [];
   resolveValueSeptenary().then(function (responseTertiary?: DynamicValue) {
     if (responseTertiary.data.code == 0) {
@@ -464,9 +464,9 @@ function GetConnectOut() {
   });
 }
 function gotoEditConnect(recordItemSecondary) {
-  sfcVm.ModelEditVisible = true;
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.EditUUid = recordItemSecondary.uuid;
+  __state.ModelEditVisible = true;
+  var componentInstanceQuinary = __state;
+  __state.EditUUid = recordItemSecondary.uuid;
   setTimeout(function () {
     componentInstanceQuinary.editform.setFieldsValue({
       OutConnectName: recordItemSecondary.OutConnectName,
@@ -479,7 +479,7 @@ function gotoEditConnect(recordItemSecondary) {
   }, 500);
 }
 function DelConnectOut(recordData) {
-  var componentInstanceSenary = sfcVm;
+  var componentInstanceSenary = __state;
   resolveValueQuinary({
     Uuid: recordData.uuid
   }).then(function (responseQuaternary?: DynamicValue) {
@@ -491,9 +491,9 @@ function DelConnectOut(recordData) {
   });
 }
 function EditConnectOut() {
-  var componentInstanceSeptenary = sfcVm,
-    componentInstanceOctonary = sfcVm;
-  sfcVm.editform.validateFields(function (fieldValueAlternate?: DynamicValue) {
+  var componentInstanceSeptenary = __state,
+    componentInstanceOctonary = __state;
+  __state.editform.validateFields(function (fieldValueAlternate?: DynamicValue) {
     if (!fieldValueAlternate) {
       var outConnectNameRecord: Record<string, DynamicValue> = {
           OutConnectName: componentInstanceSeptenary.editform.getFieldValue("OutConnectName").toString(),
@@ -519,9 +519,9 @@ function EditConnectOut() {
   });
 }
 function AddConnectOut() {
-  var componentInstanceNonary = sfcVm,
-    componentInstanceDenary = sfcVm;
-  sfcVm.form.validateFields(function (fieldValueCached?: DynamicValue) {
+  var componentInstanceNonary = __state,
+    componentInstanceDenary = __state;
+  __state.form.validateFields(function (fieldValueCached?: DynamicValue) {
     if (!fieldValueCached) {
       var outConnectNameRecordSecondary: Record<string, DynamicValue> = {
         OutConnectName: componentInstanceNonary.form.getFieldValue("OutConnectName").toString(),
@@ -543,13 +543,13 @@ function AddConnectOut() {
   });
 }
 function OptConnectOut(fieldValueCaptured, recordItem) {
-  var componentInstanceAuxiliary = sfcVm,
+  var componentInstanceAuxiliary = __state,
     uuidRecordSecondary: Record<string, DynamicValue> = {
       Uuid: recordItem.uuid,
       Status: fieldValueCaptured,
       Name: recordItem.OutConnectName
     };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   resolveValueSenary(uuidRecordSecondary).then(function (responseSeptenary?: DynamicValue) {
     responseSeptenary.data.code == 2002 ? (componentInstanceAuxiliary.ModelVisible = false, componentInstanceAuxiliary.GetConnectOut(), componentInstanceAuxiliary.ModelEditVisible = false) : __message.error(componentInstanceAuxiliary.$t("ISMNode.Failed"), 3);
     componentInstanceAuxiliary.messageShowLoad = false;
@@ -559,14 +559,14 @@ function OptConnectOut(fieldValueCaptured, recordItem) {
   });
 }
 function callback(fieldValueCompact) {
-  sfcVm.tabKey = fieldValueCompact;
-  fieldValueCompact == 1 ? sfcVm.GetNodeConfig() : fieldValueCompact == 2 ? sfcVm.GetConnectOut() : fieldValueCompact == 3 && sfcVm.GetConnectIn();
+  __state.tabKey = fieldValueCompact;
+  fieldValueCompact == 1 ? __state.GetNodeConfig() : fieldValueCompact == 2 ? __state.GetConnectOut() : fieldValueCompact == 3 && __state.GetConnectIn();
 }
 function GetConnectIn() {
-  var componentInstanceAlternate = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceAlternate = __state;
+  __state.messageShowLoad = true;
   __message.destroy();
-  sfcVm.ConnectIn = [];
+  __state.ConnectIn = [];
   resolveValueOctonary().then(function (responseOctonary?: DynamicValue) {
     responseOctonary.data.code == 0 ? componentInstanceAlternate.ConnectIn = responseOctonary.data.list : __message.success(componentInstanceAlternate.$t("ISMNode.Success"), 3);
     componentInstanceAlternate.messageShowLoad = false;
@@ -575,7 +575,7 @@ function GetConnectIn() {
     __message.error(componentInstanceAlternate.$t("ISMNode.Failed"), 3);
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get labelCol() {return labelCol.value;},
   set labelCol(v: DynamicValue) {labelCol.value = v;},
   get tabKey() {return tabKey.value;},
@@ -616,33 +616,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 labelCol.value = {
   span: 2
 };
@@ -728,7 +702,7 @@ wrapperCol.value = {
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "ConnectPort": '8066', "pingHeart": '1000', "pingOutTime": '3000', "pingOutTimeCount": '3' });
 (editform as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "ConnectPort": '8066', "pingHeart": '1000', "pingOutTime": '3000', "pingOutTimeCount": '3' });
 (() => {
-  sfcVm.tabKey == 1 ? sfcVm.GetNodeConfig() : sfcVm.tabKey == 2 && sfcVm.GetConnectOut();
+  __state.tabKey == 1 ? __state.GetNodeConfig() : __state.tabKey == 2 && __state.GetConnectOut();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/IsmNetwork.css"></style>

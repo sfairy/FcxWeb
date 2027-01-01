@@ -1,7 +1,7 @@
 <template>
 
-<div>
-  <a-card style="min-height: 400px">
+<div class="view-restful-data">
+  <a-card class="u-min-height-400px">
     <a-space class="operator">
       <a-button type="primary" @click="(event) => { RegisterVisible=true,isEdit=false; }">
         <AppIcon name="plus">
@@ -12,7 +12,7 @@
           </AppIcon>
           {{ $t('dataModel.opcuaModel.Back') }}</a-button>
         </a-space>
-        <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+        <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
           <a-table class="ant-table-tbody" :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
             <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
               <template #NodeIDDataType="slotScope">
@@ -114,11 +114,11 @@
                                                     {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                                   </span>
                                                   <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
-                                                    <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                    <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                     </AppIcon></template>
                                                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                     </AppIcon>
-                                                    <a style="color: #eb2f96">
+                                                    <a class="u-color-eb2f96">
                                                       {{ $t('dataModel.delete') }}</a>
                                                     </a-popconfirm>
                                                   </div>
@@ -126,10 +126,10 @@
                                               </a-table>
                                             </a-spin>
                                           </a-card>
-                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :open="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
-                                            <a-spin style="padding: 1px" :spinning="ShowRegisterLoading" tip="Loading...">
+                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :open="RegisterVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+                                            <a-spin class="u-padding-1px" :spinning="ShowRegisterLoading" tip="Loading...">
                                               <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="AddNodeId">
-                                                <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                                                <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                                 </a-alert>
                                                 <a-row :gutter="16">
                                                   <a-col :span="12">
@@ -138,7 +138,7 @@
                                                       </a-input>
                                                     </a-form-item>
                                                   </a-col>
-                                                  <a-col style="display: none" :span="12">
+                                                  <a-col class="u-display-none" :span="12">
                                                     <a-form-item :name="'NodeIDPath'" :rules="[{required:false,message:$t('dataModel.opcuaModel.NodeIDPath'),whitespace:true}]" :label="$t('dataModel.RESTFulData.NodeIDPath')">
                                                       <a-input v-model:value="RegisterForm.model['NodeIDPath']" autocomplete="autocomplete" >
                                                       </a-input>
@@ -283,7 +283,7 @@
                                                                                                                 <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                                   <a-col :span="12">
                                                                                                                     <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                                      <a-input v-model:value="RegisterForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                      <a-input class="u-width-100pct" v-model:value="RegisterForm.model['dataRecordChargeValue']" :min="1" autocomplete="autocomplete" >
                                                                                                                       </a-input>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
@@ -291,7 +291,7 @@
                                                                                                                 <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                                   <a-col :span="12">
                                                                                                                     <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                                      <a-input-number v-model:value="RegisterForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                                      <a-input-number class="u-width-100pct" v-model:value="RegisterForm.model['dataRecordTime']" :min="1" autocomplete="autocomplete" >
                                                                                                                       </a-input-number>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
@@ -309,13 +309,13 @@
                                                                                                           </a-row>
                                                                                                         </a-form>
                                                                                                       </a-spin>
-                                                                                                      <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                                                                      <div class="drawer-footer-bar">
                                                                                                         <template v-if="isEdit">
-                                                                                                          <a-button :style="{marginRight:'8px'}" type="primary" key="submit" @click="save">
+                                                                                                          <a-button class="u-margin-right-8px" type="primary" key="submit" @click="save">
                                                                                                             {{ $t('component.deviceDataModel.Edit') }}</a-button>
                                                                                                           </template>
                                                                                                           <template v-else>
-                                                                                                            <a-button :style="{marginRight:'8px'}" type="primary" key="submit" @click="AddNodeId">
+                                                                                                            <a-button class="u-margin-right-8px" type="primary" key="submit" @click="AddNodeId">
                                                                                                               {{ $t('component.deviceDataModel.submit') }}</a-button>
                                                                                                             </template>
                                                                                                             <a-button key="back" @click="(event) => { RegisterVisible=false; }">
@@ -374,24 +374,24 @@ function isSpec(fieldValueSecondary) {
 function isValidateTxtNonSpec(itemValue, charAtValue, currentValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    sfcVm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(sfcVm.$t("status.noSpecialCharOrSpace"))) : currentValue();
+    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : currentValue();
   } else currentValue();
 }
 function chargeDataRecordType(fieldValue) {
-  sfcVm.DataRecordType = parseInt(fieldValue);
+  __state.DataRecordType = parseInt(fieldValue);
 }
 function onClose() {
-  sfcVm.RegisterVisible = false;
+  __state.RegisterVisible = false;
 }
 function edit(recordData) {
-  var componentInstance = sfcVm;
-  sfcVm.isEdit = true;
-  sfcVm.RegisterVisible = true;
-  sfcVm.editingKey = recordData.uuid;
-  sfcVm.alarmStatus = recordData.alarm;
-  sfcVm.recordStatus = recordData.record;
-  sfcVm.ShowRegisterLoading = true;
-  sfcVm.DataRecordType = recordData.RecordType;
+  var componentInstance = __state;
+  __state.isEdit = true;
+  __state.RegisterVisible = true;
+  __state.editingKey = recordData.uuid;
+  __state.alarmStatus = recordData.alarm;
+  __state.recordStatus = recordData.record;
+  __state.ShowRegisterLoading = true;
+  __state.DataRecordType = recordData.RecordType;
   recordData.recordInterval == 0 && (recordData.recordInterval = 1);
   setTimeout(function () {
     componentInstance.RegisterForm.setFieldsValue({
@@ -420,11 +420,11 @@ function edit(recordData) {
     });
     componentInstance.ShowRegisterLoading = false;
   }, 500);
-  sfcVm.editVisible = true;
+  __state.editVisible = true;
 }
 function save() {
-  var componentInstanceSecondary = sfcVm;
-  sfcVm.RegisterForm.validateFields(function (entryValue?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  __state.RegisterForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceSecondary.editingKey,
@@ -459,12 +459,12 @@ function save() {
   });
 }
 function RESTFulDataList() {
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   var muidRecord: Record<string, DynamicValue> = {
-    muid: sfcVm.$route.params.uid
+    muid: __state.$route.params.uid
   };
-  sfcVm.RegisterVisible = false;
-  var componentInstanceTertiary = sfcVm;
+  __state.RegisterVisible = false;
+  var componentInstanceTertiary = __state;
   componentInstanceTertiary.registerGroupDataSource = [];
   restfulApi.getrestfulDataList(muidRecord).then(function (responseSecondary?: DynamicValue) {
     componentInstanceTertiary.messageShowLoad = false;
@@ -475,8 +475,8 @@ function RESTFulDataList() {
   });
 }
 function AddNodeId() {
-  var componentInstanceQuaternary = sfcVm;
-  sfcVm.RegisterForm.validateFields(function (dataValue?: DynamicValue) {
+  var componentInstanceQuaternary = __state;
+  __state.RegisterForm.validateFields(function (dataValue?: DynamicValue) {
     if (!dataValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var muidRecordSecondary: Record<string, DynamicValue> = {
@@ -511,7 +511,7 @@ function AddNodeId() {
   });
 }
 function deleteRecord(optionValue, inputValue) {
-  var componentInstanceQuinary = sfcVm,
+  var componentInstanceQuinary = __state,
     uuidRecordSecondary: Record<string, DynamicValue> = {
       uuid: optionValue,
       muid: inputValue
@@ -521,11 +521,11 @@ function deleteRecord(optionValue, inputValue) {
   });
 }
 function onBlackCLK() {
-  sfcVm.$router.push("/DeviceModel/RestFulModel");
+  __state.$router.push("/DeviceModel/RestFulModel");
 }
 function alarmCharge(resultValue) {
-  sfcVm.alarmStatus = parseInt(resultValue);
-  var componentInstanceSenary = sfcVm;
+  __state.alarmStatus = parseInt(resultValue);
+  var componentInstanceSenary = __state;
   __nextTick(function () {
     componentInstanceSenary.RegisterForm.setFieldsValue({
       AlarmLevel: "0"
@@ -533,9 +533,9 @@ function alarmCharge(resultValue) {
   });
 }
 function recordCharge(selectedValue) {
-  sfcVm.recordStatus = parseInt(selectedValue);
+  __state.recordStatus = parseInt(selectedValue);
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get isEdit() {return isEdit.value;},
   set isEdit(v: DynamicValue) {isEdit.value = v;},
   get pagination() {return pagination.value;},
@@ -591,33 +591,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 isEdit.value = false;
 pagination.value = {
   pageSize: 15,
@@ -632,50 +606,50 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 selectDataTableUuid.value = [];
 rowSelection.value = {
-  onSelect: sfcVm.onDataTableSelect,
-  onSelectAll: sfcVm.onDataTableSelectAll
+  onSelect: __state.onDataTableSelect,
+  onSelectAll: __state.onDataTableSelectAll
 };
 RegisterVisible.value = false;
 editVisible.value = false;
 messageShowLoad.value = false;
 RegisterMessageShowLoad.value = false;
 registerGroupColumns.value = [{
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDName"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDName"),
   scopedSlots: {
     customRender: "name",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDName")
+    title: __state.$t("dataModel.opcuaModel.NodeIDName")
   },
   width: "15%",
   dataIndex: "name"
 }, {
-  slotName: sfcVm.$t("dataModel.RESTFulData.NodeIDPath"),
+  slotName: __state.$t("dataModel.RESTFulData.NodeIDPath"),
   scopedSlots: {
     customRender: "uuid",
-    title: sfcVm.$t("dataModel.RESTFulData.NodeIDPath")
+    title: __state.$t("dataModel.RESTFulData.NodeIDPath")
   },
   width: "20%",
   align: "left",
   dataIndex: "uuid"
 }, {
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDDataType"),
   scopedSlots: {
     customRender: "NodeIDDataType",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType")
+    title: __state.$t("dataModel.opcuaModel.NodeIDDataType")
   },
   width: "10%",
   align: "center",
   dataIndex: "type"
 }, {
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
   scopedSlots: {
     customRender: "NodeIDAccessLevel",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+    title: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel")
   },
   width: "15%",
   align: "center",
   dataIndex: "auth"
 }, {
-  title: sfcVm.$t("dataModel.modelTableOpt"),
+  title: __state.$t("dataModel.modelTableOpt"),
   width: "15%",
   scopedSlots: {
     customRender: "action"
@@ -692,8 +666,8 @@ __onActivated(function () {
 
 });
 (() => {
-  sfcVm.RESTFulDataList();
-  sfcVm.registerGroupListTable = true;
+  __state.RESTFulDataList();
+  __state.registerGroupListTable = true;
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/device/RestfulData.css"></style>

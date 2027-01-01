@@ -1,6 +1,6 @@
 <template>
 
-<a-card>
+<a-card class="view-menu-manager">
   <div class="mm-head">
     <div class="mm-title">
       {{ ui.title }}</div>
@@ -154,10 +154,10 @@ const halfKeys = __ref(undefined);
 const catalogNodes = __ref(undefined);
 const dirty = __ref(undefined);
 const totalNodes = __computed(function () {
-  return sfcVm.catalogNodes;
+  return __state.catalogNodes;
 });
 function initCurrentProject() {
-  var componentInstance = sfcVm,
+  var componentInstance = __state,
     selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
     selectedValueSecondary = computedValue.get("ProjectName") || "";
   componentInstance.projectUuid = selectedValue;
@@ -187,10 +187,10 @@ function initCurrentProject() {
   });
 }
 function reload() {
-  sfcVm.initCurrentProject();
+  __state.initCurrentProject();
 }
 function loadConfig(fieldValueSecondary) {
-  var componentInstanceSecondary = sfcVm;
+  var componentInstanceSecondary = __state;
   componentInstanceSecondary.loading = true;
   systemApi.projectMenuGet({
     ProjectUuid: fieldValueSecondary
@@ -213,7 +213,7 @@ function loadConfig(fieldValueSecondary) {
   });
 }
 function buildTree(itemValue, currentValue) {
-  var componentInstanceTertiary = sfcVm,
+  var componentInstanceTertiary = __state,
     numericValue = 0,
     handleAction = function (fieldValue?: DynamicValue, entryValue?: DynamicValue) {
       return (fieldValue || []).map(function (entryItemQuaternary?: DynamicValue) {
@@ -238,35 +238,35 @@ function menuLabel(dataValue, optionValue) {
   var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
     textValue = "";
   try {
-    textValue = sfcVm.$t(loadMenuStorageValue);
+    textValue = __state.$t(loadMenuStorageValue);
   } catch (currentValueSecondary: DynamicValue) {
     textValue = "";
   }
   return textValue && textValue !== loadMenuStorageValue ? textValue : optionValue;
 }
 function onCheck(inputValue, halfCheckedKeysValue) {
-  sfcVm.checkedKeys = inputValue || [];
-  sfcVm.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
-  sfcVm.dirty = true;
+  __state.checkedKeys = inputValue || [];
+  __state.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
+  __state.dirty = true;
 }
 function collectLeaves(resultValue, pushValue) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   return (resultValue || []).forEach(function (entryItemQuinary?: DynamicValue) {
     entryItemQuinary.children && entryItemQuinary.children.length ? componentInstanceQuaternary.collectLeaves(entryItemQuinary.children, pushValue) : entryItemQuinary.key && pushValue.push(entryItemQuinary.key);
   }), pushValue;
 }
 function selectAll() {
-  sfcVm.checkedKeys = sfcVm.collectLeaves(sfcVm.treeData, []);
-  sfcVm.halfKeys = [];
-  sfcVm.dirty = true;
+  __state.checkedKeys = __state.collectLeaves(__state.treeData, []);
+  __state.halfKeys = [];
+  __state.dirty = true;
 }
 function unselectAll() {
-  sfcVm.checkedKeys = [];
-  sfcVm.halfKeys = [];
-  sfcVm.dirty = true;
+  __state.checkedKeys = [];
+  __state.halfKeys = [];
+  __state.dirty = true;
 }
 function clearAll() {
-  var componentInstanceQuinary = sfcVm;
+  var componentInstanceQuinary = __state;
   componentInstanceQuinary.projectUuid && (componentInstanceQuinary.saving = true, systemApi.projectMenuSave({
     ProjectUuid: componentInstanceQuinary.projectUuid,
     Menus: []
@@ -279,7 +279,7 @@ function clearAll() {
   }));
 }
 function save() {
-  var componentInstanceSenary = sfcVm;
+  var componentInstanceSenary = __state;
   if (componentInstanceSenary.projectUuid) {
     componentInstanceSenary.saving = true;
     var derivedListSecondary = componentInstanceSenary.checkedKeys.concat(componentInstanceSenary.halfKeys).filter(function (entryItemSenary?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue) {
@@ -297,7 +297,7 @@ function save() {
     });
   }
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get ui() {return ui.value;},
   set ui(v: DynamicValue) {ui.value = v;},
   get projectUuid() {return projectUuid.value;},
@@ -335,33 +335,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 ui.value = cNRecord.CN;
 projectUuid.value = "";
 projectName.value = "";
@@ -374,9 +348,9 @@ halfKeys.value = [];
 catalogNodes.value = 0;
 dirty.value = false;
 (() => {
-  var normalizedText = (sfcVm.$store.state.setting.lang || "CN").toUpperCase();
-  sfcVm.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
-  sfcVm.initCurrentProject();
+  var normalizedText = (__state.$store.state.setting.lang || "CN").toUpperCase();
+  __state.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
+  __state.initCurrentProject();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/system/MenuManager.css"></style>

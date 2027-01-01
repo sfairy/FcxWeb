@@ -1,6 +1,6 @@
 // API —— user 业务域（原始 PascalCase 路由契约）
 import type { DynamicValue } from "@/types/dynamic";
-import request from "@/api/services/Request";
+import request from "@/api/client";
 export function userLogin(payloadData?: DynamicValue) {
   return request({
     url: "/login",

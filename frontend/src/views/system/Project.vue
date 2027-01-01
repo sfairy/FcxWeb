@@ -1,21 +1,21 @@
 <template>
 
-<project-layout>
+<project-layout class="view-project">
   <a-row>
-    <a-col style="padding: 0px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
-      <a-card class="project-list" style="padding: 0px; min-height: 400px" :loading="loading" :bordered="false" :title="$t('project.MyProject')">
+    <a-col class="u-padding-0px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
+      <a-card class="project-list u-padding-0px-min-height-400px" :loading="loading" :bordered="false" :title="$t('project.MyProject')">
         <template #extra><a >
-          <a-button style="width: 132px; height: 30px; font-size: 15px; font-weight: 500" type="primary" @click="openAddProject">
+          <a-button class="u-width-132px-height-30px-font-size-15px-font-weight-500" type="primary" @click="openAddProject">
             {{ $t('project.AddProject') }}</a-button>
-            <a-button style="width: 132px; height: 30px; font-size: 15px; margin-left: 20px; font-weight: 500" type="primary" :loading="importingProject" @click="selectImportProject">
+            <a-button class="u-width-132px-height-30px-font-size-15px-margin-left-20px-font-weight-500" type="primary" :loading="importingProject" @click="selectImportProject">
               {{ $t('project.ImportProject') }}</a-button>
-              <input style="display: none" type="file" accept=".proj" ref="__ref_projectImportInput" @change="ImportProject"/>
+              <input class="u-display-none" type="file" accept=".proj" ref="__ref_projectImportInput" @change="ImportProject"/>
             </a></template>
             <a-row>
               <template v-if="projects.length>0">
                 <div>
                   <template :key="index" v-for="(item, index) in projects">
-                    <a-col style="padding-left: 10px; padding-right: 10px" :xl="12" >
+                    <a-col class="u-padding-left-10px-padding-right-10px" :xl="12" >
                       <a-card class="project-card" :hoverable="true" :bordered="true" @click="GoProject(item.ProjectInfo.uuid)">
                         <a-card-meta>
                           <template #title><div class="projectTitle" >
@@ -81,7 +81,7 @@
                                                           <template #title>
                                                             {{ $t('project.DelProject') }}</template>
                                                             <button type="danger" @click.stop="delProject($event,item.ProjectInfo)">
-                                                              <AppIcon style="color: #ff4d4f" name="delete">
+                                                              <AppIcon class="u-color-ff4d4f" name="delete">
                                                               </AppIcon>
                                                             </button>
                                                           </a-tooltip>
@@ -102,7 +102,7 @@
                                               </template>
                                             </a-row>
                                           </a-card>
-                                          <a-card style="margin-top: 20px" :bordered="true" :title="$t('project.ProjectHelp')">
+                                          <a-card class="u-margin-top-20px" :bordered="true" :title="$t('project.ProjectHelp')">
                                             <a-steps type="navigation" :current="4" direction="horizontal">
                                               <a-step status="finish">
                                                 <template #title>
@@ -151,7 +151,7 @@
                                                                     </a-input>
                                                                   </a-form-item>
                                                                   <a-form-item :name="'ProjectIndustry'" :rules="[{required:true,message:$t('project.ProjectIndustry')}]" :label="$t('project.ProjectIndustry')">
-                                                                    <a-select v-model:value="AddModelForm.model['ProjectIndustry']" style="width: 100%; height: 100%" :getPopupContainer="function(value){return value.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" >
+                                                                    <a-select class="u-width-100pct-height-100pct" v-model:value="AddModelForm.model['ProjectIndustry']" :getPopupContainer="function(value){return value.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" >
                                                                       <template :key="item.value" v-for="item in Industry">
                                                                         <a-select-option :value="item.value" >
                                                                           {{ $t(item.label) }}</a-select-option>
@@ -173,9 +173,9 @@
                                                                     </div>
                                                                     <a-checkbox v-model:checked="exportOptions.includeHistory">
                                                                       {{ $t('project.ExportIncludeHistory') }}</a-checkbox>
-                                                                      <a-checkbox style="display: block; margin-top: 12px; margin-left: 0" v-model:checked="exportOptions.includeAlarms">
+                                                                      <a-checkbox class="u-display-block-margin-top-12px-margin-left-0" v-model:checked="exportOptions.includeAlarms">
                                                                         {{ $t('project.ExportIncludeAlarms') }}</a-checkbox>
-                                                                        <a-checkbox style="display: block; margin-top: 12px; margin-left: 0" v-model:checked="exportOptions.includeJournals">
+                                                                        <a-checkbox class="u-display-block-margin-top-12px-margin-left-0" v-model:checked="exportOptions.includeJournals">
                                                                           {{ $t('project.ExportIncludeJournals') }}</a-checkbox>
                                                                         </a-modal>
                                                                       </project-layout>
@@ -190,15 +190,15 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as request from "@/api/services/ViewApi";
 import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import md5 from "js-md5";
 import * as projectApi from "@/api/services/ProjectApi";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "Project" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -229,7 +229,7 @@ const Industry = __ref(undefined);
 const projectVisible = __ref(undefined);
 const projects = __ref(undefined);
 const SystemDynamicUrl = __computed(function () {
-  return sfcVm.$store.state.setting.SystemDynamicUrl;
+  return __state.$store.state.setting.SystemDynamicUrl;
 });
 function getI18nUserName(currentValue) {
   var itemRecord: Record<string, DynamicValue> = {
@@ -238,29 +238,29 @@ function getI18nUserName(currentValue) {
     "Super Administrator": "project.SuperAdmin",
     "Super Admin": "project.SuperAdmin"
   };
-  return itemRecord[currentValue] ? sfcVm.$t(itemRecord[currentValue]) : currentValue;
+  return itemRecord[currentValue] ? __state.$t(itemRecord[currentValue]) : currentValue;
 }
 function openAddProject() {
-  var componentInstance = sfcVm;
-  sfcVm.projectVisible = true;
-  sfcVm.isEditStatus = 0;
-  sfcVm.editProjectUUid = "";
-  sfcVm.textAreValue = "";
+  var componentInstance = __state;
+  __state.projectVisible = true;
+  __state.isEditStatus = 0;
+  __state.editProjectUUid = "";
+  __state.textAreValue = "";
   __nextTick(function () {
     componentInstance.AddModelForm.resetFields();
   });
 }
 function selectImportProject() {
-  sfcVm.$refs.projectImportInput && (sfcVm.$refs.projectImportInput.value = "", sfcVm.$refs.projectImportInput.click());
+  __state.$refs.projectImportInput && (__state.$refs.projectImportInput.value = "", __state.$refs.projectImportInput.click());
 }
 function ImportProject(event) {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     selectedValue = event.target.files && event.target.files[0];
   if (selectedValue) {
     if (/\.proj$/i.test(selectedValue.name)) {
       var formData = new FormData();
       formData.append("file", selectedValue);
-      sfcVm.importingProject = true;
+      __state.importingProject = true;
       projectApi.importProject(formData).then(function (response?: DynamicValue) {
         response.data && response.data.code === 0 ? (__message.success(componentInstanceSecondary.$t("project.ImportProject") + " success", 3), componentInstanceSecondary.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
       }).catch(function () {
@@ -268,20 +268,20 @@ function ImportProject(event) {
       }).finally(function () {
         componentInstanceSecondary.importingProject = false;
       });
-    } else __message.error(sfcVm.$t("project.ImportProject") + " failed");
+    } else __message.error(__state.$t("project.ImportProject") + " failed");
   }
 }
 function GoProject(fieldValue) {
   request.setAuthToken({
     token: fieldValue
   }, request.authModes.AUTH1);
-  sfcVm.$router.push("/dashboard");
+  __state.$router.push("/dashboard");
 }
 function editProject(entryValue, recordItem) {
-  sfcVm.projectVisible = true;
-  sfcVm.isEditStatus = 1;
-  var componentInstanceTertiary = sfcVm;
-  sfcVm.editProjectUUid = recordItem.uuid;
+  __state.projectVisible = true;
+  __state.isEditStatus = 1;
+  var componentInstanceTertiary = __state;
+  __state.editProjectUUid = recordItem.uuid;
   __nextTick(function () {
     componentInstanceTertiary.textAreValue = recordItem.description;
     componentInstanceTertiary.AddModelForm.setFieldsValue({
@@ -292,41 +292,41 @@ function editProject(entryValue, recordItem) {
   });
 }
 function openExportProject(dataValue, optionValue) {
-  sfcVm.exportProjectItem = optionValue;
-  sfcVm.exportOptions = {
+  __state.exportProjectItem = optionValue;
+  __state.exportOptions = {
     password: "",
     includeHistory: true,
     includeAlarms: true,
     includeJournals: true
   };
-  sfcVm.exportVisible = true;
+  __state.exportVisible = true;
 }
 function closeExportProject() {
-  sfcVm.exportVisible = false;
-  sfcVm.exportProjectItem = null;
+  __state.exportVisible = false;
+  __state.exportProjectItem = null;
 }
 function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var exportProjectItemValue = sfcVm.exportProjectItem;
+  var exportProjectItemValue = __state.exportProjectItem;
   if (exportProjectItemValue) {
-    if (sfcVm.exportOptions.password) {
-      var componentInstanceQuaternary = sfcVm,
+    if (__state.exportOptions.password) {
+      var componentInstanceQuaternary = __state,
         uuidRecord: Record<string, DynamicValue> = {
           uuid: exportProjectItemValue.uuid,
-          password: computedValue(sfcVm.exportOptions.password),
-          includeHistory: sfcVm.exportOptions.includeHistory,
-          includeAlarms: sfcVm.exportOptions.includeAlarms,
-          includeJournals: sfcVm.exportOptions.includeJournals
+          password: computedValue(__state.exportOptions.password),
+          includeHistory: __state.exportOptions.includeHistory,
+          includeAlarms: __state.exportOptions.includeAlarms,
+          includeJournals: __state.exportOptions.includeJournals
         };
-      sfcVm.exportingProject = true;
+      __state.exportingProject = true;
       __message.loading({
         content: "Loading...",
         key: textValue,
         duration: 0
       });
       projectApi.exportProject(uuidRecord).then(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-        var resolvedValue = runAsync(getAsyncRuntime().mark(function resolveValue(responseSecondary?: DynamicValue) {
+        var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(responseSecondary?: DynamicValue) {
           var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-          return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+          return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
             for (;;) switch (prevValue.prev = prevValue.next) {
               case 0:
                 if (!(responseSecondary.data && responseSecondary.data.type && responseSecondary.data.type.indexOf("application/json") > -1)) {
@@ -384,7 +384,7 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
           }, resolveValue);
         }));
         return function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-          return resolvedValue.apply(sfcVm, arguments as DynamicValue);
+          return resolvedValue.apply(__state, arguments as DynamicValue);
         };
       }()).catch(function () {
         __message.error({
@@ -395,11 +395,11 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
       }).finally(function () {
         componentInstanceQuaternary.exportingProject = false;
       });
-    } else __message.warning(sfcVm.$t("project.ExportPasswordRequired"), 3);
+    } else __message.warning(__state.$t("project.ExportPasswordRequired"), 3);
   }
 }
 function delProject(resultValue, recordData) {
-  var componentInstanceQuinary = sfcVm;
+  var componentInstanceQuinary = __state;
   __confirm({
     title: recordData.name,
     content: componentInstanceQuinary.$t("project.DelProjectTips"),
@@ -426,13 +426,13 @@ function delProject(resultValue, recordData) {
   });
 }
 function doAddProject(cellValue) {
-  sfcVm.isEditStatus == 0 ? sfcVm.addProjectModel(cellValue) : sfcVm.editProjectModel(cellValue);
+  __state.isEditStatus == 0 ? __state.addProjectModel(cellValue) : __state.editProjectModel(cellValue);
 }
 function editProjectModel(eventInfo) {
-  var componentInstanceSenary = sfcVm,
-    componentInstanceSeptenary = sfcVm;
+  var componentInstanceSenary = __state,
+    componentInstanceSeptenary = __state;
   eventInfo.preventDefault();
-  sfcVm.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
+  __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
       componentInstanceSeptenary.OptLoading = true;
       var uuidRecordTertiary: Record<string, DynamicValue> = {
@@ -451,10 +451,10 @@ function editProjectModel(eventInfo) {
   });
 }
 function addProjectModel(eventPayload) {
-  var componentInstanceOctonary = sfcVm,
-    componentInstanceNonary = sfcVm;
+  var componentInstanceOctonary = __state,
+    componentInstanceNonary = __state;
   eventPayload.preventDefault();
-  sfcVm.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
+  __state.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
     if (!payloadValue) {
       componentInstanceNonary.OptLoading = true;
       var entityRecord: Record<string, DynamicValue> = {
@@ -470,9 +470,9 @@ function addProjectModel(eventPayload) {
   });
 }
 function GetProjectList() {
-  var componentInstanceDenary = sfcVm;
+  var componentInstanceDenary = __state;
   componentInstanceDenary.loading = true;
-  sfcVm.projects = [];
+  __state.projects = [];
   projectApi.getProjectList().then(function (responseSenary?: DynamicValue) {
     componentInstanceDenary.loading = false;
     responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceDenary.projects = [] : componentInstanceDenary.projects = responseSenary.data.list);
@@ -481,9 +481,9 @@ function GetProjectList() {
   });
 }
 function formatDate(itemValue) {
-  return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get importingProject() {return importingProject.value;},
@@ -531,33 +531,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "projectImportInput": __ref_projectImportInput };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 importingProject.value = false;
 exportingProject.value = false;
@@ -601,7 +575,7 @@ Industry.value = [{
 projectVisible.value = false;
 projects.value = [];
 (() => {
-  sfcVm.GetProjectList();
+  __state.GetProjectList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/system/Project.css"></style>

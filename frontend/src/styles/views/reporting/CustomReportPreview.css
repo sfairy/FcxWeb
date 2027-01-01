@@ -1,6 +1,4 @@
-/* 页面样式：frontend/src/views/reporting/CustomReportPreview.vue（从 SFC 内联 <style> 分离） */
-
-/* @style-block: 1 */
+/* 页面样式：frontend/src/views/reporting/CustomReportPreview.vue（从 SFC 内联 \3c style> 分离） */
 .report-preview {
   min-height: calc(100vh - 120px);
   padding: 0 12px 12px;
@@ -235,16 +233,16 @@
   font-size: 12px;
   line-height: 18px;
 }
-.preview-aggregate-control > .ant-select {
+.view-custom-report-preview .preview-aggregate-control > .ant-select {
   width: 100%;
 }
-.preview-aggregate-control
+.view-custom-report-preview .preview-aggregate-control
   > .ant-select
   .ant-select-selector--single {
   height: 32px;
   line-height: 30px;
 }
-.preview-aggregate-control
+.view-custom-report-preview .preview-aggregate-control
   > .ant-select
   .ant-select-selector__rendered {
   line-height: 30px;
@@ -325,4 +323,25 @@
   .print-workbook-table tfoot {
     display: table-footer-group;
   }
+}
+
+.report-sheet {
+  grid-template-columns: var(--report-grid-cols);
+  grid-template-rows: var(--report-grid-rows);
+}
+.report-cell {
+  grid-column: var(--report-cell-col);
+  grid-row: var(--report-cell-row);
+  font-size: var(--report-cell-font-size);
+  text-align: var(--report-cell-align);
+  font-weight: var(--report-cell-weight);
+  color: var(--report-cell-color);
+  background: var(--report-cell-bg);
+}
+.view-custom-report-preview .preview-table th {
+  width: var(--col-width);
+  text-align: var(--cell-align);
+}
+.view-custom-report-preview .preview-table td {
+  text-align: var(--cell-align);
 }

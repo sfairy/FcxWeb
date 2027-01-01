@@ -2,7 +2,7 @@
 // Extracted shared module 95ad
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 function iec61850ModelAdd2(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.IEC61850MODELADD, request.httpMethods.POST, itemValue);
 }

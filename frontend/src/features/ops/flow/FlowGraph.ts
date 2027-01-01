@@ -125,7 +125,7 @@ export function clearGraphSelection(this: DynamicValue, _extraArg1?: DynamicValu
   this.selectedNode = null;
   this.selectedEdge = null;
   this.nodeActionStyle = {
-    visibility: "hidden"
+    "--node-action-visibility": "hidden"
   };
 }
 export function getGraphSelectedCell(this: DynamicValue, fieldValueNonary?: DynamicValue) {

@@ -1,6 +1,6 @@
 <template>
 
-<a-modal :title="$t('customReport.runtimeTitle')" :footer="null" width="min(920px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model:open="visible">
+<a-modal class="view-report-template-content" :title="$t('customReport.runtimeTitle')" :footer="null" width="min(920px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model:open="visible">
   <a-tabs size="small" v-model:activeKey="activeTab">
     <a-tab-pane :tab="$t('customReport.runtimeTabEvents')" key="events">
       <div class="panel-toolbar">
@@ -17,7 +17,7 @@
               </a-switch>
             </template>
             <template #actions="slotScope, slotData">
-              <span style="display: inline-flex; gap: 8px; align-items: center">
+              <span class="u-display-inlinenegflex-gap-8px-align-items-center">
                 <a-button type="link" icon="edit" @click="editEvent(slotData)">
                   {{ $t('customReport.edit') }}</a-button>
                   <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="removeEvent(slotData)">
@@ -34,7 +34,7 @@
                   {{ $t('customReport.runtimeRunsCount',{total:runsPagination.total}) }}
                 </span>
                 <div class="panel-actions">
-                  <a-select style="width: 95px" v-model:value="runFormat">
+                  <a-select class="u-width-95px" v-model:value="runFormat">
                     <template :key="item" v-for="item in supportedFormats">
                       <a-select-option :value="item" >
                         {{ item.toUpperCase() }}</a-select-option>
@@ -133,12 +133,12 @@
                                                         </template>
                                                         <template v-else>
                                                           <template v-if="'number'===String(item.type||'').toLowerCase()">
-                                                            <a-input-number style="width: 100%" v-model:value="runParameterValues[item.name]">
+                                                            <a-input-number class="u-width-100pct" v-model:value="runParameterValues[item.name]">
                                                             </a-input-number>
                                                           </template>
                                                           <template v-else>
                                                             <template v-if="['date','datetime'].includes(String(item.type||'').toLowerCase())">
-                                                              <a-date-picker style="width: 100%" :show-time="'datetime'===item.type" :value-format="'datetime'===item.type?'YYYY-MM-DD HH:mm:ss':'YYYY-MM-DD'" v-model:value="runParameterValues[item.name]">
+                                                              <a-date-picker class="u-width-100pct" :show-time="'datetime'===item.type" :value-format="'datetime'===item.type?'YYYY-MM-DD HH:mm:ss':'YYYY-MM-DD'" v-model:value="runParameterValues[item.name]">
                                                               </a-date-picker>
                                                             </template>
                                                             <template v-else>
@@ -241,7 +241,7 @@
                                                                             <template v-else>
                                                                               <template v-if="'interval'===scheduleMode">
                                                                                 <a-form-item :label="$t('customReport.runtimeIntervalSeconds')">
-                                                                                  <a-input-number style="width: 100%" :min="1" :max="31536000" v-model:value="eventDraft.intervalSeconds">
+                                                                                  <a-input-number class="u-width-100pct" :min="1" :max="31536000" v-model:value="eventDraft.intervalSeconds">
                                                                                   </a-input-number>
                                                                                 </a-form-item>
                                                                               </template>
@@ -433,7 +433,7 @@
 </template>
 
 <script setup lang="ts">
-import { useReportingReportTemplateContentLogic } from "@/composables/legacy/reporting/ReportTemplateContentLogic";
+import { useReportingReportTemplateContentLogic } from "@/features/reporting/runtime/ReportTemplateContentLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -442,16 +442,15 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { typeOfValue } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as reportscheduleMod from "@/features/reporting/runtime/ReportSchedule";
-import * as reportruntimeserviceMod from "@/features/reporting/runtime/ReportRuntimeService";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CustomReportRuntimePanel" });
 const __emitDecl = defineEmits([]);
-const { __getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, visible, activeTab, templateUuid, templateName, events, runs, retention, eventsLoading, runsLoading, retentionSaving, eventVisible, eventSaving, editingEvent, executing, runFormat, runParametersText, runParameterVisible, runParameterDefinitions, runParameterValues, supportedFormats, requestGeneration, fillTargetPath, eventPeriodOffset, eventTogglingUuid, jsonHelpVisible, jsonHelpTarget, runsPagination, archiveDirs, archiveParent, archiveDirsLoading, scheduleMode, scheduleTime, scheduleWeekdays, scheduleMonthDay, eventFormats, eventDraft, weekdayOptions, eventColumns, runColumns, jsonHelpExampleText, timeZoneOptions, open, loadRunParameters, loadEvents, loadRuns, loadRetention, loadArchiveDirs, changeArchivePath, changeRunsPage, openEvent, editEvent, parseSchedule, scheduleLabel, buildSchedule, saveEvent, toggleEvent, removeEvent, retry, download, execute, saveRetention, runColor, runText, friendlyError, openJsonHelp, parameterTypeText, parameterOptionsText, parameterDefault, parameterExampleValue, __state, __refsList, __refs, __i18nProxy, sfcVm } = useReportingReportTemplateContentLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, visible, activeTab, templateUuid, templateName, events, runs, retention, eventsLoading, runsLoading, retentionSaving, eventVisible, eventSaving, editingEvent, executing, runFormat, runParametersText, runParameterVisible, runParameterDefinitions, runParameterValues, supportedFormats, requestGeneration, fillTargetPath, eventPeriodOffset, eventTogglingUuid, jsonHelpVisible, jsonHelpTarget, runsPagination, archiveDirs, archiveParent, archiveDirsLoading, scheduleMode, scheduleTime, scheduleWeekdays, scheduleMonthDay, eventFormats, eventDraft, weekdayOptions, eventColumns, runColumns, jsonHelpExampleText, timeZoneOptions, open, loadRunParameters, loadEvents, loadRuns, loadRetention, loadArchiveDirs, changeArchivePath, changeRunsPage, openEvent, editEvent, parseSchedule, scheduleLabel, buildSchedule, saveEvent, toggleEvent, removeEvent, retry, download, execute, saveRetention, runColor, runText, friendlyError, openJsonHelp, parameterTypeText, parameterOptionsText, parameterDefault, parameterExampleValue, __refsList, __refs, __i18nProxy, __state} = useReportingReportTemplateContentLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/reporting/ReportTemplateContent.css"></style>

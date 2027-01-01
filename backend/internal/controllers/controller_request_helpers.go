@@ -8,11 +8,12 @@ import (
 
 	"github.com/beego/beego/v2/server/web"
 
+	"fcxweb/backend/internal/controllers/dispatch"
 	"fcxweb/backend/internal/middleware"
 )
 
 func controllerProjectUUID(controller *web.Controller) string {
-	return (&actionRequest{currentValue: controller}).projectUUID()
+	return dispatch.ParseRequest(controller).ProjectUUID()
 }
 
 func controllerDecodeBody(controller *web.Controller, target interface{}) error {
@@ -34,7 +35,7 @@ func (COMLIController *COMLIController) projectUUID() string {
 }
 
 func (COMLIController *COMLIController) respond(payloadData interface{}) {
-	respondOK(&COMLIController.Controller, payloadData)
+	dispatch.RespondOK(&COMLIController.Controller, payloadData)
 }
 
 func (DataRecipeController *DataRecipeController) projectUUID() string {
@@ -42,11 +43,11 @@ func (DataRecipeController *DataRecipeController) projectUUID() string {
 }
 
 func (DataRecipeController *DataRecipeController) respond(payloadData interface{}) {
-	respondOK(&DataRecipeController.Controller, payloadData)
+	dispatch.RespondOK(&DataRecipeController.Controller, payloadData)
 }
 
 func (DataRecipeController *DataRecipeController) actor() string {
-	return (&actionRequest{currentValue: &DataRecipeController.Controller}).userUUID()
+	return dispatch.ParseRequest(&DataRecipeController.Controller).UserUUID()
 }
 
 func (DataRecipeController *DataRecipeController) decode(target interface{}) error {
@@ -74,7 +75,7 @@ func (EthernetIPController *EthernetIPController) projectUUID() string {
 }
 
 func (EthernetIPController *EthernetIPController) respond(payloadData interface{}) {
-	respondOK(&EthernetIPController.Controller, payloadData)
+	dispatch.RespondOK(&EthernetIPController.Controller, payloadData)
 }
 
 func (FinsController *FinsController) projectUUID() string {
@@ -82,7 +83,7 @@ func (FinsController *FinsController) projectUUID() string {
 }
 
 func (FinsController *FinsController) respond(payloadData interface{}) {
-	respondOK(&FinsController.Controller, payloadData)
+	dispatch.RespondOK(&FinsController.Controller, payloadData)
 }
 
 func (FlowController *FlowController) projectUUID() string {
@@ -90,7 +91,7 @@ func (FlowController *FlowController) projectUUID() string {
 }
 
 func (FlowController *FlowController) respond(payloadData interface{}) {
-	respondOK(&FlowController.Controller, payloadData)
+	dispatch.RespondOK(&FlowController.Controller, payloadData)
 }
 
 func (FlowController *FlowController) decode(target interface{}) error {
@@ -102,7 +103,7 @@ func (SL651Controller *SL651Controller) projectUUID() string {
 }
 
 func (SL651Controller *SL651Controller) respond(payloadData interface{}) {
-	respondOK(&SL651Controller.Controller, payloadData)
+	dispatch.RespondOK(&SL651Controller.Controller, payloadData)
 }
 
 func (WebComponentController *WebComponentController) projectUUID() string {
@@ -147,11 +148,11 @@ func (MaintenanceController *MaintenanceController) body() map[string]interface{
 }
 
 func (MaintenanceController *MaintenanceController) success(payloadData interface{}) {
-	respondOK(&MaintenanceController.Controller, payloadData)
+	dispatch.RespondOK(&MaintenanceController.Controller, payloadData)
 }
 
 func (MaintenanceController *MaintenanceController) failure(message string) {
-	respondErr(&MaintenanceController.Controller, message)
+	dispatch.RespondErr(&MaintenanceController.Controller, message)
 }
 
 // finsPackageRealDataType 将 FINS 点位数据类型归一化为对外类型名。

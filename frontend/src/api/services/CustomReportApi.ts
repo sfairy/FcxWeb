@@ -2,7 +2,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import { mergeRecords } from "@/utils/common/collection"; // Recovered webpack module 41b1 from chunk-f30b4c2c.
 // Extracted shared module 41b1
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 function customReportTemplates(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.CUSTOMREPORTLIST, request.httpMethods.GET, {});
 }

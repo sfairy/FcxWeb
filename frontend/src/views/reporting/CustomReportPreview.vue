@@ -1,6 +1,6 @@
 <template>
 
-<div class="report-preview">
+<div class="report-preview view-custom-report-preview">
   <div class="preview-toolbar">
     <a-button icon="arrow-left" @click="$router.push('/CustomReport')">
       {{ $t('customReport.back') }}</a-button>
@@ -198,7 +198,7 @@
                                                                                       <thead>
                                                                                         <tr>
                                                                                           <template :key="item.id" v-for="item in detailColumns">
-                                                                                            <th :style="{width:''.concat(item.width,'px'),textAlign:item.align}" >
+                                                                                            <th :style="{ '--col-width': item.width + 'px', '--cell-align': item.align }" >
                                                                                               {{ item.label||item.field }}</th>
                                                                                             </template>
                                                                                           </tr>
@@ -207,7 +207,7 @@
                                                                                           <template :key="item._row" v-for="item in tableRows">
                                                                                             <tr >
                                                                                               <template :key="''.concat(item._row,'-').concat(item.id)" v-for="item in detailColumns">
-                                                                                                <td :style="{textAlign:item.align}" >
+                                                                                                <td :style="{ '--cell-align': item.align }" >
                                                                                                   {{ formatValue(item[item.field]) }}</td>
                                                                                                 </template>
                                                                                               </tr>
@@ -297,7 +297,8 @@ import * as spreadsheetFormulaEngine from "@/utils/modules/SpreadsheetFormulaEng
 import * as formulaParser from "@/utils/modules/FormulaParser";
 import * as reportqueryMod from "@/features/reporting/shared/ReportQuery";
 import * as reportexportMod from "@/features/reporting/shared/ReportExport";
-import * as reportruntimeserviceMod from "@/features/reporting/runtime/ReportRuntimeService";
+import * as reportRuntimeQuery from "@/features/reporting/runtime/runtimeQuery";
+import * as reportRuntimePreview from "@/features/reporting/runtime/preview";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CustomReportPreview" });
 const __emitDecl = defineEmits([]);
@@ -343,27 +344,27 @@ const queryDialogSnapshot = __ref(undefined);
 const query = __ref(undefined);
 const parameters = __ref(undefined);
 const queryDirty = __computed(function() {
-return sfcVm.dataLoaded && sfcVm.resultSignature !== JSON.stringify([sfcVm.query, sfcVm.parameters]);
+return __state.dataLoaded && __state.resultSignature !== JSON.stringify([__state.query, __state.parameters]);
 });
 const canOutput = __computed(function() {
-return sfcVm.dataLoaded && !sfcVm.loading && !sfcVm.queryError && !sfcVm.queryDirty && !sfcVm.exporting;
+return __state.dataLoaded && !__state.loading && !__state.queryError && !__state.queryDirty && !__state.exporting;
 });
 const queryStatus = __computed(function() {
-if (sfcVm.loading) return sfcVm.$t("customReport.previewQuerying");
-if (sfcVm.queryError) return sfcVm.$t("customReport.previewQueryFailed");
-if (!sfcVm.dataLoaded) return sfcVm.$t("customReport.previewNotQueried");
-var selectedValueCandidate = sfcVm.queryTruncated ? sfcVm.$t("customReport.previewLoadedPartial") : sfcVm.$t("customReport.previewLoadedComplete"),
-  derivedList = "".concat(selectedValueCandidate, "：").concat(sfcVm.tableRows.length, " ").concat(sfcVm.$t("customReport.previewRows"));
-return sfcVm.sourceRows > sfcVm.tableRows.length && (derivedList += "，".concat(sfcVm.$t("customReport.previewFromSource"), " ").concat(sfcVm.sourceRows, " ").concat(sfcVm.$t("customReport.previewRecords"))), derivedList;
+if (__state.loading) return __state.$t("customReport.previewQuerying");
+if (__state.queryError) return __state.$t("customReport.previewQueryFailed");
+if (!__state.dataLoaded) return __state.$t("customReport.previewNotQueried");
+var selectedValueCandidate = __state.queryTruncated ? __state.$t("customReport.previewLoadedPartial") : __state.$t("customReport.previewLoadedComplete"),
+  derivedList = "".concat(selectedValueCandidate, "：").concat(__state.tableRows.length, " ").concat(__state.$t("customReport.previewRows"));
+return __state.sourceRows > __state.tableRows.length && (derivedList += "，".concat(__state.$t("customReport.previewFromSource"), " ").concat(__state.sourceRows, " ").concat(__state.$t("customReport.previewRecords"))), derivedList;
 });
 const numericFields = __computed(function() {
-return sfcVm.fields.filter(function (entryItemSenary?: DynamicValue) {
+return __state.fields.filter(function (entryItemSenary?: DynamicValue) {
   return ["number", "numeric", "integer", "float"].includes(String(entryItemSenary.type).toLowerCase());
 });
 });
 const parameterDefinitions = __computed(function() {
-var componentInstance = sfcVm,
-  selectedValueCaptured = sfcVm.schema.parameters || sfcVm.schema.parameterDefinitions || [];
+var componentInstance = __state,
+  selectedValueCaptured = __state.schema.parameters || __state.schema.parameterDefinitions || [];
 return Array.isArray(selectedValueCaptured) ? selectedValueCaptured.filter(function (entryItemSeptenary?: DynamicValue) {
   return entryItemSeptenary && entryItemSeptenary.name;
 }).map(function (entryItemOctonary?: DynamicValue) {
@@ -384,56 +385,56 @@ return Array.isArray(selectedValueCaptured) ? selectedValueCaptured.filter(funct
 }) : [];
 });
 const fields = __computed(function() {
-return Array.isArray(sfcVm.schema.datasetFields) ? sfcVm.schema.datasetFields : sfcVm.fieldCatalog.length ? sfcVm.fieldCatalog : sfcVm.schema.bindings && sfcVm.schema.bindings.fields || [];
+return Array.isArray(__state.schema.datasetFields) ? __state.schema.datasetFields : __state.fieldCatalog.length ? __state.fieldCatalog : __state.schema.bindings && __state.schema.bindings.fields || [];
 });
 const isBandSchema = __computed(function() {
-return Number(sfcVm.schema.version) >= 2 && !(!sfcVm.schema.bands || !sfcVm.schema.bands.detail);
+return Number(__state.schema.version) >= 2 && !(!__state.schema.bands || !__state.schema.bands.detail);
 });
 const isUniverSchema = __computed(function() {
-return "univer" === sfcVm.schema.editor && !!sfcVm.schema.workbook;
+return "univer" === __state.schema.editor && !!__state.schema.workbook;
 });
 const publishedMode = __computed(function() {
-return "published" === sfcVm.$route.query.mode;
+return "published" === __state.$route.query.mode;
 });
 const layoutDirty = __computed(function() {
-if (!sfcVm.runtimeLayoutSnapshot || !sfcVm.runtimeLayoutBaseline) return false;
+if (!__state.runtimeLayoutSnapshot || !__state.runtimeLayoutBaseline) return false;
 try {
-  return JSON.stringify(sfcVm.runtimeLayoutSnapshot) !== sfcVm.runtimeLayoutBaseline;
+  return JSON.stringify(__state.runtimeLayoutSnapshot) !== __state.runtimeLayoutBaseline;
 } catch (currentValueSecondary: DynamicValue) {
   return true;
 }
 });
 const isExternalDataset = __computed(function() {
-return String(sfcVm.dataset || "").startsWith("external:");
+return String(__state.dataset || "").startsWith("external:");
 });
 const header = __computed(function() {
 return mergeRecords(mergeRecords({}, {
   title: "",
   subtitle: ""
-}), sfcVm.schema.bands && sfcVm.schema.bands.pageHeader || {});
+}), __state.schema.bands && __state.schema.bands.pageHeader || {});
 });
 const footer = __computed(function() {
 return mergeRecords(mergeRecords({}, {
   text: ""
-}), sfcVm.schema.bands && sfcVm.schema.bands.pageFooter || {});
+}), __state.schema.bands && __state.schema.bands.pageFooter || {});
 });
 const detailColumns = __computed(function() {
-return sfcVm.isBandSchema && ((sfcVm.schema.bands || {}).detail || {}).columns || [];
+return __state.isBandSchema && ((__state.schema.bands || {}).detail || {}).columns || [];
 });
 const staticCells = __computed(function() {
-return (sfcVm.schema.cells || []).filter(function (entryItemDenary?: DynamicValue) {
+return (__state.schema.cells || []).filter(function (entryItemDenary?: DynamicValue) {
   return "field" !== entryItemDenary.type;
 });
 });
 const sheetStyle = __computed(function() {
-var selectedValueCombined = sfcVm.schema.page || {};
+var selectedValueCombined = __state.schema.page || {};
 return {
-  gridTemplateColumns: "repeat(".concat(selectedValueCombined.columns || 12, ", ").concat(selectedValueCombined.colWidth || 120, "px)"),
-  gridTemplateRows: "repeat(".concat(selectedValueCombined.rows || 22, ", ").concat(selectedValueCombined.rowHeight || 28, "px)")
+  "--report-grid-cols": "repeat(".concat(selectedValueCombined.columns || 12, ", ").concat(selectedValueCombined.colWidth || 120, "px)"),
+  "--report-grid-rows": "repeat(".concat(selectedValueCombined.rows || 22, ", ").concat(selectedValueCombined.rowHeight || 28, "px)")
 };
 });
 const legacyColumns = __computed(function() {
-return (sfcVm.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicValue) {
+return (__state.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicValue) {
   return "field" === entryItemAuxiliary.type && entryItemAuxiliary.field;
 }).sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
   return leftItem.col - leftItemSecondary.col;
@@ -446,72 +447,72 @@ return (sfcVm.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicV
 });
 });
 const univerPreview = __computed(function() {
-return sfcVm.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(sfcVm.runtimeSchema(), sfcVm.tableRows) : {
+return __state.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(__state.runtimeSchema(), __state.tableRows) : {
   rows: [],
   columnCount: 0
 };
 });
 const exportMatrix = __computed(function() {
-var componentInstanceSecondary = sfcVm;
-return sfcVm.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(sfcVm.runtimeSchema(), sfcVm.tableRows) : sfcVm.isBandSchema ? [[sfcVm.header.title || sfcVm.report.name || ""], sfcVm.detailColumns.map(function (entryItemBackup?: DynamicValue) {
+var componentInstanceSecondary = __state;
+return __state.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(__state.runtimeSchema(), __state.tableRows) : __state.isBandSchema ? [[__state.header.title || __state.report.name || ""], __state.detailColumns.map(function (entryItemBackup?: DynamicValue) {
   return entryItemBackup.label || entryItemBackup.field;
-})].concat(toArray(sfcVm.tableRows.map(function (entryItemCached?: DynamicValue) {
+})].concat(toArray(__state.tableRows.map(function (entryItemCached?: DynamicValue) {
   return componentInstanceSecondary.detailColumns.map(function (entryItemCandidate?: DynamicValue) {
     return entryItemCached[entryItemCandidate.field];
   });
-}))) : [[sfcVm.report.name || ""], sfcVm.legacyColumns.map(function (entryItemCaptured?: DynamicValue) {
+}))) : [[__state.report.name || ""], __state.legacyColumns.map(function (entryItemCaptured?: DynamicValue) {
   return entryItemCaptured.title;
-})].concat(toArray(sfcVm.tableRows.map(function (entryItemCombined?: DynamicValue) {
+})].concat(toArray(__state.tableRows.map(function (entryItemCombined?: DynamicValue) {
   return componentInstanceSecondary.legacyColumns.map(function (entryItemCompact?: DynamicValue) {
     return entryItemCombined[entryItemCompact.dataIndex];
   });
 })));
 });
 function loadReport() {
-return reportruntimeserviceMod.loadReport.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimeQuery.loadReport.apply(__state, arguments as DynamicValue);
 }
 function normaliseParameterOptions(mapValue) {
-return reportqueryMod.normaliseParameterOptions.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.normaliseParameterOptions.apply(__state, arguments as DynamicValue);
 }
 function initialiseParameters(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportqueryMod.initialiseParameters.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.initialiseParameters.apply(__state, arguments as DynamicValue);
 }
 function parameterizedQuery() {
-return reportqueryMod.parameterizedQuery.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.parameterizedQuery.apply(__state, arguments as DynamicValue);
 }
 function openQueryDialog() {
-return reportqueryMod.openQueryDialog.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.openQueryDialog.apply(__state, arguments as DynamicValue);
 }
 function cancelQueryDialog() {
-return reportqueryMod.cancelQueryDialog.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.cancelQueryDialog.apply(__state, arguments as DynamicValue);
 }
 function applyQueryDialog() {
-return reportqueryMod.applyQueryDialog.apply(sfcVm, arguments as DynamicValue);
+return reportqueryMod.applyQueryDialog.apply(__state, arguments as DynamicValue);
 }
 function destroyUniverPreview() {
-return reportruntimeserviceMod.destroyUniverPreview.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimePreview.destroyUniverPreview.apply(__state, arguments as DynamicValue);
 }
 function mountUniverPreview() {
-return reportruntimeserviceMod.mountUniverPreview.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimePreview.mountUniverPreview.apply(__state, arguments as DynamicValue);
 }
 function cellStyle(colValue) {
 return {
-  gridColumn: (colValue.col || 0) + 1,
-  gridRow: (colValue.row || 0) + 1,
-  fontSize: "".concat(colValue.fontSize || 13, "px"),
-  textAlign: colValue.align || "left",
-  fontWeight: colValue.bold ? 700 : 400,
-  color: colValue.color || "#262626",
-  background: colValue.background || "#fff"
+  "--report-cell-col": String((colValue.col || 0) + 1),
+  "--report-cell-row": String((colValue.row || 0) + 1),
+  "--report-cell-font-size": "".concat(colValue.fontSize || 13, "px"),
+  "--report-cell-align": colValue.align || "left",
+  "--report-cell-weight": colValue.bold ? "700" : "400",
+  "--report-cell-color": colValue.color || "#262626",
+  "--report-cell-bg": colValue.background || "#fff"
 };
 }
 function renderCell(recordItem) {
-return "formula" === recordItem.type ? sfcVm.evaluate(recordItem.expression) : recordItem.text || "";
+return "formula" === recordItem.type ? __state.evaluate(recordItem.expression) : recordItem.text || "";
 }
 function evaluate(fieldValueSenary) {
-var componentInstanceSeptenary = sfcVm;
-return fieldValueSenary ? formulaParser.evaluateFormulaExpression(fieldValueSenary, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(sfcVm.tableRows, Number(sfcVm.schema.bindings && sfcVm.schema.bindings.detailRow) || 2, {
-  identityFields: [(sfcVm.schema.datasetOptions || {}).externalDataColumn]
+var componentInstanceSeptenary = __state;
+return fieldValueSenary ? formulaParser.evaluateFormulaExpression(fieldValueSenary, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(__state.tableRows, Number(__state.schema.bindings && __state.schema.bindings.detailRow) || 2, {
+  identityFields: [(__state.schema.datasetOptions || {}).externalDataColumn]
 })), {}, {
   getName: function (fieldValueSeptenary?: DynamicValue) {
     var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(fieldValueSeptenary || ""));
@@ -533,53 +534,53 @@ function formatValue(toLocaleStringValue) {
 return null == toLocaleStringValue || "" === toLocaleStringValue ? "-" : "object" === typeOfValue(toLocaleStringValue) ? toLocaleStringValue instanceof Date ? toLocaleStringValue.toLocaleString() : JSON.stringify(toLocaleStringValue) : String(toLocaleStringValue);
 }
 function toggleRuntimeEditing() {
-return reportruntimeserviceMod.toggleRuntimeEditing.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimePreview.toggleRuntimeEditing.apply(__state, arguments as DynamicValue);
 }
 function captureRuntimeLayout() {
-return reportruntimeserviceMod.captureRuntimeLayout.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimePreview.captureRuntimeLayout.apply(__state, arguments as DynamicValue);
 }
 function saveRuntimeLayout() {
-return reportruntimeserviceMod.saveRuntimeLayout.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimePreview.saveRuntimeLayout.apply(__state, arguments as DynamicValue);
 }
 function handleExportMenu(recordData) {
-return reportexportMod.handleExportMenu.apply(sfcVm, arguments as DynamicValue);
+return reportexportMod.handleExportMenu.apply(__state, arguments as DynamicValue);
 }
 function runtimeSchema() {
-if (!sfcVm.isUniverSchema) return mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
-  parameterValues: mergeRecords({}, sfcVm.parameters)
+if (!__state.isUniverSchema) return mergeRecords(mergeRecords({}, __state.schema), {}, {
+  parameterValues: mergeRecords({}, __state.parameters)
 });
-var selectedValueContextual = sfcVm.univerPreviewEditor && "function" == typeof sfcVm.univerPreviewEditor.getWorkbook ? sfcVm.univerPreviewEditor.getWorkbook() : null,
-  selectedValueCurrent = selectedValueContextual && "function" == typeof selectedValueContextual.save ? selectedValueContextual.save() : sfcVm.runtimeWorkbook;
-return selectedValueCurrent ? mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
-  parameterValues: mergeRecords({}, sfcVm.parameters),
+var selectedValueContextual = __state.univerPreviewEditor && "function" == typeof __state.univerPreviewEditor.getWorkbook ? __state.univerPreviewEditor.getWorkbook() : null,
+  selectedValueCurrent = selectedValueContextual && "function" == typeof selectedValueContextual.save ? selectedValueContextual.save() : __state.runtimeWorkbook;
+return selectedValueCurrent ? mergeRecords(mergeRecords({}, __state.schema), {}, {
+  parameterValues: mergeRecords({}, __state.parameters),
   workbook: selectedValueCurrent,
   previewExpanded: true
-}) : mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
-  parameterValues: mergeRecords({}, sfcVm.parameters)
+}) : mergeRecords(mergeRecords({}, __state.schema), {}, {
+  parameterValues: mergeRecords({}, __state.parameters)
 });
 }
 function loadData() {
-return reportruntimeserviceMod.loadData.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimeQuery.loadData.apply(__state, arguments as DynamicValue);
 }
 function scheduleRefresh() {
-return reportruntimeserviceMod.scheduleRefresh.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimeQuery.scheduleRefresh.apply(__state, arguments as DynamicValue);
 }
 function clearRefreshTimer() {
-return reportruntimeserviceMod.clearRefreshTimer.apply(sfcVm, arguments as DynamicValue);
+return reportRuntimeQuery.clearRefreshTimer.apply(__state, arguments as DynamicValue);
 }
 function downloadText(fieldValueOctonary, fieldValueNonary, fieldValueDenary) {
-return reportexportMod.downloadText.apply(sfcVm, arguments as DynamicValue);
+return reportexportMod.downloadText.apply(__state, arguments as DynamicValue);
 }
 function exportMatrixForText() {
-return reportexportMod.exportMatrixForText.apply(sfcVm, arguments as DynamicValue);
+return reportexportMod.exportMatrixForText.apply(__state, arguments as DynamicValue);
 }
 function exportReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportexportMod.exportReport.apply(sfcVm, arguments as DynamicValue);
+return reportexportMod.exportReport.apply(__state, arguments as DynamicValue);
 }
 function printReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportexportMod.printReport.apply(sfcVm, arguments as DynamicValue);
+return reportexportMod.printReport.apply(__state, arguments as DynamicValue);
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get report() { return report.value; },
   set report(v: DynamicValue) { report.value = v; },
   get schema() { return schema.value; },
@@ -691,33 +692,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "univerPreviewContainer": __ref_univerPreviewContainer, "univerPreviewOverlay": __ref_univerPreviewOverlay };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 report.value = ({});
 schema.value = ({});
 fieldCatalog.value = ([]);
@@ -759,24 +734,24 @@ query.value = ({
   sampleIntervalSeconds: 0
 });
 parameters.value = ({});
-__watch(() => __getPath(sfcVm, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-sfcVm.loadReport();
+__watch(() => __getPath(__state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+__state.loadReport();
 });
-__watch(() => __getPath(sfcVm, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-sfcVm.loadReport();
+__watch(() => __getPath(__state, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+__state.loadReport();
 });
 __onMounted(function() {
-sfcVm.loadReport();
+__state.loadReport();
 });
 __onActivated(function() {
-sfcVm.reportLoaded && sfcVm.loadReport();
+__state.reportLoaded && __state.loadReport();
 });
 __onBeforeUnmount(function() {
-sfcVm.reportLoadGeneration += 1;
-sfcVm.dataGeneration += 1;
-sfcVm.clearRefreshTimer();
-sfcVm.destroyUniverPreview();
+__state.reportLoadGeneration += 1;
+__state.dataGeneration += 1;
+__state.clearRefreshTimer();
+__state.destroyUniverPreview();
 });
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/reporting/CustomReportPreview.css"></style>

@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/beego/beego/v2/server/web"
 
@@ -14,18 +13,6 @@ import (
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/service"
 )
-
-// WriteSystemJournal 写系统级日志（journal_type=1 系统）
-func WriteSystemJournal(operator, content string) {
-	systemJournal := &models.SystemJournal{
-		Content:     content,
-		Time:        time.Now(),
-		JournalType: 1,
-		Operator:    operator,
-		UserName:    operator,
-	}
-	_ = service.WriteJournalModel(systemJournal)
-}
 
 // extractImageURL 从文本中提取第一个图片 URL（http(s) 图片链接）
 func extractImageURL(text string) string {

@@ -1,13 +1,13 @@
 <template>
 
-<a-card>
+<a-card class="view-restful-model">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="addModel">
       {{ $t('dataModel.RESTFulData.AddModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="key" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #no="slotScope, slotData, slotPosition">
@@ -48,22 +48,22 @@
                         </template>
                         <template #action="slotScope, slotData">
                           <div>
-                            <router-link style="color: #13C2C2" to="" @click="GoToEdit(slotData)">
+                            <router-link class="u-color-13c2c2" to="" @click="GoToEdit(slotData)">
                               <AppIcon name="edit">
                               </AppIcon>
                               {{ $t('dataModel.modelDetail') }}</router-link>
                               |
-                              <router-link style="color: darkorange" :to="'/DeviceModel/RestFulData/'.concat(slotData.key)">
+                              <router-link class="u-color-darkorange" :to="'/DeviceModel/RestFulData/'.concat(slotData.key)">
                                 <AppIcon name="unordered-list">
                                 </AppIcon>
                                 {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
                                 |
                                 <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
-                                  <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                  <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                   </AppIcon></template>
                                   <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                   </AppIcon>
-                                  <a style="color: #eb2f96">
+                                  <a class="u-color-eb2f96">
                                     {{ $t('dataModel.delete') }}</a>
                                   </a-popconfirm>
                                 </div>
@@ -72,7 +72,7 @@
                           </a-spin>
                           <a-modal :title="IsEdit?$t('dataModel.RESTFulData.EditModel'):$t('dataModel.RESTFulData.AddModel')" v-model:open="AddVisible" @ok="onAddSubmit">
                             <a-form ref="__form_ref_RESTFulForm" :model="RESTFulForm.model"  :label-col="{span:6}" :wrapper-col="{span:15}">
-                              <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                              <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                               </a-alert>
                               <a-form-item :name="'name'" :rules="[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]" :label="$t('dataModel.RESTFulData.ModelName')">
                                 <a-input v-model:value="RESTFulForm.model['name']" autocomplete="autocomplete" >
@@ -141,11 +141,11 @@ const selectedRows = __ref(undefined);
 const textAreValue = __ref(undefined);
 const error = __ref(undefined);
 function addModel() {
-  sfcVm.AddVisible = true;
-  sfcVm.IsEdit = false;
-  sfcVm.EditUuid = "";
-  sfcVm.textAreValue = "";
-  sfcVm.RESTFulForm.setFieldsValue({
+  __state.AddVisible = true;
+  __state.IsEdit = false;
+  __state.EditUuid = "";
+  __state.textAreValue = "";
+  __state.RESTFulForm.setFieldsValue({
     name: "",
     description: "",
     configurationModel: "",
@@ -153,9 +153,9 @@ function addModel() {
   });
 }
 function GoToEdit(recordItem) {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   componentInstance.AddVisible = true;
-  "" != recordItem.configUid && sfcVm.GetDisplayPage(recordItem.configUid);
+  "" != recordItem.configUid && __state.GetDisplayPage(recordItem.configUid);
   setTimeout(function () {
     componentInstance.IsEdit = true;
     componentInstance.EditUuid = recordItem.key;
@@ -172,7 +172,7 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = sfcVm;
+    componentInstanceSecondary = __state;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response?: DynamicValue) {
     if (componentInstanceSecondary.displayPageList = [], response.data.code == 0) {
       var layerValue = response.data.layer;
@@ -188,8 +188,8 @@ function GetDisplayPage(itemValue) {
   });
 }
 function getConfigurationModel() {
-  sfcVm.configurationModel = [];
-  var componentInstanceTertiary = sfcVm;
+  __state.configurationModel = [];
+  var componentInstanceTertiary = __state;
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (responseSecondary?: DynamicValue) {
@@ -206,10 +206,10 @@ function getConfigurationModel() {
   });
 }
 function onAddSubmit(event) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   event.preventDefault();
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.IsEdit ? sfcVm.RESTFulForm.validateFields(function (currentValue?: DynamicValue) {
+  var componentInstanceQuinary = __state;
+  __state.IsEdit ? __state.RESTFulForm.validateFields(function (currentValue?: DynamicValue) {
     if (!currentValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var uuidRecord: Record<string, DynamicValue> = {
@@ -232,7 +232,7 @@ function onAddSubmit(event) {
         __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     }
-  }) : sfcVm.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
+  }) : __state.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       componentInstanceQuaternary.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
@@ -255,13 +255,13 @@ function onAddSubmit(event) {
   });
 }
 function refresh() {
-  sfcVm.refIconLoading = true;
-  sfcVm.getModelList();
+  __state.refIconLoading = true;
+  __state.getModelList();
 }
 function getModelList() {
-  sfcVm.dataSource = [];
-  var componentInstanceSenary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  __state.dataSource = [];
+  var componentInstanceSenary = __state;
+  __state.messageShowLoad = true;
   restfulApi.getrestfulModelList({
     type: 5
   }).then(function (responseQuinary?: DynamicValue) {
@@ -287,7 +287,7 @@ function deleteRecord(entryValue) {
   var uuidRecordSecondary: Record<string, DynamicValue> = {
       uuid: entryValue
     },
-    componentInstanceSeptenary = sfcVm;
+    componentInstanceSeptenary = __state;
   restfulApi.delrestfulModel(uuidRecordSecondary).then(function (responseSenary?: DynamicValue) {
     responseSenary.data.code == 200 ? (componentInstanceSeptenary.dataSource = componentInstanceSeptenary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== entryValue;
@@ -296,7 +296,7 @@ function deleteRecord(entryValue) {
     })) : responseSenary.data.code == 2004 && __message.error(componentInstanceSeptenary.$t("dataModel.modelBand"));
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get AddVisible() {return AddVisible.value;},
@@ -337,33 +337,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true
@@ -415,13 +389,13 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getModelList());
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && (__state.dataSource = [], __state.getModelList());
+  __state._hasBeenActivated = true;
 });
 (() => {
-  sfcVm.getConfigurationModel();
-  sfcVm.dataSource = [];
-  sfcVm.getModelList();
+  __state.getConfigurationModel();
+  __state.dataSource = [];
+  __state.getModelList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/device/RestfulModel.css"></style>

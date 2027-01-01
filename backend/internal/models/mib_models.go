@@ -15,6 +15,7 @@
 package models
 
 import (
+	"fcxweb/backend/internal/utils/randutil"
 	"strings"
 )
 
@@ -390,7 +391,7 @@ func MibObjectsToPoints(muid, mibName string, objs []MibObject) []*SnmpDevicesDa
 		out = append(out, &SnmpDevicesDataModel{
 			Name:     pointsValue.Name,
 			OID:      pointsValue.OID,
-			Uuid:     RandString(16),
+			Uuid:     randutil.RandString(16),
 			Auth:     "read_only",
 			OidType:  module,
 			Muid:     muid,

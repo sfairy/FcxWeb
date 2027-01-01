@@ -1,13 +1,13 @@
 <template>
 
-<a-card>
+<a-card class="view-data-interface">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
       {{ $t('dataModel.newModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="InterfaceName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #InterfaceType="slotScope">
@@ -60,24 +60,24 @@
                         </template>
                         <template #action="slotScope, slotData">
                           <div>
-                            <a style="color: #13C2C2" @click="GoToEdit(slotData)">
+                            <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
                               <AppIcon name="edit">
                               </AppIcon>
                               {{ $t('dataModel.modelDetail') }}</a>
                               |
                               <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.InterfaceUuid,slotData.InterfaceType)">
-                                <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                 </AppIcon></template>
                                 <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                 </AppIcon>
-                                <a style="color: #eb2f96">
+                                <a class="u-color-eb2f96">
                                   {{ $t('dataModel.delete') }}</a>
                                 </a-popconfirm>
                               </div>
                             </template>
                           </a-table>
                         </a-spin>
-                        <a-drawer :title="isEdit?$t('ISMDataInterface.editData'):$t('ISMDataInterface.addData')" :width="800" :open="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                        <a-drawer :title="isEdit?$t('ISMDataInterface.editData'):$t('ISMDataInterface.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                           <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                             <a-row :gutter="16">
                               <a-col :span="8">
@@ -200,7 +200,7 @@
                                             </a-row>
                                           </template>
                                           <template v-if="2==InterfaceType">
-                                            <a-row style="margin-top: 10px" :gutter="16">
+                                            <a-row class="u-margin-top-10px" :gutter="16">
                                               <a-card :title="$t('ISMDataInterface.InterfaceAPIPushCookie')">
                                                 <template #extra><a  @click="addCookie">
                                                   {{ $t('ISMDataInterface.InterfaceAPIPushHeaderAdd') }}</a></template>
@@ -388,13 +388,13 @@
                                                             </a-row>
                                                           </template>
                                                         </a-form>
-                                                        <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                        <div class="drawer-footer-bar">
                                                           <template v-if="!(isEdit)">
-                                                            <a-button :style="{marginRight:'8px'}" type="primary" @click="AddScript()">
+                                                            <a-button class="u-margin-right-8px" type="primary" @click="AddScript()">
                                                               {{ $t('TaskPlan.TaskAdd') }}</a-button>
                                                             </template>
                                                             <template v-if="isEdit">
-                                                              <a-button :style="{marginRight:'8px'}" type="primary" @click="EditScript()">
+                                                              <a-button class="u-margin-right-8px" type="primary" @click="EditScript()">
                                                                 {{ $t('TaskPlan.TaskEdit') }}</a-button>
                                                               </template>
                                                               <a-button @click="onClose">
@@ -406,7 +406,7 @@
 </template>
 
 <script setup lang="ts">
-import { useProtocolDataInterfaceLogic } from "@/composables/legacy/protocol/DataInterfaceLogic";
+import { useProtocolDataInterfaceLogic } from "@/features/protocol/datainterface/DataInterfaceLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -415,16 +415,16 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as modbusApi from "@/api/services/ModbusApi";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
-import * as dateFormat from "@/utils/modules/DateFormat";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "DataInterface" });
 const __emitDecl = defineEmits([]);
-const { __getPath, resolveValue, aResult, resolveValueSecondary, aResultSecondary, resolveValueTertiary, aResultTertiary, resolveValueQuaternary, aResultQuaternary, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, __state, __refsList, __refs, __i18nProxy, sfcVm } = useProtocolDataInterfaceLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, resolveValue, aResult, resolveValueSecondary, aResultSecondary, resolveValueTertiary, aResultTertiary, resolveValueQuaternary, aResultQuaternary, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, __refsList, __refs, __i18nProxy, __state} = useProtocolDataInterfaceLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/protocol/DataInterface.css"></style>

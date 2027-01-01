@@ -1,40 +1,40 @@
 <template>
 
-<a-card>
+<a-card class="view-iec104-data-template">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
       {{ $t('dataModel.newModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="TempleteName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #action="slotScope, slotData">
               <div>
-                <a style="color: #13C2C2" @click="GoToEdit(slotData)">
+                <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
                   <AppIcon name="edit">
                   </AppIcon>
                   {{ $t('dataModel.modelDetail') }}</a>
                   |
-                  <router-link style="color: darkorange" :to="'/DataPush/IEC104TempleteData/'.concat(slotData.TempleteUuid)">
+                  <router-link class="u-color-darkorange" :to="'/DataPush/IEC104TempleteData/'.concat(slotData.TempleteUuid)">
                     <AppIcon name="import">
                     </AppIcon>
                     {{ $t('dataModel.DLT645Model.DataList') }}</router-link>
                     |
                     <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.TempleteUuid)">
-                      <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                      <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                       </AppIcon></template>
                       <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                       </AppIcon>
-                      <a style="color: #eb2f96">
+                      <a class="u-color-eb2f96">
                         {{ $t('dataModel.delete') }}</a>
                       </a-popconfirm>
                     </div>
                   </template>
                 </a-table>
               </a-spin>
-              <a-drawer :title="isEdit?$t('ISMDataTemplete.editData'):$t('ISMDataTemplete.addData')" :width="800" :open="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+              <a-drawer :title="isEdit?$t('ISMDataTemplete.editData'):$t('ISMDataTemplete.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                 <a-form ref="__form_ref_PlanForm" :model="PlanForm.model"  layout="vertical">
                   <a-row :gutter="16">
                     <a-col :span="24">
@@ -53,13 +53,13 @@
                     </a-col>
                   </a-row>
                 </a-form>
-                <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                <div class="drawer-footer-bar">
                   <template v-if="!(isEdit)">
-                    <a-button :style="{marginRight:'8px'}" type="primary" @click="AddScript()">
+                    <a-button class="u-margin-right-8px" type="primary" @click="AddScript()">
                       {{ $t('TaskPlan.TaskAdd') }}</a-button>
                     </template>
                     <template v-if="isEdit">
-                      <a-button :style="{marginRight:'8px'}" type="primary" @click="EditScript()">
+                      <a-button class="u-margin-right-8px" type="primary" @click="EditScript()">
                         {{ $t('TaskPlan.TaskEdit') }}</a-button>
                       </template>
                       <a-button @click="onClose">
@@ -78,9 +78,9 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "DataTemplete" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -110,11 +110,11 @@ const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
 function onClose() {
-  sfcVm.addVisible = false;
+  __state.addVisible = false;
 }
 function GetTempleteList() {
-  var componentInstance = sfcVm;
-  sfcVm.dataSource = [];
+  var componentInstance = __state;
+  __state.dataSource = [];
   dataTemplateApi.getSystemDataTemplete().then(function (response?: DynamicValue) {
     if (componentInstance.refIconLoading = false, response.data.code == 200) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType == 4 && componentInstance.dataSource.push(response.data.list[numericValue]);
@@ -123,8 +123,8 @@ function GetTempleteList() {
   });
 }
 function AddScript() {
-  var componentInstanceSecondary = sfcVm;
-  sfcVm.PlanForm.validateFields(function (currentValue?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  __state.PlanForm.validateFields(function (currentValue?: DynamicValue) {
     if (!currentValue) {
       var templeteNameRecord: Record<string, DynamicValue> = {
         TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
@@ -138,8 +138,8 @@ function AddScript() {
   });
 }
 function EditScript() {
-  var componentInstanceTertiary = sfcVm;
-  sfcVm.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceTertiary = __state;
+  __state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
         Uuid: componentInstanceTertiary.EditUUid,
@@ -155,10 +155,10 @@ function EditScript() {
   });
 }
 function GoToEdit(templeteUuidValue) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   componentInstanceQuaternary.isCharge = false;
-  sfcVm.isEdit = true;
-  sfcVm.addVisible = true;
+  __state.isEdit = true;
+  __state.addVisible = true;
   componentInstanceQuaternary.EditUUid = templeteUuidValue.TempleteUuid;
   componentInstanceQuaternary.CodeContent = templeteUuidValue.TempleteContent;
   setTimeout(function () {
@@ -170,11 +170,11 @@ function GoToEdit(templeteUuidValue) {
   }, 200);
 }
 function refresh() {
-  sfcVm.refIconLoading = true;
-  sfcVm.GetTempleteList();
+  __state.refIconLoading = true;
+  __state.GetTempleteList();
 }
 function deleteRecord(entryValue) {
-  var componentInstanceQuinary = sfcVm,
+  var componentInstanceQuinary = __state,
     templeteUuidRecord: Record<string, DynamicValue> = {
       TempleteUuid: entryValue
     };
@@ -183,9 +183,9 @@ function deleteRecord(entryValue) {
   });
 }
 function formatDate(itemValue) {
-  return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get ScriptType() {return ScriptType.value;},
@@ -233,33 +233,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true
@@ -304,14 +278,14 @@ textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
 __onMounted(function () {
-  sfcVm.GetTempleteList();
+  __state.GetTempleteList();
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && sfcVm.GetTempleteList();
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && __state.GetTempleteList();
+  __state._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/device/Iec104DataTemplate.css"></style>

@@ -1,6 +1,6 @@
 <template>
 
-<a-card class="video-alarm-page">
+<a-card class="video-alarm-page view-video-alarms">
   <div class="video-alarm-filters">
     <a-select class="video-alarm-device-select" show-search="" allow-clear="" mode="multiple" option-filter-prop="children" :placeholder="$t('VideoAlarm.deviceList')" v-model:value="deviceList">
       <template :key="getVideoUuid(item)" v-for="item in videoDevices">
@@ -58,7 +58,7 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
-import moment from "moment";
+import { dayjs } from "@/utils/date";
 import * as videoApi from "@/api/services/VideoApi";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import * as filePathUtils from "@/utils/modules/FilePathUtils";
@@ -68,7 +68,7 @@ import { getLocale as __getLocale } from "@/locales";
 defineOptions({ name: "VideoAlarms" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = moment;
+const computedValue = dayjs;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
@@ -85,15 +85,15 @@ const previewTitle = __ref(undefined);
 const pagination = __ref(undefined);
 const columnDefinitions = __ref(undefined);
 const columns = __computed(function () {
-  var componentInstanceSecondary = sfcVm;
-  return sfcVm.columnDefinitions.map(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  return __state.columnDefinitions.map(function (entryItem?: DynamicValue) {
     return mergeRecords(mergeRecords({}, entryItem), {}, {
       title: componentInstanceSecondary.$t(entryItem.titleKey)
     });
   });
 });
 function loadVideoDevices() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   videoApi.getVideoList().then(function (response?: DynamicValue) {
     response.data && response.data.code === 0 && (componentInstanceTertiary.videoDevices = response.data.list || []);
   });
@@ -102,16 +102,16 @@ function getVideoUuid(recordItem) {
   return recordItem.Uuid || recordItem.uuid;
 }
 function getVideoName(recordData) {
-  return recordData.Name || recordData.name || sfcVm.getVideoUuid(recordData);
+  return recordData.Name || recordData.name || __state.getVideoUuid(recordData);
 }
 function queryAlarms() {
-  var componentInstanceQuaternary = sfcVm;
-  if (sfcVm.dateRange && sfcVm.dateRange.length === 2) {
-    sfcVm.loading = true;
+  var componentInstanceQuaternary = __state;
+  if (__state.dateRange && __state.dateRange.length === 2) {
+    __state.loading = true;
     var startTimeRecord: Record<string, DynamicValue> = {
-      startTime: sfcVm.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
-      endTime: sfcVm.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
-      deviceList: sfcVm.deviceList
+      startTime: __state.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
+      endTime: __state.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
+      deviceList: __state.deviceList
     };
     dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (responseSecondary?: DynamicValue) {
       responseSecondary.data && responseSecondary.data.code === 0 ? componentInstanceQuaternary.dataSource = responseSecondary.data.list || [] : (componentInstanceQuaternary.dataSource = [], __message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed")));
@@ -121,12 +121,12 @@ function queryAlarms() {
     }).finally(function () {
       componentInstanceQuaternary.loading = false;
     });
-  } else __message.warning(sfcVm.$t("VideoAlarm.selectDate"));
+  } else __message.warning(__state.$t("VideoAlarm.selectDate"));
 }
 function resetQuery() {
-  sfcVm.deviceList = [];
-  sfcVm.dateRange = [computedValue().startOf("day"), computedValue().endOf("day")];
-  sfcVm.queryAlarms();
+  __state.deviceList = [];
+  __state.dateRange = [computedValue().startOf("day"), computedValue().endOf("day")];
+  __state.queryAlarms();
 }
 function formatTime(itemValue) {
   return itemValue ? computedValue(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
@@ -138,7 +138,7 @@ function translateMessage(fieldValue) {
   return i18nMessageUtils.formatLocalizedMessage(fieldValue, __getLocale());
 }
 function alarmLevelText(entryValue) {
-  return sfcVm.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
+  return __state.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
 }
 function alarmLevelColor(dataValue) {
   return ["blue", "blue", "gold", "orange", "red"][Number(dataValue)] || "gold";
@@ -147,17 +147,17 @@ function resolveImageUrl(optionValue) {
   return filePathUtils.normalizeFilePath(optionValue);
 }
 function openPreview(inputValue, deviceNameValue) {
-  sfcVm.previewUrl = sfcVm.resolveImageUrl(inputValue);
-  sfcVm.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(sfcVm.formatTime(deviceNameValue.HappenTime)).trim();
-  sfcVm.previewVisible = true;
+  __state.previewUrl = __state.resolveImageUrl(inputValue);
+  __state.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(__state.formatTime(deviceNameValue.HappenTime)).trim();
+  __state.previewVisible = true;
 }
 function closePreview() {
-  sfcVm.previewVisible = false;
-  sfcVm.previewUrl = "";
+  __state.previewVisible = false;
+  __state.previewUrl = "";
 }
-const __state: Record<string, DynamicValue> = {
-  get moment() {return __data_moment.value;},
-  set moment(v: DynamicValue) {__data_moment.value = v;},
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+  get dayjs() {return __data_moment.value;},
+  set dayjs(v: DynamicValue) {__data_moment.value = v;},
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get dataSource() {return dataSource.value;},
@@ -195,33 +195,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 __data_moment.value = computedValue;
 loading.value = false;
 dataSource.value = [];
@@ -279,8 +253,8 @@ columnDefinitions.value = [{
   width: 150
 }];
 (() => {
-  sfcVm.loadVideoDevices();
-  sfcVm.queryAlarms();
+  __state.loadVideoDevices();
+  __state.queryAlarms();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/video/VideoAlarms.css"></style>

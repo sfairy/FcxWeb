@@ -8,6 +8,7 @@ package models
 
 import (
 	"errors"
+	"fcxweb/backend/internal/utils/randutil"
 	"strings"
 
 	"gorm.io/gorm"
@@ -73,7 +74,7 @@ func DisplayModelPageAdd(displayModelLayer *DisplayModelLayer) error {
 		return errors.New("组态页签缺少 model_id")
 	}
 	if strings.TrimSpace(displayModelLayer.PageId) == "" {
-		displayModelLayer.PageId = RandString(16)
+		displayModelLayer.PageId = randutil.RandString(16)
 	}
 	displayModelLayer.IsHome = displayModelPageHomeNo
 	if displayModelLayer.SortOrder == 0 {

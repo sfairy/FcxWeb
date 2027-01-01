@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fcxweb/backend/internal/repository"
+	systemrepo "fcxweb/backend/internal/repository/system"
 )
 
 // ErrCASUserEmpty CAS 返回中无用户名
@@ -51,7 +51,7 @@ func ImportedProjectUsername(base, projectUuid string) string {
 	}
 	usernameName := base
 	for i := 1; i <= 100; i++ {
-		taken, _ := repository.CheckProjectUsername(usernameName, projectUuid)
+		taken, _ := systemrepo.CheckProjectUsername(usernameName, projectUuid)
 		if !taken {
 			return usernameName
 		}

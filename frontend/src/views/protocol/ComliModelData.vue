@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('comli.pointList')">
+<a-card class="view-comli-model-data" :title="$t('comli.pointList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth:role="'add'" @click="open()">
       {{ $t('comli.addPoint') }}</a-button>
@@ -25,7 +25,7 @@
                     </a-popconfirm>
                   </template>
                 </a-table>
-                <a-drawer :open="visible" :title="editing?$t('comli.editPoint'):$t('comli.addPoint')" :width="drawerWidth" :body-style="{paddingBottom:'72px'}" @close="close">
+                <a-drawer :open="visible" :title="editing?$t('comli.editPoint'):$t('comli.addPoint')" :width="drawerWidth" root-class-name="drawer-body-bottom-72" @close="close">
                   <a-form layout="vertical">
                     <a-row :gutter="16">
                       <a-col :xs="24" :sm="12">
@@ -256,8 +256,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as comliApi from "@/api/services/ComliApi";
 import type { DynamicValue } from "@/types/dynamic";
@@ -300,35 +300,35 @@ const alarmStatus = __ref(undefined);
 const recordStatus = __ref(undefined);
 const drawerWidth = __ref(undefined);
 const availableTypes = __computed(function () {
-  return sfcVm.form.area === 0 ? ["BIT"] : ["INT16", "UINT16", "INT32", "UINT32", "INT64", "UINT64", "FLOAT", "DOUBLE", "BIT", "STRING"];
+  return __state.form.area === 0 ? ["BIT"] : ["INT16", "UINT16", "INT32", "UINT32", "INT64", "UINT64", "FLOAT", "DOUBLE", "BIT", "STRING"];
 });
 const numericType = __computed(function () {
-  return !["BIT", "STRING"].includes(sfcVm.form.type);
+  return !["BIT", "STRING"].includes(__state.form.type);
 });
 const endianOptions = __computed(function () {
-  return ["INT32", "UINT32", "FLOAT"].includes(sfcVm.form.type) ? ["LL", "LB", "BB", "BL"] : ["L", "B"];
+  return ["INT32", "UINT32", "FLOAT"].includes(__state.form.type) ? ["LL", "LB", "BB", "BL"] : ["L", "B"];
 });
 const columns = __computed(function () {
   return [{
-    title: sfcVm.$t("comli.name"),
+    title: __state.$t("comli.name"),
     dataIndex: "name"
   }, {
-    title: sfcVm.$t("comli.address"),
+    title: __state.$t("comli.address"),
     key: "address",
     scopedSlots: {
       customRender: "address"
     }
   }, {
-    title: sfcVm.$t("comli.dataType"),
+    title: __state.$t("comli.dataType"),
     dataIndex: "type"
   }, {
-    title: sfcVm.$t("comli.auth"),
+    title: __state.$t("comli.auth"),
     dataIndex: "auth",
     scopedSlots: {
       customRender: "auth"
     }
   }, {
-    title: sfcVm.$t("comli.action"),
+    title: __state.$t("comli.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -345,13 +345,13 @@ function requiredNumber(trimValueSecondary) {
   return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
 }
 function resize() {
-  sfcVm.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
+  __state.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
 }
 function load() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIDataList({
@@ -379,47 +379,47 @@ function load() {
 }
 function open(alarmValue) {
   var selectedValue = alarmValue || {};
-  sfcVm.editing = Boolean(alarmValue);
-  sfcVm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  sfcVm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
-  sfcVm.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
-    station: sfcVm.integerOrDefault(selectedValue.station, entityRecord.station),
-    area: sfcVm.integerOrDefault(selectedValue.area, entityRecord.area),
-    address: sfcVm.integerOrDefault(selectedValue.address, entityRecord.address),
-    bit: sfcVm.integerOrDefault(selectedValue.bit, entityRecord.bit),
+  __state.editing = Boolean(alarmValue);
+  __state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  __state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  __state.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
+    station: __state.integerOrDefault(selectedValue.station, entityRecord.station),
+    area: __state.integerOrDefault(selectedValue.area, entityRecord.area),
+    address: __state.integerOrDefault(selectedValue.address, entityRecord.address),
+    bit: __state.integerOrDefault(selectedValue.bit, entityRecord.bit),
     type: String(selectedValue.type || entityRecord.type).toUpperCase(),
     endian: String(selectedValue.endian || ""),
-    stringLength: sfcVm.integerOrDefault(selectedValue.stringLength, entityRecord.stringLength),
+    stringLength: __state.integerOrDefault(selectedValue.stringLength, entityRecord.stringLength),
     stringMode: String(selectedValue.stringMode || entityRecord.stringMode).toUpperCase(),
     auth: String(selectedValue.auth || entityRecord.auth),
     unit: String(selectedValue.unit || ""),
     conversionExpression: String(selectedValue.conversionExpression || ""),
-    alarmLevel: sfcVm.integerOrDefault(selectedValue.alarmLevel, 0),
+    alarmLevel: __state.integerOrDefault(selectedValue.alarmLevel, 0),
     AlarmMessage: String(selectedValue.AlarmMessage || ""),
     AlarmClearMessage: String(selectedValue.AlarmClearMessage || ""),
-    RecordType: sfcVm.integerOrDefault(selectedValue.RecordType, 0),
-    recordInterval: sfcVm.integerOrDefault(selectedValue.recordInterval, 0),
+    RecordType: __state.integerOrDefault(selectedValue.RecordType, 0),
+    recordInterval: __state.integerOrDefault(selectedValue.recordInterval, 0),
     RecordDataCharge: String(selectedValue.RecordDataCharge || ""),
     Description: String(selectedValue.Description || "")
   });
-  sfcVm.form.area === 0 && (sfcVm.form.type = "BIT");
-  sfcVm.form.area === 1 && "BIT" === sfcVm.form.type && (sfcVm.form.auth = "ReadOnly");
-  sfcVm.visible = true;
+  __state.form.area === 0 && (__state.form.type = "BIT");
+  __state.form.area === 1 && "BIT" === __state.form.type && (__state.form.auth = "ReadOnly");
+  __state.visible = true;
 }
 function close() {
-  sfcVm.submitting || (sfcVm.visible = false);
+  __state.submitting || (__state.visible = false);
 }
 function back() {
-  sfcVm.$router.push("/DeviceModel/COMLIModel");
+  __state.$router.push("/DeviceModel/COMLIModel");
 }
 function areaChanged(fieldValueSecondary) {
-  fieldValueSecondary === 0 ? (sfcVm.form.type = "BIT", sfcVm.form.bit = 0, sfcVm.form.endian = "", sfcVm.form.conversionExpression = "") : sfcVm.availableTypes.includes(sfcVm.form.type) ? "BIT" === sfcVm.form.type && (sfcVm.form.auth = "ReadOnly") : (sfcVm.form.type = "INT16", sfcVm.form.endian = "L");
+  fieldValueSecondary === 0 ? (__state.form.type = "BIT", __state.form.bit = 0, __state.form.endian = "", __state.form.conversionExpression = "") : __state.availableTypes.includes(__state.form.type) ? "BIT" === __state.form.type && (__state.form.auth = "ReadOnly") : (__state.form.type = "INT16", __state.form.endian = "L");
 }
 function typeChanged(currentValue) {
-  "BIT" === currentValue ? (sfcVm.form.endian = "", sfcVm.form.conversionExpression = "", sfcVm.form.area === 1 && (sfcVm.form.auth = "ReadOnly")) : "STRING" === currentValue ? (sfcVm.form.endian = "", sfcVm.form.conversionExpression = "", sfcVm.form.stringMode = sfcVm.form.stringMode || "L") : sfcVm.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentValue) ? "LL" : "L";
+  "BIT" === currentValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === currentValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentValue) ? "LL" : "L";
 }
 function authText(fieldValue) {
-  return sfcVm.$t(({
+  return __state.$t(({
     ReadOnly: "comli.readOnly",
     ReadWrite: "comli.readWrite",
     WriteOnly: "comli.writeOnly"
@@ -430,30 +430,30 @@ function addressText(recordData) {
   return recordData.area === 1 && "BIT" === recordData.type && (derivedList += ".".concat(recordData.bit)), recordData.endian && (derivedList += "#".concat(recordData.endian)), "STRING" === recordData.type && (derivedList += ".".concat(recordData.stringLength).concat(recordData.stringMode)), derivedList;
 }
 function payload() {
-  var selectedValueSecondary = sfcVm.recordStatus ? sfcVm.requiredNumber(sfcVm.form.RecordType) : 0;
+  var selectedValueSecondary = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
   return {
-    name: String(sfcVm.form.name || "").trim(),
-    station: Number(sfcVm.form.station),
-    area: Number(sfcVm.form.area),
-    address: Number(sfcVm.form.address),
-    bit: Number(sfcVm.form.bit || 0),
-    type: sfcVm.form.type,
-    endian: sfcVm.numericType ? sfcVm.form.endian : "",
-    stringLength: "STRING" === sfcVm.form.type ? Number(sfcVm.form.stringLength) : 0,
-    stringMode: "STRING" === sfcVm.form.type ? sfcVm.form.stringMode : "",
-    auth: sfcVm.form.area === 1 && "BIT" === sfcVm.form.type ? "ReadOnly" : sfcVm.form.auth,
-    muid: sfcVm.$route.params.uid,
-    unit: String(sfcVm.form.unit || "").trim(),
-    conversionExpression: sfcVm.numericType ? String(sfcVm.form.conversionExpression || "").trim() : "",
-    alarm: sfcVm.alarmStatus ? 1 : 0,
-    alarmLevel: sfcVm.alarmStatus ? sfcVm.requiredNumber(sfcVm.form.alarmLevel) : 0,
-    AlarmMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmMessage || "").trim() : "",
-    AlarmClearMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmClearMessage || "").trim() : "",
-    record: sfcVm.recordStatus ? 1 : 0,
+    name: String(__state.form.name || "").trim(),
+    station: Number(__state.form.station),
+    area: Number(__state.form.area),
+    address: Number(__state.form.address),
+    bit: Number(__state.form.bit || 0),
+    type: __state.form.type,
+    endian: __state.numericType ? __state.form.endian : "",
+    stringLength: "STRING" === __state.form.type ? Number(__state.form.stringLength) : 0,
+    stringMode: "STRING" === __state.form.type ? __state.form.stringMode : "",
+    auth: __state.form.area === 1 && "BIT" === __state.form.type ? "ReadOnly" : __state.form.auth,
+    muid: __state.$route.params.uid,
+    unit: String(__state.form.unit || "").trim(),
+    conversionExpression: __state.numericType ? String(__state.form.conversionExpression || "").trim() : "",
+    alarm: __state.alarmStatus ? 1 : 0,
+    alarmLevel: __state.alarmStatus ? __state.requiredNumber(__state.form.alarmLevel) : 0,
+    AlarmMessage: __state.alarmStatus ? String(__state.form.AlarmMessage || "").trim() : "",
+    AlarmClearMessage: __state.alarmStatus ? String(__state.form.AlarmClearMessage || "").trim() : "",
+    record: __state.recordStatus ? 1 : 0,
     RecordType: selectedValueSecondary,
-    recordInterval: sfcVm.recordStatus && selectedValueSecondary === 1 ? sfcVm.requiredNumber(sfcVm.form.recordInterval) : 0,
-    RecordDataCharge: sfcVm.recordStatus && [0, 3].includes(selectedValueSecondary) ? String(sfcVm.form.RecordDataCharge || "").trim() : "",
-    Description: String(sfcVm.form.Description || "").trim()
+    recordInterval: __state.recordStatus && selectedValueSecondary === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
+    RecordDataCharge: __state.recordStatus && [0, 3].includes(selectedValueSecondary) ? String(__state.form.RecordDataCharge || "").trim() : "",
+    Description: String(__state.form.Description || "").trim()
   };
 }
 function valid(recordItem) {
@@ -462,15 +462,15 @@ function valid(recordItem) {
   })) return false;
   if (!recordItem.name || !Number.isInteger(recordItem.station) || recordItem.station < 1 || recordItem.station > 247) return false;
   if (![0, 1].includes(recordItem.area) || !Number.isInteger(recordItem.address) || recordItem.address < 0 || recordItem.address > (recordItem.area === 0 ? 16383 : 3071)) return false;
-  if (!sfcVm.availableTypes.includes(recordItem.type) || !["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordItem.auth)) return false;
+  if (!__state.availableTypes.includes(recordItem.type) || !["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordItem.auth)) return false;
   if (recordItem.area === 1 && "BIT" === recordItem.type && (!Number.isInteger(recordItem.bit) || recordItem.bit < 0 || recordItem.bit > 15 || "ReadOnly" !== recordItem.auth)) return false;
-  if (sfcVm.numericType && !sfcVm.endianOptions.includes(recordItem.endian)) return false;
+  if (__state.numericType && !__state.endianOptions.includes(recordItem.endian)) return false;
   if ("STRING" === recordItem.type && (!Number.isInteger(recordItem.stringLength) || recordItem.stringLength < 1 || recordItem.stringLength > 250 || !["H", "L", "D", "E"].includes(recordItem.stringMode))) return false;
   var normalizedText = String(recordItem.conversionExpression || "").trim();
   if (normalizedText) {
     var matchValue = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
       selectedValueTertiary = matchValue ? Number(matchValue[2]) : NaN;
-    if (!sfcVm.numericType || !matchValue || !Number.isFinite(selectedValueTertiary) || "/" === matchValue[1] && selectedValueTertiary === 0 || "*" === matchValue[1] && selectedValueTertiary === 0 && "ReadOnly" !== recordItem.auth) return false;
+    if (!__state.numericType || !matchValue || !Number.isFinite(selectedValueTertiary) || "/" === matchValue[1] && selectedValueTertiary === 0 || "*" === matchValue[1] && selectedValueTertiary === 0 && "ReadOnly" !== recordItem.auth) return false;
   }
   if (recordItem.alarm === 1 && (!Number.isInteger(recordItem.alarmLevel) || recordItem.alarmLevel < 0 || recordItem.alarmLevel > 4 || !recordItem.AlarmMessage)) return false;
   if (recordItem.record === 1) {
@@ -481,10 +481,10 @@ function valid(recordItem) {
   return true;
 }
 function save() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if (currentValueSecondary = componentInstanceSecondary.payload(), componentInstanceSecondary.valid(currentValueSecondary)) {
@@ -523,10 +523,10 @@ function save() {
   }))();
 }
 function remove(entryValue) {
-  var componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+  var componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueSenary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, comliApi.delCOMLIData({
@@ -554,7 +554,7 @@ function remove(entryValue) {
     }, resolveValueTertiary, null, [[0, 12]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -594,33 +594,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
 submitting.value = false;
@@ -630,12 +604,12 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 drawerWidth.value = 720;
 __onBeforeUnmount(function () {
-  window.removeEventListener("resize", sfcVm.resize);
+  window.removeEventListener("resize", __state.resize);
 });
 (() => {
-  sfcVm.resize();
-  window.addEventListener("resize", sfcVm.resize);
-  sfcVm.load();
+  __state.resize();
+  window.addEventListener("resize", __state.resize);
+  __state.load();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/ComliModelData.css"></style>

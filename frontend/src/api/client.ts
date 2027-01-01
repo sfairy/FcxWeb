@@ -1,6 +1,5 @@
 import axios from "axios";
 import type { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
-import { message } from "@/utils/feedback";
 
 export interface RequestOptions extends AxiosRequestConfig {
   timeout?: number;
@@ -47,6 +46,7 @@ const MODES: Record<string, string> = {
   [authModes.AUTH2]: "",
   [authModes.AUTH3]: COOKIE_SHARE
 };
+const AUTH_HEADER_LOWER = "authorization";
 
 function readCookie(name: string): string {
   if (typeof document === "undefined") return "";
@@ -146,12 +146,6 @@ function localRemove(name: string): void {
   }
 }
 
-const service: AxiosInstance = axios.create({
-  baseURL: "",
-  timeout: 30000,
-  withCredentials: true
-});
-
 function resolveMode(mode?: string): AuthMode {
   return mode && MODES[mode] !== undefined ? (mode as AuthMode) : authModes.BEARER;
 }
@@ -213,6 +207,49 @@ export function hasAuthToken(mode?: string): boolean {
   return !!getAuthToken(mode);
 }
 
+/** 唯一的 Axios 实例：鉴权、XSRF、项目上下文与 401/403 处理均在此统一挂载。 */
+export const httpClient: AxiosInstance = axios.create({
+  baseURL: "",
+  timeout: 60000,
+  withCredentials: true
+});
+
+httpClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const headers = config.headers as Record<string, unknown>;
+  const token = getAuthToken(authModes.BEARER);
+  if (token && headers[AUTH_HEADER_LOWER] === undefined) headers.authorization = token;
+  const xsrf = readCookie("XSRF-TOKEN");
+  if (xsrf && headers["X-XSRF-TOKEN"] === undefined) headers["X-XSRF-TOKEN"] = xsrf;
+  const projectUuid = getAuthToken(authModes.AUTH1);
+  if (projectUuid && headers.ProjectUuid === undefined) headers.ProjectUuid = projectUuid;
+  const method = String(config.method || "get").toLowerCase();
+  if (["get", "delete", "head", "options"].includes(method) && projectUuid) {
+    const params = (config.params && typeof config.params === "object" ? config.params : {}) as Record<string, unknown>;
+    if (params.project_uuid === undefined && params.ProjectUuid === undefined) {
+      config.params = { ...params, project_uuid: projectUuid };
+    }
+  }
+  return config;
+});
+
+httpClient.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError<{ msg?: string; message?: string }>) => {
+    const status = error.response?.status;
+    if (status === 401 || status === 403) {
+      clearAuthTokens(authModes.BEARER);
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        window.location.href = "/login";
+      }
+    }
+    if (status && status >= 400 && typeof error.response?.data === "object") {
+      const messageText = error.response?.data?.msg || error.response?.data?.message;
+      if (messageText === undefined) return Promise.reject(error);
+    }
+    return Promise.reject(error);
+  }
+);
+
 export function registerInterceptors(interceptors?: RequestInterceptors, option?: unknown): void {
   const req = interceptors?.request || [];
   const res = interceptors?.response || [];
@@ -221,7 +258,7 @@ export function registerInterceptors(interceptors?: RequestInterceptors, option?
       typeof entry.onFulfilled === "function" ? entry.onFulfilled : (value: unknown) => value;
     const onRejected =
       typeof entry.onRejected === "function" ? entry.onRejected : (err: unknown) => Promise.reject(err);
-    service.interceptors.request.use(
+    httpClient.interceptors.request.use(
       (cfg) => onFulfilled(cfg, option) as InternalAxiosRequestConfig,
       (err) => onRejected(err, option) as never
     );
@@ -233,14 +270,12 @@ export function registerInterceptors(interceptors?: RequestInterceptors, option?
         : (value: unknown) => value;
     const onRejected =
       typeof entry.onRejected === "function" ? entry.onRejected : (err: unknown) => Promise.reject(err);
-    service.interceptors.response.use(
+    httpClient.interceptors.response.use(
       (resp) => onFulfilled(resp, option) as AxiosResponse,
       (err) => onRejected(err, option) as never
     );
   });
 }
-
-const AUTH_HEADER_LOWER = "authorization";
 
 export function request<T = unknown>(
   url?: string,
@@ -250,101 +285,43 @@ export function request<T = unknown>(
 ): Promise<AxiosResponse<T>> {
   const requestMethod = String(method || httpMethods.POST).toLowerCase();
   const cfg: RequestOptions = config && typeof config === "object" ? { ...config } : {};
-  const headers: Record<string, unknown> = { ...(cfg.headers || {}) };
-  const token = getAuthToken(authModes.BEARER);
-  if (token && headers[AUTH_HEADER_LOWER] === undefined) headers.authorization = token;
-  const xsrf = readCookie("XSRF-TOKEN");
-  if (xsrf) headers["X-XSRF-TOKEN"] = xsrf;
-  const projectUuid = getAuthToken(authModes.AUTH1);
-  if (projectUuid && headers.ProjectUuid === undefined) headers.ProjectUuid = projectUuid;
   const opts: RequestOptions = {
     ...cfg,
     url,
     method: requestMethod,
-    headers: headers as unknown as RequestOptions["headers"],
     withCredentials: true
   };
-  if (
-    requestMethod === "get" ||
-    requestMethod === "delete" ||
-    requestMethod === "head" ||
-    requestMethod === "options"
-  ) {
-    const requestParams: Record<string, unknown> = {
+  if (["get", "delete", "head", "options"].includes(requestMethod)) {
+    opts.params = {
       ...(payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {}),
       ...(cfg.params || {})
     };
-    if (projectUuid && requestParams.project_uuid === undefined && requestParams.ProjectUuid === undefined) {
-      requestParams.project_uuid = projectUuid;
-    }
-    opts.params = requestParams;
     delete opts.data;
   } else {
     opts.data = payload;
   }
-  return service.request<T>(opts) as Promise<AxiosResponse<T>>;
+  return httpClient.request<T>(opts) as Promise<AxiosResponse<T>>;
 }
 
-// Default instance: preserves the original utils/Request behavior (returns response body data).
-const defaultService: AxiosInstance = axios.create({
-  baseURL: "",
-  timeout: 60000,
-  withCredentials: true
-});
-
-defaultService.interceptors.request.use((config) => {
-  const token = localStorage.getItem("ism-token");
-  if (token) {
-    config.headers["authorization"] = token;
-  }
-  const cookies = document.cookie ? document.cookie.split("; ") : [];
-  const xsrf = cookies.find((entry) => entry.indexOf("XSRF-TOKEN=") === 0);
-  if (xsrf) {
-    config.headers["X-XSRF-TOKEN"] = decodeURIComponent(xsrf.split("=")[1] || "");
-  }
-  const project = localStorage.getItem("ism-project");
-  if (project && config.method === "get") {
-    config.params = {
-      project_uuid: project,
-      ...(config.params || {})
-    };
-  }
-  return config;
-});
-
-defaultService.interceptors.response.use(
-  (response) => {
-    const body = response.data as unknown;
-    if (response.config.responseType === "blob") return response;
-    if (body && typeof body === "object" && "code" in body) {
-      const result = body as { code?: number; msg?: string; message?: string };
-      if (result.code !== 1000 && result.code !== 0 && result.code !== 200) {
-        const error = new Error(result.msg || result.message || "请求失败") as Error & {
-          responseData?: unknown;
-        };
-        error.responseData = result;
-        if (result.code === 401 || result.code === 403) {
-          localStorage.removeItem("ism-token");
-        }
-        return Promise.reject(error);
-      }
+/** 兼容旧 `@/api/services/Request` 默认导出的配置对象调用形态。 */
+export function requestByConfig<T = unknown>(config?: RequestOptions): Promise<AxiosResponse<T>> {
+  const cfg = config || {};
+  const method = String(cfg.method || "post").toLowerCase();
+  const isQuery = ["get", "delete", "head", "options"].includes(method);
+  return request<T>(
+    cfg.url,
+    method,
+    isQuery ? (cfg as Record<string, unknown>).data : cfg.data,
+    {
+      params: cfg.params as Record<string, unknown> | undefined,
+      headers: cfg.headers,
+      responseType: cfg.responseType,
+      timeout: cfg.timeout
     }
-    return body as unknown as AxiosResponse;
-  },
-  (error: AxiosError<{ msg?: string; message?: string }>) => {
-    const status = error.response?.status;
-    if (status === 401 || status === 403) {
-      localStorage.removeItem("ism-token");
-      if (window.location.pathname !== "/login") window.location.href = "/login";
-    }
-    const messageText =
-      error.response?.data?.msg || error.response?.data?.message || error.message || "网络错误";
-    if (message) message.error(messageText);
-    return Promise.reject(error);
-  }
-);
+  );
+}
 
-export default defaultService;
+export default httpClient;
 
 export const legacyRequestApi = {
   authModes,

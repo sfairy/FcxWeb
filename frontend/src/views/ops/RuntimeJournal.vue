@@ -1,13 +1,13 @@
 <template>
 
-<section class="runtime-log">
+<section class="runtime-log view-runtime-journal">
   <div class="query-panel">
     <a-row :gutter="[16,8]">
       <a-col :span="4">
         <div class="filter-item">
           <label>
             {{ $t('runtimeLog.timeRange') }}</label>
-            <a-range-picker style="width: 100%" :show-time="{format:'HH:mm:ss'}" format="YYYY-MM-DD HH:mm:ss" :allow-clear="false" v-model:value="filters.timeRange" @change="markTimeRangeCustom">
+            <a-range-picker class="u-width-100pct" :show-time="{format:'HH:mm:ss'}" format="YYYY-MM-DD HH:mm:ss" :allow-clear="false" v-model:value="filters.timeRange" @change="markTimeRangeCustom">
             </a-range-picker>
           </div>
         </a-col>
@@ -15,7 +15,7 @@
           <div class="filter-item">
             <label>
               {{ $t('runtimeLog.level') }}</label>
-              <a-select style="width: 100%" v-model:value="filters.level">
+              <a-select class="u-width-100pct" v-model:value="filters.level">
                 <a-select-option value="">
                   {{ $t('runtimeLog.allLevels') }}</a-select-option>
                   <a-select-option value="ERROR">
@@ -33,7 +33,7 @@
                       <div class="filter-item">
                         <label>
                           {{ $t('runtimeLog.module') }}</label>
-                          <a-select style="width: 100%" v-model:value="filters.module">
+                          <a-select class="u-width-100pct" v-model:value="filters.module">
                             <a-select-option value="">
                               {{ $t('runtimeLog.allModules') }}</a-select-option>
                               <template :key="item.value" v-for="item in moduleList">
@@ -47,7 +47,7 @@
                             <div class="filter-item">
                               <label>
                                 {{ $t('runtimeLog.status') }}</label>
-                                <a-select style="width: 100%" v-model:value="filters.status">
+                                <a-select class="u-width-100pct" v-model:value="filters.status">
                                   <a-select-option value="">
                                     {{ $t('runtimeLog.allStatuses') }}</a-select-option>
                                     <a-select-option value="active">
@@ -61,7 +61,7 @@
                                     <div class="filter-item">
                                       <label>
                                         {{ $t('runtimeLog.deviceSelect') }}</label>
-                                        <a-tree-select style="width: 100%" :tree-data="deviceTreeData" tree-checkable="" :max-tag-count="3" show-search="" tree-node-filter-prop="title" :replace-fields="{value:'key',title:'text'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :placeholder="$t('runtimeLog.devicePlaceholder')" allow-clear="" v-model:value="filters.deviceUUIDs" @change="onDeviceTreeCheck">
+                                        <a-tree-select class="u-width-100pct" :tree-data="deviceTreeData" tree-checkable="" :max-tag-count="3" show-search="" tree-node-filter-prop="title" :replace-fields="{value:'key',title:'text'}" popup-class-name="tree-dropdown-scroll-400" :placeholder="$t('runtimeLog.devicePlaceholder')" allow-clear="" v-model:value="filters.deviceUUIDs" @change="onDeviceTreeCheck">
                                         </a-tree-select>
                                       </div>
                                     </a-col>
@@ -69,7 +69,7 @@
                                       <div class="filter-item">
                                         <label>
                                           {{ $t('runtimeLog.keyword') }}</label>
-                                          <a-input style="width: 100%" :placeholder="$t('runtimeLog.keywordPlaceholder')" allow-clear="" v-model:value="filters.keyword" @pressEnter="query">
+                                          <a-input class="u-width-100pct" :placeholder="$t('runtimeLog.keywordPlaceholder')" allow-clear="" v-model:value="filters.keyword" @pressEnter="query">
                                           </a-input>
                                         </div>
                                       </a-col>
@@ -216,9 +216,9 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { copyProperties } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
-import moment from "moment";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
+import { dayjs } from "@/utils/date";
 import * as runtimeLogApi from "@/api/services/RuntimeLogApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
@@ -230,7 +230,7 @@ import { getLocale as __getLocale } from "@/locales";
 defineOptions({ name: "RuntimeLog" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = moment;
+const computedValue = dayjs;
 var localValue: DynamicValue,
   currentValueSecondary: DynamicValue,
   cNRecord: Record<string, DynamicValue> = {
@@ -369,8 +369,8 @@ const drawerWidth = __computed(function () {
   return "undefined" != typeof window && window.innerWidth < 680 ? "100%" : 600;
 });
 const moduleList = __computed(function () {
-  var componentInstance = sfcVm;
-  return sfcVm.availableModules.map(function (entryItemQuaternary?: DynamicValue) {
+  var componentInstance = __state;
+  return __state.availableModules.map(function (entryItemQuaternary?: DynamicValue) {
     return {
       value: entryItemQuaternary.module,
       label: componentInstance.moduleLabel(entryItemQuaternary.module)
@@ -378,10 +378,10 @@ const moduleList = __computed(function () {
   });
 });
 function loadModules() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValueNonary: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.prev = 0, prevValue.next = 3, runtimeLogApi.getRuntimeLogModules({});
@@ -401,10 +401,10 @@ function loadModules() {
   }))();
 }
 function loadRuntimeLogConfig() {
-  var componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+  var componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueDenary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return componentInstanceTertiary.configLoading = true, iteratorState.prev = 1, iteratorState.next = 4, runtimeLogApi.getRuntimeLogConfig();
@@ -429,10 +429,10 @@ function loadRuntimeLogConfig() {
   }))();
 }
 function saveRuntimeLogConfig() {
-  var componentInstanceQuaternary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
+  var componentInstanceQuaternary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
     var currentValueAuxiliary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           if (!componentInstanceQuaternary.configSaving) {
@@ -465,10 +465,10 @@ function saveRuntimeLogConfig() {
   }))();
 }
 function loadDeviceTree() {
-  var componentInstanceQuinary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
+  var componentInstanceQuinary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
     var currentValueAlternate: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           return componentInstanceQuinary.deviceTreeLoading = true, iteratorStateTertiary.prev = 1, iteratorStateTertiary.next = 4, monitorApi.monitorTree();
@@ -489,13 +489,13 @@ function loadDeviceTree() {
   }))();
 }
 function onDeviceTreeCheck() {
-  sfcVm.query();
+  __state.query();
 }
 function load() {
-  var componentInstanceSenary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSenary() {
+  var componentInstanceSenary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSenary() {
     var currentValueBackup: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           if (!componentInstanceSenary.loading) {
@@ -531,40 +531,40 @@ function load() {
   }))();
 }
 function query() {
-  sfcVm.pagination.current = 1;
-  sfcVm.load();
+  __state.pagination.current = 1;
+  __state.load();
 }
 function queryParams(fieldValueQuaternary, fieldValueQuinary) {
-  var selectedValueSecondary = sfcVm.filters.timeRange || [];
+  var selectedValueSecondary = __state.filters.timeRange || [];
   return {
     page: fieldValueQuaternary,
     pageSize: fieldValueQuinary,
     startTime: selectedValueSecondary[0] ? selectedValueSecondary[0].format("YYYY-MM-DD HH:mm:ss") : "",
     endTime: selectedValueSecondary[1] ? selectedValueSecondary[1].format("YYYY-MM-DD HH:mm:ss") : "",
-    level: sfcVm.filters.level,
-    module: sfcVm.filters.module,
-    deviceUUIDs: sfcVm.filters.deviceUUIDs || [],
-    status: sfcVm.filters.status,
-    keyword: sfcVm.filters.keyword
+    level: __state.filters.level,
+    module: __state.filters.module,
+    deviceUUIDs: __state.filters.deviceUUIDs || [],
+    status: __state.filters.status,
+    keyword: __state.filters.keyword
   };
 }
 function refreshRollingTimeRange() {
-  if (sfcVm.rollingTimeRange) {
+  if (__state.rollingTimeRange) {
     var resolvedValue = computedValue();
-    sfcVm.filters.timeRange = [resolvedValue.clone().subtract(24, "hours"), resolvedValue];
+    __state.filters.timeRange = [resolvedValue.clone().subtract(24, "hours"), resolvedValue];
   }
 }
 function markTimeRangeCustom() {
-  sfcVm.rollingTimeRange = false;
+  __state.rollingTimeRange = false;
 }
 function assertQueryResponse(response) {
   if (!response.data || response.data.code !== 0) throw new Error(response.data && response.data.message);
 }
 function download() {
-  var componentInstanceSeptenary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary() {
+  var componentInstanceSeptenary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
     var currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
       for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
         case 0:
           if (!componentInstanceSeptenary.exporting) {
@@ -641,33 +641,33 @@ function download() {
   }))();
 }
 function handleTableChange(pagination) {
-  sfcVm.pagination.current = pagination.current;
-  sfcVm.pagination.pageSize = pagination.pageSize;
-  sfcVm.load();
+  __state.pagination.current = pagination.current;
+  __state.pagination.pageSize = pagination.pageSize;
+  __state.load();
 }
 function configureAutoRefresh(fieldValueSenary) {
-  var componentInstanceOctonary = sfcVm;
-  sfcVm.clearRefreshTimer();
-  fieldValueSenary && (sfcVm.refreshTimer = window.setInterval(function () {
+  var componentInstanceOctonary = __state;
+  __state.clearRefreshTimer();
+  fieldValueSenary && (__state.refreshTimer = window.setInterval(function () {
     return componentInstanceOctonary.load();
   }, 15000));
 }
 function clearRefreshTimer() {
-  sfcVm.refreshTimer && (window.clearInterval(sfcVm.refreshTimer), sfcVm.refreshTimer = null);
+  __state.refreshTimer && (window.clearInterval(__state.refreshTimer), __state.refreshTimer = null);
 }
 function showDetails(fieldValueSeptenary) {
-  sfcVm.selected = fieldValueSeptenary;
-  sfcVm.drawerVisible = true;
+  __state.selected = fieldValueSeptenary;
+  __state.drawerVisible = true;
 }
 function eventMessage(eventCodeValue) {
-  return eventCodeValue && (formattedText(eventCodeValue.eventCode, sfcVm.eventParams(eventCodeValue), sfcVm.currentLocale(), eventCodeValue.message) || eventCodeValue.message || eventCodeValue.eventCode) || "";
+  return eventCodeValue && (formattedText(eventCodeValue.eventCode, __state.eventParams(eventCodeValue), __state.currentLocale(), eventCodeValue.message) || eventCodeValue.message || eventCodeValue.eventCode) || "";
 }
 function eventParams(contextJsonValue) {
-  var parseContextValue = sfcVm.parseContext(contextJsonValue.contextJson);
+  var parseContextValue = __state.parseContext(contextJsonValue.contextJson);
   return parseContextValue && parseContextValue.params || {};
 }
 function currentLocale() {
-  return sfcVm.$i18n && __getLocale() ? __getLocale() : "undefined" != typeof localStorage && localStorage.getItem("lang") || "CN";
+  return __state.$i18n && __getLocale() ? __getLocale() : "undefined" != typeof localStorage && localStorage.getItem("lang") || "CN";
 }
 function levelLabel(fieldValueOctonary) {
   var eRRORRecord: Record<string, DynamicValue> = {
@@ -676,7 +676,7 @@ function levelLabel(fieldValueOctonary) {
     INFO: "info",
     DEBUG: "debug"
   };
-  return eRRORRecord[fieldValueOctonary] ? sfcVm.$t("runtimeLog.".concat(eRRORRecord[fieldValueOctonary])) : fieldValueOctonary;
+  return eRRORRecord[fieldValueOctonary] ? __state.$t("runtimeLog.".concat(eRRORRecord[fieldValueOctonary])) : fieldValueOctonary;
 }
 function levelColor(fieldValueNonary) {
   return ({
@@ -687,7 +687,7 @@ function levelColor(fieldValueNonary) {
   } as Record<string, DynamicValue>)[fieldValueNonary] || "default";
 }
 function moduleLabel(fieldValueDenary) {
-  return "flow" === fieldValueDenary || "video" === fieldValueDenary ? sfcVm.$t("runtimeLog.".concat(fieldValueDenary)) : ({
+  return "flow" === fieldValueDenary || "video" === fieldValueDenary ? __state.$t("runtimeLog.".concat(fieldValueDenary)) : ({
     modbus: "Modbus",
     s7: "S7",
     opcua: "OPCUA",
@@ -705,13 +705,13 @@ function moduleLabel(fieldValueDenary) {
   } as Record<string, DynamicValue>)[fieldValueDenary] || fieldValueDenary;
 }
 function statusLabel(fieldValueAuxiliary) {
-  return "active" === fieldValueAuxiliary ? sfcVm.$t("runtimeLog.active") : sfcVm.$t("runtimeLog.resolved");
+  return "active" === fieldValueAuxiliary ? __state.$t("runtimeLog.active") : __state.$t("runtimeLog.resolved");
 }
 function formatTime(fieldValueAlternate) {
   return fieldValueAlternate ? computedValue(fieldValueAlternate).format("YYYY-MM-DD HH:mm:ss") : "-";
 }
 function formatContext(fieldValueBackup) {
-  var parseContextValueSecondary = sfcVm.parseContext(fieldValueBackup);
+  var parseContextValueSecondary = __state.parseContext(fieldValueBackup);
   return parseContextValueSecondary ? JSON.stringify(parseContextValueSecondary, null, 2) : fieldValueBackup || "-";
 }
 function parseContext(fieldValueCached) {
@@ -722,7 +722,7 @@ function parseContext(fieldValueCached) {
     return null;
   }
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get deviceTreeData() {return deviceTreeData.value;},
@@ -792,33 +792,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 deviceTreeData.value = [];
 deviceTreeLoading.value = false;
@@ -855,51 +829,51 @@ pagination.value = {
   pageSizeOptions: ["20", "50", "100"]
 };
 columns.value = [{
-  title: sfcVm.$t("runtimeLog.lastSeenAt"),
+  title: __state.$t("runtimeLog.lastSeenAt"),
   dataIndex: "lastSeenAt",
   width: 165,
   scopedSlots: {
     customRender: "lastSeenAt"
   }
 }, {
-  title: sfcVm.$t("runtimeLog.level"),
+  title: __state.$t("runtimeLog.level"),
   dataIndex: "level",
   width: 80,
   scopedSlots: {
     customRender: "level"
   }
 }, {
-  title: sfcVm.$t("runtimeLog.module"),
+  title: __state.$t("runtimeLog.module"),
   dataIndex: "module",
   width: 90
 }, {
-  title: sfcVm.$t("runtimeLog.message"),
+  title: __state.$t("runtimeLog.message"),
   dataIndex: "message",
   width: 280,
   scopedSlots: {
     customRender: "message"
   }
 }, {
-  title: sfcVm.$t("runtimeLog.device"),
+  title: __state.$t("runtimeLog.device"),
   dataIndex: "deviceName",
   width: 250,
   scopedSlots: {
     customRender: "device"
   }
 }, {
-  title: sfcVm.$t("runtimeLog.occurrenceCount"),
+  title: __state.$t("runtimeLog.occurrenceCount"),
   dataIndex: "occurrenceCount",
   width: 72,
   align: "center"
 }, {
-  title: sfcVm.$t("runtimeLog.status"),
+  title: __state.$t("runtimeLog.status"),
   dataIndex: "status",
   width: 95,
   scopedSlots: {
     customRender: "status"
   }
 }, {
-  title: sfcVm.$t("runtimeLog.action"),
+  title: __state.$t("runtimeLog.action"),
   key: "actions",
   width: 70,
   align: "center",
@@ -908,13 +882,13 @@ columns.value = [{
   }
 }];
 __onBeforeUnmount(function () {
-  sfcVm.clearRefreshTimer();
+  __state.clearRefreshTimer();
 });
 (() => {
-  sfcVm.loadDeviceTree();
-  sfcVm.loadModules();
-  sfcVm.loadRuntimeLogConfig();
-  sfcVm.load();
+  __state.loadDeviceTree();
+  __state.loadModules();
+  __state.loadRuntimeLogConfig();
+  __state.load();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/RuntimeJournal.css"></style>

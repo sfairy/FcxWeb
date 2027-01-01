@@ -1,33 +1,33 @@
 <template>
 
-<a-card>
+<a-card class="view-iec104-model">
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="modbusAdd()">
       {{ $t('dataModel.newModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #action="slotScope, slotData">
               <div>
-                <router-link style="color: #13C2C2" :to="'/DeviceModel/IEC104ModelDetail/'.concat(slotData.key)">
+                <router-link class="u-color-13c2c2" :to="'/DeviceModel/IEC104ModelDetail/'.concat(slotData.key)">
                   <AppIcon name="edit">
                   </AppIcon>
                   {{ $t('dataModel.modelDetail') }}</router-link>
                   |
-                  <router-link style="color: darkorange" :to="'/DeviceModel/IEC104ModelData/'.concat(slotData.key)">
+                  <router-link class="u-color-darkorange" :to="'/DeviceModel/IEC104ModelData/'.concat(slotData.key)">
                     <AppIcon name="import">
                     </AppIcon>
                     {{ $t('dataModel.DLT645Model.DataList') }}</router-link>
                     |
                     <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
-                      <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                      <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                       </AppIcon></template>
                       <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                       </AppIcon>
-                      <a style="color: #eb2f96">
+                      <a class="u-color-eb2f96">
                         {{ $t('dataModel.delete') }}</a>
                       </a-popconfirm>
                     </div>
@@ -63,13 +63,13 @@ const columns = __ref(undefined);
 const dataSource = __ref(undefined);
 const selectedRows = __ref(undefined);
 function refresh() {
-  sfcVm.refIconLoading = true;
-  sfcVm.getModelList();
+  __state.refIconLoading = true;
+  __state.getModelList();
 }
 function getModelList() {
-  sfcVm.dataSource = [];
-  var componentInstance = sfcVm;
-  sfcVm.messageShowLoad = true;
+  __state.dataSource = [];
+  var componentInstance = __state;
+  __state.messageShowLoad = true;
   modbusApi.modbusModelList({
     type: 40
   }).then(function (response?: DynamicValue) {
@@ -93,7 +93,7 @@ function deleteRecord(fieldValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: fieldValue
     },
-    componentInstanceSecondary = sfcVm;
+    componentInstanceSecondary = __state;
   modbusApi.modbusModelDel(uuidRecord).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== fieldValue;
@@ -103,9 +103,9 @@ function deleteRecord(fieldValue) {
   });
 }
 function modbusAdd() {
-  sfcVm.$router.push("/DeviceModel/IEC104ModelAdd");
+  __state.$router.push("/DeviceModel/IEC104ModelAdd");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -127,33 +127,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true
@@ -198,12 +172,12 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getModelList());
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && (__state.dataSource = [], __state.getModelList());
+  __state._hasBeenActivated = true;
 });
 (() => {
-  sfcVm.dataSource = [];
-  sfcVm.getModelList();
+  __state.dataSource = [];
+  __state.getModelList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/Iec104Model.css"></style>

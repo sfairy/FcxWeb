@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { createIterator } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import { toArray } from "@/utils/common/collection";
 import * as monitorApi from "@/api/services/MonitorApi";
@@ -9,9 +9,9 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 export function openDevicePointSelector(this: DynamicValue) {
   var componentInstanceOutgoing = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
     var currentValuePrepared: DynamicValue, currentValuePrimary: DynamicValue, currentValueQueued: DynamicValue, currentValueReceived: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
       for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
         case 0:
           if (currentValuePrepared = componentInstanceOutgoing.nodeForm.configuration || {}, currentValuePrimary = componentInstanceOutgoing.nodeForm.additionalInfo || {}, currentValueQueued = currentValuePrimary.deviceDataBinding || currentValuePrimary.deviceOutputBinding || {}, currentValueReceived = Array.isArray(currentValuePrepared.dataUuids) ? currentValuePrepared.dataUuids : currentValuePrepared.dataUuid ? [currentValuePrepared.dataUuid] : [], componentInstanceOutgoing.devicePointForm = {
@@ -42,9 +42,9 @@ export function openDevicePointSelector(this: DynamicValue) {
 }
 export function loadOutputDeviceTree(this: DynamicValue) {
   var componentInstancePending = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
     var currentValueResolved: DynamicValue, currentValueSelected: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateBackup?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateBackup?: DynamicValue) {
       for (;;) switch (iteratorStateBackup.prev = iteratorStateBackup.next) {
         case 0:
           return componentInstancePending.deviceCatalogLoading = true, iteratorStateBackup.prev = 1, iteratorStateBackup.next = 4, monitorApi.monitorTree();
@@ -89,9 +89,9 @@ export function findOutputDevice(this: DynamicValue, fieldValuePrimary?: Dynamic
 }
 export function selectOutputDevice(this: DynamicValue, fieldValueReceived?: DynamicValue) {
   var componentInstancePrepared = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCombined(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCombined(this: DynamicValue) {
     var currentValueStaged: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
       for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
         case 0:
           if (currentValueStaged = componentInstancePrepared.findOutputDevice(componentInstancePrepared.outputDeviceTree, fieldValueReceived), componentInstancePrepared.devicePointForm = {
@@ -116,9 +116,9 @@ export function selectOutputDevice(this: DynamicValue, fieldValueReceived?: Dyna
 }
 export function loadOutputDataPoints(this: DynamicValue, fieldValueResolved?: DynamicValue) {
   var componentInstancePrimary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCompact(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
     var currentValueTarget: DynamicValue, currentValueTemporary: DynamicValue, currentValueUpdated: DynamicValue, currentValueValidated: DynamicValue, currentValueWorking: DynamicValue, currentValueSecondaryEntry: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
       for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
         case 0:
           if (currentValueTarget = componentInstancePrimary.findOutputDevice(componentInstancePrimary.outputDeviceTree, fieldValueResolved)) {

@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/repository"
+	devicerepo "fcxweb/backend/internal/repository/device"
 )
 
 // ErrDeviceUUIDEmpty 设备 uuid 为空错误
@@ -95,8 +95,8 @@ func RestartDeviceProtocolGather(deviceUuid string) error {
 	if deviceUuid == "" {
 		return ErrDeviceUUIDEmpty
 	}
-	if err := repository.SetDeviceEnable(deviceUuid, false); err != nil {
+	if err := devicerepo.SetDeviceEnable(deviceUuid, false); err != nil {
 		return ErrDeviceNotFound
 	}
-	return repository.SetDeviceEnable(deviceUuid, true)
+	return devicerepo.SetDeviceEnable(deviceUuid, true)
 }

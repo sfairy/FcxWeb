@@ -2,7 +2,7 @@
 // Extracted shared module 8448
 import type { DynamicValue } from "@/types/dynamic";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 function opcuaModelAdd(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.OPCUAMODELADD, request.httpMethods.POST, itemValue);
 }

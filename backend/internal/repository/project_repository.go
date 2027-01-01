@@ -126,3 +126,12 @@ func DBValueToString(valueItem interface{}) string {
 		return fmt.Sprintf("%v", value)
 	}
 }
+
+// FindProjectByUUID 按项目 uuid 查询项目主记录。
+func FindProjectByUUID(projectUUID string) (*models.ProjectLists, error) {
+	var project models.ProjectLists
+	if err := models.EnsureDB().Where("uuid = ?", projectUUID).First(&project).Error; err != nil {
+		return nil, err
+	}
+	return &project, nil
+}

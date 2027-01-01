@@ -1,6 +1,6 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as aiApi from "@/api/services/AiApi";
 import * as flowApi from "@/api/services/FlowApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
@@ -9,9 +9,9 @@ import * as monitorApi from "@/api/services/MonitorApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function loadDevices(this: DynamicValue) {
   var componentInstanceQuaternary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
     var currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstanceQuaternary.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
@@ -50,9 +50,9 @@ export function loadDevices(this: DynamicValue) {
 }
 export function loadDataPoints(this: DynamicValue) {
   var componentInstanceQuinary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueQuinary(this: DynamicValue) {
     var currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if (componentInstanceQuinary.pointOptions = [], componentInstanceQuinary.selectedPoints = [], componentInstanceQuinary.selectedDevices.length) {
@@ -64,9 +64,9 @@ export function loadDataPoints(this: DynamicValue) {
           componentInstanceQuinary.pointsLoading = true;
           iteratorState.prev = 5;
           currentValueNonary = [];
-          currentValueDenary = getAsyncRuntime().mark(function resolveValueSenary(this: DynamicValue) {
+          currentValueDenary = getTaskRuntime().mark(function resolveValueSenary(this: DynamicValue) {
             var currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue;
-            return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+            return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
               for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
                 case 0:
                   return currentValueAlternate = componentInstanceQuinary.selectedDevices[currentValueAuxiliary], currentValueBackup = (componentInstanceQuinary.devices.filter(function (this: DynamicValue, entryItemSeptenary?: DynamicValue) {
@@ -129,9 +129,9 @@ export function loadDataPoints(this: DynamicValue) {
   }))();
 }
 export function fetchDataSources(this: DynamicValue) {
-  return runAsync(getAsyncRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
     var currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateQuaternary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           return iteratorStateQuaternary.prev = 0, iteratorStateQuaternary.next = 3, aiApi.aiScriptDataSources();
@@ -158,9 +158,9 @@ export function fetchDataSources(this: DynamicValue) {
 }
 export function fetchFlowContext(this: DynamicValue) {
   var componentInstanceSeptenary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueNonary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueNonary(this: DynamicValue) {
     var currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue, currentValueIncoming: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateQuinary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateQuinary?: DynamicValue) {
       for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
         case 0:
           return currentValueFallback = {
@@ -195,9 +195,9 @@ export function fetchFlowContext(this: DynamicValue) {
 }
 export function generate(this: DynamicValue) {
   var componentInstanceNonary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueDenary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue) {
     var currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSenary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSenary?: DynamicValue) {
       for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
         case 0:
           if (componentInstanceNonary.errorMsg = "", componentInstanceNonary.prompt.trim()) {
@@ -300,9 +300,9 @@ export function generate(this: DynamicValue) {
 }
 export function fetchDefaultPageId(this: DynamicValue, fieldValueAuxiliary?: DynamicValue) {
   var componentInstanceCaptured = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCached(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCached(this: DynamicValue) {
     var currentValueTemporary: DynamicValue, currentValueUpdated: DynamicValue, currentValueValidated: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateDenary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateDenary?: DynamicValue) {
       for (;;) switch (iteratorStateDenary.prev = iteratorStateDenary.next) {
         case 0:
           return iteratorStateDenary.prev = 0, iteratorStateDenary.next = 3, displayModelApi.getDisplayModelLayerData({
@@ -327,8 +327,8 @@ export function fetchDefaultPageId(this: DynamicValue, fieldValueAuxiliary?: Dyn
 }
 export function saveScript(this: DynamicValue) {
   var componentInstanceCompact = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
       for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
         case 0:
           if (componentInstanceCompact.rawResult.trim()) {

@@ -1,5 +1,5 @@
 <template>
-  <div class="ds-page" id="WaterMarkShow">
+  <div class="ds-page view-dashboard" id="WaterMarkShow">
     <a-spin :spinning="OptLoading" size="large" :tip="$t('dashBoard.loading')">
       <div class="ds-inner">
         <header class="ds-head">
@@ -191,7 +191,7 @@
 </template>
 
 <script setup lang="ts">
-import { useOpsDashboardLogic } from "@/composables/legacy/ops/DashboardLogic";
+import { useOpsDashboardLogic } from "@/features/ops/dashboard/DashboardLogic";
 
 defineOptions({ name: "Analysis" });
 
@@ -207,10 +207,10 @@ const {
   cpuCharts,
   memCharts,
   viewDisk,
-  sfcVm
+  __state
 } = useOpsDashboardLogic(__emitDecl);
 
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 
 <style src="@/styles/views/ops/Dashboard.css"></style>

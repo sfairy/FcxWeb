@@ -1,7 +1,7 @@
 
 import type { DynamicValue } from "@/types/dynamic";
-import moment from "moment";
-const computedValue: DynamicValue = moment;
+import { dayjs } from "@/utils/date";
+const computedValue = dayjs;
 function handleAction(this: DynamicValue) {
   return {
     range: "last24h",
@@ -31,8 +31,8 @@ function handleAction(this: DynamicValue) {
 }
 import * as module_569c from "@/utils/modules/ExcelTemplateImporter";
 import { toArray } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as reportExcelExporter from "@/utils/modules/ReportExcelExporter";
@@ -41,9 +41,9 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { nextTick as __nextTick } from "vue";
 export function save(this: DynamicValue) {
   var componentInstanceExtended = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCompact(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
     var currentValueTertiaryRecord: DynamicValue, currentValueTertiaryValue: DynamicValue, currentValueTertiaryResult: DynamicValue, currentValueTertiaryItem: DynamicValue, currentValueTertiaryCandidate: DynamicValue, currentValueTertiaryContext: DynamicValue, currentValueTertiaryReference: DynamicValue, currentValueTertiarySummary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCombined?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCombined?: DynamicValue) {
       for (;;) switch (iteratorStateCombined.prev = iteratorStateCombined.next) {
         case 0:
           if (componentInstanceExtended.editor && !componentInstanceExtended.saving) {
@@ -150,9 +150,9 @@ export function save(this: DynamicValue) {
 }
 export function publish(this: DynamicValue) {
   var componentInstanceFallback = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueComputed(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueComputed(this: DynamicValue) {
     var currentValueTertiaryDetail: DynamicValue, currentValueTertiaryPayload: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCompact?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCompact?: DynamicValue) {
       for (;;) switch (iteratorStateCompact.prev = iteratorStateCompact.next) {
         case 0:
           if (componentInstanceFallback.editor && !componentInstanceFallback.saving && !componentInstanceFallback.publishing) {
@@ -191,9 +191,9 @@ export function publish(this: DynamicValue) {
 }
 export function openVersions(this: DynamicValue) {
   var componentInstanceFiltered = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueContextual(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueContextual(this: DynamicValue) {
     var currentValueTertiaryResponse: DynamicValue, currentValueTertiaryRequest: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateComputed?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateComputed?: DynamicValue) {
       for (;;) switch (iteratorStateComputed.prev = iteratorStateComputed.next) {
         case 0:
           return componentInstanceFiltered.versionsVisible = true, componentInstanceFiltered.versionsLoading = true, iteratorStateComputed.prev = 2, iteratorStateComputed.next = 5, customReportApi.customReportTemplateQuinary(componentInstanceFiltered.report.uuid);
@@ -222,9 +222,9 @@ export function openVersions(this: DynamicValue) {
 }
 export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
   var componentInstanceGrouped = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCurrent(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCurrent(this: DynamicValue) {
     var currentValueTertiaryOption: DynamicValue, currentValueTertiaryState: DynamicValue, currentValueTertiarySnapshot: DynamicValue, currentValueTertiaryHandle: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateContextual?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateContextual?: DynamicValue) {
       for (;;) switch (iteratorStateContextual.prev = iteratorStateContextual.next) {
         case 0:
           return iteratorStateContextual.prev = 0, iteratorStateContextual.next = 3, customReportApi.customReportTemplateSenary(componentInstanceGrouped.report.uuid, recordEntry.uuid);
@@ -285,9 +285,9 @@ export function restoreVersion(this: DynamicValue, recordEntry?: DynamicValue) {
 }
 export function copyTemplate(this: DynamicValue) {
   var componentInstanceHandled = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueDerived(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueDerived(this: DynamicValue) {
     var currentValueTertiaryBuffer: DynamicValue, currentValueTertiaryList: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCurrent?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCurrent?: DynamicValue) {
       for (;;) switch (iteratorStateCurrent.prev = iteratorStateCurrent.next) {
         case 0:
           return iteratorStateCurrent.next = 2, componentInstanceHandled.save();
@@ -326,8 +326,8 @@ export function copyTemplate(this: DynamicValue) {
 }
 export function exportTemplate(this: DynamicValue) {
   var componentInstanceIndexed = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueEffective(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateDetailed?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueEffective(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateDetailed?: DynamicValue) {
       for (;;) switch (iteratorStateDetailed.prev = iteratorStateDetailed.next) {
         case 0:
           return iteratorStateDetailed.next = 2, componentInstanceIndexed.save();
@@ -356,9 +356,9 @@ export function exportTemplate(this: DynamicValue) {
 }
 export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
   var componentInstanceIncoming = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueDetailed(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueDetailed(this: DynamicValue) {
     var currentValueTertiaryMap: DynamicValue, currentValueTertiaryGroup: DynamicValue, currentValueTertiaryNode: DynamicValue, currentValueTertiaryField: DynamicValue, currentValueTertiaryFlag: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateDerived?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateDerived?: DynamicValue) {
       for (;;) switch (iteratorStateDerived.prev = iteratorStateDerived.next) {
         case 0:
           if (currentValueTertiaryMap = eventTarget.target, currentValueTertiaryGroup = currentValueTertiaryMap.files && currentValueTertiaryMap.files[0]) {
@@ -406,9 +406,9 @@ export function importTemplate(this: DynamicValue, eventTarget?: DynamicValue) {
 }
 export function exportSchemaJson(this: DynamicValue) {
   var componentInstanceJoined = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueExpanded(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueExpanded(this: DynamicValue) {
     var currentValueTertiaryMessage: DynamicValue, currentValueTertiaryTask: DynamicValue, currentValueTertiaryStep: DynamicValue, currentValueTertiaryFrame: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateEffective?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateEffective?: DynamicValue) {
       for (;;) switch (iteratorStateEffective.prev = iteratorStateEffective.next) {
         case 0:
           return iteratorStateEffective.next = 2, componentInstanceJoined.save();
@@ -446,9 +446,9 @@ export function importSchemaJson(this: DynamicValue, nodeEvent?: DynamicValue) {
   if (selectedValueDenary) {
     if (selectedValueDenary.size > 8388608) return targetValue.value = "", void __message.error(this.$t("customReport.designerExcelSizeLimit"));
     var fileReaderInstanceSecondary = new FileReader();
-    fileReaderInstanceSecondary.onload = runAsync(getAsyncRuntime().mark(function resolveValueExtended(this: DynamicValue) {
+    fileReaderInstanceSecondary.onload = runTask(getTaskRuntime().mark(function resolveValueExtended(this: DynamicValue) {
       var currentValueTertiaryTab: DynamicValue;
-      return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateExpanded?: DynamicValue) {
+      return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateExpanded?: DynamicValue) {
         for (;;) switch (iteratorStateExpanded.prev = iteratorStateExpanded.next) {
           case 0:
             return iteratorStateExpanded.prev = 0, currentValueTertiaryTab = JSON.parse(String(fileReaderInstanceSecondary.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(currentValueTertiaryTab), reportTemplateWorkbook.validateReportTemplate(currentValueTertiaryTab), componentInstanceKeyed.clearRefreshTimer(), componentInstanceKeyed.invalidatePreview(), componentInstanceKeyed.schema = currentValueTertiaryTab, componentInstanceKeyed.schemeParameterValues = {}, componentInstanceKeyed.selectedSchemeUuid = void 0, componentInstanceKeyed.parameters = componentInstanceKeyed.normaliseParameters(currentValueTertiaryTab.parameters), componentInstanceKeyed.conditionRules = componentInstanceKeyed.normaliseConditionRules(currentValueTertiaryTab.conditionalRules), componentInstanceKeyed.dataset = currentValueTertiaryTab.dataset || componentInstanceKeyed.dataset, componentInstanceKeyed.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), currentValueTertiaryTab.datasetOptions || {}), componentInstanceKeyed.runtimeOptions = mergeRecords({

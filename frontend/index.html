@@ -217,6 +217,10 @@
               color: #222222;
           }
 
+          #popContainer {
+              height: 100vh;
+          }
+
           #loader-wrapper .load_title {
               font-family: 'Open Sans';
               color: #FFF;
@@ -237,23 +241,10 @@
               color: #FFF;
               opacity: 0.5;
           }</style>
-    <link rel="stylesheet" href="/static/luckysheet/plugins/css/pluginsCss.css" />
-    <link rel="stylesheet" href="/static/luckysheet/plugins/plugins.css" />
-    <link rel="stylesheet" href="/static/luckysheet/css/luckysheet.css" />
-    <link rel="stylesheet" href="/static/luckysheet/assets/iconfont/iconfont.css" />
-    <script src="/static/luckysheet/plugins/js/plugin.js"></script>
-    <script src="/static/luckysheet/luckysheet.umd.js"></script>
-    <script src="/static/jessibuca/jessibuca.js"></script>
-    <script src="/static/js/opentype.min.js"></script>
-    <link rel="stylesheet" href="/static/amis/sdk/sdk.css" />
-    <link rel="stylesheet" href="/static/amis/sdk/helper.css" />
-    <link rel="stylesheet" href="/static/amis/sdk/iconfont.css" />
-    <link rel="stylesheet" href="/static/amis/lib/themes/cxd.css" />
-    <script src="/static/amis/sdk/sdk.js"></script>
   </head>
   <body>
     <noscript><strong>We're sorry but vue-antd-admin doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript>
-    <div id="popContainer" class="beauty-scroll" style="height: 100vh;">
+    <div id="popContainer" class="beauty-scroll">
       <div id="app">
         <div id="loader-wrapper">
           <div id="loader"></div>
@@ -263,7 +254,6 @@
         </div>
       </div>
     </div>
-    <script src="/static/player/player-lib.min.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

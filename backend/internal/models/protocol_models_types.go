@@ -3,11 +3,13 @@ package models
 
 import (
 	"errors"
+	"fcxweb/backend/internal/utils/randutil"
 	"fmt"
-	"gorm.io/gorm"
 	"reflect"
 	"strconv"
 	"strings"
+
+	"gorm.io/gorm"
 )
 
 // ==================== 实时数据类型 / 认证编码 ====================
@@ -347,15 +349,15 @@ func protoHasColumn(valueItem interface{}, column string) bool {
 	return ok
 }
 
-// protoEnsureUUID 若 uuid 列为空则补齐（用于点位/分组落库前）
-func protoEnsureUUID(valueItem interface{}) {
+// ProtoEnsureUUID 若 uuid 列为空则补齐（用于点位/分组落库前）
+func ProtoEnsureUUID(valueItem interface{}) {
 	if uuidUUID, ok := protoColumnString(valueItem, "uuid"); ok && uuidUUID == "" {
-		_ = protoSetColumnString(valueItem, "uuid", RandString(16))
+		_ = protoSetColumnString(valueItem, "uuid", randutil.RandString(16))
 	}
 }
 
-// protoTrimName 归一化 name：去首尾空白 + 折叠连续空格
-func protoTrimName(valueItem interface{}) bool {
+// ProtoTrimName 归一化 name：去首尾空白 + 折叠连续空格
+func ProtoTrimName(valueItem interface{}) bool {
 	trimName, ok := protoColumnString(valueItem, "name")
 	if !ok {
 		return false
@@ -392,7 +394,7 @@ var (
 )
 
 var (
-	cfgModbus = protoPointCfg{proto: "Modbus", types: protoRegTypes, byteOrder: protoByteOrderAliases, addrCol: "register_address"}
+	CfgModbus = protoPointCfg{proto: "Modbus", types: protoRegTypes, byteOrder: protoByteOrderAliases, addrCol: "register_address"}
 	cfgIec104 = protoPointCfg{proto: "IEC104", types: protoRegTypes, addrCol: "data_point"}
 	cfgIec61  = protoPointCfg{proto: "IEC61850", types: protoFullTypes, addrCol: "nodeid"}
 	cfgHj212  = protoPointCfg{proto: "HJ212", types: protoIntTypes, addrCol: "encode_id"}
@@ -402,7 +404,7 @@ var (
 	cfgMqtt   = protoPointCfg{proto: "MQTT", types: protoFullTypes, addrCol: "identifier"}
 	cfgOpcua  = protoPointCfg{proto: "OPC UA", types: protoFullTypes, addrCol: "nodeid"}
 	cfgSnmp   = protoPointCfg{proto: "SNMP", types: protoIntTypes, addrCol: "oid"}
-	cfgSimS7  = protoPointCfg{proto: "SimS7", types: protoFinsTypes, addrCol: "db_offset"}
+	CfgSimS7  = protoPointCfg{proto: "SimS7", types: protoFinsTypes, addrCol: "db_offset"}
 	cfgSl651  = protoPointCfg{proto: "SL651", types: protoSlTypes, addrCol: "identifier"}
 	cfgRest   = protoPointCfg{proto: "RESTFul", types: protoFullTypes, addrCol: "nodeid"}
 	cfgVirt   = protoPointCfg{proto: "VirtualDevice", types: protoFullTypes, addrCol: "nodeid"}
@@ -490,8 +492,8 @@ func protoPointValidate(cfg protoPointCfg, valueItem interface{}) (string, error
 	return norm, nil
 }
 
-// protoPointNormalize 归一化点位字节序/字序列（就地写回）
-func protoPointNormalize(cfg protoPointCfg, valueItem interface{}) error {
+// ProtoPointNormalize 归一化点位字节序/字序列（就地写回）
+func ProtoPointNormalize(cfg protoPointCfg, valueItem interface{}) error {
 	norm, err := protoPointValidate(cfg, valueItem)
 	if err != nil {
 		return err
@@ -506,8 +508,8 @@ func protoPointNormalize(cfg protoPointCfg, valueItem interface{}) error {
 			}
 		}
 	}
-	_ = protoTrimName(valueItem)
-	protoEnsureUUID(valueItem)
+	_ = ProtoTrimName(valueItem)
+	ProtoEnsureUUID(valueItem)
 	return nil
 }
 
@@ -530,7 +532,7 @@ func protoRowAdd[genericType any](inputValue *genericType, cfg protoPointCfg) er
 	if inputValue == nil {
 		return errors.New(cfg.proto + ": 点位为空")
 	}
-	if err := protoPointNormalize(cfg, inputValue); err != nil {
+	if err := ProtoPointNormalize(cfg, inputValue); err != nil {
 		return err
 	}
 	if err := protoCheckBitTag(cfg, inputValue); err != nil {
@@ -548,7 +550,7 @@ func protoRowsAdd[genericType any](tList []*genericType, cfg protoPointCfg) erro
 		if protoValue == nil {
 			return errors.New(cfg.proto + ": 数据模型含空点位")
 		}
-		if err := protoPointNormalize(cfg, protoValue); err != nil {
+		if err := ProtoPointNormalize(cfg, protoValue); err != nil {
 			return err
 		}
 		if err := protoCheckBitTag(cfg, protoValue); err != nil {
@@ -558,8 +560,8 @@ func protoRowsAdd[genericType any](tList []*genericType, cfg protoPointCfg) erro
 	return ensureDB().Create(tList).Error
 }
 
-// protoRowEdit 按主键更新一行点表记录（先取原值再覆盖保存）
-func protoRowEdit[genericType any](recordID interface{}, inputValue *genericType, cfg protoPointCfg) error {
+// ProtoRowEdit 按主键更新一行点表记录（先取原值再覆盖保存）
+func ProtoRowEdit[genericType any](recordID interface{}, inputValue *genericType, cfg protoPointCfg) error {
 	if inputValue == nil {
 		return errors.New(cfg.proto + ": 点位为空")
 	}
@@ -568,7 +570,7 @@ func protoRowEdit[genericType any](recordID interface{}, inputValue *genericType
 	if err := db.Where("id = ?", recordID).First(&old).Error; err != nil {
 		return err
 	}
-	if err := protoPointNormalize(cfg, inputValue); err != nil {
+	if err := ProtoPointNormalize(cfg, inputValue); err != nil {
 		return err
 	}
 	if err := protoCheckBitTag(cfg, inputValue); err != nil {
@@ -588,8 +590,8 @@ func protoRowEdit[genericType any](recordID interface{}, inputValue *genericType
 	return db.Save(inputValue).Error
 }
 
-// protoRowDel 按主键删除一行，并级联清理其 device_real_data（按 model_data_uuid）
-func protoRowDel[genericType any](recordID interface{}) error {
+// ProtoRowDel 按主键删除一行，并级联清理其 device_real_data（按 model_data_uuid）
+func ProtoRowDel[genericType any](recordID interface{}) error {
 	var delRow genericType
 	db := ensureDB()
 	if err := db.Where("id = ?", recordID).First(&delRow).Error; err != nil {
@@ -607,8 +609,8 @@ func protoRowDel[genericType any](recordID interface{}) error {
 	})
 }
 
-// protoRowsList 分页查询点表（filters 可含 muid/name 模糊匹配等）
-func protoRowsList[genericType any](page, size int, filters map[string]interface{}) ([]*genericType, int64, error) {
+// ProtoRowsList 分页查询点表（filters 可含 muid/name 模糊匹配等）
+func ProtoRowsList[genericType any](page, size int, filters map[string]interface{}) ([]*genericType, int64, error) {
 	var tList []*genericType
 	var total int64
 	tx := applyFilters(ensureDB().Model(new(genericType)), filters)
@@ -660,8 +662,8 @@ func protoRowDelByColumns[genericType any](columns map[string]interface{}) error
 	})
 }
 
-// protoMuidList 按 muid + 关键字分页查询点位
-func protoMuidList[genericType any](page, size int, muid, keyword string) ([]*genericType, int64, error) {
+// ProtoMuidList 按 muid + 关键字分页查询点位
+func ProtoMuidList[genericType any](page, size int, muid, keyword string) ([]*genericType, int64, error) {
 	filters := map[string]interface{}{}
 	if muid != "" {
 		filters["muid"] = muid
@@ -669,7 +671,7 @@ func protoMuidList[genericType any](page, size int, muid, keyword string) ([]*ge
 	if keyword != "" {
 		filters["name"] = "~" + keyword
 	}
-	return protoRowsList[genericType](page, size, filters)
+	return ProtoRowsList[genericType](page, size, filters)
 }
 
 // ==================== 认证值 / 实时数据类型描述符 ====================
@@ -752,7 +754,7 @@ func sl651AuthValue(auth interface{}) (int, error) {
 
 // modbusRegisterCount 计算 Modbus 点位从起始地址起占用的寄存器个数（16 位/寄存器）
 func modbusRegisterCount(dataType string) (int, error) {
-	_, code, width, err := protoRealDataType(cfgModbus, dataType)
+	_, code, width, err := protoRealDataType(CfgModbus, dataType)
 	if err != nil {
 		return 0, err
 	}
@@ -762,9 +764,9 @@ func modbusRegisterCount(dataType string) (int, error) {
 	return (width + 15) / 16, nil
 }
 
-// modbusRegisterSpan 计算寄存器组覆盖的地址区间 [start, end]，
+// ModbusRegisterSpan 计算寄存器组覆盖的地址区间 [start, end]，
 // registerCount 为组内寄存器个数（字符串形式，兼容 "0x20"）
-func modbusRegisterSpan(registerStart int, registerCount string) (int, int, error) {
+func ModbusRegisterSpan(registerStart int, registerCount string) (int, int, error) {
 	number, err := strconv.Atoi(protoNormalizeID(registerCount))
 	if err != nil || number <= 0 {
 		return 0, 0, fmt.Errorf("寄存器个数非法 %q", registerCount)
@@ -821,7 +823,7 @@ func comliRegisterCount(dataType string, stringLength int) (int, error) {
 
 // sims7RegisterCount SimS7（西门子 S7）DB 区点位占用字数
 func sims7RegisterCount(dataType string, stringMaxLength int) (int, error) {
-	_, code, width, err := protoRealDataType(cfgSimS7, dataType)
+	_, code, width, err := protoRealDataType(CfgSimS7, dataType)
 	if err != nil {
 		return 0, err
 	}
@@ -904,8 +906,8 @@ func normalizeCOMLIModel(comliDevicesDataModel *ComliDevicesDataModel) error {
 	if comliDevicesDataModel.StringLength > 0 && code != realTypeString && words <= 0 {
 		return errors.New("COMLI: string_length 与数据类型不匹配")
 	}
-	protoEnsureUUID(comliDevicesDataModel)
-	protoTrimName(comliDevicesDataModel)
+	ProtoEnsureUUID(comliDevicesDataModel)
+	ProtoTrimName(comliDevicesDataModel)
 	return nil
 }
 
@@ -929,8 +931,8 @@ func normalizeFinsData(finsDevicesDataModel *FinsDevicesDataModel) error {
 	if err := validateFinsData(finsDevicesDataModel); err != nil {
 		return err
 	}
-	protoEnsureUUID(finsDevicesDataModel)
-	protoTrimName(finsDevicesDataModel)
+	ProtoEnsureUUID(finsDevicesDataModel)
+	ProtoTrimName(finsDevicesDataModel)
 	return nil
 }
 
@@ -941,5 +943,3 @@ func validateFinsConversion(expr string) error {
 	}
 	return nil
 }
-
-// validateFinsData 校验 Fins 点位配置：存储区、地址、bit、字数、无符号标记一致性

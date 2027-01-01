@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('ethernetip.addModel')" :loading="loading">
+<a-card class="view-ethernet-ip-model-add" :title="$t('ethernetip.addModel')" :loading="loading">
   <a-form ref="__form_ref_form" :model="form.model"  :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
     <a-form-item :name="'name'" :rules="[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]" :label="$t('ethernetip.name')">
       <a-input v-model:value="form.model['name']" :maxlength="250" >
@@ -29,8 +29,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as ethernetIpApi from "@/api/services/EthernetIpApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "EthernetIPModelAdd" });
@@ -45,12 +45,12 @@ const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Reco
 const loading = __ref(undefined);
 const submitting = __ref(undefined);
 function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   event.preventDefault();
-  sfcVm.submitting || sfcVm.form.validateFields(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    var resolvedValue = runAsync(getAsyncRuntime().mark(function resolveValue(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
+  __state.submitting || __state.form.validateFields(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
       var localValue: DynamicValue;
-      return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+      return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
             if (!fieldValue) {
@@ -87,14 +87,14 @@ function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg
       }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
     return function (itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      return resolvedValue.apply(sfcVm, arguments as DynamicValue);
+      return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());
 }
 function back() {
-  sfcVm.$router.push("/DeviceModel/EthernetIPModel");
+  __state.$router.push("/DeviceModel/EthernetIPModel");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get submitting() {return submitting.value;},
@@ -105,34 +105,8 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 submitting.value = false;
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/EthernetIpModelAdd.css"></style>

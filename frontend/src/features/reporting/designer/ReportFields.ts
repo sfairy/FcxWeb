@@ -1,14 +1,14 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
 export function loadFields(this: DynamicValue) {
   var componentInstanceAuxiliary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueQuinary(this: DynamicValue) {
     var currentValueUpdated: DynamicValue, currentValueValidated: DynamicValue, currentValueWorking: DynamicValue, currentValueSecondaryEntry: DynamicValue, currentValueSecondaryRecord: DynamicValue, currentValueSecondaryValue: DynamicValue, currentValueSecondaryResult: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateQuaternary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           return currentValueUpdated = ++componentInstanceAuxiliary.fieldsGeneration, componentInstanceAuxiliary.fieldsLoading = true, iteratorStateQuaternary.prev = 2, iteratorStateQuaternary.next = 5, customReportApi.customReportDatasetFields(componentInstanceAuxiliary.dataset, {
@@ -78,8 +78,8 @@ export function applyExternalFields(this: DynamicValue, fieldValueSecondary?: Dy
 }
 export function changeDataset(this: DynamicValue) {
   var componentInstanceCurrent = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
       for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
         case 0:
           return componentInstanceCurrent.invalidatePreview(), componentInstanceCurrent.fieldSearch = "", componentInstanceCurrent.selectedSchemeUuid = void 0, componentInstanceCurrent.schemeParameterValues = {}, componentInstanceCurrent.datasetOptions.dataUuids = [], componentInstanceCurrent.isExternalDataset || (componentInstanceCurrent.datasetOptions.externalTable = "", componentInstanceCurrent.datasetOptions.externalColumns = [], componentInstanceCurrent.datasetOptions.externalTimeColumn = "", componentInstanceCurrent.datasetOptions.externalDeviceColumn = "", componentInstanceCurrent.datasetOptions.externalDataColumn = "", componentInstanceCurrent.datasetOptions.externalSql = "", componentInstanceCurrent.datasetOptions.externalSqlMode = false), iteratorStateCached.next = 8, componentInstanceCurrent.loadFields();
@@ -96,9 +96,9 @@ export function changeDataset(this: DynamicValue) {
 }
 export function loadPreviewRows(this: DynamicValue) {
   var componentInstanceDerived = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
     var currentValueSecondaryMessage: DynamicValue, currentValueSecondaryTask: DynamicValue, currentValueSecondaryStep: DynamicValue, currentValueSecondaryFrame: DynamicValue, currentValueSecondaryTab: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
       for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
         case 0:
           if (currentValueSecondaryMessage = ++componentInstanceDerived.previewQueryGeneration, componentInstanceDerived.previewLoading = true, componentInstanceDerived.previewError = "", iteratorStateCandidate.prev = 3, currentValueSecondaryTask = chartRangeOptions.createChartRangeSelection(componentInstanceDerived.datasetOptions, componentInstanceDerived.serialiseParameters(), componentInstanceDerived.schemeParameterValues), !componentInstanceDerived.isExternalDataset || currentValueSecondaryTask.externalTable || currentValueSecondaryTask.externalSql) {

@@ -25,6 +25,7 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import type { DynamicValue } from "@/types/dynamic";
+import { ensureJessibucaAssets } from "@/utils/appLibraries";
 defineOptions({ name: "VideoPlayer" });
 const __propsDecl = defineProps({
   src: {
@@ -55,73 +56,124 @@ const height = __computed(() => __propsDecl["height"]);
 const player = __ref(undefined);
 const mode = __ref(undefined);
 const resolvedMode = __computed(function () {
-  if (sfcVm.type) return sfcVm.type;
-  const lowerSource = (sfcVm.src || "").toLowerCase();
+  if (__state.type) return __state.type;
+  const lowerSource = (__state.src || "").toLowerCase();
   if (lowerSource.startsWith("ws") || lowerSource.indexOf(".flv") >= 0 && lowerSource.startsWith("ws")) return "ws-flv";
   if (lowerSource.indexOf(".m3u8") >= 0) return "hls";
   if (lowerSource.indexOf(".flv") >= 0) return "flv";
   return "mp4";
 });
-function destroy() {
-  if (sfcVm.player) {
+let disposed = false;
+let initSequence = 0;
+function disposePlayer() {
+  if (__state.player) {
     try {
-      sfcVm.player.destroy && sfcVm.player.destroy();
-    } catch (caughtError: DynamicValue) {/* ignore */}
-    sfcVm.player = null;
+      __state.player.destroy && __state.player.destroy();
+    } catch {/* ignore */}
+    __state.player = null;
   }
 }
-function init() {
-  sfcVm.destroy();
-  if (!sfcVm.src) return;
-  const mode = sfcVm.resolvedMode;
-  sfcVm.mode = mode === "ws-flv" ? "jessibuca" : mode;
+function destroy() {
+  initSequence += 1;
+  disposePlayer();
+}
+async function init() {
+  disposePlayer();
+  const requestId = ++initSequence;
+  if (!__state.src) return;
+  const mode = __state.resolvedMode;
+  __state.mode = mode === "ws-flv" ? "jessibuca" : mode;
+  await __nextTick();
+  if (requestId !== initSequence || disposed) return;
   if (mode === "ws-flv") {
-    // 优先使用原项目 static/jessibuca/jessibuca.js 全局对象
-    if (window.Jessibuca && sfcVm.$refs.jessibuca) {
-      sfcVm.player = new window.Jessibuca({
-        container: sfcVm.$refs.jessibuca,
+    try {
+      await ensureJessibucaAssets();
+    } catch {
+      return;
+    }
+    if (requestId !== initSequence || disposed) return;
+    const holder = __state.$refs.jessibuca;
+    if (window.Jessibuca && holder) {
+      const playerInstance = new window.Jessibuca({
+        container: holder,
         videoBuffer: 0.2,
         isResize: true,
         showBandwidth: true,
         decoding: "wasm"
       });
-      sfcVm.player.play(sfcVm.src);
+      if (requestId !== initSequence || disposed) {
+        try {
+          playerInstance.destroy && playerInstance.destroy();
+        } catch {/* ignore */}
+        return;
+      }
+      __state.player = playerInstance;
+      playerInstance.play(__state.src);
     }
     return;
   }
-  const video = sfcVm.$refs.video;
+  const video = __state.$refs.video;
   if (!video) return;
   if (mode === "flv") {
-    import("flv.js").then((loadedModule?: DynamicValue) => {
-      if (loadedModule.default && loadedModule.default.isSupported()) {
-        sfcVm.player = loadedModule.default.createPlayer({
-          type: "flv",
-          url: sfcVm.src,
-          isLive: true
-        });
-        sfcVm.player.attachMediaElement(video);
-        sfcVm.player.load();
-        sfcVm.player.play().catch(() => {});
+    let loadedModule: DynamicValue;
+    try {
+      loadedModule = await import("flv.js");
+    } catch {
+      return;
+    }
+    if (requestId !== initSequence || disposed) return;
+    const currentVideo = __state.$refs.video;
+    if (!currentVideo) return;
+    if (loadedModule.default && loadedModule.default.isSupported()) {
+      const playerInstance = loadedModule.default.createPlayer({
+        type: "flv",
+        url: __state.src,
+        isLive: true
+      });
+      if (requestId !== initSequence || disposed) {
+        try {
+          playerInstance.destroy && playerInstance.destroy();
+        } catch {/* ignore */}
+        return;
       }
-    });
+      __state.player = playerInstance;
+      playerInstance.attachMediaElement(currentVideo);
+      playerInstance.load();
+      playerInstance.play().catch(() => {});
+    }
   } else if (mode === "hls") {
-    import("hls.js").then((loadedModuleSecondary?: DynamicValue) => {
-      const Hls = loadedModuleSecondary.default;
-      if (Hls && Hls.isSupported()) {
-        sfcVm.player = new Hls();
-        sfcVm.player.loadSource(sfcVm.src);
-        sfcVm.player.attachMedia(video);
-        video.play().catch(() => {});
-      } else {
-        video.src = sfcVm.src;
+    let loadedModule: DynamicValue;
+    try {
+      loadedModule = await import("hls.js");
+    } catch {
+      return;
+    }
+    if (requestId !== initSequence || disposed) return;
+    const currentVideo = __state.$refs.video;
+    if (!currentVideo) return;
+    const Hls = loadedModule.default;
+    if (Hls && Hls.isSupported()) {
+      const playerInstance = new Hls();
+      if (requestId !== initSequence || disposed) {
+        try {
+          playerInstance.destroy && playerInstance.destroy();
+        } catch {/* ignore */}
+        return;
       }
-    });
+      __state.player = playerInstance;
+      playerInstance.loadSource(__state.src);
+      playerInstance.attachMedia(currentVideo);
+      currentVideo.play().catch(() => {});
+    } else {
+      currentVideo.src = __state.src;
+      currentVideo.play().catch(() => {});
+    }
   } else {
-    video.src = sfcVm.src;
+    video.src = __state.src;
     video.play().catch(() => {});
   }
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get src() {return src.value;},
   get type() {return type.value;},
   get height() {return height.value;},
@@ -135,45 +187,20 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "jessibuca": __ref_jessibuca, "video": __ref_video };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 player.value = null;
 mode.value = "mp4";
-__watch(() => sfcVm["resolvedMode"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __nextTick(() => sfcVm.init());
+__watch(() => [__state["src"], __state["resolvedMode"]], function () {
+  void __nextTick(() => { void __state.init(); });
 });
 __onMounted(function () {
-  __nextTick(() => sfcVm.init());
+  void __nextTick(() => { void __state.init(); });
 });
 __onBeforeUnmount(function () {
-  sfcVm.destroy();
+  disposed = true;
+  __state.destroy();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style>
 .video-player { width: 100%; background: #000; border-radius: 2px; overflow: hidden; }
 .video-player__holder,

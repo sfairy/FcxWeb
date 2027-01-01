@@ -25,7 +25,7 @@ export default defineConfig({
     outDir: "../dist/frontend",
     emptyOutDir: true,
     assetsDir: "assets",
-    chunkSizeWarningLimit: 6000,
+    chunkSizeWarningLimit: 5000,
     rollupOptions: {
       output: {
         manualChunks(id: string) {
@@ -36,6 +36,10 @@ export default defineConfig({
           if (/node_modules\/three\//.test(id)) return "three";
           if (/node_modules\/@antv\/x6\//.test(id)) return "flow";
           if (/node_modules\/(?:xlsx\/|exceljs\/)/.test(id)) return "spreadsheet";
+          if (/node_modules\/codemirror\//.test(id)) return "editor";
+          if (/node_modules\/(?:flv\.js\/|hls\.js\/)/.test(id)) return "video";
+          if (/node_modules\/cropperjs\//.test(id)) return "image";
+          if (/node_modules\/amis\//.test(id)) return "amis";
           return undefined;
         }
       }

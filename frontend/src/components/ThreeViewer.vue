@@ -1,6 +1,6 @@
 <template>
 
-  <div ref="__ref_holder" class="three-viewer" :style="{ height: height }"></div>
+  <div ref="__ref_holder" class="three-viewer" :style="{ '--panel-height': height }"></div>
 
 </template>
 
@@ -36,8 +36,8 @@ const modelUrl = __computed(() => __propsDecl["modelUrl"]);
 const disposed = __ref(undefined);
 const init = async function () {
   const THREE: DynamicValue = await import("three");
-  const holder = sfcVm.$refs.holder;
-  if (!holder || sfcVm.disposed) return;
+  const holder = __state.$refs.holder;
+  if (!holder || __state.disposed) return;
   const width = holder.clientWidth || 800;
   const height = holder.clientHeight || 540;
   const scene = new THREE.Scene();
@@ -51,7 +51,7 @@ const init = async function () {
   renderer.setSize(width, height);
   renderer.setPixelRatio(window.devicePixelRatio || 1);
   holder.appendChild(renderer.domElement);
-  sfcVm.renderer = renderer;
+  __state.renderer = renderer;
   const light = new THREE.AmbientLight(0xffffff, 0.7);
   scene.add(light);
   const dir = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -66,14 +66,14 @@ const init = async function () {
   cube.position.y = 1;
   scene.add(cube);
   const animate = () => {
-    if (sfcVm.disposed) return;
+    if (__state.disposed) return;
     cube.rotation.y += 0.01;
     renderer.render(scene, camera);
-    sfcVm.raf = window.requestAnimationFrame(animate);
+    __state.raf = window.requestAnimationFrame(animate);
   };
   animate();
 };
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get height() { return height.value; },
   get modelUrl() { return modelUrl.value; },
   get disposed() { return disposed.value; },
@@ -82,43 +82,17 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = { "holder": __ref_holder };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 disposed.value = (false);
 __onMounted(function() {
-sfcVm.init();
+__state.init();
 });
 __onBeforeUnmount(function() {
-sfcVm.disposed = true;
-if (sfcVm.renderer) sfcVm.renderer.dispose();
+__state.disposed = true;
+if (__state.renderer) __state.renderer.dispose();
 });
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style>
-.three-viewer { width: 100%; background: #0b1a2b; border-radius: 2px; overflow: hidden; }
+.three-viewer { width: 100%; height: var(--panel-height); background: #0b1a2b; border-radius: 2px; overflow: hidden; }
 </style>

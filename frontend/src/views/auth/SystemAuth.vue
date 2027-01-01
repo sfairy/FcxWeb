@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
+<a-card class="view-system-auth" :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
   <a-list item-layout="horizontal">
     <a-list-item>
       <a-list-item-meta :description="currentVersionDes">
@@ -13,7 +13,7 @@
     </a-list>
     <a-spin :spinning="messageShowLoad">
       <a-card>
-        <p style="margin-top: 20px">
+        <p class="u-margin-top-20px">
           <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
             <a-button type="default">
               <AppIcon name="upload">
@@ -67,24 +67,24 @@ const versionDate = __computed(() => __vuex.state["setting"]["versionDate"]);
 const versionBete = __computed(() => __vuex.state["setting"]["versionBete"]);
 const systemVersion = __computed(() => __vuex.state["setting"]["systemVersion"]);
 const systemLogo = __computed(function () {
-  return sfcVm.$store.state.setting.SystemLogo;
+  return __state.$store.state.setting.SystemLogo;
 });
 const IsLicense = __computed(function () {
-  return sfcVm.$store.state.setting.IsOEM;
+  return __state.$store.state.setting.IsOEM;
 });
 function beforeUpload() {
   __message.loading({
-    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function BeginUpgrade() {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   __confirm({
-    title: sfcVm.$t("SystemUpgrade.UpgradeConfirm"),
-    content: sfcVm.$t("SystemUpgrade.UpgradeContent"),
-    okText: sfcVm.$t("SystemUpgrade.ConfirmUpgrade"),
-    cancelText: sfcVm.$t("SystemUpgrade.ConfirmCancel"),
+    title: __state.$t("SystemUpgrade.UpgradeConfirm"),
+    content: __state.$t("SystemUpgrade.UpgradeContent"),
+    okText: __state.$t("SystemUpgrade.ConfirmUpgrade"),
+    cancelText: __state.$t("SystemUpgrade.ConfirmCancel"),
     onOk: function () {
       __message.loading(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
       systemApi.beginUpgrade().then(function (response?: DynamicValue) {
@@ -105,11 +105,11 @@ function BeginUpgrade() {
   });
 }
 function OnlineUpgrade() {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     debugEnableRecord: Record<string, DynamicValue> = {
-      DebugEnable: sfcVm.DebugEnable
+      DebugEnable: __state.DebugEnable
     };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH) : __message.error(componentInstanceSecondary.$t("SystemUpgrade.OnlineCheckError"));
     componentInstanceSecondary.messageShowLoad = false;
@@ -119,19 +119,19 @@ function OnlineUpgrade() {
   });
 }
 function localUpgradeCharge(fileValue) {
-  sfcVm.dataSource = [];
-  if (sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
+  __state.dataSource = [];
+  if (__state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.AuthUploadLoading")), sfcVm.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.AuthUploadLoading")), __state.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else {
-    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(sfcVm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__state.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
       location.reload();
     }, 10000));
   }
-  sfcVm.messageShowLoad = false;
+  __state.messageShowLoad = false;
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get currentVersionDes() {return currentVersionDes.value;},
   set currentVersionDes(v: DynamicValue) {currentVersionDes.value = v;},
   get RemoteVersionDes() {return RemoteVersionDes.value;},
@@ -169,33 +169,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 currentVersionDes.value = "";
 RemoteVersionDes.value = "";
 remoteVersion.value = "";
@@ -207,5 +181,5 @@ messageShowLoad.value = false;
 (() => {
 
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/system/AboutSystem.css"></style>

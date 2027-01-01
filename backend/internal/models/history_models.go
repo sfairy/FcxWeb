@@ -7,6 +7,7 @@ package models
 import (
 	"encoding/csv"
 	"errors"
+	"fcxweb/backend/internal/utils/randutil"
 	"io"
 	"strconv"
 	"strings"
@@ -1423,7 +1424,7 @@ func CreateAndViewModel(sQLCreateAndViewModel *SQLCreateAndViewRequest) (*SqlRep
 		TempletePath: sQLCreateAndViewModel.TempletePath,
 	}
 	if sqlReportTemplete.Uuid == "" {
-		sqlReportTemplete.Uuid = RandString(16)
+		sqlReportTemplete.Uuid = randutil.RandString(16)
 	}
 	if err := db.Save(sqlReportTemplete).Error; err != nil {
 		return nil, nil, err

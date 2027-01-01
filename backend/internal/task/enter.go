@@ -18,6 +18,7 @@ import (
 	"log"
 
 	"fcxweb/backend/internal/config"
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/protocol"
 	"fcxweb/backend/internal/protocol/common"
 	"fcxweb/backend/internal/protocol/datainterface"
@@ -26,7 +27,6 @@ import (
 	"fcxweb/backend/internal/task/dealwithcustomdata"
 	"fcxweb/backend/internal/task/historydata"
 	"fcxweb/backend/internal/task/ismscript"
-	"fcxweb/backend/internal/task/lifecycle"
 	"fcxweb/backend/internal/task/maintenance"
 	"fcxweb/backend/internal/task/realdata"
 	"fcxweb/backend/internal/task/recipeschedule"
@@ -68,10 +68,10 @@ func StartAllInterface() {
 	})
 	safeGo("alarm.DealWithAlarm", func() {
 		interval := alarmDealIntervalSec()
-		go alarm.DealWithAlarm("", interval)
+		alarm.DealWithAlarm("", interval)
 	})
 	safeGo("alarm.DealWithVideoAlarm", func() {
-		go alarm.DealWithVideoAlarm()
+		alarm.DealWithVideoAlarm()
 	})
 	safeGo("triggeralarm.AlarmTriggerTask", func() {
 		ctx, cancel := context.WithCancel(context.Background())
@@ -79,9 +79,9 @@ func StartAllInterface() {
 		triggeralarm.AlarmTriggerTask(ctx, "", alarmDealIntervalSec())
 	})
 
-	// 5. 历史数据落库（内部自带协程与幂等保护）
+	// 5. 历史数据落库（在 safeGo 边界内运行，panic 仅终止自身）
 	safeGo("historydata.DealWithHistoryData", func() {
-		go historydata.DealWithHistoryData()
+		historydata.DealWithHistoryData()
 	})
 
 	// 6. 实时数据落库
@@ -118,10 +118,10 @@ func StartAllInterface() {
 		dealwithcustomdata.CustomDataTask()
 	})
 	safeGo("staticdata.PushStaticDataTask", func() {
-		go staticdata.PushStaticDataTask()
+		staticdata.PushStaticDataTask()
 	})
-	safeGo("recipeschedule.RegisterRecipeSchedule", func() {
-		go recipeschedule.RecipeSchedulePthread()
+	safeGo("recipeschedule.RecipeSchedulePthread", func() {
+		recipeschedule.RecipeSchedulePthread()
 	})
 
 	// 9. 生命周期放行：任务协程 WaitActive 通过后开始调度

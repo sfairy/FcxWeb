@@ -199,23 +199,7 @@ for (const r of currentRoutes) {
 }
 fs.writeFileSync(path.join(FE, "config/UiRoutes.json"), JSON.stringify(uiRoutes, null, 2) + "\n");
 
-// ---------- RouteMeta.json ----------
-const routeMeta = {};
-for (const e of demoEntries) {
-  routeMeta[e.router] = {
-    title: e.fullPath === "/VideoManager/videoAlarms" ? "视频告警" : e.name,
-    path: e.fullPath,
-    icon: e.icon || null,
-    invisible: !!e.invisible,
-    authority: e.authority || null,
-    redirect: e.redirect || null,
-    chunks: e.chunks || []
-  };
-}
-for (const ext of extensions) {
-  routeMeta[ext.key] = { title: ext.meta?.title || ext.key, path: ext.path, icon: ext.meta?.icon || null, invisible: true, authority: null, redirect: null, chunks: [], extension: true };
-}
-fs.writeFileSync(path.join(FE, "config/RouteMeta.json"), JSON.stringify(routeMeta, null, 2) + "\n");
+// RouteMeta.json 已移除（前端死类型文件清理 T17）；路由元数据以 router/routes 为准。
 
 // ---------- router/routes/index.ts ----------
 const missingComponents = [];
@@ -279,7 +263,8 @@ for (const e of topLevel) {
   if (lit) parts.push(lit + ",");
 }
 // root layout
-parts.push(`  {\n    path: "/",\n    component: BasicLayout,\n    redirect: "/login",\n    children: [`);
+parts.push(`  {\n    path: "/root",\n    redirect: "/dashboard"\n  },`);
+parts.push(`  {\n    path: "/",\n    component: BasicLayout,\n    redirect: "/dashboard",\n    children: [`);
 for (const e of layoutChildren) {
   const lit = routeLiteral(e, 4, true);
   if (lit) parts.push(lit + ",");

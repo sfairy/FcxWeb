@@ -1,6 +1,6 @@
 <template>
 
-<a-card>
+<a-card class="view-user-manager">
   <a-modal title="选择目标系统" ok-text="下载安装包" cancel-text="取消" v-model:open="platformVisible" @ok="confirmBindDevice">
     <a-radio-group v-model:value="bindingPlatform">
       <a-radio value="windows">
@@ -27,7 +27,7 @@
                   <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
                     {{ $t('dataModel.refModel') }}</a-button>
                   </a-space>
-                  <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
+                  <a-spin class="u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
                     <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="UserList">
                       <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                         <template #role="slotScope">
@@ -78,7 +78,7 @@
                                                 </a-popconfirm>
                                               </template>
                                               <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="UserDel(slotData)">
-                                                <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                 </AppIcon></template>
                                                 <a-button class="danger-action" type="link" size="small" icon="delete">
                                                   {{ $t('dataModel.delete') }}</a-button>
@@ -118,17 +118,17 @@ const bindingUser = __ref(undefined);
 const bindingPlatform = __ref(undefined);
 const columns = __ref(undefined);
 function resetLoading() {
-  sfcVm.messageShowLoad = false;
-  sfcVm.refIconLoading = false;
+  __state.messageShowLoad = false;
+  __state.refIconLoading = false;
 }
 function refresh() {
-  sfcVm.refIconLoading = true;
-  sfcVm.SystemUserList();
+  __state.refIconLoading = true;
+  __state.SystemUserList();
 }
 function SystemUserList() {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   componentInstance.UserList = [];
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   userAuthApi.systemUserList().then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstance.UserList = response.data.List);
   }).finally(function () {
@@ -136,10 +136,10 @@ function SystemUserList() {
   });
 }
 function UserAdd() {
-  sfcVm.$router.push("/Setting/UserAdd");
+  __state.$router.push("/Setting/UserAdd");
 }
 function UserDel(recordItem) {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     entityRecord: Record<string, DynamicValue> = {
       id: recordItem.ID,
       Name: recordItem.name
@@ -152,12 +152,12 @@ function UserDel(recordItem) {
   });
 }
 function bindDevice(currentValue) {
-  sfcVm.bindingUser = currentValue;
-  sfcVm.bindingPlatform = "windows";
-  sfcVm.platformVisible = true;
+  __state.bindingUser = currentValue;
+  __state.bindingPlatform = "windows";
+  __state.platformVisible = true;
 }
 function confirmBindDevice() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   componentInstanceTertiary.bindingUser && (componentInstanceTertiary.platformVisible = false, componentInstanceTertiary.messageShowLoad = true, userAuthApi.systemUserDeviceBinding({
     Uuid: componentInstanceTertiary.bindingUser.uuid,
     Enabled: true,
@@ -174,7 +174,7 @@ function confirmBindDevice() {
   }));
 }
 function unbindDevice(recordData) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   componentInstanceQuaternary.messageShowLoad = true;
   userAuthApi.systemUserDeviceBinding({
     Uuid: recordData.uuid,
@@ -199,7 +199,7 @@ function downloadInstaller(fieldValue, entryValue) {
   document.body.removeChild(createElementValue);
   window.URL.revokeObjectURL(createObjectURLValue);
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get UserList() {return UserList.value;},
@@ -228,33 +228,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
   showSizeChanger: true
@@ -337,11 +311,11 @@ columns.value = [{
   }
 }];
 __onActivated(function () {
-  sfcVm._hasBeenActivated && sfcVm.SystemUserList();
-  sfcVm._hasBeenActivated = true;
+  __state._hasBeenActivated && __state.SystemUserList();
+  __state._hasBeenActivated = true;
 });
 (() => {
-  sfcVm.SystemUserList();
+  __state.SystemUserList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/system/UserAdd.css"></style>

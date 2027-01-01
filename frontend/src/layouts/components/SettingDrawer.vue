@@ -16,7 +16,7 @@
           :key="color"
           class="ism-setting-color"
           :class="{ active: theme.color === color }"
-          :style="{ background: color }"
+          :style="{ '--swatch-color': color }"
           @click="$emit('update:theme', { color })"
         />
       </div>
@@ -46,7 +46,7 @@
       </div>
       <div class="ism-setting-row">
         <span>动画效果</span>
-        <a-select :value="animation" size="small" style="width: 130px" @change="(value: string) => $emit('update:animation', value)">
+        <a-select class="u-width-130px" :value="animation" size="small" @change="(value: string) => $emit('update:animation', value)">
           <a-select-option value="fade">渐隐渐现</a-select-option>
           <a-select-option value="slide-left">向左滑入</a-select-option>
           <a-select-option value="slide-right">向右滑入</a-select-option>
@@ -55,7 +55,7 @@
       </div>
       <div class="ism-setting-row">
         <span>动画方向</span>
-        <a-select :value="direction" size="small" style="width: 130px" @change="(value: string) => $emit('update:direction', value)">
+        <a-select class="u-width-130px" :value="direction" size="small" @change="(value: string) => $emit('update:direction', value)">
           <a-select-option value="ltr">从左到右</a-select-option>
           <a-select-option value="rtl">从右到左</a-select-option>
         </a-select>
@@ -114,6 +114,7 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
   .ism-setting-color {
     width: 20px;
     height: 20px;
+    background: var(--swatch-color);
     border-radius: 2px;
     cursor: pointer;
     display: inline-block;

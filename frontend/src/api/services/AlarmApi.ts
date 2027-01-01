@@ -1,6 +1,6 @@
 // Recovered webpack module 3d15 from original app bundle.
 import type { DynamicValue } from "@/types/dynamic";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 function alarmTriggerAdd(payloadData?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(ROUTES.ALARMTRIGGERADD, request.httpMethods.POST, payloadData);

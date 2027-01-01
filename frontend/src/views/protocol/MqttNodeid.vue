@@ -1,7 +1,7 @@
 <template>
 
-<div>
-  <a-card style="min-height: 400px">
+<div class="view-mqtt-nodeid">
+  <a-card class="u-min-height-400px">
     <a-space class="operator">
       <a-button type="primary" @click="(event) => { RegisterVisible=true,isEdit=false; }">
         <AppIcon name="plus">
@@ -22,21 +22,21 @@
                 {{ $t('dataModel.import') }}</a-button>
               </a-upload>
             </a-space>
-            <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+            <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
               <a-table class="ant-table-tbody" :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
                 <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                   <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
-                    <div style="padding: 8px">
-                      <a-input style="width: 188px; margin-bottom: 8px; display: block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                    <div class="u-padding-8px">
+                      <a-input class="u-width-188px-margin-bottom-8px-display-block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
                       </a-input>
-                      <a-button style="width: 90px; margin-right: 8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                      <a-button class="u-width-90px-margin-right-8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
                         {{ $t('readData.Search') }}</a-button>
-                        <a-button style="width: 90px" size="small" @click="handleReset(clearFilters)">
+                        <a-button class="u-width-90px" size="small" @click="handleReset(clearFilters)">
                           {{ $t('readData.Reset') }}</a-button>
                         </div>
                       </template>
                       <template #filterIcon="slotScope">
-                        <AppIcon :style="{color:slotScope?'#108ee9':void 0}" name="search">
+                        <AppIcon :class="{'is-active-color':slotScope}" name="search">
                         </AppIcon>
                       </template>
                       <template #name="slotScope, slotData, slotPosition, slotMeta">
@@ -112,11 +112,11 @@
                                                     {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                                   </span>
                                                   <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
-                                                    <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                                    <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                     </AppIcon></template>
                                                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                                                     </AppIcon>
-                                                    <a style="color: #eb2f96">
+                                                    <a class="u-color-eb2f96">
                                                       {{ $t('dataModel.delete') }}</a>
                                                     </a-popconfirm>
                                                   </div>
@@ -124,10 +124,10 @@
                                               </a-table>
                                             </a-spin>
                                           </a-card>
-                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :open="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
-                                            <a-spin style="padding: 1px" :spinning="ShowRegisterLoading" tip="Loading...">
+                                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" :width="720" :open="RegisterVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
+                                            <a-spin class="u-padding-1px" :spinning="ShowRegisterLoading" tip="Loading...">
                                               <a-form ref="__form_ref_RegisterForm" :model="RegisterForm.model"  layout="vertical" @submit="AddNodeId">
-                                                <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                                                <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                                                 </a-alert>
                                                 <a-row :gutter="16">
                                                   <a-col :span="12">
@@ -267,7 +267,7 @@
                                                                                                     <template v-if="!(!recordStatus||0!=DataRecordType&amp;&amp;3!=DataRecordType)">
                                                                                                       <a-col :span="12">
                                                                                                         <a-form-item :name="'dataRecordChargeValue'" :rules="[{required:true,message:$t('dataModel.dataRecordChargeValue')}]" :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                                                          <a-input v-model:value="RegisterForm.model['dataRecordChargeValue']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                          <a-input class="u-width-100pct" v-model:value="RegisterForm.model['dataRecordChargeValue']" :min="1" autocomplete="autocomplete" >
                                                                                                           </a-input>
                                                                                                         </a-form-item>
                                                                                                       </a-col>
@@ -275,7 +275,7 @@
                                                                                                     <template v-if="recordStatus&amp;&amp;1==DataRecordType">
                                                                                                       <a-col :span="12">
                                                                                                         <a-form-item :name="'dataRecordTime'" :rules="[{required:true,message:$t('dataModel.editData.dataRecordTime')}]" :label="$t('dataModel.editData.dataRecordTime')">
-                                                                                                          <a-input-number v-model:value="RegisterForm.model['dataRecordTime']" style="width: 100%" :min="1" autocomplete="autocomplete" >
+                                                                                                          <a-input-number class="u-width-100pct" v-model:value="RegisterForm.model['dataRecordTime']" :min="1" autocomplete="autocomplete" >
                                                                                                           </a-input-number>
                                                                                                         </a-form-item>
                                                                                                       </a-col>
@@ -293,13 +293,13 @@
                                                                                               </a-row>
                                                                                             </a-form>
                                                                                           </a-spin>
-                                                                                          <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                                                          <div class="drawer-footer-bar">
                                                                                             <template v-if="isEdit">
-                                                                                              <a-button :style="{marginRight:'8px'}" type="primary" key="submit" @click="save">
+                                                                                              <a-button class="u-margin-right-8px" type="primary" key="submit" @click="save">
                                                                                                 {{ $t('component.deviceDataModel.Edit') }}</a-button>
                                                                                               </template>
                                                                                               <template v-else>
-                                                                                                <a-button :style="{marginRight:'8px'}" type="primary" key="submit" @click="AddNodeId">
+                                                                                                <a-button class="u-margin-right-8px" type="primary" key="submit" @click="AddNodeId">
                                                                                                   {{ $t('component.deviceDataModel.submit') }}</a-button>
                                                                                                 </template>
                                                                                                 <a-button key="back" @click="(event) => { RegisterVisible=false; }">
@@ -319,8 +319,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { typeOfValue } from "@/utils/common/collection";
 import * as mqttApi from "@/api/services/MqttApi";
 import * as routes from "@/constants/Routes";
@@ -366,10 +366,10 @@ const dataSource = __ref(undefined);
 const registerGroupDataSource = __ref(undefined);
 const selectedRows = __ref(undefined);
 function handleExport() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return localValue = componentInstanceSecondary.registerGroupDataSource.map(function (entryItem?: DynamicValue) {
@@ -394,7 +394,7 @@ function handleExport() {
 }
 function beforeUpload() {
   __message.loading({
-    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     loadingKey: "updatable",
     duration: 0
   });
@@ -405,41 +405,41 @@ function isSpec(optionValue) {
 function isValidateTxtNonSpec(inputValue, charAtValue, resultValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    sfcVm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? resultValue(new Error(sfcVm.$t("status.noSpecialCharOrSpace"))) : resultValue();
+    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? resultValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : resultValue();
   } else resultValue();
 }
 function localUpgradeCharge(fileValue) {
-  if (sfcVm.dataSource = [], sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.importSuccess")), sfcVm.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.importSuccess")), __state.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else fileValue.file.status;
-  sfcVm.messageShowLoad = false;
+  __state.messageShowLoad = false;
 }
 function handleSearch(selectedValue, cellValue, rowValue) {
   cellValue();
-  sfcVm.searchText = selectedValue[0];
-  sfcVm.searchedColumn = rowValue;
+  __state.searchText = selectedValue[0];
+  __state.searchedColumn = rowValue;
 }
 function handleReset(payloadValue) {
   payloadValue();
-  sfcVm.searchText = "";
+  __state.searchText = "";
 }
 function chargeDataRecordType(fieldValueTertiary) {
-  sfcVm.DataRecordType = parseInt(fieldValueTertiary);
+  __state.DataRecordType = parseInt(fieldValueTertiary);
 }
 function onClose() {
-  sfcVm.RegisterVisible = false;
+  __state.RegisterVisible = false;
 }
 function edit(recordItem) {
-  var componentInstanceTertiary = sfcVm;
-  sfcVm.isEdit = true;
-  sfcVm.RegisterVisible = true;
-  sfcVm.editingKey = recordItem.uuid;
-  sfcVm.alarmStatus = recordItem.alarm;
-  sfcVm.recordStatus = recordItem.record;
-  sfcVm.ShowRegisterLoading = true;
-  sfcVm.DataRecordType = recordItem.RecordType;
+  var componentInstanceTertiary = __state;
+  __state.isEdit = true;
+  __state.RegisterVisible = true;
+  __state.editingKey = recordItem.uuid;
+  __state.alarmStatus = recordItem.alarm;
+  __state.recordStatus = recordItem.record;
+  __state.ShowRegisterLoading = true;
+  __state.DataRecordType = recordItem.RecordType;
   recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
   setTimeout(function () {
     componentInstanceTertiary.RegisterForm.setFieldsValue({
@@ -469,11 +469,11 @@ function edit(recordItem) {
     });
     componentInstanceTertiary.ShowRegisterLoading = false;
   }, 500);
-  sfcVm.editVisible = true;
+  __state.editVisible = true;
 }
 function save() {
-  var componentInstanceQuaternary = sfcVm;
-  sfcVm.RegisterForm.validateFields(function (fieldValueQuaternary?: DynamicValue) {
+  var componentInstanceQuaternary = __state;
+  __state.RegisterForm.validateFields(function (fieldValueQuaternary?: DynamicValue) {
     if (!fieldValueQuaternary) {
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceQuaternary.editingKey,
@@ -508,12 +508,12 @@ function save() {
   });
 }
 function NodeIdList() {
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   var muidRecord: Record<string, DynamicValue> = {
-    muid: sfcVm.$route.params.uid
+    muid: __state.$route.params.uid
   };
-  sfcVm.RegisterVisible = false;
-  var componentInstanceQuinary = sfcVm;
+  __state.RegisterVisible = false;
+  var componentInstanceQuinary = __state;
   componentInstanceQuinary.registerGroupDataSource = [];
   mqttApi.mqttModelNodeIDList(muidRecord).then(function (responseSecondary?: DynamicValue) {
     componentInstanceQuinary.messageShowLoad = false;
@@ -524,8 +524,8 @@ function NodeIdList() {
   });
 }
 function AddNodeId() {
-  var componentInstanceSenary = sfcVm;
-  sfcVm.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
+  var componentInstanceSenary = __state;
+  __state.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
     if (!fieldValueQuinary) {
       componentInstanceSenary.messageShowLoad = true;
       var muidRecordSecondary: Record<string, DynamicValue> = {
@@ -560,7 +560,7 @@ function AddNodeId() {
   });
 }
 function deleteRecord(fieldValueSenary, fieldValueSeptenary) {
-  var componentInstanceSeptenary = sfcVm,
+  var componentInstanceSeptenary = __state,
     uuidRecordSecondary: Record<string, DynamicValue> = {
       uuid: fieldValueSenary,
       muid: fieldValueSeptenary
@@ -570,11 +570,11 @@ function deleteRecord(fieldValueSenary, fieldValueSeptenary) {
   });
 }
 function onBlackCLK() {
-  sfcVm.$router.push("/DeviceModel/MqttModel");
+  __state.$router.push("/DeviceModel/MqttModel");
 }
 function alarmCharge(fieldValueOctonary) {
-  sfcVm.alarmStatus = parseInt(fieldValueOctonary);
-  var componentInstanceOctonary = sfcVm;
+  __state.alarmStatus = parseInt(fieldValueOctonary);
+  var componentInstanceOctonary = __state;
   __nextTick(function () {
     componentInstanceOctonary.RegisterForm.setFieldsValue({
       AlarmLevel: "0"
@@ -582,9 +582,9 @@ function alarmCharge(fieldValueOctonary) {
   });
 }
 function recordCharge(fieldValueNonary) {
-  sfcVm.recordStatus = parseInt(fieldValueNonary);
+  __state.recordStatus = parseInt(fieldValueNonary);
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get isEdit() {return isEdit.value;},
   set isEdit(v: DynamicValue) {isEdit.value = v;},
   get pagination() {return pagination.value;},
@@ -661,33 +661,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 isEdit.value = false;
 pagination.value = {
   pageSize: 15,
@@ -781,9 +755,9 @@ json_meta.value = [[{
   " value ": " utf- 8 "
 }]];
 exportName.value = "Mqtt数据模板";
-localUpgradeUrl.value = routes.LOCALUPGATEDATAMODEL + "/" + sfcVm.$route.params.uid;
+localUpgradeUrl.value = routes.LOCALUPGATEDATAMODEL + "/" + __state.$route.params.uid;
 DataRecordType.value = 0;
-importUrl.value = routes.ImportNodeID + "/" + sfcVm.$route.params.uid;
+importUrl.value = routes.ImportNodeID + "/" + __state.$route.params.uid;
 registerGroupListTable.value = true;
 error.value = "";
 NodeIDAccessLevel.value = [];
@@ -795,20 +769,20 @@ searchText.value = "";
 searchInput.value = null;
 searchedColumn.value = "";
 rowSelection.value = {
-  onSelect: sfcVm.onDataTableSelect,
-  onSelectAll: sfcVm.onDataTableSelectAll
+  onSelect: __state.onDataTableSelect,
+  onSelectAll: __state.onDataTableSelectAll
 };
 RegisterVisible.value = false;
 editVisible.value = false;
 messageShowLoad.value = false;
 RegisterMessageShowLoad.value = false;
 registerGroupColumns.value = [{
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDName"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDName"),
   scopedSlots: {
     filterDropdown: "filterDropdown",
     filterIcon: "filterIcon",
     customRender: "name",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDName")
+    title: __state.$t("dataModel.opcuaModel.NodeIDName")
   },
   width: "15%",
   dataIndex: "name",
@@ -821,34 +795,34 @@ registerGroupColumns.value = [{
     }, 0);
   }
 }, {
-  slotName: sfcVm.$t("dataModel.opcuaModel.Identifier"),
+  slotName: __state.$t("dataModel.opcuaModel.Identifier"),
   scopedSlots: {
     customRender: "Identifier",
-    title: sfcVm.$t("dataModel.opcuaModel.Identifier")
+    title: __state.$t("dataModel.opcuaModel.Identifier")
   },
   width: "15%",
   align: "left",
   dataIndex: "Identifier"
 }, {
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDDataType"),
   scopedSlots: {
     customRender: "NodeIDDataType",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType")
+    title: __state.$t("dataModel.opcuaModel.NodeIDDataType")
   },
   width: "15%",
   align: "center",
   dataIndex: "type"
 }, {
-  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  slotName: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
   scopedSlots: {
     customRender: "NodeIDAccessLevel",
-    title: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+    title: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel")
   },
   width: "15%",
   align: "center",
   dataIndex: "auth"
 }, {
-  title: sfcVm.$t("dataModel.modelTableOpt"),
+  title: __state.$t("dataModel.modelTableOpt"),
   width: "15%",
   scopedSlots: {
     customRender: "action"
@@ -865,8 +839,8 @@ __onActivated(function () {
 
 });
 (() => {
-  sfcVm.NodeIdList();
-  sfcVm.registerGroupListTable = true;
+  __state.NodeIdList();
+  __state.registerGroupListTable = true;
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/MqttNodeid.css"></style>

@@ -1,24 +1,24 @@
 <template>
 
-<a-card>
+<a-card class="view-diy-report-template">
   <a-button type="primary" @click="(event) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
     {{ $t('configComponent.video.AddVideo') }}</a-button>
     <a-divider type="vertical">
     </a-divider>
     <a-button :disabled="messageShowLoad" type="default" @click="GetReportTempletes()">
       {{ $t('configComponent.video.VideoRefresh') }}</a-button>
-      <div style="margin-top: 5px">
+      <div class="u-margin-top-5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #Status="slotScope">
               <span>
                 <template v-if="1==slotScope">
-                  <div style="color: #74f808">
+                  <div class="u-color-74f808">
                     {{ $t('configComponent.video.VideoOnline') }}</div>
                   </template>
                   <template v-else>
                     <template v-if="0==slotScope">
-                      <div style="color: #ea1111">
+                      <div class="u-color-ea1111">
                         {{ $t('configComponent.video.VideoOffline') }}</div>
                       </template>
                     </template>
@@ -26,31 +26,31 @@
                 </template>
                 <template #Opt="slotScope, slotData">
                   <div>
-                    <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
+                    <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
                       <AppIcon name="edit">
                       </AppIcon>
-                      <span style="margin-left: 2px">
+                      <span class="u-margin-left-2px">
                         {{ $t('monitor.nodeEdit') }}</span>
                       </a-button>
                       |
-                      <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="HandExport(slotData)">
+                      <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="HandExport(slotData)">
                         <AppIcon name="export">
                         </AppIcon>
-                        <span style="margin-left: 2px">
+                        <span class="u-margin-left-2px">
                           {{ $t('diyReportTemplete.HandExport') }}</span>
                         </a-button>
                         |
-                        <router-link style="color: darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)">
+                        <router-link class="u-color-darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)">
                           <AppIcon name="file-excel">
                           </AppIcon>
                           {{ $t('diyReportTemplete.TempleteContent') }}</router-link>
                           |
                           <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelTemplateAction(slotData.Uuid)">
-                            <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                            <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                             </AppIcon></template>
                             <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                             </AppIcon>
-                            <a style="color: #eb2f96">
+                            <a class="u-color-eb2f96">
                               {{ $t('configComponent.video.DelVideo') }}</a>
                             </a-popconfirm>
                           </div>
@@ -64,11 +64,11 @@
                           </a-input>
                         </a-form-item>
                         <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                          <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
+                          <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                           </a-tree-select>
                         </a-form-item>
                         <a-form-item :label="$t('diyReport.TimeGe')">
-                          <a-select style="width: 100%" v-model:value="SelectAlarmData">
+                          <a-select class="u-width-100pct" v-model:value="SelectAlarmData">
                             <template :key="index" v-for="(item, index) in TimeGeList">
                               <a-select-option :value="item.value" >
                                 {{ $t(item.name) }}</a-select-option>
@@ -76,7 +76,7 @@
                             </a-select>
                           </a-form-item>
                           <a-form-item :label="$t('diyReportTemplete.Period')">
-                            <a-select style="width: 100%" v-model:value="SelectPeriod">
+                            <a-select class="u-width-100pct" v-model:value="SelectPeriod">
                               <template :key="index" v-for="(item, index) in Period">
                                 <a-select-option :value="item.value" >
                                   {{ $t(item.name) }}</a-select-option>
@@ -96,11 +96,11 @@
                               </a-input>
                             </a-form-item>
                             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
+                              <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                               </a-tree-select>
                             </a-form-item>
                             <a-form-item :label="$t('diyReport.TimeGe')">
-                              <a-select style="width: 100%" v-model:value="SelectAlarmData">
+                              <a-select class="u-width-100pct" v-model:value="SelectAlarmData">
                                 <template :key="index" v-for="(item, index) in TimeGeList">
                                   <a-select-option :value="item.value" >
                                     {{ $t(item.name) }}</a-select-option>
@@ -108,7 +108,7 @@
                                 </a-select>
                               </a-form-item>
                               <a-form-item :label="$t('diyReportTemplete.Period')">
-                                <a-select style="width: 100%" v-model:value="SelectPeriod">
+                                <a-select class="u-width-100pct" v-model:value="SelectPeriod">
                                   <template :key="index" v-for="(item, index) in Period">
                                     <a-select-option :value="item.value" >
                                       {{ $t(item.name) }}</a-select-option>
@@ -133,11 +133,11 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "diyDataHistoryTemplete" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -165,14 +165,14 @@ const dataSource = __ref(undefined);
 const SelectDevice = __ref(undefined);
 const deviceTreeData = __ref(undefined);
 function getMonitorTree() {
-  var componentInstance = sfcVm;
-  sfcVm.deviceTreeData = [];
+  var componentInstance = __state;
+  __state.deviceTreeData = [];
   monitorApi.monitorTree().then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
   });
 }
 function HandExport(uuidValue) {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
@@ -203,9 +203,9 @@ function HandExport(uuidValue) {
   });
 }
 function AddTemplateAction() {
-  var componentInstanceTertiary = sfcVm,
-    componentInstanceQuaternary = sfcVm;
-  sfcVm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceTertiary = __state,
+    componentInstanceQuaternary = __state;
+  __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
         Name: componentInstanceTertiary.AddForm.getFieldValue("Name"),
@@ -221,9 +221,9 @@ function AddTemplateAction() {
   });
 }
 function EditTempleteAction() {
-  var componentInstanceQuinary = sfcVm,
-    componentInstanceSenary = sfcVm;
-  sfcVm.EditForm.validateFields(function (entryValue?: DynamicValue) {
+  var componentInstanceQuinary = __state,
+    componentInstanceSenary = __state;
+  __state.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecordSecondary: Record<string, DynamicValue> = {
         uuid: componentInstanceSenary.editUuid,
@@ -242,18 +242,18 @@ function EditTempleteAction() {
   });
 }
 function goToEdit(uuidValueSecondary) {
-  sfcVm.editUuid = uuidValueSecondary.Uuid;
-  sfcVm.textAreValue = uuidValueSecondary.Describe;
-  uuidValueSecondary.TimeGe == 0 ? sfcVm.SelectAlarmData = 7 : sfcVm.SelectAlarmData = uuidValueSecondary.TimeGe;
-  uuidValueSecondary.Period == 0 ? sfcVm.SelectPeriod = 3 : sfcVm.SelectPeriod = uuidValueSecondary.Period;
+  __state.editUuid = uuidValueSecondary.Uuid;
+  __state.textAreValue = uuidValueSecondary.Describe;
+  uuidValueSecondary.TimeGe == 0 ? __state.SelectAlarmData = 7 : __state.SelectAlarmData = uuidValueSecondary.TimeGe;
+  uuidValueSecondary.Period == 0 ? __state.SelectPeriod = 3 : __state.SelectPeriod = uuidValueSecondary.Period;
   try {
-    sfcVm.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
+    __state.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
   } catch (localValue: DynamicValue) {
-    sfcVm.SelectDevice = [];
+    __state.SelectDevice = [];
   }
-  var componentInstanceSeptenary = sfcVm;
-  sfcVm.editVisible = true;
-  __message.loading(sfcVm.$t("monitor.loading"), 0.5);
+  var componentInstanceSeptenary = __state;
+  __state.editVisible = true;
+  __message.loading(__state.$t("monitor.loading"), 0.5);
   setTimeout(function () {
     componentInstanceSeptenary.EditForm.setFieldsValue({
       Name: uuidValueSecondary.Name,
@@ -262,7 +262,7 @@ function goToEdit(uuidValueSecondary) {
   }, 200);
 }
 function DelTemplateAction(dataValue) {
-  var componentInstanceOctonary = sfcVm,
+  var componentInstanceOctonary = __state,
     uuidRecordTertiary: Record<string, DynamicValue> = {
       Uuid: dataValue
     };
@@ -271,9 +271,9 @@ function DelTemplateAction(dataValue) {
   });
 }
 function GetReportTempletes() {
-  var componentInstanceNonary = sfcVm;
+  var componentInstanceNonary = __state;
   componentInstanceNonary.loading = true;
-  sfcVm.dataSource = [];
+  __state.dataSource = [];
   reportTemplateApi.getReportTemplete().then(function (responseSenary?: DynamicValue) {
     componentInstanceNonary.loading = false;
     responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceNonary.dataSource = [] : componentInstanceNonary.dataSource = responseSenary.data.list);
@@ -282,9 +282,9 @@ function GetReportTempletes() {
   });
 }
 function formatDate(itemValue) {
-  return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
+  return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get pagination() {return pagination.value;},
@@ -326,33 +326,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 pagination.value = {
   pageSize: 15,
@@ -430,8 +404,8 @@ dataSource.value = [];
 SelectDevice.value = [];
 deviceTreeData.value = [];
 __onMounted(function () {
-  sfcVm.getMonitorTree();
-  sfcVm.GetReportTempletes();
+  __state.getMonitorTree();
+  __state.GetReportTempletes();
 });
 __onActivated(function () {
 
@@ -439,5 +413,5 @@ __onActivated(function () {
 (() => {
 
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/reporting/DiyReportTemplate.css"></style>

@@ -1,15 +1,15 @@
 <template>
 
-<project-layout>
+<project-layout class="view-user-display-model-list">
   <div class="card-list">
     <a-row>
       <template :key="index" v-for="(item, index) in modelList">
         <a-col :span="isMobile?24:6"  @click="GoToRun(item.uuid)">
-          <a-card style="width: 300px; border-radius: 2px 2px 0 0; margin-bottom: 20px" id="displayCard" hoverable="">
+          <a-card class="u-width-300px-border-radius-2px-2px-0-0-margin-bottom-20px" id="displayCard" hoverable="">
             <a-card-meta :title="item.name" :description="item.description">
             </a-card-meta>
             <template #cover>
-              <img style="width: 298px; height: 220px; cursor: pointer" :src="''==item.DisplayImage?'/static/images/pcDefaultCover.jpg':item.DisplayImage"/>
+              <img class="u-width-298px-height-220px-cursor-pointer" :src="''==item.DisplayImage?'/static/images/pcDefaultCover.jpg':item.DisplayImage"/>
             </template>
           </a-card>
         </a-col>
@@ -52,15 +52,15 @@ const pagination = __ref(undefined);
 const modelList = __ref(undefined);
 const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 function GoToRun(itemValue) {
-sfcVm.$router.push("/AppRun/" + itemValue);
+__state.$router.push("/AppRun/" + itemValue);
 }
 function getModelList() {
-sfcVm.modelList = [];
-var componentInstance = sfcVm,
+__state.modelList = [];
+var componentInstance = __state,
   uuidRecord: Record<string, DynamicValue> = {
-    uuid: sfcVm.$route.params.uuid
+    uuid: __state.$route.params.uuid
   };
-sfcVm.loading = true;
+__state.loading = true;
 displayModelApi.getUserDisplayList(uuidRecord).then(function (response?: DynamicValue) {
   if (null != response.data.list) {
     if (response.data.list.length > 1) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
@@ -78,7 +78,7 @@ displayModelApi.getUserDisplayList(uuidRecord).then(function (response?: Dynamic
   componentInstance.loading = false;
 });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get editIndex() { return editIndex.value; },
   set editIndex(v: DynamicValue) { editIndex.value = v; },
   get isEditStatus() { return isEditStatus.value; },
@@ -101,33 +101,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 editIndex.value = (0);
 isEditStatus.value = (0);
 loading.value = (false);
@@ -140,8 +114,8 @@ pagination.value = ({
   pageSize: 4
 });
 modelList.value = ([]);
-__watch(() => __getPath(sfcVm, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-fieldValue && (sfcVm.modelList = [], sfcVm.getModelList());
+__watch(() => __getPath(__state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+fieldValue && (__state.modelList = [], __state.getModelList());
 });
 __onMounted(function() {
 
@@ -150,8 +124,8 @@ __onActivated(function() {
 
 });
 (() => {
-sfcVm.getModelList();
+__state.getModelList();
 })();
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/device/UserDisplayModelList.css"></style>

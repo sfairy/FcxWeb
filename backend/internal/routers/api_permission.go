@@ -1,7 +1,7 @@
 // Package routers —— API 权限检查。
 // 逆向还原依据：legacy/analysis/symbols.json（apiPermission/checkRoleAPIPermission/
 // checkUserProjectAccess/configBoolSafe(.func1)/findCustomAPI/getAPIPermission/
-// hasAPIOperationPermission/hasAnyOperation/hasOperation/inferOperationFromPath/
+// hasAPIOperationPermission/hasAnyOperation/hasOperation/routeOperationFor/
 // rejectDeviceCertificate/rejectNoRight/map.init.0）。
 // 权限模型：roles_list.permission（JSON：controller → 允许的操作数组），
 // project_user.role 引用角色；超级管理员（user 表 /admin）放行全部。
@@ -18,6 +18,7 @@ import (
 
 	bctx "github.com/beego/beego/v2/server/web/context"
 
+	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/middleware"
 )
 
@@ -32,7 +33,7 @@ var (
 
 func getDB() *sql.DB {
 	dbOnce.Do(func() {
-		dbConn, dbErr = sql.Open("sqlite3", "file:data/db/ism.db?mode=ro&_busy_timeout=5000")
+		dbConn, dbErr = sql.Open("sqlite3", "file:"+config.DBPath()+"?mode=ro&_busy_timeout=5000")
 		if dbErr != nil {
 			return
 		}
@@ -309,10 +310,7 @@ func hasAPIOperationPermission(perm rolePermission, controller, action, path str
 	if !ok {
 		return false
 	}
-	op := inferOperationFromAction(action)
-	if op == "" {
-		op = inferOperationFromPath(path)
-	}
+	op := routeOperationFor(controller, action, path)
 	if op == "" {
 		op = "view"
 	}
@@ -341,54 +339,20 @@ func hasAnyOperation(ops []string, action string) bool {
 // hasOperation 单操作判定。
 func hasOperation(ops []string, action string) bool { return hasAnyOperation(ops, action) }
 
-// inferOperationFromAction 从 PascalCase action 名推断 CRUD 操作类别。
-func inferOperationFromAction(action string) string {
-	text := strings.ToLower(strings.TrimSpace(action))
-	if text == "" {
-		return ""
+// routeOperationFor 从显式路由操作表读取操作类型；不再使用子串推断。
+// 有请求路径时按 controller|action 优先，其次回退动作级显式映射。
+func routeOperationFor(controller, action, path string) string {
+	action = strings.ToLower(strings.TrimSpace(action))
+	controller = strings.ToLower(strings.TrimSpace(controller))
+	if routePath := strings.TrimSpace(path); routePath != "" && controller != "" && action != "" {
+		if op, ok := routeControllerActionOperations[controller+"|"+action]; ok {
+			return op
+		}
 	}
-	switch {
-	case strings.Contains(text, "del") || strings.Contains(text, "remove") || strings.Contains(text, "clear"):
-		return "delete"
-	case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "insert") ||
-		strings.Contains(text, "copy") || strings.Contains(text, "import") || strings.Contains(text, "upload"):
-		return "add"
-	case strings.Contains(text, "edit") || strings.Contains(text, "update") || strings.Contains(text, "modify") ||
-		strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "enable") ||
-		strings.Contains(text, "disable") || strings.Contains(text, "start") || strings.Contains(text, "stop") ||
-		strings.Contains(text, "switch") || strings.Contains(text, "restore") || strings.Contains(text, "reset"):
-		return "edit"
-	case strings.Contains(text, "list") || strings.Contains(text, "get") || strings.Contains(text, "query") ||
-		strings.Contains(text, "view") || strings.Contains(text, "read") || strings.Contains(text, "status") ||
-		strings.Contains(text, "info") || strings.Contains(text, "count") || strings.Contains(text, "export") ||
-		strings.Contains(text, "download"):
-		return "view"
+	if op, ok := routeActionOperations[action]; ok {
+		return op
 	}
-	return ""
-}
-
-// inferOperationFromPath 从请求路径推断 CRUD 操作名。
-// 规则：路径含 add/create/import → add；del/delete/remove → delete；edit/update/modify/save → edit；
-// list/get/query/status → view；其余返回空。
-func inferOperationFromPath(path string) string {
-	text := strings.ToLower(path)
-	switch {
-	case strings.Contains(text, "del") || strings.Contains(text, "delete") || strings.Contains(text, "remove") || strings.Contains(text, "clear"):
-		return "delete"
-	case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "insert") ||
-		strings.Contains(text, "import") || strings.Contains(text, "copy") || strings.Contains(text, "upload"):
-		return "add"
-	case strings.Contains(text, "edit") || strings.Contains(text, "update") || strings.Contains(text, "modify") ||
-		strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "enable") ||
-		strings.Contains(text, "disable") || strings.Contains(text, "start") || strings.Contains(text, "stop") ||
-		strings.Contains(text, "switch") || strings.Contains(text, "restore") || strings.Contains(text, "reset"):
-		return "edit"
-	case strings.Contains(text, "list") || strings.Contains(text, "get") || strings.Contains(text, "query") ||
-		strings.Contains(text, "view") || strings.Contains(text, "read") || strings.Contains(text, "status") ||
-		strings.Contains(text, "info") || strings.Contains(text, "count"):
-		return "view"
-	}
-	return ""
+	return "view"
 }
 
 // rejectUnauthenticated 未认证请求的响应：原程序（HTML 应用）对全部无有效 token

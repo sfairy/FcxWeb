@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"fcxweb/backend/internal/models"
+	opsrepo "fcxweb/backend/internal/repository/ops"
 )
 
 var (
@@ -119,7 +120,7 @@ func dispatchPlan(plan *models.MaintenancePlan) {
 			continue
 		}
 		rec := &models.MaintenanceDispatchRecord{
-			Uuid:          models.RandString(16),
+			Uuid:          opsrepo.RandString(16),
 			DispatchKey:   planKey,
 			ProjectUuid:   plan.ProjectUuid,
 			PlanUuid:      plan.Uuid,
@@ -140,7 +141,7 @@ func createPlanOrder(plan *models.MaintenancePlan, deviceUuid, deviceName, sched
 		return nil, fmt.Errorf("计划为空")
 	}
 	order := &models.MaintenanceWorkOrder{
-		Uuid:          models.RandString(16),
+		Uuid:          opsrepo.RandString(16),
 		ProjectUuid:   plan.ProjectUuid,
 		PlanUuid:      plan.Uuid,
 		ScheduledDate: scheduledDate,

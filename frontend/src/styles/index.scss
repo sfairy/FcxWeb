@@ -1,3 +1,9 @@
+@import "./app/base.css";
+@import "./app/antd-overrides.css";
+@import "./app/scrollbar.css";
+@import "./app/animation.css";
+@import "./app/utilities.css";
+
 /* 全局样式：覆盖变量 + 还原原项目 app 布局类名与滚动条 */
 html,
 body,

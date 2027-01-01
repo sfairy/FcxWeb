@@ -1,6 +1,6 @@
 // Recovered webpack module 600d (device monitoring / realtime read-write APIs from original app bundle).
 import type { DynamicValue } from "@/types/dynamic";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 function authSnapshot(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {

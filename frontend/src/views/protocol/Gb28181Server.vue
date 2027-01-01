@@ -1,6 +1,6 @@
 <template>
 
-<a-card>
+<a-card class="view-gb28181-server">
   <a-spin :spinning="messageShowLoad">
     <a-tabs default-active-key="basic" size="large">
       <a-tab-pane key="basic">
@@ -12,7 +12,7 @@
               </a-switch>
             </a-form-item>
             <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.EnableTip')">
-              <span style="color: #999">
+              <span class="u-color-999">
                 {{ $t('SystemParams.GB28181Server.EnableTipDesc') }}</span>
               </a-form-item>
               <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPIP')">
@@ -20,7 +20,7 @@
                 </a-input>
               </a-form-item>
               <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPPort')">
-                <a-input-number style="width: 100%" :min="1" :max="65535" v-model:value="gb28181Server.sipPort">
+                <a-input-number class="u-width-100pct" :min="1" :max="65535" v-model:value="gb28181Server.sipPort">
                 </a-input-number>
               </a-form-item>
               <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ServerID')">
@@ -40,11 +40,11 @@
                 </a-input>
               </a-form-item>
               <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RegisterExpire')">
-                <a-input-number style="width: 100%" :min="60" v-model:value="gb28181Server.registerExpire">
+                <a-input-number class="u-width-100pct" :min="60" v-model:value="gb28181Server.registerExpire">
                 </a-input-number>
               </a-form-item>
               <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.KeepaliveFactor')">
-                <a-input-number style="width: 100%" :min="1" :max="10" v-model:value="gb28181Server.keepaliveFactor">
+                <a-input-number class="u-width-100pct" :min="1" :max="10" v-model:value="gb28181Server.keepaliveFactor">
                 </a-input-number>
               </a-form-item>
             </a-form>
@@ -60,13 +60,13 @@
                 <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.MediaPortRange')">
                   <a-row :gutter="8">
                     <a-col :span="11">
-                      <a-input-number style="width: 100%" :min="1" :max="65535" v-model:value="gb28181Server.mediaPortStart">
+                      <a-input-number class="u-width-100pct" :min="1" :max="65535" v-model:value="gb28181Server.mediaPortStart">
                       </a-input-number>
                     </a-col>
-                    <a-col style="text-align: center" :span="2">
+                    <a-col class="u-text-align-center" :span="2">
                       ~</a-col>
                       <a-col :span="11">
-                        <a-input-number style="width: 100%" :min="1" :max="65535" v-model:value="gb28181Server.mediaPortEnd">
+                        <a-input-number class="u-width-100pct" :min="1" :max="65535" v-model:value="gb28181Server.mediaPortEnd">
                         </a-input-number>
                       </a-col>
                     </a-row>
@@ -170,7 +170,7 @@
                                               <a-divider orientation="left">
                                                 {{ $t('SystemParams.GB28181Server.GroupToken') }}</a-divider>
                                                 <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.PlayTokenTTL')">
-                                                  <a-input-number style="width: 100%" :min="0" v-model:value="gb28181Server.playTokenTTL">
+                                                  <a-input-number class="u-width-100pct" :min="0" v-model:value="gb28181Server.playTokenTTL">
                                                   </a-input-number>
                                                 </a-form-item>
                                                 <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.PlayTokenSecret')">
@@ -194,7 +194,7 @@
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.LogEnable')">
                                                     <a-switch v-model:checked="gb28181Server.logEnable">
                                                     </a-switch>
-                                                    <span style="margin-left: 8px; color: #999">
+                                                    <span class="u-margin-left-8px-color-999">
                                                       {{ $t('SystemParams.GB28181Server.LogEnableTip') }}</span>
                                                   </a-form-item>
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordPlan')">
@@ -202,11 +202,11 @@
                                                     </a-switch>
                                                   </a-form-item>
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordRetainDay')">
-                                                    <a-input-number style="width: 100%" :min="1" v-model:value="gb28181Server.recordRetainDay">
+                                                    <a-input-number class="u-width-100pct" :min="1" v-model:value="gb28181Server.recordRetainDay">
                                                     </a-input-number>
                                                   </a-form-item>
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ControlAckWait')">
-                                                    <a-input-number style="width: 100%" :min="1" v-model:value="gb28181Server.controlAckWait">
+                                                    <a-input-number class="u-width-100pct" :min="1" v-model:value="gb28181Server.controlAckWait">
                                                     </a-input-number>
                                                   </a-form-item>
                                                 </a-form>
@@ -238,7 +238,7 @@
                                                           </a-input>
                                                         </a-col>
                                                         <a-col :span="8">
-                                                          <a-input-number style="width: 100%" :min="1" :max="65535" v-model:value="gb28181Server.cascade.parentPort">
+                                                          <a-input-number class="u-width-100pct" :min="1" :max="65535" v-model:value="gb28181Server.cascade.parentPort">
                                                           </a-input-number>
                                                         </a-col>
                                                       </a-row>
@@ -260,7 +260,7 @@
                                                       </a-input>
                                                     </a-form-item>
                                                     <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CatalogCycle')">
-                                                      <a-input-number style="width: 100%" :min="10" v-model:value="gb28181Server.cascade.catalogCycle">
+                                                      <a-input-number class="u-width-100pct" :min="10" v-model:value="gb28181Server.cascade.catalogCycle">
                                                       </a-input-number>
                                                     </a-form-item>
                                                   </a-form>
@@ -274,32 +274,32 @@
                                                           <a-tag :color="gbServerStatus.running?'green':'red'">
                                                             {{ gbServerStatus.running?$t('SystemParams.GB28181Server.Running'):$t('SystemParams.GB28181Server.Stopped') }}
                                                           </a-tag>
-                                                          <span style="margin-left: 12px">
+                                                          <span class="u-margin-left-12px">
                                                             {{ $t('SystemParams.GB28181Server.OnlineDevices') }}: {{ health.onlineDevices||0 }} / {{ health.totalDevices||0 }}
                                                           </span>
                                                           <template v-if="!gbServerStatus.running&amp;&amp;gbServerStatus.lastError">
-                                                            <div style="color: #f5222d; margin-top: 4px">
+                                                            <div class="u-color-f5222d-margin-top-4px">
                                                               {{ $t('SystemParams.GB28181Server.StartError') }}: {{ gbServerStatus.lastError }}
                                                             </div>
                                                           </template>
-                                                          <div style="color: #999; margin-top: 4px">
+                                                          <div class="u-color-999-margin-top-4px">
                                                             {{ $t('SystemParams.GB28181Server.HealthSummary') }}: {{ health.sipAddr||'-' }} ({{ health.sipProtocol||'-' }}) · {{ $t('SystemParams.GB28181Server.ActiveSessions') }}: {{ health.activeSessions||0 }} · {{ $t('SystemParams.GB28181Server.Streams') }}: {{ (health.streams||[]).length }} · {{ $t('SystemParams.GB28181Server.CascadeStatus') }}: {{ cascadeState }}
                                                           </div>
                                                           <template v-if="health.cascade&amp;&amp;health.cascade.lastError">
-                                                            <div style="color: #f5222d; margin-top: 4px">
+                                                            <div class="u-color-f5222d-margin-top-4px">
                                                               {{ $t('SystemParams.GB28181Server.CascadeError') }}: {{ health.cascade.lastError }}
                                                             </div>
                                                           </template>
                                                         </a-form-item>
                                                       </a-form>
-                                                      <div style="color: #999; margin-top: 8px">
+                                                      <div class="u-color-999-margin-top-8px">
                                                         {{ $t('SystemParams.GB28181Server.StatusTip') }}</div>
                                                       </div>
                                                     </a-tab-pane>
                                                   </a-tabs>
-                                                  <a-divider style="margin: 12px 0">
+                                                  <a-divider class="u-margin-12px-0">
                                                   </a-divider>
-                                                  <div class="gb28181-form" style="padding-top: 0">
+                                                  <div class="gb28181-form u-padding-top-0">
                                                     <a-button type="primary" @click="SaveSystemGB28181Server">
                                                       {{ $t('AlarmTips.Save') }}</a-button>
                                                     </div>
@@ -337,18 +337,18 @@ const gbServerStatusTimer = __ref(undefined);
 const gbHealthLoading = __ref(undefined);
 const gbVisibilityHandler = __ref(undefined);
 const health = __computed(function () {
-  return sfcVm.gbServerStatus && sfcVm.gbServerStatus.health || {};
+  return __state.gbServerStatus && __state.gbServerStatus.health || {};
 });
 const cascadeState = __computed(function () {
-  var cascadeValue = sfcVm.health.cascade;
+  var cascadeValue = __state.health.cascade;
   if (!cascadeValue) return "-";
   var selectedValue = void 0 !== cascadeValue.enabled ? cascadeValue.enabled : cascadeValue.Enabled,
     selectedValueSecondary = void 0 !== cascadeValue.registered ? cascadeValue.registered : cascadeValue.Registered;
   return selectedValue ? selectedValueSecondary ? "OK" : "Registering" : "Disabled";
 });
 function loadGB28181ServerStatus(fieldValueSecondary) {
-  var componentInstanceSecondary = sfcVm;
-  sfcVm.gbHealthLoading || !fieldValueSecondary && "undefined" != typeof document && document.hidden || (sfcVm.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
+  var componentInstanceSecondary = __state;
+  __state.gbHealthLoading || !fieldValueSecondary && "undefined" != typeof document && document.hidden || (__state.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
     var selectedValueTertiary = response && void 0 !== response.data ? response.data : response;
     if (selectedValueTertiary && selectedValueTertiary.code === 0 && selectedValueTertiary.result) {
       var resultValue = selectedValueTertiary.result;
@@ -365,7 +365,7 @@ function loadGB28181ServerStatus(fieldValueSecondary) {
   }));
 }
 function loadGB28181LastError() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   systemApi.getGb28181ServerStatus({
     channelLimit: 1
   }).then(function (responseSecondary?: DynamicValue) {
@@ -374,8 +374,8 @@ function loadGB28181LastError() {
   }).catch(function () {});
 }
 function GetSystemGB28181Server() {
-  var componentInstanceQuaternary = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstanceQuaternary = __state;
+  __state.messageShowLoad = true;
   systemApi.getGb28181ServerData().then(function (responseTertiary?: DynamicValue) {
     if (componentInstanceQuaternary.messageShowLoad = false, responseTertiary && responseTertiary.data && responseTertiary.data.code === 0 && responseTertiary.data.result) {
       var resultValueSecondary = responseTertiary.data.result,
@@ -437,7 +437,7 @@ function GetSystemGB28181Server() {
   });
 }
 function SaveSystemGB28181Server() {
-  var componentInstanceQuinary = sfcVm,
+  var componentInstanceQuinary = __state,
     gb28181ServerValue2 = componentInstanceQuinary.gb28181Server,
     cascadeValueSecondary = gb28181ServerValue2.cascade;
   if (cascadeValueSecondary.enable) {
@@ -497,7 +497,7 @@ function SaveSystemGB28181Server() {
       catalogCycle: parseInt(cascadeValueSecondary.catalogCycle)
     }
   };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   systemApi.saveGb28181ServerData(enableRecord).then(function (responseQuaternary?: DynamicValue) {
     if (componentInstanceQuinary.messageShowLoad = false, responseQuaternary && responseQuaternary.data && responseQuaternary.data.code === 0) {
       __message.success(componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
@@ -511,7 +511,7 @@ function SaveSystemGB28181Server() {
     __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get labelCol() {return labelCol.value;},
@@ -540,33 +540,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 labelCol.value = {
   span: 4
@@ -635,20 +609,20 @@ gbServerStatusTimer.value = null;
 gbHealthLoading.value = false;
 gbVisibilityHandler.value = null;
 __onBeforeUnmount(function () {
-  sfcVm.gbServerStatusTimer && (clearInterval(sfcVm.gbServerStatusTimer), sfcVm.gbServerStatusTimer = null);
-  sfcVm.gbVisibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", sfcVm.gbVisibilityHandler), sfcVm.gbVisibilityHandler = null);
+  __state.gbServerStatusTimer && (clearInterval(__state.gbServerStatusTimer), __state.gbServerStatusTimer = null);
+  __state.gbVisibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", __state.gbVisibilityHandler), __state.gbVisibilityHandler = null);
 });
 (() => {
-  var componentInstance = sfcVm;
-  sfcVm.GetSystemGB28181Server();
-  sfcVm.loadGB28181ServerStatus(true);
-  sfcVm.gbServerStatusTimer = setInterval(function () {
+  var componentInstance = __state;
+  __state.GetSystemGB28181Server();
+  __state.loadGB28181ServerStatus(true);
+  __state.gbServerStatusTimer = setInterval(function () {
     return componentInstance.loadGB28181ServerStatus();
   }, 15000);
-  sfcVm.gbVisibilityHandler = function () {
+  __state.gbVisibilityHandler = function () {
     "undefined" == typeof document || document.hidden || componentInstance.loadGB28181ServerStatus(true);
   };
-  "undefined" != typeof document && document.addEventListener("visibilitychange", sfcVm.gbVisibilityHandler);
+  "undefined" != typeof document && document.addEventListener("visibilitychange", __state.gbVisibilityHandler);
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/Gb28181Server.css"></style>

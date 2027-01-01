@@ -345,7 +345,7 @@ func (engine *Engine) updateStaticData(deviceKey, pointKey, textValue, projectUU
 	if lookup == nil {
 		return
 	}
-	// 元数据层暴露静态数据更新回调（装配层注入 models.StaticDataEdit）
+	// 元数据层暴露静态数据更新回调（装配层注入 devicerepo.StaticDataEdit）
 	staticUpdate := staticDataUpdater
 	staticUpdate(pointKey, textValue, projectUUID)
 }

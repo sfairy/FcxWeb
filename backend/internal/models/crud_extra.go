@@ -4,8 +4,7 @@
 package models
 
 import (
-	"crypto/rand"
-	"math/big"
+	"fcxweb/backend/internal/utils/randutil"
 	"strings"
 	"sync"
 	"time"
@@ -18,21 +17,6 @@ import (
 // StringJoin 用分隔符拼接字符串切片
 func StringJoin(sep string, parts []string) string {
 	return strings.Join(parts, sep)
-}
-
-// RandString 生成指定长度的随机小写字母数字串（用于生成 uuid 等）
-func RandString(count int) string {
-	const charset = "abcdefghijklmnopqrstuvwxyz0123456789"
-	var sb strings.Builder
-	for i := 0; i < count; i++ {
-		randIndex, err := rand.Int(rand.Reader, big.NewInt(int64(len(charset))))
-		if err != nil {
-			sb.WriteByte(charset[i%len(charset)])
-			continue
-		}
-		sb.WriteByte(charset[randIndex.Int64()])
-	}
-	return sb.String()
 }
 
 // MaxNum 返回两个 int64 中较大的值
@@ -69,11 +53,6 @@ func CheckLoginAdminUser(username, password string) (*User, error) {
 	return &user, err
 }
 
-// CreateUser 新增用户
-func CreateUser(user *User) error {
-	return ensureDB().Create(user).Error
-}
-
 // DeleteUser 按主键删除用户
 func DeleteUser(recordID uint) error {
 	return ensureDB().Delete(&User{}, recordID).Error
@@ -89,13 +68,6 @@ func GetAllUsers() ([]*User, error) {
 // GetUserInfo 按主键查询用户
 func GetUserInfo(recordID uint) (*User, error) {
 	return FindUserByID(recordID)
-}
-
-// GetUserInfoByUuid 按 uuid 查询用户
-func GetUserInfoByUuid(uuid string) (*User, error) {
-	var user User
-	err := ensureDB().Where("uuid = ?", uuid).First(&user).Error
-	return &user, err
 }
 
 // SetUserInfo 更新用户基础信息（不含密码）
@@ -123,17 +95,6 @@ func GetSystemUserForDeviceBinding() ([]*User, error) {
 // DeviceBindingAllowed 判断用户是否允许设备绑定
 func DeviceBindingAllowed(user *User) bool {
 	return user != nil && user.DeviceBindEnabled
-}
-
-// FindUserDevicePermission 查询用户在设备维度的权限（基于 user.role 关联 roles_list.role_name）
-func FindUserDevicePermission(uuid string) (*RolesList, error) {
-	var user User
-	if err := ensureDB().Where("uuid = ?", uuid).First(&user).Error; err != nil {
-		return nil, err
-	}
-	var rolesList RolesList
-	err := ensureDB().Where("role_name = ?", user.Role).First(&rolesList).Error
-	return &rolesList, err
 }
 
 // ==================== API Token（user_api_access_token） ====================
@@ -171,13 +132,6 @@ func CheckProjectUserLogin(username, password, projectUuid string) (*ProjectUser
 	var projectUser ProjectUser
 	err := ensureDB().Where("username = ? AND password = ? AND project_uuid = ?", username, password, projectUuid).First(&projectUser).Error
 	return &projectUser, err
-}
-
-// CheckProjectUsername 检查项目内用户名是否已存在
-func CheckProjectUsername(username, projectUuid string) (bool, error) {
-	var count int64
-	err := ensureDB().Model(&ProjectUser{}).Where("username = ? AND project_uuid = ?", username, projectUuid).Count(&count).Error
-	return count > 0, err
 }
 
 // GetProjectUserInfo 按主键查询项目用户
@@ -237,11 +191,6 @@ func BindSystemUserDeviceBinding(recordID uint, fingerprint, serial string, expi
 
 // ==================== 系统角色（roles_list） ====================
 
-// CreateSystemRole 新增系统角色
-func CreateSystemRole(rolesList *RolesList) error {
-	return ensureDB().Create(rolesList).Error
-}
-
 // DeleteSystemRole 按主键删除系统角色
 func DeleteSystemRole(recordID uint) error {
 	return ensureDB().Delete(&RolesList{}, recordID).Error
@@ -258,11 +207,6 @@ func SystemRoleList(page, size int) ([]*RolesList, int64, error) {
 }
 
 // ==================== 系统日志（system_journal） ====================
-
-// WriteJournalModel 写入一条系统日志
-func WriteJournalModel(systemJournal *SystemJournal) error {
-	return ensureDB().Create(systemJournal).Error
-}
 
 // GetJournalList 分页查询系统日志列表
 func GetJournalList(page, size int, projectUuid, journalType string) ([]*SystemJournal, int64, error) {
@@ -293,17 +237,6 @@ func AlarmUpdate(devicesAlarmList *DevicesAlarmList) error {
 // AlarmShield 屏蔽报警（写入屏蔽时间等字段由调用方在对象上设置）
 func AlarmShield(devicesAlarmList *DevicesAlarmList) error {
 	return ensureDB().Save(devicesAlarmList).Error
-}
-
-// GetCurrentAlarmList 查询当前未解除的报警列表
-func GetCurrentAlarmList(projectUuid string) ([]*DevicesAlarmList, error) {
-	var devicesAlarmListList []*DevicesAlarmList
-	tx := ensureDB().Model(&DevicesAlarmList{})
-	if projectUuid != "" {
-		tx = tx.Where("project_uuid = ?", projectUuid)
-	}
-	err := tx.Find(&devicesAlarmListList).Error
-	return devicesAlarmListList, err
 }
 
 // GetCurrentShieldAlarmList 查询当前处于屏蔽状态的报警列表（未解除即视为待处理，屏蔽状态由上层判断）
@@ -376,15 +309,6 @@ func GetAllDevices(projectUuid string) ([]*DevicesModel, error) {
 // GetAllDevicesByPermission 按权限过滤查询设备（简化为项目内全部设备）
 func GetAllDevicesByPermission(projectUuid string) ([]*DevicesModel, error) {
 	return GetAllDevices(projectUuid)
-}
-
-// SetDeviceEnable 设置设备采集启用/禁用（更新 monitor_list 的 is_enable）
-func SetDeviceEnable(deviceUuid string, enabled bool) error {
-	number := 0
-	if enabled {
-		number = 1
-	}
-	return ensureDB().Model(&MonitorList{}).Where("uuid = ?", deviceUuid).Update("is_enable", number).Error
 }
 
 // DelAllDevices 按项目删除全部设备
@@ -689,54 +613,6 @@ func SystemImageDel(recordID uint) error {
 
 // ==================== 静态数据（static_data / custom_data） ====================
 
-// StaticDataAdd 新增静态数据
-func StaticDataAdd(staticData *StaticData) error {
-	return ensureDB().Create(staticData).Error
-}
-
-// StaticDataEdit 更新静态数据
-func StaticDataEdit(staticData *StaticData) error {
-	return ensureDB().Save(staticData).Error
-}
-
-// StaticDataDel 按主键删除静态数据
-func StaticDataDel(recordID uint) error {
-	return ensureDB().Delete(&StaticData{}, recordID).Error
-}
-
-// StaticDataList 分页查询静态数据列表
-func StaticDataList(page, size int, projectUuid string) ([]*StaticData, int64, error) {
-	filters := map[string]interface{}{}
-	if projectUuid != "" {
-		filters["project_uuid"] = projectUuid
-	}
-	return ListStaticData(page, size, filters)
-}
-
-// CustomDataAdd 新增自定义数据
-func CustomDataAdd(customData *CustomData) error {
-	return ensureDB().Create(customData).Error
-}
-
-// CustomDataEdit 更新自定义数据
-func CustomDataEdit(customData *CustomData) error {
-	return ensureDB().Save(customData).Error
-}
-
-// CustomDataDel 按主键删除自定义数据
-func CustomDataDel(recordID uint) error {
-	return ensureDB().Delete(&CustomData{}, recordID).Error
-}
-
-// CustomDataList 分页查询自定义数据列表
-func CustomDataList(page, size int, projectUuid string) ([]*CustomData, int64, error) {
-	filters := map[string]interface{}{}
-	if projectUuid != "" {
-		filters["project_uuid"] = projectUuid
-	}
-	return ListCustomData(page, size, filters)
-}
-
 // ==================== 流程定义（flow_definition） ====================
 
 // GetFlowDefinition 按主键查询流程定义
@@ -753,37 +629,6 @@ func GetFlowDefinitions() ([]*FlowDefinition, error) {
 
 // ==================== 视频（project_video_list / gb28181_position） ====================
 
-// GetAllVideoList 查询项目下全部视频通道
-func GetAllVideoList(projectUuid string) ([]*ProjectVideoList, error) {
-	var projectVideoListList []*ProjectVideoList
-	tx := ensureDB().Model(&ProjectVideoList{})
-	if projectUuid != "" {
-		tx = tx.Where("project_uuid = ?", projectUuid)
-	}
-	err := tx.Find(&projectVideoListList).Error
-	return projectVideoListList, err
-}
-
-// GetProjectVideoList 按主键查询视频通道
-func GetProjectVideoList(recordID uint) (*ProjectVideoList, error) {
-	return FindProjectVideoListByID(recordID)
-}
-
-// VideoAdd 新增视频通道
-func VideoAdd(projectVideoList *ProjectVideoList) error {
-	return ensureDB().Create(projectVideoList).Error
-}
-
-// VideoUpdate 更新视频通道
-func VideoUpdate(projectVideoList *ProjectVideoList) error {
-	return ensureDB().Save(projectVideoList).Error
-}
-
-// VideoDel 按主键删除视频通道
-func VideoDel(recordID uint) error {
-	return ensureDB().Delete(&ProjectVideoList{}, recordID).Error
-}
-
 // VideoGetInfo 按主键查询视频通道详情
 func VideoGetInfo(recordID uint) (*ProjectVideoList, error) {
 	return FindProjectVideoListByID(recordID)
@@ -799,15 +644,6 @@ func GetVideoAlarmHistoryList(page, size int, projectUuid string) ([]*VideoAlarm
 }
 
 // ==================== 系统数据模型（system_data_model / system_data_templete） ====================
-
-// GetSystemDataList 分页查询系统数据模型列表
-func GetSystemDataList(page, size int, projectUuid string) ([]*SystemDataModel, int64, error) {
-	filters := map[string]interface{}{}
-	if projectUuid != "" {
-		filters["project_uuid"] = projectUuid
-	}
-	return ListSystemDataModel(page, size, filters)
-}
 
 // AddTempleteData 新增系统数据模板
 func AddTempleteData(systemDataTemplete *SystemDataTemplete) error {
@@ -959,7 +795,7 @@ func AttachAlarmWorkOrders(workOrderUuid string, alarms []*DevicesAlarmList) err
 	alarmRows := make([]MaintenanceWorkOrderAlarm, 0, len(alarms))
 	for _, ordersValue := range alarms {
 		alarmRows = append(alarmRows, MaintenanceWorkOrderAlarm{
-			Uuid:          RandString(16),
+			Uuid:          randutil.RandString(16),
 			ProjectUuid:   ordersValue.ProjectUuid,
 			WorkOrderUuid: workOrderUuid,
 			AlarmId:       int(ordersValue.ID),

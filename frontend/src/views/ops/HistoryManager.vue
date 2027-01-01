@@ -1,7 +1,7 @@
 <template>
 
-<div class="page-header-index-wide">
-  <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
+<div class="page-header-index-wide view-history-manager">
+  <a-card class="u-height-100pct" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3">
       <a-tab-pane :tab="$t('DbBack.DbConfig')" key="1">
         <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
@@ -196,11 +196,11 @@ const ChickHouse = __ref(undefined);
 const Influxdb = __ref(undefined);
 const pg = __ref(undefined);
 function chargeDb(fieldValue) {
-  sfcVm.DbType = fieldValue;
+  __state.DbType = fieldValue;
 }
 function GetDbConfig() {
-  var componentInstance = sfcVm;
-  sfcVm.messageShowLoad = true;
+  var componentInstance = __state;
+  __state.messageShowLoad = true;
   systemApi.getSystemHistoryConfig({}).then(function (response?: DynamicValue) {
     componentInstance.messageShowLoad = false;
     componentInstance.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
@@ -232,7 +232,7 @@ function GetDbConfig() {
   });
 }
 function SetDbConfig() {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     historyRecordDbTypeRecord: Record<string, DynamicValue> = {
       HistoryRecordDbType: componentInstanceSecondary.DbType,
       PartitionType: componentInstanceSecondary.PartitionType,
@@ -259,14 +259,14 @@ function SetDbConfig() {
       PGUser: componentInstanceSecondary.pg.PGUser,
       PGPassWord: componentInstanceSecondary.pg.PGPassWord
     };
-  sfcVm.Configuring = true;
+  __state.Configuring = true;
   systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 ? __message.success(componentInstanceSecondary.$t("DbBack.ConfigureSuccess")) : -3 == responseSecondary.data.code ? __message.error(componentInstanceSecondary.$t("DbBack.DbConnectError")) : __message.error(componentInstanceSecondary.$t("DbBack.ConfigureFailed"));
   }).finally(function () {
     componentInstanceSecondary.Configuring = false;
   });
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get DbType() {return DbType.value;},
@@ -290,33 +290,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 DbType.value = "1";
 OnceWriteHistoryCounts.value = 100;
@@ -351,7 +325,7 @@ pg.value = {
   PGPassWord: ""
 };
 __onMounted(function () {
-  sfcVm.GetDbConfig();
+  __state.GetDbConfig();
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/ops/HistoryManager.css"></style>

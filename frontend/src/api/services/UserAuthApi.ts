@@ -1,6 +1,6 @@
 // Recovered webpack module 93d6 from original app bundle.
 import type { DynamicValue } from "@/types/dynamic";
-import * as request from "@/api/services/Request";
+import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
 function getUserInfo(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(ROUTES.GETUSERINFO, request.httpMethods.POST);

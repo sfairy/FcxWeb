@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/repository"
+	opsrepo "fcxweb/backend/internal/repository/ops"
 )
 
 // StatusFlow 工单状态机：pending -> assigned -> processing -> completed/aborted
@@ -142,7 +142,7 @@ func NormalizePlan(plan *models.MaintenancePlan) error {
 		return errors.New("计划为空")
 	}
 	if plan.Uuid == "" {
-		plan.Uuid = repository.RandString(16)
+		plan.Uuid = opsrepo.RandString(16)
 	}
 	if plan.TargetType == "" {
 		plan.TargetType = "device_list"
@@ -207,7 +207,7 @@ func NormalizeRepair(repair *models.MaintenanceRepairRequest, images []string) e
 		return errors.New("维修单为空")
 	}
 	if repair.Uuid == "" {
-		repair.Uuid = repository.RandString(16)
+		repair.Uuid = opsrepo.RandString(16)
 	}
 	if repair.Status == "" {
 		repair.Status = "pending"
@@ -245,8 +245,7 @@ func SyncRepairStatus(order *models.MaintenanceWorkOrder) {
 		return
 	}
 	status := RepairStatusForWorkOrder(order.Status)
-	repository.EnsureDB().Model(&models.MaintenanceRepairRequest{}).
-		Where("uuid = ?", order.RepairUuid).Update("status", status)
+	_ = opsrepo.UpdateRepairStatus(order.RepairUuid, status)
 }
 
 // SafePath 校验路径安全：拒绝绝对路径与 .. 逃逸，返回工作目录内相对路径
@@ -300,7 +299,7 @@ func WriteJournal(operator, content string) {
 		Operator:    operator,
 		UserName:    operator,
 	}
-	_ = repository.WriteJournalModel(systemJournal)
+	_ = opsrepo.WriteJournalModel(systemJournal)
 }
 
 // Like 生成 gorm LIKE 模糊匹配模式

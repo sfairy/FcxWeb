@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
+<a-card class="view-about-system" :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
   <a-list item-layout="horizontal">
     <a-list-item>
       <a-list-item-meta :description="currentVersionDes">
@@ -12,48 +12,48 @@
       </a-list-item>
     </a-list>
     <template v-if="IsAuthTimeLimit">
-      <div style="margin: 16px 0; padding: 20px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffccc7">
-        <div style="display: flex; align-items: center">
-          <AppIcon style="color: #ff4d4f; font-size: 20px; margin-right: 10px" name="exclamation-circle">
+      <div class="u-margin-16px-0-padding-20px-background-fff5f5-border-radius-8px-border-1px-solid-ffccc7">
+        <div class="u-display-flex-align-items-center">
+          <AppIcon class="u-color-ff4d4f-font-size-20px-margin-right-10px" name="exclamation-circle">
           </AppIcon>
           <div>
-            <h4 style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #2d3748">
+            <h4 class="u-margin-0-0-8px-0-font-size-15px-font-weight-600-color-2d3748">
               {{ $t('SystemUpgrade.AuthExpiredTitle') }}</h4>
-              <p style="margin: 0; font-size: 14px; color: #e53e3e">
+              <p class="u-margin-0-font-size-14px-color-e53e3e">
                 {{ $t('SystemUpgrade.AuthExpiredDesc') }}</p>
               </div>
             </div>
           </div>
         </template>
         <template v-if="IsAuthLimit&amp;&amp;!IsAuthTimeLimit">
-          <div style="margin: 16px 0; padding: 20px; background: #f0f7ff; border-radius: 8px; border: 1px solid #dee2e6">
-            <div style="display: flex; align-items: center; margin-bottom: 16px">
-              <AppIcon style="color: #40a9ff; font-size: 20px; margin-right: 10px" name="clock-circle">
+          <div class="u-margin-16px-0-padding-20px-background-f0f7ff-border-radius-8px-border-1px-solid-dee2e6">
+            <div class="u-display-flex-align-items-center-margin-bottom-16px">
+              <AppIcon class="u-color-40a9ff-font-size-20px-margin-right-10px" name="clock-circle">
               </AppIcon>
-              <h4 style="margin: 0; font-size: 15px; font-weight: 600; color: #2d3748">
+              <h4 class="u-margin-0-font-size-15px-font-weight-600-color-2d3748">
                 {{ $t('SystemUpgrade.RemainingLicenseTime') }}</h4>
               </div>
-              <div style="display: flex; gap: 30px; align-items: center">
-                <div style="text-align: center">
-                  <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
+              <div class="u-display-flex-gap-30px-align-items-center">
+                <div class="u-text-align-center">
+                  <p class="u-margin-0-font-size-32px-font-weight-700-color-1890ff">
                     {{ licenseRemainDays }}</p>
-                    <p style="margin: 0; font-size: 14px; color: #718096">
+                    <p class="u-margin-0-font-size-14px-color-718096">
                       {{ $t('SystemUpgrade.Days') }}</p>
                     </div>
-                    <span style="font-size: 24px; color: #cbd5e0">
+                    <span class="u-font-size-24px-color-cbd5e0">
                       :</span>
-                      <div style="text-align: center">
-                        <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
+                      <div class="u-text-align-center">
+                        <p class="u-margin-0-font-size-32px-font-weight-700-color-1890ff">
                           {{ licenseRemainHours }}</p>
-                          <p style="margin: 0; font-size: 14px; color: #718096">
+                          <p class="u-margin-0-font-size-14px-color-718096">
                             {{ $t('SystemUpgrade.Hours') }}</p>
                           </div>
-                          <span style="font-size: 24px; color: #cbd5e0">
+                          <span class="u-font-size-24px-color-cbd5e0">
                             :</span>
-                            <div style="text-align: center">
-                              <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
+                            <div class="u-text-align-center">
+                              <p class="u-margin-0-font-size-32px-font-weight-700-color-1890ff">
                                 {{ licenseRemainMinutes }}</p>
-                                <p style="margin: 0; font-size: 14px; color: #718096">
+                                <p class="u-margin-0-font-size-14px-color-718096">
                                   {{ $t('SystemUpgrade.Minutes') }}</p>
                                 </div>
                               </div>
@@ -62,7 +62,7 @@
                           <a-spin :spinning="messageShowLoad">
                             <a-card>
                               <template v-if="remoteVersion==systemVersion">
-                                <p style="font-size: 14px; line-height: 20px; font-weight: 600">
+                                <p class="u-font-size-14px-line-height-20px-font-weight-600">
                                   {{ $t('SystemUpgrade.LastVersion') }}</p>
                                 </template>
                                 <template v-else>
@@ -72,11 +72,11 @@
                                     </p>
                                   </template>
                                   <template v-if="remoteVersion!=systemVersion">
-                                    <div style="white-space: pre-wrap">
+                                    <div class="u-white-space-prenegwrap">
                                       {{ remoteVersionLog }}</div>
                                     </template>
-                                    <p style="margin-top: 20px">
-                                      <a-button style="margin-right: 10px" type="primary" icon="check" @click="OnlineUpgrade">
+                                    <p class="u-margin-top-20px">
+                                      <a-button class="u-margin-right-10px" type="primary" icon="check" @click="OnlineUpgrade">
                                         {{ $t('SystemUpgrade.OnlineCheck') }}</a-button>
                                         <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
                                           <a-button type="default">
@@ -138,21 +138,21 @@ const versionDate = __computed(() => __vuex.state["setting"]["versionDate"]);
 const versionBete = __computed(() => __vuex.state["setting"]["versionBete"]);
 const systemVersion = __computed(() => __vuex.state["setting"]["systemVersion"]);
 const systemLogo = __computed(function () {
-  return sfcVm.$store.state.setting.SystemLogo;
+  return __state.$store.state.setting.SystemLogo;
 });
 function beforeUpload() {
   __message.loading({
-    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function BeginUpgrade() {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   __confirm({
-    title: sfcVm.$t("SystemUpgrade.UpgradeConfirm"),
-    content: sfcVm.$t("SystemUpgrade.UpgradeContent"),
-    okText: sfcVm.$t("SystemUpgrade.ConfirmUpgrade"),
-    cancelText: sfcVm.$t("SystemUpgrade.ConfirmCancel"),
+    title: __state.$t("SystemUpgrade.UpgradeConfirm"),
+    content: __state.$t("SystemUpgrade.UpgradeContent"),
+    okText: __state.$t("SystemUpgrade.ConfirmUpgrade"),
+    cancelText: __state.$t("SystemUpgrade.ConfirmCancel"),
     onOk: function () {
       __message.loading(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
       systemApi.beginUpgrade().then(function (response?: DynamicValue) {
@@ -173,11 +173,11 @@ function BeginUpgrade() {
   });
 }
 function OnlineUpgrade() {
-  var componentInstanceSecondary = sfcVm,
+  var componentInstanceSecondary = __state,
     debugEnableRecord: Record<string, DynamicValue> = {
-      DebugEnable: sfcVm.DebugEnable
+      DebugEnable: __state.DebugEnable
     };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 ? (componentInstanceSecondary.remoteVersion = responseSecondary.data.Result.currentVersion, componentInstanceSecondary.remoteIsBete = responseSecondary.data.Result.IsBete, componentInstanceSecondary.remoteDate = responseSecondary.data.Result.versionData, componentInstanceSecondary.remoteVersionLog = responseSecondary.data.Result.currentVersionDescribeCH, componentInstanceSecondary.RemoteVersionDes = componentInstanceSecondary.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstanceSecondary.remoteVersion + " (" + (componentInstanceSecondary.remoteIsBete ? componentInstanceSecondary.$t("SystemUpgrade.BeteVersion") : componentInstanceSecondary.$t("SystemUpgrade.RCVersion")) + ") " + componentInstanceSecondary.$t("SystemUpgrade.VersionDate") + ":" + componentInstanceSecondary.remoteDate + " (x64)", componentInstanceSecondary.remoteVersion != componentInstanceSecondary.systemVersion && fireUpgradeAlert({
       title: componentInstanceSecondary.$t("SystemUpgrade.HaveNewVersion"),
@@ -199,19 +199,19 @@ function OnlineUpgrade() {
   });
 }
 function localUpgradeCharge(fileValue) {
-  if (sfcVm.dataSource = [], sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.BeginUpgradeLoading")), sfcVm.OnlineUpgrade()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.BeginUpgradeLoading")), __state.OnlineUpgrade()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else {
-    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(sfcVm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__state.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
       location.reload();
     }, 10000));
   }
-  sfcVm.messageShowLoad = false;
+  __state.messageShowLoad = false;
 }
 function GetSystemParams() {
-  var componentInstanceTertiary = sfcVm;
+  var componentInstanceTertiary = __state;
   systemApi.getSystemParams().then(function (responseTertiary?: DynamicValue) {
     componentInstanceTertiary.licenseRemainDays = responseTertiary.data.list.AuthRemainingTimeDays;
     componentInstanceTertiary.licenseRemainHours = responseTertiary.data.list.AuthRemainingTimeHours;
@@ -220,7 +220,7 @@ function GetSystemParams() {
     componentInstanceTertiary.IsAuthTimeLimit = responseTertiary.data.list.IsAuthTimeLimit;
   }).catch(function (currentValue?: DynamicValue) {});
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get currentVersionDes() {return currentVersionDes.value;},
   set currentVersionDes(v: DynamicValue) {currentVersionDes.value = v;},
   get RemoteVersionDes() {return RemoteVersionDes.value;},
@@ -270,33 +270,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 currentVersionDes.value = "";
 RemoteVersionDes.value = "";
 remoteVersion.value = "";
@@ -312,9 +286,9 @@ licenseStatus.value = "";
 IsAuthLimit.value = false;
 IsAuthTimeLimit.value = false;
 (() => {
-  sfcVm.currentVersionDes = sfcVm.$t("SystemUpgrade.Version") + ":" + sfcVm.systemVersion + "  (" + (sfcVm.versionBete ? sfcVm.$t("SystemUpgrade.BeteVersion") : sfcVm.$t("SystemUpgrade.RCVersion")) + ")    " + sfcVm.$t("SystemUpgrade.VersionDate") + ":" + sfcVm.versionDate + "    (x64)";
-  sfcVm.OnlineUpgrade();
-  sfcVm.GetSystemParams();
+  __state.currentVersionDes = __state.$t("SystemUpgrade.Version") + ":" + __state.systemVersion + "  (" + (__state.versionBete ? __state.$t("SystemUpgrade.BeteVersion") : __state.$t("SystemUpgrade.RCVersion")) + ")    " + __state.$t("SystemUpgrade.VersionDate") + ":" + __state.versionDate + "    (x64)";
+  __state.OnlineUpgrade();
+  __state.GetSystemParams();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/auth/SystemAuth.css"></style>

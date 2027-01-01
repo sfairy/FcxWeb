@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/models"
-	"fcxweb/backend/internal/runstate"
 )
 
 // peerState 对端观测状态。
@@ -142,7 +142,7 @@ func (manager *Manager) Run(ctx context.Context) error {
 	cfg := manager.currentConfig()
 	if !cfg.Enabled {
 		// 未启用冗余：单机运行，直接置为活动
-		runstate.SetActive(runstate.StateActive)
+		lifecycle.SetActive(lifecycle.StateActive)
 		manager.setActive(true)
 		return nil
 	}
@@ -326,9 +326,9 @@ func (manager *Manager) setActive(active bool) {
 		return
 	}
 	if active {
-		runstate.Enter()
+		lifecycle.Enter()
 	} else {
-		runstate.SetActive(runstate.StateStandby)
+		lifecycle.SetActive(lifecycle.StateStandby)
 	}
 }
 

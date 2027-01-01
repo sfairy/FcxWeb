@@ -119,24 +119,6 @@ func (iec61850DevicesDataModel *Iec61850DevicesDataModel) Delete() error {
 	return ensureDB().Delete(iec61850DevicesDataModel).Error
 }
 
-// FindIec61850DevicesDataModelByID 按主键查询 Iec61850DevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindIec61850DevicesDataModelByID(recordID interface{}) (*Iec61850DevicesDataModel, error) {
-	var iec61850DevicesDataModel Iec61850DevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&iec61850DevicesDataModel).Error
-	return &iec61850DevicesDataModel, err
-}
-
-// ListIec61850DevicesDataModel 分页查询 Iec61850DevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListIec61850DevicesDataModel(page, size int, filters map[string]interface{}) ([]*Iec61850DevicesDataModel, int64, error) {
-	var iec61850DevicesDataModelList []*Iec61850DevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Iec61850DevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &iec61850DevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return iec61850DevicesDataModelList, total, nil
-}
-
 // ==================== ISMScriptModel ====================
 
 // Create 新增一条 IsmScript 记录
@@ -187,24 +169,6 @@ func (modbusTcpDataPushModel *ModbusTcpDataPushModel) Update() error {
 // Delete 按主键删除 ModbusTcpDataPushModel 记录
 func (modbusTcpDataPushModel *ModbusTcpDataPushModel) Delete() error {
 	return ensureDB().Delete(modbusTcpDataPushModel).Error
-}
-
-// FindModbusTcpDataPushModelByID 按主键查询 ModbusTcpDataPushModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindModbusTcpDataPushModelByID(recordID interface{}) (*ModbusTcpDataPushModel, error) {
-	var modbusTcpDataPushModel ModbusTcpDataPushModel
-	err := ensureDB().Where("id = ?", recordID).First(&modbusTcpDataPushModel).Error
-	return &modbusTcpDataPushModel, err
-}
-
-// ListModbusTcpDataPushModel 分页查询 ModbusTcpDataPushModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListModbusTcpDataPushModel(page, size int, filters map[string]interface{}) ([]*ModbusTcpDataPushModel, int64, error) {
-	var modbusTcpDataPushModelList []*ModbusTcpDataPushModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&ModbusTcpDataPushModel{}), filters)
-	if err := listPage(tx, page, size, &modbusTcpDataPushModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return modbusTcpDataPushModelList, total, nil
 }
 
 // ==================== SimS7Model ====================
@@ -432,24 +396,6 @@ func (bacnetDevicesDataModel *BacnetDevicesDataModel) Delete() error {
 	return ensureDB().Delete(bacnetDevicesDataModel).Error
 }
 
-// FindBacnetDevicesDataModelByID 按主键查询 BacnetDevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindBacnetDevicesDataModelByID(recordID interface{}) (*BacnetDevicesDataModel, error) {
-	var bacnetDevicesDataModel BacnetDevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&bacnetDevicesDataModel).Error
-	return &bacnetDevicesDataModel, err
-}
-
-// ListBacnetDevicesDataModel 分页查询 BacnetDevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListBacnetDevicesDataModel(page, size int, filters map[string]interface{}) ([]*BacnetDevicesDataModel, int64, error) {
-	var bacnetDevicesDataModelList []*BacnetDevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&BacnetDevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &bacnetDevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return bacnetDevicesDataModelList, total, nil
-}
-
 // ==================== cjt188DeviceModel ====================
 
 // Create 新增一条 Cjt188DevicesDataModel 记录
@@ -465,24 +411,6 @@ func (cjt188DevicesDataModel *Cjt188DevicesDataModel) Update() error {
 // Delete 按主键删除 Cjt188DevicesDataModel 记录
 func (cjt188DevicesDataModel *Cjt188DevicesDataModel) Delete() error {
 	return ensureDB().Delete(cjt188DevicesDataModel).Error
-}
-
-// FindCjt188DevicesDataModelByID 按主键查询 Cjt188DevicesDataModel 记录，未找到时返回 gorm.ErrRecordNotFound
-func FindCjt188DevicesDataModelByID(recordID interface{}) (*Cjt188DevicesDataModel, error) {
-	var cjt188DevicesDataModel Cjt188DevicesDataModel
-	err := ensureDB().Where("id = ?", recordID).First(&cjt188DevicesDataModel).Error
-	return &cjt188DevicesDataModel, err
-}
-
-// ListCjt188DevicesDataModel 分页查询 Cjt188DevicesDataModel 列表，filters 为可选条件，total 为满足条件的总条数
-func ListCjt188DevicesDataModel(page, size int, filters map[string]interface{}) ([]*Cjt188DevicesDataModel, int64, error) {
-	var cjt188DevicesDataModelList []*Cjt188DevicesDataModel
-	var total int64
-	tx := applyFilters(ensureDB().Model(&Cjt188DevicesDataModel{}), filters)
-	if err := listPage(tx, page, size, &cjt188DevicesDataModelList, &total); err != nil {
-		return nil, 0, err
-	}
-	return cjt188DevicesDataModelList, total, nil
 }
 
 // ==================== comliModel ====================

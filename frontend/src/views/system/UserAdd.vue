@@ -1,6 +1,6 @@
 <template>
 
-<a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
+<a-spin class="view-user-add u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
   <div class="account-settings-info-view">
     <a-row :gutter="16" type="flex" justify="center">
       <a-col :order="isMobile?2:1" :md="24" :lg="16">
@@ -61,7 +61,7 @@
                   <a-form-item>
                     <a-button type="primary" @click="AddUser">
                       {{ $t('account.settings.UserAdd.AddBtn') }}</a-button>
-                      <a-button style="margin-left: 10px" type="default" @click="Back">
+                      <a-button class="u-margin-left-10px" type="default" @click="Back">
                         {{ $t('dataModel.back') }}</a-button>
                       </a-form-item>
                     </a-form>
@@ -104,9 +104,9 @@ const option = __ref(undefined);
 const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 const systemName = __computed(() => __vuex.state["setting"]["systemName"]);
 function SystemRolesList() {
-  var componentInstance = sfcVm;
+  var componentInstance = __state;
   componentInstance.RoleList = [];
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   systemApi.systemRolesList().then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstance.RoleList = response.data.list);
   }).finally(function () {
@@ -114,9 +114,9 @@ function SystemRolesList() {
   });
 }
 function AddUser() {
-  var componentInstanceSecondary = sfcVm,
-    componentInstanceTertiary = sfcVm;
-  sfcVm.EditForm.validateFields(function (currentValue?: DynamicValue) {
+  var componentInstanceSecondary = __state,
+    componentInstanceTertiary = __state;
+  __state.EditForm.validateFields(function (currentValue?: DynamicValue) {
     if (!currentValue) {
       var usernameRecord: Record<string, DynamicValue> = {
         Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
@@ -142,26 +142,26 @@ function AddUser() {
 }
 function handleConfirmBlur(event) {
   var fieldValue = event.target.value;
-  sfcVm.confirmDirty = sfcVm.confirmDirty || !!fieldValue;
+  __state.confirmDirty = __state.confirmDirty || !!fieldValue;
 }
 function compareToFirstPassword(optionValue, inputValue, resultValue) {
-  var editFormValue = sfcVm.EditForm;
-  inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(sfcVm.$t("account.settings.security.PasswordNotSame")) : resultValue();
+  var editFormValue = __state.EditForm;
+  inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(__state.$t("account.settings.security.PasswordNotSame")) : resultValue();
 }
 function validateToNextPassword(selectedValue, cellValue, rowValue) {
-  var editFormValueSecondary = sfcVm.EditForm;
-  cellValue && sfcVm.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
+  var editFormValueSecondary = __state.EditForm;
+  cellValue && __state.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
     force: true
   });
   rowValue();
 }
 function validatePasswordComplexityRule(payloadValue, fieldValueSecondary, fieldValueTertiary) {
-  fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(sfcVm.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
+  fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(__state.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
 }
 function Back() {
-  sfcVm.$router.push("/Setting/UserManager");
+  __state.$router.push("/Setting/UserManager");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get RoleList() {return RoleList.value;},
   set RoleList(v: DynamicValue) {RoleList.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -183,33 +183,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 RoleList.value = [];
 messageShowLoad.value = false;
 preview.value = {};
@@ -227,10 +201,10 @@ option.value = {
   fixedNumber: [1, 1]
 };
 __onActivated(function () {
-  sfcVm.SystemRolesList();
+  __state.SystemRolesList();
 });
 (() => {
-  sfcVm.SystemRolesList();
+  __state.SystemRolesList();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/system/UserManager.css"></style>

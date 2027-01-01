@@ -1,6 +1,6 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { createIterator } from "@/utils/common/collection"; // Recovered webpack module 9374 from chunk-2d0e506d.
 // Extracted shared module 9374
 import { toArray } from "@/utils/common/collection";
@@ -398,8 +398,8 @@ function stringResultSecondary(worksheetsValue?: DynamicValue, fieldValueOctonar
 function resolveValueSeptenary(this: DynamicValue, fieldValueAuxiliary?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResult.apply(this, arguments as DynamicValue);
 }
-var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(fieldValueAlternate?: DynamicValue) {
-  return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAuxiliary(fieldValueAlternate?: DynamicValue) {
+  return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
     for (;;) switch (prevValue.prev = prevValue.next) {
       case 0:
         if ("undefined" != typeof document) {
@@ -430,9 +430,9 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
 function resolveValueOctonary(this: DynamicValue, fieldValueCached?: DynamicValue, fieldValueCandidate?: DynamicValue, fieldValueCaptured?: DynamicValue, fieldValueCombined?: DynamicValue, fieldValueCompact?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultSecondary.apply(this, arguments as DynamicValue);
 }
-var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(addImageValue?: DynamicValue, itemIndexSenary?: DynamicValue, itemIndexSeptenary?: DynamicValue, itemIndexOctonary?: DynamicValue, itemIndexNonary?: DynamicValue) {
+var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueAlternate(addImageValue?: DynamicValue, itemIndexSenary?: DynamicValue, itemIndexSeptenary?: DynamicValue, itemIndexOctonary?: DynamicValue, itemIndexNonary?: DynamicValue) {
   var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue;
-  return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
     for (;;) switch (iteratorState.prev = iteratorState.next) {
       case 0:
         currentValueTertiary = Array.isArray(itemIndexSeptenary && itemIndexSeptenary.images) ? itemIndexSeptenary.images : [];
@@ -498,9 +498,9 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
 function resolveValueNonary(this: DynamicValue, fieldValueComputed?: DynamicValue, fieldValueContextual?: DynamicValue, fieldValueCurrent?: DynamicValue, fieldValueDerived?: DynamicValue, fieldValueDetailed?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultTertiary.apply(this, arguments as DynamicValue);
 }
-var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueBackup(addImageValueSecondary?: DynamicValue, itemIndexDenary?: DynamicValue, itemIndexAuxiliary?: DynamicValue, itemIndexAlternate?: DynamicValue, itemIndexBackup?: DynamicValue) {
+var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueBackup(addImageValueSecondary?: DynamicValue, itemIndexDenary?: DynamicValue, itemIndexAuxiliary?: DynamicValue, itemIndexAlternate?: DynamicValue, itemIndexBackup?: DynamicValue) {
   var currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue, currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue, currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue;
-  return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
     for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
       case 0:
         if ((currentValueCombined = Array.isArray(itemIndexAuxiliary && itemIndexAuxiliary.charts) ? itemIndexAuxiliary.charts : []).length && "undefined" != typeof document) {
@@ -591,9 +591,9 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
 function resolveValueDenary(this: DynamicValue, fieldValueEffective?: DynamicValue, fieldValueExpanded?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultQuaternary.apply(this, arguments as DynamicValue);
 }
-var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCached(xlsxValue?: DynamicValue, itemIndexCached?: DynamicValue) {
+var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCached(xlsxValue?: DynamicValue, itemIndexCached?: DynamicValue) {
   var currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue, currentValueLocal: DynamicValue;
-  return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
     for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
       case 0:
         return iteratorStateTertiary.next = 2, xlsxValue.xlsx.writeBuffer();
@@ -620,7 +620,7 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
 function buildReportExcelWorkbook(this: DynamicValue, fieldValueExtended?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultQuinary.apply(this, arguments as DynamicValue);
 }
-var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCandidate(fieldValueFallback?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCandidate(fieldValueFallback?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var currentValueMapped: DynamicValue,
     currentValueMerged: DynamicValue,
     currentValueNested: DynamicValue,
@@ -630,7 +630,7 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
     currentValuePending: DynamicValue,
     currentValuePreferred: DynamicValue,
     currentValuePrepared: DynamicValue = arguments;
-  return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
     for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
       case 0:
         if (currentValueMapped = currentValuePrepared.length > 1 && void 0 !== currentValuePrepared[1] ? currentValuePrepared[1] : [], currentValueMerged = currentValuePrepared.length > 2 ? currentValuePrepared[2] : void 0, (currentValueNested = spreadsheetFormulaEngine.buildSheetRenderState(fieldValueFallback, currentValueMapped)) && currentValueNested.sheets) {
@@ -674,11 +674,11 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
 function exportReportWorkbook(this: DynamicValue, fieldValueFiltered?: DynamicValue, fieldValueGrouped?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultSenary.apply(this, arguments as DynamicValue);
 }
-var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCaptured(fieldValueHandled?: DynamicValue, itemIndexCandidate?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+var aResultSenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCaptured(fieldValueHandled?: DynamicValue, itemIndexCandidate?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var currentValuePrimary,
     currentValueQueued,
     currentValueReceived: DynamicValue = arguments;
-  return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
     for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
       case 0:
         return currentValuePrimary = currentValueReceived.length > 2 && void 0 !== currentValueReceived[2] ? currentValueReceived[2] : [], iteratorStateQuinary.next = 3, buildReportExcelWorkbook(itemIndexCandidate, currentValuePrimary);
@@ -693,7 +693,7 @@ var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resol
 function exportReportTable(this: DynamicValue, fieldValueIncoming?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   return aResultSeptenary.apply(this, arguments as DynamicValue);
 }
-var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCombined(fieldValueIndexed?: DynamicValue, ..._extraArgs: DynamicValue[]) {
+var aResultSeptenary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueCombined(fieldValueIndexed?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var currentValueResolved: DynamicValue,
     currentValueSelected: DynamicValue,
     currentValueShared: DynamicValue,
@@ -701,7 +701,7 @@ var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
     currentValueStaged: DynamicValue,
     currentValueTarget,
     currentValueTemporary: DynamicValue = arguments;
-  return getAsyncRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
+  return getTaskRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
     for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
       case 0:
         return currentValueResolved = currentValueTemporary.length > 1 && void 0 !== currentValueTemporary[1] ? currentValueTemporary[1] : [], iteratorStateSenary.next = 3, Promise.resolve().then(function () {

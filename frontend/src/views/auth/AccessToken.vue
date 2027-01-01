@@ -1,13 +1,13 @@
 <template>
 
-<a-card>
+<a-card class="view-access-token">
   <a-space class="operator">
     <a-button type="primary" icon="safety" @click="TokenAdd">
       {{ $t('dataModel.newModel') }}</a-button>
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
         {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
+      <a-spin class="u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
             <template #CreatedAt="slotScope">
@@ -17,11 +17,11 @@
               <template #action="slotScope, slotData">
                 <div>
                   <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="TokenDel(slotData)">
-                    <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                    <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                     </AppIcon></template>
                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
                     </AppIcon>
-                    <a style="color: #eb2f96">
+                    <a class="u-color-eb2f96">
                       {{ $t('dataModel.delete') }}</a>
                     </a-popconfirm>
                   </div>
@@ -41,8 +41,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as dateFormat from "@/utils/modules/DateFormat";
 import type { DynamicValue } from "@/types/dynamic";
+import * as dateUtils from "@/utils/date";
 defineOptions({ name: "ApiToken" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
@@ -56,13 +56,13 @@ const refIconLoading = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const columns = __ref(undefined);
 function refresh() {
-sfcVm.refIconLoading = true;
-sfcVm.SystemTokenList();
+__state.refIconLoading = true;
+__state.SystemTokenList();
 }
 function SystemTokenList() {
-var componentInstance = sfcVm;
+var componentInstance = __state;
 componentInstance.TokenList = [];
-sfcVm.messageShowLoad = true;
+__state.messageShowLoad = true;
 userAuthApi.getAccessTokenList().then(function (response?: DynamicValue) {
   response.data.code == 0 && (componentInstance.TokenList = response.data.list);
 }).finally(function () {
@@ -71,7 +71,7 @@ userAuthApi.getAccessTokenList().then(function (response?: DynamicValue) {
 });
 }
 function TokenAdd() {
-var componentInstanceSecondary = sfcVm;
+var componentInstanceSecondary = __state;
 componentInstanceSecondary.messageShowLoad = true;
 userAuthApi.createAccessToken({}).then(function (currentValue?: DynamicValue) {
   componentInstanceSecondary.SystemTokenList();
@@ -81,7 +81,7 @@ userAuthApi.createAccessToken({}).then(function (currentValue?: DynamicValue) {
 });
 }
 function TokenDel(accessTokenValue) {
-var componentInstanceTertiary = sfcVm,
+var componentInstanceTertiary = __state,
   accesstokenRecord: Record<string, DynamicValue> = {
     accesstoken: accessTokenValue.AccessToken
   };
@@ -94,9 +94,9 @@ userAuthApi.delAccessToken(accesstokenRecord).then(function (entryValue?: Dynami
 });
 }
 function formatDate(fieldValueSecondary) {
-return dateFormat.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
+return dateUtils.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get pagination() { return pagination.value; },
   set pagination(v: DynamicValue) { pagination.value = v; },
   get TokenList() { return TokenList.value; },
@@ -115,33 +115,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
-const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) { (target as DynamicValue)[key] = value; return true; }
-      if (!(key in target)) { target[key] = value; return true; }
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = ({
   pageSize: 15,
   showSizeChanger: true
@@ -181,12 +155,12 @@ columns.value = ([{
   }
 }]);
 __onActivated(function() {
-sfcVm._hasBeenActivated && sfcVm.SystemTokenList();
-sfcVm._hasBeenActivated = true;
+__state._hasBeenActivated && __state.SystemTokenList();
+__state._hasBeenActivated = true;
 });
 (() => {
-sfcVm.SystemTokenList();
+__state.SystemTokenList();
 })();
-defineExpose(sfcVm);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/auth/AccessToken.css"></style>

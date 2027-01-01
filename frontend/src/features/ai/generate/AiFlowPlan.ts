@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { typeOfValue } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as flowApi from "@/api/services/FlowApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function flowPromptField(this: DynamicValue, componentValue?: DynamicValue) {
@@ -141,9 +141,9 @@ export function isFlowPlaceholder(this: DynamicValue, someValue?: DynamicValue) 
 }
 export function applyFlow(this: DynamicValue) {
   var componentInstanceAlternate = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
     var currentValueNormalized: DynamicValue, currentValueOrdered: DynamicValue, currentValueOutgoing: DynamicValue, currentValuePending: DynamicValue, currentValuePreferred: DynamicValue, currentValuePrepared: DynamicValue, currentValuePrimary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
       for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
         case 0:
           if (componentInstanceAlternate.parsedFlow) {

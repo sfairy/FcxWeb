@@ -1,0 +1,24 @@
+// Route constants for the misc domain.
+export const ADDINTERFACEDATA = "/AddSystemDataInterface";
+export const ADDOUTCONNECT = "/AddOutConnect";
+export const ADDTEMPLETEDATA = "/AddSystemDataTemplete";
+export const DELINTERFACEDATA = "/DelSystemDataInterface";
+export const DELOUTCONNECT = "/DelOutConnect";
+export const DELTEMPLETEDATA = "/DelSystemDataTemplete";
+export const EDITINTERFACEDATA = "/EditSystemDataInterface";
+export const EDITINTERFACESTATUS = "/EditSystemDataInterfaceStatus";
+export const EDITOUTCONNECT = "/EditOutConnect";
+export const EDITTEMPLETEDATA = "/EditSystemDataTemplete";
+export const GETBACKUPLIST = "/GetBackUpList";
+export const GETCUSTOMPEL = "/GetCustomPel";
+export const GETINCONNECT = "/GetInConnectList";
+export const GETMODELUSERS = "/GetModelUsers";
+export const GETOUTCONNECT = "/GetConnectOut";
+export const INTERFACEDATALIST = "/GetSystemDataInterfaceList";
+export const OPTOUTCONNECT = "/OptOutConnect";
+export const SAVENETWORKINFO = "/SaveSystemNetworkInfo";
+export const SAVESYSTIME = "/SaveSystemTimeConfig";
+export const SETDATA = "/setData";
+export const SETDEBUG = "/SetDebug";
+export const TEMPLETEDATALIST = "/GetSystemDataTemplete";
+export const WEBRTCSTREAM = "/webrtcstream/";

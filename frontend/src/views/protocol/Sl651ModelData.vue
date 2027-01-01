@@ -1,6 +1,6 @@
 <template>
 
-<a-card :title="$t('sl651.pointList')">
+<a-card class="view-sl651-model-data" :title="$t('sl651.pointList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth:role="'add'" @click="open()">
       {{ $t('sl651.addPoint') }}</a-button>
@@ -24,7 +24,7 @@
                 </a-popconfirm>
               </template>
             </a-table>
-            <a-drawer :open="visible" :title="editing?$t('sl651.editPoint'):$t('sl651.addPoint')" :width="drawerWidth" :body-style="{paddingBottom:'72px'}" @close="close">
+            <a-drawer :open="visible" :title="editing?$t('sl651.editPoint'):$t('sl651.addPoint')" :width="drawerWidth" root-class-name="drawer-body-bottom-72" @close="close">
               <a-form layout="vertical">
                 <a-row :gutter="16">
                   <a-col :xs="24" :sm="12">
@@ -124,8 +124,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as sl651Api from "@/api/services/Sl651Api";
 import type { DynamicValue } from "@/types/dynamic";
@@ -164,19 +164,19 @@ const recordStatus = __ref(undefined);
 const drawerWidth = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: sfcVm.$t("sl651.name"),
+    title: __state.$t("sl651.name"),
     dataIndex: "name"
   }, {
-    title: sfcVm.$t("sl651.identifier"),
+    title: __state.$t("sl651.identifier"),
     key: "identifier",
     scopedSlots: {
       customRender: "identifier"
     }
   }, {
-    title: sfcVm.$t("sl651.unit"),
+    title: __state.$t("sl651.unit"),
     dataIndex: "unit"
   }, {
-    title: sfcVm.$t("sl651.action"),
+    title: __state.$t("sl651.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -188,13 +188,13 @@ function numberText(fieldValue) {
   return null == fieldValue ? "-" : String(fieldValue);
 }
 function resize() {
-  sfcVm.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
+  __state.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
 }
 function load() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651DataList({
@@ -221,21 +221,21 @@ function load() {
   }))();
 }
 function open(alarmValue) {
-  sfcVm.editing = Boolean(alarmValue);
-  sfcVm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  sfcVm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
-  sfcVm.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
-  sfcVm.form.identifier = String(sfcVm.form.identifier || "").toUpperCase();
-  sfcVm.visible = true;
+  __state.editing = Boolean(alarmValue);
+  __state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  __state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  __state.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
+  __state.form.identifier = String(__state.form.identifier || "").toUpperCase();
+  __state.visible = true;
 }
 function close() {
-  sfcVm.visible = false;
+  __state.visible = false;
 }
 function save() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if ((currentValue = componentInstanceSecondary.form).name && /^[0-9A-Fa-f]{2}$/.test(currentValue.identifier)) {
@@ -293,10 +293,10 @@ function save() {
   }))();
 }
 function remove(itemValue) {
-  var componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+  var componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueQuinary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, sl651Api.delSL651Data({
@@ -325,9 +325,9 @@ function remove(itemValue) {
   }))();
 }
 function back() {
-  sfcVm.$router.push("/DeviceModel/SL651Model");
+  __state.$router.push("/DeviceModel/SL651Model");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -357,33 +357,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
 submitting.value = false;
@@ -393,12 +367,12 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 drawerWidth.value = 640;
 __onBeforeUnmount(function () {
-  window.removeEventListener("resize", sfcVm.resize);
+  window.removeEventListener("resize", __state.resize);
 });
 (() => {
-  sfcVm.resize();
-  window.addEventListener("resize", sfcVm.resize);
-  sfcVm.load();
+  __state.resize();
+  window.addEventListener("resize", __state.resize);
+  __state.load();
 })();
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/Sl651ModelData.css"></style>

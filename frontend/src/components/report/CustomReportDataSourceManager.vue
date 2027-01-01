@@ -149,8 +149,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CustomReportDataSourceManager" });
@@ -175,11 +175,11 @@ const testState = __ref(undefined);
 const testMessage = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: sfcVm.$t("customReport.dataSourceName"),
+    title: __state.$t("customReport.dataSourceName"),
     dataIndex: "name",
     key: "name"
   }, {
-    title: sfcVm.$t("customReport.dataSourceType"),
+    title: __state.$t("customReport.dataSourceType"),
     dataIndex: "driver",
     key: "driver",
     scopedSlots: {
@@ -187,13 +187,13 @@ const columns = __computed(function () {
     },
     width: 120
   }, {
-    title: sfcVm.$t("customReport.dataSourceEndpoint"),
+    title: __state.$t("customReport.dataSourceEndpoint"),
     key: "endpoint",
     scopedSlots: {
       customRender: "endpoint"
     }
   }, {
-    title: sfcVm.$t("customReport.dataSourceStatus"),
+    title: __state.$t("customReport.dataSourceStatus"),
     dataIndex: "enabled",
     key: "enabled",
     scopedSlots: {
@@ -201,7 +201,7 @@ const columns = __computed(function () {
     },
     width: 90
   }, {
-    title: sfcVm.$t("customReport.operation"),
+    title: __state.$t("customReport.operation"),
     key: "actions",
     scopedSlots: {
       customRender: "actions"
@@ -210,9 +210,9 @@ const columns = __computed(function () {
   }];
 });
 function open() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.visible = true, prevValue.next = 3, componentInstance.load();
@@ -224,14 +224,14 @@ function open() {
   }))();
 }
 function close() {
-  sfcVm.visible = false;
-  sfcVm.formVisible = false;
+  __state.visible = false;
+  __state.formVisible = false;
 }
 function load() {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return componentInstanceSecondary.loading = true, iteratorState.prev = 1, iteratorState.next = 4, customReportApi.customReportDataSources();
@@ -260,8 +260,8 @@ function load() {
   }))();
 }
 function openCreate() {
-  sfcVm.editingUuid = "";
-  sfcVm.draft = {
+  __state.editingUuid = "";
+  __state.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -274,12 +274,12 @@ function openCreate() {
     filePath: "",
     enabled: true
   };
-  sfcVm.resetTest();
-  sfcVm.formVisible = true;
+  __state.resetTest();
+  __state.formVisible = true;
 }
 function openEdit(recordItem) {
-  sfcVm.editingUuid = recordItem.uuid;
-  sfcVm.draft = mergeRecords(mergeRecords(mergeRecords({}, {
+  __state.editingUuid = recordItem.uuid;
+  __state.draft = mergeRecords(mergeRecords(mergeRecords({}, {
     name: "",
     driver: "mysql",
     version: "2",
@@ -294,19 +294,19 @@ function openEdit(recordItem) {
   }), recordItem), {}, {
     password: ""
   });
-  sfcVm.resetTest();
-  sfcVm.formVisible = true;
+  __state.resetTest();
+  __state.formVisible = true;
 }
 function changeDriver() {
-  sfcVm.resetTest();
+  __state.resetTest();
 }
 function resetTest() {
-  sfcVm.testState = "";
-  sfcVm.testMessage = "";
+  __state.testState = "";
+  __state.testMessage = "";
 }
 function resetDraft() {
-  sfcVm.formVisible = false;
-  sfcVm.draft = {
+  __state.formVisible = false;
+  __state.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -319,12 +319,12 @@ function resetDraft() {
     filePath: "",
     enabled: true
   };
-  sfcVm.editingUuid = "";
-  sfcVm.resetTest();
+  __state.editingUuid = "";
+  __state.resetTest();
 }
 function payload() {
-  return mergeRecords(mergeRecords({}, sfcVm.draft), {}, {
-    uuid: sfcVm.editingUuid
+  return mergeRecords(mergeRecords({}, __state.draft), {}, {
+    uuid: __state.editingUuid
   });
 }
 function defaultPort(itemValue, currentValue) {
@@ -337,23 +337,23 @@ function defaultPort(itemValue, currentValue) {
   } as Record<string, DynamicValue>)[itemValue] || "";
 }
 function validate() {
-  if (!sfcVm.draft.name) return sfcVm.$t("customReport.dataSourceNameRequired");
-  if ("sqlite" === sfcVm.draft.driver) {
-    if (!sfcVm.draft.filePath) return sfcVm.$t("customReport.dataSourceFilePathRequired");
+  if (!__state.draft.name) return __state.$t("customReport.dataSourceNameRequired");
+  if ("sqlite" === __state.draft.driver) {
+    if (!__state.draft.filePath) return __state.$t("customReport.dataSourceFilePathRequired");
   } else {
-    if ("influxdb" === sfcVm.draft.driver) {
-      if (!sfcVm.draft.host || !sfcVm.draft.database || "3" !== sfcVm.draft.version && !sfcVm.draft.schema || !sfcVm.draft.password && !sfcVm.editingUuid) return sfcVm.$t("customReport.dataSourceInfluxRequired");
+    if ("influxdb" === __state.draft.driver) {
+      if (!__state.draft.host || !__state.draft.database || "3" !== __state.draft.version && !__state.draft.schema || !__state.draft.password && !__state.editingUuid) return __state.$t("customReport.dataSourceInfluxRequired");
     } else {
-      if (!sfcVm.draft.host || !sfcVm.draft.database) return sfcVm.$t("customReport.dataSourceHostDbRequired");
+      if (!__state.draft.host || !__state.draft.database) return __state.$t("customReport.dataSourceHostDbRequired");
     }
   }
   return "";
 }
 function testConnection() {
-  var componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+  var componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           if (!(currentValueTertiary = componentInstanceTertiary.validate())) {
@@ -389,10 +389,10 @@ function testConnection() {
   }))();
 }
 function save() {
-  var componentInstanceQuaternary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
+  var componentInstanceQuaternary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
     var currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (!(currentValueSenary = componentInstanceQuaternary.validate())) {
@@ -440,10 +440,10 @@ function save() {
   }))();
 }
 function remove(recordData) {
-  var componentInstanceQuinary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
+  var componentInstanceQuinary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
     var currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           return iteratorStateQuaternary.prev = 0, iteratorStateQuaternary.next = 3, customReportApi.customReportDataSourceDelete(recordData.uuid);
@@ -471,7 +471,7 @@ function remove(recordData) {
   }))();
 }
 function driverLabel(fieldValue) {
-  var findValue = sfcVm.drivers.find(function (entryItem?: DynamicValue) {
+  var findValue = __state.drivers.find(function (entryItem?: DynamicValue) {
     return entryItem.value === fieldValue;
   });
   return findValue ? findValue.label : fieldValue;
@@ -481,7 +481,7 @@ function endpoint(driverValue) {
   var derivedList = "".concat(driverValue.host || "-").concat(driverValue.port ? ":".concat(driverValue.port) : "");
   return "influxdb" === driverValue.driver ? "".concat(derivedList, " / ").concat(driverValue.schema || "-", " / ").concat(driverValue.database || "-") : "".concat(derivedList, " / ").concat(driverValue.database || "-");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get visible() {return visible.value;},
   set visible(v: DynamicValue) {visible.value = v;},
   get formVisible() {return formVisible.value;},
@@ -525,33 +525,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 visible.value = false;
 formVisible.value = false;
 loading.value = false;
@@ -575,7 +549,7 @@ draft.value = {
 editingUuid.value = "";
 testState.value = "";
 testMessage.value = "";
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style>
 .source-manager-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-bottom:14px;color:#68737d;font-size:12px}.source-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.source-form-grid-3{grid-template-columns:1fr .65fr 1fr}.source-form .ant-form-item{margin-bottom:12px}.source-form .ant-checkbox-wrapper{margin-top:2px;color:#5b6a73;font-size:12px}.source-form-footer{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:40px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e9eef1}.source-form-footer>span{font-size:12px}.test-success{color:#2f855a}.test-error{color:#c53030}@media (max-width:640px){.source-manager-toolbar{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-form-grid-3,.source-form-grid{grid-template-columns:1fr;gap:0}}.panel-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;margin-bottom:12px;color:#748089;font-size:12px}.runtime-mail-hint{margin-bottom:10px}.runtime-mail-hint .ant-alert-message{font-size:12px}.panel-actions{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.panel-actions .ant-input{max-width:100%}.run-parameter-form{max-height:min(60vh,540px);overflow-y:auto}.run-parameter-form .ant-form-item{margin-bottom:12px}.retention-form{padding-top:6px}.retention-row{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:16px;margin-bottom:16px}.retention-row:last-child{margin-bottom:0}.retention-row .ant-checkbox-wrapper{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;margin:0;color:#5b6a73;font-size:12px}.retention-row .ant-btn{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.retention-field{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;-webkit-box-flex:1;-ms-flex:1 1 0px;flex:1 1 0;min-width:0}.retention-label{-webkit-box-flex:0;-ms-flex:0 0 6em;flex:0 0 6em;color:rgba(0,0,0,.85);font-size:14px;white-space:nowrap}.retention-day-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.retention-unit{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#5b6a73;font-size:12px}.retention-archive-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.run-error{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cf1322;vertical-align:middle}@media (max-width:640px){.retention-row{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px}.retention-field{width:100%}}
 </style>

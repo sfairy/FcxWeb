@@ -134,8 +134,8 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { copyProperties } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
@@ -175,27 +175,27 @@ const sqlPreviewLoading = __ref(undefined);
 const sqlState = __ref(undefined);
 const sqlMessage = __ref(undefined);
 const isExternal = __computed(function () {
-  return String(sfcVm.dataset || "").startsWith("external:");
+  return String(__state.dataset || "").startsWith("external:");
 });
 const sourceUuid = __computed(function () {
-  return sfcVm.isExternal ? sfcVm.dataset.slice(9) : "";
+  return __state.isExternal ? __state.dataset.slice(9) : "";
 });
 const outputFields = __computed(function () {
-  return sfcVm.fields.filter(function (entryItem?: DynamicValue) {
+  return __state.fields.filter(function (entryItem?: DynamicValue) {
     return !entryItem.filterOnly;
   });
 });
 const sqlMode = __computed(function () {
-  return sfcVm.isExternal && Boolean(sfcVm.externalControlsValue.externalSqlMode);
+  return __state.isExternal && Boolean(__state.externalControlsValue.externalSqlMode);
 });
 function emitValue(entryValue) {
-  sfcVm.$emit("input", mergeRecords(mergeRecords({}, sfcVm.externalControlsValue), entryValue));
+  __state.$emit("input", mergeRecords(mergeRecords({}, __state.externalControlsValue), entryValue));
 }
 function loadTables() {
-  var componentInstance = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValue() {
+  var componentInstance = __state;
+  return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-    return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           if (componentInstance.sourceUuid) {
@@ -255,10 +255,10 @@ function loadTables() {
   }))();
 }
 function changeTable(dataValue) {
-  var componentInstanceSecondary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
+  var componentInstanceSecondary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
     var currentValueSenary: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           if (componentInstanceSecondary.activeTable = dataValue || "", componentInstanceSecondary.emitValue({
@@ -288,10 +288,10 @@ function changeTable(dataValue) {
 }
 function loadColumns(optionValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
   var currentValueSeptenary = arguments,
-    componentInstanceTertiary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
+    componentInstanceTertiary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
     var currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return currentValueOctonary = currentValueSeptenary.length > 1 && void 0 !== currentValueSeptenary[1] ? currentValueSeptenary[1] : componentInstanceTertiary.requestGeneration, componentInstanceTertiary.activeTable = optionValue, componentInstanceTertiary.columnsLoading = true, iteratorStateSecondary.prev = 3, iteratorStateSecondary.next = 6, customReportApi.customReportDataSourceColumns(componentInstanceTertiary.sourceUuid, optionValue);
@@ -352,7 +352,7 @@ function loadColumns(optionValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5
   }))();
 }
 function changeColumns(inputValue) {
-  sfcVm.emitValue({
+  __state.emitValue({
     externalColumns: inputValue || []
   });
 }
@@ -360,18 +360,18 @@ function changeMapping(resultValue, selectedValue) {
   var computedValue = copyProperties({}, resultValue, selectedValue || "");
   "externalDeviceColumn" === resultValue && (computedValue.deviceUuids = []);
   "externalDataColumn" === resultValue && (computedValue.dataUuids = []);
-  sfcVm.emitValue(computedValue);
-  sfcVm.loadFilterValues(sfcVm.requestGeneration, {
-    deviceColumn: "externalDeviceColumn" === resultValue ? selectedValue : sfcVm.externalControlsValue.externalDeviceColumn,
-    dataColumn: "externalDataColumn" === resultValue ? selectedValue : sfcVm.externalControlsValue.externalDataColumn
+  __state.emitValue(computedValue);
+  __state.loadFilterValues(__state.requestGeneration, {
+    deviceColumn: "externalDeviceColumn" === resultValue ? selectedValue : __state.externalControlsValue.externalDeviceColumn,
+    dataColumn: "externalDataColumn" === resultValue ? selectedValue : __state.externalControlsValue.externalDataColumn
   });
 }
 function loadFilterValues(cellValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
   var currentValueContextual = arguments,
-    componentInstanceQuaternary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
+    componentInstanceQuaternary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
     var currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue, currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           if (currentValueDerived = (currentValueCurrent = currentValueContextual.length > 1 && void 0 !== currentValueContextual[1] ? currentValueContextual[1] : {}).table || componentInstanceQuaternary.externalControlsValue.externalTable, currentValueDetailed = void 0 !== currentValueCurrent.deviceColumn ? currentValueCurrent.deviceColumn : componentInstanceQuaternary.externalControlsValue.externalDeviceColumn, currentValueEffective = void 0 !== currentValueCurrent.dataColumn ? currentValueCurrent.dataColumn : componentInstanceQuaternary.externalControlsValue.externalDataColumn, currentValueDerived) {
@@ -423,20 +423,20 @@ function loadFilterValues(cellValue, _extraArg2, _extraArg3, _extraArg4, _extraA
   }))();
 }
 function changeValues(rowValue, payloadValue) {
-  sfcVm.emitValue(copyProperties({}, rowValue, payloadValue || []));
+  __state.emitValue(copyProperties({}, rowValue, payloadValue || []));
 }
 function resetSQLState() {
-  sfcVm.sqlState = "";
-  sfcVm.sqlMessage = "";
+  __state.sqlState = "";
+  __state.sqlMessage = "";
 }
 function changeMode(event) {
   var computedValueSecondary = "sql" === event.target.value;
-  if (computedValueSecondary !== sfcVm.sqlMode) {
-    sfcVm.requestGeneration += 1;
-    sfcVm.tablesLoading = false;
-    sfcVm.columnsLoading = false;
-    var stringValue = String(sfcVm.externalControlsValue.externalSql || "");
-    computedValueSecondary ? (sfcVm.emitValue({
+  if (computedValueSecondary !== __state.sqlMode) {
+    __state.requestGeneration += 1;
+    __state.tablesLoading = false;
+    __state.columnsLoading = false;
+    var stringValue = String(__state.externalControlsValue.externalSql || "");
+    computedValueSecondary ? (__state.emitValue({
       externalSqlMode: true,
       externalSql: stringValue,
       externalTable: "",
@@ -446,25 +446,25 @@ function changeMode(event) {
       externalDataColumn: "",
       deviceUuids: [],
       dataUuids: []
-    }), sfcVm.fields = [], sfcVm.deviceValues = [], sfcVm.dataValues = [], sfcVm.tables = [], sfcVm.activeTable = "", sfcVm.resetSQLState(), sfcVm.$emit("fields", [])) : (sfcVm.emitValue({
+    }), __state.fields = [], __state.deviceValues = [], __state.dataValues = [], __state.tables = [], __state.activeTable = "", __state.resetSQLState(), __state.$emit("fields", [])) : (__state.emitValue({
       externalSqlMode: false,
       externalSql: stringValue,
       deviceUuids: [],
       dataUuids: []
-    }), sfcVm.fields = [], sfcVm.deviceValues = [], sfcVm.dataValues = [], sfcVm.tables = [], sfcVm.activeTable = "", sfcVm.resetSQLState(), sfcVm.loadTables());
+    }), __state.fields = [], __state.deviceValues = [], __state.dataValues = [], __state.tables = [], __state.activeTable = "", __state.resetSQLState(), __state.loadTables());
   }
 }
 function changeSQL(eventInfo) {
-  sfcVm.emitValue({
+  __state.emitValue({
     externalSql: eventInfo.target.value
   });
-  sfcVm.resetSQLState();
+  __state.resetSQLState();
 }
 function runSQLPreview() {
-  var componentInstanceQuinary = sfcVm;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
+  var componentInstanceQuinary = __state;
+  return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
     var currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue, currentValueLocal: DynamicValue;
-    return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           if (currentValueIncoming = String(componentInstanceQuinary.externalControlsValue.externalSql || "").trim()) {
@@ -520,7 +520,7 @@ function runSQLPreview() {
     }, resolveValueQuinary, null, [[5, 21, 27, 30]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get dataset() {return dataset.value;},
   get externalControlsValue() {return externalControlsValue.value;},
   get tables() {return tables.value;},
@@ -568,33 +568,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tables.value = [];
 fields.value = [];
 deviceValues.value = [];
@@ -608,20 +582,20 @@ activeTable.value = "";
 sqlPreviewLoading.value = false;
 sqlState.value = "";
 sqlMessage.value = "";
-__watch(() => __getPath(sfcVm, "externalControlsValue.externalTable"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  sfcVm.isExternal && !sfcVm.sqlMode && itemValue && itemValue !== sfcVm.activeTable && sfcVm.loadColumns(itemValue, ++sfcVm.requestGeneration);
+__watch(() => __getPath(__state, "externalControlsValue.externalTable"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+  __state.isExternal && !__state.sqlMode && itemValue && itemValue !== __state.activeTable && __state.loadColumns(itemValue, ++__state.requestGeneration);
 });
-__watch(() => sfcVm["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  sfcVm.requestGeneration += 1;
-  sfcVm.tables = [];
-  sfcVm.fields = [];
-  sfcVm.deviceValues = [];
-  sfcVm.dataValues = [];
-  sfcVm.activeTable = "";
-  sfcVm.tablesLoading = false;
-  sfcVm.columnsLoading = false;
-  sfcVm.resetSQLState();
-  String(fieldValue || "").startsWith("external:") && String(currentValue || "").startsWith("external:") && fieldValue !== currentValue ? (sfcVm.emitValue({
+__watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  __state.requestGeneration += 1;
+  __state.tables = [];
+  __state.fields = [];
+  __state.deviceValues = [];
+  __state.dataValues = [];
+  __state.activeTable = "";
+  __state.tablesLoading = false;
+  __state.columnsLoading = false;
+  __state.resetSQLState();
+  String(fieldValue || "").startsWith("external:") && String(currentValue || "").startsWith("external:") && fieldValue !== currentValue ? (__state.emitValue({
     externalTable: "",
     externalColumns: [],
     externalTimeColumn: "",
@@ -629,17 +603,17 @@ __watch(() => sfcVm["dataset"], function (newValue: DynamicValue, oldValue: Dyna
     externalDataColumn: "",
     deviceUuids: [],
     dataUuids: [],
-    externalSql: sfcVm.externalControlsValue.externalSql || "",
-    externalSqlMode: Boolean(sfcVm.externalControlsValue.externalSqlMode)
-  }), sfcVm.externalControlsValue.externalSqlMode ? sfcVm.$emit("fields", []) : __nextTick(sfcVm.loadTables)) : sfcVm.isExternal && !sfcVm.sqlMode && sfcVm.loadTables();
+    externalSql: __state.externalControlsValue.externalSql || "",
+    externalSqlMode: Boolean(__state.externalControlsValue.externalSqlMode)
+  }), __state.externalControlsValue.externalSqlMode ? __state.$emit("fields", []) : __nextTick(__state.loadTables)) : __state.isExternal && !__state.sqlMode && __state.loadTables();
 });
 __onMounted(function () {
-  sfcVm.isExternal && !sfcVm.sqlMode && sfcVm.loadTables();
+  __state.isExternal && !__state.sqlMode && __state.loadTables();
 });
 __onBeforeUnmount(function () {
-  sfcVm.requestGeneration += 1;
+  __state.requestGeneration += 1;
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style>
 /* 反编译自原项目编译样式 chunk-113db975.css */
 .report-query-controls {

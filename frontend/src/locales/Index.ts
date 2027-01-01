@@ -1,6 +1,5 @@
 import { createI18n } from "vue-i18n";
 import zh from "./Zh";
-import en from "./En";
 
 const storedLocale = (() => {
   try {
@@ -10,18 +9,39 @@ const storedLocale = (() => {
   }
 })();
 
+let englishMessagesLoaded = false;
+let englishMessagesLoading: Promise<void> | null = null;
+
 export const i18n = createI18n({
   legacy: false,
   globalInjection: true,
-  locale: storedLocale,
+  locale: storedLocale as "zh",
   fallbackLocale: "zh",
   messages: {
-    zh,
-    en
+    zh
   },
   missingWarn: false,
   fallbackWarn: false
 });
+
+function loadEnglishMessages(): Promise<void> {
+  if (englishMessagesLoaded) return Promise.resolve();
+  if (!englishMessagesLoading) {
+    englishMessagesLoading = import("./En").then((module) => {
+      i18n.global.setLocaleMessage("en", module.default);
+      englishMessagesLoaded = true;
+    });
+  }
+  return englishMessagesLoading;
+}
+
+export function ensureLocaleMessages(locale: string): Promise<void> {
+  return String(locale).toLowerCase().startsWith("en") ? loadEnglishMessages() : Promise.resolve();
+}
+
+if (storedLocale.toLowerCase().startsWith("en")) {
+  void loadEnglishMessages();
+}
 
 export function getLocale(): string {
   return String(i18n.global.locale.value || "zh");
@@ -29,12 +49,13 @@ export function getLocale(): string {
 
 export function setLocale(locale: string): void {
   const next = locale || "zh";
-  i18n.global.locale.value = next as "zh" | "en";
+  (i18n.global.locale as { value: string }).value = next;
   try {
     localStorage.setItem("ism-locale", next);
   } catch {
     // ignore storage failures
   }
+  void ensureLocaleMessages(next);
 }
 
 export function translate(key: string, ...args: unknown[]): string {

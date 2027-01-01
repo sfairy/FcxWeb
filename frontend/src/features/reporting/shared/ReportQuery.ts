@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { copyProperties } from "@/utils/common/collection";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
 export function normaliseParameterOptions(this: DynamicValue, mapValue?: DynamicValue) {
@@ -45,9 +45,9 @@ export function cancelQueryDialog(this: DynamicValue) {
 }
 export function applyQueryDialog(this: DynamicValue) {
   var componentInstanceQuinary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
     var currentValueAuxiliary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return currentValueAuxiliary = componentInstanceQuinary.queryDialogSnapshot, iteratorStateSecondary.next = 3, componentInstanceQuinary.loadData();

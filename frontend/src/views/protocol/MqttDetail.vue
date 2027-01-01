@@ -1,9 +1,9 @@
 <template>
 
-<a-card>
-  <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+<a-card class="view-mqtt-detail">
+  <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
     <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
-      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+      <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
       <a-form-item :name="'name'" :rules="[{required:true,message:$t('dataModel.modelName'),whitespace:true}]" :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-input v-model:value="form.model['name']" autocomplete="autocomplete" >
@@ -35,10 +35,10 @@
               </code-editor>
             </template>
           </a-form-item>
-          <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+          <a-form-item class="u-margin-top-24px" :wrapperCol="{span:10,offset:7}">
             <a-button type="primary" htmlType="submit">
               {{ $t('dataModel.add') }}</a-button>
-              <a-button style="margin-left: 8px" @click="onBlackCLK()">
+              <a-button class="u-margin-left-8px" @click="onBlackCLK()">
                 {{ $t('dataModel.back') }}</a-button>
               </a-form-item>
             </a-form>
@@ -84,14 +84,14 @@ const configurationModel = __ref(undefined);
 const displayPageList = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const desc = __computed(function () {
-  return sfcVm.$t("pageDesc");
+  return __state.$t("pageDesc");
 });
 function changeTextarea(itemValue) {
-  sfcVm.CodeContent = itemValue;
+  __state.CodeContent = itemValue;
 }
 function getConfigurationModel() {
-  sfcVm.configurationModel = [];
-  var componentInstance = sfcVm;
+  __state.configurationModel = [];
+  var componentInstance = __state;
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response?: DynamicValue) {
@@ -111,7 +111,7 @@ function GetDisplayPage(currentValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: currentValue
     },
-    componentInstanceSecondary = sfcVm;
+    componentInstanceSecondary = __state;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
     if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
       var layerValue = responseSecondary.data.layer;
@@ -128,11 +128,11 @@ function GetDisplayPage(currentValue) {
   });
 }
 function getSingleModelDetail() {
-  var componentInstanceTertiary = sfcVm,
+  var componentInstanceTertiary = __state,
     uuidRecord: Record<string, DynamicValue> = {
-      uuid: sfcVm.$route.params.uid
+      uuid: __state.$route.params.uid
     };
-  sfcVm.messageShowLoad = true;
+  __state.messageShowLoad = true;
   snmpApi.snmpmodelget(uuidRecord).then(function (responseTertiary?: DynamicValue) {
     componentInstanceTertiary.GetDisplayPage(responseTertiary.data.data.configUid);
     componentInstanceTertiary.messageShowLoad = false;
@@ -150,10 +150,10 @@ function getSingleModelDetail() {
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuaternary = sfcVm;
+  var componentInstanceQuaternary = __state;
   event.preventDefault();
-  var componentInstanceQuinary = sfcVm;
-  sfcVm.form.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceQuinary = __state;
+  __state.form.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       if (componentInstanceQuaternary.CodeContent.length == 0) return void __message.error(componentInstanceQuinary.$t("dataModel.Mqtt.setContentLength"), 3);
       componentInstanceQuaternary.messageShowLoad = true;
@@ -179,9 +179,9 @@ function onSubmit(event) {
   });
 }
 function onBlackCLK() {
-  sfcVm.$router.push("/DeviceModel/MqttModel");
+  __state.$router.push("/DeviceModel/MqttModel");
 }
-const __state: Record<string, DynamicValue> = {
+const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get COMList() {return COMList.value;},
@@ -219,33 +219,7 @@ const __state: Record<string, DynamicValue> = {
 };
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
-const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const sfcVm: DynamicValue = new Proxy(__state, {
-  get(target, key) {
-    if (typeof key !== "string") return undefined;
-    if (key in target) return target[key];
-    if (key === "$route") return __route;
-    if (key === "$router") return __router;
-    if (key === "$store") return __vuex.store;
-    if (key === "$refs") return __refs;
-    if (key === "$t") return __t;
-    if (key === "$te") return __te;
-    if (key === "$tc") return __t;
-    if (key === "$i18n") return __i18nProxy;
-    if (key === "$EventBus") return __eventBus;
-    if (key === "$emit") return __emitDecl;
-    if (key === "$form") return { createForm: () => __createLegacyForm() };
-    return undefined;
-  },
-  set(target, key, value) {
-    if (typeof key === "string") {
-      const desc = Object.getOwnPropertyDescriptor(target, key);
-      if (desc && desc.set) {(target as DynamicValue)[key] = value;return true;}
-      if (!(key in target)) {target[key] = value;return true;}
-    }
-    return true;
-  }
-});
+  const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 COMList.value = [];
 isCharge.value = true;
@@ -260,11 +234,11 @@ configurationModel.value = [];
 displayPageList.value = [];
 messageShowLoad.value = false;
 __onMounted(function () {
-  sfcVm.getConfigurationModel();
-  sfcVm.getSingleModelDetail();
+  __state.getConfigurationModel();
+  __state.getSingleModelDetail();
 });
 __onActivated(function () {
 
 });
-defineExpose(sfcVm);</script>
+defineExpose(__state);</script>
 <style src="@/styles/views/protocol/MqttDetail.css"></style>

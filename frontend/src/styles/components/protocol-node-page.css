@@ -1,0 +1,70 @@
+.protocol-node-card {
+  min-height: 400px;
+}
+
+.protocol-table-spin {
+  padding: 1px;
+}
+
+.protocol-drawer-spin {
+  padding: 1px;
+}
+
+.protocol-full-width {
+  width: 100%;
+}
+
+.protocol-type-select {
+  width: 100%;
+}
+
+.protocol-filter-dropdown {
+  padding: 8px;
+}
+
+.protocol-filter-input {
+  width: 188px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.protocol-filter-search {
+  width: 90px;
+  margin-right: 8px;
+}
+
+.protocol-filter-reset {
+  width: 90px;
+}
+
+.protocol-filter-icon-active {
+  color: #108ee9;
+}
+
+.protocol-delete-icon {
+  color: red;
+}
+
+.protocol-delete-link {
+  color: #eb2f96;
+}
+
+.protocol-drawer-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid #e9e9e9;
+  padding: 10px 16px;
+  background: #fff;
+  text-align: right;
+  z-index: 99;
+}
+
+.protocol-drawer-primary {
+  margin-right: 8px;
+}
+
+.protocol-drawer .ant-drawer-body {
+  padding-bottom: 80px;
+}

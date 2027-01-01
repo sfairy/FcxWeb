@@ -7,6 +7,7 @@ import (
 	"sync"
 	"time"
 
+	"fcxweb/backend/internal/lifecycle"
 	"fcxweb/backend/internal/protocol/bacnet"
 	"fcxweb/backend/internal/protocol/cjt188"
 	"fcxweb/backend/internal/protocol/comli"
@@ -28,7 +29,6 @@ import (
 	"fcxweb/backend/internal/protocol/sl651"
 	"fcxweb/backend/internal/protocol/snmp"
 	"fcxweb/backend/internal/protocol/websocket"
-	"fcxweb/backend/internal/runstate"
 )
 
 // protocolOnce 协议启动幂等标记。
@@ -109,9 +109,9 @@ func stopProtocolWorkers() {
 
 // watchProtocolRole 监视主备角色：切换时重启协议采集（备机接管后重新拉起）。
 func watchProtocolRole() {
-	last := runstate.Active()
+	last := lifecycle.Active()
 	for {
-		cur := runstate.Active()
+		cur := lifecycle.Active()
 		if cur != last {
 			last = cur
 			log.Printf("[protocol] 角色切换 %s，重启协议采集", cur)

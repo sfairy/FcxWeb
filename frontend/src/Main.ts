@@ -9,12 +9,7 @@ import { eventBus } from "./utils/event-bus";
 import { createLegacyForm } from "./composables/useForm";
 import { message, notification, confirm } from "./utils/feedback";
 import AppIcon from "./components/base/AppIcon.vue";
-import ChartPanel from "./components/ChartPanel.vue";
-import VideoPlayer from "./components/VideoPlayer.vue";
-import LuckysheetPanel from "./components/LuckysheetPanel.vue";
-import ThreeViewer from "./components/ThreeViewer.vue";
 import "ant-design-vue/dist/reset.css";
-import "./styles/app.css";
 import "./styles/index.scss";
 
 const app = createApp(App);
@@ -25,10 +20,6 @@ installAntd(app);
 installDirectives(app);
 
 app.component("AppIcon", AppIcon);
-app.component("ChartPanel", ChartPanel);
-app.component("VideoPlayer", VideoPlayer);
-app.component("LuckysheetPanel", LuckysheetPanel);
-app.component("ThreeViewer", ThreeViewer);
 
 app.config.globalProperties.$t = i18n.global.t;
 (app.config.globalProperties as Record<string, unknown>).$te = (key: string) => Boolean((i18n.global.te as unknown as (k: string) => boolean)(key));

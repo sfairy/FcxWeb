@@ -1,6 +1,6 @@
 <template>
 
-<a-card class="video-manager-card">
+<a-card class="video-manager-card view-video-list">
   <div class="video-toolbar">
     <a-button type="primary" icon="plus" @click="(event) => { addVisible=true; }">
       {{ $t('configComponent.video.AddVideo') }}</a-button>
@@ -17,7 +17,7 @@
                   <span>
                     {{ slotData.Name }}</span>
                     <template v-if="slotData.isLocalCamera">
-                      <a-tag style="margin-left: 4px" color="blue">
+                      <a-tag class="u-margin-left-4px" color="blue">
                         {{ $t('configComponent.video.LocalCameraTag') }}</a-tag>
                       </template>
                     </span>
@@ -40,12 +40,12 @@
                             <span>
                               {{ slotData.GBCode }}</span>
                               <template v-if="1===slotData.GBEnable">
-                                <a-tag style="margin-left: 4px" color="blue">
+                                <a-tag class="u-margin-left-4px" color="blue">
                                   {{ slotData.GBCodec||'h264' }}</a-tag>
                                 </template>
                               </template>
                               <template v-else>
-                                <span style="color: #999">
+                                <span class="u-color-999">
                                   -</span>
                                 </template>
                               </span>
@@ -74,7 +74,7 @@
                                       {{ $t('monitor.nodeEdit') }}</a-button>
                                       <template v-if="slotData.IsRecord">
                                         <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="setVideoRecord(slotData,2)">
-                                          <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                          <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                           </AppIcon></template>
                                           <a-button class="warning-action" type="link" size="small" icon="pause">
                                             {{ $t('configComponent.video.StopRecord') }}</a-button>
@@ -85,7 +85,7 @@
                                             {{ $t('configComponent.video.StartRecord') }}</a-button>
                                           </template>
                                           <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="delVideo(slotData.uuid)">
-                                            <template #icon><AppIcon style="color: red" name="question-circle-o" >
+                                            <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                             </AppIcon></template>
                                             <a-button class="danger-action" type="link" size="small" icon="delete">
                                               {{ $t('configComponent.video.DelVideo') }}</a-button>
@@ -149,7 +149,7 @@
                                                 </a-input>
                                               </a-form-item>
                                               <a-form-item :name="'GBCodec'" :rules="[{required:false}]" :label="$t('configComponent.video.GBCodec')">
-                                                <a-select v-model:value="AddForm.model['GBCodec']" style="width: 100%" >
+                                                <a-select class="u-width-100pct" v-model:value="AddForm.model['GBCodec']" >
                                                   <a-select-option value="h264">
                                                     H264</a-select-option>
                                                     <a-select-option value="h265">
@@ -203,7 +203,7 @@
                                                       </a-input>
                                                     </a-form-item>
                                                     <a-form-item :name="'GBCodec'" :rules="[{required:false}]" :label="$t('configComponent.video.GBCodec')">
-                                                      <a-select v-model:value="EditForm.model['GBCodec']" style="width: 100%" >
+                                                      <a-select class="u-width-100pct" v-model:value="EditForm.model['GBCodec']" >
                                                         <a-select-option value="h264">
                                                           H264</a-select-option>
                                                           <a-select-option value="h265">
@@ -314,7 +314,7 @@
 </template>
 
 <script setup lang="ts">
-import { useVideoVideoListLogic } from "@/composables/legacy/video/VideoListLogic";
+import { useVideoVideoListLogic } from "@/features/video/list/VideoListLogic";
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
@@ -322,8 +322,8 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as videoApi from "@/api/services/VideoApi";
 import * as webrtcStreamUtils from "@/utils/modules/WebrtcStreamUtils";
@@ -332,7 +332,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 defineOptions({ name: "VideoManager" });
 const __emitDecl = defineEmits(["onSelectVideo"]);
-const { __getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_AddForm, __form_ref_EditForm, __form_ref_localCameraForm, AddForm, EditForm, localCameraForm, editVisible, radioValue, visible, addVisible, messageShowLoad, videoList, analysisModelList, loadingAnalysisModels, savingEditVideo, editAnalysisModels, editUuid, IsRecord, localCameraVisible, loadingLocalCameras, addingLocalCamera, localCameraList, selectedLocalDevice, localCameraNameEdited, localRecordEnabled, localResolutionOptions, localCameraColumns, columns, pagination, videoServer, enabledAnalysisModels, validateEditIp, validateEditPort, onGBEnableChange, genGBCode, loadAnalysisModels, applyDefaultChannelModels, updateChannelModelSelection, saveChannelModels, goToEdit, editVideoAction, AddVideoAction, getSystemVideoList, showModal, selectVideo, delVideo, StopOrStartVideo, handleCancel, openLocalCameraModal, loadLocalCameras, selectLocalDevice, onLocalCameraNameChange, selectLocalCameraRow, localCameraRowClassName, addLocalCameraAction, setVideoRecord, __state, __refsList, __refs, __i18nProxy, sfcVm } = useVideoVideoListLogic(__emitDecl);
-defineExpose(sfcVm);
+const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_AddForm, __form_ref_EditForm, __form_ref_localCameraForm, AddForm, EditForm, localCameraForm, editVisible, radioValue, visible, addVisible, messageShowLoad, videoList, analysisModelList, loadingAnalysisModels, savingEditVideo, editAnalysisModels, editUuid, IsRecord, localCameraVisible, loadingLocalCameras, addingLocalCamera, localCameraList, selectedLocalDevice, localCameraNameEdited, localRecordEnabled, localResolutionOptions, localCameraColumns, columns, pagination, videoServer, enabledAnalysisModels, validateEditIp, validateEditPort, onGBEnableChange, genGBCode, loadAnalysisModels, applyDefaultChannelModels, updateChannelModelSelection, saveChannelModels, goToEdit, editVideoAction, AddVideoAction, getSystemVideoList, showModal, selectVideo, delVideo, StopOrStartVideo, handleCancel, openLocalCameraModal, loadLocalCameras, selectLocalDevice, onLocalCameraNameChange, selectLocalCameraRow, localCameraRowClassName, addLocalCameraAction, setVideoRecord, __refsList, __refs, __i18nProxy, __state} = useVideoVideoListLogic(__emitDecl);
+defineExpose(__state);
 </script>
 <style src="@/styles/views/video/VideoList.css"></style>

@@ -1,13 +1,13 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { getAsyncRuntime } from "@/utils/common/async-state";
-import { runAsync } from "@/utils/common/async-runner";
+import { getTaskRuntime } from "@/utils/common/task-runtime";
+import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 export function loadRecipes(this: DynamicValue) {
   var componentInstanceTertiary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValue(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstanceTertiary.loading = true, prevValue.prev = 1, prevValue.next = 4, dataRecipeApi.dataRecipeList();
@@ -70,9 +70,9 @@ export function closeEditor(this: DynamicValue) {
 }
 export function saveRecipe(this: DynamicValue) {
   var componentInstanceQuinary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueSecondary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueSecondary(this: DynamicValue) {
     var currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           iteratorState.prev = 0;
@@ -143,9 +143,9 @@ export function saveRecipe(this: DynamicValue) {
 }
 export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
   var componentInstanceSenary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
     var currentValueOctonary: DynamicValue;
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           if (!(currentValueOctonary = recordEntry.draft && recordEntry.draft.version) || String(currentValueOctonary) !== String(recordEntry.publishedVersion || "")) {
@@ -185,8 +185,8 @@ export function confirmRemove(this: DynamicValue, fieldValueCached?: DynamicValu
 }
 export function remove(this: DynamicValue, recordItemOctonary?: DynamicValue) {
   var componentInstanceEffective = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueContextual(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateComputed?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueContextual(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateComputed?: DynamicValue) {
       for (;;) switch (iteratorStateComputed.prev = iteratorStateComputed.next) {
         case 0:
           return iteratorStateComputed.prev = 0, iteratorStateComputed.t0 = componentInstanceEffective, iteratorStateComputed.next = 4, dataRecipeApi.dataRecipeDelete(recordItemOctonary.uuid);
@@ -208,8 +208,8 @@ export function remove(this: DynamicValue, recordItemOctonary?: DynamicValue) {
 }
 export function rollback(this: DynamicValue, selectedRecord?: DynamicValue) {
   var componentInstanceAuxiliary = this;
-  return runAsync(getAsyncRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
-    return getAsyncRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
+  return runTask(getTaskRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
       for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
         case 0:
           if (componentInstanceAuxiliary.currentVersionRecipe) {
