@@ -33,7 +33,8 @@ FcxWeb/
 │   ├── frontend/                # Vue 3 + TS + Vite 8 + Pinia + Ant Design Vue 4
 │   └── backend/                 # Go + Beego v2 + GORM/SQLite（module fcxweb/store）
 ├── packages/license/            # 共享授权协议包（SM4-CBC / AES-128-ECB / 机器码 / 状态判定）
-├── scripts/                     # build.sh / verify.sh / gen_integrity.py / 原生资产同步等
+├── scripts/                     # build.sh / docker-publish.sh / verify.sh / gen_integrity.py 等
+├── .github/workflows/           # docker-publish.yml：推送 v* 标签或手动触发 ghcr.io 镜像构建发布
 ├── docs/                        # architecture.md / migration.md / license.md
 ├── dist/                        # 统一构建产物（FcxWeb 与 FcxWeb-Store）
 ├── Dockerfile                   # 多目标：frontend-build / backend-build / backend-export / app / store
@@ -146,6 +147,30 @@ docker compose -f docker-compose.app.yml up -d
 - `FCXWEB_LICENSE_SERVER_URL` 默认指向已部署商店 `http://auth.ismctl.cn:5566`，可通过环境变量覆盖为新域名。
 - 建议只读挂载宿主 machine-id/DMI 以稳定机器码：默认 `${FCXWEB_MACHINE_ID_PATH:-/etc/machine-id}:/host/etc/machine-id:ro`、`${FCXWEB_DMI_PATH:-/sys/class/dmi/id}:/host/sys/class/dmi/id:ro`；macOS / Docker Desktop 可通过 `FCXWEB_MACHINE_ID` 固定机器标识，或依赖数据卷内持久化的 `data/auth/machine-id`。
 
+### 3. GitHub Docker 镜像（ghcr.io）
+
+```bash
+# 本地构建并推送（缺少 linux-amd64 dist 时会自动执行 ./scripts/build.sh --docker）
+export CR_PAT=ghp_xxx                       # 需要 write:packages 权限
+./scripts/docker-publish.sh --tag v1.0.0 --login
+
+# 仅构建指定目标 / 仅本地构建不推送 / 只打印命令
+./scripts/docker-publish.sh --target app --tag v1.0.0 --login
+./scripts/docker-publish.sh --no-push --tag dev
+./scripts/docker-publish.sh --dry-run --tag v1.0.0
+```
+
+- 默认推送两个镜像：`ghcr.io/<owner>/fcxweb:<tag>`（Dockerfile `target=app`）与 `ghcr.io/<owner>/fcxweb-store:<tag>`（`target=store`），并同时附加 `latest` 标签；`owner` 默认取 `origin` 远程的 GitHub 用户/组织（可传 `--owner` 或 `GHCR_OWNER` 覆盖）。
+- 登录令牌可用 `GHCR_TOKEN` / `GITHUB_TOKEN` / `CR_PAT`；也可先手动 `docker login ghcr.io` 后省略 `--login`。
+- GitHub Actions 工作流 `.github/workflows/docker-publish.yml` 会在推送 `v*` 标签或手动触发时自动执行同一脚本并推送镜像。
+- 使用远程镜像部署时通过 compose 环境变量替换本地构建镜像：
+
+```bash
+FCXWEB_IMAGE=ghcr.io/<owner>/fcxweb:latest \
+FCXWEB_STORE_IMAGE=ghcr.io/<owner>/fcxweb-store:latest \
+docker compose up -d --no-build
+```
+
 ## 类型检查、测试与验收
 
 ```bash
@@ -168,6 +193,7 @@ bun run type-check                              # 两个前端 TypeScript 检查
 | 脚本 | 用途 |
 | --- | --- |
 | `scripts/build.sh` | 统一构建入口：两个前端 + 两个后端装配到根 `dist/` |
+| `scripts/docker-publish.sh` | 构建并推送 `ghcr.io` 镜像（`app` / `store`） |
 | `scripts/verify.sh` | 全量验收与端到端授权冒烟 |
 | `scripts/gen_integrity.py` | 生成完整性清单 `conf/integrity.json` |
 | `scripts/sync_native_assets.sh` | 从本地只读 `原项目/` 同步 `vendorBin` / `yolomodels` |

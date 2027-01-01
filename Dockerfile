@@ -14,6 +14,7 @@
 #   ./scripts/build.sh --docker
 #   docker build --platform linux/amd64 --target app   -t fcxweb:latest       .
 #   docker build --platform linux/amd64 --target store -t fcxweb-store:latest .
+#   ./scripts/docker-publish.sh --tag v1.0.0 --login   # 构建并推送 ghcr.io/<owner>/fcxweb(-store)
 #
 # 注意：工作区根 dist/ 必须进入构建上下文（运行目标 COPY 其中的后端与前端产物），
 # packages/license 也必须进入上下文（两个后端的 go.mod replace 均指向它）。

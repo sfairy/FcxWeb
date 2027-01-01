@@ -1,0 +1,70 @@
+name: Docker Publish (GHCR)
+
+# 触发方式：推送 v* 标签、手动触发。镜像推送到 GitHub Container Registry：
+#   ghcr.io/<owner>/fcxweb:<tag|latest>
+#   ghcr.io/<owner>/fcxweb-store:<tag|latest>
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "镜像标签（留空时按 ref 自动推导）"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compute image tag
+        id: meta
+        run: |
+          set -euo pipefail
+          tag="${{ github.event.inputs.tag }}"
+          if [ -z "$tag" ] && [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="${GITHUB_REF#refs/tags/v}"
+          fi
+          if [ -z "$tag" ]; then
+            tag="sha-${GITHUB_SHA::7}"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "image_tag=$tag"
+
+      - name: Build linux-amd64 dist and OCI images (buildx)
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          ./scripts/docker-publish.sh \
+            --target all \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --login \
+            --push
