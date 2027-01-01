@@ -212,7 +212,7 @@ function loadConfig(fieldValueSecondary) {
     componentInstanceSecondary.loading = false;
   });
 }
-function buildTree(itemValue, currentValue) {
+function buildTree(itemValue, currentFieldValue) {
   var componentInstanceTertiary = __state,
     numericValue = 0,
     handleAction = function (fieldValue?: DynamicValue, entryValue?: DynamicValue) {
@@ -227,7 +227,7 @@ function buildTree(itemValue, currentValue) {
         };
       });
     },
-    computedValueSecondary = handleAction(itemValue, currentValue),
+    computedValueSecondary = handleAction(itemValue, currentFieldValue),
     localValue = computedValueSecondary;
   return computedValueSecondary.length === 1 && "" === computedValueSecondary[0].key && (localValue = computedValueSecondary[0].children || []), {
     nodes: localValue,
@@ -236,13 +236,13 @@ function buildTree(itemValue, currentValue) {
 }
 function menuLabel(dataValue, optionValue) {
   var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
-    textValue = "";
+    textPayload = "";
   try {
-    textValue = __state.$t(loadMenuStorageValue);
-  } catch (currentValueSecondary: DynamicValue) {
-    textValue = "";
+    textPayload = __state.$t(loadMenuStorageValue);
+  } catch (currentFieldValueSecondary: DynamicValue) {
+    textPayload = "";
   }
-  return textValue && textValue !== loadMenuStorageValue ? textValue : optionValue;
+  return textPayload && textPayload !== loadMenuStorageValue ? textPayload : optionValue;
 }
 function onCheck(inputValue, halfCheckedKeysValue) {
   __state.checkedKeys = inputValue || [];

@@ -12,9 +12,9 @@ import (
 
 // limitedBuffer 有界内存缓冲（输出积压超限时丢弃旧数据）。
 type limitedBuffer struct {
-	mu            sync.Mutex
-	payloadBuffer bytes.Buffer
-	limit         int
+	mu           sync.Mutex
+	payloadBytes bytes.Buffer
+	limit        int
 }
 
 // Write 写入数据并在超过上限时保留末尾 limit 字节。
@@ -27,10 +27,10 @@ func (buffer *limitedBuffer) Write(payload []byte) (int, error) {
 	if len(payload) > buffer.limit {
 		payload = payload[len(payload)-buffer.limit:]
 	}
-	buffer.payloadBuffer.Write(payload)
-	if buffer.payloadBuffer.Len() > buffer.limit {
-		writeBuffer := buffer.payloadBuffer.Bytes()
-		buffer.payloadBuffer.Next(buffer.payloadBuffer.Len() - buffer.limit)
+	buffer.payloadBytes.Write(payload)
+	if buffer.payloadBytes.Len() > buffer.limit {
+		writeBuffer := buffer.payloadBytes.Bytes()
+		buffer.payloadBytes.Next(buffer.payloadBytes.Len() - buffer.limit)
 		_ = writeBuffer
 	}
 	return len(payload), nil
@@ -40,7 +40,7 @@ func (buffer *limitedBuffer) Write(payload []byte) (int, error) {
 func (buffer *limitedBuffer) Bytes() []byte {
 	buffer.mu.Lock()
 	defer buffer.mu.Unlock()
-	return append([]byte(nil), buffer.payloadBuffer.Bytes()...)
+	return append([]byte(nil), buffer.payloadBytes.Bytes()...)
 }
 
 // H265Transcoder H.265 转码/透传器：读取输入帧并输出到内部缓冲。
@@ -151,20 +151,20 @@ func (transcoder *H265Transcoder) readLoop() {
 }
 
 // writeAudio 写入一帧音频 tag。
-func (fw *FLVWriter) writeAudio(codec byte, payloadBuffer []byte, tsMs uint32) error {
+func (fw *FLVWriter) writeAudio(codec byte, payloadBytes []byte, tsMs uint32) error {
 	fw.mu.Lock()
 	defer fw.mu.Unlock()
 	if err := fw.writeHeaderLocked(); err != nil {
 		return err
 	}
-	tag := make([]byte, 1+len(payloadBuffer))
+	tag := make([]byte, 1+len(payloadBytes))
 	tag[0] = codec
-	copy(tag[1:], payloadBuffer)
+	copy(tag[1:], payloadBytes)
 	return fw.writeTag(flvTagAudio, tsMs, tag)
 }
 
 // parseHEVCSPSProfile 从 HEVC SPS NAL 中解析 profile space/tier/profile idc/level idc。
-func parseHEVCSPSProfile(annexB []byte) (profile, level byte, operationSucceeded bool) {
+func parseHEVCSPSProfile(annexB []byte) (profile, level byte, operationOK bool) {
 	nals := splitAnnexB(annexB)
 	for _, nal := range nals {
 		if len(nal) < 3 {
@@ -284,12 +284,12 @@ func (rTPDepacketizer *RTPDepacketizer) PushFrames(payloads [][]byte) []*Depacke
 }
 
 // findPSBoundary 查找下一个 PS 起始码（00 00 01 BA/BB/BC/E0 等）位置。
-func findPSBoundary(payloadBuffer []byte) int {
-	for i := 0; i+3 < len(payloadBuffer); i++ {
-		if payloadBuffer[i] != 0 || payloadBuffer[i+1] != 0 || payloadBuffer[i+2] != 1 {
+func findPSBoundary(payloadBytes []byte) int {
+	for i := 0; i+3 < len(payloadBytes); i++ {
+		if payloadBytes[i] != 0 || payloadBytes[i+1] != 0 || payloadBytes[i+2] != 1 {
 			continue
 		}
-		switch payloadBuffer[i+3] {
+		switch payloadBytes[i+3] {
 		case 0xBA, 0xBB, 0xBC, 0xBD, 0xE0, 0xC0, 0x10:
 			return i
 		}
@@ -298,9 +298,9 @@ func findPSBoundary(payloadBuffer []byte) int {
 }
 
 // findPSPackHeader 查找下一个 PS pack header（00 00 01 BA）位置。
-func findPSPackHeader(payloadBuffer []byte) int {
-	for i := 0; i+4 <= len(payloadBuffer); i++ {
-		if payloadBuffer[i] == 0 && payloadBuffer[i+1] == 0 && payloadBuffer[i+2] == 1 && payloadBuffer[i+3] == 0xBA {
+func findPSPackHeader(payloadBytes []byte) int {
+	for i := 0; i+4 <= len(payloadBytes); i++ {
+		if payloadBytes[i] == 0 && payloadBytes[i+1] == 0 && payloadBytes[i+2] == 1 && payloadBytes[i+3] == 0xBA {
 			return i
 		}
 	}

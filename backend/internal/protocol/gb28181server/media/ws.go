@@ -58,9 +58,9 @@ func wsUpgrade(writer http.ResponseWriter, request *http.Request) (*WSConn, erro
 func (wSConn *WSConn) Close() error { return wSConn.conn.Close() }
 
 // wsWriteFrame 写二进制数据帧（服务端帧不掩码）。
-func wsWriteFrame(wSConn *WSConn, payloadBuffer []byte) error {
+func wsWriteFrame(wSConn *WSConn, payloadBytes []byte) error {
 	hdr := []byte{0x82} // FIN + binary
-	count := len(payloadBuffer)
+	count := len(payloadBytes)
 	switch {
 	case count < 126:
 		hdr = append(hdr, byte(count))
@@ -75,7 +75,7 @@ func wsWriteFrame(wSConn *WSConn, payloadBuffer []byte) error {
 	if _, err := wSConn.conn.Write(hdr); err != nil {
 		return err
 	}
-	_, err := wSConn.conn.Write(payloadBuffer)
+	_, err := wSConn.conn.Write(payloadBytes)
 	return err
 }
 

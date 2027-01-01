@@ -33,15 +33,15 @@ export function openDebug(this: Value) {
   const __viewContext: Value = this;
     var componentInstanceContextual = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
-      return getTaskRuntime().wrap(function (iteratorStateQuaternary?: Value) {
-        for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+      return getTaskRuntime().wrap(function (loopCursorQuaternary?: Value) {
+        for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
           case 0:
-            return componentInstanceContextual.debugVisible = true, componentInstanceContextual.debugTrace = "debug-".concat(Date.now()), componentInstanceContextual.debugStatus = "", componentInstanceContextual.debugEvents = [], componentInstanceContextual.debugResponse = null, componentInstanceContextual.clearDebugPlayback(), iteratorStateQuaternary.next = 8, componentInstanceContextual.refreshDebugInputs();
+            return componentInstanceContextual.debugVisible = true, componentInstanceContextual.debugTrace = "debug-".concat(Date.now()), componentInstanceContextual.debugStatus = "", componentInstanceContextual.debugEvents = [], componentInstanceContextual.debugResponse = null, componentInstanceContextual.clearDebugPlayback(), loopCursorQuaternary.next = 8, componentInstanceContextual.refreshDebugInputs();
           case 8:
             componentInstanceContextual.debugVisible && componentInstanceContextual.startDebugRealtimeListener();
           case 9:
           case "end":
-            return iteratorStateQuaternary.stop();
+            return loopCursorQuaternary.stop();
         }
       }, resolveValueSeptenary);
     }))();
@@ -199,65 +199,65 @@ export function refreshDebugInputs(this: Value, _extraArg1: Value, _extraArg2: V
   const __viewContext: Value = this;
     var componentInstanceEffective = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueOctonary(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-      var currentValueQuinary: Value, currentValueSenary: Value, currentValueSeptenary: Value, currentValueOctonary: Value, currentValueNonary: Value, currentValueDenary: Value, currentValueAuxiliary: Value, currentValueAlternate: Value, currentValueBackup: Value, currentValueCached: Value, currentValueCandidate: Value, currentValueCaptured: Value, currentValueCombined: Value;
-      return getTaskRuntime().wrap(function (iteratorStateQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
+      var currentFieldValueQuinary: Value, currentFieldValueSenary: Value, currentFieldValueSeptenary: Value, currentFieldValueOctonary: Value, currentFieldValueNonary: Value, currentFieldValueDenary: Value, currentFieldValueAuxiliary: Value, currentFieldValueAlternate: Value, currentFieldValueBackup: Value, currentFieldValueCached: Value, currentFieldValueCandidate: Value, currentFieldValueCaptured: Value, currentFieldValueCombined: Value;
+      return getTaskRuntime().wrap(function (loopCursorQuinary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
           case 0:
             if (!componentInstanceEffective.debugInputLoading) {
-              iteratorStateQuinary.next = 2;
+              loopCursorQuinary.next = 2;
               break;
             }
-            return iteratorStateQuinary.abrupt("return");
+            return loopCursorQuinary.abrupt("return");
           case 2:
-            if ((currentValueQuinary = componentInstanceEffective.debugInputBindings()).length) {
-              iteratorStateQuinary.next = 7;
+            if ((currentFieldValueQuinary = componentInstanceEffective.debugInputBindings()).length) {
+              loopCursorQuinary.next = 7;
               break;
             }
-            return componentInstanceEffective.debugInputs = [], componentInstanceEffective.debugInputKey = "", iteratorStateQuinary.abrupt("return");
+            return componentInstanceEffective.debugInputs = [], componentInstanceEffective.debugInputKey = "", loopCursorQuinary.abrupt("return");
           case 7:
-            if (currentValueSenary = componentInstanceEffective.debugInputKey, componentInstanceEffective.debugInputLoading = true, iteratorStateQuinary.prev = 9, componentInstanceEffective.outputDeviceTree.length) {
-              iteratorStateQuinary.next = 13;
+            if (currentFieldValueSenary = componentInstanceEffective.debugInputKey, componentInstanceEffective.debugInputLoading = true, loopCursorQuinary.prev = 9, componentInstanceEffective.outputDeviceTree.length) {
+              loopCursorQuinary.next = 13;
               break;
             }
-            return iteratorStateQuinary.next = 13, componentInstanceEffective.loadOutputDeviceTree();
+            return loopCursorQuinary.next = 13, componentInstanceEffective.loadOutputDeviceTree();
           case 13:
-            return currentValueSeptenary = {}, currentValueOctonary = currentValueQuinary.filter(function (entryItemGrouped?: Value) {
+            return currentFieldValueSeptenary = {}, currentFieldValueOctonary = currentFieldValueQuinary.filter(function (entryItemGrouped?: Value) {
               return ["device", "alarm"].includes(entryItemGrouped.sourceType);
-            }), iteratorStateQuinary.next = 17, Promise.all(toArray(new Set(currentValueOctonary.map(function (entryItemHandled?: Value) {
+            }), loopCursorQuinary.next = 17, Promise.all(toArray(new Set(currentFieldValueOctonary.map(function (entryItemHandled?: Value) {
               return entryItemHandled.deviceUuid;
             }))).map(function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
               var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueNonary(fieldValueCombined?: Value) {
-                var currentValueCompact: Value, currentValueComputed: Value, currentValueContextual: Value, currentValueCurrent: Value, currentValueDerived: Value;
-                return getTaskRuntime().wrap(function (iteratorStateSenary?: Value) {
-                  for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
+                var currentFieldValueCompact: Value, currentFieldValueComputed: Value, currentFieldValueContextual: Value, currentFieldValueCurrent: Value, currentFieldValueDerived: Value;
+                return getTaskRuntime().wrap(function (loopCursorSenary?: Value) {
+                  for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
                     case 0:
-                      return currentValueCompact = componentInstanceEffective.findOutputDevice(componentInstanceEffective.outputDeviceTree, fieldValueCombined), currentValueComputed = currentValueCompact && currentValueCompact.value || {}, iteratorStateSenary.prev = 2, iteratorStateSenary.next = 5, monitorApi.fetchMonitorRealData({
+                      return currentFieldValueCompact = componentInstanceEffective.findOutputDevice(componentInstanceEffective.outputDeviceTree, fieldValueCombined), currentFieldValueComputed = currentFieldValueCompact && currentFieldValueCompact.value || {}, loopCursorSenary.prev = 2, loopCursorSenary.next = 5, monitorApi.fetchMonitorRealData({
                         uuid: fieldValueCombined,
-                        IsRemoveGW: Boolean(currentValueComputed.IsRemoteGw),
-                        ProjectUuid: currentValueComputed.ProjectUUID || ""
+                        IsRemoveGW: Boolean(currentFieldValueComputed.IsRemoteGw),
+                        ProjectUuid: currentFieldValueComputed.ProjectUUID || ""
                       });
                     case 5:
-                      currentValueContextual = iteratorStateSenary.sent;
-                      currentValueCurrent = currentValueContextual.data && currentValueContextual.data.code === 0;
-                      currentValueSeptenary[fieldValueCombined] = {
-                        device: currentValueCompact,
-                        data: currentValueCurrent && currentValueContextual.data.realData || [],
-                        error: currentValueCurrent ? "" : currentValueContextual.data && currentValueContextual.data.msg || componentInstanceEffective.$t("FlowManager.realtimeReadFailed")
+                      currentFieldValueContextual = loopCursorSenary.sent;
+                      currentFieldValueCurrent = currentFieldValueContextual.data && currentFieldValueContextual.data.code === 0;
+                      currentFieldValueSeptenary[fieldValueCombined] = {
+                        device: currentFieldValueCompact,
+                        data: currentFieldValueCurrent && currentFieldValueContextual.data.realData || [],
+                        error: currentFieldValueCurrent ? "" : currentFieldValueContextual.data && currentFieldValueContextual.data.msg || componentInstanceEffective.$t("FlowManager.realtimeReadFailed")
                       };
-                      iteratorStateSenary.next = 14;
+                      loopCursorSenary.next = 14;
                       break;
                     case 10:
-                      iteratorStateSenary.prev = 10;
-                      iteratorStateSenary.t0 = iteratorStateSenary.catch(2);
-                      currentValueDerived = iteratorStateSenary.t0.response && iteratorStateSenary.t0.response.data;
-                      currentValueSeptenary[fieldValueCombined] = {
-                        device: currentValueCompact,
+                      loopCursorSenary.prev = 10;
+                      loopCursorSenary.t0 = loopCursorSenary.catch(2);
+                      currentFieldValueDerived = loopCursorSenary.t0.response && loopCursorSenary.t0.response.data;
+                      currentFieldValueSeptenary[fieldValueCombined] = {
+                        device: currentFieldValueCompact,
                         data: [],
-                        error: currentValueDerived && currentValueDerived.msg || iteratorStateSenary.t0.message || componentInstanceEffective.$t("FlowManager.realtimeReadFailed")
+                        error: currentFieldValueDerived && currentFieldValueDerived.msg || loopCursorSenary.t0.message || componentInstanceEffective.$t("FlowManager.realtimeReadFailed")
                       };
                     case 14:
                     case "end":
-                      return iteratorStateSenary.stop();
+                      return loopCursorSenary.stop();
                   }
                 }, resolveValueNonary, null, [[2, 10]]);
               }));
@@ -266,31 +266,31 @@ export function refreshDebugInputs(this: Value, _extraArg1: Value, _extraArg2: V
               };
             }()));
           case 17:
-            if (currentValueNonary = currentValueQuinary.filter(function (entryItemIncoming?: Value) {
+            if (currentFieldValueNonary = currentFieldValueQuinary.filter(function (entryItemIncoming?: Value) {
               return "alarm" === entryItemIncoming.sourceType;
-            }), currentValueDenary = [], currentValueAuxiliary = "", !currentValueNonary.length) {
-              iteratorStateQuinary.next = 32;
+            }), currentFieldValueDenary = [], currentFieldValueAuxiliary = "", !currentFieldValueNonary.length) {
+              loopCursorQuinary.next = 32;
               break;
             }
-            return iteratorStateQuinary.prev = 21, iteratorStateQuinary.next = 24, alarmApi.getCurrentAlarmList({
-              deviceList: toArray(new Set(currentValueNonary.map(function (entryItemIndexed?: Value) {
+            return loopCursorQuinary.prev = 21, loopCursorQuinary.next = 24, alarmApi.getCurrentAlarmList({
+              deviceList: toArray(new Set(currentFieldValueNonary.map(function (entryItemIndexed?: Value) {
                 return entryItemIndexed.deviceUuid;
               }))),
-              dataList: toArray(new Set(currentValueNonary.map(function (entryItemJoined?: Value) {
+              dataList: toArray(new Set(currentFieldValueNonary.map(function (entryItemJoined?: Value) {
                 return entryItemJoined.dataUuid;
               })))
             });
           case 24:
-            (currentValueAlternate = iteratorStateQuinary.sent).data && currentValueAlternate.data.code === 0 ? currentValueDenary = currentValueAlternate.data.list || [] : currentValueAuxiliary = currentValueAlternate.data && currentValueAlternate.data.msg || componentInstanceEffective.$t("FlowManager.alarmReadFailed");
-            iteratorStateQuinary.next = 32;
+            (currentFieldValueAlternate = loopCursorQuinary.sent).data && currentFieldValueAlternate.data.code === 0 ? currentFieldValueDenary = currentFieldValueAlternate.data.list || [] : currentFieldValueAuxiliary = currentFieldValueAlternate.data && currentFieldValueAlternate.data.msg || componentInstanceEffective.$t("FlowManager.alarmReadFailed");
+            loopCursorQuinary.next = 32;
             break;
           case 28:
-            iteratorStateQuinary.prev = 28;
-            iteratorStateQuinary.t0 = iteratorStateQuinary.catch(21);
-            currentValueBackup = iteratorStateQuinary.t0.response && iteratorStateQuinary.t0.response.data;
-            currentValueAuxiliary = currentValueBackup && currentValueBackup.msg || iteratorStateQuinary.t0.message || componentInstanceEffective.$t("FlowManager.alarmReadFailed");
+            loopCursorQuinary.prev = 28;
+            loopCursorQuinary.t0 = loopCursorQuinary.catch(21);
+            currentFieldValueBackup = loopCursorQuinary.t0.response && loopCursorQuinary.t0.response.data;
+            currentFieldValueAuxiliary = currentFieldValueBackup && currentFieldValueBackup.msg || loopCursorQuinary.t0.message || componentInstanceEffective.$t("FlowManager.alarmReadFailed");
           case 32:
-            componentInstanceEffective.debugInputs = currentValueQuinary.map(function (entryItemKeyed?: Value) {
+            componentInstanceEffective.debugInputs = currentFieldValueQuinary.map(function (entryItemKeyed?: Value) {
               if (["historyData", "historyAlarm", "historyStats"].includes(entryItemKeyed.sourceType)) {
                 var findOutputDeviceValue = componentInstanceEffective.findOutputDevice(componentInstanceEffective.outputDeviceTree, entryItemKeyed.deviceUuid);
                 return mergeRecords(mergeRecords({}, entryItemKeyed), {}, {
@@ -331,14 +331,14 @@ export function refreshDebugInputs(this: Value, _extraArg1: Value, _extraArg2: V
                   error: ""
                 });
               }
-              var selectedValueReceived = currentValueSeptenary[entryItemKeyed.deviceUuid] || {
+              var selectedValueReceived = currentFieldValueSeptenary[entryItemKeyed.deviceUuid] || {
                   data: []
                 },
                 selectedValueResolved = selectedValueReceived.data.find(function (entryItemLinked?: Value) {
                   return entryItemLinked.mduid === entryItemKeyed.dataUuid || entryItemLinked.uuid === entryItemKeyed.dataUuid || entryItemLinked.ModelDataUuid === entryItemKeyed.dataUuid;
                 }) || null,
                 selectedValueSelected = selectedValueResolved && Object.prototype.hasOwnProperty.call(selectedValueResolved, "value") ? selectedValueResolved.value : selectedValueResolved && selectedValueResolved.Value,
-                selectedValueShared = "alarm" === entryItemKeyed.sourceType && currentValueDenary.find(function (entryItemLocal?: Value) {
+                selectedValueShared = "alarm" === entryItemKeyed.sourceType && currentFieldValueDenary.find(function (entryItemLocal?: Value) {
                   var selectedValueTarget = entryItemLocal.DeviceUuid || entryItemLocal.deviceUuid,
                     selectedValueTemporary = entryItemLocal.ModelDataUuid || entryItemLocal.modelDataUuid || entryItemLocal.DataUuid || entryItemLocal.dataUuid;
                   return selectedValueTarget === entryItemKeyed.deviceUuid && selectedValueTemporary === entryItemKeyed.dataUuid;
@@ -354,38 +354,38 @@ export function refreshDebugInputs(this: Value, _extraArg1: Value, _extraArg2: V
                 updatedAt: selectedValueSource ? selectedValueSource.happenTime : selectedValueResolved && (selectedValueResolved.UpdatedAt || selectedValueResolved.updatedAt || selectedValueResolved.UpdateTime) || "",
                 available: selectedValueStaged,
                 eventPayload: selectedValueSource,
-                error: "alarm" === entryItemKeyed.sourceType ? currentValueAuxiliary || (selectedValueShared ? "" : componentInstanceEffective.$t("FlowManager.noActiveAlarm")) : selectedValueReceived.error || ""
+                error: "alarm" === entryItemKeyed.sourceType ? currentFieldValueAuxiliary || (selectedValueShared ? "" : componentInstanceEffective.$t("FlowManager.noActiveAlarm")) : selectedValueReceived.error || ""
               });
             });
-            currentValueCached = componentInstanceEffective.debugInputs.find(function (entryItemMapped?: Value) {
-              return entryItemMapped.key === currentValueSenary && entryItemMapped.available;
+            currentFieldValueCached = componentInstanceEffective.debugInputs.find(function (entryItemMapped?: Value) {
+              return entryItemMapped.key === currentFieldValueSenary && entryItemMapped.available;
             });
-            currentValueCandidate = componentInstanceEffective.debugInputs.find(function (entryItemMerged?: Value) {
+            currentFieldValueCandidate = componentInstanceEffective.debugInputs.find(function (entryItemMerged?: Value) {
               return entryItemMerged.available;
             });
-            componentInstanceEffective.debugInputKey = (currentValueCached || currentValueCandidate || componentInstanceEffective.debugInputs[0] || {}).key || "";
-            iteratorStateQuinary.next = 44;
+            componentInstanceEffective.debugInputKey = (currentFieldValueCached || currentFieldValueCandidate || componentInstanceEffective.debugInputs[0] || {}).key || "";
+            loopCursorQuinary.next = 44;
             break;
           case 38:
-            iteratorStateQuinary.prev = 38;
-            iteratorStateQuinary.t1 = iteratorStateQuinary.catch(9);
-            currentValueCaptured = iteratorStateQuinary.t1.response && iteratorStateQuinary.t1.response.data;
-            currentValueCombined = currentValueCaptured && currentValueCaptured.msg || iteratorStateQuinary.t1.message || componentInstanceEffective.$t("FlowManager.realtimeReadFailed");
-            componentInstanceEffective.debugInputs = currentValueQuinary.map(function (entryItemNested?: Value) {
+            loopCursorQuinary.prev = 38;
+            loopCursorQuinary.t1 = loopCursorQuinary.catch(9);
+            currentFieldValueCaptured = loopCursorQuinary.t1.response && loopCursorQuinary.t1.response.data;
+            currentFieldValueCombined = currentFieldValueCaptured && currentFieldValueCaptured.msg || loopCursorQuinary.t1.message || componentInstanceEffective.$t("FlowManager.realtimeReadFailed");
+            componentInstanceEffective.debugInputs = currentFieldValueQuinary.map(function (entryItemNested?: Value) {
               return mergeRecords(mergeRecords({}, entryItemNested), {}, {
                 value: null,
                 rawValue: null,
                 updatedAt: "",
                 available: false,
-                error: currentValueCombined
+                error: currentFieldValueCombined
               });
             });
             componentInstanceEffective.debugInputKey = (componentInstanceEffective.debugInputs[0] || {}).key || "";
           case 44:
-            return iteratorStateQuinary.prev = 44, componentInstanceEffective.debugInputLoading = false, iteratorStateQuinary.finish(44);
+            return loopCursorQuinary.prev = 44, componentInstanceEffective.debugInputLoading = false, loopCursorQuinary.finish(44);
           case 47:
           case "end":
-            return iteratorStateQuinary.stop();
+            return loopCursorQuinary.stop();
         }
       }, resolveValueOctonary, null, [[9, 38, 44, 47], [21, 28]]);
     }))();
@@ -430,39 +430,39 @@ export function debugInputValueLabel(this: Value, sourceTypeValue: Value) {
 
 export function realtimeDebugRequest(this: Value, _extraArg1: Value, _extraArg2: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
   const __viewContext: Value = this;
-    var currentValueDetailed = arguments,
+    var currentFieldValueDetailed = arguments,
       componentInstanceExpanded = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueDenary() {
-      var currentValueEffective: Value, currentValueExpanded: Value, currentValueExtended: Value, currentValueFallback: Value, currentValueFiltered: Value, currentValueGrouped: Value;
-      return getTaskRuntime().wrap(function (iteratorStateSeptenary?: Value) {
-        for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
+      var currentFieldValueEffective: Value, currentFieldValueExpanded: Value, currentFieldValueExtended: Value, currentFieldValueFallback: Value, currentFieldValueFiltered: Value, currentFieldValueGrouped: Value;
+      return getTaskRuntime().wrap(function (loopCursorSeptenary?: Value) {
+        for (;;) switch (loopCursorSeptenary.prev = loopCursorSeptenary.next) {
           case 0:
-            return currentValueEffective = currentValueDetailed.length > 0 && void 0 !== currentValueDetailed[0] ? currentValueDetailed[0] : "debug", iteratorStateSeptenary.next = 3, componentInstanceExpanded.refreshDebugInputs();
+            return currentFieldValueEffective = currentFieldValueDetailed.length > 0 && void 0 !== currentFieldValueDetailed[0] ? currentFieldValueDetailed[0] : "debug", loopCursorSeptenary.next = 3, componentInstanceExpanded.refreshDebugInputs();
           case 3:
-            if (currentValueExpanded = componentInstanceExpanded.debugSelectedInput) {
-              iteratorStateSeptenary.next = 7;
+            if (currentFieldValueExpanded = componentInstanceExpanded.debugSelectedInput) {
+              loopCursorSeptenary.next = 7;
               break;
             }
-            return __message.warning(componentInstanceExpanded.$t("FlowManager.noConfiguredRealtimeInput")), iteratorStateSeptenary.abrupt("return", null);
+            return __message.warning(componentInstanceExpanded.$t("FlowManager.noConfiguredRealtimeInput")), loopCursorSeptenary.abrupt("return", null);
           case 7:
-            if (currentValueExpanded.available) {
-              iteratorStateSeptenary.next = 10;
+            if (currentFieldValueExpanded.available) {
+              loopCursorSeptenary.next = 10;
               break;
             }
-            return __message.error(currentValueExpanded.error || componentInstanceExpanded.$t("FlowManager.realtimeUnavailable")), iteratorStateSeptenary.abrupt("return", null);
+            return __message.error(currentFieldValueExpanded.error || componentInstanceExpanded.$t("FlowManager.realtimeUnavailable")), loopCursorSeptenary.abrupt("return", null);
           case 10:
-            return currentValueExtended = "".concat(currentValueEffective, "-").concat(currentValueExpanded.dataUuid, "-").concat(Date.now()), componentInstanceExpanded.debugTrace = currentValueExtended, currentValueFallback = ["historyData", "historyAlarm", "historyStats"].includes(currentValueExpanded.sourceType), currentValueFiltered = ["status", "stale"].includes(currentValueExpanded.sourceType), currentValueGrouped = {
-              msgType: "alarm" === currentValueExpanded.sourceType ? "ISM_REALTIME_ALARM" : currentValueFallback ? "ISM_CONFIGURED_QUERY" : "status" === currentValueExpanded.sourceType ? "ISM_DEVICE_STATUS" : "stale" === currentValueExpanded.sourceType ? "ISM_DATA_STALE" : "ISM_DEVICE_DATA",
-              traceId: currentValueExtended,
-              deviceUuid: currentValueExpanded.deviceUuid,
-              deviceName: currentValueExpanded.deviceName || "",
-              dataUuid: currentValueExpanded.dataUuid,
-              dataName: currentValueExpanded.dataName || "",
-              value: currentValueExpanded.value
-            }, ("alarm" === currentValueExpanded.sourceType || currentValueFallback || currentValueFiltered) && (currentValueGrouped.payload = currentValueExpanded.eventPayload), currentValueGrouped.startNodeId = currentValueExpanded.nodeId, iteratorStateSeptenary.abrupt("return", currentValueGrouped);
+            return currentFieldValueExtended = "".concat(currentFieldValueEffective, "-").concat(currentFieldValueExpanded.dataUuid, "-").concat(Date.now()), componentInstanceExpanded.debugTrace = currentFieldValueExtended, currentFieldValueFallback = ["historyData", "historyAlarm", "historyStats"].includes(currentFieldValueExpanded.sourceType), currentFieldValueFiltered = ["status", "stale"].includes(currentFieldValueExpanded.sourceType), currentFieldValueGrouped = {
+              msgType: "alarm" === currentFieldValueExpanded.sourceType ? "ISM_REALTIME_ALARM" : currentFieldValueFallback ? "ISM_CONFIGURED_QUERY" : "status" === currentFieldValueExpanded.sourceType ? "ISM_DEVICE_STATUS" : "stale" === currentFieldValueExpanded.sourceType ? "ISM_DATA_STALE" : "ISM_DEVICE_DATA",
+              traceId: currentFieldValueExtended,
+              deviceUuid: currentFieldValueExpanded.deviceUuid,
+              deviceName: currentFieldValueExpanded.deviceName || "",
+              dataUuid: currentFieldValueExpanded.dataUuid,
+              dataName: currentFieldValueExpanded.dataName || "",
+              value: currentFieldValueExpanded.value
+            }, ("alarm" === currentFieldValueExpanded.sourceType || currentFieldValueFallback || currentFieldValueFiltered) && (currentFieldValueGrouped.payload = currentFieldValueExpanded.eventPayload), currentFieldValueGrouped.startNodeId = currentFieldValueExpanded.nodeId, loopCursorSeptenary.abrupt("return", currentFieldValueGrouped);
           case 18:
           case "end":
-            return iteratorStateSeptenary.stop();
+            return loopCursorSeptenary.stop();
         }
       }, resolveValueDenary);
     }))();
@@ -499,55 +499,55 @@ export function runDebug(this: Value) {
   const __viewContext: Value = this;
     var componentInstanceExtended = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueAuxiliary() {
-      var currentValueHandled: Value, currentValueIncoming: Value, currentValueIndexed: Value, currentValueJoined: Value, currentValueKeyed: Value, currentValueLinked: Value, currentValueLocal: Value;
-      return getTaskRuntime().wrap(function (iteratorStateOctonary?: Value) {
-        for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
+      var currentFieldValueHandled: Value, currentFieldValueIncoming: Value, currentFieldValueIndexed: Value, currentFieldValueJoined: Value, currentFieldValueKeyed: Value, currentFieldValueLinked: Value, currentFieldValueLocal: Value;
+      return getTaskRuntime().wrap(function (loopCursorOctonary?: Value) {
+        for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
           case 0:
             if (componentInstanceExtended.current && !componentInstanceExtended.debugging) {
-              iteratorStateOctonary.next = 2;
+              loopCursorOctonary.next = 2;
               break;
             }
-            return iteratorStateOctonary.abrupt("return");
+            return loopCursorOctonary.abrupt("return");
           case 2:
-            return iteratorStateOctonary.next = 4, componentInstanceExtended.realtimeDebugRequest("debug");
+            return loopCursorOctonary.next = 4, componentInstanceExtended.realtimeDebugRequest("debug");
           case 4:
-            if (currentValueHandled = iteratorStateOctonary.sent) {
-              iteratorStateOctonary.next = 7;
+            if (currentFieldValueHandled = loopCursorOctonary.sent) {
+              loopCursorOctonary.next = 7;
               break;
             }
-            return iteratorStateOctonary.abrupt("return");
+            return loopCursorOctonary.abrupt("return");
           case 7:
-            return componentInstanceExtended.debugging = true, componentInstanceExtended.debugStatus = "", componentInstanceExtended.debugEvents = [], componentInstanceExtended.debugResponse = null, componentInstanceExtended.clearDebugPlayback(), iteratorStateOctonary.prev = 12, currentValueIncoming = componentInstanceExtended.aggregateDebugRequests(currentValueHandled), iteratorStateOctonary.next = 16, flowApi.flowTrigger(componentInstanceExtended.current.FlowUuid || "", currentValueHandled, componentInstanceExtended.buildDSL(), currentValueIncoming);
+            return componentInstanceExtended.debugging = true, componentInstanceExtended.debugStatus = "", componentInstanceExtended.debugEvents = [], componentInstanceExtended.debugResponse = null, componentInstanceExtended.clearDebugPlayback(), loopCursorOctonary.prev = 12, currentFieldValueIncoming = componentInstanceExtended.aggregateDebugRequests(currentFieldValueHandled), loopCursorOctonary.next = 16, flowApi.flowTrigger(componentInstanceExtended.current.FlowUuid || "", currentFieldValueHandled, componentInstanceExtended.buildDSL(), currentFieldValueIncoming);
           case 16:
-            currentValueIndexed = iteratorStateOctonary.sent;
-            currentValueJoined = currentValueIndexed.data || {};
-            currentValueKeyed = currentValueJoined.data || {};
-            componentInstanceExtended.debugEvents = Array.isArray(currentValueKeyed.events) ? currentValueKeyed.events : [];
-            currentValueJoined.code === 0 ? (currentValueLinked = componentInstanceExtended.debugEvents.slice().reverse().find(function (entryItemPending?: Value) {
+            currentFieldValueIndexed = loopCursorOctonary.sent;
+            currentFieldValueJoined = currentFieldValueIndexed.data || {};
+            currentFieldValueKeyed = currentFieldValueJoined.data || {};
+            componentInstanceExtended.debugEvents = Array.isArray(currentFieldValueKeyed.events) ? currentFieldValueKeyed.events : [];
+            currentFieldValueJoined.code === 0 ? (currentFieldValueLinked = componentInstanceExtended.debugEvents.slice().reverse().find(function (entryItemPending?: Value) {
               return "OUT" === String(entryItemPending.flowType || "").toUpperCase();
             }), componentInstanceExtended.debugStatus = "success", componentInstanceExtended.debugResponse = {
-              message: currentValueJoined.msg || componentInstanceExtended.$t("FlowManager.debugSuccess"),
-              output: currentValueLinked ? componentInstanceExtended.parseDebugPayload(currentValueLinked.messageData) : null,
-              writes: currentValueKeyed.writes || []
+              message: currentFieldValueJoined.msg || componentInstanceExtended.$t("FlowManager.debugSuccess"),
+              output: currentFieldValueLinked ? componentInstanceExtended.parseDebugPayload(currentFieldValueLinked.messageData) : null,
+              writes: currentFieldValueKeyed.writes || []
             }) : (componentInstanceExtended.debugStatus = "failed", componentInstanceExtended.debugResponse = {
-              code: currentValueJoined.code,
-              message: currentValueJoined.msg || componentInstanceExtended.$t("FlowManager.requestFailed")
+              code: currentFieldValueJoined.code,
+              message: currentFieldValueJoined.msg || componentInstanceExtended.$t("FlowManager.requestFailed")
             });
-            iteratorStateOctonary.next = 28;
+            loopCursorOctonary.next = 28;
             break;
           case 23:
-            iteratorStateOctonary.prev = 23;
-            iteratorStateOctonary.t0 = iteratorStateOctonary.catch(12);
-            currentValueLocal = iteratorStateOctonary.t0.response && iteratorStateOctonary.t0.response.data;
+            loopCursorOctonary.prev = 23;
+            loopCursorOctonary.t0 = loopCursorOctonary.catch(12);
+            currentFieldValueLocal = loopCursorOctonary.t0.response && loopCursorOctonary.t0.response.data;
             componentInstanceExtended.debugStatus = "failed";
             componentInstanceExtended.debugResponse = {
-              message: currentValueLocal && currentValueLocal.msg || iteratorStateOctonary.t0.message || componentInstanceExtended.$t("FlowManager.requestFailed")
+              message: currentFieldValueLocal && currentFieldValueLocal.msg || loopCursorOctonary.t0.message || componentInstanceExtended.$t("FlowManager.requestFailed")
             };
           case 28:
-            return iteratorStateOctonary.prev = 28, componentInstanceExtended.debugging = false, componentInstanceExtended.startDebugPlayback(), iteratorStateOctonary.finish(28);
+            return loopCursorOctonary.prev = 28, componentInstanceExtended.debugging = false, componentInstanceExtended.startDebugPlayback(), loopCursorOctonary.finish(28);
           case 32:
           case "end":
-            return iteratorStateOctonary.stop();
+            return loopCursorOctonary.stop();
         }
       }, resolveValueAuxiliary, null, [[12, 23, 28, 32]]);
     }))();
@@ -560,7 +560,7 @@ export function parseDebugPayload(this: Value, fieldValueComputed: Value) {
     if ("string" != typeof fieldValueComputed) return fieldValueComputed;
     try {
       return JSON.parse(fieldValueComputed);
-    } catch (currentValueMapped: Value) {
+    } catch (currentFieldValueMapped: Value) {
       return fieldValueComputed;
     }
   
@@ -576,7 +576,7 @@ export function formatDebugValue(this: Value, fieldValueCurrent: Value) {
   const __viewContext: Value = this;
     try {
       return JSON.stringify(fieldValueCurrent, null, 2);
-    } catch (currentValueMerged: Value) {
+    } catch (currentFieldValueMerged: Value) {
       return String(null == fieldValueCurrent ? "" : fieldValueCurrent);
     }
   

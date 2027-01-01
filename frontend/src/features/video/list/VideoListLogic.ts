@@ -58,8 +58,8 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
       return entryItem.enabled;
     });
   });
-  function validateEditIp(fieldValueSecondary: Value, itemValue: Value, currentValue: Value) {
-    (__state.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != itemValue && "" !== String(itemValue).trim() ? currentValue() : currentValue(new Error(__state.$t("configComponent.video.TableVideoIP") + " is required")) : currentValue();
+  function validateEditIp(fieldValueSecondary: Value, itemValue: Value, currentFieldValue: Value) {
+    (__state.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != itemValue && "" !== String(itemValue).trim() ? currentFieldValue() : currentFieldValue(new Error(__state.$t("configComponent.video.TableVideoIP") + " is required")) : currentFieldValue();
   }
   function validateEditPort(fieldValue: Value, entryValue: Value, dataValue: Value) {
     (__state.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != entryValue && "" !== String(entryValue).trim() ? dataValue() : dataValue(new Error(__state.$t("configComponent.video.TableVideoPort") + " is required")) : dataValue();
@@ -80,12 +80,12 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
           componentInstanceSecondary.videoList.forEach(function (entryItemSecondary?: Value) {
             entryItemSecondary.GBCode && (resultRecord[entryItemSecondary.GBCode] = true);
           });
-          for (var textValue = "", numericValue = 0; numericValue < 50; numericValue++) {
+          for (var textPayload = "", numericValue = 0; numericValue < 50; numericValue++) {
             var padStartValue = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
-            if (!resultRecord[textValue = selectedValueSecondary + padStartValue]) break;
+            if (!resultRecord[textPayload = selectedValueSecondary + padStartValue]) break;
           }
           ("edit" === resultValue ? componentInstanceSecondary.EditForm : componentInstanceSecondary.AddForm).setFieldsValue({
-            GBCode: textValue
+            GBCode: textPayload
           });
         } else __message.error(componentInstanceSecondary.$t("configComponent.video.GBPrefixInvalid"), 3);
       } else __message.error(componentInstanceSecondary.$t("configComponent.video.GBGenFail"), 3);
@@ -138,43 +138,43 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     __setProperty(rowValue, "AnalysisModels", sliceValue.slice());
   }
   function saveChannelModels(payloadValue: Value, fieldValueTertiary: Value, _extraArg3: Value, _extraArg4: Value, _extraArg5: Value, _extraArg6: Value, _extraArg7: Value, _extraArg8: Value) {
-    var currentValueSecondary = arguments,
+    var currentFieldValueSecondary = arguments,
       componentInstanceQuinary = __state;
     return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-      var currentValueTertiary: Value, currentValueQuaternary: Value, currentValueQuinary: Value, currentValueSenary: Value, currentValueSeptenary: Value;
-      return getTaskRuntime().wrap(function (iteratorState?: Value) {
-        for (;;) switch (iteratorState.prev = iteratorState.next) {
+      var currentFieldValueTertiary: Value, currentFieldValueQuaternary: Value, currentFieldValueQuinary: Value, currentFieldValueSenary: Value, currentFieldValueSeptenary: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return currentValueTertiary = !(currentValueSecondary.length > 2 && void 0 !== currentValueSecondary[2]) || currentValueSecondary[2], currentValueQuaternary = new Set(componentInstanceQuinary.enabledAnalysisModels.map(function (entryItemQuinary?: Value) {
+            return currentFieldValueTertiary = !(currentFieldValueSecondary.length > 2 && void 0 !== currentFieldValueSecondary[2]) || currentFieldValueSecondary[2], currentFieldValueQuaternary = new Set(componentInstanceQuinary.enabledAnalysisModels.map(function (entryItemQuinary?: Value) {
               return entryItemQuinary.name;
-            })), currentValueQuinary = (fieldValueTertiary || []).filter(function (entryItemSenary?: Value) {
-              return currentValueQuaternary.has(entryItemSenary);
-            }), iteratorState.prev = 3, iteratorState.next = 6, videoApi.videoAnalysisChannelModels({
+            })), currentFieldValueQuinary = (fieldValueTertiary || []).filter(function (entryItemSenary?: Value) {
+              return currentFieldValueQuaternary.has(entryItemSenary);
+            }), loopCursor.prev = 3, loopCursor.next = 6, videoApi.videoAnalysisChannelModels({
               uuid: payloadValue,
-              models: currentValueQuinary
+              models: currentFieldValueQuinary
             });
           case 6:
-            if (!(currentValueSenary = iteratorState.sent).data || currentValueSenary.data.code !== 0) {
-              iteratorState.next = 14;
+            if (!(currentFieldValueSenary = loopCursor.sent).data || currentFieldValueSenary.data.code !== 0) {
+              loopCursor.next = 14;
               break;
             }
-            return (currentValueSeptenary = componentInstanceQuinary.videoList.find(function (entryItemSeptenary?: Value) {
+            return (currentFieldValueSeptenary = componentInstanceQuinary.videoList.find(function (entryItemSeptenary?: Value) {
               return entryItemSeptenary.uuid === payloadValue;
-            })) && (__setProperty(currentValueSeptenary, "AnalysisModels", currentValueQuinary.slice()), __setProperty(currentValueSeptenary, "SavedAnalysisModels", currentValueQuinary.slice()), __setProperty(currentValueSeptenary, "AnalysisModelsConfigured", true)), currentValueTertiary && __message.success(componentInstanceQuinary.$t("VideoAI.saveSuccess")), iteratorState.abrupt("return", true);
+            })) && (__setProperty(currentFieldValueSeptenary, "AnalysisModels", currentFieldValueQuinary.slice()), __setProperty(currentFieldValueSeptenary, "SavedAnalysisModels", currentFieldValueQuinary.slice()), __setProperty(currentFieldValueSeptenary, "AnalysisModelsConfigured", true)), currentFieldValueTertiary && __message.success(componentInstanceQuinary.$t("VideoAI.saveSuccess")), loopCursor.abrupt("return", true);
           case 14:
-            __message.error(currentValueSenary.data && currentValueSenary.data.msg ? currentValueSenary.data.msg : componentInstanceQuinary.$t("VideoAI.operationFailed"));
+            __message.error(currentFieldValueSenary.data && currentFieldValueSenary.data.msg ? currentFieldValueSenary.data.msg : componentInstanceQuinary.$t("VideoAI.operationFailed"));
           case 15:
-            iteratorState.next = 20;
+            loopCursor.next = 20;
             break;
           case 17:
-            iteratorState.prev = 17;
-            iteratorState.t0 = iteratorState.catch(3);
+            loopCursor.prev = 17;
+            loopCursor.t0 = loopCursor.catch(3);
             __message.error(componentInstanceQuinary.$t("VideoAI.operationFailed"));
           case 20:
-            return iteratorState.abrupt("return", false);
+            return loopCursor.abrupt("return", false);
           case 21:
           case "end":
-            return iteratorState.stop();
+            return loopCursor.stop();
         }
       }, resolveValueSecondary, null, [[3, 17]]);
     }))();
@@ -227,31 +227,31 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
         };
         videoApi.editVideo(uuidRecord).then(function (_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueTertiary(responseSecondary?: Value) {
-            return getTaskRuntime().wrap(function (iteratorStateSecondary?: Value) {
-              for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+            return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
+              for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
                 case 0:
                   if (responseSecondary.data.code != 0) {
-                    iteratorStateSecondary.next = 12;
+                    loopCursorSecondary.next = 12;
                     break;
                   }
-                  return iteratorStateSecondary.next = 3, componentInstanceOctonary.saveChannelModels(componentInstanceOctonary.editUuid, componentInstanceOctonary.editAnalysisModels, false);
+                  return loopCursorSecondary.next = 3, componentInstanceOctonary.saveChannelModels(componentInstanceOctonary.editUuid, componentInstanceOctonary.editAnalysisModels, false);
                 case 3:
-                  if (iteratorStateSecondary.sent) {
-                    iteratorStateSecondary.next = 7;
+                  if (loopCursorSecondary.sent) {
+                    loopCursorSecondary.next = 7;
                     break;
                   }
-                  return componentInstanceOctonary.getSystemVideoList(), iteratorStateSecondary.abrupt("return");
+                  return componentInstanceOctonary.getSystemVideoList(), loopCursorSecondary.abrupt("return");
                 case 7:
                   componentInstanceOctonary.getSystemVideoList();
                   __message.success(componentInstanceOctonary.$t("alarm.trigger.EditSuccess"));
                   componentInstanceOctonary.editVisible = false;
-                  iteratorStateSecondary.next = 13;
+                  loopCursorSecondary.next = 13;
                   break;
                 case 12:
                   __message.error(componentInstanceOctonary.$t("VideoManager.EditFailed"));
                 case 13:
                 case "end":
-                  return iteratorStateSecondary.stop();
+                  return loopCursorSecondary.stop();
               }
             }, resolveValueTertiary);
           }));
@@ -334,12 +334,12 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     __state.visible = true;
   }
   function selectVideo(fieldValueOctonary: Value, fieldValueNonary: Value, fieldValueDenary: Value) {
-    var textValueSecondary = "";
-    textValueSecondary = fieldValueOctonary == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer, fieldValueNonary) : fieldValueNonary;
+    var textPayloadSecondary = "";
+    textPayloadSecondary = fieldValueOctonary == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer, fieldValueNonary) : fieldValueNonary;
     __state.$emit("onSelectVideo", {
       type: fieldValueOctonary,
       key: fieldValueNonary,
-      url: textValueSecondary,
+      url: textPayloadSecondary,
       name: fieldValueDenary
     });
     __state.visible = false;
@@ -377,26 +377,26 @@ export function useVideoVideoListLogic(__emitDecl?: Value) {
     __state.loadLocalCameras();
   }
   function loadLocalCameras() {
-    var componentInstanceCached = __state;
+    var cachedComponentState = __state;
     return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-      var currentValueOctonary: Value;
-      return getTaskRuntime().wrap(function (iteratorStateTertiary?: Value) {
-        for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+      var currentFieldValueOctonary: Value;
+      return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
+        for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
           case 0:
-            return componentInstanceCached.loadingLocalCameras = true, iteratorStateTertiary.prev = 1, iteratorStateTertiary.next = 4, videoApi.getLocalCameras();
+            return cachedComponentState.loadingLocalCameras = true, loopCursorTertiary.prev = 1, loopCursorTertiary.next = 4, videoApi.getLocalCameras();
           case 4:
-            (currentValueOctonary = iteratorStateTertiary.sent).data && currentValueOctonary.data.code === 0 ? (componentInstanceCached.localCameraList = currentValueOctonary.data.list || [], !componentInstanceCached.selectedLocalDevice && componentInstanceCached.localCameraList.length && componentInstanceCached.selectLocalDevice(componentInstanceCached.localCameraList[0])) : __message.error(currentValueOctonary.data && currentValueOctonary.data.msg ? currentValueOctonary.data.msg : componentInstanceCached.$t("VideoAI.operationFailed"));
-            iteratorStateTertiary.next = 11;
+            (currentFieldValueOctonary = loopCursorTertiary.sent).data && currentFieldValueOctonary.data.code === 0 ? (cachedComponentState.localCameraList = currentFieldValueOctonary.data.list || [], !cachedComponentState.selectedLocalDevice && cachedComponentState.localCameraList.length && cachedComponentState.selectLocalDevice(cachedComponentState.localCameraList[0])) : __message.error(currentFieldValueOctonary.data && currentFieldValueOctonary.data.msg ? currentFieldValueOctonary.data.msg : cachedComponentState.$t("VideoAI.operationFailed"));
+            loopCursorTertiary.next = 11;
             break;
           case 8:
-            iteratorStateTertiary.prev = 8;
-            iteratorStateTertiary.t0 = iteratorStateTertiary.catch(1);
-            __message.error(componentInstanceCached.$t("VideoAI.operationFailed"));
+            loopCursorTertiary.prev = 8;
+            loopCursorTertiary.t0 = loopCursorTertiary.catch(1);
+            __message.error(cachedComponentState.$t("VideoAI.operationFailed"));
           case 11:
-            return iteratorStateTertiary.prev = 11, componentInstanceCached.loadingLocalCameras = false, iteratorStateTertiary.finish(11);
+            return loopCursorTertiary.prev = 11, cachedComponentState.loadingLocalCameras = false, loopCursorTertiary.finish(11);
           case 14:
           case "end":
-            return iteratorStateTertiary.stop();
+            return loopCursorTertiary.stop();
         }
       }, resolveValueQuaternary, null, [[1, 8, 11, 14]]);
     }))();

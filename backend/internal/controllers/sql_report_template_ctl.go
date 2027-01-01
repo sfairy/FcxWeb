@@ -27,13 +27,13 @@ func MysqlSQLImport(sqlText string) (int, error) {
 
 // SqliteSQLDump SQLite 全库转储为 .db CSV 转储文本
 func SqliteSQLDump() (string, error) {
-	var payloadBuffer strings.Builder
-	dumpValue := csv.NewWriter(&payloadBuffer)
+	var payloadBytes strings.Builder
+	dumpValue := csv.NewWriter(&payloadBytes)
 	if err := DbExport(dumpValue); err != nil {
 		return "", err
 	}
 	dumpValue.Flush()
-	return payloadBuffer.String(), dumpValue.Error()
+	return payloadBytes.String(), dumpValue.Error()
 }
 
 // SqliteSQLImport SQLite 转储导入：将 .db CSV 文本转为 .IMPORT 指令逐条回放

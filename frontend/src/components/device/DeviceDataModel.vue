@@ -150,7 +150,7 @@ const DeviceSN = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const supportDeviceList = __ref(undefined);
 const selectionDataInfo = __ref(undefined);
-function setRowClassName(currentValue, fieldValue) {
+function setRowClassName(currentFieldValue, fieldValue) {
   return __state.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
 }
 function rowClick(entryValue, dataValue) {

@@ -441,8 +441,8 @@ function SaveSystemGB28181Server() {
     gb28181ServerValue2 = componentInstanceQuinary.gb28181Server,
     cascadeValueSecondary = gb28181ServerValue2.cascade;
   if (cascadeValueSecondary.enable) {
-    var handleAction = function (currentValue?: DynamicValue, fieldValue?: DynamicValue) {
-      return new RegExp("^\\d{" + fieldValue + "}$").test(currentValue || "");
+    var handleAction = function (currentFieldValue?: DynamicValue, fieldValue?: DynamicValue) {
+      return new RegExp("^\\d{" + fieldValue + "}$").test(currentFieldValue || "");
     };
     if (!(handleAction(cascadeValueSecondary.parentId, 20) && handleAction(cascadeValueSecondary.serverId, 20) && handleAction(cascadeValueSecondary.realm, 10) && cascadeValueSecondary.parentIp)) return void __message.error(componentInstanceQuinary.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
   }

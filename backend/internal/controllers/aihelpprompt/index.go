@@ -128,9 +128,9 @@ func charCount(text string) int { return utf8.RuneCountInString(text) }
 func compactText(text string) string {
 	text = strings.ReplaceAll(text, "\t", " ")
 	var lines []string
-	for _, textValue := range strings.Split(text, "\n") {
-		textValue = strings.TrimSpace(strings.Join(strings.Fields(textValue), " "))
-		lines = append(lines, textValue)
+	for _, textContent := range strings.Split(text, "\n") {
+		textContent = strings.TrimSpace(strings.Join(strings.Fields(textContent), " "))
+		lines = append(lines, textContent)
 	}
 	out := strings.Join(lines, "\n")
 	for strings.Contains(out, "\n\n") {
@@ -207,8 +207,8 @@ func parseID(heading string) int {
 	numberValue := strings.ReplaceAll(fields[0], ".", "")
 	// 控制位数：每段最多 2 位，避免 "3.10" 与 "3.1" 冲突时按原样拼接
 	recordID := 0
-	for _, valueItem := range numberValue {
-		recordID = recordID*10 + int(valueItem-'0')
+	for _, rawFieldValue := range numberValue {
+		recordID = recordID*10 + int(rawFieldValue-'0')
 	}
 	return recordID
 }

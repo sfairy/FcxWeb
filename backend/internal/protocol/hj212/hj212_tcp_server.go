@@ -95,22 +95,22 @@ func hj212ServeConn(nc net.Conn) {
 		nc.Close()
 		hj212DeleteConn(nc.RemoteAddr().String())
 	}()
-	payloadBuffer := make([]byte, 0, 1024)
+	payloadBytes := make([]byte, 0, 1024)
 	scratchValue := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(120 * time.Second))
 		connValue, err := nc.Read(scratchValue)
 		if connValue > 0 {
-			payloadBuffer = append(payloadBuffer, scratchValue[:connValue]...)
+			payloadBytes = append(payloadBytes, scratchValue[:connValue]...)
 			for {
-				currentConnValue, rest, derr := tcpCtl.readFromBuff(payloadBuffer)
+				currentConnValue, rest, derr := tcpCtl.readFromBuff(payloadBytes)
 				if derr != nil || currentConnValue == nil {
 					break
 				}
-				if len(rest) == len(payloadBuffer) {
+				if len(rest) == len(payloadBytes) {
 					break
 				}
-				payloadBuffer = rest
+				payloadBytes = rest
 				if perr := tcpCtl.ParseMessage(currentConnValue); perr != nil {
 					continue
 				}

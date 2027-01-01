@@ -31,12 +31,12 @@ func hasColumn(db *service.DispatchDB, table, col string) bool {
 	return service.HasColumn(table, col)
 }
 
-func int64Of(valueItem interface{}) int64 {
-	return service.Int64(valueItem)
+func int64Of(rawFieldValue interface{}) int64 {
+	return service.Int64(rawFieldValue)
 }
 
-func boolOf(valueItem interface{}, _ bool) bool {
-	return service.Bool(valueItem)
+func boolOf(rawFieldValue interface{}, _ bool) bool {
+	return service.Bool(rawFieldValue)
 }
 
 // listTable 通用分页列表：自动处理 project_uuid、搜索、排序与软删除。
@@ -137,7 +137,7 @@ func sanitizeRow(currentActionRequest *dispatch.Request, table string, raw map[s
 		}
 		for _, currentSanitizeKey := range []string{"recipe_uuid", "flow_uuid", "script_uuid", "task_uuid", "templete_uuid", "interface_uuid", "version_uuid"} {
 			if actual, ok := cols[currentSanitizeKey]; ok {
-				if currentText, _ := out[actual].(string); strings.TrimSpace(currentText) == "" {
+				if observedText, _ := out[actual].(string); strings.TrimSpace(observedText) == "" {
 					out[actual] = newUUID()
 				}
 			}
@@ -176,48 +176,48 @@ func queryRow(currentActionRequest *dispatch.Request, table string) (*dispatch.R
 	cols := tableColumns(db, table)
 	var queryText string
 	for _, currentQueryText := range []string{"uuid", "Uuid", "id", "ID", "muid", "suid"} {
-		if valueItem := currentActionRequest.Str(currentQueryText); valueItem != "" {
-			queryText = valueItem
+		if rawFieldValue := currentActionRequest.Str(currentQueryText); rawFieldValue != "" {
+			queryText = rawFieldValue
 			break
 		}
 	}
 	if queryText == "" {
 		return currentActionRequest, nil, false
 	}
-	currentValueItem := db.From(table)
+	currentFieldValueItem := db.From(table)
 	if _, ok := cols["deleted_at"]; ok {
-		currentValueItem = currentValueItem.Filter("deleted_at IS NULL")
+		currentFieldValueItem = currentFieldValueItem.Filter("deleted_at IS NULL")
 	}
 	databaseRow := map[string]interface{}{}
 	switch {
 	case cols["uuid"] != "":
-		currentValueItem = currentValueItem.Filter("uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("uuid = ?", queryText)
 	case cols["recipe_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("recipe_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("recipe_uuid = ?", queryText)
 	case cols["flow_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("flow_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("flow_uuid = ?", queryText)
 	case cols["script_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("script_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("script_uuid = ?", queryText)
 	case cols["task_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("task_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("task_uuid = ?", queryText)
 	case cols["templete_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("templete_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("templete_uuid = ?", queryText)
 	case cols["interface_uuid"] != "":
-		currentValueItem = currentValueItem.Filter("interface_uuid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("interface_uuid = ?", queryText)
 	case cols["muid"] != "":
-		currentValueItem = currentValueItem.Filter("muid = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("muid = ?", queryText)
 	default:
-		currentValueItem = currentValueItem.Filter("id = ?", queryText)
+		currentFieldValueItem = currentFieldValueItem.Filter("id = ?", queryText)
 	}
-	if err := currentValueItem.FirstOne(&databaseRow).Error; err != nil {
+	if err := currentFieldValueItem.FirstOne(&databaseRow).Error; err != nil {
 		return currentActionRequest, nil, false
 	}
 	return currentActionRequest, databaseRow, true
 }
 
 func getTable(currentActionRequest *dispatch.Request, table string) {
-	_, tableRow, operationSucceeded := queryRow(currentActionRequest, table)
-	if !operationSucceeded {
+	_, tableRow, operationOK := queryRow(currentActionRequest, table)
+	if !operationOK {
 		dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
 		return
 	}
@@ -242,8 +242,8 @@ func updateTable(currentActionRequest *dispatch.Request, table string) {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
 		return
 	}
-	_, existing, operationSucceeded := queryRow(currentActionRequest, table)
-	if !operationSucceeded {
+	_, existing, operationOK := queryRow(currentActionRequest, table)
+	if !operationOK {
 		dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
 		return
 	}
@@ -284,8 +284,8 @@ func deleteTable(currentActionRequest *dispatch.Request, table string) {
 				}
 			} else if text := fmt.Sprint(tableValue); strings.TrimSpace(text) != "" {
 				for _, part := range strings.Split(text, ",") {
-					if currentText := strings.TrimSpace(part); currentText != "" {
-						rawIDs = append(rawIDs, currentText)
+					if observedText := strings.TrimSpace(part); observedText != "" {
+						rawIDs = append(rawIDs, observedText)
 					}
 				}
 			}
@@ -397,11 +397,11 @@ func readJSONFile(path string, def interface{}) interface{} {
 	return fileValue
 }
 
-func writeJSONFile(path string, valueItem interface{}) error {
+func writeJSONFile(path string, rawFieldValue interface{}) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	writeBuffer, err := native.SonicMarshal(valueItem)
+	writeBuffer, err := native.SonicMarshal(rawFieldValue)
 	if err != nil {
 		return err
 	}

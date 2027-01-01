@@ -53,12 +53,12 @@ func decodeStructuredJSON(raw string) (interface{}, bool) {
 // 匹配为「token 匹配」：把值与标识符都归一化（去空白、转小写、去掉 _ - 空格等分隔符，
 // 复用 protoAliasToken）后做子串包含，从而兼容 uuid 嵌在表达式、路径、逗号串中的写法。
 // 非字符串标量（数字/布尔）按等值字符串形态比对。
-func valueReferencesIdentifier(valueItem, identifier interface{}) bool {
+func valueReferencesIdentifier(rawFieldValue, identifier interface{}) bool {
 	recordID := normalizeStructuredIdentifier(identifier)
 	if recordID == "" {
 		return false
 	}
-	token := normalizeStructuredToken(valueItem)
+	token := normalizeStructuredToken(rawFieldValue)
 	if token == "" {
 		return false
 	}
@@ -68,7 +68,7 @@ func valueReferencesIdentifier(valueItem, identifier interface{}) bool {
 // structuredValueReferencesIdentifier 判定一个「结构化值」是否引用了指定标识符：
 // 字符串叶子直接走 valueReferencesIdentifier；map 同时检查键与值；slice 逐项递归；
 // 数字/布尔等标量按其文本形态比对。depth 超限即停止下钻（防御性）。
-func structuredValueReferencesIdentifier(valueItem interface{}, identifier interface{}, depth int) bool {
+func structuredValueReferencesIdentifier(rawFieldValue interface{}, identifier interface{}, depth int) bool {
 	if depth > structuredJSONNestLimit {
 		return false
 	}
@@ -76,7 +76,7 @@ func structuredValueReferencesIdentifier(valueItem interface{}, identifier inter
 	if recordID == "" {
 		return false
 	}
-	switch identifierValue := valueItem.(type) {
+	switch identifierValue := rawFieldValue.(type) {
 	case nil:
 		return false
 	case string:
@@ -135,8 +135,8 @@ func normalizeStructuredIdentifier(identifier interface{}) string {
 }
 
 // normalizeStructuredToken 归一化待匹配文本
-func normalizeStructuredToken(valueItem interface{}) string {
-	switch tokenValue := valueItem.(type) {
+func normalizeStructuredToken(rawFieldValue interface{}) string {
+	switch tokenValue := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case string:
@@ -147,8 +147,8 @@ func normalizeStructuredToken(valueItem interface{}) string {
 }
 
 // tokenizeStructuredScalar 标量 → 文本（json.Number / float64 / int 系列 / bool）
-func tokenizeStructuredScalar(valueItem interface{}) string {
-	switch scalarValue := valueItem.(type) {
+func tokenizeStructuredScalar(rawFieldValue interface{}) string {
+	switch scalarValue := rawFieldValue.(type) {
 	case json.Number:
 		return scalarValue.String()
 	case string:

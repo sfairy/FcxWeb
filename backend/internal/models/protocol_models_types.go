@@ -119,8 +119,8 @@ func protoTypeCode(text string) (int, bool) {
 }
 
 // protoAuthCode 认证值（int 或 string）→ 编码
-func protoAuthCode(valueItem interface{}) int {
-	switch codeValue := valueItem.(type) {
+func protoAuthCode(rawFieldValue interface{}) int {
+	switch codeValue := rawFieldValue.(type) {
 	case nil:
 		return authUnknown
 	case int:
@@ -208,40 +208,40 @@ func protoNormalizeWordOrder(text string) (string, bool) {
 
 // protoNormalizeID 归一化「前缀 + 十进制」标识（如 "W0001"、"0x0010"）→ 纯十进制字符串
 func protoNormalizeID(text string) string {
-	currentText := strings.TrimSpace(strings.ReplaceAll(text, " ", ""))
-	if currentText == "" {
-		return currentText
+	observedText := strings.TrimSpace(strings.ReplaceAll(text, " ", ""))
+	if observedText == "" {
+		return observedText
 	}
 	i := 0
-	for i < len(currentText) && !(currentText[i] >= '0' && currentText[i] <= '9') {
+	for i < len(observedText) && !(observedText[i] >= '0' && observedText[i] <= '9') {
 		i++
 	}
-	prefix, digits := currentText[:i], currentText[i:]
+	prefix, digits := observedText[:i], observedText[i:]
 	if digits == "" {
-		return currentText
+		return observedText
 	}
 	if len(prefix) == 2 && prefix[0] == '0' && (prefix[1] == 'x' || prefix[1] == 'X') {
 		if number, err := strconv.ParseInt(digits, 16, 64); err == nil {
 			return strconv.FormatInt(number, 10)
 		}
-		return currentText
+		return observedText
 	}
 	if currentNumber, err := strconv.ParseInt(digits, 10, 64); err == nil {
 		return strconv.FormatInt(currentNumber, 10)
 	}
-	return currentText
+	return observedText
 }
 
 // protoNormalizeHexID 归一化十六进制数据标识（DLT645 DI / CJT188 数据标识）：大写去分隔符
 func protoNormalizeHexID(text string) string {
-	currentText := strings.ToUpper(strings.TrimSpace(text))
-	currentText = strings.ReplaceAll(currentText, " ", "")
-	currentText = strings.ReplaceAll(currentText, "-", "")
-	currentText = strings.ReplaceAll(currentText, "_", "")
-	if i := strings.Index(currentText, "0X"); i == 0 {
-		currentText = currentText[2:]
+	observedText := strings.ToUpper(strings.TrimSpace(text))
+	observedText = strings.ReplaceAll(observedText, " ", "")
+	observedText = strings.ReplaceAll(observedText, "-", "")
+	observedText = strings.ReplaceAll(observedText, "_", "")
+	if i := strings.Index(observedText, "0X"); i == 0 {
+		observedText = observedText[2:]
 	}
-	return currentText
+	return observedText
 }
 
 func protoIsHex(text string) bool {
@@ -261,8 +261,8 @@ func protoIsHex(text string) bool {
 // ==================== 反射工具：按 gorm 列名读写字段 ====================
 
 // protoFieldByColumn 按 gorm column 标签定位字段
-func protoFieldByColumn(valueItem interface{}, column string) (reflect.Value, bool) {
-	rv := reflect.ValueOf(valueItem)
+func protoFieldByColumn(rawFieldValue interface{}, column string) (reflect.Value, bool) {
+	rv := reflect.ValueOf(rawFieldValue)
 	for rv.Kind() == reflect.Ptr {
 		if rv.IsNil() {
 			return reflect.Value{}, false
@@ -286,8 +286,8 @@ func protoFieldByColumn(valueItem interface{}, column string) (reflect.Value, bo
 }
 
 // protoColumnString 读取字符串列
-func protoColumnString(valueItem interface{}, column string) (string, bool) {
-	fv, ok := protoFieldByColumn(valueItem, column)
+func protoColumnString(rawFieldValue interface{}, column string) (string, bool) {
+	fv, ok := protoFieldByColumn(rawFieldValue, column)
 	if !ok {
 		return "", false
 	}
@@ -298,8 +298,8 @@ func protoColumnString(valueItem interface{}, column string) (string, bool) {
 }
 
 // protoColumnInt 读取整型列
-func protoColumnInt(valueItem interface{}, column string) (int, bool) {
-	fv, ok := protoFieldByColumn(valueItem, column)
+func protoColumnInt(rawFieldValue interface{}, column string) (int, bool) {
+	fv, ok := protoFieldByColumn(rawFieldValue, column)
 	if !ok {
 		return 0, false
 	}
@@ -313,18 +313,18 @@ func protoColumnInt(valueItem interface{}, column string) (int, bool) {
 }
 
 // protoSetColumnString 写字符串列；返回是否成功
-func protoSetColumnString(valueItem interface{}, column, textValue string) bool {
-	fv, ok := protoFieldByColumn(valueItem, column)
+func protoSetColumnString(rawFieldValue interface{}, column, textContent string) bool {
+	fv, ok := protoFieldByColumn(rawFieldValue, column)
 	if !ok || fv.Kind() != reflect.String || !fv.CanSet() {
 		return false
 	}
-	fv.SetString(textValue)
+	fv.SetString(textContent)
 	return true
 }
 
 // protoSetColumnInt 写整型列
-func protoSetColumnInt(valueItem interface{}, column string, numberValue int) bool {
-	fv, ok := protoFieldByColumn(valueItem, column)
+func protoSetColumnInt(rawFieldValue interface{}, column string, numberValue int) bool {
+	fv, ok := protoFieldByColumn(rawFieldValue, column)
 	if !ok {
 		return false
 	}
@@ -344,26 +344,26 @@ func protoSetColumnInt(valueItem interface{}, column string, numberValue int) bo
 }
 
 // protoHasColumn 判断结构体是否含该列
-func protoHasColumn(valueItem interface{}, column string) bool {
-	_, ok := protoFieldByColumn(valueItem, column)
+func protoHasColumn(rawFieldValue interface{}, column string) bool {
+	_, ok := protoFieldByColumn(rawFieldValue, column)
 	return ok
 }
 
 // ProtoEnsureUUID 若 uuid 列为空则补齐（用于点位/分组落库前）
-func ProtoEnsureUUID(valueItem interface{}) {
-	if uuidUUID, ok := protoColumnString(valueItem, "uuid"); ok && uuidUUID == "" {
-		_ = protoSetColumnString(valueItem, "uuid", randutil.RandString(16))
+func ProtoEnsureUUID(rawFieldValue interface{}) {
+	if uuidUUID, ok := protoColumnString(rawFieldValue, "uuid"); ok && uuidUUID == "" {
+		_ = protoSetColumnString(rawFieldValue, "uuid", randutil.RandString(16))
 	}
 }
 
 // ProtoTrimName 归一化 name：去首尾空白 + 折叠连续空格
-func ProtoTrimName(valueItem interface{}) bool {
-	trimName, ok := protoColumnString(valueItem, "name")
+func ProtoTrimName(rawFieldValue interface{}) bool {
+	trimName, ok := protoColumnString(rawFieldValue, "name")
 	if !ok {
 		return false
 	}
 	fields := strings.Fields(trimName)
-	return protoSetColumnString(valueItem, "name", strings.Join(fields, " "))
+	return protoSetColumnString(rawFieldValue, "name", strings.Join(fields, " "))
 }
 
 // ==================== 协议元数据（点表校验配置） ====================
@@ -429,28 +429,28 @@ var (
 
 // protoPointValidate 按协议元数据校验点位：名称、数据类型、认证、转换表达式、字节序。
 // 返回归一化后的字节序（协议无字节序列时返回空串）。
-func protoPointValidate(cfg protoPointCfg, valueItem interface{}) (string, error) {
-	if valueItem == nil {
+func protoPointValidate(cfg protoPointCfg, rawFieldValue interface{}) (string, error) {
+	if rawFieldValue == nil {
 		return "", errors.New(cfg.proto + ": 点位为空")
 	}
-	if textValue, ok := protoColumnString(valueItem, "name"); ok {
-		if strings.TrimSpace(textValue) == "" {
+	if textContent, ok := protoColumnString(rawFieldValue, "name"); ok {
+		if strings.TrimSpace(textContent) == "" {
 			return "", errors.New(cfg.proto + ": name 不能为空")
 		}
 	}
-	if protoHasColumn(valueItem, "type") {
-		if currentTextValue, _ := protoColumnString(valueItem, "type"); currentTextValue != "" || protoHasColumn(valueItem, "oid_type") {
-			code, ok := protoTypeCode(currentTextValue)
+	if protoHasColumn(rawFieldValue, "type") {
+		if observedTextValue, _ := protoColumnString(rawFieldValue, "type"); observedTextValue != "" || protoHasColumn(rawFieldValue, "oid_type") {
+			code, ok := protoTypeCode(observedTextValue)
 			if !ok {
-				return "", fmt.Errorf("%s: 非法数据类型 %q", cfg.proto, currentTextValue)
+				return "", fmt.Errorf("%s: 非法数据类型 %q", cfg.proto, observedTextValue)
 			}
 			if !cfg.types[code] {
-				return "", fmt.Errorf("%s: 数据类型 %q 不适用于该协议", cfg.proto, currentTextValue)
+				return "", fmt.Errorf("%s: 数据类型 %q 不适用于该协议", cfg.proto, observedTextValue)
 			}
 		}
 	}
-	if protoHasColumn(valueItem, "auth") {
-		if av, ok := protoFieldByColumn(valueItem, "auth"); ok {
+	if protoHasColumn(rawFieldValue, "auth") {
+		if av, ok := protoFieldByColumn(rawFieldValue, "auth"); ok {
 			if av.Kind() == reflect.String {
 				raw := av.String()
 				if strings.TrimSpace(raw) != "" {
@@ -462,7 +462,7 @@ func protoPointValidate(cfg protoPointCfg, valueItem interface{}) (string, error
 			}
 		}
 	}
-	if previousTextValue, ok := protoColumnString(valueItem, "conversion_expression"); ok {
+	if previousTextValue, ok := protoColumnString(rawFieldValue, "conversion_expression"); ok {
 		if err := protoValidateConversion(previousTextValue); err != nil {
 			return "", fmt.Errorf("%s: %w", cfg.proto, err)
 		}
@@ -471,17 +471,17 @@ func protoPointValidate(cfg protoPointCfg, valueItem interface{}) (string, error
 		return "", nil
 	}
 	col := ""
-	if _, ok := protoColumnString(valueItem, "byte_order"); ok {
+	if _, ok := protoColumnString(rawFieldValue, "byte_order"); ok {
 		col = "byte_order"
-	} else if _, ok := protoColumnString(valueItem, "endian"); ok {
+	} else if _, ok := protoColumnString(rawFieldValue, "endian"); ok {
 		col = "endian"
-	} else if _, ok := protoColumnString(valueItem, "word_order"); ok {
+	} else if _, ok := protoColumnString(rawFieldValue, "word_order"); ok {
 		col = "word_order"
 	}
 	if col == "" {
 		return "", nil
 	}
-	raw, _ := protoColumnString(valueItem, col)
+	raw, _ := protoColumnString(rawFieldValue, col)
 	if raw == "" {
 		return "", nil
 	}
@@ -493,8 +493,8 @@ func protoPointValidate(cfg protoPointCfg, valueItem interface{}) (string, error
 }
 
 // ProtoPointNormalize 归一化点位字节序/字序列（就地写回）
-func ProtoPointNormalize(cfg protoPointCfg, valueItem interface{}) error {
-	norm, err := protoPointValidate(cfg, valueItem)
+func ProtoPointNormalize(cfg protoPointCfg, rawFieldValue interface{}) error {
+	norm, err := protoPointValidate(cfg, rawFieldValue)
 	if err != nil {
 		return err
 	}
@@ -502,23 +502,23 @@ func ProtoPointNormalize(cfg protoPointCfg, valueItem interface{}) error {
 		return nil
 	}
 	for _, col := range []string{"byte_order", "endian", "word_order"} {
-		if protoHasColumn(valueItem, col) {
-			if textValue, ok := protoColumnString(valueItem, col); ok && textValue != "" {
-				protoSetColumnString(valueItem, col, norm)
+		if protoHasColumn(rawFieldValue, col) {
+			if textContent, ok := protoColumnString(rawFieldValue, col); ok && textContent != "" {
+				protoSetColumnString(rawFieldValue, col, norm)
 			}
 		}
 	}
-	_ = ProtoTrimName(valueItem)
-	ProtoEnsureUUID(valueItem)
+	_ = ProtoTrimName(rawFieldValue)
+	ProtoEnsureUUID(rawFieldValue)
 	return nil
 }
 
 // protoCheckBitTag 校验位号：位寻址协议 bit 必须在 0..15
-func protoCheckBitTag(cfg protoPointCfg, valueItem interface{}) error {
-	if !cfg.bitColumn || !protoHasColumn(valueItem, "bit") {
+func protoCheckBitTag(cfg protoPointCfg, rawFieldValue interface{}) error {
+	if !cfg.bitColumn || !protoHasColumn(rawFieldValue, "bit") {
 		return nil
 	}
-	bit, _ := protoColumnInt(valueItem, "bit")
+	bit, _ := protoColumnInt(rawFieldValue, "bit")
 	if bit < 0 || bit > 15 {
 		return fmt.Errorf("%s: bit 越界（%d，合法 0..15）", cfg.proto, bit)
 	}
@@ -577,9 +577,9 @@ func ProtoRowEdit[genericType any](recordID interface{}, inputValue *genericType
 		return err
 	}
 	// 未显式指定 uuid/muid 时沿用原值，避免破坏外部引用
-	if textValue, _ := protoColumnString(inputValue, "uuid"); textValue == "" {
-		if currentTextValue, ok := protoColumnString(&old, "uuid"); ok {
-			protoSetColumnString(inputValue, "uuid", currentTextValue)
+	if textContent, _ := protoColumnString(inputValue, "uuid"); textContent == "" {
+		if observedTextValue, ok := protoColumnString(&old, "uuid"); ok {
+			protoSetColumnString(inputValue, "uuid", observedTextValue)
 		}
 	}
 	if previousTextValue, _ := protoColumnString(inputValue, "muid"); previousTextValue == "" {
@@ -678,10 +678,10 @@ func ProtoMuidList[genericType any](page, size int, muid, keyword string) ([]*ge
 
 // protoAuthValue 解析并归一化认证（读写权限）：返回规范名与编码。
 // 供各协议 `<Proto>AuthValue` 使用——错误信息带协议前缀，取值域各协议不同。
-func protoAuthValue(cfg protoPointCfg, valueItem interface{}) (string, int, error) {
-	code := protoAuthCode(valueItem)
+func protoAuthValue(cfg protoPointCfg, rawFieldValue interface{}) (string, int, error) {
+	code := protoAuthCode(rawFieldValue)
 	if code == authUnknown {
-		return "", authUnknown, fmt.Errorf("%s: 无法识别的认证值 %v", cfg.proto, valueItem)
+		return "", authUnknown, fmt.Errorf("%s: 无法识别的认证值 %v", cfg.proto, rawFieldValue)
 	}
 	switch code {
 	case authRead, authWrite, authReadWrite, authReadOnly:
@@ -692,13 +692,13 @@ func protoAuthValue(cfg protoPointCfg, valueItem interface{}) (string, int, erro
 }
 
 // protoRealDataType 归一化实时数据类型：返回规范名、编码、占用位数。
-func protoRealDataType(cfg protoPointCfg, valueItem interface{}) (string, int, int, error) {
-	code, ok := protoTypeCode(fmt.Sprint(valueItem))
+func protoRealDataType(cfg protoPointCfg, rawFieldValue interface{}) (string, int, int, error) {
+	code, ok := protoTypeCode(fmt.Sprint(rawFieldValue))
 	if !ok {
-		return "", authUnknown, 0, fmt.Errorf("%s: 未知数据类型 %v", cfg.proto, valueItem)
+		return "", authUnknown, 0, fmt.Errorf("%s: 未知数据类型 %v", cfg.proto, rawFieldValue)
 	}
 	if !cfg.types[code] {
-		return "", code, 0, fmt.Errorf("%s: 数据类型 %q 不适用", cfg.proto, fmt.Sprint(valueItem))
+		return "", code, 0, fmt.Errorf("%s: 数据类型 %q 不适用", cfg.proto, fmt.Sprint(rawFieldValue))
 	}
 	return protoDataTypeName(code), code, realDataTypeWidth(code), nil
 }

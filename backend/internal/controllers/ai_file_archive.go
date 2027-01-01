@@ -86,11 +86,11 @@ func ZipFiles(zipPath string, paths []string) error {
 }
 
 // addPackageIdentifierReplacement 向替换表追加一条包标识替换。
-func addPackageIdentifierReplacement(mapping map[string]string, text, currentText string) {
+func addPackageIdentifierReplacement(mapping map[string]string, text, observedText string) {
 	if text == "" {
 		return
 	}
-	mapping[text] = currentText
+	mapping[text] = observedText
 }
 
 // applyIdentifierReplacements 按替换表批量替换文本中的标识符。
@@ -103,11 +103,11 @@ func applyIdentifierReplacements(text string, repl map[string]string) string {
 
 // applyIdentifierReplacementsToEncodedText 对 base64 编码文本做标识替换后再编码。
 func applyIdentifierReplacementsToEncodedText(encoded string, repl map[string]string) string {
-	textValue, err := decodeBase64Lenient(encoded)
+	textContent, err := decodeBase64Lenient(encoded)
 	if err != nil {
 		return encoded
 	}
-	return encodeBase64Strict([]byte(applyIdentifierReplacements(string(textValue), repl)))
+	return encodeBase64Strict([]byte(applyIdentifierReplacements(string(textContent), repl)))
 }
 
 // collectPackageIdentifierReplacementsFromText 从文本收集包标识替换表
@@ -125,11 +125,11 @@ func collectPackageIdentifierReplacementsFromText(text string) map[string]string
 
 // collectPackageIdentifierReplacementsFromEncodedText base64 文本版的标识替换收集。
 func collectPackageIdentifierReplacementsFromEncodedText(encoded string) map[string]string {
-	textValue, err := decodeBase64Lenient(encoded)
+	textContent, err := decodeBase64Lenient(encoded)
 	if err != nil {
 		return map[string]string{}
 	}
-	return collectPackageIdentifierReplacementsFromText(string(textValue))
+	return collectPackageIdentifierReplacementsFromText(string(textContent))
 }
 
 // downloadFile HTTP 下载到本地文件。
@@ -189,9 +189,9 @@ func sanitizePackageFileName(itemName string) string {
 }
 
 // writeLimitedFile 限长写入文件（超过 max 字节截断）。
-func writeLimitedFile(path string, payloadBuffer []byte, max int64) error {
-	if max > 0 && int64(len(payloadBuffer)) > max {
-		payloadBuffer = payloadBuffer[:max]
+func writeLimitedFile(path string, payloadBytes []byte, max int64) error {
+	if max > 0 && int64(len(payloadBytes)) > max {
+		payloadBytes = payloadBytes[:max]
 	}
-	return os.WriteFile(path, payloadBuffer, 0o644)
+	return os.WriteFile(path, payloadBytes, 0o644)
 }

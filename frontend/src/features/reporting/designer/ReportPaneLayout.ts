@@ -7,7 +7,7 @@ export function restorePanelLayout(this: DynamicValue) {
     Number.isFinite(parsedData.rightPanelWidth) && (this.rightPanelWidth = Math.min(Math.max(parsedData.rightPanelWidth, 260), 500));
     this.leftPanelCollapsed = Boolean(parsedData.leftPanelCollapsed);
     this.rightPanelCollapsed = Boolean(parsedData.rightPanelCollapsed);
-  } catch (currentValueTertiary: DynamicValue) {}
+  } catch (currentFieldValueTertiary: DynamicValue) {}
 }
 export function savePanelLayout(this: DynamicValue) {
   try {
@@ -17,7 +17,7 @@ export function savePanelLayout(this: DynamicValue) {
       leftPanelCollapsed: this.leftPanelCollapsed,
       rightPanelCollapsed: this.rightPanelCollapsed
     }));
-  } catch (currentValueQuaternary: DynamicValue) {}
+  } catch (currentFieldValueQuaternary: DynamicValue) {}
 }
 export function refreshEditorLayout(this: DynamicValue) {
   __nextTick(function (this: DynamicValue) {

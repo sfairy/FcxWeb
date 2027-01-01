@@ -187,17 +187,17 @@ func handleGB28181Params(currentActionRequest *dispatch.Request) bool {
 		raw := currentActionRequest.Controller.Ctx.Input.RequestBody
 		if len(raw) == 0 {
 			if file, _, err := currentActionRequest.Controller.GetFile("file"); err == nil && file != nil {
-				payloadBuffer := make([]byte, 0, 4096)
+				payloadBytes := make([]byte, 0, 4096)
 				scratchValue := make([]byte, 32*1024)
 				for {
 					previousParamsValue, err := file.Read(scratchValue)
-					payloadBuffer = append(payloadBuffer, scratchValue[:previousParamsValue]...)
+					payloadBytes = append(payloadBytes, scratchValue[:previousParamsValue]...)
 					if err != nil {
 						break
 					}
 				}
 				_ = file.Close()
-				raw = payloadBuffer
+				raw = payloadBytes
 			}
 		}
 		if len(raw) > 0 {
@@ -207,8 +207,8 @@ func handleGB28181Params(currentActionRequest *dispatch.Request) bool {
 		if valueList, ok := body.([]interface{}); ok {
 			count = len(valueList)
 		} else if mapping, ok := body.(map[string]interface{}); ok {
-			if currentValueList, ok := mapping["devices"].([]interface{}); ok {
-				count = len(currentValueList)
+			if currentFieldValueList, ok := mapping["devices"].([]interface{}); ok {
+				count = len(currentFieldValueList)
 			} else {
 				count = 1
 			}
@@ -216,8 +216,8 @@ func handleGB28181Params(currentActionRequest *dispatch.Request) bool {
 		_ = writeJSONFile(filepath.Join("conf", "gb28181_imported_devices.json"), body)
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"imported": count})
 	case "GB28181ServerUnregisterDevice":
-		operationSucceeded := gb.BridgeUnregisterDevice(currentActionRequest.Str("device_id", "deviceId", "deviceID"))
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"unregistered": operationSucceeded})
+		operationOK := gb.BridgeUnregisterDevice(currentActionRequest.Str("device_id", "deviceId", "deviceID"))
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"unregistered": operationOK})
 	case "GB28181ServerAdvancedControl":
 		cmd := strings.ToLower(currentActionRequest.Str("action", "cmd", "command"))
 		if currentActionRequest.Params["action"] == currentActionRequest.Action {

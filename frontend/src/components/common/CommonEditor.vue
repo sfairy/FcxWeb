@@ -79,10 +79,10 @@ __state.coder.on("change", function (getValueValue?: DynamicValue) {
   componentInstanceSecondary.$emit && componentInstanceSecondary.$emit("input", componentInstanceSecondary.code);
 });
 }
-function setCodeContent(currentValue) {
+function setCodeContent(currentFieldValue) {
 var componentInstanceTertiary = __state;
 setTimeout(function () {
-  currentValue ? componentInstanceTertiary.coder.setValue(currentValue) : componentInstanceTertiary.coder.setValue("");
+  currentFieldValue ? componentInstanceTertiary.coder.setValue(currentFieldValue) : componentInstanceTertiary.coder.setValue("");
 }, 300);
 }
 function getCoder() {

@@ -108,7 +108,7 @@ func commitRealDataObservation(pointKey string, pv PointValue) bool {
 }
 
 // SeedRealDataIfUnobserved 首次采集前播种初始值（已有值时不覆盖）
-func SeedRealDataIfUnobserved(deviceUUID, pointUUID, textValue string, numeric float64, ts time.Time) bool {
+func SeedRealDataIfUnobserved(deviceUUID, pointUUID, textContent string, numeric float64, ts time.Time) bool {
 	unobservedKey := realDataPointKey(deviceUUID, pointUUID)
 	busMu.Lock()
 	defer busMu.Unlock()
@@ -116,7 +116,7 @@ func SeedRealDataIfUnobserved(deviceUUID, pointUUID, textValue string, numeric f
 		return false
 	}
 	busPoints[unobservedKey] = &PointValue{
-		Value:   textValue,
+		Value:   textContent,
 		Numeric: numeric,
 		Quality: QualityUninitialized,
 		Version: nextRealDataVersion(),
@@ -213,13 +213,13 @@ func ResetRealDataPoint(deviceUUID, pointUUID string) {
 }
 
 // recordLegacyRealDataObservation 记录兼容旧采集链路的实时点观测（不触发历史与订阅）。
-func recordLegacyRealDataObservation(deviceUUID, pointUUID, textValue string, numeric float64, quality Quality, ts int64) {
+func recordLegacyRealDataObservation(deviceUUID, pointUUID, textContent string, numeric float64, quality Quality, ts int64) {
 	observationKey := realDataPointKey(deviceUUID, pointUUID)
 	if ts <= 0 {
 		ts = time.Now().UnixNano()
 	}
-	if textValue == "" && numeric != 0 {
-		textValue = strconv.FormatFloat(numeric, 'f', -1, 64)
+	if textContent == "" && numeric != 0 {
+		textContent = strconv.FormatFloat(numeric, 'f', -1, 64)
 	}
 	busMu.Lock()
 	version := nextRealDataVersion()
@@ -228,7 +228,7 @@ func recordLegacyRealDataObservation(deviceUUID, pointUUID, textValue string, nu
 		epoch = existing.Epoch
 	}
 	busPoints[observationKey] = &PointValue{
-		Value:   textValue,
+		Value:   textContent,
 		Numeric: numeric,
 		Quality: quality,
 		Version: version,

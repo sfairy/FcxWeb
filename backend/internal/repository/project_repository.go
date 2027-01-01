@@ -105,8 +105,8 @@ func quoteSQLite(name string) string {
 }
 
 // DBValueToString 将数据库查询值转换为字符串。
-func DBValueToString(valueItem interface{}) string {
-	switch value := valueItem.(type) {
+func DBValueToString(rawFieldValue interface{}) string {
+	switch value := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case []byte:

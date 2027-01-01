@@ -19,14 +19,14 @@ import (
 
 // writePoint 写入单个点位：委托 Writer 通道；Writer 为 nil 时视为「仅回读模式」直接成功。
 // 返回写入是否被接受与底层错误。
-func (deviceExecutor *DeviceExecutor) writePoint(deviceKey, pointKey, textValue string) (bool, error) {
+func (deviceExecutor *DeviceExecutor) writePoint(deviceKey, pointKey, textContent string) (bool, error) {
 	if deviceExecutor == nil {
 		return false, errors.New("recipe: 执行器为空")
 	}
 	if deviceExecutor.Writer == nil {
 		return true, nil
 	}
-	return deviceExecutor.Writer.Write(deviceKey, pointKey, textValue)
+	return deviceExecutor.Writer.Write(deviceKey, pointKey, textContent)
 }
 
 // readPoint 回读单个点位当前值；Reader 为 nil 时返回空串与 false。
@@ -39,18 +39,18 @@ func (deviceExecutor *DeviceExecutor) readPoint(deviceKey, pointKey string) (str
 
 // verifyWrite 执行「写入 + 有限重试」：按重试次数反复尝试，直到写入被接受或耗尽次数。
 // 返回写入是否成功、实际尝试次数、失败原因（成功时为空串）。
-func (deviceExecutor *DeviceExecutor) verifyWrite(ctx context.Context, deviceKey, pointKey, textValue string) (bool, int, string) {
+func (deviceExecutor *DeviceExecutor) verifyWrite(ctx context.Context, deviceKey, pointKey, textContent string) (bool, int, string) {
 	retries := verifyRetries(deviceExecutor.retryCount())
 	delay := deviceExecutor.retryDelay()
 	for attempt := 1; attempt <= retries; attempt++ {
 		if err := ctx.Err(); err != nil {
 			return false, attempt, err.Error()
 		}
-		operationSucceeded, err := deviceExecutor.writePoint(deviceKey, pointKey, textValue)
+		operationOK, err := deviceExecutor.writePoint(deviceKey, pointKey, textContent)
 		if err != nil {
 			return false, attempt, err.Error()
 		}
-		if operationSucceeded {
+		if operationOK {
 			return true, attempt, ""
 		}
 		if !sleepCtx(ctx, delay) {
@@ -65,8 +65,8 @@ func (deviceExecutor *DeviceExecutor) verifyWrite(ctx context.Context, deviceKey
 func (deviceExecutor *DeviceExecutor) verifyReadback(ctx context.Context, it Item, deadline time.Time) (string, bool, string) {
 	delay := deviceExecutor.retryDelay()
 	for {
-		actual, operationSucceeded, err := deviceExecutor.readPoint(it.DeviceKey, it.PointKey)
-		if err == nil && operationSucceeded {
+		actual, operationOK, err := deviceExecutor.readPoint(it.DeviceKey, it.PointKey)
+		if err == nil && operationOK {
 			if ValuesMatch(it.Value, actual, it.Tolerance) {
 				return actual, true, ""
 			}
@@ -85,8 +85,8 @@ func (deviceExecutor *DeviceExecutor) verifyReadback(ctx context.Context, it Ite
 // waitForFeedback 等待设备反馈：先确认写入被接受，再按 it.Verify 决定是否回读校验。
 // 返回回读值、是否成功、失败原因（供 Result.ErrorMessage 使用）。
 func (deviceExecutor *DeviceExecutor) waitForFeedback(ctx context.Context, it Item) (string, bool, string) {
-	operationSucceeded, attempts, reason := deviceExecutor.verifyWrite(ctx, it.DeviceKey, it.PointKey, it.Value)
-	if !operationSucceeded {
+	operationOK, attempts, reason := deviceExecutor.verifyWrite(ctx, it.DeviceKey, it.PointKey, it.Value)
+	if !operationOK {
 		_ = attempts
 		return "", false, reason
 	}

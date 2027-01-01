@@ -35,11 +35,11 @@ func (server *Server) SavePersist() error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	payloadBuffer, err := json.MarshalIndent(pd, "", "  ")
+	payloadBytes, err := json.MarshalIndent(pd, "", "  ")
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, payloadBuffer, 0o644)
+	return os.WriteFile(path, payloadBytes, 0o644)
 }
 
 // loadPersist 启动时恢复设备注册表。

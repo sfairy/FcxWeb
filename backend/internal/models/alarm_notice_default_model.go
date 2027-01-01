@@ -44,9 +44,9 @@ func isEmptyDefaultMailNotice(requestParams string) bool {
 	if len(mapping) == 0 {
 		return true
 	}
-	for _, textValue := range []string{"enabled", "enable", "is_enable"} {
-		if noticeItem, ok := mapping[textValue]; ok {
-			if operationSucceeded, ok := noticeItem.(bool); ok && !operationSucceeded {
+	for _, textContent := range []string{"enabled", "enable", "is_enable"} {
+		if noticeItem, ok := mapping[textContent]; ok {
+			if operationOK, ok := noticeItem.(bool); ok && !operationOK {
 				return true
 			}
 		}

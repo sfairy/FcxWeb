@@ -540,8 +540,8 @@ func aiHelpNormalizeCron(cron string) string {
 }
 
 // aiHelpNormalizeRows 归一化查询行为 map 切片（兼容结构体/接口切片）。
-func aiHelpNormalizeRows(valueItem interface{}) []map[string]interface{} {
-	normalizeList := aiHelpToInterfaceSlice(valueItem)
+func aiHelpNormalizeRows(rawFieldValue interface{}) []map[string]interface{} {
+	normalizeList := aiHelpToInterfaceSlice(rawFieldValue)
 	out := make([]map[string]interface{}, 0, len(normalizeList))
 	for _, it := range normalizeList {
 		payload, err := json.Marshal(it)
@@ -566,14 +566,14 @@ func aiHelpNormalizeTime(text string) (time.Time, error) {
 }
 
 // aiHelpToInterfaceSlice 切片转 []interface{}（经 JSON 往返）。
-func aiHelpToInterfaceSlice(valueItem interface{}) []interface{} {
-	if valueItem == nil {
+func aiHelpToInterfaceSlice(rawFieldValue interface{}) []interface{} {
+	if rawFieldValue == nil {
 		return nil
 	}
-	if sliceList, ok := valueItem.([]interface{}); ok {
+	if sliceList, ok := rawFieldValue.([]interface{}); ok {
 		return sliceList
 	}
-	payload, err := json.Marshal(valueItem)
+	payload, err := json.Marshal(rawFieldValue)
 	if err != nil {
 		return nil
 	}

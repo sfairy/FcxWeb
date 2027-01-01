@@ -59,11 +59,11 @@ func handleISMSystem(currentActionRequest *dispatch.Request) {
 			stringList := []string{}
 			currentStringList := []string{}
 			for _, currentSystemValue := range addrs {
-				textValue := currentSystemValue.String()
-				if strings.Contains(textValue, ":") {
-					currentStringList = append(currentStringList, textValue)
+				textContent := currentSystemValue.String()
+				if strings.Contains(textContent, ":") {
+					currentStringList = append(currentStringList, textContent)
 				} else {
-					stringList = append(stringList, textValue)
+					stringList = append(stringList, textContent)
 				}
 			}
 			systemList = append(systemList, map[string]interface{}{
@@ -122,8 +122,8 @@ func handleISMSystem(currentActionRequest *dispatch.Request) {
 		})
 	case strings.Contains(text, "license") || strings.Contains(text, "authlicense"):
 		systemInfo := map[string]interface{}{}
-		for _, currentTextValue := range []string{filepath.Join("conf", "license.json"), filepath.Join("data", "license.json")} {
-			if mapping, ok := readJSONFile(currentTextValue, nil).(map[string]interface{}); ok {
+		for _, observedTextValue := range []string{filepath.Join("conf", "license.json"), filepath.Join("data", "license.json")} {
+			if mapping, ok := readJSONFile(observedTextValue, nil).(map[string]interface{}); ok {
 				systemInfo = mapping
 				break
 			}

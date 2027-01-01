@@ -39,17 +39,17 @@ func NewPSDemuxer(sink FrameSink) *PSDemuxer {
 }
 
 // Push 输入一段 PS 字节流，内部按 0x000001xxx 起始码切分并分发解析。
-func (pSDemuxer *PSDemuxer) Push(payloadBuffer []byte) {
+func (pSDemuxer *PSDemuxer) Push(payloadBytes []byte) {
 	pSDemuxer.mu.Lock()
 	defer pSDemuxer.mu.Unlock()
-	payloadBuffer = append(pSDemuxer.fragBuf, payloadBuffer...)
+	payloadBytes = append(pSDemuxer.fragBuf, payloadBytes...)
 	pSDemuxer.fragBuf = pSDemuxer.fragBuf[:0]
 	i := 0
-	for i < len(payloadBuffer) {
+	for i < len(payloadBytes) {
 		// 查找下一个起始码
 		pushIndex := -1
-		for pushValue := i; pushValue+3 <= len(payloadBuffer); pushValue++ {
-			if payloadBuffer[pushValue] == 0 && payloadBuffer[pushValue+1] == 0 && payloadBuffer[pushValue+2] == 0 && payloadBuffer[pushValue+3] == 1 {
+		for pushValue := i; pushValue+3 <= len(payloadBytes); pushValue++ {
+			if payloadBytes[pushValue] == 0 && payloadBytes[pushValue+1] == 0 && payloadBytes[pushValue+2] == 0 && payloadBytes[pushValue+3] == 1 {
 				pushIndex = pushValue
 				break
 			}
@@ -61,20 +61,20 @@ func (pSDemuxer *PSDemuxer) Push(payloadBuffer []byte) {
 			// 前一段无主数据丢弃（PS 起始码对齐段）
 		}
 		// 找到下一个起始码界定本段
-		end := len(payloadBuffer)
-		for currentPushValue := pushIndex + 4; currentPushValue+3 <= len(payloadBuffer); currentPushValue++ {
-			if payloadBuffer[currentPushValue] == 0 && payloadBuffer[currentPushValue+1] == 0 && payloadBuffer[currentPushValue+2] == 0 && payloadBuffer[currentPushValue+3] == 1 {
+		end := len(payloadBytes)
+		for currentPushValue := pushIndex + 4; currentPushValue+3 <= len(payloadBytes); currentPushValue++ {
+			if payloadBytes[currentPushValue] == 0 && payloadBytes[currentPushValue+1] == 0 && payloadBytes[currentPushValue+2] == 0 && payloadBytes[currentPushValue+3] == 1 {
 				end = currentPushValue
 				break
 			}
 		}
-		seg := payloadBuffer[pushIndex:end]
+		seg := payloadBytes[pushIndex:end]
 		pSDemuxer.parseSegmentLocked(seg)
 		i = end
 	}
-	if i < len(payloadBuffer) {
+	if i < len(payloadBytes) {
 		// 保留尾部残缺片段
-		pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, payloadBuffer[i:]...)
+		pSDemuxer.fragBuf = append(pSDemuxer.fragBuf, payloadBytes[i:]...)
 	}
 }
 
@@ -153,7 +153,7 @@ func (pSDemuxer *PSDemuxer) handlePESLocked(streamID byte, seg []byte, isVideo b
 }
 
 // parsePES 解析 PES 包体（不含起始码段头），返回 stream 类型、PTS（ms）与 payload。
-func (pSDemuxer *PSDemuxer) parsePES(seg []byte) (isVideo bool, pts uint32, payload []byte, operationSucceeded bool) {
+func (pSDemuxer *PSDemuxer) parsePES(seg []byte) (isVideo bool, pts uint32, payload []byte, operationOK bool) {
 	if len(seg) < 9 || seg[0] != 0x00 || seg[1] != 0x00 || seg[2] != 0x01 {
 		return false, 0, nil, false
 	}

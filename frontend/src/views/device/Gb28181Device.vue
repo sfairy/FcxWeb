@@ -235,8 +235,8 @@ const gbPagination = __computed(function () {
     }
   });
 });
-function formatDateTime(currentValue) {
-  var dateValue = new Date(currentValue),
+function formatDateTime(currentFieldValue) {
+  var dateValue = new Date(currentFieldValue),
     getFullYearValue = dateValue.getFullYear(),
     combinedText: DynamicValue = dateValue.getMonth() + 1;
   combinedText = combinedText < 10 ? "0" + combinedText : combinedText;
@@ -352,13 +352,13 @@ function getGB28281LegacyVideoList() {
   videoApi.getGB28181VideoList().then(function (responseQuaternary?: DynamicValue) {
     var selectedValueQuaternary = responseQuaternary && void 0 !== responseQuaternary.data ? responseQuaternary.data : responseQuaternary;
     componentInstanceSenary.GB28181Server = selectedValueQuaternary && selectedValueQuaternary.GB28181Server || "/gb28181";
-    var itemListSecondary: DynamicValue[] = [];
+    var secondaryUuidList: DynamicValue[] = [];
     try {
-      itemListSecondary = "string" == typeof selectedValueQuaternary.data ? JSON.parse(selectedValueQuaternary.data) : selectedValueQuaternary.data || [];
+      secondaryUuidList = "string" == typeof selectedValueQuaternary.data ? JSON.parse(selectedValueQuaternary.data) : selectedValueQuaternary.data || [];
     } catch (localValue: DynamicValue) {
-      itemListSecondary = [];
+      secondaryUuidList = [];
     }
-    for (var itemListTertiary: DynamicValue[] = [], numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < itemListSecondary.length; numericValueTertiary++) for (var numericValue3Value = itemListSecondary[numericValueTertiary], selectedValueQuinary = numericValue3Value.Channels || [], numericValueQuaternary = 0; numericValueQuaternary < selectedValueQuinary.length; numericValueQuaternary++) {
+    for (var itemListTertiary: DynamicValue[] = [], numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < secondaryUuidList.length; numericValueTertiary++) for (var numericValue3Value = secondaryUuidList[numericValueTertiary], selectedValueQuinary = numericValue3Value.Channels || [], numericValueQuaternary = 0; numericValueQuaternary < selectedValueQuinary.length; numericValueQuaternary++) {
       numericValueSecondary++;
       var numericValue4Value = selectedValueQuinary[numericValueQuaternary];
       itemListTertiary.push({
@@ -414,12 +414,12 @@ function showModal() {
   __state.radioValue === 3 && __state.getGB28281VideoList();
 }
 function selectVideo(entryValue, dataValue, optionValue) {
-  var textValue = "";
-  textValue = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(__state.GB28181Server, dataValue) : dataValue;
+  var textPayload = "";
+  textPayload = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(__state.GB28181Server, dataValue) : dataValue;
   __state.$emit("onSelectVideo", {
     type: entryValue,
     key: dataValue,
-    url: textValue,
+    url: textPayload,
     name: optionValue,
     uuid: entryValue == 1 ? dataValue : ""
   });

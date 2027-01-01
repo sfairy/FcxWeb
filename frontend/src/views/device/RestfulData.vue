@@ -371,11 +371,11 @@ const selectedRows = __ref(undefined);
 function isSpec(fieldValueSecondary) {
   return /[~!@#$%^&*<>|'-]/gi.test(fieldValueSecondary);
 }
-function isValidateTxtNonSpec(itemValue, charAtValue, currentValue) {
+function isValidateTxtNonSpec(itemValue, charAtValue, currentFieldValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : currentValue();
-  } else currentValue();
+    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentFieldValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : currentFieldValue();
+  } else currentFieldValue();
 }
 function chargeDataRecordType(fieldValue) {
   __state.DataRecordType = parseInt(fieldValue);
@@ -499,13 +499,13 @@ function AddNodeId() {
         Description: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDDec")
       };
       componentInstanceQuaternary.RegisterVisible = false;
-      var currentValueSecondary = componentInstanceQuaternary;
+      var currentFieldValueSecondary = componentInstanceQuaternary;
       restfulApi.addrestfulData(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        currentValueSecondary.messageShowLoad = false;
-        responseTertiary.data.code == 2002 ? (currentValueSecondary.RESTFulDataList(), __message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueSecondary.$t("dataModel.RESTFulData.RegisterExist")) : __message.error(currentValueSecondary.$t("dataModel.saveFailed"));
+        currentFieldValueSecondary.messageShowLoad = false;
+        responseTertiary.data.code == 2002 ? (currentFieldValueSecondary.RESTFulDataList(), __message.success(currentFieldValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueSecondary.$t("dataModel.RESTFulData.RegisterExist")) : __message.error(currentFieldValueSecondary.$t("dataModel.saveFailed"));
       }).catch(function () {
-        currentValueSecondary.messageShowLoad = false;
-        __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
+        currentFieldValueSecondary.messageShowLoad = false;
+        __message.error(currentFieldValueSecondary.$t("loginPage.serverError"), 3);
       });
     }
   });

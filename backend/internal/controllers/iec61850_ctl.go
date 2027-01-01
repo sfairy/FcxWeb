@@ -85,11 +85,11 @@ func (iEC61850Controller *IEC61850Controller) ModelDataList() {
 	page, _ := iEC61850Controller.GetInt("page", 1)
 	size, _ := iEC61850Controller.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := iEC61850Controller.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := iEC61850Controller.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := iEC61850Controller.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := iEC61850Controller.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := iEC61850Controller.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

@@ -219,19 +219,19 @@ function emitValue(entryValue) {
 function loadDevices() {
   var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentValueSecondary: DynamicValue;
+    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
         case 4:
-          if (localValue = prevValue.sent, (currentValueSecondary = localValue && localValue.data) && Number(currentValueSecondary.code) === 0) {
+          if (localValue = prevValue.sent, (currentFieldValueSecondary = localValue && localValue.data) && Number(currentFieldValueSecondary.code) === 0) {
             prevValue.next = 8;
             break;
           }
           throw new Error(componentInstance.$t("customReport.operationFailed"));
         case 8:
-          return componentInstance.deviceTree = extendsHelperResult(currentValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
+          return componentInstance.deviceTree = extendsHelperResult(currentFieldValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
         case 11:
           prevValue.next = 16;
           break;
@@ -249,67 +249,67 @@ function loadDevices() {
   }))();
 }
 function loadDataPoints(lengthValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var currentValueTertiary = arguments,
+  var currentFieldValueTertiary = arguments,
     componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue, currentFieldValueSeptenary: DynamicValue, currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue, currentFieldValueDenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentValueQuaternary = currentValueTertiary.length > 1 && void 0 !== currentValueTertiary[1] ? currentValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
-            iteratorState.next = 6;
+          if (currentFieldValueQuaternary = currentFieldValueTertiary.length > 1 && void 0 !== currentFieldValueTertiary[1] ? currentFieldValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
+            loopCursor.next = 6;
             break;
           }
-          return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, iteratorState.abrupt("return");
+          return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, loopCursor.abrupt("return");
         case 6:
-          return currentValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, iteratorState.prev = 9, iteratorState.next = 12, monitorApi.getDeviceModelDataList({
+          return currentFieldValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, loopCursor.prev = 9, loopCursor.next = 12, monitorApi.getDeviceModelDataList({
             SelectDevice: lengthValue,
             getType: 2
           });
         case 12:
-          if (currentValueSenary = iteratorState.sent, (currentValueSeptenary = currentValueSenary && currentValueSenary.data) && Number(currentValueSeptenary.code) === 0) {
-            iteratorState.next = 16;
+          if (currentFieldValueSenary = loopCursor.sent, (currentFieldValueSeptenary = currentFieldValueSenary && currentFieldValueSenary.data) && Number(currentFieldValueSeptenary.code) === 0) {
+            loopCursor.next = 16;
             break;
           }
           throw new Error(componentInstanceSecondary.$t("customReport.operationFailed"));
         case 16:
-          if (currentValueOctonary = [], (currentValueSeptenary.list || []).forEach(function (entryItemTertiary?: DynamicValue) {
+          if (currentFieldValueOctonary = [], (currentFieldValueSeptenary.list || []).forEach(function (entryItemTertiary?: DynamicValue) {
             (entryItemTertiary.DataList || []).forEach(function (entryItemQuaternary?: DynamicValue) {
               var selectedValueQuaternary = entryItemQuaternary.uuid || entryItemQuaternary.Uuid;
-              selectedValueQuaternary && currentValueOctonary.push({
+              selectedValueQuaternary && currentFieldValueOctonary.push({
                 uuid: selectedValueQuaternary,
                 label: "".concat(entryItemTertiary.lable || entryItemTertiary.label || componentInstanceSecondary.$t("customReport.queryDevice"), " / ").concat(entryItemQuaternary.name || entryItemQuaternary.Name || componentInstanceSecondary.$t("customReport.unnamedDataPoint"))
               });
             });
-          }), currentValueQuinary === componentInstanceSecondary.requestGeneration) {
-            iteratorState.next = 21;
+          }), currentFieldValueQuinary === componentInstanceSecondary.requestGeneration) {
+            loopCursor.next = 21;
             break;
           }
-          return iteratorState.abrupt("return");
+          return loopCursor.abrupt("return");
         case 21:
-          currentValueNonary = new Set();
-          componentInstanceSecondary.dataPoints = currentValueOctonary.filter(function (entryItemQuinary?: DynamicValue) {
-            return !currentValueNonary.has(entryItemQuinary.uuid) && (currentValueNonary.add(entryItemQuinary.uuid), true);
+          currentFieldValueNonary = new Set();
+          componentInstanceSecondary.dataPoints = currentFieldValueOctonary.filter(function (entryItemQuinary?: DynamicValue) {
+            return !currentFieldValueNonary.has(entryItemQuinary.uuid) && (currentFieldValueNonary.add(entryItemQuinary.uuid), true);
           });
-          currentValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function (entryItemSenary?: DynamicValue) {
+          currentFieldValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function (entryItemSenary?: DynamicValue) {
             return entryItemSenary.uuid;
           }));
           componentInstanceSecondary.emitValue({
-            dataUuids: currentValueQuaternary.filter(function (entryItemSeptenary?: DynamicValue) {
-              return currentValueDenary.has(entryItemSeptenary);
+            dataUuids: currentFieldValueQuaternary.filter(function (entryItemSeptenary?: DynamicValue) {
+              return currentFieldValueDenary.has(entryItemSeptenary);
             })
           });
-          iteratorState.next = 30;
+          loopCursor.next = 30;
           break;
         case 27:
-          iteratorState.prev = 27;
-          iteratorState.t0 = iteratorState.catch(9);
-          currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], __message.error(iteratorState.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
+          loopCursor.prev = 27;
+          loopCursor.t0 = loopCursor.catch(9);
+          currentFieldValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], __message.error(loopCursor.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
         case 30:
-          return iteratorState.prev = 30, currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), iteratorState.finish(30);
+          return loopCursor.prev = 30, currentFieldValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), loopCursor.finish(30);
         case 33:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[9, 27, 30, 33]]);
   }))();
@@ -462,7 +462,7 @@ __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: Dy
   __state.loadDataPoints(__state.deviceUuids, __state.dataUuids);
 });
 __watch(() => __getPath(__state, "reportQuery.deviceUuids"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  JSON.stringify(currentValue || []) !== JSON.stringify(fieldValue || []) && __state.loadDataPoints(isArrayResult(currentValue), __state.dataUuids);
+  JSON.stringify(currentFieldValue || []) !== JSON.stringify(fieldValue || []) && __state.loadDataPoints(isArrayResult(currentFieldValue), __state.dataUuids);
 }, { deep: true });
 __onMounted(function () {
   __state.loadDevices();

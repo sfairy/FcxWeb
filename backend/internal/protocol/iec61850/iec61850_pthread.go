@@ -76,7 +76,7 @@ func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceConnect(deviceAddr string) error {
 	iEC61850Ctl.mu.Unlock()
 
 	addr := iec61850Endpoint(deviceAddr)
-	if up, operationSucceeded, upErr := upstream61850Connect(addr, iec61850DialTimeout); operationSucceeded && up != nil {
+	if up, operationOK, upErr := upstream61850Connect(addr, iec61850DialTimeout); operationOK && up != nil {
 		iEC61850Ctl.mu.Lock()
 		if iEC61850Ctl.conn != nil && iEC61850Ctl.conn.Conn != nil {
 			_ = iEC61850Ctl.conn.Conn.Close()
@@ -124,7 +124,7 @@ func isDialTimeout(err error) bool {
 
 // IEC61850DeviceSetDataWithFeedback 带反馈的数据设置：向点位 NodeID 写入值，
 // 等待设备响应确认（超时/连接断开返回错误）。
-func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceSetDataWithFeedback(nodeID, textValue string) error {
+func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceSetDataWithFeedback(nodeID, textContent string) error {
 	if iEC61850Ctl == nil {
 		return ErrIEC61850NotConnected
 	}

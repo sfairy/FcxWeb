@@ -11,30 +11,30 @@ import (
 )
 
 // Int64 把常见入参形式归一化为 int64（解析失败返回 0）
-func Int64(valueItem interface{}) int64 {
-	switch currentValueItem := valueItem.(type) {
+func Int64(rawFieldValue interface{}) int64 {
+	switch currentFieldValueItem := rawFieldValue.(type) {
 	case int:
-		return int64(currentValueItem)
+		return int64(currentFieldValueItem)
 	case int64:
-		return currentValueItem
+		return currentFieldValueItem
 	case float64:
-		return int64(currentValueItem)
+		return int64(currentFieldValueItem)
 	case string:
-		number, _ := strconv.ParseInt(strings.TrimSpace(currentValueItem), 10, 64)
+		number, _ := strconv.ParseInt(strings.TrimSpace(currentFieldValueItem), 10, 64)
 		return number
 	}
 	return 0
 }
 
 // Bool 把常见入参形式归一化为 bool（"1"/"true"/"yes" 视为真）
-func Bool(valueItem interface{}) bool {
-	switch currentValueItem := valueItem.(type) {
+func Bool(rawFieldValue interface{}) bool {
+	switch currentFieldValueItem := rawFieldValue.(type) {
 	case bool:
-		return currentValueItem
+		return currentFieldValueItem
 	case string:
-		return currentValueItem == "1" || strings.EqualFold(currentValueItem, "true") || strings.EqualFold(currentValueItem, "yes")
+		return currentFieldValueItem == "1" || strings.EqualFold(currentFieldValueItem, "true") || strings.EqualFold(currentFieldValueItem, "yes")
 	case float64:
-		return currentValueItem != 0
+		return currentFieldValueItem != 0
 	}
 	return false
 }
@@ -66,8 +66,8 @@ func BuildMonitorTree(queryRows []map[string]interface{}) []map[string]interface
 	ids := map[string]bool{}
 	for _, treeRow := range queryRows {
 		treeID := ""
-		for _, textValue := range []string{"uuid", "id"} {
-			if treeItem, ok := treeRow[textValue]; ok && treeItem != nil {
+		for _, textContent := range []string{"uuid", "id"} {
+			if treeItem, ok := treeRow[textContent]; ok && treeItem != nil {
 				treeID = fmt.Sprint(treeItem)
 				break
 			}
@@ -77,8 +77,8 @@ func BuildMonitorTree(queryRows []map[string]interface{}) []map[string]interface
 	}
 	for _, currentTreeRow := range queryRows {
 		parent := ""
-		for _, currentTextValue := range []string{"parent_uuid", "parent_id", "puid", "zone_uuid"} {
-			if currentTreeItem, ok := currentTreeRow[currentTextValue]; ok && currentTreeItem != nil {
+		for _, observedTextValue := range []string{"parent_uuid", "parent_id", "puid", "zone_uuid"} {
+			if currentTreeItem, ok := currentTreeRow[observedTextValue]; ok && currentTreeItem != nil {
 				parent = fmt.Sprint(currentTreeItem)
 			}
 		}

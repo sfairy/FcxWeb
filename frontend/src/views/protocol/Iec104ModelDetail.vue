@@ -140,8 +140,8 @@ function onSubmit(event) {
   var componentInstanceQuaternary = __state;
   event.preventDefault();
   var componentInstanceQuinary = __state;
-  __state.form.validateFields(function (currentValue?: DynamicValue) {
-    if (!currentValue) {
+  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
+    if (!currentFieldValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var uuidRecordSecondary: Record<string, DynamicValue> = {
         uuid: componentInstanceQuaternary.$route.params.uid,

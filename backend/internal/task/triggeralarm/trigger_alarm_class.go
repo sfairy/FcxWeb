@@ -67,8 +67,8 @@ func compareTrigger(condition string, numericValue, threshold float64) bool {
 	if op != "" {
 		expr := "value " + op + " threshold"
 		if out, err := native.EvalExpression(expr, map[string]interface{}{"value": numericValue, "threshold": threshold}); err == nil {
-			if operationSucceeded, ok := out.(bool); ok {
-				return operationSucceeded
+			if operationOK, ok := out.(bool); ok {
+				return operationOK
 			}
 		}
 	}

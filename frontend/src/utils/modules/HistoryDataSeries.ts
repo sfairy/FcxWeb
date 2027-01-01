@@ -6,11 +6,11 @@ import { typeOfValue } from "@/utils/common/collection";
 function cloneValue(fieldValueSecondary?: DynamicValue) {
   return fieldValueSecondary ? JSON.parse(JSON.stringify(fieldValueSecondary)) : fieldValueSecondary;
 }
-function toLowerCaseResult(itemValue?: DynamicValue, currentValue?: DynamicValue) {
-  if (itemValue && currentValue) {
-    if (Object.prototype.hasOwnProperty.call(itemValue, currentValue)) return itemValue[currentValue];
+function toLowerCaseResult(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
+  if (itemValue && currentFieldValue) {
+    if (Object.prototype.hasOwnProperty.call(itemValue, currentFieldValue)) return itemValue[currentFieldValue];
     var findValue: DynamicValue = Object.keys(itemValue).find(function (entryItem?: DynamicValue) {
-      return entryItem.toLowerCase() === String(currentValue).toLowerCase();
+      return entryItem.toLowerCase() === String(currentFieldValue).toLowerCase();
     });
     return findValue ? itemValue[findValue] : void 0;
   }

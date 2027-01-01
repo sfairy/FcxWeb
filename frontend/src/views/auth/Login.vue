@@ -134,11 +134,11 @@ function setUser(...args: DynamicValue[]) {return __vuex.dispatch("account/setUs
 function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("account/setPermissions", ...args);}
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
-function autoLogin(itemValue, currentValue) {
+function autoLogin(itemValue, currentFieldValue) {
   var componentInstance = __state,
     localValue = itemValue,
-    currentValueSecondary = currentValue;
-  userAuthApi.login(localValue, currentValueSecondary).then(__state.afterLogin).catch(function () {
+    currentFieldValueSecondary = currentFieldValue;
+  userAuthApi.login(localValue, currentFieldValueSecondary).then(__state.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
@@ -149,14 +149,14 @@ function onSubmit(event) {
   __state.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       componentInstanceSecondary.logging = true;
-      var currentValueTertiary = componentInstanceSecondary,
+      var currentFieldValueTertiary = componentInstanceSecondary,
         getFieldValueValue = componentInstanceSecondary.form.getFieldValue("name"),
         resolvedValue = computedValue(componentInstanceSecondary.form.getFieldValue("password")),
         getFieldValueValueSecondary = componentInstanceSecondary.form.getFieldValue("autologin");
       getFieldValueValueSecondary && (localStorage.setItem("autologin", getFieldValueValueSecondary), localStorage.setItem("User", getFieldValueValue), localStorage.setItem("Password", resolvedValue));
       userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstanceSecondary.afterLogin).catch(function () {
-        currentValueTertiary.logging = false;
-        __message.error(currentValueTertiary.$t("loginPage.serverError"), 3);
+        currentFieldValueTertiary.logging = false;
+        __message.error(currentFieldValueTertiary.$t("loginPage.serverError"), 3);
       });
     }
   });
@@ -173,11 +173,11 @@ function hasBackendMenu(optionValue) {
 function getFirstMenuPath(inputValue) {
   var handleActionSecondary = function (resultValue?: DynamicValue, cellValue?: DynamicValue): DynamicValue {
     if (!Array.isArray(resultValue)) return "";
-    var currentValueQuaternary: DynamicValue,
+    var currentFieldValueQuaternary: DynamicValue,
       computedValueSecondary = createIterator(resultValue);
     try {
-      for (computedValueSecondary.s(); !(currentValueQuaternary = computedValueSecondary.n()).done;) {
-        var fieldValue = currentValueQuaternary.value;
+      for (computedValueSecondary.s(); !(currentFieldValueQuaternary = computedValueSecondary.n()).done;) {
+        var fieldValue = currentFieldValueQuaternary.value;
         if (fieldValue && fieldValue.router) {
           var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
           if ("root" !== fieldValue.router) return selectedValue;
@@ -185,8 +185,8 @@ function getFirstMenuPath(inputValue) {
           if (computedValueTertiary) return computedValueTertiary;
         }
       }
-    } catch (currentValueQuinary: DynamicValue) {
-      computedValueSecondary.e(currentValueQuinary);
+    } catch (currentFieldValueQuinary: DynamicValue) {
+      computedValueSecondary.e(currentFieldValueQuinary);
     } finally {
       computedValueSecondary.f();
     }

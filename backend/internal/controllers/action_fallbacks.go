@@ -9,7 +9,7 @@ import (
 
 // ---- 通用响应辅助 ----
 
-func respOK(valueItem interface {
+func respOK(rawFieldValue interface {
 	GetInt(string, ...int) (int, error)
 }, payloadData interface{}, total ...int64) map[string]interface{} {
 	mapping := map[string]interface{}{"code": 0, "msg": "ok", "data": payloadData}

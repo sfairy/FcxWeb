@@ -42,7 +42,7 @@ func (iEC104Ctl *IEC104Ctl) StartIEC104Server() error {
 }
 
 // IEC104DataMutation 处理运行期数据点变更：更新点位映射并触发变化上送。
-func (iEC104Ctl *IEC104Ctl) IEC104DataMutation(pointKey string, valueItem interface{}) {
+func (iEC104Ctl *IEC104Ctl) IEC104DataMutation(pointKey string, rawFieldValue interface{}) {
 	pointKey = strings.TrimSpace(pointKey)
 	if pointKey == "" {
 		return
@@ -58,7 +58,7 @@ func (iEC104Ctl *IEC104Ctl) IEC104DataMutation(pointKey string, valueItem interf
 		}
 	}
 	iEC104Ctl.mu.Unlock()
-	_ = valueItem
+	_ = rawFieldValue
 	iEC104Ctl.pushSpontaneousChange()
 }
 

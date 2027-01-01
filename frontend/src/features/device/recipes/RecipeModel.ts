@@ -4,7 +4,7 @@ export function normalizeRecipe(this: DynamicValue, fieldValueSecondary?: Dynami
     selectedValueSenary = selectedValueQuinary.draft || selectedValueQuinary.Draft || {};
   if ("string" == typeof selectedValueSenary) try {
     selectedValueSenary = JSON.parse(selectedValueSenary);
-  } catch (currentValueQuaternary: DynamicValue) {
+  } catch (currentFieldValueQuaternary: DynamicValue) {
     selectedValueSenary = {};
   }
   var selectedValueSeptenary = Array.isArray(selectedValueSenary.items) ? selectedValueSenary.items : Array.isArray(selectedValueSenary.Items) ? selectedValueSenary.Items : [],

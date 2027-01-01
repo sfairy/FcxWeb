@@ -156,10 +156,10 @@ func (currentAlarmNoticeParams alarmNoticeParams) toTemplateParams() map[string]
 
 // noticeEnabled 判定通知参数中的 enabled 开关。
 func noticeEnabled(requestParams map[string]interface{}) bool {
-	for _, textValue := range []string{"enabled", "enable", "is_enable"} {
-		if enabledItem, ok := requestParams[textValue]; ok {
-			if operationSucceeded, ok := enabledItem.(bool); ok {
-				return operationSucceeded
+	for _, textContent := range []string{"enabled", "enable", "is_enable"} {
+		if enabledItem, ok := requestParams[textContent]; ok {
+			if operationOK, ok := enabledItem.(bool); ok {
+				return operationOK
 			}
 		}
 	}
@@ -296,12 +296,12 @@ func nowTime() time.Time { return time.Now() }
 // 无有效区间描述时按“值偏离默认值”保守处理为不报警（交由触发器层判定）。
 func alarmPointTriggered(rd *models.DeviceRealData) bool {
 	rangeRe := regexp.MustCompile(`\[(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\]`)
-	textValue := rangeRe.FindStringSubmatch(rd.AlarmMessage)
-	if textValue == nil {
+	textContent := rangeRe.FindStringSubmatch(rd.AlarmMessage)
+	if textContent == nil {
 		return false
 	}
-	low, triggeredError := strconv.ParseFloat(textValue[1], 64)
-	high, currentTriggeredError := strconv.ParseFloat(textValue[2], 64)
+	low, triggeredError := strconv.ParseFloat(textContent[1], 64)
+	high, currentTriggeredError := strconv.ParseFloat(textContent[2], 64)
 	triggeredValue, previousTriggeredError := strconv.ParseFloat(strings.TrimSpace(rd.Value), 64)
 	if triggeredError != nil || currentTriggeredError != nil || previousTriggeredError != nil {
 		return false

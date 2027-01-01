@@ -164,8 +164,8 @@ func TestDeviceConnection(addr string) error {
 }
 
 // TriggerRealDataType 按点触发类型把一次读取结果写入实时数据总线。
-func TriggerRealDataType(deviceUUID, pointUUID, textValue string, numeric float64) {
-	common.SetRealPoint(deviceUUID, pointUUID, textValue, numeric, common.QualityGood, time.Now(), true, finsGatherInterval)
+func TriggerRealDataType(deviceUUID, pointUUID, textContent string, numeric float64) {
+	common.SetRealPoint(deviceUUID, pointUUID, textContent, numeric, common.QualityGood, time.Now(), true, finsGatherInterval)
 }
 
 // applyFinsReadFailure 记一次读失败并在超过阈值时置设备离线。
@@ -191,10 +191,10 @@ func buildMemoryAreaRead(sid byte, area byte, wordAddr, words int) []byte {
 }
 
 // buildMemoryAreaWrite 组装内存区写入命令（含写数据区）。
-func buildMemoryAreaWrite(sid byte, area byte, wordAddr int, payloadBuffer []byte) []byte {
-	words := (len(payloadBuffer) + 1) / 2
+func buildMemoryAreaWrite(sid byte, area byte, wordAddr int, payloadBytes []byte) []byte {
+	words := (len(payloadBytes) + 1) / 2
 	out := finsWritePayload(sid, area, wordAddr, words)
-	return append(out, payloadBuffer...)
+	return append(out, payloadBytes...)
 }
 
 // buildMemoryAreaBitWrite 组装内存区位写入命令（按位改写字节后写入整字）。
@@ -230,8 +230,8 @@ func combineWords64(words []uint16, wordOrder string) int64 {
 	}
 	var out uint64
 	if normalizeWordOrder(wordOrder) == "high" {
-		for _, valueItem := range words[:4] {
-			out = out<<16 | uint64(valueItem)
+		for _, rawFieldValue := range words[:4] {
+			out = out<<16 | uint64(rawFieldValue)
 		}
 	} else {
 		// 小端字序：字本身逆序，字内大端
@@ -532,41 +532,41 @@ func publishFinsDeviceStatus(deviceUUID string, online bool, message string) {
 }
 
 // publishFinsWrite 发布一次写值结果（成功即标记在线）。
-func publishFinsWrite(deviceUUID string, operationSucceeded bool) {
-	if operationSucceeded {
+func publishFinsWrite(deviceUUID string, operationOK bool) {
+	if operationOK {
 		markFinsOnline(deviceUUID)
 	}
 }
 
 // putByte 按字节位置序把字节放入缓冲区。
-func putByte(payloadBuffer []byte, pos int, payloadData byte) []byte {
-	if pos < 0 || pos >= len(payloadBuffer) {
-		return payloadBuffer
+func putByte(payloadBytes []byte, pos int, payloadData byte) []byte {
+	if pos < 0 || pos >= len(payloadBytes) {
+		return payloadBytes
 	}
-	payloadBuffer[pos] = payloadData
-	return payloadBuffer
+	payloadBytes[pos] = payloadData
+	return payloadBytes
 }
 
 // putWords32 把 32 位值按字序写入两个字节位。
-func putWords32(payloadBuffer []byte, count int32, wordOrder string) {
-	if len(payloadBuffer) < 4 {
+func putWords32(payloadBytes []byte, count int32, wordOrder string) {
+	if len(payloadBytes) < 4 {
 		return
 	}
 	numberValue := uint32(count)
 	hi := uint16(numberValue >> 16)
 	lo := uint16(numberValue)
 	if normalizeWordOrder(wordOrder) == "high" {
-		binary.BigEndian.PutUint16(payloadBuffer, hi)
-		binary.BigEndian.PutUint16(payloadBuffer[2:], lo)
+		binary.BigEndian.PutUint16(payloadBytes, hi)
+		binary.BigEndian.PutUint16(payloadBytes[2:], lo)
 	} else {
-		binary.BigEndian.PutUint16(payloadBuffer, lo)
-		binary.BigEndian.PutUint16(payloadBuffer[2:], hi)
+		binary.BigEndian.PutUint16(payloadBytes, lo)
+		binary.BigEndian.PutUint16(payloadBytes[2:], hi)
 	}
 }
 
 // putWords64 把 64 位值按字序写入四个字节字。
-func putWords64(payloadBuffer []byte, count int64, wordOrder string) {
-	if len(payloadBuffer) < 8 {
+func putWords64(payloadBytes []byte, count int64, wordOrder string) {
+	if len(payloadBytes) < 8 {
 		return
 	}
 	numberValue := uint64(count)
@@ -575,14 +575,14 @@ func putWords64(payloadBuffer []byte, count int64, wordOrder string) {
 		itemList[0], itemList[3] = itemList[3], itemList[0]
 		itemList[1], itemList[2] = itemList[2], itemList[1]
 	}
-	for i, valueItem := range itemList {
-		binary.BigEndian.PutUint16(payloadBuffer[i*2:], valueItem)
+	for i, rawFieldValue := range itemList {
+		binary.BigEndian.PutUint16(payloadBytes[i*2:], rawFieldValue)
 	}
 }
 
 // queueFinsDerivedData 把派生数据写入实时总线。
-func queueFinsDerivedData(deviceUUID, pointUUID, textValue string, numeric float64) {
-	common.SetRealPoint(deviceUUID, pointUUID, textValue, numeric, common.QualityGood, time.Now(), true, finsGatherInterval)
+func queueFinsDerivedData(deviceUUID, pointUUID, textContent string, numeric float64) {
+	common.SetRealPoint(deviceUUID, pointUUID, textContent, numeric, common.QualityGood, time.Now(), true, finsGatherInterval)
 }
 
 // readFINSTCPFrame 从 TCP 连接读取一帧 FINS（经 Host Node 头拆帧）。
@@ -628,16 +628,16 @@ func runFinsDevice(deviceKey, addr string, points []finsPoint, done <-chan struc
 			continue
 		}
 		attempt = 0
-		operationSucceeded := true
+		operationOK := true
 		for _, deviceValue := range points {
 			numberValue, err := readPointValue(client, deviceValue)
 			if err != nil {
-				operationSucceeded = false
+				operationOK = false
 				break
 			}
 			queueFinsDerivedData(deviceValue.DeviceUUID, deviceValue.PointUUID, numberValue, parseFloatOrZero(numberValue))
 		}
-		if operationSucceeded {
+		if operationOK {
 			markFinsOnline(deviceKey)
 		} else {
 			applyFinsReadFailure(deviceKey)
@@ -731,10 +731,10 @@ func wordsForTypeWithLength(dataType string, strLen int) int {
 }
 
 // writeFull 完整写出缓冲区（写完为止）。
-func writeFull(conn net.Conn, payloadBuffer []byte) error {
+func writeFull(conn net.Conn, payloadBytes []byte) error {
 	written := 0
-	for written < len(payloadBuffer) {
-		fullValue, err := conn.Write(payloadBuffer[written:])
+	for written < len(payloadBytes) {
+		fullValue, err := conn.Write(payloadBytes[written:])
 		written += fullValue
 		if err != nil {
 			return err
@@ -798,8 +798,8 @@ func (client *Client) ReadTag(tag string) (string, error) {
 	if client == nil {
 		return "", errFinsClientClosed
 	}
-	area, offset, operationSucceeded := parseFinsTag(tag)
-	if !operationSucceeded {
+	area, offset, operationOK := parseFinsTag(tag)
+	if !operationOK {
 		return "", errFinsArgs
 	}
 	raw, err := readFinsWords(client.tcp, area, offset, 1)
@@ -829,15 +829,15 @@ func (client *Client) ReadBits(area byte, offset, bits int) ([]bool, error) {
 }
 
 // WriteTag 按标签写入一个值（标签格式 AREA:offset）。
-func (client *Client) WriteTag(tag string, textValue string) error {
+func (client *Client) WriteTag(tag string, textContent string) error {
 	if client == nil {
 		return errFinsClientClosed
 	}
-	area, offset, operationSucceeded := parseFinsTag(tag)
-	if !operationSucceeded {
+	area, offset, operationOK := parseFinsTag(tag)
+	if !operationOK {
 		return errFinsArgs
 	}
-	number, err := strconv.ParseInt(strings.TrimSpace(textValue), 10, 64)
+	number, err := strconv.ParseInt(strings.TrimSpace(textContent), 10, 64)
 	if err != nil {
 		return err
 	}
@@ -847,11 +847,11 @@ func (client *Client) WriteTag(tag string, textValue string) error {
 }
 
 // WriteWords 向指定内存区写入若干字。
-func (client *Client) WriteWords(area byte, offset int, payloadBuffer []byte) error {
+func (client *Client) WriteWords(area byte, offset int, payloadBytes []byte) error {
 	if client == nil {
 		return errFinsClientClosed
 	}
-	return writeFinsWords(client.tcp, area, offset, payloadBuffer)
+	return writeFinsWords(client.tcp, area, offset, payloadBytes)
 }
 
 // WriteBits 向指定内存区位写入若干位。

@@ -542,8 +542,8 @@ exportName.value = "";
 json_fields_cn.value = {
   "记录时间": {
     field: "MainTime",
-    callback: function (currentValue?: DynamicValue) {
-      return dateUtils.formatDateTimeValue(currentValue, "yyyy-MM-dd hh:mm:ss");
+    callback: function (currentFieldValue?: DynamicValue) {
+      return dateUtils.formatDateTimeValue(currentFieldValue, "yyyy-MM-dd hh:mm:ss");
     }
   }
 };

@@ -17,8 +17,8 @@ function isFiniteResult(itemValue?: DynamicValue, ..._extraArgs: DynamicValue[])
   return Number.isFinite(numericValue) ? Math.min(Math.max(Math.floor(numericValue), 1), 1000) : selectedValue;
 }
 function stringResultSecondary(getFullYearValue?: DynamicValue) {
-  var handleAction: DynamicValue = function (currentValue?: DynamicValue) {
-    return String(currentValue).padStart(2, "0");
+  var handleAction: DynamicValue = function (currentFieldValue?: DynamicValue) {
+    return String(currentFieldValue).padStart(2, "0");
   };
   return "".concat(getFullYearValue.getFullYear(), "-").concat(handleAction(getFullYearValue.getMonth() + 1), "-").concat(handleAction(getFullYearValue.getDate()), " ").concat(handleAction(getFullYearValue.getHours()), ":").concat(handleAction(getFullYearValue.getMinutes()), ":").concat(handleAction(getFullYearValue.getSeconds()));
 }
@@ -143,7 +143,7 @@ function buildChartRangeParams(inputValue?: DynamicValue, ..._extraArgs: Dynamic
   return selectedValueAuxiliary && (computedValueQuinary.timeZone = String(selectedValueAuxiliary).trim()), Number(selectedValueSenary.sampleIntervalSeconds) > 0 && (computedValueQuinary.sampleIntervalSeconds = Math.floor(Number(selectedValueSenary.sampleIntervalSeconds))), selectedValueSenary.aggregate && "none" !== selectedValueSenary.aggregate && (computedValueQuinary.aggregate = selectedValueSenary.aggregate, computedValueQuinary.groupBy = selectedValueSenary.groupBy || "none", computedValueQuinary.aggregateField = selectedValueSenary.aggregateField || "dataValue"), String(inputValue).startsWith("external:") && (computedValueQuinary.table = selectedValueSenary.externalTable || "", computedValueQuinary.sql = selectedValueSenary.externalSql || "", computedValueQuinary.columns = Array.isArray(selectedValueSenary.externalColumns) ? selectedValueSenary.externalColumns : [], computedValueQuinary.deviceColumn = selectedValueSenary.externalDeviceColumn || "", computedValueQuinary.dataColumn = selectedValueSenary.externalDataColumn || "", computedValueQuinary.timeColumn = selectedValueSenary.externalTimeColumn || ""), computedValueQuinary;
 }
 function createChartRangeSelection(..._extraArgs: DynamicValue[]) {
-  var currentValueSecondary: DynamicValue,
+  var currentFieldValueSecondary: DynamicValue,
     selectedValueAlternate: DynamicValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
     selectedValueBackup: DynamicValue = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
     selectedValueCached: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -151,7 +151,7 @@ function createChartRangeSelection(..._extraArgs: DynamicValue[]) {
     computedValueSeptenary: DynamicValue = createIterator(selectedValueBackup || []);
   try {
     var handleActionSecondary: DynamicValue = function () {
-      var fieldValue: DynamicValue = currentValueSecondary.value,
+      var fieldValue: DynamicValue = currentFieldValueSecondary.value,
         nameValue: DynamicValue = fieldValue.name;
       if (!nameValue) return 0;
       var selectedValueCandidate: DynamicValue = Object.prototype.hasOwnProperty.call(selectedValueCached, nameValue) ? selectedValueCached[nameValue] : void 0 !== fieldValue.defaultValue ? fieldValue.defaultValue : fieldValue.default;
@@ -181,9 +181,9 @@ function createChartRangeSelection(..._extraArgs: DynamicValue[]) {
       }
       computedValueSenary[nameValue] = selectedValueCandidate;
     };
-    for (computedValueSeptenary.s(); !(currentValueSecondary = computedValueSeptenary.n()).done;) handleActionSecondary();
-  } catch (currentValueTertiary: DynamicValue) {
-    computedValueSeptenary.e(currentValueTertiary);
+    for (computedValueSeptenary.s(); !(currentFieldValueSecondary = computedValueSeptenary.n()).done;) handleActionSecondary();
+  } catch (currentFieldValueTertiary: DynamicValue) {
+    computedValueSeptenary.e(currentFieldValueTertiary);
   } finally {
     computedValueSeptenary.f();
   }

@@ -96,7 +96,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
       componentInstanceQuaternary.mqtt.certPath = responseSecondary.data.result.certPath;
       componentInstanceQuaternary.mqtt.SubscribeTopic = responseSecondary.data.result.SubscribeTopic;
       componentInstanceQuaternary.mqtt.PublishTopic = responseSecondary.data.result.PublishTopic;
-    }).catch(function (currentValue?: Value) {
+    }).catch(function (currentFieldValue?: Value) {
       componentInstanceQuaternary.messageShowLoad = false;
       __message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
     });
@@ -304,39 +304,39 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     });
   }
   function SaveSystemGB28181() {
-    var componentInstanceCached = __state,
+    var cachedComponentState = __state,
       enableRecordSecondary: Record<string, Value> = {
-        enable: componentInstanceCached.gb28181.enable,
-        localSipPort: parseInt(componentInstanceCached.gb28181.localSipPort),
-        serverID: componentInstanceCached.gb28181.serverID,
-        realm: componentInstanceCached.gb28181.realm,
-        serverAddr: componentInstanceCached.gb28181.serverAddr,
-        userName: componentInstanceCached.gb28181.userName,
-        password: componentInstanceCached.gb28181.password,
-        regExpire: parseInt(componentInstanceCached.gb28181.regExpire),
-        keepaliveInterval: parseInt(componentInstanceCached.gb28181.keepaliveInterval),
-        maxKeepaliveRetry: parseInt(componentInstanceCached.gb28181.maxKeepaliveRetry),
-        transport: componentInstanceCached.gb28181.transport,
-        name: componentInstanceCached.gb28181.name,
-        manufacturer: componentInstanceCached.gb28181.manufacturer,
-        model: componentInstanceCached.gb28181.model,
-        gbId: componentInstanceCached.gb28181.gbId,
-        codePrefix: componentInstanceCached.gb28181.codePrefix,
-        publicIp: componentInstanceCached.gb28181.publicIp,
-        rtpPayloadType: parseInt(componentInstanceCached.gb28181.rtpPayloadType),
-        owner: componentInstanceCached.gb28181.owner,
-        civilCode: componentInstanceCached.gb28181.civilCode,
-        address: componentInstanceCached.gb28181.address
+        enable: cachedComponentState.gb28181.enable,
+        localSipPort: parseInt(cachedComponentState.gb28181.localSipPort),
+        serverID: cachedComponentState.gb28181.serverID,
+        realm: cachedComponentState.gb28181.realm,
+        serverAddr: cachedComponentState.gb28181.serverAddr,
+        userName: cachedComponentState.gb28181.userName,
+        password: cachedComponentState.gb28181.password,
+        regExpire: parseInt(cachedComponentState.gb28181.regExpire),
+        keepaliveInterval: parseInt(cachedComponentState.gb28181.keepaliveInterval),
+        maxKeepaliveRetry: parseInt(cachedComponentState.gb28181.maxKeepaliveRetry),
+        transport: cachedComponentState.gb28181.transport,
+        name: cachedComponentState.gb28181.name,
+        manufacturer: cachedComponentState.gb28181.manufacturer,
+        model: cachedComponentState.gb28181.model,
+        gbId: cachedComponentState.gb28181.gbId,
+        codePrefix: cachedComponentState.gb28181.codePrefix,
+        publicIp: cachedComponentState.gb28181.publicIp,
+        rtpPayloadType: parseInt(cachedComponentState.gb28181.rtpPayloadType),
+        owner: cachedComponentState.gb28181.owner,
+        civilCode: cachedComponentState.gb28181.civilCode,
+        address: cachedComponentState.gb28181.address
       };
     __state.messageShowLoad = true;
     systemApi.saveGb28181Data(enableRecordSecondary).then(function (responseAlternate?: Value) {
-      if (componentInstanceCached.messageShowLoad = false, responseAlternate.data.code == 0) __message.success(componentInstanceCached.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
+      if (cachedComponentState.messageShowLoad = false, responseAlternate.data.code == 0) __message.success(cachedComponentState.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
         var selectedValue = responseAlternate.data && responseAlternate.data.result ? responseAlternate.data.result : "";
-        __message.error(selectedValue || componentInstanceCached.$t("NetWork.SystemNetwork.SaveFailed"), 5);
+        __message.error(selectedValue || cachedComponentState.$t("NetWork.SystemNetwork.SaveFailed"), 5);
       }
     }).catch(function (fieldValueQuaternary?: Value) {
-      componentInstanceCached.messageShowLoad = false;
-      __message.error(componentInstanceCached.$t("loginPage.serverError"), 3);
+      cachedComponentState.messageShowLoad = false;
+      __message.error(cachedComponentState.$t("loginPage.serverError"), 3);
     });
   }
   function SaveSysTime() {

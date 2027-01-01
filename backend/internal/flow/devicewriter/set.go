@@ -308,7 +308,7 @@ func (engine *Engine) passivePointFeedback(ctx context.Context, protocol string,
 	}
 	deadline := time.Now().Add(engine.feedbackTimeout)
 	for {
-		if feedbackValue, operationSucceeded, err := read(ctx, protocol, currentSetTarget.DeviceKey, fbKey); err == nil && operationSucceeded {
+		if feedbackValue, operationOK, err := read(ctx, protocol, currentSetTarget.DeviceKey, fbKey); err == nil && operationOK {
 			if valuesMatch(currentSetTarget.Value, feedbackValue, "") {
 				return feedbackValue, true
 			}
@@ -327,31 +327,31 @@ func (engine *Engine) passivePointFeedback(ctx context.Context, protocol string,
 
 // setLocal 写成功后同步本地：更新最近写入缓存，并把回写值同步到
 // 静态数据（同名点位默认值），保证离线读回显一致。
-func (engine *Engine) setLocal(currentSetTarget setTarget, textValue string) {
+func (engine *Engine) setLocal(currentSetTarget setTarget, textContent string) {
 	// 复用 Writer 的本地缓存语义：以默认 Writer 记录最近写入
 	// 最近写入缓存记录在默认写入器上，供离线回显
-	defaultWriter.Write(currentSetTarget.DeviceKey, currentSetTarget.PointKey, textValue)
+	defaultWriter.Write(currentSetTarget.DeviceKey, currentSetTarget.PointKey, textContent)
 
 	// 静态数据同步（有项目上下文才落库）
 	if currentSetTarget.ProjectUUID != "" {
-		go engine.updateStaticData(currentSetTarget.DeviceKey, currentSetTarget.PointKey, textValue, currentSetTarget.ProjectUUID)
+		go engine.updateStaticData(currentSetTarget.DeviceKey, currentSetTarget.PointKey, textContent, currentSetTarget.ProjectUUID)
 	}
 }
 
 // updateStaticData 将回写值同步到静态数据表：按项目查询同名点位，
 // 更新其默认值，使「下次上电/重连后的初始值」与最近写入一致。
-func (engine *Engine) updateStaticData(deviceKey, pointKey, textValue, projectUUID string) {
+func (engine *Engine) updateStaticData(deviceKey, pointKey, textContent, projectUUID string) {
 	lookup := engine.deps.Lookup
 	if lookup == nil {
 		return
 	}
 	// 元数据层暴露静态数据更新回调（装配层注入 devicerepo.StaticDataEdit）
 	staticUpdate := staticDataUpdater
-	staticUpdate(pointKey, textValue, projectUUID)
+	staticUpdate(pointKey, textContent, projectUUID)
 }
 
 // staticDataUpdater 静态数据更新回调（由装配层注入，避免直接依赖 gorm）。
-var staticDataUpdater = func(pointKey, textValue, projectUUID string) {}
+var staticDataUpdater = func(pointKey, textContent, projectUUID string) {}
 
 // SetStaticDataUpdater 注入静态数据同步实现（装配层调用）。
 func SetStaticDataUpdater(callbackFunc func(pointKey, value, projectUUID string)) {
@@ -385,14 +385,14 @@ func (engine *Engine) now() time.Time {
 
 // classifyWriteResult 依写入是否成功与回执归类结果码。
 // 超时/取消归类为未确认（unverified），明确错误归类失败，拒绝归类 rejected。
-func classifyWriteResult(operationSucceeded bool, receipt writeReceipt, err error) string {
+func classifyWriteResult(operationOK bool, receipt writeReceipt, err error) string {
 	if err != nil {
 		if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
 			return resultUnverified
 		}
 		return resultFailed
 	}
-	if !operationSucceeded {
+	if !operationOK {
 		return resultRejected
 	}
 	return resultCode(receipt)
@@ -427,14 +427,14 @@ func decodeWriteReceipt(raw string) writeReceipt {
 }
 
 // anyString 任意 JSON 标量转字符串。
-func anyString(valueItem interface{}) string {
-	switch currentValueItem := valueItem.(type) {
+func anyString(rawFieldValue interface{}) string {
+	switch currentFieldValueItem := rawFieldValue.(type) {
 	case string:
-		return currentValueItem
+		return currentFieldValueItem
 	case float64:
-		return strconv.FormatFloat(currentValueItem, 'f', -1, 64)
+		return strconv.FormatFloat(currentFieldValueItem, 'f', -1, 64)
 	case bool:
-		if currentValueItem {
+		if currentFieldValueItem {
 			return "1"
 		}
 		return "0"
@@ -458,8 +458,8 @@ func isPolledDevice(lookup PointLookup, deviceKey string) bool {
 
 // normalizeAlarmValue 写值归一化：布尔串归一为 1/0，数值串压缩尾零，
 // 其余原样返回（trim）。用于报警联动与协议下发前的统一形态。
-func normalizeAlarmValue(textValue string) string {
-	text := strings.TrimSpace(textValue)
+func normalizeAlarmValue(textContent string) string {
+	text := strings.TrimSpace(textContent)
 	switch strings.ToLower(text) {
 	case "true", "on", "open", "yes":
 		return "1"
@@ -473,8 +473,8 @@ func normalizeAlarmValue(textValue string) string {
 }
 
 // valueKind 判定值形态：bool/number/string。
-func valueKind(textValue string) string {
-	text := strings.TrimSpace(strings.ToLower(textValue))
+func valueKind(textContent string) string {
+	text := strings.TrimSpace(strings.ToLower(textContent))
 	switch text {
 	case "true", "false", "on", "off", "1", "0":
 		return "bool"
@@ -487,8 +487,8 @@ func valueKind(textValue string) string {
 
 // triggerDataType 由值形态推断流程数据类型标签：
 // 布尔/数值视为 control，其余视为 string（供协议层做类型转换）。
-func triggerDataType(textValue string) string {
-	switch valueKind(textValue) {
+func triggerDataType(textContent string) string {
+	switch valueKind(textContent) {
 	case "bool", "number":
 		return "control"
 	default:

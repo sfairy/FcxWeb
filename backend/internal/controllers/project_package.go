@@ -236,8 +236,8 @@ func importProjectPackageProjectUsers(projectUuid string, queryRows []map[string
 		if username == "" || username == "<nil>" {
 			continue
 		}
-		operationSucceeded, err := service.CheckProjectUsername(username, projectUuid)
-		if err == nil && operationSucceeded {
+		operationOK, err := service.CheckProjectUsername(username, projectUuid)
+		if err == nil && operationOK {
 			addProjectPackageWarning(warnings, "项目用户 %s 已存在，跳过", username)
 			continue
 		}
@@ -332,8 +332,8 @@ func sameProjectPackageRole(mapping, currentMapping map[string]interface{}) bool
 }
 
 // saveUploadedProjectPackage 保存上传的项目包文件到包目录，返回保存路径
-func saveUploadedProjectPackage(filename string, payloadBuffer []byte) (string, error) {
-	if len(payloadBuffer) == 0 {
+func saveUploadedProjectPackage(filename string, payloadBytes []byte) (string, error) {
+	if len(payloadBytes) == 0 {
 		return "", errors.New("上传内容为空")
 	}
 	base := filepath.Base(filename)
@@ -345,7 +345,7 @@ func saveUploadedProjectPackage(filename string, payloadBuffer []byte) (string, 
 	}
 	packageName := fmt.Sprintf("%s_%s", strings.TrimSuffix(base, filepath.Ext(base)), service.RandString(6))
 	path := filepath.Join(projectPackageDir, packageName+filepath.Ext(base))
-	if err := os.WriteFile(path, payloadBuffer, 0o644); err != nil {
+	if err := os.WriteFile(path, payloadBytes, 0o644); err != nil {
 		return "", err
 	}
 	return path, nil

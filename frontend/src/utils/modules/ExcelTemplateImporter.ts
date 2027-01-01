@@ -12,8 +12,8 @@ var excelTemplateImporterModule: Record<string, DynamicValue> = {
 };
 function stringResult(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   var selectedValue = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : new Date(),
-    handleAction = function (this: DynamicValue, currentValue?: DynamicValue) {
-      return String(currentValue).padStart(2, "0");
+    handleAction = function (this: DynamicValue, currentFieldValue?: DynamicValue) {
+      return String(currentFieldValue).padStart(2, "0");
     };
   return "".concat(selectedValue.getFullYear(), "-").concat(handleAction(selectedValue.getMonth() + 1), "-").concat(handleAction(selectedValue.getDate()));
 }
@@ -163,10 +163,10 @@ function btoaResult(this: DynamicValue, recordItemSecondary?: DynamicValue, getI
     } : {}));
     numericValueSecondary = Math.max(numericValueSecondary, numericValueTertiary);
   }
-  var itemListSecondary: DynamicValue[] = [];
+  var secondaryUuidList: DynamicValue[] = [];
   Object.keys(recordItemSecondary._merges || {}).forEach(function (this: DynamicValue, entryItemTertiary?: DynamicValue) {
     var modelValue = recordItemSecondary._merges[entryItemTertiary].model;
-    itemListSecondary.push({
+    secondaryUuidList.push({
       startRow: modelValue.top - 1,
       startColumn: modelValue.left - 1,
       endRow: modelValue.bottom - 1,
@@ -181,8 +181,8 @@ function btoaResult(this: DynamicValue, recordItemSecondary?: DynamicValue, getI
     var getImageValueSecondary = getImageValue.getImage(Number(entryItemQuaternary.imageId)),
       selectedValueQuinary = getImageValueSecondary && getImageValueSecondary.buffer,
       selectedValueSenary = getImageValueSecondary && getImageValueSecondary.base64 ? getImageValueSecondary.base64.replace(/^data:image\/[^;]+;base64,/i, "") : selectedValueQuinary ? function (this: DynamicValue, resultValue?: DynamicValue) {
-        for (var selectedValueOctonary = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textValue = "", numericValueQuaternary = 0; numericValueQuaternary < selectedValueOctonary.length; numericValueQuaternary += 8192) textValue += String.fromCharCode.apply(String, toArray(selectedValueOctonary.subarray(numericValueQuaternary, numericValueQuaternary + 8192)));
-        return btoa(textValue);
+        for (var selectedValueOctonary = resultValue instanceof Uint8Array ? resultValue : new Uint8Array(resultValue), textPayload = "", numericValueQuaternary = 0; numericValueQuaternary < selectedValueOctonary.length; numericValueQuaternary += 8192) textPayload += String.fromCharCode.apply(String, toArray(selectedValueOctonary.subarray(numericValueQuaternary, numericValueQuaternary + 8192)));
+        return btoa(textPayload);
       }(selectedValueQuinary) : "";
     if (selectedValueSenary && getImageValueSecondary.extension && entryItemQuaternary.range && entryItemQuaternary.range.tl) {
       var tlValue = entryItemQuaternary.range.tl,
@@ -223,7 +223,7 @@ function btoaResult(this: DynamicValue, recordItemSecondary?: DynamicValue, getI
       scrollLeft: 0,
       defaultColumnWidth: recordItemSecondary.properties.defaultColWidth ? Math.round(7 * recordItemSecondary.properties.defaultColWidth) : 120,
       defaultRowHeight: recordItemSecondary.properties.defaultRowHeight ? 4 * recordItemSecondary.properties.defaultRowHeight / 3 : 28,
-      mergeData: itemListSecondary,
+      mergeData: secondaryUuidList,
       cellData: resultRecordSecondary,
       rowData: resultRecordTertiary,
       columnData: resultRecordQuaternary,
@@ -245,7 +245,7 @@ function importExcelTemplate(this: DynamicValue, cellValue?: DynamicValue, rowVa
 }
 var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return aResult = runTask(getTaskRuntime().mark(function resolveValueSecondary(this: DynamicValue, recordItem?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
-    var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue;
+    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue, currentFieldValueSeptenary: DynamicValue, currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue, currentFieldValueDenary: DynamicValue, currentFieldValueAuxiliary: DynamicValue, currentFieldValueAlternate: DynamicValue, currentFieldValueBackup: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -259,22 +259,22 @@ var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicVa
             return exceljsModule;
           });
         case 4:
-          return localValue = prevValue.sent, currentValueSecondary = localValue.default || localValue, currentValueTertiary = new currentValueSecondary.Workbook(), prevValue.t0 = currentValueTertiary.xlsx, prevValue.next = 10, recordItem.arrayBuffer();
+          return localValue = prevValue.sent, currentFieldValueSecondary = localValue.default || localValue, currentFieldValueTertiary = new currentFieldValueSecondary.Workbook(), prevValue.t0 = currentFieldValueTertiary.xlsx, prevValue.next = 10, recordItem.arrayBuffer();
         case 10:
           return prevValue.t1 = prevValue.sent, prevValue.next = 13, prevValue.t0.load.call(prevValue.t0, prevValue.t1);
         case 13:
-          if (currentValueTertiary.worksheets.length) {
+          if (currentFieldValueTertiary.worksheets.length) {
             prevValue.next = 15;
             break;
           }
           throw new Error("Excel 文件中没有工作表");
         case 15:
-          if (currentValueQuaternary = {}, currentValueQuinary = [], currentValueSenary = {}, currentValueSeptenary = new Map(), currentValueOctonary = [], currentValueTertiary.worksheets.forEach(function (this: DynamicValue, entryItemQuinary?: DynamicValue, itemIndexQuinary?: DynamicValue) {
-            var computedValueOctonary = btoaResult(entryItemQuinary, currentValueTertiary, itemIndexQuinary, currentValueSenary, currentValueSeptenary);
-            currentValueQuaternary[computedValueOctonary.sheetId] = computedValueOctonary.sheet;
-            currentValueQuinary.push(computedValueOctonary.sheetId);
-            currentValueOctonary.push.apply(currentValueOctonary, toArray(computedValueOctonary.images));
-          }), !(currentValueOctonary.reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
+          if (currentFieldValueQuaternary = {}, currentFieldValueQuinary = [], currentFieldValueSenary = {}, currentFieldValueSeptenary = new Map(), currentFieldValueOctonary = [], currentFieldValueTertiary.worksheets.forEach(function (this: DynamicValue, entryItemQuinary?: DynamicValue, itemIndexQuinary?: DynamicValue) {
+            var computedValueOctonary = btoaResult(entryItemQuinary, currentFieldValueTertiary, itemIndexQuinary, currentFieldValueSenary, currentFieldValueSeptenary);
+            currentFieldValueQuaternary[computedValueOctonary.sheetId] = computedValueOctonary.sheet;
+            currentFieldValueQuinary.push(computedValueOctonary.sheetId);
+            currentFieldValueOctonary.push.apply(currentFieldValueOctonary, toArray(computedValueOctonary.images));
+          }), !(currentFieldValueOctonary.reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
             return accumulator + String(currentItem.dataUrl || "").length;
           }, 0) > 7340032)) {
             prevValue.next = 24;
@@ -282,14 +282,14 @@ var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicVa
           }
           throw new Error("Excel 模板中的图片总大小超过 7 MB");
         case 24:
-          return currentValueNonary = currentValueQuaternary[currentValueQuinary[0]], currentValueDenary = Math.min(Math.max(Object.keys(currentValueNonary.cellData).length - 1, 1), 2), currentValueAuxiliary = currentValueTertiary.worksheets[0], currentValueAlternate = ({
+          return currentFieldValueNonary = currentFieldValueQuaternary[currentFieldValueQuinary[0]], currentFieldValueDenary = Math.min(Math.max(Object.keys(currentFieldValueNonary.cellData).length - 1, 1), 2), currentFieldValueAuxiliary = currentFieldValueTertiary.worksheets[0], currentFieldValueAlternate = ({
             1: "Letter",
             66: "A2",
             8: "A3",
             9: "A4",
             11: "A5",
             70: "A6"
-          } as Record<string, DynamicValue>)[Number(currentValueAuxiliary.pageSetup && currentValueAuxiliary.pageSetup.paperSize)] || "A4", currentValueBackup = currentValueAuxiliary.headerFooter || {}, prevValue.abrupt("return", {
+          } as Record<string, DynamicValue>)[Number(currentFieldValueAuxiliary.pageSetup && currentFieldValueAuxiliary.pageSetup.paperSize)] || "A4", currentFieldValueBackup = currentFieldValueAuxiliary.headerFooter || {}, prevValue.abrupt("return", {
             version: 3,
             editor: "univer",
             dataset: "history",
@@ -300,28 +300,28 @@ var aResult: DynamicValue = function (this: DynamicValue, _extraArg1?: DynamicVa
               limit: 200
             },
             print: {
-              paperSize: currentValueAlternate,
-              orientation: currentValueAuxiliary.pageSetup && "portrait" === currentValueAuxiliary.pageSetup.orientation ? "portrait" : "landscape",
-              repeatHeader: Boolean(currentValueAuxiliary.pageSetup && currentValueAuxiliary.pageSetup.printTitlesRow),
-              repeatHeaderRows: currentValueAuxiliary.pageSetup && currentValueAuxiliary.pageSetup.printTitlesRow || "",
+              paperSize: currentFieldValueAlternate,
+              orientation: currentFieldValueAuxiliary.pageSetup && "portrait" === currentFieldValueAuxiliary.pageSetup.orientation ? "portrait" : "landscape",
+              repeatHeader: Boolean(currentFieldValueAuxiliary.pageSetup && currentFieldValueAuxiliary.pageSetup.printTitlesRow),
+              repeatHeaderRows: currentFieldValueAuxiliary.pageSetup && currentFieldValueAuxiliary.pageSetup.printTitlesRow || "",
               rowsPerPage: 0,
-              headerText: currentValueBackup.oddHeader || "",
-              footerText: currentValueBackup.oddFooter || ""
+              headerText: currentFieldValueBackup.oddHeader || "",
+              footerText: currentFieldValueBackup.oddFooter || ""
             },
             bindings: {
-              detailRow: currentValueDenary,
+              detailRow: currentFieldValueDenary,
               fields: []
             },
             charts: [],
-            images: currentValueOctonary,
+            images: currentFieldValueOctonary,
             workbook: {
               id: "import-".concat(Date.now()),
               name: itemIndexQuaternary || recordItem.name.replace(/\.(xlsx|xls)$/i, ""),
               appVersion: "1.0.2",
               locale: "zhCN",
-              styles: currentValueSenary,
-              sheetOrder: currentValueQuinary,
-              sheets: currentValueQuaternary
+              styles: currentFieldValueSenary,
+              sheetOrder: currentFieldValueQuinary,
+              sheets: currentFieldValueQuaternary
             }
           });
         case 31:

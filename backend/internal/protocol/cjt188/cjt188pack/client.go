@@ -196,8 +196,8 @@ func (currentClient *client) ReadRawFrame() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	frame, _, operationSucceeded := findCjt188Frame(readBuffer[:frameValue])
-	if !operationSucceeded {
+	frame, _, operationOK := findCjt188Frame(readBuffer[:frameValue])
+	if !operationOK {
 		return nil, errors.New("cjt188: incomplete frame")
 	}
 	return frame, nil

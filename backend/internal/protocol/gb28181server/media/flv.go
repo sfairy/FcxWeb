@@ -76,7 +76,7 @@ func (fw *FLVWriter) SetEnhanced(aac, hevc bool) {
 
 // WriteFrame 写入一帧 ES 数据。isVideo 区分音频/视频 tag，codec 为
 // ES codec id（0x09=H264、0x0C=H265、0x0A=AAC、0x87=G711A...），tsMs 毫秒时间戳。
-func (fw *FLVWriter) WriteFrame(isVideo bool, codec byte, payloadBuffer []byte, tsMs uint32) error {
+func (fw *FLVWriter) WriteFrame(isVideo bool, codec byte, payloadBytes []byte, tsMs uint32) error {
 	fw.mu.Lock()
 	defer fw.mu.Unlock()
 	if fw.err != nil {
@@ -86,9 +86,9 @@ func (fw *FLVWriter) WriteFrame(isVideo bool, codec byte, payloadBuffer []byte, 
 		return err
 	}
 	if isVideo {
-		return fw.writeVideoLocked(codec, payloadBuffer, tsMs)
+		return fw.writeVideoLocked(codec, payloadBytes, tsMs)
 	}
-	return fw.writeAudioLocked(codec, payloadBuffer)
+	return fw.writeAudioLocked(codec, payloadBytes)
 }
 
 // writeTag 组装并写出一个 FLV tag（tag header + body + PreviousTagSize）。
@@ -117,12 +117,12 @@ func (fw *FLVWriter) writeTag(tagType byte, ts uint32, body []byte) error {
 
 // writeVideoLocked 写视频 tag：H264 使用 AVC sequence header（SPS/PPS），
 // H265 使用 FLV 扩展（enhanced-RTMP codec id 12/HEVCDecoderConfigurationRecord）。
-func (fw *FLVWriter) writeVideoLocked(codec byte, payloadBuffer []byte, tsMs uint32) error {
+func (fw *FLVWriter) writeVideoLocked(codec byte, payloadBytes []byte, tsMs uint32) error {
 	var seq []byte
 	var err error
 	switch codec {
 	case 0x09, 0x0C:
-		seq, err = buildAVCSequence(payloadBuffer)
+		seq, err = buildAVCSequence(payloadBytes)
 	default:
 		return fmt.Errorf("media: unsupported video codec 0x%02x", codec)
 	}
@@ -137,26 +137,26 @@ func (fw *FLVWriter) writeVideoLocked(codec byte, payloadBuffer []byte, tsMs uin
 }
 
 // writeAudioLocked 写音频 tag：AAC raw 或 G711 透传。
-func (fw *FLVWriter) writeAudioLocked(codec byte, payloadBuffer []byte) error {
-	body := make([]byte, 0, len(payloadBuffer)+2)
+func (fw *FLVWriter) writeAudioLocked(codec byte, payloadBytes []byte) error {
+	body := make([]byte, 0, len(payloadBytes)+2)
 	switch codec {
 	case 0x0A: // AAC raw
 		body = append(body, 0xAF, 0x01) // soundFormat=10 AAC
 	default:
 		body = append(body, 0x87, 0x01) // soundFormat=8 pcmAlaw 透传
 	}
-	body = append(body, payloadBuffer...)
+	body = append(body, payloadBytes...)
 	return fw.writeTag(flvTagAudio, 0, body)
 }
 
 // writeVideo 写视频 tag（导出包装，供外部复用）。
-func (fw *FLVWriter) writeVideo(codec byte, payloadBuffer []byte, tsMs uint32) error {
+func (fw *FLVWriter) writeVideo(codec byte, payloadBytes []byte, tsMs uint32) error {
 	fw.mu.Lock()
 	defer fw.mu.Unlock()
 	if err := fw.writeHeaderLocked(); err != nil {
 		return err
 	}
-	return fw.writeVideoLocked(codec, payloadBuffer, tsMs)
+	return fw.writeVideoLocked(codec, payloadBytes, tsMs)
 }
 
 // buildAVCSequence 将 Annex-B IDR 帧转换成 AVCDecoderConfigurationRecord (SPS/PPS)。
@@ -231,41 +231,41 @@ func buildHEVCSequence(annexb []byte) ([]byte, error) {
 }
 
 // splitAnnexB 按 00 00 01 / 00 00 00 01 起始码切分 Annex-B 流为 NALU 列表。
-func splitAnnexB(payloadBuffer []byte) [][]byte {
+func splitAnnexB(payloadBytes []byte) [][]byte {
 	var out [][]byte
 	i := 0
 	start := -1
-	for i < len(payloadBuffer) {
-		annexValue, ok := findStartCode(payloadBuffer[i:])
+	for i < len(payloadBytes) {
+		annexValue, ok := findStartCode(payloadBytes[i:])
 		if !ok {
 			break
 		}
 		if start >= 0 {
-			out = append(out, payloadBuffer[start:i])
+			out = append(out, payloadBytes[start:i])
 		}
 		i += annexValue
 		start = i
 	}
-	if start >= 0 && start < len(payloadBuffer) {
-		out = append(out, payloadBuffer[start:])
+	if start >= 0 && start < len(payloadBytes) {
+		out = append(out, payloadBytes[start:])
 	}
 	return out
 }
 
 // findStartCode 返回 data 开头起始码长度（3 或 4），找不到返回 false。
-func findStartCode(payloadBuffer []byte) (int, bool) {
-	if len(payloadBuffer) >= 4 && payloadBuffer[0] == 0 && payloadBuffer[1] == 0 && payloadBuffer[2] == 0 && payloadBuffer[3] == 1 {
+func findStartCode(payloadBytes []byte) (int, bool) {
+	if len(payloadBytes) >= 4 && payloadBytes[0] == 0 && payloadBytes[1] == 0 && payloadBytes[2] == 0 && payloadBytes[3] == 1 {
 		return 4, true
 	}
-	if len(payloadBuffer) >= 3 && payloadBuffer[0] == 0 && payloadBuffer[1] == 0 && payloadBuffer[2] == 1 {
+	if len(payloadBytes) >= 3 && payloadBytes[0] == 0 && payloadBytes[1] == 0 && payloadBytes[2] == 1 {
 		return 3, true
 	}
 	return 0, false
 }
 
 // isKeyFrame 判断 H264/H265 Annex-B 帧是否包含 IDR/IRAP（关键帧）。
-func isKeyFrame(payloadBuffer []byte) bool {
-	for _, frameValue := range splitAnnexB(payloadBuffer) {
+func isKeyFrame(payloadBytes []byte) bool {
+	for _, frameValue := range splitAnnexB(payloadBytes) {
 		if len(frameValue) < 2 {
 			continue
 		}

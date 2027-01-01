@@ -275,11 +275,11 @@ func FinsModelDel(recordID interface{}) error {
 		return err
 	}
 	if finsDevicesDataModel.Type == protoDataTypeName(realTypeString) {
-		operationSucceeded, err := finsStructuredDataReferenced(finsDevicesDataModel.Uuid, finsDevicesDataModel.StringMaxLength)
+		operationOK, err := finsStructuredDataReferenced(finsDevicesDataModel.Uuid, finsDevicesDataModel.StringMaxLength)
 		if err != nil {
 			return err
 		}
-		if operationSucceeded {
+		if operationOK {
 			return fmt.Errorf("Fins: 字符串点位 %s 正被实时数据引用", finsDevicesDataModel.Uuid)
 		}
 	}

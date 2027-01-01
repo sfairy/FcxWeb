@@ -19,16 +19,16 @@ const (
 
 // TSMuxer 将 ES 帧复用成 MPEG-TS。
 type TSMuxer struct {
-	mu            sync.Mutex
-	pid           uint16
-	cc            uint8
-	pcrBase       uint64
-	pcrIncr       uint64
-	continuity    bool
-	audPID        uint16
-	payloadBuffer []byte
-	bytes         uint64
-	segStart      bool
+	mu           sync.Mutex
+	pid          uint16
+	cc           uint8
+	pcrBase      uint64
+	pcrIncr      uint64
+	continuity   bool
+	audPID       uint16
+	payloadBytes []byte
+	bytes        uint64
+	segStart     bool
 }
 
 // NewTSMuxer 创建 TS 复用器，videoPID 为视频 PES PID。
@@ -40,7 +40,7 @@ func NewTSMuxer(videoPID, audioPID uint16) *TSMuxer {
 func (tSMuxer *TSMuxer) HasData() bool {
 	tSMuxer.mu.Lock()
 	defer tSMuxer.mu.Unlock()
-	return len(tSMuxer.payloadBuffer) > 0
+	return len(tSMuxer.payloadBytes) > 0
 }
 
 // Bytes 返回已复用字节数。
@@ -55,7 +55,7 @@ func (tSMuxer *TSMuxer) Reset() {
 	tSMuxer.mu.Lock()
 	defer tSMuxer.mu.Unlock()
 	tSMuxer.cc = 0
-	tSMuxer.payloadBuffer = tSMuxer.payloadBuffer[:0]
+	tSMuxer.payloadBytes = tSMuxer.payloadBytes[:0]
 	tSMuxer.segStart = true
 }
 
@@ -97,7 +97,7 @@ func (tSMuxer *TSMuxer) WriteFrame(pSFrame PSFrame, pts uint64) error {
 			// 简单 adaptation field 前导
 			pkt[4] = 0x00
 		}
-		tSMuxer.payloadBuffer = append(tSMuxer.payloadBuffer, pkt...)
+		tSMuxer.payloadBytes = append(tSMuxer.payloadBytes, pkt...)
 		pes = pes[frameValue:]
 		first = false
 	}
@@ -140,7 +140,7 @@ func (tSMuxer *TSMuxer) emitTS(pid uint16, payload []byte) {
 	pkt[3] = 0x10 | (tSMuxer.cc & 0x0F)
 	tSMuxer.cc = (tSMuxer.cc + 1) & 0x0F
 	copy(pkt[4:], payload)
-	tSMuxer.payloadBuffer = append(tSMuxer.payloadBuffer, pkt...)
+	tSMuxer.payloadBytes = append(tSMuxer.payloadBytes, pkt...)
 	tSMuxer.bytes += tsPacketSize
 }
 
@@ -159,7 +159,7 @@ func (tSMuxer *TSMuxer) writePES(pid uint16, payload []byte) error {
 		pkt[3] = 0x10 | (tSMuxer.cc & 0x0F)
 		tSMuxer.cc = (tSMuxer.cc + 1) & 0x0F
 		copy(pkt[4:], payload[:pesValue])
-		tSMuxer.payloadBuffer = append(tSMuxer.payloadBuffer, pkt...)
+		tSMuxer.payloadBytes = append(tSMuxer.payloadBytes, pkt...)
 		tSMuxer.bytes += tsPacketSize
 		payload = payload[pesValue:]
 	}
@@ -172,7 +172,7 @@ func (tSMuxer *TSMuxer) writeTSPacket(pkt []byte) error {
 		return errBadTSPacket
 	}
 	tSMuxer.mu.Lock()
-	tSMuxer.payloadBuffer = append(tSMuxer.payloadBuffer, pkt...)
+	tSMuxer.payloadBytes = append(tSMuxer.payloadBytes, pkt...)
 	tSMuxer.bytes += tsPacketSize
 	tSMuxer.mu.Unlock()
 	return nil
@@ -228,10 +228,10 @@ func (currentHlsWriter *hlsWriter) flushLocked() error {
 	return os.WriteFile(currentHlsWriter.m3u8Path, currentHlsWriter.m3u8, 0o644)
 }
 
-func (currentHlsWriter *hlsWriter) writeLocked(itemName string, payloadBuffer []byte) error {
+func (currentHlsWriter *hlsWriter) writeLocked(itemName string, payloadBytes []byte) error {
 	itemName = filepath.Base(itemName)
 	if err := os.MkdirAll(currentHlsWriter.dir, 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(currentHlsWriter.dir, itemName), payloadBuffer, 0o644)
+	return os.WriteFile(filepath.Join(currentHlsWriter.dir, itemName), payloadBytes, 0o644)
 }

@@ -400,7 +400,7 @@ const layoutDirty = __computed(function() {
 if (!__state.runtimeLayoutSnapshot || !__state.runtimeLayoutBaseline) return false;
 try {
   return JSON.stringify(__state.runtimeLayoutSnapshot) !== __state.runtimeLayoutBaseline;
-} catch (currentValueSecondary: DynamicValue) {
+} catch (currentFieldValueSecondary: DynamicValue) {
   return true;
 }
 });

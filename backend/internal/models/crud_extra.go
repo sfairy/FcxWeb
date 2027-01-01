@@ -821,8 +821,8 @@ func AttachWorkOrderAlarms(workOrderUuid string) ([]*MaintenanceWorkOrderAlarm, 
 func CheckAllTables(tables []string) (map[string]bool, error) {
 	tablesResult := make(map[string]bool, len(tables))
 	for _, tablesValue := range tables {
-		operationSucceeded := ensureDB().Migrator().HasTable(tablesValue)
-		tablesResult[tablesValue] = operationSucceeded
+		operationOK := ensureDB().Migrator().HasTable(tablesValue)
+		tablesResult[tablesValue] = operationOK
 	}
 	return tablesResult, nil
 }

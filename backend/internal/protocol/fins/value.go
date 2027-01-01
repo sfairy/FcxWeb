@@ -9,9 +9,9 @@ import (
 )
 
 // encodeValueWithOptions 按数据类型与字序把值编码为字节。
-func encodeValueWithOptions(textValue string, dataType, wordOrder, bytePosition string) []byte {
+func encodeValueWithOptions(textContent string, dataType, wordOrder, bytePosition string) []byte {
 	dataType = finsEngineeringDataType(dataType)
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	switch dataType {
 	case "bool":
 		if number != 0 {
@@ -42,7 +42,7 @@ func encodeValueWithOptions(textValue string, dataType, wordOrder, bytePosition 
 		binary.BigEndian.PutUint64(out, math.Float64bits(number))
 		return out
 	case "string":
-		return []byte(strings.TrimSpace(textValue))
+		return []byte(strings.TrimSpace(textContent))
 	}
 	out := make([]byte, 2)
 	binary.BigEndian.PutUint16(out, uint16(int16(number)))
@@ -50,8 +50,8 @@ func encodeValueWithOptions(textValue string, dataType, wordOrder, bytePosition 
 }
 
 // normalizeFinsAlarmValue 归一化报警值：解析失败按 0 处理。
-func normalizeFinsAlarmValue(textValue string) float64 {
-	number, err := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+func normalizeFinsAlarmValue(textContent string) float64 {
+	number, err := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	if err != nil {
 		return 0
 	}

@@ -5,8 +5,8 @@ import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 function pushResult(this: DynamicValue, lengthValueSecondary?: DynamicValue, fieldValueSecondary?: DynamicValue) {
   if (lengthValueSecondary.length <= fieldValueSecondary) return lengthValueSecondary;
-  for (var ceilValue = Math.ceil(lengthValueSecondary.length / fieldValueSecondary), itemListSecondary: DynamicValue[] = [], numericValueQuaternary = 0; numericValueQuaternary < lengthValueSecondary.length; numericValueQuaternary += ceilValue) itemListSecondary.push(lengthValueSecondary[numericValueQuaternary]);
-  return itemListSecondary.push(lengthValueSecondary[lengthValueSecondary.length - 1]), itemListSecondary;
+  for (var ceilValue = Math.ceil(lengthValueSecondary.length / fieldValueSecondary), secondaryUuidList: DynamicValue[] = [], numericValueQuaternary = 0; numericValueQuaternary < lengthValueSecondary.length; numericValueQuaternary += ceilValue) secondaryUuidList.push(lengthValueSecondary[numericValueQuaternary]);
+  return secondaryUuidList.push(lengthValueSecondary[lengthValueSecondary.length - 1]), secondaryUuidList;
 }
 function isFiniteResultSecondary(this: DynamicValue, payloadValue?: DynamicValue) {
   var numericValueTertiary = Number(payloadValue);
@@ -41,93 +41,93 @@ export function rerunAnalysis(this: DynamicValue) {
 export function runAnalysis(this: DynamicValue) {
   var componentInstanceSenary = this;
   return runTask(getTaskRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
-    var currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+    var currentFieldValueCaptured: DynamicValue, currentFieldValueCombined: DynamicValue, currentFieldValueCompact: DynamicValue, currentFieldValueComputed: DynamicValue, currentFieldValueContextual: DynamicValue, currentFieldValueCurrent: DynamicValue, currentFieldValueDerived: DynamicValue, currentFieldValueDetailed: DynamicValue, currentFieldValueEffective: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorTertiary?: DynamicValue) {
+      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
         case 0:
           if (componentInstanceSenary.analysisError = "", !componentInstanceSenary.analysisLoading) {
-            iteratorStateTertiary.next = 3;
+            loopCursorTertiary.next = 3;
             break;
           }
-          return iteratorStateTertiary.abrupt("return");
+          return loopCursorTertiary.abrupt("return");
         case 3:
-          if ((currentValueCaptured = componentInstanceSenary.detectRange(componentInstanceSenary.prompt)) && (componentInstanceSenary.rangeKey = currentValueCaptured), componentInstanceSenary.selectedPoints.length || !componentInstanceSenary.prompt.trim()) {
-            iteratorStateTertiary.next = 17;
+          if ((currentFieldValueCaptured = componentInstanceSenary.detectRange(componentInstanceSenary.prompt)) && (componentInstanceSenary.rangeKey = currentFieldValueCaptured), componentInstanceSenary.selectedPoints.length || !componentInstanceSenary.prompt.trim()) {
+            loopCursorTertiary.next = 17;
             break;
           }
           if (componentInstanceSenary.devicesLoaded) {
-            iteratorStateTertiary.next = 9;
+            loopCursorTertiary.next = 9;
             break;
           }
-          return iteratorStateTertiary.next = 9, componentInstanceSenary.loadDevices();
+          return loopCursorTertiary.next = 9, componentInstanceSenary.loadDevices();
         case 9:
           if (componentInstanceSenary.selectedDevices.length) {
-            iteratorStateTertiary.next = 15;
+            loopCursorTertiary.next = 15;
             break;
           }
-          if (!(currentValueCombined = componentInstanceSenary.devices.filter(function (this: DynamicValue, entryItemCached?: DynamicValue) {
+          if (!(currentFieldValueCombined = componentInstanceSenary.devices.filter(function (this: DynamicValue, entryItemCached?: DynamicValue) {
             return componentInstanceSenary.prompt.indexOf(entryItemCached.label) > -1;
           })[0])) {
-            iteratorStateTertiary.next = 15;
+            loopCursorTertiary.next = 15;
             break;
           }
-          return componentInstanceSenary.selectedDevices = [currentValueCombined.value], iteratorStateTertiary.next = 15, componentInstanceSenary.loadDataPoints();
+          return componentInstanceSenary.selectedDevices = [currentFieldValueCombined.value], loopCursorTertiary.next = 15, componentInstanceSenary.loadDataPoints();
         case 15:
-          (currentValueCompact = componentInstanceSenary.autoMatchPoints(componentInstanceSenary.prompt)).length && (componentInstanceSenary.selectedPoints = currentValueCompact);
+          (currentFieldValueCompact = componentInstanceSenary.autoMatchPoints(componentInstanceSenary.prompt)).length && (componentInstanceSenary.selectedPoints = currentFieldValueCompact);
         case 17:
           if (componentInstanceSenary.selectedPoints.length) {
-            iteratorStateTertiary.next = 20;
+            loopCursorTertiary.next = 20;
             break;
           }
-          return __message.warning("请先选择要分析的数据点"), iteratorStateTertiary.abrupt("return");
+          return __message.warning("请先选择要分析的数据点"), loopCursorTertiary.abrupt("return");
         case 20:
-          if ((currentValueComputed = componentInstanceSenary.pointOptions.filter(function (this: DynamicValue, entryItemCandidate?: DynamicValue) {
+          if ((currentFieldValueComputed = componentInstanceSenary.pointOptions.filter(function (this: DynamicValue, entryItemCandidate?: DynamicValue) {
             return componentInstanceSenary.selectedPoints.indexOf(entryItemCandidate.value) > -1;
           })).length) {
-            iteratorStateTertiary.next = 24;
+            loopCursorTertiary.next = 24;
             break;
           }
-          return __message.warning("所选数据点已失效，请重新选择"), iteratorStateTertiary.abrupt("return");
+          return __message.warning("所选数据点已失效，请重新选择"), loopCursorTertiary.abrupt("return");
         case 24:
-          return currentValueContextual = componentInstanceSenary.rangeOptions.filter(function (this: DynamicValue, entryItemCaptured?: DynamicValue) {
+          return currentFieldValueContextual = componentInstanceSenary.rangeOptions.filter(function (this: DynamicValue, entryItemCaptured?: DynamicValue) {
             return entryItemCaptured.key === componentInstanceSenary.rangeKey;
-          })[0] || componentInstanceSenary.rangeOptions[1], componentInstanceSenary.analysisLoading = true, iteratorStateTertiary.prev = 26, currentValueCurrent = currentValueComputed.map(function (this: DynamicValue, entryItemCombined?: DynamicValue) {
+          })[0] || componentInstanceSenary.rangeOptions[1], componentInstanceSenary.analysisLoading = true, loopCursorTertiary.prev = 26, currentFieldValueCurrent = currentFieldValueComputed.map(function (this: DynamicValue, entryItemCombined?: DynamicValue) {
             return {
               DeviceUuid: entryItemCombined.deviceUuid,
               ModelDataUuid: entryItemCombined.modelDataUuid
             };
-          }), iteratorStateTertiary.next = 30, dataHistoryApi.getTrendChartData({
-            TimeIn: currentValueContextual.bucket || 10,
-            HistoryTime: currentValueContextual.minutes,
-            List: currentValueCurrent
+          }), loopCursorTertiary.next = 30, dataHistoryApi.getTrendChartData({
+            TimeIn: currentFieldValueContextual.bucket || 10,
+            HistoryTime: currentFieldValueContextual.minutes,
+            List: currentFieldValueCurrent
           });
         case 30:
-          if (currentValueDerived = iteratorStateTertiary.sent, !(currentValueDetailed = currentValueDerived && currentValueDerived.data ? currentValueDerived.data : currentValueDerived) || currentValueDetailed.code === 0) {
-            iteratorStateTertiary.next = 36;
+          if (currentFieldValueDerived = loopCursorTertiary.sent, !(currentFieldValueDetailed = currentFieldValueDerived && currentFieldValueDerived.data ? currentFieldValueDerived.data : currentFieldValueDerived) || currentFieldValueDetailed.code === 0) {
+            loopCursorTertiary.next = 36;
             break;
           }
-          return componentInstanceSenary.analysisError = currentValueDetailed && currentValueDetailed.msg || "读取历史数据失败", componentInstanceSenary.analysisResult = null, iteratorStateTertiary.abrupt("return");
+          return componentInstanceSenary.analysisError = currentFieldValueDetailed && currentFieldValueDetailed.msg || "读取历史数据失败", componentInstanceSenary.analysisResult = null, loopCursorTertiary.abrupt("return");
         case 36:
-          currentValueEffective = currentValueDetailed && Array.isArray(currentValueDetailed.data) ? currentValueDetailed.data : [];
-          componentInstanceSenary.analysisResult = componentInstanceSenary.buildAnalysis(currentValueEffective, currentValueComputed, currentValueContextual);
+          currentFieldValueEffective = currentFieldValueDetailed && Array.isArray(currentFieldValueDetailed.data) ? currentFieldValueDetailed.data : [];
+          componentInstanceSenary.analysisResult = componentInstanceSenary.buildAnalysis(currentFieldValueEffective, currentFieldValueComputed, currentFieldValueContextual);
           componentInstanceSenary.analysisResult.series.length || (componentInstanceSenary.analysisError = "所选时间范围内没有历史数据：请确认数据点已开启「记录」，或换一个更长的时间范围");
-          iteratorStateTertiary.next = 45;
+          loopCursorTertiary.next = 45;
           break;
         case 41:
-          iteratorStateTertiary.prev = 41;
-          iteratorStateTertiary.t0 = iteratorStateTertiary.catch(26);
-          componentInstanceSenary.analysisError = "读取历史数据失败：" + (iteratorStateTertiary.t0 && iteratorStateTertiary.t0.message ? iteratorStateTertiary.t0.message : iteratorStateTertiary.t0);
+          loopCursorTertiary.prev = 41;
+          loopCursorTertiary.t0 = loopCursorTertiary.catch(26);
+          componentInstanceSenary.analysisError = "读取历史数据失败：" + (loopCursorTertiary.t0 && loopCursorTertiary.t0.message ? loopCursorTertiary.t0.message : loopCursorTertiary.t0);
           componentInstanceSenary.analysisResult = null;
         case 45:
-          return iteratorStateTertiary.prev = 45, componentInstanceSenary.analysisLoading = false, iteratorStateTertiary.finish(45);
+          return loopCursorTertiary.prev = 45, componentInstanceSenary.analysisLoading = false, loopCursorTertiary.finish(45);
         case 48:
         case "end":
-          return iteratorStateTertiary.stop();
+          return loopCursorTertiary.stop();
       }
     }, resolveValueSeptenary, null, [[26, 41, 45, 48]]);
   }))();
 }
-export function buildAnalysis(this: DynamicValue, forEachValueSecondary?: DynamicValue, forEachValueTertiary?: DynamicValue, textValue?: DynamicValue) {
+export function buildAnalysis(this: DynamicValue, forEachValueSecondary?: DynamicValue, forEachValueTertiary?: DynamicValue, textPayload?: DynamicValue) {
   var resultRecord: DynamicValue = {},
     itemListTertiary: DynamicValue[] = [];
   forEachValueTertiary.forEach(function (this: DynamicValue, entryItemCompact?: DynamicValue) {
@@ -156,14 +156,14 @@ export function buildAnalysis(this: DynamicValue, forEachValueSecondary?: Dynami
   var itemListQuaternary: DynamicValue[] = [],
     itemListQuinary: DynamicValue[] = [],
     numericValueQuinary = 0,
-    textValueSecondary = "";
+    textPayloadSecondary = "";
   itemListTertiary.forEach(function (this: DynamicValue, entryItemContextual?: DynamicValue) {
     var item20Value = resultRecord[entryItemContextual];
     if (item20Value.values.sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
       return leftItem[0] - leftItemSecondary[0];
     }), item20Value.values.length) {
       numericValueQuinary += item20Value.values.length;
-      !textValueSecondary && item20Value.unit && (textValueSecondary = item20Value.unit);
+      !textPayloadSecondary && item20Value.unit && (textPayloadSecondary = item20Value.unit);
       var numericValueSeptenary = 0,
         computedValueNonary = -1 / 0,
         computedValueDenary = 1 / 0,
@@ -237,9 +237,9 @@ export function buildAnalysis(this: DynamicValue, forEachValueSecondary?: Dynami
       tone: selectedValueDenary > 30 ? "is-warn" : ""
     });
     var selectedValueAuxiliary = statsValue.first !== 0 ? (statsValue.last - statsValue.first) / Math.abs(statsValue.first) * 100 : 0,
-      textValueTertiary = "整体保持平稳";
-    selectedValueAuxiliary > 3 ? textValueTertiary = "整体呈上升趋势" : selectedValueAuxiliary < -3 && (textValueTertiary = "整体呈下降趋势");
-    itemListSeptenary.push(textValue.text + "共采集 " + statsValue.count + " 条记录，" + literalValue.name + " 平均 " + isFiniteResultSecondary(statsValue.avg) + (literalValue.unit || "") + "，区间" + textValueTertiary + (Math.abs(selectedValueAuxiliary) >= 0.1 ? "（" + (selectedValueAuxiliary > 0 ? "+" : "") + selectedValueAuxiliary.toFixed(1) + "%）" : "") + "。");
+      textPayloadTertiary = "整体保持平稳";
+    selectedValueAuxiliary > 3 ? textPayloadTertiary = "整体呈上升趋势" : selectedValueAuxiliary < -3 && (textPayloadTertiary = "整体呈下降趋势");
+    itemListSeptenary.push(textPayload.text + "共采集 " + statsValue.count + " 条记录，" + literalValue.name + " 平均 " + isFiniteResultSecondary(statsValue.avg) + (literalValue.unit || "") + "，区间" + textPayloadTertiary + (Math.abs(selectedValueAuxiliary) >= 0.1 ? "（" + (selectedValueAuxiliary > 0 ? "+" : "") + selectedValueAuxiliary.toFixed(1) + "%）" : "") + "。");
     itemListSeptenary.push("峰值 " + isFiniteResultSecondary(statsValue.max) + (literalValue.unit || "") + " 出现在 " + resolveValueTertiary(statsValue.maxTime) + "，谷值 " + isFiniteResultSecondary(statsValue.min) + (literalValue.unit || "") + " 出现在 " + resolveValueTertiary(statsValue.minTime) + "。");
     selectedValueDenary > 30 ? itemListSeptenary.push("波动幅度达 " + selectedValueDenary.toFixed(1) + "%，波动较大，建议结合工况或告警记录排查异常时段。") : selectedValueDenary < 5 && itemListSeptenary.push("波动幅度仅 " + selectedValueDenary.toFixed(1) + "%，运行较为稳定。");
     itemListQuaternary.length > 1 && itemListSeptenary.push("本次共对比 " + itemListQuaternary.length + " 个数据点，各点的平均/极值见上方统计表。");
@@ -249,8 +249,8 @@ export function buildAnalysis(this: DynamicValue, forEachValueSecondary?: Dynami
     table: itemListQuinary,
     kpis: itemListSenary,
     insights: itemListSeptenary,
-    unit: textValueSecondary,
+    unit: textPayloadSecondary,
     sampleCount: numericValueQuinary,
-    summary: forEachValueTertiary.length + " 个数据点 · " + textValue.text
+    summary: forEachValueTertiary.length + " 个数据点 · " + textPayload.text
   };
 }

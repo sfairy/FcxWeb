@@ -159,8 +159,8 @@ func BuildTemplate() string {
 }
 
 // recipeCell 组装明细项的单元格值（用于导出/展示统一编码）。
-func recipeCell(valueItem interface{}) string {
-	switch cellValue := valueItem.(type) {
+func recipeCell(rawFieldValue interface{}) string {
+	switch cellValue := rawFieldValue.(type) {
 	case string:
 		return strings.TrimSpace(cellValue)
 	case bool:
@@ -177,8 +177,8 @@ func recipeCell(valueItem interface{}) string {
 }
 
 // writeFieldCell 将写入结果字段渲染为单元格文本。
-func writeFieldCell(text, currentText string) string {
-	return text + "=" + strings.TrimSpace(currentText)
+func writeFieldCell(text, observedText string) string {
+	return text + "=" + strings.TrimSpace(observedText)
 }
 
 // xlsxTemplate 生成 recipe 导入模板的 xlsx 字节（表头 + 示例行占位）。
@@ -193,14 +193,14 @@ func xlsxTemplate() ([]byte, error) {
 		templateRow.AddCell().SetString(currentTemplateValue)
 	}
 	resultValue := sh.AddRow()
-	for _, textValue := range []string{"{{.DeviceKey}}", "{{.PointKey}}", "{{.DeviceName}}", "{{.DataName}}", "{{.Value}}", "{{.Verify}}", "{{.Tolerance}}"} {
-		resultValue.AddCell().SetString(textValue)
+	for _, textContent := range []string{"{{.DeviceKey}}", "{{.PointKey}}", "{{.DeviceName}}", "{{.DataName}}", "{{.Value}}", "{{.Verify}}", "{{.Tolerance}}"} {
+		resultValue.AddCell().SetString(textContent)
 	}
-	payloadBuffer := new(bytes.Buffer)
-	if err := templateValue.Write(payloadBuffer); err != nil {
+	payloadBytes := new(bytes.Buffer)
+	if err := templateValue.Write(payloadBytes); err != nil {
 		return nil, err
 	}
-	return payloadBuffer.Bytes(), nil
+	return payloadBytes.Bytes(), nil
 }
 
 // ExportXLSX 使用 go-xlsx-templater 按模板渲染配方明细为 xlsx 字节。
@@ -224,9 +224,9 @@ func ExportXLSX(itemList []Item) ([]byte, error) {
 	if err := xl.Render(map[string]interface{}{"Rows": xlsxRows}); err != nil {
 		return nil, err
 	}
-	payloadBuffer := new(bytes.Buffer)
-	if err := xl.Write(payloadBuffer); err != nil {
+	payloadBytes := new(bytes.Buffer)
+	if err := xl.Write(payloadBytes); err != nil {
 		return nil, err
 	}
-	return payloadBuffer.Bytes(), nil
+	return payloadBytes.Bytes(), nil
 }

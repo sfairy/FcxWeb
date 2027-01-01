@@ -85,11 +85,11 @@ func (bacnetController *BacnetController) ModelDataList() {
 	page, _ := bacnetController.GetInt("page", 1)
 	size, _ := bacnetController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := bacnetController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := bacnetController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := bacnetController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := bacnetController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := bacnetController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

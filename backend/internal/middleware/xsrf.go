@@ -50,8 +50,8 @@ func requestXSRFToken(request *http.Request) string {
 	if text := strings.TrimSpace(request.Header.Get(xsrfHeaderName)); text != "" {
 		return text
 	}
-	if currentText := strings.TrimSpace(request.FormValue(xsrfFormName)); currentText != "" {
-		return currentText
+	if observedText := strings.TrimSpace(request.FormValue(xsrfFormName)); observedText != "" {
+		return observedText
 	}
 	return ""
 }
@@ -128,8 +128,8 @@ func setXSRFCookie(ctx *bctx.Context, token string) {
 
 // xsrfExempt XSRF 白名单：与 routers.publicAPIs 口径一致。
 func xsrfExempt(path string) bool {
-	for _, textValue := range []string{"/v1/user/login", "/login", "/User/Login", "/routes", "/health", "/metrics", "/static/"} {
-		if strings.HasPrefix(path, textValue) {
+	for _, textContent := range []string{"/v1/user/login", "/login", "/User/Login", "/routes", "/health", "/metrics", "/static/"} {
+		if strings.HasPrefix(path, textContent) {
 			return true
 		}
 	}

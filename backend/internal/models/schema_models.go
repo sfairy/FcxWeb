@@ -287,8 +287,8 @@ func sqliteColumnType(db *gorm.DB, table, column string) string {
 // isTextColumnType 判断声明类型是否为文本族（text/varchar/char/mediumtext/longtext）
 func isTextColumnType(typ string) bool {
 	text := strings.ToUpper(typ)
-	for _, textValue := range []string{"TEXT", "VARCHAR", "CHAR", "CLOB"} {
-		if strings.HasPrefix(text, textValue) {
+	for _, textContent := range []string{"TEXT", "VARCHAR", "CHAR", "CLOB"} {
+		if strings.HasPrefix(text, textContent) {
 			return true
 		}
 	}
@@ -299,8 +299,8 @@ func isTextColumnType(typ string) bool {
 // 语义与依据：legacy/analysis/symbols.json 确证 models.protocolAuth 与 models.protocolDataType 存在；
 // models/ProtocolModels.go 中同族原语为 protoAuthCode（int/string → authRead/authWrite/
 // authReadWrite/authReadOnly/authUnknown）。此处按符号名委托之，保持二进制符号逐字一致。
-func protocolAuth(valueItem interface{}) int {
-	return protoAuthCode(valueItem)
+func protocolAuth(rawFieldValue interface{}) int {
+	return protoAuthCode(rawFieldValue)
 }
 
 // protocolDataType 点位数据类型编码入口（薄封装）。

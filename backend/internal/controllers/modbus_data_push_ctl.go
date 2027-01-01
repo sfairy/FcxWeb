@@ -89,11 +89,11 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataList() 
 	page, _ := modbusTcpDataPushController.GetInt("page", 1)
 	size, _ := modbusTcpDataPushController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := modbusTcpDataPushController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := modbusTcpDataPushController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := modbusTcpDataPushController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := modbusTcpDataPushController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := modbusTcpDataPushController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

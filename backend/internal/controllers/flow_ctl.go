@@ -29,8 +29,8 @@ func aiHelpFindFlow(draftJson, keyword string) []string {
 	}
 	kw := strings.ToLower(keyword)
 	var walk func(v interface{})
-	walk = func(valueItem interface{}) {
-		switch flowValue := valueItem.(type) {
+	walk = func(rawFieldValue interface{}) {
+		switch flowValue := rawFieldValue.(type) {
 		case map[string]interface{}:
 			if flowName, ok := flowValue["name"].(string); ok && strings.Contains(strings.ToLower(flowName), kw) {
 				hits = append(hits, flowName)

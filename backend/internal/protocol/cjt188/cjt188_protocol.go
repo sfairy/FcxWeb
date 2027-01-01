@@ -164,10 +164,10 @@ func loadCjt188ClientMutex() *sync.Mutex {
 }
 
 // readCjt188RegisterPack 从缓冲区读取一帧完整 CJ/T 188 报文，返回帧与剩余字节。
-func readCjt188RegisterPack(payloadBuffer []byte) ([]byte, []byte, error) {
-	frame, rest, operationSucceeded := findCjt188FrameIn(payloadBuffer)
-	if !operationSucceeded {
-		return nil, payloadBuffer, nil
+func readCjt188RegisterPack(payloadBytes []byte) ([]byte, []byte, error) {
+	frame, rest, operationOK := findCjt188FrameIn(payloadBytes)
+	if !operationOK {
+		return nil, payloadBytes, nil
 	}
 	return frame, rest, nil
 }
@@ -214,17 +214,17 @@ func defaultCjt188ListenAddr() string {
 }
 
 // findCjt188FrameIn 在缓冲区中定位一个完整 CJ/T 188 帧。
-func findCjt188FrameIn(payloadBuffer []byte) ([]byte, []byte, bool) {
-	start := bytes.IndexByte(payloadBuffer, 0x10)
+func findCjt188FrameIn(payloadBytes []byte) ([]byte, []byte, bool) {
+	start := bytes.IndexByte(payloadBytes, 0x10)
 	if start < 0 {
-		return nil, payloadBuffer, false
+		return nil, payloadBytes, false
 	}
-	for i := start + 10; i < len(payloadBuffer); i++ {
-		if payloadBuffer[i] == 0x16 {
-			return payloadBuffer[start : i+1], payloadBuffer[i+1:], true
+	for i := start + 10; i < len(payloadBytes); i++ {
+		if payloadBytes[i] == 0x16 {
+			return payloadBytes[start : i+1], payloadBytes[i+1:], true
 		}
 	}
-	return nil, payloadBuffer[start:], false
+	return nil, payloadBytes[start:], false
 }
 
 // gatherCtx 派生随通道关闭取消的上下文。

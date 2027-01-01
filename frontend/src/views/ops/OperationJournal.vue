@@ -214,8 +214,8 @@ function formatDate(cellValue) {
   return dateUtils.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
 }
 function ContentSplit(splitValueTertiary, $tValue) {
-  for (var derivedListTertiary = splitValueTertiary.split("&"), textValueTertiary = "", numericValueTertiary = 0; numericValueTertiary < derivedListTertiary.length; numericValueTertiary++) textValueTertiary += numericValueTertiary % 2 == 0 ? $tValue.$t(derivedListTertiary[numericValueTertiary]) : derivedListTertiary[numericValueTertiary];
-  return textValueTertiary;
+  for (var derivedListTertiary = splitValueTertiary.split("&"), textPayloadTertiary = "", numericValueTertiary = 0; numericValueTertiary < derivedListTertiary.length; numericValueTertiary++) textPayloadTertiary += numericValueTertiary % 2 == 0 ? $tValue.$t(derivedListTertiary[numericValueTertiary]) : derivedListTertiary[numericValueTertiary];
+  return textPayloadTertiary;
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get ShowPageCount() {return ShowPageCount.value;},
@@ -291,8 +291,8 @@ json_fields_cn.value = {
   "内容": {
     field: "Content",
     callback: function (splitValue?: DynamicValue) {
-      for (var derivedList = splitValue.split("&"), textValue = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textValue += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
-      return textValue;
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
+      return textPayload;
     }
   },
   "时间": {
@@ -303,8 +303,8 @@ json_fields_cn.value = {
   },
   "等级": {
     field: "JournalLevel",
-    callback: function (currentValue?: DynamicValue) {
-      switch (currentValue) {
+    callback: function (currentFieldValue?: DynamicValue) {
+      switch (currentFieldValue) {
         case "1001":
           return componentInstance.$t("journal.JournalLevelInfo");
         case "1002":
@@ -331,8 +331,8 @@ json_fields_en.value = {
   Content: {
     field: "Content",
     callback: function (splitValueSecondary?: DynamicValue) {
-      for (var derivedListSecondary = splitValueSecondary.split("&"), textValueSecondary = "", numericValueSecondary = 0; numericValueSecondary < derivedListSecondary.length; numericValueSecondary++) textValueSecondary += numericValueSecondary % 2 == 0 ? componentInstance.$t(derivedListSecondary[numericValueSecondary]) : derivedListSecondary[numericValueSecondary];
-      return textValueSecondary;
+      for (var derivedListSecondary = splitValueSecondary.split("&"), textPayloadSecondary = "", numericValueSecondary = 0; numericValueSecondary < derivedListSecondary.length; numericValueSecondary++) textPayloadSecondary += numericValueSecondary % 2 == 0 ? componentInstance.$t(derivedListSecondary[numericValueSecondary]) : derivedListSecondary[numericValueSecondary];
+      return textPayloadSecondary;
     }
   },
   Time: {

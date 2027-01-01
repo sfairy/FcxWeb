@@ -543,13 +543,13 @@ func ensureFinsRealData(deviceUuid string, finsDevicesDataModelList []*FinsDevic
 }
 
 // updateFinsPoint 更新单条 Fins 实时数据的采集结果（值与报警态）
-func updateFinsPoint(modelDataUuid, textValue string) error {
-	if textValue == "" {
+func updateFinsPoint(modelDataUuid, textContent string) error {
+	if textContent == "" {
 		return errors.New("Fins: 值为空")
 	}
 	return ensureDB().Model(&DeviceRealData{}).
 		Where("model_data_uuid = ?", modelDataUuid).
-		Update("value", textValue).Error
+		Update("value", textContent).Error
 }
 
 // finsDataReferenced 判断 Fins 点表 uuid 是否被实时数据引用

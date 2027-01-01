@@ -376,11 +376,11 @@ func UpdateSystemRoleDevicePermission(roleId string, devicePermission, menuPermi
 }
 
 // marshalPermissionField 将权限入参（字符串或结构体/切片）序列化为落库文本
-func marshalPermissionField(valueItem interface{}) (string, error) {
-	if text, ok := valueItem.(string); ok {
+func marshalPermissionField(rawFieldValue interface{}) (string, error) {
+	if text, ok := rawFieldValue.(string); ok {
 		return text, nil
 	}
-	payload, err := json.Marshal(valueItem)
+	payload, err := json.Marshal(rawFieldValue)
 	if err != nil {
 		return "", err
 	}

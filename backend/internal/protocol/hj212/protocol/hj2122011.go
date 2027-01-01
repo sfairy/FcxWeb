@@ -1,14 +1,14 @@
 package protocol
 
 // Decode 解析 QN=2011 报文。
-func (hJ212_2011 *HJ212_2011) Decode(payloadBuffer []byte) (int, error) {
+func (hJ212_2011 *HJ212_2011) Decode(payloadBytes []byte) (int, error) {
 	var alarmMessage Message
-	valueItem, err := alarmMessage.Decode(payloadBuffer)
+	rawFieldValue, err := alarmMessage.Decode(payloadBytes)
 	if err != nil {
 		return 0, err
 	}
 	hJ212_2011.Version = alarmMessage.Data
-	return valueItem, nil
+	return rawFieldValue, nil
 }
 
 // Encode 编码 QN=2011 报文。

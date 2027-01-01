@@ -28,49 +28,49 @@ export function buildAiContext(this: DynamicValue) {
 export function generateAiReport(this: DynamicValue) {
   var componentInstanceNonary = this;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
-    var currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueAuxiliary: DynamicValue, currentFieldValueAlternate: DynamicValue, currentFieldValueBackup: DynamicValue, currentFieldValueCached: DynamicValue, currentFieldValueCandidate: DynamicValue, currentFieldValueCaptured: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          if (currentValueAuxiliary = (componentInstanceNonary.aiPrompt || "").trim(), componentInstanceNonary.aiError = "", componentInstanceNonary.aiApplied = "", currentValueAuxiliary) {
-            iteratorStateSecondary.next = 6;
+          if (currentFieldValueAuxiliary = (componentInstanceNonary.aiPrompt || "").trim(), componentInstanceNonary.aiError = "", componentInstanceNonary.aiApplied = "", currentFieldValueAuxiliary) {
+            loopCursorSecondary.next = 6;
             break;
           }
-          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiEmptyPrompt"), iteratorStateSecondary.abrupt("return");
+          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiEmptyPrompt"), loopCursorSecondary.abrupt("return");
         case 6:
-          return componentInstanceNonary.aiLoading = true, componentInstanceNonary.aiPlan = null, currentValueAlternate = componentInstanceNonary.aiPendingImages.map(function (this: DynamicValue, entryItemDerived?: DynamicValue) {
+          return componentInstanceNonary.aiLoading = true, componentInstanceNonary.aiPlan = null, currentFieldValueAlternate = componentInstanceNonary.aiPendingImages.map(function (this: DynamicValue, entryItemDerived?: DynamicValue) {
             return entryItemDerived.dataUrl;
-          }), iteratorStateSecondary.prev = 9, iteratorStateSecondary.next = 12, aiApi.aiReportGenerate({
-            prompt: currentValueAuxiliary,
+          }), loopCursorSecondary.prev = 9, loopCursorSecondary.next = 12, aiApi.aiReportGenerate({
+            prompt: currentFieldValueAuxiliary,
             context: componentInstanceNonary.buildAiContext(),
-            images: currentValueAlternate
+            images: currentFieldValueAlternate
           });
         case 12:
-          if (currentValueBackup = iteratorStateSecondary.sent, !(currentValueCached = currentValueBackup && currentValueBackup.data ? currentValueBackup.data : currentValueBackup) || void 0 === currentValueCached.code || Number(currentValueCached.code) === 0) {
-            iteratorStateSecondary.next = 17;
+          if (currentFieldValueBackup = loopCursorSecondary.sent, !(currentFieldValueCached = currentFieldValueBackup && currentFieldValueBackup.data ? currentFieldValueBackup.data : currentFieldValueBackup) || void 0 === currentFieldValueCached.code || Number(currentFieldValueCached.code) === 0) {
+            loopCursorSecondary.next = 17;
             break;
           }
-          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (currentValueCached.msg || ""), iteratorStateSecondary.abrupt("return");
+          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (currentFieldValueCached.msg || ""), loopCursorSecondary.abrupt("return");
         case 17:
-          if (currentValueCandidate = currentValueCached && "string" == typeof currentValueCached.result ? currentValueCached.result : JSON.stringify(currentValueCached && currentValueCached.result || {}), currentValueCaptured = componentInstanceNonary.parseAiPlan(currentValueCandidate)) {
-            iteratorStateSecondary.next = 22;
+          if (currentFieldValueCandidate = currentFieldValueCached && "string" == typeof currentFieldValueCached.result ? currentFieldValueCached.result : JSON.stringify(currentFieldValueCached && currentFieldValueCached.result || {}), currentFieldValueCaptured = componentInstanceNonary.parseAiPlan(currentFieldValueCandidate)) {
+            loopCursorSecondary.next = 22;
             break;
           }
-          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiParseFail"), iteratorStateSecondary.abrupt("return");
+          return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiParseFail"), loopCursorSecondary.abrupt("return");
         case 22:
-          componentInstanceNonary.aiPlan = currentValueCaptured;
+          componentInstanceNonary.aiPlan = currentFieldValueCaptured;
           componentInstanceNonary.aiPendingImages = [];
-          iteratorStateSecondary.next = 29;
+          loopCursorSecondary.next = 29;
           break;
         case 26:
-          iteratorStateSecondary.prev = 26;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(9);
-          componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (iteratorStateSecondary.t0 && iteratorStateSecondary.t0.message ? iteratorStateSecondary.t0.message : iteratorStateSecondary.t0);
+          loopCursorSecondary.prev = 26;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(9);
+          componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (loopCursorSecondary.t0 && loopCursorSecondary.t0.message ? loopCursorSecondary.t0.message : loopCursorSecondary.t0);
         case 29:
-          return iteratorStateSecondary.prev = 29, componentInstanceNonary.aiLoading = false, iteratorStateSecondary.finish(29);
+          return loopCursorSecondary.prev = 29, componentInstanceNonary.aiLoading = false, loopCursorSecondary.finish(29);
         case 32:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[9, 26, 29, 32]]);
   }))();
@@ -86,129 +86,129 @@ export function parseAiPlan(this: DynamicValue, rowValue?: DynamicValue) {
   try {
     var parsedDataSecondary = JSON.parse(normalizedTextQuaternary.substring(indexOfValue, lastIndexOfValue + 1));
     return parsedDataSecondary && "object" === typeOfValue(parsedDataSecondary) ? parsedDataSecondary : null;
-  } catch (currentValueCombined: DynamicValue) {
+  } catch (currentFieldValueCombined: DynamicValue) {
     return null;
   }
 }
 export function applyAiReport(this: DynamicValue) {
   var componentInstanceDenary = this;
   return runTask(getTaskRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
-    var currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue, currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue, currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue, currentValueLocal: DynamicValue, currentValueMapped: DynamicValue, currentValueMerged: DynamicValue, currentValueNested: DynamicValue, currentValueNormalized: DynamicValue, currentValueOrdered: DynamicValue, currentValueOutgoing: DynamicValue, currentValuePending: DynamicValue, currentValuePreferred: DynamicValue, currentValuePrepared: DynamicValue, currentValuePrimary: DynamicValue, currentValueQueued: DynamicValue, currentValueReceived: DynamicValue, currentValueResolved: DynamicValue, currentValueSelected: DynamicValue, currentValueShared: DynamicValue, currentValueSource: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateTertiary?: DynamicValue) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+    var currentFieldValueCompact: DynamicValue, currentFieldValueComputed: DynamicValue, currentFieldValueContextual: DynamicValue, currentFieldValueCurrent: DynamicValue, currentFieldValueDerived: DynamicValue, currentFieldValueDetailed: DynamicValue, currentFieldValueEffective: DynamicValue, currentFieldValueExpanded: DynamicValue, currentFieldValueExtended: DynamicValue, currentFieldValueFallback: DynamicValue, currentFieldValueFiltered: DynamicValue, currentFieldValueGrouped: DynamicValue, currentFieldValueHandled: DynamicValue, currentFieldValueIncoming: DynamicValue, currentFieldValueIndexed: DynamicValue, currentFieldValueJoined: DynamicValue, currentFieldValueKeyed: DynamicValue, currentFieldValueLinked: DynamicValue, currentFieldValueLocal: DynamicValue, currentFieldValueMapped: DynamicValue, currentFieldValueMerged: DynamicValue, currentFieldValueNested: DynamicValue, currentFieldValueNormalized: DynamicValue, currentFieldValueOrdered: DynamicValue, currentFieldValueOutgoing: DynamicValue, currentFieldValuePending: DynamicValue, currentFieldValuePreferred: DynamicValue, currentFieldValuePrepared: DynamicValue, currentFieldValuePrimary: DynamicValue, currentFieldValueQueued: DynamicValue, currentFieldValueReceived: DynamicValue, currentFieldValueResolved: DynamicValue, currentFieldValueSelected: DynamicValue, currentFieldValueShared: DynamicValue, currentFieldValueSource: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorTertiary?: DynamicValue) {
+      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
         case 0:
-          if (currentValueCompact = componentInstanceDenary.aiPlan) {
-            iteratorStateTertiary.next = 3;
+          if (currentFieldValueCompact = componentInstanceDenary.aiPlan) {
+            loopCursorTertiary.next = 3;
             break;
           }
-          return iteratorStateTertiary.abrupt("return");
+          return loopCursorTertiary.abrupt("return");
         case 3:
-          if (currentValueCompact.layout || !Array.isArray(currentValueCompact.cells)) {
-            iteratorStateTertiary.next = 8;
+          if (currentFieldValueCompact.layout || !Array.isArray(currentFieldValueCompact.cells)) {
+            loopCursorTertiary.next = 8;
             break;
           }
-          if (!currentValueCompact.cells.some(function (this: DynamicValue, entryItemDetailed?: DynamicValue) {
+          if (!currentFieldValueCompact.cells.some(function (this: DynamicValue, entryItemDetailed?: DynamicValue) {
             if (!entryItemDetailed || "string" != typeof entryItemDetailed.value) return false;
             var numericValueTertiary = Number((String(entryItemDetailed.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
             return numericValueTertiary > 0 && numericValueTertiary <= 2 && /^\{\{[\s\S]+\}\}$/.test(entryItemDetailed.value.trim());
           })) {
-            iteratorStateTertiary.next = 8;
+            loopCursorTertiary.next = 8;
             break;
           }
-          return componentInstanceDenary.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", iteratorStateTertiary.abrupt("return");
+          return componentInstanceDenary.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", loopCursorTertiary.abrupt("return");
         case 8:
-          if ("matrix" === currentValueCompact.layout && Array.isArray(componentInstanceDenary.previewRows) && componentInstanceDenary.previewRows.length && (currentValueComputed = Array.isArray(componentInstanceDenary.fields) ? componentInstanceDenary.fields : [], currentValueContextual = (currentValueComputed.find(function (this: DynamicValue, entryItemEffective?: DynamicValue) {
+          if ("matrix" === currentFieldValueCompact.layout && Array.isArray(componentInstanceDenary.previewRows) && componentInstanceDenary.previewRows.length && (currentFieldValueComputed = Array.isArray(componentInstanceDenary.fields) ? componentInstanceDenary.fields : [], currentFieldValueContextual = (currentFieldValueComputed.find(function (this: DynamicValue, entryItemEffective?: DynamicValue) {
             return /time|date/i.test(String(entryItemEffective.type || "")) || /time/i.test(String(entryItemEffective.name || ""));
-          }) || {}).name || "recordTime", currentValueCurrent = currentValueCompact.bucketPattern || {}, (currentValueDerived = bindingExpressionResolver.buildBindingHourBuckets(componentInstanceDenary.previewRows, {
-            hourField: currentValueContextual,
-            keyPrefix: currentValueCurrent.keyPrefix || "h",
-            labelPrefix: currentValueCurrent.labelPrefix || "",
-            labelSuffix: void 0 === currentValueCurrent.labelSuffix ? "h" : currentValueCurrent.labelSuffix,
-            width: currentValueCurrent.width
-          })) && (currentValueDetailed = Number(currentValueCurrent.from), currentValueEffective = Number(currentValueCurrent.to), currentValueExpanded = Number.isFinite(currentValueDetailed) && Number.isFinite(currentValueEffective), currentValueExtended = currentValueDerived.from, currentValueFallback = currentValueDerived.to, currentValueExpanded && (currentValueExtended = Math.min(currentValueDetailed, currentValueExtended), currentValueFallback = Math.max(currentValueEffective, currentValueFallback)), currentValueCompact.bucketPattern = {
-            from: currentValueExtended,
-            to: currentValueFallback,
-            keyPrefix: currentValueCurrent.keyPrefix || "h",
-            labelPrefix: currentValueCurrent.labelPrefix || "",
-            labelSuffix: void 0 === currentValueCurrent.labelSuffix ? "h" : currentValueCurrent.labelSuffix,
-            width: currentValueCurrent.width
-          }, delete currentValueCompact.buckets)), !Array.isArray(componentInstanceDenary.fields) || !componentInstanceDenary.fields.length) {
-            iteratorStateTertiary.next = 20;
+          }) || {}).name || "recordTime", currentFieldValueCurrent = currentFieldValueCompact.bucketPattern || {}, (currentFieldValueDerived = bindingExpressionResolver.buildBindingHourBuckets(componentInstanceDenary.previewRows, {
+            hourField: currentFieldValueContextual,
+            keyPrefix: currentFieldValueCurrent.keyPrefix || "h",
+            labelPrefix: currentFieldValueCurrent.labelPrefix || "",
+            labelSuffix: void 0 === currentFieldValueCurrent.labelSuffix ? "h" : currentFieldValueCurrent.labelSuffix,
+            width: currentFieldValueCurrent.width
+          })) && (currentFieldValueDetailed = Number(currentFieldValueCurrent.from), currentFieldValueEffective = Number(currentFieldValueCurrent.to), currentFieldValueExpanded = Number.isFinite(currentFieldValueDetailed) && Number.isFinite(currentFieldValueEffective), currentFieldValueExtended = currentFieldValueDerived.from, currentFieldValueFallback = currentFieldValueDerived.to, currentFieldValueExpanded && (currentFieldValueExtended = Math.min(currentFieldValueDetailed, currentFieldValueExtended), currentFieldValueFallback = Math.max(currentFieldValueEffective, currentFieldValueFallback)), currentFieldValueCompact.bucketPattern = {
+            from: currentFieldValueExtended,
+            to: currentFieldValueFallback,
+            keyPrefix: currentFieldValueCurrent.keyPrefix || "h",
+            labelPrefix: currentFieldValueCurrent.labelPrefix || "",
+            labelSuffix: void 0 === currentFieldValueCurrent.labelSuffix ? "h" : currentFieldValueCurrent.labelSuffix,
+            width: currentFieldValueCurrent.width
+          }, delete currentFieldValueCompact.buckets)), !Array.isArray(componentInstanceDenary.fields) || !componentInstanceDenary.fields.length) {
+            loopCursorTertiary.next = 20;
             break;
           }
-          if (currentValueFiltered = new Set(componentInstanceDenary.fields.map(function (this: DynamicValue, entryItemExpanded?: DynamicValue) {
+          if (currentFieldValueFiltered = new Set(componentInstanceDenary.fields.map(function (this: DynamicValue, entryItemExpanded?: DynamicValue) {
             return entryItemExpanded.name;
-          })), currentValueGrouped = [], !Array.isArray(currentValueCompact.columns)) {
-            iteratorStateTertiary.next = 17;
+          })), currentFieldValueGrouped = [], !Array.isArray(currentFieldValueCompact.columns)) {
+            loopCursorTertiary.next = 17;
             break;
           }
-          if (currentValueCompact.columns = currentValueCompact.columns.filter(function (this: DynamicValue, entryItemExtended?: DynamicValue) {
-            return !(entryItemExtended && entryItemExtended.key && !currentValueFiltered.has(String(entryItemExtended.key))) || (currentValueGrouped.push(String(entryItemExtended.key)), false);
-          }), currentValueCompact.columns.length) {
-            iteratorStateTertiary.next = 17;
+          if (currentFieldValueCompact.columns = currentFieldValueCompact.columns.filter(function (this: DynamicValue, entryItemExtended?: DynamicValue) {
+            return !(entryItemExtended && entryItemExtended.key && !currentFieldValueFiltered.has(String(entryItemExtended.key))) || (currentFieldValueGrouped.push(String(entryItemExtended.key)), false);
+          }), currentFieldValueCompact.columns.length) {
+            loopCursorTertiary.next = 17;
             break;
           }
-          return componentInstanceDenary.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(currentValueGrouped)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), iteratorStateTertiary.abrupt("return");
+          return componentInstanceDenary.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(currentFieldValueGrouped)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), loopCursorTertiary.abrupt("return");
         case 17:
-          Array.isArray(currentValueCompact.rowFields) && (currentValueCompact.rowFields = currentValueCompact.rowFields.filter(function (this: DynamicValue, entryItemFallback?: DynamicValue) {
-            return !(entryItemFallback && entryItemFallback.key && !currentValueFiltered.has(String(entryItemFallback.key))) || (currentValueGrouped.push(String(entryItemFallback.key)), false);
+          Array.isArray(currentFieldValueCompact.rowFields) && (currentFieldValueCompact.rowFields = currentFieldValueCompact.rowFields.filter(function (this: DynamicValue, entryItemFallback?: DynamicValue) {
+            return !(entryItemFallback && entryItemFallback.key && !currentFieldValueFiltered.has(String(entryItemFallback.key))) || (currentFieldValueGrouped.push(String(entryItemFallback.key)), false);
           }));
-          Array.isArray(currentValueCompact.cards) && (currentValueCompact.cards = currentValueCompact.cards.filter(function (this: DynamicValue, entryItemFiltered?: DynamicValue) {
-            return !(entryItemFiltered && entryItemFiltered.key && !currentValueFiltered.has(String(entryItemFiltered.key)) && !entryItemFiltered.formula) || (currentValueGrouped.push(String(entryItemFiltered.key)), false);
+          Array.isArray(currentFieldValueCompact.cards) && (currentFieldValueCompact.cards = currentFieldValueCompact.cards.filter(function (this: DynamicValue, entryItemFiltered?: DynamicValue) {
+            return !(entryItemFiltered && entryItemFiltered.key && !currentFieldValueFiltered.has(String(entryItemFiltered.key)) && !entryItemFiltered.formula) || (currentFieldValueGrouped.push(String(entryItemFiltered.key)), false);
           }));
-          currentValueGrouped.length && (currentValueHandled = Array.from(new Set(currentValueGrouped)), componentInstanceDenary.aiError = "已剔除不存在的字段：".concat(currentValueHandled.join("、"), "（这些列不会出现在报表中）"));
+          currentFieldValueGrouped.length && (currentFieldValueHandled = Array.from(new Set(currentFieldValueGrouped)), componentInstanceDenary.aiError = "已剔除不存在的字段：".concat(currentFieldValueHandled.join("、"), "（这些列不会出现在报表中）"));
         case 20:
           if (!componentInstanceDenary.editor || "number" == typeof componentInstanceDenary.editor.layoutVersion || "function" != typeof componentInstanceDenary.mountEditor) {
-            iteratorStateTertiary.next = 33;
+            loopCursorTertiary.next = 33;
             break;
           }
           try {
             "function" == typeof componentInstanceDenary.editor.destroy && componentInstanceDenary.editor.destroy();
-          } catch (currentValueStaged: DynamicValue) {}
-          return componentInstanceDenary.editor = null, componentInstanceDenary.editorReady = false, (currentValueIncoming = componentInstanceDenary.$refs && componentInstanceDenary.$refs.univerContainer) && (currentValueIncoming.innerHTML = ""), iteratorStateTertiary.prev = 26, iteratorStateTertiary.next = 29, componentInstanceDenary.mountEditor();
+          } catch (currentFieldValueStaged: DynamicValue) {}
+          return componentInstanceDenary.editor = null, componentInstanceDenary.editorReady = false, (currentFieldValueIncoming = componentInstanceDenary.$refs && componentInstanceDenary.$refs.univerContainer) && (currentFieldValueIncoming.innerHTML = ""), loopCursorTertiary.prev = 26, loopCursorTertiary.next = 29, componentInstanceDenary.mountEditor();
         case 29:
-          iteratorStateTertiary.next = 33;
+          loopCursorTertiary.next = 33;
           break;
         case 31:
-          iteratorStateTertiary.prev = 31;
-          iteratorStateTertiary.t0 = iteratorStateTertiary.catch(26);
+          loopCursorTertiary.prev = 31;
+          loopCursorTertiary.t0 = loopCursorTertiary.catch(26);
         case 33:
           if (componentInstanceDenary.editor && "function" == typeof componentInstanceDenary.editor.applyAICells) {
-            iteratorStateTertiary.next = 36;
+            loopCursorTertiary.next = 36;
             break;
           }
-          return componentInstanceDenary.aiError = componentInstanceDenary.$t("customReport.designerAiNoEditor"), iteratorStateTertiary.abrupt("return");
+          return componentInstanceDenary.aiError = componentInstanceDenary.$t("customReport.designerAiNoEditor"), loopCursorTertiary.abrupt("return");
         case 36:
-          if (currentValueIndexed = 0, iteratorStateTertiary.prev = 37, !currentValueCompact.layout) {
-            iteratorStateTertiary.next = 47;
+          if (currentFieldValueIndexed = 0, loopCursorTertiary.prev = 37, !currentFieldValueCompact.layout) {
+            loopCursorTertiary.next = 47;
             break;
           }
           if ("function" == typeof componentInstanceDenary.editor.applyLayout) {
-            iteratorStateTertiary.next = 42;
+            loopCursorTertiary.next = 42;
             break;
           }
-          return componentInstanceDenary.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", iteratorStateTertiary.abrupt("return");
+          return componentInstanceDenary.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", loopCursorTertiary.abrupt("return");
         case 42:
-          currentValueJoined = componentInstanceDenary.editor.applyLayout(currentValueCompact);
-          (currentValueIndexed = currentValueJoined && currentValueJoined.cells ? currentValueJoined.cells : 0) ? currentValueJoined && currentValueJoined.error : (currentValueKeyed = currentValueJoined && currentValueJoined.error ? "（".concat(currentValueJoined.error, "）") : "", componentInstanceDenary.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + currentValueKeyed);
-          iteratorStateTertiary.next = 48;
+          currentFieldValueJoined = componentInstanceDenary.editor.applyLayout(currentFieldValueCompact);
+          (currentFieldValueIndexed = currentFieldValueJoined && currentFieldValueJoined.cells ? currentFieldValueJoined.cells : 0) ? currentFieldValueJoined && currentFieldValueJoined.error : (currentFieldValueKeyed = currentFieldValueJoined && currentFieldValueJoined.error ? "（".concat(currentFieldValueJoined.error, "）") : "", componentInstanceDenary.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + currentFieldValueKeyed);
+          loopCursorTertiary.next = 48;
           break;
         case 47:
-          "function" == typeof componentInstanceDenary.editor.applyAICells && (currentValueLinked = componentInstanceDenary.editor.applyAICells(currentValueCompact), currentValueIndexed = currentValueLinked && currentValueLinked.cells ? currentValueLinked.cells : 0);
+          "function" == typeof componentInstanceDenary.editor.applyAICells && (currentFieldValueLinked = componentInstanceDenary.editor.applyAICells(currentFieldValueCompact), currentFieldValueIndexed = currentFieldValueLinked && currentFieldValueLinked.cells ? currentFieldValueLinked.cells : 0);
         case 48:
-          iteratorStateTertiary.next = 55;
+          loopCursorTertiary.next = 55;
           break;
         case 50:
-          iteratorStateTertiary.prev = 50;
-          iteratorStateTertiary.t1 = iteratorStateTertiary.catch(37);
-          currentValueLocal = iteratorStateTertiary.t1 && iteratorStateTertiary.t1.message ? iteratorStateTertiary.t1.message : String(iteratorStateTertiary.t1);
-          componentInstanceDenary.aiError = "AI 结构已生成，但写入表格时出错：".concat(currentValueLocal, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
-          currentValueIndexed = 0;
+          loopCursorTertiary.prev = 50;
+          loopCursorTertiary.t1 = loopCursorTertiary.catch(37);
+          currentFieldValueLocal = loopCursorTertiary.t1 && loopCursorTertiary.t1.message ? loopCursorTertiary.t1.message : String(loopCursorTertiary.t1);
+          componentInstanceDenary.aiError = "AI 结构已生成，但写入表格时出错：".concat(currentFieldValueLocal, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
+          currentFieldValueIndexed = 0;
         case 55:
-          currentValueCompact.reportName && !String(componentInstanceDenary.report.name || "").trim() && (componentInstanceDenary.report.name = currentValueCompact.reportName);
-          currentValueCompact.description && !String(componentInstanceDenary.report.description || "").trim() && (componentInstanceDenary.report.description = currentValueCompact.description);
-          currentValueMapped = 0;
-          Array.isArray(currentValueCompact.parameters) && currentValueCompact.parameters.forEach(function (this: DynamicValue, entryItemGrouped?: DynamicValue) {
+          currentFieldValueCompact.reportName && !String(componentInstanceDenary.report.name || "").trim() && (componentInstanceDenary.report.name = currentFieldValueCompact.reportName);
+          currentFieldValueCompact.description && !String(componentInstanceDenary.report.description || "").trim() && (componentInstanceDenary.report.description = currentFieldValueCompact.description);
+          currentFieldValueMapped = 0;
+          Array.isArray(currentFieldValueCompact.parameters) && currentFieldValueCompact.parameters.forEach(function (this: DynamicValue, entryItemGrouped?: DynamicValue) {
             if (entryItemGrouped && entryItemGrouped.name) {
               var normalizedTextQuinary = String(entryItemGrouped.name).trim();
               /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedTextQuinary) && ((componentInstanceDenary.parameters || []).some(function (this: DynamicValue, entryItemHandled?: DynamicValue) {
@@ -220,12 +220,12 @@ export function applyAiReport(this: DynamicValue) {
                 required: true === entryItemGrouped.required,
                 defaultValue: void 0 !== entryItemGrouped.defaultValue && null !== entryItemGrouped.defaultValue ? String(entryItemGrouped.defaultValue) : "",
                 optionsText: Array.isArray(entryItemGrouped.options) ? entryItemGrouped.options.join("\n") : "",
-                _key: "parameter-ai-".concat(Date.now(), "-").concat(currentValueMapped)
-              }), currentValueMapped++));
+                _key: "parameter-ai-".concat(Date.now(), "-").concat(currentFieldValueMapped)
+              }), currentFieldValueMapped++));
             }
           });
-          currentValueMerged = 0;
-          Array.isArray(currentValueCompact.conditionalRules) && currentValueCompact.conditionalRules.forEach(function (this: DynamicValue, entryItemIncoming?: DynamicValue) {
+          currentFieldValueMerged = 0;
+          Array.isArray(currentFieldValueCompact.conditionalRules) && currentFieldValueCompact.conditionalRules.forEach(function (this: DynamicValue, entryItemIncoming?: DynamicValue) {
             if (entryItemIncoming && entryItemIncoming.field) {
               var selectedValueSenary = entryItemIncoming.style && "object" === typeOfValue(entryItemIncoming.style) ? entryItemIncoming.style : {};
               componentInstanceDenary.conditionRules.push({
@@ -240,13 +240,13 @@ export function applyAiReport(this: DynamicValue) {
                 },
                 hideRow: Boolean(entryItemIncoming.hideRow),
                 stopIfTrue: Boolean(entryItemIncoming.stopIfTrue),
-                _key: "condition-ai-".concat(Date.now(), "-").concat(currentValueMerged)
+                _key: "condition-ai-".concat(Date.now(), "-").concat(currentFieldValueMerged)
               });
-              currentValueMerged++;
+              currentFieldValueMerged++;
             }
           });
-          currentValueNested = 0;
-          Array.isArray(currentValueCompact.charts) && "function" == typeof componentInstanceDenary.editor.insertChart && (currentValueCompact.charts.forEach(function (this: DynamicValue, entryItemIndexed?: DynamicValue) {
+          currentFieldValueNested = 0;
+          Array.isArray(currentFieldValueCompact.charts) && "function" == typeof componentInstanceDenary.editor.insertChart && (currentFieldValueCompact.charts.forEach(function (this: DynamicValue, entryItemIndexed?: DynamicValue) {
             if (entryItemIndexed && "object" === typeOfValue(entryItemIndexed)) try {
               componentInstanceDenary.editor.insertChart({
                 type: entryItemIndexed.type || "line",
@@ -254,29 +254,29 @@ export function applyAiReport(this: DynamicValue) {
                 categoryField: entryItemIndexed.categoryField || "recordTime",
                 valueFields: Array.isArray(entryItemIndexed.valueFields) ? entryItemIndexed.valueFields : []
               });
-              currentValueNested++;
-            } catch (currentValueTarget: DynamicValue) {}
-          }), currentValueNested && "function" == typeof componentInstanceDenary.editor.getCharts && (componentInstanceDenary.charts = componentInstanceDenary.editor.getCharts()));
-          currentValueNormalized = false;
-          currentValueCompact.datasetOptions && "object" === typeOfValue(currentValueCompact.datasetOptions) && (currentValueOrdered = ["day", "week", "month", "quarter", "year", "shift", "custom"], currentValueOutgoing = ["none", "device", "data", "hour", "day"], currentValuePending = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], currentValuePreferred = new Set((componentInstanceDenary.numericFields || []).map(function (this: DynamicValue, entryItemJoined?: DynamicValue) {
+              currentFieldValueNested++;
+            } catch (currentFieldValueTarget: DynamicValue) {}
+          }), currentFieldValueNested && "function" == typeof componentInstanceDenary.editor.getCharts && (componentInstanceDenary.charts = componentInstanceDenary.editor.getCharts()));
+          currentFieldValueNormalized = false;
+          currentFieldValueCompact.datasetOptions && "object" === typeOfValue(currentFieldValueCompact.datasetOptions) && (currentFieldValueOrdered = ["day", "week", "month", "quarter", "year", "shift", "custom"], currentFieldValueOutgoing = ["none", "device", "data", "hour", "day"], currentFieldValuePending = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], currentFieldValuePreferred = new Set((componentInstanceDenary.numericFields || []).map(function (this: DynamicValue, entryItemJoined?: DynamicValue) {
             return entryItemJoined.name;
-          })), currentValuePrepared = {}, currentValueCompact.datasetOptions.periodType && -1 !== currentValueOrdered.indexOf(currentValueCompact.datasetOptions.periodType) && (currentValuePrepared.periodType = currentValueCompact.datasetOptions.periodType, currentValueNormalized = true), void 0 !== currentValueCompact.datasetOptions.periodOffset && null !== currentValueCompact.datasetOptions.periodOffset && (currentValuePrimary = Number(currentValueCompact.datasetOptions.periodOffset), Number.isFinite(currentValuePrimary) && (currentValuePrepared.periodOffset = currentValuePrimary, currentValueNormalized = true)), currentValueCompact.datasetOptions.groupBy && -1 !== currentValueOutgoing.indexOf(currentValueCompact.datasetOptions.groupBy) && (currentValuePrepared.groupBy = currentValueCompact.datasetOptions.groupBy, currentValueNormalized = true), currentValueCompact.datasetOptions.aggregate && -1 !== currentValuePending.indexOf(currentValueCompact.datasetOptions.aggregate) && (currentValuePrepared.aggregate = currentValueCompact.datasetOptions.aggregate, currentValueNormalized = true), currentValueCompact.datasetOptions.aggregateField && "string" == typeof currentValueCompact.datasetOptions.aggregateField && currentValuePreferred.has(currentValueCompact.datasetOptions.aggregateField) && (currentValuePrepared.aggregateField = currentValueCompact.datasetOptions.aggregateField, currentValueNormalized = true), void 0 !== currentValueCompact.datasetOptions.limit && null !== currentValueCompact.datasetOptions.limit && (currentValueQueued = Number(currentValueCompact.datasetOptions.limit), Number.isFinite(currentValueQueued) && currentValueQueued >= 1 && currentValueQueued <= 1000 && (currentValuePrepared.limit = currentValueQueued, currentValueNormalized = true)), void 0 !== currentValueCompact.datasetOptions.sampleIntervalSeconds && null !== currentValueCompact.datasetOptions.sampleIntervalSeconds && (currentValueReceived = Number(currentValueCompact.datasetOptions.sampleIntervalSeconds), Number.isFinite(currentValueReceived) && currentValueReceived >= 0 && currentValueReceived <= 86400 && (currentValuePrepared.sampleIntervalSeconds = currentValueReceived, currentValueNormalized = true)), Object.keys(currentValuePrepared).length && (componentInstanceDenary.datasetOptions = Object.assign({}, componentInstanceDenary.datasetOptions, currentValuePrepared)));
-          currentValueCompact.printOptions && "object" === typeOfValue(currentValueCompact.printOptions) && (currentValueResolved = ["A2", "A3", "A4", "A5", "A6", "Letter"], currentValueSelected = ["portrait", "landscape"], currentValueShared = {}, currentValueCompact.printOptions.paperSize && -1 !== currentValueResolved.indexOf(currentValueCompact.printOptions.paperSize) && (currentValueShared.paperSize = currentValueCompact.printOptions.paperSize), currentValueCompact.printOptions.orientation && -1 !== currentValueSelected.indexOf(currentValueCompact.printOptions.orientation) && (currentValueShared.orientation = currentValueCompact.printOptions.orientation), "boolean" == typeof currentValueCompact.printOptions.repeatHeader && (currentValueShared.repeatHeader = currentValueCompact.printOptions.repeatHeader), void 0 !== currentValueCompact.printOptions.rowsPerPage && null !== currentValueCompact.printOptions.rowsPerPage && (currentValueSource = Number(currentValueCompact.printOptions.rowsPerPage), Number.isFinite(currentValueSource) && currentValueSource >= 0 && currentValueSource <= 10000 && (currentValueShared.rowsPerPage = currentValueSource)), "string" == typeof currentValueCompact.printOptions.headerText && (currentValueShared.headerText = currentValueCompact.printOptions.headerText), "string" == typeof currentValueCompact.printOptions.footerText && (currentValueShared.footerText = currentValueCompact.printOptions.footerText), Object.keys(currentValueShared).length && (componentInstanceDenary.printOptions = Object.assign({}, componentInstanceDenary.printOptions, currentValueShared)));
-          currentValueNormalized && "function" == typeof componentInstanceDenary.loadPreviewRows && __nextTick(function (this: DynamicValue) {
+          })), currentFieldValuePrepared = {}, currentFieldValueCompact.datasetOptions.periodType && -1 !== currentFieldValueOrdered.indexOf(currentFieldValueCompact.datasetOptions.periodType) && (currentFieldValuePrepared.periodType = currentFieldValueCompact.datasetOptions.periodType, currentFieldValueNormalized = true), void 0 !== currentFieldValueCompact.datasetOptions.periodOffset && null !== currentFieldValueCompact.datasetOptions.periodOffset && (currentFieldValuePrimary = Number(currentFieldValueCompact.datasetOptions.periodOffset), Number.isFinite(currentFieldValuePrimary) && (currentFieldValuePrepared.periodOffset = currentFieldValuePrimary, currentFieldValueNormalized = true)), currentFieldValueCompact.datasetOptions.groupBy && -1 !== currentFieldValueOutgoing.indexOf(currentFieldValueCompact.datasetOptions.groupBy) && (currentFieldValuePrepared.groupBy = currentFieldValueCompact.datasetOptions.groupBy, currentFieldValueNormalized = true), currentFieldValueCompact.datasetOptions.aggregate && -1 !== currentFieldValuePending.indexOf(currentFieldValueCompact.datasetOptions.aggregate) && (currentFieldValuePrepared.aggregate = currentFieldValueCompact.datasetOptions.aggregate, currentFieldValueNormalized = true), currentFieldValueCompact.datasetOptions.aggregateField && "string" == typeof currentFieldValueCompact.datasetOptions.aggregateField && currentFieldValuePreferred.has(currentFieldValueCompact.datasetOptions.aggregateField) && (currentFieldValuePrepared.aggregateField = currentFieldValueCompact.datasetOptions.aggregateField, currentFieldValueNormalized = true), void 0 !== currentFieldValueCompact.datasetOptions.limit && null !== currentFieldValueCompact.datasetOptions.limit && (currentFieldValueQueued = Number(currentFieldValueCompact.datasetOptions.limit), Number.isFinite(currentFieldValueQueued) && currentFieldValueQueued >= 1 && currentFieldValueQueued <= 1000 && (currentFieldValuePrepared.limit = currentFieldValueQueued, currentFieldValueNormalized = true)), void 0 !== currentFieldValueCompact.datasetOptions.sampleIntervalSeconds && null !== currentFieldValueCompact.datasetOptions.sampleIntervalSeconds && (currentFieldValueReceived = Number(currentFieldValueCompact.datasetOptions.sampleIntervalSeconds), Number.isFinite(currentFieldValueReceived) && currentFieldValueReceived >= 0 && currentFieldValueReceived <= 86400 && (currentFieldValuePrepared.sampleIntervalSeconds = currentFieldValueReceived, currentFieldValueNormalized = true)), Object.keys(currentFieldValuePrepared).length && (componentInstanceDenary.datasetOptions = Object.assign({}, componentInstanceDenary.datasetOptions, currentFieldValuePrepared)));
+          currentFieldValueCompact.printOptions && "object" === typeOfValue(currentFieldValueCompact.printOptions) && (currentFieldValueResolved = ["A2", "A3", "A4", "A5", "A6", "Letter"], currentFieldValueSelected = ["portrait", "landscape"], currentFieldValueShared = {}, currentFieldValueCompact.printOptions.paperSize && -1 !== currentFieldValueResolved.indexOf(currentFieldValueCompact.printOptions.paperSize) && (currentFieldValueShared.paperSize = currentFieldValueCompact.printOptions.paperSize), currentFieldValueCompact.printOptions.orientation && -1 !== currentFieldValueSelected.indexOf(currentFieldValueCompact.printOptions.orientation) && (currentFieldValueShared.orientation = currentFieldValueCompact.printOptions.orientation), "boolean" == typeof currentFieldValueCompact.printOptions.repeatHeader && (currentFieldValueShared.repeatHeader = currentFieldValueCompact.printOptions.repeatHeader), void 0 !== currentFieldValueCompact.printOptions.rowsPerPage && null !== currentFieldValueCompact.printOptions.rowsPerPage && (currentFieldValueSource = Number(currentFieldValueCompact.printOptions.rowsPerPage), Number.isFinite(currentFieldValueSource) && currentFieldValueSource >= 0 && currentFieldValueSource <= 10000 && (currentFieldValueShared.rowsPerPage = currentFieldValueSource)), "string" == typeof currentFieldValueCompact.printOptions.headerText && (currentFieldValueShared.headerText = currentFieldValueCompact.printOptions.headerText), "string" == typeof currentFieldValueCompact.printOptions.footerText && (currentFieldValueShared.footerText = currentFieldValueCompact.printOptions.footerText), Object.keys(currentFieldValueShared).length && (componentInstanceDenary.printOptions = Object.assign({}, componentInstanceDenary.printOptions, currentFieldValueShared)));
+          currentFieldValueNormalized && "function" == typeof componentInstanceDenary.loadPreviewRows && __nextTick(function (this: DynamicValue) {
             try {
               componentInstanceDenary.loadPreviewRows();
-            } catch (currentValueTemporary: DynamicValue) {}
+            } catch (currentFieldValueTemporary: DynamicValue) {}
           });
           componentInstanceDenary.aiApplied = componentInstanceDenary.$t("customReport.designerAiApplied", {
-            cells: currentValueIndexed,
-            charts: currentValueNested,
-            params: currentValueMapped,
-            rules: currentValueMerged
+            cells: currentFieldValueIndexed,
+            charts: currentFieldValueNested,
+            params: currentFieldValueMapped,
+            rules: currentFieldValueMerged
           });
           __message.success(componentInstanceDenary.aiApplied);
         case 69:
         case "end":
-          return iteratorStateTertiary.stop();
+          return loopCursorTertiary.stop();
       }
     }, resolveValueQuaternary, null, [[26, 31], [37, 50]]);
   }))();

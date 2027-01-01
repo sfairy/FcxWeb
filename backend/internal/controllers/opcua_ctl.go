@@ -90,11 +90,11 @@ func (oPCUAController *OPCUAController) ModelDataList() {
 	page, _ := oPCUAController.GetInt("page", 1)
 	size, _ := oPCUAController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := oPCUAController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := oPCUAController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := oPCUAController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := oPCUAController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := oPCUAController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

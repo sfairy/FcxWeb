@@ -76,19 +76,19 @@ func Cjt188TcpServerHandler(listener net.Listener) {
 // cjt188ServeConn 处理一条 concentrator 连接：按帧解析并上报实时数据。
 func cjt188ServeConn(nc net.Conn) {
 	defer nc.Close()
-	payloadBuffer := make([]byte, 0, 256)
+	payloadBytes := make([]byte, 0, 256)
 	scratchValue := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(120 * time.Second))
 		connValue, err := nc.Read(scratchValue)
 		if connValue > 0 {
-			payloadBuffer = append(payloadBuffer, scratchValue[:connValue]...)
+			payloadBytes = append(payloadBytes, scratchValue[:connValue]...)
 			for {
-				frame, rest, ferr := readCjt188RegisterPack(payloadBuffer)
-				if ferr != nil || len(rest) == len(payloadBuffer) {
+				frame, rest, ferr := readCjt188RegisterPack(payloadBytes)
+				if ferr != nil || len(rest) == len(payloadBytes) {
 					break
 				}
-				payloadBuffer = rest
+				payloadBytes = rest
 				currentConnValue, derr := cjt188pack.Decode(frame)
 				if derr != nil {
 					continue

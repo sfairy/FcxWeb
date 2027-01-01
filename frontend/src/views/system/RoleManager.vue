@@ -459,17 +459,17 @@ function loadMenuScope() {
     componentInstance.menuScopeReady = true;
   });
 }
-function filterPermissionsByWhitelist(currentValue, entryValue) {
+function filterPermissionsByWhitelist(currentFieldValue, entryValue) {
   var componentInstanceSecondary = __state,
-    itemListSecondary: DynamicValue[] = [];
-  return (currentValue || []).forEach(function (entryItemQuaternary?: DynamicValue) {
+    secondaryUuidList: DynamicValue[] = [];
+  return (currentFieldValue || []).forEach(function (entryItemQuaternary?: DynamicValue) {
     var selectedValueSecondary = entryItemQuaternary.children && entryItemQuaternary.children.length ? componentInstanceSecondary.filterPermissionsByWhitelist(entryItemQuaternary.children, entryValue) : [];
     if (entryValue[entryItemQuaternary.value] || selectedValueSecondary.length > 0) {
       var computedValue = mergeRecords({}, entryItemQuaternary);
       entryItemQuaternary.children && entryItemQuaternary.children.length ? computedValue.children = selectedValueSecondary : delete computedValue.children;
-      itemListSecondary.push(computedValue);
+      secondaryUuidList.push(computedValue);
     }
-  }), itemListSecondary;
+  }), secondaryUuidList;
 }
 function buildPermissionTree(mapValue) {
   var componentInstanceTertiary = __state;
@@ -641,9 +641,9 @@ function handleDeviceCheck(resultValue) {
   __state.checkedDeviceKeys = resultValue;
 }
 function normalizeDeviceTree(mapValueSecondary) {
-  var componentInstanceCached = __state;
+  var cachedComponentState = __state;
   return Array.isArray(mapValueSecondary) ? mapValueSecondary.map(function (entryItemOctonary?: DynamicValue) {
-    var normalizeDeviceTreeValue = componentInstanceCached.normalizeDeviceTree(entryItemOctonary.children || []),
+    var normalizeDeviceTreeValue = cachedComponentState.normalizeDeviceTree(entryItemOctonary.children || []),
       selectedValueQuinary = entryItemOctonary.value && entryItemOctonary.value.type === 1;
     return mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
       disabled: !selectedValueQuinary,
@@ -659,16 +659,16 @@ function getCheckedDevicePermissions() {
   });
 }
 function findDeviceNode(cellValue, rowValue) {
-  var currentValueSecondary: DynamicValue,
+  var currentFieldValueSecondary: DynamicValue,
     computedValueTertiary = createIterator(cellValue);
   try {
-    for (computedValueTertiary.s(); !(currentValueSecondary = computedValueTertiary.n()).done;) {
-      var fieldValue = currentValueSecondary.value;
+    for (computedValueTertiary.s(); !(currentFieldValueSecondary = computedValueTertiary.n()).done;) {
+      var fieldValue = currentFieldValueSecondary.value;
       if (fieldValue.key === rowValue && fieldValue.value && fieldValue.value.type === 1) return true;
       if (fieldValue.children && __state.findDeviceNode(fieldValue.children, rowValue)) return true;
     }
-  } catch (currentValueTertiary: DynamicValue) {
-    computedValueTertiary.e(currentValueTertiary);
+  } catch (currentFieldValueTertiary: DynamicValue) {
+    computedValueTertiary.e(currentFieldValueTertiary);
   } finally {
     computedValueTertiary.f();
   }

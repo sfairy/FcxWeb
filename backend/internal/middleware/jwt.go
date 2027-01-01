@@ -90,8 +90,8 @@ func JwtToken(ctx *bctx.Context) string {
 		}
 	}
 	if accessTokenQueryAllowed(ctx) {
-		if currentText := strings.TrimSpace(ctx.Input.Query("access_token")); currentText != "" {
-			return currentText
+		if observedText := strings.TrimSpace(ctx.Input.Query("access_token")); observedText != "" {
+			return observedText
 		}
 	}
 	return ""

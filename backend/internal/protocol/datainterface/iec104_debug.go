@@ -33,17 +33,17 @@ func AllDataInterfaceServer() {
 }
 
 // PutUint16 大端写入 16 位无符号到缓冲区并返回。
-func PutUint16(payloadBuffer []byte, count uint16) []byte {
-	if len(payloadBuffer) < 2 {
-		return payloadBuffer
+func PutUint16(payloadBytes []byte, count uint16) []byte {
+	if len(payloadBytes) < 2 {
+		return payloadBytes
 	}
-	binary.BigEndian.PutUint16(payloadBuffer, count)
-	return payloadBuffer
+	binary.BigEndian.PutUint16(payloadBytes, count)
+	return payloadBytes
 }
 
 // Putint16 大端写入 16 位有符号到缓冲区并返回。
-func Putint16(payloadBuffer []byte, count int16) []byte {
-	return PutUint16(payloadBuffer, uint16(count))
+func Putint16(payloadBytes []byte, count int16) []byte {
+	return PutUint16(payloadBytes, uint16(count))
 }
 
 // findData 在实时数据映射中按键查找数值。
@@ -155,8 +155,8 @@ func startUrlServer(ctx context.Context, addr string) error {
 		go func(currentConn net.Conn) {
 			defer func() { _ = currentConn.Close() }()
 			_ = currentConn.SetReadDeadline(time.Now().Add(5 * time.Second))
-			payloadBuffer := make([]byte, 4096)
-			_, _ = currentConn.Read(payloadBuffer)
+			payloadBytes := make([]byte, 4096)
+			_, _ = currentConn.Read(payloadBytes)
 		}(conn)
 	}
 }

@@ -150,11 +150,11 @@ function ShieldAlarm(recordItem, itemValue) {
 function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
-function handleSearch(currentValue) {
+function handleSearch(currentFieldValue) {
   var componentInstanceSecondary = __state;
-  __state.valueData = currentValue;
-  currentValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
-    entryItem.name.indexOf(currentValue) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
+  __state.valueData = currentFieldValue;
+  currentFieldValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
+    entryItem.name.indexOf(currentFieldValue) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
   }), __state.allDataZ = __state.frontDataZ, __state.frontDataZ = __state.frontDataZ.slice(0, 100)) : __state.GetDeviceModelDataList();
 }
 function handlePopupScroll(event) {
@@ -167,12 +167,12 @@ function handlePopupScroll(event) {
       var scrollPageValue = __state.scrollPage,
         computedValueSecondary = __state.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
-        textValue = "";
-      textValue = __state.dataZ.length > computedValueSecondary ? computedValueSecondary : __state.dataZ.length;
+        textPayload = "";
+      textPayload = __state.dataZ.length > computedValueSecondary ? computedValueSecondary : __state.dataZ.length;
       __state.valueData ? __state.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
-        itemIndex < textValue && itemList.push(entryItemSecondary);
+        itemIndex < textPayload && itemList.push(entryItemSecondary);
       }) : __state.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-        itemIndexSecondary < textValue && itemList.push(entryItemTertiary);
+        itemIndexSecondary < textPayload && itemList.push(entryItemTertiary);
       });
       __state.frontDataZ = itemList;
     }

@@ -113,8 +113,8 @@ func ai2DCellStyle(cell map[string]interface{}) map[string]interface{} {
 }
 
 // ai2DFloat 宽松取浮点。
-func ai2DFloat(valueItem interface{}) float64 {
-	switch aiValue := valueItem.(type) {
+func ai2DFloat(rawFieldValue interface{}) float64 {
+	switch aiValue := rawFieldValue.(type) {
 	case float64:
 		return aiValue
 	case int:
@@ -129,8 +129,8 @@ func ai2DFloat(valueItem interface{}) float64 {
 }
 
 // ai2DString 宽松取字符串。
-func ai2DString(valueItem interface{}) string {
-	if text, ok := valueItem.(string); ok {
+func ai2DString(rawFieldValue interface{}) string {
+	if text, ok := rawFieldValue.(string); ok {
 		return text
 	}
 	return ""
@@ -239,8 +239,8 @@ func ai2DColorLuminance(color string) float64 {
 	var count, currentCount, previousCount float64
 	switch {
 	case strings.HasPrefix(text, "#") && len(text) == 7:
-		payloadBuffer, _ := parseHexByte(text[1:3])
-		count = float64(payloadBuffer)
+		payloadBytes, _ := parseHexByte(text[1:3])
+		count = float64(payloadBytes)
 		currentPayloadBuffer, _ := parseHexByte(text[3:5])
 		currentCount = float64(currentPayloadBuffer)
 		previousPayloadBuffer, _ := parseHexByte(text[5:7])

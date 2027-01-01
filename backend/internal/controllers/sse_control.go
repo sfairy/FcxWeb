@@ -62,8 +62,8 @@ func collectAssetPathsFromText(text string) []string {
 	re := regexp.MustCompile(`(?:/)?(?:assets|static)/[A-Za-z0-9_./\u4e00-\u9fa5-]+`)
 	hits := re.FindAllString(text, -1)
 	paths := make([]string, 0, len(hits))
-	for _, textValue := range hits {
-		addAssetPath(&paths, textValue)
+	for _, textContent := range hits {
+		addAssetPath(&paths, textContent)
 	}
 	return paths
 }

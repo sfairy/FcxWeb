@@ -65,12 +65,12 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
           case 0:
             return localValue = componentInstanceSecondary.registerGroupDataSource.map(function (entryItem?: Value) {
               var resultRecord: Value = {};
-              for (var currentValueSecondary in componentInstanceSecondary.json_fields_cn) {
-                var localValue2Value = componentInstanceSecondary.json_fields_cn[currentValueSecondary];
-                if ("string" == typeof localValue2Value) resultRecord[currentValueSecondary] = entryItem[localValue2Value];else {
+              for (var currentFieldValueSecondary in componentInstanceSecondary.json_fields_cn) {
+                var localValue2Value = componentInstanceSecondary.json_fields_cn[currentFieldValueSecondary];
+                if ("string" == typeof localValue2Value) resultRecord[currentFieldValueSecondary] = entryItem[localValue2Value];else {
                   if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
                     var memberValue = entryItem[localValue2Value.field];
-                    localValue2Value.callback ? resultRecord[currentValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentValueSecondary] = memberValue;
+                    localValue2Value.callback ? resultRecord[currentFieldValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentFieldValueSecondary] = memberValue;
                   }
                 }
               }
@@ -200,17 +200,17 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
         uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"));
         uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
         componentInstanceQuaternary.DataFrom == 0 && (uuidRecord.data.DBIndex = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("DBIndex")));
-        var currentValueTertiary = componentInstanceQuaternary;
+        var currentFieldValueTertiary = componentInstanceQuaternary;
         s7Api.editS7Data(uuidRecord).then(function (response?: Value) {
           if (response.data.code == 2002) {
-            var computedValue: Value[] = toArray<Value>(currentValueTertiary.registerGroupDataSource),
+            var computedValue: Value[] = toArray<Value>(currentFieldValueTertiary.registerGroupDataSource),
               memberValueSecondary = computedValue.filter(function (entryItemSecondary?: Value) {
-                return currentValueTertiary.editingKey === entryItemSecondary.uuid;
+                return currentFieldValueTertiary.editingKey === entryItemSecondary.uuid;
               })[0];
-            memberValueSecondary && (currentValueTertiary.DataFrom = parseInt(currentValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.name = currentValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.NodeIDPath = currentValueTertiary.RegisterForm.getFieldValue("NodeIDPath"), memberValueSecondary.DataFromType = parseInt(currentValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.DBIndex = parseInt(currentValueTertiary.RegisterForm.getFieldValue("DBIndex")), memberValueSecondary.DBOffset = currentValueTertiary.RegisterForm.getFieldValue("DBOffset"), memberValueSecondary.StringMaxLength = parseInt(currentValueTertiary.RegisterForm.getFieldValue("StringLength")), memberValueSecondary.IsHaveUnsigned = parseInt(currentValueTertiary.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValueSecondary.auth = currentValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", currentValueTertiary.registerGroupDataSource = computedValue);
-            __message.success(currentValueTertiary.$t("dataModel.saveSuccess"));
-            currentValueTertiary.RegisterVisible = false;
-          } else __message.error(currentValueTertiary.$t("dataModel.saveFailed"));
+            memberValueSecondary && (currentFieldValueTertiary.DataFrom = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.name = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.NodeIDPath = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDPath"), memberValueSecondary.DataFromType = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DataFromType")), memberValueSecondary.DBIndex = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("DBIndex")), memberValueSecondary.DBOffset = currentFieldValueTertiary.RegisterForm.getFieldValue("DBOffset"), memberValueSecondary.StringMaxLength = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("StringLength")), memberValueSecondary.IsHaveUnsigned = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValueSecondary.auth = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentFieldValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentFieldValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", currentFieldValueTertiary.registerGroupDataSource = computedValue);
+            __message.success(currentFieldValueTertiary.$t("dataModel.saveSuccess"));
+            currentFieldValueTertiary.RegisterVisible = false;
+          } else __message.error(currentFieldValueTertiary.$t("dataModel.saveFailed"));
         });
       }
     });
@@ -260,13 +260,13 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
           Description: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDDec")
         };
         componentInstanceSenary.RegisterVisible = false;
-        var currentValueQuaternary = componentInstanceSenary;
+        var currentFieldValueQuaternary = componentInstanceSenary;
         s7Api.addS7Data(muidRecordSecondary).then(function (responseTertiary?: Value) {
-          currentValueQuaternary.messageShowLoad = false;
-          responseTertiary.data.code == 2002 ? (currentValueQuaternary.NodeIdList(), __message.success(currentValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentValueQuaternary.$t("dataModel.saveFailed"));
+          currentFieldValueQuaternary.messageShowLoad = false;
+          responseTertiary.data.code == 2002 ? (currentFieldValueQuaternary.NodeIdList(), __message.success(currentFieldValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentFieldValueQuaternary.$t("dataModel.saveFailed"));
         }).catch(function () {
-          currentValueQuaternary.messageShowLoad = false;
-          __message.error(currentValueQuaternary.$t("loginPage.serverError"), 3);
+          currentFieldValueQuaternary.messageShowLoad = false;
+          __message.error(currentFieldValueQuaternary.$t("loginPage.serverError"), 3);
         });
       }
     });
@@ -418,8 +418,8 @@ export function useProtocolS7DataListLogic(__emitDecl?: Value) {
     "权限(ReadOnly,ReadWrite)": "auth",
     "类型": {
       field: "type",
-      callback: function (currentValue?: Value) {
-        switch (currentValue) {
+      callback: function (currentFieldValue?: Value) {
+        switch (currentFieldValue) {
           case "0":
             return "Bool";
           case "1":

@@ -119,8 +119,8 @@ const editVisible = __ref(undefined);
 const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
-function truncateString(substringValue, currentValue, fieldValue) {
-  return substringValue.substring(currentValue, fieldValue);
+function truncateString(substringValue, currentFieldValue, fieldValue) {
+  return substringValue.substring(currentFieldValue, fieldValue);
 }
 function changeTextarea(entryValue) {
   __state.CodeContent = entryValue;

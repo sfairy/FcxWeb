@@ -383,19 +383,19 @@ func HJ212NodeList(page, size int, muid string) ([]*Hj212DevicesDataModel, int64
 // cjt188NormalizeDI 校验并归一化 CJT188（CJ/T 188 水表）数据标识：6 位十六进制 DI，
 // 高 2 位为符号位（V/电/流量分组），低位为数据类型
 func cjt188NormalizeDI(di string) (string, error) {
-	textValue := protoNormalizeHexID(di)
-	if len(textValue) != 6 {
+	textContent := protoNormalizeHexID(di)
+	if len(textContent) != 6 {
 		return "", fmt.Errorf("CJT188: 数据标识 %q 应为 6 位十六进制", di)
 	}
-	if !protoIsHex(textValue) {
+	if !protoIsHex(textContent) {
 		return "", fmt.Errorf("CJT188: 数据标识 %q 含非十六进制字符", di)
 	}
-	switch textValue[0] {
+	switch textContent[0] {
 	case '0', '1', '2', '3':
 	default:
-		return "", fmt.Errorf("CJT188: 数据标识首段 %q 非法（流量/温度类为 0001xx，累计量为 0002xx）", textValue[:2])
+		return "", fmt.Errorf("CJT188: 数据标识首段 %q 非法（流量/温度类为 0001xx，累计量为 0002xx）", textContent[:2])
 	}
-	return textValue, nil
+	return textContent, nil
 }
 
 // Cjt188Normalize 校验并归一化 CJT188 点位
@@ -425,18 +425,18 @@ func CJT188ModelDel(muid string) error { return protoDelByMuid[Cjt188DevicesData
 // dlt645NormalizeDI 校验并归一化 DLT645（DL/T 645 电表）数据标识：3 字节 DI，
 // 低字节在前传输、配置侧按 6 位十六进制（大端）存储
 func dlt645NormalizeDI(di string) (string, error) {
-	textValue := protoNormalizeHexID(di)
-	if len(textValue) != 6 {
+	textContent := protoNormalizeHexID(di)
+	if len(textContent) != 6 {
 		return "", fmt.Errorf("DLT645: 数据标识 %q 应为 6 位十六进制", di)
 	}
-	if !protoIsHex(textValue) {
+	if !protoIsHex(textContent) {
 		return "", fmt.Errorf("DLT645: 数据标识 %q 含非十六进制字符", di)
 	}
 	// 末位校验：规约要求 DI0..DI2 组合有效，禁止全 F
-	if textValue == "FFFFFF" {
+	if textContent == "FFFFFF" {
 		return "", errors.New("DLT645: 数据标识不能为广播值 FFFFFF")
 	}
-	return textValue, nil
+	return textContent, nil
 }
 
 // Dlt645Normalize 校验并归一化 DLT645 点位

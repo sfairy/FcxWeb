@@ -316,9 +316,9 @@ function CheckScript() {
 function formatDate(itemValue) {
   return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-function TaskPlanFilters(currentValue, taskExecPlanListValue) {
-  for (var localValue = currentValue, textValue = "", derivedList = (localValue = localValue.split(" "))[5].split(","), numericValue = 0; numericValue < derivedList.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < taskExecPlanListValue.TaskExecPlanList.length; numericValueSecondary++) parseInt(derivedList[numericValue]) == taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].value && (textValue = textValue + taskExecPlanListValue.$t(taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].name) + ",");
-  return textValue = textValue + localValue[2] + ":" + localValue[1] + ":" + localValue[0];
+function TaskPlanFilters(currentFieldValue, taskExecPlanListValue) {
+  for (var localValue = currentFieldValue, textPayload = "", derivedList = (localValue = localValue.split(" "))[5].split(","), numericValue = 0; numericValue < derivedList.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < taskExecPlanListValue.TaskExecPlanList.length; numericValueSecondary++) parseInt(derivedList[numericValue]) == taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].value && (textPayload = textPayload + taskExecPlanListValue.$t(taskExecPlanListValue.TaskExecPlanList[numericValueSecondary].name) + ",");
+  return textPayload = textPayload + localValue[2] + ":" + localValue[1] + ":" + localValue[0];
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get isFullscreen() {return isFullscreen.value;},

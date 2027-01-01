@@ -17,8 +17,8 @@ func projectRoot(t *testing.T) string {
 	if env := strings.TrimSpace(os.Getenv("ISM_REPO_ROOT")); env != "" {
 		return env
 	}
-	_, thisFile, _, operationSucceeded := runtime.Caller(0)
-	if !operationSucceeded {
+	_, thisFile, _, operationOK := runtime.Caller(0)
+	if !operationOK {
 		t.Fatal("runtime.Caller 不可用，无法定位仓库根目录")
 	}
 	// thisFile = <root>/backend/internal/utils/frontendintegrity/frontendintegrity_test.go

@@ -171,14 +171,14 @@ func httpFormatInt(count uint64) string {
 	if count == 0 {
 		return "0"
 	}
-	var payloadBuffer [20]byte
-	i := len(payloadBuffer)
+	var payloadBytes [20]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 // httpFormatFloat 一位小数的十进制字符串

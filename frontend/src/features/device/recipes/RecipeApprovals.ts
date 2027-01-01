@@ -6,27 +6,27 @@ import { message as __message, confirm as __confirm, notification as __notificat
 export function showChainReport(this: DynamicValue) {
   var componentInstanceCandidate = this;
   return runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
-      for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorAuxiliary?: DynamicValue) {
+      for (;;) switch (loopCursorAuxiliary.prev = loopCursorAuxiliary.next) {
         case 0:
-          return componentInstanceCandidate.chainVisible = true, componentInstanceCandidate.chainReport = {}, iteratorStateAuxiliary.prev = 2, iteratorStateAuxiliary.t1 = componentInstanceCandidate, iteratorStateAuxiliary.next = 6, dataRecipeApi.dataRecipeVerifyChain();
+          return componentInstanceCandidate.chainVisible = true, componentInstanceCandidate.chainReport = {}, loopCursorAuxiliary.prev = 2, loopCursorAuxiliary.t1 = componentInstanceCandidate, loopCursorAuxiliary.next = 6, dataRecipeApi.dataRecipeVerifyChain();
         case 6:
-          if (iteratorStateAuxiliary.t2 = iteratorStateAuxiliary.sent, iteratorStateAuxiliary.t0 = iteratorStateAuxiliary.t1.ensureSuccess.call(iteratorStateAuxiliary.t1, iteratorStateAuxiliary.t2).data, iteratorStateAuxiliary.t0) {
-            iteratorStateAuxiliary.next = 10;
+          if (loopCursorAuxiliary.t2 = loopCursorAuxiliary.sent, loopCursorAuxiliary.t0 = loopCursorAuxiliary.t1.ensureSuccess.call(loopCursorAuxiliary.t1, loopCursorAuxiliary.t2).data, loopCursorAuxiliary.t0) {
+            loopCursorAuxiliary.next = 10;
             break;
           }
-          iteratorStateAuxiliary.t0 = {};
+          loopCursorAuxiliary.t0 = {};
         case 10:
-          componentInstanceCandidate.chainReport = iteratorStateAuxiliary.t0;
-          iteratorStateAuxiliary.next = 16;
+          componentInstanceCandidate.chainReport = loopCursorAuxiliary.t0;
+          loopCursorAuxiliary.next = 16;
           break;
         case 13:
-          iteratorStateAuxiliary.prev = 13;
-          iteratorStateAuxiliary.t3 = iteratorStateAuxiliary.catch(2);
-          __message.error(iteratorStateAuxiliary.t3.message || componentInstanceCandidate.$t("recipe.operationFailed"));
+          loopCursorAuxiliary.prev = 13;
+          loopCursorAuxiliary.t3 = loopCursorAuxiliary.catch(2);
+          __message.error(loopCursorAuxiliary.t3.message || componentInstanceCandidate.$t("recipe.operationFailed"));
         case 16:
         case "end":
-          return iteratorStateAuxiliary.stop();
+          return loopCursorAuxiliary.stop();
       }
     }, resolveValueAlternate, null, [[2, 13]]);
   }))();
@@ -34,27 +34,27 @@ export function showChainReport(this: DynamicValue) {
 export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
   var componentInstanceDenary = this;
   return runTask(getTaskRuntime().mark(function resolveValueSeptenary(this: DynamicValue) {
-    var currentValueAlternate: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSenary?: DynamicValue) {
-      for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
+    var currentFieldValueAlternate: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSenary?: DynamicValue) {
+      for (;;) switch (loopCursorSenary.prev = loopCursorSenary.next) {
         case 0:
-          return componentInstanceDenary.currentVersionRecipe = currentRecord, componentInstanceDenary.versionVisible = true, componentInstanceDenary.versionLoading = true, iteratorStateSenary.prev = 3, iteratorStateSenary.t0 = componentInstanceDenary, iteratorStateSenary.next = 7, dataRecipeApi.dataRecipeVersions(currentRecord.uuid);
+          return componentInstanceDenary.currentVersionRecipe = currentRecord, componentInstanceDenary.versionVisible = true, componentInstanceDenary.versionLoading = true, loopCursorSenary.prev = 3, loopCursorSenary.t0 = componentInstanceDenary, loopCursorSenary.next = 7, dataRecipeApi.dataRecipeVersions(currentRecord.uuid);
         case 7:
-          iteratorStateSenary.t1 = iteratorStateSenary.sent;
-          currentValueAlternate = iteratorStateSenary.t0.ensureSuccess.call(iteratorStateSenary.t0, iteratorStateSenary.t1);
-          componentInstanceDenary.versions = currentValueAlternate.data || [];
-          iteratorStateSenary.next = 16;
+          loopCursorSenary.t1 = loopCursorSenary.sent;
+          currentFieldValueAlternate = loopCursorSenary.t0.ensureSuccess.call(loopCursorSenary.t0, loopCursorSenary.t1);
+          componentInstanceDenary.versions = currentFieldValueAlternate.data || [];
+          loopCursorSenary.next = 16;
           break;
         case 12:
-          iteratorStateSenary.prev = 12;
-          iteratorStateSenary.t2 = iteratorStateSenary.catch(3);
+          loopCursorSenary.prev = 12;
+          loopCursorSenary.t2 = loopCursorSenary.catch(3);
           componentInstanceDenary.versions = [];
-          __message.error(iteratorStateSenary.t2.message || componentInstanceDenary.$t("recipe.listFailed"));
+          __message.error(loopCursorSenary.t2.message || componentInstanceDenary.$t("recipe.listFailed"));
         case 16:
-          return iteratorStateSenary.prev = 16, componentInstanceDenary.versionLoading = false, iteratorStateSenary.finish(16);
+          return loopCursorSenary.prev = 16, componentInstanceDenary.versionLoading = false, loopCursorSenary.finish(16);
         case 19:
         case "end":
-          return iteratorStateSenary.stop();
+          return loopCursorSenary.stop();
       }
     }, resolveValueSeptenary, null, [[3, 12, 16, 19]]);
   }))();
@@ -62,30 +62,30 @@ export function showVersions(this: DynamicValue, currentRecord?: DynamicValue) {
 export function showApprovals(this: DynamicValue, recordItemQuaternary?: DynamicValue) {
   var componentInstanceCaptured = this;
   return runTask(getTaskRuntime().mark(function resolveValueBackup(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAlternate?: DynamicValue) {
-      for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorAlternate?: DynamicValue) {
+      for (;;) switch (loopCursorAlternate.prev = loopCursorAlternate.next) {
         case 0:
-          return componentInstanceCaptured.currentApprovalRecipe = recordItemQuaternary, componentInstanceCaptured.approvalVisible = true, componentInstanceCaptured.approvalLoading = true, iteratorStateAlternate.prev = 3, iteratorStateAlternate.t1 = componentInstanceCaptured, iteratorStateAlternate.next = 7, dataRecipeApi.dataRecipeApprovals(recordItemQuaternary.uuid);
+          return componentInstanceCaptured.currentApprovalRecipe = recordItemQuaternary, componentInstanceCaptured.approvalVisible = true, componentInstanceCaptured.approvalLoading = true, loopCursorAlternate.prev = 3, loopCursorAlternate.t1 = componentInstanceCaptured, loopCursorAlternate.next = 7, dataRecipeApi.dataRecipeApprovals(recordItemQuaternary.uuid);
         case 7:
-          if (iteratorStateAlternate.t2 = iteratorStateAlternate.sent, iteratorStateAlternate.t0 = iteratorStateAlternate.t1.ensureSuccess.call(iteratorStateAlternate.t1, iteratorStateAlternate.t2).data, iteratorStateAlternate.t0) {
-            iteratorStateAlternate.next = 11;
+          if (loopCursorAlternate.t2 = loopCursorAlternate.sent, loopCursorAlternate.t0 = loopCursorAlternate.t1.ensureSuccess.call(loopCursorAlternate.t1, loopCursorAlternate.t2).data, loopCursorAlternate.t0) {
+            loopCursorAlternate.next = 11;
             break;
           }
-          iteratorStateAlternate.t0 = [];
+          loopCursorAlternate.t0 = [];
         case 11:
-          componentInstanceCaptured.approvals = iteratorStateAlternate.t0;
-          iteratorStateAlternate.next = 18;
+          componentInstanceCaptured.approvals = loopCursorAlternate.t0;
+          loopCursorAlternate.next = 18;
           break;
         case 14:
-          iteratorStateAlternate.prev = 14;
-          iteratorStateAlternate.t3 = iteratorStateAlternate.catch(3);
+          loopCursorAlternate.prev = 14;
+          loopCursorAlternate.t3 = loopCursorAlternate.catch(3);
           componentInstanceCaptured.approvals = [];
-          __message.error(iteratorStateAlternate.t3.message || componentInstanceCaptured.$t("recipe.operationFailed"));
+          __message.error(loopCursorAlternate.t3.message || componentInstanceCaptured.$t("recipe.operationFailed"));
         case 18:
-          return iteratorStateAlternate.prev = 18, componentInstanceCaptured.approvalLoading = false, iteratorStateAlternate.finish(18);
+          return loopCursorAlternate.prev = 18, componentInstanceCaptured.approvalLoading = false, loopCursorAlternate.finish(18);
         case 21:
         case "end":
-          return iteratorStateAlternate.stop();
+          return loopCursorAlternate.stop();
       }
     }, resolveValueBackup, null, [[3, 14, 18, 21]]);
   }))();
@@ -93,36 +93,36 @@ export function showApprovals(this: DynamicValue, recordItemQuaternary?: Dynamic
 export function decideApproval(this: DynamicValue, versionUuidValue?: DynamicValue, fieldValueSeptenary?: DynamicValue) {
   var componentInstanceCombined = this;
   return runTask(getTaskRuntime().mark(function resolveValueCached(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateBackup?: DynamicValue) {
-      for (;;) switch (iteratorStateBackup.prev = iteratorStateBackup.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorBackup?: DynamicValue) {
+      for (;;) switch (loopCursorBackup.prev = loopCursorBackup.next) {
         case 0:
           if (componentInstanceCombined.currentApprovalRecipe) {
-            iteratorStateBackup.next = 2;
+            loopCursorBackup.next = 2;
             break;
           }
-          return iteratorStateBackup.abrupt("return");
+          return loopCursorBackup.abrupt("return");
         case 2:
-          return iteratorStateBackup.prev = 2, iteratorStateBackup.t0 = componentInstanceCombined, iteratorStateBackup.next = 6, dataRecipeApi.dataRecipeApprove(componentInstanceCombined.currentApprovalRecipe.uuid, versionUuidValue.versionUuid, fieldValueSeptenary, "");
+          return loopCursorBackup.prev = 2, loopCursorBackup.t0 = componentInstanceCombined, loopCursorBackup.next = 6, dataRecipeApi.dataRecipeApprove(componentInstanceCombined.currentApprovalRecipe.uuid, versionUuidValue.versionUuid, fieldValueSeptenary, "");
         case 6:
-          return iteratorStateBackup.t1 = iteratorStateBackup.sent, iteratorStateBackup.t0.ensureSuccess.call(iteratorStateBackup.t0, iteratorStateBackup.t1), __message.success(componentInstanceCombined.$t("recipe.approveSuccess")), iteratorStateBackup.t3 = componentInstanceCombined, iteratorStateBackup.next = 12, dataRecipeApi.dataRecipeApprovals(componentInstanceCombined.currentApprovalRecipe.uuid);
+          return loopCursorBackup.t1 = loopCursorBackup.sent, loopCursorBackup.t0.ensureSuccess.call(loopCursorBackup.t0, loopCursorBackup.t1), __message.success(componentInstanceCombined.$t("recipe.approveSuccess")), loopCursorBackup.t3 = componentInstanceCombined, loopCursorBackup.next = 12, dataRecipeApi.dataRecipeApprovals(componentInstanceCombined.currentApprovalRecipe.uuid);
         case 12:
-          if (iteratorStateBackup.t4 = iteratorStateBackup.sent, iteratorStateBackup.t2 = iteratorStateBackup.t3.ensureSuccess.call(iteratorStateBackup.t3, iteratorStateBackup.t4).data, iteratorStateBackup.t2) {
-            iteratorStateBackup.next = 16;
+          if (loopCursorBackup.t4 = loopCursorBackup.sent, loopCursorBackup.t2 = loopCursorBackup.t3.ensureSuccess.call(loopCursorBackup.t3, loopCursorBackup.t4).data, loopCursorBackup.t2) {
+            loopCursorBackup.next = 16;
             break;
           }
-          iteratorStateBackup.t2 = [];
+          loopCursorBackup.t2 = [];
         case 16:
-          return componentInstanceCombined.approvals = iteratorStateBackup.t2, iteratorStateBackup.next = 19, componentInstanceCombined.loadRecipes();
+          return componentInstanceCombined.approvals = loopCursorBackup.t2, loopCursorBackup.next = 19, componentInstanceCombined.loadRecipes();
         case 19:
-          iteratorStateBackup.next = 24;
+          loopCursorBackup.next = 24;
           break;
         case 21:
-          iteratorStateBackup.prev = 21;
-          iteratorStateBackup.t5 = iteratorStateBackup.catch(2);
-          __message.error(iteratorStateBackup.t5.message || componentInstanceCombined.$t("recipe.operationFailed"));
+          loopCursorBackup.prev = 21;
+          loopCursorBackup.t5 = loopCursorBackup.catch(2);
+          __message.error(loopCursorBackup.t5.message || componentInstanceCombined.$t("recipe.operationFailed"));
         case 24:
         case "end":
-          return iteratorStateBackup.stop();
+          return loopCursorBackup.stop();
       }
     }, resolveValueCached, null, [[2, 21]]);
   }))();

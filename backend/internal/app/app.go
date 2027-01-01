@@ -81,11 +81,11 @@ func readLicenseFile() license.LicenseInfo {
 			continue
 		}
 		rest = rest[queryValue+1:]
-		currentQueryValue := strings.Index(rest, `"`)
-		if currentQueryValue <= 0 {
+		closingQuoteIndex := strings.Index(rest, `"`)
+		if closingQuoteIndex <= 0 {
 			continue
 		}
-		fileValue := rest[:currentQueryValue]
+		fileValue := rest[:closingQuoteIndex]
 		if timestamp, err := time.Parse(time.RFC3339, fileValue); err == nil {
 			expire = timestamp
 			break

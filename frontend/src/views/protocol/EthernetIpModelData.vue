@@ -272,12 +272,12 @@ function integerOrDefault(trimValue, itemValue) {
 function typeLabel(fieldValueSecondary) {
   return __state.typeLabels[fieldValueSecondary] || fieldValueSecondary;
 }
-function authName(currentValue) {
+function authName(currentFieldValue) {
   return __state.$t(({
     ReadOnly: "ethernetip.readOnly",
     ReadWrite: "ethernetip.readWrite",
     WriteOnly: "ethernetip.writeOnly"
-  } as Record<string, DynamicValue>)[currentValue] || currentValue);
+  } as Record<string, DynamicValue>)[currentFieldValue] || currentFieldValue);
 }
 function load() {
   var componentInstance = __state;
@@ -396,47 +396,47 @@ function buildPayload() {
 function save() {
   var componentInstanceTertiary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (!componentInstanceTertiary.submitting) {
-            iteratorState.next = 2;
+            loopCursor.next = 2;
             break;
           }
-          return iteratorState.abrupt("return");
+          return loopCursor.abrupt("return");
         case 2:
-          if (currentValueSecondary = componentInstanceTertiary.buildPayload(), componentInstanceTertiary.validatePoint(currentValueSecondary)) {
-            iteratorState.next = 6;
+          if (currentFieldValueSecondary = componentInstanceTertiary.buildPayload(), componentInstanceTertiary.validatePoint(currentFieldValueSecondary)) {
+            loopCursor.next = 6;
             break;
           }
-          return __message.error(componentInstanceTertiary.$t("fins.invalidPoint")), iteratorState.abrupt("return");
+          return __message.error(componentInstanceTertiary.$t("fins.invalidPoint")), loopCursor.abrupt("return");
         case 6:
-          return componentInstanceTertiary.submitting = true, iteratorState.prev = 7, currentValueTertiary = componentInstanceTertiary.editing ? ethernetIpApi.editEthernetIPData({
+          return componentInstanceTertiary.submitting = true, loopCursor.prev = 7, currentFieldValueTertiary = componentInstanceTertiary.editing ? ethernetIpApi.editEthernetIPData({
             muid: componentInstanceTertiary.$route.params.uid,
             uuid: componentInstanceTertiary.form.uuid,
-            data: currentValueSecondary
-          }) : ethernetIpApi.addEthernetIPData(currentValueSecondary), iteratorState.next = 11, currentValueTertiary;
+            data: currentFieldValueSecondary
+          }) : ethernetIpApi.addEthernetIPData(currentFieldValueSecondary), loopCursor.next = 11, currentFieldValueTertiary;
         case 11:
-          if (currentValueQuaternary = iteratorState.sent, currentValueQuinary = componentInstanceTertiary.editing ? 200 : 2002, currentValueQuaternary.data && currentValueQuaternary.data.code === currentValueQuinary) {
-            iteratorState.next = 16;
+          if (currentFieldValueQuaternary = loopCursor.sent, currentFieldValueQuinary = componentInstanceTertiary.editing ? 200 : 2002, currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.code === currentFieldValueQuinary) {
+            loopCursor.next = 16;
             break;
           }
-          return __message.error(currentValueQuaternary.data && currentValueQuaternary.data.msg ? currentValueQuaternary.data.msg : componentInstanceTertiary.$t("ethernetip.saveFailed")), iteratorState.abrupt("return");
+          return __message.error(currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.msg ? currentFieldValueQuaternary.data.msg : componentInstanceTertiary.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
         case 16:
-          return componentInstanceTertiary.visible = false, __message.success(componentInstanceTertiary.$t("ethernetip.saveSuccess")), iteratorState.next = 20, componentInstanceTertiary.load();
+          return componentInstanceTertiary.visible = false, __message.success(componentInstanceTertiary.$t("ethernetip.saveSuccess")), loopCursor.next = 20, componentInstanceTertiary.load();
         case 20:
-          iteratorState.next = 25;
+          loopCursor.next = 25;
           break;
         case 22:
-          iteratorState.prev = 22;
-          iteratorState.t0 = iteratorState.catch(7);
+          loopCursor.prev = 22;
+          loopCursor.t0 = loopCursor.catch(7);
           __message.error(componentInstanceTertiary.$t("ethernetip.saveFailed"));
         case 25:
-          return iteratorState.prev = 25, componentInstanceTertiary.submitting = false, iteratorState.finish(25);
+          return loopCursor.prev = 25, componentInstanceTertiary.submitting = false, loopCursor.finish(25);
         case 28:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[7, 22, 25, 28]]);
   }))();
@@ -444,31 +444,31 @@ function save() {
 function remove(dataValue) {
   var componentInstanceQuaternary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueSenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, ethernetIpApi.delEthernetIPData({
+          return loopCursorSecondary.prev = 0, loopCursorSecondary.next = 3, ethernetIpApi.delEthernetIPData({
             uuid: dataValue
           });
         case 3:
-          if ((currentValueSenary = iteratorStateSecondary.sent).data && currentValueSenary.data.code === 200) {
-            iteratorStateSecondary.next = 7;
+          if ((currentFieldValueSenary = loopCursorSecondary.sent).data && currentFieldValueSenary.data.code === 200) {
+            loopCursorSecondary.next = 7;
             break;
           }
-          return __message.error(currentValueSenary.data && currentValueSenary.data.msg ? currentValueSenary.data.msg : componentInstanceQuaternary.$t("ethernetip.deleteFailed")), iteratorStateSecondary.abrupt("return");
+          return __message.error(currentFieldValueSenary.data && currentFieldValueSenary.data.msg ? currentFieldValueSenary.data.msg : componentInstanceQuaternary.$t("ethernetip.deleteFailed")), loopCursorSecondary.abrupt("return");
         case 7:
-          return __message.success(componentInstanceQuaternary.$t("ethernetip.deleteSuccess")), iteratorStateSecondary.next = 10, componentInstanceQuaternary.load();
+          return __message.success(componentInstanceQuaternary.$t("ethernetip.deleteSuccess")), loopCursorSecondary.next = 10, componentInstanceQuaternary.load();
         case 10:
-          iteratorStateSecondary.next = 15;
+          loopCursorSecondary.next = 15;
           break;
         case 12:
-          iteratorStateSecondary.prev = 12;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(0);
+          loopCursorSecondary.prev = 12;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(0);
           __message.error(componentInstanceQuaternary.$t("ethernetip.deleteFailed"));
         case 15:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[0, 12]]);
   }))();

@@ -46,8 +46,8 @@ func (cascadeConfig *CascadeConfig) DisplayName() string {
 	if text := strings.TrimSpace(cascadeConfig.Name); text != "" {
 		return text
 	}
-	if currentText := strings.TrimSpace(cascadeConfig.ParentId); currentText != "" {
-		return "上级平台-" + currentText
+	if observedText := strings.TrimSpace(cascadeConfig.ParentId); observedText != "" {
+		return "上级平台-" + observedText
 	}
 	return "级联平台"
 }
@@ -133,9 +133,9 @@ func (config *Config) PasswordFor(username, password string) string {
 	realm = strings.TrimSpace(realm)
 	sum := md5.New()
 	text := fmt.Sprintf("%s<%s<%s", realm, strings.TrimSpace(username), password)
-	currentText := fmt.Sprintf("%s<%s<%s", strings.TrimSpace(username), realm, password)
+	observedText := fmt.Sprintf("%s<%s<%s", strings.TrimSpace(username), realm, password)
 	// GB28181: realm 与 domain 按序拼接后摘要
-	first, second := text, currentText
+	first, second := text, observedText
 	if second < first {
 		first, second = second, first
 	}

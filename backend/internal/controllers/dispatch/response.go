@@ -4,11 +4,11 @@ import (
 	"github.com/beego/beego/v2/server/web"
 )
 
-func RespondJSON(controller *web.Controller, status int, valueItem interface{}) {
+func RespondJSON(controller *web.Controller, status int, rawFieldValue interface{}) {
 	if status > 0 {
 		controller.Ctx.Output.SetStatus(status)
 	}
-	controller.Data["json"] = valueItem
+	controller.Data["json"] = rawFieldValue
 	_ = controller.ServeJSON()
 }
 

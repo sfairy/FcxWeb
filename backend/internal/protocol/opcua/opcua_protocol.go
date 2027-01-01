@@ -236,11 +236,11 @@ func generate_cert(dir, itemName string) (string, string, error) {
 
 // publicKey 从 PEM 证书文件解析公钥。
 func publicKey(certPath string) (interface{}, error) {
-	payloadBuffer, err := os.ReadFile(certPath)
+	payloadBytes, err := os.ReadFile(certPath)
 	if err != nil {
 		return nil, err
 	}
-	blk, _ := pem.Decode(payloadBuffer)
+	blk, _ := pem.Decode(payloadBytes)
 	if blk == nil {
 		return nil, errors.New("opcua: no pem block")
 	}

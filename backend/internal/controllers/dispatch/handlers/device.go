@@ -37,8 +37,8 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 	case "EditDeviceOrZone":
 		updateTable(currentActionRequest, "monitor_list")
 	case "CopyDevice":
-		_, libraryRow, operationSucceeded := queryRow(currentActionRequest, "monitor_list")
-		if !operationSucceeded {
+		_, libraryRow, operationOK := queryRow(currentActionRequest, "monitor_list")
+		if !operationOK {
 			dispatch.RespondErr(currentActionRequest.Controller, "设备不存在")
 			return
 		}
@@ -123,12 +123,12 @@ func handleDeviceLibrary(currentActionRequest *dispatch.Request) {
 			dispatch.RespondErr(currentActionRequest.Controller, "缺少设备标识")
 			return
 		}
-		for _, textValue := range []string{"monitor_list", "devices_model"} {
-			if hasColumn(db, textValue, "uuid") {
-				cols := tableColumns(db, textValue)
+		for _, textContent := range []string{"monitor_list", "devices_model"} {
+			if hasColumn(db, textContent, "uuid") {
+				cols := tableColumns(db, textContent)
 				for _, cand := range []string{"is_enable", "is_start", "enable", "status"} {
 					if _, ok := cols[cand]; ok {
-						_ = db.From(textValue).Filter("uuid = ?", uuid).Change(cand, enabled).Error
+						_ = db.From(textContent).Filter("uuid = ?", uuid).Change(cand, enabled).Error
 						break
 					}
 				}
@@ -164,9 +164,9 @@ func handleAlarm(currentActionRequest *dispatch.Request) {
 		currentAlarmRows := make([]map[string]interface{}, 0)
 		previousAlarmValue := db.From("devices_alarm_list").Filter("deleted_at IS NULL")
 		cols := tableColumns(db, "devices_alarm_list")
-		for _, textValue := range []string{"is_shield", "is_shielded", "shield"} {
-			if _, ok := cols[textValue]; ok {
-				previousAlarmValue = previousAlarmValue.Filter(textValue + " = 1")
+		for _, textContent := range []string{"is_shield", "is_shielded", "shield"} {
+			if _, ok := cols[textContent]; ok {
+				previousAlarmValue = previousAlarmValue.Filter(textContent + " = 1")
 				break
 			}
 		}
@@ -293,16 +293,16 @@ func handleDeviceRestFul(currentActionRequest *dispatch.Request) {
 		if node == "" || node == "<nil>" {
 			node = fmt.Sprint(body["node"])
 		}
-		textValue := fmt.Sprint(body["value"])
+		textContent := fmt.Sprint(body["value"])
 		if node == "" || node == "<nil>" {
 			dispatch.RespondErr(currentActionRequest.Controller, "缺少 nodeid")
 			return
 		}
-		if err := setScriptRealtimeValue(node, textValue); err != nil {
+		if err := setScriptRealtimeValue(node, textContent); err != nil {
 			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"nodeid": node, "value": textValue})
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"nodeid": node, "value": textContent})
 	case "AddRESTFulData", "AddRESTFulModel":
 		createTable(currentActionRequest, "rest_ful_data_model")
 	case "EditRESTFulData", "EditRESTFulModel":

@@ -144,8 +144,8 @@ func TableExists(table string) bool {
 	return repository.TableExists(table)
 }
 
-func DBValueToString(valueItem interface{}) string {
-	return repository.DBValueToString(valueItem)
+func DBValueToString(rawFieldValue interface{}) string {
+	return repository.DBValueToString(rawFieldValue)
 }
 
 func AddConnect(outConnectList *models.OutConnectList) error {

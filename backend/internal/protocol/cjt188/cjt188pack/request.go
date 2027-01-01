@@ -25,11 +25,11 @@ const (
 // WithSerialConfig 为 RTU/TCP 客户端提供者的串口配置选项函数：
 // 以串口参数配置一个提供 SetSerialConfig 的客户端。
 func WithSerialConfig(cfg *serialConfig) func(interface{}) error {
-	return func(valueItem interface{}) error {
+	return func(rawFieldValue interface{}) error {
 		if cfg == nil {
 			return errors.New("cjt188: nil serial config")
 		}
-		switch configValue := valueItem.(type) {
+		switch configValue := rawFieldValue.(type) {
 		case *RTUClientProvider:
 			configValue.SetSerialConfig(cfg)
 			return nil
@@ -45,15 +45,15 @@ func WithSerialConfig(cfg *serialConfig) func(interface{}) error {
 }
 
 // NewProtocol 由地址域、控制码与数据域构造请求帧。
-func NewProtocol(addr [cjt188AddrLen]byte, ctrl byte, payloadBuffer []byte) *Protocol {
-	return &Protocol{Addr: addr, Ctrl: ctrl, Data: payloadBuffer}
+func NewProtocol(addr [cjt188AddrLen]byte, ctrl byte, payloadBytes []byte) *Protocol {
+	return &Protocol{Addr: addr, Ctrl: ctrl, Data: payloadBytes}
 }
 
 // NewReadData 由 BCD 串与数据类型构造一条读数据项（DI 由类型与 DI 值组合）。
-func NewReadData(di uint32, dt byte, payloadBuffer []byte) *ReadData {
+func NewReadData(di uint32, dt byte, payloadBytes []byte) *ReadData {
 	recordID := NewDataIdentifier(di)
 	recordID.DI[2] = dt
-	return &ReadData{DI: recordID, Value: payloadBuffer}
+	return &ReadData{DI: recordID, Value: payloadBytes}
 }
 
 // ReadRequest 组装读数据请求帧：
@@ -104,14 +104,14 @@ func ReadRequestWithBlock(rTUClientProvider *RTUClientProvider, addr [cjt188Addr
 
 // WriteWithOffSet 组装写请求帧：向地址 addr 的偏移 off 处写入 value，
 // 控制码为写数据（0x03）。数据域 = DI(4) + 偏移(1) + 数据。
-func WriteWithOffSet(addr [cjt188AddrLen]byte, di DataIdentifier, off byte, payloadBuffer []byte) (*Protocol, error) {
-	if len(payloadBuffer) == 0 {
+func WriteWithOffSet(addr [cjt188AddrLen]byte, di DataIdentifier, off byte, payloadBytes []byte) (*Protocol, error) {
+	if len(payloadBytes) == 0 {
 		return nil, errors.New("cjt188: empty write value")
 	}
-	offData := make([]byte, 0, 4+1+len(payloadBuffer))
+	offData := make([]byte, 0, 4+1+len(payloadBytes))
 	offData = append(offData, di.DI[:]...)
 	offData = append(offData, off)
-	offData = append(offData, payloadBuffer...)
+	offData = append(offData, payloadBytes...)
 	return NewProtocol(addr, cjt188CtrlWrite, offData), nil
 }
 

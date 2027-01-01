@@ -105,17 +105,17 @@ function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg
   event.preventDefault();
   __state.form.validateFields(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var resolvedValue = runTask(getTaskRuntime().mark(function resolveValueSecondary(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
-      var currentValueSecondary: DynamicValue;
-      return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-        for (;;) switch (iteratorState.prev = iteratorState.next) {
+      var currentFieldValueSecondary: DynamicValue;
+      return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             if (!fieldValue && !componentInstanceSecondary.submitting) {
-              iteratorState.next = 2;
+              loopCursor.next = 2;
               break;
             }
-            return iteratorState.abrupt("return");
+            return loopCursor.abrupt("return");
           case 2:
-            return componentInstanceSecondary.submitting = true, iteratorState.prev = 3, iteratorState.next = 6, sl651Api.editSL651Model({
+            return componentInstanceSecondary.submitting = true, loopCursor.prev = 3, loopCursor.next = 6, sl651Api.editSL651Model({
               uuid: componentInstanceSecondary.$route.params.uid,
               data: {
                 name: recordItem.name.trim(),
@@ -124,29 +124,29 @@ function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg
               }
             });
           case 6:
-            if ((currentValueSecondary = iteratorState.sent).data && currentValueSecondary.data.code === 200) {
-              iteratorState.next = 10;
+            if ((currentFieldValueSecondary = loopCursor.sent).data && currentFieldValueSecondary.data.code === 200) {
+              loopCursor.next = 10;
               break;
             }
-            return __message.error(currentValueSecondary.data && currentValueSecondary.data.msg || componentInstanceSecondary.$t("sl651.saveFailed")), iteratorState.abrupt("return");
+            return __message.error(currentFieldValueSecondary.data && currentFieldValueSecondary.data.msg || componentInstanceSecondary.$t("sl651.saveFailed")), loopCursor.abrupt("return");
           case 10:
             __message.success(componentInstanceSecondary.$t("sl651.saveSuccess"));
             componentInstanceSecondary.back();
-            iteratorState.next = 17;
+            loopCursor.next = 17;
             break;
           case 14:
-            iteratorState.prev = 14;
-            iteratorState.t0 = iteratorState.catch(3);
+            loopCursor.prev = 14;
+            loopCursor.t0 = loopCursor.catch(3);
             __message.error(componentInstanceSecondary.$t("sl651.saveFailed"));
           case 17:
-            return iteratorState.prev = 17, componentInstanceSecondary.submitting = false, iteratorState.finish(17);
+            return loopCursor.prev = 17, componentInstanceSecondary.submitting = false, loopCursor.finish(17);
           case 20:
           case "end":
-            return iteratorState.stop();
+            return loopCursor.stop();
         }
       }, resolveValueSecondary, null, [[3, 14, 17, 20]]);
     }));
-    return function (itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());

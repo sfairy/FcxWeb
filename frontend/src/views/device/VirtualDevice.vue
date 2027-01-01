@@ -209,8 +209,8 @@ function onAddSubmit(event) {
   var componentInstanceQuaternary = __state;
   event.preventDefault();
   var componentInstanceQuinary = __state;
-  __state.IsEdit ? __state.RESTFulForm.validateFields(function (currentValue?: DynamicValue) {
-    if (!currentValue) {
+  __state.IsEdit ? __state.RESTFulForm.validateFields(function (currentFieldValue?: DynamicValue) {
+    if (!currentFieldValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceQuinary.EditUuid,

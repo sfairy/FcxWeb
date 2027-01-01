@@ -115,14 +115,14 @@ func (receiver *Receiver) startUDP(localPort int, remoteIP string, remotePort in
 	receiver.stopWG.Add(1)
 	go func() {
 		defer receiver.stopWG.Done()
-		payloadBuffer := make([]byte, 65536)
+		payloadBytes := make([]byte, 65536)
 		for {
 			select {
 			case <-receiver.done:
 				return
 			default:
 			}
-			udpValue, _, err := conn.ReadFrom(payloadBuffer)
+			udpValue, _, err := conn.ReadFrom(payloadBytes)
 			if err != nil {
 				if errors.Is(err, net.ErrClosed) {
 					return
@@ -130,7 +130,7 @@ func (receiver *Receiver) startUDP(localPort int, remoteIP string, remotePort in
 				receiver.stats.Errors++
 				continue
 			}
-			receiver.handleRTP(payloadBuffer[:udpValue])
+			receiver.handleRTP(payloadBytes[:udpValue])
 		}
 	}()
 	// RTCP 发送周期任务

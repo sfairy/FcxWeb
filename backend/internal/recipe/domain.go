@@ -130,13 +130,13 @@ type Definition struct {
 
 // UnmarshalJSON 反序列化配方定义，容忍 items 为 null / 缺失，
 // 并对 items 做去空与稳定排序，保证后续内容哈希可复现。
-func (definition *Definition) UnmarshalJSON(payloadBuffer []byte) error {
+func (definition *Definition) UnmarshalJSON(payloadBytes []byte) error {
 	type rawDefinition Definition
 	aux := &struct {
 		Items []Item `json:"items"`
 		*rawDefinition
 	}{rawDefinition: (*rawDefinition)(definition)}
-	if err := json.Unmarshal(payloadBuffer, aux); err != nil {
+	if err := json.Unmarshal(payloadBytes, aux); err != nil {
 		return err
 	}
 	*definition = Definition(*aux.rawDefinition)

@@ -233,12 +233,12 @@ function handlePopupScroll(eventInfo) {
       var scrollPageValue = __state.scrollPage,
         computedValueTertiary = __state.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
-        textValue = "";
-      textValue = __state.dataZ.length > computedValueTertiary ? computedValueTertiary : __state.dataZ.length;
+        textPayload = "";
+      textPayload = __state.dataZ.length > computedValueTertiary ? computedValueTertiary : __state.dataZ.length;
       __state.valueData ? __state.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
-        itemIndex < textValue && itemList.push(entryItemSecondary);
+        itemIndex < textPayload && itemList.push(entryItemSecondary);
       }) : __state.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
-        itemIndexSecondary < textValue && itemList.push(entryItemTertiary);
+        itemIndexSecondary < textPayload && itemList.push(entryItemTertiary);
       });
       __state.frontDataZ = itemList;
     }
@@ -294,28 +294,28 @@ function applyQueryScheme(payloadValue) {
 function handleQuerySchemeChange(fieldValueSecondary) {
   var componentInstanceQuinary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueSecondary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueSecondary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (fieldValueSecondary) {
-            iteratorState.next = 2;
+            loopCursor.next = 2;
             break;
           }
-          return iteratorState.abrupt("return");
+          return loopCursor.abrupt("return");
         case 2:
-          if (currentValueSecondary = componentInstanceQuinary.getSelectedQueryScheme()) {
-            iteratorState.next = 5;
+          if (currentFieldValueSecondary = componentInstanceQuinary.getSelectedQueryScheme()) {
+            loopCursor.next = 5;
             break;
           }
-          return iteratorState.abrupt("return");
+          return loopCursor.abrupt("return");
         case 5:
-          return componentInstanceQuinary.SelectDevice = componentInstanceQuinary.parseSchemeList(currentValueSecondary.deviceList), componentInstanceQuinary.SelectDateType = currentValueSecondary.dateType || componentInstanceQuinary.SelectDateType, iteratorState.next = 9, componentInstanceQuinary.GetDeviceModelDataList(true);
+          return componentInstanceQuinary.SelectDevice = componentInstanceQuinary.parseSchemeList(currentFieldValueSecondary.deviceList), componentInstanceQuinary.SelectDateType = currentFieldValueSecondary.dateType || componentInstanceQuinary.SelectDateType, loopCursor.next = 9, componentInstanceQuinary.GetDeviceModelDataList(true);
         case 9:
-          componentInstanceQuinary.SelectAlarmData = componentInstanceQuinary.parseSchemeList(currentValueSecondary.dataList);
+          componentInstanceQuinary.SelectAlarmData = componentInstanceQuinary.parseSchemeList(currentFieldValueSecondary.dataList);
         case 10:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary);
   }))();
@@ -548,8 +548,8 @@ json_fields_en.value = {
   DataUnit: "DataUnit",
   RecordTime: {
     field: "RecordTime",
-    callback: function (currentValue?: DynamicValue) {
-      return dateUtils.formatDateTimeValue(currentValue, "yyyy-MM-dd hh:mm:ss");
+    callback: function (currentFieldValue?: DynamicValue) {
+      return dateUtils.formatDateTimeValue(currentFieldValue, "yyyy-MM-dd hh:mm:ss");
     }
   }
 };

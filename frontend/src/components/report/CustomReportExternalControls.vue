@@ -194,7 +194,7 @@ function emitValue(entryValue) {
 function loadTables() {
   var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
+    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -206,11 +206,11 @@ function loadTables() {
         case 2:
           return localValue = ++componentInstance.requestGeneration, componentInstance.tablesLoading = true, prevValue.prev = 4, prevValue.next = 7, customReportApi.customReportDataSourceTables(componentInstance.sourceUuid);
         case 7:
-          if (currentValueSecondary = prevValue.sent, (currentValueTertiary = currentValueSecondary && currentValueSecondary.data) && Number(currentValueTertiary.code) === 0) {
+          if (currentFieldValueSecondary = prevValue.sent, (currentFieldValueTertiary = currentFieldValueSecondary && currentFieldValueSecondary.data) && Number(currentFieldValueTertiary.code) === 0) {
             prevValue.next = 11;
             break;
           }
-          throw new Error(currentValueTertiary && currentValueTertiary.error ? currentValueTertiary.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(currentFieldValueTertiary && currentFieldValueTertiary.error ? currentFieldValueTertiary.error : componentInstance.$t("customReport.operationFailed"));
         case 11:
           if (localValue === componentInstance.requestGeneration) {
             prevValue.next = 13;
@@ -218,21 +218,21 @@ function loadTables() {
           }
           return prevValue.abrupt("return");
         case 13:
-          if (componentInstance.tables = Array.isArray(currentValueTertiary.tables) ? currentValueTertiary.tables : [], currentValueQuaternary = componentInstance.tables.find(function (entryItemSecondary?: DynamicValue) {
+          if (componentInstance.tables = Array.isArray(currentFieldValueTertiary.tables) ? currentFieldValueTertiary.tables : [], currentFieldValueQuaternary = componentInstance.tables.find(function (entryItemSecondary?: DynamicValue) {
             return entryItemSecondary.name === componentInstance.externalControlsValue.externalTable;
-          }), currentValueQuinary = currentValueQuaternary ? currentValueQuaternary.name : componentInstance.externalControlsValue.externalTable || componentInstance.tables[0] && componentInstance.tables[0].name || "", componentInstance.activeTable = currentValueQuinary, currentValueQuinary !== componentInstance.externalControlsValue.externalTable && componentInstance.emitValue({
-            externalTable: currentValueQuinary,
+          }), currentFieldValueQuinary = currentFieldValueQuaternary ? currentFieldValueQuaternary.name : componentInstance.externalControlsValue.externalTable || componentInstance.tables[0] && componentInstance.tables[0].name || "", componentInstance.activeTable = currentFieldValueQuinary, currentFieldValueQuinary !== componentInstance.externalControlsValue.externalTable && componentInstance.emitValue({
+            externalTable: currentFieldValueQuinary,
             externalColumns: [],
             externalDeviceColumn: "",
             externalDataColumn: "",
             externalTimeColumn: "",
             deviceUuids: [],
             dataUuids: []
-          }), !currentValueQuinary) {
+          }), !currentFieldValueQuinary) {
             prevValue.next = 23;
             break;
           }
-          return prevValue.next = 21, componentInstance.loadColumns(currentValueQuinary, localValue);
+          return prevValue.next = 21, componentInstance.loadColumns(currentFieldValueQuinary, localValue);
         case 21:
           prevValue.next = 24;
           break;
@@ -257,9 +257,9 @@ function loadTables() {
 function changeTable(dataValue) {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueSenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstanceSecondary.activeTable = dataValue || "", componentInstanceSecondary.emitValue({
             externalTable: dataValue || "",
@@ -269,84 +269,84 @@ function changeTable(dataValue) {
             externalTimeColumn: "",
             deviceUuids: [],
             dataUuids: []
-          }), componentInstanceSecondary.fields = [], componentInstanceSecondary.deviceValues = [], componentInstanceSecondary.dataValues = [], currentValueSenary = ++componentInstanceSecondary.requestGeneration, !dataValue) {
-            iteratorState.next = 11;
+          }), componentInstanceSecondary.fields = [], componentInstanceSecondary.deviceValues = [], componentInstanceSecondary.dataValues = [], currentFieldValueSenary = ++componentInstanceSecondary.requestGeneration, !dataValue) {
+            loopCursor.next = 11;
             break;
           }
-          return iteratorState.next = 9, componentInstanceSecondary.loadColumns(dataValue, currentValueSenary);
+          return loopCursor.next = 9, componentInstanceSecondary.loadColumns(dataValue, currentFieldValueSenary);
         case 9:
-          iteratorState.next = 12;
+          loopCursor.next = 12;
           break;
         case 11:
           componentInstanceSecondary.$emit("fields", []);
         case 12:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary);
   }))();
 }
 function loadColumns(optionValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var currentValueSeptenary = arguments,
+  var currentFieldValueSeptenary = arguments,
     componentInstanceTertiary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue, currentValueBackup: DynamicValue, currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue, currentFieldValueDenary: DynamicValue, currentFieldValueAuxiliary: DynamicValue, currentFieldValueAlternate: DynamicValue, currentFieldValueBackup: DynamicValue, currentFieldValueCached: DynamicValue, currentFieldValueCandidate: DynamicValue, currentFieldValueCaptured: DynamicValue, currentFieldValueCombined: DynamicValue, currentFieldValueCompact: DynamicValue, currentFieldValueComputed: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return currentValueOctonary = currentValueSeptenary.length > 1 && void 0 !== currentValueSeptenary[1] ? currentValueSeptenary[1] : componentInstanceTertiary.requestGeneration, componentInstanceTertiary.activeTable = optionValue, componentInstanceTertiary.columnsLoading = true, iteratorStateSecondary.prev = 3, iteratorStateSecondary.next = 6, customReportApi.customReportDataSourceColumns(componentInstanceTertiary.sourceUuid, optionValue);
+          return currentFieldValueOctonary = currentFieldValueSeptenary.length > 1 && void 0 !== currentFieldValueSeptenary[1] ? currentFieldValueSeptenary[1] : componentInstanceTertiary.requestGeneration, componentInstanceTertiary.activeTable = optionValue, componentInstanceTertiary.columnsLoading = true, loopCursorSecondary.prev = 3, loopCursorSecondary.next = 6, customReportApi.customReportDataSourceColumns(componentInstanceTertiary.sourceUuid, optionValue);
         case 6:
-          if (currentValueNonary = iteratorStateSecondary.sent, (currentValueDenary = currentValueNonary && currentValueNonary.data) && Number(currentValueDenary.code) === 0) {
-            iteratorStateSecondary.next = 10;
+          if (currentFieldValueNonary = loopCursorSecondary.sent, (currentFieldValueDenary = currentFieldValueNonary && currentFieldValueNonary.data) && Number(currentFieldValueDenary.code) === 0) {
+            loopCursorSecondary.next = 10;
             break;
           }
-          throw new Error(currentValueDenary && currentValueDenary.error ? currentValueDenary.error : componentInstanceTertiary.$t("customReport.operationFailed"));
+          throw new Error(currentFieldValueDenary && currentFieldValueDenary.error ? currentFieldValueDenary.error : componentInstanceTertiary.$t("customReport.operationFailed"));
         case 10:
-          if (currentValueOctonary === componentInstanceTertiary.requestGeneration) {
-            iteratorStateSecondary.next = 12;
+          if (currentFieldValueOctonary === componentInstanceTertiary.requestGeneration) {
+            loopCursorSecondary.next = 12;
             break;
           }
-          return iteratorStateSecondary.abrupt("return");
+          return loopCursorSecondary.abrupt("return");
         case 12:
-          return componentInstanceTertiary.fields = Array.isArray(currentValueDenary.columns) ? currentValueDenary.columns : [], currentValueAuxiliary = new Set(componentInstanceTertiary.fields.map(function (entryItemTertiary?: DynamicValue) {
+          return componentInstanceTertiary.fields = Array.isArray(currentFieldValueDenary.columns) ? currentFieldValueDenary.columns : [], currentFieldValueAuxiliary = new Set(componentInstanceTertiary.fields.map(function (entryItemTertiary?: DynamicValue) {
             return entryItemTertiary.name;
-          })), currentValueAlternate = (componentInstanceTertiary.externalControlsValue.externalColumns || []).filter(function (entryItemQuaternary?: DynamicValue) {
+          })), currentFieldValueAlternate = (componentInstanceTertiary.externalControlsValue.externalColumns || []).filter(function (entryItemQuaternary?: DynamicValue) {
             var findValue = componentInstanceTertiary.fields.find(function (entryItemQuinary?: DynamicValue) {
               return entryItemQuinary.name === entryItemQuaternary;
             });
-            return currentValueAuxiliary.has(entryItemQuaternary) && findValue && !findValue.filterOnly;
-          }), currentValueBackup = currentValueAlternate.length ? currentValueAlternate : componentInstanceTertiary.outputFields.map(function (entryItemSenary?: DynamicValue) {
+            return currentFieldValueAuxiliary.has(entryItemQuaternary) && findValue && !findValue.filterOnly;
+          }), currentFieldValueBackup = currentFieldValueAlternate.length ? currentFieldValueAlternate : componentInstanceTertiary.outputFields.map(function (entryItemSenary?: DynamicValue) {
             return entryItemSenary.name;
-          }), currentValueCached = componentInstanceTertiary.fields.find(function (entryItemSeptenary?: DynamicValue) {
+          }), currentFieldValueCached = componentInstanceTertiary.fields.find(function (entryItemSeptenary?: DynamicValue) {
             return "datetime" === String(entryItemSeptenary.type).toLowerCase() || /time|date/i.test(entryItemSeptenary.name);
-          }), currentValueCandidate = componentInstanceTertiary.fields.find(function (entryItemOctonary?: DynamicValue) {
+          }), currentFieldValueCandidate = componentInstanceTertiary.fields.find(function (entryItemOctonary?: DynamicValue) {
             return /device|equipment|asset|machine/i.test(entryItemOctonary.name);
-          }), currentValueCaptured = componentInstanceTertiary.fields.find(function (entryItemNonary?: DynamicValue) {
+          }), currentFieldValueCaptured = componentInstanceTertiary.fields.find(function (entryItemNonary?: DynamicValue) {
             return entryItemNonary.filterOnly;
           }) || componentInstanceTertiary.fields.find(function (entryItemDenary?: DynamicValue) {
             return /point|tag|data/i.test(entryItemDenary.name);
-          }), currentValueCombined = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalTimeColumn) ? componentInstanceTertiary.externalControlsValue.externalTimeColumn : currentValueCached ? currentValueCached.name : "", currentValueCompact = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDeviceColumn) ? componentInstanceTertiary.externalControlsValue.externalDeviceColumn : currentValueCandidate ? currentValueCandidate.name : "", currentValueComputed = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDataColumn) ? componentInstanceTertiary.externalControlsValue.externalDataColumn : currentValueCaptured ? currentValueCaptured.name : "", componentInstanceTertiary.emitValue({
-            externalColumns: currentValueBackup,
-            externalTimeColumn: currentValueCombined,
-            externalDeviceColumn: currentValueCompact,
-            externalDataColumn: currentValueComputed
-          }), componentInstanceTertiary.$emit("fields", componentInstanceTertiary.outputFields), iteratorStateSecondary.next = 26, componentInstanceTertiary.loadFilterValues(currentValueOctonary, {
+          }), currentFieldValueCombined = currentFieldValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalTimeColumn) ? componentInstanceTertiary.externalControlsValue.externalTimeColumn : currentFieldValueCached ? currentFieldValueCached.name : "", currentFieldValueCompact = currentFieldValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDeviceColumn) ? componentInstanceTertiary.externalControlsValue.externalDeviceColumn : currentFieldValueCandidate ? currentFieldValueCandidate.name : "", currentFieldValueComputed = currentFieldValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDataColumn) ? componentInstanceTertiary.externalControlsValue.externalDataColumn : currentFieldValueCaptured ? currentFieldValueCaptured.name : "", componentInstanceTertiary.emitValue({
+            externalColumns: currentFieldValueBackup,
+            externalTimeColumn: currentFieldValueCombined,
+            externalDeviceColumn: currentFieldValueCompact,
+            externalDataColumn: currentFieldValueComputed
+          }), componentInstanceTertiary.$emit("fields", componentInstanceTertiary.outputFields), loopCursorSecondary.next = 26, componentInstanceTertiary.loadFilterValues(currentFieldValueOctonary, {
             table: optionValue,
-            deviceColumn: currentValueCompact,
-            dataColumn: currentValueComputed
+            deviceColumn: currentFieldValueCompact,
+            dataColumn: currentFieldValueComputed
           });
         case 26:
-          iteratorStateSecondary.next = 31;
+          loopCursorSecondary.next = 31;
           break;
         case 28:
-          iteratorStateSecondary.prev = 28;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(3);
-          currentValueOctonary === componentInstanceTertiary.requestGeneration && (componentInstanceTertiary.fields = [], componentInstanceTertiary.$emit("fields", []), __message.error(iteratorStateSecondary.t0.message || componentInstanceTertiary.$t("customReport.operationFailed")));
+          loopCursorSecondary.prev = 28;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(3);
+          currentFieldValueOctonary === componentInstanceTertiary.requestGeneration && (componentInstanceTertiary.fields = [], componentInstanceTertiary.$emit("fields", []), __message.error(loopCursorSecondary.t0.message || componentInstanceTertiary.$t("customReport.operationFailed")));
         case 31:
-          return iteratorStateSecondary.prev = 31, currentValueOctonary === componentInstanceTertiary.requestGeneration && (componentInstanceTertiary.columnsLoading = false), iteratorStateSecondary.finish(31);
+          return loopCursorSecondary.prev = 31, currentFieldValueOctonary === componentInstanceTertiary.requestGeneration && (componentInstanceTertiary.columnsLoading = false), loopCursorSecondary.finish(31);
         case 34:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[3, 28, 31, 34]]);
   }))();
@@ -367,57 +367,57 @@ function changeMapping(resultValue, selectedValue) {
   });
 }
 function loadFilterValues(cellValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var currentValueContextual = arguments,
+  var currentFieldValueContextual = arguments,
     componentInstanceQuaternary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-    var currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue, currentValueExpanded: DynamicValue, currentValueExtended: DynamicValue, currentValueFallback: DynamicValue, currentValueFiltered: DynamicValue, currentValueGrouped: DynamicValue, currentValueHandled: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+    var currentFieldValueCurrent: DynamicValue, currentFieldValueDerived: DynamicValue, currentFieldValueDetailed: DynamicValue, currentFieldValueEffective: DynamicValue, currentFieldValueExpanded: DynamicValue, currentFieldValueExtended: DynamicValue, currentFieldValueFallback: DynamicValue, currentFieldValueFiltered: DynamicValue, currentFieldValueGrouped: DynamicValue, currentFieldValueHandled: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
+      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
         case 0:
-          if (currentValueDerived = (currentValueCurrent = currentValueContextual.length > 1 && void 0 !== currentValueContextual[1] ? currentValueContextual[1] : {}).table || componentInstanceQuaternary.externalControlsValue.externalTable, currentValueDetailed = void 0 !== currentValueCurrent.deviceColumn ? currentValueCurrent.deviceColumn : componentInstanceQuaternary.externalControlsValue.externalDeviceColumn, currentValueEffective = void 0 !== currentValueCurrent.dataColumn ? currentValueCurrent.dataColumn : componentInstanceQuaternary.externalControlsValue.externalDataColumn, currentValueDerived) {
-            iteratorStateTertiary.next = 6;
+          if (currentFieldValueDerived = (currentFieldValueCurrent = currentFieldValueContextual.length > 1 && void 0 !== currentFieldValueContextual[1] ? currentFieldValueContextual[1] : {}).table || componentInstanceQuaternary.externalControlsValue.externalTable, currentFieldValueDetailed = void 0 !== currentFieldValueCurrent.deviceColumn ? currentFieldValueCurrent.deviceColumn : componentInstanceQuaternary.externalControlsValue.externalDeviceColumn, currentFieldValueEffective = void 0 !== currentFieldValueCurrent.dataColumn ? currentFieldValueCurrent.dataColumn : componentInstanceQuaternary.externalControlsValue.externalDataColumn, currentFieldValueDerived) {
+            loopCursorTertiary.next = 6;
             break;
           }
-          return iteratorStateTertiary.abrupt("return");
+          return loopCursorTertiary.abrupt("return");
         case 6:
-          if (currentValueDetailed || (componentInstanceQuaternary.deviceValues = []), currentValueEffective || (componentInstanceQuaternary.dataValues = []), !currentValueDetailed) {
-            iteratorStateTertiary.next = 24;
+          if (currentFieldValueDetailed || (componentInstanceQuaternary.deviceValues = []), currentFieldValueEffective || (componentInstanceQuaternary.dataValues = []), !currentFieldValueDetailed) {
+            loopCursorTertiary.next = 24;
             break;
           }
-          return componentInstanceQuaternary.deviceValuesLoading = true, iteratorStateTertiary.prev = 10, iteratorStateTertiary.next = 13, customReportApi.customReportDataSourceValues(componentInstanceQuaternary.sourceUuid, currentValueDerived, currentValueDetailed);
+          return componentInstanceQuaternary.deviceValuesLoading = true, loopCursorTertiary.prev = 10, loopCursorTertiary.next = 13, customReportApi.customReportDataSourceValues(componentInstanceQuaternary.sourceUuid, currentFieldValueDerived, currentFieldValueDetailed);
         case 13:
-          currentValueExpanded = iteratorStateTertiary.sent;
-          currentValueExtended = currentValueExpanded && currentValueExpanded.data;
-          cellValue === componentInstanceQuaternary.requestGeneration && currentValueDetailed === componentInstanceQuaternary.externalControlsValue.externalDeviceColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueExtended && Number(currentValueExtended.code) === 0 && (currentValueFallback = Array.isArray(componentInstanceQuaternary.externalControlsValue.deviceUuids) ? componentInstanceQuaternary.externalControlsValue.deviceUuids : [], componentInstanceQuaternary.deviceValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(currentValueFallback), toArray(Array.isArray(currentValueExtended.values) ? currentValueExtended.values : [])))));
-          iteratorStateTertiary.next = 21;
+          currentFieldValueExpanded = loopCursorTertiary.sent;
+          currentFieldValueExtended = currentFieldValueExpanded && currentFieldValueExpanded.data;
+          cellValue === componentInstanceQuaternary.requestGeneration && currentFieldValueDetailed === componentInstanceQuaternary.externalControlsValue.externalDeviceColumn && currentFieldValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentFieldValueExtended && Number(currentFieldValueExtended.code) === 0 && (currentFieldValueFallback = Array.isArray(componentInstanceQuaternary.externalControlsValue.deviceUuids) ? componentInstanceQuaternary.externalControlsValue.deviceUuids : [], componentInstanceQuaternary.deviceValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(currentFieldValueFallback), toArray(Array.isArray(currentFieldValueExtended.values) ? currentFieldValueExtended.values : [])))));
+          loopCursorTertiary.next = 21;
           break;
         case 18:
-          iteratorStateTertiary.prev = 18;
-          iteratorStateTertiary.t0 = iteratorStateTertiary.catch(10);
+          loopCursorTertiary.prev = 18;
+          loopCursorTertiary.t0 = loopCursorTertiary.catch(10);
           cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.deviceValues = []);
         case 21:
-          return iteratorStateTertiary.prev = 21, cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.deviceValuesLoading = false), iteratorStateTertiary.finish(21);
+          return loopCursorTertiary.prev = 21, cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.deviceValuesLoading = false), loopCursorTertiary.finish(21);
         case 24:
-          if (!currentValueEffective) {
-            iteratorStateTertiary.next = 40;
+          if (!currentFieldValueEffective) {
+            loopCursorTertiary.next = 40;
             break;
           }
-          return componentInstanceQuaternary.dataValuesLoading = true, iteratorStateTertiary.prev = 26, iteratorStateTertiary.next = 29, customReportApi.customReportDataSourceValues(componentInstanceQuaternary.sourceUuid, currentValueDerived, currentValueEffective);
+          return componentInstanceQuaternary.dataValuesLoading = true, loopCursorTertiary.prev = 26, loopCursorTertiary.next = 29, customReportApi.customReportDataSourceValues(componentInstanceQuaternary.sourceUuid, currentFieldValueDerived, currentFieldValueEffective);
         case 29:
-          currentValueFiltered = iteratorStateTertiary.sent;
-          currentValueGrouped = currentValueFiltered && currentValueFiltered.data;
-          cellValue === componentInstanceQuaternary.requestGeneration && currentValueEffective === componentInstanceQuaternary.externalControlsValue.externalDataColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueGrouped && Number(currentValueGrouped.code) === 0 && (currentValueHandled = Array.isArray(componentInstanceQuaternary.externalControlsValue.dataUuids) ? componentInstanceQuaternary.externalControlsValue.dataUuids : [], componentInstanceQuaternary.dataValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(currentValueHandled), toArray(Array.isArray(currentValueGrouped.values) ? currentValueGrouped.values : [])))));
-          iteratorStateTertiary.next = 37;
+          currentFieldValueFiltered = loopCursorTertiary.sent;
+          currentFieldValueGrouped = currentFieldValueFiltered && currentFieldValueFiltered.data;
+          cellValue === componentInstanceQuaternary.requestGeneration && currentFieldValueEffective === componentInstanceQuaternary.externalControlsValue.externalDataColumn && currentFieldValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentFieldValueGrouped && Number(currentFieldValueGrouped.code) === 0 && (currentFieldValueHandled = Array.isArray(componentInstanceQuaternary.externalControlsValue.dataUuids) ? componentInstanceQuaternary.externalControlsValue.dataUuids : [], componentInstanceQuaternary.dataValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(currentFieldValueHandled), toArray(Array.isArray(currentFieldValueGrouped.values) ? currentFieldValueGrouped.values : [])))));
+          loopCursorTertiary.next = 37;
           break;
         case 34:
-          iteratorStateTertiary.prev = 34;
-          iteratorStateTertiary.t1 = iteratorStateTertiary.catch(26);
+          loopCursorTertiary.prev = 34;
+          loopCursorTertiary.t1 = loopCursorTertiary.catch(26);
           cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.dataValues = []);
         case 37:
-          return iteratorStateTertiary.prev = 37, cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.dataValuesLoading = false), iteratorStateTertiary.finish(37);
+          return loopCursorTertiary.prev = 37, cellValue === componentInstanceQuaternary.requestGeneration && (componentInstanceQuaternary.dataValuesLoading = false), loopCursorTertiary.finish(37);
         case 40:
         case "end":
-          return iteratorStateTertiary.stop();
+          return loopCursorTertiary.stop();
       }
     }, resolveValueQuaternary, null, [[10, 18, 21, 24], [26, 34, 37, 40]]);
   }))();
@@ -463,59 +463,59 @@ function changeSQL(eventInfo) {
 function runSQLPreview() {
   var componentInstanceQuinary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-    var currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue, currentValueLinked: DynamicValue, currentValueLocal: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
-      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+    var currentFieldValueIncoming: DynamicValue, currentFieldValueIndexed: DynamicValue, currentFieldValueJoined: DynamicValue, currentFieldValueKeyed: DynamicValue, currentFieldValueLinked: DynamicValue, currentFieldValueLocal: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
+      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
         case 0:
-          if (currentValueIncoming = String(componentInstanceQuinary.externalControlsValue.externalSql || "").trim()) {
-            iteratorStateQuaternary.next = 4;
+          if (currentFieldValueIncoming = String(componentInstanceQuinary.externalControlsValue.externalSql || "").trim()) {
+            loopCursorQuaternary.next = 4;
             break;
           }
-          return __message.warning(componentInstanceQuinary.$t("customReport.externalSqlRequired")), iteratorStateQuaternary.abrupt("return");
+          return __message.warning(componentInstanceQuinary.$t("customReport.externalSqlRequired")), loopCursorQuaternary.abrupt("return");
         case 4:
-          return componentInstanceQuinary.sqlPreviewLoading = true, iteratorStateQuaternary.prev = 5, iteratorStateQuaternary.next = 8, customReportApi.customReportDataSourceSQLPreview({
+          return componentInstanceQuinary.sqlPreviewLoading = true, loopCursorQuaternary.prev = 5, loopCursorQuaternary.next = 8, customReportApi.customReportDataSourceSQLPreview({
             uuid: componentInstanceQuinary.sourceUuid,
-            sql: currentValueIncoming,
+            sql: currentFieldValueIncoming,
             deviceUuids: Array.isArray(componentInstanceQuinary.externalControlsValue.deviceUuids) ? componentInstanceQuinary.externalControlsValue.deviceUuids : [],
             dataUuids: Array.isArray(componentInstanceQuinary.externalControlsValue.dataUuids) ? componentInstanceQuinary.externalControlsValue.dataUuids : []
           });
         case 8:
-          if (currentValueIndexed = iteratorStateQuaternary.sent, (currentValueJoined = currentValueIndexed && currentValueIndexed.data) && Number(currentValueJoined.code) === 0) {
-            iteratorStateQuaternary.next = 12;
+          if (currentFieldValueIndexed = loopCursorQuaternary.sent, (currentFieldValueJoined = currentFieldValueIndexed && currentFieldValueIndexed.data) && Number(currentFieldValueJoined.code) === 0) {
+            loopCursorQuaternary.next = 12;
             break;
           }
-          throw new Error(currentValueJoined && currentValueJoined.error ? currentValueJoined.error : componentInstanceQuinary.$t("customReport.externalSqlExecuteFailed"));
+          throw new Error(currentFieldValueJoined && currentFieldValueJoined.error ? currentFieldValueJoined.error : componentInstanceQuinary.$t("customReport.externalSqlExecuteFailed"));
         case 12:
-          currentValueKeyed = Array.isArray(currentValueJoined.columns) ? currentValueJoined.columns : [];
-          currentValueLinked = currentValueKeyed.map(function (entryItemAuxiliary?: DynamicValue) {
+          currentFieldValueKeyed = Array.isArray(currentFieldValueJoined.columns) ? currentFieldValueJoined.columns : [];
+          currentFieldValueLinked = currentFieldValueKeyed.map(function (entryItemAuxiliary?: DynamicValue) {
             return {
               name: entryItemAuxiliary.name,
               label: entryItemAuxiliary.label || entryItemAuxiliary.name,
               type: entryItemAuxiliary.type || "string"
             };
           });
-          componentInstanceQuinary.fields = currentValueLinked;
-          componentInstanceQuinary.$emit("fields", currentValueLinked);
+          componentInstanceQuinary.fields = currentFieldValueLinked;
+          componentInstanceQuinary.$emit("fields", currentFieldValueLinked);
           componentInstanceQuinary.sqlState = "success";
-          currentValueLocal = Array.isArray(currentValueJoined.rows) ? currentValueJoined.rows.length : 0;
+          currentFieldValueLocal = Array.isArray(currentFieldValueJoined.rows) ? currentFieldValueJoined.rows.length : 0;
           componentInstanceQuinary.sqlMessage = componentInstanceQuinary.$t("customReport.externalSqlSuccess", {
-            rowCount: currentValueLocal,
-            fieldCount: currentValueLinked.length
+            rowCount: currentFieldValueLocal,
+            fieldCount: currentFieldValueLinked.length
           });
-          iteratorStateQuaternary.next = 27;
+          loopCursorQuaternary.next = 27;
           break;
         case 21:
-          iteratorStateQuaternary.prev = 21;
-          iteratorStateQuaternary.t0 = iteratorStateQuaternary.catch(5);
+          loopCursorQuaternary.prev = 21;
+          loopCursorQuaternary.t0 = loopCursorQuaternary.catch(5);
           componentInstanceQuinary.fields = [];
           componentInstanceQuinary.$emit("fields", []);
           componentInstanceQuinary.sqlState = "error";
-          componentInstanceQuinary.sqlMessage = iteratorStateQuaternary.t0.message || componentInstanceQuinary.$t("customReport.externalSqlExecuteFailed");
+          componentInstanceQuinary.sqlMessage = loopCursorQuaternary.t0.message || componentInstanceQuinary.$t("customReport.externalSqlExecuteFailed");
         case 27:
-          return iteratorStateQuaternary.prev = 27, componentInstanceQuinary.sqlPreviewLoading = false, iteratorStateQuaternary.finish(27);
+          return loopCursorQuaternary.prev = 27, componentInstanceQuinary.sqlPreviewLoading = false, loopCursorQuaternary.finish(27);
         case 30:
         case "end":
-          return iteratorStateQuaternary.stop();
+          return loopCursorQuaternary.stop();
       }
     }, resolveValueQuinary, null, [[5, 21, 27, 30]]);
   }))();
@@ -595,7 +595,7 @@ __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: Dy
   __state.tablesLoading = false;
   __state.columnsLoading = false;
   __state.resetSQLState();
-  String(fieldValue || "").startsWith("external:") && String(currentValue || "").startsWith("external:") && fieldValue !== currentValue ? (__state.emitValue({
+  String(fieldValue || "").startsWith("external:") && String(currentFieldValue || "").startsWith("external:") && fieldValue !== currentFieldValue ? (__state.emitValue({
     externalTable: "",
     externalColumns: [],
     externalTimeColumn: "",

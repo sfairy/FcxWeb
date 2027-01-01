@@ -173,11 +173,11 @@ func (buffer *Buffer) Enqueue(record *HistoryDataRecord) {
 }
 
 // Write 写入一条只带设备/点/值的精简历史记录。
-func (buffer *Buffer) Write(deviceUUID, pointUUID, textValue string, ts int64) {
+func (buffer *Buffer) Write(deviceUUID, pointUUID, textContent string, ts int64) {
 	buffer.Enqueue(&HistoryDataRecord{
 		DataUUID:   pointUUID,
 		DeviceUUID: deviceUUID,
-		DataValue:  textValue,
+		DataValue:  textContent,
 		RecordTime: time.Unix(0, ts),
 	})
 }
@@ -279,8 +279,8 @@ func InitDefault() { defaultBuffer.Start(FlushInterval) }
 func StopDefault() { defaultBuffer.Stop() }
 
 // DefaultWrite 向默认缓冲写入精简记录。
-func DefaultWrite(deviceUUID, pointUUID, textValue string, ts int64) {
-	defaultBuffer.Write(deviceUUID, pointUUID, textValue, ts)
+func DefaultWrite(deviceUUID, pointUUID, textContent string, ts int64) {
+	defaultBuffer.Write(deviceUUID, pointUUID, textContent, ts)
 }
 
 // DefaultEnqueue 向默认缓冲写入完整记录。

@@ -95,31 +95,31 @@ function load() {
 function remove(fieldValue) {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValue: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValue: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return iteratorState.prev = 0, iteratorState.next = 3, sl651Api.delSL651Model({
+          return loopCursor.prev = 0, loopCursor.next = 3, sl651Api.delSL651Model({
             uuid: fieldValue
           });
         case 3:
-          if ((currentValue = iteratorState.sent).data && currentValue.data.code === 200) {
-            iteratorState.next = 7;
+          if ((currentFieldValue = loopCursor.sent).data && currentFieldValue.data.code === 200) {
+            loopCursor.next = 7;
             break;
           }
-          return __message.error(currentValue.data && currentValue.data.msg || componentInstanceSecondary.$t("sl651.deleteFailed")), iteratorState.abrupt("return");
+          return __message.error(currentFieldValue.data && currentFieldValue.data.msg || componentInstanceSecondary.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstanceSecondary.$t("sl651.deleteSuccess")), iteratorState.next = 10, componentInstanceSecondary.load();
+          return __message.success(componentInstanceSecondary.$t("sl651.deleteSuccess")), loopCursor.next = 10, componentInstanceSecondary.load();
         case 10:
-          iteratorState.next = 15;
+          loopCursor.next = 15;
           break;
         case 12:
-          iteratorState.prev = 12;
-          iteratorState.t0 = iteratorState.catch(0);
+          loopCursor.prev = 12;
+          loopCursor.t0 = loopCursor.catch(0);
           __message.error(componentInstanceSecondary.$t("sl651.deleteFailed"));
         case 15:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[0, 12]]);
   }))();

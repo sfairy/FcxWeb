@@ -83,14 +83,14 @@ function formattedText(this: DynamicValue, dataValue?: DynamicValue) {
 function isArrayResult(this: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
 }
-function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, currentValue?: DynamicValue) {
+function isFiniteResult(this: DynamicValue, itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
   var numericValue = Number(itemValue);
-  return Number.isFinite(numericValue) ? numericValue : currentValue;
+  return Number.isFinite(numericValue) ? numericValue : currentFieldValue;
 }
 export function parseScene(this: DynamicValue, fieldValueDenary?: DynamicValue) {
   try {
     return screenSizeUtils.parseAiJsonText(fieldValueDenary);
-  } catch (currentValueQueued: DynamicValue) {
+  } catch (currentFieldValueQueued: DynamicValue) {
     return null;
   }
 }
@@ -113,28 +113,28 @@ export function validate2DScene(this: DynamicValue, layerValue?: DynamicValue) {
 }
 export function applyParsedScene(this: DynamicValue) {
   if ("2d" === this.kind) {
-    var currentValueReceived: DynamicValue;
+    var currentFieldValueReceived: DynamicValue;
     try {
-      currentValueReceived = screenSizeUtils.parseAiJsonText(this.rawResult);
-    } catch (currentValueResolved: DynamicValue) {
-      return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = currentValueResolved && currentValueResolved.message ? currentValueResolved.message : String(currentValueResolved));
+      currentFieldValueReceived = screenSizeUtils.parseAiJsonText(this.rawResult);
+    } catch (currentFieldValueResolved: DynamicValue) {
+      return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = currentFieldValueResolved && currentFieldValueResolved.message ? currentFieldValueResolved.message : String(currentFieldValueResolved));
     }
-    if (!currentValueReceived || !currentValueReceived.components || !Array.isArray(currentValueReceived.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
-    var selectedValueDetailed = currentValueReceived.layer || {},
+    if (!currentFieldValueReceived || !currentFieldValueReceived.components || !Array.isArray(currentFieldValueReceived.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
+    var selectedValueDetailed = currentFieldValueReceived.layer || {},
       widthRecord: Record<string, DynamicValue> = {
         width: Number(selectedValueDetailed.width) || 1920,
         height: Number(selectedValueDetailed.height) || 1080
       },
-      calculateScreenLayerSizeValue = screenSizeUtils.calculateScreenLayerSize(currentValueReceived, widthRecord),
+      calculateScreenLayerSizeValue = screenSizeUtils.calculateScreenLayerSize(currentFieldValueReceived, widthRecord),
       clampedValue = calculateScreenLayerSizeValue.clamped,
       droppedValue = calculateScreenLayerSizeValue.dropped;
     this.clampedCount = clampedValue.length;
     this.droppedCount = droppedValue.length;
-    var validate2DSceneValue = this.validate2DScene(currentValueReceived);
+    var validate2DSceneValue = this.validate2DScene(currentFieldValueReceived);
     if (validate2DSceneValue) return this.parsedScene = null, void (this.errorMsg = validate2DSceneValue);
     this.parsedScene = sceneDefaults.normalizeScene({
       layer: selectedValueDetailed,
-      components: currentValueReceived.components
+      components: currentFieldValueReceived.components
     });
     this.errorMsg = "";
   } else this.parsedScene = null;
@@ -142,52 +142,52 @@ export function applyParsedScene(this: DynamicValue) {
 export function apply2D(this: DynamicValue) {
   var componentInstanceBackup = this;
   return runTask(getTaskRuntime().mark(function resolveValueAlternate(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
-      for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorOctonary?: DynamicValue) {
+      for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
         case 0:
           if (componentInstanceBackup.parsedScene) {
-            iteratorStateOctonary.next = 3;
+            loopCursorOctonary.next = 3;
             break;
           }
-          return __message.error("生成结果不是有效的 2D 场景 JSON"), iteratorStateOctonary.abrupt("return");
+          return __message.error("生成结果不是有效的 2D 场景 JSON"), loopCursorOctonary.abrupt("return");
         case 3:
-          return iteratorStateOctonary.next = 5, componentInstanceBackup.createAndOpen2D(componentInstanceBackup.parsedScene);
+          return loopCursorOctonary.next = 5, componentInstanceBackup.createAndOpen2D(componentInstanceBackup.parsedScene);
         case 5:
         case "end":
-          return iteratorStateOctonary.stop();
+          return loopCursorOctonary.stop();
       }
     }, resolveValueAlternate);
   }))();
 }
 export function createAndOpen2D(this: DynamicValue, layerValueSecondary?: DynamicValue) {
-  var componentInstanceCached = this;
+  var cachedComponentState = this;
   return runTask(getTaskRuntime().mark(function resolveValueBackup(this: DynamicValue) {
-    var currentValueSelected: DynamicValue, currentValueShared: DynamicValue, currentValueSource: DynamicValue, currentValueStaged: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateNonary?: DynamicValue) {
-      for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
+    var currentFieldValueSelected: DynamicValue, currentFieldValueShared: DynamicValue, currentFieldValueSource: DynamicValue, currentFieldValueStaged: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorNonary?: DynamicValue) {
+      for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
         case 0:
-          return iteratorStateNonary.prev = 0, iteratorStateNonary.next = 3, displayModelApi.displayModelAdd({
-            name: componentInstanceCached.prompt.slice(0, 30),
+          return loopCursorNonary.prev = 0, loopCursorNonary.next = 3, displayModelApi.displayModelAdd({
+            name: cachedComponentState.prompt.slice(0, 30),
             DisplayType: 1
           });
         case 3:
-          if (currentValueSelected = iteratorStateNonary.sent, currentValueShared = currentValueSelected && currentValueSelected.data ? currentValueSelected.data : currentValueSelected, currentValueSource = currentValueShared.DisplayModelUid) {
-            iteratorStateNonary.next = 9;
+          if (currentFieldValueSelected = loopCursorNonary.sent, currentFieldValueShared = currentFieldValueSelected && currentFieldValueSelected.data ? currentFieldValueSelected.data : currentFieldValueSelected, currentFieldValueSource = currentFieldValueShared.DisplayModelUid) {
+            loopCursorNonary.next = 9;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + currentValueShared.code + "）"), iteratorStateNonary.abrupt("return", false);
+          return __message.error("创建组态失败：未返回模型ID（code=" + currentFieldValueShared.code + "）"), loopCursorNonary.abrupt("return", false);
         case 9:
-          return iteratorStateNonary.next = 11, componentInstanceCached.fetchDefaultPageId(currentValueSource);
+          return loopCursorNonary.next = 11, cachedComponentState.fetchDefaultPageId(currentFieldValueSource);
         case 11:
-          if (currentValueStaged = iteratorStateNonary.sent) {
-            iteratorStateNonary.next = 14;
+          if (currentFieldValueStaged = loopCursorNonary.sent) {
+            loopCursorNonary.next = 14;
             break;
           }
-          return iteratorStateNonary.abrupt("return", false);
+          return loopCursorNonary.abrupt("return", false);
         case 14:
-          return iteratorStateNonary.next = 16, displayModelApi.saveDisplayModelLayerData({
-            muid: currentValueSource,
-            pageid: currentValueStaged,
+          return loopCursorNonary.next = 16, displayModelApi.saveDisplayModelLayerData({
+            muid: currentFieldValueSource,
+            pageid: currentFieldValueStaged,
             saveData: {
               layer: layerValueSecondary.layer || {
                 width: 1920,
@@ -198,12 +198,12 @@ export function createAndOpen2D(this: DynamicValue, layerValueSecondary?: Dynami
             }
           });
         case 16:
-          return __message.success("已生成，正在打开编辑器"), componentInstanceCached.$router.push("/DisPlayEditor/" + currentValueSource), iteratorStateNonary.abrupt("return", true);
+          return __message.success("已生成，正在打开编辑器"), cachedComponentState.$router.push("/DisPlayEditor/" + currentFieldValueSource), loopCursorNonary.abrupt("return", true);
         case 21:
-          return iteratorStateNonary.prev = 21, iteratorStateNonary.t0 = iteratorStateNonary.catch(0), __message.error("应用失败：" + (iteratorStateNonary.t0 && iteratorStateNonary.t0.message ? iteratorStateNonary.t0.message : iteratorStateNonary.t0)), iteratorStateNonary.abrupt("return", false);
+          return loopCursorNonary.prev = 21, loopCursorNonary.t0 = loopCursorNonary.catch(0), __message.error("应用失败：" + (loopCursorNonary.t0 && loopCursorNonary.t0.message ? loopCursorNonary.t0.message : loopCursorNonary.t0)), loopCursorNonary.abrupt("return", false);
         case 25:
         case "end":
-          return iteratorStateNonary.stop();
+          return loopCursorNonary.stop();
       }
     }, resolveValueBackup, null, [[0, 21]]);
   }))();
@@ -252,7 +252,7 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
         componentInstanceCandidate.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
         componentInstanceCandidate.errorMsg = "";
         __message.success("已解密并载入 2D 场景，可导出或新建组态");
-      } catch (currentValueTarget: DynamicValue) {
+      } catch (currentFieldValueTarget: DynamicValue) {
         __message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
       }
     };
@@ -263,69 +263,69 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
 export function apply3D(this: DynamicValue) {
   var componentInstanceCombined = this;
   return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    var currentValueWorking: DynamicValue, currentValueSecondaryEntry: DynamicValue, currentValueSecondaryRecord: DynamicValue, currentValueSecondaryValue: DynamicValue, currentValueSecondaryResult: DynamicValue, currentValueSecondaryItem: DynamicValue, currentValueSecondaryCandidate: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateAuxiliary?: DynamicValue) {
-      for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
+    var currentFieldValueWorking: DynamicValue, currentFieldValueSecondaryEntry: DynamicValue, currentFieldValueSecondaryRecord: DynamicValue, currentFieldValueSecondaryValue: DynamicValue, currentFieldValueSecondaryResult: DynamicValue, currentFieldValueSecondaryItem: DynamicValue, currentFieldValueSecondaryCandidate: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorAuxiliary?: DynamicValue) {
+      for (;;) switch (loopCursorAuxiliary.prev = loopCursorAuxiliary.next) {
         case 0:
-          if ((currentValueWorking = componentInstanceCombined.parseScene(componentInstanceCombined.rawResult)) && currentValueWorking.scene) {
-            iteratorStateAuxiliary.next = 4;
+          if ((currentFieldValueWorking = componentInstanceCombined.parseScene(componentInstanceCombined.rawResult)) && currentFieldValueWorking.scene) {
+            loopCursorAuxiliary.next = 4;
             break;
           }
-          return __message.error("生成结果不是有效的 3D 场景 JSON"), iteratorStateAuxiliary.abrupt("return");
+          return __message.error("生成结果不是有效的 3D 场景 JSON"), loopCursorAuxiliary.abrupt("return");
         case 4:
-          if (!(currentValueSecondaryEntry = componentInstanceCombined.validate3DScene(currentValueWorking))) {
-            iteratorStateAuxiliary.next = 8;
+          if (!(currentFieldValueSecondaryEntry = componentInstanceCombined.validate3DScene(currentFieldValueWorking))) {
+            loopCursorAuxiliary.next = 8;
             break;
           }
-          return __message.error(currentValueSecondaryEntry), iteratorStateAuxiliary.abrupt("return");
+          return __message.error(currentFieldValueSecondaryEntry), loopCursorAuxiliary.abrupt("return");
         case 8:
-          if ((currentValueSecondaryRecord = resolveValueSecondary(currentValueWorking)) && currentValueSecondaryRecord.objects.length) {
-            iteratorStateAuxiliary.next = 12;
+          if ((currentFieldValueSecondaryRecord = resolveValueSecondary(currentFieldValueWorking)) && currentFieldValueSecondaryRecord.objects.length) {
+            loopCursorAuxiliary.next = 12;
             break;
           }
-          return __message.error("未解析到任何 3D 对象"), iteratorStateAuxiliary.abrupt("return");
+          return __message.error("未解析到任何 3D 对象"), loopCursorAuxiliary.abrupt("return");
         case 12:
-          return iteratorStateAuxiliary.prev = 12, iteratorStateAuxiliary.next = 15, displayModelApi.displayModelAdd({
+          return loopCursorAuxiliary.prev = 12, loopCursorAuxiliary.next = 15, displayModelApi.displayModelAdd({
             name: componentInstanceCombined.prompt.slice(0, 30),
             DisplayType: 2
           });
         case 15:
-          if (currentValueSecondaryValue = iteratorStateAuxiliary.sent, currentValueSecondaryResult = currentValueSecondaryValue && currentValueSecondaryValue.data ? currentValueSecondaryValue.data : currentValueSecondaryValue, currentValueSecondaryItem = currentValueSecondaryResult.DisplayModelUid) {
-            iteratorStateAuxiliary.next = 21;
+          if (currentFieldValueSecondaryValue = loopCursorAuxiliary.sent, currentFieldValueSecondaryResult = currentFieldValueSecondaryValue && currentFieldValueSecondaryValue.data ? currentFieldValueSecondaryValue.data : currentFieldValueSecondaryValue, currentFieldValueSecondaryItem = currentFieldValueSecondaryResult.DisplayModelUid) {
+            loopCursorAuxiliary.next = 21;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + currentValueSecondaryResult.code + "）"), iteratorStateAuxiliary.abrupt("return");
+          return __message.error("创建组态失败：未返回模型ID（code=" + currentFieldValueSecondaryResult.code + "）"), loopCursorAuxiliary.abrupt("return");
         case 21:
-          return iteratorStateAuxiliary.next = 23, componentInstanceCombined.fetchDefaultPageId(currentValueSecondaryItem);
+          return loopCursorAuxiliary.next = 23, componentInstanceCombined.fetchDefaultPageId(currentFieldValueSecondaryItem);
         case 23:
-          if (currentValueSecondaryCandidate = iteratorStateAuxiliary.sent) {
-            iteratorStateAuxiliary.next = 26;
+          if (currentFieldValueSecondaryCandidate = loopCursorAuxiliary.sent) {
+            loopCursorAuxiliary.next = 26;
             break;
           }
-          return iteratorStateAuxiliary.abrupt("return");
+          return loopCursorAuxiliary.abrupt("return");
         case 26:
-          return iteratorStateAuxiliary.next = 28, displayModelApi.saveDisplayModelLayerData({
-            muid: currentValueSecondaryItem,
-            pageid: currentValueSecondaryCandidate,
+          return loopCursorAuxiliary.next = 28, displayModelApi.saveDisplayModelLayerData({
+            muid: currentFieldValueSecondaryItem,
+            pageid: currentFieldValueSecondaryCandidate,
             saveData: {
               layer: {
-                backColor: currentValueWorking.scene.background || "#0b1a2b"
+                backColor: currentFieldValueWorking.scene.background || "#0b1a2b"
               },
-              components: currentValueSecondaryRecord
+              components: currentFieldValueSecondaryRecord
             }
           });
         case 28:
           __message.success("已生成，正在打开 3D 编辑器");
-          componentInstanceCombined.$router.push("/DisPlay3DEditor/" + currentValueSecondaryItem);
-          iteratorStateAuxiliary.next = 35;
+          componentInstanceCombined.$router.push("/DisPlay3DEditor/" + currentFieldValueSecondaryItem);
+          loopCursorAuxiliary.next = 35;
           break;
         case 32:
-          iteratorStateAuxiliary.prev = 32;
-          iteratorStateAuxiliary.t0 = iteratorStateAuxiliary.catch(12);
-          __message.error("应用失败：" + (iteratorStateAuxiliary.t0 && iteratorStateAuxiliary.t0.message ? iteratorStateAuxiliary.t0.message : iteratorStateAuxiliary.t0));
+          loopCursorAuxiliary.prev = 32;
+          loopCursorAuxiliary.t0 = loopCursorAuxiliary.catch(12);
+          __message.error("应用失败：" + (loopCursorAuxiliary.t0 && loopCursorAuxiliary.t0.message ? loopCursorAuxiliary.t0.message : loopCursorAuxiliary.t0));
         case 35:
         case "end":
-          return iteratorStateAuxiliary.stop();
+          return loopCursorAuxiliary.stop();
       }
     }, resolveValueCandidate, null, [[12, 32]]);
   }))();

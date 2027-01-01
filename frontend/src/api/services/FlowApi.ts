@@ -15,10 +15,10 @@ function requireFlowComponentMeta(): FlowComponentMetaModule {
   if (!loadedFlowComponentMeta) throw new Error("Flow component metadata has not been loaded");
   return loadedFlowComponentMeta;
 }
-function entriesResult(itemValue?: Value, currentValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-  if (!currentValue || "object" !== typeOfValue(currentValue) || Array.isArray(currentValue)) return void 0 === currentValue ? itemValue : currentValue;
+function entriesResult(itemValue?: Value, currentFieldValue?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  if (!currentFieldValue || "object" !== typeOfValue(currentFieldValue) || Array.isArray(currentFieldValue)) return void 0 === currentFieldValue ? itemValue : currentFieldValue;
   var computedValueSecondary: Value = mergeRecords({}, itemValue || {});
-  return Object.entries(currentValue).forEach(function (entryItem?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  return Object.entries(currentFieldValue).forEach(function (entryItem?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     var computedValueTertiary: Value = toPair(entryItem, 2),
       memberValue: Value = computedValueTertiary[0],
       memberValueSecondary: Value = computedValueTertiary[1];
@@ -92,11 +92,11 @@ function isArrayResult(inputValue?: Value, resultValue?: Value, ..._extraArgs: V
   var selectedValueSenary: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
   return (resultValue || []).map(function (entryItemOctonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     var localValue: Value,
-      currentValueSecondary: Value,
-      currentValueTertiary: Value,
-      currentValueQuaternary: Value,
+      currentFieldValueSecondary: Value,
+      currentFieldValueTertiary: Value,
+      currentFieldValueQuaternary: Value,
       selectedValueSeptenary: Value = selectedValueSenary ? "".concat(selectedValueSenary, ".").concat(entryItemOctonary.name) : entryItemOctonary.name,
-      currentValueQuinary: Value = (localValue = inputValue, currentValueSecondary = entryItemOctonary.name, currentValueQuaternary = (currentValueTertiary = meta.aiToolsRecord && meta.aiToolsRecord[localValue]) && currentValueTertiary[currentValueSecondary], (Array.isArray(currentValueQuaternary) && currentValueQuaternary.length ? currentValueQuaternary.map(function (entryItemNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+      currentFieldValueQuinary: Value = (localValue = inputValue, currentFieldValueSecondary = entryItemOctonary.name, currentFieldValueQuaternary = (currentFieldValueTertiary = meta.aiToolsRecord && meta.aiToolsRecord[localValue]) && currentFieldValueTertiary[currentFieldValueSecondary], (Array.isArray(currentFieldValueQuaternary) && currentFieldValueQuaternary.length ? currentFieldValueQuaternary.map(function (entryItemNonary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return "object" === typeOfValue(entryItemNonary) ? entryItemNonary : {
           label: entryItemNonary,
           value: entryItemNonary
@@ -115,13 +115,13 @@ function isArrayResult(inputValue?: Value, resultValue?: Value, ..._extraArgs: V
           selectedValueAuxiliary: Value = selectedValueDenary && selectedValueDenary.component && selectedValueDenary.component.options;
         return Array.isArray(selectedValueAuxiliary) && selectedValueAuxiliary.length ? selectedValueAuxiliary : null;
       }(inputValue, selectedValueSeptenary)),
-      selectedValueOctonary: Value = currentValueQuinary ? mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
+      selectedValueOctonary: Value = currentFieldValueQuinary ? mergeRecords(mergeRecords({}, entryItemOctonary), {}, {
         component: entriesResult(entryItemOctonary.component, {
           type: "select",
           filterable: true,
           allowCreate: meta.valueSet.has("".concat(inputValue, ".").concat(selectedValueSeptenary)),
           multiple: false,
-          options: currentValueQuinary
+          options: currentFieldValueQuinary
         })
       }) : entryItemOctonary;
     return Array.isArray(selectedValueOctonary.fields) && selectedValueOctonary.fields.length && (selectedValueOctonary = mergeRecords(mergeRecords({}, selectedValueOctonary), {}, {
@@ -134,22 +134,22 @@ function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg
   return (payloadValue || []).map(function (entryItemAuxiliary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     var getValue: Value = meta.valueMap.get(entryItemAuxiliary.type);
     if (!getValue) return entryItemAuxiliary;
-    var currentValueSenary: Value,
-      currentValueSeptenary: Value,
-      currentValueOctonary: Value,
+    var currentFieldValueSenary: Value,
+      currentFieldValueSeptenary: Value,
+      currentFieldValueOctonary: Value,
       selectedValueAlternate: Value = getValue.componentKind || entryItemAuxiliary.componentKind,
       selectedValueBackup: Value = function (fieldValueSecondary?: Value, itemIndexQuaternary?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return "ec" === itemIndexQuaternary ? meta.selectedValueSecondary[fieldValueSecondary] : meta.selectedValue[fieldValueSecondary];
       }(entryItemAuxiliary.type, selectedValueAlternate) || {},
-      currentValueNonary: Value = (currentValueSenary = getValue.router || entryItemAuxiliary.routerForm, currentValueSeptenary = selectedValueBackup.router, currentValueOctonary = entriesResult(currentValueSenary || {}, currentValueSeptenary || {}), ["from", "to"].forEach(function (entryItemAlternate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-        var selectedValueCompact: Value = currentValueSenary && currentValueSenary[entryItemAlternate],
-          selectedValueComputed: Value = currentValueSeptenary && currentValueSeptenary[entryItemAlternate];
-        (selectedValueCompact || selectedValueComputed) && (currentValueOctonary[entryItemAlternate] = currentValueOctonary[entryItemAlternate] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItemBackup?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+      currentFieldValueNonary: Value = (currentFieldValueSenary = getValue.router || entryItemAuxiliary.routerForm, currentFieldValueSeptenary = selectedValueBackup.router, currentFieldValueOctonary = entriesResult(currentFieldValueSenary || {}, currentFieldValueSeptenary || {}), ["from", "to"].forEach(function (entryItemAlternate?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+        var selectedValueCompact: Value = currentFieldValueSenary && currentFieldValueSenary[entryItemAlternate],
+          selectedValueComputed: Value = currentFieldValueSeptenary && currentFieldValueSeptenary[entryItemAlternate];
+        (selectedValueCompact || selectedValueComputed) && (currentFieldValueOctonary[entryItemAlternate] = currentFieldValueOctonary[entryItemAlternate] || {}, ["path", "desc", "inputSchema"].forEach(function (entryItemBackup?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           var selectedValueContextual: Value = selectedValueCompact && selectedValueCompact[entryItemBackup],
             selectedValueCurrent: Value = selectedValueComputed && selectedValueComputed[entryItemBackup];
           if (selectedValueContextual || selectedValueCurrent) {
             var item14Value: Value = ({ path: "Path", desc: "Description", inputSchema: "Input JSON Schema" } as Record<string, Value>)[entryItemBackup];
-            currentValueOctonary[entryItemAlternate][entryItemBackup] = resolveValue(mergeRecords(mergeRecords({}, selectedValueContextual || {
+            currentFieldValueOctonary[entryItemAlternate][entryItemBackup] = resolveValue(mergeRecords(mergeRecords({}, selectedValueContextual || {
               name: entryItemBackup,
               type: "string",
               label: item14Value,
@@ -159,13 +159,13 @@ function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg
             }), selectedValueCurrent || {});
           }
         }));
-      }), currentValueSenary && currentValueSenary.params && (currentValueOctonary.params = resolveValue(mergeRecords(mergeRecords({}, currentValueSenary.params), {}, {
-        name: currentValueSenary.params.name || "params"
-      }), currentValueSeptenary && currentValueSeptenary.params || {})), currentValueOctonary);
-    selectedValueBackup.router && selectedValueBackup.router.hide && (currentValueNonary = entriesResult(currentValueNonary, {
+      }), currentFieldValueSenary && currentFieldValueSenary.params && (currentFieldValueOctonary.params = resolveValue(mergeRecords(mergeRecords({}, currentFieldValueSenary.params), {}, {
+        name: currentFieldValueSenary.params.name || "params"
+      }), currentFieldValueSeptenary && currentFieldValueSeptenary.params || {})), currentFieldValueOctonary);
+    selectedValueBackup.router && selectedValueBackup.router.hide && (currentFieldValueNonary = entriesResult(currentFieldValueNonary, {
       hide: true
     }));
-    "ec" === selectedValueAlternate && meta.aiToolsRecord && meta.aiToolsRecord.endpoints && (currentValueNonary = entriesResult(currentValueNonary || {}, {
+    "ec" === selectedValueAlternate && meta.aiToolsRecord && meta.aiToolsRecord.endpoints && (currentFieldValueNonary = entriesResult(currentFieldValueNonary || {}, {
       options: meta.aiToolsRecord.endpoints
     }));
     var selectedValueCached: Value = selectedValueBackup.relationTypes || getValue.relationTypes || entryItemAuxiliary.relationTypes,
@@ -225,11 +225,11 @@ function extendsHelperResult(payloadValue?: Value, _extraArg2?: Value, _extraArg
       componentKind: selectedValueAlternate,
       labelCn: selectedValueBackup.label || entryItemAuxiliary.labelCn,
       descCn: selectedValueBackup.desc || entryItemAuxiliary.descCn,
-      routerForm: currentValueNonary,
+      routerForm: currentFieldValueNonary,
       unsafe: entryItemAuxiliary.unsafe,
       relationTypes: selectedValueCandidate,
       relationTypeLabels: selectedValueCaptured,
-      toolOptions: meta.aiToolsRecord && meta.aiToolsRecord["ai/tools"] && meta.aiToolsRecord["ai/tools"].tools || meta.itemListSecondary || [],
+      toolOptions: meta.aiToolsRecord && meta.aiToolsRecord["ai/tools"] && meta.aiToolsRecord["ai/tools"].tools || meta.secondaryUuidList || [],
       aiProviders: meta.itemListTertiary || [],
       aiEmbeddingProviders: meta.itemListQuaternary || [],
       fields: computedValueSeptenary
@@ -240,12 +240,12 @@ var handleAction: Value = function (_extraArg1?: Value, _extraArg2?: Value, _ext
   return request.request(routes.FLOWLIST, request.httpMethods.POST);
 };
 async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-  var currentValueAuxiliary: Value, currentValueAlternate: Value, currentValueBackup: Value, currentValueCached: Value, currentValueCandidate: Value, currentValueCaptured: Value, currentValueCombined: Value, currentValueCompact: Value, currentValueComputed: Value, currentValueContextual: Value, currentValueCurrent: Value, currentValueDerived: Value;
-  const currentValueDenary: Value = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
+  var currentFieldValueAuxiliary: Value, currentFieldValueAlternate: Value, currentFieldValueBackup: Value, currentFieldValueCached: Value, currentFieldValueCandidate: Value, currentFieldValueCaptured: Value, currentFieldValueCombined: Value, currentFieldValueCompact: Value, currentFieldValueComputed: Value, currentFieldValueContextual: Value, currentFieldValueCurrent: Value, currentFieldValueDerived: Value;
+  const currentFieldValueDenary: Value = await request.request(routes.FLOWCOMPONENTS, request.httpMethods.POST);
   loadedFlowComponentMeta = await loadFlowComponentMeta();
-  return currentValueAuxiliary = currentValueDenary.data && Array.isArray(currentValueDenary.data.data) ? currentValueDenary.data.data : [], currentValueAlternate = extendsHelperResult(currentValueAuxiliary), currentValueBackup = currentValueAlternate.find(function (entryItemContextual?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  return currentFieldValueAuxiliary = currentFieldValueDenary.data && Array.isArray(currentFieldValueDenary.data.data) ? currentFieldValueDenary.data.data : [], currentFieldValueAlternate = extendsHelperResult(currentFieldValueAuxiliary), currentFieldValueBackup = currentFieldValueAlternate.find(function (entryItemContextual?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return "ism/deviceOutput" === entryItemContextual.type;
-  }) || {}, currentValueCached = (currentValueBackup.fields || [{
+  }) || {}, currentFieldValueCached = (currentFieldValueBackup.fields || [{
     name: "deviceUuid",
     type: "string",
     label: "Device UUID",
@@ -259,19 +259,19 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     return ["deviceUuid", "dataUuid"].includes(entryItemCurrent.name);
   }).map(function (entryItemDerived?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return mergeRecords({}, entryItemDerived);
-  }), currentValueCandidate = currentValueCached.find(function (entryItemDetailed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  }), currentFieldValueCandidate = currentFieldValueCached.find(function (entryItemDetailed?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return "deviceUuid" === entryItemDetailed.name;
   }) || {
     name: "deviceUuid",
     type: "string",
     label: "Device UUID",
     required: true
-  }, currentValueCaptured = [mergeRecords({}, currentValueCandidate), {
+  }, currentFieldValueCaptured = [mergeRecords({}, currentFieldValueCandidate), {
     name: "dataUuids",
     type: "[]string",
     label: "Data point UUIDs",
     required: true
-  }], currentValueCombined = [{
+  }], currentFieldValueCombined = [{
     type: "exprFilter",
     category: "filter",
     label: "Condition",
@@ -292,19 +292,19 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/deviceInput",
     label: "Device data input",
     desc: "Receive real-time data from selected ISM device data points",
-    fields: currentValueCaptured,
+    fields: currentFieldValueCaptured,
     notInput: true
   }, {
     type: "ism/realtimeAlarm",
     label: "Real-time alarm input",
     desc: "Receive real-time alarms from selected ISM device data points",
-    fields: currentValueCaptured,
+    fields: currentFieldValueCaptured,
     notInput: true
   }, {
     type: "ism/historyData",
     label: "History data",
     desc: "Query historical values for selected ISM device data points",
-    fields: ([] as Value[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -319,7 +319,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/historyAlarm",
     label: "History alarm",
     desc: "Query historical alarms for selected ISM device data points",
-    fields: ([] as Value[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -460,7 +460,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/writeAndConfirm",
     label: "Write and confirm",
     desc: "Write a command and wait for feedback confirmation",
-    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
       name: "value",
       type: "string",
       label: "Command value",
@@ -509,7 +509,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/deviceStatusInput",
     label: "Device status input",
     desc: "Trigger when a device status changes",
-    fields: [mergeRecords({}, currentValueCandidate), {
+    fields: [mergeRecords({}, currentFieldValueCandidate), {
       name: "emitInitial",
       type: "bool",
       label: "Emit initial status",
@@ -521,7 +521,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/staleDetector",
     label: "Data stale detector",
     desc: "Trigger when selected points stop updating or recover",
-    fields: ([] as Value[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
       name: "timeoutSeconds",
       type: "int",
       label: "Stale timeout (seconds)",
@@ -534,7 +534,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/derivedDataOutput",
     label: "Derived data output",
     desc: "Write a calculated value to a device data point",
-    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
       name: "value",
       type: "string",
       label: "Derived value",
@@ -579,7 +579,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/alarmAction",
     label: "Alarm action",
     desc: "Clear, shield or unshield an alarm data point",
-    fields: ([] as Value[]).concat(toArray(currentValueCached), [{
+    fields: ([] as Value[]).concat(toArray(currentFieldValueCached), [{
       name: "action",
       type: "string",
       label: "Action",
@@ -603,7 +603,7 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
     type: "ism/historyStats",
     label: "History statistics",
     desc: "Calculate numeric statistics from history data",
-    fields: ([] as Value[]).concat(currentValueCaptured, [{
+    fields: ([] as Value[]).concat(currentFieldValueCaptured, [{
       name: "lookbackMinutes",
       type: "int",
       label: "Lookback minutes",
@@ -615,12 +615,12 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       defaultValue: 1000
     }]),
     relationTypes: ["Success", "Empty", "Failure"]
-  }], currentValueCompact = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"]), currentValueComputed = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"]), currentValueContextual = new Set(["ism/deviceOutput", "ism/derivedDataOutput", "ism/writeAndConfirm"]), currentValueCurrent = currentValueAlternate.map(function (entryItemEffective?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    if (!currentValueCompact.has(entryItemEffective.type)) {
-      var selectedValueDerived: Value = currentValueComputed.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, entryItemEffective), {}, {
+  }], currentFieldValueCompact = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"]), currentFieldValueComputed = new Set(["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"]), currentFieldValueContextual = new Set(["ism/deviceOutput", "ism/derivedDataOutput", "ism/writeAndConfirm"]), currentFieldValueCurrent = currentFieldValueAlternate.map(function (entryItemEffective?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    if (!currentFieldValueCompact.has(entryItemEffective.type)) {
+      var selectedValueDerived: Value = currentFieldValueComputed.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, entryItemEffective), {}, {
         notInput: true
       }) : entryItemEffective;
-      return currentValueContextual.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, selectedValueDerived), {}, {
+      return currentFieldValueContextual.has(entryItemEffective.type) ? mergeRecords(mergeRecords({}, selectedValueDerived), {}, {
         fields: (selectedValueDerived.fields || []).map(function (entryItemExpanded?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
           return "value" === entryItemExpanded.name ? mergeRecords(mergeRecords({}, entryItemExpanded), {}, {
             defaultValue: "${msg.value}",
@@ -633,23 +633,23 @@ async function flowComponents(_extraArg1?: Value, _extraArg2?: Value, _extraArg3
       return !["deviceUuid", "dataUuid", "dataUuids"].includes(entryItemExtended.name);
     });
     return mergeRecords(mergeRecords({}, entryItemEffective), {}, {
-      notInput: currentValueComputed.has(entryItemEffective.type) || entryItemEffective.notInput,
-      fields: ([] as Value[]).concat(toArray(currentValueCaptured.map(function (entryItemFallback?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+      notInput: currentFieldValueComputed.has(entryItemEffective.type) || entryItemEffective.notInput,
+      fields: ([] as Value[]).concat(toArray(currentFieldValueCaptured.map(function (entryItemFallback?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
         return mergeRecords({}, entryItemFallback);
       })), toArray(derivedListSecondary))
     });
-  }), currentValueDerived = currentValueCombined.filter(function (entryItemFiltered?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return !currentValueCurrent.some(function (entryItemGrouped?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  }), currentFieldValueDerived = currentFieldValueCombined.filter(function (entryItemFiltered?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+    return !currentFieldValueCurrent.some(function (entryItemGrouped?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
       return entryItemGrouped.type === entryItemFiltered.type;
     });
   }).map(function (entryItemHandled?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
-    return mergeRecords(mergeRecords(mergeRecords({}, currentValueBackup), entryItemHandled), {}, {
+    return mergeRecords(mergeRecords(mergeRecords({}, currentFieldValueBackup), entryItemHandled), {}, {
       category: entryItemHandled.category || "ism",
       sourceCategory: entryItemHandled.category || "ism",
       componentKind: "nc",
       unsafe: false
     });
-  }), currentValueDenary.data.data = ([] as Value[]).concat(toArray(currentValueCurrent), toArray(currentValueDerived)), currentValueDenary;
+  }), currentFieldValueDenary.data.data = ([] as Value[]).concat(toArray(currentFieldValueCurrent), toArray(currentFieldValueDerived)), currentFieldValueDenary;
 }
 
 var handleActionSecondary: Value = function (fieldValueTertiary?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {

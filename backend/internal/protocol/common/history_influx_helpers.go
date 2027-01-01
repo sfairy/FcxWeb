@@ -16,9 +16,9 @@ func influxQLIdentifier(text string) string {
 	need := false
 	for i := 0; i < len(text); i++ {
 		identifierItem := text[i]
-		operationSucceeded := (identifierItem >= 'a' && identifierItem <= 'z') || (identifierItem >= 'A' && identifierItem <= 'Z') || identifierItem == '_' ||
+		operationOK := (identifierItem >= 'a' && identifierItem <= 'z') || (identifierItem >= 'A' && identifierItem <= 'Z') || identifierItem == '_' ||
 			(identifierItem >= '0' && identifierItem <= '9' && i > 0)
-		if !operationSucceeded {
+		if !operationOK {
 			need = true
 			break
 		}

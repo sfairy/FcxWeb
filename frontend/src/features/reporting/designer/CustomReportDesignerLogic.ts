@@ -7,7 +7,7 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import * as module_447a from "@/utils/modules/UniverReportEditor";
+import * as univerEditorModule from "@/utils/modules/UniverReportEditor";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
@@ -507,8 +507,8 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     }), resultRecord;
   });
   const selectedFormulaDoc = __computed(function () {
-    for (var componentInstance = __state, numericValue = 0, currentValueSecondary = itemList; numericValue < currentValueSecondary.length; numericValue++) {
-      var numericValueValue = currentValueSecondary[numericValue],
+    for (var componentInstance = __state, numericValue = 0, currentFieldValueSecondary = itemList; numericValue < currentFieldValueSecondary.length; numericValue++) {
+      var numericValueValue = currentFieldValueSecondary[numericValue],
         findValue = numericValueValue.items.find(function (entryItemQuinary?: Value) {
           return entryItemQuinary.syntax === componentInstance.formulaDraft;
         });
@@ -593,7 +593,7 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
     function translateFormulaGroup(itemValue: Value) {
     return reportDesignerPanelMod.translateFormulaGroup.apply(__state, arguments as Value);
   }
-    function translateFormulaDesc(currentValue: Value, fieldValue: Value) {
+    function translateFormulaDesc(currentFieldValue: Value, fieldValue: Value) {
     return reportDesignerPanelMod.translateFormulaDesc.apply(__state, arguments as Value);
   }
     function savePanelLayout() {
@@ -824,18 +824,18 @@ export function useReportingCustomReportDesignerLogic(__emitDecl?: Value) {
   function preview() {
     var componentInstanceMapped = __state;
     return runTask(getTaskRuntime().mark(function resolveValueFallback() {
-      var currentValueQuaternaryEntry: Value, currentValueQuaternaryRecord: Value;
-      return getTaskRuntime().wrap(function (iteratorStateExtended?: Value) {
-        for (;;) switch (iteratorStateExtended.prev = iteratorStateExtended.next) {
+      var currentFieldValueQuaternaryEntry: Value, currentFieldValueQuaternaryRecord: Value;
+      return getTaskRuntime().wrap(function (loopCursorExtended?: Value) {
+        for (;;) switch (loopCursorExtended.prev = loopCursorExtended.next) {
           case 0:
-            return iteratorStateExtended.next = 2, componentInstanceMapped.save();
+            return loopCursorExtended.next = 2, componentInstanceMapped.save();
           case 2:
-            iteratorStateExtended.sent && (currentValueQuaternaryEntry = {
+            loopCursorExtended.sent && (currentFieldValueQuaternaryEntry = {
               path: "/CustomReportPreview/".concat(componentInstanceMapped.report.uuid)
-            }, (currentValueQuaternaryRecord = window.open("about:blank", "_blank")) && (currentValueQuaternaryRecord.opener = null), currentValueQuaternaryRecord && !currentValueQuaternaryRecord.closed ? currentValueQuaternaryRecord.location.replace(componentInstanceMapped.$router.resolve(currentValueQuaternaryEntry).href) : componentInstanceMapped.$router.push(currentValueQuaternaryEntry));
+            }, (currentFieldValueQuaternaryRecord = window.open("about:blank", "_blank")) && (currentFieldValueQuaternaryRecord.opener = null), currentFieldValueQuaternaryRecord && !currentFieldValueQuaternaryRecord.closed ? currentFieldValueQuaternaryRecord.location.replace(componentInstanceMapped.$router.resolve(currentFieldValueQuaternaryEntry).href) : componentInstanceMapped.$router.push(currentFieldValueQuaternaryEntry));
           case 4:
           case "end":
-            return iteratorStateExtended.stop();
+            return loopCursorExtended.stop();
         }
       }, resolveValueFallback);
     }))();

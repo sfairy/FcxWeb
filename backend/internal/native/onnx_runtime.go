@@ -107,9 +107,9 @@ func (onnxDetector *OnnxDetector) RunWithFloat32(input []float32) ([]float32, er
 		return nil, fmt.Errorf("onnx: run: %w", err)
 	}
 	defer func() {
-		for _, valueItem := range outputs {
-			if valueItem != nil {
-				_ = valueItem.Destroy()
+		for _, rawFieldValue := range outputs {
+			if rawFieldValue != nil {
+				_ = rawFieldValue.Destroy()
 			}
 		}
 	}()

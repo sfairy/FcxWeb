@@ -291,8 +291,8 @@ func cronMinuteMatch(expr string, timestamp time.Time) bool {
 	if strings.HasPrefix(strings.TrimSpace(expr), "@every") {
 		return true
 	}
-	minute, _, operationSucceeded := parseCron(expr)
-	if !operationSucceeded {
+	minute, _, operationOK := parseCron(expr)
+	if !operationOK {
 		log.Printf("[TaskPlan] cron 表达式解析失败，跳过: %q", expr)
 		return false
 	}

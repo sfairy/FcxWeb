@@ -406,8 +406,8 @@ const editUuid = __ref(undefined);
 const editVisible = __ref(undefined);
 const textAreValue = __ref(undefined);
 const fieldValue = __ref(undefined);
-function isSpec(currentValue) {
-  return /[~!@#$%^&*<>|'-]/gi.test(currentValue);
+function isSpec(currentFieldValue) {
+  return /[~!@#$%^&*<>|'-]/gi.test(currentFieldValue);
 }
 function isValidateTxtNonSpec(fieldValue, charAtValue, entryValue) {
   if (null != charAtValue && "" !== charAtValue) {

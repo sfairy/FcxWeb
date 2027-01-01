@@ -6,20 +6,20 @@ import { message as __message, confirm as __confirm, notification as __notificat
 export function loadRecipes(this: DynamicValue) {
   var componentInstanceTertiary = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
-    var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
+    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstanceTertiary.loading = true, prevValue.prev = 1, prevValue.next = 4, dataRecipeApi.dataRecipeList();
         case 4:
-          if (localValue = prevValue.sent, (currentValueSecondary = localValue && localValue.data ? localValue.data : localValue) && (currentValueSecondary.code === 0 || currentValueSecondary.code === 200)) {
+          if (localValue = prevValue.sent, (currentFieldValueSecondary = localValue && localValue.data ? localValue.data : localValue) && (currentFieldValueSecondary.code === 0 || currentFieldValueSecondary.code === 200)) {
             prevValue.next = 8;
             break;
           }
-          throw new Error(currentValueSecondary && currentValueSecondary.msg || componentInstanceTertiary.$t("recipe.listFailed"));
+          throw new Error(currentFieldValueSecondary && currentFieldValueSecondary.msg || componentInstanceTertiary.$t("recipe.listFailed"));
         case 8:
-          currentValueTertiary = Array.isArray(currentValueSecondary.data) ? currentValueSecondary.data : Array.isArray(currentValueSecondary.list) ? currentValueSecondary.list : [];
-          componentInstanceTertiary.recipes = currentValueTertiary.map(componentInstanceTertiary.normalizeRecipe);
+          currentFieldValueTertiary = Array.isArray(currentFieldValueSecondary.data) ? currentFieldValueSecondary.data : Array.isArray(currentFieldValueSecondary.list) ? currentFieldValueSecondary.list : [];
+          componentInstanceTertiary.recipes = currentFieldValueTertiary.map(componentInstanceTertiary.normalizeRecipe);
           prevValue.next = 16;
           break;
         case 12:
@@ -71,18 +71,18 @@ export function closeEditor(this: DynamicValue) {
 export function saveRecipe(this: DynamicValue) {
   var componentInstanceQuinary = this;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary(this: DynamicValue) {
-    var currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue, currentFieldValueSeptenary: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          iteratorState.prev = 0;
+          loopCursor.prev = 0;
           componentInstanceQuinary.validateDraft();
-          iteratorState.next = 8;
+          loopCursor.next = 8;
           break;
         case 4:
-          return iteratorState.prev = 4, iteratorState.t0 = iteratorState.catch(0), __message.error(iteratorState.t0.message), iteratorState.abrupt("return");
+          return loopCursor.prev = 4, loopCursor.t0 = loopCursor.catch(0), __message.error(loopCursor.t0.message), loopCursor.abrupt("return");
         case 8:
-          if (currentValueQuinary = {
+          if (currentFieldValueQuinary = {
             name: componentInstanceQuinary.draft.name.trim(),
             recipeNo: String(componentInstanceQuinary.draft.recipeNo || "").trim(),
             description: componentInstanceQuinary.draft.description,
@@ -110,33 +110,33 @@ export function saveRecipe(this: DynamicValue) {
                 order: itemIndexTertiary + 1
               };
             })
-          }, componentInstanceQuinary.saving = true, iteratorState.prev = 10, !componentInstanceQuinary.editing) {
-            iteratorState.next = 17;
+          }, componentInstanceQuinary.saving = true, loopCursor.prev = 10, !componentInstanceQuinary.editing) {
+            loopCursor.next = 17;
             break;
           }
-          return iteratorState.next = 14, dataRecipeApi.dataRecipeSave(componentInstanceQuinary.editingUuid, currentValueQuinary);
+          return loopCursor.next = 14, dataRecipeApi.dataRecipeSave(componentInstanceQuinary.editingUuid, currentFieldValueQuinary);
         case 14:
-          iteratorState.t1 = iteratorState.sent;
-          iteratorState.next = 20;
+          loopCursor.t1 = loopCursor.sent;
+          loopCursor.next = 20;
           break;
         case 17:
-          return iteratorState.next = 19, dataRecipeApi.dataRecipeCreate(currentValueQuinary);
+          return loopCursor.next = 19, dataRecipeApi.dataRecipeCreate(currentFieldValueQuinary);
         case 19:
-          iteratorState.t1 = iteratorState.sent;
+          loopCursor.t1 = loopCursor.sent;
         case 20:
-          return currentValueSenary = iteratorState.t1, currentValueSeptenary = componentInstanceQuinary.ensureSuccess(currentValueSenary), __message.success(currentValueSeptenary && currentValueSeptenary.msg || componentInstanceQuinary.$t("recipe.saved")), componentInstanceQuinary.editorVisible = false, iteratorState.next = 26, componentInstanceQuinary.loadRecipes();
+          return currentFieldValueSenary = loopCursor.t1, currentFieldValueSeptenary = componentInstanceQuinary.ensureSuccess(currentFieldValueSenary), __message.success(currentFieldValueSeptenary && currentFieldValueSeptenary.msg || componentInstanceQuinary.$t("recipe.saved")), componentInstanceQuinary.editorVisible = false, loopCursor.next = 26, componentInstanceQuinary.loadRecipes();
         case 26:
-          iteratorState.next = 31;
+          loopCursor.next = 31;
           break;
         case 28:
-          iteratorState.prev = 28;
-          iteratorState.t2 = iteratorState.catch(10);
-          __message.error(iteratorState.t2.message || componentInstanceQuinary.$t("recipe.saveFailed"));
+          loopCursor.prev = 28;
+          loopCursor.t2 = loopCursor.catch(10);
+          __message.error(loopCursor.t2.message || componentInstanceQuinary.$t("recipe.saveFailed"));
         case 31:
-          return iteratorState.prev = 31, componentInstanceQuinary.saving = false, iteratorState.finish(31);
+          return loopCursor.prev = 31, componentInstanceQuinary.saving = false, loopCursor.finish(31);
         case 34:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[0, 4], [10, 28, 31, 34]]);
   }))();
@@ -144,29 +144,29 @@ export function saveRecipe(this: DynamicValue) {
 export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
   var componentInstanceSenary = this;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary(this: DynamicValue) {
-    var currentValueOctonary: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueOctonary: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          if (!(currentValueOctonary = recordEntry.draft && recordEntry.draft.version) || String(currentValueOctonary) !== String(recordEntry.publishedVersion || "")) {
-            iteratorStateSecondary.next = 4;
+          if (!(currentFieldValueOctonary = recordEntry.draft && recordEntry.draft.version) || String(currentFieldValueOctonary) !== String(recordEntry.publishedVersion || "")) {
+            loopCursorSecondary.next = 4;
             break;
           }
-          return __message.warning(componentInstanceSenary.$t("recipe.publishSameVersion")), iteratorStateSecondary.abrupt("return");
+          return __message.warning(componentInstanceSenary.$t("recipe.publishSameVersion")), loopCursorSecondary.abrupt("return");
         case 4:
-          return iteratorStateSecondary.prev = 4, iteratorStateSecondary.t0 = componentInstanceSenary, iteratorStateSecondary.next = 8, dataRecipeApi.dataRecipePublish(recordEntry.uuid);
+          return loopCursorSecondary.prev = 4, loopCursorSecondary.t0 = componentInstanceSenary, loopCursorSecondary.next = 8, dataRecipeApi.dataRecipePublish(recordEntry.uuid);
         case 8:
-          return iteratorStateSecondary.t1 = iteratorStateSecondary.sent, iteratorStateSecondary.t0.ensureSuccess.call(iteratorStateSecondary.t0, iteratorStateSecondary.t1), __message.success(componentInstanceSenary.$t("recipe.publishSuccess")), iteratorStateSecondary.next = 13, componentInstanceSenary.loadRecipes();
+          return loopCursorSecondary.t1 = loopCursorSecondary.sent, loopCursorSecondary.t0.ensureSuccess.call(loopCursorSecondary.t0, loopCursorSecondary.t1), __message.success(componentInstanceSenary.$t("recipe.publishSuccess")), loopCursorSecondary.next = 13, componentInstanceSenary.loadRecipes();
         case 13:
-          iteratorStateSecondary.next = 18;
+          loopCursorSecondary.next = 18;
           break;
         case 15:
-          iteratorStateSecondary.prev = 15;
-          iteratorStateSecondary.t2 = iteratorStateSecondary.catch(4);
-          __message.error(iteratorStateSecondary.t2.message || componentInstanceSenary.$t("recipe.publishFailed"));
+          loopCursorSecondary.prev = 15;
+          loopCursorSecondary.t2 = loopCursorSecondary.catch(4);
+          __message.error(loopCursorSecondary.t2.message || componentInstanceSenary.$t("recipe.publishFailed"));
         case 18:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[4, 15]]);
   }))();
@@ -186,22 +186,22 @@ export function confirmRemove(this: DynamicValue, fieldValueCached?: DynamicValu
 export function remove(this: DynamicValue, recordItemOctonary?: DynamicValue) {
   var componentInstanceEffective = this;
   return runTask(getTaskRuntime().mark(function resolveValueContextual(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateComputed?: DynamicValue) {
-      for (;;) switch (iteratorStateComputed.prev = iteratorStateComputed.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorComputed?: DynamicValue) {
+      for (;;) switch (loopCursorComputed.prev = loopCursorComputed.next) {
         case 0:
-          return iteratorStateComputed.prev = 0, iteratorStateComputed.t0 = componentInstanceEffective, iteratorStateComputed.next = 4, dataRecipeApi.dataRecipeDelete(recordItemOctonary.uuid);
+          return loopCursorComputed.prev = 0, loopCursorComputed.t0 = componentInstanceEffective, loopCursorComputed.next = 4, dataRecipeApi.dataRecipeDelete(recordItemOctonary.uuid);
         case 4:
-          return iteratorStateComputed.t1 = iteratorStateComputed.sent, iteratorStateComputed.t0.ensureSuccess.call(iteratorStateComputed.t0, iteratorStateComputed.t1), __message.success(componentInstanceEffective.$t("recipe.deleted")), iteratorStateComputed.next = 9, componentInstanceEffective.loadRecipes();
+          return loopCursorComputed.t1 = loopCursorComputed.sent, loopCursorComputed.t0.ensureSuccess.call(loopCursorComputed.t0, loopCursorComputed.t1), __message.success(componentInstanceEffective.$t("recipe.deleted")), loopCursorComputed.next = 9, componentInstanceEffective.loadRecipes();
         case 9:
-          iteratorStateComputed.next = 14;
+          loopCursorComputed.next = 14;
           break;
         case 11:
-          iteratorStateComputed.prev = 11;
-          iteratorStateComputed.t2 = iteratorStateComputed.catch(0);
-          __message.error(iteratorStateComputed.t2.message || componentInstanceEffective.$t("recipe.deleteFailed"));
+          loopCursorComputed.prev = 11;
+          loopCursorComputed.t2 = loopCursorComputed.catch(0);
+          __message.error(loopCursorComputed.t2.message || componentInstanceEffective.$t("recipe.deleteFailed"));
         case 14:
         case "end":
-          return iteratorStateComputed.stop();
+          return loopCursorComputed.stop();
       }
     }, resolveValueContextual, null, [[0, 11]]);
   }))();
@@ -209,28 +209,28 @@ export function remove(this: DynamicValue, recordItemOctonary?: DynamicValue) {
 export function rollback(this: DynamicValue, selectedRecord?: DynamicValue) {
   var componentInstanceAuxiliary = this;
   return runTask(getTaskRuntime().mark(function resolveValueOctonary(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
-      for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSeptenary?: DynamicValue) {
+      for (;;) switch (loopCursorSeptenary.prev = loopCursorSeptenary.next) {
         case 0:
           if (componentInstanceAuxiliary.currentVersionRecipe) {
-            iteratorStateSeptenary.next = 2;
+            loopCursorSeptenary.next = 2;
             break;
           }
-          return iteratorStateSeptenary.abrupt("return");
+          return loopCursorSeptenary.abrupt("return");
         case 2:
-          return iteratorStateSeptenary.prev = 2, iteratorStateSeptenary.t0 = componentInstanceAuxiliary, iteratorStateSeptenary.next = 6, dataRecipeApi.dataRecipeRollback(componentInstanceAuxiliary.currentVersionRecipe.uuid, selectedRecord.uuid);
+          return loopCursorSeptenary.prev = 2, loopCursorSeptenary.t0 = componentInstanceAuxiliary, loopCursorSeptenary.next = 6, dataRecipeApi.dataRecipeRollback(componentInstanceAuxiliary.currentVersionRecipe.uuid, selectedRecord.uuid);
         case 6:
-          return iteratorStateSeptenary.t1 = iteratorStateSeptenary.sent, iteratorStateSeptenary.t0.ensureSuccess.call(iteratorStateSeptenary.t0, iteratorStateSeptenary.t1), __message.success(componentInstanceAuxiliary.$t("recipe.rollback") + " " + componentInstanceAuxiliary.$t("recipe.publishSuccess")), componentInstanceAuxiliary.versionVisible = false, iteratorStateSeptenary.next = 12, componentInstanceAuxiliary.loadRecipes();
+          return loopCursorSeptenary.t1 = loopCursorSeptenary.sent, loopCursorSeptenary.t0.ensureSuccess.call(loopCursorSeptenary.t0, loopCursorSeptenary.t1), __message.success(componentInstanceAuxiliary.$t("recipe.rollback") + " " + componentInstanceAuxiliary.$t("recipe.publishSuccess")), componentInstanceAuxiliary.versionVisible = false, loopCursorSeptenary.next = 12, componentInstanceAuxiliary.loadRecipes();
         case 12:
-          iteratorStateSeptenary.next = 17;
+          loopCursorSeptenary.next = 17;
           break;
         case 14:
-          iteratorStateSeptenary.prev = 14;
-          iteratorStateSeptenary.t2 = iteratorStateSeptenary.catch(2);
-          __message.error(iteratorStateSeptenary.t2.message || componentInstanceAuxiliary.$t("recipe.operationFailed"));
+          loopCursorSeptenary.prev = 14;
+          loopCursorSeptenary.t2 = loopCursorSeptenary.catch(2);
+          __message.error(loopCursorSeptenary.t2.message || componentInstanceAuxiliary.$t("recipe.operationFailed"));
         case 17:
         case "end":
-          return iteratorStateSeptenary.stop();
+          return loopCursorSeptenary.stop();
       }
     }, resolveValueOctonary, null, [[2, 14]]);
   }))();

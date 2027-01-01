@@ -131,8 +131,8 @@ function resetQuery() {
 function formatTime(itemValue) {
   return itemValue ? computedValue(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
 }
-function translateClass(currentValue) {
-  return i18nMessageUtils.translateLocalizedMessage(currentValue, __getLocale());
+function translateClass(currentFieldValue) {
+  return i18nMessageUtils.translateLocalizedMessage(currentFieldValue, __getLocale());
 }
 function translateMessage(fieldValue) {
   return i18nMessageUtils.formatLocalizedMessage(fieldValue, __getLocale());

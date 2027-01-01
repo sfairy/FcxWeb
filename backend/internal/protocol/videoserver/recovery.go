@@ -68,9 +68,9 @@ func loadRecordIndex(path string) ([]RecordIndexEntry, error) {
 		return nil, ErrBadRecordIndex
 	}
 	body := content[4:]
-	valueItem := len(body) / recordIndexEntry
-	out := make([]RecordIndexEntry, 0, valueItem)
-	for i := 0; i < valueItem; i++ {
+	rawFieldValue := len(body) / recordIndexEntry
+	out := make([]RecordIndexEntry, 0, rawFieldValue)
+	for i := 0; i < rawFieldValue; i++ {
 		itemList := body[i*recordIndexEntry : (i+1)*recordIndexEntry]
 		out = append(out, RecordIndexEntry{
 			PTS:  getInt64(itemList[4:12]),
@@ -100,7 +100,7 @@ func parseRecordFileSpan(path string) (time.Time, time.Time, bool) {
 }
 
 // parseRecordCodecConf 从 mp4 avcC/hvcC box 中解析编解码参数
-func parseRecordCodecConf(payload []byte) (codec string, conf []byte, operationSucceeded bool) {
+func parseRecordCodecConf(payload []byte) (codec string, conf []byte, operationOK bool) {
 	if len(payload) < 8 {
 		return "", nil, false
 	}
@@ -143,8 +143,8 @@ func readMP4CodecConf(path string) (string, []byte, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	codec, conf, operationSucceeded := parseRecordCodecConf(content)
-	if !operationSucceeded {
+	codec, conf, operationOK := parseRecordCodecConf(content)
+	if !operationOK {
 		return "", nil, ErrNoCodecConf
 	}
 	return codec, conf, nil
@@ -285,22 +285,22 @@ func buildHEVCConfRecord(numArrays int) []byte {
 }
 
 // finalizeRecoveredMP4 修复临时录像：补齐 moov box 并写出最终文件。
-func finalizeRecoveredMP4(tmpPath, finalPath string, payloadBuffer []byte) error {
+func finalizeRecoveredMP4(tmpPath, finalPath string, payloadBytes []byte) error {
 	if dir := filepath.Dir(finalPath); dir != "" && dir != "." {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return err
 		}
 	}
-	if len(payloadBuffer) >= 8 && string(payloadBuffer[:4]) == "ftyp" {
-		return os.WriteFile(finalPath, payloadBuffer, 0o644)
+	if len(payloadBytes) >= 8 && string(payloadBytes[:4]) == "ftyp" {
+		return os.WriteFile(finalPath, payloadBytes, 0o644)
 	}
 	// 非标准头：包装为裸流 mp4 容器（仅保留 mdat 载荷）
-	out := make([]byte, 0, len(payloadBuffer)+8)
+	out := make([]byte, 0, len(payloadBytes)+8)
 	out = append(out, 0, 0, 0, 8)
 	out = append(out, []byte("ftypmp42")...)
 	head := []byte{0, 0, 0, 0}
-	putInt32(head, int32(len(payloadBuffer)+8))
-	body := append([]byte("mdat"), payloadBuffer...)
+	putInt32(head, int32(len(payloadBytes)+8))
+	body := append([]byte("mdat"), payloadBytes...)
 	out = append(out, head...)
 	out = append(out, body...)
 	return os.WriteFile(finalPath, out, 0o644)

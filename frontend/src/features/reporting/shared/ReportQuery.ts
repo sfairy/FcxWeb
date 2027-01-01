@@ -46,27 +46,27 @@ export function cancelQueryDialog(this: DynamicValue) {
 export function applyQueryDialog(this: DynamicValue) {
   var componentInstanceQuinary = this;
   return runTask(getTaskRuntime().mark(function resolveValueQuaternary(this: DynamicValue) {
-    var currentValueAuxiliary: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueAuxiliary: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return currentValueAuxiliary = componentInstanceQuinary.queryDialogSnapshot, iteratorStateSecondary.next = 3, componentInstanceQuinary.loadData();
+          return currentFieldValueAuxiliary = componentInstanceQuinary.queryDialogSnapshot, loopCursorSecondary.next = 3, componentInstanceQuinary.loadData();
         case 3:
-          if (iteratorStateSecondary.t0 = iteratorStateSecondary.sent, !iteratorStateSecondary.t0) {
-            iteratorStateSecondary.next = 6;
+          if (loopCursorSecondary.t0 = loopCursorSecondary.sent, !loopCursorSecondary.t0) {
+            loopCursorSecondary.next = 6;
             break;
           }
-          iteratorStateSecondary.t0 = componentInstanceQuinary.queryDialogSnapshot === currentValueAuxiliary;
+          loopCursorSecondary.t0 = componentInstanceQuinary.queryDialogSnapshot === currentFieldValueAuxiliary;
         case 6:
-          if (!iteratorStateSecondary.t0) {
-            iteratorStateSecondary.next = 9;
+          if (!loopCursorSecondary.t0) {
+            loopCursorSecondary.next = 9;
             break;
           }
           componentInstanceQuinary.queryDialogSnapshot = null;
           componentInstanceQuinary.showQueryModal = false;
         case 9:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueQuaternary);
   }))();

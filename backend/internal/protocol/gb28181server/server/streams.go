@@ -226,7 +226,7 @@ func (server *Server) QueryPTZPosition(deviceID string) (string, error) {
 
 // watchInviteTx 等待设备推流并接收 RTP 数据。
 func (server *Server) watchInviteTx(ctx context.Context, conn *net.UDPConn, ls *LiveSession) {
-	payloadBuffer := make([]byte, 2048)
+	payloadBytes := make([]byte, 2048)
 	for {
 		select {
 		case <-ctx.Done():
@@ -235,7 +235,7 @@ func (server *Server) watchInviteTx(ctx context.Context, conn *net.UDPConn, ls *
 		default:
 		}
 		_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
-		txValue, _, err := conn.ReadFrom(payloadBuffer)
+		txValue, _, err := conn.ReadFrom(payloadBytes)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				continue
@@ -243,7 +243,7 @@ func (server *Server) watchInviteTx(ctx context.Context, conn *net.UDPConn, ls *
 			return
 		}
 		if txValue > 12 {
-			server.hub.Publish("rtp:"+ls.Key, payloadBuffer[:txValue])
+			server.hub.Publish("rtp:"+ls.Key, payloadBytes[:txValue])
 		}
 	}
 }

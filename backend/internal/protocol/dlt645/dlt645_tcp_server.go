@@ -87,15 +87,15 @@ func Dlt645TcpServerHandler(listener net.Listener, ch chan struct{}) {
 // dlt645ServeConn 读取一条连接上的上行帧。
 func dlt645ServeConn(nc net.Conn, ch chan struct{}) {
 	defer nc.Close()
-	payloadBuffer := make([]byte, 512)
+	payloadBytes := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(60 * time.Second))
-		connValue, err := nc.Read(payloadBuffer)
+		connValue, err := nc.Read(payloadBytes)
 		if err != nil {
 			deleteDlt645Conn(nc.RemoteAddr().String())
 			return
 		}
-		if _, _, _, derr := decodeDLT645(payloadBuffer[:connValue]); derr != nil {
+		if _, _, _, derr := decodeDLT645(payloadBytes[:connValue]); derr != nil {
 			continue
 		}
 		select {

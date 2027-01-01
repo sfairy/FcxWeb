@@ -145,20 +145,20 @@ func rtmpHandshake(conn net.Conn) error {
 	if _, err := io.ReadFull(conn, hdr); err != nil { // C0
 		return err
 	}
-	currentValue := make([]byte, rtmpProtoSize)
-	if _, err := io.ReadFull(conn, currentValue); err != nil { // C1
+	currentFieldValue := make([]byte, rtmpProtoSize)
+	if _, err := io.ReadFull(conn, currentFieldValue); err != nil { // C1
 		return err
 	}
 	sourceValue := make([]byte, rtmpProtoSize)
 	binary.BigEndian.PutUint32(sourceValue[0:4], uint32(time.Now().Unix()))
 	copy(sourceValue[4:8], []byte("ISMS"))
-	copy(sourceValue[8:], currentValue[8:12])
+	copy(sourceValue[8:], currentFieldValue[8:12])
 	if _, err := conn.Write(sourceValue); err != nil { // S1
 		return err
 	}
 	currentSourceValue := make([]byte, rtmpProtoSize)
-	copy(currentSourceValue[4:8], currentValue[4:8])
-	copy(currentSourceValue[8:], currentValue[8:])
+	copy(currentSourceValue[4:8], currentFieldValue[4:8])
+	copy(currentSourceValue[8:], currentFieldValue[8:])
 	if _, err := conn.Write(currentSourceValue); err != nil { // S2
 		return err
 	}
@@ -297,8 +297,8 @@ func amf0Object() []byte {
 	return out
 }
 
-func writeAMF0Value(out []byte, valueItem any) []byte {
-	switch amfValue := valueItem.(type) {
+func writeAMF0Value(out []byte, rawFieldValue any) []byte {
+	switch amfValue := rawFieldValue.(type) {
 	case string:
 		return writeAMF0String(out, amfValue)
 	case float32:

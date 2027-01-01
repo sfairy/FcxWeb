@@ -211,7 +211,7 @@ export function loadDSL(this: DynamicValue, fieldValueShared?: string): void {
         });
       });
     });
-  } catch (currentValueSecondaryRecord: DynamicValue) {
+  } catch (currentFieldValueSecondaryRecord: DynamicValue) {
     __message.error(this.$t("FlowManager.parseFailed"));
   }
 }

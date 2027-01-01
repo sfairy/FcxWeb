@@ -291,13 +291,13 @@ func packCoilBits(values []uint16, out []byte) {
 }
 
 // unpackCoilBits 将位图还原为线圈值列表。
-func unpackCoilBits(payloadBuffer []byte, count int) []uint16 {
+func unpackCoilBits(payloadBytes []byte, count int) []uint16 {
 	if count <= 0 {
 		return nil
 	}
 	out := make([]uint16, count)
 	for i := 0; i < count; i++ {
-		if payloadBuffer[i/8]&(1<<uint(i%8)) != 0 {
+		if payloadBytes[i/8]&(1<<uint(i%8)) != 0 {
 			out[i] = 1
 		}
 	}

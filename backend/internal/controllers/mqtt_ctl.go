@@ -85,11 +85,11 @@ func (mqttController *MqttController) ModelDataList() {
 	page, _ := mqttController.GetInt("page", 1)
 	size, _ := mqttController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := mqttController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := mqttController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := mqttController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := mqttController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := mqttController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

@@ -11,10 +11,10 @@ var handleAction: DynamicValue = function (_extraArg1?: DynamicValue, _extraArg2
       definition: fieldValueSecondary
     });
   },
-  handleActionTertiary: DynamicValue = function (itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  handleActionTertiary: DynamicValue = function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.DATARECIPESAVE, request.httpMethods.POST, {
       recipeUuid: itemValue,
-      definition: currentValue
+      definition: currentFieldValue
     });
   },
   handleActionQuaternary: DynamicValue = function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {

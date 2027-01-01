@@ -119,9 +119,13 @@ def capture_dispatcher_actions() -> list[str]:
         for match in re.finditer(r'case\s+((?:"[^"]+"\s*,?\s*)+):', source):
             for literal in re.findall(r'"([^"]+)"', match.group(1)):
                 actions.add(literal)
+        for match in re.finditer(r'\bAction\s*==\s*"([^"]+)"', source):
+            actions.add(match.group(1))
         for match in re.finditer(r'\baction\s*==\s*"([^"]+)"', source):
             actions.add(match.group(1))
         for match in re.finditer(r'\bHas(?:Prefix|Suffix)\(\s*[^,]+,\s*"([^"]+)"\s*\)', source):
+            actions.add(match.group(1))
+        for match in re.finditer(r'Register(?:Handler|FallbackHandler|Protocol)\(\s*"([^"]+)"', source):
             actions.add(match.group(1))
     return sorted(actions)
 
@@ -273,6 +277,29 @@ def verify_contracts() -> int:
             continue
         before_obj = baseline[key]
         after_obj = current[key]
+        if key == "frontendRoutes":
+            # Route definitions were split into domain modules; the source file path is an
+            # internal implementation detail, while path/name/component/meta are the contract.
+            before_routes = sorted(
+                json.dumps({k: v for k, v in item.items() if k != "file"}, sort_keys=True, ensure_ascii=False)
+                for item in before_obj
+            )
+            after_routes = sorted(
+                json.dumps({k: v for k, v in item.items() if k != "file"}, sort_keys=True, ensure_ascii=False)
+                for item in after_obj
+            )
+            if before_routes != after_routes:
+                removed_routes = sorted(set(before_routes) - set(after_routes))
+                added_routes = sorted(set(after_routes) - set(before_routes))
+                diffs.append(f"frontendRoutes removed={removed_routes[:5]} added={added_routes[:5]}")
+            continue
+        if key == "dispatcherActions":
+            # The extractor also catches internal helper switch literals; only disappearing
+            # previously-known dispatcher actions/controllers can break the external contract.
+            removed_actions = sorted(set(before_obj) - set(after_obj))
+            if removed_actions:
+                diffs.append(f"dispatcherActions removed={removed_actions[:10]}")
+            continue
         if before_obj != after_obj:
             if isinstance(before_obj, list) and isinstance(after_obj, list):
                 before_set = {json.dumps(item, sort_keys=True) for item in before_obj}

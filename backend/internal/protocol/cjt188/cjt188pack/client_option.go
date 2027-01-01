@@ -54,11 +54,11 @@ func (address *Address) Encode() []byte {
 // GetStrAddress 返回 12 位十进制表号字符串。
 func (address *Address) GetStrAddress() string {
 	const digits = "0123456789"
-	payloadBuffer := make([]byte, 0, 12)
+	payloadBytes := make([]byte, 0, 12)
 	for _, addressValue := range address.BCD {
-		payloadBuffer = append(payloadBuffer, digits[addressValue>>4], digits[addressValue&0x0F])
+		payloadBytes = append(payloadBytes, digits[addressValue>>4], digits[addressValue&0x0F])
 	}
-	return string(payloadBuffer)
+	return string(payloadBytes)
 }
 
 // Number2bcd 将无符号整数编码为定长 BCD（高位在前，宽度 width）。
@@ -149,8 +149,8 @@ func Hex2Byte(text string) (byte, error) {
 // checksumCjt188 计算校验和：逐字节累加取低 8 位。
 func checksumCjt188(payload []byte) byte {
 	var sum byte
-	for _, valueItem := range payload {
-		sum += valueItem
+	for _, rawFieldValue := range payload {
+		sum += rawFieldValue
 	}
 	return sum
 }

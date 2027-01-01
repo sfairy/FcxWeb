@@ -235,16 +235,16 @@ func (currentMediaPacketSource *mediaPacketSource) SubscribePackets(ctx context.
 }
 
 // isAnnexBKeyFrame 判断 Annex-B 帧是否为关键帧（H264: IDR/SPS; H265: IRAP/VPS/SPS）。
-func isAnnexBKeyFrame(payloadBuffer []byte, codec string) bool {
-	for i := 0; i+3 < len(payloadBuffer); i++ {
-		if payloadBuffer[i] != 0 || payloadBuffer[i+1] != 0 {
+func isAnnexBKeyFrame(payloadBytes []byte, codec string) bool {
+	for i := 0; i+3 < len(payloadBytes); i++ {
+		if payloadBytes[i] != 0 || payloadBytes[i+1] != 0 {
 			continue
 		}
 		var nal []byte
-		if payloadBuffer[i+2] == 1 {
-			nal = payloadBuffer[i+3:]
-		} else if payloadBuffer[i+2] == 0 && payloadBuffer[i+3] == 1 && i+4 < len(payloadBuffer) {
-			nal = payloadBuffer[i+4:]
+		if payloadBytes[i+2] == 1 {
+			nal = payloadBytes[i+3:]
+		} else if payloadBytes[i+2] == 0 && payloadBytes[i+3] == 1 && i+4 < len(payloadBytes) {
+			nal = payloadBytes[i+4:]
 		}
 		if len(nal) == 0 {
 			continue

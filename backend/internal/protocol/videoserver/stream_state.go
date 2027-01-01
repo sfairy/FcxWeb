@@ -305,19 +305,19 @@ func (configST *ConfigST) StreamHLSm3u8(uuid string, segmentDur int) string {
 	if segmentDur <= 0 {
 		segmentDur = 2
 	}
-	payloadBuffer := []byte("#EXTM3U\n#EXT-X-VERSION:3\n")
-	payloadBuffer = append(payloadBuffer, []byte("#EXT-X-TARGETDURATION:")...)
-	payloadBuffer = append(payloadBuffer, []byte(httpFormatInt(uint64(segmentDur)))...)
-	payloadBuffer = append(payloadBuffer, '\n')
+	payloadBytes := []byte("#EXTM3U\n#EXT-X-VERSION:3\n")
+	payloadBytes = append(payloadBytes, []byte("#EXT-X-TARGETDURATION:")...)
+	payloadBytes = append(payloadBytes, []byte(httpFormatInt(uint64(segmentDur)))...)
+	payloadBytes = append(payloadBytes, '\n')
 	for _, smValue := range segs {
-		payloadBuffer = append(payloadBuffer, []byte("#EXTINF:")...)
-		payloadBuffer = append(payloadBuffer, []byte(httpFormatFloat(segmentDur))...)
-		payloadBuffer = append(payloadBuffer, ',')
-		payloadBuffer = append(payloadBuffer, smValue...)
-		payloadBuffer = append(payloadBuffer, '\n')
+		payloadBytes = append(payloadBytes, []byte("#EXTINF:")...)
+		payloadBytes = append(payloadBytes, []byte(httpFormatFloat(segmentDur))...)
+		payloadBytes = append(payloadBytes, ',')
+		payloadBytes = append(payloadBytes, smValue...)
+		payloadBytes = append(payloadBytes, '\n')
 	}
-	payloadBuffer = append(payloadBuffer, "#EXT-X-ENDLIST\n"...)
-	return string(payloadBuffer)
+	payloadBytes = append(payloadBytes, "#EXT-X-ENDLIST\n"...)
+	return string(payloadBytes)
 }
 
 // LocalDeviceSelector 返回全部本地采集设备地址（RTSP 与本地摄像头混合）

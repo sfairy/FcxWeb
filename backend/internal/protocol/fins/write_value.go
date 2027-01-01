@@ -62,32 +62,32 @@ func NewFinsCtl(client *Client) *FinsCtl {
 // FinsSetDataForPointWithFeedbackCommit 带反馈提交写点位：
 // 校验入参 → finsSetData 写内存区并回读 → 通过后提交实时数据上下文并触发反馈回调。
 // ctx 取消时立即返回；设备/标签非法返回 errFinsArgs。
-func (ctl *FinsCtl) FinsSetDataForPointWithFeedbackCommit(ctx context.Context, deviceKey, tag, textValue string) error {
+func (ctl *FinsCtl) FinsSetDataForPointWithFeedbackCommit(ctx context.Context, deviceKey, tag, textContent string) error {
 	if ctl == nil || ctl.client == nil {
 		return errFinsClientClosed
 	}
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	area, offset, operationSucceeded := parseFinsTag(tag)
-	if !operationSucceeded {
+	area, offset, operationOK := parseFinsTag(tag)
+	if !operationOK {
 		return errFinsArgs
 	}
-	if _, err := strconv.ParseInt(strings.TrimSpace(textValue), 10, 64); err != nil {
+	if _, err := strconv.ParseInt(strings.TrimSpace(textContent), 10, 64); err != nil {
 		return errFinsArgs
 	}
-	okFlag, err := ctl.finsSetData(ctx, deviceKey, area, offset, textValue)
+	okFlag, err := ctl.finsSetData(ctx, deviceKey, area, offset, textContent)
 	if err != nil {
-		ctl.notify(deviceKey, tag, textValue, err)
+		ctl.notify(deviceKey, tag, textContent, err)
 		return err
 	}
 	if !okFlag {
 		err = errFinsWriteRejected
-		ctl.notify(deviceKey, tag, textValue, err)
+		ctl.notify(deviceKey, tag, textContent, err)
 		return err
 	}
-	ctl.commit(deviceKey, tag, textValue)
-	ctl.notify(deviceKey, tag, textValue, nil)
+	ctl.commit(deviceKey, tag, textContent)
+	ctl.notify(deviceKey, tag, textContent, nil)
 	return nil
 }
 
@@ -96,7 +96,7 @@ func (ctl *FinsCtl) FinsSetDataForPointWithFeedbackCommit(ctx context.Context, d
 // 2) WriteTag 下发；
 // 3) ReadTag 回读，与写入值比较；
 // 4) 无论成败都发布设备状态并释放锁（对应二进制 3 个 deferwrap）。
-func (ctl *FinsCtl) finsSetData(ctx context.Context, deviceKey string, area byte, offset int, textValue string) (bool, error) {
+func (ctl *FinsCtl) finsSetData(ctx context.Context, deviceKey string, area byte, offset int, textContent string) (bool, error) {
 	if ctl == nil || ctl.client == nil {
 		return false, errFinsClientClosed
 	}
@@ -109,7 +109,7 @@ func (ctl *FinsCtl) finsSetData(ctx context.Context, deviceKey string, area byte
 		return false, err
 	}
 	tag := finsAreaName(area) + ":" + strconv.Itoa(offset)
-	if err := ctl.client.WriteTag(tag, textValue); err != nil {
+	if err := ctl.client.WriteTag(tag, textContent); err != nil {
 		applyFinsWriteFailure()
 		return false, err
 	}
@@ -118,15 +118,15 @@ func (ctl *FinsCtl) finsSetData(ctx context.Context, deviceKey string, area byte
 		applyFinsWriteFailure()
 		return false, err
 	}
-	if actual != strings.TrimSpace(textValue) {
+	if actual != strings.TrimSpace(textContent) {
 		return false, errors.New("fins: 回读值与写入值不一致")
 	}
-	ctl.record(deviceKey, tag, area, offset, textValue)
+	ctl.record(deviceKey, tag, area, offset, textContent)
 	return true, nil
 }
 
 // commit 提交点位数据上下文（写值成功后刷新实时缓存）。
-func (ctl *FinsCtl) commit(deviceKey, tag, textValue string) {
+func (ctl *FinsCtl) commit(deviceKey, tag, textContent string) {
 	if ctl == nil {
 		return
 	}
@@ -135,11 +135,11 @@ func (ctl *FinsCtl) commit(deviceKey, tag, textValue string) {
 	if ctl.realData == nil {
 		ctl.realData = map[string]string{}
 	}
-	ctl.realData[finsPointKey(deviceKey, tag)] = textValue
+	ctl.realData[finsPointKey(deviceKey, tag)] = textContent
 }
 
 // record 记录一次已校验的写入上下文。
-func (ctl *FinsCtl) record(deviceKey, tag string, area byte, offset int, textValue string) {
+func (ctl *FinsCtl) record(deviceKey, tag string, area byte, offset int, textContent string) {
 	if ctl == nil {
 		return
 	}
@@ -151,23 +151,23 @@ func (ctl *FinsCtl) record(deviceKey, tag string, area byte, offset int, textVal
 	ctl.points[finsPointKey(deviceKey, tag)] = finsWriteContext{
 		Area:      area,
 		Offset:    offset,
-		Value:     textValue,
+		Value:     textContent,
 		Verified:  true,
 		UpdatedAt: time.Now(),
 	}
 }
 
 // notify 触发写值反馈回调（未注册时静默）。
-func (ctl *FinsCtl) notify(deviceKey, tag, textValue string, err error) {
+func (ctl *FinsCtl) notify(deviceKey, tag, textContent string, err error) {
 	if ctl == nil || ctl.feedback == nil {
 		return
 	}
-	ctl.feedback(deviceKey, tag, textValue, err)
+	ctl.feedback(deviceKey, tag, textContent, err)
 }
 
 // publishWrite 发布一次写值后的设备状态（在线计数维护）。
-func (ctl *FinsCtl) publishWrite(deviceKey string, operationSucceeded bool) {
-	if ctl == nil || !operationSucceeded {
+func (ctl *FinsCtl) publishWrite(deviceKey string, operationOK bool) {
+	if ctl == nil || !operationOK {
 		return
 	}
 	markFinsOnline(deviceKey)

@@ -250,7 +250,7 @@ func (snmpCtl *SnmpCtl) DealWithSnmpHistoryData() error {
 
 // SnmpSetWithFeedbackContext 带反馈的 SNMP SET：发送 SET-PDU 并等待响应确认，
 // 超时按重试次数重发；ctx 取消或全部尝试失败返回错误。
-func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, textValue string) error {
+func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, textContent string) error {
 	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
@@ -270,7 +270,7 @@ func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, tex
 		return ErrSnmpNotReady
 	}
 
-	setPDU, err := snmpBuildSetPDU(community(comm), reqID, oid, textValue)
+	setPDU, err := snmpBuildSetPDU(community(comm), reqID, oid, textContent)
 	if err != nil {
 		return err
 	}
@@ -281,7 +281,7 @@ func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, tex
 	}
 	defer func() { _ = conn.Close() }()
 
-	payloadBuffer := make([]byte, snmpReadBufferSize)
+	payloadBytes := make([]byte, snmpReadBufferSize)
 	for attempt := 0; attempt <= snmpRetries; attempt++ {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -290,19 +290,19 @@ func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, tex
 		if _, err := conn.Write(setPDU); err != nil {
 			return err
 		}
-		contextValue, err := conn.Read(payloadBuffer)
+		contextValue, err := conn.Read(payloadBytes)
 		if err != nil {
 			if attempt < snmpRetries && ctx.Err() == nil {
 				continue
 			}
 			return err
 		}
-		gotID, err := snmpParseResponse(payloadBuffer[:contextValue], reqID)
+		gotID, err := snmpParseResponse(payloadBytes[:contextValue], reqID)
 		if err != nil {
 			return err
 		}
 		if gotID == reqID {
-			snmpSetAcknowledged(oid, textValue)
+			snmpSetAcknowledged(oid, textContent)
 			return nil
 		}
 	}
@@ -398,11 +398,11 @@ func snmpValueActive(text string) bool {
 }
 
 // snmpAlarmText 报警文案：配置文案优先，占位符 %s 依次替换为点位名/当前值。
-func snmpAlarmText(text, itemName, textValue string) string {
+func snmpAlarmText(text, itemName, textContent string) string {
 	if strings.TrimSpace(text) == "" {
-		return fmt.Sprintf("%s 当前值 %s", itemName, textValue)
+		return fmt.Sprintf("%s 当前值 %s", itemName, textContent)
 	}
-	return fmt.Sprintf(text+" %s %s", itemName, textValue)
+	return fmt.Sprintf(text+" %s %s", itemName, textContent)
 }
 
 // snmpRuntimeEvent 采集运行时事件日志。
@@ -413,9 +413,9 @@ func snmpRuntimeEvent(stage, addr string, count int) {
 }
 
 // snmpSetAcknowledged SET 确认后记录日志（保留符号）。
-func snmpSetAcknowledged(oid, textValue string) {
+func snmpSetAcknowledged(oid, textContent string) {
 	snmpRuntimeEvent("set", oid, 0)
-	_ = textValue
+	_ = textContent
 }
 
 // snmpWriteLock 序列化运行事件输出。
@@ -436,8 +436,8 @@ func snmpEndpoint(addr string) string {
 func splitTrim(text, sep string) []string {
 	var out []string
 	for _, trimValue := range strings.Split(text, sep) {
-		if currentText := strings.TrimSpace(trimValue); currentText != "" {
-			out = append(out, currentText)
+		if observedText := strings.TrimSpace(trimValue); observedText != "" {
+			out = append(out, observedText)
 		}
 	}
 	return out
@@ -452,11 +452,11 @@ func asn1TLV(tag byte, body []byte) []byte {
 	if count < 0x80 {
 		head = []byte{byte(count)}
 	} else {
-		var payloadBuffer []byte
+		var payloadBytes []byte
 		for tlvValue := count; tlvValue > 0; tlvValue >>= 8 {
-			payloadBuffer = append([]byte{byte(tlvValue)}, payloadBuffer...)
+			payloadBytes = append([]byte{byte(tlvValue)}, payloadBytes...)
 		}
-		head = append([]byte{0x80 | byte(len(payloadBuffer))}, payloadBuffer...)
+		head = append([]byte{0x80 | byte(len(payloadBytes))}, payloadBytes...)
 	}
 	return append(append([]byte{tag}, head...), body...)
 }
@@ -508,39 +508,39 @@ func asn1OID(oid string) ([]byte, error) {
 			body = append(body, byte(currentOidValue))
 			continue
 		}
-		var payloadBuffer []byte
+		var payloadBytes []byte
 		for previousOidValue := currentOidValue; ; previousOidValue >>= 7 {
 			numberValue := byte(previousOidValue & 0x7F)
 			if previousOidValue > 0x7F {
 				numberValue |= 0x80
 			}
-			payloadBuffer = append([]byte{numberValue}, payloadBuffer...)
+			payloadBytes = append([]byte{numberValue}, payloadBytes...)
 			if previousOidValue <= 0x7F {
 				break
 			}
 		}
-		body = append(body, payloadBuffer...)
+		body = append(body, payloadBytes...)
 	}
 	return asn1TLV(0x06, body), nil
 }
 
 // asn1Varbind 编码 OID=值 绑定（值支持整数与字符串，空值用于 GET）。
-func asn1Varbind(oid, textValue string) ([]byte, error) {
+func asn1Varbind(oid, textContent string) ([]byte, error) {
 	oidBytes, err := asn1OID(oid)
 	if err != nil {
 		return nil, err
 	}
-	var payloadBuffer []byte
+	var payloadBytes []byte
 	switch {
-	case textValue == "":
-		payloadBuffer = asn1TLV(0x05, nil) // NULL
-	case isIntegerText(textValue):
-		number, _ := strconv.ParseInt(strings.TrimSpace(textValue), 10, 64)
-		payloadBuffer = asn1Integer(number)
+	case textContent == "":
+		payloadBytes = asn1TLV(0x05, nil) // NULL
+	case isIntegerText(textContent):
+		number, _ := strconv.ParseInt(strings.TrimSpace(textContent), 10, 64)
+		payloadBytes = asn1Integer(number)
 	default:
-		payloadBuffer = asn1TLV(0x04, []byte(textValue))
+		payloadBytes = asn1TLV(0x04, []byte(textContent))
 	}
-	return asn1TLV(0x30, append(oidBytes, payloadBuffer...)), nil
+	return asn1TLV(0x30, append(oidBytes, payloadBytes...)), nil
 }
 
 // isIntegerText 判断文本为纯十进制整数。
@@ -580,8 +580,8 @@ func asn1PDUBody(reqID uint32, vbs []byte) []byte {
 }
 
 // snmpBuildSetPDU 构造带反馈 SET 报文（request-id 为真实值，用于响应匹配）。
-func snmpBuildSetPDU(community string, reqID uint32, oid, textValue string) ([]byte, error) {
-	vb, err := asn1Varbind(oid, textValue)
+func snmpBuildSetPDU(community string, reqID uint32, oid, textContent string) ([]byte, error) {
+	vb, err := asn1Varbind(oid, textContent)
 	if err != nil {
 		return nil, err
 	}
@@ -614,7 +614,7 @@ func snmpGetMany(ctx context.Context, addr, comm string, oids []string) (map[str
 	}
 	defer func() { _ = conn.Close() }()
 
-	payloadBuffer := make([]byte, snmpReadBufferSize)
+	payloadBytes := make([]byte, snmpReadBufferSize)
 	var lastErr error
 	for attempt := 0; attempt <= snmpRetries; attempt++ {
 		if err := ctx.Err(); err != nil {
@@ -625,19 +625,19 @@ func snmpGetMany(ctx context.Context, addr, comm string, oids []string) (map[str
 			lastErr = err
 			continue
 		}
-		manyValue, err := conn.Read(payloadBuffer)
+		manyValue, err := conn.Read(payloadBytes)
 		if err != nil {
 			lastErr = err
 			continue
 		}
-		return snmpParseGetResponse(payloadBuffer[:manyValue], reqID)
+		return snmpParseGetResponse(payloadBytes[:manyValue], reqID)
 	}
 	return nil, lastErr
 }
 
 // snmpParseResponse 解析响应报文，校验请求 ID 后返回。
-func snmpParseResponse(payloadBuffer []byte, wantReqID uint32) (uint32, error) {
-	recordID, _, err := asn1ReadRequestID(payloadBuffer)
+func snmpParseResponse(payloadBytes []byte, wantReqID uint32) (uint32, error) {
+	recordID, _, err := asn1ReadRequestID(payloadBytes)
 	if err != nil {
 		return 0, err
 	}
@@ -648,8 +648,8 @@ func snmpParseResponse(payloadBuffer []byte, wantReqID uint32) (uint32, error) {
 }
 
 // snmpParseGetResponse 解析 GET 响应中的 varbind 值为 OID→文本。
-func snmpParseGetResponse(payloadBuffer []byte, wantReqID uint32) (map[string]string, error) {
-	recordID, pduRest, err := asn1ReadRequestID(payloadBuffer)
+func snmpParseGetResponse(payloadBytes []byte, wantReqID uint32) (map[string]string, error) {
+	recordID, pduRest, err := asn1ReadRequestID(payloadBytes)
 	if err != nil {
 		return nil, err
 	}
@@ -693,11 +693,11 @@ func asn1Length(payload []byte) (uint64, []byte, error) {
 
 // asn1ReadRequestID 依次跳过 version/community，读取 PDU 内 request-id，
 // 返回 request-id 与 PDU 剩余内容。
-func asn1ReadRequestID(payloadBuffer []byte) (uint32, []byte, error) {
-	if len(payloadBuffer) == 0 || payloadBuffer[0] != 0x30 {
+func asn1ReadRequestID(payloadBytes []byte) (uint32, []byte, error) {
+	if len(payloadBytes) == 0 || payloadBytes[0] != 0x30 {
 		return 0, nil, errors.New("snmp: 非 SEQUENCE 报文")
 	}
-	_, rest, err := asn1Length(payloadBuffer[1:])
+	_, rest, err := asn1Length(payloadBytes[1:])
 	if err != nil {
 		return 0, nil, err
 	}
@@ -777,9 +777,9 @@ func asn1ReadVarbinds(payload []byte) (map[string]string, error) {
 			continue
 		}
 		oid := decodeOID(orest[:ol])
-		textValue := decodeValueText(orest[ol:])
+		textContent := decodeValueText(orest[ol:])
 		if oid != "" {
-			out[oid] = textValue
+			out[oid] = textContent
 		}
 	}
 	return out, nil

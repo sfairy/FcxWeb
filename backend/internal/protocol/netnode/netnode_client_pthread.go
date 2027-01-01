@@ -153,14 +153,14 @@ func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeUpdateDataCollectSingle(c
 }
 
 // NetNodeSyncDevicesDatasSingle 同步单个设备的数据到节点。
-func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeSyncDevicesDatasSingle(ctx context.Context, lookupKey, textValue string) error {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeSyncDevicesDatasSingle(ctx context.Context, lookupKey, textContent string) error {
 	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
 	if lookupKey == "" {
 		return nil
 	}
-	iSMNetNodeClientCtl.applyObservation(nodeObservation{Key: lookupKey, Value: textValue, Timestamp: time.Now().Unix()})
+	iSMNetNodeClientCtl.applyObservation(nodeObservation{Key: lookupKey, Value: textContent, Timestamp: time.Now().Unix()})
 	return nil
 }
 

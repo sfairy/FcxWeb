@@ -15,8 +15,8 @@ type HistoryDataRecord = history.HistoryDataRecord
 func initHistoryDataBuffer() { history.InitDefault() }
 
 // HistoryDataWrite 写入一条历史记录：仅入队，非阻塞。
-func HistoryDataWrite(deviceUUID, pointUUID, textValue string, ts int64) {
-	history.DefaultWrite(deviceUUID, pointUUID, textValue, ts)
+func HistoryDataWrite(deviceUUID, pointUUID, textContent string, ts int64) {
+	history.DefaultWrite(deviceUUID, pointUUID, textContent, ts)
 }
 
 // EnqueueHistoryRecord 入队一条完整历史记录。

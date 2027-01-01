@@ -40,7 +40,7 @@ type SL651FrameScanner struct {
 	// mu 保护缓冲区并发访问
 	mu sync.Mutex
 	// buf 未消费字节缓冲区（跨 TCP 分片累积）
-	payloadBuffer bytes.Buffer
+	payloadBytes bytes.Buffer
 }
 
 // SL651Frame 一帧 SL651 应用层报文。
@@ -68,8 +68,8 @@ func BuildSL651Ack(addr, password string) []byte {
 }
 
 // CRCSL651 逐字节异或校验（SL651 链路层 CS）。
-func CRCSL651(payloadBuffer []byte) byte {
-	return sl651Checksum(payloadBuffer)
+func CRCSL651(payloadBytes []byte) byte {
+	return sl651Checksum(payloadBytes)
 }
 
 // DecodeSL651Frame 解码应用层帧：解析地址/密码/功能字/时间/正文。
@@ -96,10 +96,10 @@ func DecodeSL651Frame(frame []byte) (*SL651Frame, error) {
 }
 
 // SL651CRC16 CRC-16/IBM（Modbus 多项式，兼容旧站点报文）。
-func SL651CRC16(payloadBuffer []byte) uint16 {
+func SL651CRC16(payloadBytes []byte) uint16 {
 	crc := uint16(0xFFFF)
-	for _, valueItem := range payloadBuffer {
-		crc ^= uint16(valueItem)
+	for _, rawFieldValue := range payloadBytes {
+		crc ^= uint16(rawFieldValue)
 		for i := 0; i < 8; i++ {
 			if crc&1 != 0 {
 				crc = crc>>1 ^ 0xA001
@@ -139,9 +139,9 @@ func SL651ReloadStations() {
 }
 
 // sl651Checksum 逐字节异或校验和。
-func sl651Checksum(payloadBuffer []byte) byte {
+func sl651Checksum(payloadBytes []byte) byte {
 	sum := byte(0)
-	for _, checksumValue := range payloadBuffer {
+	for _, checksumValue := range payloadBytes {
 		sum ^= checksumValue
 	}
 	return sum
@@ -385,12 +385,12 @@ func sl651ServeListener(addr string) error {
 				_ = currentConn.Close()
 			}()
 			scanner := &SL651FrameScanner{}
-			payloadBuffer := make([]byte, 4096)
+			payloadBytes := make([]byte, 4096)
 			for !sl651IsChanClose() {
 				_ = currentConn.SetReadDeadline(time.Now().Add(90 * time.Second))
-				listenerValue, err := currentConn.Read(payloadBuffer)
+				listenerValue, err := currentConn.Read(payloadBytes)
 				if listenerValue > 0 {
-					scanner.Push(payloadBuffer[:listenerValue])
+					scanner.Push(payloadBytes[:listenerValue])
 					for {
 						frame := scanner.TryReadFrame()
 						if frame == nil {
@@ -434,12 +434,12 @@ func sl651ExtractValues(body []byte, station models.Sl651DevicesDataModel) (map[
 }
 
 // Push 把一段新收到的字节追加进扫描缓冲区（供连接线程调用）。
-func (sL651FrameScanner *SL651FrameScanner) Push(payloadBuffer []byte) {
-	if sL651FrameScanner == nil || len(payloadBuffer) == 0 {
+func (sL651FrameScanner *SL651FrameScanner) Push(payloadBytes []byte) {
+	if sL651FrameScanner == nil || len(payloadBytes) == 0 {
 		return
 	}
 	sL651FrameScanner.mu.Lock()
-	sL651FrameScanner.payloadBuffer.Write(payloadBuffer)
+	sL651FrameScanner.payloadBytes.Write(payloadBytes)
 	sL651FrameScanner.mu.Unlock()
 }
 
@@ -453,7 +453,7 @@ func (sL651FrameScanner *SL651FrameScanner) TryReadFrame() []byte {
 	}
 	sL651FrameScanner.mu.Lock()
 	defer sL651FrameScanner.mu.Unlock()
-	raw := sL651FrameScanner.payloadBuffer.Bytes()
+	raw := sL651FrameScanner.payloadBytes.Bytes()
 	// 定位起始标识位
 	start := -1
 	for i, frameValue := range raw {
@@ -464,12 +464,12 @@ func (sL651FrameScanner *SL651FrameScanner) TryReadFrame() []byte {
 	}
 	if start < 0 {
 		// 无起始标识：丢弃全部垃圾字节
-		sL651FrameScanner.payloadBuffer.Reset()
+		sL651FrameScanner.payloadBytes.Reset()
 		return nil
 	}
 	if start > 0 {
-		sL651FrameScanner.payloadBuffer.Next(start)
-		raw = sL651FrameScanner.payloadBuffer.Bytes()
+		sL651FrameScanner.payloadBytes.Next(start)
+		raw = sL651FrameScanner.payloadBytes.Bytes()
 	}
 	// 定位结束标识位（下一帧的起始 7E）
 	end := -1
@@ -484,7 +484,7 @@ func (sL651FrameScanner *SL651FrameScanner) TryReadFrame() []byte {
 		return nil
 	}
 	frame := raw[:end]
-	sL651FrameScanner.payloadBuffer.Next(end)
+	sL651FrameScanner.payloadBytes.Next(end)
 	if len(frame) < 2 {
 		// 帧过短，视为残帧丢弃
 		return nil

@@ -7,7 +7,7 @@ import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePinia
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
-import * as module_447a from "@/utils/modules/UniverReportEditor";
+import * as univerEditorModule from "@/utils/modules/UniverReportEditor";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
@@ -51,14 +51,14 @@ export function onAiPaste(this: Value, eventData: Value) {
       clipboardDataValue = eventData.clipboardData,
       selectedValueQuinary = clipboardDataValue && clipboardDataValue.items;
     if (selectedValueQuinary && selectedValueQuinary.length) {
-      for (var itemListSecondary: Value[] = [], numericValueSecondary = 0; numericValueSecondary < selectedValueQuinary.length; numericValueSecondary++) {
+      for (var secondaryUuidList: Value[] = [], numericValueSecondary = 0; numericValueSecondary < selectedValueQuinary.length; numericValueSecondary++) {
         var numericValue2Value = selectedValueQuinary[numericValueSecondary];
         if ("file" === numericValue2Value.kind && String(numericValue2Value.type || "").indexOf("image/") === 0) {
           var getAsFileValue = numericValue2Value.getAsFile();
-          getAsFileValue && itemListSecondary.push(getAsFileValue);
+          getAsFileValue && secondaryUuidList.push(getAsFileValue);
         }
       }
-      itemListSecondary.length && (eventData.preventDefault(), itemListSecondary.forEach(function (entryItemCombined?: Value) {
+      secondaryUuidList.length && (eventData.preventDefault(), secondaryUuidList.forEach(function (entryItemCombined?: Value) {
         return componentInstanceSenary.addAiImageFile(entryItemCombined);
       }));
     }

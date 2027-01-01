@@ -137,10 +137,10 @@ function resolveValueSecondary(fieldValueSecondary?: DynamicValue, _extraArg2?: 
   return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(itemValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-    for (;;) switch (iteratorState.prev = iteratorState.next) {
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return iteratorState.abrupt("return", request.request(routes.PLUGIN_UPLOAD, request.httpMethods.POST, itemValue, {
+        return loopCursor.abrupt("return", request.request(routes.PLUGIN_UPLOAD, request.httpMethods.POST, itemValue, {
           headers: {
             "Content-Type": "multipart/form-data"
           },
@@ -148,21 +148,21 @@ var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function reso
         }));
       case 1:
       case "end":
-        return iteratorState.stop();
+        return loopCursor.stop();
     }
   }, resolveValueSeptenary);
 }));
-function resolveValueTertiary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValueTertiary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(fieldValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-    for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
       case 0:
-        return iteratorStateSecondary.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
+        return loopCursorSecondary.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
       case 1:
       case "end":
-        return iteratorStateSecondary.stop();
+        return loopCursorSecondary.stop();
     }
   }, resolveValueOctonary);
 }));
@@ -170,13 +170,13 @@ function resolveValueQuaternary(entryValue?: DynamicValue, _extraArg2?: DynamicV
   return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueNonary(dataValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
-    for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
+    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
       case 0:
-        return iteratorStateTertiary.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
+        return loopCursorTertiary.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
       case 1:
       case "end":
-        return iteratorStateTertiary.stop();
+        return loopCursorTertiary.stop();
     }
   }, resolveValueNonary);
 }));
@@ -184,13 +184,13 @@ function resolveValueQuinary(optionValue?: DynamicValue, _extraArg2?: DynamicVal
   return aResultQuinary.apply(__state, arguments as DynamicValue);
 }
 var aResultQuinary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueDenary(inputValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
-    for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+  return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
+    for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
       case 0:
-        return iteratorStateQuaternary.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
+        return loopCursorQuaternary.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
       case 1:
       case "end":
-        return iteratorStateQuaternary.stop();
+        return loopCursorQuaternary.stop();
     }
   }, resolveValueDenary);
 }));

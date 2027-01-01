@@ -207,18 +207,18 @@ func itoa(count int64) string {
 	if neg {
 		count = -count
 	}
-	var payloadBuffer [20]byte
-	i := len(payloadBuffer)
+	var payloadBytes [20]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
 	if neg {
 		i--
-		payloadBuffer[i] = '-'
+		payloadBytes[i] = '-'
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 // ---------------- 定时历史状态 ----------------

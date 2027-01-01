@@ -16,8 +16,8 @@ var optionsRecord: DynamicValue = {
   planAdd: function (itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANADD, request.httpMethods.POST, itemValue);
   },
-  planEdit: function (currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-    return request.request(routes.MAINTENANCEPLANEDIT, request.httpMethods.POST, currentValue);
+  planEdit: function (currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return request.request(routes.MAINTENANCEPLANEDIT, request.httpMethods.POST, currentFieldValue);
   },
   planDelete: function (fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     return request.request(routes.MAINTENANCEPLANDELETE, request.httpMethods.POST, fieldValue);

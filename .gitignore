@@ -5,7 +5,9 @@ dist/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
+playwright-report/
 frontend/coverage/
+frontend/.vite/
 
 # 原项目（仅本地只读参考，不纳入仓库管理）
 /原项目/
@@ -21,6 +23,7 @@ frontend/coverage/
 
 # 后端运行期产物
 backend/logs/
+backend/internal/tests/logs/
 backend/data/sessionon/
 backend/data/db/ism.db
 backend/data/historyData.db
@@ -35,3 +38,4 @@ backend/conf/skill/backup_*/
 .DS_Store
 *.log
 *.tmp
+*.tsbuildinfo

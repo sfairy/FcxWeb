@@ -17,8 +17,8 @@ import (
 )
 
 // mustMarshal 稳定序列化（map 键有序由 encoding/json 保证），失败时返回 nil。
-func mustMarshal(valueItem interface{}) []byte {
-	payload, err := json.Marshal(valueItem)
+func mustMarshal(rawFieldValue interface{}) []byte {
+	payload, err := json.Marshal(rawFieldValue)
 	if err != nil {
 		return nil
 	}
@@ -30,11 +30,11 @@ func VersionContentHash(itemList []Item) string {
 	cloned := make([]Item, len(itemList))
 	copy(cloned, itemList)
 	sortItems(cloned)
-	payloadBuffer := mustMarshal(cloned)
-	if payloadBuffer == nil {
+	payloadBytes := mustMarshal(cloned)
+	if payloadBytes == nil {
 		return ""
 	}
-	sum := sha256.Sum256(payloadBuffer)
+	sum := sha256.Sum256(payloadBytes)
 	return hex.EncodeToString(sum[:])
 }
 
@@ -302,12 +302,12 @@ func matchCronField(expr string, numberValue, min, max int) bool {
 // 数值型按 tolerance 绝对偏差判定，其余按去空白后的字符串相等判定。
 func ValuesMatch(expected, actual, tolerance string) bool {
 	text := strings.TrimSpace(expected)
-	currentText := strings.TrimSpace(actual)
-	if text == currentText {
+	observedText := strings.TrimSpace(actual)
+	if text == observedText {
 		return true
 	}
 	ev, eerr := strconv.ParseFloat(text, 64)
-	av, aerr := strconv.ParseFloat(currentText, 64)
+	av, aerr := strconv.ParseFloat(observedText, 64)
 	if eerr != nil || aerr != nil {
 		return false
 	}

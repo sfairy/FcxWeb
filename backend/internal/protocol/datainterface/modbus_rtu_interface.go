@@ -158,10 +158,10 @@ type ModbusTcpPushDataCtl struct {
 
 // ---- RTU 编解码与从站服务 ----
 
-func modbusCRC16(payloadBuffer []byte) uint16 {
+func modbusCRC16(payloadBytes []byte) uint16 {
 	var crc uint16 = 0xFFFF
-	for _, valueItem := range payloadBuffer {
-		crc ^= uint16(valueItem)
+	for _, rawFieldValue := range payloadBytes {
+		crc ^= uint16(rawFieldValue)
 		for i := 0; i < 8; i++ {
 			if crc&1 != 0 {
 				crc = (crc >> 1) ^ 0xA001
@@ -178,20 +178,20 @@ func modbusAppendCRC(frame []byte) []byte {
 	return append(frame, byte(crc), byte(crc>>8))
 }
 
-func modbusRTURequestLength(payloadBuffer []byte) int {
-	if len(payloadBuffer) < 2 {
+func modbusRTURequestLength(payloadBytes []byte) int {
+	if len(payloadBytes) < 2 {
 		return 0
 	}
-	fc := payloadBuffer[1]
+	fc := payloadBytes[1]
 	switch fc {
 	case modbusFCReadCoils, modbusFCReadDiscreteInputs, modbusFCReadHoldingRegisters, modbusFCReadInputRegisters,
 		modbusFCWriteSingleCoil, modbusFCWriteSingleRegister:
 		return 8
 	case modbusFCWriteMultipleRegisters:
-		if len(payloadBuffer) < 7 {
+		if len(payloadBytes) < 7 {
 			return 0
 		}
-		byteCount := int(payloadBuffer[6])
+		byteCount := int(payloadBytes[6])
 		if byteCount <= 0 || byteCount > 250 {
 			return -1
 		}
@@ -201,7 +201,7 @@ func modbusRTURequestLength(payloadBuffer []byte) int {
 	}
 }
 
-func modbusParseRTUFrame(frame []byte) (unit uint8, fc byte, payloadBuffer []byte, operationSucceeded bool) {
+func modbusParseRTUFrame(frame []byte) (unit uint8, fc byte, payloadBytes []byte, operationOK bool) {
 	if len(frame) < 4 {
 		return 0, 0, nil, false
 	}
@@ -280,7 +280,7 @@ func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Conte
 		<-ctx.Done()
 		_ = conn.Close()
 	}()
-	payloadBuffer := make([]byte, 0, 512)
+	payloadBytes := make([]byte, 0, 512)
 	scratchValue := make([]byte, 256)
 	for {
 		if ctx.Err() != nil {
@@ -288,23 +288,23 @@ func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Conte
 		}
 		connValue, err := conn.Read(scratchValue)
 		if connValue > 0 {
-			payloadBuffer = append(payloadBuffer, scratchValue[:connValue]...)
-			for len(payloadBuffer) >= 8 {
-				need := modbusRTURequestLength(payloadBuffer)
+			payloadBytes = append(payloadBytes, scratchValue[:connValue]...)
+			for len(payloadBytes) >= 8 {
+				need := modbusRTURequestLength(payloadBytes)
 				if need < 0 {
-					payloadBuffer = payloadBuffer[1:]
+					payloadBytes = payloadBytes[1:]
 					continue
 				}
-				if need == 0 || len(payloadBuffer) < need {
+				if need == 0 || len(payloadBytes) < need {
 					break
 				}
-				frame := append([]byte(nil), payloadBuffer[:need]...)
-				unit, fc, connData, operationSucceeded := modbusParseRTUFrame(frame)
-				if !operationSucceeded {
-					payloadBuffer = payloadBuffer[1:]
+				frame := append([]byte(nil), payloadBytes[:need]...)
+				unit, fc, connData, operationOK := modbusParseRTUFrame(frame)
+				if !operationOK {
+					payloadBytes = payloadBytes[1:]
 					continue
 				}
-				payloadBuffer = payloadBuffer[need:]
+				payloadBytes = payloadBytes[need:]
 				resp := modbusRTUPushDataCtl.handleRTUFrame(unit, fc, connData)
 				if len(resp) > 0 {
 					resp = modbusAppendCRC(resp)
@@ -313,15 +313,15 @@ func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Conte
 					}
 				}
 			}
-			if len(payloadBuffer) > 1024 {
-				payloadBuffer = payloadBuffer[len(payloadBuffer)-512:]
+			if len(payloadBytes) > 1024 {
+				payloadBytes = payloadBytes[len(payloadBytes)-512:]
 			}
 		}
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				continue
 			}
-			if errors.Is(err, io.EOF) && len(payloadBuffer) == 0 {
+			if errors.Is(err, io.EOF) && len(payloadBytes) == 0 {
 				return nil
 			}
 			return err
@@ -329,12 +329,12 @@ func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Conte
 	}
 }
 
-func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, payloadBuffer []byte) []byte {
-	if len(payloadBuffer) < 4 {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, payloadBytes []byte) []byte {
+	if len(payloadBytes) < 4 {
 		return nil
 	}
-	addr := binary.BigEndian.Uint16(payloadBuffer[0:2])
-	qty := binary.BigEndian.Uint16(payloadBuffer[2:4])
+	addr := binary.BigEndian.Uint16(payloadBytes[0:2])
+	qty := binary.BigEndian.Uint16(payloadBytes[2:4])
 	req := modbusPushRequest{Unit: unit, Fc: fc, Address: addr, Quantity: qty}
 	var (
 		resp []byte
@@ -354,16 +354,16 @@ func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, 
 	case modbusFCWriteSingleRegister:
 		resp, exc = modbusRTUPushDataCtl.WriteSingleHoldingRegisterHander(req, qty)
 	case modbusFCWriteMultipleRegisters:
-		if len(payloadBuffer) < 5 {
+		if len(payloadBytes) < 5 {
 			return nil
 		}
-		byteCount := int(payloadBuffer[4])
-		if byteCount != int(qty)*2 || len(payloadBuffer) < 5+byteCount {
+		byteCount := int(payloadBytes[4])
+		if byteCount != int(qty)*2 || len(payloadBytes) < 5+byteCount {
 			return modbusBuildException(fc, modbusExcIllegalData)
 		}
 		values := make([]uint16, qty)
 		for i := 0; i < int(qty); i++ {
-			values[i] = binary.BigEndian.Uint16(payloadBuffer[5+i*2 : 7+i*2])
+			values[i] = binary.BigEndian.Uint16(payloadBytes[5+i*2 : 7+i*2])
 		}
 		resp, exc = modbusRTUPushDataCtl.WriteMupRegisterHander(req, values)
 	default:

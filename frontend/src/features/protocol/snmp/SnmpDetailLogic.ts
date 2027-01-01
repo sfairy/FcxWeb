@@ -82,9 +82,9 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
       }
     });
   }
-  function GetDisplayPage(currentValue: Value) {
+  function GetDisplayPage(currentFieldValue: Value) {
     var muidRecord: Record<string, Value> = {
-        muid: currentValue
+        muid: currentFieldValue
       },
       componentInstanceTertiary = __state;
     displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: Value) {
@@ -265,7 +265,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     });
   }
   function saveMibData() {
-    var itemListSecondary: Value[] = [];
+    var secondaryUuidList: Value[] = [];
     __state.messageShowLoad = true;
     for (var numericValueSeptenary = 0; numericValueSeptenary < __state.dataSource.length; numericValueSeptenary++) {
       var resultRecordQuaternary: Value = {};
@@ -284,11 +284,11 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
       resultRecordQuaternary.recordInterval = void 0 !== __state.dataSource[numericValueSeptenary].recordInterval ? parseInt(__state.dataSource[numericValueSeptenary].recordInterval) : 0;
       resultRecordQuaternary.RecordType = void 0 !== __state.dataSource[numericValueSeptenary].RecordType ? __state.dataSource[numericValueSeptenary].RecordType : 0;
       resultRecordQuaternary.RecordDataCharge = void 0 !== __state.dataSource[numericValueSeptenary].RecordDataCharge ? __state.dataSource[numericValueSeptenary].RecordDataCharge : "";
-      itemListSecondary.push(resultRecordQuaternary);
+      secondaryUuidList.push(resultRecordQuaternary);
       resultRecordQuaternary = {};
     }
     var componentInstanceSeptenary = __state;
-    snmpApi.snmpmodelsavemib(itemListSecondary).then(function (responseQuinary?: Value) {
+    snmpApi.snmpmodelsavemib(secondaryUuidList).then(function (responseQuinary?: Value) {
       responseQuinary.data.code == 0 ? (__message.success(componentInstanceSeptenary.$t("dataModel.saveSuccess")), componentInstanceSeptenary.getAllMibs()) : __message.error(componentInstanceSeptenary.$t("dataModel.saveFailed"));
       componentInstanceSeptenary.messageShowLoad = false;
     }).catch(function () {
@@ -338,7 +338,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
               return mergeRecords({}, entryItemSeptenary);
             });
           } else __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));
-        } catch (currentValueSecondary: Value) {
+        } catch (currentFieldValueSecondary: Value) {
           __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));
         }
       } else __message.error("".concat(fileValueSecondary.file.name, " ") + __state.$t("dataModel.parseFailed"));

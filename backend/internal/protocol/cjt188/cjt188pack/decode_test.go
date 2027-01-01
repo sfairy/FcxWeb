@@ -37,18 +37,18 @@ func TestProtocolRoundtrip(t *testing.T) {
 func TestDecodeDataLength(t *testing.T) {
 	var addr [cjt188AddrLen]byte
 	copy(addr[:], []byte{0x01, 0x23, 0x45, 0x67, 0x89, 0x00, 0x11})
-	payloadBuffer := []byte{0xAA, 0xBB, 0x01}
-	lengthValue := NewProtocol(addr, cjt188CtrlRead, payloadBuffer)
+	payloadBytes := []byte{0xAA, 0xBB, 0x01}
+	lengthValue := NewProtocol(addr, cjt188CtrlRead, payloadBytes)
 	raw := lengthValue.Encode()
-	if int(raw[2+cjt188AddrLen]) != len(payloadBuffer) {
+	if int(raw[2+cjt188AddrLen]) != len(payloadBytes) {
 		t.Fatalf("length field mismatch")
 	}
 	got, err := Decode(raw)
 	if err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if !bytes.Equal(got.Data, payloadBuffer) {
-		t.Fatalf("data mismatch: % X vs % X", got.Data, payloadBuffer)
+	if !bytes.Equal(got.Data, payloadBytes) {
+		t.Fatalf("data mismatch: % X vs % X", got.Data, payloadBytes)
 	}
 }
 

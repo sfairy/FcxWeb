@@ -152,10 +152,10 @@ func connackCode(body []byte) byte {
 }
 
 // readFullConn 读满 len(buf) 字节。
-func readFullConn(conn net.Conn, payloadBuffer []byte) (int, error) {
+func readFullConn(conn net.Conn, payloadBytes []byte) (int, error) {
 	total := 0
-	for total < len(payloadBuffer) {
-		connValue, err := conn.Read(payloadBuffer[total:])
+	for total < len(payloadBytes) {
+		connValue, err := conn.Read(payloadBytes[total:])
 		total += connValue
 		if err != nil {
 			return total, err
@@ -226,10 +226,10 @@ func encodeMqttPacket(header byte, body []byte) []byte {
 }
 
 // decodeMqttRemainingLength 解析变长剩余长度，返回 (值, 消耗字节数)。
-func decodeMqttRemainingLength(payloadBuffer []byte) (int, int, error) {
+func decodeMqttRemainingLength(payloadBytes []byte) (int, int, error) {
 	multiplier := 1
 	numberValue := 0
-	for i, lengthValue := range payloadBuffer {
+	for i, lengthValue := range payloadBytes {
 		if i >= 4 {
 			return 0, 0, errors.New("mqtt: malformed remaining length")
 		}
@@ -573,17 +573,17 @@ func bytes2str(payload []byte) string {
 }
 
 // traverseJSON 深度优先遍历 JSON，把标量路径与值收集为映射。
-func traverseJSON(payloadBuffer []byte, out map[string]string, prefix string) {
+func traverseJSON(payloadBytes []byte, out map[string]string, prefix string) {
 	var jsonValue any
-	if err := json.Unmarshal(payloadBuffer, &jsonValue); err != nil {
+	if err := json.Unmarshal(payloadBytes, &jsonValue); err != nil {
 		return
 	}
 	collectJSONValue(jsonValue, out, prefix)
 }
 
 // collectJSONValue 递归收集 JSON 值。
-func collectJSONValue(valueItem any, out map[string]string, prefix string) {
-	switch jsonValue := valueItem.(type) {
+func collectJSONValue(rawFieldValue any, out map[string]string, prefix string) {
+	switch jsonValue := rawFieldValue.(type) {
 	case map[string]any:
 		for jsonKey, child := range jsonValue {
 			currentJsonKey := jsonKey
@@ -598,7 +598,7 @@ func collectJSONValue(valueItem any, out map[string]string, prefix string) {
 			collectJSONValue(child, out, previousJsonKey)
 		}
 	default:
-		out[prefix] = fmt.Sprintf("%v", valueItem)
+		out[prefix] = fmt.Sprintf("%v", rawFieldValue)
 	}
 }
 

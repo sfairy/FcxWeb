@@ -12,9 +12,9 @@ function customReportTemplate(fieldValueSecondary?: DynamicValue, _extraArg2?: D
 function customReportTemplateSecondary(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request("".concat(routes.CUSTOMREPORTGET, "/").concat(encodeURIComponent(itemValue)), request.httpMethods.GET, {});
 }
-function customReportTemplateTertiary(currentValue?: DynamicValue, fieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return request.request("".concat(routes.CUSTOMREPORTUPDATE, "/").concat(encodeURIComponent(currentValue)), request.httpMethods.POST, mergeRecords(mergeRecords({}, fieldValue), {}, {
-    uuid: currentValue
+function customReportTemplateTertiary(currentFieldValue?: DynamicValue, fieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  return request.request("".concat(routes.CUSTOMREPORTUPDATE, "/").concat(encodeURIComponent(currentFieldValue)), request.httpMethods.POST, mergeRecords(mergeRecords({}, fieldValue), {}, {
+    uuid: currentFieldValue
   }));
 }
 function customReportTemplateDelete(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {

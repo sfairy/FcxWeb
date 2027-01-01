@@ -28,17 +28,17 @@ func DecodeAddress(frame []byte) ([cjt188AddrLen]byte, error) {
 }
 
 // DecodeData 从帧数据域按 DI 解析读数据项列表。
-func DecodeData(payloadBuffer []byte) ([]*ReadData, error) {
+func DecodeData(payloadBytes []byte) ([]*ReadData, error) {
 	var out []*ReadData
-	for len(payloadBuffer) >= 4 {
+	for len(payloadBytes) >= 4 {
 		var di DataIdentifier
-		copy(di.DI[:], payloadBuffer[:4])
+		copy(di.DI[:], payloadBytes[:4])
 		width := di.ValueOffset()
-		if len(payloadBuffer) < 4+width {
+		if len(payloadBytes) < 4+width {
 			break
 		}
-		out = append(out, &ReadData{DI: di, Value: payloadBuffer[4 : 4+width]})
-		payloadBuffer = payloadBuffer[4+width:]
+		out = append(out, &ReadData{DI: di, Value: payloadBytes[4 : 4+width]})
+		payloadBytes = payloadBytes[4+width:]
 	}
 	return out, nil
 }
@@ -54,16 +54,16 @@ func DecodeException(ctrl byte) *Exception {
 
 // DecodeRead 解析读数据应答帧：校验控制码为读应答后解出数据项列表。
 func DecodeRead(frame []byte) ([]*ReadData, error) {
-	valueItem, err := Decode(frame)
+	rawFieldValue, err := Decode(frame)
 	if err != nil {
 		return nil, err
 	}
-	currentValueItem, err := DecodeControl(valueItem.Ctrl)
+	currentFieldValueItem, err := DecodeControl(rawFieldValue.Ctrl)
 	if err != nil {
 		return nil, err
 	}
-	if (currentValueItem.Code & 0x3F) != cjt188CtrlRead {
+	if (currentFieldValueItem.Code & 0x3F) != cjt188CtrlRead {
 		return nil, errors.New("cjt188: not a read response")
 	}
-	return DecodeData(valueItem.Data)
+	return DecodeData(rawFieldValue.Data)
 }

@@ -85,11 +85,11 @@ func (hJ212Controller *HJ212Controller) ModelDataList() {
 	page, _ := hJ212Controller.GetInt("page", 1)
 	size, _ := hJ212Controller.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := hJ212Controller.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := hJ212Controller.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := hJ212Controller.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := hJ212Controller.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := hJ212Controller.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

@@ -36,12 +36,12 @@ function resolveValueSecondary(recordItemSecondary?: DynamicValue) {
   return matchValue ? matchValue[1] : computedValue;
 }
 function resolveValueTertiary(itemValue?: DynamicValue) {
-  for (var textValue: DynamicValue = "", combinedText = itemValue + 1; combinedText > 0;) {
+  for (var textPayload: DynamicValue = "", combinedText = itemValue + 1; combinedText > 0;) {
     var computedValueSecondary: DynamicValue = (combinedText - 1) % 26;
-    textValue = String.fromCharCode(65 + computedValueSecondary) + textValue;
+    textPayload = String.fromCharCode(65 + computedValueSecondary) + textPayload;
     combinedText = Math.floor((combinedText - 1) / 26);
   }
-  return textValue;
+  return textPayload;
 }
 function resolveValueQuaternary(fieldValue?: DynamicValue, entryValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue) {
   var memberValue: DynamicValue = ({
@@ -85,12 +85,12 @@ function normalizeReportBindingLayout(..._extraArgs: DynamicValue[]) {
     computedValueSenary < computedValueQuinary && (computedValueSenary = computedValueQuinary);
     var combinedTextSecondary: DynamicValue = computedValueSenary - computedValueQuinary + 1;
     if ((Array.isArray(computedValueQuaternary.buckets) ? computedValueQuaternary.buckets : []).length !== combinedTextSecondary) {
-      for (var selectedValueTertiary: DynamicValue = Number(bucketPatternValue.width) || 64, itemListSecondary = [], minValue = Math.min(combinedTextSecondary, 60), localValue = computedValueQuinary; localValue < computedValueQuinary + minValue; localValue += 1) itemListSecondary.push({
+      for (var selectedValueTertiary: DynamicValue = Number(bucketPatternValue.width) || 64, secondaryUuidList = [], minValue = Math.min(combinedTextSecondary, 60), localValue = computedValueQuinary; localValue < computedValueQuinary + minValue; localValue += 1) secondaryUuidList.push({
         key: "".concat(bucketPatternValue.keyPrefix || "h").concat(localValue),
         label: "".concat(bucketPatternValue.labelPrefix || "").concat(localValue).concat(void 0 === bucketPatternValue.labelSuffix ? "h" : bucketPatternValue.labelSuffix),
         width: selectedValueTertiary
       });
-      computedValueQuaternary.buckets = itemListSecondary;
+      computedValueQuaternary.buckets = secondaryUuidList;
     }
   }
   return computedValueQuaternary._titleStyle = extendsHelperResult(computedValueQuaternary.titleStyle, boldRecord), computedValueQuaternary._headerStyle = extendsHelperResult(computedValueQuaternary.headerStyle, boldRecordSecondary), computedValueQuaternary._statsStyle = extendsHelperResult(computedValueQuaternary.statsStyle, boldRecordTertiary), computedValueQuaternary._cardLabelStyle = extendsHelperResult(computedValueQuaternary.cardLabelStyle, boldRecordQuaternary), computedValueQuaternary._cardValueStyle = extendsHelperResult(computedValueQuaternary.cardValueStyle, boldRecordQuinary), computedValueQuaternary;
@@ -115,16 +115,16 @@ var rowsRecord: DynamicValue = {
       endRow: numericValueTertiary,
       endColumn: computedValueSeptenary
     }), numericValueTertiary += 1);
-    var currentValueSecondary: DynamicValue = numericValueTertiary;
-    resultRecord[currentValueSecondary] = {};
+    var currentFieldValueSecondary: DynamicValue = numericValueTertiary;
+    resultRecord[currentFieldValueSecondary] = {};
     selectedValueQuaternary.forEach(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
       var computedValueOctonary: DynamicValue = extendsHelperResult(entryItem.headerStyle, {});
-      resultRecord[currentValueSecondary][itemIndex] = extendsHelperResult(computedValueOctonary, mergeRecords({
+      resultRecord[currentFieldValueSecondary][itemIndex] = extendsHelperResult(computedValueOctonary, mergeRecords({
         v: resolveValueSecondary(entryItem)
       }, recordData._headerStyle));
     });
-    var currentValue: DynamicValue = numericValueTertiary += 1;
-    resultRecord[currentValue] = {};
+    var currentFieldValue: DynamicValue = numericValueTertiary += 1;
+    resultRecord[currentFieldValue] = {};
     selectedValueQuaternary.forEach(function (entryItemSecondary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
       var computedValueNonary: DynamicValue = extendsHelperResult(entryItemSecondary.detailStyle, {}),
         selectedValueOctonary: DynamicValue = entryItemSecondary.key ? {
@@ -140,10 +140,10 @@ var rowsRecord: DynamicValue = {
         numberFormatValue = maxValue > 0 ? "0.".concat("0".repeat(maxValue)) : "0";
       }
       numberFormatValue && (selectedValueOctonary.numberFormat = numberFormatValue);
-      resultRecord[currentValue][itemIndexSecondary] = extendsHelperResult(computedValueNonary, selectedValueOctonary);
+      resultRecord[currentFieldValue][itemIndexSecondary] = extendsHelperResult(computedValueNonary, selectedValueOctonary);
     });
     numericValueTertiary += 1;
-    var combinedTextTertiary: DynamicValue = currentValue + 1;
+    var combinedTextTertiary: DynamicValue = currentFieldValue + 1;
     selectedValueQuinary.forEach(function (entryItemTertiary?: DynamicValue) {
       resultRecord[numericValueTertiary] = {
         0: extendsHelperResult(recordData._statsStyle, {
@@ -164,7 +164,7 @@ var rowsRecord: DynamicValue = {
       numericValueTertiary += 1;
     });
     var selectedValueSeptenary: DynamicValue = recordData.tableStyle && recordData.tableStyle.border ? {
-      startRow: selectedValueSenary ? 0 : currentValueSecondary,
+      startRow: selectedValueSenary ? 0 : currentFieldValueSecondary,
       startColumn: 0,
       endRow: numericValueTertiary - 1,
       endColumn: computedValueSeptenary
@@ -172,8 +172,8 @@ var rowsRecord: DynamicValue = {
     return {
       cellData: resultRecord,
       mergeData: itemListTertiary,
-      detailRow: currentValue,
-      headerRow: currentValueSecondary,
+      detailRow: currentFieldValue,
+      headerRow: currentFieldValueSecondary,
       lastColumn: computedValueSeptenary,
       columnWidths: selectedValueQuaternary.map(function (entryItemQuinary?: DynamicValue) {
         return Number(entryItemQuinary.width) || ("number" === entryItemQuinary.type ? 110 : 140);
@@ -209,15 +209,15 @@ var rowsRecord: DynamicValue = {
       endRow: numericValueQuaternary,
       endColumn: computedValueAuxiliary
     }), numericValueQuaternary += 1);
-    var currentValueTertiary: DynamicValue = numericValueQuaternary;
-    resultRecordSecondary[currentValueTertiary] = {};
+    var currentFieldValueTertiary: DynamicValue = numericValueQuaternary;
+    resultRecordSecondary[currentFieldValueTertiary] = {};
     selectedValueNonary.forEach(function (entryItemSeptenary?: DynamicValue, itemIndexQuinary?: DynamicValue) {
-      resultRecordSecondary[currentValueTertiary][itemIndexQuinary] = extendsHelperResult(recordItem._headerStyle, {
+      resultRecordSecondary[currentFieldValueTertiary][itemIndexQuinary] = extendsHelperResult(recordItem._headerStyle, {
         v: resolveValueSecondary(entryItemSeptenary)
       });
     });
     selectedValueDenary.forEach(function (entryItemOctonary?: DynamicValue, itemIndexSenary?: DynamicValue) {
-      resultRecordSecondary[currentValueTertiary][selectedValueNonary.length + itemIndexSenary] = extendsHelperResult(recordItem._headerStyle, {
+      resultRecordSecondary[currentFieldValueTertiary][selectedValueNonary.length + itemIndexSenary] = extendsHelperResult(recordItem._headerStyle, {
         v: resolveValueSecondary(entryItemOctonary)
       });
     });
@@ -252,7 +252,7 @@ var rowsRecord: DynamicValue = {
     });
     selectedValueAuxiliary.length > 1 && selectedValueNonary.forEach(function (entryItemBackup?: DynamicValue, itemIndexDenary?: DynamicValue) {
       itemIndexDenary !== selectedValueNonary.length - 1 && itemListQuaternary.push({
-        startRow: currentValueTertiary + 1,
+        startRow: currentFieldValueTertiary + 1,
         startColumn: itemIndexDenary,
         endRow: combinedTextQuaternary - 1,
         endColumn: itemIndexDenary
@@ -265,7 +265,7 @@ var rowsRecord: DynamicValue = {
       return derivedList.push(Number(entryItemCandidate.width) || 64);
     });
     var selectedValueBackup: DynamicValue = recordItem.tableStyle && recordItem.tableStyle.border ? {
-      startRow: selectedValueAlternate ? 0 : currentValueTertiary,
+      startRow: selectedValueAlternate ? 0 : currentFieldValueTertiary,
       startColumn: 0,
       endRow: combinedTextQuaternary + (selectedValueAuxiliary.length || 0),
       endColumn: computedValueAuxiliary
@@ -274,7 +274,7 @@ var rowsRecord: DynamicValue = {
       cellData: resultRecordSecondary,
       mergeData: itemListQuaternary,
       detailRow: combinedTextQuaternary,
-      headerRow: currentValueTertiary,
+      headerRow: currentFieldValueTertiary,
       lastColumn: computedValueAuxiliary,
       columnWidths: derivedList,
       fields: ([] as DynamicValue[]).concat(toArray(selectedValueNonary), toArray(selectedValueDenary)).map(function (entryItemCaptured?: DynamicValue, itemIndexAuxiliary?: DynamicValue) {
@@ -304,10 +304,10 @@ var rowsRecord: DynamicValue = {
       endRow: numericValueQuinary,
       endColumn: selectedValueCached.length - 1
     }), numericValueQuinary += 1);
-    var currentValueQuaternary: DynamicValue = numericValueQuinary,
+    var currentFieldValueQuaternary: DynamicValue = numericValueQuinary,
       combinedTextSeptenary: DynamicValue = numericValueQuinary + 1;
-    return resultRecordTertiary[currentValueQuaternary] = {}, resultRecordTertiary[combinedTextSeptenary] = {}, selectedValueCached.forEach(function (entryItemCombined?: DynamicValue, itemIndexAlternate?: DynamicValue) {
-      resultRecordTertiary[currentValueQuaternary][itemIndexAlternate] = extendsHelperResult(recordInfo._cardLabelStyle, {
+    return resultRecordTertiary[currentFieldValueQuaternary] = {}, resultRecordTertiary[combinedTextSeptenary] = {}, selectedValueCached.forEach(function (entryItemCombined?: DynamicValue, itemIndexAlternate?: DynamicValue) {
+      resultRecordTertiary[currentFieldValueQuaternary][itemIndexAlternate] = extendsHelperResult(recordInfo._cardLabelStyle, {
         v: resolveValueSecondary(entryItemCombined)
       });
       var selectedValueCaptured: DynamicValue = entryItemCombined.formula || (entryItemCombined.key ? "=TAG(\"".concat(entryItemCombined.key, "\")") : ""),
@@ -321,7 +321,7 @@ var rowsRecord: DynamicValue = {
       cellData: resultRecordTertiary,
       mergeData: itemListQuinary,
       detailRow: combinedTextSeptenary,
-      headerRow: currentValueQuaternary,
+      headerRow: currentFieldValueQuaternary,
       lastColumn: selectedValueCached.length - 1,
       columnWidths: selectedValueCached.map(function (entryItemCompact?: DynamicValue) {
         return Number(entryItemCompact.width) || 150;

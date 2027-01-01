@@ -12,14 +12,14 @@ import (
 // DNP3SetDataContext DNP3 写点位后更新数据上下文：
 // 向适配网关 POST 一次写点请求，成功后把点位值提交进本地数据上下文缓存
 // （读点回读 / 界面刷新使用）；通道已关闭或点位为空时报错。
-func (ctl *DNP3Ctl) DNP3SetDataContext(ctx context.Context, pointKey, textValue string) error {
+func (ctl *DNP3Ctl) DNP3SetDataContext(ctx context.Context, pointKey, textContent string) error {
 	if isDNP3ChanClose() {
 		return fmt.Errorf("dnp3: channel closed")
 	}
 	if pointKey == "" {
 		return fmt.Errorf("dnp3: empty point key")
 	}
-	payload, err := json.Marshal(map[string]string{"point": pointKey, "value": textValue})
+	payload, err := json.Marshal(map[string]string{"point": pointKey, "value": textContent})
 	if err != nil {
 		return err
 	}
@@ -27,7 +27,7 @@ func (ctl *DNP3Ctl) DNP3SetDataContext(ctx context.Context, pointKey, textValue 
 		return err
 	}
 	dnp3DataContextMu.Lock()
-	dnp3DataContext[pointKey] = textValue
+	dnp3DataContext[pointKey] = textContent
 	dnp3DataContextMu.Unlock()
 	return nil
 }

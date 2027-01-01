@@ -63,8 +63,8 @@ func reportRows(currentActionRequest *dispatch.Request) []map[string]interface{}
 	return currentReportRows
 }
 
-func parseReportTime(valueItem interface{}) time.Time {
-	text := fmt.Sprint(valueItem)
+func parseReportTime(rawFieldValue interface{}) time.Time {
+	text := fmt.Sprint(rawFieldValue)
 	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05.999999999-07:00", "2006-01-02 15:04:05", "2006-01-02T15:04:05Z07:00"} {
 		if timestamp, err := time.ParseInLocation(layout, text, time.Local); err == nil {
 			return timestamp
@@ -73,8 +73,8 @@ func parseReportTime(valueItem interface{}) time.Time {
 	return time.Time{}
 }
 
-func parseReportValue(valueItem interface{}) float64 {
-	switch reportValue := valueItem.(type) {
+func parseReportValue(rawFieldValue interface{}) float64 {
+	switch reportValue := rawFieldValue.(type) {
 	case float64:
 		return reportValue
 	case int64:
@@ -85,7 +85,7 @@ func parseReportValue(valueItem interface{}) float64 {
 		number, _ := strconv.ParseFloat(reportValue, 64)
 		return number
 	default:
-		currentNumber, _ := strconv.ParseFloat(fmt.Sprint(valueItem), 64)
+		currentNumber, _ := strconv.ParseFloat(fmt.Sprint(rawFieldValue), 64)
 		return currentNumber
 	}
 }
@@ -338,7 +338,7 @@ func handleJournal(currentActionRequest *dispatch.Request) {
 		cfg := readJSONFile(filepath.Join("conf", "runtime_log.json"), map[string]interface{}{})
 		levels := []interface{}{}
 		if mapping, ok := cfg.(map[string]interface{}); ok {
-			if journalList, operationSucceeded := mapping["levels"].([]interface{}); operationSucceeded {
+			if journalList, operationOK := mapping["levels"].([]interface{}); operationOK {
 				levels = journalList
 			}
 		}

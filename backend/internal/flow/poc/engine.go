@@ -84,8 +84,8 @@ func WithOnEnd(callbackFunc func(Message)) EngineOption {
 }
 
 // WithSkipTellNext 设置跳过 TellNext 检查（选项）。
-func WithSkipTellNext(operationSucceeded bool) EngineOption {
-	return func(engine *Engine) { engine.skipTellNext = operationSucceeded }
+func WithSkipTellNext(operationOK bool) EngineOption {
+	return func(engine *Engine) { engine.skipTellNext = operationOK }
 }
 
 // WithOnAllNodeCompleted 设置全部节点完成回调（选项）。

@@ -154,8 +154,8 @@ func managedCustomReportDownloadPath(uuid, ext string) string {
 }
 
 // parseSchemeStringList 解析 scheme 字符串列表（JSON 数组或分隔字符串）。
-func parseSchemeStringList(valueItem interface{}) []string {
-	switch schemeValue := valueItem.(type) {
+func parseSchemeStringList(rawFieldValue interface{}) []string {
+	switch schemeValue := rawFieldValue.(type) {
 	case []string:
 		return schemeValue
 	case []interface{}:

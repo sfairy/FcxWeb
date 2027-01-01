@@ -87,8 +87,8 @@ func (currentSipMessage *sipMessage) to() string {
 }
 
 // parseSIPMessage 解析 SIP 报文（UDP 数据报，CRLF 分隔）。
-func parseSIPMessage(payloadBuffer []byte) (*sipMessage, error) {
-	lines := strings.Split(string(payloadBuffer), "\r\n")
+func parseSIPMessage(payloadBytes []byte) (*sipMessage, error) {
+	lines := strings.Split(string(payloadBytes), "\r\n")
 	if len(lines) == 0 || lines[0] == "" {
 		return nil, fmt.Errorf("empty sip message")
 	}

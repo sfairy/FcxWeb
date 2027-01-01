@@ -162,8 +162,8 @@ func bytePermutation(payload []byte, order string) []byte {
 }
 
 // checksum 计算帧校验和（与 comliChecksum 同语义的公共入口）。
-func checksum(payloadBuffer []byte) byte {
-	return comliChecksum(payloadBuffer)
+func checksum(payloadBytes []byte) byte {
+	return comliChecksum(payloadBytes)
 }
 
 // closeCOMLIConnection 关闭并移除指定设备客户端。
@@ -186,11 +186,11 @@ func closeCOMLIConnectionLocked(deviceKey string) {
 
 // decodeString 从寄存器字节序列解出 ASCII 字符串（剔除填充零）。
 func decodeString(values []uint16) string {
-	var payloadBuffer []byte
-	for _, valueItem := range values {
-		payloadBuffer = append(payloadBuffer, byte(valueItem>>8), byte(valueItem))
+	var payloadBytes []byte
+	for _, rawFieldValue := range values {
+		payloadBytes = append(payloadBytes, byte(rawFieldValue>>8), byte(rawFieldValue))
 	}
-	return strings.TrimRight(string(payloadBuffer), "\x00")
+	return strings.TrimRight(string(payloadBytes), "\x00")
 }
 
 // encodeString 把字符串编码为寄存器字节序列（尾部补零）。
@@ -316,18 +316,18 @@ func itoaSigned(count int16) string {
 	if neg {
 		count = -count
 	}
-	var payloadBuffer [6]byte
-	i := len(payloadBuffer)
+	var payloadBytes [6]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
 	if neg {
 		i--
-		payloadBuffer[i] = '-'
+		payloadBytes[i] = '-'
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 // reverseMessageBits 反转报文位序（低位在前的位编码转换）。
@@ -367,14 +367,14 @@ func runCOMLIDevice(deviceKey, addr string, nodes []COMLINode, done <-chan struc
 			continue
 		}
 		attempt = 0
-		operationSucceeded := true
+		operationOK := true
 		for _, node := range nodes {
 			if err := readNode(deviceKey, client, node); err != nil {
-				operationSucceeded = false
+				operationOK = false
 				break
 			}
 		}
-		if operationSucceeded {
+		if operationOK {
 			markCOMLIOnline(deviceKey)
 		} else {
 			applyCOMLIReadFailure(deviceKey)
@@ -438,10 +438,10 @@ func waitCOMLI(duration time.Duration) bool {
 }
 
 // writeAll 完整写出缓冲区。
-func writeAll(writer io.Writer, payloadBuffer []byte) error {
+func writeAll(writer io.Writer, payloadBytes []byte) error {
 	written := 0
-	for written < len(payloadBuffer) {
-		allValue, err := writer.Write(payloadBuffer[written:])
+	for written < len(payloadBytes) {
+		allValue, err := writer.Write(payloadBytes[written:])
 		written += allValue
 		if err != nil {
 			return err

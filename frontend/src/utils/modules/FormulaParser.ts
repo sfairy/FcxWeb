@@ -13,8 +13,8 @@ function splitResult(splitValue?: DynamicValue) {
     return 26 * accumulator + currentItem.charCodeAt(0) - 64;
   }, 0) - 1;
 }
-function resolveValue(currentValue?: DynamicValue) {
-  var execValue: DynamicValue = literalValue.exec(String(currentValue || "").toUpperCase());
+function resolveValue(currentFieldValue?: DynamicValue) {
+  var execValue: DynamicValue = literalValue.exec(String(currentFieldValue || "").toUpperCase());
   return !execValue || Number(execValue[2]) < 1 || Number(execValue[2]) > 1048576 || splitResult(execValue[1]) > 16383 ? null : {
     row: Number(execValue[2]) - 1,
     column: splitResult(execValue[1])
@@ -87,20 +87,20 @@ function pushResult(entryValue?: DynamicValue) {
               }
             }
           } else {
-            var textValue: DynamicValue = "";
+            var textPayload = "";
             for (numericValueSecondary += 1; numericValueSecondary < normalizedText.length;) if ("\"" !== normalizedText[numericValueSecondary] || "\"" !== normalizedText[numericValueSecondary + 1]) {
               if ("\"" === normalizedText[numericValueSecondary]) break;
-              textValue += normalizedText[numericValueSecondary];
+              textPayload += normalizedText[numericValueSecondary];
               numericValueSecondary += 1;
             } else {
-              textValue += "\"";
+              textPayload += "\"";
               numericValueSecondary += 2;
             }
             if ("\"" !== normalizedText[numericValueSecondary]) throw new Error("unterminated string");
             numericValueSecondary += 1;
             itemList.push({
               type: "value",
-              value: textValue
+              value: textPayload
             });
           }
         }
@@ -175,10 +175,10 @@ function pushResult(entryValue?: DynamicValue) {
       };
       if ("identifier" !== computedValueNonary.type) throw new Error("value expected");
       if (numericValue += 1, handleActionSecondary("(")) {
-        var itemListSecondary: DynamicValue[] = [];
+        var secondaryUuidList: DynamicValue[] = [];
         if (!handleActionSecondary(")")) {
           do {
-            itemListSecondary.push("," === handleAction().value || ")" === handleAction().value ? {
+            secondaryUuidList.push("," === handleAction().value || ")" === handleAction().value ? {
               type: "literal",
               value: void 0
             } : resolveValueAuxiliary());
@@ -188,7 +188,7 @@ function pushResult(entryValue?: DynamicValue) {
         return {
           type: "function",
           name: computedValueNonary.value.toUpperCase(),
-          args: itemListSecondary
+          args: secondaryUuidList
         };
       }
       return "TRUE" === computedValueNonary.value.toUpperCase() ? {
@@ -346,17 +346,17 @@ function isNaNResult(fieldValueCached?: DynamicValue) {
   return Number.isNaN(selectedValueNonary.getTime()) ? null : selectedValueNonary;
 }
 function resolveValueQuinary(fieldValueCandidate?: DynamicValue, fieldValueCaptured?: DynamicValue) {
-  for (var textValueSecondary: DynamicValue = "", stringValueSecondary = String(fieldValueCaptured), numericValueSenary = 0; numericValueSenary < stringValueSecondary.length; numericValueSenary += 1) {
+  for (var textPayloadSecondary: DynamicValue = "", stringValueSecondary = String(fieldValueCaptured), numericValueSenary = 0; numericValueSenary < stringValueSecondary.length; numericValueSenary += 1) {
     var numericValue6Value: DynamicValue = stringValueSecondary[numericValueSenary];
     if ("~" === numericValue6Value && numericValueSenary + 1 < stringValueSecondary.length) numericValue6Value = stringValueSecondary[++numericValueSenary];else {
       if ("*" === numericValue6Value || "?" === numericValue6Value) {
-        textValueSecondary += "*" === numericValue6Value ? ".*" : ".";
+        textPayloadSecondary += "*" === numericValue6Value ? ".*" : ".";
         continue;
       }
     }
-    textValueSecondary += numericValue6Value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    textPayloadSecondary += numericValue6Value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
-  return new RegExp("^".concat(textValueSecondary, "$"), "i").test(String(fieldValueCandidate));
+  return new RegExp("^".concat(textPayloadSecondary, "$"), "i").test(String(fieldValueCandidate));
 }
 function minResult(fieldValueCombined?: DynamicValue, lengthValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var selectedValueDenary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -608,16 +608,16 @@ function minResult(fieldValueCombined?: DynamicValue, lengthValue?: DynamicValue
       var memberValueQuinary: DynamicValue = lengthValue[0],
         computedValueIncoming: DynamicValue = resolveValueSecondary(lengthValue[1]),
         selectedValueCaptured: DynamicValue = void 0 === lengthValue[2] ? 1 : isFiniteResult(lengthValue[2]),
-        currentValueSecondary: DynamicValue = -1;
-      if (selectedValueCaptured === 0) currentValueSecondary = computedValueIncoming.findIndex(function (entryItemDerived?: DynamicValue) {
+        currentFieldValueSecondary: DynamicValue = -1;
+      if (selectedValueCaptured === 0) currentFieldValueSecondary = computedValueIncoming.findIndex(function (entryItemDerived?: DynamicValue) {
         return "string" == typeof memberValueQuinary ? resolveValueQuinary(entryItemDerived, memberValueQuinary) : formattedTextQuaternary(entryItemDerived, memberValueQuinary, "=");
       });else {
         if (selectedValueCaptured !== 1 && -1 !== selectedValueCaptured) return "#N/A!";
         computedValueIncoming.forEach(function (entryItemDetailed?: DynamicValue, itemIndexSenary?: DynamicValue) {
-          formattedTextQuaternary(entryItemDetailed, memberValueQuinary, selectedValueCaptured === 1 ? "<=" : ">=") && (currentValueSecondary = itemIndexSenary);
+          formattedTextQuaternary(entryItemDetailed, memberValueQuinary, selectedValueCaptured === 1 ? "<=" : ">=") && (currentFieldValueSecondary = itemIndexSenary);
         });
       }
-      return currentValueSecondary < 0 ? "#N/A!" : currentValueSecondary + 1;
+      return currentFieldValueSecondary < 0 ? "#N/A!" : currentFieldValueSecondary + 1;
     case "INDEX":
       var selectedValueCombined: DynamicValue = Array.isArray(lengthValue[0]) ? lengthValue[0] : [[lengthValue[0]]],
         selectedValueCompact: DynamicValue = selectedValueCombined.some(Array.isArray) ? selectedValueCombined : selectedValueCombined.map(function (entryItemEffective?: DynamicValue) {
@@ -716,7 +716,7 @@ function evaluateFormulaExpression(fieldValueCurrent?: DynamicValue, ..._extraAr
         return itemListOctonary;
       }
     })));
-  } catch (currentValueTertiary: DynamicValue) {
+  } catch (currentFieldValueTertiary: DynamicValue) {
     return "#ERROR!";
   }
 }
@@ -786,9 +786,9 @@ function createWorkbookReferenceResolver(sheetsValue?: DynamicValue, ..._extraAr
     if (valueMap.has(serializedData)) return valueMap.get(serializedData);
     if (valueSet.has(serializedData)) return "#REF!";
     valueSet.add(serializedData);
-    var currentValueQuaternary,
+    var currentFieldValueQuaternary,
       selectedValueJoined: DynamicValue = value43Value.cellData && value43Value.cellData[fieldValuePending] ? value43Value.cellData[fieldValuePending][fieldValuePreferred] : null,
-      selectedValueKeyed: DynamicValue = (currentValueQuaternary = selectedValueJoined) ? Object.prototype.hasOwnProperty.call(currentValueQuaternary, "v") ? currentValueQuaternary.v : currentValueQuaternary.p && currentValueQuaternary.p.body && "string" == typeof currentValueQuaternary.p.body.dataStream ? currentValueQuaternary.p.body.dataStream.replace(/\r\n$/, "") : "" : "",
+      selectedValueKeyed: DynamicValue = (currentFieldValueQuaternary = selectedValueJoined) ? Object.prototype.hasOwnProperty.call(currentFieldValueQuaternary, "v") ? currentFieldValueQuaternary.v : currentFieldValueQuaternary.p && currentFieldValueQuaternary.p.body && "string" == typeof currentFieldValueQuaternary.p.body.dataStream ? currentFieldValueQuaternary.p.body.dataStream.replace(/\r\n$/, "") : "" : "",
       handleActionQuinary: DynamicValue = function (fieldValuePrepared?: DynamicValue) {
         return void 0 === fieldValuePrepared ? fieldValueOutgoing : valueMapSecondary.get(String(fieldValuePrepared).toLowerCase());
       },

@@ -89,10 +89,10 @@ func ModbusTcpServerHandler(conn net.Conn) {
 }
 
 // readFull 读满 len(buf) 字节。
-func readFull(conn net.Conn, payloadBuffer []byte) (int, error) {
+func readFull(conn net.Conn, payloadBytes []byte) (int, error) {
 	read := 0
-	for read < len(payloadBuffer) {
-		fullValue, err := conn.Read(payloadBuffer[read:])
+	for read < len(payloadBytes) {
+		fullValue, err := conn.Read(payloadBytes[read:])
 		read += fullValue
 		if err != nil {
 			return read, err

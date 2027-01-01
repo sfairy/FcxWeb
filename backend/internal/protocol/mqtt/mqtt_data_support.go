@@ -25,11 +25,11 @@ func (ctl *MqttCtl) DealWithMqttAlarmData(deviceUUID, lookupKey string, alarm bo
 	if ctl == nil || strings.TrimSpace(lookupKey) == "" {
 		return errMqttArgs
 	}
-	textValue := "0"
+	textContent := "0"
 	if alarm {
-		textValue = "1"
+		textContent = "1"
 	}
-	ctl.storeRealData(deviceUUID+"|"+lookupKey, textValue)
+	ctl.storeRealData(deviceUUID+"|"+lookupKey, textContent)
 	return nil
 }
 

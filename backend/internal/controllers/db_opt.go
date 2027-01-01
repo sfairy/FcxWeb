@@ -263,11 +263,11 @@ func (dbOptController *DbOptController) SetDbConfig() {
 		dbOptController.ServeJSON()
 		return
 	}
-	setKey := func(lookupKey, textValue string) {
+	setKey := func(lookupKey, textContent string) {
 		if appFile == nil {
 			return
 		}
-		appFile.Section("").Key(lookupKey).SetValue(textValue)
+		appFile.Section("").Key(lookupKey).SetValue(textContent)
 	}
 	setKey("dbtype", strconv.Itoa(configParams.Dbtype))
 	if configParams.Dbtype == 2 {
@@ -318,8 +318,8 @@ func sqliteColumnNames(createSQL string) []string {
 }
 
 // dbValueToString 将查询结果值转为字符串
-func dbValueToString(valueItem interface{}) string {
-	switch dbValue := valueItem.(type) {
+func dbValueToString(rawFieldValue interface{}) string {
+	switch dbValue := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case []byte:

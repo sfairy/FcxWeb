@@ -101,9 +101,9 @@ func (CustomReportController *CustomReportController) Versions() {
 // customReportDataSourceConfig 数据源配置摘要（名称/类型/地址脱敏）。
 func customReportDataSourceConfig(mapping map[string]interface{}) map[string]interface{} {
 	out := map[string]interface{}{}
-	for _, textValue := range []string{"name", "type", "projectUuid"} {
-		if configItem, ok := mapping[textValue]; ok {
-			out[textValue] = configItem
+	for _, textContent := range []string{"name", "type", "projectUuid"} {
+		if configItem, ok := mapping[textContent]; ok {
+			out[textContent] = configItem
 		}
 	}
 	if text, ok := mapping["url"].(string); ok {

@@ -189,10 +189,10 @@ const modelList = __ref(undefined);
 function filterOption(fieldValueSecondary, descriptionValue) {
   return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
 }
-function handleChange(itemValue, currentValue, lengthValue) {
+function handleChange(itemValue, currentFieldValue, lengthValue) {
   __state.targetKeys = [];
   for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < __state.UserList.length; numericValueSecondary++) lengthValue[numericValue] == __state.UserList[numericValueSecondary].key && itemList.push(__state.UserList[numericValueSecondary]);
-  "right" == currentValue ? __state.AddModelUser(itemList) : "left" == currentValue && __state.DelModelUser(itemList);
+  "right" == currentFieldValue ? __state.AddModelUser(itemList) : "left" == currentFieldValue && __state.DelModelUser(itemList);
   __state.targetKeys = itemValue;
 }
 function ShowModelUser(fieldValue) {
@@ -331,9 +331,9 @@ function addModel(event) {
           description: componentInstanceQuaternary.AddModelForm.getFieldValue("description"),
           DisplayType: 1
         },
-        currentValueSecondary = componentInstanceQuaternary;
+        currentFieldValueSecondary = componentInstanceQuaternary;
       displayModelApi.displayModelAdd(entityRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        responseTertiary.data.code == 4002 ? (currentValueSecondary.getModelList(), currentValueSecondary.visible = false, __message.success(currentValueSecondary.$t("displayModel.AddModelSuccess"), 3)) : responseTertiary.data.code == 4001 ? __message.error(currentValueSecondary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 4003 ? __message.error(currentValueSecondary.$t("displayModel.AddModelFailed"), 3) : responseTertiary.data.code == 4005 && __message.error(currentValueSecondary.$t("displayModel.AppOutCount"), 3);
+        responseTertiary.data.code == 4002 ? (currentFieldValueSecondary.getModelList(), currentFieldValueSecondary.visible = false, __message.success(currentFieldValueSecondary.$t("displayModel.AddModelSuccess"), 3)) : responseTertiary.data.code == 4001 ? __message.error(currentFieldValueSecondary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 4003 ? __message.error(currentFieldValueSecondary.$t("displayModel.AddModelFailed"), 3) : responseTertiary.data.code == 4005 && __message.error(currentFieldValueSecondary.$t("displayModel.AppOutCount"), 3);
       });
     }
   });
@@ -362,29 +362,29 @@ function editModel() {
             description: componentInstanceSenary.AddModelForm.getFieldValue("description")
           }
         },
-        currentValueTertiary = componentInstanceSenary;
+        currentFieldValueTertiary = componentInstanceSenary;
       displayModelApi.displayModelEdit(uuidRecord).then(function (responseQuaternary?: DynamicValue) {
         if (responseQuaternary.data.code == 200) {
-          currentValueTertiary.visible = false;
-          for (var numericValueQuaternary = 0; numericValueQuaternary < currentValueTertiary.modelList.length; numericValueQuaternary++) if (currentValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
-            currentValueTertiary.modelList[numericValueQuaternary].name = uuidRecord.updateData.name;
-            currentValueTertiary.modelList[numericValueQuaternary].description = uuidRecord.updateData.description;
+          currentFieldValueTertiary.visible = false;
+          for (var numericValueQuaternary = 0; numericValueQuaternary < currentFieldValueTertiary.modelList.length; numericValueQuaternary++) if (currentFieldValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
+            currentFieldValueTertiary.modelList[numericValueQuaternary].name = uuidRecord.updateData.name;
+            currentFieldValueTertiary.modelList[numericValueQuaternary].description = uuidRecord.updateData.description;
             break;
           }
-          __message.success(currentValueTertiary.$t("displayModel.EditModelSuccess"), 3);
-        } else responseQuaternary.data.code == 4001 ? __message.error(currentValueTertiary.$t("displayModel.ModelExist"), 3) : responseQuaternary.data.code == 500 && __message.error(currentValueTertiary.$t("displayModel.EditModelFailed"), 3);
+          __message.success(currentFieldValueTertiary.$t("displayModel.EditModelSuccess"), 3);
+        } else responseQuaternary.data.code == 4001 ? __message.error(currentFieldValueTertiary.$t("displayModel.ModelExist"), 3) : responseQuaternary.data.code == 500 && __message.error(currentFieldValueTertiary.$t("displayModel.EditModelFailed"), 3);
       });
     }
   });
 }
 function DelModelUser(lengthValueSecondary) {
   var componentInstanceSeptenary = __state,
-    itemListSecondary: DynamicValue[] = [];
+    secondaryUuidList: DynamicValue[] = [];
   __state.messageShowLoad = true;
-  for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) itemListSecondary.push(lengthValueSecondary[numericValueQuinary].uuid);
+  for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) secondaryUuidList.push(lengthValueSecondary[numericValueQuinary].uuid);
   var displayuuidRecord: Record<string, DynamicValue> = {
     displayuuid: __state.selectDisplayUuid,
-    users: itemListSecondary
+    users: secondaryUuidList
   };
   displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
     componentInstanceSeptenary.messageShowLoad = false;

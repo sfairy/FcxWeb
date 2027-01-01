@@ -318,8 +318,8 @@ func (currentReportJob *reportJob) collectRows() ([]map[string]interface{}, erro
 func schemaTableName(doc map[string]interface{}) string {
 	keys := []string{"table", "dataset", "source", "data_source", "datasetName", "dataSource"}
 	var walk func(any) string
-	walk = func(valueItem any) string {
-		switch tableValue := valueItem.(type) {
+	walk = func(rawFieldValue any) string {
+		switch tableValue := rawFieldValue.(type) {
 		case map[string]interface{}:
 			for _, currentTableValue := range keys {
 				if text, ok := tableValue[currentTableValue].(string); ok && strings.TrimSpace(text) != "" {

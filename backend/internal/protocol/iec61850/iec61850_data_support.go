@@ -36,8 +36,8 @@ func (iEC61850Ctl *IEC61850Ctl) DealWithOPcuaHistoryData(itemName, lookupKey str
 }
 
 // IEC61850DeviceSetData 写入指定节点值。
-func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceSetData(nodeID, textValue string) error {
-	return iEC61850Ctl.IEC61850DeviceSetDataWithFeedback(nodeID, textValue)
+func (iEC61850Ctl *IEC61850Ctl) IEC61850DeviceSetData(nodeID, textContent string) error {
+	return iEC61850Ctl.IEC61850DeviceSetDataWithFeedback(nodeID, textContent)
 }
 
 // str2bytes 将字符串转换为字节切片（空串返回 nil）。

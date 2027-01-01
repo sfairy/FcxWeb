@@ -151,8 +151,8 @@ function UserDel(recordItem) {
     componentInstanceSecondary.resetLoading();
   });
 }
-function bindDevice(currentValue) {
-  __state.bindingUser = currentValue;
+function bindDevice(currentFieldValue) {
+  __state.bindingUser = currentFieldValue;
   __state.bindingPlatform = "windows";
   __state.platformVisible = true;
 }

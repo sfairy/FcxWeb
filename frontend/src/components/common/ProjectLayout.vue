@@ -96,19 +96,19 @@ function setActivated(matchedValue) {
   if ("mix" === __state.layout) {
     var matchedValueSecondary = matchedValue.matched;
     matchedValueSecondary = matchedValueSecondary.slice(0, matchedValueSecondary.length - 1);
-    var currentValueTertiary: DynamicValue,
+    var currentFieldValueTertiary: DynamicValue,
       firstMenuValueSecondary = __state.firstMenu,
       computedValue = createIterator(firstMenuValueSecondary);
     try {
       var handleAction = function () {
-        var fieldValue = currentValueTertiary.value;
+        var fieldValue = currentFieldValueTertiary.value;
         if (-1 !== matchedValueSecondary.findIndex(function (entryItemTertiary?: DynamicValue) {
           return entryItemTertiary.path === fieldValue.fullPath;
         })) return componentInstanceQuinary.setActivatedFirst(fieldValue.fullPath), 1;
       };
-      for (computedValue.s(); !(currentValueTertiary = computedValue.n()).done && !handleAction(););
-    } catch (currentValueQuaternary: DynamicValue) {
-      computedValue.e(currentValueQuaternary);
+      for (computedValue.s(); !(currentFieldValueTertiary = computedValue.n()).done && !handleAction(););
+    } catch (currentFieldValueQuaternary: DynamicValue) {
+      computedValue.e(currentFieldValueQuaternary);
     } finally {
       computedValue.f();
     }

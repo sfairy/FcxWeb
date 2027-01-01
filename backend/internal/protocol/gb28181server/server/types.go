@@ -110,12 +110,12 @@ func newHub() *ServerHub {
 }
 
 // Publish 向 topic 的全部订阅者尽力投递。
-func (serverHub *ServerHub) Publish(topic string, payloadBuffer []byte) {
+func (serverHub *ServerHub) Publish(topic string, payloadBytes []byte) {
 	serverHub.mu.Lock()
 	defer serverHub.mu.Unlock()
 	for _, ch := range serverHub.subs[topic] {
 		select {
-		case ch <- payloadBuffer:
+		case ch <- payloadBytes:
 		default:
 		}
 	}

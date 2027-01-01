@@ -25,9 +25,9 @@ func webComponentDirectory() (string, error) {
 }
 
 // parseWebComponentPackage 解析 Web 组件包清单（component.json）
-func parseWebComponentPackage(payloadBuffer []byte) (map[string]interface{}, error) {
+func parseWebComponentPackage(payloadBytes []byte) (map[string]interface{}, error) {
 	var manifest map[string]interface{}
-	if err := json.Unmarshal(payloadBuffer, &manifest); err != nil {
+	if err := json.Unmarshal(payloadBytes, &manifest); err != nil {
 		return nil, err
 	}
 	packageName, _ := manifest["name"].(string)
@@ -39,11 +39,11 @@ func parseWebComponentPackage(payloadBuffer []byte) (map[string]interface{}, err
 }
 
 // validateWebComponentIcon 校验图标文件：必须是 png/jpeg/gif 且可解码
-func validateWebComponentIcon(payloadBuffer []byte) error {
-	if len(payloadBuffer) == 0 {
+func validateWebComponentIcon(payloadBytes []byte) error {
+	if len(payloadBytes) == 0 {
 		return errors.New("图标为空")
 	}
-	_, format, err := image.DecodeConfig(bytes.NewReader(payloadBuffer))
+	_, format, err := image.DecodeConfig(bytes.NewReader(payloadBytes))
 	if err != nil {
 		return errors.New("图标格式非法: " + err.Error())
 	}
@@ -56,8 +56,8 @@ func validateWebComponentIcon(payloadBuffer []byte) error {
 }
 
 // webComponentIconDimensions 解码图标并返回宽高（失败返回 0,0）
-func webComponentIconDimensions(payloadBuffer []byte) (int, int) {
-	cfg, _, err := image.DecodeConfig(bytes.NewReader(payloadBuffer))
+func webComponentIconDimensions(payloadBytes []byte) (int, int) {
+	cfg, _, err := image.DecodeConfig(bytes.NewReader(payloadBytes))
 	if err != nil {
 		return 0, 0
 	}

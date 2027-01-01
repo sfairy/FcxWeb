@@ -24,21 +24,21 @@ export function parseJsonResult(this: DynamicValue, fieldValueOctonary?: Dynamic
   var normalizedTextSecondary = String(fieldValueOctonary || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
   try {
     return JSON.parse(normalizedTextSecondary);
-  } catch (currentValueLocal: DynamicValue) {
+  } catch (currentFieldValueLocal: DynamicValue) {
     var indexOfValueSecondary = normalizedTextSecondary.indexOf("{"),
       lastIndexOfValue = normalizedTextSecondary.lastIndexOf("}");
     if (indexOfValueSecondary >= 0 && lastIndexOfValue > indexOfValueSecondary) return JSON.parse(normalizedTextSecondary.slice(indexOfValueSecondary, lastIndexOfValue + 1));
-    throw currentValueLocal;
+    throw currentFieldValueLocal;
   }
 }
 export function applyParsedFlow(this: DynamicValue) {
-  var currentValueMapped: DynamicValue;
+  var currentFieldValueMapped: DynamicValue;
   try {
-    currentValueMapped = this.parseJsonResult(this.rawResult);
-  } catch (currentValueMerged: DynamicValue) {
-    return this.parsedFlow = null, this.flowWarnings = [], void (this.errorMsg = "AI 返回的流程不是有效 JSON：" + (currentValueMerged && currentValueMerged.message ? currentValueMerged.message : currentValueMerged));
+    currentFieldValueMapped = this.parseJsonResult(this.rawResult);
+  } catch (currentFieldValueMerged: DynamicValue) {
+    return this.parsedFlow = null, this.flowWarnings = [], void (this.errorMsg = "AI 返回的流程不是有效 JSON：" + (currentFieldValueMerged && currentFieldValueMerged.message ? currentFieldValueMerged.message : currentFieldValueMerged));
   }
-  var validateFlowDslValue = this.validateFlowDsl(currentValueMapped);
+  var validateFlowDslValue = this.validateFlowDsl(currentFieldValueMapped);
   this.parsedFlow = validateFlowDslValue.flow;
   this.flowWarnings = validateFlowDslValue.warnings;
   this.errorMsg = validateFlowDslValue.error || "";
@@ -71,7 +71,7 @@ export function validateFlowDsl(this: DynamicValue, fieldValueNonary?: DynamicVa
     error: "流程缺少入口节点，请描述设备数据、告警、状态、定时或外部请求触发方式",
     warnings: itemListOctonary
   };
-  for (var currentValueNested: DynamicValue, valueSet = new Set(), handleActionQuinary = function (this: DynamicValue) {
+  for (var currentFieldValueNested: DynamicValue, valueSet = new Set(), handleActionQuinary = function (this: DynamicValue) {
       var numericValue10Value = derivedListQuaternary[numericValueDenary];
       if (!numericValue10Value || !String(numericValue10Value.id || "").trim()) return {
         v: {
@@ -105,7 +105,7 @@ export function validateFlowDsl(this: DynamicValue, fieldValueNonary?: DynamicVa
       ["deviceUuid", "dataUuid", "dataUuids"].some(function (this: DynamicValue, entryItemGrouped?: DynamicValue) {
         return componentInstanceDenary.isFlowPlaceholder(selectedValueCaptured[entryItemGrouped]);
       }) && itemListOctonary.push(numericValue10Value.name + " 含待替换设备或点位 UUID");
-    }, numericValueDenary = 0; numericValueDenary < derivedListQuaternary.length; numericValueDenary += 1) if (currentValueNested = handleActionQuinary()) return currentValueNested.v;
+    }, numericValueDenary = 0; numericValueDenary < derivedListQuaternary.length; numericValueDenary += 1) if (currentFieldValueNested = handleActionQuinary()) return currentFieldValueNested.v;
   for (var numericValueAuxiliary = 0; numericValueAuxiliary < metadataValue.connections.length; numericValueAuxiliary += 1) {
     var numericValue11Value = metadataValue.connections[numericValueAuxiliary];
     if (!numericValue11Value || !valueSet.has(numericValue11Value.fromId) || !valueSet.has(numericValue11Value.toId)) return {
@@ -142,45 +142,45 @@ export function isFlowPlaceholder(this: DynamicValue, someValue?: DynamicValue) 
 export function applyFlow(this: DynamicValue) {
   var componentInstanceAlternate = this;
   return runTask(getTaskRuntime().mark(function resolveValueAuxiliary(this: DynamicValue) {
-    var currentValueNormalized: DynamicValue, currentValueOrdered: DynamicValue, currentValueOutgoing: DynamicValue, currentValuePending: DynamicValue, currentValuePreferred: DynamicValue, currentValuePrepared: DynamicValue, currentValuePrimary: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateSeptenary?: DynamicValue) {
-      for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
+    var currentFieldValueNormalized: DynamicValue, currentFieldValueOrdered: DynamicValue, currentFieldValueOutgoing: DynamicValue, currentFieldValuePending: DynamicValue, currentFieldValuePreferred: DynamicValue, currentFieldValuePrepared: DynamicValue, currentFieldValuePrimary: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorSeptenary?: DynamicValue) {
+      for (;;) switch (loopCursorSeptenary.prev = loopCursorSeptenary.next) {
         case 0:
           if (componentInstanceAlternate.parsedFlow) {
-            iteratorStateSeptenary.next = 3;
+            loopCursorSeptenary.next = 3;
             break;
           }
-          return __message.error("没有可保存的有效流程"), iteratorStateSeptenary.abrupt("return");
+          return __message.error("没有可保存的有效流程"), loopCursorSeptenary.abrupt("return");
         case 3:
-          return componentInstanceAlternate.applyingFlow = true, iteratorStateSeptenary.prev = 4, currentValueNormalized = componentInstanceAlternate.parsedFlow.metadata || {}, currentValueOrdered = (currentValueNormalized.nodes || []).length + (currentValueNormalized.endpoints || []).length, iteratorStateSeptenary.next = 9, flowApi.flowSave({
+          return componentInstanceAlternate.applyingFlow = true, loopCursorSeptenary.prev = 4, currentFieldValueNormalized = componentInstanceAlternate.parsedFlow.metadata || {}, currentFieldValueOrdered = (currentFieldValueNormalized.nodes || []).length + (currentFieldValueNormalized.endpoints || []).length, loopCursorSeptenary.next = 9, flowApi.flowSave({
             FlowUuid: "",
             Name: componentInstanceAlternate.parsedFlow.ruleChain.name || componentInstanceAlternate.prompt.slice(0, 30) || "AI 流程",
-            Description: "AI 生成流程：" + currentValueOrdered + " 个节点，" + (currentValueNormalized.connections || []).length + " 条连线",
+            Description: "AI 生成流程：" + currentFieldValueOrdered + " 个节点，" + (currentFieldValueNormalized.connections || []).length + " 条连线",
             Status: 0,
             Version: 0,
             DraftJSON: JSON.stringify(componentInstanceAlternate.parsedFlow)
           });
         case 9:
-          if (currentValueOutgoing = iteratorStateSeptenary.sent, currentValuePending = currentValueOutgoing && currentValueOutgoing.data ? currentValueOutgoing.data : currentValueOutgoing, currentValuePreferred = currentValuePending && currentValuePending.data ? currentValuePending.data : currentValuePending, (currentValuePrepared = currentValuePreferred && (currentValuePreferred.FlowUuid || currentValuePreferred.flowUuid || currentValuePreferred.uuid)) && (!currentValuePending || void 0 === currentValuePending.code || currentValuePending.code === 0)) {
-            iteratorStateSeptenary.next = 15;
+          if (currentFieldValueOutgoing = loopCursorSeptenary.sent, currentFieldValuePending = currentFieldValueOutgoing && currentFieldValueOutgoing.data ? currentFieldValueOutgoing.data : currentFieldValueOutgoing, currentFieldValuePreferred = currentFieldValuePending && currentFieldValuePending.data ? currentFieldValuePending.data : currentFieldValuePending, (currentFieldValuePrepared = currentFieldValuePreferred && (currentFieldValuePreferred.FlowUuid || currentFieldValuePreferred.flowUuid || currentFieldValuePreferred.uuid)) && (!currentFieldValuePending || void 0 === currentFieldValuePending.code || currentFieldValuePending.code === 0)) {
+            loopCursorSeptenary.next = 15;
             break;
           }
-          throw new Error(currentValuePending && (currentValuePending.msg || currentValuePending.message) || "保存流程草稿失败");
+          throw new Error(currentFieldValuePending && (currentFieldValuePending.msg || currentFieldValuePending.message) || "保存流程草稿失败");
         case 15:
           __message.success("流程草稿已保存，正在打开设计器");
-          componentInstanceAlternate.$router.push("/FlowDesigner/" + currentValuePrepared);
-          iteratorStateSeptenary.next = 23;
+          componentInstanceAlternate.$router.push("/FlowDesigner/" + currentFieldValuePrepared);
+          loopCursorSeptenary.next = 23;
           break;
         case 19:
-          iteratorStateSeptenary.prev = 19;
-          iteratorStateSeptenary.t0 = iteratorStateSeptenary.catch(4);
-          currentValuePrimary = iteratorStateSeptenary.t0 && iteratorStateSeptenary.t0.response && iteratorStateSeptenary.t0.response.data;
-          __message.error(currentValuePrimary && (currentValuePrimary.msg || currentValuePrimary.message) || iteratorStateSeptenary.t0.message || "保存流程草稿失败");
+          loopCursorSeptenary.prev = 19;
+          loopCursorSeptenary.t0 = loopCursorSeptenary.catch(4);
+          currentFieldValuePrimary = loopCursorSeptenary.t0 && loopCursorSeptenary.t0.response && loopCursorSeptenary.t0.response.data;
+          __message.error(currentFieldValuePrimary && (currentFieldValuePrimary.msg || currentFieldValuePrimary.message) || loopCursorSeptenary.t0.message || "保存流程草稿失败");
         case 23:
-          return iteratorStateSeptenary.prev = 23, componentInstanceAlternate.applyingFlow = false, iteratorStateSeptenary.finish(23);
+          return loopCursorSeptenary.prev = 23, componentInstanceAlternate.applyingFlow = false, loopCursorSeptenary.finish(23);
         case 26:
         case "end":
-          return iteratorStateSeptenary.stop();
+          return loopCursorSeptenary.stop();
       }
     }, resolveValueAuxiliary, null, [[4, 19, 23, 26]]);
   }))();

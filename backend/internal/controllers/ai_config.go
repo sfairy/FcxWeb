@@ -87,11 +87,11 @@ func (currentStringOrSlice *stringOrSlice) UnmarshalJSON(payload []byte) error {
 		*currentStringOrSlice = valueList
 		return nil
 	}
-	var textValue string
-	if err := json.Unmarshal(payload, &textValue); err != nil {
+	var textContent string
+	if err := json.Unmarshal(payload, &textContent); err != nil {
 		return err
 	}
-	*currentStringOrSlice = stringValueList(textValue)
+	*currentStringOrSlice = stringValueList(textContent)
 	return nil
 }
 
@@ -102,9 +102,9 @@ func stringValueList(text string) []string {
 	text = strings.ReplaceAll(text, "\r", ",")
 	parts := strings.Split(text, ",")
 	out := make([]string, 0, len(parts))
-	for _, valueItem := range parts {
-		if valueItem = strings.TrimSpace(valueItem); valueItem != "" {
-			out = append(out, valueItem)
+	for _, rawFieldValue := range parts {
+		if rawFieldValue = strings.TrimSpace(rawFieldValue); rawFieldValue != "" {
+			out = append(out, rawFieldValue)
 		}
 	}
 	return out
@@ -444,8 +444,8 @@ func convertMultimodalParts(parts []interface{}) []map[string]interface{} {
 				out = append(out, map[string]interface{}{"type": "text", "text": text})
 				continue
 			}
-			if currentText, ok := currentPartsValue["image"].(string); ok {
-				out = append(out, map[string]interface{}{"type": "image_url", "image_url": map[string]string{"url": currentText}})
+			if observedText, ok := currentPartsValue["image"].(string); ok {
+				out = append(out, map[string]interface{}{"type": "image_url", "image_url": map[string]string{"url": observedText}})
 				continue
 			}
 			out = append(out, currentPartsValue)

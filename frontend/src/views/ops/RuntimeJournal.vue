@@ -232,69 +232,69 @@ const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue = dayjs;
 var localValue: DynamicValue,
-  currentValueSecondary: DynamicValue,
+  currentFieldValueSecondary: DynamicValue,
   cNRecord: Record<string, DynamicValue> = {
     CN: ["zh-CN", "en-US"],
     HK: ["zh-HK", "zh-CN", "en-US"],
     US: ["en-US", "zh-CN"]
   },
   itemList: DynamicValue[] = ["zh-CN", "zh-HK", "en-US"],
-  currentValueTertiary = (localValue = Object.create(null), currentValueSecondary = [], Object.keys(localizationMessages.messages || {}).forEach(function (entryItem?: DynamicValue) {
+  currentFieldValueTertiary = (localValue = Object.create(null), currentFieldValueSecondary = [], Object.keys(localizationMessages.messages || {}).forEach(function (entryItem?: DynamicValue) {
     var itemValue = localizationMessages.messages[entryItem];
     itemList.forEach(function (entryItemSecondary?: DynamicValue) {
       var item2Value = itemValue[entryItemSecondary];
       if ("string" == typeof item2Value && item2Value) {
         var computedValueSecondary = function (sliceValue?: DynamicValue, itemIndex?: DynamicValue) {
-          for (var itemListSecondary: DynamicValue[] = [], numericValue = 0, numericValueSecondary = 0, textValue = "^", literalValue = /\{(\d+)\}/g, execValue = literalValue.exec(sliceValue); execValue;) {
+          for (var secondaryUuidList: DynamicValue[] = [], numericValue = 0, numericValueSecondary = 0, textPayload = "^", literalValue = /\{(\d+)\}/g, execValue = literalValue.exec(sliceValue); execValue;) {
             var derivedList = sliceValue.slice(numericValue, execValue.index);
-            textValue += replaceResult(derivedList) + "([\\s\\S]*?)";
+            textPayload += replaceResult(derivedList) + "([\\s\\S]*?)";
             numericValueSecondary += derivedList.length;
-            itemListSecondary.push(execValue[1]);
+            secondaryUuidList.push(execValue[1]);
             numericValue = execValue.index + execValue[0].length;
             execValue = literalValue.exec(sliceValue);
           }
-          if (!itemListSecondary.length) return null;
+          if (!secondaryUuidList.length) return null;
           var derivedListSecondary = sliceValue.slice(numericValue);
           return (numericValueSecondary += derivedListSecondary.length) ? {
             entry: itemIndex,
-            indexes: itemListSecondary,
+            indexes: secondaryUuidList,
             literalLength: numericValueSecondary,
-            pattern: new RegExp(textValue + replaceResult(derivedListSecondary) + "$")
+            pattern: new RegExp(textPayload + replaceResult(derivedListSecondary) + "$")
           } : null;
         }(item2Value, itemValue);
-        computedValueSecondary ? currentValueSecondary.push(computedValueSecondary) : localValue[item2Value] || (localValue[item2Value] = itemValue);
+        computedValueSecondary ? currentFieldValueSecondary.push(computedValueSecondary) : localValue[item2Value] || (localValue[item2Value] = itemValue);
       }
     });
-  }), currentValueSecondary.sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
+  }), currentFieldValueSecondary.sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
     return leftItemSecondary.literalLength - leftItem.literalLength;
   }), {
     exact: localValue,
-    patterns: currentValueSecondary
+    patterns: currentFieldValueSecondary
   });
-function formattedText(currentValue?: DynamicValue, entryValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue) {
+function formattedText(currentFieldValue?: DynamicValue, entryValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue) {
   if (!localizationMessages.messages) return "";
-  var selectedValue = currentValue ? localizationMessages.messages[String(currentValue)] : null;
+  var selectedValue = currentFieldValue ? localizationMessages.messages[String(currentFieldValue)] : null;
   if (selectedValue) return formattedTextSecondary(selectedValue, entryValue, dataValue);
-  for (var numericValueTertiary = 0, itemListTertiary: DynamicValue[] = [optionValue, currentValue]; numericValueTertiary < itemListTertiary.length; numericValueTertiary++) {
+  for (var numericValueTertiary = 0, itemListTertiary: DynamicValue[] = [optionValue, currentFieldValue]; numericValueTertiary < itemListTertiary.length; numericValueTertiary++) {
     var computedValueTertiary = createResult(itemListTertiary[numericValueTertiary]);
     if (computedValueTertiary) return formattedTextSecondary(computedValueTertiary.entry, computedValueTertiary.params, dataValue);
   }
   return "";
 }
 function formattedTextSecondary(inputValue?: DynamicValue, resultValue?: DynamicValue, cellValue?: DynamicValue) {
-  var currentValueQuaternary: DynamicValue,
+  var currentFieldValueQuaternary: DynamicValue,
     memberValue = cNRecord[function (rowValue?: DynamicValue) {
       var normalizedText = String(rowValue || "").toLowerCase().replace(/_/g, "-");
       return "hk" === normalizedText || normalizedText.startsWith("zh-hant") || /zh-(hk|tw|mo)/.test(normalizedText) ? "HK" : "us" === normalizedText || normalizedText.startsWith("en") ? "US" : "CN";
     }(cellValue)],
     computedValueQuaternary = createIterator(memberValue);
   try {
-    for (computedValueQuaternary.s(); !(currentValueQuaternary = computedValueQuaternary.n()).done;) {
-      var fieldValue = currentValueQuaternary.value;
+    for (computedValueQuaternary.s(); !(currentFieldValueQuaternary = computedValueQuaternary.n()).done;) {
+      var fieldValue = currentFieldValueQuaternary.value;
       if ("string" == typeof inputValue[fieldValue] && inputValue[fieldValue]) return resolveValue(inputValue[fieldValue], resultValue);
     }
-  } catch (currentValueQuinary: DynamicValue) {
-    computedValueQuaternary.e(currentValueQuinary);
+  } catch (currentFieldValueQuinary: DynamicValue) {
+    computedValueQuaternary.e(currentFieldValueQuinary);
   } finally {
     computedValueQuaternary.f();
   }
@@ -302,17 +302,17 @@ function formattedTextSecondary(inputValue?: DynamicValue, resultValue?: Dynamic
 }
 function createResult(payloadValue?: DynamicValue) {
   if ("string" != typeof payloadValue || !payloadValue) return null;
-  var value7Value = currentValueTertiary.exact[payloadValue];
+  var value7Value = currentFieldValueTertiary.exact[payloadValue];
   if (value7Value) return {
     entry: value7Value,
     params: {}
   };
-  var currentValueSenary: DynamicValue,
-    computedValueQuinary = createIterator(currentValueTertiary.patterns);
+  var currentFieldValueSenary: DynamicValue,
+    computedValueQuinary = createIterator(currentFieldValueTertiary.patterns);
   try {
-    var currentValueSeptenary: DynamicValue,
+    var currentFieldValueSeptenary: DynamicValue,
       handleAction = function () {
-        var fieldValueSecondary = currentValueSenary.value,
+        var fieldValueSecondary = currentFieldValueSenary.value,
           execValueSecondary = fieldValueSecondary.pattern.exec(payloadValue);
         if (!execValueSecondary) return 0;
         var resultRecord: DynamicValue = {};
@@ -325,9 +325,9 @@ function createResult(payloadValue?: DynamicValue) {
           }
         };
       };
-    for (computedValueQuinary.s(); !(currentValueSenary = computedValueQuinary.n()).done;) if ((currentValueSeptenary = handleAction()) !== 0 && currentValueSeptenary) return currentValueSeptenary.v;
-  } catch (currentValueOctonary: DynamicValue) {
-    computedValueQuinary.e(currentValueOctonary);
+    for (computedValueQuinary.s(); !(currentFieldValueSenary = computedValueQuinary.n()).done;) if ((currentFieldValueSeptenary = handleAction()) !== 0 && currentFieldValueSeptenary) return currentFieldValueSeptenary.v;
+  } catch (currentFieldValueOctonary: DynamicValue) {
+    computedValueQuinary.e(currentFieldValueOctonary);
   } finally {
     computedValueQuinary.f();
   }
@@ -380,13 +380,13 @@ const moduleList = __computed(function () {
 function loadModules() {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueNonary: DynamicValue;
+    var currentFieldValueNonary: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.prev = 0, prevValue.next = 3, runtimeLogApi.getRuntimeLogModules({});
         case 3:
-          (currentValueNonary = prevValue.sent).data && currentValueNonary.data.code === 0 && (componentInstanceSecondary.availableModules = currentValueNonary.data.modules || []);
+          (currentFieldValueNonary = prevValue.sent).data && currentFieldValueNonary.data.code === 0 && (componentInstanceSecondary.availableModules = currentFieldValueNonary.data.modules || []);
           prevValue.next = 10;
           break;
         case 7:
@@ -403,27 +403,27 @@ function loadModules() {
 function loadRuntimeLogConfig() {
   var componentInstanceTertiary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentValueDenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueDenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstanceTertiary.configLoading = true, iteratorState.prev = 1, iteratorState.next = 4, runtimeLogApi.getRuntimeLogConfig();
+          return componentInstanceTertiary.configLoading = true, loopCursor.prev = 1, loopCursor.next = 4, runtimeLogApi.getRuntimeLogConfig();
         case 4:
-          currentValueDenary = iteratorState.sent;
-          componentInstanceTertiary.assertQueryResponse(currentValueDenary);
-          componentInstanceTertiary.writeLevels = currentValueDenary.data.levels || [];
-          componentInstanceTertiary.supportedWriteLevels = currentValueDenary.data.supportedLevels || componentInstanceTertiary.supportedWriteLevels;
-          iteratorState.next = 13;
+          currentFieldValueDenary = loopCursor.sent;
+          componentInstanceTertiary.assertQueryResponse(currentFieldValueDenary);
+          componentInstanceTertiary.writeLevels = currentFieldValueDenary.data.levels || [];
+          componentInstanceTertiary.supportedWriteLevels = currentFieldValueDenary.data.supportedLevels || componentInstanceTertiary.supportedWriteLevels;
+          loopCursor.next = 13;
           break;
         case 10:
-          iteratorState.prev = 10;
-          iteratorState.t0 = iteratorState.catch(1);
+          loopCursor.prev = 10;
+          loopCursor.t0 = loopCursor.catch(1);
           __message.error(componentInstanceTertiary.$t("runtimeLog.configLoadFailed"));
         case 13:
-          return iteratorState.prev = 13, componentInstanceTertiary.configLoading = false, iteratorState.finish(13);
+          return loopCursor.prev = 13, componentInstanceTertiary.configLoading = false, loopCursor.finish(13);
         case 16:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueTertiary, null, [[1, 10, 13, 16]]);
   }))();
@@ -431,35 +431,35 @@ function loadRuntimeLogConfig() {
 function saveRuntimeLogConfig() {
   var componentInstanceQuaternary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-    var currentValueAuxiliary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueAuxiliary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
           if (!componentInstanceQuaternary.configSaving) {
-            iteratorStateSecondary.next = 2;
+            loopCursorSecondary.next = 2;
             break;
           }
-          return iteratorStateSecondary.abrupt("return");
+          return loopCursorSecondary.abrupt("return");
         case 2:
-          return componentInstanceQuaternary.configSaving = true, iteratorStateSecondary.prev = 3, iteratorStateSecondary.next = 6, runtimeLogApi.saveRuntimeLogConfig({
+          return componentInstanceQuaternary.configSaving = true, loopCursorSecondary.prev = 3, loopCursorSecondary.next = 6, runtimeLogApi.saveRuntimeLogConfig({
             levels: componentInstanceQuaternary.writeLevels
           });
         case 6:
-          currentValueAuxiliary = iteratorStateSecondary.sent;
-          componentInstanceQuaternary.assertQueryResponse(currentValueAuxiliary);
-          componentInstanceQuaternary.writeLevels = currentValueAuxiliary.data.levels || [];
+          currentFieldValueAuxiliary = loopCursorSecondary.sent;
+          componentInstanceQuaternary.assertQueryResponse(currentFieldValueAuxiliary);
+          componentInstanceQuaternary.writeLevels = currentFieldValueAuxiliary.data.levels || [];
           __message.success(componentInstanceQuaternary.$t("runtimeLog.configSaveSuccess"));
-          iteratorStateSecondary.next = 15;
+          loopCursorSecondary.next = 15;
           break;
         case 12:
-          iteratorStateSecondary.prev = 12;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(3);
+          loopCursorSecondary.prev = 12;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(3);
           __message.error(componentInstanceQuaternary.$t("runtimeLog.configSaveFailed"));
         case 15:
-          return iteratorStateSecondary.prev = 15, componentInstanceQuaternary.configSaving = false, iteratorStateSecondary.finish(15);
+          return loopCursorSecondary.prev = 15, componentInstanceQuaternary.configSaving = false, loopCursorSecondary.finish(15);
         case 18:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueQuaternary, null, [[3, 12, 15, 18]]);
   }))();
@@ -467,23 +467,23 @@ function saveRuntimeLogConfig() {
 function loadDeviceTree() {
   var componentInstanceQuinary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueQuinary() {
-    var currentValueAlternate: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+    var currentFieldValueAlternate: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
+      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
         case 0:
-          return componentInstanceQuinary.deviceTreeLoading = true, iteratorStateTertiary.prev = 1, iteratorStateTertiary.next = 4, monitorApi.monitorTree();
+          return componentInstanceQuinary.deviceTreeLoading = true, loopCursorTertiary.prev = 1, loopCursorTertiary.next = 4, monitorApi.monitorTree();
         case 4:
-          (currentValueAlternate = iteratorStateTertiary.sent).data.code === 0 && (componentInstanceQuinary.deviceTreeData = currentValueAlternate.data.list || []);
-          iteratorStateTertiary.next = 10;
+          (currentFieldValueAlternate = loopCursorTertiary.sent).data.code === 0 && (componentInstanceQuinary.deviceTreeData = currentFieldValueAlternate.data.list || []);
+          loopCursorTertiary.next = 10;
           break;
         case 8:
-          iteratorStateTertiary.prev = 8;
-          iteratorStateTertiary.t0 = iteratorStateTertiary.catch(1);
+          loopCursorTertiary.prev = 8;
+          loopCursorTertiary.t0 = loopCursorTertiary.catch(1);
         case 10:
-          return iteratorStateTertiary.prev = 10, componentInstanceQuinary.deviceTreeLoading = false, iteratorStateTertiary.finish(10);
+          return loopCursorTertiary.prev = 10, componentInstanceQuinary.deviceTreeLoading = false, loopCursorTertiary.finish(10);
         case 13:
         case "end":
-          return iteratorStateTertiary.stop();
+          return loopCursorTertiary.stop();
       }
     }, resolveValueQuinary, null, [[1, 8, 10, 13]]);
   }))();
@@ -494,38 +494,38 @@ function onDeviceTreeCheck() {
 function load() {
   var componentInstanceSenary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSenary() {
-    var currentValueBackup: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
-      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+    var currentFieldValueBackup: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
+      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
         case 0:
           if (!componentInstanceSenary.loading) {
-            iteratorStateQuaternary.next = 2;
+            loopCursorQuaternary.next = 2;
             break;
           }
-          return iteratorStateQuaternary.abrupt("return");
+          return loopCursorQuaternary.abrupt("return");
         case 2:
-          return componentInstanceSenary.refreshRollingTimeRange(), componentInstanceSenary.loading = true, iteratorStateQuaternary.prev = 4, iteratorStateQuaternary.next = 7, runtimeLogApi.getRuntimeLog(componentInstanceSenary.queryParams(componentInstanceSenary.pagination.current, componentInstanceSenary.pagination.pageSize));
+          return componentInstanceSenary.refreshRollingTimeRange(), componentInstanceSenary.loading = true, loopCursorQuaternary.prev = 4, loopCursorQuaternary.next = 7, runtimeLogApi.getRuntimeLog(componentInstanceSenary.queryParams(componentInstanceSenary.pagination.current, componentInstanceSenary.pagination.pageSize));
         case 7:
-          currentValueBackup = iteratorStateQuaternary.sent;
-          componentInstanceSenary.assertQueryResponse(currentValueBackup);
-          componentInstanceSenary.tableRows = currentValueBackup.data.list || [];
-          componentInstanceSenary.pagination.total = currentValueBackup.data.total || 0;
-          componentInstanceSenary.stats = currentValueBackup.data.stats || {
+          currentFieldValueBackup = loopCursorQuaternary.sent;
+          componentInstanceSenary.assertQueryResponse(currentFieldValueBackup);
+          componentInstanceSenary.tableRows = currentFieldValueBackup.data.list || [];
+          componentInstanceSenary.pagination.total = currentFieldValueBackup.data.total || 0;
+          componentInstanceSenary.stats = currentFieldValueBackup.data.stats || {
             totalCount: 0,
             activeCount: 0,
             errorCount: 0
           };
-          iteratorStateQuaternary.next = 17;
+          loopCursorQuaternary.next = 17;
           break;
         case 14:
-          iteratorStateQuaternary.prev = 14;
-          iteratorStateQuaternary.t0 = iteratorStateQuaternary.catch(4);
+          loopCursorQuaternary.prev = 14;
+          loopCursorQuaternary.t0 = loopCursorQuaternary.catch(4);
           __message.error(componentInstanceSenary.$t("runtimeLog.queryFailed"));
         case 17:
-          return iteratorStateQuaternary.prev = 17, componentInstanceSenary.loading = false, iteratorStateQuaternary.finish(17);
+          return loopCursorQuaternary.prev = 17, componentInstanceSenary.loading = false, loopCursorQuaternary.finish(17);
         case 20:
         case "end":
-          return iteratorStateQuaternary.stop();
+          return loopCursorQuaternary.stop();
       }
     }, resolveValueSenary, null, [[4, 14, 17, 20]]);
   }))();
@@ -563,50 +563,50 @@ function assertQueryResponse(response) {
 function download() {
   var componentInstanceSeptenary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSeptenary() {
-    var currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
-      for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
+    var currentFieldValueCached: DynamicValue, currentFieldValueCandidate: DynamicValue, currentFieldValueCaptured: DynamicValue, currentFieldValueCombined: DynamicValue, currentFieldValueCompact: DynamicValue, currentFieldValueComputed: DynamicValue, currentFieldValueContextual: DynamicValue, currentFieldValueCurrent: DynamicValue, currentFieldValueDerived: DynamicValue, currentFieldValueDetailed: DynamicValue, currentFieldValueEffective: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorQuinary?: DynamicValue) {
+      for (;;) switch (loopCursorQuinary.prev = loopCursorQuinary.next) {
         case 0:
           if (!componentInstanceSeptenary.exporting) {
-            iteratorStateQuinary.next = 2;
+            loopCursorQuinary.next = 2;
             break;
           }
-          return iteratorStateQuinary.abrupt("return");
+          return loopCursorQuinary.abrupt("return");
         case 2:
-          return componentInstanceSeptenary.refreshRollingTimeRange(), componentInstanceSeptenary.exporting = true, iteratorStateQuinary.prev = 4, currentValueCandidate = 200, iteratorStateQuinary.next = 8, runtimeLogApi.getRuntimeLog(componentInstanceSeptenary.queryParams(1, currentValueCandidate));
+          return componentInstanceSeptenary.refreshRollingTimeRange(), componentInstanceSeptenary.exporting = true, loopCursorQuinary.prev = 4, currentFieldValueCandidate = 200, loopCursorQuinary.next = 8, runtimeLogApi.getRuntimeLog(componentInstanceSeptenary.queryParams(1, currentFieldValueCandidate));
         case 8:
-          currentValueCaptured = iteratorStateQuinary.sent;
-          componentInstanceSeptenary.assertQueryResponse(currentValueCaptured);
-          currentValueCombined = currentValueCaptured.data.total || 0;
-          currentValueCompact = new Map((currentValueCaptured.data.list || []).map(function (entryItemQuinary?: DynamicValue) {
+          currentFieldValueCaptured = loopCursorQuinary.sent;
+          componentInstanceSeptenary.assertQueryResponse(currentFieldValueCaptured);
+          currentFieldValueCombined = currentFieldValueCaptured.data.total || 0;
+          currentFieldValueCompact = new Map((currentFieldValueCaptured.data.list || []).map(function (entryItemQuinary?: DynamicValue) {
             return [entryItemQuinary.id, entryItemQuinary];
           }));
-          currentValueComputed = Math.ceil(currentValueCombined / currentValueCandidate);
-          currentValueContextual = 2;
+          currentFieldValueComputed = Math.ceil(currentFieldValueCombined / currentFieldValueCandidate);
+          currentFieldValueContextual = 2;
         case 14:
-          if (!(currentValueContextual <= currentValueComputed)) {
-            iteratorStateQuinary.next = 23;
+          if (!(currentFieldValueContextual <= currentFieldValueComputed)) {
+            loopCursorQuinary.next = 23;
             break;
           }
-          return iteratorStateQuinary.next = 17, runtimeLogApi.getRuntimeLog(componentInstanceSeptenary.queryParams(currentValueContextual, currentValueCandidate));
+          return loopCursorQuinary.next = 17, runtimeLogApi.getRuntimeLog(componentInstanceSeptenary.queryParams(currentFieldValueContextual, currentFieldValueCandidate));
         case 17:
-          currentValueCurrent = iteratorStateQuinary.sent;
-          componentInstanceSeptenary.assertQueryResponse(currentValueCurrent);
-          (currentValueCurrent.data.list || []).forEach(function (entryItemSenary?: DynamicValue) {
-            return currentValueCompact.set(entryItemSenary.id, entryItemSenary);
+          currentFieldValueCurrent = loopCursorQuinary.sent;
+          componentInstanceSeptenary.assertQueryResponse(currentFieldValueCurrent);
+          (currentFieldValueCurrent.data.list || []).forEach(function (entryItemSenary?: DynamicValue) {
+            return currentFieldValueCompact.set(entryItemSenary.id, entryItemSenary);
           });
         case 20:
-          currentValueContextual += 1;
-          iteratorStateQuinary.next = 14;
+          currentFieldValueContextual += 1;
+          loopCursorQuinary.next = 14;
           break;
         case 23:
-          if ((currentValueDerived = Array.from(currentValueCompact.values())).length) {
-            iteratorStateQuinary.next = 27;
+          if ((currentFieldValueDerived = Array.from(currentFieldValueCompact.values())).length) {
+            loopCursorQuinary.next = 27;
             break;
           }
-          return __message.info(componentInstanceSeptenary.$t("runtimeLog.noDataToDownload")), iteratorStateQuinary.abrupt("return");
+          return __message.info(componentInstanceSeptenary.$t("runtimeLog.noDataToDownload")), loopCursorQuinary.abrupt("return");
         case 27:
-          return currentValueDetailed = currentValueDerived.map(function (entryItemSeptenary?: DynamicValue) {
+          return currentFieldValueDetailed = currentFieldValueDerived.map(function (entryItemSeptenary?: DynamicValue) {
             return {
               lastSeenAt: componentInstanceSeptenary.formatTime(entryItemSeptenary.lastSeenAt),
               firstSeenAt: componentInstanceSeptenary.formatTime(entryItemSeptenary.firstSeenAt),
@@ -623,19 +623,19 @@ function download() {
               errorDetail: entryItemSeptenary.errorDetail || "",
               context: componentInstanceSeptenary.formatContext(entryItemSeptenary.contextJson)
             };
-          }), currentValueCached = {}, copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(currentValueCached, componentInstanceSeptenary.$t("runtimeLog.lastSeenAt"), "lastSeenAt"), componentInstanceSeptenary.$t("runtimeLog.firstSeenAt"), "firstSeenAt"), componentInstanceSeptenary.$t("runtimeLog.resolvedAt"), "resolvedAt"), componentInstanceSeptenary.$t("runtimeLog.level"), "level"), componentInstanceSeptenary.$t("runtimeLog.module"), "module"), componentInstanceSeptenary.$t("runtimeLog.message"), "message"), componentInstanceSeptenary.$t("runtimeLog.eventCode"), "eventCode"), componentInstanceSeptenary.$t("runtimeLog.device"), "deviceName"), componentInstanceSeptenary.$t("runtimeLog.deviceUuid"), "deviceUuid"), componentInstanceSeptenary.$t("runtimeLog.remoteAddress"), "remoteAddress"), currentValueEffective = copyProperties(copyProperties(copyProperties(copyProperties(currentValueCached, componentInstanceSeptenary.$t("runtimeLog.occurrenceCount"), "occurrenceCount"), componentInstanceSeptenary.$t("runtimeLog.status"), "status"), componentInstanceSeptenary.$t("runtimeLog.errorDetail"), "errorDetail"), componentInstanceSeptenary.$t("runtimeLog.context"), "context"), iteratorStateQuinary.next = 31, excelExportUtils.createExportDescriptor(currentValueDetailed, currentValueEffective, "".concat(componentInstanceSeptenary.$t("runtimeLog.exportFileName"), "-").concat(computedValue().format("YYYYMMDD-HHmmss")));
+          }), currentFieldValueCached = {}, copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(copyProperties(currentFieldValueCached, componentInstanceSeptenary.$t("runtimeLog.lastSeenAt"), "lastSeenAt"), componentInstanceSeptenary.$t("runtimeLog.firstSeenAt"), "firstSeenAt"), componentInstanceSeptenary.$t("runtimeLog.resolvedAt"), "resolvedAt"), componentInstanceSeptenary.$t("runtimeLog.level"), "level"), componentInstanceSeptenary.$t("runtimeLog.module"), "module"), componentInstanceSeptenary.$t("runtimeLog.message"), "message"), componentInstanceSeptenary.$t("runtimeLog.eventCode"), "eventCode"), componentInstanceSeptenary.$t("runtimeLog.device"), "deviceName"), componentInstanceSeptenary.$t("runtimeLog.deviceUuid"), "deviceUuid"), componentInstanceSeptenary.$t("runtimeLog.remoteAddress"), "remoteAddress"), currentFieldValueEffective = copyProperties(copyProperties(copyProperties(copyProperties(currentFieldValueCached, componentInstanceSeptenary.$t("runtimeLog.occurrenceCount"), "occurrenceCount"), componentInstanceSeptenary.$t("runtimeLog.status"), "status"), componentInstanceSeptenary.$t("runtimeLog.errorDetail"), "errorDetail"), componentInstanceSeptenary.$t("runtimeLog.context"), "context"), loopCursorQuinary.next = 31, excelExportUtils.createExportDescriptor(currentFieldValueDetailed, currentFieldValueEffective, "".concat(componentInstanceSeptenary.$t("runtimeLog.exportFileName"), "-").concat(computedValue().format("YYYYMMDD-HHmmss")));
         case 31:
-          iteratorStateQuinary.next = 36;
+          loopCursorQuinary.next = 36;
           break;
         case 33:
-          iteratorStateQuinary.prev = 33;
-          iteratorStateQuinary.t0 = iteratorStateQuinary.catch(4);
+          loopCursorQuinary.prev = 33;
+          loopCursorQuinary.t0 = loopCursorQuinary.catch(4);
           __message.error(componentInstanceSeptenary.$t("runtimeLog.downloadFailed"));
         case 36:
-          return iteratorStateQuinary.prev = 36, componentInstanceSeptenary.exporting = false, iteratorStateQuinary.finish(36);
+          return loopCursorQuinary.prev = 36, componentInstanceSeptenary.exporting = false, loopCursorQuinary.finish(36);
         case 39:
         case "end":
-          return iteratorStateQuinary.stop();
+          return loopCursorQuinary.stop();
       }
     }, resolveValueSeptenary, null, [[4, 33, 36, 39]]);
   }))();
@@ -718,7 +718,7 @@ function parseContext(fieldValueCached) {
   if (!fieldValueCached) return null;
   try {
     return JSON.parse(fieldValueCached);
-  } catch (currentValueExpanded: DynamicValue) {
+  } catch (currentFieldValueExpanded: DynamicValue) {
     return null;
   }
 }

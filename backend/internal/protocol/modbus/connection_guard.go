@@ -154,9 +154,9 @@ func buildCRC16Table() [256]uint16 {
 }
 
 // CheckCRCSum 计算 Modbus CRC16（初值 0xFFFF），返回低字节在前的 2 字节。
-func CheckCRCSum(payloadBuffer []byte) []byte {
+func CheckCRCSum(payloadBytes []byte) []byte {
 	crc := uint16(0xFFFF)
-	for _, sumValue := range payloadBuffer {
+	for _, sumValue := range payloadBytes {
 		crc = (crc >> 8) ^ crc16Table[byte(crc)^sumValue]
 	}
 	return []byte{byte(crc), byte(crc >> 8)}
@@ -256,18 +256,18 @@ func itoaSafe(count int) string {
 	if negative {
 		count = -count
 	}
-	var payloadBuffer [20]byte
-	i := len(payloadBuffer)
+	var payloadBytes [20]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
 	if negative {
 		i--
-		payloadBuffer[i] = '-'
+		payloadBytes[i] = '-'
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 // formatModbusFloatValue 按字节序解析 32 位浮点。

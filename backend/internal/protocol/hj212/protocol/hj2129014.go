@@ -1,9 +1,9 @@
 package protocol
 
 // Decode 解析 QN=9014 报文。
-func (hJ212_9014 *HJ212_9014) Decode(payloadBuffer []byte) (int, error) {
+func (hJ212_9014 *HJ212_9014) Decode(payloadBytes []byte) (int, error) {
 	var alarmMessage Message
-	valueItem, err := alarmMessage.Decode(payloadBuffer)
+	rawFieldValue, err := alarmMessage.Decode(payloadBytes)
 	if err != nil {
 		return 0, err
 	}
@@ -11,7 +11,7 @@ func (hJ212_9014 *HJ212_9014) Decode(payloadBuffer []byte) (int, error) {
 	for _, it := range hJ212_9014.Items {
 		hJ212_9014.Rtdata = append(hJ212_9014.Rtdata, parseRtdatum(it))
 	}
-	return valueItem, nil
+	return rawFieldValue, nil
 }
 
 // Encode 编码 QN=9014 报文。

@@ -36,9 +36,9 @@ var sysParamFiles = map[string]string{
 
 func sysParamType(action string) string {
 	text := strings.ToLower(action)
-	for _, textValue := range []string{"gb28181", "gbclient", "mqttbroker", "mqtt", "modbus", "history", "analysis", "log", "opcua", "video", "web", "time"} {
-		if strings.Contains(text, textValue) {
-			return textValue
+	for _, textContent := range []string{"gb28181", "gbclient", "mqttbroker", "mqtt", "modbus", "history", "analysis", "log", "opcua", "video", "web", "time"} {
+		if strings.Contains(text, textContent) {
+			return textContent
 		}
 	}
 	if strings.Contains(text, "mub") || strings.Contains(text, "monibuca") {
@@ -61,11 +61,11 @@ func parseKVConfig(content string) map[string]interface{} {
 		}
 		if i := strings.Index(line, "="); i > 0 {
 			text := strings.TrimSpace(line[:i])
-			currentText := strings.Trim(strings.TrimSpace(line[i+1:]), "\"")
+			observedText := strings.Trim(strings.TrimSpace(line[i+1:]), "\"")
 			if section != "" {
-				out[section+"."+text] = currentText
+				out[section+"."+text] = observedText
 			} else {
-				out[text] = currentText
+				out[text] = observedText
 			}
 		}
 	}
@@ -389,8 +389,8 @@ func handleSystemParams(currentActionRequest *dispatch.Request) {
 			server = currentActionRequest.Str("ntpserver", "server", "host")
 		}
 		port := 123
-		if currentText, ok := cfg["ntpport"].(string); ok {
-			if number, err := strconv.Atoi(currentText); err == nil {
+		if observedText, ok := cfg["ntpport"].(string); ok {
+			if number, err := strconv.Atoi(observedText); err == nil {
 				port = number
 			}
 		}
@@ -453,7 +453,7 @@ func pluginList() []map[string]interface{} {
 			pluginInfo, _ := pluginValue.Info()
 			enabled := 1
 			if pluginItem, ok := pluginState[pluginName]; ok {
-				if operationSucceeded, currentOperationSucceeded := pluginItem.(bool); currentOperationSucceeded && !operationSucceeded {
+				if operationOK, currentOperationSucceeded := pluginItem.(bool); currentOperationSucceeded && !operationOK {
 					enabled = 0
 				}
 				if count, previousOperationSucceeded := pluginItem.(float64); previousOperationSucceeded && count == 0 {

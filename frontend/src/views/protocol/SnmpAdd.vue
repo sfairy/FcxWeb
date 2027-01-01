@@ -197,8 +197,8 @@ function GetDisplayPage(itemValue) {
 function onSubmit(event) {
   var componentInstanceTertiary = __state;
   event.preventDefault();
-  __state.form.validateFields(function (currentValue?: DynamicValue) {
-    if (!currentValue) {
+  __state.form.validateFields(function (currentFieldValue?: DynamicValue) {
+    if (!currentFieldValue) {
       componentInstanceTertiary.messageShowLoad = true;
       var entityRecord: Record<string, DynamicValue> = {
         name: componentInstanceTertiary.form.getFieldValue("name"),

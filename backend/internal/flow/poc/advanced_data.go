@@ -24,12 +24,12 @@ func NewDefinition(itemName string, nodes []string) map[string]interface{} {
 // ComponentForms 返回高级节点的可配置表单元数据（键为节点类型）。
 func ComponentForms() map[string][]string {
 	forms := map[string][]string{}
-	for _, textValue := range []string{
+	for _, textContent := range []string{
 		"realtimeAlarm", "historyAlarm", "alarmAction", "changeFilter", "dataQuality",
 		"derivedDataOutput", "deviceBatchOutput", "deviceStatusInput", "historyData",
 		"historyStats", "windowAggregate", "staleDetector", "writeAndConfirm",
 	} {
-		forms[textValue] = []string{"data_key", "expression", "threshold", "output_key"}
+		forms[textContent] = []string{"data_key", "expression", "threshold", "output_key"}
 	}
 	addAdvancedComponentForms(forms)
 	return forms
@@ -129,8 +129,8 @@ func configuredDataUUIDs(cfg map[string]interface{}) []string {
 	}
 	if dsList, ok := cfg["data_uuids"].([]interface{}); ok {
 		for _, dsItem := range dsList {
-			if textValue := toFirstString(dsItem); textValue != "" {
-				out = append(out, textValue)
+			if textContent := toFirstString(dsItem); textContent != "" {
+				out = append(out, textContent)
 			}
 		}
 	}
@@ -156,8 +156,8 @@ func messagePointKey(alarmMessage Message) string {
 	if text, ok := messagePayload(alarmMessage)["point_key"].(string); ok {
 		return text
 	}
-	if currentText, ok := messagePayload(alarmMessage)["muid"].(string); ok {
-		return currentText
+	if observedText, ok := messagePayload(alarmMessage)["muid"].(string); ok {
+		return observedText
 	}
 	return ""
 }
@@ -173,27 +173,27 @@ func payloadTimestamp(alarmMessage Message) time.Time {
 }
 
 // replaceMessageData 用新值替换消息数据并返回新消息。
-func replaceMessageData(alarmMessage Message, textValue string) Message {
+func replaceMessageData(alarmMessage Message, textContent string) Message {
 	out := alarmMessage
-	out.Value = textValue
+	out.Value = textContent
 	out.Payload = messagePayload(alarmMessage)
-	out.Payload["value"] = textValue
+	out.Payload["value"] = textContent
 	return out
 }
 
 // toFloat64 将任意负载值转换为 float64。
-func toFloat64(valueItem interface{}) (float64, bool) {
-	switch currentValueItem := valueItem.(type) {
+func toFloat64(rawFieldValue interface{}) (float64, bool) {
+	switch currentFieldValueItem := rawFieldValue.(type) {
 	case float64:
-		return currentValueItem, true
+		return currentFieldValueItem, true
 	case float32:
-		return float64(currentValueItem), true
+		return float64(currentFieldValueItem), true
 	case int:
-		return float64(currentValueItem), true
+		return float64(currentFieldValueItem), true
 	case int64:
-		return float64(currentValueItem), true
+		return float64(currentFieldValueItem), true
 	case string:
-		return parseLooseFloat(currentValueItem)
+		return parseLooseFloat(currentFieldValueItem)
 	default:
 		return 0, false
 	}
@@ -223,8 +223,8 @@ func firstString(values ...string) string {
 }
 
 // toFirstString 将负载值转为字符串。
-func toFirstString(valueItem interface{}) string {
-	switch currentFirstValue := valueItem.(type) {
+func toFirstString(rawFieldValue interface{}) string {
+	switch currentFirstValue := rawFieldValue.(type) {
 	case string:
 		return currentFirstValue
 	case float64:
@@ -237,7 +237,7 @@ func toFirstString(valueItem interface{}) string {
 	case nil:
 		return ""
 	default:
-		return strings.TrimSpace(fmt.Sprint(valueItem))
+		return strings.TrimSpace(fmt.Sprint(rawFieldValue))
 	}
 }
 
@@ -292,8 +292,8 @@ func confirmFeedbackValue(alarmMessage Message) (string, bool) {
 	if !ok {
 		return firstValue(alarmMessage), alarmMessage.Value != ""
 	}
-	textValue := toFirstString(feedbackItem)
-	return textValue, textValue != ""
+	textContent := toFirstString(feedbackItem)
+	return textContent, textContent != ""
 }
 
 // confirmedValue 判断确认消息中的回读值是否与期望值一致。
@@ -308,12 +308,12 @@ func confirmedValue(alarmMessage Message, expected, tolerance string) bool {
 // ValuesMatchFloat 数值/字符串宽松比较（供 poc 内部使用）。
 func ValuesMatchFloat(expected, actual, tolerance string) bool {
 	text := strings.TrimSpace(expected)
-	currentText := strings.TrimSpace(actual)
-	if text == currentText {
+	observedText := strings.TrimSpace(actual)
+	if text == observedText {
 		return true
 	}
 	ev, eok := toFloat64(text)
-	av, aok := toFloat64(currentText)
+	av, aok := toFloat64(observedText)
 	if !eok || !aok {
 		return false
 	}
@@ -329,16 +329,16 @@ func ValuesMatchFloat(expected, actual, tolerance string) bool {
 }
 
 // deviceWriteFromMessage 从消息中解析设备写入指令（device/point/value）。
-func deviceWriteFromMessage(alarmMessage Message) (deviceKey, pointKey, textValue string, operationSucceeded bool) {
+func deviceWriteFromMessage(alarmMessage Message) (deviceKey, pointKey, textContent string, operationOK bool) {
 	deviceValue := messagePayload(alarmMessage)
 	deviceKey = toFirstString(deviceValue["device_key"])
 	if deviceKey == "" {
 		deviceKey = alarmMessage.Key
 	}
 	pointKey = messagePointKey(alarmMessage)
-	textValue = firstValue(alarmMessage)
-	if deviceKey == "" || pointKey == "" || textValue == "" {
+	textContent = firstValue(alarmMessage)
+	if deviceKey == "" || pointKey == "" || textContent == "" {
 		return "", "", "", false
 	}
-	return deviceKey, pointKey, textValue, true
+	return deviceKey, pointKey, textContent, true
 }

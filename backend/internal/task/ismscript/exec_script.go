@@ -47,8 +47,8 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (sc
 		return
 	}
 	env := ankoenv.NewEnv()
-	bind := func(itemName string, valueItem interface{}) {
-		if err := env.Define(itemName, valueItem); err != nil {
+	bind := func(itemName string, rawFieldValue interface{}) {
+		if err := env.Define(itemName, rawFieldValue); err != nil {
 			appendLog("绑定符号 %s 失败: %v", itemName, err)
 		}
 	}
@@ -100,8 +100,8 @@ func runWithTimeout(env *ankoenv.Env, script string, timeout time.Duration) (int
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	type result struct {
-		valueItem   interface{}
-		elementItem error
+		rawFieldValue interface{}
+		elementItem   error
 	}
 	ch := make(chan result, 1)
 	go func() {
@@ -113,12 +113,12 @@ func runWithTimeout(env *ankoenv.Env, script string, timeout time.Duration) (int
 		for _, mod := range []string{"os", "fmt", "strings", "math", "time", "json", "regexp"} {
 			_, _ = env.NewModule(mod)
 		}
-		textValue, currentTextValue := ankovm.ExecuteContext(ctx, env, nil, script)
-		ch <- result{textValue, currentTextValue}
+		textContent, observedTextValue := ankovm.ExecuteContext(ctx, env, nil, script)
+		ch <- result{textContent, observedTextValue}
 	}()
 	select {
 	case currentTimeoutValue := <-ch:
-		return currentTimeoutValue.valueItem, currentTimeoutValue.elementItem
+		return currentTimeoutValue.rawFieldValue, currentTimeoutValue.elementItem
 	case <-ctx.Done():
 		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 			return nil, fmt.Errorf("脚本执行超时（%s）", timeout)

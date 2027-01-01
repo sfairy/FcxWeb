@@ -286,8 +286,8 @@ func loadInfluxRemoteConfig() influxRemoteConfig {
 	}
 	if text := strings.TrimSpace(os.Getenv("INFLUX_ADDR")); text != "" {
 		cfg.Endpoint = text
-	} else if currentText := strings.TrimSpace(os.Getenv("INFLUX_URL")); currentText != "" {
-		cfg.Endpoint = currentText
+	} else if observedText := strings.TrimSpace(os.Getenv("INFLUX_URL")); observedText != "" {
+		cfg.Endpoint = observedText
 	}
 	if previousText := strings.TrimSpace(os.Getenv("INFLUX_ORG")); previousText != "" {
 		cfg.Org = previousText
@@ -557,8 +557,8 @@ func parseInfluxTimestamp(tags map[string]string, vals []interface{}, timeIdx in
 	return time.Time{}
 }
 
-func influxValueString(valueItem interface{}) string {
-	switch influxValue := valueItem.(type) {
+func influxValueString(rawFieldValue interface{}) string {
+	switch influxValue := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case string:

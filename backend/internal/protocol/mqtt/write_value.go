@@ -74,15 +74,15 @@ func parseMqttPayload(payload []byte) map[string]string {
 }
 
 // storeRealData 写入实时数据缓存；点位 key 非空时同步实时数据表。
-func (ctl *MqttCtl) storeRealData(lookupKey, textValue string) {
+func (ctl *MqttCtl) storeRealData(lookupKey, textContent string) {
 	ctl.mu.Lock()
 	if ctl.realData == nil {
 		ctl.realData = map[string]string{}
 	}
 	old, had := ctl.realData[lookupKey]
-	ctl.realData[lookupKey] = textValue
+	ctl.realData[lookupKey] = textContent
 	ctl.mu.Unlock()
-	if had && old == textValue {
+	if had && old == textContent {
 		return
 	}
 	if lookupKey == "" {
@@ -94,8 +94,8 @@ func (ctl *MqttCtl) storeRealData(lookupKey, textValue string) {
 	}
 	var realRow models.DeviceRealData
 	if err := db.Where("uuid = ?", lookupKey).First(&realRow).Error; err == nil {
-		if realRow.Value != textValue {
-			_ = db.Model(&realRow).Update("value", textValue).Error
+		if realRow.Value != textContent {
+			_ = db.Model(&realRow).Update("value", textContent).Error
 		}
 	}
 }

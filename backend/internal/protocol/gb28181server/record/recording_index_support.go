@@ -287,17 +287,17 @@ func buildCodecData(codec string, config []byte) []byte {
 }
 
 // splitAnnexB 将 Annex-B 字节流按起始码拆分为 NAL 单元切片。
-func splitAnnexB(payloadBuffer []byte) [][]byte {
+func splitAnnexB(payloadBytes []byte) [][]byte {
 	var out [][]byte
 	i := 0
-	for i < len(payloadBuffer) {
+	for i < len(payloadBytes) {
 		start := -1
 		skip := 3
-		for scan := i; scan+3 <= len(payloadBuffer); scan++ {
-			if payloadBuffer[scan] == 0 && payloadBuffer[scan+1] == 0 && payloadBuffer[scan+2] == 1 {
+		for scan := i; scan+3 <= len(payloadBytes); scan++ {
+			if payloadBytes[scan] == 0 && payloadBytes[scan+1] == 0 && payloadBytes[scan+2] == 1 {
 				start = scan
 				skip = 3
-				if scan+4 <= len(payloadBuffer) && payloadBuffer[scan+3] == 0 {
+				if scan+4 <= len(payloadBytes) && payloadBytes[scan+3] == 0 {
 					start = scan
 					skip = 4
 				}
@@ -308,15 +308,15 @@ func splitAnnexB(payloadBuffer []byte) [][]byte {
 			break
 		}
 		bodyStart := start + skip
-		end := len(payloadBuffer)
-		for scan := bodyStart; scan+3 <= len(payloadBuffer); scan++ {
-			if payloadBuffer[scan] == 0 && payloadBuffer[scan+1] == 0 && payloadBuffer[scan+2] == 1 {
+		end := len(payloadBytes)
+		for scan := bodyStart; scan+3 <= len(payloadBytes); scan++ {
+			if payloadBytes[scan] == 0 && payloadBytes[scan+1] == 0 && payloadBytes[scan+2] == 1 {
 				end = scan
 				break
 			}
 		}
 		if end > bodyStart {
-			out = append(out, payloadBuffer[bodyStart:end])
+			out = append(out, payloadBytes[bodyStart:end])
 		}
 		i = end
 	}

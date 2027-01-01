@@ -85,11 +85,11 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataList() 
 	page, _ := cJT188DeviceModelController.GetInt("page", 1)
 	size, _ := cJT188DeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := cJT188DeviceModelController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := cJT188DeviceModelController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := cJT188DeviceModelController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := cJT188DeviceModelController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := cJT188DeviceModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

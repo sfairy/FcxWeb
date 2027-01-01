@@ -81,10 +81,10 @@ func (deviceExecutor *DeviceExecutor) executeItem(ctx context.Context, itemIndex
 	for attempt := 1; attempt <= retries; attempt++ {
 		resultResult.Attempts = attempt
 		if deviceExecutor.Writer != nil {
-			operationSucceeded, err := deviceExecutor.Writer.Write(it.DeviceKey, it.PointKey, it.Value)
+			operationOK, err := deviceExecutor.Writer.Write(it.DeviceKey, it.PointKey, it.Value)
 			if err != nil {
 				resultResult.ErrorMessage = err.Error()
-			} else if !operationSucceeded {
+			} else if !operationOK {
 				resultResult.ErrorMessage = "写入被拒绝"
 			} else {
 				resultResult.Success = true

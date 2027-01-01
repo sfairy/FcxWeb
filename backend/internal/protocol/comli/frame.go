@@ -50,9 +50,9 @@ func buildRequest(station int, cmd byte, offset, count int) []byte {
 }
 
 // comliChecksum 计算帧校验和（字节累加取低 8 位）。
-func comliChecksum(payloadBuffer []byte) byte {
+func comliChecksum(payloadBytes []byte) byte {
 	var sum byte
-	for _, checksumValue := range payloadBuffer {
+	for _, checksumValue := range payloadBytes {
 		sum += checksumValue
 	}
 	return sum

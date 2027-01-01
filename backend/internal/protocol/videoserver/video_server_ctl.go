@@ -32,8 +32,8 @@ func getInt32(payload []byte) int32 { return int32(binary.LittleEndian.Uint32(pa
 func getInt64(payload []byte) int64 { return int64(binary.LittleEndian.Uint64(payload)) }
 
 // boolToInt 布尔转 0/1
-func boolToInt(operationSucceeded bool) int {
-	if operationSucceeded {
+func boolToInt(operationOK bool) int {
+	if operationOK {
 		return 1
 	}
 	return 0

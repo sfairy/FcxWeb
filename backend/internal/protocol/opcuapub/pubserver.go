@@ -354,10 +354,10 @@ func loadOpcAddressRows() []opcAddressRow {
 		return nil
 	}
 	var addressRows []opcAddressRow
-	textValue := models.DB.Table("device_real_data AS r").
+	textContent := models.DB.Table("device_real_data AS r").
 		Select("r.uuid AS uuid, r.model_data_uuid AS model_data_uuid, r.muid AS muid, r.device_uuid AS device_uuid, r.name AS name, COALESCE(d.name, '') AS device_name, r.value AS value, r.type AS type, r.auth AS auth").
 		Joins("LEFT JOIN devices_model AS d ON d.uuid = r.muid AND d.project_uuid = r.project_uuid")
-	if err := textValue.Scan(&addressRows).Error; err != nil {
+	if err := textContent.Scan(&addressRows).Error; err != nil {
 		log.Printf("[opcuapub] load points failed: %v", err)
 		return nil
 	}
@@ -409,20 +409,20 @@ func opcuaDataTypeNodeID(dt string) ua.NodeID {
 }
 
 // updateRealValueBySource 将 OPC UA 写入值同步回 device_real_data 与实时总线。
-func updateRealValueBySource(node *publishNode, valueItem any) error {
+func updateRealValueBySource(node *publishNode, rawFieldValue any) error {
 	if node == nil {
 		return nil
 	}
-	textValue := anyToString(valueItem)
+	textContent := anyToString(rawFieldValue)
 	if models.DB != nil && node.sourceKey != "" {
 		now := time.Now()
 		if err := models.DB.Model(&models.DeviceRealData{}).
 			Where("model_data_uuid = ? OR uuid = ?", node.sourceKey, node.sourceKey).
-			Updates(map[string]any{"value": textValue, "updated_at": now}).Error; err != nil {
+			Updates(map[string]any{"value": textContent, "updated_at": now}).Error; err != nil {
 			return err
 		}
 	}
-	common.SetRealPoint("", node.sourceKey, textValue, numericAsFloat64(valueItem), common.QualityGood, time.Now(), false, 0)
+	common.SetRealPoint("", node.sourceKey, textContent, numericAsFloat64(rawFieldValue), common.QualityGood, time.Now(), false, 0)
 	return nil
 }
 

@@ -60,7 +60,7 @@ func isExpired(timestamp time.Time) bool {
 }
 
 // SM4Decrypt SM4-ECB 解密（gmsm 实现；PKCS7 去填充由 unPaddingLastGroup 处理）。
-func SM4Decrypt(lookupKey, payloadBuffer []byte) ([]byte, error) {
+func SM4Decrypt(lookupKey, payloadBytes []byte) ([]byte, error) {
 	if len(lookupKey) != 16 {
 		return nil, fmt.Errorf("SM4 密钥长度必须为 16 字节")
 	}
@@ -68,27 +68,27 @@ func SM4Decrypt(lookupKey, payloadBuffer []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if len(payloadBuffer) == 0 || len(payloadBuffer)%sm4.BlockSize != 0 {
+	if len(payloadBytes) == 0 || len(payloadBytes)%sm4.BlockSize != 0 {
 		return nil, fmt.Errorf("SM4 密文长度非法")
 	}
-	out := make([]byte, len(payloadBuffer))
+	out := make([]byte, len(payloadBytes))
 	bs := sm4.BlockSize
-	for i := 0; i < len(payloadBuffer); i += bs {
-		decryptValue.Decrypt(out[i:i+bs], payloadBuffer[i:i+bs])
+	for i := 0; i < len(payloadBytes); i += bs {
+		decryptValue.Decrypt(out[i:i+bs], payloadBytes[i:i+bs])
 	}
 	return out, nil
 }
 
 // unPaddingLastGroup PKCS7 去填充（末组长度字节校验）。
-func unPaddingLastGroup(payloadBuffer []byte) []byte {
-	if len(payloadBuffer) == 0 {
-		return payloadBuffer
+func unPaddingLastGroup(payloadBytes []byte) []byte {
+	if len(payloadBytes) == 0 {
+		return payloadBytes
 	}
-	numberValue := int(payloadBuffer[len(payloadBuffer)-1])
-	if numberValue <= 0 || numberValue > sm4.BlockSize || numberValue > len(payloadBuffer) {
-		return payloadBuffer
+	numberValue := int(payloadBytes[len(payloadBytes)-1])
+	if numberValue <= 0 || numberValue > sm4.BlockSize || numberValue > len(payloadBytes) {
+		return payloadBytes
 	}
-	return payloadBuffer[:len(payloadBuffer)-numberValue]
+	return payloadBytes[:len(payloadBytes)-numberValue]
 }
 
 // getMd5String 计算字符串 MD5 十六进制。

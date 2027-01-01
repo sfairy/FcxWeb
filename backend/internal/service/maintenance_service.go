@@ -269,9 +269,9 @@ func StringList(text string) []string {
 	text = strings.ReplaceAll(text, "，", ",")
 	parts := strings.Split(text, ",")
 	out := make([]string, 0, len(parts))
-	for _, valueItem := range parts {
-		if valueItem = strings.TrimSpace(valueItem); valueItem != "" {
-			out = append(out, valueItem)
+	for _, rawFieldValue := range parts {
+		if rawFieldValue = strings.TrimSpace(rawFieldValue); rawFieldValue != "" {
+			out = append(out, rawFieldValue)
 		}
 	}
 	return out

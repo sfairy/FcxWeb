@@ -8,35 +8,35 @@ import "strings"
 
 // SplitAnnexB 按 00 00 01 / 00 00 00 01 起始码切分 Annex-B 码流为 NALU 列表，
 // 每个 NALU 不含起始码前缀。跳过末尾不完整片段。
-func SplitAnnexB(payloadBuffer []byte) [][]byte {
+func SplitAnnexB(payloadBytes []byte) [][]byte {
 	var out [][]byte
 	i := 0
-	count := len(payloadBuffer)
+	count := len(payloadBytes)
 	for i < count {
 		// 前向寻找下一个起始码
-		start, sl, operationSucceeded := findStartCode(payloadBuffer, i)
-		if !operationSucceeded {
+		start, sl, operationOK := findStartCode(payloadBytes, i)
+		if !operationOK {
 			break
 		}
 		body := start + sl
 		// 后向寻找下一个起始码作为本 NALU 结束
-		end, _, operationSucceeded := findStartCode(payloadBuffer, body)
-		if !operationSucceeded {
-			out = append(out, trimEmulationPrevention(payloadBuffer[body:]))
+		end, _, operationOK := findStartCode(payloadBytes, body)
+		if !operationOK {
+			out = append(out, trimEmulationPrevention(payloadBytes[body:]))
 			break
 		}
-		out = append(out, trimEmulationPrevention(payloadBuffer[body:end]))
+		out = append(out, trimEmulationPrevention(payloadBytes[body:end]))
 		i = end
 	}
 	return out
 }
 
 // findStartCode 从 from 起找下一个起始码，返回负载起点与起始码长度（3/4 字节）。
-func findStartCode(payloadBuffer []byte, from int) (int, int, bool) {
-	count := len(payloadBuffer)
+func findStartCode(payloadBytes []byte, from int) (int, int, bool) {
+	count := len(payloadBytes)
 	for i := from; i+2 < count; i++ {
-		if payloadBuffer[i] == 0 && payloadBuffer[i+1] == 0 && payloadBuffer[i+2] == 1 {
-			if i > 0 && payloadBuffer[i-1] == 0 {
+		if payloadBytes[i] == 0 && payloadBytes[i+1] == 0 && payloadBytes[i+2] == 1 {
+			if i > 0 && payloadBytes[i-1] == 0 {
 				return i - 1, 4, true
 			}
 			return i, 3, true
@@ -170,7 +170,7 @@ func BuildVideoCodec(annexb []byte, codec string) (itemName string, keyFrame boo
 }
 
 // codecEqual 编码名等价比较（大小写不敏感，hevc≡h265、avc≡h264）。
-func codecEqual(text, currentText string) bool {
+func codecEqual(text, observedText string) bool {
 	norm := func(previousText string) string {
 		switch strings.ToLower(previousText) {
 		case "hevc":
@@ -181,7 +181,7 @@ func codecEqual(text, currentText string) bool {
 			return strings.ToLower(previousText)
 		}
 	}
-	return norm(text) == norm(currentText)
+	return norm(text) == norm(observedText)
 }
 
 // videoDimensions 从 SPS 解析视频分辨率。
@@ -311,8 +311,8 @@ func (currentBitReader *bitReader) ue() uint32 {
 }
 
 // boolToInt bool 转 int。
-func boolToInt(operationSucceeded bool) int {
-	if operationSucceeded {
+func boolToInt(operationOK bool) int {
+	if operationOK {
 		return 1
 	}
 	return 0
@@ -330,20 +330,20 @@ func itoa(count int) string {
 		return "0"
 	}
 	neg := count < 0
-	var payloadBuffer [20]byte
-	i := len(payloadBuffer)
+	var payloadBytes [20]byte
+	i := len(payloadBytes)
 	itoaValue := count
 	if neg {
 		itoaValue = -count
 	}
 	for itoaValue > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + itoaValue%10)
+		payloadBytes[i] = byte('0' + itoaValue%10)
 		itoaValue /= 10
 	}
 	if neg {
 		i--
-		payloadBuffer[i] = '-'
+		payloadBytes[i] = '-'
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }

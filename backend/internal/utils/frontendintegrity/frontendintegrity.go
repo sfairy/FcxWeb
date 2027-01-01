@@ -112,11 +112,11 @@ func (checker *Checker) VerifyRequest(request *http.Request) bool {
 	files := checker.manifest.Files
 	checker.mu.RUnlock()
 
-	textValue := strings.TrimPrefix(request.URL.Path, "/")
+	textContent := strings.TrimPrefix(request.URL.Path, "/")
 	// 归一化：/static/xxx → xxx；index.html 等直接匹配
-	candidates := []string{textValue}
-	if strings.HasPrefix(textValue, "static/") {
-		candidates = append(candidates, strings.TrimPrefix(textValue, "static/"))
+	candidates := []string{textContent}
+	if strings.HasPrefix(textContent, "static/") {
+		candidates = append(candidates, strings.TrimPrefix(textContent, "static/"))
 	}
 	for _, cand := range candidates {
 		if want, ok := files[cand]; ok {

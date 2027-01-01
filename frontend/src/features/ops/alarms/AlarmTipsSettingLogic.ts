@@ -31,17 +31,17 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
       }
     }, resolveValueQuaternary);
   }));
-  function resolveValueSecondary(currentValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
+  function resolveValueSecondary(currentFieldValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return aResultSecondary.apply(__state, arguments as Value);
   }
   var aResultSecondary: Value = runTask(getTaskRuntime().mark(function resolveValueQuinary(fieldValue?: Value) {
-    return getTaskRuntime().wrap(function (iteratorState?: Value) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    return getTaskRuntime().wrap(function (loopCursor?: Value) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return iteratorState.abrupt("return", request.request(routes.UPDATEALARMNOTICEPAMAMS, request.httpMethods.POST, fieldValue));
+          return loopCursor.abrupt("return", request.request(routes.UPDATEALARMNOTICEPAMAMS, request.httpMethods.POST, fieldValue));
         case 1:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueQuinary);
   }));
@@ -49,13 +49,13 @@ export function useOpsAlarmTipsSettingLogic(__emitDecl?: Value) {
     return aResultTertiary.apply(__state, arguments as Value);
   }
   var aResultTertiary: Value = runTask(getTaskRuntime().mark(function resolveValueSenary(dataValue?: Value) {
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: Value) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return iteratorStateSecondary.abrupt("return", request.request(routes.TESTESEND, request.httpMethods.POST, dataValue));
+          return loopCursorSecondary.abrupt("return", request.request(routes.TESTESEND, request.httpMethods.POST, dataValue));
         case 1:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueSenary);
   }));

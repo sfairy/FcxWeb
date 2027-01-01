@@ -90,18 +90,18 @@ func init() {
 
 	// 控制器实例索引：contract 控制器名（去掉 Controller 后缀）→ 实例
 	ctrlMap := make(map[string]web.ControllerInterface, len(autoControllers))
-	for _, valueItem := range autoControllers {
-		itemName := strings.TrimSuffix(reflect.TypeOf(valueItem).Elem().Name(), "Controller")
-		ctrlMap[itemName] = valueItem
+	for _, rawFieldValue := range autoControllers {
+		itemName := strings.TrimSuffix(reflect.TypeOf(rawFieldValue).Elem().Name(), "Controller")
+		ctrlMap[itemName] = rawFieldValue
 	}
 
 	// 原始路由：按 ELF routers.init.0 恢复的 545 条 PascalCase 路径精确注册
-	for _, currentValueItem := range originalRoutes {
-		currentItem, ok := ctrlMap[currentValueItem.Controller]
+	for _, currentFieldValueItem := range originalRoutes {
+		currentItem, ok := ctrlMap[currentFieldValueItem.Controller]
 		if !ok {
 			continue
 		}
-		web.Router(currentValueItem.Path, currentItem, currentValueItem.Mapping)
+		web.Router(currentFieldValueItem.Path, currentItem, currentFieldValueItem.Mapping)
 	}
 
 	// 扩展路由：演示前端 GB28281List 页面调用（legacy 545 条原始路由之外新增契约）。

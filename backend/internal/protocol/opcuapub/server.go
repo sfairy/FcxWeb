@@ -48,28 +48,28 @@ func (currentPublishNode *publishNode) readCurrentValue() any {
 // readCurrentDataValue 返回当前值及其数据字符串形式：数值走 strconv，
 // 其它类型走 %v 格式化。
 func (currentPublishNode *publishNode) readCurrentDataValue() (any, string) {
-	currentValue := currentPublishNode.readCurrentValue()
-	switch currentCurrentValue := currentValue.(type) {
+	currentFieldValue := currentPublishNode.readCurrentValue()
+	switch currentCurrentValue := currentFieldValue.(type) {
 	case nil:
 		return nil, ""
 	case float64:
-		return currentValue, strconv.FormatFloat(currentCurrentValue, 'g', -1, 64)
+		return currentFieldValue, strconv.FormatFloat(currentCurrentValue, 'g', -1, 64)
 	case float32:
-		return currentValue, strconv.FormatFloat(float64(currentCurrentValue), 'g', -1, 32)
+		return currentFieldValue, strconv.FormatFloat(float64(currentCurrentValue), 'g', -1, 32)
 	case int64:
-		return currentValue, strconv.FormatInt(currentCurrentValue, 10)
+		return currentFieldValue, strconv.FormatInt(currentCurrentValue, 10)
 	case int:
-		return currentValue, strconv.Itoa(currentCurrentValue)
+		return currentFieldValue, strconv.Itoa(currentCurrentValue)
 	case uint64:
-		return currentValue, strconv.FormatUint(currentCurrentValue, 10)
+		return currentFieldValue, strconv.FormatUint(currentCurrentValue, 10)
 	case bool:
-		return currentValue, strconv.FormatBool(currentCurrentValue)
+		return currentFieldValue, strconv.FormatBool(currentCurrentValue)
 	case string:
-		return currentValue, currentCurrentValue
+		return currentFieldValue, currentCurrentValue
 	case time.Time:
-		return currentValue, currentCurrentValue.Format(time.RFC3339Nano)
+		return currentFieldValue, currentCurrentValue.Format(time.RFC3339Nano)
 	default:
-		return currentValue, ""
+		return currentFieldValue, ""
 	}
 }
 
@@ -129,8 +129,8 @@ func buildServer() string {
 }
 
 // castValue 把任意值断言为目标数据类型值。
-func castValue(valueItem any, dataType string) (any, bool) {
-	return normalizeOPCUAInput(valueItem, dataType)
+func castValue(rawFieldValue any, dataType string) (any, bool) {
+	return normalizeOPCUAInput(rawFieldValue, dataType)
 }
 
 // fileExists 判断文件存在。
@@ -312,14 +312,14 @@ func mapIec104DataType(dataType string) string { return mapDefaultDataType(dataT
 func mapIec61850DataType(dataType string) string { return mapDefaultDataType(dataType) }
 
 // mapInitialValueForPublishData 发布数据初值映射。
-func mapInitialValueForPublishData(textValue, dataType string) any {
-	publishValue, _ := normalizeOPCUAInput(textValue, dataType)
+func mapInitialValueForPublishData(textContent, dataType string) any {
+	publishValue, _ := normalizeOPCUAInput(textContent, dataType)
 	return publishValue
 }
 
 // mapInitialValueWithFins FINS 初值映射。
-func mapInitialValueWithFins(textValue string) any {
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+func mapInitialValueWithFins(textContent string) any {
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	return number
 }
 
@@ -342,67 +342,67 @@ func mapSnmpDataType(dataType string) string { return mapDefaultDataType(dataTyp
 func mapVirtualDataType(dataType string) string { return mapDefaultDataType(dataType) }
 
 // normalizeOPCUAInput 把输入值归一化到目标类型。
-func normalizeOPCUAInput(valueItem any, dataType string) (any, bool) {
-	textValue := anyToString(valueItem)
+func normalizeOPCUAInput(rawFieldValue any, dataType string) (any, bool) {
+	textContent := anyToString(rawFieldValue)
 	switch mapDefaultDataType(dataType) {
 	case "Boolean":
-		booleanFlag, err := parseBool(textValue)
+		booleanFlag, err := parseBool(textContent)
 		return booleanFlag, err == nil
 	case "SByte":
-		payloadBuffer, err := parseSByte(textValue)
-		return payloadBuffer, err == nil
+		payloadBytes, err := parseSByte(textContent)
+		return payloadBytes, err == nil
 	case "Int16":
-		numberValue, err := parseInt16(textValue)
+		numberValue, err := parseInt16(textContent)
 		return numberValue, err == nil
 	case "UInt16":
-		currentNumberValue, err := parseUInt16(textValue)
+		currentNumberValue, err := parseUInt16(textContent)
 		return currentNumberValue, err == nil
 	case "Int32":
-		previousNumberValue, err := parseInt32(textValue)
+		previousNumberValue, err := parseInt32(textContent)
 		return previousNumberValue, err == nil
 	case "UInt32":
-		nextNumberValue, err := parseUInt32(textValue)
+		nextNumberValue, err := parseUInt32(textContent)
 		return nextNumberValue, err == nil
 	case "Int64":
-		selectedNumberValue, err := parseInt64(textValue)
+		selectedNumberValue, err := parseInt64(textContent)
 		return selectedNumberValue, err == nil
 	case "UInt64":
-		parsedNumberValue, err := parseUInt64(textValue)
+		parsedNumberValue, err := parseUInt64(textContent)
 		return parsedNumberValue, err == nil
 	case "Float":
-		inputValue, err := parseFloat32(textValue)
+		inputValue, err := parseFloat32(textContent)
 		return inputValue, err == nil
 	case "Double":
-		currentInputValue, err := parseFloat64(textValue)
+		currentInputValue, err := parseFloat64(textContent)
 		return currentInputValue, err == nil
 	case "String":
-		return textValue, true
+		return textContent, true
 	case "DateTime":
-		previousInputValue, err := parseDateTime(textValue)
+		previousInputValue, err := parseDateTime(textContent)
 		return previousInputValue, err == nil
 	}
-	return textValue, true
+	return textContent, true
 }
 
 // anyToString 任意值转字符串。
-func anyToString(valueItem any) string {
-	switch currentValueItem := valueItem.(type) {
+func anyToString(rawFieldValue any) string {
+	switch currentFieldValueItem := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case string:
-		return currentValueItem
+		return currentFieldValueItem
 	case float64:
-		return strconv.FormatFloat(currentValueItem, 'g', -1, 64)
+		return strconv.FormatFloat(currentFieldValueItem, 'g', -1, 64)
 	case int:
-		return strconv.Itoa(currentValueItem)
+		return strconv.Itoa(currentFieldValueItem)
 	case int64:
-		return strconv.FormatInt(currentValueItem, 10)
+		return strconv.FormatInt(currentFieldValueItem, 10)
 	case uint64:
-		return strconv.FormatUint(currentValueItem, 10)
+		return strconv.FormatUint(currentFieldValueItem, 10)
 	case bool:
-		return strconv.FormatBool(currentValueItem)
+		return strconv.FormatBool(currentFieldValueItem)
 	}
-	return fmt.Sprintf("%v", valueItem)
+	return fmt.Sprintf("%v", rawFieldValue)
 }
 
 // normalizeSecurityOption 归一化安全选项（无 uasc：仅支持 None）。
@@ -414,29 +414,29 @@ func normalizeSecurityOption(mode string) string {
 }
 
 // normalizeWrittenValue 归一化写入值到节点类型。
-func normalizeWrittenValue(node *publishNode, valueItem any) any {
+func normalizeWrittenValue(node *publishNode, rawFieldValue any) any {
 	if node == nil {
-		return valueItem
+		return rawFieldValue
 	}
-	writtenValue, _ := normalizeOPCUAInput(valueItem, node.dataType)
+	writtenValue, _ := normalizeOPCUAInput(rawFieldValue, node.dataType)
 	return writtenValue
 }
 
 // numericAsFloat64 数值转 float64。
-func numericAsFloat64(valueItem any) float64 {
-	number, _ := strconv.ParseFloat(anyToString(valueItem), 64)
+func numericAsFloat64(rawFieldValue any) float64 {
+	number, _ := strconv.ParseFloat(anyToString(rawFieldValue), 64)
 	return number
 }
 
 // numericAsInt64 数值转 int64。
-func numericAsInt64(valueItem any) int64 {
-	number, _ := strconv.ParseFloat(anyToString(valueItem), 64)
+func numericAsInt64(rawFieldValue any) int64 {
+	number, _ := strconv.ParseFloat(anyToString(rawFieldValue), 64)
 	return int64(number)
 }
 
 // numericAsUint64 数值转 uint64。
-func numericAsUint64(valueItem any) uint64 {
-	number, _ := strconv.ParseFloat(anyToString(valueItem), 64)
+func numericAsUint64(rawFieldValue any) uint64 {
+	number, _ := strconv.ParseFloat(anyToString(rawFieldValue), 64)
 	return floatAsUint64(number)
 }
 
@@ -475,15 +475,15 @@ func parseBool(text string) (bool, error) {
 }
 
 // parseBoolInput 解析布尔输入（失败按 false）。
-func parseBoolInput(valueItem any) bool {
-	booleanFlag, _ := parseBool(anyToString(valueItem))
+func parseBoolInput(rawFieldValue any) bool {
+	booleanFlag, _ := parseBool(anyToString(rawFieldValue))
 	return booleanFlag
 }
 
 // parseByte 解析单字节。
 func parseByte(text string) (int16, error) {
-	valueItem, err := signedRange(text, math.MinInt8, math.MaxInt8)
-	return int16(valueItem), err
+	rawFieldValue, err := signedRange(text, math.MinInt8, math.MaxInt8)
+	return int16(rawFieldValue), err
 }
 
 // parseDateTime 解析日期时间（RFC3339 或常见日期格式）。
@@ -510,14 +510,14 @@ func parseFloat64(text string) (float64, error) {
 
 // parseInt16 解析 16 位有符号。
 func parseInt16(text string) (int16, error) {
-	valueItem, err := signedRange(text, math.MinInt16, math.MaxInt16)
-	return int16(valueItem), err
+	rawFieldValue, err := signedRange(text, math.MinInt16, math.MaxInt16)
+	return int16(rawFieldValue), err
 }
 
 // parseInt32 解析 32 位有符号。
 func parseInt32(text string) (int32, error) {
-	valueItem, err := signedRange(text, math.MinInt32, math.MaxInt32)
-	return int32(valueItem), err
+	rawFieldValue, err := signedRange(text, math.MinInt32, math.MaxInt32)
+	return int32(rawFieldValue), err
 }
 
 // parseInt64 解析 64 位有符号。
@@ -532,8 +532,8 @@ func parsePublishedDateTime(text string) (time.Time, error) {
 
 // parseSByte 解析 8 位有符号。
 func parseSByte(text string) (int16, error) {
-	valueItem, err := signedRange(text, math.MinInt8, math.MaxInt8)
-	return int16(valueItem), err
+	rawFieldValue, err := signedRange(text, math.MinInt8, math.MaxInt8)
+	return int16(rawFieldValue), err
 }
 
 // parseUInt16 解析 16 位无符号。
@@ -617,11 +617,11 @@ func unsignedMaximum(dataType string) float64 {
 }
 
 // updatePublishedNodeValue 更新发布节点值与时间戳。
-func updatePublishedNodeValue(node *publishNode, textValue, dataType string) {
+func updatePublishedNodeValue(node *publishNode, textContent, dataType string) {
 	if node == nil {
 		return
 	}
-	nodeValue, _ := normalizeOPCUAInput(textValue, dataType)
+	nodeValue, _ := normalizeOPCUAInput(textContent, dataType)
 	node.mu.Lock()
 	node.nodeValue = nodeValue
 	node.ts = time.Now()
@@ -629,11 +629,11 @@ func updatePublishedNodeValue(node *publishNode, textValue, dataType string) {
 }
 
 // writePublishedNodeValue 写入发布节点值（同步实时总线）。
-func writePublishedNodeValue(node *publishNode, valueItem any) error {
+func writePublishedNodeValue(node *publishNode, rawFieldValue any) error {
 	if node == nil {
 		return fmt.Errorf("opcuapub: node closed")
 	}
-	nodeValue := normalizeWrittenValue(node, valueItem)
+	nodeValue := normalizeWrittenValue(node, rawFieldValue)
 	node.mu.Lock()
 	node.nodeValue = nodeValue
 	node.ts = time.Now()

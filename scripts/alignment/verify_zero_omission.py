@@ -98,7 +98,9 @@ def main() -> int:
     ui_routes = load_json(ROOT / "frontend/src/config/UiRoutes.json")
     route_paths = {str(i.get("routePath") or "") for i in ui_routes} | {str(i.get("path") or "") for i in ui_routes}
     missing_routes = [p for p in demo_routes.get("uniquePaths", []) if p not in route_paths]
-    router_src = (ROOT / "frontend/src/router/routes/index.ts").read_text(encoding="utf-8")
+    router_src = "\n".join(
+        p.read_text(encoding="utf-8") for p in sorted((ROOT / "frontend/src/router/routes").rglob("*.ts"))
+    )
     missing_router_literals = [p for p in demo_routes.get("uniquePaths", []) if p == "/" or f'"{p}"' not in router_src]
     gate.check("route-coverage", not missing_routes, {"demo": len(demo_routes.get("uniquePaths", [])), "missing": missing_routes[:20]})
     gate.check("router-literals", len(missing_router_literals) <= 2, {"missing": missing_router_literals[:20]})

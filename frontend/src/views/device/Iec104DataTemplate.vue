@@ -124,8 +124,8 @@ function GetTempleteList() {
 }
 function AddScript() {
   var componentInstanceSecondary = __state;
-  __state.PlanForm.validateFields(function (currentValue?: DynamicValue) {
-    if (!currentValue) {
+  __state.PlanForm.validateFields(function (currentFieldValue?: DynamicValue) {
+    if (!currentFieldValue) {
       var templeteNameRecord: Record<string, DynamicValue> = {
         TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
         TempleteDes: componentInstanceSecondary.PlanForm.getFieldValue("TempleteDes"),

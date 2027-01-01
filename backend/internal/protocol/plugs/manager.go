@@ -98,7 +98,7 @@ func (manager *PluginManager) loadRegistry() {
 // saveRegistry 将注册表写回插件目录。
 func (manager *PluginManager) saveRegistry() error {
 	manager.mu.Lock()
-	payloadBuffer, err := json.MarshalIndent(manager.registry, "", "  ")
+	payloadBytes, err := json.MarshalIndent(manager.registry, "", "  ")
 	manager.mu.Unlock()
 	if err != nil {
 		return err
@@ -107,7 +107,7 @@ func (manager *PluginManager) saveRegistry() error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(path, payloadBuffer, 0o644)
+	return os.WriteFile(path, payloadBytes, 0o644)
 }
 
 // resolveFile 将相对名解析为插件目录下的绝对路径。
@@ -296,13 +296,13 @@ func (manager *PluginManager) Tick() int {
 	manager.lastTick = time.Now()
 	manager.mu.Unlock()
 
-	operationSucceeded := 0
+	operationOK := 0
 	for _, host := range hosts {
 		if err := host.step().Err; err == nil {
-			operationSucceeded++
+			operationOK++
 		}
 	}
-	return operationSucceeded
+	return operationOK
 }
 
 // startHost 启动一个插件宿主。

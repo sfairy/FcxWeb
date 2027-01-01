@@ -24,8 +24,8 @@ func (AlarmNoticeController *AlarmNoticeController) UpdateAlarmNoticeParams() {
 
 // SendDingDingMessageTest 钉钉测试消息（委托 task/alarm）。
 func SendDingDingMessageTest() {
-	operationSucceeded, _ := alarm.SendDingDingMessage("ISM 测试", map[string]string{"content": "这是一条来自 ISM 平台的钉钉测试消息。"}, nil)
-	if !operationSucceeded {
+	operationOK, _ := alarm.SendDingDingMessage("ISM 测试", map[string]string{"content": "这是一条来自 ISM 平台的钉钉测试消息。"}, nil)
+	if !operationOK {
 		logf("钉钉测试发送失败")
 	}
 }

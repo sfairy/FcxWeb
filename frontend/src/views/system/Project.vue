@@ -203,7 +203,7 @@ defineOptions({ name: "Project" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue: DynamicValue = md5;
-var textValue = "updatable";
+var textPayload = "updatable";
 const ProjectLayout = ProjectLayoutComponent;
 const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
@@ -231,14 +231,14 @@ const projects = __ref(undefined);
 const SystemDynamicUrl = __computed(function () {
   return __state.$store.state.setting.SystemDynamicUrl;
 });
-function getI18nUserName(currentValue) {
+function getI18nUserName(currentFieldValue) {
   var itemRecord: Record<string, DynamicValue> = {
     "超级管理员": "project.SuperAdmin",
     "超級管理員": "project.SuperAdmin",
     "Super Administrator": "project.SuperAdmin",
     "Super Admin": "project.SuperAdmin"
   };
-  return itemRecord[currentValue] ? __state.$t(itemRecord[currentValue]) : currentValue;
+  return itemRecord[currentFieldValue] ? __state.$t(itemRecord[currentFieldValue]) : currentFieldValue;
 }
 function openAddProject() {
   var componentInstance = __state;
@@ -320,12 +320,12 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
       __state.exportingProject = true;
       __message.loading({
         content: "Loading...",
-        key: textValue,
+        key: textPayload,
         duration: 0
       });
       projectApi.exportProject(uuidRecord).then(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
         var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(responseSecondary?: DynamicValue) {
-          var localValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
+          var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
           return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
             for (;;) switch (prevValue.prev = prevValue.next) {
               case 0:
@@ -336,23 +336,23 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
                 return prevValue.next = 3, responseSecondary.data.text();
               case 3:
                 localValue = prevValue.sent;
-                currentValueSecondary = {};
+                currentFieldValueSecondary = {};
                 try {
-                  currentValueSecondary = JSON.parse(localValue);
-                } catch (currentValueSenary: DynamicValue) {
-                  currentValueSecondary = {};
+                  currentFieldValueSecondary = JSON.parse(localValue);
+                } catch (currentFieldValueSenary: DynamicValue) {
+                  currentFieldValueSecondary = {};
                 }
-                return -10 === currentValueSecondary.code ? __message.error({
+                return -10 === currentFieldValueSecondary.code ? __message.error({
                   content: componentInstanceQuaternary.$t("project.ExportPasswordError"),
-                  key: textValue,
+                  key: textPayload,
                   duration: 3
                 }) : __message.error({
                   content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
-                  key: textValue,
+                  key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
               case 8:
-                if ((currentValueTertiary = new Blob([responseSecondary.data], {
+                if ((currentFieldValueTertiary = new Blob([responseSecondary.data], {
                   type: "application/octet-stream"
                 })).size !== 0) {
                   prevValue.next = 12;
@@ -360,21 +360,21 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
                 }
                 return __message.error({
                   content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
-                  key: textValue,
+                  key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
               case 12:
-                currentValueQuaternary = window.URL.createObjectURL(currentValueTertiary);
-                (currentValueQuinary = document.createElement("a")).href = currentValueQuaternary;
-                currentValueQuinary.download = "".concat(exportProjectItemValue.name || "project", ".proj");
-                document.body.appendChild(currentValueQuinary);
-                currentValueQuinary.click();
-                document.body.removeChild(currentValueQuinary);
-                window.URL.revokeObjectURL(currentValueQuaternary);
+                currentFieldValueQuaternary = window.URL.createObjectURL(currentFieldValueTertiary);
+                (currentFieldValueQuinary = document.createElement("a")).href = currentFieldValueQuaternary;
+                currentFieldValueQuinary.download = "".concat(exportProjectItemValue.name || "project", ".proj");
+                document.body.appendChild(currentFieldValueQuinary);
+                currentFieldValueQuinary.click();
+                document.body.removeChild(currentFieldValueQuinary);
+                window.URL.revokeObjectURL(currentFieldValueQuaternary);
                 componentInstanceQuaternary.exportVisible = false;
                 __message.success({
                   content: componentInstanceQuaternary.$t("project.ExportProject") + " success",
-                  key: textValue,
+                  key: textPayload,
                   duration: 3
                 });
               case 22:
@@ -389,7 +389,7 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
       }()).catch(function () {
         __message.error({
           content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
-          key: textValue,
+          key: textPayload,
           duration: 3
         });
       }).finally(function () {
@@ -407,7 +407,7 @@ function delProject(resultValue, recordData) {
     onOk: function () {
       __message.loading({
         content: "Loading...",
-        loadingKey: textValue,
+        loadingKey: textPayload,
         duration: 0
       });
       var uuidRecordSecondary: Record<string, DynamicValue> = {

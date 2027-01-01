@@ -156,32 +156,32 @@ const modelOptions = __ref(undefined);
 function load() {
   var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentValue: DynamicValue, currentValueSecondary: DynamicValue;
+    var localValue: DynamicValue, currentFieldValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return componentInstance.loading = true, componentInstance.errorMsg = "", prevValue.prev = 2, prevValue.next = 5, aiApi.getAiConfig({});
         case 5:
-          if (localValue = prevValue.sent, !(currentValue = localValue && localValue.data ? localValue.data : localValue).code || currentValue.code === 0) {
+          if (localValue = prevValue.sent, !(currentFieldValue = localValue && localValue.data ? localValue.data : localValue).code || currentFieldValue.code === 0) {
             prevValue.next = 10;
             break;
           }
-          return componentInstance.errorMsg = currentValue.msg || "读取配置失败", prevValue.abrupt("return");
+          return componentInstance.errorMsg = currentFieldValue.msg || "读取配置失败", prevValue.abrupt("return");
         case 10:
-          currentValueSecondary = currentValue.result || {};
-          componentInstance.form.enabled = false !== currentValueSecondary.enabled;
-          componentInstance.form.apiKey = currentValueSecondary.apiKey || "";
-          componentInstance.form.baseUrl = currentValueSecondary.baseUrl || "";
-          componentInstance.form.model = currentValueSecondary.model || "";
-          componentInstance.form.mcpEnabled = true === currentValueSecondary.mcpEnabled;
-          componentInstance.form.mcpUrl = currentValueSecondary.mcpUrl || "";
-          componentInstance.form.mcpApiKey = currentValueSecondary.mcpApiKey || "";
-          componentInstance.form.mcpToolName = currentValueSecondary.mcpToolName || "";
-          componentInstance.form.mcpToolArgs = currentValueSecondary.mcpToolArgs || "{}";
-          componentInstance.form.timeoutSeconds = currentValueSecondary.timeoutSeconds || 120;
-          componentInstance.form.helpPromptBudget = currentValueSecondary.helpPromptBudget || 0;
-          componentInstance.apiKeyConfigured = true === currentValueSecondary.apiKeyConfigured;
-          componentInstance.modelOptions = componentInstance.builtinModelOptions(currentValueSecondary.model);
+          currentFieldValueSecondary = currentFieldValue.result || {};
+          componentInstance.form.enabled = false !== currentFieldValueSecondary.enabled;
+          componentInstance.form.apiKey = currentFieldValueSecondary.apiKey || "";
+          componentInstance.form.baseUrl = currentFieldValueSecondary.baseUrl || "";
+          componentInstance.form.model = currentFieldValueSecondary.model || "";
+          componentInstance.form.mcpEnabled = true === currentFieldValueSecondary.mcpEnabled;
+          componentInstance.form.mcpUrl = currentFieldValueSecondary.mcpUrl || "";
+          componentInstance.form.mcpApiKey = currentFieldValueSecondary.mcpApiKey || "";
+          componentInstance.form.mcpToolName = currentFieldValueSecondary.mcpToolName || "";
+          componentInstance.form.mcpToolArgs = currentFieldValueSecondary.mcpToolArgs || "{}";
+          componentInstance.form.timeoutSeconds = currentFieldValueSecondary.timeoutSeconds || 120;
+          componentInstance.form.helpPromptBudget = currentFieldValueSecondary.helpPromptBudget || 0;
+          componentInstance.apiKeyConfigured = true === currentFieldValueSecondary.apiKeyConfigured;
+          componentInstance.modelOptions = componentInstance.builtinModelOptions(currentFieldValueSecondary.model);
           prevValue.next = 29;
           break;
         case 26:
@@ -200,23 +200,23 @@ function load() {
 function save() {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue, currentFieldValueSenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           if (componentInstanceSecondary.form.model) {
-            iteratorState.next = 3;
+            loopCursor.next = 3;
             break;
           }
-          return componentInstanceSecondary.errorMsg = "请先获取模型列表并选择模型", iteratorState.abrupt("return");
+          return componentInstanceSecondary.errorMsg = "请先获取模型列表并选择模型", loopCursor.abrupt("return");
         case 3:
-          if ((currentValueTertiary = Number(componentInstanceSecondary.form.helpPromptBudget) || 0) === 0 || !(currentValueTertiary < 2000 || currentValueTertiary > 200000)) {
-            iteratorState.next = 7;
+          if ((currentFieldValueTertiary = Number(componentInstanceSecondary.form.helpPromptBudget) || 0) === 0 || !(currentFieldValueTertiary < 2000 || currentFieldValueTertiary > 200000)) {
+            loopCursor.next = 7;
             break;
           }
-          return componentInstanceSecondary.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", iteratorState.abrupt("return");
+          return componentInstanceSecondary.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", loopCursor.abrupt("return");
         case 7:
-          return componentInstanceSecondary.saving = true, componentInstanceSecondary.errorMsg = "", iteratorState.prev = 9, iteratorState.next = 12, aiApi.saveAiConfig({
+          return componentInstanceSecondary.saving = true, componentInstanceSecondary.errorMsg = "", loopCursor.prev = 9, loopCursor.next = 12, aiApi.saveAiConfig({
             enabled: componentInstanceSecondary.form.enabled,
             apiKey: componentInstanceSecondary.form.apiKey,
             baseUrl: componentInstanceSecondary.form.baseUrl,
@@ -227,32 +227,32 @@ function save() {
             mcpToolName: componentInstanceSecondary.form.mcpToolName,
             mcpToolArgs: componentInstanceSecondary.form.mcpToolArgs,
             timeoutSeconds: componentInstanceSecondary.form.timeoutSeconds,
-            helpPromptBudget: currentValueTertiary
+            helpPromptBudget: currentFieldValueTertiary
           });
         case 12:
-          if (currentValueQuaternary = iteratorState.sent, !(currentValueQuinary = currentValueQuaternary && currentValueQuaternary.data ? currentValueQuaternary.data : currentValueQuaternary).code || currentValueQuinary.code === 0) {
-            iteratorState.next = 18;
+          if (currentFieldValueQuaternary = loopCursor.sent, !(currentFieldValueQuinary = currentFieldValueQuaternary && currentFieldValueQuaternary.data ? currentFieldValueQuaternary.data : currentFieldValueQuaternary).code || currentFieldValueQuinary.code === 0) {
+            loopCursor.next = 18;
             break;
           }
-          componentInstanceSecondary.errorMsg = currentValueQuinary.msg || "保存失败";
-          iteratorState.next = 23;
+          componentInstanceSecondary.errorMsg = currentFieldValueQuinary.msg || "保存失败";
+          loopCursor.next = 23;
           break;
         case 18:
-          return __message.success("AI 配置已保存"), currentValueSenary = componentInstanceSecondary.modelOptions.slice(), iteratorState.next = 22, componentInstanceSecondary.load();
+          return __message.success("AI 配置已保存"), currentFieldValueSenary = componentInstanceSecondary.modelOptions.slice(), loopCursor.next = 22, componentInstanceSecondary.load();
         case 22:
-          componentInstanceSecondary.modelOptions = currentValueSenary;
+          componentInstanceSecondary.modelOptions = currentFieldValueSenary;
         case 23:
-          iteratorState.next = 28;
+          loopCursor.next = 28;
           break;
         case 25:
-          iteratorState.prev = 25;
-          iteratorState.t0 = iteratorState.catch(9);
-          componentInstanceSecondary.errorMsg = "保存失败：" + (iteratorState.t0 && iteratorState.t0.message ? iteratorState.t0.message : iteratorState.t0);
+          loopCursor.prev = 25;
+          loopCursor.t0 = loopCursor.catch(9);
+          componentInstanceSecondary.errorMsg = "保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
         case 28:
-          return iteratorState.prev = 28, componentInstanceSecondary.saving = false, iteratorState.finish(28);
+          return loopCursor.prev = 28, componentInstanceSecondary.saving = false, loopCursor.finish(28);
         case 31:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[9, 25, 28, 31]]);
   }))();
@@ -260,35 +260,35 @@ function save() {
 function fetchModels() {
   var componentInstanceTertiary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueSeptenary: DynamicValue, currentFieldValueOctonary: DynamicValue, currentFieldValueNonary: DynamicValue, currentFieldValueDenary: DynamicValue, currentFieldValueAuxiliary: DynamicValue, currentFieldValueAlternate: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return componentInstanceTertiary.modelLoading = true, componentInstanceTertiary.modelError = "", currentValueSeptenary = componentInstanceTertiary.form.baseUrl, currentValueOctonary = componentInstanceTertiary.form.apiKey, iteratorStateSecondary.prev = 4, iteratorStateSecondary.next = 7, aiApi.getAiModels({
-            baseUrl: currentValueSeptenary,
-            apiKey: currentValueOctonary,
+          return componentInstanceTertiary.modelLoading = true, componentInstanceTertiary.modelError = "", currentFieldValueSeptenary = componentInstanceTertiary.form.baseUrl, currentFieldValueOctonary = componentInstanceTertiary.form.apiKey, loopCursorSecondary.prev = 4, loopCursorSecondary.next = 7, aiApi.getAiModels({
+            baseUrl: currentFieldValueSeptenary,
+            apiKey: currentFieldValueOctonary,
             timeoutSeconds: componentInstanceTertiary.form.timeoutSeconds
           });
         case 7:
-          if (currentValueNonary = iteratorStateSecondary.sent, currentValueSeptenary === componentInstanceTertiary.form.baseUrl && currentValueOctonary === componentInstanceTertiary.form.apiKey) {
-            iteratorStateSecondary.next = 10;
+          if (currentFieldValueNonary = loopCursorSecondary.sent, currentFieldValueSeptenary === componentInstanceTertiary.form.baseUrl && currentFieldValueOctonary === componentInstanceTertiary.form.apiKey) {
+            loopCursorSecondary.next = 10;
             break;
           }
           throw new Error("接口地址或 API Key 已变化，请重新获取模型列表");
         case 10:
-          if (!(currentValueDenary = currentValueNonary && currentValueNonary.data ? currentValueNonary.data : currentValueNonary).code || currentValueDenary.code === 0) {
-            iteratorStateSecondary.next = 13;
+          if (!(currentFieldValueDenary = currentFieldValueNonary && currentFieldValueNonary.data ? currentFieldValueNonary.data : currentFieldValueNonary).code || currentFieldValueDenary.code === 0) {
+            loopCursorSecondary.next = 13;
             break;
           }
-          throw new Error(currentValueDenary.msg || "获取模型列表失败");
+          throw new Error(currentFieldValueDenary.msg || "获取模型列表失败");
         case 13:
-          if ((currentValueAuxiliary = Array.isArray(currentValueDenary.result) ? currentValueDenary.result : []).length) {
-            iteratorStateSecondary.next = 16;
+          if ((currentFieldValueAuxiliary = Array.isArray(currentFieldValueDenary.result) ? currentFieldValueDenary.result : []).length) {
+            loopCursorSecondary.next = 16;
             break;
           }
           throw new Error("服务商没有返回可用模型");
         case 16:
-          currentValueAlternate = currentValueAuxiliary.filter(function (entryItem?: DynamicValue) {
+          currentFieldValueAlternate = currentFieldValueAuxiliary.filter(function (entryItem?: DynamicValue) {
             return entryItem && entryItem.id;
           }).map(function (entryItemSecondary?: DynamicValue) {
             var selectedValue = entryItemSecondary.name || entryItemSecondary.id;
@@ -298,22 +298,22 @@ function fetchModels() {
               label: selectedValue === entryItemSecondary.id ? entryItemSecondary.id : selectedValue + " (" + entryItemSecondary.id + ")"
             };
           });
-          componentInstanceTertiary.form.model && !currentValueAlternate.some(function (entryItemTertiary?: DynamicValue) {
+          componentInstanceTertiary.form.model && !currentFieldValueAlternate.some(function (entryItemTertiary?: DynamicValue) {
             return entryItemTertiary.id === componentInstanceTertiary.form.model;
           }) && (componentInstanceTertiary.form.model = "", componentInstanceTertiary.modelError = "当前配置的模型不在服务商清单中，请重新选择");
-          componentInstanceTertiary.modelOptions = currentValueAlternate;
-          __message.success("已获取 " + currentValueAlternate.length + " 个模型");
-          iteratorStateSecondary.next = 25;
+          componentInstanceTertiary.modelOptions = currentFieldValueAlternate;
+          __message.success("已获取 " + currentFieldValueAlternate.length + " 个模型");
+          loopCursorSecondary.next = 25;
           break;
         case 22:
-          iteratorStateSecondary.prev = 22;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(4);
-          componentInstanceTertiary.modelError = iteratorStateSecondary.t0 && iteratorStateSecondary.t0.message ? iteratorStateSecondary.t0.message : String(iteratorStateSecondary.t0);
+          loopCursorSecondary.prev = 22;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(4);
+          componentInstanceTertiary.modelError = loopCursorSecondary.t0 && loopCursorSecondary.t0.message ? loopCursorSecondary.t0.message : String(loopCursorSecondary.t0);
         case 25:
-          return iteratorStateSecondary.prev = 25, componentInstanceTertiary.modelLoading = false, iteratorStateSecondary.finish(25);
+          return loopCursorSecondary.prev = 25, componentInstanceTertiary.modelLoading = false, loopCursorSecondary.finish(25);
         case 28:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[4, 22, 25, 28]]);
   }))();

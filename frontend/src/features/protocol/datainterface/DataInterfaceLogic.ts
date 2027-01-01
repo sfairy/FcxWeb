@@ -22,11 +22,11 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   function resolveValue(itemValue?: Value, _extraArg2?: Value, _extraArg3?: Value, _extraArg4?: Value, _extraArg5?: Value, _extraArg6?: Value, _extraArg7?: Value, _extraArg8?: Value) {
     return aResult.apply(__state, arguments as Value);
   }
-  var aResult: Value = runTask(getTaskRuntime().mark(function resolveValueQuinary(currentValue?: Value) {
+  var aResult: Value = runTask(getTaskRuntime().mark(function resolveValueQuinary(currentFieldValue?: Value) {
     return getTaskRuntime().wrap(function (prevValue?: Value) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return prevValue.abrupt("return", request.request(routes.ADDINTERFACEDATA, request.httpMethods.POST, currentValue));
+          return prevValue.abrupt("return", request.request(routes.ADDINTERFACEDATA, request.httpMethods.POST, currentFieldValue));
         case 1:
         case "end":
           return prevValue.stop();
@@ -37,13 +37,13 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     return aResultSecondary.apply(__state, arguments as Value);
   }
   var aResultSecondary: Value = runTask(getTaskRuntime().mark(function resolveValueSenary(entryValue?: Value) {
-    return getTaskRuntime().wrap(function (iteratorState?: Value) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    return getTaskRuntime().wrap(function (loopCursor?: Value) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return iteratorState.abrupt("return", request.request(routes.DELINTERFACEDATA, request.httpMethods.POST, entryValue));
+          return loopCursor.abrupt("return", request.request(routes.DELINTERFACEDATA, request.httpMethods.POST, entryValue));
         case 1:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSenary);
   }));
@@ -51,13 +51,13 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     return aResultTertiary.apply(__state, arguments as Value);
   }
   var aResultTertiary: Value = runTask(getTaskRuntime().mark(function resolveValueSeptenary(optionValue?: Value) {
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: Value) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return iteratorStateSecondary.abrupt("return", request.request(routes.EDITINTERFACEDATA, request.httpMethods.POST, optionValue));
+          return loopCursorSecondary.abrupt("return", request.request(routes.EDITINTERFACEDATA, request.httpMethods.POST, optionValue));
         case 1:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueSeptenary);
   }));
@@ -65,13 +65,13 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     return aResultQuaternary.apply(__state, arguments as Value);
   }
   var aResultQuaternary: Value = runTask(getTaskRuntime().mark(function resolveValueOctonary() {
-    return getTaskRuntime().wrap(function (iteratorStateTertiary?: Value) {
-      for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+    return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
+      for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
         case 0:
-          return iteratorStateTertiary.abrupt("return", request.request(routes.INTERFACEDATALIST, request.httpMethods.POST));
+          return loopCursorTertiary.abrupt("return", request.request(routes.INTERFACEDATALIST, request.httpMethods.POST));
         case 1:
         case "end":
-          return iteratorStateTertiary.stop();
+          return loopCursorTertiary.stop();
       }
     }, resolveValueOctonary);
   }));
@@ -344,7 +344,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
           });
           componentInstanceSeptenary.HeaderList = parsedDataSecondary.header;
           componentInstanceSeptenary.CookieList = parsedDataSecondary.cookie;
-        } catch (currentValueSecondary: Value) {
+        } catch (currentFieldValueSecondary: Value) {
           componentInstanceSeptenary.HeaderList = [];
           componentInstanceSeptenary.CookieList = [];
           componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -365,7 +365,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
               InterfaceAPIPushInterval: parsedDataTertiary.interval,
               InterfaceMqttSub: parsedDataTertiary.subject
             });
-          } catch (currentValueTertiary: Value) {
+          } catch (currentFieldValueTertiary: Value) {
             componentInstanceSeptenary.HeaderList = [];
             componentInstanceSeptenary.CookieList = [];
             componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -384,14 +384,14 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
                 InterfaceIEC104Addr: parsedDataQuaternary.addr.toString(),
                 InterfaceIEC104Port: parsedDataQuaternary.port.toString()
               });
-            } catch (currentValueQuaternary: Value) {} else {
+            } catch (currentFieldValueQuaternary: Value) {} else {
               if (componentInstanceSeptenary.InterfaceType == 5) try {
                 var parsedDataQuinary = JSON.parse(interfaceTypeValue.InterfaceContent);
                 componentInstanceSeptenary.PlanForm.setFieldsValue({
                   InterfaceModbusTcpAddr: parsedDataQuinary.addr.toString(),
                   InterfaceModbusTcpPort: parsedDataQuinary.port.toString()
                 });
-              } catch (currentValueQuinary: Value) {} else {
+              } catch (currentFieldValueQuinary: Value) {} else {
                 if (componentInstanceSeptenary.InterfaceType == 6) try {
                   var parsedDataSenary = JSON.parse(interfaceTypeValue.InterfaceContent);
                   componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -403,7 +403,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
                     SerialPortStopBit: parsedDataSenary.SerialPortStopBit,
                     SerialPortFlow: parsedDataSenary.SerialPortFlow
                   });
-                } catch (currentValueSenary: Value) {}
+                } catch (currentFieldValueSenary: Value) {}
               }
             }
           }

@@ -196,8 +196,8 @@ export function useOpsFlowManagerLogic(__emitDecl?: Value) {
   const endpointRouterFields = __computed(function () {
     if (!__state.selectedNodeIsEndpoint || !__state.nodeForm.routerForm || __state.nodeForm.routerForm.hide) return [];
     var routerFormValue = __state.nodeForm.routerForm,
-      itemListSecondary: Value[] = [];
-    return routerFormValue.from && routerFormValue.from.path && routerFormValue.from.path.name && itemListSecondary.push(routerFormValue.from.path), itemListSecondary;
+      secondaryUuidList: Value[] = [];
+    return routerFormValue.from && routerFormValue.from.path && routerFormValue.from.path.name && secondaryUuidList.push(routerFormValue.from.path), secondaryUuidList;
   });
   const nodePrimaryRefField = __computed(function () {
     return (__state.nodeForm.fields || []).find(function (entryItemSenary?: Value) {

@@ -241,9 +241,9 @@ func parseStringList(text string) []string {
 		}
 	}
 	text = strings.ReplaceAll(text, "，", ",")
-	for _, valueItem := range strings.Split(text, ",") {
-		if valueItem = strings.TrimSpace(valueItem); valueItem != "" {
-			valueList = append(valueList, valueItem)
+	for _, rawFieldValue := range strings.Split(text, ",") {
+		if rawFieldValue = strings.TrimSpace(rawFieldValue); rawFieldValue != "" {
+			valueList = append(valueList, rawFieldValue)
 		}
 	}
 	return uniqueStrings(valueList)

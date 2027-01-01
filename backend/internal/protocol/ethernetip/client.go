@@ -108,8 +108,8 @@ func TestDeviceConnection(addr string) error {
 }
 
 // TriggerRealDataType 触发实时数据类型值发布。
-func TriggerRealDataType(deviceUUID, pointUUID, textValue string, numeric float64) {
-	common.SetRealPoint(deviceUUID, pointUUID, textValue, numeric, common.QualityGood, time.Now(), true, eipGatherInterval)
+func TriggerRealDataType(deviceUUID, pointUUID, textContent string, numeric float64) {
+	common.SetRealPoint(deviceUUID, pointUUID, textContent, numeric, common.QualityGood, time.Now(), true, eipGatherInterval)
 }
 
 // ValidateDeviceConfig 校验 EtherNet/IP 设备配置。
@@ -126,8 +126,8 @@ func ValidateDeviceConfig(addr string, nodes []EthernetIPNode) error {
 }
 
 // appendEthernetIPReadResult 追加读结果到输出切片。
-func appendEthernetIPReadResult(out []string, tag, textValue string) []string {
-	return append(out, tag+"="+textValue)
+func appendEthernetIPReadResult(out []string, tag, textContent string) []string {
+	return append(out, tag+"="+textContent)
 }
 
 // collectEthernetIPResults 汇总本周期各节点读结果。
@@ -156,8 +156,8 @@ func ethernetIPBitFromUnsigned(count uint32, bit int) bool {
 }
 
 // ethernetIPBitValue 布尔转无符号位值（0/1）。
-func ethernetIPBitValue(operationSucceeded bool) uint32 {
-	if operationSucceeded {
+func ethernetIPBitValue(operationOK bool) uint32 {
+	if operationOK {
 		return 1
 	}
 	return 0
@@ -204,8 +204,8 @@ func ethernetIPReadValueString(currentEthernetIPSession *ethernetIPSession, tag 
 }
 
 // ethernetIPWriteValue 写入标签值。
-func ethernetIPWriteValue(currentEthernetIPSession *ethernetIPSession, tag, textValue string) error {
-	return currentEthernetIPSession.writeTag(tag, textValue)
+func ethernetIPWriteValue(currentEthernetIPSession *ethernetIPSession, tag, textContent string) error {
+	return currentEthernetIPSession.writeTag(tag, textContent)
 }
 
 // isEthernetIPChanClosed 判断关闭通道是否已有信号。
@@ -257,8 +257,8 @@ func newClient(addr string) *ethernetIPSession {
 }
 
 // normalizeEthernetIPAlarmValue 归一化报警值（解析失败按 0）。
-func normalizeEthernetIPAlarmValue(textValue string) float64 {
-	number, err := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+func normalizeEthernetIPAlarmValue(textContent string) float64 {
+	number, err := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	if err != nil {
 		return 0
 	}
@@ -295,8 +295,8 @@ func publishEthernetIPDeviceStatus(deviceUUID string, online bool, message strin
 }
 
 // queueEthernetIPDerivedData 派生数据写入实时总线。
-func queueEthernetIPDerivedData(deviceUUID, pointUUID, textValue string, numeric float64) {
-	common.SetRealPoint(deviceUUID, pointUUID, textValue, numeric, common.QualityGood, time.Now(), true, eipGatherInterval)
+func queueEthernetIPDerivedData(deviceUUID, pointUUID, textContent string, numeric float64) {
+	common.SetRealPoint(deviceUUID, pointUUID, textContent, numeric, common.QualityGood, time.Now(), true, eipGatherInterval)
 }
 
 // readEthernetIPBit 读单个位（读整字取位）。
@@ -457,11 +457,11 @@ func newSession(addr string) *ethernetIPSession {
 }
 
 // buildEIPRequest 组装 EIP 封装 + CIP 读写请求。
-func buildEIPRequest(service byte, path []byte, payloadBuffer []byte) []byte {
-	cip := make([]byte, 0, 2+len(path)+len(payloadBuffer))
+func buildEIPRequest(service byte, path []byte, payloadBytes []byte) []byte {
+	cip := make([]byte, 0, 2+len(path)+len(payloadBytes))
 	cip = append(cip, service, byte(len(path)/2))
 	cip = append(cip, path...)
-	cip = append(cip, payloadBuffer...)
+	cip = append(cip, payloadBytes...)
 	req := make([]byte, 0, eipHeaderLen+18+len(cip))
 	req = append(req, service|0x80, 0x00) // 请求路径短：服务在命令体内
 	req = append(req, 0x00, 0x00)
@@ -593,7 +593,7 @@ func (currentEthernetIPSession *ethernetIPSession) readTagLocked(tag string) (st
 }
 
 // writeTag 写入标签值：必须建立真实 CIP 连接后经协议写入，未连接返回错误。
-func (currentEthernetIPSession *ethernetIPSession) writeTag(tag, textValue string) error {
+func (currentEthernetIPSession *ethernetIPSession) writeTag(tag, textContent string) error {
 	if currentEthernetIPSession == nil {
 		return errEIPClosed
 	}
@@ -605,7 +605,7 @@ func (currentEthernetIPSession *ethernetIPSession) writeTag(tag, textValue strin
 	if currentEthernetIPSession.conn == nil || !currentEthernetIPSession.connected {
 		return errors.New("ethernetip: not connected")
 	}
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	tagData := make([]byte, 4)
 	binary.LittleEndian.PutUint32(tagData, uint32(int32(number)))
 	req := buildEIPRequest(cipCmdWrite, buildCIPSymbolPath(tag), tagData)
@@ -617,6 +617,6 @@ func (currentEthernetIPSession *ethernetIPSession) writeTag(tag, textValue strin
 	if currentEthernetIPSession.tags == nil {
 		currentEthernetIPSession.tags = map[string]string{}
 	}
-	currentEthernetIPSession.tags[tag] = strings.TrimSpace(textValue)
+	currentEthernetIPSession.tags[tag] = strings.TrimSpace(textContent)
 	return nil
 }

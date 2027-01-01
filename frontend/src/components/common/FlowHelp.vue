@@ -287,7 +287,7 @@ var delayRecord: Record<string, DynamicValue> = {
     US: "The input is not JSON, dataUuid/value is missing, or the point is not in the upstream selection.",
     HK: "輸入不是 JSON、缺少 dataUuid/value，或數據點不在上游選擇列表中。"
   }],
-  itemListSecondary: DynamicValue[] = [{
+  secondaryUuidList: DynamicValue[] = [{
     name: "deviceUuid / deviceName",
     type: "string",
     CN: "当前设备的 UUID 和名称。",
@@ -486,10 +486,10 @@ function fieldText(recordData, itemValue) {
   }
   return "label" === itemValue ? recordData.label || recordData.name : __state.plainHelpText(recordData.desc || "");
 }
-function categoryName(currentValue) {
-  var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
+function categoryName(currentFieldValue) {
+  var derivedListSecondary = "FlowManager.categories.".concat(currentFieldValue),
     $tValueSecondary = __state.$t(derivedListSecondary);
-  return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
+  return $tValueSecondary === derivedListSecondary ? currentFieldValue : $tValueSecondary;
 }
 function categoryColor(fieldValue) {
   return ({
@@ -520,7 +520,7 @@ function guideFor(recordItem) {
         description: entryItemQuinary[selectedValueSecondary]
       };
     }),
-    fields: itemListSecondary.map(function (entryItemSenary?: DynamicValue) {
+    fields: secondaryUuidList.map(function (entryItemSenary?: DynamicValue) {
       return {
         name: entryItemSenary.name,
         type: entryItemSenary.type,
@@ -730,7 +730,7 @@ keyword.value = "";
 __onMounted(function () {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
-    var localValue: DynamicValue, currentValueSecondary: DynamicValue;
+    var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
@@ -738,9 +738,9 @@ __onMounted(function () {
         case 2:
           localValue = prevValue.sent;
           componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
-          currentValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
+          currentFieldValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
           componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function (entryItemQuaternary?: DynamicValue) {
-            return entryItemQuaternary.type === currentValueSecondary;
+            return entryItemQuaternary.type === currentFieldValueSecondary;
           }) || componentInstanceSecondary.components[0] || null;
         case 6:
         case "end":

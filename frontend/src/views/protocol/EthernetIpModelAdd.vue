@@ -86,7 +86,7 @@ function submit(event, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg
         }
       }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
-    return function (itemValue?: DynamicValue, currentValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+    return function (itemValue?: DynamicValue, currentFieldValue?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
       return resolvedValue.apply(__state, arguments as DynamicValue);
     };
   }());

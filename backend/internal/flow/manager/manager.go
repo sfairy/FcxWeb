@@ -466,11 +466,11 @@ func (manager *Manager) DispatchAlarm(ctx context.Context, currentAlarmDispatch 
 	if pointKey == "" {
 		return nil
 	}
-	valueItem := currentAlarmDispatch.Value
+	rawFieldValue := currentAlarmDispatch.Value
 	if currentAlarmDispatch.Level > 0 {
-		valueItem = alarmLevelValue(currentAlarmDispatch.Level)
+		rawFieldValue = alarmLevelValue(currentAlarmDispatch.Level)
 	}
-	_, err := writer.Write(currentAlarmDispatch.DeviceKey, pointKey, valueItem)
+	_, err := writer.Write(currentAlarmDispatch.DeviceKey, pointKey, rawFieldValue)
 	return err
 }
 
@@ -608,11 +608,11 @@ func NewRecordingWriter(inner DeviceWriter, limit int) *RecordingWriter {
 }
 
 // record 记录一次写入。
-func (recordingWriter *RecordingWriter) record(deviceKey, pointKey, textValue string) {
+func (recordingWriter *RecordingWriter) record(deviceKey, pointKey, textContent string) {
 	recordingWriter.mu.Lock()
 	defer recordingWriter.mu.Unlock()
 	recordingWriter.writes = append(recordingWriter.writes, recordedWrite{
-		DeviceKey: deviceKey, PointKey: pointKey, Value: textValue, At: time.Now(),
+		DeviceKey: deviceKey, PointKey: pointKey, Value: textContent, At: time.Now(),
 	})
 	if len(recordingWriter.writes) > recordingWriter.limit {
 		recordingWriter.writes = recordingWriter.writes[len(recordingWriter.writes)-recordingWriter.limit:]
@@ -620,12 +620,12 @@ func (recordingWriter *RecordingWriter) record(deviceKey, pointKey, textValue st
 }
 
 // Write 写入设备（代理 + 录制）。
-func (recordingWriter *RecordingWriter) Write(deviceKey, pointKey, textValue string) (bool, error) {
-	recordingWriter.record(deviceKey, pointKey, textValue)
+func (recordingWriter *RecordingWriter) Write(deviceKey, pointKey, textContent string) (bool, error) {
+	recordingWriter.record(deviceKey, pointKey, textContent)
 	if recordingWriter.inner == nil {
 		return true, nil
 	}
-	return recordingWriter.inner.Write(deviceKey, pointKey, textValue)
+	return recordingWriter.inner.Write(deviceKey, pointKey, textContent)
 }
 
 // ReadCurrentValue 读取当前值（代理，无录制）。

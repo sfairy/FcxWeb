@@ -306,8 +306,8 @@ var (
 
 // sampleCPUPercent 两次采样差值计算 CPU 使用率（首次调用返回 0）。
 func sampleCPUPercent() float64 {
-	idle, total, operationSucceeded := readProcCpuJiffies()
-	if !operationSucceeded {
+	idle, total, operationOK := readProcCpuJiffies()
+	if !operationOK {
 		return 0
 	}
 	cpuSampleMu.Lock()
@@ -325,7 +325,7 @@ func sampleCPUPercent() float64 {
 }
 
 // readProcCpuJiffies 读取 /proc/stat 首行聚合 jiffies。
-func readProcCpuJiffies() (idle, total uint64, operationSucceeded bool) {
+func readProcCpuJiffies() (idle, total uint64, operationOK bool) {
 	content, err := os.ReadFile("/proc/stat")
 	if err != nil {
 		return 0, 0, false

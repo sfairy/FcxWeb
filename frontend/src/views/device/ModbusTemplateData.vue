@@ -221,17 +221,17 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueQ
     }
   }, resolveValueQuinary);
 }));
-function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+function resolveValueSecondary(currentFieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return aResultSecondary.apply(__state, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSenary(fieldValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-    for (;;) switch (iteratorState.prev = iteratorState.next) {
+  return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+    for (;;) switch (loopCursor.prev = loopCursor.next) {
       case 0:
-        return iteratorState.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHDEL, request.httpMethods.POST, fieldValue));
+        return loopCursor.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHDEL, request.httpMethods.POST, fieldValue));
       case 1:
       case "end":
-        return iteratorState.stop();
+        return loopCursor.stop();
     }
   }, resolveValueSenary);
 }));
@@ -239,13 +239,13 @@ function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicVal
   return aResultTertiary.apply(__state, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueSeptenary(dataValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-    for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+  return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+    for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
       case 0:
-        return iteratorStateSecondary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
+        return loopCursorSecondary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHEDIT, request.httpMethods.POST, dataValue));
       case 1:
       case "end":
-        return iteratorStateSecondary.stop();
+        return loopCursorSecondary.stop();
     }
   }, resolveValueSeptenary);
 }));
@@ -253,13 +253,13 @@ function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: Dynamic
   return aResultQuaternary.apply(__state, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runTask(getTaskRuntime().mark(function resolveValueOctonary(inputValue?: DynamicValue) {
-  return getTaskRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
-    for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+  return getTaskRuntime().wrap(function (loopCursorTertiary?: DynamicValue) {
+    for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
       case 0:
-        return iteratorStateTertiary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
+        return loopCursorTertiary.abrupt("return", request.request(routes.MODBUSTCPDATAPUSHLIST, request.httpMethods.POST, inputValue));
       case 1:
       case "end":
-        return iteratorStateTertiary.stop();
+        return loopCursorTertiary.stop();
     }
   }, resolveValueOctonary);
 }));
@@ -304,13 +304,13 @@ const selectedRows = __ref(undefined);
 function handleExport() {
   var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValueNonary() {
-    return getTaskRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
-      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+    return getTaskRuntime().wrap(function (loopCursorQuaternary?: DynamicValue) {
+      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
         case 0:
-          return iteratorStateQuaternary.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
+          return loopCursorQuaternary.next = 2, excelExportUtils.createExportDescriptor(componentInstance.registerGroupDataSource, componentInstance.json_fields_cn, componentInstance.exportName);
         case 2:
         case "end":
-          return iteratorStateQuaternary.stop();
+          return loopCursorQuaternary.stop();
       }
     }, resolveValueNonary);
   }))();
@@ -441,13 +441,13 @@ function AddNodeId() {
         Description: componentInstanceQuinary.RegisterForm.getFieldValue("NodeIDDec")
       };
       componentInstanceQuinary.RegisterVisible = false;
-      var currentValueSecondary = componentInstanceQuinary;
+      var currentFieldValueSecondary = componentInstanceQuinary;
       resolveValue(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        currentValueSecondary.messageShowLoad = false;
-        responseTertiary.data.code == 2002 ? (currentValueSecondary.NodeIdList(), __message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueSecondary.$t("dataModel.IEC104Model.IsErrorExist")) : __message.error(currentValueSecondary.$t("dataModel.saveFailed"));
+        currentFieldValueSecondary.messageShowLoad = false;
+        responseTertiary.data.code == 2002 ? (currentFieldValueSecondary.NodeIdList(), __message.success(currentFieldValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueSecondary.$t("dataModel.IEC104Model.IsErrorExist")) : __message.error(currentFieldValueSecondary.$t("dataModel.saveFailed"));
       }).catch(function () {
-        currentValueSecondary.messageShowLoad = false;
-        __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
+        currentFieldValueSecondary.messageShowLoad = false;
+        __message.error(currentFieldValueSecondary.$t("loginPage.serverError"), 3);
       });
     }
   });

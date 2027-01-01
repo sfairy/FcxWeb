@@ -50,13 +50,13 @@ func GetDeviceRealDataForProject(projectUUID, nodeID string) (common.PointValue,
 }
 
 // SetDeviceData 写入设备点位实时值（脚本下发）。
-func SetDeviceData(nodeID string, valueItem any) error {
-	return setDeviceData(realDataPointKeyOf(nodeID), valueItem)
+func SetDeviceData(nodeID string, rawFieldValue any) error {
+	return setDeviceData(realDataPointKeyOf(nodeID), rawFieldValue)
 }
 
 // SetDeviceDataForProject 项目作用域写入实时值。
-func SetDeviceDataForProject(projectUUID, nodeID string, valueItem any) error {
-	return setDeviceData(realDataPointKeyOf(projectUUID+"/"+nodeID), valueItem)
+func SetDeviceDataForProject(projectUUID, nodeID string, rawFieldValue any) error {
+	return setDeviceData(realDataPointKeyOf(projectUUID+"/"+nodeID), rawFieldValue)
 }
 
 // SaveDeviceData 保存设备点位到历史（强制落库）。
@@ -153,12 +153,12 @@ func bitGet(text string, bit int) (bool, error) {
 		return false, fmt.Errorf("脚本: 位号 %d 越界", bit)
 	}
 	var count int64
-	currentText := strings.TrimSpace(text)
-	if strings.EqualFold(currentText, "true") || currentText == "1" {
+	observedText := strings.TrimSpace(text)
+	if strings.EqualFold(observedText, "true") || observedText == "1" {
 		count = 1
-	} else if strings.EqualFold(currentText, "false") || currentText == "0" {
+	} else if strings.EqualFold(observedText, "false") || observedText == "0" {
 		count = 0
-	} else if number, err := strconv.ParseFloat(currentText, 64); err == nil {
+	} else if number, err := strconv.ParseFloat(observedText, 64); err == nil {
 		count = int64(number)
 	} else {
 		return false, fmt.Errorf("脚本: 值 %q 非数值", text)
@@ -209,8 +209,8 @@ func ExecCommand(cmd string) (string, error) {
 	if raw := strings.TrimSpace(os.Getenv("ISM_SCRIPT_EXEC_ALLOW")); raw != "" {
 		allow = nil
 		for _, commandItem := range strings.Split(raw, ",") {
-			if currentText := strings.TrimSpace(commandItem); currentText != "" {
-				allow = append(allow, filepath.Base(currentText))
+			if observedText := strings.TrimSpace(commandItem); observedText != "" {
+				allow = append(allow, filepath.Base(observedText))
 			}
 		}
 	}
@@ -382,8 +382,8 @@ func scopedScriptDeviceValue(lookupKey string) (string, error) {
 }
 
 // setDeviceData 实时值写入（下发）。
-func setDeviceData(lookupKey string, valueItem any) error {
-	common.SetRealPoint("", realDataPointKeyOf(lookupKey), fmt.Sprintf("%v", valueItem), 0, common.QualityGood, time.Now(), false, 0)
+func setDeviceData(lookupKey string, rawFieldValue any) error {
+	common.SetRealPoint("", realDataPointKeyOf(lookupKey), fmt.Sprintf("%v", rawFieldValue), 0, common.QualityGood, time.Now(), false, 0)
 	return nil
 }
 
@@ -458,15 +458,15 @@ func isRetryableRealDataUpdateError(err error) bool {
 }
 
 // publishControlNotice 发布控制通知（下发变更广播）。
-func publishControlNotice(lookupKey string, valueItem any) {
-	common.PublishControlNotice(lookupKey, fmt.Sprintf("%v", valueItem), "ism-script")
+func publishControlNotice(lookupKey string, rawFieldValue any) {
+	common.PublishControlNotice(lookupKey, fmt.Sprintf("%v", rawFieldValue), "ism-script")
 }
 
 // updateDeviceRealDataValue 更新设备实时值（带重试判定）。
-func updateDeviceRealDataValue(lookupKey string, valueItem any) error {
-	err := setDeviceData(lookupKey, valueItem)
+func updateDeviceRealDataValue(lookupKey string, rawFieldValue any) error {
+	err := setDeviceData(lookupKey, rawFieldValue)
 	if err != nil && isRetryableRealDataUpdateError(err) {
-		err = setDeviceData(lookupKey, valueItem)
+		err = setDeviceData(lookupKey, rawFieldValue)
 	}
 	return err
 }

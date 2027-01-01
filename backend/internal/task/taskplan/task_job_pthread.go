@@ -274,11 +274,11 @@ func setDeviceData() {
 			if point == "" {
 				point = it.PointUuid
 			}
-			valueItem := it.Value
-			if valueItem == "" {
-				valueItem = fmt.Sprintf("%v", it.Numeric)
+			rawFieldValue := it.Value
+			if rawFieldValue == "" {
+				rawFieldValue = fmt.Sprintf("%v", it.Numeric)
 			}
-			common.SetRealPoint(dev, point, valueItem, it.Numeric, common.QualityGood, time.Now(), true, time.Second)
+			common.SetRealPoint(dev, point, rawFieldValue, it.Numeric, common.QualityGood, time.Now(), true, time.Second)
 		}
 	}
 }

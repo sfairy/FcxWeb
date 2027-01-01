@@ -80,13 +80,13 @@ func handleFlow(currentActionRequest *dispatch.Request) {
 	}
 }
 
-func countFlowNodes(valueItem interface{}) int {
-	switch nodesValue := valueItem.(type) {
+func countFlowNodes(rawFieldValue interface{}) int {
+	switch nodesValue := rawFieldValue.(type) {
 	case []interface{}:
 		return len(nodesValue)
 	case map[string]interface{}:
-		for _, textValue := range []string{"nodes", "steps", "flowNodes"} {
-			if nodesList, ok := nodesValue[textValue].([]interface{}); ok {
+		for _, textContent := range []string{"nodes", "steps", "flowNodes"} {
+			if nodesList, ok := nodesValue[textContent].([]interface{}); ok {
 				return len(nodesList)
 			}
 		}
@@ -138,13 +138,13 @@ func handleISMScript(currentActionRequest *dispatch.Request) {
 	}
 }
 
-func setScriptRealtimeValue(node, textValue string) error {
+func setScriptRealtimeValue(node, textContent string) error {
 	if node == "" {
 		return fmt.Errorf("缺少数据节点")
 	}
 	dev := service.ResolveRealDeviceUUID(node)
-	numberValue, _ := strconv.ParseFloat(textValue, 64)
-	common.SetRealPoint(dev, node, textValue, numberValue, common.QualityGood, time.Now(), true, 0)
+	numberValue, _ := strconv.ParseFloat(textContent, 64)
+	common.SetRealPoint(dev, node, textContent, numberValue, common.QualityGood, time.Now(), true, 0)
 	common.CommitVersionedRealData()
 	return nil
 }

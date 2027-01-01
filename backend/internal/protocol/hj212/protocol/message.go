@@ -95,12 +95,12 @@ type Message struct {
 }
 
 // Decode 解析完整报文：头行 + 数据区 + [CRC] + \r\n。
-func (message *Message) Decode(payloadBuffer []byte) (int, error) {
-	valueItem, err := message.Header.Decode(payloadBuffer)
+func (message *Message) Decode(payloadBytes []byte) (int, error) {
+	rawFieldValue, err := message.Header.Decode(payloadBytes)
 	if err != nil {
 		return 0, err
 	}
-	rest := payloadBuffer[valueItem:]
+	rest := payloadBytes[rawFieldValue:]
 	// 数据区以 [CRC]\r\n 结束
 	li := bytes.IndexByte(rest, hj212CRCEnd)
 	if li < 0 {

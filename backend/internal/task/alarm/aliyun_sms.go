@@ -105,8 +105,8 @@ func shouldSendScriptNotice(requestParams map[string]string) bool {
 // phones 为逗号分隔号码，content 为正文，params 为模板变量。
 func SendSms(phones, content string, requestParams map[string]string) (bool, error) {
 	var aliyunSms AliyunSms
-	operationSucceeded, smsMessage := aliyunSms.SendAliyunSms(phones, content, requestParams)
-	if !operationSucceeded {
+	operationOK, smsMessage := aliyunSms.SendAliyunSms(phones, content, requestParams)
+	if !operationOK {
 		return false, fmt.Errorf("alarm: 短信发送失败: %s", smsMessage)
 	}
 	return true, nil
@@ -115,8 +115,8 @@ func SendSms(phones, content string, requestParams map[string]string) (bool, err
 // SendVoice 发送语音通知：亿口邑语音，凭据缺失时降级并返回错误信息。
 func SendVoice(phone, content string) (bool, error) {
 	var ihuyiVoice IhuyiVoice
-	operationSucceeded, voiceMessage := ihuyiVoice.SendIhuyiVoice(phone, content)
-	if !operationSucceeded {
+	operationOK, voiceMessage := ihuyiVoice.SendIhuyiVoice(phone, content)
+	if !operationOK {
 		return false, fmt.Errorf("alarm: 语音发送失败: %s", voiceMessage)
 	}
 	return true, nil

@@ -142,29 +142,29 @@ func iec104EncodeAPDU(kind byte, snd, rcv uint16, ufmt byte, asdu []byte) []byte
 }
 
 // iec104APCU 从缓冲区解析一条 APCI（不解析 ASDU）。
-func iec104APCU(payloadBuffer []byte) (iec104APDU, int, error) {
-	if len(payloadBuffer) < 2 {
+func iec104APCU(payloadBytes []byte) (iec104APDU, int, error) {
+	if len(payloadBytes) < 2 {
 		return iec104APDU{}, 0, errIEC104ShortAPDU
 	}
-	if payloadBuffer[0] != iec104StartByte {
+	if payloadBytes[0] != iec104StartByte {
 		return iec104APDU{}, 0, errIEC104StartByte
 	}
-	numberValue := uint16(payloadBuffer[1])
-	if int(2+numberValue) > len(payloadBuffer) {
+	numberValue := uint16(payloadBytes[1])
+	if int(2+numberValue) > len(payloadBytes) {
 		return iec104APDU{}, 0, errIEC104ShortAPDU
 	}
-	ctrl := payloadBuffer[2:6]
-	currentValue := uint32(ctrl[0]) | uint32(ctrl[1])<<8 | uint32(ctrl[2])<<16 | uint32(ctrl[3])<<24
+	ctrl := payloadBytes[2:6]
+	currentFieldValue := uint32(ctrl[0]) | uint32(ctrl[1])<<8 | uint32(ctrl[2])<<16 | uint32(ctrl[3])<<24
 	var iec104APDU2 iec104APDU
 	iec104APDU2.Len = numberValue
 	switch {
 	case ctrl[0]&0x01 == 0: // I 格式
 		iec104APDU2.Kind = 'I'
-		iec104APDU2.Snd = uint16((currentValue >> 17) & 0x7FFF)
-		iec104APDU2.Rcv = uint16((currentValue >> 1) & 0x7FFF)
+		iec104APDU2.Snd = uint16((currentFieldValue >> 17) & 0x7FFF)
+		iec104APDU2.Rcv = uint16((currentFieldValue >> 1) & 0x7FFF)
 	case ctrl[0]&0x03 == 0x01: // S 格式
 		iec104APDU2.Kind = 'S'
-		iec104APDU2.Rcv = uint16((currentValue >> 1) & 0x7FFF)
+		iec104APDU2.Rcv = uint16((currentFieldValue >> 1) & 0x7FFF)
 	default: // U 格式
 		iec104APDU2.Kind = 'U'
 		iec104APDU2.U = ctrl[0]

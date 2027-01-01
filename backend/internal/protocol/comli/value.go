@@ -8,36 +8,36 @@ import (
 )
 
 // DecodeValue 按类型把寄存器字节序列解码为字符串值。
-func DecodeValue(payloadBuffer []byte, dataType, endian string) string {
-	payloadBuffer = bytePermutation(payloadBuffer, endian)
+func DecodeValue(payloadBytes []byte, dataType, endian string) string {
+	payloadBytes = bytePermutation(payloadBytes, endian)
 	switch strings.ToLower(strings.TrimSpace(dataType)) {
 	case "string":
-		return strings.TrimRight(string(payloadBuffer), "\x00")
+		return strings.TrimRight(string(payloadBytes), "\x00")
 	case "bool":
-		if len(payloadBuffer) > 0 && payloadBuffer[0] != 0 {
+		if len(payloadBytes) > 0 && payloadBytes[0] != 0 {
 			return "1"
 		}
 		return "0"
 	}
-	if len(payloadBuffer) >= 4 {
-		return strconv.FormatInt(int64(int32(binary.BigEndian.Uint32(payloadBuffer))), 10)
+	if len(payloadBytes) >= 4 {
+		return strconv.FormatInt(int64(int32(binary.BigEndian.Uint32(payloadBytes))), 10)
 	}
-	if len(payloadBuffer) >= 2 {
-		return strconv.Itoa(int(int16(binary.BigEndian.Uint16(payloadBuffer))))
+	if len(payloadBytes) >= 2 {
+		return strconv.Itoa(int(int16(binary.BigEndian.Uint16(payloadBytes))))
 	}
-	if len(payloadBuffer) == 1 {
-		return strconv.Itoa(int(int8(payloadBuffer[0])))
+	if len(payloadBytes) == 1 {
+		return strconv.Itoa(int(int8(payloadBytes[0])))
 	}
 	return ""
 }
 
 // EncodeValue 按类型把值编码为寄存器字节序列。
-func EncodeValue(textValue, dataType, endian string) []byte {
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+func EncodeValue(textContent, dataType, endian string) []byte {
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	var writeBuffer []byte
 	switch strings.ToLower(strings.TrimSpace(dataType)) {
 	case "string":
-		writeBuffer = []byte(strings.TrimSpace(textValue))
+		writeBuffer = []byte(strings.TrimSpace(textContent))
 		if len(writeBuffer)%2 != 0 {
 			writeBuffer = append(writeBuffer, 0)
 		}

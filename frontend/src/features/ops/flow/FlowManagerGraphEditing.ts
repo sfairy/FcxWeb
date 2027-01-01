@@ -251,48 +251,48 @@ export function runSelectedNode(this: Value, fieldValueMapped: Value) {
   const __viewContext: Value = this;
     var componentInstanceOrdered = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueCached() {
-      var currentValueOrdered: Value, currentValueOutgoing: Value, currentValuePending: Value, currentValuePreferred: Value;
-      return getTaskRuntime().wrap(function (iteratorStateAuxiliary?: Value) {
-        for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
+      var currentFieldValueOrdered: Value, currentFieldValueOutgoing: Value, currentFieldValuePending: Value, currentFieldValuePreferred: Value;
+      return getTaskRuntime().wrap(function (loopCursorAuxiliary?: Value) {
+        for (;;) switch (loopCursorAuxiliary.prev = loopCursorAuxiliary.next) {
           case 0:
             if (componentInstanceOrdered.current && componentInstanceOrdered.selectedNode && !componentInstanceOrdered.selectedNodeIsEndpoint && !componentInstanceOrdered.nodeExecuting) {
-              iteratorStateAuxiliary.next = 2;
+              loopCursorAuxiliary.next = 2;
               break;
             }
-            return iteratorStateAuxiliary.abrupt("return");
+            return loopCursorAuxiliary.abrupt("return");
           case 2:
             if (componentInstanceOrdered.validateRequiredFields()) {
-              iteratorStateAuxiliary.next = 4;
+              loopCursorAuxiliary.next = 4;
               break;
             }
-            return iteratorStateAuxiliary.abrupt("return");
+            return loopCursorAuxiliary.abrupt("return");
           case 4:
-            return componentInstanceOrdered.nodeExecuting = true, componentInstanceOrdered.nodeExecutionMode = fieldValueMapped ? "only" : "from", iteratorStateAuxiliary.prev = 6, iteratorStateAuxiliary.next = 9, componentInstanceOrdered.realtimeDebugRequest("node");
+            return componentInstanceOrdered.nodeExecuting = true, componentInstanceOrdered.nodeExecutionMode = fieldValueMapped ? "only" : "from", loopCursorAuxiliary.prev = 6, loopCursorAuxiliary.next = 9, componentInstanceOrdered.realtimeDebugRequest("node");
           case 9:
-            if (currentValueOrdered = iteratorStateAuxiliary.sent) {
-              iteratorStateAuxiliary.next = 12;
+            if (currentFieldValueOrdered = loopCursorAuxiliary.sent) {
+              loopCursorAuxiliary.next = 12;
               break;
             }
-            return iteratorStateAuxiliary.abrupt("return");
+            return loopCursorAuxiliary.abrupt("return");
           case 12:
-            return currentValueOutgoing = mergeRecords(mergeRecords({}, currentValueOrdered), {}, {
+            return currentFieldValueOutgoing = mergeRecords(mergeRecords({}, currentFieldValueOrdered), {}, {
               startNodeId: componentInstanceOrdered.selectedNode.id,
               onlyNode: fieldValueMapped
-            }), iteratorStateAuxiliary.next = 15, flowApi.flowTrigger(componentInstanceOrdered.current.FlowUuid || "", currentValueOutgoing, componentInstanceOrdered.buildDSL());
+            }), loopCursorAuxiliary.next = 15, flowApi.flowTrigger(componentInstanceOrdered.current.FlowUuid || "", currentFieldValueOutgoing, componentInstanceOrdered.buildDSL());
           case 15:
-            (currentValuePending = iteratorStateAuxiliary.sent).data.code === 0 ? __message.success(componentInstanceOrdered.$t(fieldValueMapped ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : __message.error(currentValuePending.data.msg || componentInstanceOrdered.$t("FlowManager.nodeRunFailed"));
-            iteratorStateAuxiliary.next = 23;
+            (currentFieldValuePending = loopCursorAuxiliary.sent).data.code === 0 ? __message.success(componentInstanceOrdered.$t(fieldValueMapped ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : __message.error(currentFieldValuePending.data.msg || componentInstanceOrdered.$t("FlowManager.nodeRunFailed"));
+            loopCursorAuxiliary.next = 23;
             break;
           case 19:
-            iteratorStateAuxiliary.prev = 19;
-            iteratorStateAuxiliary.t0 = iteratorStateAuxiliary.catch(6);
-            currentValuePreferred = iteratorStateAuxiliary.t0.response && iteratorStateAuxiliary.t0.response.data;
-            __message.error(currentValuePreferred && currentValuePreferred.msg || iteratorStateAuxiliary.t0.message || componentInstanceOrdered.$t("FlowManager.nodeRunFailed"));
+            loopCursorAuxiliary.prev = 19;
+            loopCursorAuxiliary.t0 = loopCursorAuxiliary.catch(6);
+            currentFieldValuePreferred = loopCursorAuxiliary.t0.response && loopCursorAuxiliary.t0.response.data;
+            __message.error(currentFieldValuePreferred && currentFieldValuePreferred.msg || loopCursorAuxiliary.t0.message || componentInstanceOrdered.$t("FlowManager.nodeRunFailed"));
           case 23:
-            return iteratorStateAuxiliary.prev = 23, componentInstanceOrdered.nodeExecuting = false, componentInstanceOrdered.nodeExecutionMode = "", iteratorStateAuxiliary.finish(23);
+            return loopCursorAuxiliary.prev = 23, componentInstanceOrdered.nodeExecuting = false, componentInstanceOrdered.nodeExecutionMode = "", loopCursorAuxiliary.finish(23);
           case 27:
           case "end":
-            return iteratorStateAuxiliary.stop();
+            return loopCursorAuxiliary.stop();
         }
       }, resolveValueCached, null, [[6, 19, 23, 27]]);
     }))();

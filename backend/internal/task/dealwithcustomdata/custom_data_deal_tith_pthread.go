@@ -148,7 +148,7 @@ func customDataPointKey(deviceUUID, dataUUID string) string {
 }
 
 // customDataNumeric 宽松解析自定义数据当前值。
-func customDataNumeric(textValue string) float64 {
-	number, _ := strconv.ParseFloat(textValue, 64)
+func customDataNumeric(textContent string) float64 {
+	number, _ := strconv.ParseFloat(textContent, 64)
 	return number
 }

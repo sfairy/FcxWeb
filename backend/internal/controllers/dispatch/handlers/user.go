@@ -49,9 +49,9 @@ func handleUser(currentActionRequest *dispatch.Request) bool {
 			return true
 		}
 		upd := map[string]interface{}{}
-		for _, textValue := range []string{"name", "phone", "email", "avatar", "job", "profile"} {
-			if userValue, ok := dispatch.LookupParam(currentActionRequest.Params, textValue); ok {
-				upd[textValue] = userValue
+		for _, textContent := range []string{"name", "phone", "email", "avatar", "job", "profile"} {
+			if userValue, ok := dispatch.LookupParam(currentActionRequest.Params, textContent); ok {
+				upd[textContent] = userValue
 			}
 		}
 		if len(upd) > 0 {
@@ -154,9 +154,9 @@ func handleUser(currentActionRequest *dispatch.Request) bool {
 			return true
 		}
 		upd := map[string]interface{}{}
-		for _, currentTextValue := range []string{"device_bind_enabled", "device_cert_fingerprint", "device_cert_serial"} {
-			if currentUserValue, ok := dispatch.LookupParam(currentActionRequest.Params, currentTextValue); ok {
-				upd[currentTextValue] = currentUserValue
+		for _, observedTextValue := range []string{"device_bind_enabled", "device_cert_fingerprint", "device_cert_serial"} {
+			if currentUserValue, ok := dispatch.LookupParam(currentActionRequest.Params, observedTextValue); ok {
+				upd[observedTextValue] = currentUserValue
 			}
 		}
 		if err := db.From("user").Filter("uuid = ?", uuid).Modify(upd).Error; err != nil {
@@ -201,7 +201,7 @@ func handleUser(currentActionRequest *dispatch.Request) bool {
 			currentUserRow["access_token"] = hex.EncodeToString(userList)
 		}
 		if cl != nil {
-			if currentText, _ := currentUserRow["admin_uuid"].(string); currentText == "" {
+			if observedText, _ := currentUserRow["admin_uuid"].(string); observedText == "" {
 				currentUserRow["admin_uuid"] = cl.UUID
 			}
 		}

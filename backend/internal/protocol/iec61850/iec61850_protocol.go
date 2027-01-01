@@ -148,7 +148,7 @@ func iec61850ControlObjectReference(muid, nodeID string) string {
 }
 
 // parseLinearConversion 解析线性变换表达式 "x*k+b"（k 缺省 1，b 缺省 0）。
-func parseLinearConversion(expr string) (count, currentCount float64, operationSucceeded bool) {
+func parseLinearConversion(expr string) (count, currentCount float64, operationOK bool) {
 	count, currentCount = 1, 0
 	expr = strings.ReplaceAll(expr, " ", "")
 	if expr == "" {

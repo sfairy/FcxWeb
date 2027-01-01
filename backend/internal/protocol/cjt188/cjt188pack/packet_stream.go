@@ -7,7 +7,7 @@ import (
 )
 
 // drainCjt188LateResponse 读取并丢弃迟到响应（阻塞缓冲）。
-func drainCjt188LateResponse(payloadBuffer []byte, read func([]byte) (int, error)) {
+func drainCjt188LateResponse(payloadBytes []byte, read func([]byte) (int, error)) {
 	scratchValue := make([]byte, 256)
 	for {
 		responseValue, err := read(scratchValue)
@@ -21,27 +21,27 @@ func drainCjt188LateResponse(payloadBuffer []byte, read func([]byte) (int, error
 }
 
 // findCjt188Frame 在缓冲区中定位一个完整 CJT188 帧，返回帧与剩余字节。
-func findCjt188Frame(payloadBuffer []byte) ([]byte, []byte, bool) {
+func findCjt188Frame(payloadBytes []byte) ([]byte, []byte, bool) {
 	start := -1
-	for i := 0; i < len(payloadBuffer); i++ {
-		if payloadBuffer[i] == cjt188Start {
+	for i := 0; i < len(payloadBytes); i++ {
+		if payloadBytes[i] == cjt188Start {
 			start = i
 			break
 		}
 	}
 	if start < 0 {
-		return nil, payloadBuffer, false
+		return nil, payloadBytes, false
 	}
-	for i := start + 1 + cjt188AddrLen + 2; i < len(payloadBuffer); i++ {
-		if payloadBuffer[i] == cjt188End {
-			return payloadBuffer[start : i+1], payloadBuffer[i+1:], true
+	for i := start + 1 + cjt188AddrLen + 2; i < len(payloadBytes); i++ {
+		if payloadBytes[i] == cjt188End {
+			return payloadBytes[start : i+1], payloadBytes[i+1:], true
 		}
 	}
-	return nil, payloadBuffer[start:], false
+	return nil, payloadBytes[start:], false
 }
 
 // flushCjt188Pending 丢弃接收缓冲中的残留字节。
-func flushCjt188Pending(payloadBuffer []byte) []byte { return payloadBuffer[:0] }
+func flushCjt188Pending(payloadBytes []byte) []byte { return payloadBytes[:0] }
 
 // readCjt188Frame 从连接中按字节流式读取一个完整 CJT188 帧：
 // 以 0x10 起始、0x16 结束，并按数据长度域推算帧长，校验和在此校验。

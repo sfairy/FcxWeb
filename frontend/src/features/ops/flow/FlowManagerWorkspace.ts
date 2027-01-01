@@ -31,28 +31,28 @@ type Value = ReturnType<typeof JSON.parse>;
 
 export function loadComponents(this: Value) {
   const __viewContext: Value = this;
-    var componentInstanceCached = __viewContext;
+    var cachedComponentState = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-      var currentValueSecondary: Value;
-      return getTaskRuntime().wrap(function (iteratorState?: Value) {
-        for (;;) switch (iteratorState.prev = iteratorState.next) {
+      var currentFieldValueSecondary: Value;
+      return getTaskRuntime().wrap(function (loopCursor?: Value) {
+        for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return iteratorState.prev = 0, iteratorState.next = 3, flowApi.flowComponents();
+            return loopCursor.prev = 0, loopCursor.next = 3, flowApi.flowComponents();
           case 3:
-            currentValueSecondary = iteratorState.sent;
-            componentInstanceCached.components = Array.isArray(currentValueSecondary && currentValueSecondary.data && currentValueSecondary.data.data) ? currentValueSecondary.data.data : [];
-            componentInstanceCached.catalogCategories.some(function (entryItemContextual?: Value) {
-              return entryItemContextual.category === componentInstanceCached.selectedCategory;
-            }) || (componentInstanceCached.selectedCategory = componentInstanceCached.catalogCategories[0] && componentInstanceCached.catalogCategories[0].category || "other");
-            iteratorState.next = 11;
+            currentFieldValueSecondary = loopCursor.sent;
+            cachedComponentState.components = Array.isArray(currentFieldValueSecondary && currentFieldValueSecondary.data && currentFieldValueSecondary.data.data) ? currentFieldValueSecondary.data.data : [];
+            cachedComponentState.catalogCategories.some(function (entryItemContextual?: Value) {
+              return entryItemContextual.category === cachedComponentState.selectedCategory;
+            }) || (cachedComponentState.selectedCategory = cachedComponentState.catalogCategories[0] && cachedComponentState.catalogCategories[0].category || "other");
+            loopCursor.next = 11;
             break;
           case 8:
-            iteratorState.prev = 8;
-            iteratorState.t0 = iteratorState.catch(0);
-            __message.error(componentInstanceCached.$t("FlowManager.componentsFailed"));
+            loopCursor.prev = 8;
+            loopCursor.t0 = loopCursor.catch(0);
+            __message.error(cachedComponentState.$t("FlowManager.componentsFailed"));
           case 11:
           case "end":
-            return iteratorState.stop();
+            return loopCursor.stop();
         }
       }, resolveValueSecondary, null, [[0, 8]]);
     }))();
@@ -63,19 +63,19 @@ export function refresh(this: Value) {
   const __viewContext: Value = this;
     var componentInstanceCandidate = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-      var currentValueTertiary: Value;
-      return getTaskRuntime().wrap(function (iteratorStateSecondary?: Value) {
-        for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+      var currentFieldValueTertiary: Value;
+      return getTaskRuntime().wrap(function (loopCursorSecondary?: Value) {
+        for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
           case 0:
-            return componentInstanceCandidate.loading = true, iteratorStateSecondary.prev = 1, iteratorStateSecondary.next = 4, flowApi.flowList();
+            return componentInstanceCandidate.loading = true, loopCursorSecondary.prev = 1, loopCursorSecondary.next = 4, flowApi.flowList();
           case 4:
-            currentValueTertiary = iteratorStateSecondary.sent;
-            componentInstanceCandidate.flows = Array.isArray(currentValueTertiary && currentValueTertiary.data && currentValueTertiary.data.data) ? currentValueTertiary.data.data : [];
+            currentFieldValueTertiary = loopCursorSecondary.sent;
+            componentInstanceCandidate.flows = Array.isArray(currentFieldValueTertiary && currentFieldValueTertiary.data && currentFieldValueTertiary.data.data) ? currentFieldValueTertiary.data.data : [];
           case 6:
-            return iteratorStateSecondary.prev = 6, componentInstanceCandidate.loading = false, iteratorStateSecondary.finish(6);
+            return loopCursorSecondary.prev = 6, componentInstanceCandidate.loading = false, loopCursorSecondary.finish(6);
           case 9:
           case "end":
-            return iteratorStateSecondary.stop();
+            return loopCursorSecondary.stop();
         }
       }, resolveValueTertiary, null, [[1,, 6, 9]]);
     }))();
@@ -166,22 +166,22 @@ export function loadFlow(this: Value, flowUuidValueSecondary: Value) {
   const __viewContext: Value = this;
     var componentInstanceComputed = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueQuaternary() {
-      var currentValueQuaternary: Value;
-      return getTaskRuntime().wrap(function (iteratorStateTertiary?: Value) {
-        for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
+      var currentFieldValueQuaternary: Value;
+      return getTaskRuntime().wrap(function (loopCursorTertiary?: Value) {
+        for (;;) switch (loopCursorTertiary.prev = loopCursorTertiary.next) {
           case 0:
-            return iteratorStateTertiary.next = 2, flowApi.flowGet(flowUuidValueSecondary.FlowUuid);
+            return loopCursorTertiary.next = 2, flowApi.flowGet(flowUuidValueSecondary.FlowUuid);
           case 2:
-            currentValueQuaternary = iteratorStateTertiary.sent;
+            currentFieldValueQuaternary = loopCursorTertiary.sent;
             componentInstanceComputed.showEditor(function () {
-              componentInstanceComputed.current = currentValueQuaternary.data.data;
+              componentInstanceComputed.current = currentFieldValueQuaternary.data.data;
               componentInstanceComputed.loadDSL(componentInstanceComputed.current.DraftJSON);
               componentInstanceComputed.selectedNode = null;
               componentInstanceComputed.propertiesVisible = false;
             });
           case 4:
           case "end":
-            return iteratorStateTertiary.stop();
+            return loopCursorTertiary.stop();
         }
       }, resolveValueQuaternary);
     }))();
@@ -217,18 +217,18 @@ export function openQuickEdit(this: Value, flowUuidValueTertiary: Value) {
   const __viewContext: Value = this;
     var componentInstanceLinked = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueAlternate() {
-      var currentValueNested: Value;
-      return getTaskRuntime().wrap(function (iteratorStateNonary?: Value) {
-        for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
+      var currentFieldValueNested: Value;
+      return getTaskRuntime().wrap(function (loopCursorNonary?: Value) {
+        for (;;) switch (loopCursorNonary.prev = loopCursorNonary.next) {
           case 0:
-            return iteratorStateNonary.next = 2, flowApi.flowGet(flowUuidValueTertiary.FlowUuid);
+            return loopCursorNonary.next = 2, flowApi.flowGet(flowUuidValueTertiary.FlowUuid);
           case 2:
-            currentValueNested = iteratorStateNonary.sent;
-            componentInstanceLinked.quickEditForm = mergeRecords({}, currentValueNested.data.data);
+            currentFieldValueNested = loopCursorNonary.sent;
+            componentInstanceLinked.quickEditForm = mergeRecords({}, currentFieldValueNested.data.data);
             componentInstanceLinked.quickEditVisible = true;
           case 5:
           case "end":
-            return iteratorStateNonary.stop();
+            return loopCursorNonary.stop();
         }
       }, resolveValueAlternate);
     }))();
@@ -239,24 +239,24 @@ export function saveQuickEdit(this: Value) {
   const __viewContext: Value = this;
     var componentInstanceLocal = __viewContext;
     return runTask(getTaskRuntime().mark(function resolveValueBackup() {
-      var currentValueNormalized: Value;
-      return getTaskRuntime().wrap(function (iteratorStateDenary?: Value) {
-        for (;;) switch (iteratorStateDenary.prev = iteratorStateDenary.next) {
+      var currentFieldValueNormalized: Value;
+      return getTaskRuntime().wrap(function (loopCursorDenary?: Value) {
+        for (;;) switch (loopCursorDenary.prev = loopCursorDenary.next) {
           case 0:
             if (componentInstanceLocal.quickEditForm.Name && componentInstanceLocal.quickEditForm.Name.trim()) {
-              iteratorStateDenary.next = 2;
+              loopCursorDenary.next = 2;
               break;
             }
-            return iteratorStateDenary.abrupt("return");
+            return loopCursorDenary.abrupt("return");
           case 2:
-            return componentInstanceLocal.quickEditing = true, iteratorStateDenary.prev = 3, iteratorStateDenary.next = 6, flowApi.flowSave(componentInstanceLocal.quickEditForm);
+            return componentInstanceLocal.quickEditing = true, loopCursorDenary.prev = 3, loopCursorDenary.next = 6, flowApi.flowSave(componentInstanceLocal.quickEditForm);
           case 6:
-            (currentValueNormalized = iteratorStateDenary.sent).data.code === 0 ? (componentInstanceLocal.quickEditVisible = false, __message.success(componentInstanceLocal.$t("FlowManager.saveDraftSuccess")), componentInstanceLocal.refresh()) : __message.error(currentValueNormalized.data.msg || componentInstanceLocal.$t("FlowManager.requestFailed"));
+            (currentFieldValueNormalized = loopCursorDenary.sent).data.code === 0 ? (componentInstanceLocal.quickEditVisible = false, __message.success(componentInstanceLocal.$t("FlowManager.saveDraftSuccess")), componentInstanceLocal.refresh()) : __message.error(currentFieldValueNormalized.data.msg || componentInstanceLocal.$t("FlowManager.requestFailed"));
           case 8:
-            return iteratorStateDenary.prev = 8, componentInstanceLocal.quickEditing = false, iteratorStateDenary.finish(8);
+            return loopCursorDenary.prev = 8, componentInstanceLocal.quickEditing = false, loopCursorDenary.finish(8);
           case 11:
           case "end":
-            return iteratorStateDenary.stop();
+            return loopCursorDenary.stop();
         }
       }, resolveValueBackup, null, [[3,, 8, 11]]);
     }))();

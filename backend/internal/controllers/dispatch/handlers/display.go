@@ -174,18 +174,18 @@ func uploadFileToDir(currentActionRequest *dispatch.Request, sub string) {
 }
 
 func saveUploadedFile(src interface{ Read([]byte) (int, error) }, dst string) error {
-	payloadBuffer := make([]byte, 0, 4096)
+	payloadBytes := make([]byte, 0, 4096)
 	scratchValue := make([]byte, 32*1024)
 	for {
 		fileValue, err := src.Read(scratchValue)
 		if fileValue > 0 {
-			payloadBuffer = append(payloadBuffer, scratchValue[:fileValue]...)
+			payloadBytes = append(payloadBytes, scratchValue[:fileValue]...)
 		}
 		if err != nil {
 			break
 		}
 	}
-	return os.WriteFile(dst, payloadBuffer, 0o644)
+	return os.WriteFile(dst, payloadBytes, 0o644)
 }
 
 func init() {

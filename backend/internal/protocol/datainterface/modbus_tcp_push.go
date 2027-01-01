@@ -39,10 +39,10 @@ type modbusRegisterSnapshot struct {
 var ErrModbusNotConnected = errors.New("modbus: not connected")
 
 // modbusPushReply 构造响应帧（单元 + 功能码 + 字节数 + 数据）。
-func modbusPushReply(unit, fc byte, payloadBuffer []byte) []byte {
-	out := make([]byte, 0, len(payloadBuffer)+3)
-	out = append(out, unit, fc, byte(len(payloadBuffer)))
-	return append(out, payloadBuffer...)
+func modbusPushReply(unit, fc byte, payloadBytes []byte) []byte {
+	out := make([]byte, 0, len(payloadBytes)+3)
+	out = append(out, unit, fc, byte(len(payloadBytes)))
+	return append(out, payloadBytes...)
 }
 
 // modbusReplyRegisters 将寄存器切片编码为大端字节流。
@@ -74,14 +74,14 @@ func itoa16(count uint16) string {
 	if count == 0 {
 		return "0"
 	}
-	var payloadBuffer [5]byte
-	i := len(payloadBuffer)
+	var payloadBytes [5]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 // ---- 通用寄存器读取/写回 ----
@@ -93,8 +93,8 @@ func modbusReadCoils(points []models.ModbusTcpDataPushModel, fc byte, addr, qty 
 	out := make([]byte, (int(qty)+7)/8)
 	for i := 0; i < int(qty); i++ {
 		coilsValue := addr + uint16(i)
-		currentCoilsValue, off, operationSucceeded := modbusFindModel(points, fc, coilsValue)
-		if !operationSucceeded {
+		currentCoilsValue, off, operationOK := modbusFindModel(points, fc, coilsValue)
+		if !operationOK {
 			continue
 		}
 		numberValue := modbusModelPointValue(currentCoilsValue)
@@ -128,8 +128,8 @@ func modbusReadRegisters(points []models.ModbusTcpDataPushModel, fc byte, addr, 
 	regs := make([]uint16, qty)
 	for i := uint16(0); i < qty; i++ {
 		registersValue := addr + i
-		currentRegistersValue, off, operationSucceeded := modbusFindModel(points, fc, registersValue)
-		if !operationSucceeded {
+		currentRegistersValue, off, operationOK := modbusFindModel(points, fc, registersValue)
+		if !operationOK {
 			continue
 		}
 		words := encodeModbusWords(currentRegistersValue, modbusModelPointValue(currentRegistersValue))
@@ -144,8 +144,8 @@ func modbusWriteCoils(points []models.ModbusTcpDataPushModel, addr uint16, qty u
 	applied := false
 	for i := uint16(0); i < qty; i++ {
 		coilsValue := addr + i
-		currentCoilsValue, _, operationSucceeded := modbusFindModel(points, modbusFCReadCoils, coilsValue)
-		if !operationSucceeded {
+		currentCoilsValue, _, operationOK := modbusFindModel(points, modbusFCReadCoils, coilsValue)
+		if !operationOK {
 			continue
 		}
 		previousCoilsValue := false
@@ -163,8 +163,8 @@ func modbusWriteRegisters(points []models.ModbusTcpDataPushModel, addr uint16, v
 	known := false
 	for i := 0; i < len(values); i++ {
 		registersValue := addr + uint16(i)
-		currentRegistersValue, off, operationSucceeded := modbusFindModel(points, modbusFCReadHoldingRegisters, registersValue)
-		if !operationSucceeded {
+		currentRegistersValue, off, operationOK := modbusFindModel(points, modbusFCReadHoldingRegisters, registersValue)
+		if !operationOK {
 			continue
 		}
 		known = true
@@ -254,14 +254,14 @@ func itoaPort(count int) string {
 	if count == 0 {
 		return "0"
 	}
-	var payloadBuffer [6]byte
-	i := len(payloadBuffer)
+	var payloadBytes [6]byte
+	i := len(payloadBytes)
 	for count > 0 {
 		i--
-		payloadBuffer[i] = byte('0' + count%10)
+		payloadBytes[i] = byte('0' + count%10)
 		count /= 10
 	}
-	return string(payloadBuffer[i:])
+	return string(payloadBytes[i:])
 }
 
 func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) error {

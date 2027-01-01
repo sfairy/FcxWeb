@@ -121,8 +121,8 @@ func upstreamWritePresentValue(dev *BacnetDeviceInfo, bacnetPoint BacnetPoint, c
 	})
 }
 
-func bacnetValueToFloat(valueItem interface{}) (float64, error) {
-	switch bacnetValue := valueItem.(type) {
+func bacnetValueToFloat(rawFieldValue interface{}) (float64, error) {
+	switch bacnetValue := rawFieldValue.(type) {
 	case float32:
 		return float64(bacnetValue), nil
 	case float64:
@@ -143,6 +143,6 @@ func bacnetValueToFloat(valueItem interface{}) (float64, error) {
 		}
 		return 0, nil
 	default:
-		return 0, fmt.Errorf("bacnet: unsupported value type %T", valueItem)
+		return 0, fmt.Errorf("bacnet: unsupported value type %T", rawFieldValue)
 	}
 }

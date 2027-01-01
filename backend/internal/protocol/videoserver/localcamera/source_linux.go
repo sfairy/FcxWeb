@@ -118,17 +118,17 @@ func (v4l2Source2 *v4l2Source) startMmap() error {
 	}
 	v4l2Source2.buffers = make([][]byte, 0, req.Count)
 	for i := uint32(0); i < req.Count; i++ {
-		var payloadBuffer v4l2Buffer
-		payloadBuffer.Type = v4l2FmtTypeVideoCapture
-		payloadBuffer.Memory = v4l2MemoryMmap
-		payloadBuffer.Index = i
-		if err := ioctl(uintptr(v4l2Source2.fd), vidIOCQueryBuf, unsafe.Pointer(&payloadBuffer)); err != nil {
+		var payloadBytes v4l2Buffer
+		payloadBytes.Type = v4l2FmtTypeVideoCapture
+		payloadBytes.Memory = v4l2MemoryMmap
+		payloadBytes.Index = i
+		if err := ioctl(uintptr(v4l2Source2.fd), vidIOCQueryBuf, unsafe.Pointer(&payloadBytes)); err != nil {
 			return fmt.Errorf("localcamera: VIDIOC_QUERYBUF: %w", err)
 		}
-		if payloadBuffer.Length == 0 {
+		if payloadBytes.Length == 0 {
 			continue
 		}
-		mem, err := syscall.Mmap(v4l2Source2.fd, int64(payloadBuffer.M), int(payloadBuffer.Length), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_SHARED)
+		mem, err := syscall.Mmap(v4l2Source2.fd, int64(payloadBytes.M), int(payloadBytes.Length), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_SHARED)
 		if err != nil {
 			return fmt.Errorf("localcamera: mmap buffer %d: %w", i, err)
 		}
@@ -150,11 +150,11 @@ func (v4l2Source2 *v4l2Source) startMmap() error {
 
 // queueBuf 将指定下标缓冲重新入队。
 func (v4l2Source2 *v4l2Source) queueBuf(itemIndex uint32) error {
-	var payloadBuffer v4l2Buffer
-	payloadBuffer.Type = v4l2FmtTypeVideoCapture
-	payloadBuffer.Memory = v4l2MemoryMmap
-	payloadBuffer.Index = itemIndex
-	if err := ioctl(uintptr(v4l2Source2.fd), vidIOCQBuf, unsafe.Pointer(&payloadBuffer)); err != nil {
+	var payloadBytes v4l2Buffer
+	payloadBytes.Type = v4l2FmtTypeVideoCapture
+	payloadBytes.Memory = v4l2MemoryMmap
+	payloadBytes.Index = itemIndex
+	if err := ioctl(uintptr(v4l2Source2.fd), vidIOCQBuf, unsafe.Pointer(&payloadBytes)); err != nil {
 		return fmt.Errorf("localcamera: VIDIOC_QBUF: %w", err)
 	}
 	return nil

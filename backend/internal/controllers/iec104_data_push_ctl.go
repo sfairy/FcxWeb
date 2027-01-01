@@ -76,11 +76,11 @@ func (iEC104DataPushController *IEC104DataPushController) ModelDataList() {
 	page, _ := iEC104DataPushController.GetInt("page", 1)
 	size, _ := iEC104DataPushController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := iEC104DataPushController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := iEC104DataPushController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := iEC104DataPushController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := iEC104DataPushController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := iEC104DataPushController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

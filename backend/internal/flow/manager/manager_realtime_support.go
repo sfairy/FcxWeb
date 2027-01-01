@@ -119,17 +119,17 @@ type feedbackRecordingWriter struct {
 	rec   *RecordingWriter
 }
 
-func (writer *feedbackRecordingWriter) Write(deviceKey, pointKey, textValue string) (bool, error) {
+func (writer *feedbackRecordingWriter) Write(deviceKey, pointKey, textContent string) (bool, error) {
 	if writer == nil {
 		return false, nil
 	}
 	if writer.rec != nil {
-		_, _ = writer.rec.Write(deviceKey, pointKey, textValue)
+		_, _ = writer.rec.Write(deviceKey, pointKey, textContent)
 	}
 	if writer.inner == nil {
 		return true, nil
 	}
-	return writer.inner.Write(deviceKey, pointKey, textValue)
+	return writer.inner.Write(deviceKey, pointKey, textContent)
 }
 
 func (writer *feedbackRecordingWriter) ReadCurrentValue(deviceKey, pointKey string) (string, bool, error) {
@@ -140,19 +140,19 @@ func (writer *feedbackRecordingWriter) ReadCurrentValue(deviceKey, pointKey stri
 }
 
 // WriteForFeedback 写入并等待回读确认。
-func (writer *feedbackRecordingWriter) WriteForFeedback(deviceKey, pointKey, textValue string, timeout, tolerance time.Duration) (bool, error) {
+func (writer *feedbackRecordingWriter) WriteForFeedback(deviceKey, pointKey, textContent string, timeout, tolerance time.Duration) (bool, error) {
 	if writer == nil {
 		return false, nil
 	}
 	if writer.inner == nil {
-		return writer.Write(deviceKey, pointKey, textValue)
+		return writer.Write(deviceKey, pointKey, textContent)
 	}
 	if fb, ok := writer.inner.(*devicewriter.Writer); ok {
-		feedbackResult := fb.WriteForFeedback(deviceKey, pointKey, textValue, timeout, tolerance.String())
+		feedbackResult := fb.WriteForFeedback(deviceKey, pointKey, textContent, timeout, tolerance.String())
 		if !feedbackResult.Success {
 			return false, errorString(feedbackResult.ErrorMessage)
 		}
 		return true, nil
 	}
-	return writer.Write(deviceKey, pointKey, textValue)
+	return writer.Write(deviceKey, pointKey, textContent)
 }

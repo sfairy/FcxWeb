@@ -116,8 +116,8 @@ func modbusFloat64(itemList [4]uint16, swap bool) float64 {
 	if swap {
 		order = []uint16{itemList[3], itemList[2], itemList[1], itemList[0]}
 	}
-	for i, valueItem := range order {
-		binary.BigEndian.PutUint16(currentItemList[i*2:], valueItem)
+	for i, rawFieldValue := range order {
+		binary.BigEndian.PutUint16(currentItemList[i*2:], rawFieldValue)
 	}
 	return math.Float64frombits(binary.BigEndian.Uint64(currentItemList[:]))
 }

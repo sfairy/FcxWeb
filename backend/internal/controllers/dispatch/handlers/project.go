@@ -59,8 +59,8 @@ func exportProjectZip(currentActionRequest *dispatch.Request) {
 		dispatch.RespondErr(currentActionRequest.Controller, "缺少项目标识")
 		return
 	}
-	var payloadBuffer bytes.Buffer
-	zw := zip.NewWriter(&payloadBuffer)
+	var payloadBytes bytes.Buffer
+	zw := zip.NewWriter(&payloadBytes)
 	tables := []string{"project_lists", "project_menu_config", "project_user", "project_video_list", "monitor_list", "devices_model", "devices_support_list", "custom_data", "alarm_trigger", "alarm_notice", "report_query_scheme", "report_templete", "sql_report_templete", "task_plan_list", "ism_script", "data_recipe", "flow_definition", "display_models", "system_data_templete", "system_data_interface"}
 	for _, zipValue := range tables {
 		if !hasColumn(db, zipValue, "id") {
@@ -86,7 +86,7 @@ func exportProjectZip(currentActionRequest *dispatch.Request) {
 	_ = zw.Close()
 	currentActionRequest.Controller.Ctx.Output.Header("Content-Type", "application/zip")
 	currentActionRequest.Controller.Ctx.Output.Header("Content-Disposition", `attachment; filename="project_`+puid+`.zip"`)
-	_, _ = currentActionRequest.Controller.Ctx.ResponseWriter.Write(payloadBuffer.Bytes())
+	_, _ = currentActionRequest.Controller.Ctx.ResponseWriter.Write(payloadBytes.Bytes())
 	currentActionRequest.Controller.Ctx.ResponseWriter.Started = true
 }
 

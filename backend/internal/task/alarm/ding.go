@@ -22,8 +22,8 @@ func SendDingDingMessage(title string, requestParams map[string]string, atMobile
 		title = "ISMServer 报警通知"
 	}
 	var dingTalk DingTalk
-	operationSucceeded, _ := dingTalk.SendMessage(title, content, atMobiles)
-	if !operationSucceeded {
+	operationOK, _ := dingTalk.SendMessage(title, content, atMobiles)
+	if !operationOK {
 		return false, errDingTalkNotConfigured
 	}
 	return true, nil

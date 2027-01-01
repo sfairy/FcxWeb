@@ -9,14 +9,14 @@ import "encoding/binary"
 
 // encPSBits 位写缓冲。
 type encPSBits struct {
-	payloadBuffer []byte
-	cur           byte
-	numberValue   int // 已写入 bit 数（0..8）
+	payloadBytes []byte
+	cur          byte
+	numberValue  int // 已写入 bit 数（0..8）
 }
 
 // encPSBitsInit 初始化位写缓冲。
 func encPSBitsInit(encPSBits2Value *encPSBits) {
-	encPSBits2Value.payloadBuffer = encPSBits2Value.payloadBuffer[:0]
+	encPSBits2Value.payloadBytes = encPSBits2Value.payloadBytes[:0]
 	encPSBits2Value.cur = 0
 	encPSBits2Value.numberValue = 0
 }
@@ -27,7 +27,7 @@ func encPSBitsWrite(encPSBits2Value *encPSBits, numberValue uint32, nbit int) {
 		encPSBits2Value.cur = encPSBits2Value.cur<<1 | byte((numberValue>>uint(i))&1)
 		encPSBits2Value.numberValue++
 		if encPSBits2Value.numberValue == 8 {
-			encPSBits2Value.payloadBuffer = append(encPSBits2Value.payloadBuffer, encPSBits2Value.cur)
+			encPSBits2Value.payloadBytes = append(encPSBits2Value.payloadBytes, encPSBits2Value.cur)
 			encPSBits2Value.cur = 0
 			encPSBits2Value.numberValue = 0
 		}
@@ -37,16 +37,16 @@ func encPSBitsWrite(encPSBits2Value *encPSBits, numberValue uint32, nbit int) {
 // flush 内部：将残余 bit 补零对齐到字节边界。
 func (encPSBits2Value *encPSBits) flush() {
 	if encPSBits2Value.numberValue > 0 {
-		encPSBits2Value.payloadBuffer = append(encPSBits2Value.payloadBuffer, encPSBits2Value.cur<<(8-encPSBits2Value.numberValue))
+		encPSBits2Value.payloadBytes = append(encPSBits2Value.payloadBytes, encPSBits2Value.cur<<(8-encPSBits2Value.numberValue))
 		encPSBits2Value.cur, encPSBits2Value.numberValue = 0, 0
 	}
 }
 
 // encPSMPEGCRC32 计算 MPEG-2 CRC32（多项式 0x04C11DB7，初始 0xFFFFFFFF，无反射、无异或输出）。
-func encPSMPEGCRC32(payloadBuffer []byte) uint32 {
+func encPSMPEGCRC32(payloadBytes []byte) uint32 {
 	crc := uint32(0xFFFFFFFF)
-	for _, valueItem := range payloadBuffer {
-		crc ^= uint32(valueItem) << 24
+	for _, rawFieldValue := range payloadBytes {
+		crc ^= uint32(rawFieldValue) << 24
 		for i := 0; i < 8; i++ {
 			if crc&0x80000000 != 0 {
 				crc = crc<<1 ^ 0x04C11DB7
@@ -59,7 +59,7 @@ func encPSMPEGCRC32(payloadBuffer []byte) uint32 {
 }
 
 // crc32MPEG 兼容别名：MPEG CRC32。
-func crc32MPEG(payloadBuffer []byte) uint32 { return encPSMPEGCRC32(payloadBuffer) }
+func crc32MPEG(payloadBytes []byte) uint32 { return encPSMPEGCRC32(payloadBytes) }
 
 // encPSPackHeader 构造 PS pack header（0x000001BA + SCR(90kHz) + mux rate + stuffing）。
 func encPSPackHeader(scr uint32) []byte {
@@ -71,16 +71,16 @@ func encPSPackHeader(scr uint32) []byte {
 	encPSBitsWrite(&encPSBits2Value, scr>>29, 3)
 	encPSBitsWrite(&encPSBits2Value, 0x07, 3) // marker 111
 	encPSBitsWrite(&encPSBits2Value, scr&0x7FFF, 15)
-	encPSBitsWrite(&encPSBits2Value, 1, 1)                                     // marker
-	encPSBitsWrite(&encPSBits2Value, 0x3_FFFF, 22)                             // mux_rate 固定 0x3_FFFF (50MB/s 上限)
-	encPSBitsWrite(&encPSBits2Value, 1, 1)                                     // marker
-	encPSBitsWrite(&encPSBits2Value, 0xFF, 8)                                  // stuffing_length = 0xFF? 应为 0，补一个字节
-	encPSBits2Value.payloadBuffer[len(encPSBits2Value.payloadBuffer)-1] = 0xF8 // marker 1 + stuffing 0
-	return encPSBits2Value.payloadBuffer
+	encPSBitsWrite(&encPSBits2Value, 1, 1)                                   // marker
+	encPSBitsWrite(&encPSBits2Value, 0x3_FFFF, 22)                           // mux_rate 固定 0x3_FFFF (50MB/s 上限)
+	encPSBitsWrite(&encPSBits2Value, 1, 1)                                   // marker
+	encPSBitsWrite(&encPSBits2Value, 0xFF, 8)                                // stuffing_length = 0xFF? 应为 0，补一个字节
+	encPSBits2Value.payloadBytes[len(encPSBits2Value.payloadBytes)-1] = 0xF8 // marker 1 + stuffing 0
+	return encPSBits2Value.payloadBytes
 }
 
 // encPSPESPacket 封装 PES 包（stream_id + 可选 PTS + payload），payload 上限 0xFFFF。
-func encPSPESPacket(streamID byte, pts uint32, hasPTS bool, payloadBuffer []byte) []byte {
+func encPSPESPacket(streamID byte, pts uint32, hasPTS bool, payloadBytes []byte) []byte {
 	stuffed := make([]byte, 0, 5)
 	if hasPTS {
 		numberValue := uint64(pts)
@@ -89,8 +89,8 @@ func encPSPESPacket(streamID byte, pts uint32, hasPTS bool, payloadBuffer []byte
 			byte(numberValue>>22), 0x01,
 			byte(numberValue>>14), byte((numberValue>>6)&0xFE), byte((numberValue&0x3F)<<2)|0x01)
 	}
-	pesLen := 3 + len(stuffed) + len(payloadBuffer) // PES_header_data_length + stuffing + payload
-	out := make([]byte, 0, 9+len(stuffed)+len(payloadBuffer))
+	pesLen := 3 + len(stuffed) + len(payloadBytes) // PES_header_data_length + stuffing + payload
+	out := make([]byte, 0, 9+len(stuffed)+len(payloadBytes))
 	out = append(out, 0x00, 0x00, 0x01, streamID)
 	if pesLen > 0xFFFF {
 		out = append(out, 0xFF) // 长度未知流
@@ -99,7 +99,7 @@ func encPSPESPacket(streamID byte, pts uint32, hasPTS bool, payloadBuffer []byte
 	}
 	out = append(out, 0x80, 0x00, 0x00, byte(len(stuffed)))
 	out = append(out, stuffed...)
-	out = append(out, payloadBuffer...)
+	out = append(out, payloadBytes...)
 	return out
 }
 

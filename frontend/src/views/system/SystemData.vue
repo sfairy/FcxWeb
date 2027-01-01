@@ -378,9 +378,9 @@ const editUuid = __ref(undefined);
 const editVisible = __ref(undefined);
 const textAreValue = __ref(undefined);
 const fieldValue = __ref(undefined);
-function handleSearch(currentValue, fieldValue, entryValue) {
+function handleSearch(currentFieldValue, fieldValue, entryValue) {
   fieldValue();
-  __state.searchText = currentValue[0];
+  __state.searchText = currentFieldValue[0];
   __state.searchedColumn = entryValue;
 }
 function handleReset(dataValue) {

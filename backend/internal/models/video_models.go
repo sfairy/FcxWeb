@@ -248,8 +248,8 @@ func marshalVideoAnalysisModels(models interface{}) (string, error) {
 }
 
 // marshalVideoJSON 序列化为 JSON 文本（空切片统一为 []）
-func marshalVideoJSON(valueItem interface{}) (string, error) {
-	payload, err := json.Marshal(valueItem)
+func marshalVideoJSON(rawFieldValue interface{}) (string, error) {
+	payload, err := json.Marshal(rawFieldValue)
 	if err != nil {
 		return "", err
 	}
@@ -267,8 +267,8 @@ func splitVideoIDList(raw string) []string {
 func joinQuotedList(resultList []string) string {
 	out := make([]string, 0, len(resultList))
 	for _, quotedValue := range resultList {
-		payloadBuffer, _ := marshalVideoJSON(quotedValue)
-		out = append(out, payloadBuffer)
+		payloadBytes, _ := marshalVideoJSON(quotedValue)
+		out = append(out, payloadBytes)
 	}
 	return strings.Join(out, ",")
 }

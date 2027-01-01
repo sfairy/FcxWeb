@@ -35,11 +35,11 @@ func OpenV4L2(dev string, width, height, fps int) (*V4L2Source, error) {
 	return &V4L2Source{sourceValue: booleanFlag, Width: width, Height: height}, nil
 }
 
-func (v4L2Source *V4L2Source) ReadFrame(payloadBuffer []byte) (int, error) {
-	if v4L2Source == nil || v4L2Source.sourceValue == nil || len(payloadBuffer) == 0 {
+func (v4L2Source *V4L2Source) ReadFrame(payloadBytes []byte) (int, error) {
+	if v4L2Source == nil || v4L2Source.sourceValue == nil || len(payloadBytes) == 0 {
 		return 0, errors.New("native: v4l2 source closed")
 	}
-	booleanFlag := C.ism_v4l2_read_frame(v4L2Source.sourceValue, (*C.uint8_t)(unsafe.Pointer(&payloadBuffer[0])), C.int(len(payloadBuffer)))
+	booleanFlag := C.ism_v4l2_read_frame(v4L2Source.sourceValue, (*C.uint8_t)(unsafe.Pointer(&payloadBytes[0])), C.int(len(payloadBytes)))
 	if booleanFlag < 0 {
 		return 0, errors.New("native: v4l2 read failed")
 	}

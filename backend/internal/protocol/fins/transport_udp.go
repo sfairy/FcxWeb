@@ -75,12 +75,12 @@ func udpExchange(conn *net.UDPConn, peer *net.UDPAddr, payload []byte, timeout t
 	if timeout <= 0 {
 		timeout = finsUDPDefaultTimeout
 	}
-	payloadBuffer := make([]byte, finsUDPHeaderLen+len(payload))
-	copy(payloadBuffer[finsUDPHeaderLen:], payload)
+	payloadBytes := make([]byte, finsUDPHeaderLen+len(payload))
+	copy(payloadBytes[finsUDPHeaderLen:], payload)
 	if err := conn.SetWriteDeadline(time.Now().Add(timeout)); err != nil {
 		return nil, err
 	}
-	if _, err := conn.WriteToUDP(payloadBuffer, peer); err != nil {
+	if _, err := conn.WriteToUDP(payloadBytes, peer); err != nil {
 		return nil, err
 	}
 	inbound := make([]byte, finsUDPMaxPayload)

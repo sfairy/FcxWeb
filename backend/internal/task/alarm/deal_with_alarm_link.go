@@ -55,7 +55,7 @@ func alarmRecordActive(dataRecord *models.DevicesAlarmList) bool {
 }
 
 // writeLinkValue 向联动设备下发写值；写入通道未实现时仅记录日志。
-func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textValue string) {
+func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textContent string) {
 	if tr == nil {
 		return
 	}
@@ -81,12 +81,12 @@ func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, textValue string)
 	if point == "" {
 		point = sourceDeviceUUID
 	}
-	if err := ismfunc.SetDeviceData(point, textValue); err != nil {
+	if err := ismfunc.SetDeviceData(point, textContent); err != nil {
 		log.Printf("[alarm] 联动写值失败 device=%s point=%s: %v", tr.TriggerDeviceUuid, point, err)
 	}
-	if number, err := strconv.ParseFloat(strings.TrimSpace(textValue), 64); err == nil {
-		common.SetRealPoint(target.DeviceUuid, point, textValue, number, common.QualityGood, time.Now(), true, time.Second)
+	if number, err := strconv.ParseFloat(strings.TrimSpace(textContent), 64); err == nil {
+		common.SetRealPoint(target.DeviceUuid, point, textContent, number, common.QualityGood, time.Now(), true, time.Second)
 	} else {
-		common.SetRealPoint(target.DeviceUuid, point, textValue, 0, common.QualityGood, time.Now(), true, time.Second)
+		common.SetRealPoint(target.DeviceUuid, point, textContent, 0, common.QualityGood, time.Now(), true, time.Second)
 	}
 }

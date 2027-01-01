@@ -67,7 +67,7 @@ func NewCOMLICtl(client *Client) *COMLICtl {
 // SetDataForPointWithFeedbackCommit 带反馈提交写点位：
 // 校验入参 → setData 写寄存器并回读 → 通过后提交实时数据上下文并触发反馈回调。
 // ctx 取消时立即返回；设备/点位不存在返回 errCOMLIArgs。
-func (ctl *COMLICtl) SetDataForPointWithFeedbackCommit(ctx context.Context, deviceKey, table string, station, offset int, textValue string) error {
+func (ctl *COMLICtl) SetDataForPointWithFeedbackCommit(ctx context.Context, deviceKey, table string, station, offset int, textContent string) error {
 	if ctl == nil {
 		return errCOMLIClosed
 	}
@@ -77,22 +77,22 @@ func (ctl *COMLICtl) SetDataForPointWithFeedbackCommit(ctx context.Context, devi
 	if station < 0 || station > 255 || offset < 0 {
 		return errCOMLIArgs
 	}
-	number, err := strconv.ParseUint(textValue, 10, 16)
+	number, err := strconv.ParseUint(textContent, 10, 16)
 	if err != nil {
 		return errCOMLIArgs
 	}
-	operationSucceeded, err := ctl.setData(ctx, deviceKey, COMLINode{Station: station, Table: table, Offset: offset, Count: 1}, []uint16{uint16(number)})
+	operationOK, err := ctl.setData(ctx, deviceKey, COMLINode{Station: station, Table: table, Offset: offset, Count: 1}, []uint16{uint16(number)})
 	if err != nil {
-		ctl.notify(deviceKey, textValue, err)
+		ctl.notify(deviceKey, textContent, err)
 		return err
 	}
-	if !operationSucceeded {
+	if !operationOK {
 		err = errCOMLIWriteRejected
-		ctl.notify(deviceKey, textValue, err)
+		ctl.notify(deviceKey, textContent, err)
 		return err
 	}
-	ctl.commit(deviceKey, textValue)
-	ctl.notify(deviceKey, textValue, nil)
+	ctl.commit(deviceKey, textContent)
+	ctl.notify(deviceKey, textContent, nil)
 	return nil
 }
 
@@ -135,7 +135,7 @@ func (ctl *COMLICtl) setData(ctx context.Context, deviceKey string, node COMLINo
 }
 
 // commit 提交点位数据上下文（写值成功后刷新实时缓存与时间戳）。
-func (ctl *COMLICtl) commit(deviceKey, textValue string) {
+func (ctl *COMLICtl) commit(deviceKey, textContent string) {
 	if ctl == nil {
 		return
 	}
@@ -144,7 +144,7 @@ func (ctl *COMLICtl) commit(deviceKey, textValue string) {
 	if ctl.realData == nil {
 		ctl.realData = map[string]string{}
 	}
-	ctl.realData[deviceKey] = textValue
+	ctl.realData[deviceKey] = textContent
 }
 
 // record 记录一次已校验的写入上下文。
@@ -168,16 +168,16 @@ func (ctl *COMLICtl) record(deviceKey string, node COMLINode, values []uint16) {
 }
 
 // notify 触发写值反馈回调（未注册时静默）。
-func (ctl *COMLICtl) notify(deviceKey, textValue string, err error) {
+func (ctl *COMLICtl) notify(deviceKey, textContent string, err error) {
 	if ctl == nil || ctl.feedback == nil {
 		return
 	}
-	ctl.feedback(deviceKey, textValue, err)
+	ctl.feedback(deviceKey, textContent, err)
 }
 
 // publishWrite 发布一次写值后的设备状态（在线/离线计数由 apply* 维护）。
-func (ctl *COMLICtl) publishWrite(deviceKey string, values []uint16, operationSucceeded bool) {
-	if ctl == nil || !operationSucceeded {
+func (ctl *COMLICtl) publishWrite(deviceKey string, values []uint16, operationOK bool) {
+	if ctl == nil || !operationOK {
 		return
 	}
 	_ = values

@@ -125,7 +125,7 @@ function keysResult(this: DynamicValue, columnDataValue?: DynamicValue) {
     localValue = Math.max(localValue, Number(entryItemQuaternary.endColumn));
   }), localValue < 0 ? [] : Array.from({
     length: localValue + 1
-  }, function (this: DynamicValue, currentValue?: DynamicValue, itemIndex?: DynamicValue) {
+  }, function (this: DynamicValue, currentFieldValue, itemIndex?: DynamicValue) {
     return Math.max(Number((selectedValueSecondary[itemIndex] || selectedValueSecondary[String(itemIndex)] || {}).w || columnDataValue && columnDataValue.defaultColumnWidth || 120), 48);
   });
 }
@@ -151,61 +151,61 @@ export function exportMatrixForText(this: DynamicValue) {
   return this.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(this.runtimeSchema(), this.tableRows) : this.exportMatrix;
 }
 export function exportReport(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var currentValueHandled = arguments,
+  var currentFieldValueHandled = arguments,
     componentInstanceBackup = this;
   return runTask(getTaskRuntime().mark(function resolveValueDenary(this: DynamicValue) {
-    var currentValueIncoming: DynamicValue, currentValueIndexed: DynamicValue, currentValueJoined: DynamicValue, currentValueKeyed: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateOctonary?: DynamicValue) {
-      for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
+    var currentFieldValueIncoming: DynamicValue, currentFieldValueIndexed: DynamicValue, currentFieldValueJoined: DynamicValue, currentFieldValueKeyed: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorOctonary?: DynamicValue) {
+      for (;;) switch (loopCursorOctonary.prev = loopCursorOctonary.next) {
         case 0:
-          if (currentValueIncoming = currentValueHandled.length > 0 && void 0 !== currentValueHandled[0] ? currentValueHandled[0] : "xlsx", componentInstanceBackup.exporting = true, iteratorStateOctonary.prev = 2, currentValueIndexed = componentInstanceBackup.exportMatrixForText(), "json" !== currentValueIncoming) {
-            iteratorStateOctonary.next = 8;
+          if (currentFieldValueIncoming = currentFieldValueHandled.length > 0 && void 0 !== currentFieldValueHandled[0] ? currentFieldValueHandled[0] : "xlsx", componentInstanceBackup.exporting = true, loopCursorOctonary.prev = 2, currentFieldValueIndexed = componentInstanceBackup.exportMatrixForText(), "json" !== currentFieldValueIncoming) {
+            loopCursorOctonary.next = 8;
             break;
           }
-          return componentInstanceBackup.downloadText(JSON.stringify(currentValueIndexed, null, 2), "json", "application/json;charset=utf-8"), __message.success(componentInstanceBackup.$t("customReport.previewJsonExportSuccess")), iteratorStateOctonary.abrupt("return");
+          return componentInstanceBackup.downloadText(JSON.stringify(currentFieldValueIndexed, null, 2), "json", "application/json;charset=utf-8"), __message.success(componentInstanceBackup.$t("customReport.previewJsonExportSuccess")), loopCursorOctonary.abrupt("return");
         case 8:
-          if ("csv" !== currentValueIncoming) {
-            iteratorStateOctonary.next = 13;
+          if ("csv" !== currentFieldValueIncoming) {
+            loopCursorOctonary.next = 13;
             break;
           }
-          return currentValueJoined = currentValueIndexed.map(function (this: DynamicValue, entryItemFallback?: DynamicValue) {
+          return currentFieldValueJoined = currentFieldValueIndexed.map(function (this: DynamicValue, entryItemFallback?: DynamicValue) {
             return (Array.isArray(entryItemFallback) ? entryItemFallback : [entryItemFallback]).map(function (this: DynamicValue, entryItemFiltered?: DynamicValue) {
               var selectedValueDetailed = null == entryItemFiltered ? "" : String(entryItemFiltered);
               return "\"".concat(selectedValueDetailed.replace(/"/g, "\"\""), "\"");
             }).join(",");
-          }).join("\n"), componentInstanceBackup.downloadText("﻿".concat(currentValueJoined), "csv", "text/csv;charset=utf-8"), __message.success(componentInstanceBackup.$t("customReport.previewCsvExportSuccess")), iteratorStateOctonary.abrupt("return");
+          }).join("\n"), componentInstanceBackup.downloadText("﻿".concat(currentFieldValueJoined), "csv", "text/csv;charset=utf-8"), __message.success(componentInstanceBackup.$t("customReport.previewCsvExportSuccess")), loopCursorOctonary.abrupt("return");
         case 13:
-          return iteratorStateOctonary.next = 15, Promise.resolve(reportExcelExporter);
+          return loopCursorOctonary.next = 15, Promise.resolve(reportExcelExporter);
         case 15:
-          if (currentValueKeyed = iteratorStateOctonary.sent, !componentInstanceBackup.isUniverSchema) {
-            iteratorStateOctonary.next = 21;
+          if (currentFieldValueKeyed = loopCursorOctonary.sent, !componentInstanceBackup.isUniverSchema) {
+            loopCursorOctonary.next = 21;
             break;
           }
-          return iteratorStateOctonary.next = 19, currentValueKeyed.exportReportWorkbook(componentInstanceBackup.report.name || "custom-report", componentInstanceBackup.runtimeSchema(), componentInstanceBackup.tableRows);
+          return loopCursorOctonary.next = 19, currentFieldValueKeyed.exportReportWorkbook(componentInstanceBackup.report.name || "custom-report", componentInstanceBackup.runtimeSchema(), componentInstanceBackup.tableRows);
         case 19:
-          iteratorStateOctonary.next = 23;
+          loopCursorOctonary.next = 23;
           break;
         case 21:
-          return iteratorStateOctonary.next = 23, currentValueKeyed.exportReportTable(componentInstanceBackup.report.name || "custom-report", componentInstanceBackup.exportMatrix);
+          return loopCursorOctonary.next = 23, currentFieldValueKeyed.exportReportTable(componentInstanceBackup.report.name || "custom-report", componentInstanceBackup.exportMatrix);
         case 23:
           __message.success(componentInstanceBackup.$t("customReport.previewExportSuccess"));
-          iteratorStateOctonary.next = 29;
+          loopCursorOctonary.next = 29;
           break;
         case 26:
-          iteratorStateOctonary.prev = 26;
-          iteratorStateOctonary.t0 = iteratorStateOctonary.catch(2);
+          loopCursorOctonary.prev = 26;
+          loopCursorOctonary.t0 = loopCursorOctonary.catch(2);
           __message.error(componentInstanceBackup.$t("customReport.previewExportFailed"));
         case 29:
-          return iteratorStateOctonary.prev = 29, componentInstanceBackup.exporting = false, iteratorStateOctonary.finish(29);
+          return loopCursorOctonary.prev = 29, componentInstanceBackup.exporting = false, loopCursorOctonary.finish(29);
         case 32:
         case "end":
-          return iteratorStateOctonary.stop();
+          return loopCursorOctonary.stop();
       }
     }, resolveValueDenary, null, [[2, 26, 29, 32]]);
   }))();
 }
 export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  var componentInstanceCached = this,
+  var cachedComponentState = this,
     querySelectorValue = this.$el.querySelector(".preview-page"),
     openValue: DynamicValue = window.open("", "_blank");
   if (openValue) {
@@ -253,41 +253,41 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
             selectedValueOutgoing = itemIndexQuinary.columnData || {},
             selectedValuePending = itemIndexQuinary.mergeData || [],
             resultRecordSecondary: Record<string, DynamicValue> = {},
-            currentValueLinked = -1,
-            currentValueLocal = -1;
+            currentFieldValueLinked = -1,
+            currentFieldValueLocal = -1;
           if (Object.keys(selectedValueNormalized).forEach(function (this: DynamicValue, entryItemIncoming?: DynamicValue) {
             var numericValueAlternate = Number(entryItemIncoming);
-            currentValueLinked = Math.max(currentValueLinked, numericValueAlternate);
+            currentFieldValueLinked = Math.max(currentFieldValueLinked, numericValueAlternate);
             Object.keys(selectedValueNormalized[entryItemIncoming] || {}).forEach(function (this: DynamicValue, entryItemIndexed?: DynamicValue) {
-              currentValueLocal = Math.max(currentValueLocal, Number(entryItemIndexed));
+              currentFieldValueLocal = Math.max(currentFieldValueLocal, Number(entryItemIndexed));
             });
           }), Object.keys(selectedValueOrdered).forEach(function (this: DynamicValue, entryItemJoined?: DynamicValue) {
-            currentValueLinked = Math.max(currentValueLinked, Number(entryItemJoined));
+            currentFieldValueLinked = Math.max(currentFieldValueLinked, Number(entryItemJoined));
           }), Object.keys(selectedValueOutgoing).forEach(function (this: DynamicValue, entryItemKeyed?: DynamicValue) {
-            currentValueLocal = Math.max(currentValueLocal, Number(entryItemKeyed));
+            currentFieldValueLocal = Math.max(currentFieldValueLocal, Number(entryItemKeyed));
           }), selectedValuePending.forEach(function (this: DynamicValue, entryItemLinked?: DynamicValue) {
             var numericValueBackup = Number(entryItemLinked.startRow),
               numericValueCached = Number(entryItemLinked.startColumn),
               numericValueCandidate = Number(entryItemLinked.endRow),
               numericValueCaptured = Number(entryItemLinked.endColumn);
             if (Number.isFinite(numericValueBackup) && Number.isFinite(numericValueCached)) {
-              currentValueLinked = Math.max(currentValueLinked, numericValueCandidate);
-              currentValueLocal = Math.max(currentValueLocal, numericValueCaptured);
+              currentFieldValueLinked = Math.max(currentFieldValueLinked, numericValueCandidate);
+              currentFieldValueLocal = Math.max(currentFieldValueLocal, numericValueCaptured);
               resultRecordSecondary["".concat(numericValueBackup, ":").concat(numericValueCached)] = {
                 rowspan: Math.max(numericValueCandidate - numericValueBackup + 1, 1),
                 colspan: Math.max(numericValueCaptured - numericValueCached + 1, 1)
               };
-              for (var currentValueMapped = numericValueBackup; currentValueMapped <= numericValueCandidate; currentValueMapped += 1) for (var currentValueMerged = numericValueCached; currentValueMerged <= numericValueCaptured; currentValueMerged += 1) currentValueMapped === numericValueBackup && currentValueMerged === numericValueCached || (resultRecordSecondary["".concat(currentValueMapped, ":").concat(currentValueMerged)] = null);
+              for (var currentFieldValueMapped = numericValueBackup; currentFieldValueMapped <= numericValueCandidate; currentFieldValueMapped += 1) for (var currentFieldValueMerged = numericValueCached; currentFieldValueMerged <= numericValueCaptured; currentFieldValueMerged += 1) currentFieldValueMapped === numericValueBackup && currentFieldValueMerged === numericValueCached || (resultRecordSecondary["".concat(currentFieldValueMapped, ":").concat(currentFieldValueMerged)] = null);
             }
-          }), currentValueLinked < 0 || currentValueLocal < 0) return "<div class=\"print-empty\">".concat(selectedValueNested("customReport.previewTemplateEmpty"), "</div>");
+          }), currentFieldValueLinked < 0 || currentFieldValueLocal < 0) return "<div class=\"print-empty\">".concat(selectedValueNested("customReport.previewTemplateEmpty"), "</div>");
           var computedValueNonary = keysResult(itemIndexQuinary);
           if (!computedValueNonary.length) return "<div class=\"print-empty\">".concat(selectedValueNested("customReport.previewTemplateEmpty"), "</div>");
           for (var joinedText = computedValueNonary.map(function (this: DynamicValue, entryItemLocal?: DynamicValue) {
               return "<col style=\"width:".concat(entryItemLocal, "px\">");
-            }).join(""), itemListTertiary: DynamicValue[] = [], itemListQuaternary: DynamicValue[] = [], numericValueNonary = 0; numericValueNonary <= currentValueLinked; numericValueNonary += 1) {
+            }).join(""), itemListTertiary: DynamicValue[] = [], itemListQuaternary: DynamicValue[] = [], numericValueNonary = 0; numericValueNonary <= currentFieldValueLinked; numericValueNonary += 1) {
             var selectedValuePreferred = selectedValueOrdered[numericValueNonary] || selectedValueOrdered[String(numericValueNonary)] || {};
             if (Number(selectedValuePreferred.hd) !== 1) {
-              for (var selectedValuePrepared = selectedValueNormalized[numericValueNonary] || {}, numericValueDenary = Number(selectedValuePreferred.h || itemIndexQuinary.defaultRowHeight || 28), itemListQuinary: DynamicValue[] = [], numericValueAuxiliary = 0; numericValueAuxiliary <= currentValueLocal; numericValueAuxiliary += 1) {
+              for (var selectedValuePrepared = selectedValueNormalized[numericValueNonary] || {}, numericValueDenary = Number(selectedValuePreferred.h || itemIndexQuinary.defaultRowHeight || 28), itemListQuinary: DynamicValue[] = [], numericValueAuxiliary = 0; numericValueAuxiliary <= currentFieldValueLocal; numericValueAuxiliary += 1) {
                 var memberValueTertiary = resultRecordSecondary["".concat(numericValueNonary, ":").concat(numericValueAuxiliary)];
                 if (null !== memberValueTertiary) {
                   var selectedValuePrimary = selectedValuePrepared[numericValueAuxiliary] || selectedValuePrepared[String(numericValueAuxiliary)] || {},
@@ -308,7 +308,7 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
             }
           }
           return "<table class=\"print-workbook-table\"><colgroup>".concat(joinedText, "</colgroup>").concat(itemListTertiary.length ? "<thead>".concat(itemListTertiary.join(""), "</thead>") : "", "<tbody>").concat(itemListQuaternary.join(""), "</tbody></table>");
-        }(buildSheetRenderStateValue, item30Value, selectedValueFallback, selectedValueFiltered, selectedValueGrouped, componentInstanceCached.$t), "</div></section>");
+        }(buildSheetRenderStateValue, item30Value, selectedValueFallback, selectedValueFiltered, selectedValueGrouped, cachedComponentState.$t), "</div></section>");
       }).join("") : "<div class=\"print-empty\">".concat(this.$t("customReport.previewTemplateEmpty"), "</div>");
       var selectedValueHandled = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getChartImages ? this.univerPreviewEditor.getChartImages() : [],
         handleActionTertiary = function (this: DynamicValue, fieldValueCached?: DynamicValue) {
@@ -320,7 +320,7 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
           var createElementValueSenary = documentValue.createElement("div");
           createElementValueSenary.className = "print-chart";
           var selectedValueShared = entryItemMapped.sheetId ? buildSheetRenderStateValue.sheets[entryItemMapped.sheetId] : buildSheetRenderStateValue.sheets[selectedValueExtended[0]];
-          createElementValueSenary.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValueShared || {}, entryItemMapped.chart && entryItemMapped.chart.anchor, selectedValueFallback, componentInstanceCached.tableRows.length, 560, 300, runtimeSchemaValue.previewExpanded));
+          createElementValueSenary.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValueShared || {}, entryItemMapped.chart && entryItemMapped.chart.anchor, selectedValueFallback, cachedComponentState.tableRows.length, 560, 300, runtimeSchemaValue.previewExpanded));
           var createElementValueSeptenary = documentValue.createElement("img");
           createElementValueSeptenary.src = entryItemMapped.dataUrl;
           createElementValueSeptenary.alt = entryItemMapped.chart && entryItemMapped.chart.title ? entryItemMapped.chart.title : "";
@@ -334,10 +334,10 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
           createElementValueOctonary.className = "print-chart";
           var selectedValueSource = entryItemMerged.sheetId || selectedValueExtended[0],
             selectedValue52Value = buildSheetRenderStateValue.sheets[selectedValueSource];
-          createElementValueOctonary.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValue52Value || {}, entryItemMerged.anchor, selectedValueFallback, componentInstanceCached.tableRows.length, 360, 240, runtimeSchemaValue.previewExpanded));
+          createElementValueOctonary.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValue52Value || {}, entryItemMerged.anchor, selectedValueFallback, cachedComponentState.tableRows.length, 360, 240, runtimeSchemaValue.previewExpanded));
           var createElementValueNonary = documentValue.createElement("img");
           createElementValueNonary.src = entryItemMerged.dataUrl;
-          createElementValueNonary.alt = entryItemMerged.name || componentInstanceCached.$t("customReport.previewReportImage");
+          createElementValueNonary.alt = entryItemMerged.name || cachedComponentState.$t("customReport.previewReportImage");
           createElementValueOctonary.appendChild(createElementValueNonary);
           (handleActionTertiary(selectedValueSource) || createElementValueTertiary).appendChild(createElementValueOctonary);
         }
@@ -348,7 +348,7 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
           var selectedValueStaged = "portrait" === itemIndexSenary ? a2RecordSecondary[fieldValueCandidate] || 297 : a2Record[fieldValueCandidate] || 210;
           return Math.max(96 * (selectedValueStaged - 20) / 25.4, 1);
         }(selectedValueEffective, selectedValueExpanded),
-        itemListSecondary: DynamicValue[] = [];
+        secondaryUuidList: DynamicValue[] = [];
       Array.from(createElementValueTertiary.querySelectorAll(".print-sheet")).forEach(function (this: DynamicValue, entryItemNested?: DynamicValue) {
         var querySelectorValueSecondary = entryItemNested.querySelector(".print-sheet-inner");
         if (querySelectorValueSecondary) {
@@ -367,12 +367,12 @@ export function printReport(this: DynamicValue, _extraArg1?: DynamicValue, _extr
             var cloneNodeValue = querySelectorValueSecondary.cloneNode(true);
             cloneNodeValue.style.transform = "scale(".concat(selectedValueTarget, ") translateY(-").concat(numericValueCombined * computedValueAlternate, "px)");
             createElementValueDenary.appendChild(cloneNodeValue);
-            itemListSecondary.push(createElementValueDenary);
+            secondaryUuidList.push(createElementValueDenary);
           }
           entryItemNested.remove();
         }
       });
-      itemListSecondary.forEach(function (this: DynamicValue, entryItemOrdered?: DynamicValue) {
+      secondaryUuidList.forEach(function (this: DynamicValue, entryItemOrdered?: DynamicValue) {
         return createElementValueTertiary.appendChild(entryItemOrdered);
       });
     }

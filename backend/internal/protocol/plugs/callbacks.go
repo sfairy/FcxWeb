@@ -23,6 +23,6 @@ func plug_go_set_value(lookupKey string, numericValue float64) bool {
 }
 
 // plug_go_set_value_str Go 侧字符串写值回调（cgo 边界）。
-func plug_go_set_value_str(lookupKey, textValue string) bool {
-	return bridgeSetValueStr(lookupKey, textValue)
+func plug_go_set_value_str(lookupKey, textContent string) bool {
+	return bridgeSetValueStr(lookupKey, textContent)
 }

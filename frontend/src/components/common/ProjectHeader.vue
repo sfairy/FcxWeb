@@ -111,26 +111,26 @@ const alarmCardAggregator = new AlarmCardAggregator(notification);
 
 function handleRealAlarm(localValue: DynamicValue) {
   if (!localValue) return;
-  let textValue = "";
-  let textValueSecondary = "";
-  let textValueTertiary = "";
-  let textValueQuaternary = "";
+  let textPayload = "";
+  let textPayloadSecondary = "";
+  let textPayloadTertiary = "";
+  let textPayloadQuaternary = "";
   const formatDateTimeValue = dateUtils.formatDateTimeValue(localValue.HappenTime, "yyyy-MM-dd hh:mm:ss");
   const currentLocale = locale.value;
   if (String(localValue.Value) === "1") {
-    textValue = t("monitor.Notification.MessageAlarmTitle");
+    textPayload = t("monitor.Notification.MessageAlarmTitle");
     const localized = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmMessage, currentLocale);
-    textValueSecondary = localized === localValue.AlarmMessage ? t(localValue.AlarmMessage) : localized;
-    textValueQuaternary = t("alarm.Speech.tips");
+    textPayloadSecondary = localized === localValue.AlarmMessage ? t(localValue.AlarmMessage) : localized;
+    textPayloadQuaternary = t("alarm.Speech.tips");
   } else {
-    textValue = t("monitor.Notification.MessageClearAlarmTitle");
+    textPayload = t("monitor.Notification.MessageClearAlarmTitle");
     const localized = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmClearMessage, currentLocale);
-    textValueSecondary = localized === localValue.AlarmClearMessage ? t(localValue.AlarmClearMessage) : localized;
+    textPayloadSecondary = localized === localValue.AlarmClearMessage ? t(localValue.AlarmClearMessage) : localized;
   }
   if (localValue.DataUuid === "videoConnectStatusAlarm") {
     localValue.AlarmLevel = 3;
     localValue.DataName = t("monitor.Notification.public.videoDataName");
-    textValueSecondary = String(localValue.Value) === "1"
+    textPayloadSecondary = String(localValue.Value) === "1"
       ? t("monitor.Notification.public.videoOffline")
       : t("monitor.Notification.public.videoOnline");
   }
@@ -142,17 +142,17 @@ function handleRealAlarm(localValue: DynamicValue) {
     3: t("dataModel.alarm.Urgency"),
     4: t("dataModel.alarm.Deadly")
   };
-  textValueTertiary = levelMap[Number(localValue.AlarmLevel)] || "";
-  textValueQuaternary += t("monitor.Notification.DeviceTitle");
-  textValueQuaternary += t(localValue.DeviceName);
-  textValueQuaternary += t("monitor.Notification.DataTitle");
-  textValueQuaternary += translateLocalizedMessageValue;
-  textValueQuaternary += t("dataModel.AlarmLevel");
-  textValueQuaternary += textValueTertiary;
-  textValueQuaternary += t("monitor.Notification.HappenTime");
-  textValueQuaternary += formatDateTimeValue;
-  textValueQuaternary += t("monitor.Notification.Message");
-  textValueQuaternary += textValueSecondary;
+  textPayloadTertiary = levelMap[Number(localValue.AlarmLevel)] || "";
+  textPayloadQuaternary += t("monitor.Notification.DeviceTitle");
+  textPayloadQuaternary += t(localValue.DeviceName);
+  textPayloadQuaternary += t("monitor.Notification.DataTitle");
+  textPayloadQuaternary += translateLocalizedMessageValue;
+  textPayloadQuaternary += t("dataModel.AlarmLevel");
+  textPayloadQuaternary += textPayloadTertiary;
+  textPayloadQuaternary += t("monitor.Notification.HappenTime");
+  textPayloadQuaternary += formatDateTimeValue;
+  textPayloadQuaternary += t("monitor.Notification.Message");
+  textPayloadQuaternary += textPayloadSecondary;
 
   let cachedValue: DynamicValue = localStorage.getItem("AlarmWindow");
   if (cachedValue === "null" || cachedValue == null || cachedValue === "") {
@@ -168,8 +168,8 @@ function handleRealAlarm(localValue: DynamicValue) {
   }
   if (!flagValue) return;
   alarmCardAggregator.push({
-    groupKey: [textValue, translateLocalizedMessageValue, textValueTertiary, textValueSecondary].join("|"),
-    messageTitle: textValue,
+    groupKey: [textPayload, translateLocalizedMessageValue, textPayloadTertiary, textPayloadSecondary].join("|"),
+    messageTitle: textPayload,
     record: { deviceName: t(localValue.DeviceName), happenTime: formatDateTimeValue },
     resetMs: cachedValue.isClose ? 5000 : 0,
     labels: {
@@ -179,7 +179,7 @@ function handleRealAlarm(localValue: DynamicValue) {
     },
     onOpenDetail: () => { router.push({ name: "实时告警" }).catch(() => {}); },
     notice: {
-      message: h("span", textValue),
+      message: h("span", textPayload),
       description: () => h("div", [
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("monitor.Notification.DeviceTitle"), ":"]),
         h("span", [t(localValue.DeviceName)]),
@@ -188,13 +188,13 @@ function handleRealAlarm(localValue: DynamicValue) {
         h("span", [translateLocalizedMessageValue]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("dataModel.AlarmLevel"), ":"]),
-        h("span", [textValueTertiary]),
+        h("span", [textPayloadTertiary]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("monitor.Notification.HappenTime"), ":"]),
         h("span", [formatDateTimeValue]),
         h("br"),
         h("span", { style: "font-size: 14px;font-weight: bold;" }, [t("monitor.Notification.Message"), ":"]),
-        h("span", [textValueSecondary]),
+        h("span", [textPayloadSecondary]),
         h("br")
       ]),
       class: "fancy-notification",
@@ -207,12 +207,12 @@ function handleRealAlarm(localValue: DynamicValue) {
       style: { padding: "10px 5px" }
     }
   });
-  alarmSoundSpeech().start({ container: "#sppekContent", Lang: currentLocale, rate: 1 }, textValueQuaternary);
+  alarmSoundSpeech().start({ container: "#sppekContent", Lang: currentLocale, rate: 1 }, textPayloadQuaternary);
 }
 
-function handlePlayVoice(currentValue: DynamicValue) {
-  if (!currentValue) return;
-  alarmSoundSpeech().start({ container: "#sppekContent", Lang: locale.value, rate: 1 }, currentValue.VoiceString);
+function handlePlayVoice(currentFieldValue: DynamicValue) {
+  if (!currentFieldValue) return;
+  alarmSoundSpeech().start({ container: "#sppekContent", Lang: locale.value, rate: 1 }, currentFieldValue.VoiceString);
 }
 
 eventBus.off("RealAlarm");

@@ -461,8 +461,8 @@ func configureHistorySQLPool() {
 
 // parseClickHouseWriteTimeout 解析 ClickHouse 写超时配置
 func parseClickHouseWriteTimeout() time.Duration {
-	if textValue := config.AppString("clickhousewritetimeout", ""); textValue != "" {
-		if timeoutValue, err := time.ParseDuration(textValue); err == nil && timeoutValue > 0 {
+	if textContent := config.AppString("clickhousewritetimeout", ""); textContent != "" {
+		if timeoutValue, err := time.ParseDuration(textContent); err == nil && timeoutValue > 0 {
 			return timeoutValue
 		}
 	}

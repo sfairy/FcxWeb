@@ -19,11 +19,11 @@ var (
 func init() {
 	// 默认使用东八区，ConfigureLocal 依据 systimeconfig.conf 覆盖。
 	once.Do(func() {
-		valueItem, err := time.LoadLocation("Asia/Shanghai")
+		rawFieldValue, err := time.LoadLocation("Asia/Shanghai")
 		if err != nil {
-			valueItem = time.FixedZone("CST", 8*3600)
+			rawFieldValue = time.FixedZone("CST", 8*3600)
 		}
-		loc = valueItem
+		loc = rawFieldValue
 	})
 }
 

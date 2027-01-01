@@ -102,8 +102,8 @@ func finsImportPayload(currentActionRequest *dispatch.Request) ([]byte, bool) {
 			return currentPayloadValue, true
 		}
 	}
-	for _, textValue := range []string{"content", "data", "csv", "file_content"} {
-		if text := strings.TrimSpace(currentActionRequest.Str(textValue)); text != "" {
+	for _, textContent := range []string{"content", "data", "csv", "file_content"} {
+		if text := strings.TrimSpace(currentActionRequest.Str(textContent)); text != "" {
 			return []byte(text), true
 		}
 	}
@@ -235,10 +235,10 @@ func parseFinsImportRow(databaseRow []string, auth, muid string) (*models.FinsDe
 }
 
 // readFinsImport 解析上传的 Fins 导入文件（CSV），返回点位模型列表
-func readFinsImport(payloadBuffer []byte, auth, muid string) ([]*models.FinsDevicesDataModel, []string) {
+func readFinsImport(payloadBytes []byte, auth, muid string) ([]*models.FinsDevicesDataModel, []string) {
 	modelsList := make([]*models.FinsDevicesDataModel, 0)
 	warnings := make([]string, 0)
-	importValue := csv.NewReader(strings.NewReader(string(payloadBuffer)))
+	importValue := csv.NewReader(strings.NewReader(string(payloadBytes)))
 	importValue.FieldsPerRecord = -1
 	importRecords, err := importValue.ReadAll()
 	if err != nil {

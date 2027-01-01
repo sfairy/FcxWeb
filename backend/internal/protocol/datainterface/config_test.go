@@ -68,8 +68,8 @@ func TestModbusRTUFrameCRC(t *testing.T) {
 	if len(frame) != 8 {
 		t.Fatalf("frame len = %d", len(frame))
 	}
-	unit, fc, crcData, operationSucceeded := modbusParseRTUFrame(frame)
-	if !operationSucceeded || unit != 1 || fc != 3 || len(crcData) != 4 {
-		t.Fatalf("parse failed: %v %v %x %v", unit, fc, crcData, operationSucceeded)
+	unit, fc, crcData, operationOK := modbusParseRTUFrame(frame)
+	if !operationOK || unit != 1 || fc != 3 || len(crcData) != 4 {
+		t.Fatalf("parse failed: %v %v %x %v", unit, fc, crcData, operationOK)
 	}
 }

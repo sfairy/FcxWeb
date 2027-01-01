@@ -359,8 +359,8 @@ func resolvePointNumeric(lookupKey string) (float64, string, bool) {
 
 // formatTemplateValue 对齐原二进制脚本 getDeviceData：整数用 %d，小数用 %.5f。
 func formatTemplateValue(lookupKey string) string {
-	numberValue, raw, operationSucceeded := resolvePointNumeric(lookupKey)
-	if !operationSucceeded {
+	numberValue, raw, operationOK := resolvePointNumeric(lookupKey)
+	if !operationOK {
 		return ""
 	}
 	if raw == "" {

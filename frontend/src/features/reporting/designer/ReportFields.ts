@@ -7,56 +7,56 @@ import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
 export function loadFields(this: DynamicValue) {
   var componentInstanceAuxiliary = this;
   return runTask(getTaskRuntime().mark(function resolveValueQuinary(this: DynamicValue) {
-    var currentValueUpdated: DynamicValue, currentValueValidated: DynamicValue, currentValueWorking: DynamicValue, currentValueSecondaryEntry: DynamicValue, currentValueSecondaryRecord: DynamicValue, currentValueSecondaryValue: DynamicValue, currentValueSecondaryResult: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateQuaternary?: DynamicValue) {
-      for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
+    var currentFieldValueUpdated: DynamicValue, currentFieldValueValidated: DynamicValue, currentFieldValueWorking: DynamicValue, currentFieldValueSecondaryEntry: DynamicValue, currentFieldValueSecondaryRecord: DynamicValue, currentFieldValueSecondaryValue: DynamicValue, currentFieldValueSecondaryResult: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorQuaternary?: DynamicValue) {
+      for (;;) switch (loopCursorQuaternary.prev = loopCursorQuaternary.next) {
         case 0:
-          return currentValueUpdated = ++componentInstanceAuxiliary.fieldsGeneration, componentInstanceAuxiliary.fieldsLoading = true, iteratorStateQuaternary.prev = 2, iteratorStateQuaternary.next = 5, customReportApi.customReportDatasetFields(componentInstanceAuxiliary.dataset, {
+          return currentFieldValueUpdated = ++componentInstanceAuxiliary.fieldsGeneration, componentInstanceAuxiliary.fieldsLoading = true, loopCursorQuaternary.prev = 2, loopCursorQuaternary.next = 5, customReportApi.customReportDatasetFields(componentInstanceAuxiliary.dataset, {
             table: componentInstanceAuxiliary.datasetOptions.externalTable
           });
         case 5:
-          if (currentValueValidated = iteratorStateQuaternary.sent, currentValueUpdated === componentInstanceAuxiliary.fieldsGeneration) {
-            iteratorStateQuaternary.next = 8;
+          if (currentFieldValueValidated = loopCursorQuaternary.sent, currentFieldValueUpdated === componentInstanceAuxiliary.fieldsGeneration) {
+            loopCursorQuaternary.next = 8;
             break;
           }
-          return iteratorStateQuaternary.abrupt("return");
+          return loopCursorQuaternary.abrupt("return");
         case 8:
-          if (currentValueValidated.data && Number(currentValueValidated.data.code) === 0) {
-            iteratorStateQuaternary.next = 10;
+          if (currentFieldValueValidated.data && Number(currentFieldValueValidated.data.code) === 0) {
+            loopCursorQuaternary.next = 10;
             break;
           }
           throw new Error("字段读取失败");
         case 10:
-          currentValueWorking = currentValueValidated.data && Array.isArray(currentValueValidated.data.fields) ? currentValueValidated.data.fields : [];
-          componentInstanceAuxiliary.fields = currentValueWorking.filter(function (this: DynamicValue, entryItemKeyed?: DynamicValue) {
+          currentFieldValueWorking = currentFieldValueValidated.data && Array.isArray(currentFieldValueValidated.data.fields) ? currentFieldValueValidated.data.fields : [];
+          componentInstanceAuxiliary.fields = currentFieldValueWorking.filter(function (this: DynamicValue, entryItemKeyed?: DynamicValue) {
             return !["deviceUuid", "modelDataUuid"].includes(String(entryItemKeyed.name));
           });
           !componentInstanceAuxiliary.fields.length && componentInstanceAuxiliary.schema && Array.isArray(componentInstanceAuxiliary.schema.datasetFields) && componentInstanceAuxiliary.schema.datasetFields.length && (componentInstanceAuxiliary.fields = componentInstanceAuxiliary.schema.datasetFields);
         case 13:
-          return iteratorStateQuaternary.prev = 13, currentValueUpdated === componentInstanceAuxiliary.fieldsGeneration && (componentInstanceAuxiliary.fieldsLoading = false), iteratorStateQuaternary.finish(13);
+          return loopCursorQuaternary.prev = 13, currentFieldValueUpdated === componentInstanceAuxiliary.fieldsGeneration && (componentInstanceAuxiliary.fieldsLoading = false), loopCursorQuaternary.finish(13);
         case 16:
           componentInstanceAuxiliary.fields.some(function (this: DynamicValue, entryItemLinked?: DynamicValue) {
             return entryItemLinked.name === componentInstanceAuxiliary.chartDraft.categoryField;
-          }) || (currentValueSecondaryEntry = componentInstanceAuxiliary.fields.find(function (this: DynamicValue, entryItemLocal?: DynamicValue) {
+          }) || (currentFieldValueSecondaryEntry = componentInstanceAuxiliary.fields.find(function (this: DynamicValue, entryItemLocal?: DynamicValue) {
             return /time|date/i.test(entryItemLocal.name);
-          }), componentInstanceAuxiliary.chartDraft.categoryField = currentValueSecondaryEntry ? currentValueSecondaryEntry.name : componentInstanceAuxiliary.fields[0] && componentInstanceAuxiliary.fields[0].name || "");
+          }), componentInstanceAuxiliary.chartDraft.categoryField = currentFieldValueSecondaryEntry ? currentFieldValueSecondaryEntry.name : componentInstanceAuxiliary.fields[0] && componentInstanceAuxiliary.fields[0].name || "");
           componentInstanceAuxiliary.numericFields.some(function (this: DynamicValue, entryItemMapped?: DynamicValue) {
             return entryItemMapped.name === componentInstanceAuxiliary.datasetOptions.aggregateField;
           }) || (componentInstanceAuxiliary.datasetOptions.aggregateField = componentInstanceAuxiliary.numericFields[0] ? componentInstanceAuxiliary.numericFields[0].name : "");
-          currentValueSecondaryRecord = new Set(componentInstanceAuxiliary.fields.map(function (this: DynamicValue, entryItemMerged?: DynamicValue) {
+          currentFieldValueSecondaryRecord = new Set(componentInstanceAuxiliary.fields.map(function (this: DynamicValue, entryItemMerged?: DynamicValue) {
             return entryItemMerged.name;
           }));
-          (currentValueSecondaryValue = (componentInstanceAuxiliary.chartDraft.valueFields || []).filter(function (this: DynamicValue, entryItemNested?: DynamicValue) {
-            return currentValueSecondaryRecord.has(entryItemNested);
-          })).length ? componentInstanceAuxiliary.chartDraft.valueFields = currentValueSecondaryValue : (currentValueSecondaryResult = componentInstanceAuxiliary.fields.filter(function (this: DynamicValue, entryItemNormalized?: DynamicValue) {
+          (currentFieldValueSecondaryValue = (componentInstanceAuxiliary.chartDraft.valueFields || []).filter(function (this: DynamicValue, entryItemNested?: DynamicValue) {
+            return currentFieldValueSecondaryRecord.has(entryItemNested);
+          })).length ? componentInstanceAuxiliary.chartDraft.valueFields = currentFieldValueSecondaryValue : (currentFieldValueSecondaryResult = componentInstanceAuxiliary.fields.filter(function (this: DynamicValue, entryItemNormalized?: DynamicValue) {
             return "number" === entryItemNormalized.type || "numeric" === entryItemNormalized.type;
           }).map(function (this: DynamicValue, entryItemOrdered?: DynamicValue) {
             return entryItemOrdered.name;
-          }), componentInstanceAuxiliary.chartDraft.valueFields = currentValueSecondaryResult.length ? currentValueSecondaryResult.slice(0, 2) : componentInstanceAuxiliary.fields[0] ? [componentInstanceAuxiliary.fields[0].name] : []);
+          }), componentInstanceAuxiliary.chartDraft.valueFields = currentFieldValueSecondaryResult.length ? currentFieldValueSecondaryResult.slice(0, 2) : componentInstanceAuxiliary.fields[0] ? [componentInstanceAuxiliary.fields[0].name] : []);
           componentInstanceAuxiliary.pruneConditionRules();
         case 22:
         case "end":
-          return iteratorStateQuaternary.stop();
+          return loopCursorQuaternary.stop();
       }
     }, resolveValueQuinary, null, [[2,, 13, 16]]);
   }))();
@@ -79,17 +79,17 @@ export function applyExternalFields(this: DynamicValue, fieldValueSecondary?: Dy
 export function changeDataset(this: DynamicValue) {
   var componentInstanceCurrent = this;
   return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
-      for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCached?: DynamicValue) {
+      for (;;) switch (loopCursorCached.prev = loopCursorCached.next) {
         case 0:
-          return componentInstanceCurrent.invalidatePreview(), componentInstanceCurrent.fieldSearch = "", componentInstanceCurrent.selectedSchemeUuid = void 0, componentInstanceCurrent.schemeParameterValues = {}, componentInstanceCurrent.datasetOptions.dataUuids = [], componentInstanceCurrent.isExternalDataset || (componentInstanceCurrent.datasetOptions.externalTable = "", componentInstanceCurrent.datasetOptions.externalColumns = [], componentInstanceCurrent.datasetOptions.externalTimeColumn = "", componentInstanceCurrent.datasetOptions.externalDeviceColumn = "", componentInstanceCurrent.datasetOptions.externalDataColumn = "", componentInstanceCurrent.datasetOptions.externalSql = "", componentInstanceCurrent.datasetOptions.externalSqlMode = false), iteratorStateCached.next = 8, componentInstanceCurrent.loadFields();
+          return componentInstanceCurrent.invalidatePreview(), componentInstanceCurrent.fieldSearch = "", componentInstanceCurrent.selectedSchemeUuid = void 0, componentInstanceCurrent.schemeParameterValues = {}, componentInstanceCurrent.datasetOptions.dataUuids = [], componentInstanceCurrent.isExternalDataset || (componentInstanceCurrent.datasetOptions.externalTable = "", componentInstanceCurrent.datasetOptions.externalColumns = [], componentInstanceCurrent.datasetOptions.externalTimeColumn = "", componentInstanceCurrent.datasetOptions.externalDeviceColumn = "", componentInstanceCurrent.datasetOptions.externalDataColumn = "", componentInstanceCurrent.datasetOptions.externalSql = "", componentInstanceCurrent.datasetOptions.externalSqlMode = false), loopCursorCached.next = 8, componentInstanceCurrent.loadFields();
         case 8:
-          return componentInstanceCurrent.editor && "function" == typeof componentInstanceCurrent.editor.setFields && componentInstanceCurrent.editor.setFields(componentInstanceCurrent.fields), iteratorStateCached.next = 11, componentInstanceCurrent.loadPreviewRows();
+          return componentInstanceCurrent.editor && "function" == typeof componentInstanceCurrent.editor.setFields && componentInstanceCurrent.editor.setFields(componentInstanceCurrent.fields), loopCursorCached.next = 11, componentInstanceCurrent.loadPreviewRows();
         case 11:
           componentInstanceCurrent.scheduleRefresh();
         case 12:
         case "end":
-          return iteratorStateCached.stop();
+          return loopCursorCached.stop();
       }
     }, resolveValueCandidate);
   }))();
@@ -97,58 +97,58 @@ export function changeDataset(this: DynamicValue) {
 export function loadPreviewRows(this: DynamicValue) {
   var componentInstanceDerived = this;
   return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
-    var currentValueSecondaryMessage: DynamicValue, currentValueSecondaryTask: DynamicValue, currentValueSecondaryStep: DynamicValue, currentValueSecondaryFrame: DynamicValue, currentValueSecondaryTab: DynamicValue;
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
-      for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
+    var currentFieldValueSecondaryMessage: DynamicValue, currentFieldValueSecondaryTask: DynamicValue, currentFieldValueSecondaryStep: DynamicValue, currentFieldValueSecondaryFrame: DynamicValue, currentFieldValueSecondaryTab: DynamicValue;
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCandidate?: DynamicValue) {
+      for (;;) switch (loopCursorCandidate.prev = loopCursorCandidate.next) {
         case 0:
-          if (currentValueSecondaryMessage = ++componentInstanceDerived.previewQueryGeneration, componentInstanceDerived.previewLoading = true, componentInstanceDerived.previewError = "", iteratorStateCandidate.prev = 3, currentValueSecondaryTask = chartRangeOptions.createChartRangeSelection(componentInstanceDerived.datasetOptions, componentInstanceDerived.serialiseParameters(), componentInstanceDerived.schemeParameterValues), !componentInstanceDerived.isExternalDataset || currentValueSecondaryTask.externalTable || currentValueSecondaryTask.externalSql) {
-            iteratorStateCandidate.next = 7;
+          if (currentFieldValueSecondaryMessage = ++componentInstanceDerived.previewQueryGeneration, componentInstanceDerived.previewLoading = true, componentInstanceDerived.previewError = "", loopCursorCandidate.prev = 3, currentFieldValueSecondaryTask = chartRangeOptions.createChartRangeSelection(componentInstanceDerived.datasetOptions, componentInstanceDerived.serialiseParameters(), componentInstanceDerived.schemeParameterValues), !componentInstanceDerived.isExternalDataset || currentFieldValueSecondaryTask.externalTable || currentFieldValueSecondaryTask.externalSql) {
+            loopCursorCandidate.next = 7;
             break;
           }
           throw new Error("请先选择外部数据表或输入 SQL 查询");
         case 7:
-          return iteratorStateCandidate.next = 9, customReportApi.customReportDatasetPreview(chartRangeOptions.buildChartRangeParams(componentInstanceDerived.dataset, mergeRecords(mergeRecords({}, currentValueSecondaryTask), {}, {
-            limit: currentValueSecondaryTask.limit
+          return loopCursorCandidate.next = 9, customReportApi.customReportDatasetPreview(chartRangeOptions.buildChartRangeParams(componentInstanceDerived.dataset, mergeRecords(mergeRecords({}, currentFieldValueSecondaryTask), {}, {
+            limit: currentFieldValueSecondaryTask.limit
           }), {
-            range: currentValueSecondaryTask.range
+            range: currentFieldValueSecondaryTask.range
           }));
         case 9:
-          if (currentValueSecondaryStep = iteratorStateCandidate.sent, currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
-            iteratorStateCandidate.next = 12;
+          if (currentFieldValueSecondaryStep = loopCursorCandidate.sent, currentFieldValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
+            loopCursorCandidate.next = 12;
             break;
           }
-          return iteratorStateCandidate.abrupt("return", false);
+          return loopCursorCandidate.abrupt("return", false);
         case 12:
-          if ((currentValueSecondaryFrame = currentValueSecondaryStep && currentValueSecondaryStep.data) && Number(currentValueSecondaryFrame.code) === 0) {
-            iteratorStateCandidate.next = 16;
+          if ((currentFieldValueSecondaryFrame = currentFieldValueSecondaryStep && currentFieldValueSecondaryStep.data) && Number(currentFieldValueSecondaryFrame.code) === 0) {
+            loopCursorCandidate.next = 16;
             break;
           }
-          throw currentValueSecondaryTab = currentValueSecondaryFrame && void 0 !== currentValueSecondaryFrame.code ? "（错误码 ".concat(currentValueSecondaryFrame.code, "）") : "", new Error(currentValueSecondaryFrame && (currentValueSecondaryFrame.error || currentValueSecondaryFrame.msg) || "数据预览失败".concat(currentValueSecondaryTab));
+          throw currentFieldValueSecondaryTab = currentFieldValueSecondaryFrame && void 0 !== currentFieldValueSecondaryFrame.code ? "（错误码 ".concat(currentFieldValueSecondaryFrame.code, "）") : "", new Error(currentFieldValueSecondaryFrame && (currentFieldValueSecondaryFrame.error || currentFieldValueSecondaryFrame.msg) || "数据预览失败".concat(currentFieldValueSecondaryTab));
         case 16:
-          if (componentInstanceDerived.rawPreviewRows = Array.isArray(currentValueSecondaryFrame.rows) ? currentValueSecondaryFrame.rows.map(function (this: DynamicValue, entryItemSelected?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
+          if (componentInstanceDerived.rawPreviewRows = Array.isArray(currentFieldValueSecondaryFrame.rows) ? currentFieldValueSecondaryFrame.rows.map(function (this: DynamicValue, entryItemSelected?: DynamicValue, itemIndexQuaternary?: DynamicValue) {
             return mergeRecords(mergeRecords({}, entryItemSelected), {}, {
               _row: itemIndexQuaternary
             });
-          }) : [], componentInstanceDerived.previewComplete = false !== currentValueSecondaryFrame.complete && !currentValueSecondaryFrame.truncated, componentInstanceDerived.previewAggregated = Boolean(currentValueSecondaryFrame.aggregated), componentInstanceDerived.previewSourceRows = Number(currentValueSecondaryFrame.sourceRows) || componentInstanceDerived.rawPreviewRows.length, !currentValueSecondaryTask.aggregate || "none" === currentValueSecondaryTask.aggregate || componentInstanceDerived.previewAggregated) {
-            iteratorStateCandidate.next = 22;
+          }) : [], componentInstanceDerived.previewComplete = false !== currentFieldValueSecondaryFrame.complete && !currentFieldValueSecondaryFrame.truncated, componentInstanceDerived.previewAggregated = Boolean(currentFieldValueSecondaryFrame.aggregated), componentInstanceDerived.previewSourceRows = Number(currentFieldValueSecondaryFrame.sourceRows) || componentInstanceDerived.rawPreviewRows.length, !currentFieldValueSecondaryTask.aggregate || "none" === currentFieldValueSecondaryTask.aggregate || componentInstanceDerived.previewAggregated) {
+            loopCursorCandidate.next = 22;
             break;
           }
           throw new Error("统计服务未返回完整统计结果，请更新服务端后重试");
         case 22:
-          return componentInstanceDerived.previewRows = componentInstanceDerived.rawPreviewRows, componentInstanceDerived.editor && componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows(componentInstanceDerived.previewRows), iteratorStateCandidate.abrupt("return", true);
+          return componentInstanceDerived.previewRows = componentInstanceDerived.rawPreviewRows, componentInstanceDerived.editor && componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows(componentInstanceDerived.previewRows), loopCursorCandidate.abrupt("return", true);
         case 27:
-          if (iteratorStateCandidate.prev = 27, iteratorStateCandidate.t0 = iteratorStateCandidate.catch(3), currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
-            iteratorStateCandidate.next = 31;
+          if (loopCursorCandidate.prev = 27, loopCursorCandidate.t0 = loopCursorCandidate.catch(3), currentFieldValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
+            loopCursorCandidate.next = 31;
             break;
           }
-          return iteratorStateCandidate.abrupt("return", false);
+          return loopCursorCandidate.abrupt("return", false);
         case 31:
-          return componentInstanceDerived.rawPreviewRows = [], componentInstanceDerived.previewRows = [], componentInstanceDerived.editor && "function" == typeof componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows([]), componentInstanceDerived.previewError = iteratorStateCandidate.t0.message || "数据预览失败", iteratorStateCandidate.abrupt("return", false);
+          return componentInstanceDerived.rawPreviewRows = [], componentInstanceDerived.previewRows = [], componentInstanceDerived.editor && "function" == typeof componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows([]), componentInstanceDerived.previewError = loopCursorCandidate.t0.message || "数据预览失败", loopCursorCandidate.abrupt("return", false);
         case 36:
-          return iteratorStateCandidate.prev = 36, currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration && (componentInstanceDerived.previewLoading = false), iteratorStateCandidate.finish(36);
+          return loopCursorCandidate.prev = 36, currentFieldValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration && (componentInstanceDerived.previewLoading = false), loopCursorCandidate.finish(36);
         case 39:
         case "end":
-          return iteratorStateCandidate.stop();
+          return loopCursorCandidate.stop();
       }
     }, resolveValueCaptured, null, [[3, 27, 36, 39]]);
   }))();

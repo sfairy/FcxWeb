@@ -107,10 +107,10 @@ func bridgeSetValue(lookupKey string, numericValue float64) bool {
 }
 
 // bridgeSetValueStr 插件写实时值（字符串）。
-func bridgeSetValueStr(lookupKey, textValue string) bool {
+func bridgeSetValueStr(lookupKey, textContent string) bool {
 	device, point := splitPlugKey(lookupKey)
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
-	common.SetRealPoint(device, point, textValue, number, common.QualityGood, time.Now(), true, time.Second)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
+	common.SetRealPoint(device, point, textContent, number, common.QualityGood, time.Now(), true, time.Second)
 	return true
 }
 
@@ -218,8 +218,8 @@ func readZipEntry(archive, entry string) ([]byte, error) {
 }
 
 // realDataToFloat 实时值字符串转浮点。
-func realDataToFloat(textValue string) float64 {
-	number, _ := strconv.ParseFloat(strings.TrimSpace(textValue), 64)
+func realDataToFloat(textContent string) float64 {
+	number, _ := strconv.ParseFloat(strings.TrimSpace(textContent), 64)
 	return number
 }
 

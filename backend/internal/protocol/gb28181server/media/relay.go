@@ -60,14 +60,14 @@ func (pSRelay *PSRelay) AcceptTCP(ln net.Listener) error {
 	pSRelay.wg.Add(1)
 	go func() {
 		defer pSRelay.wg.Done()
-		payloadBuffer := make([]byte, 4096)
+		payloadBytes := make([]byte, 4096)
 		for {
 			select {
 			case <-pSRelay.done:
 				return
 			default:
 			}
-			if _, err := tcpValue.Read(payloadBuffer); err != nil {
+			if _, err := tcpValue.Read(payloadBytes); err != nil {
 				return
 			}
 		}
@@ -105,32 +105,32 @@ func (pSRelay *PSRelay) AddPeer(addr string) error {
 }
 
 // SendFrame 向全部下游转发一段 PS 数据（带 2 字节长度前缀用于 TCP）。
-func (pSRelay *PSRelay) SendFrame(payloadBuffer []byte) {
+func (pSRelay *PSRelay) SendFrame(payloadBytes []byte) {
 	pSRelay.mu.Lock()
 	peers := make([]*net.UDPAddr, len(pSRelay.peers))
 	copy(peers, pSRelay.peers)
 	conns := make([]net.Conn, len(pSRelay.conns))
 	copy(conns, pSRelay.conns)
 	pSRelay.stats.Frames++
-	pSRelay.stats.Bytes += uint64(len(payloadBuffer))
+	pSRelay.stats.Bytes += uint64(len(payloadBytes))
 	pSRelay.mu.Unlock()
 	udpConn, _ := net.ListenPacket("udp", ":0")
 	for _, frameValue := range peers {
 		if udpConn != nil {
-			_, _ = udpConn.WriteTo(payloadBuffer, frameValue)
+			_, _ = udpConn.WriteTo(payloadBytes, frameValue)
 		}
 	}
 	if udpConn != nil {
 		udpConn.Close()
 	}
 	for _, currentFrameValue := range conns {
-		hdr := []byte{byte(len(payloadBuffer) >> 8), byte(len(payloadBuffer))}
+		hdr := []byte{byte(len(payloadBytes) >> 8), byte(len(payloadBytes))}
 		_ = binary.BigEndian.Uint16(hdr)
 		_ = currentFrameValue.SetWriteDeadline(time.Now().Add(2 * time.Second))
 		if _, err := currentFrameValue.Write(hdr); err != nil {
 			continue
 		}
-		if _, err := currentFrameValue.Write(payloadBuffer); err != nil {
+		if _, err := currentFrameValue.Write(payloadBytes); err != nil {
 			continue
 		}
 	}

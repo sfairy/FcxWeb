@@ -93,11 +93,11 @@ func (iEC104ModelController *IEC104ModelController) ModelDataList() {
 	page, _ := iEC104ModelController.GetInt("page", 1)
 	size, _ := iEC104ModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := iEC104ModelController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := iEC104ModelController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := iEC104ModelController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := iEC104ModelController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := iEC104ModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

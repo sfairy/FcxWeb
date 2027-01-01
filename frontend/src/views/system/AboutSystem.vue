@@ -218,7 +218,7 @@ function GetSystemParams() {
     componentInstanceTertiary.licenseRemainMinutes = responseTertiary.data.list.AuthRemainingTimeMinutes;
     componentInstanceTertiary.IsAuthLimit = responseTertiary.data.list.IsAuthLimit;
     componentInstanceTertiary.IsAuthTimeLimit = responseTertiary.data.list.IsAuthTimeLimit;
-  }).catch(function (currentValue?: DynamicValue) {});
+  }).catch(function (currentFieldValue?: DynamicValue) {});
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
   get currentVersionDes() {return currentVersionDes.value;},

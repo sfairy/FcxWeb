@@ -208,33 +208,33 @@ func EncodeSFrame(rcv uint16) []byte {
 }
 
 // DecodeAPDU 从缓冲区解析一条 APDU，返回消耗字节数。
-func DecodeAPDU(payloadBuffer []byte) (APDU, int, error) {
+func DecodeAPDU(payloadBytes []byte) (APDU, int, error) {
 	var aPDU APDU
-	if len(payloadBuffer) < 2 {
+	if len(payloadBytes) < 2 {
 		return aPDU, 0, ErrShortAPDU
 	}
-	if payloadBuffer[0] != startByte {
+	if payloadBytes[0] != startByte {
 		return aPDU, 0, ErrStartByte
 	}
-	numberValue := uint16(payloadBuffer[1])
+	numberValue := uint16(payloadBytes[1])
 	if numberValue < apcuLen || numberValue > maxAPDULen {
 		return aPDU, 0, ErrLenRange
 	}
-	if int(apduLenField+numberValue) > len(payloadBuffer) {
+	if int(apduLenField+numberValue) > len(payloadBytes) {
 		return aPDU, 0, ErrShortAPDU
 	}
 	aPDU.Len = numberValue
-	if err := validateUpstreamIEC104Frame(payloadBuffer[apduLenField : apduLenField+int(numberValue)]); err != nil {
+	if err := validateUpstreamIEC104Frame(payloadBytes[apduLenField : apduLenField+int(numberValue)]); err != nil {
 		return aPDU, 0, err
 	}
-	ctrl := payloadBuffer[apduLenField : apduLenField+apcuLen]
-	currentValue := binary.LittleEndian.Uint32(ctrl)
+	ctrl := payloadBytes[apduLenField : apduLenField+apcuLen]
+	currentFieldValue := binary.LittleEndian.Uint32(ctrl)
 	switch {
 	case ctrl[0]&0x01 == 0:
 		aPDU.Kind = 'I'
-		aPDU.Snd = uint16((currentValue >> 17) & maxSeq)
-		aPDU.Rcv = uint16((currentValue >> 1) & maxSeq)
-		rest := payloadBuffer[apduLenField+apcuLen : apduLenField+int(numberValue)]
+		aPDU.Snd = uint16((currentFieldValue >> 17) & maxSeq)
+		aPDU.Rcv = uint16((currentFieldValue >> 1) & maxSeq)
+		rest := payloadBytes[apduLenField+apcuLen : apduLenField+int(numberValue)]
 		if len(rest) < 6 {
 			return aPDU, 0, ErrASDUShort
 		}
@@ -245,7 +245,7 @@ func DecodeAPDU(payloadBuffer []byte) (APDU, int, error) {
 		aPDU.ASDU = asdu
 	case ctrl[0]&0x03 == 0x01:
 		aPDU.Kind = 'S'
-		aPDU.Rcv = uint16((currentValue >> 1) & maxSeq)
+		aPDU.Rcv = uint16((currentFieldValue >> 1) & maxSeq)
 	default:
 		aPDU.Kind = 'U'
 		aPDU.UFunc = ctrl[0]
@@ -378,31 +378,31 @@ func EncodeDoublePoint(dpi byte) []byte {
 
 // DecodeMeasured 解析测量值信息体（归一化/标度化 4 字节整型 + QDS，或带时标短浮点）。
 func DecodeMeasured(typeID uint8, payload []byte) (Value, error) {
-	var valueItem Value
+	var rawFieldValue Value
 	switch typeID {
 	case tiMMDNA1:
 		if len(payload) < 5 {
-			return valueItem, ErrASDUShort
+			return rawFieldValue, ErrASDUShort
 		}
-		valueItem.Value = float64(int32(binary.LittleEndian.Uint32(payload[:4])))
-		valueItem.QDS = payload[4]
+		rawFieldValue.Value = float64(int32(binary.LittleEndian.Uint32(payload[:4])))
+		rawFieldValue.QDS = payload[4]
 	case tiMMEUNA1:
 		if len(payload) < 5 {
-			return valueItem, ErrASDUShort
+			return rawFieldValue, ErrASDUShort
 		}
-		valueItem.Value = float64(int16(binary.LittleEndian.Uint16(payload[:2])))
-		valueItem.QDS = payload[2]
+		rawFieldValue.Value = float64(int16(binary.LittleEndian.Uint16(payload[:2])))
+		rawFieldValue.QDS = payload[2]
 	case tiMMEXNA1:
 		if len(payload) < 13 {
-			return valueItem, ErrASDUShort
+			return rawFieldValue, ErrASDUShort
 		}
-		valueItem.Value = float64(math.Float32frombits(binary.LittleEndian.Uint32(payload[:4])))
-		valueItem.At = decodeCP56Time(payload[4:11])
-		valueItem.QDS = payload[11]
+		rawFieldValue.Value = float64(math.Float32frombits(binary.LittleEndian.Uint32(payload[:4])))
+		rawFieldValue.At = decodeCP56Time(payload[4:11])
+		rawFieldValue.QDS = payload[11]
 	default:
-		return valueItem, fmt.Errorf("iec104: 类型标识 %d 不含测量值信息体", typeID)
+		return rawFieldValue, fmt.Errorf("iec104: 类型标识 %d 不含测量值信息体", typeID)
 	}
-	return valueItem, nil
+	return rawFieldValue, nil
 }
 
 // EncodeMeasured 编码测量值信息体：默认按 M_ME_TB_1 短浮点 + 7 字节三维时标 + QDS。

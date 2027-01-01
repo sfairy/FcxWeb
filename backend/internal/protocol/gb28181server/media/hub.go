@@ -146,9 +146,9 @@ func (stream *Stream) Info() map[string]string {
 }
 
 // SetInfo 更新流元信息。
-func (stream *Stream) SetInfo(text, currentText string) {
+func (stream *Stream) SetInfo(text, observedText string) {
 	stream.mu.Lock()
-	stream.streamInfo[text] = currentText
+	stream.streamInfo[text] = observedText
 	stream.mu.Unlock()
 }
 

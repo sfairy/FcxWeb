@@ -136,13 +136,13 @@ func makeV4L2BufABI(count uint32) v4l2RequestBuffers {
 }
 
 // cstr 读取固定长度 C 字符数组直到 NUL。
-func cstr(payloadBuffer []byte) string {
-	for i, cstrValue := range payloadBuffer {
+func cstr(payloadBytes []byte) string {
+	for i, cstrValue := range payloadBytes {
 		if cstrValue == 0 {
-			return string(payloadBuffer[:i])
+			return string(payloadBytes[:i])
 		}
 	}
-	return string(payloadBuffer)
+	return string(payloadBytes)
 }
 
 // formatList 返回支持的像素格式列表。

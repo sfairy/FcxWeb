@@ -6,13 +6,13 @@ import { message as __message, confirm as __confirm, notification as __notificat
 export function showSchedules(this: DynamicValue, fieldValueOctonary?: DynamicValue) {
   var componentInstanceCompact = this;
   return runTask(getTaskRuntime().mark(function resolveValueCandidate(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCached?: DynamicValue) {
-      for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCached?: DynamicValue) {
+      for (;;) switch (loopCursorCached.prev = loopCursorCached.next) {
         case 0:
-          return componentInstanceCompact.currentScheduleRecipe = fieldValueOctonary, componentInstanceCompact.scheduleVisible = true, iteratorStateCached.next = 4, componentInstanceCompact.refreshSchedules();
+          return componentInstanceCompact.currentScheduleRecipe = fieldValueOctonary, componentInstanceCompact.scheduleVisible = true, loopCursorCached.next = 4, componentInstanceCompact.refreshSchedules();
         case 4:
         case "end":
-          return iteratorStateCached.stop();
+          return loopCursorCached.stop();
       }
     }, resolveValueCandidate);
   }))();
@@ -20,36 +20,36 @@ export function showSchedules(this: DynamicValue, fieldValueOctonary?: DynamicVa
 export function refreshSchedules(this: DynamicValue) {
   var componentInstanceComputed = this;
   return runTask(getTaskRuntime().mark(function resolveValueCaptured(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCandidate?: DynamicValue) {
-      for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCandidate?: DynamicValue) {
+      for (;;) switch (loopCursorCandidate.prev = loopCursorCandidate.next) {
         case 0:
           if (componentInstanceComputed.currentScheduleRecipe) {
-            iteratorStateCandidate.next = 2;
+            loopCursorCandidate.next = 2;
             break;
           }
-          return iteratorStateCandidate.abrupt("return");
+          return loopCursorCandidate.abrupt("return");
         case 2:
-          return componentInstanceComputed.scheduleLoading = true, iteratorStateCandidate.prev = 3, iteratorStateCandidate.t1 = componentInstanceComputed, iteratorStateCandidate.next = 7, dataRecipeApi.dataRecipeSchedules(componentInstanceComputed.currentScheduleRecipe.uuid);
+          return componentInstanceComputed.scheduleLoading = true, loopCursorCandidate.prev = 3, loopCursorCandidate.t1 = componentInstanceComputed, loopCursorCandidate.next = 7, dataRecipeApi.dataRecipeSchedules(componentInstanceComputed.currentScheduleRecipe.uuid);
         case 7:
-          if (iteratorStateCandidate.t2 = iteratorStateCandidate.sent, iteratorStateCandidate.t0 = iteratorStateCandidate.t1.ensureSuccess.call(iteratorStateCandidate.t1, iteratorStateCandidate.t2).data, iteratorStateCandidate.t0) {
-            iteratorStateCandidate.next = 11;
+          if (loopCursorCandidate.t2 = loopCursorCandidate.sent, loopCursorCandidate.t0 = loopCursorCandidate.t1.ensureSuccess.call(loopCursorCandidate.t1, loopCursorCandidate.t2).data, loopCursorCandidate.t0) {
+            loopCursorCandidate.next = 11;
             break;
           }
-          iteratorStateCandidate.t0 = [];
+          loopCursorCandidate.t0 = [];
         case 11:
-          componentInstanceComputed.schedules = iteratorStateCandidate.t0;
-          iteratorStateCandidate.next = 18;
+          componentInstanceComputed.schedules = loopCursorCandidate.t0;
+          loopCursorCandidate.next = 18;
           break;
         case 14:
-          iteratorStateCandidate.prev = 14;
-          iteratorStateCandidate.t3 = iteratorStateCandidate.catch(3);
+          loopCursorCandidate.prev = 14;
+          loopCursorCandidate.t3 = loopCursorCandidate.catch(3);
           componentInstanceComputed.schedules = [];
-          __message.error(iteratorStateCandidate.t3.message || componentInstanceComputed.$t("recipe.operationFailed"));
+          __message.error(loopCursorCandidate.t3.message || componentInstanceComputed.$t("recipe.operationFailed"));
         case 18:
-          return iteratorStateCandidate.prev = 18, componentInstanceComputed.scheduleLoading = false, iteratorStateCandidate.finish(18);
+          return loopCursorCandidate.prev = 18, componentInstanceComputed.scheduleLoading = false, loopCursorCandidate.finish(18);
         case 21:
         case "end":
-          return iteratorStateCandidate.stop();
+          return loopCursorCandidate.stop();
       }
     }, resolveValueCaptured, null, [[3, 14, 18, 21]]);
   }))();
@@ -65,36 +65,36 @@ export function openScheduleCreate(this: DynamicValue) {
 export function saveSchedule(this: DynamicValue) {
   var componentInstanceContextual = this;
   return runTask(getTaskRuntime().mark(function resolveValueCombined(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCaptured?: DynamicValue) {
-      for (;;) switch (iteratorStateCaptured.prev = iteratorStateCaptured.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCaptured?: DynamicValue) {
+      for (;;) switch (loopCursorCaptured.prev = loopCursorCaptured.next) {
         case 0:
           if (componentInstanceContextual.currentScheduleRecipe) {
-            iteratorStateCaptured.next = 2;
+            loopCursorCaptured.next = 2;
             break;
           }
-          return iteratorStateCaptured.abrupt("return");
+          return loopCursorCaptured.abrupt("return");
         case 2:
           if (componentInstanceContextual.scheduleDraft.cronExpression) {
-            iteratorStateCaptured.next = 5;
+            loopCursorCaptured.next = 5;
             break;
           }
-          return __message.error(componentInstanceContextual.$t("recipe.cronRequired")), iteratorStateCaptured.abrupt("return");
+          return __message.error(componentInstanceContextual.$t("recipe.cronRequired")), loopCursorCaptured.abrupt("return");
         case 5:
-          return componentInstanceContextual.scheduleSaving = true, iteratorStateCaptured.prev = 6, iteratorStateCaptured.t0 = componentInstanceContextual, iteratorStateCaptured.next = 10, dataRecipeApi.dataRecipeScheduleCreate(componentInstanceContextual.currentScheduleRecipe.uuid, componentInstanceContextual.scheduleDraft.cronExpression, componentInstanceContextual.scheduleDraft.name, componentInstanceContextual.scheduleDraft.batchNo);
+          return componentInstanceContextual.scheduleSaving = true, loopCursorCaptured.prev = 6, loopCursorCaptured.t0 = componentInstanceContextual, loopCursorCaptured.next = 10, dataRecipeApi.dataRecipeScheduleCreate(componentInstanceContextual.currentScheduleRecipe.uuid, componentInstanceContextual.scheduleDraft.cronExpression, componentInstanceContextual.scheduleDraft.name, componentInstanceContextual.scheduleDraft.batchNo);
         case 10:
-          return iteratorStateCaptured.t1 = iteratorStateCaptured.sent, iteratorStateCaptured.t0.ensureSuccess.call(iteratorStateCaptured.t0, iteratorStateCaptured.t1), __message.success(componentInstanceContextual.$t("recipe.scheduleSaved")), componentInstanceContextual.scheduleEditorVisible = false, iteratorStateCaptured.next = 16, componentInstanceContextual.refreshSchedules();
+          return loopCursorCaptured.t1 = loopCursorCaptured.sent, loopCursorCaptured.t0.ensureSuccess.call(loopCursorCaptured.t0, loopCursorCaptured.t1), __message.success(componentInstanceContextual.$t("recipe.scheduleSaved")), componentInstanceContextual.scheduleEditorVisible = false, loopCursorCaptured.next = 16, componentInstanceContextual.refreshSchedules();
         case 16:
-          iteratorStateCaptured.next = 21;
+          loopCursorCaptured.next = 21;
           break;
         case 18:
-          iteratorStateCaptured.prev = 18;
-          iteratorStateCaptured.t2 = iteratorStateCaptured.catch(6);
-          __message.error(iteratorStateCaptured.t2.message || componentInstanceContextual.$t("recipe.operationFailed"));
+          loopCursorCaptured.prev = 18;
+          loopCursorCaptured.t2 = loopCursorCaptured.catch(6);
+          __message.error(loopCursorCaptured.t2.message || componentInstanceContextual.$t("recipe.operationFailed"));
         case 21:
-          return iteratorStateCaptured.prev = 21, componentInstanceContextual.scheduleSaving = false, iteratorStateCaptured.finish(21);
+          return loopCursorCaptured.prev = 21, componentInstanceContextual.scheduleSaving = false, loopCursorCaptured.finish(21);
         case 24:
         case "end":
-          return iteratorStateCaptured.stop();
+          return loopCursorCaptured.stop();
       }
     }, resolveValueCombined, null, [[6, 18, 21, 24]]);
   }))();
@@ -102,22 +102,22 @@ export function saveSchedule(this: DynamicValue) {
 export function toggleSchedule(this: DynamicValue, recordItemQuinary?: DynamicValue, fieldValueNonary?: DynamicValue) {
   var componentInstanceCurrent = this;
   return runTask(getTaskRuntime().mark(function resolveValueCompact(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCombined?: DynamicValue) {
-      for (;;) switch (iteratorStateCombined.prev = iteratorStateCombined.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCombined?: DynamicValue) {
+      for (;;) switch (loopCursorCombined.prev = loopCursorCombined.next) {
         case 0:
-          return iteratorStateCombined.prev = 0, iteratorStateCombined.t0 = componentInstanceCurrent, iteratorStateCombined.next = 4, dataRecipeApi.dataRecipeScheduleUpdate(recordItemQuinary.uuid, recordItemQuinary.cronExpression, recordItemQuinary.name, recordItemQuinary.batchNo, fieldValueNonary);
+          return loopCursorCombined.prev = 0, loopCursorCombined.t0 = componentInstanceCurrent, loopCursorCombined.next = 4, dataRecipeApi.dataRecipeScheduleUpdate(recordItemQuinary.uuid, recordItemQuinary.cronExpression, recordItemQuinary.name, recordItemQuinary.batchNo, fieldValueNonary);
         case 4:
-          return iteratorStateCombined.t1 = iteratorStateCombined.sent, iteratorStateCombined.t0.ensureSuccess.call(iteratorStateCombined.t0, iteratorStateCombined.t1), iteratorStateCombined.next = 8, componentInstanceCurrent.refreshSchedules();
+          return loopCursorCombined.t1 = loopCursorCombined.sent, loopCursorCombined.t0.ensureSuccess.call(loopCursorCombined.t0, loopCursorCombined.t1), loopCursorCombined.next = 8, componentInstanceCurrent.refreshSchedules();
         case 8:
-          iteratorStateCombined.next = 13;
+          loopCursorCombined.next = 13;
           break;
         case 10:
-          iteratorStateCombined.prev = 10;
-          iteratorStateCombined.t2 = iteratorStateCombined.catch(0);
-          __message.error(iteratorStateCombined.t2.message || componentInstanceCurrent.$t("recipe.operationFailed"));
+          loopCursorCombined.prev = 10;
+          loopCursorCombined.t2 = loopCursorCombined.catch(0);
+          __message.error(loopCursorCombined.t2.message || componentInstanceCurrent.$t("recipe.operationFailed"));
         case 13:
         case "end":
-          return iteratorStateCombined.stop();
+          return loopCursorCombined.stop();
       }
     }, resolveValueCompact, null, [[0, 10]]);
   }))();
@@ -125,22 +125,22 @@ export function toggleSchedule(this: DynamicValue, recordItemQuinary?: DynamicVa
 export function removeSchedule(this: DynamicValue, recordItemSenary?: DynamicValue) {
   var componentInstanceDerived = this;
   return runTask(getTaskRuntime().mark(function resolveValueComputed(this: DynamicValue) {
-    return getTaskRuntime().wrap(function (this: DynamicValue, iteratorStateCompact?: DynamicValue) {
-      for (;;) switch (iteratorStateCompact.prev = iteratorStateCompact.next) {
+    return getTaskRuntime().wrap(function (this: DynamicValue, loopCursorCompact?: DynamicValue) {
+      for (;;) switch (loopCursorCompact.prev = loopCursorCompact.next) {
         case 0:
-          return iteratorStateCompact.prev = 0, iteratorStateCompact.t0 = componentInstanceDerived, iteratorStateCompact.next = 4, dataRecipeApi.dataRecipeScheduleDelete(recordItemSenary.uuid);
+          return loopCursorCompact.prev = 0, loopCursorCompact.t0 = componentInstanceDerived, loopCursorCompact.next = 4, dataRecipeApi.dataRecipeScheduleDelete(recordItemSenary.uuid);
         case 4:
-          return iteratorStateCompact.t1 = iteratorStateCompact.sent, iteratorStateCompact.t0.ensureSuccess.call(iteratorStateCompact.t0, iteratorStateCompact.t1), __message.success(componentInstanceDerived.$t("recipe.scheduleDeleted")), iteratorStateCompact.next = 9, componentInstanceDerived.refreshSchedules();
+          return loopCursorCompact.t1 = loopCursorCompact.sent, loopCursorCompact.t0.ensureSuccess.call(loopCursorCompact.t0, loopCursorCompact.t1), __message.success(componentInstanceDerived.$t("recipe.scheduleDeleted")), loopCursorCompact.next = 9, componentInstanceDerived.refreshSchedules();
         case 9:
-          iteratorStateCompact.next = 14;
+          loopCursorCompact.next = 14;
           break;
         case 11:
-          iteratorStateCompact.prev = 11;
-          iteratorStateCompact.t2 = iteratorStateCompact.catch(0);
-          __message.error(iteratorStateCompact.t2.message || componentInstanceDerived.$t("recipe.operationFailed"));
+          loopCursorCompact.prev = 11;
+          loopCursorCompact.t2 = loopCursorCompact.catch(0);
+          __message.error(loopCursorCompact.t2.message || componentInstanceDerived.$t("recipe.operationFailed"));
         case 14:
         case "end":
-          return iteratorStateCompact.stop();
+          return loopCursorCompact.stop();
       }
     }, resolveValueComputed, null, [[0, 11]]);
   }))();

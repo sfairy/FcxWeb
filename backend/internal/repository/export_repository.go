@@ -128,8 +128,8 @@ func splitCSVColumns(s string) []string {
 }
 
 // dbValueString 将查询结果值转为字符串。
-func dbValueString(valueItem interface{}) string {
-	switch v := valueItem.(type) {
+func dbValueString(rawFieldValue interface{}) string {
+	switch v := rawFieldValue.(type) {
 	case nil:
 		return ""
 	case []byte:

@@ -947,17 +947,17 @@ function fromResult(itemValue?: DynamicValue) {
     return itemRecord[entryItem] || entryItem;
   }).join("");
 }
-function normalizeEndpointLocaleKey(currentValue?: DynamicValue) {
-  var normalized = String(currentValue || "").toLowerCase();
+function normalizeEndpointLocaleKey(currentFieldValue?: DynamicValue) {
+  var normalized = String(currentFieldValue || "").toLowerCase();
   if (normalized === "us" || normalized.startsWith("en")) return "US";
   if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
   return "CN";
 }
-function localizeEndpointText(currentValue?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
-  currentValue = normalizeEndpointLocaleKey(currentValue);
-  if ("US" === currentValue) return null == entryValue ? "" : String(entryValue);
+function localizeEndpointText(currentFieldValue?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
+  currentFieldValue = normalizeEndpointLocaleKey(currentFieldValue);
+  if ("US" === currentFieldValue) return null == entryValue ? "" : String(entryValue);
   var selectedValue: DynamicValue = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
-  return "HK" === currentValue ? fromResult(selectedValue) : selectedValue;
+  return "HK" === currentFieldValue ? fromResult(selectedValue) : selectedValue;
 }
 function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: DynamicValue, recordItem?: DynamicValue, inputValue?: DynamicValue) {
   dataValue = normalizeEndpointLocaleKey(dataValue);

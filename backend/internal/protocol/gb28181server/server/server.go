@@ -154,7 +154,7 @@ func (server *Server) cancelCtx(ls *LiveSession) {
 // ---------- SIP 主循环 ----------
 
 func (server *Server) run(ctx context.Context) {
-	payloadBuffer := make([]byte, 64*1024)
+	payloadBytes := make([]byte, 64*1024)
 	for {
 		select {
 		case <-ctx.Done():
@@ -165,14 +165,14 @@ func (server *Server) run(ctx context.Context) {
 			return
 		}
 		_ = server.conn.SetReadDeadline(time.Now().Add(time.Second))
-		serverValue, peer, err := server.conn.ReadFrom(payloadBuffer)
+		serverValue, peer, err := server.conn.ReadFrom(payloadBytes)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				continue
 			}
 			return
 		}
-		serverMessage, err := parseSIPMessage(payloadBuffer[:serverValue])
+		serverMessage, err := parseSIPMessage(payloadBytes[:serverValue])
 		if err != nil {
 			continue
 		}

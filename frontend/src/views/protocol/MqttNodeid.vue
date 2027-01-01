@@ -374,12 +374,12 @@ function handleExport() {
         case 0:
           return localValue = componentInstanceSecondary.registerGroupDataSource.map(function (entryItem?: DynamicValue) {
             var resultRecord: DynamicValue = {};
-            for (var currentValueSecondary in componentInstanceSecondary.json_fields_cn) {
-              var localValue2Value = componentInstanceSecondary.json_fields_cn[currentValueSecondary];
-              if ("string" == typeof localValue2Value) resultRecord[currentValueSecondary] = entryItem[localValue2Value];else {
+            for (var currentFieldValueSecondary in componentInstanceSecondary.json_fields_cn) {
+              var localValue2Value = componentInstanceSecondary.json_fields_cn[currentFieldValueSecondary];
+              if ("string" == typeof localValue2Value) resultRecord[currentFieldValueSecondary] = entryItem[localValue2Value];else {
                 if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
                   var memberValue = entryItem[localValue2Value.field];
-                  localValue2Value.callback ? resultRecord[currentValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentValueSecondary] = memberValue;
+                  localValue2Value.callback ? resultRecord[currentFieldValueSecondary] = localValue2Value.callback(memberValue) : resultRecord[currentFieldValueSecondary] = memberValue;
                 }
               }
             }
@@ -492,17 +492,17 @@ function save() {
       };
       uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"));
       uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-      var currentValueTertiary = componentInstanceQuaternary;
+      var currentFieldValueTertiary = componentInstanceQuaternary;
       mqttApi.mqttModelNodeIDEdit(uuidRecord).then(function (response?: DynamicValue) {
         if (response.data.code == 2002) {
-          var computedValue = toArray(currentValueTertiary.registerGroupDataSource),
+          var computedValue = toArray(currentFieldValueTertiary.registerGroupDataSource),
             memberValueSecondary = computedValue.filter(function (entryItemSecondary?: DynamicValue) {
-              return currentValueTertiary.editingKey === entryItemSecondary.uuid;
+              return currentFieldValueTertiary.editingKey === entryItemSecondary.uuid;
             })[0];
-          memberValueSecondary && (memberValueSecondary.name = currentValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.Identifier = currentValueTertiary.RegisterForm.getFieldValue("Identifier"), memberValueSecondary.auth = currentValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", currentValueTertiary.registerGroupDataSource = computedValue);
-          __message.success(currentValueTertiary.$t("dataModel.saveSuccess"));
-          currentValueTertiary.RegisterVisible = false;
-        } else __message.error(currentValueTertiary.$t("dataModel.saveFailed"));
+          memberValueSecondary && (memberValueSecondary.name = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.Identifier = currentFieldValueTertiary.RegisterForm.getFieldValue("Identifier"), memberValueSecondary.auth = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentFieldValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentFieldValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentFieldValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentFieldValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentFieldValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", currentFieldValueTertiary.registerGroupDataSource = computedValue);
+          __message.success(currentFieldValueTertiary.$t("dataModel.saveSuccess"));
+          currentFieldValueTertiary.RegisterVisible = false;
+        } else __message.error(currentFieldValueTertiary.$t("dataModel.saveFailed"));
       });
     }
   });
@@ -548,13 +548,13 @@ function AddNodeId() {
         Description: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDDec")
       };
       componentInstanceSenary.RegisterVisible = false;
-      var currentValueQuaternary = componentInstanceSenary;
+      var currentFieldValueQuaternary = componentInstanceSenary;
       mqttApi.mqttModelNodeIDAdd(muidRecordSecondary).then(function (responseTertiary?: DynamicValue) {
-        currentValueQuaternary.messageShowLoad = false;
-        responseTertiary.data.code == 2002 ? (currentValueQuaternary.NodeIdList(), __message.success(currentValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentValueQuaternary.$t("dataModel.saveFailed"));
+        currentFieldValueQuaternary.messageShowLoad = false;
+        responseTertiary.data.code == 2002 ? (currentFieldValueQuaternary.NodeIdList(), __message.success(currentFieldValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? __message.error(currentFieldValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : __message.error(currentFieldValueQuaternary.$t("dataModel.saveFailed"));
       }).catch(function () {
-        currentValueQuaternary.messageShowLoad = false;
-        __message.error(currentValueQuaternary.$t("loginPage.serverError"), 3);
+        currentFieldValueQuaternary.messageShowLoad = false;
+        __message.error(currentFieldValueQuaternary.$t("loginPage.serverError"), 3);
       });
     }
   });
@@ -703,8 +703,8 @@ json_fields_cn.value = {
   },
   "告警等级(提示、次要、重要、紧急、致命)": {
     field: "alarmLevel",
-    callback: function (currentValue?: DynamicValue) {
-      switch (currentValue) {
+    callback: function (currentFieldValue) {
+      switch (currentFieldValue) {
         case 0:
           return "提示";
         case 1:

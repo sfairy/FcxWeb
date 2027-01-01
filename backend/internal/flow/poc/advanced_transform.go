@@ -29,8 +29,8 @@ type writeAndConfirmNode struct {
 
 // OnMsg 写入点位后在超时窗口内轮询回读，输出确认结果消息。
 func (currentWriteAndConfirmNode *writeAndConfirmNode) OnMsg(ctx context.Context, alarmMessage Message) ([]Message, error) {
-	deviceKey, pointKey, nodeValue, operationSucceeded := deviceWriteFromMessage(alarmMessage)
-	if !operationSucceeded {
+	deviceKey, pointKey, nodeValue, operationOK := deviceWriteFromMessage(alarmMessage)
+	if !operationOK {
 		return nil, ErrWriteOutcomeUnknown()
 	}
 	timeout := time.Duration(configInt(currentWriteAndConfirmNode.cfg, "confirm_timeout_ms", 5000)) * time.Millisecond
@@ -89,7 +89,7 @@ func (currentWriteAndConfirmNode *writeAndConfirmNode) OnMsg(ctx context.Context
 }
 
 // finishConfirmation 组装确认结果消息。
-func (currentWriteAndConfirmNode *writeAndConfirmNode) finishConfirmation(alarmMessage Message, deviceKey, pointKey, textValue string, payload map[string]interface{}) Message {
+func (currentWriteAndConfirmNode *writeAndConfirmNode) finishConfirmation(alarmMessage Message, deviceKey, pointKey, textContent string, payload map[string]interface{}) Message {
 	confirmed, _ := payload["confirmed"].(bool)
 	dataType := "confirm"
 	if confirmed {
@@ -100,7 +100,7 @@ func (currentWriteAndConfirmNode *writeAndConfirmNode) finishConfirmation(alarmM
 		NodeID:    currentWriteAndConfirmNode.Type(),
 		DataType:  dataType,
 		Key:       pointKey,
-		Value:     textValue,
+		Value:     textContent,
 		Timestamp: time.Now(),
 		Payload:   payload,
 		TellNext:  true,

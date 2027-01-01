@@ -18,7 +18,7 @@ import (
 var ErrCASUserEmpty = errors.New("CAS 返回缺少用户信息")
 
 // ParseCasUserInfo 解析 CAS 服务返回的用户信息（serviceValidate JSON）
-func ParseCasUserInfo(payloadBuffer []byte) (string, error) {
+func ParseCasUserInfo(payloadBytes []byte) (string, error) {
 	var doc struct {
 		ServiceResponse struct {
 			AuthenticationSuccess struct {
@@ -30,7 +30,7 @@ func ParseCasUserInfo(payloadBuffer []byte) (string, error) {
 			} `json:"authenticationSuccess"`
 		} `json:"serviceValidateResponse"`
 	}
-	if err := json.Unmarshal(payloadBuffer, &doc); err != nil {
+	if err := json.Unmarshal(payloadBytes, &doc); err != nil {
 		return "", err
 	}
 	user := strings.TrimSpace(doc.ServiceResponse.AuthenticationSuccess.User)

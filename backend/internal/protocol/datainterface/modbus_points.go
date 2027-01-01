@@ -35,8 +35,8 @@ func modbusModelWordCount(modbusTcpDataPushModel models.ModbusTcpDataPushModel) 
 			return 1
 		}
 	}
-	payloadBuffer := modbusModelByteSize(modbusTcpDataPushModel)
-	countValue := (payloadBuffer + 1) / 2
+	payloadBytes := modbusModelByteSize(modbusTcpDataPushModel)
+	countValue := (payloadBytes + 1) / 2
 	if countValue < 1 {
 		countValue = 1
 	}
@@ -260,17 +260,17 @@ func modbusFindModel(points []models.ModbusTcpDataPushModel, fc byte, addr uint1
 	return models.ModbusTcpDataPushModel{}, 0, false
 }
 
-func modbusSetBoolPoint(lookupKey string, operationSucceeded bool) {
+func modbusSetBoolPoint(lookupKey string, operationOK bool) {
 	if lookupKey == "" {
 		return
 	}
-	textValue := "0"
+	textContent := "0"
 	numberValue := float64(0)
-	if operationSucceeded {
-		textValue = "1"
+	if operationOK {
+		textContent = "1"
 		numberValue = 1
 	}
-	common.SetRealPoint("", lookupKey, textValue, numberValue, common.QualityGood, time.Now(), false, 0)
+	common.SetRealPoint("", lookupKey, textContent, numberValue, common.QualityGood, time.Now(), false, 0)
 }
 
 func modbusSetNumericPoint(lookupKey string, count float64, isBool bool) {

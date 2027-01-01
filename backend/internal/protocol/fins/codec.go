@@ -204,16 +204,16 @@ func readFinsWords(currentTcpTransport *tcpTransport, area byte, offset, words i
 }
 
 // writeFinsWords 向指定区写入若干字。
-func writeFinsWords(currentTcpTransport *tcpTransport, area byte, offset int, payloadBuffer []byte) error {
+func writeFinsWords(currentTcpTransport *tcpTransport, area byte, offset int, payloadBytes []byte) error {
 	if currentTcpTransport == nil {
 		return errFinsTransportClosed
 	}
-	if len(payloadBuffer) == 0 || len(payloadBuffer)%2 != 0 {
+	if len(payloadBytes) == 0 || len(payloadBytes)%2 != 0 {
 		return errFinsArgs
 	}
-	words := len(payloadBuffer) / 2
+	words := len(payloadBytes) / 2
 	payload := finsWritePayload(0x01, area, finsAddressWord(offset), words)
-	payload = append(payload, payloadBuffer...)
+	payload = append(payload, payloadBytes...)
 	frame, err := currentTcpTransport.exchange(payload)
 	if err != nil {
 		return err

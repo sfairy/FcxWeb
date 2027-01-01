@@ -19,8 +19,8 @@ var numericValue: DynamicValue = 3,
 function resolveValue(itemValue?: DynamicValue) {
   return null !== itemValue && "object" === typeOfValue(itemValue) && !Array.isArray(itemValue);
 }
-function isFiniteResult(currentValue?: DynamicValue, entryValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue) {
-  var numericValueSecondary: DynamicValue = Number(currentValue);
+function isFiniteResult(currentFieldValue?: DynamicValue, entryValue?: DynamicValue, dataValue?: DynamicValue, optionValue?: DynamicValue) {
+  var numericValueSecondary: DynamicValue = Number(currentFieldValue);
   return Number.isFinite(numericValueSecondary) ? Math.min(Math.max(Math.floor(numericValueSecondary), entryValue), dataValue) : optionValue;
 }
 function normalizeReportTemplate(datasetValue?: DynamicValue) {
@@ -80,8 +80,8 @@ function validateReportTemplate(versionValue?: DynamicValue) {
     var numericValue3Value: DynamicValue = itemList[numericValueTertiary];
     if (void 0 !== versionValue[numericValue3Value] && !resolveValue(versionValue[numericValue3Value])) throw new Error("模板 ".concat(numericValue3Value, " 格式无效"));
   }
-  for (var numericValueQuaternary: DynamicValue = 0, itemListSecondary = ["parameters", "charts", "images", "conditionalRules"]; numericValueQuaternary < itemListSecondary.length; numericValueQuaternary++) {
-    var numericValue4Value: DynamicValue = itemListSecondary[numericValueQuaternary];
+  for (var numericValueQuaternary: DynamicValue = 0, secondaryUuidList = ["parameters", "charts", "images", "conditionalRules"]; numericValueQuaternary < secondaryUuidList.length; numericValueQuaternary++) {
+    var numericValue4Value: DynamicValue = secondaryUuidList[numericValueQuaternary];
     if (void 0 !== versionValue[numericValue4Value] && !Array.isArray(versionValue[numericValue4Value])) throw new Error("模板 ".concat(numericValue4Value, " 必须是数组"));
   }
   if (void 0 !== versionValue.version && ("number" != typeof versionValue.version || !Number.isFinite(versionValue.version) || versionValue.version < 1)) throw new Error("模板版本号无效");
@@ -103,17 +103,17 @@ function validateReportTemplate(versionValue?: DynamicValue) {
       if (!resolveValue(fieldValue) || !/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(fieldValue.name) || valueSetSecondary.has(fieldValue.name)) throw new Error("模板参数名称无效或重复");
       valueSetSecondary.add(fieldValue.name);
     }
-  } catch (currentValueQuaternary: DynamicValue) {
-    computedValueSecondary.e(currentValueQuaternary);
+  } catch (currentFieldValueQuaternary: DynamicValue) {
+    computedValueSecondary.e(currentFieldValueQuaternary);
   } finally {
     computedValueSecondary.f();
   }
-  var currentValueSecondary: DynamicValue,
+  var currentFieldValueSecondary: DynamicValue,
     valueSetTertiary: DynamicValue = new Set(["eq", "ne", "gt", "gte", "lt", "lte", "contains", "empty", "notEmpty"]),
     computedValueTertiary: DynamicValue = createIterator(versionValue.conditionalRules || []);
   try {
-    for (computedValueTertiary.s(); !(currentValueSecondary = computedValueTertiary.n()).done;) {
-      var fieldValueSecondary: DynamicValue = currentValueSecondary.value;
+    for (computedValueTertiary.s(); !(currentFieldValueSecondary = computedValueTertiary.n()).done;) {
+      var fieldValueSecondary: DynamicValue = currentFieldValueSecondary.value;
       if (!(resolveValue(fieldValueSecondary) && "string" == typeof fieldValueSecondary.field && fieldValueSecondary.field.trim() && valueSetTertiary.has(fieldValueSecondary.operator || "eq") && resolveValue(fieldValueSecondary.style))) throw new Error("模板条件格式规则无效");
       for (var numericValueSenary: DynamicValue = 0, itemListTertiary = ["background", "color"]; numericValueSenary < itemListTertiary.length; numericValueSenary++) {
         var numericValue6Value: DynamicValue = itemListTertiary[numericValueSenary];
@@ -125,20 +125,20 @@ function validateReportTemplate(versionValue?: DynamicValue) {
         if (void 0 !== fieldValueSecondary.style[numericValue7Value] && "boolean" != typeof fieldValueSecondary.style[numericValue7Value]) throw new Error("条件格式样式必须是开关值");
       }
     }
-  } catch (currentValueQuinary: DynamicValue) {
-    computedValueTertiary.e(currentValueQuinary);
+  } catch (currentFieldValueQuinary: DynamicValue) {
+    computedValueTertiary.e(currentFieldValueQuinary);
   } finally {
     computedValueTertiary.f();
   }
-  var currentValueTertiary: DynamicValue,
+  var currentFieldValueTertiary: DynamicValue,
     computedValueQuaternary: DynamicValue = createIterator(versionValue.charts || []);
   try {
-    for (computedValueQuaternary.s(); !(currentValueTertiary = computedValueQuaternary.n()).done;) {
-      var fieldValueTertiary: DynamicValue = currentValueTertiary.value;
+    for (computedValueQuaternary.s(); !(currentFieldValueTertiary = computedValueQuaternary.n()).done;) {
+      var fieldValueTertiary: DynamicValue = currentFieldValueTertiary.value;
       if (!resolveValue(fieldValueTertiary) || void 0 !== fieldValueTertiary.id && "string" != typeof fieldValueTertiary.id || "string" != typeof (fieldValueTertiary.title || "")) throw new Error("模板图表定义无效");
     }
-  } catch (currentValueSenary: DynamicValue) {
-    computedValueQuaternary.e(currentValueSenary);
+  } catch (currentFieldValueSenary: DynamicValue) {
+    computedValueQuaternary.e(currentFieldValueSenary);
   } finally {
     computedValueQuaternary.f();
   }

@@ -42,32 +42,32 @@ func (iEC61850Ctl *IEC61850Ctl) closeIEC61850ConnectionLocked() error {
 
 // iec61850EncodeWriteValue 编码写点值：按点位数据类型把字符串值转为
 // 报文载荷（整型/浮点/布尔/字符串四种 MMS 表示）。
-func iec61850EncodeWriteValue(iec61850DevicesDataModel *models.Iec61850DevicesDataModel, textValue string) ([]byte, error) {
+func iec61850EncodeWriteValue(iec61850DevicesDataModel *models.Iec61850DevicesDataModel, textContent string) ([]byte, error) {
 	if iec61850DevicesDataModel == nil {
 		return nil, errors.New("iec61850: 点位为空")
 	}
 	switch strings.ToLower(iec61850DevicesDataModel.Type) {
 	case "int", "int16", "int32", "uint", "uint16", "uint32":
 		var count int64
-		if _, err := fmt.Sscanf(textValue, "%d", &count); err != nil {
-			return nil, fmt.Errorf("iec61850: 整型值 %q 解析失败", textValue)
+		if _, err := fmt.Sscanf(textContent, "%d", &count); err != nil {
+			return nil, fmt.Errorf("iec61850: 整型值 %q 解析失败", textContent)
 		}
 		return []byte(fmt.Sprintf("%d", count)), nil
 	case "float", "double", "an", "mv":
 		var currentCount float64
-		if _, err := fmt.Sscanf(textValue, "%g", &currentCount); err != nil {
-			return nil, fmt.Errorf("iec61850: 浮点值 %q 解析失败", textValue)
+		if _, err := fmt.Sscanf(textContent, "%g", &currentCount); err != nil {
+			return nil, fmt.Errorf("iec61850: 浮点值 %q 解析失败", textContent)
 		}
 		return []byte(fmt.Sprintf("%g", currentCount)), nil
 	case "bool":
-		switch strings.ToLower(strings.TrimSpace(textValue)) {
+		switch strings.ToLower(strings.TrimSpace(textContent)) {
 		case "1", "true", "on":
 			return []byte{1}, nil
 		default:
 			return []byte{0}, nil
 		}
 	default:
-		return []byte(textValue), nil
+		return []byte(textContent), nil
 	}
 }
 
@@ -91,7 +91,7 @@ func iec61850EngineeringReadValue(iec61850DevicesDataModel *models.Iec61850Devic
 	out.Value = raw.Value
 	out.Numeric = raw.Numeric
 	if iec61850DevicesDataModel.ConversionExpression != "" {
-		if engineeringValue, currentEngineeringValue, operationSucceeded := parseLinearConversion(iec61850DevicesDataModel.ConversionExpression); operationSucceeded {
+		if engineeringValue, currentEngineeringValue, operationOK := parseLinearConversion(iec61850DevicesDataModel.ConversionExpression); operationOK {
 			out.Numeric = out.Numeric*engineeringValue + currentEngineeringValue
 			out.Value = fmt.Sprintf("%g", out.Numeric)
 		}

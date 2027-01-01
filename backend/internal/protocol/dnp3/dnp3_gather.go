@@ -59,15 +59,15 @@ func DNP3GatherStart() {
 						dnp3RunGuard.Unlock()
 						_ = currentConn.Close()
 					}()
-					payloadBuffer := make([]byte, 512)
+					payloadBytes := make([]byte, 512)
 					for {
 						_ = currentConn.SetReadDeadline(time.Now().Add(30 * time.Second))
-						gatherValue, err := currentConn.Read(payloadBuffer)
+						gatherValue, err := currentConn.Read(payloadBytes)
 						if err != nil || gatherValue == 0 {
 							return
 						}
 						// 回显/应答占位，保持链路有效性；真实点表由下方采集循环同步。
-						_, _ = currentConn.Write(payloadBuffer[:gatherValue])
+						_, _ = currentConn.Write(payloadBytes[:gatherValue])
 					}
 				}(conn)
 			}

@@ -226,13 +226,13 @@ func (rTUClientProvider *RTUClientProvider) ReadRawFrame() ([]byte, error) {
 // recoverSerialResponseStream 串口流恢复：在接收缓冲中定位一帧完整响应；
 // 缓冲中残留的半帧/杂音字节被丢弃（flush），迟到帧丢弃（drain）。
 // 返回定位到的帧与剩余字节；无完整帧时返回 nil 与残留字节。
-func (rTUClientProvider *RTUClientProvider) recoverSerialResponseStream(payloadBuffer []byte, read func([]byte) (int, error)) ([]byte, []byte, error) {
+func (rTUClientProvider *RTUClientProvider) recoverSerialResponseStream(payloadBytes []byte, read func([]byte) (int, error)) ([]byte, []byte, error) {
 	for {
-		if frame, rest, operationSucceeded := findCjt188Frame(payloadBuffer); operationSucceeded {
+		if frame, rest, operationOK := findCjt188Frame(payloadBytes); operationOK {
 			if err := validateCjt188Request(frame); err != nil {
 				// 残帧/坏帧：丢弃后继续查找下一帧
 				globalLogger.Debug("cjt188: recover serial stream drop bad frame: %v", err)
-				payloadBuffer = rest
+				payloadBytes = rest
 				continue
 			}
 			return frame, rest, nil
@@ -241,13 +241,13 @@ func (rTUClientProvider *RTUClientProvider) recoverSerialResponseStream(payloadB
 		scratchValue := make([]byte, 512)
 		streamValue, err := read(scratchValue)
 		if streamValue > 0 {
-			payloadBuffer = append(payloadBuffer, scratchValue[:streamValue]...)
+			payloadBytes = append(payloadBytes, scratchValue[:streamValue]...)
 			continue
 		}
 		if err != nil {
 			// 丢弃残留半帧与迟到数据
-			drainCjt188LateResponse(payloadBuffer[:0], read)
-			_ = flushCjt188Pending(payloadBuffer)
+			drainCjt188LateResponse(payloadBytes[:0], read)
+			_ = flushCjt188Pending(payloadBytes)
 			return nil, nil, err
 		}
 	}

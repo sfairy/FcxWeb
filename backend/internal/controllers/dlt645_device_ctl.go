@@ -85,11 +85,11 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataList() 
 	page, _ := dLT645DeviceModelController.GetInt("page", 1)
 	size, _ := dLT645DeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if textValue := dLT645DeviceModelController.GetString("name"); textValue != "" {
-		filters["name"] = "~" + textValue
+	if textContent := dLT645DeviceModelController.GetString("name"); textContent != "" {
+		filters["name"] = "~" + textContent
 	}
-	if currentTextValue := dLT645DeviceModelController.GetString("uuid"); currentTextValue != "" {
-		filters["uuid"] = currentTextValue
+	if observedTextValue := dLT645DeviceModelController.GetString("uuid"); observedTextValue != "" {
+		filters["uuid"] = observedTextValue
 	}
 	if previousTextValue := dLT645DeviceModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue

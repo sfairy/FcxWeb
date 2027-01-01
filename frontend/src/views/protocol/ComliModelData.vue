@@ -415,8 +415,8 @@ function back() {
 function areaChanged(fieldValueSecondary) {
   fieldValueSecondary === 0 ? (__state.form.type = "BIT", __state.form.bit = 0, __state.form.endian = "", __state.form.conversionExpression = "") : __state.availableTypes.includes(__state.form.type) ? "BIT" === __state.form.type && (__state.form.auth = "ReadOnly") : (__state.form.type = "INT16", __state.form.endian = "L");
 }
-function typeChanged(currentValue) {
-  "BIT" === currentValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === currentValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentValue) ? "LL" : "L";
+function typeChanged(currentFieldValue) {
+  "BIT" === currentFieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === currentFieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentFieldValue) ? "LL" : "L";
 }
 function authText(fieldValue) {
   return __state.$t(({
@@ -483,41 +483,41 @@ function valid(recordItem) {
 function save() {
   var componentInstanceSecondary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueSecondary() {
-    var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorState?: DynamicValue) {
-      for (;;) switch (iteratorState.prev = iteratorState.next) {
+    var currentFieldValueSecondary: DynamicValue, currentFieldValueTertiary: DynamicValue, currentFieldValueQuaternary: DynamicValue, currentFieldValueQuinary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
+      for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (currentValueSecondary = componentInstanceSecondary.payload(), componentInstanceSecondary.valid(currentValueSecondary)) {
-            iteratorState.next = 4;
+          if (currentFieldValueSecondary = componentInstanceSecondary.payload(), componentInstanceSecondary.valid(currentFieldValueSecondary)) {
+            loopCursor.next = 4;
             break;
           }
-          return __message.error(componentInstanceSecondary.$t("comli.invalidPoint")), iteratorState.abrupt("return");
+          return __message.error(componentInstanceSecondary.$t("comli.invalidPoint")), loopCursor.abrupt("return");
         case 4:
-          return componentInstanceSecondary.submitting = true, iteratorState.prev = 5, currentValueTertiary = componentInstanceSecondary.editing ? comliApi.editCOMLIData({
+          return componentInstanceSecondary.submitting = true, loopCursor.prev = 5, currentFieldValueTertiary = componentInstanceSecondary.editing ? comliApi.editCOMLIData({
             muid: componentInstanceSecondary.$route.params.uid,
             uuid: componentInstanceSecondary.form.uuid,
-            data: currentValueSecondary
-          }) : comliApi.addCOMLIData(currentValueSecondary), iteratorState.next = 9, currentValueTertiary;
+            data: currentFieldValueSecondary
+          }) : comliApi.addCOMLIData(currentFieldValueSecondary), loopCursor.next = 9, currentFieldValueTertiary;
         case 9:
-          if (currentValueQuaternary = iteratorState.sent, currentValueQuinary = componentInstanceSecondary.editing ? 200 : 2002, currentValueQuaternary.data && currentValueQuaternary.data.code === currentValueQuinary) {
-            iteratorState.next = 14;
+          if (currentFieldValueQuaternary = loopCursor.sent, currentFieldValueQuinary = componentInstanceSecondary.editing ? 200 : 2002, currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.code === currentFieldValueQuinary) {
+            loopCursor.next = 14;
             break;
           }
-          return __message.error(currentValueQuaternary.data && currentValueQuaternary.data.msg || componentInstanceSecondary.$t("comli.saveFailed")), iteratorState.abrupt("return");
+          return __message.error(currentFieldValueQuaternary.data && currentFieldValueQuaternary.data.msg || componentInstanceSecondary.$t("comli.saveFailed")), loopCursor.abrupt("return");
         case 14:
-          return componentInstanceSecondary.visible = false, __message.success(componentInstanceSecondary.$t("comli.saveSuccess")), iteratorState.next = 18, componentInstanceSecondary.load();
+          return componentInstanceSecondary.visible = false, __message.success(componentInstanceSecondary.$t("comli.saveSuccess")), loopCursor.next = 18, componentInstanceSecondary.load();
         case 18:
-          iteratorState.next = 23;
+          loopCursor.next = 23;
           break;
         case 20:
-          iteratorState.prev = 20;
-          iteratorState.t0 = iteratorState.catch(5);
+          loopCursor.prev = 20;
+          loopCursor.t0 = loopCursor.catch(5);
           __message.error(componentInstanceSecondary.$t("comli.saveFailed"));
         case 23:
-          return iteratorState.prev = 23, componentInstanceSecondary.submitting = false, iteratorState.finish(23);
+          return loopCursor.prev = 23, componentInstanceSecondary.submitting = false, loopCursor.finish(23);
         case 26:
         case "end":
-          return iteratorState.stop();
+          return loopCursor.stop();
       }
     }, resolveValueSecondary, null, [[5, 20, 23, 26]]);
   }))();
@@ -525,31 +525,31 @@ function save() {
 function remove(entryValue) {
   var componentInstanceTertiary = __state;
   return runTask(getTaskRuntime().mark(function resolveValueTertiary() {
-    var currentValueSenary: DynamicValue;
-    return getTaskRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
-      for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
+    var currentFieldValueSenary: DynamicValue;
+    return getTaskRuntime().wrap(function (loopCursorSecondary?: DynamicValue) {
+      for (;;) switch (loopCursorSecondary.prev = loopCursorSecondary.next) {
         case 0:
-          return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, comliApi.delCOMLIData({
+          return loopCursorSecondary.prev = 0, loopCursorSecondary.next = 3, comliApi.delCOMLIData({
             uuid: entryValue
           });
         case 3:
-          if ((currentValueSenary = iteratorStateSecondary.sent).data && currentValueSenary.data.code === 200) {
-            iteratorStateSecondary.next = 7;
+          if ((currentFieldValueSenary = loopCursorSecondary.sent).data && currentFieldValueSenary.data.code === 200) {
+            loopCursorSecondary.next = 7;
             break;
           }
-          return __message.error(currentValueSenary.data && currentValueSenary.data.msg || componentInstanceTertiary.$t("comli.deleteFailed")), iteratorStateSecondary.abrupt("return");
+          return __message.error(currentFieldValueSenary.data && currentFieldValueSenary.data.msg || componentInstanceTertiary.$t("comli.deleteFailed")), loopCursorSecondary.abrupt("return");
         case 7:
-          return __message.success(componentInstanceTertiary.$t("comli.deleteSuccess")), iteratorStateSecondary.next = 10, componentInstanceTertiary.load();
+          return __message.success(componentInstanceTertiary.$t("comli.deleteSuccess")), loopCursorSecondary.next = 10, componentInstanceTertiary.load();
         case 10:
-          iteratorStateSecondary.next = 15;
+          loopCursorSecondary.next = 15;
           break;
         case 12:
-          iteratorStateSecondary.prev = 12;
-          iteratorStateSecondary.t0 = iteratorStateSecondary.catch(0);
+          loopCursorSecondary.prev = 12;
+          loopCursorSecondary.t0 = loopCursorSecondary.catch(0);
           __message.error(componentInstanceTertiary.$t("comli.deleteFailed"));
         case 15:
         case "end":
-          return iteratorStateSecondary.stop();
+          return loopCursorSecondary.stop();
       }
     }, resolveValueTertiary, null, [[0, 12]]);
   }))();

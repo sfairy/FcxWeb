@@ -278,8 +278,8 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
       return {
         data: {}
       };
-    })]).then(function (currentValue?: Value) {
-      var computedValueSecondary: Value[] = toPair<Value>(currentValue, 2),
+    })]).then(function (currentFieldValue?: Value) {
+      var computedValueSecondary: Value[] = toPair<Value>(currentFieldValue, 2),
         memberValue = computedValueSecondary[0],
         memberValueSecondary = computedValueSecondary[1],
         selectedValueQuaternary = memberValue.data || {},
@@ -640,21 +640,21 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
   }
   function getSelectedDeviceUuids(fieldValueTertiary: Value) {
     var valueSet = new Set(Array.isArray(fieldValueTertiary) ? fieldValueTertiary : []),
-      itemListSecondary: Value[] = [],
+      secondaryUuidList: Value[] = [],
       resultRecordSecondary: Record<string, Value> = {},
       handleActionSecondary = function (fieldValueQuaternary?: Value) {
         (fieldValueQuaternary || []).forEach(function (entryItemCombined?: Value) {
-          (entryItemCombined.value || {}).type === 1 && entryItemCombined.key && !resultRecordSecondary[entryItemCombined.key] && (resultRecordSecondary[entryItemCombined.key] = true, itemListSecondary.push(entryItemCombined.key));
+          (entryItemCombined.value || {}).type === 1 && entryItemCombined.key && !resultRecordSecondary[entryItemCombined.key] && (resultRecordSecondary[entryItemCombined.key] = true, secondaryUuidList.push(entryItemCombined.key));
           handleActionSecondary(entryItemCombined.children);
         });
       },
       handleActionTertiary = function (fieldValueQuinary?: Value) {
         (fieldValueQuinary || []).forEach(function (entryItemCompact?: Value) {
-          valueSet.has(entryItemCompact.key) && (entryItemCompact.value && entryItemCompact.value.type === 1 ? resultRecordSecondary[entryItemCompact.key] || (resultRecordSecondary[entryItemCompact.key] = true, itemListSecondary.push(entryItemCompact.key)) : handleActionSecondary(entryItemCompact.children));
+          valueSet.has(entryItemCompact.key) && (entryItemCompact.value && entryItemCompact.value.type === 1 ? resultRecordSecondary[entryItemCompact.key] || (resultRecordSecondary[entryItemCompact.key] = true, secondaryUuidList.push(entryItemCompact.key)) : handleActionSecondary(entryItemCompact.children));
           handleActionTertiary(entryItemCompact.children);
         });
       };
-    return handleActionTertiary(__state.deviceTree), itemListSecondary;
+    return handleActionTertiary(__state.deviceTree), secondaryUuidList;
   }
   function parseList(fieldValueSenary: Value) {
     if (Array.isArray(fieldValueSenary)) return fieldValueSenary;
@@ -662,7 +662,7 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     try {
       var parsedDataSecondary = JSON.parse(fieldValueSenary);
       return Array.isArray(parsedDataSecondary) ? parsedDataSecondary : [fieldValueSenary];
-    } catch (currentValueSecondary: Value) {
+    } catch (currentFieldValueSecondary: Value) {
       return String(fieldValueSenary).split(",").map(function (entryItemComputed?: Value) {
         return entryItemComputed.trim();
       }).filter(Boolean);
@@ -678,18 +678,18 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
   function save() {
     var componentInstanceDenary = __state;
     if (("plan" !== __state.mode || __state.validatePlan()) && ("repair" !== __state.mode || __state.validateRepair())) {
-      var currentValueTertiary: Value;
+      var currentFieldValueTertiary: Value;
       __state.saving = true;
-      "plan" === __state.mode && (currentValueTertiary = __state.editing ? maintenanceApi.actiona.planEdit : maintenanceApi.actiona.planAdd);
-      "repair" === __state.mode && (currentValueTertiary = maintenanceApi.actiona.repairAdd);
-      "workOrder" === __state.mode && (currentValueTertiary = maintenanceApi.actiona.workOrderEdit);
-      "myWorkOrder" === __state.mode && (currentValueTertiary = maintenanceApi.actiona.myWorkOrderEdit);
-      "archive" === __state.mode && (currentValueTertiary = __state.editing ? maintenanceApi.actiona.archiveEdit : maintenanceApi.actiona.archiveAdd);
+      "plan" === __state.mode && (currentFieldValueTertiary = __state.editing ? maintenanceApi.actiona.planEdit : maintenanceApi.actiona.planAdd);
+      "repair" === __state.mode && (currentFieldValueTertiary = maintenanceApi.actiona.repairAdd);
+      "workOrder" === __state.mode && (currentFieldValueTertiary = maintenanceApi.actiona.workOrderEdit);
+      "myWorkOrder" === __state.mode && (currentFieldValueTertiary = maintenanceApi.actiona.myWorkOrderEdit);
+      "archive" === __state.mode && (currentFieldValueTertiary = __state.editing ? maintenanceApi.actiona.archiveEdit : maintenanceApi.actiona.archiveAdd);
       "plan" === __state.mode && (__state.form.next_date = __state.form.start_date, __state.form.cycle_type = "".concat(__state.form.cycle_value).concat(__state.form.cycle_unit));
       var computedValueQuaternary = mergeRecords({}, __state.form);
       "plan" === __state.mode && (computedValueQuaternary.device_uuids = JSON.stringify(__state.form.device_uuids || []), computedValueQuaternary.device_names = JSON.stringify(__state.form.device_names || []));
       "repair" === __state.mode && (computedValueQuaternary.alarm_id = __state.form.alarm_id ? Number(__state.form.alarm_id) : 0, computedValueQuaternary.device_uuids = JSON.stringify(__state.form.device_uuids || []), computedValueQuaternary.device_names = JSON.stringify(__state.form.device_names || []), computedValueQuaternary.images = JSON.stringify(__state.form.images || []));
-      currentValueTertiary(computedValueQuaternary).then(function () {
+      currentFieldValueTertiary(computedValueQuaternary).then(function () {
         __message.success(componentInstanceDenary.$t("maintenance.saveSuccess"));
         componentInstanceDenary.visible = false;
         componentInstanceDenary.load();
@@ -709,13 +709,13 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     return !!(("device_archive" === __state.form.target_type ? Boolean(__state.form.target_uuid) : Boolean(__state.form.device_uuids && __state.form.device_uuids.length)) && String(__state.form.title || "").trim() && String(__state.form.description || "").trim() && String(__state.form.reporter_name || "").trim()) || (__message.warning(__state.$t("maintenance.repair.requiredFields")), false);
   }
   function remove(recordData: Value) {
-    var currentValueQuaternary: Value,
+    var currentFieldValueQuaternary: Value,
       componentInstanceAuxiliary = __state;
-    "plan" === __state.mode && (currentValueQuaternary = maintenanceApi.actiona.planDelete);
-    "repair" === __state.mode && (currentValueQuaternary = maintenanceApi.actiona.repairDelete);
-    "workOrder" === __state.mode && (currentValueQuaternary = maintenanceApi.actiona.workOrderDelete);
-    "archive" === __state.mode && (currentValueQuaternary = maintenanceApi.actiona.archiveDelete);
-    currentValueQuaternary({
+    "plan" === __state.mode && (currentFieldValueQuaternary = maintenanceApi.actiona.planDelete);
+    "repair" === __state.mode && (currentFieldValueQuaternary = maintenanceApi.actiona.repairDelete);
+    "workOrder" === __state.mode && (currentFieldValueQuaternary = maintenanceApi.actiona.workOrderDelete);
+    "archive" === __state.mode && (currentFieldValueQuaternary = maintenanceApi.actiona.archiveDelete);
+    currentFieldValueQuaternary({
       uuid: recordData.uuid
     }).then(function (responseTertiary?: Value) {
       var selectedValueCombined = responseTertiary && responseTertiary.data ? Number(responseTertiary.data.code) : -1;
@@ -762,11 +762,11 @@ export function useOpsMaintenanceLogic(__emitDecl?: Value) {
     return extractMaintenanceTextValue ? __state.$te(extractMaintenanceTextValue) && __state.extractMaintenanceText(__state.$t(extractMaintenanceTextValue)) || extractMaintenanceTextValue : "";
   }
   function extractMaintenanceText(mapValue: Value) {
-    var componentInstanceCached = __state;
+    var cachedComponentState = __state;
     if (null == mapValue) return "";
     if ("string" == typeof mapValue || "number" == typeof mapValue || "boolean" == typeof mapValue) return String(mapValue);
     if (Array.isArray(mapValue)) return mapValue.map(function (entryItemCurrent?: Value) {
-      return componentInstanceCached.extractMaintenanceText(entryItemCurrent);
+      return cachedComponentState.extractMaintenanceText(entryItemCurrent);
     }).filter(Boolean).join(", ");
     if ("object" === typeOfValue(mapValue)) for (var numericValue = 0, itemListTertiary: Value[] = [__state.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < itemListTertiary.length; numericValue++) {
       var numericValueValue = itemListTertiary[numericValue];

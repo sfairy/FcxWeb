@@ -58,13 +58,13 @@ func (currentSipCtlConn *sipCtlConn) localAddr() string {
 	return currentSipCtlConn.conn.LocalAddr().String()
 }
 
-func (currentSipCtlConn *sipCtlConn) write(payloadBuffer []byte) error {
+func (currentSipCtlConn *sipCtlConn) write(payloadBytes []byte) error {
 	currentSipCtlConn.mu.Lock()
 	defer currentSipCtlConn.mu.Unlock()
 	if currentSipCtlConn.closed || currentSipCtlConn.conn == nil {
 		return net.ErrClosed
 	}
-	_, err := currentSipCtlConn.conn.Write(payloadBuffer)
+	_, err := currentSipCtlConn.conn.Write(payloadBytes)
 	return err
 }
 
@@ -114,13 +114,13 @@ func (cascadeClient *CascadeClient) Status() string {
 
 // run 收上级平台下行报文。
 func (cascadeClient *CascadeClient) run() {
-	payloadBuffer := make([]byte, 64*1024)
+	payloadBytes := make([]byte, 64*1024)
 	for cascadeClient.running {
 		if cascadeClient.conn == nil || cascadeClient.conn.conn == nil {
 			return
 		}
 		_ = cascadeClient.conn.conn.SetReadDeadline(time.Now().Add(time.Second))
-		clientValue, err := cascadeClient.conn.conn.Read(payloadBuffer)
+		clientValue, err := cascadeClient.conn.conn.Read(payloadBytes)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				cascadeClient.keepalive()
@@ -128,7 +128,7 @@ func (cascadeClient *CascadeClient) run() {
 			}
 			return
 		}
-		clientMessage, err := parseSIPMessage(payloadBuffer[:clientValue])
+		clientMessage, err := parseSIPMessage(payloadBytes[:clientValue])
 		if err != nil {
 			continue
 		}

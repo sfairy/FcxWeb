@@ -109,8 +109,8 @@ func findAi2DTemplateByID(recordID string) map[string]interface{} {
 
 // replaceAi2DTemplateValues 递归替换模板中的 {{占位符}}：
 // values 命中则替换为字符串值，未命中保留原样（由调用方决定兜底）。
-func replaceAi2DTemplateValues(valueItem interface{}, values map[string]string) interface{} {
-	switch templateValue := valueItem.(type) {
+func replaceAi2DTemplateValues(rawFieldValue interface{}, values map[string]string) interface{} {
+	switch templateValue := rawFieldValue.(type) {
 	case string:
 		for templateKey, currentTemplateValue := range values {
 			if strings.Contains(templateValue, "{{"+templateKey+"}}") {
@@ -129,7 +129,7 @@ func replaceAi2DTemplateValues(valueItem interface{}, values map[string]string) 
 		}
 		return templateValue
 	default:
-		return valueItem
+		return rawFieldValue
 	}
 }
 
@@ -169,11 +169,11 @@ func cellRectOf(cell map[string]interface{}) (aiCellRect, bool) {
 			return 0, false
 		}
 	}
-	previousRectValue, operationSucceeded := get("x")
+	previousRectValue, operationOK := get("x")
 	nextRectValue, currentOperationSucceeded := get("y")
 	selectedRectValue, previousOperationSucceeded := get("width")
 	parsedRectValue, nextOperationSucceeded := get("height")
-	if !operationSucceeded || !currentOperationSucceeded || !previousOperationSucceeded || !nextOperationSucceeded {
+	if !operationOK || !currentOperationSucceeded || !previousOperationSucceeded || !nextOperationSucceeded {
 		return aiCellRect{}, false
 	}
 	return aiCellRect{coordinateX: previousRectValue, coordinateY: nextRectValue, widthValue: selectedRectValue, heightValue: parsedRectValue}, true

@@ -19,8 +19,6 @@ import (
 // historyLoc 本工程历史数据的时间边界统一按 Asia/Shanghai 计算
 var historyLoc = time.FixedZone("Asia/Shanghai", 8*60*60)
 
-// ==================== 查询描述 ====================
-
 // historyKind 历史数据种类
 type historyKind int
 
@@ -1312,13 +1310,13 @@ func handExportModelOf(queryRows []HistoryRow, layout string) *HandExportRecord 
 		handExportModel.Columns = nil
 	}
 	for _, modelValue := range queryRows {
-		valueItem := modelValue.Value
-		if currentModelValue, ok := parseHistoryValue(valueItem); ok {
-			valueItem = formatDifferenceValue(currentModelValue)
+		rawFieldValue := modelValue.Value
+		if currentModelValue, ok := parseHistoryValue(rawFieldValue); ok {
+			rawFieldValue = formatDifferenceValue(currentModelValue)
 		}
 		handExportModel.Rows = append(handExportModel.Rows, []string{
 			modelValue.Timestamp.In(historyLoc).Format("2006-01-02 15:04:05"),
-			modelValue.DeviceName, modelValue.DataName, valueItem, modelValue.Unit,
+			modelValue.DeviceName, modelValue.DataName, rawFieldValue, modelValue.Unit,
 		})
 	}
 	return handExportModel
@@ -1326,11 +1324,11 @@ func handExportModelOf(queryRows []HistoryRow, layout string) *HandExportRecord 
 
 // HandTsExportModel 内置 TS 导出为 CSV
 func HandTsExportModel(queryRows []HistoryRow) ([]byte, error) {
-	var payloadBuffer strings.Builder
-	if err := writeHandExportCSV(&payloadBuffer, handExportModelOf(queryRows, "")); err != nil {
+	var payloadBytes strings.Builder
+	if err := writeHandExportCSV(&payloadBytes, handExportModelOf(queryRows, "")); err != nil {
 		return nil, err
 	}
-	return []byte(payloadBuffer.String()), nil
+	return []byte(payloadBytes.String()), nil
 }
 
 // HandInfluxdbExportModel InfluxDB 导出为 CSV
@@ -1440,9 +1438,9 @@ func CreateAndViewModel(sQLCreateAndViewModel *SQLCreateAndViewRequest) (*SqlRep
 }
 
 // previewExportRows 把导出的 CSV 字节解析回预览行（跳表头，最多 500 行）
-func previewExportRows(payloadBuffer []byte) []HistoryRow {
+func previewExportRows(payloadBytes []byte) []HistoryRow {
 	exportRows := make([]HistoryRow, 0, 32)
-	exportValue := csv.NewReader(strings.NewReader(strings.TrimPrefix(string(payloadBuffer), "\ufeff")))
+	exportValue := csv.NewReader(strings.NewReader(strings.TrimPrefix(string(payloadBytes), "\ufeff")))
 	exportValue.FieldsPerRecord = -1
 	exportRecords, err := exportValue.ReadAll()
 	if err != nil || len(exportRecords) <= 1 {

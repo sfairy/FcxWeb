@@ -11,8 +11,8 @@ import (
 )
 
 // ParseCasUserInfo 解析 CAS 服务返回的用户信息（serviceValidate JSON）
-func ParseCasUserInfo(payloadBuffer []byte) (string, error) {
-	return service.ParseCasUserInfo(payloadBuffer)
+func ParseCasUserInfo(payloadBytes []byte) (string, error) {
+	return service.ParseCasUserInfo(payloadBytes)
 }
 
 // getAdminUserFromToken 从请求 token 声明中取全局管理员用户（无声明或非管理员返回 nil）

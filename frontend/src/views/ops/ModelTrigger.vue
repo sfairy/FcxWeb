@@ -315,8 +315,8 @@ const selectedRows = __ref(undefined);
 function onTriggerAlarmSwitchChange(itemValue) {
   __state.TriggerAlarmSwitchStatus = itemValue;
 }
-function onTriggerLinkageSwitch(currentValue) {
-  __state.TriggerLinkageSwitchStatus = currentValue;
+function onTriggerLinkageSwitch(currentFieldValue) {
+  __state.TriggerLinkageSwitchStatus = currentFieldValue;
 }
 function getDeviceDataModel(fieldValue, entryValue) {
   var muidRecord: Record<string, DynamicValue> = {
@@ -459,11 +459,11 @@ function EditTriggerBtn() {
       componentInstanceSenary.TriggerAlarmSwitchStatus && (iDRecordSecondary.TriggerAlarmShowText = componentInstanceSenary.form.getFieldValue("TriggerAlarmShowText"), iDRecordSecondary.TriggerAlarmHideText = componentInstanceSenary.form.getFieldValue("TriggerAlarmHideText"), iDRecordSecondary.TriggerAlarmLevel = parseInt(componentInstanceSenary.form.getFieldValue("AlarmLevel")));
       componentInstanceSenary.TriggerLinkageSwitchStatus && (iDRecordSecondary.TriggerLinkDeviceType = parseInt(componentInstanceSenary.form.getFieldValue("DeviceType")), iDRecordSecondary.TriggerLinkdeviceModelUuid = componentInstanceSenary.form.getFieldValue("DeviceModel"), iDRecordSecondary.TriggerLinkModelDataUuid = componentInstanceSenary.form.getFieldValue("DeviceLinkModelData"), iDRecordSecondary.TriggerLinkageAlarmValue = componentInstanceSenary.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecordSecondary.TriggerLinkageAlarmClearValue = componentInstanceSenary.form.getFieldValue("TriggerLinkageAlarmClearValue"));
       componentInstanceSenary.TriggerAlarmSwitchStatus == 1 && componentInstanceSenary.TriggerLinkageSwitchStatus == 1 ? iDRecordSecondary.TriggerType = 3 : componentInstanceSenary.TriggerLinkageSwitchStatus ? iDRecordSecondary.TriggerType = 1 : componentInstanceSenary.TriggerAlarmSwitchStatus && (iDRecordSecondary.TriggerType = 2);
-      var currentValueSecondary = componentInstanceSenary;
+      var currentFieldValueSecondary = componentInstanceSenary;
       alarmApi.alarmTriggerEdit(iDRecordSecondary).then(function (responseSenary?: DynamicValue) {
-        responseSenary.data.code == 0 ? (currentValueSecondary.GetTriggerList(), currentValueSecondary.visible = false, __message.success(currentValueSecondary.$t("alarm.trigger.EditSuccess"), 3)) : responseSenary.data.code == 3001 ? __message.error(currentValueSecondary.$t("alarm.trigger.NameExist"), 3) : responseSenary.data.code == 3002 ? __message.error(currentValueSecondary.$t("alarm.trigger.AddFailed"), 3) : responseSenary.data.code == 3004 ? __message.error(currentValueSecondary.$t("alarm.trigger.BangDing"), 3) : __message.error(currentValueSecondary.$t("alarm.trigger.AddFailed"), 3);
+        responseSenary.data.code == 0 ? (currentFieldValueSecondary.GetTriggerList(), currentFieldValueSecondary.visible = false, __message.success(currentFieldValueSecondary.$t("alarm.trigger.EditSuccess"), 3)) : responseSenary.data.code == 3001 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.NameExist"), 3) : responseSenary.data.code == 3002 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.AddFailed"), 3) : responseSenary.data.code == 3004 ? __message.error(currentFieldValueSecondary.$t("alarm.trigger.BangDing"), 3) : __message.error(currentFieldValueSecondary.$t("alarm.trigger.AddFailed"), 3);
       }).catch(function () {
-        __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
+        __message.error(currentFieldValueSecondary.$t("loginPage.serverError"), 3);
       });
     }
   }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);

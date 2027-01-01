@@ -45,8 +45,8 @@ func projectCanReadData(request *http.Request, projectUuid string) bool {
 }
 
 // readProjectZipPackage 读取 zip 项目包：返回包内全部文件（路径 -> 内容）
-func readProjectZipPackage(payloadBuffer []byte) (map[string][]byte, error) {
-	zr, err := zip.NewReader(bytes.NewReader(payloadBuffer), int64(len(payloadBuffer)))
+func readProjectZipPackage(payloadBytes []byte) (map[string][]byte, error) {
+	zr, err := zip.NewReader(bytes.NewReader(payloadBytes), int64(len(payloadBytes)))
 	if err != nil {
 		return nil, err
 	}

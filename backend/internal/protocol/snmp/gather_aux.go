@@ -73,8 +73,8 @@ func snmpEngineeringValue(snmpPoint *SnmpPoint, raw string) string {
 	if err != nil {
 		return raw
 	}
-	engineeringValue, currentEngineeringValue, operationSucceeded := parseLinearExpression(expr)
-	if !operationSucceeded {
+	engineeringValue, currentEngineeringValue, operationOK := parseLinearExpression(expr)
+	if !operationOK {
 		return raw
 	}
 	return strconv.FormatFloat(engineeringValue+currentEngineeringValue*number, 'f', -1, 64)

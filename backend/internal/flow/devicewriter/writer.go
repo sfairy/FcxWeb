@@ -71,22 +71,22 @@ func NewWriter(write WriteFunc, read ReadFunc) *Writer {
 func cacheKey(deviceKey, pointKey string) string { return deviceKey + "::" + pointKey }
 
 // Write 写入设备点位。成功时更新本地缓存。
-func (writer *Writer) Write(deviceKey, pointKey, textValue string) (bool, error) {
+func (writer *Writer) Write(deviceKey, pointKey, textContent string) (bool, error) {
 	writer.mu.RLock()
 	write := writer.write
 	writer.mu.RUnlock()
 	if write == nil {
 		return false, context.DeadlineExceeded
 	}
-	operationSucceeded, err := write(deviceKey, pointKey, textValue)
-	if !operationSucceeded {
+	operationOK, err := write(deviceKey, pointKey, textContent)
+	if !operationOK {
 		return false, err
 	}
 	writer.mu.Lock()
 	if writer.localCache == nil {
 		writer.localCache = make(map[string]string)
 	}
-	writer.localCache[cacheKey(deviceKey, pointKey)] = textValue
+	writer.localCache[cacheKey(deviceKey, pointKey)] = textContent
 	writer.mu.Unlock()
 	return true, err
 }
@@ -105,29 +105,29 @@ func (writer *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool
 		}
 		return "", false, context.DeadlineExceeded
 	}
-	currentValue, operationSucceeded, err := read(deviceKey, pointKey)
+	currentFieldValue, operationOK, err := read(deviceKey, pointKey)
 	if err != nil {
 		return "", false, err
 	}
-	if !operationSucceeded {
+	if !operationOK {
 		if cached != "" {
 			return cached, true, nil
 		}
 		return "", false, nil
 	}
-	return currentValue, true, nil
+	return currentFieldValue, true, nil
 }
 
 // WriteForFeedback 写入并回读确认：在 timeout 窗口内轮询回读直到值匹配。
 // 无回读通道时写入成功即视为确认。
-func (writer *Writer) WriteForFeedback(deviceKey, pointKey, textValue string, timeout time.Duration, tolerance string) SetResult {
+func (writer *Writer) WriteForFeedback(deviceKey, pointKey, textContent string, timeout time.Duration, tolerance string) SetResult {
 	setResultResult := SetResult{At: time.Now()}
-	operationSucceeded, err := writer.Write(deviceKey, pointKey, textValue)
+	operationOK, err := writer.Write(deviceKey, pointKey, textContent)
 	if err != nil {
 		setResultResult.ErrorMessage = err.Error()
 		return setResultResult
 	}
-	if !operationSucceeded {
+	if !operationOK {
 		setResultResult.ErrorMessage = "写入被拒绝"
 		return setResultResult
 	}
@@ -142,7 +142,7 @@ func (writer *Writer) WriteForFeedback(deviceKey, pointKey, textValue string, ti
 		}
 		if okr {
 			setResultResult.ActualValue = actual
-			if valuesMatch(textValue, actual, tolerance) {
+			if valuesMatch(textContent, actual, tolerance) {
 				setResultResult.Success = true
 				setResultResult.Verified = true
 				return setResultResult
@@ -179,12 +179,12 @@ func parseFloat(text string) (float64, bool) {
 // valuesMatch 数值优先、字符串兜底的值比较。
 func valuesMatch(expected, actual, tolerance string) bool {
 	text := strings.TrimSpace(expected)
-	currentText := strings.TrimSpace(actual)
-	if text == currentText {
+	observedText := strings.TrimSpace(actual)
+	if text == observedText {
 		return true
 	}
 	ev, eok := parseFloat(text)
-	av, aok := parseFloat(currentText)
+	av, aok := parseFloat(observedText)
 	if !eok || !aok {
 		return false
 	}

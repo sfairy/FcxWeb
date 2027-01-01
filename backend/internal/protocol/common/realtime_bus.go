@@ -195,13 +195,13 @@ func LockRealDataWriteContext(callbackFunc func()) {
 
 // SetRealPoint 写入单个实时点：版本单调、纪元回退的数据被丢弃。
 // saveHistory 为真时同时入历史队列。写入完成后把变更点投递给订阅者。
-func SetRealPoint(deviceUUID, pointUUID, textValue string, numeric float64, quality Quality, ts time.Time, saveHistory bool, interval time.Duration) {
+func SetRealPoint(deviceUUID, pointUUID, textContent string, numeric float64, quality Quality, ts time.Time, saveHistory bool, interval time.Duration) {
 	pointKey := realDataPointKey(deviceUUID, pointUUID)
 	var changed map[string]PointValue
 	busMu.Lock()
 	version := nextRealDataVersion()
 	pv := &PointValue{
-		Value:    textValue,
+		Value:    textContent,
 		Numeric:  numeric,
 		Quality:  quality,
 		Version:  version,
@@ -219,13 +219,13 @@ func SetRealPoint(deviceUUID, pointUUID, textValue string, numeric float64, qual
 	changed = map[string]PointValue{pointKey: *pv}
 	busMu.Unlock()
 	if saveHistory {
-		HistoryDataWrite(deviceUUID, pointUUID, textValue, pv.TS)
+		HistoryDataWrite(deviceUUID, pointUUID, textContent, pv.TS)
 	}
 	notifyRealDataSubscribers(changed)
 }
 
 // SetRemoteRealPoint 写入来自远端节点的点：纪元/时间戳回退的数据直接丢弃
-func SetRemoteRealPoint(deviceUUID, pointUUID, textValue string, numeric float64, quality Quality, epoch, ts int64) bool {
+func SetRemoteRealPoint(deviceUUID, pointUUID, textContent string, numeric float64, quality Quality, epoch, ts int64) bool {
 	pointKey := realDataPointKey(deviceUUID, pointUUID)
 	busMu.Lock()
 	defer busMu.Unlock()
@@ -234,7 +234,7 @@ func SetRemoteRealPoint(deviceUUID, pointUUID, textValue string, numeric float64
 		return false
 	}
 	busPoints[pointKey] = &PointValue{
-		Value:   textValue,
+		Value:   textContent,
 		Numeric: numeric,
 		Quality: quality,
 		Version: nextRealDataVersion(),
@@ -247,8 +247,8 @@ func SetRemoteRealPoint(deviceUUID, pointUUID, textValue string, numeric float64
 }
 
 // AcceptRemoteRealData 接受远端数据（SetRemoteRealPoint 的布尔返回语义封装）
-func AcceptRemoteRealData(deviceUUID, pointUUID, textValue string, numeric float64, quality Quality, epoch, ts int64) bool {
-	return SetRemoteRealPoint(deviceUUID, pointUUID, textValue, numeric, quality, epoch, ts)
+func AcceptRemoteRealData(deviceUUID, pointUUID, textContent string, numeric float64, quality Quality, epoch, ts int64) bool {
+	return SetRemoteRealPoint(deviceUUID, pointUUID, textContent, numeric, quality, epoch, ts)
 }
 
 func RecordLocalRealData(deviceUUID, pointUUID string, ts int64) uint64 {

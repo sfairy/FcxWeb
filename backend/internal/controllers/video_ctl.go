@@ -176,8 +176,8 @@ func (videoController *VideoController) GB28181HistoryVideoList() {
 	size, _ := videoController.GetInt("size", 20)
 	filters := map[string]interface{}{}
 	for _, videoKey := range []string{"device_id", "channel_id", "project_uuid"} {
-		if textValue := videoController.GetString(videoKey); textValue != "" {
-			filters[videoKey] = textValue
+		if textContent := videoController.GetString(videoKey); textContent != "" {
+			filters[videoKey] = textContent
 		}
 	}
 	videoList, total, err := service.ListGb28181AlarmEvent(page, size, filters)

@@ -117,7 +117,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       trend: zhValue ? "实时趋势（近 30 分钟）" : "Trend (last 30 min)",
       trendTip: zhValue ? "（示意）" : "(demo)",
       alarmDetail: zhValue ? "告警详情" : "Alarm detail",
-      currentValue: zhValue ? "当前值" : "Current value",
+      currentFieldValue: zhValue ? "当前值" : "Current value",
       firstTime: zhValue ? "首次发生" : "First occurred",
       duration: zhValue ? "持续时长" : "Duration",
       level: zhValue ? "等级" : "Level",
@@ -192,7 +192,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
         statusOfValue = componentInstanceSecondary.statusOf(entryItemTertiary);
       if (componentInstanceSecondary.levelFilter && levelGroupValue !== String(componentInstanceSecondary.levelFilter)) return false;
       if (componentInstanceSecondary.statusFilter && statusOfValue !== String(componentInstanceSecondary.statusFilter)) return false;
-      if (normalizedText && ((entryItemTertiary.DeviceName || "") + " " + componentInstanceSecondary.alarmText(entryItemTertiary) + " " + componentInstanceSecondary.currentValue(entryItemTertiary)).toLowerCase().indexOf(normalizedText) < 0) return false;
+      if (normalizedText && ((entryItemTertiary.DeviceName || "") + " " + componentInstanceSecondary.alarmText(entryItemTertiary) + " " + componentInstanceSecondary.currentFieldValue(entryItemTertiary)).toLowerCase().indexOf(normalizedText) < 0) return false;
       return true;
     });
   });
@@ -250,8 +250,8 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   function ruleText(dataNameValue: Value) {
     return __state.tr(dataNameValue.DataName) || __state.tr(dataNameValue.AlarmName) || "-";
   }
-  function currentValue(currentValueValue: Value) {
-    return __state.tr(currentValueValue.CurrentValue || currentValueValue.Value || currentValueValue.AlarmValue) || __state.tr(currentValueValue.AlarmMessage) || "-";
+  function currentFieldValue(currentFieldValueValue: Value) {
+    return __state.tr(currentFieldValueValue.CurrentValue || currentFieldValueValue.Value || currentFieldValueValue.AlarmValue) || __state.tr(currentFieldValueValue.AlarmMessage) || "-";
   }
   function formatTime(fieldValueTertiary: Value) {
     return fieldValueTertiary ? dateUtils.formatDateTimeValue(fieldValueTertiary, "hh:mm:ss") : "-";
@@ -402,15 +402,15 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
         __state.scrollPage = __state.scrollPage + 1;
         var scrollPageValue = __state.scrollPage,
           computedValueQuinary = __state.treePageSize * (scrollPageValue || 1),
-          itemListSecondary: Value[] = [],
-          textValue = "";
-        textValue = __state.dataZ.length > computedValueQuinary ? computedValueQuinary : __state.dataZ.length;
+          secondaryUuidList: Value[] = [],
+          textPayload = "";
+        textPayload = __state.dataZ.length > computedValueQuinary ? computedValueQuinary : __state.dataZ.length;
         __state.valueData ? __state.allDataZ.forEach(function (entryItemQuinary?: Value, itemIndex?: Value) {
-          itemIndex < textValue && itemListSecondary.push(entryItemQuinary);
+          itemIndex < textPayload && secondaryUuidList.push(entryItemQuinary);
         }) : __state.dataZ.forEach(function (entryItemSenary?: Value, itemIndexSecondary?: Value) {
-          itemIndexSecondary < textValue && itemListSecondary.push(entryItemSenary);
+          itemIndexSecondary < textPayload && secondaryUuidList.push(entryItemSenary);
         });
-        __state.frontDataZ = itemListSecondary;
+        __state.frontDataZ = secondaryUuidList;
       }
     }
   }
@@ -563,7 +563,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     tr: tr,
     alarmText: alarmText,
     ruleText: ruleText,
-    currentValue: currentValue,
+    currentFieldValue: currentFieldValue,
     formatTime: formatTime,
     durationOf: durationOf,
     timelineOf: timelineOf,
@@ -770,7 +770,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     tr,
     alarmText,
     ruleText,
-    currentValue,
+    currentFieldValue,
     formatTime,
     durationOf,
     timelineOf,

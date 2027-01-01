@@ -23,7 +23,7 @@ function collectBindingCellTargets(workbookValue?: DynamicValue, itemValue?: Dyn
   var selectedValue: DynamicValue = workbookValue && workbookValue.workbook && workbookValue.workbook.sheets ? workbookValue.workbook.sheets[(workbookValue.workbook.sheetOrder || [])[0]] || Object.values(workbookValue.workbook.sheets)[0] : null,
     selectedValueSecondary: DynamicValue = selectedValue && selectedValue.cellData && selectedValue.cellData[itemValue] || {},
     itemList: DynamicValue = [],
-    itemListSecondary: DynamicValue = [];
+    secondaryUuidList: DynamicValue = [];
   if (Object.keys(selectedValueSecondary).sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
     return Number(leftItem) - Number(leftItemSecondary);
   }).forEach(function (entryItem?: DynamicValue) {
@@ -36,12 +36,12 @@ function collectBindingCellTargets(workbookValue?: DynamicValue, itemValue?: Dyn
         key: memberValue,
         hour: Number(matchValueTertiary[2]),
         column: Number(entryItem)
-      }) : itemListSecondary.push({
+      }) : secondaryUuidList.push({
         key: memberValue,
         column: Number(entryItem)
       });
     }
-  }), itemList.length < 2 || !itemListSecondary.length) return null;
+  }), itemList.length < 2 || !secondaryUuidList.length) return null;
   var normalizedTextSecondary: DynamicValue = itemList[0].key.replace(/\d+$/, "");
   if (!/^h(our)?$|^t$/i.test(normalizedTextSecondary)) return null;
   if (!itemList.every(function (entryItemSecondary?: DynamicValue) {
@@ -60,7 +60,7 @@ function collectBindingCellTargets(workbookValue?: DynamicValue, itemValue?: Dyn
     buckets: itemList.sort(function (leftItemTertiary?: DynamicValue, leftItemQuaternary?: DynamicValue) {
       return leftItemTertiary.hour - leftItemQuaternary.hour;
     }),
-    dimensions: itemListSecondary,
+    dimensions: secondaryUuidList,
     hourField: selectedValueQuinary,
     valueField: selectedValueSenary,
     aggregate: normalizedTextTertiary
@@ -145,11 +145,11 @@ function buildBindingHourBuckets(lengthValueTertiary?: DynamicValue, ..._extraAr
     memberValueSecondary: DynamicValue = sortValue[0],
     memberValueTertiary: DynamicValue = sortValue[sortValue.length - 1];
   if (memberValueTertiary - memberValueSecondary + 1 > 48) return null;
-  for (var itemListTertiary: DynamicValue[] = [], currentValue = memberValueSecondary; currentValue <= memberValueTertiary; currentValue += 1) itemListTertiary.push({
-    key: "".concat(selectedValueDenary).concat(currentValue),
-    label: "".concat(selectedValueAuxiliary).concat(currentValue).concat(selectedValueAlternate),
+  for (var itemListTertiary: DynamicValue[] = [], currentFieldValue = memberValueSecondary; currentFieldValue <= memberValueTertiary; currentFieldValue += 1) itemListTertiary.push({
+    key: "".concat(selectedValueDenary).concat(currentFieldValue),
+    label: "".concat(selectedValueAuxiliary).concat(currentFieldValue).concat(selectedValueAlternate),
     width: selectedValueBackup,
-    empty: !valueSet.has(currentValue)
+    empty: !valueSet.has(currentFieldValue)
   });
   return {
     buckets: itemListTertiary,

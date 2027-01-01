@@ -478,8 +478,8 @@ func decodePacketToFrame(packet Packet, codec string) (FrameInput, bool) {
 	frameData := make([]byte, currentFrameValue*previousFrameValue*3)
 	i := 0
 	for frameKey := frameValue.Min.Y; frameKey < frameValue.Max.Y; frameKey++ {
-		for valueItem := frameValue.Min.X; valueItem < frameValue.Max.X; valueItem++ {
-			nextFrameValue, selectedFrameValue, bl, _ := img.At(valueItem, frameKey).RGBA()
+		for rawFieldValue := frameValue.Min.X; rawFieldValue < frameValue.Max.X; rawFieldValue++ {
+			nextFrameValue, selectedFrameValue, bl, _ := img.At(rawFieldValue, frameKey).RGBA()
 			frameData[i] = byte(nextFrameValue >> 8)
 			frameData[i+1] = byte(selectedFrameValue >> 8)
 			frameData[i+2] = byte(bl >> 8)
@@ -684,11 +684,11 @@ func (currentClassMetadataParser *classMetadataParser) parseMap() (map[int]strin
 			return out, ErrModelMissing
 		}
 		currentClassMetadataParser.skipSpace()
-		textValue, err := currentClassMetadataParser.parseString()
+		textContent, err := currentClassMetadataParser.parseString()
 		if err != nil {
 			return out, err
 		}
-		out[mapKey] = textValue
+		out[mapKey] = textContent
 		currentClassMetadataParser.skipSpace()
 		if currentClassMetadataParser.peek() == ',' {
 			currentClassMetadataParser.consume()
@@ -713,11 +713,11 @@ func (currentClassMetadataParser *classMetadataParser) parseList() ([]string, er
 		if currentClassMetadataParser.pos >= len(currentClassMetadataParser.src) {
 			return out, ErrModelMissing
 		}
-		textValue, err := currentClassMetadataParser.parseString()
+		textContent, err := currentClassMetadataParser.parseString()
 		if err != nil {
 			return out, err
 		}
-		out = append(out, textValue)
+		out = append(out, textContent)
 		currentClassMetadataParser.skipSpace()
 		if currentClassMetadataParser.peek() == ',' {
 			currentClassMetadataParser.consume()
@@ -840,8 +840,8 @@ func parsePyDictBody(body string) map[int]string {
 // readPyString 从位置 pos 读取一个 Python 字符串字面量，返回内容与新位置。
 func readPyString(text string, pos int) (string, int) {
 	currentClassMetadataParser := &classMetadataParser{src: text, pos: pos}
-	textValue, _ := currentClassMetadataParser.parseString()
-	return textValue, currentClassMetadataParser.pos
+	textContent, _ := currentClassMetadataParser.parseString()
+	return textContent, currentClassMetadataParser.pos
 }
 
 // ---- Annex-B 处理 ----

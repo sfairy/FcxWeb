@@ -409,9 +409,9 @@ var boxRecord: Record<string, DynamicValue> = {
   import: "gltf",
   gltf: "gltf"
 };
-function isFiniteResult(itemValue?: DynamicValue, currentValue?: DynamicValue) {
+function isFiniteResult(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
   var numericValue = Number(itemValue);
-  return Number.isFinite(numericValue) ? numericValue : currentValue;
+  return Number.isFinite(numericValue) ? numericValue : currentFieldValue;
 }
 function isArrayResult(fieldValue?: DynamicValue, entryValue?: DynamicValue) {
   return Array.isArray(fieldValue) ? [isFiniteResult(fieldValue[0], entryValue), isFiniteResult(fieldValue[1], entryValue), isFiniteResult(fieldValue[2], entryValue)] : [entryValue, entryValue, entryValue];
@@ -498,11 +498,11 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                   }
                 },
                 formatter: function (lengthValue?: DynamicValue) {
-                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], currentValueSecondary = new Date(localValue), handleAction(currentValueSecondary.getMonth() + 1) + "-" + handleAction(currentValueSecondary.getDate()) + " " + handleAction(currentValueSecondary.getHours()) + ":" + handleAction(currentValueSecondary.getMinutes())) + "<br/>" + lengthValue.map(function (entryItemTertiary?: DynamicValue) {
+                  return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], currentFieldValueSecondary = new Date(localValue), handleAction(currentFieldValueSecondary.getMonth() + 1) + "-" + handleAction(currentFieldValueSecondary.getDate()) + " " + handleAction(currentFieldValueSecondary.getHours()) + ":" + handleAction(currentFieldValueSecondary.getMinutes())) + "<br/>" + lengthValue.map(function (entryItemTertiary?: DynamicValue) {
                     var selectedValueQuaternary = Array.isArray(entryItemTertiary.value) ? entryItemTertiary.value[1] : entryItemTertiary.value;
                     return entryItemTertiary.marker + entryItemTertiary.seriesName + "：<b>" + componentInstance.formatNumber(selectedValueQuaternary) + (componentInstance.unit || "") + "</b>";
                   }).join("<br/>") : "";
-                  var localValue: DynamicValue, currentValueSecondary: DynamicValue;
+                  var localValue: DynamicValue, currentFieldValueSecondary: DynamicValue;
                 }
               },
               legend: computedValueSeptenary ? {
@@ -697,7 +697,7 @@ function copyResult() {
         try {
           document.execCommand("copy");
           handleActionTertiary();
-        } catch (currentValueTertiary: DynamicValue) {
+        } catch (currentFieldValueTertiary: DynamicValue) {
           __message.error("复制失败，请手动选择内容复制");
         }
         document.body.removeChild(createElementValue);
@@ -730,7 +730,7 @@ function rerunAnalysis() {
 function runAnalysis() {
   return aianalysisMod.runAnalysis.apply(__state, arguments as DynamicValue);
 }
-function buildAnalysis(forEachValueSecondary, forEachValueTertiary, textValue) {
+function buildAnalysis(forEachValueSecondary, forEachValueTertiary, textPayload) {
   return aianalysisMod.buildAnalysis.apply(__state, arguments as DynamicValue);
 }
 function fetchDataSources() {

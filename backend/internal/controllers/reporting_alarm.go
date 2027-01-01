@@ -106,8 +106,8 @@ func getReportRequestUserUuid(controller *web.Controller) string {
 		return text
 	}
 	if uuidValue := controller.GetSession("user_uuid"); uuidValue != nil {
-		if currentText := strings.TrimSpace(fmt.Sprint(uuidValue)); currentText != "" {
-			return currentText
+		if observedText := strings.TrimSpace(fmt.Sprint(uuidValue)); observedText != "" {
+			return observedText
 		}
 	}
 	return ""
@@ -115,8 +115,8 @@ func getReportRequestUserUuid(controller *web.Controller) string {
 
 // AutoAlignToSlice 把「单值/逗号或换行分隔/数组」三种形态的输入统一为切片：
 // 供 flexibleInt/stringOrSlice 之外的松散配置字段使用。
-func AutoAlignToSlice(valueItem interface{}) []string {
-	switch sliceValue := valueItem.(type) {
+func AutoAlignToSlice(rawFieldValue interface{}) []string {
+	switch sliceValue := rawFieldValue.(type) {
 	case nil:
 		return nil
 	case []string:

@@ -238,14 +238,14 @@ func AuthKeySM4Decrypt(licenseStr string) (string, error) {
 
 func decodeLicensePayload(licenseStr string) (lookupKey, ct []byte, err error) {
 	text := strings.TrimSpace(licenseStr)
-	if textValue, currentTextValue := hex.DecodeString(text); currentTextValue == nil {
-		return authSm4Key, textValue, nil
+	if textContent, observedTextValue := hex.DecodeString(text); observedTextValue == nil {
+		return authSm4Key, textContent, nil
 	}
 	return authSm4Key, []byte(text), nil
 }
 
 // SM4Decrypt SM4-ECB 解密（PKCS7 填充由调用方处理）。
-func SM4Decrypt(lookupKey, payloadBuffer []byte) ([]byte, error) {
+func SM4Decrypt(lookupKey, payloadBytes []byte) ([]byte, error) {
 	if len(lookupKey) != 16 {
 		return nil, errors.New("SM4 密钥长度必须为 16 字节")
 	}
@@ -253,28 +253,28 @@ func SM4Decrypt(lookupKey, payloadBuffer []byte) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if len(payloadBuffer)%sm4.BlockSize != 0 || len(payloadBuffer) == 0 {
+	if len(payloadBytes)%sm4.BlockSize != 0 || len(payloadBytes) == 0 {
 		return nil, errors.New("SM4 密文长度非法")
 	}
-	out := make([]byte, len(payloadBuffer))
+	out := make([]byte, len(payloadBytes))
 	bs := sm4.BlockSize
-	for i := 0; i < len(payloadBuffer); i += bs {
-		decryptValue.Decrypt(out[i:i+bs], payloadBuffer[i:i+bs])
+	for i := 0; i < len(payloadBytes); i += bs {
+		decryptValue.Decrypt(out[i:i+bs], payloadBytes[i:i+bs])
 	}
 	return out, nil
 }
 
 // PKCS7UnPadding 去除 PKCS#7 填充。
-func PKCS7UnPadding(payloadBuffer []byte) []byte {
-	if len(payloadBuffer) == 0 {
-		return payloadBuffer
+func PKCS7UnPadding(payloadBytes []byte) []byte {
+	if len(payloadBytes) == 0 {
+		return payloadBytes
 	}
-	numberValue := int(payloadBuffer[len(payloadBuffer)-1])
-	if numberValue <= 0 || numberValue > sm4.BlockSize || numberValue > len(payloadBuffer) {
-		return payloadBuffer
+	numberValue := int(payloadBytes[len(payloadBytes)-1])
+	if numberValue <= 0 || numberValue > sm4.BlockSize || numberValue > len(payloadBytes) {
+		return payloadBytes
 	}
-	return payloadBuffer[:len(payloadBuffer)-numberValue]
+	return payloadBytes[:len(payloadBytes)-numberValue]
 }
 
 // unPaddingLastGroup 兼容旧实现的最后一组去填充。
-func unPaddingLastGroup(payloadBuffer []byte) []byte { return PKCS7UnPadding(payloadBuffer) }
+func unPaddingLastGroup(payloadBytes []byte) []byte { return PKCS7UnPadding(payloadBytes) }

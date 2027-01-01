@@ -73,7 +73,7 @@ userAuthApi.getAccessTokenList().then(function (response?: DynamicValue) {
 function TokenAdd() {
 var componentInstanceSecondary = __state;
 componentInstanceSecondary.messageShowLoad = true;
-userAuthApi.createAccessToken({}).then(function (currentValue?: DynamicValue) {
+userAuthApi.createAccessToken({}).then(function (currentFieldValue?: DynamicValue) {
   componentInstanceSecondary.SystemTokenList();
 }).finally(function () {
   componentInstanceSecondary.messageShowLoad = false;

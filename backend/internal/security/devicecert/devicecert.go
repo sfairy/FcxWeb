@@ -341,14 +341,14 @@ func base64Lines(pemBytes []byte) string {
 		builder.WriteByte(stdBase64[(acc<<(6-accBits))&0x3F])
 	}
 	// 折行
-	textValue := builder.String()
+	textContent := builder.String()
 	var out strings.Builder
-	for i := 0; i < len(textValue); i += 64 {
+	for i := 0; i < len(textContent); i += 64 {
 		end := i + 64
-		if end > len(textValue) {
-			end = len(textValue)
+		if end > len(textContent) {
+			end = len(textContent)
 		}
-		out.WriteString(textValue[i:end])
+		out.WriteString(textContent[i:end])
 		out.WriteByte('\n')
 	}
 	return out.String()

@@ -30,7 +30,7 @@ func newRTPJitterBuffer() *rtpJitterBuffer {
 }
 
 // Push 输入一个 RTP payload（seq 序列号）。乱序时暂存，连续时按序排出。
-func (rtpJitterBuffer2 *rtpJitterBuffer) Push(seq uint16, payloadBuffer []byte) {
+func (rtpJitterBuffer2 *rtpJitterBuffer) Push(seq uint16, payloadBytes []byte) {
 	rtpJitterBuffer2.mu.Lock()
 	defer rtpJitterBuffer2.mu.Unlock()
 	if !rtpJitterBuffer2.hasInit {
@@ -43,7 +43,7 @@ func (rtpJitterBuffer2 *rtpJitterBuffer) Push(seq uint16, payloadBuffer []byte) 
 		rtpJitterBuffer2.dup++
 		return
 	}
-	rtpJitterBuffer2.pending[seq] = payloadBuffer
+	rtpJitterBuffer2.pending[seq] = payloadBytes
 	rtpJitterBuffer2.total++
 	for {
 		payload, ok := rtpJitterBuffer2.pending[rtpJitterBuffer2.next]

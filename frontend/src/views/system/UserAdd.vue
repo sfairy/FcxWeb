@@ -116,8 +116,8 @@ function SystemRolesList() {
 function AddUser() {
   var componentInstanceSecondary = __state,
     componentInstanceTertiary = __state;
-  __state.EditForm.validateFields(function (currentValue?: DynamicValue) {
-    if (!currentValue) {
+  __state.EditForm.validateFields(function (currentFieldValue?: DynamicValue) {
+    if (!currentFieldValue) {
       var usernameRecord: Record<string, DynamicValue> = {
         Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
         password: computedValue(componentInstanceSecondary.EditForm.getFieldValue("NewPassword")),

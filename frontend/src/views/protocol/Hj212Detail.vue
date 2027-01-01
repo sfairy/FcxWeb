@@ -98,9 +98,9 @@ function getConfigurationModel() {
     }
   });
 }
-function GetDisplayPage(currentValue) {
+function GetDisplayPage(currentFieldValue) {
   var muidRecord: Record<string, DynamicValue> = {
-      muid: currentValue
+      muid: currentFieldValue
     },
     componentInstanceSecondary = __state;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {

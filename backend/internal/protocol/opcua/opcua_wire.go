@@ -79,8 +79,8 @@ func parseOpcuaNodeID(text string) (opcuaNodeId, error) {
 		if i <= 0 {
 			return opcuaNodeId2Value, ErrOpcuaNodeID
 		}
-		currentText, nodeList := strings.ToLower(seg[:i]), seg[i+1:]
-		switch currentText {
+		observedText, nodeList := strings.ToLower(seg[:i]), seg[i+1:]
+		switch observedText {
 		case "ns", "nsu":
 			nodeIndex, err := strconv.Atoi(nodeList)
 			if err != nil {

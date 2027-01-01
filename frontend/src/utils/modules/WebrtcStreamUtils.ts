@@ -8,10 +8,10 @@ function formattedText() {
 function stringResult(fieldValueSecondary?: DynamicValue) {
   return String(fieldValueSecondary || "").replace(/\/+$/, "");
 }
-function buildWebrtcStreamUrl(itemValue?: DynamicValue, currentValue?: DynamicValue) {
+function buildWebrtcStreamUrl(itemValue?: DynamicValue, currentFieldValue?: DynamicValue) {
   var normalizedText: DynamicValue = stringResult(itemValue || window.location.host).replace(/^(?:webrtcs?|https?):\/\//i, ""),
     selectedValue: DynamicValue = formattedText() ? "webrtcs" : "webrtc";
-  return "".concat(selectedValue, "://").concat(normalizedText, "/webrtcstream/").concat(encodeURIComponent(currentValue));
+  return "".concat(selectedValue, "://").concat(normalizedText, "/webrtcstream/").concat(encodeURIComponent(currentFieldValue));
 }
 function normalizeStreamHttpUrl(replaceValue?: DynamicValue) {
   if ("string" != typeof replaceValue || "" === replaceValue) return replaceValue;

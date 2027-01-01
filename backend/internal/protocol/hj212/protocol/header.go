@@ -8,21 +8,21 @@ import (
 )
 
 // Decode 从缓冲区解析报文头，返回消耗的字节数。
-func (header *Header) Decode(payloadBuffer []byte) (int, error) {
-	i := bytes.IndexByte(payloadBuffer, hj212SegSep)
+func (header *Header) Decode(payloadBytes []byte) (int, error) {
+	i := bytes.IndexByte(payloadBytes, hj212SegSep)
 	if i < 0 {
 		return 0, ErrHJ212ShortFrame
 	}
 	number := 0
-	if _, err := fmt.Sscanf(string(payloadBuffer[:i]), "%d", &number); err != nil {
+	if _, err := fmt.Sscanf(string(payloadBytes[:i]), "%d", &number); err != nil {
 		return 0, err
 	}
-	currentPayloadBuffer := bytes.IndexByte(payloadBuffer[i+1:], hj212SegSep)
+	currentPayloadBuffer := bytes.IndexByte(payloadBytes[i+1:], hj212SegSep)
 	if currentPayloadBuffer < 0 {
 		return 0, ErrHJ212ShortFrame
 	}
 	header.DataLen = number
-	header.Raw = string(payloadBuffer[i+1 : i+1+currentPayloadBuffer])
+	header.Raw = string(payloadBytes[i+1 : i+1+currentPayloadBuffer])
 	for _, headerValue := range Fields(header.Raw) {
 		switch headerValue.Key {
 		case "QN":

@@ -39,9 +39,9 @@ func (source *v4l2Source) captureLoop()                 {}
 func (source *v4l2Source) captureLoopRead() error       { _, err := source.readFrame(); return err }
 func (source *v4l2Source) detectBufferABI() int         { return 0 }
 func (source *v4l2Source) diagEvent(messageText string) { log.Printf("[localcamera] %s", messageText) }
-func (source *v4l2Source) dumpChunk(itemName string, payloadBuffer []byte) {
+func (source *v4l2Source) dumpChunk(itemName string, payloadBytes []byte) {
 	_ = itemName
-	_ = payloadBuffer
+	_ = payloadBytes
 }
 func (source *v4l2Source) escalatePlan()                 {}
 func (source *v4l2Source) noteGoodFrame()                {}
@@ -68,8 +68,8 @@ func (source *v4l2Source) decodeFrame(frame []byte) ([]byte, error) {
 	return frame, nil
 }
 
-func (source *v4l2Source) feedMJPEG(payloadBuffer []byte) {
-	source.publishFrame(mjpegToI420(payloadBuffer, source.Width, source.Height))
+func (source *v4l2Source) feedMJPEG(payloadBytes []byte) {
+	source.publishFrame(mjpegToI420(payloadBytes, source.Width, source.Height))
 }
 
 func (source *v4l2Source) i420Copy(dst, src []byte) {
@@ -115,9 +115,9 @@ func (source *v4l2Source) stop() {
 	}
 }
 
-func jpegEnd(payloadBuffer []byte) int {
-	for i := 0; i+1 < len(payloadBuffer); i++ {
-		if payloadBuffer[i] == 0xFF && payloadBuffer[i+1] == 0xD9 {
+func jpegEnd(payloadBytes []byte) int {
+	for i := 0; i+1 < len(payloadBytes); i++ {
+		if payloadBytes[i] == 0xFF && payloadBytes[i+1] == 0xD9 {
 			return i + 2
 		}
 	}
@@ -126,7 +126,7 @@ func jpegEnd(payloadBuffer []byte) int {
 
 func logV4L2KernelDiagnostics() {}
 
-func mjpegToI420(payloadBuffer []byte, width, height int) []byte {
+func mjpegToI420(payloadBytes []byte, width, height int) []byte {
 	if width <= 0 {
 		width = 640
 	}
@@ -143,28 +143,28 @@ func mjpegToI420(payloadBuffer []byte, width, height int) []byte {
 	return frame
 }
 
-func nv12ToI420(payloadBuffer []byte, width, height int) []byte {
+func nv12ToI420(payloadBytes []byte, width, height int) []byte {
 	if width <= 0 || height <= 0 {
 		return nil
 	}
 	yLen := width * height
-	if len(payloadBuffer) < yLen*3/2 {
+	if len(payloadBytes) < yLen*3/2 {
 		return nil
 	}
 	out := make([]byte, yLen*3/2)
-	copy(out[:yLen], payloadBuffer[:yLen])
+	copy(out[:yLen], payloadBytes[:yLen])
 	uvLen := (width / 2) * (height / 2)
 	for i := 0; i < uvLen; i++ {
-		uByte := payloadBuffer[yLen+2*i]
-		vByte := payloadBuffer[yLen+2*i+1]
+		uByte := payloadBytes[yLen+2*i]
+		vByte := payloadBytes[yLen+2*i+1]
 		out[yLen+i] = uByte
 		out[yLen+uvLen+i] = vByte
 	}
 	return out
 }
 
-func yuyvToI420(payloadBuffer []byte, width, height int) []byte {
-	if width <= 0 || height <= 0 || len(payloadBuffer) < width*height*2 {
+func yuyvToI420(payloadBytes []byte, width, height int) []byte {
+	if width <= 0 || height <= 0 || len(payloadBytes) < width*height*2 {
 		return nil
 	}
 	yLen := width * height
@@ -177,15 +177,15 @@ func yuyvToI420(payloadBuffer []byte, width, height int) []byte {
 		rowStart := databaseRow * width * 2
 		for col := 0; col < width; col += 2 {
 			pair := rowStart + col*2
-			if pair+3 >= len(payloadBuffer) {
+			if pair+3 >= len(payloadBytes) {
 				break
 			}
-			out[yIndex] = payloadBuffer[pair]
-			out[yIndex+1] = payloadBuffer[pair+2]
+			out[yIndex] = payloadBytes[pair]
+			out[yIndex+1] = payloadBytes[pair+2]
 			yIndex += 2
 			if databaseRow%2 == 0 && col%2 == 0 && uIndex < yLen+cLen && vIndex < len(out) {
-				out[uIndex] = payloadBuffer[pair+1]
-				out[vIndex] = payloadBuffer[pair+3]
+				out[uIndex] = payloadBytes[pair+1]
+				out[vIndex] = payloadBytes[pair+3]
 				uIndex++
 				vIndex++
 			}

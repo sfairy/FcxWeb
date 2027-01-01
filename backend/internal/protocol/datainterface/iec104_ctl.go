@@ -183,16 +183,16 @@ func (iEC104Ctl *IEC104Ctl) pointsByCategory(cat int) []IEC104Point {
 }
 
 func pointFloat(lookupKey string) float64 {
-	numberValue, _, operationSucceeded := resolvePointNumeric(lookupKey)
-	if !operationSucceeded {
+	numberValue, _, operationOK := resolvePointNumeric(lookupKey)
+	if !operationOK {
 		return 0
 	}
 	return numberValue
 }
 
 func pointBool(lookupKey string) bool {
-	numberValue, raw, operationSucceeded := resolvePointNumeric(lookupKey)
-	if !operationSucceeded {
+	numberValue, raw, operationOK := resolvePointNumeric(lookupKey)
+	if !operationOK {
 		return false
 	}
 	if strings.EqualFold(strings.TrimSpace(raw), "true") {
@@ -284,9 +284,9 @@ func (iEC104Ctl *IEC104Ctl) pushSpontaneousChange() {
 		pts := iEC104Ctl.pointsByCategory(cat)
 		changed := false
 		for _, changeValue := range pts {
-			raw, _, operationSucceeded := resolvePointNumeric(changeValue.Key)
+			raw, _, operationOK := resolvePointNumeric(changeValue.Key)
 			cur := fmt.Sprintf("%v", raw)
-			if !operationSucceeded {
+			if !operationOK {
 				cur = ""
 			}
 			changeKey := iEC104Ctl.InterfaceUUID + "|" + strconv.Itoa(changeValue.Model.DataCategory) + "|" + strconv.Itoa(int(changeValue.IOA))
@@ -367,19 +367,19 @@ func (iEC104Ctl *IEC104Ctl) findPoint(ioa asdu.InfoObjAddr) (IEC104Point, bool) 
 	return IEC104Point{}, false
 }
 
-func writePointValue(pointKey string, textValue string) {
+func writePointValue(pointKey string, textContent string) {
 	if pointKey == "" {
 		return
 	}
 	numericValue := float64(0)
-	if strings.EqualFold(textValue, "true") {
+	if strings.EqualFold(textContent, "true") {
 		numericValue = 1
-	} else if strings.EqualFold(textValue, "false") {
+	} else if strings.EqualFold(textContent, "false") {
 		numericValue = 0
-	} else if _, err := fmt.Sscanf(textValue, "%g", &numericValue); err != nil {
+	} else if _, err := fmt.Sscanf(textContent, "%g", &numericValue); err != nil {
 		numericValue = 0
 	}
-	common.SetRealPoint("", pointKey, textValue, numericValue, common.QualityGood, time.Now(), false, 0)
+	common.SetRealPoint("", pointKey, textContent, numericValue, common.QualityGood, time.Now(), false, 0)
 }
 
 func (iEC104Ctl *IEC104Ctl) OnASDU(conn asdu.Connect, aSDU *asdu.ASDU) error {

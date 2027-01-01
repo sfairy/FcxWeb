@@ -67,7 +67,7 @@ func TestParityNoFakeSuccessResponses(t *testing.T) {
 		}
 		can := parityMethod2Value.DAct
 		if mp, ok := canon[parityMethod2Value.DCtrl]; ok {
-			if responsesItem, operationSucceeded := mp[parityMethod2Value.DAct]; operationSucceeded {
+			if responsesItem, operationOK := mp[parityMethod2Value.DAct]; operationOK {
 				can = responsesItem
 			}
 		}
@@ -194,7 +194,7 @@ func parityCaseMatches(exprs []ast.Expr, action string, aliases, lowerAliases ma
 			// case r.action == "X" 形式的字面量比较
 			if be, ok := node.(*ast.BinaryExpr); ok && be.Op == token.EQL {
 				for _, side := range []ast.Expr{be.X, be.Y} {
-					if currentMatchesValue, operationSucceeded := parityUnquote(side); operationSucceeded && currentMatchesValue == action {
+					if currentMatchesValue, operationOK := parityUnquote(side); operationOK && currentMatchesValue == action {
 						matched = true
 					}
 				}
@@ -270,7 +270,7 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 			return true
 		}
 		if ce, ok := as.Rhs[0].(*ast.CallExpr); ok {
-			if sel, operationSucceeded := ce.Fun.(*ast.SelectorExpr); operationSucceeded && sel.Sel.Name == "ToLower" && len(ce.Args) > 0 {
+			if sel, operationOK := ce.Fun.(*ast.SelectorExpr); operationOK && sel.Sel.Name == "ToLower" && len(ce.Args) > 0 {
 				if se, currentOperationSucceeded := ce.Args[0].(*ast.SelectorExpr); currentOperationSucceeded {
 					if _, previousOperationSucceeded := se.X.(*ast.Ident); previousOperationSucceeded && se.Sel.Name == "Action" {
 						out[routeID.Name] = true
@@ -485,9 +485,9 @@ func parityCanonicalAction(pkgs map[string]*ast.Package) map[string]map[string]s
 				if !ok {
 					continue
 				}
-				ctrl, operationSucceeded := parityUnquote(oc.Key)
+				ctrl, operationOK := parityUnquote(oc.Key)
 				inner, currentOperationSucceeded := oc.Value.(*ast.CompositeLit)
-				if !operationSucceeded || !currentOperationSucceeded {
+				if !operationOK || !currentOperationSucceeded {
 					continue
 				}
 				if out[ctrl] == nil {

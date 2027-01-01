@@ -54,8 +54,8 @@ func snapshotTarget(outPath, itemName string) (dir string, fileName string, exac
 }
 
 // writeSnapshotJPEG 将 JPEG 字节写入目标路径（目录则自动生成带时间戳文件名）。
-func writeSnapshotJPEG(payloadBuffer []byte, outPath, itemName string) (string, error) {
-	if len(payloadBuffer) == 0 {
+func writeSnapshotJPEG(payloadBytes []byte, outPath, itemName string) (string, error) {
+	if len(payloadBytes) == 0 {
 		return "", videoanalysis.ErrNoFrame
 	}
 	dir, fileName, exact := snapshotTarget(outPath, itemName)
@@ -71,7 +71,7 @@ func writeSnapshotJPEG(payloadBuffer []byte, outPath, itemName string) (string, 
 		return "", err
 	}
 	target := filepath.Join(dir, fileName)
-	if err := os.WriteFile(target, payloadBuffer, 0o644); err != nil {
+	if err := os.WriteFile(target, payloadBytes, 0o644); err != nil {
 		return "", err
 	}
 	return target, nil

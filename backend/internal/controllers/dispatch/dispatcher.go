@@ -143,7 +143,7 @@ func canonicalAction(controller, action string) string {
 		"WebComponent": {"Asset": "Asset", "List": "List", "Upload": "Upload"},
 	}
 	if actionItem, ok := maps[controller]; ok {
-		if currentActionItem, operationSucceeded := actionItem[action]; operationSucceeded {
+		if currentActionItem, operationOK := actionItem[action]; operationOK {
 			return currentActionItem
 		}
 	}

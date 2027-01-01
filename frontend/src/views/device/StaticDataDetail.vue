@@ -81,7 +81,7 @@ const desc = __computed(function () {
 function isSpec(itemValue) {
   return /[~!@#$%^&*<>|'-]/gi.test(itemValue);
 }
-function isValidateTxtNonSpec(currentValue, charAtValue, fieldValue) {
+function isValidateTxtNonSpec(currentFieldValue, charAtValue, fieldValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
     __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : fieldValue();

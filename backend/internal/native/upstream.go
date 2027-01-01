@@ -31,9 +31,9 @@ func EvalExpression(expr string, requestParams map[string]interface{}) (interfac
 
 // ---- sonic: JSON 编解码（与原 ELF 引入的 sonic 一致） ----
 
-func SonicMarshal(valueItem interface{}) ([]byte, error) { return sonic.Marshal(valueItem) }
-func SonicUnmarshal(payload []byte, valueItem interface{}) error {
-	return sonic.Unmarshal(payload, valueItem)
+func SonicMarshal(rawFieldValue interface{}) ([]byte, error) { return sonic.Marshal(rawFieldValue) }
+func SonicUnmarshal(payload []byte, rawFieldValue interface{}) error {
+	return sonic.Unmarshal(payload, rawFieldValue)
 }
 
 // ---- fsnotify: 配置热加载/录像目录监视 ----
@@ -54,28 +54,28 @@ func WatchDir(dir string) (*fsnotify.Watcher, <-chan fsnotify.Event, <-chan erro
 // ---- jakecoffman/cron: task.TaskPlan 调度 ----
 
 type CronScheduler struct {
-	currentValue *cron.Cron
+	currentFieldValue *cron.Cron
 }
 
-func NewCronScheduler() *CronScheduler { return &CronScheduler{currentValue: cron.New()} }
+func NewCronScheduler() *CronScheduler { return &CronScheduler{currentFieldValue: cron.New()} }
 
 func (cronScheduler *CronScheduler) AddFunc(spec, itemName string, callbackFunc func()) error {
-	if cronScheduler == nil || cronScheduler.currentValue == nil || callbackFunc == nil {
+	if cronScheduler == nil || cronScheduler.currentFieldValue == nil || callbackFunc == nil {
 		return errors.New("native: invalid cron scheduler")
 	}
-	cronScheduler.currentValue.AddFunc(spec, callbackFunc, itemName)
+	cronScheduler.currentFieldValue.AddFunc(spec, callbackFunc, itemName)
 	return nil
 }
 
 func (cronScheduler *CronScheduler) Start() {
-	if cronScheduler != nil && cronScheduler.currentValue != nil {
-		cronScheduler.currentValue.Start()
+	if cronScheduler != nil && cronScheduler.currentFieldValue != nil {
+		cronScheduler.currentFieldValue.Start()
 	}
 }
 
 func (cronScheduler *CronScheduler) Stop() {
-	if cronScheduler != nil && cronScheduler.currentValue != nil {
-		cronScheduler.currentValue.Stop()
+	if cronScheduler != nil && cronScheduler.currentFieldValue != nil {
+		cronScheduler.currentFieldValue.Stop()
 	}
 }
 
@@ -136,11 +136,11 @@ func OpenSerial(portName string, baud int) (*SerialPort, error) {
 	return &SerialPort{pointValue: serialValue}, nil
 }
 
-func (serialPort *SerialPort) Read(payloadBuffer []byte) (int, error) {
+func (serialPort *SerialPort) Read(payloadBytes []byte) (int, error) {
 	if serialPort == nil || serialPort.pointValue == nil {
 		return 0, errors.New("native: serial closed")
 	}
-	return serialPort.pointValue.Read(payloadBuffer)
+	return serialPort.pointValue.Read(payloadBytes)
 }
 
 func (serialPort *SerialPort) Write(payload []byte) (int, error) {

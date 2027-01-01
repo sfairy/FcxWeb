@@ -41,8 +41,8 @@ func matchAi2DTemplate(query string) *ai2DTemplateMatch {
 		matched := false
 		var hits []string
 		for _, kw := range templateKeywordsOf(templateValue) {
-			currentText := strings.ToLower(strings.TrimSpace(kw))
-			if currentText != "" && strings.Contains(text, currentText) {
+			observedText := strings.ToLower(strings.TrimSpace(kw))
+			if observedText != "" && strings.Contains(text, observedText) {
 				matched = true
 				hits = append(hits, kw)
 			}
@@ -103,17 +103,17 @@ func deriveAi2DTemplateTitle(query string, fallback string) string {
 }
 
 // aiTextSimilarity 词面相似度（0~1）：按字符 bigram Jaccard。
-func aiTextSimilarity(text, currentText string) float64 {
+func aiTextSimilarity(text, observedText string) float64 {
 	text = normalizeSimilarityText(text)
-	currentText = normalizeSimilarityText(currentText)
-	if text == "" || currentText == "" {
+	observedText = normalizeSimilarityText(observedText)
+	if text == "" || observedText == "" {
 		return 0
 	}
-	if text == currentText {
+	if text == observedText {
 		return 1
 	}
 	as := bigrams(text)
-	bs := bigrams(currentText)
+	bs := bigrams(observedText)
 	if len(as) == 0 || len(bs) == 0 {
 		return 0
 	}
@@ -137,9 +137,9 @@ func aiTextSimilarity(text, currentText string) float64 {
 // normalizeSimilarityText 归一：仅保留汉字/字母/数字并小写。
 func normalizeSimilarityText(text string) string {
 	var sb strings.Builder
-	for _, textValue := range strings.ToLower(text) {
-		if unicode.IsLetter(textValue) || unicode.IsDigit(textValue) {
-			sb.WriteRune(textValue)
+	for _, textContent := range strings.ToLower(text) {
+		if unicode.IsLetter(textContent) || unicode.IsDigit(textContent) {
+			sb.WriteRune(textContent)
 		}
 	}
 	return sb.String()

@@ -177,7 +177,7 @@ func (currentDefaultLogger *defaultLogger) Panicf(format string, itemList ...int
 
 // Panicln 输出带空格的 panic 日志并触发 panic。
 func (currentDefaultLogger *defaultLogger) Panicln(itemList ...interface{}) {
-	textValue := fmt.Sprintln(itemList...)
-	_ = currentDefaultLogger.Output(lvlPanic, textValue)
-	panic(textValue)
+	textContent := fmt.Sprintln(itemList...)
+	_ = currentDefaultLogger.Output(lvlPanic, textContent)
+	panic(textContent)
 }

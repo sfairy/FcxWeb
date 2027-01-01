@@ -106,21 +106,21 @@ func (hJ212Ctl *HJ212Ctl) HJ212DevicePthread(ctx context.Context, dev *HJ212Devi
 }
 
 // readFromBuff 从缓冲区读取一条完整 HJ212 报文，返回报文与剩余字节。
-func (hJ212Ctl *HJ212Ctl) readFromBuff(payloadBuffer []byte) (*hj.Message, []byte, error) {
-	if len(payloadBuffer) == 0 {
-		return nil, payloadBuffer, nil
+func (hJ212Ctl *HJ212Ctl) readFromBuff(payloadBytes []byte) (*hj.Message, []byte, error) {
+	if len(payloadBytes) == 0 {
+		return nil, payloadBytes, nil
 	}
-	i := bytes.IndexByte(payloadBuffer, '\n')
+	i := bytes.IndexByte(payloadBytes, '\n')
 	if i < 0 {
-		return nil, payloadBuffer, nil
+		return nil, payloadBytes, nil
 	}
 	// 尝试从报文头开始增量解析
 	var message hj.Message
-	buffValue, err := message.Decode(payloadBuffer)
+	buffValue, err := message.Decode(payloadBytes)
 	if err != nil {
-		return nil, payloadBuffer, nil
+		return nil, payloadBytes, nil
 	}
-	return &message, payloadBuffer[buffValue:], nil
+	return &message, payloadBytes[buffValue:], nil
 }
 
 // ParseMessage 解析一条完整报文并按 QN 分发到对应处理器。
@@ -179,11 +179,11 @@ func (hJ212Ctl *HJ212Ctl) ParseCN2051Message(message *hj.Message) error {
 		hJ212Ctl.RealData = map[string]float64{}
 	}
 	now := time.Now()
-	for _, valueItem := range hJ212_2051.Rtdata {
-		currentValueItem := parseFloatValueOr(valueItem.Value, 0)
-		lookupKey := message.Header.MN + "|" + valueItem.PolluteCode
-		hJ212Ctl.RealData[lookupKey] = currentValueItem
-		common.SetRealPoint(message.Header.MN, valueItem.PolluteCode, valueItem.Value, currentValueItem, common.QualityGood, now, false, 0)
+	for _, rawFieldValue := range hJ212_2051.Rtdata {
+		currentFieldValueItem := parseFloatValueOr(rawFieldValue.Value, 0)
+		lookupKey := message.Header.MN + "|" + rawFieldValue.PolluteCode
+		hJ212Ctl.RealData[lookupKey] = currentFieldValueItem
+		common.SetRealPoint(message.Header.MN, rawFieldValue.PolluteCode, rawFieldValue.Value, currentFieldValueItem, common.QualityGood, now, false, 0)
 	}
 	return nil
 }
@@ -227,11 +227,11 @@ func parseFloatValue(text string) (float64, error) {
 
 // parseFloatValueOr 解析失败时返回默认值。
 func parseFloatValueOr(text string, def float64) float64 {
-	valueItem, err := parseFloatValue(text)
+	rawFieldValue, err := parseFloatValue(text)
 	if err != nil {
 		return def
 	}
-	return valueItem
+	return rawFieldValue
 }
 
 // DataReply 向对端回写应答报文。

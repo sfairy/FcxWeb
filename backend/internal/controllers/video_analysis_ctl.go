@@ -35,11 +35,11 @@ func (videoController *VideoController) videoFail(err error) {
 }
 
 // videoBody 解析 JSON 请求体
-func (videoController *VideoController) videoBody(valueItem interface{}) error {
+func (videoController *VideoController) videoBody(rawFieldValue interface{}) error {
 	if len(videoController.Ctx.Input.RequestBody) == 0 {
 		return errors.New("empty request body")
 	}
-	return json.Unmarshal(videoController.Ctx.Input.RequestBody, valueItem)
+	return json.Unmarshal(videoController.Ctx.Input.RequestBody, rawFieldValue)
 }
 
 // videoUUID 生成视频通道 uuid

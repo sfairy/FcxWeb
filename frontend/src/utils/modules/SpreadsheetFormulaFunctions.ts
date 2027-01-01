@@ -7,13 +7,13 @@ function isFiniteResult(fieldValueSecondary?: DynamicValue, itemValue?: DynamicV
   var numericValue: DynamicValue = Number(fieldValueSecondary);
   return Number.isFinite(numericValue) ? numericValue : itemValue;
 }
-function resolveValue(currentValue?: DynamicValue) {
-  for (var textValue: DynamicValue = "", combinedText = isFiniteResult(currentValue, -1) + 1; combinedText > 0;) {
+function resolveValue(currentFieldValue?: DynamicValue) {
+  for (var textPayload: DynamicValue = "", combinedText = isFiniteResult(currentFieldValue, -1) + 1; combinedText > 0;) {
     var computedValue: DynamicValue = (combinedText - 1) % 26;
-    textValue = String.fromCharCode(65 + computedValue) + textValue;
+    textPayload = String.fromCharCode(65 + computedValue) + textPayload;
     combinedText = Math.floor((combinedText - 1) / 26);
   }
-  return textValue;
+  return textPayload;
 }
 function resolveValueSecondary(fieldValue?: DynamicValue) {
   return /^\$?[A-Z]{1,3}\$?\d+$/i.test(String(fieldValue || ""));
@@ -56,13 +56,13 @@ function formattedTextSecondary(columnValue?: DynamicValue, inputValue?: Dynamic
 function createFormulaFunctionDefinition(resultValue?: DynamicValue, detailRowValue?: DynamicValue, ..._extraArgs: DynamicValue[]) {
   var selectedValueSecondary: DynamicValue = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
   return "string" == typeof resultValue && resultValue ? function (lengthValue?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue, itemIndexTertiary?: DynamicValue) {
-    for (var textValueSecondary: DynamicValue = "", numericValueSecondary = 0; numericValueSecondary < lengthValue.length;) {
+    for (var textPayloadSecondary: DynamicValue = "", numericValueSecondary = 0; numericValueSecondary < lengthValue.length;) {
       var numericValue2Value: DynamicValue = lengthValue[numericValueSecondary];
       if ("\"" !== numericValue2Value && "'" !== numericValue2Value) {
         var matchValue: DynamicValue = lengthValue.slice(numericValueSecondary).match(/^\{\{\s*([^{}]+?)\s*\}\}/);
         if (matchValue) {
           var computedValueQuaternary: DynamicValue = getResult(itemIndex, matchValue[1].trim());
-          textValueSecondary += computedValueQuaternary ? formattedTextSecondary(computedValueQuaternary, itemIndexSecondary) : matchValue[0];
+          textPayloadSecondary += computedValueQuaternary ? formattedTextSecondary(computedValueQuaternary, itemIndexSecondary) : matchValue[0];
           numericValueSecondary += matchValue[0].length;
         } else {
           if (/[A-Za-z_\u0080-\uFFFF]/.test(numericValue2Value)) {
@@ -71,22 +71,22 @@ function createFormulaFunctionDefinition(resultValue?: DynamicValue, detailRowVa
               computedValueQuinary: DynamicValue = getResult(itemIndex, selectedValueTertiary),
               trimStartValue: DynamicValue = lengthValue.slice(numericValueSecondary + selectedValueTertiary.length).trimStart(),
               trimEndValue: DynamicValue = lengthValue.slice(0, numericValueSecondary).trimEnd();
-            !itemIndexTertiary || !computedValueQuinary || resolveValueSecondary(selectedValueTertiary) || valueSet.has(selectedValueTertiary.toUpperCase()) || trimStartValue.startsWith("(") || trimStartValue.startsWith("!") || trimEndValue.endsWith("!") || trimEndValue.endsWith("$") ? textValueSecondary += selectedValueTertiary : textValueSecondary += formattedTextSecondary(computedValueQuinary, itemIndexSecondary);
+            !itemIndexTertiary || !computedValueQuinary || resolveValueSecondary(selectedValueTertiary) || valueSet.has(selectedValueTertiary.toUpperCase()) || trimStartValue.startsWith("(") || trimStartValue.startsWith("!") || trimEndValue.endsWith("!") || trimEndValue.endsWith("$") ? textPayloadSecondary += selectedValueTertiary : textPayloadSecondary += formattedTextSecondary(computedValueQuinary, itemIndexSecondary);
             numericValueSecondary += selectedValueTertiary.length;
           } else {
-            textValueSecondary += numericValue2Value;
+            textPayloadSecondary += numericValue2Value;
             numericValueSecondary += 1;
           }
         }
       } else {
-        for (var localValue: DynamicValue = numericValue2Value, currentValueSecondary = numericValueSecondary++; numericValueSecondary < lengthValue.length;) if (lengthValue[numericValueSecondary++] === localValue) {
+        for (var localValue: DynamicValue = numericValue2Value, currentFieldValueSecondary = numericValueSecondary++; numericValueSecondary < lengthValue.length;) if (lengthValue[numericValueSecondary++] === localValue) {
           if (lengthValue[numericValueSecondary] !== localValue) break;
           numericValueSecondary += 1;
         }
-        textValueSecondary += lengthValue.slice(currentValueSecondary, numericValueSecondary);
+        textPayloadSecondary += lengthValue.slice(currentFieldValueSecondary, numericValueSecondary);
       }
     }
-    return textValueSecondary;
+    return textPayloadSecondary;
   }(resultValue, resolveValueQuaternary(detailRowValue), isFiniteResult(selectedValueSecondary.row, isFiniteResult(detailRowValue && detailRowValue.detailRow, 0)), false !== selectedValueSecondary.replaceNames) : resultValue;
 }
 function resolveValueQuinary(cellValue?: DynamicValue, rowValue?: DynamicValue) {
@@ -130,7 +130,7 @@ function syncWorkbookFieldFormulas(getActiveSheetValue?: DynamicValue, fieldsVal
             var selectedValueOctonary: DynamicValue = "function" == typeof selectedValueSeptenary.getFormulaOrRefString ? selectedValueSeptenary.getFormulaOrRefString() : "";
             if (selectedValueOctonary === itemIndexQuinary || selectedValueOctonary === "=".concat(itemIndexQuinary)) return;
             "function" == typeof selectedValueSeptenary.toBuilder && "function" == typeof getDefinedNameValue.updateDefinedNameBuilder && getDefinedNameValue.updateDefinedNameBuilder(selectedValueSeptenary.toBuilder().setName(itemIndexQuaternary).setRef(itemIndexQuinary).build());
-          } catch (currentValueTertiary: DynamicValue) {}
+          } catch (currentFieldValueTertiary: DynamicValue) {}
         }(getActiveSheetValue, entryItemQuinary.name, function (payloadValue?: DynamicValue, itemIndexSenary?: DynamicValue, itemIndexSeptenary?: DynamicValue) {
           var normalizedText: DynamicValue = String(payloadValue || "报表").replace(/'/g, "''");
           return "'".concat(normalizedText, "'!$").concat(resolveValue(itemIndexSenary.column), "$").concat(itemIndexSeptenary + 1);

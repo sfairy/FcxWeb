@@ -98,22 +98,22 @@ func padLeft(text string, payloadData byte, count int) string {
 }
 
 // encodeDLT645 编码一个请求帧。
-func encodeDLT645(addr string, ctrl byte, di [3]byte, payloadBuffer []byte) ([]byte, error) {
-	valueItem, err := encodeDLT645Addr(addr)
+func encodeDLT645(addr string, ctrl byte, di [3]byte, payloadBytes []byte) ([]byte, error) {
+	rawFieldValue, err := encodeDLT645Addr(addr)
 	if err != nil {
 		return nil, err
 	}
-	payload := make([]byte, 0, 16+len(payloadBuffer))
+	payload := make([]byte, 0, 16+len(payloadBytes))
 	payload = append(payload, dlt645Start)
-	payload = append(payload, valueItem[:]...)
+	payload = append(payload, rawFieldValue[:]...)
 	payload = append(payload, dlt645Start)
 	payload = append(payload, ctrl)
-	payload = append(payload, byte(len(payloadBuffer)))
+	payload = append(payload, byte(len(payloadBytes)))
 	for i := 0; i < 3; i++ {
 		payload = append(payload, di[i]+dlt645Offset)
 	}
-	for _, currentValueItem := range payloadBuffer {
-		payload = append(payload, currentValueItem+dlt645Offset)
+	for _, currentFieldValueItem := range payloadBytes {
+		payload = append(payload, currentFieldValueItem+dlt645Offset)
 	}
 	sum := byte(0)
 	for _, previousValueItem := range payload {
@@ -124,7 +124,7 @@ func encodeDLT645(addr string, ctrl byte, di [3]byte, payloadBuffer []byte) ([]b
 }
 
 // decodeDLT645 解析一个应答帧，返回控制码、DI 与解码后的数据。
-func decodeDLT645(frame []byte) (ctrl byte, di [3]byte, payloadBuffer []byte, err error) {
+func decodeDLT645(frame []byte) (ctrl byte, di [3]byte, payloadBytes []byte, err error) {
 	if len(frame) < 12 {
 		return 0, di, nil, ErrDLT645Frame
 	}
@@ -143,10 +143,10 @@ func decodeDLT645(frame []byte) (ctrl byte, di [3]byte, payloadBuffer []byte, er
 	for i := 0; i < 3 && i < len(body); i++ {
 		di[i] = body[i] - dlt645Offset
 	}
-	for _, valueItem := range body[3:] {
-		payloadBuffer = append(payloadBuffer, valueItem-dlt645Offset)
+	for _, rawFieldValue := range body[3:] {
+		payloadBytes = append(payloadBytes, rawFieldValue-dlt645Offset)
 	}
-	return ctrl, di, payloadBuffer, nil
+	return ctrl, di, payloadBytes, nil
 }
 
 // isDlt645PacketError 判断错误是否为帧/校验层错误（可跳点继续采集）。

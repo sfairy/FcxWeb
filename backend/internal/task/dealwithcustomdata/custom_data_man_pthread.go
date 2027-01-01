@@ -126,10 +126,10 @@ func evaluateCustomData(customData *models.CustomData, tempVars map[string]strin
 }
 
 // applyConversion 应用换算表达式（支持 +、-、*、/ 与括号的四则运算）。
-func applyConversion(textValue, expr string) string {
-	numberValue, ok := parseNumber(textValue)
+func applyConversion(textContent, expr string) string {
+	numberValue, ok := parseNumber(textContent)
 	if !ok {
-		return textValue
+		return textContent
 	}
 	if out, err := native.EvalExpression(expr, map[string]interface{}{"x": numberValue, "value": numberValue}); err == nil {
 		if count, ok := out.(float64); ok {
@@ -138,7 +138,7 @@ func applyConversion(textValue, expr string) string {
 	}
 	conversionResult, ok := evalArithmetic(expr, numberValue)
 	if !ok {
-		return textValue
+		return textContent
 	}
 	return formatNumber(conversionResult)
 }
@@ -287,7 +287,7 @@ func formatNumber(count float64) string {
 
 // alarmCustomDataPoint 对自定义数据点做越限判定并落报警记录。
 // 报警消息模板中的 ${value} 以当前值替换。
-func alarmCustomDataPoint(customData *models.CustomData, textValue string) {
+func alarmCustomDataPoint(customData *models.CustomData, textContent string) {
 	db := models.DB
 	if db == nil {
 		return
@@ -296,8 +296,8 @@ func alarmCustomDataPoint(customData *models.CustomData, textValue string) {
 	if level <= 0 {
 		level = 1
 	}
-	message := strings.ReplaceAll(customData.AlarmMessage, "${value}", textValue)
-	clearMessage := strings.ReplaceAll(customData.AlarmClearMessage, "${value}", textValue)
+	message := strings.ReplaceAll(customData.AlarmMessage, "${value}", textContent)
+	clearMessage := strings.ReplaceAll(customData.AlarmClearMessage, "${value}", textContent)
 
 	// 已存在未清除的同类报警时不重复插入
 	var existing models.DevicesAlarmList
@@ -305,7 +305,7 @@ func alarmCustomDataPoint(customData *models.CustomData, textValue string) {
 		customData.ProjectUuid, customData.Uuid).First(&existing).Error
 	if err == nil {
 		// 值恢复正常则解除报警
-		if textValue == customData.DataDefaultValue && customData.AlarmClearMessage != "" {
+		if textContent == customData.DataDefaultValue && customData.AlarmClearMessage != "" {
 			_ = db.Model(&models.DevicesAlarmList{}).Where("id = ?", existing.ID).
 				Updates(map[string]interface{}{"clear_time": time.Now(), "alarm_clear_message": clearMessage}).Error
 		}
