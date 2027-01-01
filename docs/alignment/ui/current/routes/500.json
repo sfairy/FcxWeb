@@ -1,0 +1,33 @@
+{
+  "route": "/500",
+  "url": "http://127.0.0.1:8081/500",
+  "title": "ISM 组态监控软件 | Exp500",
+  "capturedAt": "2027-01-01T11:09:07.331Z",
+  "page": {
+    "visibleText": "500\n抱歉，服务器出错了\n返回首页",
+    "controls": {
+      "buttons": [
+        "返回首页"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "beauty-scroll",
+      "exception-page",
+      "img",
+      "content",
+      "desc",
+      "action",
+      "css-1fwhify ant-btn ant-btn-primary"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px"
+    }
+  }
+}

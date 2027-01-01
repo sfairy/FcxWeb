@@ -1,0 +1,65 @@
+{
+  "route": "/DigitalTwin",
+  "url": "http://demo.ismctl.cn:8081/#/DigitalTwin",
+  "title": "ISM 组态监控软件 | 数字孪生",
+  "capturedAt": "2027-01-01T10:40:20.304Z",
+  "page": {
+    "visibleText": "数字孪生列表\n创建数字孪生\n上传缩略图\n堆垛机01\n堆垛机01\n设计\n运行\n更多\n上传缩略图\ntest\ntest\n设计\n运行\n更多\n上传缩略图\n生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面\n设计\n运行\n更多",
+    "controls": {
+      "buttons": [
+        "创建数字孪生"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "digital-twin-page",
+      "project-list digital-twin-list-card ant-card",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-extra",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-card-body",
+      "ant-list ant-list-split ant-list-grid ant-list-something-after-last-item",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-row",
+      "ant-col ant-col-8",
+      "ant-list-item",
+      "digital-twin-card ant-card ant-card-bordered ant-card-hoverable",
+      "ant-card-cover",
+      "vue-hover-mask",
+      "digital-twin-cover",
+      "vue-hover-mask_action",
+      "digital-twin-upload-mask",
+      "ant-upload ant-upload-select ant-upload-select-text",
+      "ant-upload",
+      "digital-twin-upload-icon",
+      "anticon anticon-upload",
+      "digital-twin-upload-text",
+      "ant-card-meta",
+      "ant-card-meta-detail",
+      "ant-card-meta-title",
+      "ant-card-meta-description",
+      "ant-card-actions",
+      "digital-twin-action",
+      "anticon anticon-form",
+      "anticon anticon-play-circle",
+      "ant-dropdown-link digital-twin-action digital-twin-action-muted ant-dropdown-trigger",
+      "anticon anticon-down",
+      "ant-list-pagination"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 8px | 464px"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "route": "/Reporting",
+  "url": "http://127.0.0.1:8081/Reporting",
+  "title": "ISM 组态监控软件 | 数据报表",
+  "capturedAt": "2027-01-01T11:09:18.542Z",
+  "page": {
+    "visibleText": "版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

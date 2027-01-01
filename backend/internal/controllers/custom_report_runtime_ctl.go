@@ -219,7 +219,7 @@ func customReportSaveEvent(currentActionRequest *actionRequest) {
 	if tplUUID := currentActionRequest.str("template_uuid", "templateUuid"); tplUUID != "" {
 		var cnt int64
 		if hasColumn(db, "custom_report_template", "uuid") {
-			db.Table("custom_report_template").Where("uuid = ?", tplUUID).Count(&cnt)
+			db.From("custom_report_template").Filter("uuid = ?", tplUUID).Total(&cnt)
 			if cnt == 0 {
 				respondErr(currentActionRequest.currentValue, "报表模板不存在")
 				return
@@ -257,7 +257,7 @@ func customReportExecuteReport(currentActionRequest *actionRequest) {
 		return
 	}
 	var tpl map[string]interface{}
-	if err := db.Table("custom_report_template").Where("uuid = ?", tplUUID).Take(&tpl).Error; err != nil {
+	if err := db.From("custom_report_template").Filter("uuid = ?", tplUUID).One(&tpl).Error; err != nil {
 		respondErr(currentActionRequest.currentValue, "模板不存在")
 		return
 	}
@@ -274,13 +274,13 @@ func customReportExecuteReport(currentActionRequest *actionRequest) {
 	if run["output_format"] == "" {
 		run["output_format"] = "json"
 	}
-	if err := db.Table("custom_report_run").Create(run).Error; err != nil {
+	if err := db.From("custom_report_run").Insert(run).Error; err != nil {
 		respondErr(currentActionRequest.currentValue, err.Error())
 		return
 	}
 	// 事件执行时更新 last_run_at。
 	if evUUID := currentActionRequest.str("event_uuid", "eventUuid"); evUUID != "" {
-		_ = db.Table("custom_report_event").Where("uuid = ?", evUUID).Updates(map[string]interface{}{
+		_ = db.From("custom_report_event").Filter("uuid = ?", evUUID).Modify(map[string]interface{}{
 			"last_run_at": now, "updated_at": now,
 		}).Error
 	}

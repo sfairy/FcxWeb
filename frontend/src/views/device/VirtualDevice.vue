@@ -108,7 +108,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -123,7 +123,7 @@ const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_RESTFulForm = __ref(null);
 const RESTFulForm = __createLegacyForm({ formRef: __form_ref_RESTFulForm }) as unknown as Record<string, DynamicValue>;
 const pagination = __ref(undefined);
@@ -141,11 +141,11 @@ const selectedRows = __ref(undefined);
 const textAreValue = __ref(undefined);
 const error = __ref(undefined);
 function addModel() {
-  __vm.AddVisible = true;
-  __vm.IsEdit = false;
-  __vm.EditUuid = "";
-  __vm.textAreValue = "";
-  __vm.RESTFulForm.setFieldsValue({
+  sfcVm.AddVisible = true;
+  sfcVm.IsEdit = false;
+  sfcVm.EditUuid = "";
+  sfcVm.textAreValue = "";
+  sfcVm.RESTFulForm.setFieldsValue({
     name: "",
     description: "",
     configurationModel: "",
@@ -153,9 +153,9 @@ function addModel() {
   });
 }
 function GoToEdit(recordItem) {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   componentInstance.AddVisible = true;
-  "" != recordItem.configUid && __vm.GetDisplayPage(recordItem.configUid);
+  "" != recordItem.configUid && sfcVm.GetDisplayPage(recordItem.configUid);
   setTimeout(function () {
     componentInstance.IsEdit = true;
     componentInstance.EditUuid = recordItem.key;
@@ -172,7 +172,7 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __vm;
+    componentInstanceSecondary = sfcVm;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response?: DynamicValue) {
     if (componentInstanceSecondary.displayPageList = [], response.data.code == 0) {
       var layerValue = response.data.layer;
@@ -188,8 +188,8 @@ function GetDisplayPage(itemValue) {
   });
 }
 function getConfigurationModel() {
-  __vm.configurationModel = [];
-  var componentInstanceTertiary = __vm;
+  sfcVm.configurationModel = [];
+  var componentInstanceTertiary = sfcVm;
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (responseSecondary?: DynamicValue) {
@@ -206,10 +206,10 @@ function getConfigurationModel() {
   });
 }
 function onAddSubmit(event) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   event.preventDefault();
-  var componentInstanceQuinary = __vm;
-  __vm.IsEdit ? __vm.RESTFulForm.validateFields(function (currentValue?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.IsEdit ? sfcVm.RESTFulForm.validateFields(function (currentValue?: DynamicValue) {
     if (!currentValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var uuidRecord: Record<string, DynamicValue> = {
@@ -232,7 +232,7 @@ function onAddSubmit(event) {
         __message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __vm.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
+  }) : sfcVm.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       componentInstanceQuaternary.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
@@ -255,13 +255,13 @@ function onAddSubmit(event) {
   });
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.getModelList();
+  sfcVm.refIconLoading = true;
+  sfcVm.getModelList();
 }
 function getModelList() {
-  __vm.dataSource = [];
-  var componentInstanceSenary = __vm;
-  __vm.messageShowLoad = true;
+  sfcVm.dataSource = [];
+  var componentInstanceSenary = sfcVm;
+  sfcVm.messageShowLoad = true;
   virtualDeviceApi.getVirtualDeviceModelList({
     type: 480
   }).then(function (responseQuinary?: DynamicValue) {
@@ -287,7 +287,7 @@ function deleteRecord(entryValue) {
   var uuidRecordSecondary: Record<string, DynamicValue> = {
       uuid: entryValue
     },
-    componentInstanceSeptenary = __vm;
+    componentInstanceSeptenary = sfcVm;
   virtualDeviceApi.delVirtualDeviceModel(uuidRecordSecondary).then(function (responseSenary?: DynamicValue) {
     responseSenary.data.code == 200 ? (componentInstanceSeptenary.dataSource = componentInstanceSeptenary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== entryValue;
@@ -338,7 +338,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -415,13 +415,13 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getModelList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getModelList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.getConfigurationModel();
-  __vm.dataSource = [];
-  __vm.getModelList();
+  sfcVm.getConfigurationModel();
+  sfcVm.dataSource = [];
+  sfcVm.getModelList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/VirtualDevice.css"></style>

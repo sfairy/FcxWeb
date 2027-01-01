@@ -297,7 +297,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -365,7 +365,7 @@ var entityRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const tableRows = __ref(undefined);
@@ -388,28 +388,28 @@ const numericTypes = __ref(undefined);
 const types = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: __vm.$t("fins.name"),
+    title: sfcVm.$t("fins.name"),
     dataIndex: "name"
   }, {
-    title: __vm.$t("fins.address"),
+    title: sfcVm.$t("fins.address"),
     key: "address",
     scopedSlots: {
       customRender: "address"
     }
   }, {
-    title: __vm.$t("fins.dataType"),
+    title: sfcVm.$t("fins.dataType"),
     dataIndex: "type",
     scopedSlots: {
       customRender: "type"
     }
   }, {
-    title: __vm.$t("fins.auth"),
+    title: sfcVm.$t("fins.auth"),
     dataIndex: "auth",
     scopedSlots: {
       customRender: "auth"
     }
   }, {
-    title: __vm.$t("fins.action"),
+    title: sfcVm.$t("fins.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -418,7 +418,7 @@ const columns = __computed(function () {
   }];
 });
 function exportPoints() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -445,19 +445,19 @@ function exportPoints() {
   }))();
 }
 function importPoints(fileValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     fileValueSecondary = fileValue.file,
     onProgressValue = fileValue.onProgress,
     onSuccessValue = fileValue.onSuccess,
     onErrorValue = fileValue.onError;
   if (!fileValueSecondary || !/\.xlsx$/i.test(fileValueSecondary.name || "") || fileValueSecondary.size <= 0 || fileValueSecondary.size > 10485760) {
-    var errorInstance = new Error(__vm.$t("fins.invalidImportFile"));
+    var errorInstance = new Error(sfcVm.$t("fins.invalidImportFile"));
     return __message.error(errorInstance.message), void (onErrorValue && onErrorValue(errorInstance));
   }
   var formData = new FormData();
   formData.append("file", fileValueSecondary);
-  __vm.importing = true;
-  finsApi.importFinsData(__vm.$route.params.uid, formData, {
+  sfcVm.importing = true;
+  finsApi.importFinsData(sfcVm.$route.params.uid, formData, {
     onUploadProgress: function (pagination?: DynamicValue) {
       onProgressValue && pagination.total && onProgressValue({
         percent: Math.round(100 * pagination.loaded / pagination.total)
@@ -484,7 +484,7 @@ function importPoints(fileValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5,
       }, resolveValueSecondary);
     }));
     return function (currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      return resolvedValue.apply(__vm, arguments as DynamicValue);
+      return resolvedValue.apply(sfcVm, arguments as DynamicValue);
     };
   }()).catch(function (messageValue?: DynamicValue) {
     __message.error(messageValue.message || componentInstanceSecondary.$t("fins.importFailed"));
@@ -494,10 +494,10 @@ function importPoints(fileValue, _extraArg2, _extraArg3, _extraArg4, _extraArg5,
   });
 }
 function openNew() {
-  __vm.open();
+  sfcVm.open();
 }
 function openEdit(fieldValue) {
-  __vm.open(fieldValue);
+  sfcVm.open(fieldValue);
 }
 function integerOrDefault(trimValue, entryValue) {
   if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return entryValue;
@@ -505,7 +505,7 @@ function integerOrDefault(trimValue, entryValue) {
   return Number.isInteger(numericValue) ? numericValue : entryValue;
 }
 function authName(dataValue) {
-  return __vm.$t(({
+  return sfcVm.$t(({
     ReadOnly: "fins.readOnly",
     ReadWrite: "fins.readWrite",
     WriteOnly: "fins.writeOnly"
@@ -518,7 +518,7 @@ function formatAddress(recordData) {
   return "".concat(selectedValueSecondary, ":").concat(recordData.address).concat(selectedValueTertiary);
 }
 function load() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueSecondary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -552,51 +552,51 @@ function load() {
   }))();
 }
 function open(recordValue) {
-  __vm.editing = Boolean(recordValue);
-  __vm.errors = {};
-  __vm.recordStatus = recordValue && Number(recordValue.record) === 1 ? 1 : 0;
-  __vm.alarmStatus = recordValue && Number(recordValue.alarm) === 1 ? 1 : 0;
+  sfcVm.editing = Boolean(recordValue);
+  sfcVm.errors = {};
+  sfcVm.recordStatus = recordValue && Number(recordValue.record) === 1 ? 1 : 0;
+  sfcVm.alarmStatus = recordValue && Number(recordValue.alarm) === 1 ? 1 : 0;
   var selectedValueQuaternary = recordValue || {};
-  __vm.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValueQuaternary), {}, {
+  sfcVm.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValueQuaternary), {}, {
     name: String(selectedValueQuaternary.name || ""),
     area: String(selectedValueQuaternary.area || entityRecord.area),
-    emBank: __vm.integerOrDefault(selectedValueQuaternary.emBank, entityRecord.emBank),
-    address: __vm.integerOrDefault(selectedValueQuaternary.address, entityRecord.address),
-    bit: __vm.integerOrDefault(selectedValueQuaternary.bit, entityRecord.bit),
-    wordCount: __vm.integerOrDefault(selectedValueQuaternary.wordCount, entityRecord.wordCount),
+    emBank: sfcVm.integerOrDefault(selectedValueQuaternary.emBank, entityRecord.emBank),
+    address: sfcVm.integerOrDefault(selectedValueQuaternary.address, entityRecord.address),
+    bit: sfcVm.integerOrDefault(selectedValueQuaternary.bit, entityRecord.bit),
+    wordCount: sfcVm.integerOrDefault(selectedValueQuaternary.wordCount, entityRecord.wordCount),
     wordOrder: String(selectedValueQuaternary.wordOrder || entityRecord.wordOrder),
     bytePosition: String(selectedValueQuaternary.bytePosition || entityRecord.bytePosition),
     type: String(selectedValueQuaternary.type || entityRecord.type),
     auth: String(selectedValueQuaternary.auth || entityRecord.auth),
-    stringMaxLength: __vm.integerOrDefault(selectedValueQuaternary.stringMaxLength, entityRecord.stringMaxLength),
-    isHaveUnsigned: __vm.integerOrDefault(selectedValueQuaternary.isHaveUnsigned, entityRecord.isHaveUnsigned),
+    stringMaxLength: sfcVm.integerOrDefault(selectedValueQuaternary.stringMaxLength, entityRecord.stringMaxLength),
+    isHaveUnsigned: sfcVm.integerOrDefault(selectedValueQuaternary.isHaveUnsigned, entityRecord.isHaveUnsigned),
     unit: String(selectedValueQuaternary.unit || ""),
     conversionExpression: String(selectedValueQuaternary.conversionExpression || ""),
-    alarmLevel: __vm.integerOrDefault(selectedValueQuaternary.alarmLevel, entityRecord.alarmLevel),
+    alarmLevel: sfcVm.integerOrDefault(selectedValueQuaternary.alarmLevel, entityRecord.alarmLevel),
     AlarmMessage: String(selectedValueQuaternary.AlarmMessage || ""),
     AlarmClearMessage: String(selectedValueQuaternary.AlarmClearMessage || ""),
-    RecordType: __vm.integerOrDefault(selectedValueQuaternary.RecordType, entityRecord.RecordType),
-    recordInterval: __vm.integerOrDefault(selectedValueQuaternary.recordInterval, entityRecord.recordInterval),
+    RecordType: sfcVm.integerOrDefault(selectedValueQuaternary.RecordType, entityRecord.RecordType),
+    recordInterval: sfcVm.integerOrDefault(selectedValueQuaternary.recordInterval, entityRecord.recordInterval),
     RecordDataCharge: String(selectedValueQuaternary.RecordDataCharge || ""),
     Description: String(selectedValueQuaternary.Description || "")
   });
-  __vm.visible = true;
+  sfcVm.visible = true;
 }
 function changeDataType(optionValue) {
-  if (__vm.numericTypes.includes(optionValue) || (__setProperty(__vm.form, "conversionExpression", ""), __deleteProperty(__vm.errors, "conversionExpression")), __vm.stringTypes.includes(optionValue)) {
-    var numericValueSecondary = Number(__vm.form.stringMaxLength);
+  if (sfcVm.numericTypes.includes(optionValue) || (__setProperty(sfcVm.form, "conversionExpression", ""), __deleteProperty(sfcVm.errors, "conversionExpression")), sfcVm.stringTypes.includes(optionValue)) {
+    var numericValueSecondary = Number(sfcVm.form.stringMaxLength);
     (!Number.isInteger(numericValueSecondary) || numericValueSecondary < 1 || numericValueSecondary > 250) && (numericValueSecondary = 16);
     var selectedValueQuinary = "16" === optionValue ? numericValueSecondary : Math.ceil(numericValueSecondary / 2),
-      numericValueTertiary = Number(__vm.form.wordCount);
+      numericValueTertiary = Number(sfcVm.form.wordCount);
     (!Number.isInteger(numericValueTertiary) || numericValueTertiary < selectedValueQuinary || numericValueTertiary > 65535) && (numericValueTertiary = selectedValueQuinary);
-    __setProperty(__vm.form, "stringMaxLength", numericValueSecondary);
-    __setProperty(__vm.form, "wordCount", numericValueTertiary);
-    __deleteProperty(__vm.errors, "stringMaxLength");
-    __deleteProperty(__vm.errors, "wordCount");
+    __setProperty(sfcVm.form, "stringMaxLength", numericValueSecondary);
+    __setProperty(sfcVm.form, "wordCount", numericValueTertiary);
+    __deleteProperty(sfcVm.errors, "stringMaxLength");
+    __deleteProperty(sfcVm.errors, "wordCount");
   }
 }
 function close() {
-  __vm.submitting || (__vm.visible = false);
+  sfcVm.submitting || (sfcVm.visible = false);
 }
 function pointWordCount(recordItem) {
   var resultRecordSecondary: Record<string, DynamicValue> = {
@@ -616,51 +616,51 @@ function requiredNumber(trimValueSecondary) {
 }
 function validatePoint(recordInfo) {
   var resultRecordTertiary: DynamicValue = {};
-  (recordInfo.name ? toArray(recordInfo.name).length > 250 && (resultRecordTertiary.name = __vm.$t("fins.invalidPoint")) : resultRecordTertiary.name = __vm.$t("fins.required"), toArray(String(recordInfo.unit || "")).length > 250 && (resultRecordTertiary.unit = __vm.$t("fins.invalidPoint")), toArray(String(recordInfo.conversionExpression || "")).length > 250 && (resultRecordTertiary.conversionExpression = __vm.$t("fins.invalidPoint")), toArray(String(recordInfo.AlarmMessage || "")).length > 250 && (resultRecordTertiary.AlarmMessage = __vm.$t("fins.invalidPoint")), toArray(String(recordInfo.AlarmClearMessage || "")).length > 250 && (resultRecordTertiary.AlarmClearMessage = __vm.$t("fins.invalidPoint")), toArray(String(recordInfo.RecordDataCharge || "")).length > 250 && (resultRecordTertiary.RecordDataCharge = __vm.$t("fins.invalidPoint")), toArray(String(recordInfo.Description || "")).length > 250 && (resultRecordTertiary.Description = __vm.$t("fins.invalidPoint")), __vm.areas.includes(recordInfo.area) || (resultRecordTertiary.area = __vm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.address) || recordInfo.address < 0 || recordInfo.address > 65535) && (resultRecordTertiary.address = __vm.$t("fins.invalidPoint")), "EM" === recordInfo.area && (!Number.isInteger(recordInfo.emBank) || recordInfo.emBank < 0 || recordInfo.emBank > 24) && (resultRecordTertiary.emBank = __vm.$t("fins.invalidPoint")), "0" === recordInfo.type && (!Number.isInteger(recordInfo.bit) || recordInfo.bit < 0 || recordInfo.bit > 15) && (resultRecordTertiary.bit = __vm.$t("fins.invalidPoint")), Object.prototype.hasOwnProperty.call(__vm.types, recordInfo.type) || (resultRecordTertiary.type = __vm.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordInfo.auth) || (resultRecordTertiary.auth = __vm.$t("fins.invalidPoint")), __vm.multiWordTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.wordOrder) && (resultRecordTertiary.wordOrder = __vm.$t("fins.invalidPoint")), __vm.byteTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.bytePosition) && (resultRecordTertiary.bytePosition = __vm.$t("fins.invalidPoint")), "1" !== recordInfo.type || [0, 1].includes(recordInfo.isHaveUnsigned) || (resultRecordTertiary.isHaveUnsigned = __vm.$t("fins.invalidPoint")), __vm.stringTypes.includes(recordInfo.type)) && ((!Number.isInteger(recordInfo.wordCount) || recordInfo.wordCount < 1 || recordInfo.wordCount > 65535) && (resultRecordTertiary.wordCount = __vm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.stringMaxLength) || recordInfo.stringMaxLength < 1 || recordInfo.stringMaxLength > 250) && (resultRecordTertiary.stringMaxLength = __vm.$t("fins.invalidPoint")));
+  (recordInfo.name ? toArray(recordInfo.name).length > 250 && (resultRecordTertiary.name = sfcVm.$t("fins.invalidPoint")) : resultRecordTertiary.name = sfcVm.$t("fins.required"), toArray(String(recordInfo.unit || "")).length > 250 && (resultRecordTertiary.unit = sfcVm.$t("fins.invalidPoint")), toArray(String(recordInfo.conversionExpression || "")).length > 250 && (resultRecordTertiary.conversionExpression = sfcVm.$t("fins.invalidPoint")), toArray(String(recordInfo.AlarmMessage || "")).length > 250 && (resultRecordTertiary.AlarmMessage = sfcVm.$t("fins.invalidPoint")), toArray(String(recordInfo.AlarmClearMessage || "")).length > 250 && (resultRecordTertiary.AlarmClearMessage = sfcVm.$t("fins.invalidPoint")), toArray(String(recordInfo.RecordDataCharge || "")).length > 250 && (resultRecordTertiary.RecordDataCharge = sfcVm.$t("fins.invalidPoint")), toArray(String(recordInfo.Description || "")).length > 250 && (resultRecordTertiary.Description = sfcVm.$t("fins.invalidPoint")), sfcVm.areas.includes(recordInfo.area) || (resultRecordTertiary.area = sfcVm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.address) || recordInfo.address < 0 || recordInfo.address > 65535) && (resultRecordTertiary.address = sfcVm.$t("fins.invalidPoint")), "EM" === recordInfo.area && (!Number.isInteger(recordInfo.emBank) || recordInfo.emBank < 0 || recordInfo.emBank > 24) && (resultRecordTertiary.emBank = sfcVm.$t("fins.invalidPoint")), "0" === recordInfo.type && (!Number.isInteger(recordInfo.bit) || recordInfo.bit < 0 || recordInfo.bit > 15) && (resultRecordTertiary.bit = sfcVm.$t("fins.invalidPoint")), Object.prototype.hasOwnProperty.call(sfcVm.types, recordInfo.type) || (resultRecordTertiary.type = sfcVm.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordInfo.auth) || (resultRecordTertiary.auth = sfcVm.$t("fins.invalidPoint")), sfcVm.multiWordTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.wordOrder) && (resultRecordTertiary.wordOrder = sfcVm.$t("fins.invalidPoint")), sfcVm.byteTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.bytePosition) && (resultRecordTertiary.bytePosition = sfcVm.$t("fins.invalidPoint")), "1" !== recordInfo.type || [0, 1].includes(recordInfo.isHaveUnsigned) || (resultRecordTertiary.isHaveUnsigned = sfcVm.$t("fins.invalidPoint")), sfcVm.stringTypes.includes(recordInfo.type)) && ((!Number.isInteger(recordInfo.wordCount) || recordInfo.wordCount < 1 || recordInfo.wordCount > 65535) && (resultRecordTertiary.wordCount = sfcVm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.stringMaxLength) || recordInfo.stringMaxLength < 1 || recordInfo.stringMaxLength > 250) && (resultRecordTertiary.stringMaxLength = sfcVm.$t("fins.invalidPoint")));
   var conversionExpressionValue = recordInfo.conversionExpression;
   if (conversionExpressionValue) {
     var matchValue = conversionExpressionValue.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
       selectedValueSenary = matchValue ? Number(matchValue[2]) : NaN;
-    (!__vm.numericTypes.includes(recordInfo.type) || !matchValue || !Number.isFinite(selectedValueSenary) || "/" === matchValue[1] && selectedValueSenary === 0 || "*" === matchValue[1] && selectedValueSenary === 0 && "ReadOnly" !== recordInfo.auth) && (resultRecordTertiary.conversionExpression = __vm.$t("fins.invalidConversion"));
+    (!sfcVm.numericTypes.includes(recordInfo.type) || !matchValue || !Number.isFinite(selectedValueSenary) || "/" === matchValue[1] && selectedValueSenary === 0 || "*" === matchValue[1] && selectedValueSenary === 0 && "ReadOnly" !== recordInfo.auth) && (resultRecordTertiary.conversionExpression = sfcVm.$t("fins.invalidConversion"));
   }
-  if (__vm.alarmStatus && (!Number.isInteger(recordInfo.alarmLevel) || recordInfo.alarmLevel < 0 || recordInfo.alarmLevel > 4) && (resultRecordTertiary.alarmLevel = __vm.$t("fins.invalidPoint")), __vm.alarmStatus && !String(recordInfo.AlarmMessage || "").trim() && (resultRecordTertiary.AlarmMessage = __vm.$t("fins.required")), __vm.recordStatus && ((!Number.isInteger(recordInfo.RecordType) || recordInfo.RecordType < 0 || recordInfo.RecordType > 3) && (resultRecordTertiary.RecordType = __vm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.recordInterval) || recordInfo.recordInterval < 0 || recordInfo.RecordType === 1 && recordInfo.recordInterval < 1) && (resultRecordTertiary.recordInterval = __vm.$t("fins.invalidPoint")), [0, 3].includes(recordInfo.RecordType))) {
+  if (sfcVm.alarmStatus && (!Number.isInteger(recordInfo.alarmLevel) || recordInfo.alarmLevel < 0 || recordInfo.alarmLevel > 4) && (resultRecordTertiary.alarmLevel = sfcVm.$t("fins.invalidPoint")), sfcVm.alarmStatus && !String(recordInfo.AlarmMessage || "").trim() && (resultRecordTertiary.AlarmMessage = sfcVm.$t("fins.required")), sfcVm.recordStatus && ((!Number.isInteger(recordInfo.RecordType) || recordInfo.RecordType < 0 || recordInfo.RecordType > 3) && (resultRecordTertiary.RecordType = sfcVm.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.recordInterval) || recordInfo.recordInterval < 0 || recordInfo.RecordType === 1 && recordInfo.recordInterval < 1) && (resultRecordTertiary.recordInterval = sfcVm.$t("fins.invalidPoint")), [0, 3].includes(recordInfo.RecordType))) {
     var numericValueQuaternary = Number(recordInfo.RecordDataCharge);
-    ("" === String(recordInfo.RecordDataCharge).trim() || !Number.isFinite(numericValueQuaternary) || numericValueQuaternary < 0) && (resultRecordTertiary.RecordDataCharge = __vm.$t("fins.invalidPoint"));
+    ("" === String(recordInfo.RecordDataCharge).trim() || !Number.isFinite(numericValueQuaternary) || numericValueQuaternary < 0) && (resultRecordTertiary.RecordDataCharge = sfcVm.$t("fins.invalidPoint"));
   }
-  var pointWordCountValue = __vm.pointWordCount(recordInfo);
-  return Number.isInteger(recordInfo.address) && (pointWordCountValue < 1 || pointWordCountValue > 65535 || recordInfo.address + pointWordCountValue > 65536) && (resultRecordTertiary.address = __vm.$t("fins.invalidPoint")), __vm.errors = resultRecordTertiary, Object.keys(resultRecordTertiary).length === 0;
+  var pointWordCountValue = sfcVm.pointWordCount(recordInfo);
+  return Number.isInteger(recordInfo.address) && (pointWordCountValue < 1 || pointWordCountValue > 65535 || recordInfo.address + pointWordCountValue > 65536) && (resultRecordTertiary.address = sfcVm.$t("fins.invalidPoint")), sfcVm.errors = resultRecordTertiary, Object.keys(resultRecordTertiary).length === 0;
 }
 function buildPayload() {
-  var selectedValueSeptenary = __vm.recordStatus ? __vm.requiredNumber(__vm.form.RecordType) : 0;
+  var selectedValueSeptenary = sfcVm.recordStatus ? sfcVm.requiredNumber(sfcVm.form.RecordType) : 0;
   return {
-    name: String(__vm.form.name || "").trim(),
-    muid: __vm.$route.params.uid,
-    area: __vm.form.area,
-    emBank: "EM" === __vm.form.area ? __vm.requiredNumber(__vm.form.emBank) : 0,
-    address: __vm.requiredNumber(__vm.form.address),
-    bit: "0" === __vm.form.type ? __vm.requiredNumber(__vm.form.bit) : 0,
-    wordCount: __vm.stringTypes.includes(__vm.form.type) ? __vm.requiredNumber(__vm.form.wordCount) : 1,
-    wordOrder: __vm.multiWordTypes.includes(__vm.form.type) ? __vm.form.wordOrder : "low",
-    bytePosition: __vm.byteTypes.includes(__vm.form.type) ? __vm.form.bytePosition : "low",
-    type: __vm.form.type,
-    auth: __vm.form.auth,
-    stringMaxLength: __vm.stringTypes.includes(__vm.form.type) ? __vm.requiredNumber(__vm.form.stringMaxLength) : 0,
-    isHaveUnsigned: "1" === __vm.form.type ? __vm.requiredNumber(__vm.form.isHaveUnsigned) : 0,
-    unit: String(__vm.form.unit || "").trim(),
-    conversionExpression: __vm.numericTypes.includes(__vm.form.type) ? String(__vm.form.conversionExpression || "").trim() : "",
-    alarm: __vm.alarmStatus ? 1 : 0,
-    alarmLevel: __vm.alarmStatus ? __vm.requiredNumber(__vm.form.alarmLevel) : 0,
-    AlarmMessage: __vm.alarmStatus ? String(__vm.form.AlarmMessage || "") : "",
-    AlarmClearMessage: __vm.alarmStatus ? String(__vm.form.AlarmClearMessage || "") : "",
-    record: __vm.recordStatus ? 1 : 0,
+    name: String(sfcVm.form.name || "").trim(),
+    muid: sfcVm.$route.params.uid,
+    area: sfcVm.form.area,
+    emBank: "EM" === sfcVm.form.area ? sfcVm.requiredNumber(sfcVm.form.emBank) : 0,
+    address: sfcVm.requiredNumber(sfcVm.form.address),
+    bit: "0" === sfcVm.form.type ? sfcVm.requiredNumber(sfcVm.form.bit) : 0,
+    wordCount: sfcVm.stringTypes.includes(sfcVm.form.type) ? sfcVm.requiredNumber(sfcVm.form.wordCount) : 1,
+    wordOrder: sfcVm.multiWordTypes.includes(sfcVm.form.type) ? sfcVm.form.wordOrder : "low",
+    bytePosition: sfcVm.byteTypes.includes(sfcVm.form.type) ? sfcVm.form.bytePosition : "low",
+    type: sfcVm.form.type,
+    auth: sfcVm.form.auth,
+    stringMaxLength: sfcVm.stringTypes.includes(sfcVm.form.type) ? sfcVm.requiredNumber(sfcVm.form.stringMaxLength) : 0,
+    isHaveUnsigned: "1" === sfcVm.form.type ? sfcVm.requiredNumber(sfcVm.form.isHaveUnsigned) : 0,
+    unit: String(sfcVm.form.unit || "").trim(),
+    conversionExpression: sfcVm.numericTypes.includes(sfcVm.form.type) ? String(sfcVm.form.conversionExpression || "").trim() : "",
+    alarm: sfcVm.alarmStatus ? 1 : 0,
+    alarmLevel: sfcVm.alarmStatus ? sfcVm.requiredNumber(sfcVm.form.alarmLevel) : 0,
+    AlarmMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmMessage || "") : "",
+    AlarmClearMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmClearMessage || "") : "",
+    record: sfcVm.recordStatus ? 1 : 0,
     RecordType: selectedValueSeptenary,
-    recordInterval: __vm.recordStatus && selectedValueSeptenary === 1 ? __vm.requiredNumber(__vm.form.recordInterval) : 0,
-    RecordDataCharge: __vm.recordStatus && [0, 3].includes(selectedValueSeptenary) ? String(__vm.form.RecordDataCharge || "") : "",
-    Description: String(__vm.form.Description || "")
+    recordInterval: sfcVm.recordStatus && selectedValueSeptenary === 1 ? sfcVm.requiredNumber(sfcVm.form.recordInterval) : 0,
+    RecordDataCharge: sfcVm.recordStatus && [0, 3].includes(selectedValueSeptenary) ? String(sfcVm.form.RecordDataCharge || "") : "",
+    Description: String(sfcVm.form.Description || "")
   };
 }
 function save() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
     var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -708,7 +708,7 @@ function save() {
   }))();
 }
 function remove(inputValue) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
     var currentValueSeptenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -740,19 +740,19 @@ function remove(inputValue) {
   }))();
 }
 function back() {
-  __vm.$router.push("/DeviceModel/FinsModel");
+  sfcVm.$router.push("/DeviceModel/FinsModel");
 }
 function alarmCharge(resultValue) {
-  __vm.alarmStatus = Number(resultValue) === 1 ? 1 : 0;
-  __vm.alarmStatus && (__vm.form.alarmLevel = 0);
-  __deleteProperty(__vm.errors, "alarmLevel");
-  __deleteProperty(__vm.errors, "AlarmMessage");
+  sfcVm.alarmStatus = Number(resultValue) === 1 ? 1 : 0;
+  sfcVm.alarmStatus && (sfcVm.form.alarmLevel = 0);
+  __deleteProperty(sfcVm.errors, "alarmLevel");
+  __deleteProperty(sfcVm.errors, "AlarmMessage");
 }
 function recordCharge(cellValue) {
-  __vm.recordStatus = Number(cellValue) === 1 ? 1 : 0;
-  __deleteProperty(__vm.errors, "RecordType");
-  __deleteProperty(__vm.errors, "recordInterval");
-  __deleteProperty(__vm.errors, "RecordDataCharge");
+  sfcVm.recordStatus = Number(cellValue) === 1 ? 1 : 0;
+  __deleteProperty(sfcVm.errors, "RecordType");
+  __deleteProperty(sfcVm.errors, "recordInterval");
+  __deleteProperty(sfcVm.errors, "RecordDataCharge");
 }
 const __state: Record<string, DynamicValue> = {
   get tableRows() {return tableRows.value;},
@@ -817,7 +817,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -892,7 +892,7 @@ types.value = {
   23: "WCHAR"
 };
 (() => {
-  __vm.load();
+  sfcVm.load();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/FinsModelData.css"></style>

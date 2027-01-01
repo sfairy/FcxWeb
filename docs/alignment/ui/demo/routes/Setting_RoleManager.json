@@ -1,0 +1,79 @@
+{
+  "route": "/Setting/RoleManager",
+  "url": "http://demo.ismctl.cn:8081/#/Setting/RoleManager",
+  "title": "ISM 组态监控软件 | 角色管理",
+  "capturedAt": "2027-01-01T10:41:54.818Z",
+  "page": {
+    "visibleText": "新增角色\n刷新\n角色标识\n\t\n角色名称\n\t\n角色描述\n\t\n操作\n\n\nOperator\n\t操作员\t\t\n菜单权限设备权限编辑删除\n\n\nUser\n\t普通用户\t\t\n菜单权限设备权限编辑删除\n\n\n访客\n\t访客\t只能部分内容查看\t\n菜单权限设备权限编辑删除\n1\n15",
+    "controls": {
+      "buttons": [
+        "新增角色",
+        "刷新"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "角色标识",
+        "角色名称",
+        "角色描述",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn ant-btn-default",
+      "anticon anticon-sync",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table-wrapper",
+      "ant-table ant-table-scroll-position-left ant-table-default",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-row ant-table-row-level-0",
+      "ant-tag ant-tag-blue",
+      "anticon anticon-safety",
+      "ant-divider ant-divider-vertical",
+      "anticon anticon-cluster",
+      "anticon anticon-edit",
+      "anticon anticon-delete",
+      "ant-tag ant-tag-green",
+      "ant-tag ant-tag-orange",
+      "ant-pagination ant-table-pagination",
+      "ant-pagination-disabled ant-pagination-prev",
+      "ant-pagination-item-link",
+      "anticon anticon-left",
+      "ant-pagination-item ant-pagination-item-1 ant-pagination-item-active",
+      "ant-pagination-disabled ant-pagination-next",
+      "anticon anticon-right",
+      "ant-pagination-options",
+      "ant-select ant-select-enabled ant-pagination-options-size-changer",
+      "ant-select-selection ant-select-selection--single",
+      "ant-select-selection__rendered",
+      "ant-select-selection-selected-value",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-arrow-icon"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 308px"
+    }
+  }
+}

@@ -8,7 +8,22 @@ FcxWeb 是一套前后端一体的工业监控与运维平台：前端提供设�
 - **后端**：Go 1.27.5，module `fcxweb/backend`，标准 `cmd/` + `internal/` 布局，直接依赖升级到最新兼容版本。
 - **测试**：Vitest 单测 + Playwright 路由冒烟/视觉基线 + Go 行为测试与全量构建校验。
 
-更多设计与迁移说明见 [docs/architecture.md](docs/architecture.md) 与 [docs/migration.md](docs/migration.md)。迁移仍有历史兼容层、部分巨型文件与测试覆盖缺口未完全清理，详见 `docs/migration.md` 的「遗留项复核」。
+更多设计与迁移说明见 [docs/architecture.md](docs/architecture.md) 与 [docs/migration.md](docs/migration.md)。
+
+## 全量对齐与零遗漏门禁
+
+当前仓库已按演示页基线完成菜单、路由、chunk、文案、接口契约、数据表、静态资源与分层结构的全量对齐，并提供可失败的零遗漏门禁：
+
+```bash
+python3 scripts/alignment/build_zero_omission_ledger.py
+python3 scripts/alignment/verify_zero_omission.py
+```
+
+- 对齐基线与逆向产物：`docs/alignment/baseline/`（`原项目/` 只读冻结清单 + 演示 149 chunks/CSS/静态资源/路由/文案）。
+- 零遗漏台账与追溯矩阵：`docs/alignment/zero-omission-ledger.json`、`docs/alignment/zero-omission-summary.md`、`docs/alignment/traceability.json`、逐路由验收单 `docs/alignment/pages/`。
+- UI 采集与差异：`scripts/alignment/capture_ui.ts`、`compare_ui.ts`，结果位于 `docs/alignment/ui/` 与 `docs/alignment/ui-diff.json`。
+- 对齐检查报告：`docs/alignment-report.md`；壳层、路由、接口、分层与构建验证均已纳入 `scripts/verify.sh`。
+- 演示凭据仅从 `ISM_DEMO_URL` / `ISM_DEMO_USER` / `ISM_DEMO_PASSWORD` 读取，不写入仓库。
 
 ## 环境要求
 

@@ -330,7 +330,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -344,7 +344,7 @@ var itemList: DynamicValue[] = [];
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_RegisterForm = __ref(null);
 const __form_ref_EditForm = __ref(null);
 const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
@@ -374,24 +374,24 @@ function isSpec(fieldValueSecondary) {
 function isValidateTxtNonSpec(itemValue, charAtValue, currentValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : currentValue();
+    sfcVm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(sfcVm.$t("status.noSpecialCharOrSpace"))) : currentValue();
   } else currentValue();
 }
 function chargeDataRecordType(fieldValue) {
-  __vm.DataRecordType = parseInt(fieldValue);
+  sfcVm.DataRecordType = parseInt(fieldValue);
 }
 function onClose() {
-  __vm.RegisterVisible = false;
+  sfcVm.RegisterVisible = false;
 }
 function edit(recordData) {
-  var componentInstance = __vm;
-  __vm.isEdit = true;
-  __vm.RegisterVisible = true;
-  __vm.editingKey = recordData.uuid;
-  __vm.alarmStatus = recordData.alarm;
-  __vm.recordStatus = recordData.record;
-  __vm.ShowRegisterLoading = true;
-  __vm.DataRecordType = recordData.RecordType;
+  var componentInstance = sfcVm;
+  sfcVm.isEdit = true;
+  sfcVm.RegisterVisible = true;
+  sfcVm.editingKey = recordData.uuid;
+  sfcVm.alarmStatus = recordData.alarm;
+  sfcVm.recordStatus = recordData.record;
+  sfcVm.ShowRegisterLoading = true;
+  sfcVm.DataRecordType = recordData.RecordType;
   recordData.recordInterval == 0 && (recordData.recordInterval = 1);
   setTimeout(function () {
     componentInstance.RegisterForm.setFieldsValue({
@@ -420,11 +420,11 @@ function edit(recordData) {
     });
     componentInstance.ShowRegisterLoading = false;
   }, 500);
-  __vm.editVisible = true;
+  sfcVm.editVisible = true;
 }
 function save() {
-  var componentInstanceSecondary = __vm;
-  __vm.RegisterForm.validateFields(function (entryValue?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.RegisterForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceSecondary.editingKey,
@@ -459,12 +459,12 @@ function save() {
   });
 }
 function RESTFulDataList() {
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   var muidRecord: Record<string, DynamicValue> = {
-    muid: __vm.$route.params.uid
+    muid: sfcVm.$route.params.uid
   };
-  __vm.RegisterVisible = false;
-  var componentInstanceTertiary = __vm;
+  sfcVm.RegisterVisible = false;
+  var componentInstanceTertiary = sfcVm;
   componentInstanceTertiary.registerGroupDataSource = [];
   restfulApi.getrestfulDataList(muidRecord).then(function (responseSecondary?: DynamicValue) {
     componentInstanceTertiary.messageShowLoad = false;
@@ -475,8 +475,8 @@ function RESTFulDataList() {
   });
 }
 function AddNodeId() {
-  var componentInstanceQuaternary = __vm;
-  __vm.RegisterForm.validateFields(function (dataValue?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm;
+  sfcVm.RegisterForm.validateFields(function (dataValue?: DynamicValue) {
     if (!dataValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var muidRecordSecondary: Record<string, DynamicValue> = {
@@ -511,7 +511,7 @@ function AddNodeId() {
   });
 }
 function deleteRecord(optionValue, inputValue) {
-  var componentInstanceQuinary = __vm,
+  var componentInstanceQuinary = sfcVm,
     uuidRecordSecondary: Record<string, DynamicValue> = {
       uuid: optionValue,
       muid: inputValue
@@ -521,11 +521,11 @@ function deleteRecord(optionValue, inputValue) {
   });
 }
 function onBlackCLK() {
-  __vm.$router.push("/DeviceModel/RestFulModel");
+  sfcVm.$router.push("/DeviceModel/RestFulModel");
 }
 function alarmCharge(resultValue) {
-  __vm.alarmStatus = parseInt(resultValue);
-  var componentInstanceSenary = __vm;
+  sfcVm.alarmStatus = parseInt(resultValue);
+  var componentInstanceSenary = sfcVm;
   __nextTick(function () {
     componentInstanceSenary.RegisterForm.setFieldsValue({
       AlarmLevel: "0"
@@ -533,7 +533,7 @@ function alarmCharge(resultValue) {
   });
 }
 function recordCharge(selectedValue) {
-  __vm.recordStatus = parseInt(selectedValue);
+  sfcVm.recordStatus = parseInt(selectedValue);
 }
 const __state: Record<string, DynamicValue> = {
   get isEdit() {return isEdit.value;},
@@ -592,7 +592,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -632,50 +632,50 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 selectDataTableUuid.value = [];
 rowSelection.value = {
-  onSelect: __vm.onDataTableSelect,
-  onSelectAll: __vm.onDataTableSelectAll
+  onSelect: sfcVm.onDataTableSelect,
+  onSelectAll: sfcVm.onDataTableSelectAll
 };
 RegisterVisible.value = false;
 editVisible.value = false;
 messageShowLoad.value = false;
 RegisterMessageShowLoad.value = false;
 registerGroupColumns.value = [{
-  slotName: __vm.$t("dataModel.opcuaModel.NodeIDName"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDName"),
   scopedSlots: {
     customRender: "name",
-    title: __vm.$t("dataModel.opcuaModel.NodeIDName")
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDName")
   },
   width: "15%",
   dataIndex: "name"
 }, {
-  slotName: __vm.$t("dataModel.RESTFulData.NodeIDPath"),
+  slotName: sfcVm.$t("dataModel.RESTFulData.NodeIDPath"),
   scopedSlots: {
     customRender: "uuid",
-    title: __vm.$t("dataModel.RESTFulData.NodeIDPath")
+    title: sfcVm.$t("dataModel.RESTFulData.NodeIDPath")
   },
   width: "20%",
   align: "left",
   dataIndex: "uuid"
 }, {
-  slotName: __vm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType"),
   scopedSlots: {
     customRender: "NodeIDDataType",
-    title: __vm.$t("dataModel.opcuaModel.NodeIDDataType")
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType")
   },
   width: "10%",
   align: "center",
   dataIndex: "type"
 }, {
-  slotName: __vm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
   scopedSlots: {
     customRender: "NodeIDAccessLevel",
-    title: __vm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
   },
   width: "15%",
   align: "center",
   dataIndex: "auth"
 }, {
-  title: __vm.$t("dataModel.modelTableOpt"),
+  title: sfcVm.$t("dataModel.modelTableOpt"),
   width: "15%",
   scopedSlots: {
     customRender: "action"
@@ -692,8 +692,8 @@ __onActivated(function () {
 
 });
 (() => {
-  __vm.RESTFulDataList();
-  __vm.registerGroupListTable = true;
+  sfcVm.RESTFulDataList();
+  sfcVm.registerGroupListTable = true;
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/RestfulData.css"></style>

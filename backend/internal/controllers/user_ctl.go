@@ -21,7 +21,7 @@ func getAdminUserFromToken(request *http.Request) *models.User {
 	if claims == nil || (!claims.Admin && claims.Role != "admin") {
 		return nil
 	}
-	tokenValue, err := models.GetUserInfoByUuid(claims.UUID)
+	tokenValue, err := service.GetUserInfoByUuid(claims.UUID)
 	if err != nil {
 		return nil
 	}

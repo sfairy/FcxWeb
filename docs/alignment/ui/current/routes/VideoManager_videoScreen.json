@@ -1,0 +1,50 @@
+{
+  "route": "/VideoManager/videoScreen",
+  "url": "http://127.0.0.1:8081/VideoManager/videoScreen",
+  "title": "ISM 组态监控软件 | 分屏展示",
+  "capturedAt": "2027-01-01T11:09:21.045Z",
+  "page": {
+    "visibleText": "单屏\n四分屏\n九分屏\n十六分屏\n全屏\n选择通道\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [
+        "单屏",
+        "四分屏",
+        "九分屏",
+        "十六分屏",
+        "全屏"
+      ],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "css-1fwhify ant-layout",
+      "ant-card css-1fwhify ant-card-bordered",
+      "ant-card-body",
+      "ant-radio-group ant-radio-group-outline css-1fwhify",
+      "ant-radio-button-wrapper css-1fwhify",
+      "ant-radio-button",
+      "ant-radio-button-input",
+      "ant-radio-button-inner",
+      "anticon anticon-fullscreen action",
+      "ant-layout-content",
+      "ant-list ant-list-split ant-list-grid css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-row css-1fwhify",
+      "ant-col css-1fwhify",
+      "ant-list-item",
+      "ant-card css-1fwhify ant-card-bordered video-cell-card",
+      "video-close",
+      "video-close channel-selector",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 82px"
+    }
+  }
+}

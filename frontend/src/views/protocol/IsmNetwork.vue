@@ -253,14 +253,14 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import moment from "moment";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ISMNode" });
@@ -268,7 +268,7 @@ const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue: DynamicValue = moment;
 function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(__vm, arguments as DynamicValue);
+  return aResult.apply(sfcVm, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueNonary(itemValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -282,7 +282,7 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueNonary);
 }));
 function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueDenary(fieldValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -296,7 +296,7 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueDenary);
 }));
 function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(optionValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -310,7 +310,7 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueAuxiliary);
 }));
 function resolveValueQuaternary(inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__vm, arguments as DynamicValue);
+  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(resultValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -324,7 +324,7 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
   }, resolveValueAlternate);
 }));
 function resolveValueQuinary(selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(__vm, arguments as DynamicValue);
+  return aResultQuinary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueBackup(cellValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -338,7 +338,7 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
   }, resolveValueBackup);
 }));
 function resolveValueSenary(rowValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(__vm, arguments as DynamicValue);
+  return aResultSenary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCached(payloadValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
@@ -352,7 +352,7 @@ var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resol
   }, resolveValueCached);
 }));
 function resolveValueSeptenary(fieldValueTertiary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(__vm, arguments as DynamicValue);
+  return aResultSeptenary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCandidate(fieldValueQuaternary?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
@@ -366,7 +366,7 @@ var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueCandidate);
 }));
 function resolveValueOctonary(fieldValueQuinary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultOctonary.apply(__vm, arguments as DynamicValue);
+  return aResultOctonary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultOctonary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCaptured(fieldValueSenary?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSeptenary?: DynamicValue) {
@@ -382,7 +382,7 @@ var aResultOctonary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_GeneralFrom = __ref(null);
 const __form_ref_form = __ref(null);
 const __form_ref_editform = __ref(null);
@@ -402,8 +402,8 @@ const Incolumns = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const wrapperCol = __ref(undefined);
 function GetNodeConfig() {
-  var componentInstance = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstance = sfcVm;
+  sfcVm.messageShowLoad = true;
   __message.destroy();
   resolveValue().then(function (response?: DynamicValue) {
     if (response.data.code == 0) {
@@ -423,9 +423,9 @@ function GetNodeConfig() {
   });
 }
 function SetNodeConfig() {
-  var componentInstanceSecondary = __vm,
-    componentInstanceTertiary = __vm;
-  __vm.GeneralFrom.validateFields(function (fieldValueOctonary?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm,
+    componentInstanceTertiary = sfcVm;
+  sfcVm.GeneralFrom.validateFields(function (fieldValueOctonary?: DynamicValue) {
     if (!fieldValueOctonary) {
       var nodeNameRecord: Record<string, DynamicValue> = {
         NodeName: componentInstanceSecondary.GeneralFrom.getFieldValue("ISMNodeName"),
@@ -447,7 +447,7 @@ function SetNodeConfig() {
   });
 }
 function GetConnectOut() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   componentInstanceQuaternary.dataSource = [];
   resolveValueSeptenary().then(function (responseTertiary?: DynamicValue) {
     if (responseTertiary.data.code == 0) {
@@ -464,9 +464,9 @@ function GetConnectOut() {
   });
 }
 function gotoEditConnect(recordItemSecondary) {
-  __vm.ModelEditVisible = true;
-  var componentInstanceQuinary = __vm;
-  __vm.EditUUid = recordItemSecondary.uuid;
+  sfcVm.ModelEditVisible = true;
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.EditUUid = recordItemSecondary.uuid;
   setTimeout(function () {
     componentInstanceQuinary.editform.setFieldsValue({
       OutConnectName: recordItemSecondary.OutConnectName,
@@ -479,7 +479,7 @@ function gotoEditConnect(recordItemSecondary) {
   }, 500);
 }
 function DelConnectOut(recordData) {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   resolveValueQuinary({
     Uuid: recordData.uuid
   }).then(function (responseQuaternary?: DynamicValue) {
@@ -491,9 +491,9 @@ function DelConnectOut(recordData) {
   });
 }
 function EditConnectOut() {
-  var componentInstanceSeptenary = __vm,
-    componentInstanceOctonary = __vm;
-  __vm.editform.validateFields(function (fieldValueAlternate?: DynamicValue) {
+  var componentInstanceSeptenary = sfcVm,
+    componentInstanceOctonary = sfcVm;
+  sfcVm.editform.validateFields(function (fieldValueAlternate?: DynamicValue) {
     if (!fieldValueAlternate) {
       var outConnectNameRecord: Record<string, DynamicValue> = {
           OutConnectName: componentInstanceSeptenary.editform.getFieldValue("OutConnectName").toString(),
@@ -519,9 +519,9 @@ function EditConnectOut() {
   });
 }
 function AddConnectOut() {
-  var componentInstanceNonary = __vm,
-    componentInstanceDenary = __vm;
-  __vm.form.validateFields(function (fieldValueCached?: DynamicValue) {
+  var componentInstanceNonary = sfcVm,
+    componentInstanceDenary = sfcVm;
+  sfcVm.form.validateFields(function (fieldValueCached?: DynamicValue) {
     if (!fieldValueCached) {
       var outConnectNameRecordSecondary: Record<string, DynamicValue> = {
         OutConnectName: componentInstanceNonary.form.getFieldValue("OutConnectName").toString(),
@@ -543,13 +543,13 @@ function AddConnectOut() {
   });
 }
 function OptConnectOut(fieldValueCaptured, recordItem) {
-  var componentInstanceAuxiliary = __vm,
+  var componentInstanceAuxiliary = sfcVm,
     uuidRecordSecondary: Record<string, DynamicValue> = {
       Uuid: recordItem.uuid,
       Status: fieldValueCaptured,
       Name: recordItem.OutConnectName
     };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   resolveValueSenary(uuidRecordSecondary).then(function (responseSeptenary?: DynamicValue) {
     responseSeptenary.data.code == 2002 ? (componentInstanceAuxiliary.ModelVisible = false, componentInstanceAuxiliary.GetConnectOut(), componentInstanceAuxiliary.ModelEditVisible = false) : __message.error(componentInstanceAuxiliary.$t("ISMNode.Failed"), 3);
     componentInstanceAuxiliary.messageShowLoad = false;
@@ -559,14 +559,14 @@ function OptConnectOut(fieldValueCaptured, recordItem) {
   });
 }
 function callback(fieldValueCompact) {
-  __vm.tabKey = fieldValueCompact;
-  fieldValueCompact == 1 ? __vm.GetNodeConfig() : fieldValueCompact == 2 ? __vm.GetConnectOut() : fieldValueCompact == 3 && __vm.GetConnectIn();
+  sfcVm.tabKey = fieldValueCompact;
+  fieldValueCompact == 1 ? sfcVm.GetNodeConfig() : fieldValueCompact == 2 ? sfcVm.GetConnectOut() : fieldValueCompact == 3 && sfcVm.GetConnectIn();
 }
 function GetConnectIn() {
-  var componentInstanceAlternate = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstanceAlternate = sfcVm;
+  sfcVm.messageShowLoad = true;
   __message.destroy();
-  __vm.ConnectIn = [];
+  sfcVm.ConnectIn = [];
   resolveValueOctonary().then(function (responseOctonary?: DynamicValue) {
     responseOctonary.data.code == 0 ? componentInstanceAlternate.ConnectIn = responseOctonary.data.list : __message.success(componentInstanceAlternate.$t("ISMNode.Success"), 3);
     componentInstanceAlternate.messageShowLoad = false;
@@ -617,7 +617,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -728,7 +728,7 @@ wrapperCol.value = {
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "ConnectPort": '8066', "pingHeart": '1000', "pingOutTime": '3000', "pingOutTimeCount": '3' });
 (editform as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "ConnectPort": '8066', "pingHeart": '1000', "pingOutTime": '3000', "pingOutTimeCount": '3' });
 (() => {
-  __vm.tabKey == 1 ? __vm.GetNodeConfig() : __vm.tabKey == 2 && __vm.GetConnectOut();
+  sfcVm.tabKey == 1 ? sfcVm.GetNodeConfig() : sfcVm.tabKey == 2 && sfcVm.GetConnectOut();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/IsmNetwork.css"></style>

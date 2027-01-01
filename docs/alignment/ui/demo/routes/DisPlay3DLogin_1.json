@@ -1,0 +1,22 @@
+{
+  "route": "/DisPlay3DLogin/1",
+  "url": "http://demo.ismctl.cn:8081/#/DisPlay3DLogin/1",
+  "title": "ISM 组态监控软件 | 3D组态登录",
+  "capturedAt": "2027-01-01T10:40:25.305Z",
+  "page": {
+    "visibleText": "场景为空\n\n找不到页面！！",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

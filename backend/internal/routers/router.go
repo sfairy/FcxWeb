@@ -104,6 +104,11 @@ func init() {
 		web.Router(currentValueItem.Path, currentItem, currentValueItem.Mapping)
 	}
 
+	// 扩展路由：演示前端 GB28281List 页面调用（legacy 545 条原始路由之外新增契约）。
+	if videoController, ok := ctrlMap["Video"]; ok {
+		web.Router("/GetMonibucaVideoList", videoController, "*:GetMonibucaVideoList")
+	}
+
 	// /health 健康检查
 	web.Get("/health", func(ctx *bctx.Context) {
 		ctx.Output.JSON(map[string]interface{}{"status": "ok"}, false, false)

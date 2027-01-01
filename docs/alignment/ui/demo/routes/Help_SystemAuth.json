@@ -1,0 +1,46 @@
+{
+  "route": "/Help/SystemAuth",
+  "url": "http://demo.ismctl.cn:8081/#/Help/SystemAuth",
+  "title": "ISM 组态监控软件 | 系统授权",
+  "capturedAt": "2027-01-01T10:40:48.504Z",
+  "page": {
+    "visibleText": "关于\nISM 组态监控软件\n\n上传授权文件",
+    "controls": {
+      "buttons": [
+        "上传授权文件"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "ant-list ant-list-split",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-list-item",
+      "ant-list-item-meta",
+      "ant-list-item-meta-avatar",
+      "ant-avatar ant-avatar-circle ant-avatar-image",
+      "ant-list-item-meta-content",
+      "ant-list-item-meta-title",
+      "ant-upload ant-upload-select ant-upload-select-text",
+      "ant-upload",
+      "ant-btn ant-btn-default",
+      "anticon anticon-upload"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 242px"
+    }
+  }
+}

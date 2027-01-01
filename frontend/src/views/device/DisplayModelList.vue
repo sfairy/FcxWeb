@@ -143,7 +143,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -159,7 +159,7 @@ const VueHoverMask = VueHoverMaskComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_AddModelForm = __ref(null);
 const __form_ref_form = __ref(null);
 const AddModelForm = __createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
@@ -190,33 +190,33 @@ function filterOption(fieldValueSecondary, descriptionValue) {
   return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
 }
 function handleChange(itemValue, currentValue, lengthValue) {
-  __vm.targetKeys = [];
-  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < __vm.UserList.length; numericValueSecondary++) lengthValue[numericValue] == __vm.UserList[numericValueSecondary].key && itemList.push(__vm.UserList[numericValueSecondary]);
-  "right" == currentValue ? __vm.AddModelUser(itemList) : "left" == currentValue && __vm.DelModelUser(itemList);
-  __vm.targetKeys = itemValue;
+  sfcVm.targetKeys = [];
+  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < sfcVm.UserList.length; numericValueSecondary++) lengthValue[numericValue] == sfcVm.UserList[numericValueSecondary].key && itemList.push(sfcVm.UserList[numericValueSecondary]);
+  "right" == currentValue ? sfcVm.AddModelUser(itemList) : "left" == currentValue && sfcVm.DelModelUser(itemList);
+  sfcVm.targetKeys = itemValue;
 }
 function ShowModelUser(fieldValue) {
-  __vm.targetKeys = [];
-  __vm.selectDisplayUuid = fieldValue;
-  __vm.addAuthVisible = true;
-  __vm.GetDisplayModelUser();
+  sfcVm.targetKeys = [];
+  sfcVm.selectDisplayUuid = fieldValue;
+  sfcVm.addAuthVisible = true;
+  sfcVm.GetDisplayModelUser();
 }
 function handleSearch(entryValue, dataValue) {
 
 }
 function updateImageIndex(optionValue) {
-  __vm.listIndex = optionValue;
+  sfcVm.listIndex = optionValue;
 }
 function beforeUpload() {
   __message.loading({
-    content: __vm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function SystemUserList() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   componentInstance.UserList = [];
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   userAuthApi.systemDisplayUserList().then(function (response?: DynamicValue) {
     var displayUsers = Array.isArray(response?.data?.List) ? response.data.List : [];
     if (response?.data?.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < displayUsers.length; numericValueTertiary++) {
@@ -241,19 +241,19 @@ function copyFn(resultValue) {
   document.body.appendChild(createElementValue);
   createElementValue.select();
   try {
-    document.execCommand("copy") && (document.body.removeChild(createElementValue), __message.success(__vm.$t("device.CopySuccess")));
+    document.execCommand("copy") && (document.body.removeChild(createElementValue), __message.success(sfcVm.$t("device.CopySuccess")));
   } catch (localValue: DynamicValue) {
-    __message.error(__vm.$t("device.CopyFailed"));
+    __message.error(sfcVm.$t("device.CopyFailed"));
   }
 }
 function openRuntimeDownloadModal(cellValue) {
-  __vm.runtimeDownloadApp = cellValue;
-  __vm.runtimeDownloadVisible = true;
-  __vm.discoverRuntimeDevices();
+  sfcVm.runtimeDownloadApp = cellValue;
+  sfcVm.runtimeDownloadVisible = true;
+  sfcVm.discoverRuntimeDevices();
 }
 function discoverRuntimeDevices() {
-  var componentInstanceSecondary = __vm;
-  __vm.runtimeSearching = true;
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.runtimeSearching = true;
   displayModelApi.discoverLvglRuntimeDevices({}).then(function (responseSecondary?: DynamicValue) {
     var selectedValue = responseSecondary.data.devices || responseSecondary.data.Devices || [];
     componentInstanceSecondary.runtimeDevices = selectedValue;
@@ -272,15 +272,15 @@ function discoverRuntimeDevices() {
   });
 }
 function onRuntimeDeviceSelect(rowValue) {
-  __vm.runtimeSelectedKeys = rowValue;
+  sfcVm.runtimeSelectedKeys = rowValue;
 }
 function downloadRuntimeApp() {
-  if (__vm.runtimeDownloadApp && __vm.runtimeDownloadApp.uuid) {
-    var derivedListSecondary = __vm.runtimeSelectedKeys.slice();
+  if (sfcVm.runtimeDownloadApp && sfcVm.runtimeDownloadApp.uuid) {
+    var derivedListSecondary = sfcVm.runtimeSelectedKeys.slice();
     if (derivedListSecondary.length !== 0) {
-      if (__vm.runtimeCredential.username && __vm.runtimeCredential.password) {
-        var componentInstanceTertiary = __vm,
-          selectedValueSecondary = __vm.$store && __vm.$store.state && __vm.$store.state.setting && __vm.$store.state.setting.lang || "CN",
+      if (sfcVm.runtimeCredential.username && sfcVm.runtimeCredential.password) {
+        var componentInstanceTertiary = sfcVm,
+          selectedValueSecondary = sfcVm.$store && sfcVm.$store.state && sfcVm.$store.state.setting && sfcVm.$store.state.setting.lang || "CN",
           derivedListTertiary = derivedListSecondary.map(function (entryItemTertiary?: DynamicValue) {
             return displayModelApi.downloadDisplayModelToRuntime({
               displayUid: componentInstanceTertiary.runtimeDownloadApp.uuid,
@@ -290,7 +290,7 @@ function downloadRuntimeApp() {
               language: selectedValueSecondary
             });
           });
-        __vm.runtimeDownloading = true;
+        sfcVm.runtimeDownloading = true;
         __message.loading({
           content: "正在下载/升级LVGL运行时...",
           duration: 0
@@ -315,16 +315,16 @@ function afterUpload(fileValue) {
   if ("done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 200 ? (__vm.modelList[__vm.listIndex].DisplayImage = responseValue.Path, __message.success(__vm.$t("component.systemImageModel.uploadSuccess"))) : __message.error(__vm.$t("component.systemImageModel.uploadFailed"));
+    responseValue.Code == 200 ? (sfcVm.modelList[sfcVm.listIndex].DisplayImage = responseValue.Path, __message.success(sfcVm.$t("component.systemImageModel.uploadSuccess"))) : __message.error(sfcVm.$t("component.systemImageModel.uploadFailed"));
   }
 }
 function doWhat(payloadValue) {
-  __vm.isEditStatus == 0 ? __vm.addModel(payloadValue) : __vm.editModel();
+  sfcVm.isEditStatus == 0 ? sfcVm.addModel(payloadValue) : sfcVm.editModel();
 }
 function addModel(event) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   event.preventDefault();
-  __vm.AddModelForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
+  sfcVm.AddModelForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
     if (!fieldValueTertiary) {
       var entityRecordSecondary: Record<string, DynamicValue> = {
           name: componentInstanceQuaternary.AddModelForm.getFieldValue("name"),
@@ -339,10 +339,10 @@ function addModel(event) {
   });
 }
 function showEditModel(recordItem, fieldValueQuaternary) {
-  __vm.visible = true;
-  __vm.isEditStatus = 1;
-  __vm.editIndex = fieldValueQuaternary;
-  var componentInstanceQuinary = __vm;
+  sfcVm.visible = true;
+  sfcVm.isEditStatus = 1;
+  sfcVm.editIndex = fieldValueQuaternary;
+  var componentInstanceQuinary = sfcVm;
   setTimeout(function () {
     componentInstanceQuinary.AddModelForm.setFieldsValue({
       name: recordItem.name,
@@ -352,8 +352,8 @@ function showEditModel(recordItem, fieldValueQuaternary) {
   }, 300);
 }
 function editModel() {
-  var componentInstanceSenary = __vm;
-  __vm.AddModelForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
+  var componentInstanceSenary = sfcVm;
+  sfcVm.AddModelForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
     if (!fieldValueQuinary) {
       var uuidRecord: Record<string, DynamicValue> = {
           uuid: componentInstanceSenary.AddModelForm.getFieldValue("uuid"),
@@ -378,12 +378,12 @@ function editModel() {
   });
 }
 function DelModelUser(lengthValueSecondary) {
-  var componentInstanceSeptenary = __vm,
+  var componentInstanceSeptenary = sfcVm,
     itemListSecondary: DynamicValue[] = [];
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) itemListSecondary.push(lengthValueSecondary[numericValueQuinary].uuid);
   var displayuuidRecord: Record<string, DynamicValue> = {
-    displayuuid: __vm.selectDisplayUuid,
+    displayuuid: sfcVm.selectDisplayUuid,
     users: itemListSecondary
   };
   displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
@@ -392,23 +392,23 @@ function DelModelUser(lengthValueSecondary) {
   });
 }
 function AddModelUser(fieldValueSeptenary) {
-  var componentInstanceOctonary = __vm,
+  var componentInstanceOctonary = sfcVm,
     displayuuidRecordSecondary: Record<string, DynamicValue> = {
-      displayuuid: __vm.selectDisplayUuid,
+      displayuuid: sfcVm.selectDisplayUuid,
       users: fieldValueSeptenary
     };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function () {
     componentInstanceOctonary.messageShowLoad = false;
     componentInstanceOctonary.refIconLoading = false;
   });
 }
 function GetDisplayModelUser(fieldValueNonary) {
-  var componentInstanceNonary = __vm,
+  var componentInstanceNonary = sfcVm,
     displayuuidRecordTertiary: Record<string, DynamicValue> = {
-      displayuuid: __vm.selectDisplayUuid
+      displayuuid: sfcVm.selectDisplayUuid
     };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuinary?: DynamicValue) {
     if (responseQuinary?.data?.code == 200) {
       var modelUsers = Array.isArray(responseQuinary.data.List) ? responseQuinary.data.List : [];
@@ -421,7 +421,7 @@ function GetDisplayModelUser(fieldValueNonary) {
   });
 }
 function delModel(fieldValueAuxiliary, fieldValueAlternate) {
-  var componentInstanceDenary = __vm;
+  var componentInstanceDenary = sfcVm;
   __confirm({
     title: componentInstanceDenary.$t("displayModel.DelModelConfirm"),
     okText: componentInstanceDenary.$t("displayModel.ConfirmOk"),
@@ -438,12 +438,12 @@ function delModel(fieldValueAuxiliary, fieldValueAlternate) {
   });
 }
 function handleCancel(fieldValueBackup) {
-  __vm.visible = false;
+  sfcVm.visible = false;
 }
 function getModelList() {
-  __vm.modelList = [];
-  var componentInstanceAuxiliary = __vm;
-  __vm.loading = true;
+  sfcVm.modelList = [];
+  var componentInstanceAuxiliary = sfcVm;
+  sfcVm.loading = true;
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (responseSeptenary?: DynamicValue) {
@@ -533,7 +533,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -604,13 +604,13 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.modelList = [], __vm.SystemUserList(), __vm.getModelList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.modelList = [], sfcVm.SystemUserList(), sfcVm.getModelList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.modelList = [];
-  __vm.SystemUserList();
-  __vm.getModelList();
+  sfcVm.modelList = [];
+  sfcVm.SystemUserList();
+  sfcVm.getModelList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/DisplayModelList.css"></style>

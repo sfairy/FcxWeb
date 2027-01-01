@@ -1,0 +1,47 @@
+{
+  "route": "/Help/SystemAuth",
+  "url": "http://127.0.0.1:8081/Help/SystemAuth",
+  "title": "ISM 组态监控软件 | 系统授权",
+  "capturedAt": "2027-01-01T11:09:16.763Z",
+  "page": {
+    "visibleText": "关于\nISM 组态监控软件\n\n上传授权文件\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "上传授权文件"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "ant-card css-1fwhify ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "ant-list ant-list-split css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-list-item",
+      "ant-list-item-meta",
+      "ant-list-item-meta-avatar",
+      "ant-avatar ant-avatar-circle css-1fwhify",
+      "ant-avatar-string",
+      "ant-list-item-meta-content",
+      "ant-list-item-meta-title",
+      "ant-upload-wrapper css-1fwhify",
+      "ant-upload ant-upload-select ant-upload-select-text",
+      "ant-upload",
+      "css-1fwhify ant-btn ant-btn-default",
+      "anticon anticon-upload",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 277px"
+    }
+  }
+}

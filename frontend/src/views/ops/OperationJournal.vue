@@ -106,7 +106,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -136,7 +136,7 @@ const computedValue: DynamicValue = moment;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const ShowPageCount = __computed(() => __propsDecl["ShowPageCount"]);
@@ -168,10 +168,10 @@ function getCalendarContainer(closestValue) {
 }
 function chargeDateType(event) {
   var fieldValue = event.target.value;
-  __vm.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateRangeUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
+  sfcVm.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateRangeUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
 }
 function handleExport() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
@@ -190,26 +190,26 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
 function onDateChange(rowValue, payloadValue) {
-  __vm.SelectDateRange = payloadValue;
+  sfcVm.SelectDateRange = payloadValue;
 }
 function onCustomDateChange(fieldValueSecondary) {
-  __vm.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
-  __vm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue);
+  sfcVm.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
+  sfcVm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue);
 }
 function onWeeklyDateChange(fieldValueTertiary, fieldValueQuaternary) {
-  __vm.SelectDateRange = fieldValueTertiary ? dateRangeUtils.getWeekDateRange(fieldValueTertiary) : [];
+  sfcVm.SelectDateRange = fieldValueTertiary ? dateRangeUtils.getWeekDateRange(fieldValueTertiary) : [];
 }
 function QueryJournal() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   componentInstanceTertiary.dataSource = [];
   var dateTypeRecord: Record<string, DynamicValue> = {
-    dateType: __vm.SelectDateType,
-    dateRange: "Diy" === __vm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue) : __vm.SelectDateRange
+    dateType: sfcVm.SelectDateType,
+    dateRange: "Diy" === sfcVm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue) : sfcVm.SelectDateRange
   };
-  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (__vm.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
+  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (sfcVm.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstanceTertiary.dataSource = response.data.list);
     componentInstanceTertiary.messageShowLoad = false;
-  })) : __message.error(__vm.$t("reporting.AlarmHistory.SelectDateError"));
+  })) : __message.error(sfcVm.$t("reporting.AlarmHistory.SelectDateError"));
 }
 function formatDate(cellValue) {
   return dateFormat.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
@@ -280,7 +280,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -453,9 +453,9 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 __onMounted(function () {
-  "CN" == __getLocale() ? __vm.json_fields = __vm.json_fields_cn : __vm.json_fields = __vm.json_fields_en;
-  __vm.pagination.pageSize = __vm.ShowPageCount;
-  __vm.exportName = __vm.$t("journal.title") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+  "CN" == __getLocale() ? sfcVm.json_fields = sfcVm.json_fields_cn : sfcVm.json_fields = sfcVm.json_fields_en;
+  sfcVm.pagination.pageSize = sfcVm.ShowPageCount;
+  sfcVm.exportName = sfcVm.$t("journal.title") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
 });
 __onActivated(function () {
 
@@ -463,5 +463,5 @@ __onActivated(function () {
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/OperationJournal.css"></style>

@@ -1,0 +1,71 @@
+{
+  "route": "/DeviceModel/VirtualDeviceData/1",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/VirtualDeviceData/1",
+  "title": "ISM 组态监控软件 | 虚拟模型数据",
+  "capturedAt": "2027-01-01T10:40:18.110Z",
+  "page": {
+    "visibleText": "添加数据\nExcel导出\nExcel导入\n返回\n数据名称\n\t\n数据类型\n\t\n访问级别\n\t\n操作\n\n暂无数据",
+    "controls": {
+      "buttons": [
+        "添加数据",
+        "Excel导出",
+        "Excel导入",
+        "返回"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "数据名称",
+        "数据类型",
+        "访问级别",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn ant-btn-link",
+      "anticon anticon-export",
+      "ant-upload ant-upload-select ant-upload-select-text",
+      "ant-upload",
+      "anticon anticon-import",
+      "ant-btn ant-btn-default",
+      "anticon anticon-backward",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table-tbody ant-table-wrapper",
+      "ant-table ant-table-scroll-position-left ant-table-default ant-table-empty",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-column-has-actions ant-table-column-has-filters ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "anticon anticon-search ant-table-filter-icon ant-dropdown-trigger",
+      "ant-table-align-center ant-table-row-cell-break-word",
+      "ant-table-row-cell-break-word ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 400px"
+    }
+  }
+}

@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (mqttController *MqttController) ModelDataAdd() {
 		return
 	}
 	mqttDevicesDataModel.ID = 0
-	if err := mqttDevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&mqttDevicesDataModel); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (mqttController *MqttController) ModelDataDel() {
 		mqttController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindMqttDevicesDataModelByID(modelID)
+	delValue, err := service.FindMqttDevicesDataModelByID(modelID)
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (mqttController *MqttController) ModelDataEdit() {
 		mqttController.ServeJSON()
 		return
 	}
-	old, err := models.FindMqttDevicesDataModelByID(mqttController.GetString("id"))
+	old, err := service.FindMqttDevicesDataModelByID(mqttController.GetString("id"))
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
 	}
 	mqttDevicesDataModel.ID = old.ID
-	if err := mqttDevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&mqttDevicesDataModel); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (mqttController *MqttController) ModelDataList() {
 	if previousTextValue := mqttController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListMqttDevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListMqttDevicesDataModel(page, size, filters)
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()

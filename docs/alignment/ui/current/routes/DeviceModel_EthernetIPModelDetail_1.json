@@ -1,0 +1,35 @@
+{
+  "route": "/DeviceModel/EthernetIPModelDetail/1",
+  "url": "http://127.0.0.1:8081/DeviceModel/EthernetIPModelDetail/1",
+  "title": "ISM 组态监控软件 | EtherNet/IP模型详情",
+  "capturedAt": "2027-01-01T11:09:11.817Z",
+  "page": {
+    "visibleText": "编辑 EtherNet/IP 模型\n\n模型不存在或无权访问\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "模型不存在或无权访问"
+      ]
+    },
+    "keyDomClasses": [
+      "ant-card css-1fwhify ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "ant-empty css-1fwhify",
+      "ant-empty-image",
+      "ant-empty-description",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 235px"
+    }
+  }
+}

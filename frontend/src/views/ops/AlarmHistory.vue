@@ -186,7 +186,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -214,7 +214,7 @@ const VNodes = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const __data_moment = __ref(undefined);
@@ -254,45 +254,45 @@ const selectedRows = __ref(undefined);
 const formatChartTime = dateTime.formatDateTime;
 function chargeDateType(event) {
   var fieldValue = event.target.value;
-  if ("Day" == fieldValue) __vm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD");else {
-    if ("Weekly" == fieldValue) __vm.SelectDateRange = dateRangeUtils.getWeekDateRange();else {
-      if ("Month" == fieldValue) __vm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM");else {
+  if ("Day" == fieldValue) sfcVm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD");else {
+    if ("Weekly" == fieldValue) sfcVm.SelectDateRange = dateRangeUtils.getWeekDateRange();else {
+      if ("Month" == fieldValue) sfcVm.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM");else {
         var getCurrentTimezoneMomentValue = dateRangeUtils.getCurrentTimezoneMoment();
-        __vm.SelectDateRange = [getCurrentTimezoneMomentValue.clone().subtract(1, "day"), getCurrentTimezoneMomentValue];
+        sfcVm.SelectDateRange = [getCurrentTimezoneMomentValue.clone().subtract(1, "day"), getCurrentTimezoneMomentValue];
       }
     }
   }
 }
 function handleSearch(fieldValueQuaternary) {
-  var componentInstanceSecondary = __vm;
-  __vm.valueData = fieldValueQuaternary;
-  fieldValueQuaternary ? (__vm.frontDataZ = [], __vm.scrollPage = 1, __vm.dataZ.forEach(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.valueData = fieldValueQuaternary;
+  fieldValueQuaternary ? (sfcVm.frontDataZ = [], sfcVm.scrollPage = 1, sfcVm.dataZ.forEach(function (entryItem?: DynamicValue) {
     entryItem.name.indexOf(fieldValueQuaternary) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
-  }), __vm.allDataZ = __vm.frontDataZ, __vm.frontDataZ = __vm.frontDataZ.slice(0, 100)) : __vm.GetDeviceModelDataList();
+  }), sfcVm.allDataZ = sfcVm.frontDataZ, sfcVm.frontDataZ = sfcVm.frontDataZ.slice(0, 100)) : sfcVm.GetDeviceModelDataList();
 }
 function handlePopupScroll(eventInfo) {
   var targetValue = eventInfo.target,
     computedValueSecondary = targetValue.scrollHeight - targetValue.scrollTop,
     clientHeightValue = targetValue.clientHeight;
-  if (computedValueSecondary === 0 && clientHeightValue === 0) __vm.scrollPage = 1;else {
+  if (computedValueSecondary === 0 && clientHeightValue === 0) sfcVm.scrollPage = 1;else {
     if (computedValueSecondary < clientHeightValue + 5) {
-      __vm.scrollPage = __vm.scrollPage + 1;
-      var scrollPageValue = __vm.scrollPage,
-        computedValueTertiary = __vm.treePageSize * (scrollPageValue || 1),
+      sfcVm.scrollPage = sfcVm.scrollPage + 1;
+      var scrollPageValue = sfcVm.scrollPage,
+        computedValueTertiary = sfcVm.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
         textValue = "";
-      textValue = __vm.dataZ.length > computedValueTertiary ? computedValueTertiary : __vm.dataZ.length;
-      __vm.valueData ? __vm.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
+      textValue = sfcVm.dataZ.length > computedValueTertiary ? computedValueTertiary : sfcVm.dataZ.length;
+      sfcVm.valueData ? sfcVm.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
         itemIndex < textValue && itemList.push(entryItemSecondary);
-      }) : __vm.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
+      }) : sfcVm.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
         itemIndexSecondary < textValue && itemList.push(entryItemTertiary);
       });
-      __vm.frontDataZ = itemList;
+      sfcVm.frontDataZ = itemList;
     }
   }
 }
 function handleExport() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
@@ -321,7 +321,7 @@ function parseSchemeList(fieldValueQuinary) {
   }
 }
 function getQuerySchemeList() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   dataHistoryApi.getReportQuerySchemeList({
     reportType: "alarm_history"
   }).then(function (response?: DynamicValue) {
@@ -329,17 +329,17 @@ function getQuerySchemeList() {
   });
 }
 function getSelectedQueryScheme() {
-  var componentInstanceQuinary = __vm;
-  return __vm.querySchemes.find(function (entryItemQuaternary?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  return sfcVm.querySchemes.find(function (entryItemQuaternary?: DynamicValue) {
     return entryItemQuaternary.uuid === componentInstanceQuinary.selectedQuerySchemeUuid;
   });
 }
 function applyQueryScheme(fieldValueSenary) {
-  __vm.selectedQuerySchemeUuid = fieldValueSenary;
-  __vm.handleQuerySchemeChange(fieldValueSenary);
+  sfcVm.selectedQuerySchemeUuid = fieldValueSenary;
+  sfcVm.handleQuerySchemeChange(fieldValueSenary);
 }
 function handleQuerySchemeChange(fieldValueSeptenary) {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValueSecondary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -368,47 +368,47 @@ function handleQuerySchemeChange(fieldValueSeptenary) {
   }))();
 }
 function cleanSelectedAlarmData() {
-  if (Array.isArray(__vm.SelectAlarmData) && __vm.SelectAlarmData.length !== 0) {
-    var valueSet = new Set(__vm.dataZ.map(function (entryItemQuinary?: DynamicValue) {
+  if (Array.isArray(sfcVm.SelectAlarmData) && sfcVm.SelectAlarmData.length !== 0) {
+    var valueSet = new Set(sfcVm.dataZ.map(function (entryItemQuinary?: DynamicValue) {
       return entryItemQuinary.uuid;
     }));
-    __vm.SelectAlarmData = __vm.SelectAlarmData.filter(function (entryItemSenary?: DynamicValue) {
+    sfcVm.SelectAlarmData = sfcVm.SelectAlarmData.filter(function (entryItemSenary?: DynamicValue) {
       return valueSet.has(entryItemSenary);
     });
   }
 }
 function openSaveQuerySchemeModal(fieldValueOctonary) {
-  if (__vm.SelectAlarmData && __vm.SelectAlarmData.length !== 0) {
-    var selectedValue = fieldValueOctonary ? null : __vm.getSelectedQueryScheme();
-    __vm.querySchemeSaveAs = fieldValueOctonary;
-    __vm.querySchemeName = selectedValue ? selectedValue.name : "";
-    __vm.querySchemeModalVisible = true;
-  } else __message.error(__vm.$t("status.msgPleaseSelectData"));
+  if (sfcVm.SelectAlarmData && sfcVm.SelectAlarmData.length !== 0) {
+    var selectedValue = fieldValueOctonary ? null : sfcVm.getSelectedQueryScheme();
+    sfcVm.querySchemeSaveAs = fieldValueOctonary;
+    sfcVm.querySchemeName = selectedValue ? selectedValue.name : "";
+    sfcVm.querySchemeModalVisible = true;
+  } else __message.error(sfcVm.$t("status.msgPleaseSelectData"));
 }
 function saveQueryScheme() {
-  if (__vm.querySchemeName && "" !== __vm.querySchemeName.trim()) {
-    var selectedValueSecondary = __vm.querySchemeSaveAs ? null : __vm.getSelectedQueryScheme(),
+  if (sfcVm.querySchemeName && "" !== sfcVm.querySchemeName.trim()) {
+    var selectedValueSecondary = sfcVm.querySchemeSaveAs ? null : sfcVm.getSelectedQueryScheme(),
       entityRecord: Record<string, DynamicValue> = {
         uuid: selectedValueSecondary ? selectedValueSecondary.uuid : "",
-        name: __vm.querySchemeName.trim(),
+        name: sfcVm.querySchemeName.trim(),
         reportType: "alarm_history",
-        deviceList: __vm.SelectDevice,
-        dataList: __vm.SelectAlarmData,
-        dateType: __vm.SelectDateType
+        deviceList: sfcVm.SelectDevice,
+        dataList: sfcVm.SelectAlarmData,
+        dateType: sfcVm.SelectDateType
       },
-      componentInstanceSeptenary = __vm;
-    __vm.querySchemeSaving = true;
+      componentInstanceSeptenary = sfcVm;
+    sfcVm.querySchemeSaving = true;
     dataHistoryApi.saveReportQueryScheme(entityRecord).then(function (responseSecondary?: DynamicValue) {
       responseSecondary.data.code === 0 ? (__message.success(componentInstanceSeptenary.$t("status.msgSaveSuccess")), componentInstanceSeptenary.querySchemeModalVisible = false, componentInstanceSeptenary.selectedQuerySchemeUuid = responseSecondary.data.data.uuid, componentInstanceSeptenary.getQuerySchemeList()) : __message.error(componentInstanceSeptenary.$t("status.msgSaveFailed"));
     }).finally(function () {
       componentInstanceSeptenary.querySchemeSaving = false;
     });
-  } else __message.error(__vm.$t("status.msgPleaseInputSchemeName"));
+  } else __message.error(sfcVm.$t("status.msgPleaseInputSchemeName"));
 }
 function deleteQueryScheme() {
-  var getSelectedQuerySchemeValue = __vm.getSelectedQueryScheme();
+  var getSelectedQuerySchemeValue = sfcVm.getSelectedQueryScheme();
   if (getSelectedQuerySchemeValue) {
-    var componentInstanceOctonary = __vm;
+    var componentInstanceOctonary = sfcVm;
     __confirm({
       title: componentInstanceOctonary.$t("dataHistoryReport.confirmDeleteScheme"),
       onOk: function () {
@@ -422,15 +422,15 @@ function deleteQueryScheme() {
   }
 }
 function SelectTreeDevice(fieldValueNonary, fieldValueDenary, fieldValueAuxiliary) {
-  __vm.GetDeviceModelDataList();
+  sfcVm.GetDeviceModelDataList();
 }
 function GetDeviceModelDataList(fieldValueAlternate) {
-  var componentInstanceNonary = __vm;
-  __vm.AlarmDataTree = [];
+  var componentInstanceNonary = sfcVm;
+  sfcVm.AlarmDataTree = [];
   componentInstanceNonary.dataZ = [];
   componentInstanceNonary.frontDataZ = [];
   var selectDeviceRecord: Record<string, DynamicValue> = {
-    SelectDevice: __vm.SelectDevice,
+    SelectDevice: sfcVm.SelectDevice,
     getType: 1
   };
   return monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseQuaternary?: DynamicValue) {
@@ -447,35 +447,35 @@ function GetDeviceModelDataList(fieldValueAlternate) {
   });
 }
 function onDateChange(fieldValueBackup, fieldValueCached) {
-  __vm.SelectDateRange = fieldValueCached;
+  sfcVm.SelectDateRange = fieldValueCached;
 }
 function onCustomDateChange(fieldValueCandidate) {
-  __vm.DiyDateValue = Array.isArray(fieldValueCandidate) ? fieldValueCandidate : [];
-  __vm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue);
+  sfcVm.DiyDateValue = Array.isArray(fieldValueCandidate) ? fieldValueCandidate : [];
+  sfcVm.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue);
 }
 function onWeeklyDateChange(fieldValueCaptured, fieldValueCombined) {
-  __vm.SelectDateRange = fieldValueCaptured ? dateRangeUtils.getWeekDateRange(fieldValueCaptured) : [];
+  sfcVm.SelectDateRange = fieldValueCaptured ? dateRangeUtils.getWeekDateRange(fieldValueCaptured) : [];
 }
 function getMonitorTree() {
-  var componentInstanceDenary = __vm;
-  __vm.deviceTreeData = [];
+  var componentInstanceDenary = sfcVm;
+  sfcVm.deviceTreeData = [];
   monitorApi.monitorTree().then(function (responseQuinary?: DynamicValue) {
     responseQuinary.data.code == 0 && (componentInstanceDenary.deviceTreeData = responseQuinary.data.list);
   });
 }
 function QueryAlarmList() {
-  var componentInstanceAuxiliary = __vm;
+  var componentInstanceAuxiliary = sfcVm;
   componentInstanceAuxiliary.dataSource = [];
   var deviceListRecord: Record<string, DynamicValue> = {
-    deviceList: __vm.SelectDevice,
-    dataList: __vm.SelectAlarmData,
-    dateType: __vm.SelectDateType,
-    dateRange: "Diy" === __vm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(__vm.DiyDateValue) : __vm.SelectDateRange
+    deviceList: sfcVm.SelectDevice,
+    dataList: sfcVm.SelectAlarmData,
+    dateType: sfcVm.SelectDateType,
+    dateRange: "Diy" === sfcVm.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(sfcVm.DiyDateValue) : sfcVm.SelectDateRange
   };
-  "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? (__vm.messageShowLoad = true, dataHistoryApi.getAlarmHistoryList(deviceListRecord).then(function (responseSenary?: DynamicValue) {
+  "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? (sfcVm.messageShowLoad = true, dataHistoryApi.getAlarmHistoryList(deviceListRecord).then(function (responseSenary?: DynamicValue) {
     responseSenary.data.code == 0 && (componentInstanceAuxiliary.dataSource = responseSenary.data.list);
     componentInstanceAuxiliary.messageShowLoad = false;
-  })) : __message.error(__vm.$t("reporting.AlarmHistory.SelectDateError"));
+  })) : __message.error(sfcVm.$t("reporting.AlarmHistory.SelectDateError"));
 }
 function formatDate(fieldValueTertiary) {
   return dateFormat.formatDateTimeValue(fieldValueTertiary, "yyyy-MM-dd hh:mm:ss");
@@ -577,7 +577,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -796,17 +796,17 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 __onMounted(function () {
-  "CN" == __getLocale() ? __vm.json_fields = __vm.json_fields_cn : __vm.json_fields = __vm.json_fields_en;
-  __vm.exportName = __vm.$t("reporting.AlarmHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+  "CN" == __getLocale() ? sfcVm.json_fields = sfcVm.json_fields_cn : sfcVm.json_fields = sfcVm.json_fields_en;
+  sfcVm.exportName = sfcVm.$t("reporting.AlarmHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && __vm.getMonitorTree();
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && sfcVm.getMonitorTree();
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.getMonitorTree();
-  __vm.GetDeviceModelDataList();
-  __vm.getQuerySchemeList();
+  sfcVm.getMonitorTree();
+  sfcVm.GetDeviceModelDataList();
+  sfcVm.getQuerySchemeList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/AlarmHistory.css"></style>

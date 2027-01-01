@@ -249,7 +249,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -258,7 +258,7 @@ import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import moment from "moment";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import * as scriptApi from "@/api/services/ScriptApi";
@@ -269,7 +269,7 @@ const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue: DynamicValue = moment;
 function resolveValue(itemValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(__vm, arguments as DynamicValue);
+  return aResult.apply(sfcVm, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary(currentValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -283,7 +283,7 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueQuinary);
 }));
 function resolveValueSecondary(fieldValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(entryValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -297,7 +297,7 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueSenary);
 }));
 function resolveValueTertiary(dataValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(optionValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -311,7 +311,7 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueSeptenary);
 }));
 function resolveValueQuaternary(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__vm, arguments as DynamicValue);
+  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary() {
   return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -328,7 +328,7 @@ const deviceDataModel = DeviceDataModelComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_PlanForm = __ref(null);
 const __form_ref_editForm = __ref(null);
 const PlanForm = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
@@ -368,17 +368,17 @@ const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
 function GetScriptList() {
-  var componentInstance = __vm;
-  __vm.scriptList = [];
+  var componentInstance = sfcVm;
+  sfcVm.scriptList = [];
   scriptApi.getScriptList().then(function (response?: DynamicValue) {
     componentInstance.refIconLoading = false;
     response.data.code == 200 ? (componentInstance.scriptList = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function GetReportTempletes() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   componentInstanceSecondary.loading = true;
-  __vm.reportTempleteList = [];
+  sfcVm.reportTempleteList = [];
   reportTemplateApi.getReportTemplete().then(function (responseSecondary?: DynamicValue) {
     componentInstanceSecondary.loading = false;
     responseSecondary.data.code == 0 && (null == responseSecondary.data.list ? componentInstanceSecondary.reportTempleteList = [] : componentInstanceSecondary.reportTempleteList = responseSecondary.data.list);
@@ -387,13 +387,13 @@ function GetReportTempletes() {
   });
 }
 function onClose() {
-  __vm.addVisible = false;
+  sfcVm.addVisible = false;
 }
 function DelDeviceList(cellValue) {
-  __vm.SetDeviceList.splice(cellValue, 1);
+  sfcVm.SetDeviceList.splice(cellValue, 1);
 }
 function AddDeviceList() {
-  __vm.SetDeviceList.push({
+  sfcVm.SetDeviceList.push({
     deviceSN: "",
     dataName: "",
     DataSN: "",
@@ -401,14 +401,14 @@ function AddDeviceList() {
   });
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.getTaskList();
+  sfcVm.refIconLoading = true;
+  sfcVm.getTaskList();
 }
 function ChargeTaskContent(rowValue) {
-  __vm.TaskContent = rowValue;
+  sfcVm.TaskContent = rowValue;
 }
 function onChangeStatus(payloadValue, statusValue) {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   statusValue.Status = payloadValue ? 1 : 0;
   resolveValueTertiary({
     uuid: statusValue.TaskUuid,
@@ -418,8 +418,8 @@ function onChangeStatus(payloadValue, statusValue) {
   });
 }
 function GoToEdit(statusValueSecondary) {
-  var componentInstanceQuaternary = __vm;
-  if (__vm.isEdit = true, __vm.addVisible = true, __vm.taskStatus = statusValueSecondary.Status, componentInstanceQuaternary.EditUUid = statusValueSecondary.TaskUuid, componentInstanceQuaternary.TaskExecPlan = [], componentInstanceQuaternary.SetDeviceList = [], "" == statusValueSecondary.SetDeviceList) componentInstanceQuaternary.SetDeviceList = [];else try {
+  var componentInstanceQuaternary = sfcVm;
+  if (sfcVm.isEdit = true, sfcVm.addVisible = true, sfcVm.taskStatus = statusValueSecondary.Status, componentInstanceQuaternary.EditUUid = statusValueSecondary.TaskUuid, componentInstanceQuaternary.TaskExecPlan = [], componentInstanceQuaternary.SetDeviceList = [], "" == statusValueSecondary.SetDeviceList) componentInstanceQuaternary.SetDeviceList = [];else try {
     componentInstanceQuaternary.SetDeviceList = JSON.parse(statusValueSecondary.SetDeviceList);
   } catch (currentValueTertiary: DynamicValue) {
     componentInstanceQuaternary.SetDeviceList = [];
@@ -472,8 +472,8 @@ function GoToEdit(statusValueSecondary) {
   }, 200);
 }
 function EditTaskPlan() {
-  var componentInstanceQuinary = __vm;
-  __vm.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
     if (!fieldValueSecondary) {
       var uuidRecord: Record<string, DynamicValue> = {
         uuid: componentInstanceQuinary.EditUUid,
@@ -516,16 +516,16 @@ function EditTaskPlan() {
   });
 }
 function getTaskList() {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   resolveValueQuaternary().then(function (responseQuinary?: DynamicValue) {
     componentInstanceSenary.refIconLoading = false;
     responseQuinary.data.code == 200 ? componentInstanceSenary.dataSource = responseQuinary.data.list : responseQuinary.data.code == 2004 ? __message.error(componentInstanceSenary.$t("displayModel.modelHavedBind"), 3) : __message.error(componentInstanceSenary.$t("displayModel.DelModelFailed"), 3);
   });
 }
 function AddTaskPlan() {
-  var componentInstanceSeptenary = __vm;
-  __vm.isEdit = false;
-  __vm.PlanForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.isEdit = false;
+  sfcVm.PlanForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
     if (!fieldValueTertiary) {
       var taskNameRecord: Record<string, DynamicValue> = {
         TaskName: componentInstanceSeptenary.PlanForm.getFieldValue("TaskName"),
@@ -574,10 +574,10 @@ function AddTaskPlan() {
   });
 }
 function ShowDeviceDataModel(fieldValueQuaternary, fieldValueQuinary) {
-  __vm.$refs.deviceDataModel.showDataModal();
+  sfcVm.$refs.deviceDataModel.showDataModal();
 }
 function deleteRecord(fieldValueSenary) {
-  var componentInstanceOctonary = __vm;
+  var componentInstanceOctonary = sfcVm;
   resolveValueSecondary({
     TaskUuid: fieldValueSenary
   }).then(function (responseSeptenary?: DynamicValue) {
@@ -586,12 +586,12 @@ function deleteRecord(fieldValueSenary) {
   });
 }
 function onSelectData(recordItem) {
-  -1 == recordItem.DeviceType ? (__vm.SetDeviceList[__vm.SelectDeviceIndex].Value = "", __vm.SetDeviceList[__vm.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, __vm.SetDeviceList[__vm.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, __vm.SetDeviceList[__vm.SelectDeviceIndex].DataSN = recordItem.uuid) : __message.error(__vm.$t("TaskPlan.SelectError"), 3);
+  -1 == recordItem.DeviceType ? (sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].Value = "", sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, sfcVm.SetDeviceList[sfcVm.SelectDeviceIndex].DataSN = recordItem.uuid) : __message.error(sfcVm.$t("TaskPlan.SelectError"), 3);
 }
 function GetSQLReportTemplates() {
-  var componentInstanceNonary = __vm;
+  var componentInstanceNonary = sfcVm;
   componentInstanceNonary.loading = true;
-  __vm.SqlTemplateSource = [];
+  sfcVm.SqlTemplateSource = [];
   sqlReportApi.getSQLReportTemplete().then(function (responseOctonary?: DynamicValue) {
     componentInstanceNonary.loading = false;
     responseOctonary.data.code == 0 && (null == responseOctonary.data.list ? componentInstanceNonary.SqlTemplateSource = [] : componentInstanceNonary.SqlTemplateSource = responseOctonary.data.list);
@@ -704,7 +704,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -865,16 +865,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: __vm.$t("dataModel.static.DataTypeBool"),
+  name: sfcVm.$t("dataModel.static.DataTypeBool"),
   value: 2
 }, {
-  name: __vm.$t("dataModel.static.DataTypeBit"),
+  name: sfcVm.$t("dataModel.static.DataTypeBit"),
   value: 3
 }, {
-  name: __vm.$t("dataModel.static.DataTypeInt"),
+  name: sfcVm.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: __vm.$t("dataModel.static.DataTypeDouble"),
+  name: sfcVm.$t("dataModel.static.DataTypeDouble"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -890,18 +890,18 @@ textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
 __onMounted(function () {
-  __vm.GetReportTempletes();
-  __vm.GetSQLReportTemplates();
-  __vm.dataSource = [];
-  __vm.getTaskList();
-  __vm.GetScriptList();
+  sfcVm.GetReportTempletes();
+  sfcVm.GetSQLReportTemplates();
+  sfcVm.dataSource = [];
+  sfcVm.getTaskList();
+  sfcVm.GetScriptList();
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getTaskList(), __vm.GetScriptList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getTaskList(), sfcVm.GetScriptList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/TaskPlan.css"></style>

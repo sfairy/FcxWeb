@@ -1,0 +1,96 @@
+{
+  "route": "/Setting/Account",
+  "url": "http://127.0.0.1:8081/Setting/Account",
+  "title": "ISM 组态监控软件 | 个人设置",
+  "capturedAt": "2027-01-01T11:09:19.574Z",
+  "page": {
+    "visibleText": "基本设置\n密码修改\n设备安全\n用户名\n真实姓名\n职位\n联系电话\n邮箱\n个人简介\n更新基本信息\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "更新基本信息"
+      ],
+      "inputs": [
+        {
+          "placeholder": "请输入您的用户名!",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "请输入您的姓名!",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "请输入您的职位!",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "请输入您的联系电话!",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "example@ism.com",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "请输入个人简介!",
+          "type": "textarea",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "用户名",
+        "用户名",
+        "真实姓名",
+        "真实姓名",
+        "职位",
+        "职位",
+        "联系电话",
+        "联系电话",
+        "邮箱",
+        "邮箱",
+        "个人简介",
+        "个人简介"
+      ],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "page-header-index-wide",
+      "ant-card css-1fwhify",
+      "ant-card-body",
+      "account-settings-info-main",
+      "account-settings-info-left",
+      "ant-menu ant-menu-root ant-menu-inline ant-menu-light avatar-menu css-1fwhify",
+      "ant-menu-item ant-menu-item-only-child",
+      "ant-menu-title-content",
+      "account-settings-info-right",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "account-basic-setting",
+      "ant-form ant-form-vertical css-1fwhify",
+      "ant-row css-1fwhify",
+      "ant-col ant-col-xs-24 ant-col-md-16 css-1fwhify",
+      "ant-form-item css-1fwhify",
+      "ant-row ant-form-item-row css-1fwhify",
+      "ant-col ant-form-item-label css-1fwhify",
+      "ant-col ant-form-item-control css-1fwhify",
+      "ant-form-item-control-input",
+      "ant-form-item-control-input-content",
+      "ant-input css-1fwhify",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 687px"
+    }
+  }
+}

@@ -12,7 +12,9 @@ const KEY_PAGES = [
   "/DeviceModel/OPCUAModel",
   "/DeviceModel/ModbusModel",
   "/DeviceModel/OpcuaNodeid",
-  "/FlowManager"
+  "/FlowManager",
+  "/VideoManager/GB28281List",
+  "/Real-timeAlarm"
 ];
 
 const MOCK_RESPONSE = {
@@ -37,6 +39,13 @@ async function prepare(context: BrowserContext): Promise<Page> {
     const req = route.request();
     const url = new URL(req.url());
     const rt = req.resourceType();
+    if (!["127.0.0.1", "localhost"].includes(url.hostname)) {
+      return route.fulfill({
+        status: 200,
+        contentType: rt === "document" ? "text/html; charset=utf-8" : "text/plain; charset=utf-8",
+        body: ""
+      });
+    }
     if (
       url.pathname.startsWith("/assets/") ||
       url.pathname.startsWith("/static/") ||
@@ -80,8 +89,11 @@ test.describe("upgraded frontend visual baseline", () => {
       await page.waitForFunction(
         () => {
           const app = document.querySelector("#app");
-          return Boolean(app && app instanceof HTMLElement && app.innerText && app.innerText.trim().length > 0);
+          if (!app || !(app instanceof HTMLElement)) return false;
+          const text = (app.innerText || "").trim();
+          return text.length > 0 || app.querySelector("iframe, canvas, video") !== null;
         },
+        undefined,
         { timeout: 15000 }
       );
       await page.waitForTimeout(250);
@@ -114,29 +126,39 @@ test.describe("upgraded frontend visual baseline", () => {
           menuW: menuEl ? menuEl.getBoundingClientRect().width : 0,
           menuDisplay: menuEl ? getComputedStyle(menuEl).display : "",
           appH: appEl ? appEl.getBoundingClientRect().height : 0,
-          contentH: (document.querySelector(".ant-layout-content") || menuEl)?.getBoundingClientRect().height || 0
+          contentTop: (document.querySelector(".ant-layout-content") || menuEl)?.getBoundingClientRect().top || 0,
+          contentH: (document.querySelector(".ant-layout-content") || menuEl)?.getBoundingClientRect().height || 0,
+          title: document.title,
+          footer: [...document.querySelectorAll("footer,.ant-layout-footer")].map((e) => (e as HTMLElement).innerText).join(""),
+          hasAssistant: Boolean(document.querySelector(".ism-assistant")),
+          hasSettingTrigger: Boolean(document.querySelector(".ism-header__action")),
+          menuText: menuEl ? (menuEl as HTMLElement).innerText : ""
         };
       });
 
       expect(metrics.rules, `${routePath} CSS rules`).toBeGreaterThan(100);
       expect(metrics.legacyScoped, `${routePath} legacy scoped selectors`).toBe(0);
-      expect(metrics.bodyBg).toBe("rgb(240, 242, 245)");
+      expect(metrics.bodyBg).toBe("rgb(255, 255, 255)");
       expect(metrics.fontSize).toBe("14px");
       expect(metrics.appH).toBeGreaterThan(500);
       if (routePath !== "/login") {
-        expect(metrics.headerH, `${routePath} header height`).toBeGreaterThanOrEqual(48);
-        expect(metrics.headerH, `${routePath} header height`).toBeLessThanOrEqual(72);
-        expect(metrics.menuW, `${routePath} sidebar width`).toBeGreaterThanOrEqual(180);
-        expect(metrics.menuW, `${routePath} sidebar width`).toBeLessThanOrEqual(260);
+        expect(metrics.headerH, `${routePath} header height`).toBe(50);
+        expect(metrics.menuW, `${routePath} sidebar width`).toBe(256);
         expect(metrics.menuDisplay).not.toBe("none");
+        expect(metrics.contentTop, `${routePath} content top`).toBe(109);
         expect(metrics.contentH, `${routePath} content height`).toBeGreaterThan(100);
+        expect(metrics.title, `${routePath} title prefix`).toMatch(/^ISM 组态监控软件(?: \| .+)?$/);
+        expect(metrics.footer, `${routePath} footer`).toContain("阜阳宏连科技有限公司");
+        expect(metrics.hasAssistant, `${routePath} assistant widget`).toBeTruthy();
+        expect(metrics.hasSettingTrigger, `${routePath} setting trigger`).toBeTruthy();
+        expect(metrics.menuText, `${routePath} menu content`).toContain("资源统计");
       }
 
       const safeName = routePath.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
       await page.screenshot({ path: path.join(outDir, `${safeName}.png`) });
       await expect(page).toHaveScreenshot(`${safeName}.png`, {
         animations: "disabled",
-        maxDiffPixelRatio: 0.08
+        maxDiffPixelRatio: 0.02
       });
     }
     expect(errors, errors.join("\n")).toEqual([]);

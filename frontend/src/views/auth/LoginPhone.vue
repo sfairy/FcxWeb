@@ -50,7 +50,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -58,7 +58,7 @@ import { createIterator } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import CommonLayoutComponent from "@/components/common/CommonLayout.vue";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import md5 from "js-md5";
 import * as menuStorage from "@/utils/modules/MenuStorage";
 import type { DynamicValue } from "@/types/dynamic";
@@ -70,7 +70,7 @@ const CommonLayout = CommonLayoutComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const logging = __ref(undefined);
@@ -79,10 +79,10 @@ const langList = __computed(() => __vuex.state["setting"]["langList"]);
 const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 const lang = __computed(() => __vuex.state["setting"]["lang"]);
 const systemName = __computed(function () {
-  return __vm.$store.state.setting.systemName;
+  return sfcVm.$store.state.setting.systemName;
 });
 const systemLogo = __computed(function () {
-  return __vm.$store.state.setting.SystemLogo;
+  return sfcVm.$store.state.setting.SystemLogo;
 });
 function setLang(...args: DynamicValue[]) {return __vuex.dispatch("setting/setLang", ...args);}
 function setUser(...args: DynamicValue[]) {return __vuex.dispatch("account/setUser", ...args);}
@@ -90,18 +90,18 @@ function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("accoun
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
 function autoLogin(itemValue, currentValue) {
-  var componentInstance = __vm,
+  var componentInstance = sfcVm,
     localValue = itemValue,
     currentValueSecondary = currentValue;
-  userAuthApi.login(localValue, currentValueSecondary).then(__vm.afterLogin).catch(function () {
+  userAuthApi.login(localValue, currentValueSecondary).then(sfcVm.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   event.preventDefault();
-  __vm.form.validateFields(function (entryValue?: DynamicValue) {
+  sfcVm.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       componentInstanceSecondary.logging = true;
       var currentValueTertiary = componentInstanceSecondary,
@@ -152,18 +152,18 @@ function getFirstMenuPath(inputValue) {
   return handleActionSecondary(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
-  __vm.logging = false;
+  sfcVm.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
     var dataValueSecondary = dataValue.data,
       userValue = dataValueSecondary.user,
       rolesValue = dataValueSecondary.roles,
       permissionsValue = dataValueSecondary.permissions,
-      hasBackendMenuValue = __vm.hasBackendMenu(userValue.Menu);
-    __vm.setUser(userValue);
-    __vm.setRoles(rolesValue);
-    __vm.setPermissions(permissionsValue || []);
-    __vm.setRoutesConfig(userValue.Menu);
+      hasBackendMenuValue = sfcVm.hasBackendMenu(userValue.Menu);
+    sfcVm.setUser(userValue);
+    sfcVm.setRoles(rolesValue);
+    sfcVm.setPermissions(permissionsValue || []);
+    sfcVm.setRoutesConfig(userValue.Menu);
     menuStorage.saveMenuStorage(userValue.Menu);
     request.setAuthToken({
       token: dataValue.data.token,
@@ -171,11 +171,11 @@ function afterLogin(response) {
     });
     userValue.ProjectUUID ? (request.setAuthToken({
       token: userValue.ProjectUUID
-    }, request.authModes.AUTH1), hasBackendMenuValue ? __vm.$router.push(__vm.getFirstMenuPath(userValue.Menu)) : __vm.$router.push("/UserDisplayList/" + userValue.Uuid), __message.success(__vm.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), __message.error(__vm.$t("loginPage.userLoginTips"), 3));
+    }, request.authModes.AUTH1), hasBackendMenuValue ? sfcVm.$router.push(sfcVm.getFirstMenuPath(userValue.Menu)) : sfcVm.$router.push("/UserDisplayList/" + userValue.Uuid), __message.success(sfcVm.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), __message.error(sfcVm.$t("loginPage.userLoginTips"), 3));
   } else {
     localStorage.removeItem("phoneUser");
     localStorage.removeItem("phonePassword");
-    __message.error(__vm.$t("loginPage.logonFailed"), 3);
+    __message.error(sfcVm.$t("loginPage.logonFailed"), 3);
   }
 }
 const __state: Record<string, DynamicValue> = {
@@ -203,7 +203,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -232,11 +232,11 @@ const __vm: DynamicValue = new Proxy(__state, {
 logging.value = false;
 error.value = "";
 (() => {
-  if (__vm.isMobile) {
+  if (sfcVm.isMobile) {
     var cachedValue = localStorage.getItem("phoneUser"),
       cachedValueSecondary = localStorage.getItem("phonePassword");
-    cachedValue && cachedValueSecondary && __vm.autoLogin(cachedValue, cachedValueSecondary);
-  } else __vm.$router.push("/login");
+    cachedValue && cachedValueSecondary && sfcVm.autoLogin(cachedValue, cachedValueSecondary);
+  } else sfcVm.$router.push("/login");
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/auth/LoginPhone.css"></style>

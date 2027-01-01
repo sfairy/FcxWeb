@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataAdd() {
 		return
 	}
 	dlt645DevicesDataModel.ID = 0
-	if err := dlt645DevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&dlt645DevicesDataModel); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataDel() {
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindDlt645DevicesDataModelByID(deviceID)
+	delValue, err := service.FindDlt645DevicesDataModelByID(deviceID)
 	if err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataEdit() 
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindDlt645DevicesDataModelByID(dLT645DeviceModelController.GetString("id"))
+	old, err := service.FindDlt645DevicesDataModelByID(dLT645DeviceModelController.GetString("id"))
 	if err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
 	dlt645DevicesDataModel.ID = old.ID
-	if err := dlt645DevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&dlt645DevicesDataModel); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataList() 
 	if previousTextValue := dLT645DeviceModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListDlt645DevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListDlt645DevicesDataModel(page, size, filters)
 	if err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()

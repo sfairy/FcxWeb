@@ -1,0 +1,36 @@
+{
+  "route": "/DeviceModel/EthernetIPModelDetail/1",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/EthernetIPModelDetail/1",
+  "title": "ISM 组态监控软件 | EtherNet/IP模型详情",
+  "capturedAt": "2027-01-01T10:38:46.678Z",
+  "page": {
+    "visibleText": "编辑 EtherNet/IP 模型\n\n模型不存在或无权访问",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "模型不存在或无权访问"
+      ]
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "ant-empty",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 210px"
+    }
+  }
+}

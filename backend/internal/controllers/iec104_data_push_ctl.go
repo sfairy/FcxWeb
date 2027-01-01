@@ -3,6 +3,7 @@ package controllers
 import (
 	"encoding/json"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/service"
 )
 
 // ModelDataAdd 新增 IEC104 数据上送点位
@@ -14,7 +15,7 @@ func (iEC104DataPushController *IEC104DataPushController) ModelDataAdd() {
 		return
 	}
 	iec104DataPushModel.ID = 0
-	if err := iec104DataPushModel.Create(); err != nil {
+	if err := service.CreateRecord(&iec104DataPushModel); err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
 		return
@@ -31,13 +32,13 @@ func (iEC104DataPushController *IEC104DataPushController) ModelDataDel() {
 		iEC104DataPushController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindIec104DataPushModelByID(modelID)
+	delValue, err := service.FindIec104DataPushModelByID(modelID)
 	if err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
 		return
@@ -54,14 +55,14 @@ func (iEC104DataPushController *IEC104DataPushController) ModelDataEdit() {
 		iEC104DataPushController.ServeJSON()
 		return
 	}
-	old, err := models.FindIec104DataPushModelByID(iEC104DataPushController.GetString("id"))
+	old, err := service.FindIec104DataPushModelByID(iEC104DataPushController.GetString("id"))
 	if err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
 		return
 	}
 	iec104DataPushModel.ID = old.ID
-	if err := iec104DataPushModel.Update(); err != nil {
+	if err := service.UpdateRecord(&iec104DataPushModel); err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
 		return
@@ -84,7 +85,7 @@ func (iEC104DataPushController *IEC104DataPushController) ModelDataList() {
 	if previousTextValue := iEC104DataPushController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListIec104DataPushModel(page, size, filters)
+	modelList, total, err := service.ListIec104DataPushModel(page, size, filters)
 	if err != nil {
 		iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104DataPushController.ServeJSON()
@@ -103,7 +104,7 @@ func (iEC104DataPushController *IEC104DataPushController) UpdateIEC104DataModel(
 		return
 	}
 	for i := range iec104DataPushModelList {
-		if err := iec104DataPushModelList[i].Update(); err != nil {
+		if err := service.UpdateRecord(&iec104DataPushModelList[i]); err != nil {
 			iEC104DataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 			iEC104DataPushController.ServeJSON()
 			return

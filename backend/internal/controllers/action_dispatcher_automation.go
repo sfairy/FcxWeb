@@ -41,28 +41,28 @@ func handleFlow(currentActionRequest *actionRequest) {
 	case "Publish":
 		uuid := currentActionRequest.str("flow_uuid", "uuid")
 		var fl map[string]interface{}
-		if err := db.Table("flow_definition").Where("flow_uuid = ?", uuid).Take(&fl).Error; err != nil {
+		if err := db.From("flow_definition").Filter("flow_uuid = ?", uuid).One(&fl).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, "流程不存在")
 			return
 		}
 		now := time.Now()
 		ver := currentActionRequest.intVal(1, "version")
-		_ = db.Table("flow_definition").Where("flow_uuid = ?", uuid).Updates(map[string]interface{}{
+		_ = db.From("flow_definition").Filter("flow_uuid = ?", uuid).Modify(map[string]interface{}{
 			"published_json": fl["draft_json"], "status": "published", "version": ver, "published_at": now,
 		}).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"flow_uuid": uuid, "status": "published", "version": ver, "published_at": now})
 	case "Disable":
 		uuid := currentActionRequest.str("flow_uuid", "uuid")
-		_ = db.Table("flow_definition").Where("flow_uuid = ?", uuid).Updates(map[string]interface{}{"status": "disabled"}).Error
+		_ = db.From("flow_definition").Filter("flow_uuid = ?", uuid).Modify(map[string]interface{}{"status": "disabled"}).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"flow_uuid": uuid, "status": "disabled"})
 	case "Enable":
 		uuid := currentActionRequest.str("flow_uuid", "uuid")
-		_ = db.Table("flow_definition").Where("flow_uuid = ?", uuid).Updates(map[string]interface{}{"status": "published"}).Error
+		_ = db.From("flow_definition").Filter("flow_uuid = ?", uuid).Modify(map[string]interface{}{"status": "published"}).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"flow_uuid": uuid, "status": "published"})
 	case "Trigger":
 		uuid := currentActionRequest.str("flow_uuid", "uuid")
 		var fl map[string]interface{}
-		_ = db.Table("flow_definition").Where("flow_uuid = ?", uuid).Take(&fl).Error
+		_ = db.From("flow_definition").Filter("flow_uuid = ?", uuid).One(&fl).Error
 		if len(fl) == 0 || fmt.Sprint(fl["status"]) == "disabled" {
 			respondErr(currentActionRequest.currentValue, "流程不存在或已停用")
 			return
@@ -74,13 +74,8 @@ func handleFlow(currentActionRequest *actionRequest) {
 			"flow_uuid": uuid, "triggered": true, "triggered_at": now, "nodes": countFlowNodes(currentFlowValue),
 		})
 	case "Components", "ComponentList", "NodeTypes":
-		respondList(currentActionRequest.currentValue, []map[string]interface{}{
-			{"type": "start", "name": "开始节点"}, {"type": "end", "name": "结束节点"},
-			{"type": "delay", "name": "延时节点"}, {"type": "condition", "name": "条件分支"},
-			{"type": "deviceRead", "name": "设备读节点"}, {"type": "deviceWrite", "name": "设备写节点"},
-			{"type": "script", "name": "脚本节点"}, {"type": "http", "name": "HTTP 请求节点"},
-			{"type": "alarm", "name": "告警节点"}, {"type": "report", "name": "报表节点"},
-		}, 10)
+		currentActionRequest.currentValue.Data["json"] = json.RawMessage(service.FlowComponentsCatalog())
+		_ = currentActionRequest.currentValue.ServeJSON()
 	case "Runs", "Executions":
 		respondList(currentActionRequest.currentValue, []map[string]interface{}{}, 0)
 	default:
@@ -111,7 +106,7 @@ func handleISMScript(currentActionRequest *actionRequest) {
 		listTable(currentActionRequest, "ism_script", nil)
 	case "GetScript":
 		var scriptRow map[string]interface{}
-		_ = db.Table("ism_script").Where("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).Take(&scriptRow).Error
+		_ = db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).One(&scriptRow).Error
 		respondOK(currentActionRequest.currentValue, scriptRow)
 	case "AddScript", "Add":
 		currentScriptRow := sanitizeRow(currentActionRequest, "ism_script", currentActionRequest.requestParams, true)
@@ -119,7 +114,7 @@ func handleISMScript(currentActionRequest *actionRequest) {
 		currentScriptRow["project_uuid"] = currentActionRequest.projectUUID()
 		currentScriptRow["created_at"] = time.Now()
 		currentScriptRow["updated_at"] = time.Now()
-		_ = db.Table("ism_script").Create(currentScriptRow).Error
+		_ = db.From("ism_script").Insert(currentScriptRow).Error
 		respondOK(currentActionRequest.currentValue, currentScriptRow)
 	case "EditScript", "Edit":
 		replaceOrCreateByUUID(currentActionRequest, "ism_script", "script_uuid")
@@ -138,10 +133,10 @@ func handleISMScript(currentActionRequest *actionRequest) {
 		lines := strings.Count(content, "\n") + 1
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"valid": true, "lines": lines})
 	case "DisableScript", "Disable":
-		tx := db.Table("ism_script").Where("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).Update("is_disable", 1)
+		tx := db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).Change("is_disable", 1)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"updated": tx.RowsAffected, "is_disable": 1})
 	case "EnableScript", "Enable":
-		tx := db.Table("ism_script").Where("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).Update("is_disable", 0)
+		tx := db.From("ism_script").Filter("script_uuid = ?", currentActionRequest.str("script_uuid", "uuid")).Change("is_disable", 0)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"updated": tx.RowsAffected, "is_disable": 0})
 	default:
 		handleGenericAction(currentActionRequest)
@@ -174,7 +169,7 @@ func handleSystemData(currentActionRequest *actionRequest) {
 			return
 		}
 		var systemRows []map[string]interface{}
-		if err := currentActionRequest.db().Raw(sqlText).Scan(&systemRows).Error; err != nil {
+		if err := currentActionRequest.db().RawQuery(sqlText).Read(&systemRows).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -202,7 +197,7 @@ func handleSystemData(currentActionRequest *actionRequest) {
 				}
 				systemRow["created_at"] = time.Now()
 				systemRow["updated_at"] = time.Now()
-				_ = currentActionRequest.db().Table(table).Create(systemRow).Error
+				_ = currentActionRequest.db().From(table).Insert(systemRow).Error
 			}
 			respondOK(currentActionRequest.currentValue, map[string]interface{}{"imported": len(currentSystemRows)})
 			return
@@ -237,28 +232,28 @@ func handleTaskPlan(currentActionRequest *actionRequest) {
 		planRow["project_uuid"] = currentActionRequest.projectUUID()
 		planRow["created_at"] = time.Now()
 		planRow["updated_at"] = time.Now()
-		_ = db.Table("task_plan_list").Create(planRow).Error
+		_ = db.From("task_plan_list").Insert(planRow).Error
 		respondOK(currentActionRequest.currentValue, planRow)
 	case "TaskPlanEdit", "Edit", "Update":
 		replaceOrCreateByUUID(currentActionRequest, "task_plan_list", "task_uuid")
 	case "TaskPlanDel", "Del", "Delete":
 		deleteByUUID(currentActionRequest, "task_plan_list", "task_uuid")
 	case "TaskPlanEnable", "Enable":
-		tx := db.Table("task_plan_list").Where("task_uuid = ?", currentActionRequest.str("task_uuid", "uuid")).Update("status", 1)
+		tx := db.From("task_plan_list").Filter("task_uuid = ?", currentActionRequest.str("task_uuid", "uuid")).Change("status", 1)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"updated": tx.RowsAffected, "status": 1})
 	case "TaskPlanDisable", "Disable":
-		tx := db.Table("task_plan_list").Where("task_uuid = ?", currentActionRequest.str("task_uuid", "uuid")).Update("status", 0)
+		tx := db.From("task_plan_list").Filter("task_uuid = ?", currentActionRequest.str("task_uuid", "uuid")).Change("status", 0)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"updated": tx.RowsAffected, "status": 0})
 	case "TaskPlanRunNow", "RunNow", "Execute":
 		uuid := currentActionRequest.str("task_uuid", "uuid")
 		var tp map[string]interface{}
-		_ = db.Table("task_plan_list").Where("task_uuid = ?", uuid).Take(&tp).Error
+		_ = db.From("task_plan_list").Filter("task_uuid = ?", uuid).One(&tp).Error
 		if len(tp) == 0 {
 			respondErr(currentActionRequest.currentValue, "任务计划不存在")
 			return
 		}
 		now := time.Now()
-		_ = db.Table("task_plan_list").Where("task_uuid = ?", uuid).Updates(map[string]interface{}{"prev_time": now, "execute_times": int64Of(tp["execute_times"]) + 1}).Error
+		_ = db.From("task_plan_list").Filter("task_uuid = ?", uuid).Modify(map[string]interface{}{"prev_time": now, "execute_times": int64Of(tp["execute_times"]) + 1}).Error
 		WriteSystemJournal(currentActionRequest.userUUID(), "手动执行任务计划: "+fmt.Sprint(tp["task_name"]))
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"task_uuid": uuid, "executed": true, "executed_at": now})
 	default:
@@ -273,7 +268,7 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "Options":
 		var statuses []string
-		_ = db.Table("maintenance_work_order").Distinct("status").Pluck("status", &statuses).Error
+		_ = db.From("maintenance_work_order").DistinctBy("status").Values("status", &statuses).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{
 			"statuses":    []map[string]interface{}{{"value": 0, "label": "待派单"}, {"value": 1, "label": "已派单"}, {"value": 2, "label": "处理中"}, {"value": 3, "label": "已完成"}, {"value": 4, "label": "已关闭"}},
 			"priorities":  []string{"low", "normal", "high", "urgent"},
@@ -281,9 +276,9 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 		})
 	case "Stats", "GetStats", "Statistics":
 		maintenanceRows := []map[string]interface{}{}
-		_ = db.Raw("SELECT status, COUNT(*) AS count FROM maintenance_work_order WHERE deleted_at IS NULL GROUP BY status").Scan(&maintenanceRows).Error
+		_ = db.RawQuery("SELECT status, COUNT(*) AS count FROM maintenance_work_order WHERE deleted_at IS NULL GROUP BY status").Read(&maintenanceRows).Error
 		var pending int64
-		db.Table("maintenance_repair_request").Where("deleted_at IS NULL AND status IN (0,1)").Count(&pending)
+		db.From("maintenance_repair_request").Filter("deleted_at IS NULL AND status IN (0,1)").Total(&pending)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"workOrders": maintenanceRows, "pendingRepairs": pending})
 	case "Plans", "PlanList":
 		listTable(currentActionRequest, "maintenance_plan", nil)
@@ -303,7 +298,7 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 		deleteByUUID(currentActionRequest, "maintenance_repair_request", "uuid")
 	case "RepairAccept":
 		uuid := currentActionRequest.str("uuid", "repair_uuid")
-		_ = db.Table("maintenance_repair_request").Where("uuid = ?", uuid).Updates(map[string]interface{}{"status": 1, "updated_at": time.Now()}).Error
+		_ = db.From("maintenance_repair_request").Filter("uuid = ?", uuid).Modify(map[string]interface{}{"status": 1, "updated_at": time.Now()}).Error
 		journalMaintenance(currentActionRequest, "受理维修申请", uuid)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"uuid": uuid, "status": 1})
 	case "WorkOrders", "WorkOrderList":
@@ -320,7 +315,7 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 		repairUUID := currentActionRequest.str("repair_uuid", "uuid")
 		var rr map[string]interface{}
 		if repairUUID != "" {
-			_ = db.Table("maintenance_repair_request").Where("uuid = ?", repairUUID).Take(&rr).Error
+			_ = db.From("maintenance_repair_request").Filter("uuid = ?", repairUUID).One(&rr).Error
 		}
 		now := time.Now()
 		wo := map[string]interface{}{
@@ -336,15 +331,15 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 			wo["device_uuid"] = rr["device_uuid"]
 			wo["device_name"] = rr["device_name"]
 		}
-		_ = db.Table("maintenance_work_order").Create(wo).Error
+		_ = db.From("maintenance_work_order").Insert(wo).Error
 		if repairUUID != "" {
-			_ = db.Table("maintenance_repair_request").Where("uuid = ?", repairUUID).Updates(map[string]interface{}{"work_order_uuid": wo["uuid"], "status": 2}).Error
+			_ = db.From("maintenance_repair_request").Filter("uuid = ?", repairUUID).Modify(map[string]interface{}{"work_order_uuid": wo["uuid"], "status": 2}).Error
 		}
 		journalMaintenance(currentActionRequest, "创建维修工单", fmt.Sprint(wo["uuid"]))
 		respondOK(currentActionRequest.currentValue, wo)
 	case "WorkOrderDispatch", "Dispatch":
 		uuid := currentActionRequest.str("uuid", "work_order_uuid")
-		_ = db.Table("maintenance_work_order").Where("uuid = ?", uuid).Updates(map[string]interface{}{
+		_ = db.From("maintenance_work_order").Filter("uuid = ?", uuid).Modify(map[string]interface{}{
 			"dispatcher_uuid": currentActionRequest.userUUID(), "dispatcher_name": currentActionRequest.str("dispatcher_name", "user_name"),
 			"assignee_uuid": currentActionRequest.str("assignee_uuid"), "assignee_name": currentActionRequest.str("assignee_name"),
 			"status": 1, "updated_at": time.Now(),
@@ -353,14 +348,14 @@ func handleMaintenance(currentActionRequest *actionRequest) {
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"uuid": uuid, "status": 1})
 	case "WorkOrderComplete", "CompleteWorkOrder":
 		uuid := currentActionRequest.str("uuid", "work_order_uuid")
-		_ = db.Table("maintenance_work_order").Where("uuid = ?", uuid).Updates(map[string]interface{}{
+		_ = db.From("maintenance_work_order").Filter("uuid = ?", uuid).Modify(map[string]interface{}{
 			"status": 3, "remark": currentActionRequest.str("remark"), "updated_at": time.Now(),
 		}).Error
 		journalMaintenance(currentActionRequest, "完成维修工单", uuid)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"uuid": uuid, "status": 3})
 	case "WorkOrderClose", "CloseWorkOrder":
 		uuid := currentActionRequest.str("uuid", "work_order_uuid")
-		_ = db.Table("maintenance_work_order").Where("uuid = ?", uuid).Updates(map[string]interface{}{"status": 4, "updated_at": time.Now()}).Error
+		_ = db.From("maintenance_work_order").Filter("uuid = ?", uuid).Modify(map[string]interface{}{"status": 4, "updated_at": time.Now()}).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"uuid": uuid, "status": 4})
 	case "MyWorkOrders", "AssigneeWorkOrders":
 		listTable(currentActionRequest, "maintenance_work_order", map[string]interface{}{"assignee_uuid": currentActionRequest.userUUID()})
@@ -417,18 +412,18 @@ func reportRows(currentActionRequest *actionRequest) []map[string]interface{} {
 		table = "devices_alarm_list"
 		timeCol = "happen_time"
 	}
-	reportValue := db.Table(table).Where(timeCol+" BETWEEN ? AND ?", start, end)
+	reportValue := db.From(table).Filter(timeCol+" BETWEEN ? AND ?", start, end)
 	if currentActionRequest.str("device_uuid", "deviceUuid") != "" {
-		reportValue = reportValue.Where("device_uuid = ?", currentActionRequest.str("device_uuid", "deviceUuid"))
+		reportValue = reportValue.Filter("device_uuid = ?", currentActionRequest.str("device_uuid", "deviceUuid"))
 	}
 	if currentActionRequest.str("data_uuid", "dataUuid") != "" {
-		reportValue = reportValue.Where("data_uuid = ?", currentActionRequest.str("data_uuid", "dataUuid"))
+		reportValue = reportValue.Filter("data_uuid = ?", currentActionRequest.str("data_uuid", "dataUuid"))
 	}
 	if currentActionRequest.projectUUID() != "" && hasColumn(db, table, "project_uuid") {
-		reportValue = reportValue.Where("project_uuid = ?", currentActionRequest.projectUUID())
+		reportValue = reportValue.Filter("project_uuid = ?", currentActionRequest.projectUUID())
 	}
 	var currentReportRows []map[string]interface{}
-	reportValue.Order(timeCol + " asc").Limit(5000).Find(&currentReportRows)
+	reportValue.Sort(timeCol + " asc").LimitN(5000).All(&currentReportRows)
 	return currentReportRows
 }
 
@@ -535,14 +530,14 @@ func handleReport(currentActionRequest *actionRequest) {
 		respondList(currentActionRequest.currentValue, previousReportRows, int64(len(previousReportRows)))
 	case "GetVideoAlarmHistoryList":
 		var nextReportRows []map[string]interface{}
-		reportValue := db.Table("video_alarm_records").Where("deleted_at IS NULL")
+		reportValue := db.From("video_alarm_records").Filter("deleted_at IS NULL")
 		if currentActionRequest.str("project_uuid", "projectUuid") != "" || currentActionRequest.projectUUID() != "" {
 			pu := currentActionRequest.projectUUID()
 			if hasColumn(db, "video_alarm_records", "project_uuid") && pu != "" {
-				reportValue = reportValue.Where("project_uuid = ?", pu)
+				reportValue = reportValue.Filter("project_uuid = ?", pu)
 			}
 		}
-		reportValue.Order("id desc").Limit(500).Find(&nextReportRows)
+		reportValue.Sort("id desc").LimitN(500).All(&nextReportRows)
 		respondList(currentActionRequest.currentValue, nextReportRows, int64(len(nextReportRows)))
 	case "GetDataDifferenceReport", "DataDifferenceReport", "GetDataDifference":
 		selectedReportRows := reportRows(currentActionRequest)
@@ -576,7 +571,7 @@ func handleReport(currentActionRequest *actionRequest) {
 		reportRow["user_uuid"] = currentActionRequest.userUUID()
 		reportRow["created_at"] = time.Now()
 		reportRow["updated_at"] = time.Now()
-		_ = db.Table("report_query_scheme").Create(reportRow).Error
+		_ = db.From("report_query_scheme").Insert(reportRow).Error
 		respondOK(currentActionRequest.currentValue, reportRow)
 	case "UpdateReportQueryScheme", "EditReportQueryScheme":
 		replaceOrCreateByUUID(currentActionRequest, "report_query_scheme", "uuid")
@@ -610,7 +605,7 @@ func handleReportTemplete(currentActionRequest *actionRequest) {
 	case "HandExport":
 		uuid := currentActionRequest.str("uuid", "template_uuid")
 		var templeteRow map[string]interface{}
-		_ = currentActionRequest.db().Table("report_templete").Where("uuid = ?", uuid).Take(&templeteRow).Error
+		_ = currentActionRequest.db().From("report_templete").Filter("uuid = ?", uuid).One(&templeteRow).Error
 		if len(templeteRow) == 0 {
 			respondErr(currentActionRequest.currentValue, "报表模板不存在")
 			return
@@ -636,7 +631,7 @@ func handleSQLReportTemplete(currentActionRequest *actionRequest) {
 		if sqlText == "" {
 			uuid := currentActionRequest.str("uuid")
 			var tpl map[string]interface{}
-			_ = currentActionRequest.db().Table("sql_report_templete").Where("uuid = ?", uuid).Take(&tpl).Error
+			_ = currentActionRequest.db().From("sql_report_templete").Filter("uuid = ?", uuid).One(&tpl).Error
 			sqlText = strings.TrimSpace(fmt.Sprint(tpl["sql_script"]))
 		}
 		up := strings.ToUpper(sqlText)
@@ -645,7 +640,7 @@ func handleSQLReportTemplete(currentActionRequest *actionRequest) {
 			return
 		}
 		var templeteRows []map[string]interface{}
-		if err := currentActionRequest.db().Raw(sqlText).Scan(&templeteRows).Error; err != nil {
+		if err := currentActionRequest.db().RawQuery(sqlText).Read(&templeteRows).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -655,7 +650,7 @@ func handleSQLReportTemplete(currentActionRequest *actionRequest) {
 	case "HandExport":
 		uuid := currentActionRequest.str("uuid", "template_uuid")
 		var templeteRow map[string]interface{}
-		_ = currentActionRequest.db().Table("sql_report_templete").Where("uuid = ?", uuid).Take(&templeteRow).Error
+		_ = currentActionRequest.db().From("sql_report_templete").Filter("uuid = ?", uuid).One(&templeteRow).Error
 		if len(templeteRow) == 0 {
 			respondErr(currentActionRequest.currentValue, "SQL 报表模板不存在")
 			return
@@ -681,12 +676,12 @@ func handleJournal(currentActionRequest *actionRequest) {
 			Count  int64  `json:"count"`
 		}
 		mods := []moduleCount{}
-		journalRows, err := db.Table("runtime_log_event").Select("module, COUNT(*) as count").Where("deleted_at IS NULL").Group("module").Rows()
+		journalRows, err := db.From("runtime_log_event").Columns("module, COUNT(*) as count").Filter("deleted_at IS NULL").GroupBy("module").Cursor()
 		if err == nil {
 			defer journalRows.Close()
 			for journalRows.Next() {
 				var mc moduleCount
-				if journalRows.Scan(&mc.Module, &mc.Count) == nil {
+				if journalRows.Read(&mc.Module, &mc.Count) == nil {
 					mods = append(mods, mc)
 				}
 			}
@@ -698,12 +693,12 @@ func handleJournal(currentActionRequest *actionRequest) {
 		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"code": 0, "modules": mods})
 	case "ResolveRuntimeLog", "Resolve":
 		uuid := currentActionRequest.str("uuid", "id")
-		journalResult := db.Table("runtime_log_event").Where("fingerprint = ? OR event_code = ?", uuid, uuid).Updates(map[string]interface{}{
+		journalResult := db.From("runtime_log_event").Filter("fingerprint = ? OR event_code = ?", uuid, uuid).Modify(map[string]interface{}{
 			"status": "resolved", "resolved_at": time.Now(),
 		})
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"resolved": journalResult.RowsAffected})
 	case "ClearRuntimeLogs", "Clear":
-		currentJournalResult := db.Table("runtime_log_event").Where("status = ?", "resolved").Update("deleted_at", time.Now())
+		currentJournalResult := db.From("runtime_log_event").Filter("status = ?", "resolved").Change("deleted_at", time.Now())
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"cleared": currentJournalResult.RowsAffected})
 	case "GetLogConfig", "GetRuntimeLogConfig":
 		cfg := readJSONFile(filepath.Join("conf", "runtime_log.json"), map[string]interface{}{})
@@ -740,7 +735,7 @@ func handleJournal(currentActionRequest *actionRequest) {
 		if journalRow["fingerprint"] == "" {
 			journalRow["fingerprint"] = newUUID()
 		}
-		_ = db.Table("runtime_log_event").Create(journalRow).Error
+		_ = db.From("runtime_log_event").Insert(journalRow).Error
 		respondOK(currentActionRequest.currentValue, journalRow)
 	default:
 		handleGenericAction(currentActionRequest)

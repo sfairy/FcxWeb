@@ -1,0 +1,62 @@
+{
+  "route": "/DeviceModel/RestFulModel",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/RestFulModel",
+  "title": "ISM 组态监控软件 | RESTFul设备",
+  "capturedAt": "2027-01-01T10:39:51.997Z",
+  "page": {
+    "visibleText": "添加\n刷新\n序号\n\t\n模型名称\n\t\n模型描述\n\t\n操作\n\n暂无数据",
+    "controls": {
+      "buttons": [
+        "添加",
+        "刷新"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "序号",
+        "模型名称",
+        "模型描述",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn ant-btn-default",
+      "anticon anticon-sync",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table-wrapper",
+      "ant-table ant-table-scroll-position-left ant-table-default ant-table-empty",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 297px"
+    }
+  }
+}

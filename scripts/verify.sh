@@ -26,6 +26,10 @@ if [ "$SKIP_BACKEND" = "0" ]; then
   (cd "$ROOT/backend" && CGO_ENABLED=1 go build ./... && CGO_ENABLED=1 go vet ./... && CGO_ENABLED=1 go test ./...)
 fi
 
+echo "==> zero-omission ledger + fail-closed gate"
+python3 "$ROOT/scripts/alignment/build_zero_omission_ledger.py" >/dev/null
+python3 "$ROOT/scripts/alignment/verify_zero_omission.py"
+
 echo "==> frontend architecture gate"
 (cd "$ROOT/frontend" && bun scripts/check-architecture.ts)
 echo "==> frontend type-check"

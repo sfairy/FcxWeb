@@ -3,7 +3,9 @@ package controllers
 import (
 	"encoding/json"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/service"
 	"path/filepath"
+	"strings"
 )
 
 // Comlist 返回本机可用串口列表（枚举 /dev 串口设备节点）
@@ -15,11 +17,17 @@ func (modbusDeviceModelController *ModbusDeviceModelController) Comlist() {
 			continue
 		}
 		for _, comlistValue := range matches {
-			if isBluetoothSerialDevice(comlistValue) {
+			if isBluetoothSerialDevice(comlistValue) || strings.Contains(comlistValue, "debug-console") {
 				continue
 			}
 			ports = append(ports, comlistValue)
 		}
+	}
+	if len(ports) == 0 {
+		// Headless/dev hosts have no serial device nodes; the original Linux
+		// deployment advertises the first UART as /dev/ttyS0 so the add-model
+		// form keeps a selectable default.
+		ports = []string{"/dev/ttyS0"}
 	}
 	modbusDeviceModelController.Data["json"] = ports
 	modbusDeviceModelController.ServeJSON()
@@ -32,7 +40,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelAdd() {
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
+	if err := service.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -50,7 +58,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelDel() {
 	if deviceID == "" && body.ID > 0 {
 		deviceID = itoa64(body.ID)
 	}
-	if err := models.ModbusModelDel(deviceID); err != nil {
+	if err := service.ModbusModelDel(deviceID); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -66,7 +74,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelEdit() {
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
+	if err := service.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -80,7 +88,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelList() {
 	size, _ := modbusDeviceModelController.GetInt("size", 20)
 	muid := modbusDeviceModelController.GetString("muid")
 	kw := modbusDeviceModelController.GetString("keyword")
-	modelList, total, err := models.ModBusModelList(page, size, muid, kw)
+	modelList, total, err := service.ModBusModelList(page, size, muid, kw)
 	if err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
@@ -98,7 +106,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterAdd
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusRegisterAdd(&modbusDevicesRegisterGroup); err != nil {
+	if err := service.ModbusRegisterAdd(&modbusDevicesRegisterGroup); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -115,7 +123,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterDel
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusRegisterDel(deviceID); err != nil {
+	if err := service.ModbusRegisterDel(deviceID); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -137,7 +145,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterEdi
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusRegisterEdit(&modbusDevicesRegisterGroup); err != nil {
+	if err := service.ModbusRegisterEdit(&modbusDevicesRegisterGroup); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -154,7 +162,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGro
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
+	if err := service.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -171,7 +179,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGro
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelDel(deviceID); err != nil {
+	if err := service.ModbusModelDel(deviceID); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -193,7 +201,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGro
 		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
+	if err := service.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
 		return
@@ -213,7 +221,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGro
 	if kw := modbusDeviceModelController.GetString("keyword"); kw != "" {
 		filters["name"] = "~" + kw
 	}
-	groupList, total, err := models.ListModbusDevicesDataModel(page, size, filters)
+	groupList, total, err := service.ListModbusDevicesDataModel(page, size, filters)
 	if err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()
@@ -234,7 +242,7 @@ func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterLis
 	if kw := modbusDeviceModelController.GetString("keyword"); kw != "" {
 		filters["name"] = "~" + kw
 	}
-	registerList, total, err := models.ModbusRegisterList(page, size, filters)
+	registerList, total, err := service.ModbusRegisterList(page, size, filters)
 	if err != nil {
 		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusDeviceModelController.ServeJSON()

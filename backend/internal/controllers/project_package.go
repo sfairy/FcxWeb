@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fcxweb/backend/internal/service"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -54,9 +55,8 @@ func collectProjectPackage(projectUuid string) (*projectPackageDoc, error) {
 	if projectUuid == "" {
 		return nil, errors.New("project_uuid 不能为空")
 	}
-	db := models.EnsureDB()
-	var project models.ProjectLists
-	if err := db.Where("uuid = ?", projectUuid).First(&project).Error; err != nil {
+	project, err := service.FindProjectByUUID(projectUuid)
+	if err != nil {
 		return nil, fmt.Errorf("项目不存在: %w", err)
 	}
 	doc := &projectPackageDoc{
@@ -85,36 +85,7 @@ func collectProjectPackage(projectUuid string) (*projectPackageDoc, error) {
 
 // loadProjectPackageRows 按项目 uuid 过滤加载单表数据行（无 project_uuid 列的表返回空）
 func loadProjectPackageRows(table, projectUuid string) []map[string]interface{} {
-	db := models.EnsureDB()
-	// 仅导出含 project_uuid 列的表
-	var colCount int64
-	db.Raw("SELECT COUNT(*) FROM pragma_table_info(?) WHERE name = 'project_uuid'", table).Scan(&colCount)
-	if colCount == 0 {
-		return nil
-	}
-	packageRows, err := db.Raw("SELECT * FROM "+quoteSQLiteIdent(table)+" WHERE project_uuid = ? AND deleted_at IS NULL", projectUuid).Rows()
-	if err != nil {
-		return nil
-	}
-	defer packageRows.Close()
-	cols, _ := packageRows.Columns()
-	out := make([]map[string]interface{}, 0)
-	for packageRows.Next() {
-		vals := make([]interface{}, len(cols))
-		ptrs := make([]interface{}, len(cols))
-		for i := range vals {
-			ptrs[i] = &vals[i]
-		}
-		if err := packageRows.Scan(ptrs...); err != nil {
-			continue
-		}
-		packageRow := make(map[string]interface{}, len(cols))
-		for i, packageValue := range cols {
-			packageRow[packageValue] = dbValueToString(vals[i])
-		}
-		out = append(out, packageRow)
-	}
-	return out
+	return service.LoadProjectRows(table, projectUuid)
 }
 
 // quoteSQLiteIdent 包裹 SQLite 标识符防注入
@@ -150,18 +121,17 @@ func ensureProjectPackageRoles(queryRows []map[string]interface{}, warnings *[]s
 		if roleName == "" {
 			continue
 		}
-		var existing models.RolesList
-		err := models.EnsureDB().Where("role_name = ?", roleName).First(&existing).Error
-		if err == nil {
+		existing, err := service.FindRoleByName(roleName)
+		if err == nil && existing != nil {
 			mapping[roleID] = existing.RoleId
 			continue
 		}
-		newID := models.RandString(16)
+		newID := service.RandString(16)
 		role := models.RolesList{
 			RoleName: roleName, RoleId: newID,
 			Permission: fmt.Sprint(rolesRow["permission"]), Description: fmt.Sprint(rolesRow["description"]),
 		}
-		if err := models.CreateSystemRole(&role); err != nil {
+		if err := service.CreateSystemRole(&role); err != nil {
 			addProjectPackageWarning(warnings, "角色 %s 导入失败: %v", roleName, err)
 			continue
 		}
@@ -189,7 +159,7 @@ func importProjectPackage(doc *projectPackageDoc) (string, []string, error) {
 	if doc == nil || len(doc.Project) == 0 {
 		return "", warnings, errors.New("项目包缺少项目信息")
 	}
-	newUuid := models.RandString(16)
+	newUuid := service.RandString(16)
 	packageName := fmt.Sprint(doc.Project["name"])
 	if packageName == "" {
 		packageName = "导入项目"
@@ -202,8 +172,7 @@ func importProjectPackage(doc *projectPackageDoc) (string, []string, error) {
 	if ind, ok := doc.Project["industry"].(float64); ok {
 		project.Industry = int(ind)
 	}
-	db := models.EnsureDB()
-	if err := db.Create(&project).Error; err != nil {
+	if err := service.CreateRecord(&project); err != nil {
 		return "", warnings, fmt.Errorf("创建项目失败: %w", err)
 	}
 	// 角色先行（业务行引用角色 id）
@@ -219,7 +188,7 @@ func importProjectPackage(doc *projectPackageDoc) (string, []string, error) {
 		imported := 0
 		for _, src := range currentPackageValue.Rows {
 			for _, packageRow := range rewriteProjectPackageForImport(src, newUuid) {
-				if err := db.Table(currentPackageValue.Table).Create(&packageRow).Error; err != nil {
+				if err := service.InsertTableRow(currentPackageValue.Table, packageRow); err != nil {
 					addProjectPackageWarning(&warnings, "表 %s 行导入失败: %v", currentPackageValue.Table, err)
 					continue
 				}
@@ -242,17 +211,15 @@ func importProjectPackageGlobalUsers(queryRows []map[string]interface{}, warning
 		if username == "" || username == "<nil>" {
 			continue
 		}
-		var count int64
-		models.EnsureDB().Model(&models.User{}).Where("username = ?", username).Count(&count)
-		if count > 0 {
+		if service.CountUsersByUsername(username) > 0 {
 			addProjectPackageWarning(warnings, "全局用户 %s 已存在，跳过", username)
 			continue
 		}
 		user := models.User{
 			Username: username, Password: fmt.Sprint(usersRow["password"]),
-			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: models.RandString(16),
+			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: service.RandString(16),
 		}
-		if err := models.CreateUser(&user); err != nil {
+		if err := service.CreateUser(&user); err != nil {
 			addProjectPackageWarning(warnings, "用户 %s 导入失败: %v", username, err)
 			continue
 		}
@@ -269,17 +236,17 @@ func importProjectPackageProjectUsers(projectUuid string, queryRows []map[string
 		if username == "" || username == "<nil>" {
 			continue
 		}
-		operationSucceeded, err := models.CheckProjectUsername(username, projectUuid)
+		operationSucceeded, err := service.CheckProjectUsername(username, projectUuid)
 		if err == nil && operationSucceeded {
 			addProjectPackageWarning(warnings, "项目用户 %s 已存在，跳过", username)
 			continue
 		}
 		projectUser := models.ProjectUser{
 			Username: username, Password: fmt.Sprint(usersRow["password"]),
-			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: models.RandString(16),
+			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: service.RandString(16),
 			ProjectUuid: projectUuid,
 		}
-		if err := models.EnsureDB().Create(&projectUser).Error; err != nil {
+		if err := service.CreateRecord(&projectUser); err != nil {
 			addProjectPackageWarning(warnings, "项目用户 %s 导入失败: %v", username, err)
 			continue
 		}
@@ -371,12 +338,12 @@ func saveUploadedProjectPackage(filename string, payloadBuffer []byte) (string, 
 	}
 	base := filepath.Base(filename)
 	if base == "" || base == "." || base == string(filepath.Separator) {
-		base = "package_" + models.RandString(8) + ".ismpkg"
+		base = "package_" + service.RandString(8) + ".ismpkg"
 	}
 	if err := os.MkdirAll(projectPackageDir, 0o755); err != nil {
 		return "", err
 	}
-	packageName := fmt.Sprintf("%s_%s", strings.TrimSuffix(base, filepath.Ext(base)), models.RandString(6))
+	packageName := fmt.Sprintf("%s_%s", strings.TrimSuffix(base, filepath.Ext(base)), service.RandString(6))
 	path := filepath.Join(projectPackageDir, packageName+filepath.Ext(base))
 	if err := os.WriteFile(path, payloadBuffer, 0o644); err != nil {
 		return "", err

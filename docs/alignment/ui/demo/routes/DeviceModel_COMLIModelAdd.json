@@ -1,0 +1,62 @@
+{
+  "route": "/DeviceModel/COMLIModelAdd",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/COMLIModelAdd",
+  "title": "ISM 组态监控软件 | 新增COMLI模型",
+  "capturedAt": "2027-01-01T10:38:22.833Z",
+  "page": {
+    "visibleText": "新增COMLI模型\n名称\n描述\n保 存取 消",
+    "controls": {
+      "buttons": [
+        "保 存",
+        "取 消"
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "textarea",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "名称",
+        "名称",
+        "描述",
+        "描述"
+      ],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "ant-form ant-form-horizontal",
+      "ant-row ant-form-item",
+      "ant-col ant-col-5 ant-form-item-label",
+      "ant-form-item-required",
+      "ant-col ant-col-14 ant-form-item-control-wrapper",
+      "ant-form-item-control",
+      "ant-form-item-children",
+      "ant-input",
+      "ant-col ant-col-14 ant-col-offset-5 ant-form-item-control-wrapper",
+      "ant-btn ant-btn-primary",
+      "secondary ant-btn"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 273px"
+    }
+  }
+}

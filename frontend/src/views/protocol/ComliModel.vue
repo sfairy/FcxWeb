@@ -31,7 +31,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -45,18 +45,18 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const tableRows = __ref(undefined);
 const loading = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: __vm.$t("comli.name"),
+    title: sfcVm.$t("comli.name"),
     dataIndex: "name"
   }, {
-    title: __vm.$t("comli.description"),
+    title: sfcVm.$t("comli.description"),
     dataIndex: "dec"
   }, {
-    title: __vm.$t("comli.action"),
+    title: sfcVm.$t("comli.action"),
     key: "action",
     width: 250,
     scopedSlots: {
@@ -65,7 +65,7 @@ const columns = __computed(function () {
   }];
 });
 function load() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -93,7 +93,7 @@ function load() {
   }))();
 }
 function remove(fieldValue) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValue: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -136,7 +136,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -165,10 +165,10 @@ const __vm: DynamicValue = new Proxy(__state, {
 tableRows.value = [];
 loading.value = false;
 __onActivated(function () {
-  __vm.load();
+  sfcVm.load();
 });
 (() => {
-  __vm.load();
+  sfcVm.load();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/ComliModel.css"></style>

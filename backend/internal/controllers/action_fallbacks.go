@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 )
@@ -51,7 +52,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelList() {
 			size = body.Size
 		}
 	}
-	modelList, total, err := models.SnmpModelList(page, size, muid)
+	modelList, total, err := service.SnmpModelList(page, size, muid)
 	if err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
@@ -68,7 +69,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelAdd() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelAdd(&snmpDevicesDataModel); err != nil {
+	if err := service.SnmpModelAdd(&snmpDevicesDataModel); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -84,7 +85,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelEdit() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelUpdate(&snmpDevicesDataModel); err != nil {
+	if err := service.SnmpModelUpdate(&snmpDevicesDataModel); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -102,14 +103,14 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelDel() {
 		_ = json.Unmarshal(snmpDeviceModelController.Ctx.Input.RequestBody, &body)
 		if body.ID > 0 {
 			snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": body.ID}
-			if err := models.SnmpModelDel(body.ID); err != nil {
+			if err := service.SnmpModelDel(body.ID); err != nil {
 				snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 			}
 			snmpDeviceModelController.ServeJSON()
 			return
 		}
 	}
-	if err := models.SnmpModelDel(deviceID); err != nil {
+	if err := service.SnmpModelDel(deviceID); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -126,7 +127,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelGet() {
 		}
 		_ = json.Unmarshal(snmpDeviceModelController.Ctx.Input.RequestBody, &body)
 		if body.ID > 0 {
-			modelValue, err := models.SnmpModelGet(body.ID)
+			modelValue, err := service.SnmpModelGet(body.ID)
 			if err != nil {
 				snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 			} else {
@@ -136,7 +137,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelGet() {
 			return
 		}
 	}
-	currentModelValue, err := models.SnmpModelGet(deviceID)
+	currentModelValue, err := service.SnmpModelGet(deviceID)
 	if err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
@@ -175,7 +176,7 @@ func itoa64(count int64) string {
 func (dLT645DeviceModelController *DLT645DeviceModelController) ModelList() {
 	page, _ := dLT645DeviceModelController.GetInt("page", 1)
 	size, _ := dLT645DeviceModelController.GetInt("size", 20)
-	modelList, total, err := models.DLT645NodeList(page, size, dLT645DeviceModelController.GetString("muid"))
+	modelList, total, err := service.DLT645NodeList(page, size, dLT645DeviceModelController.GetString("muid"))
 	if err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
@@ -192,7 +193,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelAdd() {
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.DLT645NodeAdd(&dlt645DevicesDataModel); err != nil {
+	if err := service.DLT645NodeAdd(&dlt645DevicesDataModel); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -208,7 +209,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelEdit() {
 		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.DLT645NodeEdit(&dlt645DevicesDataModel); err != nil {
+	if err := service.DLT645NodeEdit(&dlt645DevicesDataModel); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -218,7 +219,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelEdit() {
 }
 
 func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDel() {
-	if err := models.DLT645NodeDel(dLT645DeviceModelController.GetString("id")); err != nil {
+	if err := service.DLT645NodeDel(dLT645DeviceModelController.GetString("id")); err != nil {
 		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		dLT645DeviceModelController.ServeJSON()
 		return
@@ -232,7 +233,7 @@ func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDel() {
 func (cJT188DeviceModelController *CJT188DeviceModelController) ModelList() {
 	page, _ := cJT188DeviceModelController.GetInt("page", 1)
 	size, _ := cJT188DeviceModelController.GetInt("size", 20)
-	modelList, total, err := models.CJT188NodeList(page, size, cJT188DeviceModelController.GetString("muid"))
+	modelList, total, err := service.CJT188NodeList(page, size, cJT188DeviceModelController.GetString("muid"))
 	if err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
@@ -249,7 +250,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelAdd() {
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.CJT188NodeAdd(&cjt188DevicesDataModel); err != nil {
+	if err := service.CJT188NodeAdd(&cjt188DevicesDataModel); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -265,7 +266,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelEdit() {
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.CJT188NodeEdit(&cjt188DevicesDataModel); err != nil {
+	if err := service.CJT188NodeEdit(&cjt188DevicesDataModel); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -275,7 +276,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelEdit() {
 }
 
 func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDel() {
-	if err := models.CJT188NodeDel(cJT188DeviceModelController.GetString("id")); err != nil {
+	if err := service.CJT188NodeDel(cJT188DeviceModelController.GetString("id")); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -289,7 +290,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDel() {
 func (iEC104ModelController *IEC104ModelController) ModelList() {
 	page, _ := iEC104ModelController.GetInt("page", 1)
 	size, _ := iEC104ModelController.GetInt("size", 20)
-	modelList, total, err := models.IEC104NodeList(page, size, iEC104ModelController.GetString("muid"))
+	modelList, total, err := service.IEC104NodeList(page, size, iEC104ModelController.GetString("muid"))
 	if err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
@@ -306,7 +307,7 @@ func (iEC104ModelController *IEC104ModelController) ModelAdd() {
 		iEC104ModelController.ServeJSON()
 		return
 	}
-	if err := models.IEC104NodeAdd(&iec104DevicesDataModel); err != nil {
+	if err := service.IEC104NodeAdd(&iec104DevicesDataModel); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -322,7 +323,7 @@ func (iEC104ModelController *IEC104ModelController) ModelEdit() {
 		iEC104ModelController.ServeJSON()
 		return
 	}
-	if err := models.IEC104NodeEdit(&iec104DevicesDataModel); err != nil {
+	if err := service.IEC104NodeEdit(&iec104DevicesDataModel); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -332,7 +333,7 @@ func (iEC104ModelController *IEC104ModelController) ModelEdit() {
 }
 
 func (iEC104ModelController *IEC104ModelController) ModelDel() {
-	if err := models.IEC104NodeDel(iEC104ModelController.GetString("id")); err != nil {
+	if err := service.IEC104NodeDel(iEC104ModelController.GetString("id")); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -346,7 +347,7 @@ func (iEC104ModelController *IEC104ModelController) ModelDel() {
 func (oPCUAController *OPCUAController) ModelList() {
 	page, _ := oPCUAController.GetInt("page", 1)
 	size, _ := oPCUAController.GetInt("size", 20)
-	modelList, total, err := models.OpcuaModelList(page, size, oPCUAController.GetString("muid"))
+	modelList, total, err := service.OpcuaModelList(page, size, oPCUAController.GetString("muid"))
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
@@ -363,7 +364,7 @@ func (oPCUAController *OPCUAController) ModelAdd() {
 		oPCUAController.ServeJSON()
 		return
 	}
-	if err := models.OpcuaModelAdd(&opcuaDevicesDataModel); err != nil {
+	if err := service.OpcuaModelAdd(&opcuaDevicesDataModel); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -379,7 +380,7 @@ func (oPCUAController *OPCUAController) ModelEdit() {
 		oPCUAController.ServeJSON()
 		return
 	}
-	if err := models.OpcuaModelUpdate(&opcuaDevicesDataModel); err != nil {
+	if err := service.OpcuaModelUpdate(&opcuaDevicesDataModel); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -389,7 +390,7 @@ func (oPCUAController *OPCUAController) ModelEdit() {
 }
 
 func (oPCUAController *OPCUAController) ModelDel() {
-	if err := models.OpcuaModelDel(oPCUAController.GetString("id")); err != nil {
+	if err := service.OpcuaModelDel(oPCUAController.GetString("id")); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -403,7 +404,7 @@ func (oPCUAController *OPCUAController) ModelDel() {
 func (iEC61850Controller *IEC61850Controller) ModelList() {
 	page, _ := iEC61850Controller.GetInt("page", 1)
 	size, _ := iEC61850Controller.GetInt("size", 20)
-	modelList, total, err := models.IEC61850ModelList(page, size, iEC61850Controller.GetString("muid"), iEC61850Controller.GetString("keyword"))
+	modelList, total, err := service.IEC61850ModelList(page, size, iEC61850Controller.GetString("muid"), iEC61850Controller.GetString("keyword"))
 	if err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
@@ -420,7 +421,7 @@ func (iEC61850Controller *IEC61850Controller) ModelAdd() {
 		iEC61850Controller.ServeJSON()
 		return
 	}
-	if err := models.IEC61850ModelAdd(&iec61850DevicesDataModel); err != nil {
+	if err := service.IEC61850ModelAdd(&iec61850DevicesDataModel); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -436,7 +437,7 @@ func (iEC61850Controller *IEC61850Controller) ModelEdit() {
 		iEC61850Controller.ServeJSON()
 		return
 	}
-	if err := models.IEC61850ModelUpdate(&iec61850DevicesDataModel); err != nil {
+	if err := service.IEC61850ModelUpdate(&iec61850DevicesDataModel); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -446,7 +447,7 @@ func (iEC61850Controller *IEC61850Controller) ModelEdit() {
 }
 
 func (iEC61850Controller *IEC61850Controller) ModelDel() {
-	if err := models.IEC61850ModelDel(iEC61850Controller.GetString("id")); err != nil {
+	if err := service.IEC61850ModelDel(iEC61850Controller.GetString("id")); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -460,7 +461,7 @@ func (iEC61850Controller *IEC61850Controller) ModelDel() {
 func (mqttController *MqttController) ModelList() {
 	page, _ := mqttController.GetInt("page", 1)
 	size, _ := mqttController.GetInt("size", 20)
-	modelList, total, err := models.MqttModelList(page, size, mqttController.GetString("muid"))
+	modelList, total, err := service.MqttModelList(page, size, mqttController.GetString("muid"))
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		mqttController.ServeJSON()
@@ -477,7 +478,7 @@ func (mqttController *MqttController) ModelAdd() {
 		mqttController.ServeJSON()
 		return
 	}
-	if err := models.MqttModelAdd(&mqttDevicesDataModel); err != nil {
+	if err := service.MqttModelAdd(&mqttDevicesDataModel); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -493,7 +494,7 @@ func (mqttController *MqttController) ModelEdit() {
 		mqttController.ServeJSON()
 		return
 	}
-	if err := models.MqttModelUpdate(&mqttDevicesDataModel); err != nil {
+	if err := service.MqttModelUpdate(&mqttDevicesDataModel); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -503,7 +504,7 @@ func (mqttController *MqttController) ModelEdit() {
 }
 
 func (mqttController *MqttController) ModelDel() {
-	if err := models.MqttModelDel(mqttController.GetString("id")); err != nil {
+	if err := service.MqttModelDel(mqttController.GetString("id")); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -517,7 +518,7 @@ func (mqttController *MqttController) ModelDel() {
 func (hJ212Controller *HJ212Controller) ModelList() {
 	page, _ := hJ212Controller.GetInt("page", 1)
 	size, _ := hJ212Controller.GetInt("size", 20)
-	modelList, total, err := models.HJ212ModelList(page, size, hJ212Controller.GetString("muid"))
+	modelList, total, err := service.HJ212ModelList(page, size, hJ212Controller.GetString("muid"))
 	if err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
@@ -534,7 +535,7 @@ func (hJ212Controller *HJ212Controller) ModelAdd() {
 		hJ212Controller.ServeJSON()
 		return
 	}
-	if err := models.HJ212ModelAdd(&hj212DevicesDataModel); err != nil {
+	if err := service.HJ212ModelAdd(&hj212DevicesDataModel); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -550,7 +551,7 @@ func (hJ212Controller *HJ212Controller) ModelEdit() {
 		hJ212Controller.ServeJSON()
 		return
 	}
-	if err := models.HJ212ModelUpdate(&hj212DevicesDataModel); err != nil {
+	if err := service.HJ212ModelUpdate(&hj212DevicesDataModel); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -560,7 +561,7 @@ func (hJ212Controller *HJ212Controller) ModelEdit() {
 }
 
 func (hJ212Controller *HJ212Controller) ModelDel() {
-	if err := models.HJ212ModelDel(hJ212Controller.GetString("id")); err != nil {
+	if err := service.HJ212ModelDel(hJ212Controller.GetString("id")); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -574,7 +575,7 @@ func (hJ212Controller *HJ212Controller) ModelDel() {
 func (bacnetController *BacnetController) ModelList() {
 	page, _ := bacnetController.GetInt("page", 1)
 	size, _ := bacnetController.GetInt("size", 20)
-	modelList, total, err := models.BACnetModelList(page, size, bacnetController.GetString("muid"))
+	modelList, total, err := service.BACnetModelList(page, size, bacnetController.GetString("muid"))
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		bacnetController.ServeJSON()
@@ -591,7 +592,7 @@ func (bacnetController *BacnetController) ModelAdd() {
 		bacnetController.ServeJSON()
 		return
 	}
-	if err := models.BACnetModelAdd(&bacnetDevicesDataModel); err != nil {
+	if err := service.BACnetModelAdd(&bacnetDevicesDataModel); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -607,7 +608,7 @@ func (bacnetController *BacnetController) ModelEdit() {
 		bacnetController.ServeJSON()
 		return
 	}
-	if err := models.BACnetModelUpdate(&bacnetDevicesDataModel); err != nil {
+	if err := service.BACnetModelUpdate(&bacnetDevicesDataModel); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -617,7 +618,7 @@ func (bacnetController *BacnetController) ModelEdit() {
 }
 
 func (bacnetController *BacnetController) ModelDel() {
-	if err := models.BACnetModelDel(bacnetController.GetString("id")); err != nil {
+	if err := service.BACnetModelDel(bacnetController.GetString("id")); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return

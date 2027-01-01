@@ -1,0 +1,98 @@
+{
+  "route": "/DeviceLibraryConfig",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceLibraryConfig",
+  "title": "ISM 组态监控软件 | 设备管理",
+  "capturedAt": "2027-01-01T10:37:57.880Z",
+  "page": {
+    "visibleText": "RootZone\n创建区域\n创建设备\n批量删除\n\t\n序号\n\t\n名称\n\t\n节点类型\n\t\n设备类型\n\t\n状态\n\t\n操作\n\n暂无数据",
+    "controls": {
+      "buttons": [
+        "创建区域",
+        "创建设备",
+        "批量删除"
+      ],
+      "inputs": [
+        {
+          "placeholder": "Search",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [
+        "序号",
+        "名称",
+        "节点类型",
+        "设备类型",
+        "状态",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-layout ant-layout-has-sider",
+      "ant-layout-sider ant-layout-sider-dark",
+      "ant-layout-sider-children",
+      "TreeBox",
+      "ant-input-search ant-input-affix-wrapper",
+      "ant-input",
+      "ant-input-suffix",
+      "anticon anticon-search ant-input-search-icon",
+      "ant-tree ant-tree-directory",
+      "ant-tree-treenode-switcher-close",
+      "ant-tree-switcher ant-tree-switcher_close",
+      "anticon anticon-caret-down ant-tree-switcher-icon",
+      "ant-tree-node-content-wrapper ant-tree-node-content-wrapper-close",
+      "ant-tree-iconEle ant-tree-icon__customize",
+      "anticon anticon-folder",
+      "ant-tree-title",
+      "ant-layout",
+      "ant-layout-content",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-default",
+      "anticon anticon-plus",
+      "ant-btn ant-btn-primary",
+      "ant-btn ant-btn-danger",
+      "anticon anticon-delete",
+      "ant-table-wrapper",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table ant-table-scroll-position-left ant-table-default ant-table-empty",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-selection-col",
+      "ant-table-thead",
+      "ant-table-selection-column ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-selection",
+      "ant-checkbox-wrapper ant-checkbox-wrapper-disabled",
+      "ant-checkbox ant-checkbox-disabled",
+      "ant-checkbox-input",
+      "ant-checkbox-inner",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-break-word",
+      "ant-table-row-cell-break-word ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 283px"
+    }
+  }
+}

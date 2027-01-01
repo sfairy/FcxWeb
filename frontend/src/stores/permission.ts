@@ -9,8 +9,12 @@ import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
 const menuTitles = menuTitlesJson as Record<string, string>;
 const uiRoutes = uiRoutesJson as Array<DynamicRecord>;
 const ROUTE_PATHS: DynamicRecord = {};
+const ROUTE_META: DynamicRecord = {};
 uiRoutes.forEach((entry) => {
-  if (entry.router) ROUTE_PATHS[entry.router as string] = entry.path;
+  if (entry.router) {
+    ROUTE_PATHS[entry.router as string] = entry.path;
+    ROUTE_META[entry.router as string] = entry;
+  }
 });
 
 export const MENU_VARIANTS: Record<string, DynamicValue> = {
@@ -30,18 +34,33 @@ export function resolveVariant(detailInfo?: DynamicRecord, explicit?: string): s
   return "MenuConfig";
 }
 
+function collectInvisibleKeys(nodes: DynamicValue, out: Set<string>): void {
+  if (!Array.isArray(nodes)) return;
+  nodes.forEach((node) => {
+    if (!node || typeof node !== "object") return;
+    const record = node as DynamicRecord;
+    const key = record.router || record.key || record.name;
+    if (record.invisible && typeof key === "string" && key) out.add(key);
+    collectInvisibleKeys(record.children as DynamicValue, out);
+  });
+}
+
 function normalizeMenu(nodes?: DynamicValue, variant?: string): DynamicValue[] {
   if (!Array.isArray(nodes)) return [];
+  const hidden = new Set<string>();
+  if (variant && MENU_VARIANTS[variant]) collectInvisibleKeys(MENU_VARIANTS[variant], hidden);
   return nodes
-    .filter((node) => node && !node.invisible)
+    .filter((node) => node && !node.invisible && !hidden.has(String(node.router || node.key || node.name || "")))
     .map((node) => {
       const key = node.router || node.key || node.name || "";
       const children = normalizeMenu(node.children, variant);
+      const meta = (ROUTE_META[key] as DynamicRecord) || {};
+      const serverName = typeof node.name === "string" && node.name !== key && node.name !== node.router ? node.name : "";
       return {
         key,
-        title: node.title || node.name || menuTitles[key] || key,
-        path: ROUTE_PATHS[key] || node.path || (key ? "/" + key : ""),
-        icon: node.icon || undefined,
+        title: node.title || menuTitles[key] || meta.title || serverName || (node.name as string) || key,
+        path: ROUTE_PATHS[key] || node.path || meta.routePath || (key ? "/" + key : ""),
+        icon: node.icon || meta.icon || undefined,
         variant,
         children
       };

@@ -26,36 +26,28 @@
             <div v-if="openKeys === 'basic'" class="account-basic-setting">
               <a-form ref="basicFormRef" :model="basicForm" layout="vertical">
                 <a-row :gutter="16">
-                  <a-col :xs="24" :md="8">
-                    <div class="avatar-upload-preview">
-                      <img :src="avatarPreview" alt="avatar" style="max-width: 180px; max-height: 180px" />
-                    </div>
-                    <a-upload name="file" :before-upload="beforeUpload" :show-upload-list="false">
-                      <a-button>选择头像</a-button>
-                    </a-upload>
-                  </a-col>
                   <a-col :xs="24" :md="16">
-                    <a-form-item v-if="isAdmin" label="UserName" name="UserName">
-                      <a-input v-model:value="basicForm.UserName" />
+                    <a-form-item v-if="isAdmin" :label="$t('account.settings.basic.UserName')" name="UserName">
+                      <a-input v-model:value="basicForm.UserName" :placeholder="$t('account.settings.basic.UserName-message')" />
                     </a-form-item>
                     <a-form-item :label="$t('account.settings.basic.name')" name="name">
-                      <a-input v-model:value="basicForm.name" />
+                      <a-input v-model:value="basicForm.name" :placeholder="$t('account.settings.basic.name-message')" />
                     </a-form-item>
                     <a-form-item :label="$t('account.settings.basic.job')" name="job">
-                      <a-input v-model:value="basicForm.job" />
+                      <a-input v-model:value="basicForm.job" :placeholder="$t('account.settings.basic.position-message')" />
                     </a-form-item>
                     <a-form-item :label="$t('account.settings.basic.phone')" name="phone">
-                      <a-input v-model:value="basicForm.phone" />
+                      <a-input v-model:value="basicForm.phone" :placeholder="$t('account.settings.basic.phone-message')" />
                     </a-form-item>
                     <a-form-item :label="$t('account.settings.basic.email')" name="email">
-                      <a-input v-model:value="basicForm.email" />
+                      <a-input v-model:value="basicForm.email" :placeholder="$t('account.settings.basic.email-placeholder')" />
                     </a-form-item>
                     <a-form-item :label="$t('account.settings.basic.profile')" name="profile">
-                      <a-textarea v-model:value="basicForm.profile" :rows="3" />
+                      <a-textarea v-model:value="basicForm.profile" :rows="3" :placeholder="$t('account.settings.basic.profile-message')" />
                     </a-form-item>
                     <a-form-item>
                       <a-button type="primary" :loading="saving" @click="saveBasicInfo">
-                        {{ $t('account.settings.basic.save') || '保存' }}
+                        {{ $t('account.settings.basic.UpdateBasicInfo') }}
                       </a-button>
                     </a-form-item>
                   </a-col>
@@ -98,7 +90,7 @@ import { message } from "@/utils/feedback";
 import { useAccountStore } from "@/stores/account";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import * as routes from "@/constants/Routes";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
 import type { DynamicValue } from "@/types/dynamic";

@@ -84,14 +84,7 @@
                               </a-row>
                               <a-row :gutter="16">
                                 <a-col :span="24">
-                                  <a-form-item :name="'TriggerKeepTime'" :rules="[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]" style="margin-bottom: 5px">
-                                    <template #label><span >
-                                      {{ $t('alarm.trigger.TriggerKeepTime') }}
-                                      <a-tooltip :title="$t('alarm.trigger.TriggerKeepTimeTips')">
-                                        <AppIcon name="question-circle-o">
-                                        </AppIcon>
-                                      </a-tooltip>
-                                    </span></template>
+                                  <a-form-item :name="'TriggerKeepTime'" :rules="[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]" style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerKeepTime')" :tooltip="$t('alarm.trigger.TriggerKeepTimeTips')">
                                     <a-input-number v-model:value="form.model['TriggerKeepTime']" style="width: 100%" :min="500" >
                                     </a-input-number>
                                   </a-form-item>
@@ -280,7 +273,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -295,7 +288,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const pagination = __ref(undefined);
@@ -320,19 +313,19 @@ const dataSource = __ref(undefined);
 const conditionExpress = __ref(undefined);
 const selectedRows = __ref(undefined);
 function onTriggerAlarmSwitchChange(itemValue) {
-  __vm.TriggerAlarmSwitchStatus = itemValue;
+  sfcVm.TriggerAlarmSwitchStatus = itemValue;
 }
 function onTriggerLinkageSwitch(currentValue) {
-  __vm.TriggerLinkageSwitchStatus = currentValue;
+  sfcVm.TriggerLinkageSwitchStatus = currentValue;
 }
 function getDeviceDataModel(fieldValue, entryValue) {
   var muidRecord: Record<string, DynamicValue> = {
     muid: entryValue,
-    type: __vm.DeviceType
+    type: sfcVm.DeviceType
   };
-  fieldValue == 1 ? __vm.dataModelList = [] : __vm.dataLinkModelList = [];
-  var componentInstance = __vm;
-  return __vm.messageShowLoad = true, snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response?: DynamicValue) {
+  fieldValue == 1 ? sfcVm.dataModelList = [] : sfcVm.dataLinkModelList = [];
+  var componentInstance = sfcVm;
+  return sfcVm.messageShowLoad = true, snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (response?: DynamicValue) {
     if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
       for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
         resultRecord.id = numericValue.toString();
@@ -345,31 +338,31 @@ function getDeviceDataModel(fieldValue, entryValue) {
   });
 }
 function changeDeviceType(dataValue) {
-  return __vm.DeviceType = dataValue, __vm.dataModelList = [], __vm.supportDeviceModelList = [], __vm.isEdit != 1 && __vm.form.setFieldsValue({
+  return sfcVm.DeviceType = dataValue, sfcVm.dataModelList = [], sfcVm.supportDeviceModelList = [], sfcVm.isEdit != 1 && sfcVm.form.setFieldsValue({
     DeviceModel: "",
     DeviceModelData: ""
-  }), __vm.getModelList(1);
+  }), sfcVm.getModelList(1);
 }
 function changeDeviceModel(optionValue) {
-  return __vm.dataModelList = [], __vm.isEdit != 1 && __vm.form.setFieldsValue({
+  return sfcVm.dataModelList = [], sfcVm.isEdit != 1 && sfcVm.form.setFieldsValue({
     DeviceModelData: ""
-  }), __vm.getDeviceDataModel(1, optionValue);
+  }), sfcVm.getDeviceDataModel(1, optionValue);
 }
 function changeCondition(inputValue) {
-  __vm.conditionExpress = inputValue;
+  sfcVm.conditionExpress = inputValue;
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   monitorApi.supportDevice().then(function (responseSecondary?: DynamicValue) {
     componentInstanceSecondary.supportDeviceList = responseSecondary.data.list;
     componentInstanceSecondary.supportLinkDeviceList = responseSecondary.data.list;
   });
 }
 function getModelList(resultValue) {
-  var componentInstanceTertiary = __vm;
-  resultValue == 1 ? __vm.supportDeviceModelList = [] : (resultValue == 2 || (__vm.supportDeviceModelList = []), __vm.supportLinkDeviceModelList = []);
+  var componentInstanceTertiary = sfcVm;
+  resultValue == 1 ? sfcVm.supportDeviceModelList = [] : (resultValue == 2 || (sfcVm.supportDeviceModelList = []), sfcVm.supportLinkDeviceModelList = []);
   var entityRecord: Record<string, DynamicValue> = {
-    type: __vm.DeviceType
+    type: sfcVm.DeviceType
   };
   return snmpApi.snmpmodellist(entityRecord).then(function (responseTertiary?: DynamicValue) {
     var resultRecordSecondary: DynamicValue = {};
@@ -391,7 +384,7 @@ function deleteRecord(iDValue) {
       ID: parseInt(iDValue.ID),
       name: iDValue.TriggerName
     },
-    componentInstanceQuaternary = __vm;
+    componentInstanceQuaternary = sfcVm;
   alarmApi.alarmTriggerDel(iDRecord).then(function (responseQuaternary?: DynamicValue) {
     responseQuaternary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.ID !== iDValue.ID;
@@ -403,7 +396,7 @@ function deleteRecord(iDValue) {
   });
 }
 function ShowAddTrigger() {
-  __vm.form.setFieldsValue({
+  sfcVm.form.setFieldsValue({
     TriggerAddName: "",
     DeviceType: "",
     DeviceModel: "",
@@ -415,14 +408,14 @@ function ShowAddTrigger() {
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: false
   });
-  __vm.TriggerAlarmSwitchStatus = false;
-  __vm.TriggerLinkageSwitchStatus = false;
-  __vm.visible = true;
-  __vm.isEdit = false;
+  sfcVm.TriggerAlarmSwitchStatus = false;
+  sfcVm.TriggerLinkageSwitchStatus = false;
+  sfcVm.visible = true;
+  sfcVm.isEdit = false;
 }
 function AddTriggerBtn() {
-  var componentInstanceQuinary = __vm;
-  __vm.TriggerAlarmSwitchStatus != 0 || __vm.TriggerLinkageSwitchStatus != 0 ? __vm.form.validateFields(function (selectedValue?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.TriggerAlarmSwitchStatus != 0 || sfcVm.TriggerLinkageSwitchStatus != 0 ? sfcVm.form.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
       var triggerNameRecord: Record<string, DynamicValue> = {
         TriggerName: componentInstanceQuinary.form.getFieldValue("TriggerAddName"),
@@ -446,11 +439,11 @@ function AddTriggerBtn() {
         __message.error(localValue.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(__vm.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : __message.error(sfcVm.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function EditTriggerBtn() {
-  var componentInstanceSenary = __vm;
-  __vm.TriggerAlarmSwitchStatus != 0 || __vm.TriggerLinkageSwitchStatus != 0 ? __vm.form.validateFields(function (cellValue?: DynamicValue) {
+  var componentInstanceSenary = sfcVm;
+  sfcVm.TriggerAlarmSwitchStatus != 0 || sfcVm.TriggerLinkageSwitchStatus != 0 ? sfcVm.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
       var iDRecordSecondary: Record<string, DynamicValue> = {
         ID: parseInt(componentInstanceSenary.editTriggerID),
@@ -473,12 +466,12 @@ function EditTriggerBtn() {
         __message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(__vm.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : __message.error(sfcVm.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function GetTriggerList() {
-  var componentInstanceSeptenary = __vm;
-  __vm.dataSource = [];
-  __vm.messageShowLoad = true;
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.dataSource = [];
+  sfcVm.messageShowLoad = true;
   alarmApi.getAlarmTriggerList().then(function (responseSeptenary?: DynamicValue) {
     componentInstanceSeptenary.messageShowLoad = false;
     responseSeptenary.data.code == 0 && (componentInstanceSeptenary.dataSource = responseSeptenary.data.list);
@@ -488,14 +481,14 @@ function GetTriggerList() {
   });
 }
 function gotoEditTrigger(iDValueSecondary) {
-  var componentInstanceOctonary = __vm;
-  __vm.isEdit = true;
-  __vm.editTriggerID = iDValueSecondary.ID;
-  __vm.ShowRegisterLoading = true;
-  iDValueSecondary.TriggerType == 3 ? (__vm.TriggerAlarmSwitchStatus = true, __vm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 1 ? (__vm.TriggerAlarmSwitchStatus = false, __vm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 2 && (__vm.TriggerLinkageSwitchStatus = false, __vm.TriggerAlarmSwitchStatus = true);
-  __vm.conditionExpress = iDValueSecondary.TriggerCondition;
-  __vm.visible = true;
-  __vm.changeDeviceType(iDValueSecondary.TriggerDeviceType).then(function () {
+  var componentInstanceOctonary = sfcVm;
+  sfcVm.isEdit = true;
+  sfcVm.editTriggerID = iDValueSecondary.ID;
+  sfcVm.ShowRegisterLoading = true;
+  iDValueSecondary.TriggerType == 3 ? (sfcVm.TriggerAlarmSwitchStatus = true, sfcVm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 1 ? (sfcVm.TriggerAlarmSwitchStatus = false, sfcVm.TriggerLinkageSwitchStatus = true) : iDValueSecondary.TriggerType == 2 && (sfcVm.TriggerLinkageSwitchStatus = false, sfcVm.TriggerAlarmSwitchStatus = true);
+  sfcVm.conditionExpress = iDValueSecondary.TriggerCondition;
+  sfcVm.visible = true;
+  sfcVm.changeDeviceType(iDValueSecondary.TriggerDeviceType).then(function () {
     return componentInstanceOctonary.changeDeviceModel(iDValueSecondary.TriggerDeviceModelUuid);
   }).then(function () {
     componentInstanceOctonary.applyEditFormValues(iDValueSecondary);
@@ -504,7 +497,7 @@ function gotoEditTrigger(iDValueSecondary) {
   });
 }
 function applyEditFormValues(triggerNameValue) {
-  __vm.form.setFieldsValue({
+  sfcVm.form.setFieldsValue({
     TriggerAddName: triggerNameValue.TriggerName,
     DeviceType: triggerNameValue.TriggerDeviceType,
     DeviceModel: triggerNameValue.TriggerDeviceModelUuid,
@@ -513,10 +506,10 @@ function applyEditFormValues(triggerNameValue) {
     XValue: triggerNameValue.TriggerXValue,
     TriggerKeepTime: triggerNameValue.TriggerKeepTime.toString()
   });
-  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || __vm.form.setFieldsValue({
+  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || sfcVm.form.setFieldsValue({
     YValue: triggerNameValue.TriggerYValue
   });
-  triggerNameValue.TriggerType == 3 ? __vm.form.setFieldsValue({
+  triggerNameValue.TriggerType == 3 ? sfcVm.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: true,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
@@ -525,26 +518,26 @@ function applyEditFormValues(triggerNameValue) {
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 1 ? __vm.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 1 ? sfcVm.form.setFieldsValue({
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: true,
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 2 && __vm.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 2 && sfcVm.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: false,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
     TriggerAlarmHideText: triggerNameValue.TriggerAlarmHideText,
     AlarmLevel: triggerNameValue.TriggerAlarmLevel.toString()
   });
-  __vm.ShowRegisterLoading = false;
+  sfcVm.ShowRegisterLoading = false;
 }
 function afterVisibleChange(rowValue) {
-  rowValue || (__vm.edit = false);
+  rowValue || (sfcVm.edit = false);
 }
 function onClose() {
-  __vm.visible = false;
+  sfcVm.visible = false;
 }
 function formatDate(fieldValueSecondary) {
   return dateFormat.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
@@ -616,7 +609,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -707,16 +700,16 @@ conditionExpress.value = "";
 selectedRows.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "TriggerAlarmSwitch": false, "TriggerLinkageSwitch": false });
 __onMounted(function () {
-  __vm.getSupportDevice();
+  sfcVm.getSupportDevice();
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && __vm.getSupportDevice();
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && sfcVm.getSupportDevice();
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.dataSource = [];
-  __vm.getModelList(0);
-  __vm.GetTriggerList();
+  sfcVm.dataSource = [];
+  sfcVm.getModelList(0);
+  sfcVm.GetTriggerList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/ModelTrigger.css"></style>

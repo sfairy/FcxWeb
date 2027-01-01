@@ -13,11 +13,29 @@ import (
 
 // roleMenuNode 菜单树节点（conf/MenuConfig.json 与角色 menu_permission 通用结构）
 type roleMenuNode struct {
-	Router   string         `json:"router,omitempty"`
-	Key      string         `json:"key"`
-	Name     string         `json:"name"`
-	Path     string         `json:"path"`
-	Children []roleMenuNode `json:"children"`
+	Router    string         `json:"router,omitempty"`
+	Key       string         `json:"key"`
+	Name      string         `json:"name"`
+	Path      string         `json:"path"`
+	Invisible bool           `json:"invisible,omitempty"`
+	Children  []roleMenuNode `json:"children"`
+}
+
+// loginMenuCatalog renders the menu tree in the demo login response shape:
+// {router, invisible?, children?} with no empty children arrays.
+func loginMenuCatalog(nodes []roleMenuNode) []map[string]interface{} {
+	out := make([]map[string]interface{}, 0, len(nodes))
+	for _, n := range nodes {
+		item := map[string]interface{}{"router": n.Router}
+		if n.Invisible {
+			item["invisible"] = true
+		}
+		if len(n.Children) > 0 {
+			item["children"] = loginMenuCatalog(n.Children)
+		}
+		out = append(out, item)
+	}
+	return out
 }
 
 // normalizeRoleMenu 将 conf/MenuConfig.json 的 {router,children} 结构规范化为

@@ -1,0 +1,69 @@
+{
+  "route": "/CustomReportDesigner/1",
+  "url": "http://demo.ismctl.cn:8081/#/CustomReportDesigner/1",
+  "title": "ISM 组态监控软件 | 报表设计器内容",
+  "capturedAt": "2027-01-01T10:37:29.511Z",
+  "page": {
+    "visibleText": "未命名报表\nhistory · 草稿\n文件\n插入\n数据\n运行\nAI 提示词\n保存\n预览\n发布\nhistory\n字段函数\n数据字段 0\n\n暂无字段\n\n工作表\n正在加载设计器\n属性\n图表报表参数条件格式运行页面\n报表名称\n当前状态\n草稿\n报表描述\n所属分组\n未分组\n报表加载失败",
+    "controls": {
+      "buttons": [
+        "文件",
+        "插入",
+        "数据",
+        "运行",
+        "AI 提示词",
+        "保存",
+        "预览",
+        "发布"
+      ],
+      "inputs": [
+        {
+          "placeholder": "搜索字段",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "textarea",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "报表名称",
+        "报表名称",
+        "当前状态",
+        "当前状态",
+        "报表描述",
+        "报表描述",
+        "所属分组",
+        "所属分组"
+      ],
+      "tableHeaders": [],
+      "tabs": [
+        "字段",
+        "函数",
+        "图表",
+        "报表",
+        "参数",
+        "条件格式",
+        "运行",
+        "页面"
+      ],
+      "selects": [],
+      "emptyText": [
+        "暂无字段"
+      ]
+    },
+    "keyDomClasses": [],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgba(0, 0, 0, 0.25) | rgb(19, 194, 194) | 13px | 5px | 32px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 30px"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 // Package controllers —— ISMServer 逆向还原（ProjectHistory.go）。
 // 项目历史数据导出/还原辅助：关系表历史收集与主记录写入。
+// 数据访问全部委托 service/repository，控制器仅保留流程编排。
 package controllers
 
 import (
@@ -7,6 +8,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/service"
 )
 
 // projectHistoryTableList 参与项目历史导出的关系表清单
@@ -19,21 +21,7 @@ var projectHistoryTableList = []string{
 
 // projectHistoryTables 返回当前数据库中实际存在的项目历史导出表清单。
 func projectHistoryTables() []string {
-	db := models.EnsureDB()
-	if db == nil {
-		return append([]string(nil), projectHistoryTableList...)
-	}
-	migrator := db.Migrator()
-	tables := make([]string, 0, len(projectHistoryTableList))
-	for _, table := range projectHistoryTableList {
-		if migrator.HasTable(table) {
-			tables = append(tables, table)
-		}
-	}
-	if len(tables) == 0 {
-		return append([]string(nil), projectHistoryTableList...)
-	}
-	return tables
+	return service.ProjectHistoryTables(projectHistoryTableList)
 }
 
 // projectHistoryTableName 返回项目历史数据表名（按表名生成快照表名）
@@ -53,15 +41,14 @@ func collectProjectHistoryData(projectUuid string) ([]string, int) {
 	errs := make([]string, 0)
 	total := 0
 	for _, table := range projectHistoryTables() {
-		historyRows := loadProjectPackageRows(table, projectUuid)
+		historyRows := service.LoadProjectRows(table, projectUuid)
 		if len(historyRows) == 0 {
 			continue
 		}
 		snapshot := projectHistoryTableName(table)
-		db := models.EnsureDB()
 		for _, historyRow := range historyRows {
 			historyRow["project_uuid"] = projectUuid
-			if err := db.Table(snapshot).Create(&historyRow).Error; err != nil {
+			if err := service.InsertTableRow(snapshot, historyRow); err != nil {
 				appendProjectHistoryExportError(&errs, snapshot, err)
 				continue
 			}
@@ -74,10 +61,8 @@ func collectProjectHistoryData(projectUuid string) ([]string, int) {
 // collectRelationalProjectHistory 收集关系型历史：仅导出含 project_uuid 列的表行数统计
 func collectRelationalProjectHistory(projectUuid string) map[string]int {
 	stats := make(map[string]int)
-	db := models.EnsureDB()
 	for _, table := range projectHistoryTables() {
-		var count int64
-		db.Table(table).Where("project_uuid = ? AND deleted_at IS NULL", projectUuid).Count(&count)
+		count := service.CountRowsWhere(table, "project_uuid = ? AND deleted_at IS NULL", projectUuid)
 		if count > 0 {
 			stats[table] = int(count)
 		}
@@ -95,23 +80,20 @@ func insertMainProjectHistory(projectUuid, operator string, tables int, queryRow
 		UserName:    operator,
 		ProjectUuid: projectUuid,
 	}
-	_ = models.WriteJournalModel(systemJournal)
+	_ = service.WriteJournalModel(systemJournal)
 }
 
 // restoreExternalProjectHistory 从外部快照表还原项目历史数据到业务表
 func restoreExternalProjectHistory(projectUuid string) ([]string, error) {
 	errs := make([]string, 0)
-	db := models.EnsureDB()
 	for _, table := range projectHistoryTables() {
 		snapshot := projectHistoryTableName(table)
-		var exists int64
-		db.Raw("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?", snapshot).Scan(&exists)
-		if exists == 0 {
+		if !service.TableExists(snapshot) {
 			continue
 		}
-		historyRows := loadProjectPackageRows(snapshot, projectUuid)
+		historyRows := service.LoadProjectRows(snapshot, projectUuid)
 		for _, historyRow := range historyRows {
-			if err := db.Table(table).Create(&historyRow).Error; err != nil {
+			if err := service.InsertTableRow(table, historyRow); err != nil {
 				appendProjectHistoryExportError(&errs, table, err)
 			}
 		}

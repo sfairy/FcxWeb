@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataAdd() {
 		return
 	}
 	cjt188DevicesDataModel.ID = 0
-	if err := cjt188DevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&cjt188DevicesDataModel); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataDel() {
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindCjt188DevicesDataModelByID(deviceID)
+	delValue, err := service.FindCjt188DevicesDataModelByID(deviceID)
 	if err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataEdit() 
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindCjt188DevicesDataModelByID(cJT188DeviceModelController.GetString("id"))
+	old, err := service.FindCjt188DevicesDataModelByID(cJT188DeviceModelController.GetString("id"))
 	if err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
 	}
 	cjt188DevicesDataModel.ID = old.ID
-	if err := cjt188DevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&cjt188DevicesDataModel); err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataList() 
 	if previousTextValue := cJT188DeviceModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListCjt188DevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListCjt188DevicesDataModel(page, size, filters)
 	if err != nil {
 		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		cJT188DeviceModelController.ServeJSON()

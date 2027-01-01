@@ -284,7 +284,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -307,7 +307,7 @@ const CustomReportExternalControls = CustomReportExternalControlsComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_univerPreviewContainer = __ref(null);
 const __ref_univerPreviewOverlay = __ref(null);
 const report = __ref(undefined);
@@ -343,27 +343,27 @@ const queryDialogSnapshot = __ref(undefined);
 const query = __ref(undefined);
 const parameters = __ref(undefined);
 const queryDirty = __computed(function() {
-return __vm.dataLoaded && __vm.resultSignature !== JSON.stringify([__vm.query, __vm.parameters]);
+return sfcVm.dataLoaded && sfcVm.resultSignature !== JSON.stringify([sfcVm.query, sfcVm.parameters]);
 });
 const canOutput = __computed(function() {
-return __vm.dataLoaded && !__vm.loading && !__vm.queryError && !__vm.queryDirty && !__vm.exporting;
+return sfcVm.dataLoaded && !sfcVm.loading && !sfcVm.queryError && !sfcVm.queryDirty && !sfcVm.exporting;
 });
 const queryStatus = __computed(function() {
-if (__vm.loading) return __vm.$t("customReport.previewQuerying");
-if (__vm.queryError) return __vm.$t("customReport.previewQueryFailed");
-if (!__vm.dataLoaded) return __vm.$t("customReport.previewNotQueried");
-var selectedValueCandidate = __vm.queryTruncated ? __vm.$t("customReport.previewLoadedPartial") : __vm.$t("customReport.previewLoadedComplete"),
-  derivedList = "".concat(selectedValueCandidate, "：").concat(__vm.tableRows.length, " ").concat(__vm.$t("customReport.previewRows"));
-return __vm.sourceRows > __vm.tableRows.length && (derivedList += "，".concat(__vm.$t("customReport.previewFromSource"), " ").concat(__vm.sourceRows, " ").concat(__vm.$t("customReport.previewRecords"))), derivedList;
+if (sfcVm.loading) return sfcVm.$t("customReport.previewQuerying");
+if (sfcVm.queryError) return sfcVm.$t("customReport.previewQueryFailed");
+if (!sfcVm.dataLoaded) return sfcVm.$t("customReport.previewNotQueried");
+var selectedValueCandidate = sfcVm.queryTruncated ? sfcVm.$t("customReport.previewLoadedPartial") : sfcVm.$t("customReport.previewLoadedComplete"),
+  derivedList = "".concat(selectedValueCandidate, "：").concat(sfcVm.tableRows.length, " ").concat(sfcVm.$t("customReport.previewRows"));
+return sfcVm.sourceRows > sfcVm.tableRows.length && (derivedList += "，".concat(sfcVm.$t("customReport.previewFromSource"), " ").concat(sfcVm.sourceRows, " ").concat(sfcVm.$t("customReport.previewRecords"))), derivedList;
 });
 const numericFields = __computed(function() {
-return __vm.fields.filter(function (entryItemSenary?: DynamicValue) {
+return sfcVm.fields.filter(function (entryItemSenary?: DynamicValue) {
   return ["number", "numeric", "integer", "float"].includes(String(entryItemSenary.type).toLowerCase());
 });
 });
 const parameterDefinitions = __computed(function() {
-var componentInstance = __vm,
-  selectedValueCaptured = __vm.schema.parameters || __vm.schema.parameterDefinitions || [];
+var componentInstance = sfcVm,
+  selectedValueCaptured = sfcVm.schema.parameters || sfcVm.schema.parameterDefinitions || [];
 return Array.isArray(selectedValueCaptured) ? selectedValueCaptured.filter(function (entryItemSeptenary?: DynamicValue) {
   return entryItemSeptenary && entryItemSeptenary.name;
 }).map(function (entryItemOctonary?: DynamicValue) {
@@ -384,56 +384,56 @@ return Array.isArray(selectedValueCaptured) ? selectedValueCaptured.filter(funct
 }) : [];
 });
 const fields = __computed(function() {
-return Array.isArray(__vm.schema.datasetFields) ? __vm.schema.datasetFields : __vm.fieldCatalog.length ? __vm.fieldCatalog : __vm.schema.bindings && __vm.schema.bindings.fields || [];
+return Array.isArray(sfcVm.schema.datasetFields) ? sfcVm.schema.datasetFields : sfcVm.fieldCatalog.length ? sfcVm.fieldCatalog : sfcVm.schema.bindings && sfcVm.schema.bindings.fields || [];
 });
 const isBandSchema = __computed(function() {
-return Number(__vm.schema.version) >= 2 && !(!__vm.schema.bands || !__vm.schema.bands.detail);
+return Number(sfcVm.schema.version) >= 2 && !(!sfcVm.schema.bands || !sfcVm.schema.bands.detail);
 });
 const isUniverSchema = __computed(function() {
-return "univer" === __vm.schema.editor && !!__vm.schema.workbook;
+return "univer" === sfcVm.schema.editor && !!sfcVm.schema.workbook;
 });
 const publishedMode = __computed(function() {
-return "published" === __vm.$route.query.mode;
+return "published" === sfcVm.$route.query.mode;
 });
 const layoutDirty = __computed(function() {
-if (!__vm.runtimeLayoutSnapshot || !__vm.runtimeLayoutBaseline) return false;
+if (!sfcVm.runtimeLayoutSnapshot || !sfcVm.runtimeLayoutBaseline) return false;
 try {
-  return JSON.stringify(__vm.runtimeLayoutSnapshot) !== __vm.runtimeLayoutBaseline;
+  return JSON.stringify(sfcVm.runtimeLayoutSnapshot) !== sfcVm.runtimeLayoutBaseline;
 } catch (currentValueSecondary: DynamicValue) {
   return true;
 }
 });
 const isExternalDataset = __computed(function() {
-return String(__vm.dataset || "").startsWith("external:");
+return String(sfcVm.dataset || "").startsWith("external:");
 });
 const header = __computed(function() {
 return mergeRecords(mergeRecords({}, {
   title: "",
   subtitle: ""
-}), __vm.schema.bands && __vm.schema.bands.pageHeader || {});
+}), sfcVm.schema.bands && sfcVm.schema.bands.pageHeader || {});
 });
 const footer = __computed(function() {
 return mergeRecords(mergeRecords({}, {
   text: ""
-}), __vm.schema.bands && __vm.schema.bands.pageFooter || {});
+}), sfcVm.schema.bands && sfcVm.schema.bands.pageFooter || {});
 });
 const detailColumns = __computed(function() {
-return __vm.isBandSchema && ((__vm.schema.bands || {}).detail || {}).columns || [];
+return sfcVm.isBandSchema && ((sfcVm.schema.bands || {}).detail || {}).columns || [];
 });
 const staticCells = __computed(function() {
-return (__vm.schema.cells || []).filter(function (entryItemDenary?: DynamicValue) {
+return (sfcVm.schema.cells || []).filter(function (entryItemDenary?: DynamicValue) {
   return "field" !== entryItemDenary.type;
 });
 });
 const sheetStyle = __computed(function() {
-var selectedValueCombined = __vm.schema.page || {};
+var selectedValueCombined = sfcVm.schema.page || {};
 return {
   gridTemplateColumns: "repeat(".concat(selectedValueCombined.columns || 12, ", ").concat(selectedValueCombined.colWidth || 120, "px)"),
   gridTemplateRows: "repeat(".concat(selectedValueCombined.rows || 22, ", ").concat(selectedValueCombined.rowHeight || 28, "px)")
 };
 });
 const legacyColumns = __computed(function() {
-return (__vm.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicValue) {
+return (sfcVm.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicValue) {
   return "field" === entryItemAuxiliary.type && entryItemAuxiliary.field;
 }).sort(function (leftItem?: DynamicValue, leftItemSecondary?: DynamicValue) {
   return leftItem.col - leftItemSecondary.col;
@@ -446,53 +446,53 @@ return (__vm.schema.cells || []).filter(function (entryItemAuxiliary?: DynamicVa
 });
 });
 const univerPreview = __computed(function() {
-return __vm.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(__vm.runtimeSchema(), __vm.tableRows) : {
+return sfcVm.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(sfcVm.runtimeSchema(), sfcVm.tableRows) : {
   rows: [],
   columnCount: 0
 };
 });
 const exportMatrix = __computed(function() {
-var componentInstanceSecondary = __vm;
-return __vm.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(__vm.runtimeSchema(), __vm.tableRows) : __vm.isBandSchema ? [[__vm.header.title || __vm.report.name || ""], __vm.detailColumns.map(function (entryItemBackup?: DynamicValue) {
+var componentInstanceSecondary = sfcVm;
+return sfcVm.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(sfcVm.runtimeSchema(), sfcVm.tableRows) : sfcVm.isBandSchema ? [[sfcVm.header.title || sfcVm.report.name || ""], sfcVm.detailColumns.map(function (entryItemBackup?: DynamicValue) {
   return entryItemBackup.label || entryItemBackup.field;
-})].concat(toArray(__vm.tableRows.map(function (entryItemCached?: DynamicValue) {
+})].concat(toArray(sfcVm.tableRows.map(function (entryItemCached?: DynamicValue) {
   return componentInstanceSecondary.detailColumns.map(function (entryItemCandidate?: DynamicValue) {
     return entryItemCached[entryItemCandidate.field];
   });
-}))) : [[__vm.report.name || ""], __vm.legacyColumns.map(function (entryItemCaptured?: DynamicValue) {
+}))) : [[sfcVm.report.name || ""], sfcVm.legacyColumns.map(function (entryItemCaptured?: DynamicValue) {
   return entryItemCaptured.title;
-})].concat(toArray(__vm.tableRows.map(function (entryItemCombined?: DynamicValue) {
+})].concat(toArray(sfcVm.tableRows.map(function (entryItemCombined?: DynamicValue) {
   return componentInstanceSecondary.legacyColumns.map(function (entryItemCompact?: DynamicValue) {
     return entryItemCombined[entryItemCompact.dataIndex];
   });
 })));
 });
 function loadReport() {
-return reportruntimeserviceMod.loadReport.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.loadReport.apply(sfcVm, arguments as DynamicValue);
 }
 function normaliseParameterOptions(mapValue) {
-return reportqueryMod.normaliseParameterOptions.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.normaliseParameterOptions.apply(sfcVm, arguments as DynamicValue);
 }
 function initialiseParameters(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportqueryMod.initialiseParameters.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.initialiseParameters.apply(sfcVm, arguments as DynamicValue);
 }
 function parameterizedQuery() {
-return reportqueryMod.parameterizedQuery.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.parameterizedQuery.apply(sfcVm, arguments as DynamicValue);
 }
 function openQueryDialog() {
-return reportqueryMod.openQueryDialog.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.openQueryDialog.apply(sfcVm, arguments as DynamicValue);
 }
 function cancelQueryDialog() {
-return reportqueryMod.cancelQueryDialog.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.cancelQueryDialog.apply(sfcVm, arguments as DynamicValue);
 }
 function applyQueryDialog() {
-return reportqueryMod.applyQueryDialog.apply(__vm, arguments as DynamicValue);
+return reportqueryMod.applyQueryDialog.apply(sfcVm, arguments as DynamicValue);
 }
 function destroyUniverPreview() {
-return reportruntimeserviceMod.destroyUniverPreview.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.destroyUniverPreview.apply(sfcVm, arguments as DynamicValue);
 }
 function mountUniverPreview() {
-return reportruntimeserviceMod.mountUniverPreview.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.mountUniverPreview.apply(sfcVm, arguments as DynamicValue);
 }
 function cellStyle(colValue) {
 return {
@@ -506,12 +506,12 @@ return {
 };
 }
 function renderCell(recordItem) {
-return "formula" === recordItem.type ? __vm.evaluate(recordItem.expression) : recordItem.text || "";
+return "formula" === recordItem.type ? sfcVm.evaluate(recordItem.expression) : recordItem.text || "";
 }
 function evaluate(fieldValueSenary) {
-var componentInstanceSeptenary = __vm;
-return fieldValueSenary ? formulaParser.evaluateFormulaExpression(fieldValueSenary, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(__vm.tableRows, Number(__vm.schema.bindings && __vm.schema.bindings.detailRow) || 2, {
-  identityFields: [(__vm.schema.datasetOptions || {}).externalDataColumn]
+var componentInstanceSeptenary = sfcVm;
+return fieldValueSenary ? formulaParser.evaluateFormulaExpression(fieldValueSenary, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(sfcVm.tableRows, Number(sfcVm.schema.bindings && sfcVm.schema.bindings.detailRow) || 2, {
+  identityFields: [(sfcVm.schema.datasetOptions || {}).externalDataColumn]
 })), {}, {
   getName: function (fieldValueSeptenary?: DynamicValue) {
     var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(fieldValueSeptenary || ""));
@@ -533,51 +533,51 @@ function formatValue(toLocaleStringValue) {
 return null == toLocaleStringValue || "" === toLocaleStringValue ? "-" : "object" === typeOfValue(toLocaleStringValue) ? toLocaleStringValue instanceof Date ? toLocaleStringValue.toLocaleString() : JSON.stringify(toLocaleStringValue) : String(toLocaleStringValue);
 }
 function toggleRuntimeEditing() {
-return reportruntimeserviceMod.toggleRuntimeEditing.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.toggleRuntimeEditing.apply(sfcVm, arguments as DynamicValue);
 }
 function captureRuntimeLayout() {
-return reportruntimeserviceMod.captureRuntimeLayout.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.captureRuntimeLayout.apply(sfcVm, arguments as DynamicValue);
 }
 function saveRuntimeLayout() {
-return reportruntimeserviceMod.saveRuntimeLayout.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.saveRuntimeLayout.apply(sfcVm, arguments as DynamicValue);
 }
 function handleExportMenu(recordData) {
-return reportexportMod.handleExportMenu.apply(__vm, arguments as DynamicValue);
+return reportexportMod.handleExportMenu.apply(sfcVm, arguments as DynamicValue);
 }
 function runtimeSchema() {
-if (!__vm.isUniverSchema) return mergeRecords(mergeRecords({}, __vm.schema), {}, {
-  parameterValues: mergeRecords({}, __vm.parameters)
+if (!sfcVm.isUniverSchema) return mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
+  parameterValues: mergeRecords({}, sfcVm.parameters)
 });
-var selectedValueContextual = __vm.univerPreviewEditor && "function" == typeof __vm.univerPreviewEditor.getWorkbook ? __vm.univerPreviewEditor.getWorkbook() : null,
-  selectedValueCurrent = selectedValueContextual && "function" == typeof selectedValueContextual.save ? selectedValueContextual.save() : __vm.runtimeWorkbook;
-return selectedValueCurrent ? mergeRecords(mergeRecords({}, __vm.schema), {}, {
-  parameterValues: mergeRecords({}, __vm.parameters),
+var selectedValueContextual = sfcVm.univerPreviewEditor && "function" == typeof sfcVm.univerPreviewEditor.getWorkbook ? sfcVm.univerPreviewEditor.getWorkbook() : null,
+  selectedValueCurrent = selectedValueContextual && "function" == typeof selectedValueContextual.save ? selectedValueContextual.save() : sfcVm.runtimeWorkbook;
+return selectedValueCurrent ? mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
+  parameterValues: mergeRecords({}, sfcVm.parameters),
   workbook: selectedValueCurrent,
   previewExpanded: true
-}) : mergeRecords(mergeRecords({}, __vm.schema), {}, {
-  parameterValues: mergeRecords({}, __vm.parameters)
+}) : mergeRecords(mergeRecords({}, sfcVm.schema), {}, {
+  parameterValues: mergeRecords({}, sfcVm.parameters)
 });
 }
 function loadData() {
-return reportruntimeserviceMod.loadData.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.loadData.apply(sfcVm, arguments as DynamicValue);
 }
 function scheduleRefresh() {
-return reportruntimeserviceMod.scheduleRefresh.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.scheduleRefresh.apply(sfcVm, arguments as DynamicValue);
 }
 function clearRefreshTimer() {
-return reportruntimeserviceMod.clearRefreshTimer.apply(__vm, arguments as DynamicValue);
+return reportruntimeserviceMod.clearRefreshTimer.apply(sfcVm, arguments as DynamicValue);
 }
 function downloadText(fieldValueOctonary, fieldValueNonary, fieldValueDenary) {
-return reportexportMod.downloadText.apply(__vm, arguments as DynamicValue);
+return reportexportMod.downloadText.apply(sfcVm, arguments as DynamicValue);
 }
 function exportMatrixForText() {
-return reportexportMod.exportMatrixForText.apply(__vm, arguments as DynamicValue);
+return reportexportMod.exportMatrixForText.apply(sfcVm, arguments as DynamicValue);
 }
 function exportReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportexportMod.exportReport.apply(__vm, arguments as DynamicValue);
+return reportexportMod.exportReport.apply(sfcVm, arguments as DynamicValue);
 }
 function printReport(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-return reportexportMod.printReport.apply(__vm, arguments as DynamicValue);
+return reportexportMod.printReport.apply(sfcVm, arguments as DynamicValue);
 }
 const __state: Record<string, DynamicValue> = {
   get report() { return report.value; },
@@ -692,7 +692,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "univerPreviewContainer": __ref_univerPreviewContainer, "univerPreviewOverlay": __ref_univerPreviewOverlay };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
 const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -759,24 +759,24 @@ query.value = ({
   sampleIntervalSeconds: 0
 });
 parameters.value = ({});
-__watch(() => __getPath(__vm, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-__vm.loadReport();
+__watch(() => __getPath(sfcVm, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+sfcVm.loadReport();
 });
-__watch(() => __getPath(__vm, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-__vm.loadReport();
+__watch(() => __getPath(sfcVm, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+sfcVm.loadReport();
 });
 __onMounted(function() {
-__vm.loadReport();
+sfcVm.loadReport();
 });
 __onActivated(function() {
-__vm.reportLoaded && __vm.loadReport();
+sfcVm.reportLoaded && sfcVm.loadReport();
 });
 __onBeforeUnmount(function() {
-__vm.reportLoadGeneration += 1;
-__vm.dataGeneration += 1;
-__vm.clearRefreshTimer();
-__vm.destroyUniverPreview();
+sfcVm.reportLoadGeneration += 1;
+sfcVm.dataGeneration += 1;
+sfcVm.clearRefreshTimer();
+sfcVm.destroyUniverPreview();
 });
-defineExpose(__vm);
+defineExpose(sfcVm);
 </script>
 <style src="@/styles/views/reporting/CustomReportPreview.css"></style>

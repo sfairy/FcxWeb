@@ -166,7 +166,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -386,37 +386,37 @@ var delayRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const components = __ref(undefined);
 const selected = __ref(undefined);
 const keyword = __ref(undefined);
 const standaloneHelp = __computed(function () {
-  return __vm.$route && "FlowDesignerHelp" === __vm.$route.name;
+  return sfcVm.$route && "FlowDesignerHelp" === sfcVm.$route.name;
 });
 const fieldColumns = __computed(function () {
   return [{
-    title: __vm.$t("FlowHelp.fieldName"),
+    title: sfcVm.$t("FlowHelp.fieldName"),
     dataIndex: "name",
     width: 180
   }, {
-    title: __vm.$t("FlowHelp.fieldDescription"),
+    title: sfcVm.$t("FlowHelp.fieldDescription"),
     dataIndex: "label",
     scopedSlots: {
       customRender: "label"
     }
   }, {
-    title: __vm.$t("FlowHelp.fieldType"),
+    title: sfcVm.$t("FlowHelp.fieldType"),
     dataIndex: "type",
     width: 150
   }, {
-    title: __vm.$t("FlowHelp.fieldRequired"),
+    title: sfcVm.$t("FlowHelp.fieldRequired"),
     dataIndex: "required",
     width: 80,
     scopedSlots: {
       customRender: "required"
     }
   }, {
-    title: __vm.$t("FlowHelp.fieldDefault"),
+    title: sfcVm.$t("FlowHelp.fieldDefault"),
     dataIndex: "defaultValue",
     width: 160,
     scopedSlots: {
@@ -426,29 +426,29 @@ const fieldColumns = __computed(function () {
 });
 const outputColumns = __computed(function () {
   return [{
-    title: __vm.$t("FlowHelp.outputField"),
+    title: sfcVm.$t("FlowHelp.outputField"),
     dataIndex: "name",
     width: 250
   }, {
-    title: __vm.$t("FlowHelp.outputType"),
+    title: sfcVm.$t("FlowHelp.outputType"),
     dataIndex: "type",
     width: 160
   }, {
-    title: __vm.$t("FlowHelp.outputDescription"),
+    title: sfcVm.$t("FlowHelp.outputDescription"),
     dataIndex: "description"
   }];
 });
 const componentGuide = __computed(function () {
-  return __vm.guideFor(__vm.selected);
+  return sfcVm.guideFor(sfcVm.selected);
 });
 const aggregateOutputExample = __computed(function () {
   return JSON.stringify(deviceUuidRecord, null, 2);
 });
 const groups = __computed(function () {
-  var componentInstance = __vm,
-    normalizedText = __vm.keyword.trim().toLowerCase(),
+  var componentInstance = sfcVm,
+    normalizedText = sfcVm.keyword.trim().toLowerCase(),
     resultRecord: Record<string, DynamicValue> = {};
-  return __vm.components.filter(function (entryItem?: DynamicValue) {
+  return sfcVm.components.filter(function (entryItem?: DynamicValue) {
     return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
   }).forEach(function (entryItemSecondary?: DynamicValue) {
     (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
@@ -460,35 +460,35 @@ const groups = __computed(function () {
   });
 });
 function closeHelp() {
-  __vm.standaloneHelp && window.opener && !window.opener.closed ? window.close() : __vm.standaloneHelp ? __vm.$router.push({
+  sfcVm.standaloneHelp && window.opener && !window.opener.closed ? window.close() : sfcVm.standaloneHelp ? sfcVm.$router.push({
     name: "FlowManager"
-  }) : __vm.$router.back();
+  }) : sfcVm.$router.back();
 }
 function componentName(recordItemSecondary) {
   var getEndpointLabelValue = endpointLabels.getEndpointLabel(__getLocale(), recordItemSecondary.type);
   if (getEndpointLabelValue) return getEndpointLabelValue;
   if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItemSecondary.labelCn, recordItemSecondary.label);
   var derivedList = "FlowManager.components.".concat(recordItemSecondary.type),
-    $tValue = __vm.$t(derivedList);
+    $tValue = sfcVm.$t(derivedList);
   return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
 }
 function componentDescription(descValue) {
-  var docForValue = __vm.docFor(descValue);
-  return __vm.plainHelpText("US" === __getLocale() && descValue.desc || docForValue.usage);
+  var docForValue = sfcVm.docFor(descValue);
+  return sfcVm.plainHelpText("US" === __getLocale() && descValue.desc || docForValue.usage);
 }
 function fieldText(recordData, itemValue) {
-  var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(__getLocale(), __vm.selected && __vm.selected.type, recordData, itemValue);
-  if (localizeEndpointMessageValue) return "desc" === itemValue ? __vm.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
+  var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(__getLocale(), sfcVm.selected && sfcVm.selected.type, recordData, itemValue);
+  if (localizeEndpointMessageValue) return "desc" === itemValue ? sfcVm.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
   var selectedValue = "label" === itemValue ? recordData.labelCn : recordData.descCn;
   if (selectedValue) {
     var localizeEndpointTextValue = endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValue, "label" === itemValue ? recordData.label : recordData.desc);
-    return "desc" === itemValue ? __vm.plainHelpText(localizeEndpointTextValue) : localizeEndpointTextValue;
+    return "desc" === itemValue ? sfcVm.plainHelpText(localizeEndpointTextValue) : localizeEndpointTextValue;
   }
-  return "label" === itemValue ? recordData.label || recordData.name : __vm.plainHelpText(recordData.desc || "");
+  return "label" === itemValue ? recordData.label || recordData.name : sfcVm.plainHelpText(recordData.desc || "");
 }
 function categoryName(currentValue) {
   var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
-    $tValueSecondary = __vm.$t(derivedListSecondary);
+    $tValueSecondary = sfcVm.$t(derivedListSecondary);
   return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
 }
 function categoryColor(fieldValue) {
@@ -511,7 +511,8 @@ function categoryColor(fieldValue) {
 }
 function guideFor(recordItem) {
   if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
-  var selectedValueSecondary = cNRecord[__getLocale()] ? __getLocale() : "US";
+  var guideLocale = String(__getLocale() || "").toLowerCase();
+  var selectedValueSecondary = guideLocale.startsWith("en") ? "US" : guideLocale.includes("hk") || guideLocale.includes("tw") ? "HK" : "CN";
   return mergeRecords(mergeRecords({}, cNRecord[selectedValueSecondary]), {}, {
     relations: itemList.map(function (entryItemQuinary?: DynamicValue) {
       return {
@@ -529,15 +530,15 @@ function guideFor(recordItem) {
   });
 }
 function docFor(recordInfo) {
-  var guideForValue = __vm.guideFor(recordInfo);
+  var guideForValue = sfcVm.guideFor(recordInfo);
   if (guideForValue) return {
     purpose: guideForValue.purpose,
     usage: guideForValue.usage,
     note: guideForValue.note
   };
   var selectedValueTertiary = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
-  return "US" === __getLocale() ? {
-    purpose: __vm.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
+  return String(__getLocale() || "").toLowerCase().startsWith("en") ? {
+    purpose: sfcVm.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
     usage: "Configure the parameters below, then connect the output relation to the next node.",
     note: "Validate the flow with representative input before publishing it."
   } : {
@@ -581,7 +582,7 @@ function displayValue(optionValue) {
   return null == optionValue || "" === optionValue ? "-" : "object" === typeOfValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
 }
 function exampleFor(recordEntry) {
-  if ("ism/dataAggregate" === recordEntry.type) return __vm.aggregateDslExample();
+  if ("ism/dataAggregate" === recordEntry.type) return sfcVm.aggregateDslExample();
   var resultRecordSecondary: DynamicValue = {};
   (recordEntry.fields || []).forEach(function (entryItemSeptenary?: DynamicValue) {
     void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
@@ -594,14 +595,14 @@ function exampleFor(recordEntry) {
   return JSON.stringify({
     ruleChain: {
       id: "".concat(derivedListTertiary, "_example"),
-      name: "".concat(__vm.componentName(recordEntry), " Example"),
+      name: "".concat(sfcVm.componentName(recordEntry), " Example"),
       root: true
     },
     metadata: {
       nodes: [{
         id: derivedListTertiary,
         type: recordEntry.type,
-        name: __vm.componentName(recordEntry),
+        name: sfcVm.componentName(recordEntry),
         debugMode: true,
         configuration: resultRecordSecondary,
         x: 240,
@@ -723,7 +724,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -753,7 +754,7 @@ components.value = [];
 selected.value = null;
 keyword.value = "";
 __onMounted(function () {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -774,7 +775,7 @@ __onMounted(function () {
     }, resolveValue);
   }))();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style>
 .help-page{height:calc(100vh - 122px);min-height:620px;background:#fff;overflow:hidden}.help-page.standalone-help{height:100vh;min-height:560px}.help-header{height:52px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #dfe5ea}.help-header strong{font-size:15px}.help-search{width:320px;margin-left:auto}.help-body{height:calc(100% - 52px);display:grid;grid-template-columns:260px minmax(0,1fr)}.help-nav{overflow-y:auto;border-right:1px solid #dfe5ea;background:#f7f9fb;padding:8px}.nav-title{padding:8px 9px 5px;font-size:12px;font-weight:600;color:#596b78}.nav-item{width:100%;border:0;background:transparent;padding:7px 9px;cursor:pointer;text-align:left}.nav-item.active,.nav-item:hover{background:#e6f7ff;color:#0759a5}.help-detail{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;padding:18px 24px 40px}.detail-title{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;border-bottom:1px solid #e5e9ec;padding-bottom:12px}.detail-title h1{display:inline;margin:0 12px 0 0;font-size:22px}.detail-title code{color:#607d8b}.example-page section,.help-detail section{margin-top:22px}.example-page h2,.help-detail h2{font-size:15px;margin:0 0 9px}.example-page li,.example-page p,.help-detail li,.help-detail p{font-size:13px;line-height:1.8}.muted{color:#6f7f89}.relations{display:-webkit-box;display:-ms-flexbox;display:flex;gap:6px}.example-page pre,.help-detail pre{margin:0;padding:14px;background:#17212b;color:#e8edf1;border-radius:4px;overflow:auto;font-size:12px;line-height:1.6}.example-page{width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(100% - 52px);overflow-y:auto;padding:18px 28px 48px}.example-intro{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;border-bottom:1px solid #e5e9ec;padding-bottom:14px}.example-intro h1{font-size:22px;margin:0 0 6px}.sample-flow{display:grid;grid-template-columns:auto auto auto auto auto auto auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;padding:18px;background:#f7f9fb;border:1px solid #dfe5ea}.sample-flow span{padding:8px 12px;border:1px solid #91b7cf;background:#fff;border-radius:4px}.sample-flow em{grid-column:3/8;font-style:normal;color:#5b6f7d}.example-page .ant-alert{margin-top:8px}.relation-detail{margin:10px 0 0;border-top:1px solid #e5e9ec}.relation-detail>div{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid #e5e9ec;padding:8px 0}.relation-detail dd,.relation-detail dt{margin:0;font-size:13px;line-height:1.7}.relation-detail code{color:#135f52}.flow-route{white-space:pre-wrap}.help-detail h3{margin:18px 0 8px;font-size:13px}.help-detail .ant-table{font-size:12px}.help-detail .ant-table-tbody>tr>td,.help-detail .ant-table-thead>tr>th{padding:8px 10px}
 </style>

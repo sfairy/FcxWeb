@@ -129,7 +129,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -145,7 +145,7 @@ const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_AddForm = __ref(null);
 const __form_ref_EditForm = __ref(null);
 const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
@@ -165,14 +165,14 @@ const dataSource = __ref(undefined);
 const SelectDevice = __ref(undefined);
 const deviceTreeData = __ref(undefined);
 function getMonitorTree() {
-  var componentInstance = __vm;
-  __vm.deviceTreeData = [];
+  var componentInstance = sfcVm;
+  sfcVm.deviceTreeData = [];
   monitorApi.monitorTree().then(function (response?: DynamicValue) {
     response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
   });
 }
 function HandExport(uuidValue) {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
@@ -203,9 +203,9 @@ function HandExport(uuidValue) {
   });
 }
 function AddTemplateAction() {
-  var componentInstanceTertiary = __vm,
-    componentInstanceQuaternary = __vm;
-  __vm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceTertiary = sfcVm,
+    componentInstanceQuaternary = sfcVm;
+  sfcVm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
         Name: componentInstanceTertiary.AddForm.getFieldValue("Name"),
@@ -221,9 +221,9 @@ function AddTemplateAction() {
   });
 }
 function EditTempleteAction() {
-  var componentInstanceQuinary = __vm,
-    componentInstanceSenary = __vm;
-  __vm.EditForm.validateFields(function (entryValue?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm,
+    componentInstanceSenary = sfcVm;
+  sfcVm.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecordSecondary: Record<string, DynamicValue> = {
         uuid: componentInstanceSenary.editUuid,
@@ -242,18 +242,18 @@ function EditTempleteAction() {
   });
 }
 function goToEdit(uuidValueSecondary) {
-  __vm.editUuid = uuidValueSecondary.Uuid;
-  __vm.textAreValue = uuidValueSecondary.Describe;
-  uuidValueSecondary.TimeGe == 0 ? __vm.SelectAlarmData = 7 : __vm.SelectAlarmData = uuidValueSecondary.TimeGe;
-  uuidValueSecondary.Period == 0 ? __vm.SelectPeriod = 3 : __vm.SelectPeriod = uuidValueSecondary.Period;
+  sfcVm.editUuid = uuidValueSecondary.Uuid;
+  sfcVm.textAreValue = uuidValueSecondary.Describe;
+  uuidValueSecondary.TimeGe == 0 ? sfcVm.SelectAlarmData = 7 : sfcVm.SelectAlarmData = uuidValueSecondary.TimeGe;
+  uuidValueSecondary.Period == 0 ? sfcVm.SelectPeriod = 3 : sfcVm.SelectPeriod = uuidValueSecondary.Period;
   try {
-    __vm.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
+    sfcVm.SelectDevice = JSON.parse(uuidValueSecondary.DeviceUuids);
   } catch (localValue: DynamicValue) {
-    __vm.SelectDevice = [];
+    sfcVm.SelectDevice = [];
   }
-  var componentInstanceSeptenary = __vm;
-  __vm.editVisible = true;
-  __message.loading(__vm.$t("monitor.loading"), 0.5);
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.editVisible = true;
+  __message.loading(sfcVm.$t("monitor.loading"), 0.5);
   setTimeout(function () {
     componentInstanceSeptenary.EditForm.setFieldsValue({
       Name: uuidValueSecondary.Name,
@@ -262,7 +262,7 @@ function goToEdit(uuidValueSecondary) {
   }, 200);
 }
 function DelTemplateAction(dataValue) {
-  var componentInstanceOctonary = __vm,
+  var componentInstanceOctonary = sfcVm,
     uuidRecordTertiary: Record<string, DynamicValue> = {
       Uuid: dataValue
     };
@@ -271,9 +271,9 @@ function DelTemplateAction(dataValue) {
   });
 }
 function GetReportTempletes() {
-  var componentInstanceNonary = __vm;
+  var componentInstanceNonary = sfcVm;
   componentInstanceNonary.loading = true;
-  __vm.dataSource = [];
+  sfcVm.dataSource = [];
   reportTemplateApi.getReportTemplete().then(function (responseSenary?: DynamicValue) {
     componentInstanceNonary.loading = false;
     responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceNonary.dataSource = [] : componentInstanceNonary.dataSource = responseSenary.data.list);
@@ -327,7 +327,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -430,8 +430,8 @@ dataSource.value = [];
 SelectDevice.value = [];
 deviceTreeData.value = [];
 __onMounted(function () {
-  __vm.getMonitorTree();
-  __vm.GetReportTempletes();
+  sfcVm.getMonitorTree();
+  sfcVm.GetReportTempletes();
 });
 __onActivated(function () {
 
@@ -439,5 +439,5 @@ __onActivated(function () {
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/reporting/DiyReportTemplate.css"></style>

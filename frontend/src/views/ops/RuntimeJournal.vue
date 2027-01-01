@@ -211,7 +211,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -345,7 +345,7 @@ function resolveValue(replaceValueSecondary?: DynamicValue, fieldValueTertiary?:
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const loading = __ref(undefined);
 const deviceTreeData = __ref(undefined);
 const deviceTreeLoading = __ref(undefined);
@@ -369,8 +369,8 @@ const drawerWidth = __computed(function () {
   return "undefined" != typeof window && window.innerWidth < 680 ? "100%" : 600;
 });
 const moduleList = __computed(function () {
-  var componentInstance = __vm;
-  return __vm.availableModules.map(function (entryItemQuaternary?: DynamicValue) {
+  var componentInstance = sfcVm;
+  return sfcVm.availableModules.map(function (entryItemQuaternary?: DynamicValue) {
     return {
       value: entryItemQuaternary.module,
       label: componentInstance.moduleLabel(entryItemQuaternary.module)
@@ -378,7 +378,7 @@ const moduleList = __computed(function () {
   });
 });
 function loadModules() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValueNonary: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -401,7 +401,7 @@ function loadModules() {
   }))();
 }
 function loadRuntimeLogConfig() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueDenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -429,7 +429,7 @@ function loadRuntimeLogConfig() {
   }))();
 }
 function saveRuntimeLogConfig() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
     var currentValueAuxiliary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -465,7 +465,7 @@ function saveRuntimeLogConfig() {
   }))();
 }
 function loadDeviceTree() {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
     var currentValueAlternate: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -489,10 +489,10 @@ function loadDeviceTree() {
   }))();
 }
 function onDeviceTreeCheck() {
-  __vm.query();
+  sfcVm.query();
 }
 function load() {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSenary() {
     var currentValueBackup: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -531,37 +531,37 @@ function load() {
   }))();
 }
 function query() {
-  __vm.pagination.current = 1;
-  __vm.load();
+  sfcVm.pagination.current = 1;
+  sfcVm.load();
 }
 function queryParams(fieldValueQuaternary, fieldValueQuinary) {
-  var selectedValueSecondary = __vm.filters.timeRange || [];
+  var selectedValueSecondary = sfcVm.filters.timeRange || [];
   return {
     page: fieldValueQuaternary,
     pageSize: fieldValueQuinary,
     startTime: selectedValueSecondary[0] ? selectedValueSecondary[0].format("YYYY-MM-DD HH:mm:ss") : "",
     endTime: selectedValueSecondary[1] ? selectedValueSecondary[1].format("YYYY-MM-DD HH:mm:ss") : "",
-    level: __vm.filters.level,
-    module: __vm.filters.module,
-    deviceUUIDs: __vm.filters.deviceUUIDs || [],
-    status: __vm.filters.status,
-    keyword: __vm.filters.keyword
+    level: sfcVm.filters.level,
+    module: sfcVm.filters.module,
+    deviceUUIDs: sfcVm.filters.deviceUUIDs || [],
+    status: sfcVm.filters.status,
+    keyword: sfcVm.filters.keyword
   };
 }
 function refreshRollingTimeRange() {
-  if (__vm.rollingTimeRange) {
+  if (sfcVm.rollingTimeRange) {
     var resolvedValue = computedValue();
-    __vm.filters.timeRange = [resolvedValue.clone().subtract(24, "hours"), resolvedValue];
+    sfcVm.filters.timeRange = [resolvedValue.clone().subtract(24, "hours"), resolvedValue];
   }
 }
 function markTimeRangeCustom() {
-  __vm.rollingTimeRange = false;
+  sfcVm.rollingTimeRange = false;
 }
 function assertQueryResponse(response) {
   if (!response.data || response.data.code !== 0) throw new Error(response.data && response.data.message);
 }
 function download() {
-  var componentInstanceSeptenary = __vm;
+  var componentInstanceSeptenary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary() {
     var currentValueCached: DynamicValue, currentValueCandidate: DynamicValue, currentValueCaptured: DynamicValue, currentValueCombined: DynamicValue, currentValueCompact: DynamicValue, currentValueComputed: DynamicValue, currentValueContextual: DynamicValue, currentValueCurrent: DynamicValue, currentValueDerived: DynamicValue, currentValueDetailed: DynamicValue, currentValueEffective: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
@@ -641,33 +641,33 @@ function download() {
   }))();
 }
 function handleTableChange(pagination) {
-  __vm.pagination.current = pagination.current;
-  __vm.pagination.pageSize = pagination.pageSize;
-  __vm.load();
+  sfcVm.pagination.current = pagination.current;
+  sfcVm.pagination.pageSize = pagination.pageSize;
+  sfcVm.load();
 }
 function configureAutoRefresh(fieldValueSenary) {
-  var componentInstanceOctonary = __vm;
-  __vm.clearRefreshTimer();
-  fieldValueSenary && (__vm.refreshTimer = window.setInterval(function () {
+  var componentInstanceOctonary = sfcVm;
+  sfcVm.clearRefreshTimer();
+  fieldValueSenary && (sfcVm.refreshTimer = window.setInterval(function () {
     return componentInstanceOctonary.load();
   }, 15000));
 }
 function clearRefreshTimer() {
-  __vm.refreshTimer && (window.clearInterval(__vm.refreshTimer), __vm.refreshTimer = null);
+  sfcVm.refreshTimer && (window.clearInterval(sfcVm.refreshTimer), sfcVm.refreshTimer = null);
 }
 function showDetails(fieldValueSeptenary) {
-  __vm.selected = fieldValueSeptenary;
-  __vm.drawerVisible = true;
+  sfcVm.selected = fieldValueSeptenary;
+  sfcVm.drawerVisible = true;
 }
 function eventMessage(eventCodeValue) {
-  return eventCodeValue && (formattedText(eventCodeValue.eventCode, __vm.eventParams(eventCodeValue), __vm.currentLocale(), eventCodeValue.message) || eventCodeValue.message || eventCodeValue.eventCode) || "";
+  return eventCodeValue && (formattedText(eventCodeValue.eventCode, sfcVm.eventParams(eventCodeValue), sfcVm.currentLocale(), eventCodeValue.message) || eventCodeValue.message || eventCodeValue.eventCode) || "";
 }
 function eventParams(contextJsonValue) {
-  var parseContextValue = __vm.parseContext(contextJsonValue.contextJson);
+  var parseContextValue = sfcVm.parseContext(contextJsonValue.contextJson);
   return parseContextValue && parseContextValue.params || {};
 }
 function currentLocale() {
-  return __vm.$i18n && __getLocale() ? __getLocale() : "undefined" != typeof localStorage && localStorage.getItem("lang") || "CN";
+  return sfcVm.$i18n && __getLocale() ? __getLocale() : "undefined" != typeof localStorage && localStorage.getItem("lang") || "CN";
 }
 function levelLabel(fieldValueOctonary) {
   var eRRORRecord: Record<string, DynamicValue> = {
@@ -676,7 +676,7 @@ function levelLabel(fieldValueOctonary) {
     INFO: "info",
     DEBUG: "debug"
   };
-  return eRRORRecord[fieldValueOctonary] ? __vm.$t("runtimeLog.".concat(eRRORRecord[fieldValueOctonary])) : fieldValueOctonary;
+  return eRRORRecord[fieldValueOctonary] ? sfcVm.$t("runtimeLog.".concat(eRRORRecord[fieldValueOctonary])) : fieldValueOctonary;
 }
 function levelColor(fieldValueNonary) {
   return ({
@@ -687,7 +687,7 @@ function levelColor(fieldValueNonary) {
   } as Record<string, DynamicValue>)[fieldValueNonary] || "default";
 }
 function moduleLabel(fieldValueDenary) {
-  return "flow" === fieldValueDenary || "video" === fieldValueDenary ? __vm.$t("runtimeLog.".concat(fieldValueDenary)) : ({
+  return "flow" === fieldValueDenary || "video" === fieldValueDenary ? sfcVm.$t("runtimeLog.".concat(fieldValueDenary)) : ({
     modbus: "Modbus",
     s7: "S7",
     opcua: "OPCUA",
@@ -705,13 +705,13 @@ function moduleLabel(fieldValueDenary) {
   } as Record<string, DynamicValue>)[fieldValueDenary] || fieldValueDenary;
 }
 function statusLabel(fieldValueAuxiliary) {
-  return "active" === fieldValueAuxiliary ? __vm.$t("runtimeLog.active") : __vm.$t("runtimeLog.resolved");
+  return "active" === fieldValueAuxiliary ? sfcVm.$t("runtimeLog.active") : sfcVm.$t("runtimeLog.resolved");
 }
 function formatTime(fieldValueAlternate) {
   return fieldValueAlternate ? computedValue(fieldValueAlternate).format("YYYY-MM-DD HH:mm:ss") : "-";
 }
 function formatContext(fieldValueBackup) {
-  var parseContextValueSecondary = __vm.parseContext(fieldValueBackup);
+  var parseContextValueSecondary = sfcVm.parseContext(fieldValueBackup);
   return parseContextValueSecondary ? JSON.stringify(parseContextValueSecondary, null, 2) : fieldValueBackup || "-";
 }
 function parseContext(fieldValueCached) {
@@ -793,7 +793,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -855,51 +855,51 @@ pagination.value = {
   pageSizeOptions: ["20", "50", "100"]
 };
 columns.value = [{
-  title: __vm.$t("runtimeLog.lastSeenAt"),
+  title: sfcVm.$t("runtimeLog.lastSeenAt"),
   dataIndex: "lastSeenAt",
   width: 165,
   scopedSlots: {
     customRender: "lastSeenAt"
   }
 }, {
-  title: __vm.$t("runtimeLog.level"),
+  title: sfcVm.$t("runtimeLog.level"),
   dataIndex: "level",
   width: 80,
   scopedSlots: {
     customRender: "level"
   }
 }, {
-  title: __vm.$t("runtimeLog.module"),
+  title: sfcVm.$t("runtimeLog.module"),
   dataIndex: "module",
   width: 90
 }, {
-  title: __vm.$t("runtimeLog.message"),
+  title: sfcVm.$t("runtimeLog.message"),
   dataIndex: "message",
   width: 280,
   scopedSlots: {
     customRender: "message"
   }
 }, {
-  title: __vm.$t("runtimeLog.device"),
+  title: sfcVm.$t("runtimeLog.device"),
   dataIndex: "deviceName",
   width: 250,
   scopedSlots: {
     customRender: "device"
   }
 }, {
-  title: __vm.$t("runtimeLog.occurrenceCount"),
+  title: sfcVm.$t("runtimeLog.occurrenceCount"),
   dataIndex: "occurrenceCount",
   width: 72,
   align: "center"
 }, {
-  title: __vm.$t("runtimeLog.status"),
+  title: sfcVm.$t("runtimeLog.status"),
   dataIndex: "status",
   width: 95,
   scopedSlots: {
     customRender: "status"
   }
 }, {
-  title: __vm.$t("runtimeLog.action"),
+  title: sfcVm.$t("runtimeLog.action"),
   key: "actions",
   width: 70,
   align: "center",
@@ -908,13 +908,13 @@ columns.value = [{
   }
 }];
 __onBeforeUnmount(function () {
-  __vm.clearRefreshTimer();
+  sfcVm.clearRefreshTimer();
 });
 (() => {
-  __vm.loadDeviceTree();
-  __vm.loadModules();
-  __vm.loadRuntimeLogConfig();
-  __vm.load();
+  sfcVm.loadDeviceTree();
+  sfcVm.loadModules();
+  sfcVm.loadRuntimeLogConfig();
+  sfcVm.load();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/RuntimeJournal.css"></style>

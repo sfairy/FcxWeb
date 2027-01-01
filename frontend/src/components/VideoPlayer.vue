@@ -20,7 +20,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -46,7 +46,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_jessibuca = __ref(null);
 const __ref_video = __ref(null);
 const src = __computed(() => __propsDecl["src"]);
@@ -55,69 +55,69 @@ const height = __computed(() => __propsDecl["height"]);
 const player = __ref(undefined);
 const mode = __ref(undefined);
 const resolvedMode = __computed(function () {
-  if (__vm.type) return __vm.type;
-  const lowerSource = (__vm.src || "").toLowerCase();
+  if (sfcVm.type) return sfcVm.type;
+  const lowerSource = (sfcVm.src || "").toLowerCase();
   if (lowerSource.startsWith("ws") || lowerSource.indexOf(".flv") >= 0 && lowerSource.startsWith("ws")) return "ws-flv";
   if (lowerSource.indexOf(".m3u8") >= 0) return "hls";
   if (lowerSource.indexOf(".flv") >= 0) return "flv";
   return "mp4";
 });
 function destroy() {
-  if (__vm.player) {
+  if (sfcVm.player) {
     try {
-      __vm.player.destroy && __vm.player.destroy();
+      sfcVm.player.destroy && sfcVm.player.destroy();
     } catch (caughtError: DynamicValue) {/* ignore */}
-    __vm.player = null;
+    sfcVm.player = null;
   }
 }
 function init() {
-  __vm.destroy();
-  if (!__vm.src) return;
-  const mode = __vm.resolvedMode;
-  __vm.mode = mode === "ws-flv" ? "jessibuca" : mode;
+  sfcVm.destroy();
+  if (!sfcVm.src) return;
+  const mode = sfcVm.resolvedMode;
+  sfcVm.mode = mode === "ws-flv" ? "jessibuca" : mode;
   if (mode === "ws-flv") {
     // 优先使用原项目 static/jessibuca/jessibuca.js 全局对象
-    if (window.Jessibuca && __vm.$refs.jessibuca) {
-      __vm.player = new window.Jessibuca({
-        container: __vm.$refs.jessibuca,
+    if (window.Jessibuca && sfcVm.$refs.jessibuca) {
+      sfcVm.player = new window.Jessibuca({
+        container: sfcVm.$refs.jessibuca,
         videoBuffer: 0.2,
         isResize: true,
         showBandwidth: true,
         decoding: "wasm"
       });
-      __vm.player.play(__vm.src);
+      sfcVm.player.play(sfcVm.src);
     }
     return;
   }
-  const video = __vm.$refs.video;
+  const video = sfcVm.$refs.video;
   if (!video) return;
   if (mode === "flv") {
     import("flv.js").then((loadedModule?: DynamicValue) => {
       if (loadedModule.default && loadedModule.default.isSupported()) {
-        __vm.player = loadedModule.default.createPlayer({
+        sfcVm.player = loadedModule.default.createPlayer({
           type: "flv",
-          url: __vm.src,
+          url: sfcVm.src,
           isLive: true
         });
-        __vm.player.attachMediaElement(video);
-        __vm.player.load();
-        __vm.player.play().catch(() => {});
+        sfcVm.player.attachMediaElement(video);
+        sfcVm.player.load();
+        sfcVm.player.play().catch(() => {});
       }
     });
   } else if (mode === "hls") {
     import("hls.js").then((loadedModuleSecondary?: DynamicValue) => {
       const Hls = loadedModuleSecondary.default;
       if (Hls && Hls.isSupported()) {
-        __vm.player = new Hls();
-        __vm.player.loadSource(__vm.src);
-        __vm.player.attachMedia(video);
+        sfcVm.player = new Hls();
+        sfcVm.player.loadSource(sfcVm.src);
+        sfcVm.player.attachMedia(video);
         video.play().catch(() => {});
       } else {
-        video.src = __vm.src;
+        video.src = sfcVm.src;
       }
     });
   } else {
-    video.src = __vm.src;
+    video.src = sfcVm.src;
     video.play().catch(() => {});
   }
 }
@@ -136,7 +136,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "jessibuca": __ref_jessibuca, "video": __ref_video };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -164,16 +164,16 @@ const __vm: DynamicValue = new Proxy(__state, {
 });
 player.value = null;
 mode.value = "mp4";
-__watch(() => __vm["resolvedMode"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __nextTick(() => __vm.init());
+__watch(() => sfcVm["resolvedMode"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  __nextTick(() => sfcVm.init());
 });
 __onMounted(function () {
-  __nextTick(() => __vm.init());
+  __nextTick(() => sfcVm.init());
 });
 __onBeforeUnmount(function () {
-  __vm.destroy();
+  sfcVm.destroy();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style>
 .video-player { width: 100%; background: #000; border-radius: 2px; overflow: hidden; }
 .video-player__holder,

@@ -1,0 +1,69 @@
+{
+  "route": "/Network/Redundancy",
+  "url": "http://127.0.0.1:8081/Network/Redundancy",
+  "title": "ISM 组态监控软件 | 冗余",
+  "capturedAt": "2027-01-01T11:09:18.038Z",
+  "page": {
+    "visibleText": "刷新\n保存\n模式\n主服务器\n主节点配置\n自动\n切 换\n冗余状态\n当前节点状态:Running\n冗余节点状态:Connected\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "刷新",
+        "保存",
+        "切 换"
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "redundancy-page",
+      "page-actions",
+      "css-1fwhify ant-btn ant-btn-default",
+      "anticon anticon-reload",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "anticon anticon-save",
+      "settings-form",
+      "settings-section",
+      "section-content",
+      "ant-select css-1fwhify ant-select-single ant-select-show-arrow",
+      "ant-select-selector",
+      "ant-select-selection-search",
+      "ant-select-selection-search-input",
+      "ant-select-selection-item",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-suffix",
+      "ant-input-number css-1fwhify",
+      "ant-input-number-handler-wrap",
+      "ant-input-number-handler ant-input-number-handler-up",
+      "anticon anticon-up ant-input-number-handler-up-inner",
+      "ant-input-number-handler ant-input-number-handler-down",
+      "anticon anticon-down ant-input-number-handler-down-inner",
+      "ant-input-number-input-wrap",
+      "ant-input-number-input",
+      "section-content inline-action",
+      "css-1fwhify ant-btn ant-btn-default switch-button",
+      "settings-section status-section",
+      "status-grid",
+      "status-ok",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px"
+    }
+  }
+}

@@ -5,7 +5,6 @@ package controllers
 import (
 	"encoding/csv"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -18,7 +17,6 @@ import (
 	"gopkg.in/ini.v1"
 
 	"fcxweb/backend/internal/config"
-	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/service"
 )
 
@@ -45,15 +43,7 @@ var appFile = func() *ini.File {
 
 // getDbPath 返回当前 SQLite 数据库文件路径（未初始化时回退默认路径）
 func getDbPath() string {
-	if models.DB != nil {
-		if sqlDB, err := models.DB.DB(); err == nil {
-			var pathName string
-			if err := sqlDB.QueryRow("PRAGMA database_list").Scan(new(int), &pathName, new(int)); err == nil && pathName != "" {
-				return pathName
-			}
-		}
-	}
-	return models.DefaultDBPath()
+	return service.CurrentDBPath()
 }
 
 // DbBackUp 备份当前数据库到 data/db/backup
@@ -313,66 +303,13 @@ func (dbOptController *DbOptController) GetTablesList() {
 
 // dbTableNames 读取全部表名（导出 SQL 用）
 func dbTableNames() ([]string, error) {
-	db := models.DB
-	if db == nil {
-		return nil, errors.New("数据库未初始化")
-	}
-	names, err := db.Migrator().GetTables()
-	if err != nil {
-		return nil, err
-	}
-	sort.Strings(names)
-	return names, nil
+	return service.TableNamesSorted()
 }
 
 // DbExport 将全部表数据按 SQLite CSV 转储格式导出到 writer。
 // 表名行形如 `.db,"table_name","col1","col2",...`，其后每行为一条记录（列序与表名行一致）。
 func DbExport(writer *csv.Writer) error {
-	names, err := dbTableNames()
-	if err != nil {
-		return err
-	}
-	for _, exportName := range names {
-		// 列定义取自 sqlite_master.sql 中的列名（gorm Query 不可用，走 Raw SQL）
-		var createSQL string
-		if err := models.DB.Raw(
-			"SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?", exportName,
-		).Scan(&createSQL).Error; err != nil {
-			return fmt.Errorf("读取表 %s 定义失败: %w", exportName, err)
-		}
-		cols := sqliteColumnNames(createSQL)
-		if len(cols) == 0 {
-			continue
-		}
-		if err := writer.Write(append([]string{".db", exportName}, cols...)); err != nil {
-			return err
-		}
-		exportRows, err := models.DB.Raw("SELECT * FROM " + strconv.Quote(exportName)).Rows()
-		if err != nil {
-			return fmt.Errorf("导出表 %s 失败: %w", exportName, err)
-		}
-		for exportRows.Next() {
-			vals := make([]interface{}, len(cols))
-			ptrs := make([]interface{}, len(cols))
-			for i := range vals {
-				ptrs[i] = &vals[i]
-			}
-			if err := exportRows.Scan(ptrs...); err != nil {
-				exportRows.Close()
-				return err
-			}
-			rec := make([]string, len(cols))
-			for i, exportValue := range vals {
-				rec[i] = dbValueToString(exportValue)
-			}
-			if err := writer.Write(rec); err != nil {
-				exportRows.Close()
-				return err
-			}
-		}
-		exportRows.Close()
-	}
-	return nil
+	return service.ExportSQLiteCSV(writer)
 }
 
 // sqliteColumnNames 从建表 SQL 首行提取列名（`.db` CSV 表头行用）

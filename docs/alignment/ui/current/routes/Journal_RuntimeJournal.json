@@ -1,0 +1,131 @@
+{
+  "route": "/Journal/RuntimeJournal",
+  "url": "http://127.0.0.1:8081/Journal/RuntimeJournal",
+  "title": "ISM 组态监控软件 | 运行日志",
+  "capturedAt": "2027-01-01T11:09:17.225Z",
+  "page": {
+    "visibleText": "发生时间\n级别\n全部级别\n模块\n全部模块\n状态\n全部状态\n设备\n选择设备\n关键词\n共 0 条\n未恢复 0\n错误 0\n写入设置\n自动刷新\n下载\n查询\n最近发生\t级别\t模块\t事件\t设备 / 地址\t次数\t状态\t操作\n\n\n暂无数据\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "写入设置",
+        "下载",
+        "查询"
+      ],
+      "inputs": [
+        {
+          "placeholder": "开始日期",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "结束日期",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "搜索事件或设备",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "发生时间",
+        "级别",
+        "模块",
+        "状态",
+        "设备",
+        "关键词"
+      ],
+      "tableHeaders": [
+        "最近发生",
+        "级别",
+        "模块",
+        "事件",
+        "设备 / 地址",
+        "次数",
+        "状态",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [
+        "选择设备"
+      ],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "runtime-log",
+      "query-panel",
+      "ant-row css-1fwhify",
+      "ant-col ant-col-4 css-1fwhify",
+      "filter-item",
+      "ant-picker ant-picker-range css-1fwhify",
+      "ant-picker-input ant-picker-input-active",
+      "ant-picker-range-separator",
+      "ant-picker-separator",
+      "anticon anticon-swap-right",
+      "ant-picker-input",
+      "ant-picker-active-bar",
+      "ant-picker-suffix",
+      "anticon anticon-calendar",
+      "ant-col ant-col-3 css-1fwhify",
+      "ant-select css-1fwhify ant-select-single ant-select-show-arrow",
+      "ant-select-selector",
+      "ant-select-selection-search",
+      "ant-select-selection-search-input",
+      "ant-select-selection-item",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-suffix",
+      "ant-select ant-tree-select css-1fwhify ant-select-multiple ant-select-allow-clear ant-select-show-search",
+      "ant-select-selection-overflow",
+      "ant-select-selection-overflow-item ant-select-selection-overflow-item-suffix",
+      "ant-select-selection-search-mirror",
+      "ant-select-selection-placeholder",
+      "ant-input-affix-wrapper css-1fwhify",
+      "ant-input css-1fwhify",
+      "ant-input-suffix",
+      "ant-input-clear-icon-hidden ant-input-clear-icon",
+      "anticon anticon-close-circle",
+      "query-toolbar",
+      "summary-bar",
+      "summary-divider",
+      "summary-active",
+      "summary-error",
+      "filter-actions",
+      "css-1fwhify ant-btn ant-btn-default",
+      "anticon anticon-setting",
+      "auto-refresh",
+      "ant-switch-small ant-switch css-1fwhify",
+      "ant-switch-handle",
+      "ant-switch-inner",
+      "ant-switch-inner-checked",
+      "ant-switch-inner-unchecked",
+      "css-1fwhify ant-btn ant-btn-default icon-button",
+      "anticon anticon-reload",
+      "anticon anticon-download",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "anticon anticon-search",
+      "ant-table-wrapper runtime-table css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-table ant-table-empty",
+      "ant-table-container",
+      "ant-table-content",
+      "ant-table-thead",
+      "ant-table-cell",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty css-1fwhify ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px"
+    }
+  }
+}

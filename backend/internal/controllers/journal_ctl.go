@@ -3,6 +3,7 @@
 package controllers
 
 import (
+	"fcxweb/backend/internal/service"
 	"time"
 
 	"fcxweb/backend/internal/models"
@@ -19,5 +20,5 @@ func WriteOperationJournal(operator, userName, projectUuid, content, clientInfo 
 		ProjectUuid: projectUuid,
 		ClientInfo:  clientInfo,
 	}
-	_ = models.WriteJournalModel(systemJournal)
+	_ = service.WriteJournalModel(systemJournal)
 }

@@ -1,0 +1,31 @@
+{
+  "route": "/ShareApp/1/1",
+  "url": "http://127.0.0.1:8081/ShareApp/1/1",
+  "title": "Token失效！",
+  "capturedAt": "2027-01-01T11:09:20.333Z",
+  "page": {
+    "visibleText": "Token失效！\nToken失效！",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "beauty-scroll",
+      "ism-pageview share-app-page",
+      "share-app-error",
+      "ant-message css-1fwhify",
+      "ant-message-notice css-1fwhify",
+      "ant-message-notice-content",
+      "ant-message-custom-content ant-message-warning",
+      "anticon anticon-exclamation-circle"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

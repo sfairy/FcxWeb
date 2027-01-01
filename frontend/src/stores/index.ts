@@ -3,7 +3,7 @@ export { usePermissionStore, MENU_VARIANTS, resolveVariant } from "./permission"
 export { useProjectStore } from "./project";
 export { useSettingStore } from "./setting";
 export { useUserStore } from "./user";
-export { createVuexCompatible } from "./vuex-compat";
+export { createPiniaCompat } from "@/composables/usePiniaCompat";
 export type { AccountStore } from "./account";
 export type { PermissionStore } from "./permission";
 export type { ProjectStore } from "./project";

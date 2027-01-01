@@ -76,13 +76,13 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import * as projectApi from "@/api/services/ProjectApi";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import cookie from "js-cookie";
 import * as menuStorage from "@/utils/modules/MenuStorage";
 import type { DynamicValue } from "@/types/dynamic";
@@ -141,7 +141,7 @@ var cNRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const ui = __ref(undefined);
 const projectUuid = __ref(undefined);
 const projectName = __ref(undefined);
@@ -154,10 +154,10 @@ const halfKeys = __ref(undefined);
 const catalogNodes = __ref(undefined);
 const dirty = __ref(undefined);
 const totalNodes = __computed(function () {
-  return __vm.catalogNodes;
+  return sfcVm.catalogNodes;
 });
 function initCurrentProject() {
-  var componentInstance = __vm,
+  var componentInstance = sfcVm,
     selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
     selectedValueSecondary = computedValue.get("ProjectName") || "";
   componentInstance.projectUuid = selectedValue;
@@ -187,10 +187,10 @@ function initCurrentProject() {
   });
 }
 function reload() {
-  __vm.initCurrentProject();
+  sfcVm.initCurrentProject();
 }
 function loadConfig(fieldValueSecondary) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   componentInstanceSecondary.loading = true;
   systemApi.projectMenuGet({
     ProjectUuid: fieldValueSecondary
@@ -213,7 +213,7 @@ function loadConfig(fieldValueSecondary) {
   });
 }
 function buildTree(itemValue, currentValue) {
-  var componentInstanceTertiary = __vm,
+  var componentInstanceTertiary = sfcVm,
     numericValue = 0,
     handleAction = function (fieldValue?: DynamicValue, entryValue?: DynamicValue) {
       return (fieldValue || []).map(function (entryItemQuaternary?: DynamicValue) {
@@ -238,35 +238,35 @@ function menuLabel(dataValue, optionValue) {
   var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
     textValue = "";
   try {
-    textValue = __vm.$t(loadMenuStorageValue);
+    textValue = sfcVm.$t(loadMenuStorageValue);
   } catch (currentValueSecondary: DynamicValue) {
     textValue = "";
   }
   return textValue && textValue !== loadMenuStorageValue ? textValue : optionValue;
 }
 function onCheck(inputValue, halfCheckedKeysValue) {
-  __vm.checkedKeys = inputValue || [];
-  __vm.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
-  __vm.dirty = true;
+  sfcVm.checkedKeys = inputValue || [];
+  sfcVm.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
+  sfcVm.dirty = true;
 }
 function collectLeaves(resultValue, pushValue) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return (resultValue || []).forEach(function (entryItemQuinary?: DynamicValue) {
     entryItemQuinary.children && entryItemQuinary.children.length ? componentInstanceQuaternary.collectLeaves(entryItemQuinary.children, pushValue) : entryItemQuinary.key && pushValue.push(entryItemQuinary.key);
   }), pushValue;
 }
 function selectAll() {
-  __vm.checkedKeys = __vm.collectLeaves(__vm.treeData, []);
-  __vm.halfKeys = [];
-  __vm.dirty = true;
+  sfcVm.checkedKeys = sfcVm.collectLeaves(sfcVm.treeData, []);
+  sfcVm.halfKeys = [];
+  sfcVm.dirty = true;
 }
 function unselectAll() {
-  __vm.checkedKeys = [];
-  __vm.halfKeys = [];
-  __vm.dirty = true;
+  sfcVm.checkedKeys = [];
+  sfcVm.halfKeys = [];
+  sfcVm.dirty = true;
 }
 function clearAll() {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   componentInstanceQuinary.projectUuid && (componentInstanceQuinary.saving = true, systemApi.projectMenuSave({
     ProjectUuid: componentInstanceQuinary.projectUuid,
     Menus: []
@@ -279,7 +279,7 @@ function clearAll() {
   }));
 }
 function save() {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   if (componentInstanceSenary.projectUuid) {
     componentInstanceSenary.saving = true;
     var derivedListSecondary = componentInstanceSenary.checkedKeys.concat(componentInstanceSenary.halfKeys).filter(function (entryItemSenary?: DynamicValue, itemIndex?: DynamicValue, itemIndexSecondary?: DynamicValue) {
@@ -336,7 +336,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -374,9 +374,9 @@ halfKeys.value = [];
 catalogNodes.value = 0;
 dirty.value = false;
 (() => {
-  var normalizedText = (__vm.$store.state.setting.lang || "CN").toUpperCase();
-  __vm.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
-  __vm.initCurrentProject();
+  var normalizedText = (sfcVm.$store.state.setting.lang || "CN").toUpperCase();
+  sfcVm.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
+  sfcVm.initCurrentProject();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/system/MenuManager.css"></style>

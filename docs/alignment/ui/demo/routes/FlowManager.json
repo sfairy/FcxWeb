@@ -1,0 +1,68 @@
+{
+  "route": "/FlowManager",
+  "url": "http://demo.ismctl.cn:8081/#/FlowManager",
+  "title": "ISM 组态监控软件 | 流程编排",
+  "capturedAt": "2027-01-01T10:40:42.074Z",
+  "page": {
+    "visibleText": "新建\n刷新\n流程名称\n\t\n描述\n\t\n版本\n\t\n状态\n\t\n更新时间\n\t\n操作\n\n1\t\t0\t未发布\t2026-12-25 16:52:37\t\n编辑\n设计\n删除",
+    "controls": {
+      "buttons": [
+        "新建",
+        "刷新",
+        "编辑",
+        "设计",
+        "删除"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "流程名称",
+        "描述",
+        "版本",
+        "状态",
+        "更新时间",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "flow-page",
+      "flow-list-page",
+      "flow-list-actions",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn",
+      "anticon anticon-reload",
+      "ant-table-wrapper",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table ant-table-scroll-position-left ant-table-default ant-table-bordered",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-break-word ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-row ant-table-row-level-0",
+      "ant-tag ant-tag-orange",
+      "flow-operation-actions",
+      "ant-btn ant-btn-link",
+      "anticon anticon-edit",
+      "flow-operation-divider",
+      "anticon anticon-branches",
+      "danger-link ant-btn ant-btn-link",
+      "anticon anticon-delete"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 12px | 0px | 43px"
+    }
+  }
+}

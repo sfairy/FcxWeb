@@ -1,0 +1,33 @@
+{
+  "route": "/*",
+  "url": "http://127.0.0.1:8081/*",
+  "title": "ISM 组态监控软件 | 404",
+  "capturedAt": "2027-01-01T11:09:07.346Z",
+  "page": {
+    "visibleText": "404\n抱歉，你访问的页面不存在或仍在开发中\n返回首页\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "返回首页"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "exception-page",
+      "img",
+      "content",
+      "desc",
+      "action",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px"
+    }
+  }
+}

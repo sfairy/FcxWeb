@@ -40,7 +40,7 @@ func (videoController *VideoController) AddLocalCamera() {
 		ProjectUuid: videoController.GetString("project_uuid"),
 		IsUsed:      1,
 	}
-	if err := models.VideoAdd(projectVideoList); err != nil {
+	if err := service.VideoAdd(projectVideoList); err != nil {
 		videoController.videoFail(err)
 		return
 	}
@@ -59,7 +59,7 @@ func (videoController *VideoController) AddRTSPStream() {
 	if projectVideoList.GbCodec == "" {
 		projectVideoList.GbCodec = "h264"
 	}
-	if err := models.VideoAdd(&projectVideoList); err != nil {
+	if err := service.VideoAdd(&projectVideoList); err != nil {
 		videoController.videoFail(err)
 		return
 	}
@@ -97,7 +97,7 @@ func (videoController *VideoController) DelRTSPStream() {
 		videoController.videoFail(err)
 		return
 	}
-	if err := models.VideoDel(streamValue.ID); err != nil {
+	if err := service.VideoDel(streamValue.ID); err != nil {
 		videoController.videoFail(err)
 		return
 	}
@@ -119,7 +119,7 @@ func (videoController *VideoController) EditRTSPStream() {
 	body.ID = old.ID
 	body.Uuid = old.Uuid
 	body.CreatedAt = old.CreatedAt
-	if err := models.VideoUpdate(&body); err != nil {
+	if err := service.VideoUpdate(&body); err != nil {
 		videoController.videoFail(err)
 		return
 	}
@@ -153,7 +153,7 @@ func (videoController *VideoController) GB28181HdlStream() {
 		videoController.videoFail(errors.New("gb_code required"))
 		return
 	}
-	streamList, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
+	streamList, err := service.GetAllVideoList(videoController.GetString("project_uuid"))
 	if err != nil {
 		videoController.videoFail(err)
 		return
@@ -180,7 +180,7 @@ func (videoController *VideoController) GB28181HistoryVideoList() {
 			filters[videoKey] = textValue
 		}
 	}
-	videoList, total, err := models.ListGb28181AlarmEvent(page, size, filters)
+	videoList, total, err := service.ListGb28181AlarmEvent(page, size, filters)
 	if err != nil {
 		videoController.videoFail(err)
 		return
@@ -191,7 +191,7 @@ func (videoController *VideoController) GB28181HistoryVideoList() {
 
 // GetAllRTSPStreamList 查询全部 RTSP 流通道
 func (videoController *VideoController) GetAllRTSPStreamList() {
-	streamList, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
+	streamList, err := service.GetAllVideoList(videoController.GetString("project_uuid"))
 	if err != nil {
 		videoController.videoFail(err)
 		return
@@ -199,9 +199,31 @@ func (videoController *VideoController) GetAllRTSPStreamList() {
 	videoController.videoOK(streamList)
 }
 
+// GetMonibucaVideoList 查询 Monibuca 网关的 GB28181 设备/通道列表。
+// 演示前端 GB28281List 页面调用；外层沿用统一 code/data 信封，内层为 Monibuca 契约。
+func (videoController *VideoController) GetMonibucaVideoList() {
+	requestHost := ""
+	if videoController.Ctx != nil && videoController.Ctx.Request != nil {
+		requestHost = videoController.Ctx.Request.Host
+	}
+	server, dataJSON := service.MonibucaVideoList(requestHost)
+	inner := map[string]interface{}{
+		"code":           0,
+		"MonibucaServer": server,
+		"data":           dataJSON,
+	}
+	videoController.Data["json"] = map[string]interface{}{
+		"code":           0,
+		"msg":            "ok",
+		"MonibucaServer": server,
+		"data":           inner,
+	}
+	_ = videoController.ServeJSON()
+}
+
 // GetGB28181VideoList 查询已启用国标接入的视频通道
 func (videoController *VideoController) GetGB28181VideoList() {
-	videoList, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
+	videoList, err := service.GetAllVideoList(videoController.GetString("project_uuid"))
 	if err != nil {
 		videoController.videoFail(err)
 		return
@@ -254,7 +276,7 @@ func (videoController *VideoController) GetVideoStatus() {
 		videoController.videoOK(map[string]interface{}{"uuid": uuid, "state": cfg.GetVideoState(uuid)})
 		return
 	}
-	videoList, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
+	videoList, err := service.GetAllVideoList(videoController.GetString("project_uuid"))
 	if err != nil {
 		videoController.videoFail(err)
 		return
@@ -330,7 +352,7 @@ func (videoController *VideoController) PtzControl() {
 		HappenTime:   now,
 		ProjectUuid:  videoController.GetString("project_uuid"),
 	}
-	if err := rec.Create(); err != nil {
+	if err := service.CreateRecord(rec); err != nil {
 		videoController.videoFail(err)
 		return
 	}
@@ -354,7 +376,7 @@ func (videoController *VideoController) SetVideoRecord() {
 	if interval, currentVideoError := videoController.GetInt("record_inter", videoValue.RecordInter); currentVideoError == nil {
 		videoValue.RecordInter = interval
 	}
-	if err := models.VideoUpdate(videoValue); err != nil {
+	if err := service.VideoUpdate(videoValue); err != nil {
 		videoController.videoFail(err)
 		return
 	}

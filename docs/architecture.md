@@ -134,3 +134,25 @@ flowchart LR
 2. `scripts/verify.sh` 在临时目录启动 `dist/backend/ismserver`，校验 `http://127.0.0.1:8081/login` 返回前端入口页且包含 `<div id="app">`。
 3. `scripts/sync_native_assets.sh` 从本地只读 `原项目/` 同步 `vendorBin` 与 `yolomodels` 并生成 sha256 清单；`scripts/verify_linux_cgo.sh` 在 Linux 或 Docker 环境中执行 `CGO_ENABLED=1` 构建与协议探针测试。
 4. `legacy/` 仅作只读归档保存旧逆向工具、契约、分析与对拍基线，不参与构建、运行时或新门禁；`原项目/` 仅本地只读参考，不纳入版本控制。
+
+
+## 对齐后分层结构（2027-01-01）
+
+### 前端
+
+- 壳层拆分：`src/layouts/BasicLayout.vue` 组合 `layouts/components/{Sidebar,HeaderBar,SettingDrawer,AssistantWidget,FooterBar}.vue`，使用 Pinia（`permission` / `setting` / `user` / `project`）与纯 Vue 3 Composition API；壳层几何与演示一致（侧边栏 256px、header 50px、内容区 top 109px、白色 body、字号 14px、页脚与智能助手）。
+- 菜单与路由：`src/config/MenuConfig.json` 与演示登录返回的 130 个节点逐项一致（含 `GB28281List` 国标视频）；`src/config/UiRoutes.json` 映射全部演示路由与参数路径；`src/config/RouteMeta.json` 保存图标/权限；`src/config/MenuTitles.json` 对齐演示中英文/中文标签。
+- 视图分层：超过 1000 行的 14 个视图已将 setup 逻辑抽取到 `src/composables/legacy/**/*Logic.ts`，所有视图保持在 1000 行以内。
+- API 出口：所有视图请求经 `src/api/services/ViewApi.ts` 等类型化 service 转发，唯一 axios 实例仍为 `src/api/client.ts`。
+- 旧兼容层已移除：删除 `stores/vuex-compat.ts`，由 Pinia 驱动的 `composables/usePiniaCompat.ts` 承接旧 store 兼容调用；代码中不再存在 `__vm` 标识。
+
+### 后端
+
+- 路由与契约：`internal/routers/routes_table.go` 保持 545 条原项目路由（方法/路径/控制器动作逐条一致），`internal/models` 保留 74 张表映射；ELF 基线缺失符号 0。
+- 分层：controllers 仅做 HTTP 适配，禁止导入 gorm/database/sql 与直接 GORM 查询；业务编排位于 `internal/service`（12 个文件），数据访问位于 `internal/repository`（9 个文件），models 仅保留实体/DTO/表结构。
+- 架构门禁：`internal/tests/architecture_test.go` 强制依赖方向、禁止 controller 直连数据访问与 models 包级业务调用；已纳入 `scripts/verify.sh`。
+
+### 验证
+
+- `scripts/verify.sh` 依次执行零遗漏台账门禁、前端架构/类型/单测、全量构建、启动冒烟与 Playwright 路由/视觉测试。
+- 无法物理验证边界（真实摄像头/RTMP/GB28181 流媒体、GPU/ONNX 推理、硬件编码器）在 `docs/alignment-report.md` 中单列风险、阻塞原因与替代验证证据。

@@ -1,0 +1,69 @@
+{
+  "route": "/FlowDesigner/1",
+  "url": "http://demo.ismctl.cn:8081/#/FlowDesigner/1",
+  "title": "ISM 组态监控软件 | 流程设计器",
+  "capturedAt": "2027-01-01T10:40:35.774Z",
+  "page": {
+    "visibleText": "工具箱\n属性\n校验\n发布\n撤销\n重做\n适应画布\n保存\n取消\n调试\n帮助\n工具箱\n16\n20\n6\n4\n12\n5\n32\n6\n6\n7\n2\n系统数据\n16\n多点数据聚合\nism/dataAggregate\n告警操作\nism/alarmAction\n历史告警读取\nism/historyAlarm\n历史数据读取\nism/historyData\n历史数据统计\nism/historyStats\n派生数据输出\nism/derivedDataOutput\n设备批量输出\nism/deviceBatchOutput\n设备数据输出\nism/deviceOutput\n设备数据输入\nism/deviceInput\n设备状态输入\nism/deviceStatusInput\n时间窗口聚合\nism/windowAggregate\n实时告警输入\nism/realtimeAlarm\n数据变化过滤\nism/changeFilter\n数据超时监测\nism/staleDetector\n数据质量判断\nism/dataQuality\n写入并确认\nism/writeAndConfirm\n流程编排\n流程编排\n属性",
+    "controls": {
+      "buttons": [
+        "工具箱",
+        "属性",
+        "校验",
+        "发布",
+        "撤销",
+        "重做",
+        "适应画布",
+        "保存",
+        "取消",
+        "调试",
+        "帮助",
+        "16",
+        "20",
+        "6",
+        "4",
+        "12",
+        "5",
+        "32",
+        "6",
+        "6",
+        "7",
+        "2",
+        "多点数据聚合\nism/dataAggregate",
+        "告警操作\nism/alarmAction",
+        "历史告警读取\nism/historyAlarm",
+        "历史数据读取\nism/historyData",
+        "历史数据统计\nism/historyStats",
+        "派生数据输出\nism/derivedDataOutput",
+        "设备批量输出\nism/deviceBatchOutput",
+        "设备数据输出\nism/deviceOutput",
+        "设备数据输入\nism/deviceInput",
+        "设备状态输入\nism/deviceStatusInput",
+        "时间窗口聚合\nism/windowAggregate",
+        "实时告警输入\nism/realtimeAlarm",
+        "数据变化过滤\nism/changeFilter",
+        "数据超时监测\nism/staleDetector",
+        "数据质量判断\nism/dataQuality",
+        "写入并确认\nism/writeAndConfirm"
+      ],
+      "inputs": [
+        {
+          "placeholder": "搜索组件",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 12px | 8px | 34px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px"
+    }
+  }
+}

@@ -5,6 +5,7 @@ package controllers
 import (
 	"encoding/json"
 	"encoding/xml"
+	"fcxweb/backend/internal/service"
 	"io"
 	"strings"
 
@@ -25,7 +26,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelDataEdit() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelUpdate(&snmpDevicesDataModel); err != nil {
+	if err := service.SnmpModelUpdate(&snmpDevicesDataModel); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -43,7 +44,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelDeleteMibs() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelMibsDel(muid, mib); err != nil {
+	if err := service.SnmpModelMibsDel(muid, mib); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -55,7 +56,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelDeleteMibs() {
 // ModelGetHistoryMibs 查询历史引用过的 MIB 名称列表
 func (snmpDeviceModelController *SnmpDeviceModelController) ModelGetHistoryMibs() {
 	muid := snmpDeviceModelController.GetString("muid")
-	names, err := models.SnmpModelHistoryMibsGet(muid)
+	names, err := service.SnmpModelHistoryMibsGet(muid)
 	if err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
@@ -68,7 +69,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelGetHistoryMibs(
 // ModelGetMibs 查询某设备模型下的 MIB 条目
 func (snmpDeviceModelController *SnmpDeviceModelController) ModelGetMibs() {
 	muid := snmpDeviceModelController.GetString("muid")
-	mibsList, err := models.SnmpModelMibsGet(muid)
+	mibsList, err := service.SnmpModelMibsGet(muid)
 	if err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
@@ -91,7 +92,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelImport() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelMibSave(snmpDevicesDataModelList); err != nil {
+	if err := service.SnmpModelMibSave(snmpDevicesDataModelList); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -149,7 +150,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelImportXml() {
 		}
 		xmlList = append(xmlList, snmpDevicesDataModel)
 	}
-	if err := models.SnmpModelMibSave(xmlList); err != nil {
+	if err := service.SnmpModelMibSave(xmlList); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return
@@ -171,7 +172,7 @@ func (snmpDeviceModelController *SnmpDeviceModelController) ModelSaveMib() {
 		snmpDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.SnmpModelMibSave(snmpDevicesDataModelList); err != nil {
+	if err := service.SnmpModelMibSave(snmpDevicesDataModelList); err != nil {
 		snmpDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		snmpDeviceModelController.ServeJSON()
 		return

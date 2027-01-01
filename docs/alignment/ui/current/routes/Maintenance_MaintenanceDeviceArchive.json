@@ -1,0 +1,91 @@
+{
+  "route": "/Maintenance/MaintenanceDeviceArchive",
+  "url": "http://127.0.0.1:8081/Maintenance/MaintenanceDeviceArchive",
+  "title": "ISM 组态监控软件 | 设备档案",
+  "capturedAt": "2027-01-01T11:09:17.386Z",
+  "page": {
+    "visibleText": "设备档案\n状态\n新增\n刷新\n启用计划\n0\n待处理报修\n0\n未完成工单\n0\n逾期计划\n0\n设备\t厂商\t型号\t序列号\t状态\t操作\n\n\n暂无数据\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "新增",
+        "刷新"
+      ],
+      "inputs": [
+        {
+          "placeholder": "搜索名称或设备",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [
+        "设备",
+        "厂商",
+        "型号",
+        "序列号",
+        "状态",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [
+        "状态"
+      ],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "ant-card css-1fwhify",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "maintenance-toolbar",
+      "ant-input-group-wrapper ant-input-search css-1fwhify",
+      "ant-input-wrapper ant-input-group css-1fwhify",
+      "ant-input css-1fwhify",
+      "ant-input-group-addon",
+      "css-1fwhify ant-btn ant-btn-default ant-input-search-button ant-btn-icon-only",
+      "anticon anticon-search",
+      "ant-select css-1fwhify ant-select-single ant-select-allow-clear ant-select-show-arrow",
+      "ant-select-selector",
+      "ant-select-selection-search",
+      "ant-select-selection-search-input",
+      "ant-select-selection-placeholder",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-suffix",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "css-1fwhify ant-btn ant-btn-default",
+      "anticon anticon-reload",
+      "maintenance-summary",
+      "maintenance-summary-item",
+      "maintenance-summary-label",
+      "maintenance-summary-value is-active_plans",
+      "maintenance-summary-value is-pending_repairs",
+      "maintenance-summary-value is-open_orders",
+      "maintenance-summary-value is-overdue_plans",
+      "ant-table-wrapper css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-table ant-table-middle",
+      "ant-table-container",
+      "ant-table-content",
+      "ant-table-thead",
+      "ant-table-cell",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty css-1fwhify ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 46px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 452px"
+    }
+  }
+}

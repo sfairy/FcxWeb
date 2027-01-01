@@ -189,7 +189,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -221,7 +221,7 @@ var entityRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const tableRows = __ref(undefined);
@@ -238,25 +238,25 @@ const numericTypes = __ref(undefined);
 const typeLabels = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: __vm.$t("ethernetip.name"),
+    title: sfcVm.$t("ethernetip.name"),
     dataIndex: "name"
   }, {
-    title: __vm.$t("ethernetip.tagName"),
+    title: sfcVm.$t("ethernetip.tagName"),
     dataIndex: "tagName"
   }, {
-    title: __vm.$t("ethernetip.dataType"),
+    title: sfcVm.$t("ethernetip.dataType"),
     dataIndex: "type",
     scopedSlots: {
       customRender: "type"
     }
   }, {
-    title: __vm.$t("ethernetip.auth"),
+    title: sfcVm.$t("ethernetip.auth"),
     dataIndex: "auth",
     scopedSlots: {
       customRender: "auth"
     }
   }, {
-    title: __vm.$t("ethernetip.action"),
+    title: sfcVm.$t("ethernetip.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -270,17 +270,17 @@ function integerOrDefault(trimValue, itemValue) {
   return Number.isInteger(numericValue) ? numericValue : itemValue;
 }
 function typeLabel(fieldValueSecondary) {
-  return __vm.typeLabels[fieldValueSecondary] || fieldValueSecondary;
+  return sfcVm.typeLabels[fieldValueSecondary] || fieldValueSecondary;
 }
 function authName(currentValue) {
-  return __vm.$t(({
+  return sfcVm.$t(({
     ReadOnly: "ethernetip.readOnly",
     ReadWrite: "ethernetip.readWrite",
     WriteOnly: "ethernetip.writeOnly"
   } as Record<string, DynamicValue>)[currentValue] || currentValue);
 }
 function load() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -314,87 +314,87 @@ function load() {
   }))();
 }
 function openNew() {
-  __vm.open();
+  sfcVm.open();
 }
 function openEdit(fieldValue) {
-  __vm.open(fieldValue);
+  sfcVm.open(fieldValue);
 }
 function open(alarmValue) {
-  __vm.editing = Boolean(alarmValue);
-  __vm.errors = {};
-  __vm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  __vm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  sfcVm.editing = Boolean(alarmValue);
+  sfcVm.errors = {};
+  sfcVm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  sfcVm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
   var selectedValue = alarmValue || {};
-  __vm.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
+  sfcVm.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
     name: String(selectedValue.name || ""),
     tagName: String(selectedValue.tagName || ""),
     type: String(selectedValue.type || entityRecord.type).toUpperCase(),
     auth: String(selectedValue.auth || entityRecord.auth),
     unit: String(selectedValue.unit || ""),
     conversionExpression: String(selectedValue.conversionExpression || ""),
-    alarmLevel: __vm.integerOrDefault(selectedValue.alarmLevel, 0),
+    alarmLevel: sfcVm.integerOrDefault(selectedValue.alarmLevel, 0),
     AlarmMessage: String(selectedValue.AlarmMessage || ""),
     AlarmClearMessage: String(selectedValue.AlarmClearMessage || ""),
-    RecordType: __vm.integerOrDefault(selectedValue.RecordType, 0),
-    recordInterval: __vm.integerOrDefault(selectedValue.recordInterval, 0),
+    RecordType: sfcVm.integerOrDefault(selectedValue.RecordType, 0),
+    recordInterval: sfcVm.integerOrDefault(selectedValue.recordInterval, 0),
     RecordDataCharge: String(selectedValue.RecordDataCharge || ""),
     Description: String(selectedValue.Description || "")
   });
-  __vm.visible = true;
+  sfcVm.visible = true;
 }
 function changeDataType(entryValue) {
-  __vm.numericTypes.includes(entryValue) || (__setProperty(__vm.form, "conversionExpression", ""), __deleteProperty(__vm.errors, "conversionExpression"));
+  sfcVm.numericTypes.includes(entryValue) || (__setProperty(sfcVm.form, "conversionExpression", ""), __deleteProperty(sfcVm.errors, "conversionExpression"));
 }
 function close() {
-  __vm.submitting || (__vm.visible = false);
+  sfcVm.submitting || (sfcVm.visible = false);
 }
 function requiredNumber(trimValueSecondary) {
   return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
 }
 function validatePoint(recordData) {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     resultRecord: Record<string, DynamicValue> = {};
-  if (recordData.name || (resultRecord.name = __vm.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = __vm.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem?: DynamicValue) {
+  if (recordData.name || (resultRecord.name = sfcVm.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = sfcVm.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem?: DynamicValue) {
     toArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = componentInstanceSecondary.$t("fins.invalidPoint"));
-  }), __vm.types.includes(recordData.type) || (resultRecord.type = __vm.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = __vm.$t("fins.invalidPoint")), "BIT" === recordData.type) {
+  }), sfcVm.types.includes(recordData.type) || (resultRecord.type = sfcVm.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = sfcVm.$t("fins.invalidPoint")), "BIT" === recordData.type) {
     var matchValue = String(recordData.tagName || "").match(/\.(\d+)$/);
-    (!matchValue || Number(matchValue[1]) > 31) && (resultRecord.tagName = __vm.$t("fins.invalidPoint"));
+    (!matchValue || Number(matchValue[1]) > 31) && (resultRecord.tagName = sfcVm.$t("fins.invalidPoint"));
   }
   var normalizedText = String(recordData.conversionExpression || "").trim();
   if (normalizedText) {
     var matchValueSecondary = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
       selectedValueSecondary = matchValueSecondary ? Number(matchValueSecondary[2]) : NaN;
-    (!__vm.numericTypes.includes(recordData.type) || !matchValueSecondary || !Number.isFinite(selectedValueSecondary) || "/" === matchValueSecondary[1] && selectedValueSecondary === 0 || "*" === matchValueSecondary[1] && selectedValueSecondary === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = __vm.$t("fins.invalidConversion"));
+    (!sfcVm.numericTypes.includes(recordData.type) || !matchValueSecondary || !Number.isFinite(selectedValueSecondary) || "/" === matchValueSecondary[1] && selectedValueSecondary === 0 || "*" === matchValueSecondary[1] && selectedValueSecondary === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = sfcVm.$t("fins.invalidConversion"));
   }
-  if (__vm.alarmStatus && ((!Number.isInteger(recordData.alarmLevel) || recordData.alarmLevel < 0 || recordData.alarmLevel > 4) && (resultRecord.alarmLevel = __vm.$t("fins.invalidPoint")), String(recordData.AlarmMessage || "").trim() || (resultRecord.AlarmMessage = __vm.$t("ethernetip.required"))), __vm.recordStatus && ((!Number.isInteger(recordData.RecordType) || recordData.RecordType < 0 || recordData.RecordType > 3) && (resultRecord.RecordType = __vm.$t("fins.invalidPoint")), (!Number.isInteger(recordData.recordInterval) || recordData.recordInterval < 0 || recordData.RecordType === 1 && recordData.recordInterval < 1) && (resultRecord.recordInterval = __vm.$t("fins.invalidPoint")), [0, 3].includes(recordData.RecordType))) {
+  if (sfcVm.alarmStatus && ((!Number.isInteger(recordData.alarmLevel) || recordData.alarmLevel < 0 || recordData.alarmLevel > 4) && (resultRecord.alarmLevel = sfcVm.$t("fins.invalidPoint")), String(recordData.AlarmMessage || "").trim() || (resultRecord.AlarmMessage = sfcVm.$t("ethernetip.required"))), sfcVm.recordStatus && ((!Number.isInteger(recordData.RecordType) || recordData.RecordType < 0 || recordData.RecordType > 3) && (resultRecord.RecordType = sfcVm.$t("fins.invalidPoint")), (!Number.isInteger(recordData.recordInterval) || recordData.recordInterval < 0 || recordData.RecordType === 1 && recordData.recordInterval < 1) && (resultRecord.recordInterval = sfcVm.$t("fins.invalidPoint")), [0, 3].includes(recordData.RecordType))) {
     var numericValueSecondary = Number(recordData.RecordDataCharge);
-    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValueSecondary) || numericValueSecondary < 0) && (resultRecord.RecordDataCharge = __vm.$t("fins.invalidPoint"));
+    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValueSecondary) || numericValueSecondary < 0) && (resultRecord.RecordDataCharge = sfcVm.$t("fins.invalidPoint"));
   }
-  return __vm.errors = resultRecord, Object.keys(resultRecord).length === 0;
+  return sfcVm.errors = resultRecord, Object.keys(resultRecord).length === 0;
 }
 function buildPayload() {
-  var selectedValueTertiary = __vm.recordStatus ? __vm.requiredNumber(__vm.form.RecordType) : 0;
+  var selectedValueTertiary = sfcVm.recordStatus ? sfcVm.requiredNumber(sfcVm.form.RecordType) : 0;
   return {
-    name: String(__vm.form.name || "").trim(),
-    tagName: String(__vm.form.tagName || "").trim(),
-    muid: __vm.$route.params.uid,
-    type: String(__vm.form.type || "").toUpperCase(),
-    auth: __vm.form.auth,
-    unit: String(__vm.form.unit || "").trim(),
-    conversionExpression: __vm.numericTypes.includes(__vm.form.type) ? String(__vm.form.conversionExpression || "").trim() : "",
-    alarm: __vm.alarmStatus ? 1 : 0,
-    alarmLevel: __vm.alarmStatus ? __vm.requiredNumber(__vm.form.alarmLevel) : 0,
-    AlarmMessage: __vm.alarmStatus ? String(__vm.form.AlarmMessage || "") : "",
-    AlarmClearMessage: __vm.alarmStatus ? String(__vm.form.AlarmClearMessage || "") : "",
-    record: __vm.recordStatus ? 1 : 0,
+    name: String(sfcVm.form.name || "").trim(),
+    tagName: String(sfcVm.form.tagName || "").trim(),
+    muid: sfcVm.$route.params.uid,
+    type: String(sfcVm.form.type || "").toUpperCase(),
+    auth: sfcVm.form.auth,
+    unit: String(sfcVm.form.unit || "").trim(),
+    conversionExpression: sfcVm.numericTypes.includes(sfcVm.form.type) ? String(sfcVm.form.conversionExpression || "").trim() : "",
+    alarm: sfcVm.alarmStatus ? 1 : 0,
+    alarmLevel: sfcVm.alarmStatus ? sfcVm.requiredNumber(sfcVm.form.alarmLevel) : 0,
+    AlarmMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmMessage || "") : "",
+    AlarmClearMessage: sfcVm.alarmStatus ? String(sfcVm.form.AlarmClearMessage || "") : "",
+    record: sfcVm.recordStatus ? 1 : 0,
     RecordType: selectedValueTertiary,
-    recordInterval: __vm.recordStatus && selectedValueTertiary === 1 ? __vm.requiredNumber(__vm.form.recordInterval) : 0,
-    RecordDataCharge: __vm.recordStatus && [0, 3].includes(selectedValueTertiary) ? String(__vm.form.RecordDataCharge || "") : "",
-    Description: String(__vm.form.Description || "")
+    recordInterval: sfcVm.recordStatus && selectedValueTertiary === 1 ? sfcVm.requiredNumber(sfcVm.form.recordInterval) : 0,
+    RecordDataCharge: sfcVm.recordStatus && [0, 3].includes(selectedValueTertiary) ? String(sfcVm.form.RecordDataCharge || "") : "",
+    Description: String(sfcVm.form.Description || "")
   };
 }
 function save() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -442,7 +442,7 @@ function save() {
   }))();
 }
 function remove(dataValue) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueSenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -474,18 +474,18 @@ function remove(dataValue) {
   }))();
 }
 function back() {
-  __vm.$router.push("/DeviceModel/EthernetIPModel");
+  sfcVm.$router.push("/DeviceModel/EthernetIPModel");
 }
 function alarmCharge(optionValue) {
-  __vm.alarmStatus = Number(optionValue) === 1 ? 1 : 0;
-  __deleteProperty(__vm.errors, "alarmLevel");
-  __deleteProperty(__vm.errors, "AlarmMessage");
+  sfcVm.alarmStatus = Number(optionValue) === 1 ? 1 : 0;
+  __deleteProperty(sfcVm.errors, "alarmLevel");
+  __deleteProperty(sfcVm.errors, "AlarmMessage");
 }
 function recordCharge(inputValue) {
-  __vm.recordStatus = Number(inputValue) === 1 ? 1 : 0;
-  __deleteProperty(__vm.errors, "RecordType");
-  __deleteProperty(__vm.errors, "recordInterval");
-  __deleteProperty(__vm.errors, "RecordDataCharge");
+  sfcVm.recordStatus = Number(inputValue) === 1 ? 1 : 0;
+  __deleteProperty(sfcVm.errors, "RecordType");
+  __deleteProperty(sfcVm.errors, "recordInterval");
+  __deleteProperty(sfcVm.errors, "RecordDataCharge");
 }
 const __state: Record<string, DynamicValue> = {
   get tableRows() {return tableRows.value;},
@@ -535,7 +535,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -589,7 +589,7 @@ typeLabels.value = {
   BIT: "BIT (Tag.Bit)"
 };
 (() => {
-  __vm.load();
+  sfcVm.load();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/EthernetIpModelData.css"></style>

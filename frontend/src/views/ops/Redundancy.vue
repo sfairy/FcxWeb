@@ -7,27 +7,27 @@
       <a-button type="primary" icon="save" :loading="saving" @click="saveConfig">
         {{ $t('redundancy.save') }}</a-button>
       </div>
-      <a-form-model class="settings-form" :model="form" :rules="rules" v-bind="formLayout" ref="__ref_form">
+      <a-form class="settings-form" :model="form" :rules="rules" v-bind="formLayout" ref="__ref_form">
         <div class="settings-section">
           <h2>
             {{ $t('redundancy.modeSection') }}</h2>
             <div class="section-content">
-              <a-form-model-item :label="$t('redundancy.mode')" prop="mode">
+              <a-form-item :label="$t('redundancy.mode')" name="mode">
                 <a-select v-model:value="form.mode">
                   <a-select-option value="primary">
                     {{ $t('redundancy.primaryServer') }}</a-select-option>
                     <a-select-option value="backup">
                       {{ $t('redundancy.backupServer') }}</a-select-option>
                     </a-select>
-                  </a-form-model-item>
-                  <a-form-model-item :label="$t('redundancy.failoverTimeout')" prop="failover_timeout_ms">
+                  </a-form-item>
+                  <a-form-item :label="$t('redundancy.failoverTimeout')" name="failover_timeout_ms">
                     <a-input-number :min="1000" :step="1000" v-model:value="form.failover_timeout_ms">
                     </a-input-number>
-                  </a-form-model-item>
-                  <a-form-model-item :label="$t('redundancy.connectionWait')" prop="connection_wait_ms">
+                  </a-form-item>
+                  <a-form-item :label="$t('redundancy.connectionWait')" name="connection_wait_ms">
                     <a-input-number :min="1000" :step="1000" v-model:value="form.connection_wait_ms">
                     </a-input-number>
-                  </a-form-model-item>
+                  </a-form-item>
                 </div>
               </div>
               <template v-if="'primary'===form.mode">
@@ -35,14 +35,14 @@
                   <h2>
                     {{ $t('redundancy.primaryConfig') }}</h2>
                     <div class="section-content inline-action">
-                      <a-form-model-item :label="$t('redundancy.recoveryMode')" prop="recovery_mode">
+                      <a-form-item :label="$t('redundancy.recoveryMode')" name="recovery_mode">
                         <a-select v-model:value="form.recovery_mode">
                           <a-select-option value="auto">
                             {{ $t('redundancy.automatic') }}</a-select-option>
                             <a-select-option value="manual">
                               {{ $t('redundancy.manual') }}</a-select-option>
                             </a-select>
-                          </a-form-model-item>
+                          </a-form-item>
                           <a-button class="switch-button" :disabled="'manual'!==form.recovery_mode" :loading="switching" @click="switchRole">
                             {{ $t('redundancy.switchover') }}</a-button>
                           </div>
@@ -53,34 +53,34 @@
                           <h2>
                             {{ $t('redundancy.backupConfig') }}</h2>
                             <div class="section-content">
-                              <a-form-model-item :label="$t('redundancy.primaryAddress')" prop="primary_address">
+                              <a-form-item :label="$t('redundancy.primaryAddress')" name="primary_address">
                                 <a-input :placeholder="$t('redundancy.addressPlaceholder')" v-model:value="form.primary_address">
                                 </a-input>
-                              </a-form-model-item>
-                              <a-form-model-item :label="$t('redundancy.primaryPort')" prop="primary_port">
+                              </a-form-item>
+                              <a-form-item :label="$t('redundancy.primaryPort')" name="primary_port">
                                 <a-input-number :min="1" :max="65535" v-model:value="form.primary_port">
                                 </a-input-number>
-                              </a-form-model-item>
-                              <a-form-model-item :label="$t('redundancy.heartbeatInterval')" prop="heartbeat_interval_ms">
+                              </a-form-item>
+                              <a-form-item :label="$t('redundancy.heartbeatInterval')" name="heartbeat_interval_ms">
                                 <a-input-number :min="100" :step="100" v-model:value="form.heartbeat_interval_ms">
                                 </a-input-number>
-                              </a-form-model-item>
-                              <a-form-model-item :label="$t('redundancy.heartbeatTimeout')" prop="heartbeat_timeout_ms">
+                              </a-form-item>
+                              <a-form-item :label="$t('redundancy.heartbeatTimeout')" name="heartbeat_timeout_ms">
                                 <a-input-number :min="100" :step="100" v-model:value="form.heartbeat_timeout_ms">
                                 </a-input-number>
-                              </a-form-model-item>
-                              <a-form-model-item :label="$t('redundancy.failureLimit')" prop="heartbeat_failure_limit">
+                              </a-form-item>
+                              <a-form-item :label="$t('redundancy.failureLimit')" name="heartbeat_failure_limit">
                                 <a-input-number :min="1" v-model:value="form.heartbeat_failure_limit">
                                 </a-input-number>
-                              </a-form-model-item>
-                              <a-form-model-item :label="$t('redundancy.httpTimeout')" prop="http_connection_timeout_ms">
+                              </a-form-item>
+                              <a-form-item :label="$t('redundancy.httpTimeout')" name="http_connection_timeout_ms">
                                 <a-input-number :min="100" :step="100" v-model:value="form.http_connection_timeout_ms">
                                 </a-input-number>
-                              </a-form-model-item>
+                              </a-form-item>
                             </div>
                           </div>
                         </template>
-                      </a-form-model>
+                      </a-form>
                       <div class="settings-section status-section">
                         <h2>
                           {{ $t('redundancy.statusSection') }}</h2>
@@ -107,20 +107,20 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "RedundancySettings" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(__vm, arguments as DynamicValue);
+  return aResult.apply(sfcVm, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
   return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -134,7 +134,7 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueQuaternary);
 }));
 function resolveValueSecondary(_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
   return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -148,7 +148,7 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueQuinary);
 }));
 function resolveValueTertiary(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(itemValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -168,7 +168,7 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_form = __ref(null);
 const loading = __ref(undefined);
 const saving = __ref(undefined);
@@ -179,17 +179,17 @@ const status = __ref(undefined);
 const formLayout = __ref(undefined);
 const rules = __ref(undefined);
 function startRefresh() {
-  var componentInstanceSecondary = __vm;
-  null === __vm.refreshTimer && (__vm.loadStatus(), __vm.refreshTimer = window.setInterval(function () {
+  var componentInstanceSecondary = sfcVm;
+  null === sfcVm.refreshTimer && (sfcVm.loadStatus(), sfcVm.refreshTimer = window.setInterval(function () {
     return componentInstanceSecondary.loadStatus(false);
   }, 3000));
 }
 function stopRefresh() {
-  null !== __vm.refreshTimer && (window.clearInterval(__vm.refreshTimer), __vm.refreshTimer = null);
+  null !== sfcVm.refreshTimer && (window.clearInterval(sfcVm.refreshTimer), sfcVm.refreshTimer = null);
 }
 function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
   var localValue = arguments,
-    componentInstanceTertiary = __vm;
+    componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSeptenary() {
     var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -237,8 +237,8 @@ function loadStatus(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, 
   }))();
 }
 function saveConfig(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var componentInstanceQuaternary = __vm;
-  __vm.$refs.form.validate(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm;
+  sfcVm.$refs.form.validate(function (_extraArg1?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
     var resolvedValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(resultValue?: DynamicValue) {
       var currentValueQuaternary: DynamicValue;
       return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -274,12 +274,12 @@ function saveConfig(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, 
       }, resolveValueOctonary, null, [[3, 12, 15, 18]]);
     }));
     return function (selectedValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-      return resolvedValue.apply(__vm, arguments as DynamicValue);
+      return resolvedValue.apply(sfcVm, arguments as DynamicValue);
     };
   }());
 }
 function switchRole() {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueNonary() {
     var currentValueQuinary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
@@ -340,7 +340,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "form": __ref_form };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -417,12 +417,12 @@ function handleAction(_rule: DynamicValue, value: DynamicValue, callback: (error
 rules.value = {
   mode: [{
     required: true,
-    message: __vm.$t("redundancy.modeRequired"),
+    message: sfcVm.$t("redundancy.modeRequired"),
     trigger: "change"
   }],
   primary_address: [{
     required: true,
-    message: __vm.$t("redundancy.addressRequired"),
+    message: sfcVm.$t("redundancy.addressRequired"),
     trigger: "blur"
   }],
   primary_port: [{
@@ -455,20 +455,20 @@ rules.value = {
   }]
 };
 __onActivated(function () {
-  __vm.startRefresh();
+  sfcVm.startRefresh();
 });
 __onBeforeUnmount(function () {
-  __vm.stopRefresh();
+  sfcVm.stopRefresh();
 });
 __onDeactivated(function () {
-  __vm.stopRefresh();
+  sfcVm.stopRefresh();
 });
 __onBeforeRouteLeave(function (dataValue, optionValue, inputValue) {
-  __vm.stopRefresh();
+  sfcVm.stopRefresh();
   inputValue();
 });
 (() => {
-  __vm.startRefresh();
+  sfcVm.startRefresh();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/Redundancy.css"></style>

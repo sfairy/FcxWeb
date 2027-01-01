@@ -5,6 +5,7 @@ package controllers
 import (
 	"encoding/csv"
 	"errors"
+	"fcxweb/backend/internal/service"
 	"fmt"
 	"strconv"
 	"strings"
@@ -104,7 +105,7 @@ func parseFinsImportRow(databaseRow []string, auth, muid string) (*models.FinsDe
 		Address:              finsImportInt(databaseRow, "地址"),
 		Bit:                  finsImportInt(databaseRow, "位"),
 		WordCount:            finsImportInt(databaseRow, "字数"),
-		Uuid:                 models.RandString(16),
+		Uuid:                 service.RandString(16),
 		Auth:                 auth,
 		Type:                 finsImportDataType(databaseRow),
 		Muid:                 muid,

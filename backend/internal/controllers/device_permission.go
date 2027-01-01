@@ -3,10 +3,10 @@
 package controllers
 
 import (
+	"fcxweb/backend/internal/service"
 	"net/http"
 
 	"fcxweb/backend/internal/middleware"
-	"fcxweb/backend/internal/models"
 )
 
 // getRequestDevicePermission 从请求 JWT 声明解析设备权限白名单（管理员返回空表=全部允许）
@@ -15,7 +15,7 @@ func getRequestDevicePermission(request *http.Request) string {
 	if claims == nil || claims.Admin {
 		return ""
 	}
-	role, err := models.FindUserDevicePermission(claims.UUID)
+	role, err := service.FindUserDevicePermission(claims.UUID)
 	if err != nil {
 		return ""
 	}

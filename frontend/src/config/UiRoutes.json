@@ -1,1520 +1,3262 @@
 [
   {
     "router": "root",
-    "title": null,
+    "title": "首页",
     "path": "/root",
+    "routePath": "/",
     "depth": 0,
     "parent": null,
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "dashboard",
-    "title": null,
+    "title": "资源统计",
     "path": "/dashboard",
+    "routePath": "/dashboard",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "dashboard",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataWarehouse",
-    "title": null,
+    "title": "数据仓库",
     "path": "/DataWarehouse",
+    "routePath": "/DataWarehouse",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "container",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DeviceLibraryConfig",
-    "title": null,
+    "title": "设备管理",
     "path": "/DeviceLibraryConfig",
+    "routePath": "/DeviceLibraryConfig",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "hdd",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DeviceModel",
-    "title": null,
+    "title": "数据模型",
     "path": "/DeviceModel",
+    "routePath": "/DeviceModel",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "dropbox",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SnmpModel",
-    "title": null,
+    "title": "SNMP设备",
     "path": "/DeviceModel/SnmpModel",
+    "routePath": "/DeviceModel/SnmpModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SnmpAdd",
-    "title": null,
+    "title": "添加SNMP数据模型",
     "path": "/DeviceModel/SnmpAdd",
+    "routePath": "/DeviceModel/SnmpAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SnmpDetail",
-    "title": null,
+    "title": "SNMP数据模型详情",
     "path": "/DeviceModel/SnmpDetail",
+    "routePath": "/DeviceModel/SnmpDetail/:uid/:tab",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusModel",
-    "title": null,
+    "title": "Modbus设备",
     "path": "/DeviceModel/ModbusModel",
+    "routePath": "/DeviceModel/ModbusModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusAdd",
-    "title": null,
+    "title": "添加modbus数据模型",
     "path": "/DeviceModel/ModbusAdd",
+    "routePath": "/DeviceModel/ModbusAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusRegister",
-    "title": null,
+    "title": "Modbus寄存器配置",
     "path": "/DeviceModel/ModbusRegister",
+    "routePath": "/DeviceModel/ModbusRegister/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusDetail",
-    "title": null,
+    "title": "Modbus模型详情",
     "path": "/DeviceModel/ModbusDetail",
+    "routePath": "/DeviceModel/ModbusDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DLT645Model",
-    "title": null,
+    "title": "DLT645设备",
     "path": "/DeviceModel/DLT645Model",
+    "routePath": "/DeviceModel/DLT645Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DLT645ModelAdd",
-    "title": null,
+    "title": "添加DLT645数据模型",
     "path": "/DeviceModel/DLT645ModelAdd",
+    "routePath": "/DeviceModel/DLT645ModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DLT645ModelData",
-    "title": null,
+    "title": "DLT645数据配置",
     "path": "/DeviceModel/DLT645ModelData",
+    "routePath": "/DeviceModel/DLT645ModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DLT645ModelDetail",
-    "title": null,
+    "title": "DLT645模型详情",
     "path": "/DeviceModel/DLT645ModelDetail",
+    "routePath": "/DeviceModel/DLT645ModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CJT188Model",
-    "title": null,
+    "title": "CJT188仪表",
     "path": "/DeviceModel/CJT188Model",
+    "routePath": "/DeviceModel/CJT188Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CJT188ModelAdd",
-    "title": null,
+    "title": "添加CJT188数据模型",
     "path": "/DeviceModel/CJT188ModelAdd",
+    "routePath": "/DeviceModel/CJT188ModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CJT188ModelData",
-    "title": null,
+    "title": "CJT188数据配置",
     "path": "/DeviceModel/CJT188ModelData",
+    "routePath": "/DeviceModel/CJT188ModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CJT188ModelDetail",
-    "title": null,
+    "title": "CJT188模型详情",
     "path": "/DeviceModel/CJT188ModelDetail",
+    "routePath": "/DeviceModel/CJT188ModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "OPCUAModel",
-    "title": null,
+    "title": "OPCUA设备",
     "path": "/DeviceModel/OPCUAModel",
+    "routePath": "/DeviceModel/OPCUAModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "OpcuaAdd",
-    "title": null,
+    "title": "添加OPCUA数据模型",
     "path": "/DeviceModel/OpcuaAdd",
+    "routePath": "/DeviceModel/OpcuaAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "OpcuaNodeid",
-    "title": null,
+    "title": "OPCUA Nodeid配置",
     "path": "/DeviceModel/OpcuaNodeid",
+    "routePath": "/DeviceModel/OpcuaNodeid/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "OpcuaDetail",
-    "title": null,
+    "title": "OPCUA模型详情",
     "path": "/DeviceModel/OpcuaDetail",
+    "routePath": "/DeviceModel/OpcuaDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MqttModel",
-    "title": null,
+    "title": "MQTT设备",
     "path": "/DeviceModel/MqttModel",
+    "routePath": "/DeviceModel/MqttModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MqttAdd",
-    "title": null,
+    "title": "添加MQTT数据模型",
     "path": "/DeviceModel/MqttAdd",
+    "routePath": "/DeviceModel/MqttAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MqttNodeid",
-    "title": null,
+    "title": "MQTT配置",
     "path": "/DeviceModel/MqttNodeid",
+    "routePath": "/DeviceModel/MqttNodeid/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MqttDetail",
-    "title": null,
+    "title": "MQTT模型详情",
     "path": "/DeviceModel/MqttDetail",
+    "routePath": "/DeviceModel/MqttDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SiemensS7Model",
-    "title": null,
+    "title": "西门子S7设备",
     "path": "/DeviceModel/SiemensS7Model",
+    "routePath": "/DeviceModel/SiemensS7Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SimS7Add",
-    "title": null,
+    "title": "添加S7模型",
     "path": "/DeviceModel/SimS7Add",
+    "routePath": "/DeviceModel/SimS7Add",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "S7DataList",
-    "title": null,
+    "title": "S7数据配置",
     "path": "/DeviceModel/S7DataList",
+    "routePath": "/DeviceModel/S7DataList/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SimS7Detail",
-    "title": null,
+    "title": "S7模型详细",
     "path": "/DeviceModel/SimS7Detail",
+    "routePath": "/DeviceModel/SimS7Detail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "FinsModel",
-    "title": null,
+    "title": "欧姆龙FINS设备",
     "path": "/DeviceModel/FinsModel",
+    "routePath": "/DeviceModel/FinsModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/FinsModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "FinsModelAdd",
-    "title": null,
+    "title": "添加FINS模型",
     "path": "/DeviceModel/FinsModelAdd",
+    "routePath": "/DeviceModel/FinsModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/FinsModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "FinsModelData",
-    "title": null,
+    "title": "FINS点位配置",
     "path": "/DeviceModel/FinsModelData",
+    "routePath": "/DeviceModel/FinsModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/FinsModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "FinsModelDetail",
-    "title": null,
+    "title": "FINS模型详情",
     "path": "/DeviceModel/FinsModelDetail",
+    "routePath": "/DeviceModel/FinsModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/FinsModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "EthernetIPModel",
-    "title": null,
+    "title": "EtherNet/IP设备",
     "path": "/DeviceModel/EthernetIPModel",
+    "routePath": "/DeviceModel/EthernetIPModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/EthernetIPModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "EthernetIPModelAdd",
-    "title": null,
+    "title": "添加EtherNet/IP模型",
     "path": "/DeviceModel/EthernetIPModelAdd",
+    "routePath": "/DeviceModel/EthernetIPModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/EthernetIPModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "EthernetIPModelData",
-    "title": null,
+    "title": "EtherNet/IP点位配置",
     "path": "/DeviceModel/EthernetIPModelData",
+    "routePath": "/DeviceModel/EthernetIPModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/EthernetIPModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "EthernetIPModelDetail",
-    "title": null,
+    "title": "EtherNet/IP模型详情",
     "path": "/DeviceModel/EthernetIPModelDetail",
+    "routePath": "/DeviceModel/EthernetIPModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/EthernetIPModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "COMLIModel",
-    "title": null,
+    "title": "ABB COMLI设备",
     "path": "/DeviceModel/COMLIModel",
+    "routePath": "/DeviceModel/COMLIModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/COMLIModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "COMLIModelAdd",
-    "title": null,
+    "title": "新增COMLI模型",
     "path": "/DeviceModel/COMLIModelAdd",
+    "routePath": "/DeviceModel/COMLIModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/COMLIModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "COMLIModelData",
-    "title": null,
+    "title": "COMLI点位配置",
     "path": "/DeviceModel/COMLIModelData",
+    "routePath": "/DeviceModel/COMLIModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/COMLIModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "COMLIModelDetail",
-    "title": null,
+    "title": "COMLI模型详情",
     "path": "/DeviceModel/COMLIModelDetail",
+    "routePath": "/DeviceModel/COMLIModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/DeviceModel/COMLIModel",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104Model",
-    "title": null,
+    "title": "IEC104设备",
     "path": "/DeviceModel/IEC104Model",
+    "routePath": "/DeviceModel/IEC104Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104ModelAdd",
-    "title": null,
+    "title": "添加IEC104数据模型",
     "path": "/DeviceModel/IEC104ModelAdd",
+    "routePath": "/DeviceModel/IEC104ModelAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104ModelData",
-    "title": null,
+    "title": "IEC104数据配置",
     "path": "/DeviceModel/IEC104ModelData",
+    "routePath": "/DeviceModel/IEC104ModelData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104ModelDetail",
-    "title": null,
+    "title": "IEC104模型详情",
     "path": "/DeviceModel/IEC104ModelDetail",
+    "routePath": "/DeviceModel/IEC104ModelDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC61850Model",
-    "title": null,
+    "title": "IEC61850设备",
     "path": "/DeviceModel/IEC61850Model",
+    "routePath": "/DeviceModel/IEC61850Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC61850Add",
-    "title": null,
+    "title": "添加IEC61850数据模型",
     "path": "/DeviceModel/IEC61850Add",
+    "routePath": "/DeviceModel/IEC61850Add",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC61850Nodeid",
-    "title": null,
+    "title": "IEC61850 Nodeid配置",
     "path": "/DeviceModel/IEC61850Nodeid",
+    "routePath": "/DeviceModel/IEC61850Nodeid/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC61850Detail",
-    "title": null,
+    "title": "IEC61850模型详情",
     "path": "/DeviceModel/IEC61850Detail",
+    "routePath": "/DeviceModel/IEC61850Detail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "BACnetModel",
-    "title": null,
+    "title": "BACnet设备",
     "path": "/DeviceModel/BACnetModel",
+    "routePath": "/DeviceModel/BACnetModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "BACnetAdd",
-    "title": null,
+    "title": "添加BACnet数据模型",
     "path": "/DeviceModel/BACnetAdd",
+    "routePath": "/DeviceModel/BACnetAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "BACnetNodeid",
-    "title": null,
+    "title": "BACnet配置",
     "path": "/DeviceModel/BACnetNodeid",
+    "routePath": "/DeviceModel/BACnetNodeid/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "BACnetDetail",
-    "title": null,
+    "title": "BACnet模型详情",
     "path": "/DeviceModel/BACnetDetail",
+    "routePath": "/DeviceModel/BACnetDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "RestFulModel",
-    "title": null,
+    "title": "RESTFul设备",
     "path": "/DeviceModel/RestFulModel",
+    "routePath": "/DeviceModel/RestFulModel",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "RestFulData",
-    "title": null,
+    "title": "RESTFul模型数据",
     "path": "/DeviceModel/RestFulData",
+    "routePath": "/DeviceModel/RestFulData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "HJ212Model",
-    "title": null,
+    "title": "环保HJ212-2017",
     "path": "/DeviceModel/HJ212Model",
+    "routePath": "/DeviceModel/HJ212Model",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "HJ212Add",
-    "title": null,
+    "title": "添加环保数据模型",
     "path": "/DeviceModel/HJ212Add",
+    "routePath": "/DeviceModel/HJ212Add",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "HJ212Nodeid",
-    "title": null,
+    "title": "环保协议数据配置",
     "path": "/DeviceModel/HJ212Nodeid",
+    "routePath": "/DeviceModel/HJ212Nodeid/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "HJ212Detail",
-    "title": null,
+    "title": "环保模型详情",
     "path": "/DeviceModel/HJ212Detail",
+    "routePath": "/DeviceModel/HJ212Detail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "SL651Model",
-    "title": null,
-    "path": "/DeviceModel/SL651Model",
-    "depth": 2,
-    "parent": "DeviceModel",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "SL651ModelAdd",
-    "title": null,
-    "path": "/DeviceModel/SL651ModelAdd",
-    "depth": 2,
-    "parent": "DeviceModel",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "SL651ModelData",
-    "title": null,
-    "path": "/DeviceModel/SL651ModelData",
-    "depth": 2,
-    "parent": "DeviceModel",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "SL651ModelDetail",
-    "title": null,
-    "path": "/DeviceModel/SL651ModelDetail",
-    "depth": 2,
-    "parent": "DeviceModel",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "VirtualDevice",
-    "title": null,
+    "title": "虚拟设备",
     "path": "/DeviceModel/VirtualDevice",
+    "routePath": "/DeviceModel/VirtualDevice",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "VirtualDeviceData",
-    "title": null,
+    "title": "虚拟模型数据",
     "path": "/DeviceModel/VirtualDeviceData",
+    "routePath": "/DeviceModel/VirtualDeviceData/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DeviceCustomData",
-    "title": null,
+    "title": "自定义数据",
     "path": "/DeviceModel/DeviceCustomData",
+    "routePath": "/DeviceModel/DeviceCustomData",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SystemData",
-    "title": null,
+    "title": "系统变量",
     "path": "/DeviceModel/SystemData",
+    "routePath": "/DeviceModel/SystemData",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "StaticDataAdd",
-    "title": null,
+    "title": "添加静态数据模型",
     "path": "/DeviceModel/StaticDataAdd",
+    "routePath": "/DeviceModel/StaticDataAdd",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "StaticDataDetail",
-    "title": null,
+    "title": "静态数据模型详情",
     "path": "/DeviceModel/StaticDataDetail",
+    "routePath": "/DeviceModel/StaticDataDetail/:uid",
     "depth": 2,
     "parent": "DeviceModel",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Application",
-    "title": null,
+    "title": "应用管理",
     "path": "/Application",
+    "routePath": "/Application",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "pic-right",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DigitalTwin",
-    "title": null,
+    "title": "数字孪生",
     "path": "/DigitalTwin",
+    "routePath": "/DigitalTwin",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "appstore",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AIGenerate",
-    "title": null,
+    "title": "智创中心",
     "path": "/AIGenerate",
+    "routePath": "/AIGenerate",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "robot",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "VideoManager",
-    "title": null,
+    "title": "视频管理",
     "path": "/VideoManager",
+    "routePath": "/VideoManager",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "video-camera",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "videoScreen",
-    "title": null,
+    "title": "分屏展示",
     "path": "/VideoManager/videoScreen",
+    "routePath": "/VideoManager/videoScreen",
     "depth": 2,
     "parent": "VideoManager",
     "invisible": false,
+    "icon": "table",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "videoList",
-    "title": null,
+    "title": "视频列表",
     "path": "/VideoManager/videoList",
+    "routePath": "/VideoManager/videoList",
     "depth": 2,
     "parent": "VideoManager",
     "invisible": false,
+    "icon": "unordered-list",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "videoAnalysis",
-    "title": null,
+    "title": "检测模型",
     "path": "/VideoManager/videoAnalysis",
+    "routePath": "/VideoManager/videoAnalysis",
     "depth": 2,
     "parent": "VideoManager",
     "invisible": false,
+    "icon": "deployment-unit",
+    "authority": {
+      "permission": "/VideoManager/videoAnalysis",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "videoAlarms",
-    "title": null,
+    "title": "视频告警",
     "path": "/VideoManager/videoAlarms",
+    "routePath": "/VideoManager/videoAlarms",
     "depth": 2,
     "parent": "VideoManager",
     "invisible": false,
+    "icon": "picture",
+    "authority": {
+      "permission": "/VideoManager/videoAlarms",
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
-    "router": "GB28181Server",
-    "title": null,
-    "path": "/VideoManager/GB28181Server",
+    "router": "GB28281List",
+    "title": "国标视频",
+    "path": "/VideoManager/GB28281List",
+    "routePath": "/VideoManager/GB28281List",
     "depth": 2,
     "parent": "VideoManager",
     "invisible": false,
+    "icon": "youtube",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "GB28181Device",
-    "title": null,
-    "path": "/VideoManager/GB28181Device",
-    "depth": 2,
-    "parent": "VideoManager",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "RealTimeAlarm",
-    "title": null,
-    "path": "/RealTimeAlarm",
+    "title": "实时告警",
+    "path": "/Real-timeAlarm",
+    "routePath": "/Real-timeAlarm",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "bell",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AlarmStrategy",
-    "title": null,
+    "title": "告警策略",
     "path": "/AlarmStrategy",
+    "routePath": "/AlarmStrategy",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "alert",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModelTrigger",
-    "title": null,
+    "title": "模型触发器",
     "path": "/AlarmStrategy/ModelTrigger",
+    "routePath": "/AlarmStrategy/ModelTrigger",
     "depth": 2,
     "parent": "AlarmStrategy",
     "invisible": false,
+    "icon": "thunderbolt",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AlarmRestoreMask",
-    "title": null,
+    "title": "告警恢复",
     "path": "/AlarmStrategy/AlarmRestoreMask",
+    "routePath": "/AlarmStrategy/AlarmRestoreMask",
     "depth": 2,
     "parent": "AlarmStrategy",
     "invisible": false,
+    "icon": "undo",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "TaskPlan",
-    "title": null,
+    "title": "任务计划",
     "path": "/TaskPlan",
+    "routePath": "/TaskPlan",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "schedule",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "DataRecipe",
-    "title": null,
-    "path": "/DataRecipe",
-    "depth": 1,
-    "parent": "root",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "FlowManager",
-    "title": null,
+    "title": "流程编排",
     "path": "/FlowManager",
+    "routePath": "/FlowManager",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "branches",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ISMScripts",
-    "title": null,
+    "title": "系统脚本",
     "path": "/ISMScripts",
+    "routePath": "/ISMScripts",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "code",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataPush",
-    "title": null,
+    "title": "数据接口",
     "path": "/DataPush",
+    "routePath": "/DataPush",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "radar-chart",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataTemplete",
-    "title": null,
+    "title": "数据模版",
     "path": "/DataPush/DataTemplete",
+    "routePath": "/DataPush/DataTemplete",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": "file-text",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104DataTemplete",
-    "title": null,
+    "title": "IEC104数据模版",
     "path": "/DataPush/IEC104DataTemplete",
+    "routePath": "/DataPush/IEC104DataTemplete",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": "file-text",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "IEC104TempleteData",
-    "title": null,
+    "title": "IEC104数据模版配置",
     "path": "/DataPush/IEC104TempleteData",
+    "routePath": "/DataPush/IEC104TempleteData/:uid",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusDataTemplete",
-    "title": null,
+    "title": "Modbus 数据模版",
     "path": "/DataPush/ModbusDataTemplete",
+    "routePath": "/DataPush/ModbusDataTemplete",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": "file-text",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ModbusTempleteData",
-    "title": null,
+    "title": "Modbus 数据模版配置",
     "path": "/DataPush/ModbusTempleteData",
+    "routePath": "/DataPush/ModbusTempleteData/:uid",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataInterface",
-    "title": null,
+    "title": "接口管理",
     "path": "/DataPush/DataInterface",
+    "routePath": "/DataPush/DataInterface",
     "depth": 2,
     "parent": "DataPush",
     "invisible": false,
+    "icon": "hdd",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Reporting",
-    "title": null,
+    "title": "数据报表",
     "path": "/Reporting",
+    "routePath": "/Reporting",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "file-done",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AlarmHistory",
-    "title": null,
+    "title": "告警报表",
     "path": "/Reporting/AlarmHistory",
+    "routePath": "/Reporting/AlarmHistory",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataHistory",
-    "title": null,
+    "title": "历史数据",
     "path": "/Reporting/DataHistory",
+    "routePath": "/Reporting/DataHistory",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataHistoryReport",
-    "title": null,
+    "title": "历史报表",
     "path": "/Reporting/DataHistoryReport",
+    "routePath": "/Reporting/DataHistoryReport",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SqlReportTemplate",
-    "title": null,
+    "title": "SQL报表",
     "path": "/Reporting/SqlReportTemplate",
+    "routePath": "/Reporting/SqlReportTemplate",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DiyReport",
-    "title": null,
+    "title": "自定义报表",
     "path": "/Reporting/DiyReport",
+    "routePath": "/Reporting/DiyReport",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DiyReportTemplete",
-    "title": null,
+    "title": "报表模板",
     "path": "/Reporting/DiyReportTemplete",
+    "routePath": "/Reporting/DiyReportTemplete",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ReportTempleteContent",
-    "title": null,
+    "title": "报表模板内容修改",
     "path": "/Reporting/ReportTempleteContent",
+    "routePath": "/Reporting/ReportTempleteContent/:uuid",
     "depth": 2,
     "parent": "Reporting",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CustomReport",
-    "title": null,
+    "title": "报表设计器",
     "path": "/CustomReport",
+    "routePath": "/CustomReport",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "table",
+    "authority": {
+      "permission": "/CustomReport",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CustomReportDesigner",
-    "title": null,
+    "title": "报表设计器内容",
     "path": "/CustomReportDesigner",
+    "routePath": "/CustomReportDesigner/:uuid",
     "depth": 1,
     "parent": "root",
-    "invisible": true,
+    "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/CustomReport",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "CustomReportPreview",
-    "title": null,
+    "title": "报表预览",
     "path": "/CustomReportPreview",
+    "routePath": "/CustomReportPreview/:uuid",
     "depth": 1,
     "parent": "root",
-    "invisible": true,
+    "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/CustomReport",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Maintenance",
-    "title": null,
+    "title": "维保管理",
     "path": "/Maintenance",
+    "routePath": "/Maintenance",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "tool",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MaintenancePlan",
-    "title": null,
+    "title": "维保计划",
     "path": "/Maintenance/MaintenancePlan",
+    "routePath": "/Maintenance/MaintenancePlan",
     "depth": 2,
     "parent": "Maintenance",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/Maintenance/Plan",
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MaintenanceRepair",
-    "title": null,
+    "title": "维保报修",
     "path": "/Maintenance/MaintenanceRepair",
+    "routePath": "/Maintenance/MaintenanceRepair",
     "depth": 2,
     "parent": "Maintenance",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/Maintenance/Repair",
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MaintenanceWorkOrder",
-    "title": null,
+    "title": "工单管理",
     "path": "/Maintenance/MaintenanceWorkOrder",
+    "routePath": "/Maintenance/MaintenanceWorkOrder",
     "depth": 2,
     "parent": "Maintenance",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/Maintenance/WorkOrder",
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MaintenanceMyWorkOrder",
-    "title": null,
+    "title": "我的工单",
     "path": "/Maintenance/MaintenanceMyWorkOrder",
+    "routePath": "/Maintenance/MaintenanceMyWorkOrder",
     "depth": 2,
     "parent": "Maintenance",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/Maintenance/MyWorkOrder",
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "MaintenanceDeviceArchive",
-    "title": null,
+    "title": "设备档案",
     "path": "/Maintenance/MaintenanceDeviceArchive",
+    "routePath": "/Maintenance/MaintenanceDeviceArchive",
     "depth": 2,
     "parent": "Maintenance",
     "invisible": false,
+    "icon": null,
+    "authority": {
+      "permission": "/Maintenance/DeviceArchive",
+      "role": [
+        "Admin",
+        "Operator",
+        "User"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Network",
-    "title": null,
+    "title": "网络中心",
     "path": "/Network",
+    "routePath": "/Network",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "global",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SystemNetwork",
-    "title": null,
+    "title": "网络",
     "path": "/Network/SystemNetwork",
+    "routePath": "/Network/SystemNetwork",
     "depth": 2,
     "parent": "Network",
     "invisible": false,
+    "icon": "ie",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "ISMNetwork",
-    "title": null,
+    "title": "组网",
     "path": "/Network/ISMNetwork",
+    "routePath": "/Network/ISMNetwork",
     "depth": 2,
     "parent": "Network",
     "invisible": false,
+    "icon": "slack",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Redundancy",
-    "title": null,
+    "title": "冗余",
     "path": "/Network/Redundancy",
+    "routePath": "/Network/Redundancy",
     "depth": 2,
     "parent": "Network",
     "invisible": false,
+    "icon": "cluster",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DataBase",
-    "title": null,
+    "title": "数据库",
     "path": "/DataBase",
+    "routePath": "/DataBase",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "database",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "DbManager",
-    "title": null,
+    "title": "实时数据库",
     "path": "/DataBase/DbManager",
+    "routePath": "/DataBase/DbManager",
     "depth": 2,
     "parent": "DataBase",
     "invisible": false,
+    "icon": "slack",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "HistoryManager",
-    "title": null,
+    "title": "历史数据库",
     "path": "/DataBase/HistoryManager",
+    "routePath": "/DataBase/HistoryManager",
     "depth": 2,
     "parent": "DataBase",
     "invisible": false,
+    "icon": "code-sandbox",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Setting",
-    "title": null,
+    "title": "设置中心",
     "path": "/Setting",
+    "routePath": "/Setting",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "setting",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Account",
-    "title": null,
+    "title": "个人设置",
     "path": "/Setting/Account",
+    "routePath": "/Setting/Account",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "user",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "UserAdd",
-    "title": null,
+    "title": "用户添加",
     "path": "/Setting/UserAdd",
+    "routePath": "/Setting/UserAdd",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "user-add",
+    "authority": {
+      "permission": "/Setting/UserAdd"
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "UserManager",
-    "title": null,
+    "title": "用户管理",
     "path": "/Setting/UserManager",
+    "routePath": "/Setting/UserManager",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "solution",
+    "authority": {
+      "permission": "/Setting/UserManager"
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "RoleManager",
-    "title": null,
+    "title": "角色管理",
     "path": "/Setting/RoleManager",
+    "routePath": "/Setting/RoleManager",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "team",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "MenuManager",
-    "title": null,
-    "path": "/Setting/MenuManager",
-    "depth": 2,
-    "parent": "Setting",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AlarmTipsSetting",
-    "title": null,
+    "title": "告警通知",
     "path": "/Setting/AlarmTipsSetting",
+    "routePath": "/Setting/AlarmTipsSetting",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "sound",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SystemParams",
-    "title": null,
+    "title": "系统参数",
     "path": "/Setting/SystemParams",
+    "routePath": "/Setting/SystemParams",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "tool",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
-    ]
-  },
-  {
-    "router": "PluginManager",
-    "title": null,
-    "path": "/Setting/PluginManager",
-    "depth": 2,
-    "parent": "Setting",
-    "invisible": false,
-    "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AIConfig",
-    "title": null,
+    "title": "AI服务配置",
     "path": "/Setting/AIConfig",
+    "routePath": "/Setting/AIConfig",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AccessToken",
-    "title": null,
+    "title": "API令牌",
     "path": "/Setting/AccessToken",
+    "routePath": "/Setting/AccessToken",
     "depth": 2,
     "parent": "Setting",
     "invisible": false,
+    "icon": "safety",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Journal",
-    "title": null,
+    "title": "系统日志",
     "path": "/Journal",
+    "routePath": "/Journal",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "file-text",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "RuntimeJournal",
-    "title": null,
+    "title": "运行日志",
     "path": "/Journal/RuntimeJournal",
+    "routePath": "/Journal/RuntimeJournal",
     "depth": 2,
     "parent": "Journal",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "OperationJournal",
-    "title": null,
+    "title": "操作日志",
     "path": "/Journal/OperationJournal",
+    "routePath": "/Journal/OperationJournal",
     "depth": 2,
     "parent": "Journal",
     "invisible": false,
+    "icon": null,
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "Help",
-    "title": null,
+    "title": "帮助",
     "path": "/Help",
+    "routePath": "/Help",
     "depth": 1,
     "parent": "root",
     "invisible": false,
+    "icon": "question-circle",
+    "authority": null,
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "AboutSystem",
-    "title": null,
+    "title": "关于",
     "path": "/Help/AboutSystem",
+    "routePath": "/Help/AboutSystem",
     "depth": 2,
     "parent": "Help",
     "invisible": false,
+    "icon": "profile",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
     ]
   },
   {
     "router": "SystemAuth",
-    "title": null,
+    "title": "系统授权",
     "path": "/Help/SystemAuth",
+    "routePath": "/Help/SystemAuth",
     "depth": 2,
     "parent": "Help",
     "invisible": false,
+    "icon": "key",
+    "authority": {
+      "role": [
+        "Admin"
+      ]
+    },
     "menu_variants": [
-      "MenuConfig"
+      "MenuConfig",
+      "OptMenuConfig",
+      "UserMenuConfig"
+    ]
+  },
+  {
+    "router": "login",
+    "title": "登录",
+    "path": "/login",
+    "routePath": "/login",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "auth",
+    "title": "授权",
+    "path": "/auth",
+    "routePath": "/auth",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "loginPhone",
+    "title": "手机登录",
+    "path": "/loginPhone",
+    "routePath": "/loginPhone",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "FlowDesigner",
+    "title": "流程设计器",
+    "path": "/FlowDesigner",
+    "routePath": "/FlowDesigner/:flowUuid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "FlowDesignerHelp",
+    "title": "流程组件帮助",
+    "path": "/FlowDesignerHelp",
+    "routePath": "/FlowDesignerHelp",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "NotFound",
+    "title": "404",
+    "path": "/*",
+    "routePath": "/*",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "403",
+    "title": "403",
+    "path": "/403",
+    "routePath": "/403",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "500",
+    "title": "Exp500",
+    "path": "/500",
+    "routePath": "/500",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "Project",
+    "title": "项目",
+    "path": "/Project",
+    "routePath": "/Project",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": "database",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "UserDisplayList",
+    "title": "普通用户应用列表",
+    "path": "/UserDisplayList",
+    "routePath": "/UserDisplayList/:uuid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": "database",
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "DisPlayEditor",
+    "title": "组态编辑",
+    "path": "/DisPlayEditor",
+    "routePath": "/DisPlayEditor/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "AmisEditor",
+    "title": "页面编辑",
+    "path": "/AmisEditor",
+    "routePath": "/AmisEditor/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "DisPlay3DEditor",
+    "title": "3D场景编辑",
+    "path": "/DisPlay3DEditor",
+    "routePath": "/DisPlay3DEditor/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "DisPlay3DPreview",
+    "title": "3D场景预览",
+    "path": "/DisPlay3DPreview",
+    "routePath": "/DisPlay3DPreview/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "DisPlay3DLogin",
+    "title": "3D组态登录",
+    "path": "/DisPlay3DLogin",
+    "routePath": "/DisPlay3DLogin/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "AppRun",
+    "title": "组态预览",
+    "path": "/AppRun",
+    "routePath": "/AppRun/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "ShareApp",
+    "title": "组态分享",
+    "path": "/ShareApp",
+    "routePath": "/ShareApp/:uid/:token",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "Share3DApp",
+    "title": "3D组态分享",
+    "path": "/Share3DApp",
+    "routePath": "/Share3DApp/:uid/:token",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "AppLogin",
+    "title": "组态登录",
+    "path": "/AppLogin",
+    "routePath": "/AppLogin/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "Real-timeAlarm",
+    "title": "实时告警",
+    "path": "/Real-timeAlarm",
+    "routePath": "/Real-timeAlarm",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": "bell",
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "FlowHelp",
+    "title": "流程组件帮助",
+    "path": "/FlowHelp",
+    "routePath": "/FlowHelp",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "ScriptCompare",
+    "title": "比较脚本工作台",
+    "path": "/ScriptCompare",
+    "routePath": "/ScriptCompare",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": "diff",
+    "authority": {
+      "role": [
+        "Admin",
+        "Operator"
+      ]
+    },
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "DisPlay3DRunApp",
+    "title": "3D场景预览",
+    "path": "/DisPlay3DRunApp",
+    "routePath": "/DisPlay3DRunApp/:uid",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "hidden"
+    ]
+  },
+  {
+    "router": "SL651Model",
+    "title": "SL651 设备",
+    "path": "/DeviceModel/SL651Model",
+    "routePath": "/DeviceModel/SL651Model",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "SL651ModelAdd",
+    "title": "SL651 设备",
+    "path": "/DeviceModel/SL651ModelAdd",
+    "routePath": "/DeviceModel/SL651ModelAdd",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "SL651ModelData",
+    "title": "SL651 设备",
+    "path": "/DeviceModel/SL651ModelData",
+    "routePath": "/DeviceModel/SL651ModelData/:uid?",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "SL651ModelDetail",
+    "title": "SL651 设备",
+    "path": "/DeviceModel/SL651ModelDetail",
+    "routePath": "/DeviceModel/SL651ModelDetail/:uid?",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "GB28181Server",
+    "title": "GB28181 国标",
+    "path": "/VideoManager/GB28181Server",
+    "routePath": "/VideoManager/GB28181Server",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "GB28181Device",
+    "title": "GB28181 国标",
+    "path": "/VideoManager/GB28181Device",
+    "routePath": "/VideoManager/GB28181Device",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "DataRecipe",
+    "title": "数据配方",
+    "path": "/DataRecipe",
+    "routePath": "/DataRecipe",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "MenuManager",
+    "title": "菜单管理",
+    "path": "/Setting/MenuManager",
+    "routePath": "/Setting/MenuManager",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "PluginManager",
+    "title": "插件管理",
+    "path": "/Setting/PluginManager",
+    "routePath": "/Setting/PluginManager",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_Download",
+    "title": "hidden_Download",
+    "path": "/Download",
+    "routePath": "/Download",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_MaintenanceDeviceArchive",
+    "title": "hidden_MaintenanceDeviceArchive",
+    "path": "/MaintenanceDeviceArchive",
+    "routePath": "/MaintenanceDeviceArchive",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_MaintenanceMyWorkOrder",
+    "title": "hidden_MaintenanceMyWorkOrder",
+    "path": "/MaintenanceMyWorkOrder",
+    "routePath": "/MaintenanceMyWorkOrder",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_MaintenancePlan",
+    "title": "hidden_MaintenancePlan",
+    "path": "/MaintenancePlan",
+    "routePath": "/MaintenancePlan",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_MaintenanceRepair",
+    "title": "hidden_MaintenanceRepair",
+    "path": "/MaintenanceRepair",
+    "routePath": "/MaintenanceRepair",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_MaintenanceWorkOrder",
+    "title": "hidden_MaintenanceWorkOrder",
+    "path": "/MaintenanceWorkOrder",
+    "routePath": "/MaintenanceWorkOrder",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_Publish",
+    "title": "hidden_Publish",
+    "path": "/Publish",
+    "routePath": "/Publish",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_PublishedVersion",
+    "title": "hidden_PublishedVersion",
+    "path": "/PublishedVersion",
+    "routePath": "/PublishedVersion",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_Retry",
+    "title": "hidden_Retry",
+    "path": "/Retry",
+    "routePath": "/Retry",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_Run",
+    "title": "hidden_Run",
+    "path": "/Run",
+    "routePath": "/Run",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_Versions",
+    "title": "hidden_Versions",
+    "path": "/Versions",
+    "routePath": "/Versions",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_project",
+    "title": "hidden_project",
+    "path": "/project",
+    "routePath": "/project",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "hidden_404",
+    "title": "hidden_404",
+    "path": "/404",
+    "routePath": "/404",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
+    ]
+  },
+  {
+    "router": "404",
+    "title": "404",
+    "path": "(.*)*",
+    "routePath": "/:pathMatch(.*)*",
+    "depth": 1,
+    "parent": "root",
+    "invisible": true,
+    "icon": null,
+    "authority": null,
+    "menu_variants": [
+      "extension"
     ]
   }
 ]

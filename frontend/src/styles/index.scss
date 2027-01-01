@@ -9,7 +9,7 @@ body,
     "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
   color: #333;
-  background: #f0f2f5;
+  background: #fff;
 }
 
 * {
@@ -57,4 +57,87 @@ a {
   z-index: 1000;
   background: #0b1a2b;
   overflow: auto;
+}
+
+/* 演示页壳层与 antd v4 token 对齐 */
+:root {
+  --ism-primary: #1890ff;
+}
+
+body {
+  background: #fff;
+  font-size: 14px;
+  color: #1f2933;
+}
+
+.ant-layout,
+.ant-layout-content {
+  background: transparent;
+}
+
+.ant-table-wrapper .ant-table {
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: #f4f7fa;
+  color: #344450;
+  font-weight: 500;
+  padding: 10px 16px;
+  line-height: 21px;
+  height: 42px;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  padding: 12px 16px;
+}
+
+.ant-btn {
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.ant-btn-sm {
+  border-radius: 4px;
+}
+
+.ant-btn-primary {
+  background: var(--ism-primary, #1890ff);
+  box-shadow: none;
+}
+
+.ant-input,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+  border-radius: 0 !important;
+}
+
+.ant-input {
+  height: 32px;
+  font-size: 14px;
+}
+
+.ant-input-sm {
+  height: 27px;
+  font-size: 13px;
+}
+
+.ant-form-item-label > label {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.ant-modal-content,
+.ant-drawer-content {
+  border-radius: 2px;
+}
+
+.ant-card {
+  border-radius: 2px;
+}
+
+.ant-pagination {
+  font-size: 14px;
 }

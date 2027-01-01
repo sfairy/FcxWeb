@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/service"
 
 	"github.com/beego/beego/v2/server/web"
 )
@@ -20,7 +21,7 @@ func (simS7Controller *SimS7Controller) AddS7Data() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	if err := models.SimS7ModelAdd(&simS7DataModel); err != nil {
+	if err := service.SimS7ModelAdd(&simS7DataModel); err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
@@ -42,7 +43,7 @@ func (simS7Controller *SimS7Controller) AddS7Model() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	if err := models.SimS7ModelDataAdd(simS7DataModelList); err != nil {
+	if err := service.SimS7ModelDataAdd(simS7DataModelList); err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
@@ -59,7 +60,7 @@ func (simS7Controller *SimS7Controller) DelS7Data() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	if err := models.SimS7ModelDataDel(delID); err != nil {
+	if err := service.SimS7ModelDataDel(delID); err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
@@ -76,14 +77,14 @@ func (simS7Controller *SimS7Controller) DelS7Model() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	modelList, _, err := models.SimS7ModelList(0, 0, muid)
+	modelList, _, err := service.SimS7ModelList(0, 0, muid)
 	if err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
 	}
 	for _, modelValue := range modelList {
-		if err := models.SimS7ModelDataDel(modelValue.ID); err != nil {
+		if err := service.SimS7ModelDataDel(modelValue.ID); err != nil {
 			simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 			simS7Controller.ServeJSON()
 			return
@@ -106,7 +107,7 @@ func (simS7Controller *SimS7Controller) EditS7Data() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	if err := models.SimS7ModelDataEdit(simS7DataModel.ID, &simS7DataModel); err != nil {
+	if err := service.SimS7ModelDataEdit(simS7DataModel.ID, &simS7DataModel); err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
@@ -128,7 +129,7 @@ func (simS7Controller *SimS7Controller) EditS7Model() {
 		simS7Controller.ServeJSON()
 		return
 	}
-	if err := models.SimS7ModelUpdate(&simS7DataModel); err != nil {
+	if err := service.SimS7ModelUpdate(&simS7DataModel); err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
 		return
@@ -141,7 +142,7 @@ func (simS7Controller *SimS7Controller) EditS7Model() {
 func (simS7Controller *SimS7Controller) S7DataList() {
 	page, _ := simS7Controller.GetInt("page", 1)
 	size, _ := simS7Controller.GetInt("size", 20)
-	controllerList, total, err := models.SimS7ModelDataList(page, size, simS7Controller.GetString("muid"))
+	controllerList, total, err := service.SimS7ModelDataList(page, size, simS7Controller.GetString("muid"))
 	if err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()
@@ -155,7 +156,7 @@ func (simS7Controller *SimS7Controller) S7DataList() {
 func (simS7Controller *SimS7Controller) S7ModelList() {
 	page, _ := simS7Controller.GetInt("page", 1)
 	size, _ := simS7Controller.GetInt("size", 20)
-	modelList, total, err := models.SimS7ModelList(page, size, simS7Controller.GetString("muid"))
+	modelList, total, err := service.SimS7ModelList(page, size, simS7Controller.GetString("muid"))
 	if err != nil {
 		simS7Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		simS7Controller.ServeJSON()

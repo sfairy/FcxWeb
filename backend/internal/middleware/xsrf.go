@@ -104,6 +104,13 @@ func XSRFCheck(ctx *bctx.Context) {
 	}
 }
 
+// EnsureXSRFCookie issues the double-submit cookie when a safe GET lacks it.
+func EnsureXSRFCookie(ctx *bctx.Context) {
+	if cookieXSRFToken(ctx.Request) == "" {
+		setXSRFCookie(ctx, genXSRFToken())
+	}
+}
+
 // setXSRFCookie 下发 XSRF-TOKEN cookie（前端 axios 自动回传请求头）。
 func setXSRFCookie(ctx *bctx.Context, token string) {
 	if token == "" {

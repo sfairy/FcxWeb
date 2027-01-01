@@ -1,0 +1,67 @@
+{
+  "route": "/DeviceModel/EthernetIPModelData/1",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/EthernetIPModelData/1",
+  "title": "ISM 组态监控软件 | EtherNet/IP点位配置",
+  "capturedAt": "2027-01-01T10:38:44.524Z",
+  "page": {
+    "visibleText": "EtherNet/IP 点位配置\n新增点位\n刷新\n返回\n名称\n\t\nPLC 标签名\n\t\n数据类型\n\t\n读写权限\n\t\n操作\n\n暂无数据",
+    "controls": {
+      "buttons": [
+        "新增点位",
+        "刷新",
+        "返回"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "名称",
+        "PLC 标签名",
+        "数据类型",
+        "读写权限",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn",
+      "anticon anticon-sync",
+      "anticon anticon-arrow-left",
+      "ant-table-wrapper",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table ant-table-scroll-position-left ant-table-default ant-table-empty",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-break-word ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 339px"
+    }
+  }
+}

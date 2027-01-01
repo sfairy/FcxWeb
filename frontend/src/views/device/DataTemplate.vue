@@ -82,7 +82,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -97,7 +97,7 @@ const codeEditor = CommonEditorComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_PlanForm = __ref(null);
 const __form_ref_editForm = __ref(null);
 const PlanForm = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
@@ -123,14 +123,14 @@ function truncateString(substringValue, currentValue, fieldValue) {
   return substringValue.substring(currentValue, fieldValue);
 }
 function changeTextarea(entryValue) {
-  __vm.CodeContent = entryValue;
+  sfcVm.CodeContent = entryValue;
 }
 function onClose() {
-  __vm.addVisible = false;
+  sfcVm.addVisible = false;
 }
 function GetTempleteList() {
-  var componentInstance = __vm;
-  __vm.dataSource = [];
+  var componentInstance = sfcVm;
+  sfcVm.dataSource = [];
   dataTemplateApi.getSystemDataTemplete().then(function (response?: DynamicValue) {
     if (componentInstance.refIconLoading = false, response.data.code == 200) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType != 1 && response.data.list[numericValue].TempleteType != 0 || componentInstance.dataSource.push(response.data.list[numericValue]);
@@ -139,8 +139,8 @@ function GetTempleteList() {
   });
 }
 function AddScript() {
-  var componentInstanceSecondary = __vm;
-  __vm.PlanForm.validateFields(function (dataValue?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.PlanForm.validateFields(function (dataValue?: DynamicValue) {
     if (!dataValue) {
       var templeteNameRecord: Record<string, DynamicValue> = {
         TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
@@ -154,8 +154,8 @@ function AddScript() {
   });
 }
 function EditScript() {
-  var componentInstanceTertiary = __vm;
-  __vm.PlanForm.validateFields(function (optionValue?: DynamicValue) {
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.PlanForm.validateFields(function (optionValue?: DynamicValue) {
     if (!optionValue) {
       var uuidRecord: Record<string, DynamicValue> = {
         Uuid: componentInstanceTertiary.EditUUid,
@@ -171,10 +171,10 @@ function EditScript() {
   });
 }
 function GoToEdit(templeteUuidValue) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   componentInstanceQuaternary.isCharge = false;
-  __vm.isEdit = true;
-  __vm.addVisible = true;
+  sfcVm.isEdit = true;
+  sfcVm.addVisible = true;
   componentInstanceQuaternary.EditUUid = templeteUuidValue.TempleteUuid;
   componentInstanceQuaternary.CodeContent = templeteUuidValue.TempleteContent;
   setTimeout(function () {
@@ -185,11 +185,11 @@ function GoToEdit(templeteUuidValue) {
   }, 200);
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.GetTempleteList();
+  sfcVm.refIconLoading = true;
+  sfcVm.GetTempleteList();
 }
 function deleteRecord(inputValue) {
-  var componentInstanceQuinary = __vm,
+  var componentInstanceQuinary = sfcVm,
     templeteUuidRecord: Record<string, DynamicValue> = {
       TempleteUuid: inputValue
     };
@@ -251,7 +251,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -321,14 +321,14 @@ textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
 __onMounted(function () {
-  __vm.GetTempleteList();
+  sfcVm.GetTempleteList();
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && __vm.GetTempleteList();
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && sfcVm.GetTempleteList();
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/DataTemplate.css"></style>

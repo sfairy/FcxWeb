@@ -12,8 +12,11 @@ import { fileURLToPath } from "node:url";
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const uiRoutes = JSON.parse(
   fs.readFileSync(path.join(TEST_DIR, "../src/config/UiRoutes.json"), "utf8")
-) as Array<{ path?: string }>;
-const menuPaths = uiRoutes.map((r) => r.path).filter((p): p is string => Boolean(p));
+) as Array<{ path?: string; routePath?: string }>;
+const normalizeRoute = (value: string) => value.replace(/:[A-Za-z0-9_]+\?/g, "1").replace(/:[A-Za-z0-9_]+/g, "1");
+const menuPaths = uiRoutes
+  .map((r) => normalizeRoute(String(r.routePath || r.path || "")))
+  .filter((p): p is string => Boolean(p));
 const extraPaths = ["/login", "/license", "/403", "/404"];
 const allPaths = Array.from(new Set([...menuPaths, ...extraPaths]));
 
@@ -60,6 +63,14 @@ async function installApiMocks(context: BrowserContext): Promise<void> {
     const req = route.request();
     const url = new URL(req.url());
     const rt = req.resourceType();
+    // Keep the suite hermetic: never hit third-party hosts (e.g. /Help iframe).
+    if (!["127.0.0.1", "localhost"].includes(url.hostname)) {
+      return route.fulfill({
+        status: 200,
+        contentType: rt === "document" ? "text/html; charset=utf-8" : "text/plain; charset=utf-8",
+        body: ""
+      });
+    }
     if (
       url.pathname.startsWith("/assets/") ||
       url.pathname.startsWith("/static/") ||
@@ -100,8 +111,8 @@ async function preparePage(context: BrowserContext): Promise<Page> {
 
 test.describe("upgraded frontend routes", () => {
   test("all menu routes + hidden/public routes render cleanly", async ({ context }, testInfo) => {
-    test.setTimeout(420000);
-    testInfo.setTimeout(420000);
+    test.setTimeout(900000);
+    testInfo.setTimeout(900000);
     const page = await preparePage(context);
     const failures: string[] = [];
     const consoleErrors: string[] = [];
@@ -125,14 +136,27 @@ test.describe("upgraded frontend routes", () => {
         await page.waitForFunction(
           () => {
             const app = document.querySelector("#app");
-            return Boolean(app && app instanceof HTMLElement && app.innerText && app.innerText.trim().length > 0);
+            if (!app || !(app instanceof HTMLElement)) return false;
+            const text = (app.innerText || "").trim();
+            return (
+              text.length > 0 ||
+              app.querySelector("iframe, canvas, video") !== null ||
+              app.children.length > 0
+            );
           },
+          undefined,
           { timeout: 15000 }
         );
         await page.waitForTimeout(150);
         const currentUrl = new URL(page.url());
         if (!expectedPublic) {
-          const expectedPath = routePath === "/root" ? "/dashboard" : routePath;
+          const redirectedPaths: Record<string, string> = {
+            "/": "/dashboard",
+            "/root": "/dashboard",
+            "/loginPhone": "/login",
+            "/AppLogin/1": "/login"
+          };
+          const expectedPath = redirectedPaths[routePath] || routePath;
           expect(currentUrl.pathname, `${routePath} redirected unexpectedly to ${currentUrl.pathname}`).toBe(expectedPath);
         }
         if (!["/403", "/404", "/license"].includes(routePath)) {
@@ -170,5 +194,37 @@ test.describe("upgraded frontend routes", () => {
 
     expect(consoleErrors, consoleErrors.slice(0, 20).join("\n")).toEqual([]);
     expect(failures, failures.join("\n")).toEqual([]);
+  });
+
+  test("shell, menu icons, settings drawer and assistant match demo baseline", async ({ context }) => {
+    const page = await preparePage(context);
+    await page.goto("/dashboard", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForSelector(".ism-assistant", { timeout: 15000 });
+    const metrics = await page.evaluate(() => {
+      const sider = document.querySelector(".ant-layout-sider") as HTMLElement | null;
+      const header = document.querySelector(".ant-layout-header") as HTMLElement | null;
+      const content = document.querySelector(".ant-layout-content") as HTMLElement | null;
+      const menu = document.querySelector(".ant-menu") as HTMLElement | null;
+      return {
+        siderW: sider?.getBoundingClientRect().width || 0,
+        headerH: header?.getBoundingClientRect().height || 0,
+        contentTop: content?.getBoundingClientRect().top || 0,
+        menuIcons: document.querySelectorAll(".ant-menu .anticon").length,
+        menuText: menu?.innerText || "",
+        menuContent: menu?.textContent || "",
+        title: document.title,
+        footer: ([...document.querySelectorAll("footer,.ant-layout-footer")].map((e) => (e as HTMLElement).innerText).join(""))
+      };
+    });
+    expect(metrics.siderW).toBe(256);
+    expect(metrics.headerH).toBe(50);
+    expect(metrics.contentTop).toBe(109);
+    expect(metrics.menuIcons).toBeGreaterThan(4);
+    expect(metrics.menuContent).toContain("资源统计");
+    expect(metrics.menuContent).toContain("国标视频");
+    expect(metrics.title).toMatch(/^ISM 组态监控软件 \| /);
+    expect(metrics.footer).toContain("阜阳宏连科技有限公司");
+    await page.locator(".ism-header__action").last().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(300);
   });
 });

@@ -166,7 +166,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -190,7 +190,7 @@ const computedValue: DynamicValue = moment;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const __form_ref_AddForm = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
@@ -225,11 +225,11 @@ const pagination = __ref(undefined);
 const LocalVideoList = __ref(undefined);
 const paginationPhone = __ref(undefined);
 const gbPagination = __computed(function () {
-  var componentInstance = __vm;
-  return __vm.isMobile ? __vm.paginationPhone : Object.assign({}, __vm.pagination, {
-    current: __vm.gbPage,
-    pageSize: __vm.gbPageSize,
-    total: __vm.gbTotal,
+  var componentInstance = sfcVm;
+  return sfcVm.isMobile ? sfcVm.paginationPhone : Object.assign({}, sfcVm.pagination, {
+    current: sfcVm.gbPage,
+    pageSize: sfcVm.gbPageSize,
+    total: sfcVm.gbTotal,
     showTotal: function (itemValue?: DynamicValue) {
       return "".concat(componentInstance.$t("SystemParams.GB28181Server.TotalChannels"), ": ").concat(itemValue);
     }
@@ -250,12 +250,12 @@ function formatDateTime(currentValue) {
   return getFullYearValue + "-" + combinedText + "-" + getDateValue + " " + getHoursValue + ":" + getMinutesValue + ":" + (getSecondsValue = getSecondsValue < 10 ? "0" + getSecondsValue : getSecondsValue);
 }
 function onChangeGroup(event) {
-  event.target.value == 1 ? __vm.getSystemVideoList() : event.target.value == 3 ? (__vm.gbPage = 1, __vm.getGB28281VideoList()) : event.target.value == 4 && __vm.getSystemLocalVideoList();
+  event.target.value == 1 ? sfcVm.getSystemVideoList() : event.target.value == 3 ? (sfcVm.gbPage = 1, sfcVm.getGB28281VideoList()) : event.target.value == 4 && sfcVm.getSystemLocalVideoList();
 }
 function AddVideoAction() {
-  var componentInstanceSecondary = __vm,
-    componentInstanceTertiary = __vm;
-  __vm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm,
+    componentInstanceTertiary = sfcVm;
+  sfcVm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var entityRecord: Record<string, DynamicValue> = {
         name: componentInstanceSecondary.AddForm.getFieldValue("name"),
@@ -272,7 +272,7 @@ function AddVideoAction() {
   });
 }
 function getSystemVideoList() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   componentInstanceQuaternary.videoList = [];
   componentInstanceQuaternary.messageShowLoad = true;
   videoApi.getVideoList().then(function (responseSecondary?: DynamicValue) {
@@ -294,16 +294,16 @@ function getSystemVideoList() {
   });
 }
 function onGBSearch() {
-  __vm.gbPage = 1;
-  __vm.getGB28281VideoList();
+  sfcVm.gbPage = 1;
+  sfcVm.getGB28281VideoList();
 }
 function onGBTableChange(pagination) {
-  __vm.gbPage = pagination && pagination.current ? pagination.current : 1;
-  __vm.gbPageSize = pagination && pagination.pageSize ? pagination.pageSize : __vm.gbPageSize;
-  __vm.getGB28281VideoList();
+  sfcVm.gbPage = pagination && pagination.current ? pagination.current : 1;
+  sfcVm.gbPageSize = pagination && pagination.pageSize ? pagination.pageSize : sfcVm.gbPageSize;
+  sfcVm.getGB28281VideoList();
 }
 function getGB28281VideoList() {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   componentInstanceQuinary.messageShowLoad = true;
   componentInstanceQuinary.GBVideoList = [];
   var normalizedText = String(componentInstanceQuinary.gbKeyword || "").trim(),
@@ -348,7 +348,7 @@ function getGB28281VideoList() {
   });
 }
 function getGB28281LegacyVideoList() {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   videoApi.getGB28181VideoList().then(function (responseQuaternary?: DynamicValue) {
     var selectedValueQuaternary = responseQuaternary && void 0 !== responseQuaternary.data ? responseQuaternary.data : responseQuaternary;
     componentInstanceSenary.GB28181Server = selectedValueQuaternary && selectedValueQuaternary.GB28181Server || "/gb28181";
@@ -392,7 +392,7 @@ function getGB28281LegacyVideoList() {
   });
 }
 function getSystemLocalVideoList() {
-  var componentInstanceSeptenary = __vm;
+  var componentInstanceSeptenary = sfcVm;
   componentInstanceSeptenary.LocalVideoList = [];
   systemImageApi.systemImageList().then(function (responseQuinary?: DynamicValue) {
     if (null != responseQuinary.data.list) {
@@ -410,23 +410,23 @@ function getSystemLocalVideoList() {
   });
 }
 function showModal() {
-  __vm.visible = true;
-  __vm.radioValue === 3 && __vm.getGB28281VideoList();
+  sfcVm.visible = true;
+  sfcVm.radioValue === 3 && sfcVm.getGB28281VideoList();
 }
 function selectVideo(entryValue, dataValue, optionValue) {
   var textValue = "";
-  textValue = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__vm.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(__vm.GB28181Server, dataValue) : dataValue;
-  __vm.$emit("onSelectVideo", {
+  textValue = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(sfcVm.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(sfcVm.GB28181Server, dataValue) : dataValue;
+  sfcVm.$emit("onSelectVideo", {
     type: entryValue,
     key: dataValue,
     url: textValue,
     name: optionValue,
     uuid: entryValue == 1 ? dataValue : ""
   });
-  __vm.visible = false;
+  sfcVm.visible = false;
 }
 function delVideo(inputValue) {
-  var componentInstanceOctonary = __vm,
+  var componentInstanceOctonary = sfcVm,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: inputValue
     };
@@ -435,12 +435,12 @@ function delVideo(inputValue) {
   });
 }
 function handleCancel() {
-  __vm.visible = false;
+  sfcVm.visible = false;
 }
 function resetUploadProgress() {
-  var componentInstanceNonary = __vm;
-  __vm.uploadProgressTimer && clearTimeout(__vm.uploadProgressTimer);
-  __vm.uploadProgressTimer = setTimeout(function () {
+  var componentInstanceNonary = sfcVm;
+  sfcVm.uploadProgressTimer && clearTimeout(sfcVm.uploadProgressTimer);
+  sfcVm.uploadProgressTimer = setTimeout(function () {
     componentInstanceNonary.uploading = false;
     componentInstanceNonary.uploadPercent = 0;
     componentInstanceNonary.uploadStatus = "active";
@@ -449,10 +449,10 @@ function resetUploadProgress() {
   }, 800);
 }
 function updateUploadProgress(recordItem) {
-  __vm.uploadProgressTimer && (clearTimeout(__vm.uploadProgressTimer), __vm.uploadProgressTimer = null);
-  __vm.uploadFileName = recordItem && recordItem.name ? recordItem.name : "";
-  __vm.uploadPercent = Math.min(99, Math.floor(recordItem && recordItem.percent || 0));
-  __vm.uploadStatus = "active";
+  sfcVm.uploadProgressTimer && (clearTimeout(sfcVm.uploadProgressTimer), sfcVm.uploadProgressTimer = null);
+  sfcVm.uploadFileName = recordItem && recordItem.name ? recordItem.name : "";
+  sfcVm.uploadPercent = Math.min(99, Math.floor(recordItem && recordItem.percent || 0));
+  sfcVm.uploadStatus = "active";
 }
 function hasUploadingFile(fileListValue) {
   return !(!fileListValue.fileList || !fileListValue.fileList.some(function (entryItemQuaternary?: DynamicValue) {
@@ -460,9 +460,9 @@ function hasUploadingFile(fileListValue) {
   }));
 }
 function afterUpload(fileValue) {
-  if ("uploading" === fileValue.file.status) return __vm.uploading = true, void __vm.updateUploadProgress(fileValue.file);
-  var hasUploadingFileValue = __vm.hasUploadingFile(fileValue);
-  (__vm.uploading = hasUploadingFileValue, "done" === fileValue.file.status) ? (__vm.uploadPercent = 100, fileValue.file.response.Code == 2002 ? (__vm.uploadStatus = "success", __vm.getSystemLocalVideoList(), __message.success(__vm.$t("component.systemImageModel.uploadSuccess"))) : (__vm.uploadStatus = "exception", __message.error(__vm.$t("component.systemImageModel.uploadFailed"))), hasUploadingFileValue ? __vm.uploadStatus = "active" : __vm.resetUploadProgress()) : "error" === fileValue.file.status && (__vm.uploadStatus = "exception", __message.error(__vm.$t("component.systemImageModel.uploadFailed")), hasUploadingFileValue ? __vm.uploadStatus = "active" : __vm.resetUploadProgress());
+  if ("uploading" === fileValue.file.status) return sfcVm.uploading = true, void sfcVm.updateUploadProgress(fileValue.file);
+  var hasUploadingFileValue = sfcVm.hasUploadingFile(fileValue);
+  (sfcVm.uploading = hasUploadingFileValue, "done" === fileValue.file.status) ? (sfcVm.uploadPercent = 100, fileValue.file.response.Code == 2002 ? (sfcVm.uploadStatus = "success", sfcVm.getSystemLocalVideoList(), __message.success(sfcVm.$t("component.systemImageModel.uploadSuccess"))) : (sfcVm.uploadStatus = "exception", __message.error(sfcVm.$t("component.systemImageModel.uploadFailed"))), hasUploadingFileValue ? sfcVm.uploadStatus = "active" : sfcVm.resetUploadProgress()) : "error" === fileValue.file.status && (sfcVm.uploadStatus = "exception", __message.error(sfcVm.$t("component.systemImageModel.uploadFailed")), hasUploadingFileValue ? sfcVm.uploadStatus = "active" : sfcVm.resetUploadProgress());
 }
 const __state: Record<string, DynamicValue> = {
   get networkVideo() {return networkVideo.value;},
@@ -546,7 +546,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -715,14 +715,14 @@ paginationPhone.value = {
   showSizeChanger: true
 };
 __onMounted(function () {
-  __vm.getSystemVideoList();
+  sfcVm.getSystemVideoList();
 });
 (() => {
-  var componentInstanceDenary = __vm;
-  __vm.$EventBus.$on("cell-vuex", function (pStoreValue?: DynamicValue) {
+  var componentInstanceDenary = sfcVm;
+  sfcVm.$EventBus.$on("cell-vuex", function (pStoreValue?: DynamicValue) {
     componentInstanceDenary.videoServer = pStoreValue.PStore.state.setting.videoServer;
     componentInstanceDenary.isMobile = pStoreValue.PStore.state.setting.isMobile;
   });
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/Gb28181Device.css"></style>

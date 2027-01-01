@@ -66,14 +66,14 @@ func handleProjectMenu(currentActionRequest *actionRequest) {
 	if strings.Contains(text, "save") || strings.Contains(text, "update") || strings.Contains(text, "add") {
 		menuRow := sanitizeRow(currentActionRequest, "project_menu_config", currentActionRequest.requestParams, false)
 		var cnt int64
-		db.Table("project_menu_config").Where("project_uuid = ?", pu).Count(&cnt)
+		db.From("project_menu_config").Filter("project_uuid = ?", pu).Total(&cnt)
 		if cnt > 0 {
-			_ = db.Table("project_menu_config").Where("project_uuid = ?", pu).Updates(menuRow).Error
+			_ = db.From("project_menu_config").Filter("project_uuid = ?", pu).Modify(menuRow).Error
 		} else {
 			menuRow["project_uuid"] = pu
 			menuRow["created_at"] = time.Now()
 			menuRow["updated_at"] = time.Now()
-			_ = db.Table("project_menu_config").Create(menuRow).Error
+			_ = db.From("project_menu_config").Insert(menuRow).Error
 		}
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"saved": true, "project_uuid": pu})
 		return
@@ -83,7 +83,7 @@ func handleProjectMenu(currentActionRequest *actionRequest) {
 		return
 	}
 	var currentMenuRow map[string]interface{}
-	_ = db.Table("project_menu_config").Where("project_uuid = ?", pu).Take(&currentMenuRow).Error
+	_ = db.From("project_menu_config").Filter("project_uuid = ?", pu).One(&currentMenuRow).Error
 	if len(currentMenuRow) == 0 {
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"project_uuid": pu, "menus": readMenuCatalog()})
 		return
@@ -102,20 +102,20 @@ func handleGB28181Params(currentActionRequest *actionRequest) bool {
 		devID := currentActionRequest.str("device_id", "deviceId")
 		chID := currentActionRequest.str("channel_id", "channelId")
 		var cnt int64
-		db.Table("gb28181_channel_analysis").Where("device_id = ? AND channel_id = ?", devID, chID).Count(&cnt)
+		db.From("gb28181_channel_analysis").Filter("device_id = ? AND channel_id = ?", devID, chID).Total(&cnt)
 		if cnt > 0 {
-			_ = db.Table("gb28181_channel_analysis").Where("device_id = ? AND channel_id = ?", devID, chID).Updates(paramsRow).Error
+			_ = db.From("gb28181_channel_analysis").Filter("device_id = ? AND channel_id = ?", devID, chID).Modify(paramsRow).Error
 		} else {
 			paramsRow["created_at"] = time.Now()
 			paramsRow["updated_at"] = time.Now()
-			_ = db.Table("gb28181_channel_analysis").Create(paramsRow).Error
+			_ = db.From("gb28181_channel_analysis").Insert(paramsRow).Error
 		}
 		gb.BridgeReload()
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"device_id": devID, "channel_id": chID, "saved": true})
 	case "GB28181ChannelAnalysisDelete":
 		devID := currentActionRequest.str("device_id", "deviceId")
 		chID := currentActionRequest.str("channel_id", "channelId")
-		paramsResult := db.Table("gb28181_channel_analysis").Where("device_id = ? AND channel_id = ?", devID, chID).Update("deleted_at", time.Now())
+		paramsResult := db.From("gb28181_channel_analysis").Filter("device_id = ? AND channel_id = ?", devID, chID).Change("deleted_at", time.Now())
 		gb.BridgeReload()
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"deleted": paramsResult.RowsAffected})
 	case "GB28181ServerHealth", "GetGB28181ServerHealth":
@@ -128,19 +128,19 @@ func handleGB28181Params(currentActionRequest *actionRequest) bool {
 			table = "gb28181_ptz_position"
 		}
 		var paramsRows []map[string]interface{}
-		paramsValue := db.Table(table).Where("deleted_at IS NULL").Order("id desc").Limit(200)
+		paramsValue := db.From(table).Filter("deleted_at IS NULL").Sort("id desc").LimitN(200)
 		if deviceID := currentActionRequest.str("device_id", "deviceId", "deviceID"); deviceID != "" {
-			paramsValue = paramsValue.Where("device_id = ?", deviceID)
+			paramsValue = paramsValue.Filter("device_id = ?", deviceID)
 		}
-		paramsValue.Find(&paramsRows)
+		paramsValue.All(&paramsRows)
 		respondList(currentActionRequest.currentValue, paramsRows, int64(len(paramsRows)))
 	case "GB28181ServerAlarmEvents":
 		var currentParamsRows []map[string]interface{}
-		currentParamsValue := db.Table("gb28181_alarm_event").Where("deleted_at IS NULL").Order("id desc").Limit(200)
+		currentParamsValue := db.From("gb28181_alarm_event").Filter("deleted_at IS NULL").Sort("id desc").LimitN(200)
 		if deviceID := currentActionRequest.str("device_id", "deviceId", "deviceID"); deviceID != "" {
-			currentParamsValue = currentParamsValue.Where("device_id = ?", deviceID)
+			currentParamsValue = currentParamsValue.Filter("device_id = ?", deviceID)
 		}
-		currentParamsValue.Find(&currentParamsRows)
+		currentParamsValue.All(&currentParamsRows)
 		respondList(currentActionRequest.currentValue, currentParamsRows, int64(len(currentParamsRows)))
 	case "GB28181ServerPTZControl":
 		speed, _ := strconv.Atoi(currentActionRequest.str("speed"))

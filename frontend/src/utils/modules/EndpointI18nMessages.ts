@@ -947,12 +947,20 @@ function fromResult(itemValue?: DynamicValue) {
     return itemRecord[entryItem] || entryItem;
   }).join("");
 }
+function normalizeEndpointLocaleKey(currentValue?: DynamicValue) {
+  var normalized = String(currentValue || "").toLowerCase();
+  if (normalized === "us" || normalized.startsWith("en")) return "US";
+  if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
+  return "CN";
+}
 function localizeEndpointText(currentValue?: DynamicValue, fieldValue?: DynamicValue, entryValue?: DynamicValue) {
+  currentValue = normalizeEndpointLocaleKey(currentValue);
   if ("US" === currentValue) return null == entryValue ? "" : String(entryValue);
   var selectedValue: DynamicValue = null == fieldValue ? null == entryValue ? "" : String(entryValue) : String(fieldValue);
   return "HK" === currentValue ? fromResult(selectedValue) : selectedValue;
 }
 function localizeEndpointMessage(dataValue?: DynamicValue, optionValue?: DynamicValue, recordItem?: DynamicValue, inputValue?: DynamicValue) {
+  dataValue = normalizeEndpointLocaleKey(dataValue);
   if ("US" === dataValue) {
     var selectedValueSecondary: DynamicValue = "label" === inputValue ? recordItem.label : recordItem.desc;
     return selectedValueSecondary && !/[\u3400-\u9fff]/.test(String(selectedValueSecondary)) ? selectedValueSecondary : "label" === inputValue ? function (recordData?: DynamicValue) {

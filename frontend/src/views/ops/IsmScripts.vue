@@ -95,14 +95,7 @@
                               </a-row>
                               <a-row :gutter="16">
                                 <a-col :span="24">
-                                  <a-form-item>
-                                    <template #label><span >
-                                      {{ $t('ISMScripts.ScriptContent') }}
-                                      <a-tooltip :title="$t('status.tooltipFullscreen')">
-                                        <AppIcon name="fullscreen" @click="toggleEditorFullscreen">
-                                        </AppIcon>
-                                      </a-tooltip>
-                                    </span></template>
+                                  <a-form-item :label="$t('ISMScripts.ScriptContent')" :tooltip="$t('status.tooltipFullscreen')">
                                     <template v-if="isCharge">
                                       <code-editor :editorValue="CodeContent" language="javascript" @input="changeTextarea">
                                       </code-editor>
@@ -146,7 +139,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -162,7 +155,7 @@ const codeEditor = CommonEditorComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_PlanForm = __ref(null);
 const __form_ref_editForm = __ref(null);
 const PlanForm = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
@@ -186,22 +179,22 @@ const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
 function toggleEditorFullscreen() {
-  __vm.isFullscreen = !__vm.isFullscreen;
+  sfcVm.isFullscreen = !sfcVm.isFullscreen;
   var querySelectorValue: DynamicValue = document.querySelector(".CodeMirror");
-  __vm.isFullscreen ? querySelectorValue.classList.add("editor-fullscreen") : querySelectorValue.classList.remove("editor-fullscreen");
+  sfcVm.isFullscreen ? querySelectorValue.classList.add("editor-fullscreen") : querySelectorValue.classList.remove("editor-fullscreen");
 }
 function chargeScriptType(fieldValue) {
-  __vm.ScriptType = fieldValue;
+  sfcVm.ScriptType = fieldValue;
 }
 function changeTextarea(entryValue) {
-  __vm.CodeContent = entryValue;
+  sfcVm.CodeContent = entryValue;
 }
 function onClose() {
-  __vm.addVisible = false;
+  sfcVm.addVisible = false;
 }
 function doSysScript(dataValue) {
   var itemList: DynamicValue[] = [],
-    componentInstance = __vm;
+    componentInstance = sfcVm;
   itemList.push(dataValue);
   var scriptRecord: Record<string, DynamicValue> = {
     Script: itemList
@@ -217,7 +210,7 @@ function doSysScript(dataValue) {
   });
 }
 function DoDisableSysScript(resultValue, selectedValue) {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: resultValue,
       disable: void 0 === (selectedValue = selectedValue ? 0 : 1) ? 1 : selectedValue
@@ -233,16 +226,16 @@ function DoDisableSysScript(resultValue, selectedValue) {
   });
 }
 function GetScriptList() {
-  var componentInstanceTertiary = __vm;
-  __vm.dataSource = [];
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.dataSource = [];
   scriptApi.getScriptList().then(function (responseTertiary?: DynamicValue) {
     componentInstanceTertiary.refIconLoading = false;
     responseTertiary.data.code == 200 ? (componentInstanceTertiary.dataSource = responseTertiary.data.list, componentInstanceTertiary.addVisible = false) : responseTertiary.data.code == 2001 ? __message.error(componentInstanceTertiary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 2003 && __message.error(componentInstanceTertiary.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function AddScript() {
-  var componentInstanceQuaternary = __vm;
-  __vm.PlanForm.validateFields(function (payloadValue?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm;
+  sfcVm.PlanForm.validateFields(function (payloadValue?: DynamicValue) {
     if (!payloadValue) {
       var scriptNameRecord: Record<string, DynamicValue> = {
         ScriptName: componentInstanceQuaternary.PlanForm.getFieldValue("ScriptName"),
@@ -258,8 +251,8 @@ function AddScript() {
   });
 }
 function EditScript() {
-  var componentInstanceQuinary = __vm;
-  __vm.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.PlanForm.validateFields(function (fieldValueSecondary?: DynamicValue) {
     if (!fieldValueSecondary) {
       var uuidRecordSecondary: Record<string, DynamicValue> = {
         Uuid: componentInstanceQuinary.EditUUid,
@@ -278,11 +271,11 @@ function EditScript() {
   });
 }
 function GoToEdit(scriptTypeValue) {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   componentInstanceSenary.isCharge = false;
-  __vm.isEdit = true;
-  __vm.ScriptType = scriptTypeValue.ScriptType;
-  __vm.addVisible = true;
+  sfcVm.isEdit = true;
+  sfcVm.ScriptType = scriptTypeValue.ScriptType;
+  sfcVm.addVisible = true;
   componentInstanceSenary.EditUUid = scriptTypeValue.ScriptUuid;
   componentInstanceSenary.CodeContent = scriptTypeValue.ScriptContent;
   setTimeout(function () {
@@ -296,14 +289,14 @@ function GoToEdit(scriptTypeValue) {
   }, 200);
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.GetScriptList();
+  sfcVm.refIconLoading = true;
+  sfcVm.GetScriptList();
 }
 function ChargeTaskContent(fieldValueTertiary) {
-  __vm.TaskContent = fieldValueTertiary;
+  sfcVm.TaskContent = fieldValueTertiary;
 }
 function deleteRecord(fieldValueQuaternary) {
-  var componentInstanceSeptenary = __vm,
+  var componentInstanceSeptenary = sfcVm,
     scriptUuidRecord: Record<string, DynamicValue> = {
       ScriptUuid: fieldValueQuaternary
     };
@@ -312,7 +305,7 @@ function deleteRecord(fieldValueQuaternary) {
   });
 }
 function CheckScript() {
-  var componentInstanceOctonary = __vm,
+  var componentInstanceOctonary = sfcVm,
     scriptRecordSecondary: Record<string, DynamicValue> = {
       Script: componentInstanceOctonary.CodeContent
     };
@@ -386,7 +379,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -469,12 +462,12 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.GetScriptList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.GetScriptList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.dataSource = [];
-  __vm.GetScriptList();
+  sfcVm.dataSource = [];
+  sfcVm.GetScriptList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/IsmScripts.css"></style>

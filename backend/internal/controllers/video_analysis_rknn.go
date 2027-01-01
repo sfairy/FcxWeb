@@ -5,12 +5,12 @@ import (
 	"archive/zip"
 	"compress/gzip"
 	"errors"
+	"fcxweb/backend/internal/service"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/videoanalysis"
 )
 
@@ -30,7 +30,7 @@ func (videoController *VideoController) uploadRKNNModel() {
 	}
 	modelName := filepath.Base(header.Filename)
 	if modelName == "." || modelName == "" || modelName == string(filepath.Separator) {
-		modelName = models.RandString(8) + ".rknn"
+		modelName = service.RandString(8) + ".rknn"
 	}
 	path := filepath.Join(dir, modelName)
 	if err := videoController.SaveToFile(header.Filename, path); err != nil {

@@ -114,19 +114,19 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(__vm, arguments as DynamicValue);
+  return aResult.apply(sfcVm, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(itemValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -142,7 +142,7 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueOctonary);
 }));
 function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueNonary(fieldValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -158,7 +158,7 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueNonary);
 }));
 function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueDenary(dataValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -174,7 +174,7 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueDenary);
 }));
 function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__vm, arguments as DynamicValue);
+  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAuxiliary(inputValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -190,7 +190,7 @@ var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function r
   }, resolveValueAuxiliary);
 }));
 function resolveValueQuinary(resultValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuinary.apply(__vm, arguments as DynamicValue);
+  return aResultQuinary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueAlternate(selectedValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -206,7 +206,7 @@ var aResultQuinary: DynamicValue = runAsync(getAsyncRuntime().mark(function reso
   }, resolveValueAlternate);
 }));
 function resolveValueSenary(cellValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSenary.apply(__vm, arguments as DynamicValue);
+  return aResultSenary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueBackup(rowValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateQuinary?: DynamicValue) {
@@ -222,7 +222,7 @@ var aResultSenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resol
   }, resolveValueBackup);
 }));
 function resolveValueSeptenary(payloadValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSeptenary.apply(__vm, arguments as DynamicValue);
+  return aResultSeptenary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueCached(fieldValueTertiary?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSenary?: DynamicValue) {
@@ -240,7 +240,7 @@ var aResultSeptenary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const checkAll = __ref(undefined);
@@ -256,26 +256,26 @@ const BackupList = __ref(undefined);
 const pagination = __ref(undefined);
 const columns = __ref(undefined);
 function chargeDb(fieldValueQuaternary) {
-  __vm.DbType = fieldValueQuaternary;
+  sfcVm.DbType = fieldValueQuaternary;
 }
 function onCheckAllChange(event) {
-  Object.assign(__vm, {
-    GetTables: event.target.checked ? __vm.SystemTables : [],
+  Object.assign(sfcVm, {
+    GetTables: event.target.checked ? sfcVm.SystemTables : [],
     indeterminate: false,
     checkAll: event.target.checked
   });
 }
 function onChange(lengthValue) {
-  __vm.indeterminate = !!lengthValue.length && lengthValue.length < __vm.SystemTables.length;
-  __vm.checkAll = lengthValue.length === __vm.SystemTables.length;
+  sfcVm.indeterminate = !!lengthValue.length && lengthValue.length < sfcVm.SystemTables.length;
+  sfcVm.checkAll = lengthValue.length === sfcVm.SystemTables.length;
 }
 function BackUp() {
-  var componentInstance = __vm;
-  if (__vm.GetTables.length != 0) {
+  var componentInstance = sfcVm;
+  if (sfcVm.GetTables.length != 0) {
     var tablesRecord: Record<string, DynamicValue> = {
-      tables: __vm.GetTables
+      tables: sfcVm.GetTables
     };
-    __vm.messageShowLoad = true;
+    sfcVm.messageShowLoad = true;
     resolveValue(tablesRecord).then(function (response?: DynamicValue) {
       response.data.code == 0 ? __message.success(componentInstance.$t("DbBack.BackupsSuccess")) : __message.error(componentInstance.$t("DbBack.BackupsFailed"));
     }).finally(function () {
@@ -284,8 +284,8 @@ function BackUp() {
   } else __message.error(componentInstance.$t("DbBack.BackupsTips"));
 }
 function GetDbConfig() {
-  var componentInstanceSecondary = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.messageShowLoad = true;
   resolveValueSenary({}).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 && (componentInstanceSecondary.DbConfig = responseSecondary.data.config, componentInstanceSecondary.DbType = componentInstanceSecondary.DbConfig.DbType, componentInstanceSecondary.form.setFieldsValue({
       DbType: componentInstanceSecondary.DbConfig.DbType.toString()
@@ -304,9 +304,9 @@ function GetDbConfig() {
   });
 }
 function SetDbConfig() {
-  var componentInstanceTertiary = __vm,
-    componentInstanceQuaternary = __vm;
-  __vm.form.validateFields(function (fieldValueSeptenary?: DynamicValue) {
+  var componentInstanceTertiary = sfcVm,
+    componentInstanceQuaternary = sfcVm;
+  sfcVm.form.validateFields(function (fieldValueSeptenary?: DynamicValue) {
     if (!fieldValueSeptenary) {
       var dbTypeRecord: Record<string, DynamicValue> = {
         DbType: parseInt(componentInstanceTertiary.form.getFieldValue("DbType"))
@@ -322,11 +322,11 @@ function SetDbConfig() {
   });
 }
 function callback(fieldValueNonary) {
-  "2" == fieldValueNonary ? __vm.GetBackUpList() : "1" == fieldValueNonary ? __vm.GetTablesList() : "3" == fieldValueNonary && __vm.GetDbConfig();
+  "2" == fieldValueNonary ? sfcVm.GetBackUpList() : "1" == fieldValueNonary ? sfcVm.GetTablesList() : "3" == fieldValueNonary && sfcVm.GetDbConfig();
 }
 function GetTablesList() {
-  var componentInstanceQuinary = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.messageShowLoad = true;
   componentInstanceQuinary.SystemTables = [];
   resolveValueSecondary().then(function (responseQuaternary?: DynamicValue) {
     if (null == responseQuaternary.data.code) {
@@ -339,8 +339,8 @@ function GetTablesList() {
   });
 }
 function GetBackUpList() {
-  var componentInstanceSenary = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstanceSenary = sfcVm;
+  sfcVm.messageShowLoad = true;
   componentInstanceSenary.BackupList = [];
   resolveValueTertiary().then(function (responseQuinary?: DynamicValue) {
     responseQuinary.data.code == 0 && (componentInstanceSenary.BackupList = responseQuinary.data.list);
@@ -349,8 +349,8 @@ function GetBackUpList() {
   });
 }
 function DbRestore(fieldValueAlternate) {
-  var componentInstanceSeptenary = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.messageShowLoad = true;
   resolveValueQuaternary({
     DbFilePath: fieldValueAlternate
   }).then(function (responseSenary?: DynamicValue) {
@@ -361,25 +361,25 @@ function DbRestore(fieldValueAlternate) {
 }
 function beforeUpload() {
   __message.loading({
-    content: __vm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function localUpgradeCharge(fileValue) {
-  __vm.dataSource = [];
-  if (__vm.messageShowLoad = true, "done" === fileValue.file.status) {
+  sfcVm.dataSource = [];
+  if (sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.AuthUploadLoading")), __vm.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.AuthUploadLoading")), sfcVm.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else {
-    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__vm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(sfcVm.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
       location.reload();
     }, 10000));
   }
-  __vm.messageShowLoad = false;
+  sfcVm.messageShowLoad = false;
 }
 function DbDown(fieldValueCached) {
-  var componentInstanceOctonary = __vm;
+  var componentInstanceOctonary = sfcVm;
   resolveValueQuinary({
     DbFilePath: fieldValueCached
   }).then(function (responseSeptenary?: DynamicValue) {
@@ -438,7 +438,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -511,7 +511,7 @@ columns.value = [{
   }
 }];
 __onMounted(function () {
-  __vm.GetDbConfig();
+  sfcVm.GetDbConfig();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/reporting/Database.css"></style>

@@ -1,0 +1,25 @@
+{
+  "route": "/403",
+  "url": "http://demo.ismctl.cn:8081/#/403",
+  "title": "ISM 组态监控软件 | 403",
+  "capturedAt": "2027-01-01T10:37:04.171Z",
+  "page": {
+    "visibleText": "403\n抱歉，你无权访问该页面\n返回首页",
+    "controls": {
+      "buttons": [
+        "返回首页"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px"
+    }
+  }
+}

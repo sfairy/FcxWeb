@@ -29,14 +29,7 @@
               </template>
             </a-select>
           </a-form-item>
-          <a-form-item :name="'DataFormat'" :rules="[{required:true,message:$t('dataModel.DataFormat'),whitespace:true}]" :labelCol="{span:7}" :wrapperCol="{span:10}">
-            <template #label><span >
-              {{ $t('dataModel.DataFormat') }}
-              <a-tooltip :title="$t('dataModel.DataFormatTips')">
-                <AppIcon name="question-circle-o">
-                </AppIcon>
-              </a-tooltip>
-            </span></template>
+          <a-form-item :name="'DataFormat'" :rules="[{required:true,message:$t('dataModel.DataFormat'),whitespace:true}]" :labelCol="{span:7}" :wrapperCol="{span:10}" :label="$t('dataModel.DataFormat')" :tooltip="$t('dataModel.DataFormatTips')">
             <a-select v-model:value="form.model['DataFormat']" autocomplete="autocomplete" >
               <a-select-option value="BigEndian">
                 {{ $t('dataModel.DataFormatBigEndian') }}</a-select-option>
@@ -60,7 +53,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -74,7 +67,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const error = __ref(undefined);
@@ -82,11 +75,11 @@ const configurationModel = __ref(undefined);
 const displayPageList = __ref(undefined);
 const messageShowLoad = __ref(undefined);
 const desc = __computed(function () {
-  return __vm.$t("pageDesc");
+  return sfcVm.$t("pageDesc");
 });
 function getConfigurationModel() {
-  __vm.configurationModel = [];
-  var componentInstance = __vm;
+  sfcVm.configurationModel = [];
+  var componentInstance = sfcVm;
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response?: DynamicValue) {
@@ -106,7 +99,7 @@ function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
     },
-    componentInstanceSecondary = __vm;
+    componentInstanceSecondary = sfcVm;
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary?: DynamicValue) {
     if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
       var layerValue = responseSecondary.data.layer;
@@ -123,11 +116,11 @@ function GetDisplayPage(itemValue) {
   });
 }
 function getSingleModelDetail() {
-  var componentInstanceTertiary = __vm,
+  var componentInstanceTertiary = sfcVm,
     uuidRecord: Record<string, DynamicValue> = {
-      uuid: __vm.$route.params.uid
+      uuid: sfcVm.$route.params.uid
     };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   snmpApi.snmpmodelget(uuidRecord).then(function (responseTertiary?: DynamicValue) {
     componentInstanceTertiary.GetDisplayPage(responseTertiary.data.data.configUid);
     componentInstanceTertiary.messageShowLoad = false;
@@ -159,10 +152,10 @@ function getSingleModelDetail() {
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   event.preventDefault();
-  var componentInstanceQuinary = __vm;
-  __vm.form.validateFields(function (currentValue?: DynamicValue) {
+  var componentInstanceQuinary = sfcVm;
+  sfcVm.form.validateFields(function (currentValue?: DynamicValue) {
     if (!currentValue) {
       componentInstanceQuaternary.messageShowLoad = true;
       var uuidRecordSecondary: Record<string, DynamicValue> = {
@@ -187,10 +180,10 @@ function onSubmit(event) {
   });
 }
 function onBlackCLK() {
-  __vm.$router.push("/DeviceModel/SiemensS7Model");
+  sfcVm.$router.push("/DeviceModel/SiemensS7Model");
 }
 function handleSelectChange(fieldValue) {
-  __vm.modbusConnectType = fieldValue;
+  sfcVm.modbusConnectType = fieldValue;
 }
 const __state: Record<string, DynamicValue> = {
   get error() {return error.value;},
@@ -213,7 +206,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -244,11 +237,11 @@ configurationModel.value = [];
 displayPageList.value = [];
 messageShowLoad.value = false;
 __onMounted(function () {
-  __vm.getConfigurationModel();
-  __vm.getSingleModelDetail();
+  sfcVm.getConfigurationModel();
+  sfcVm.getSingleModelDetail();
 });
 __onActivated(function () {
 
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/SimS7Detail.css"></style>

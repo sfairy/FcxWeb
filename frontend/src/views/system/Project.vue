@@ -186,14 +186,14 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import md5 from "js-md5";
@@ -209,7 +209,7 @@ const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_AddModelForm = __ref(null);
 const __form_ref_form = __ref(null);
 const AddModelForm = __createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
@@ -229,7 +229,7 @@ const Industry = __ref(undefined);
 const projectVisible = __ref(undefined);
 const projects = __ref(undefined);
 const SystemDynamicUrl = __computed(function () {
-  return __vm.$store.state.setting.SystemDynamicUrl;
+  return sfcVm.$store.state.setting.SystemDynamicUrl;
 });
 function getI18nUserName(currentValue) {
   var itemRecord: Record<string, DynamicValue> = {
@@ -238,29 +238,29 @@ function getI18nUserName(currentValue) {
     "Super Administrator": "project.SuperAdmin",
     "Super Admin": "project.SuperAdmin"
   };
-  return itemRecord[currentValue] ? __vm.$t(itemRecord[currentValue]) : currentValue;
+  return itemRecord[currentValue] ? sfcVm.$t(itemRecord[currentValue]) : currentValue;
 }
 function openAddProject() {
-  var componentInstance = __vm;
-  __vm.projectVisible = true;
-  __vm.isEditStatus = 0;
-  __vm.editProjectUUid = "";
-  __vm.textAreValue = "";
+  var componentInstance = sfcVm;
+  sfcVm.projectVisible = true;
+  sfcVm.isEditStatus = 0;
+  sfcVm.editProjectUUid = "";
+  sfcVm.textAreValue = "";
   __nextTick(function () {
     componentInstance.AddModelForm.resetFields();
   });
 }
 function selectImportProject() {
-  __vm.$refs.projectImportInput && (__vm.$refs.projectImportInput.value = "", __vm.$refs.projectImportInput.click());
+  sfcVm.$refs.projectImportInput && (sfcVm.$refs.projectImportInput.value = "", sfcVm.$refs.projectImportInput.click());
 }
 function ImportProject(event) {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     selectedValue = event.target.files && event.target.files[0];
   if (selectedValue) {
     if (/\.proj$/i.test(selectedValue.name)) {
       var formData = new FormData();
       formData.append("file", selectedValue);
-      __vm.importingProject = true;
+      sfcVm.importingProject = true;
       projectApi.importProject(formData).then(function (response?: DynamicValue) {
         response.data && response.data.code === 0 ? (__message.success(componentInstanceSecondary.$t("project.ImportProject") + " success", 3), componentInstanceSecondary.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
       }).catch(function () {
@@ -268,20 +268,20 @@ function ImportProject(event) {
       }).finally(function () {
         componentInstanceSecondary.importingProject = false;
       });
-    } else __message.error(__vm.$t("project.ImportProject") + " failed");
+    } else __message.error(sfcVm.$t("project.ImportProject") + " failed");
   }
 }
 function GoProject(fieldValue) {
   request.setAuthToken({
     token: fieldValue
   }, request.authModes.AUTH1);
-  __vm.$router.push("/dashboard");
+  sfcVm.$router.push("/dashboard");
 }
 function editProject(entryValue, recordItem) {
-  __vm.projectVisible = true;
-  __vm.isEditStatus = 1;
-  var componentInstanceTertiary = __vm;
-  __vm.editProjectUUid = recordItem.uuid;
+  sfcVm.projectVisible = true;
+  sfcVm.isEditStatus = 1;
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.editProjectUUid = recordItem.uuid;
   __nextTick(function () {
     componentInstanceTertiary.textAreValue = recordItem.description;
     componentInstanceTertiary.AddModelForm.setFieldsValue({
@@ -292,32 +292,32 @@ function editProject(entryValue, recordItem) {
   });
 }
 function openExportProject(dataValue, optionValue) {
-  __vm.exportProjectItem = optionValue;
-  __vm.exportOptions = {
+  sfcVm.exportProjectItem = optionValue;
+  sfcVm.exportOptions = {
     password: "",
     includeHistory: true,
     includeAlarms: true,
     includeJournals: true
   };
-  __vm.exportVisible = true;
+  sfcVm.exportVisible = true;
 }
 function closeExportProject() {
-  __vm.exportVisible = false;
-  __vm.exportProjectItem = null;
+  sfcVm.exportVisible = false;
+  sfcVm.exportProjectItem = null;
 }
 function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg5, _extraArg6, _extraArg7, _extraArg8) {
-  var exportProjectItemValue = __vm.exportProjectItem;
+  var exportProjectItemValue = sfcVm.exportProjectItem;
   if (exportProjectItemValue) {
-    if (__vm.exportOptions.password) {
-      var componentInstanceQuaternary = __vm,
+    if (sfcVm.exportOptions.password) {
+      var componentInstanceQuaternary = sfcVm,
         uuidRecord: Record<string, DynamicValue> = {
           uuid: exportProjectItemValue.uuid,
-          password: computedValue(__vm.exportOptions.password),
-          includeHistory: __vm.exportOptions.includeHistory,
-          includeAlarms: __vm.exportOptions.includeAlarms,
-          includeJournals: __vm.exportOptions.includeJournals
+          password: computedValue(sfcVm.exportOptions.password),
+          includeHistory: sfcVm.exportOptions.includeHistory,
+          includeAlarms: sfcVm.exportOptions.includeAlarms,
+          includeJournals: sfcVm.exportOptions.includeJournals
         };
-      __vm.exportingProject = true;
+      sfcVm.exportingProject = true;
       __message.loading({
         content: "Loading...",
         key: textValue,
@@ -384,7 +384,7 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
           }, resolveValue);
         }));
         return function (inputValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-          return resolvedValue.apply(__vm, arguments as DynamicValue);
+          return resolvedValue.apply(sfcVm, arguments as DynamicValue);
         };
       }()).catch(function () {
         __message.error({
@@ -395,11 +395,11 @@ function ExportProject(_extraArg1, _extraArg2, _extraArg3, _extraArg4, _extraArg
       }).finally(function () {
         componentInstanceQuaternary.exportingProject = false;
       });
-    } else __message.warning(__vm.$t("project.ExportPasswordRequired"), 3);
+    } else __message.warning(sfcVm.$t("project.ExportPasswordRequired"), 3);
   }
 }
 function delProject(resultValue, recordData) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   __confirm({
     title: recordData.name,
     content: componentInstanceQuinary.$t("project.DelProjectTips"),
@@ -426,13 +426,13 @@ function delProject(resultValue, recordData) {
   });
 }
 function doAddProject(cellValue) {
-  __vm.isEditStatus == 0 ? __vm.addProjectModel(cellValue) : __vm.editProjectModel(cellValue);
+  sfcVm.isEditStatus == 0 ? sfcVm.addProjectModel(cellValue) : sfcVm.editProjectModel(cellValue);
 }
 function editProjectModel(eventInfo) {
-  var componentInstanceSenary = __vm,
-    componentInstanceSeptenary = __vm;
+  var componentInstanceSenary = sfcVm,
+    componentInstanceSeptenary = sfcVm;
   eventInfo.preventDefault();
-  __vm.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
+  sfcVm.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
       componentInstanceSeptenary.OptLoading = true;
       var uuidRecordTertiary: Record<string, DynamicValue> = {
@@ -451,10 +451,10 @@ function editProjectModel(eventInfo) {
   });
 }
 function addProjectModel(eventPayload) {
-  var componentInstanceOctonary = __vm,
-    componentInstanceNonary = __vm;
+  var componentInstanceOctonary = sfcVm,
+    componentInstanceNonary = sfcVm;
   eventPayload.preventDefault();
-  __vm.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
+  sfcVm.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
     if (!payloadValue) {
       componentInstanceNonary.OptLoading = true;
       var entityRecord: Record<string, DynamicValue> = {
@@ -470,9 +470,9 @@ function addProjectModel(eventPayload) {
   });
 }
 function GetProjectList() {
-  var componentInstanceDenary = __vm;
+  var componentInstanceDenary = sfcVm;
   componentInstanceDenary.loading = true;
-  __vm.projects = [];
+  sfcVm.projects = [];
   projectApi.getProjectList().then(function (responseSenary?: DynamicValue) {
     componentInstanceDenary.loading = false;
     responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceDenary.projects = [] : componentInstanceDenary.projects = responseSenary.data.list);
@@ -532,7 +532,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "projectImportInput": __ref_projectImportInput };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -601,7 +601,7 @@ Industry.value = [{
 projectVisible.value = false;
 projects.value = [];
 (() => {
-  __vm.GetProjectList();
+  sfcVm.GetProjectList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/system/Project.css"></style>

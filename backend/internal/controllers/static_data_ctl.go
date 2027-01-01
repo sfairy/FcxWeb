@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"github.com/beego/beego/v2/server/web"
 
@@ -24,9 +25,9 @@ func (staticDataController *StaticDataController) AddStaticData() {
 	}
 	staticData.ID = 0
 	if staticData.Uuid == "" {
-		staticData.Uuid = models.RandString(16)
+		staticData.Uuid = service.RandString(16)
 	}
-	if err := models.StaticDataAdd(&staticData); err != nil {
+	if err := service.StaticDataAdd(&staticData); err != nil {
 		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		staticDataController.ServeJSON()
 		return
@@ -43,7 +44,7 @@ func (staticDataController *StaticDataController) DelStaticData() {
 		staticDataController.ServeJSON()
 		return
 	}
-	if err := models.StaticDataDel(uint(recordID)); err != nil {
+	if err := service.StaticDataDel(uint(recordID)); err != nil {
 		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		staticDataController.ServeJSON()
 		return
@@ -65,7 +66,7 @@ func (staticDataController *StaticDataController) EditStaticData() {
 		staticDataController.ServeJSON()
 		return
 	}
-	if err := models.StaticDataEdit(&staticData); err != nil {
+	if err := service.StaticDataEdit(&staticData); err != nil {
 		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		staticDataController.ServeJSON()
 		return
@@ -78,7 +79,7 @@ func (staticDataController *StaticDataController) EditStaticData() {
 func (staticDataController *StaticDataController) StaticDataList() {
 	page, _ := staticDataController.GetInt("page", 1)
 	size, _ := staticDataController.GetInt("size", 20)
-	staticList, total, err := models.StaticDataList(page, size, staticDataController.GetString("project_uuid"))
+	staticList, total, err := service.StaticDataList(page, size, staticDataController.GetString("project_uuid"))
 	if err != nil {
 		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		staticDataController.ServeJSON()

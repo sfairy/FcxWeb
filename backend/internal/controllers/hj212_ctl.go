@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (hJ212Controller *HJ212Controller) ModelDataAdd() {
 		return
 	}
 	hj212DevicesDataModel.ID = 0
-	if err := hj212DevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&hj212DevicesDataModel); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (hJ212Controller *HJ212Controller) ModelDataDel() {
 		hJ212Controller.ServeJSON()
 		return
 	}
-	delValue, err := models.FindHj212DevicesDataModelByID(modelID)
+	delValue, err := service.FindHj212DevicesDataModelByID(modelID)
 	if err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (hJ212Controller *HJ212Controller) ModelDataEdit() {
 		hJ212Controller.ServeJSON()
 		return
 	}
-	old, err := models.FindHj212DevicesDataModelByID(hJ212Controller.GetString("id"))
+	old, err := service.FindHj212DevicesDataModelByID(hJ212Controller.GetString("id"))
 	if err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
 	}
 	hj212DevicesDataModel.ID = old.ID
-	if err := hj212DevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&hj212DevicesDataModel); err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (hJ212Controller *HJ212Controller) ModelDataList() {
 	if previousTextValue := hJ212Controller.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListHj212DevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListHj212DevicesDataModel(page, size, filters)
 	if err != nil {
 		hJ212Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		hJ212Controller.ServeJSON()

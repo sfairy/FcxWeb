@@ -144,7 +144,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -159,7 +159,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const visible = __ref(undefined);
@@ -175,11 +175,11 @@ const testState = __ref(undefined);
 const testMessage = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: __vm.$t("customReport.dataSourceName"),
+    title: sfcVm.$t("customReport.dataSourceName"),
     dataIndex: "name",
     key: "name"
   }, {
-    title: __vm.$t("customReport.dataSourceType"),
+    title: sfcVm.$t("customReport.dataSourceType"),
     dataIndex: "driver",
     key: "driver",
     scopedSlots: {
@@ -187,13 +187,13 @@ const columns = __computed(function () {
     },
     width: 120
   }, {
-    title: __vm.$t("customReport.dataSourceEndpoint"),
+    title: sfcVm.$t("customReport.dataSourceEndpoint"),
     key: "endpoint",
     scopedSlots: {
       customRender: "endpoint"
     }
   }, {
-    title: __vm.$t("customReport.dataSourceStatus"),
+    title: sfcVm.$t("customReport.dataSourceStatus"),
     dataIndex: "enabled",
     key: "enabled",
     scopedSlots: {
@@ -201,7 +201,7 @@ const columns = __computed(function () {
     },
     width: 90
   }, {
-    title: __vm.$t("customReport.operation"),
+    title: sfcVm.$t("customReport.operation"),
     key: "actions",
     scopedSlots: {
       customRender: "actions"
@@ -210,7 +210,7 @@ const columns = __computed(function () {
   }];
 });
 function open() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
@@ -224,11 +224,11 @@ function open() {
   }))();
 }
 function close() {
-  __vm.visible = false;
-  __vm.formVisible = false;
+  sfcVm.visible = false;
+  sfcVm.formVisible = false;
 }
 function load() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var localValue: DynamicValue, currentValueSecondary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -260,8 +260,8 @@ function load() {
   }))();
 }
 function openCreate() {
-  __vm.editingUuid = "";
-  __vm.draft = {
+  sfcVm.editingUuid = "";
+  sfcVm.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -274,12 +274,12 @@ function openCreate() {
     filePath: "",
     enabled: true
   };
-  __vm.resetTest();
-  __vm.formVisible = true;
+  sfcVm.resetTest();
+  sfcVm.formVisible = true;
 }
 function openEdit(recordItem) {
-  __vm.editingUuid = recordItem.uuid;
-  __vm.draft = mergeRecords(mergeRecords(mergeRecords({}, {
+  sfcVm.editingUuid = recordItem.uuid;
+  sfcVm.draft = mergeRecords(mergeRecords(mergeRecords({}, {
     name: "",
     driver: "mysql",
     version: "2",
@@ -294,19 +294,19 @@ function openEdit(recordItem) {
   }), recordItem), {}, {
     password: ""
   });
-  __vm.resetTest();
-  __vm.formVisible = true;
+  sfcVm.resetTest();
+  sfcVm.formVisible = true;
 }
 function changeDriver() {
-  __vm.resetTest();
+  sfcVm.resetTest();
 }
 function resetTest() {
-  __vm.testState = "";
-  __vm.testMessage = "";
+  sfcVm.testState = "";
+  sfcVm.testMessage = "";
 }
 function resetDraft() {
-  __vm.formVisible = false;
-  __vm.draft = {
+  sfcVm.formVisible = false;
+  sfcVm.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -319,12 +319,12 @@ function resetDraft() {
     filePath: "",
     enabled: true
   };
-  __vm.editingUuid = "";
-  __vm.resetTest();
+  sfcVm.editingUuid = "";
+  sfcVm.resetTest();
 }
 function payload() {
-  return mergeRecords(mergeRecords({}, __vm.draft), {}, {
-    uuid: __vm.editingUuid
+  return mergeRecords(mergeRecords({}, sfcVm.draft), {}, {
+    uuid: sfcVm.editingUuid
   });
 }
 function defaultPort(itemValue, currentValue) {
@@ -337,20 +337,20 @@ function defaultPort(itemValue, currentValue) {
   } as Record<string, DynamicValue>)[itemValue] || "";
 }
 function validate() {
-  if (!__vm.draft.name) return __vm.$t("customReport.dataSourceNameRequired");
-  if ("sqlite" === __vm.draft.driver) {
-    if (!__vm.draft.filePath) return __vm.$t("customReport.dataSourceFilePathRequired");
+  if (!sfcVm.draft.name) return sfcVm.$t("customReport.dataSourceNameRequired");
+  if ("sqlite" === sfcVm.draft.driver) {
+    if (!sfcVm.draft.filePath) return sfcVm.$t("customReport.dataSourceFilePathRequired");
   } else {
-    if ("influxdb" === __vm.draft.driver) {
-      if (!__vm.draft.host || !__vm.draft.database || "3" !== __vm.draft.version && !__vm.draft.schema || !__vm.draft.password && !__vm.editingUuid) return __vm.$t("customReport.dataSourceInfluxRequired");
+    if ("influxdb" === sfcVm.draft.driver) {
+      if (!sfcVm.draft.host || !sfcVm.draft.database || "3" !== sfcVm.draft.version && !sfcVm.draft.schema || !sfcVm.draft.password && !sfcVm.editingUuid) return sfcVm.$t("customReport.dataSourceInfluxRequired");
     } else {
-      if (!__vm.draft.host || !__vm.draft.database) return __vm.$t("customReport.dataSourceHostDbRequired");
+      if (!sfcVm.draft.host || !sfcVm.draft.database) return sfcVm.$t("customReport.dataSourceHostDbRequired");
     }
   }
   return "";
 }
 function testConnection() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -389,7 +389,7 @@ function testConnection() {
   }))();
 }
 function save() {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
     var currentValueSenary: DynamicValue, currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -440,7 +440,7 @@ function save() {
   }))();
 }
 function remove(recordData) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
     var currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -471,7 +471,7 @@ function remove(recordData) {
   }))();
 }
 function driverLabel(fieldValue) {
-  var findValue = __vm.drivers.find(function (entryItem?: DynamicValue) {
+  var findValue = sfcVm.drivers.find(function (entryItem?: DynamicValue) {
     return entryItem.value === fieldValue;
   });
   return findValue ? findValue.label : fieldValue;
@@ -526,7 +526,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -575,7 +575,7 @@ draft.value = {
 editingUuid.value = "";
 testState.value = "";
 testMessage.value = "";
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style>
 .source-manager-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-bottom:14px;color:#68737d;font-size:12px}.source-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.source-form-grid-3{grid-template-columns:1fr .65fr 1fr}.source-form .ant-form-item{margin-bottom:12px}.source-form .ant-checkbox-wrapper{margin-top:2px;color:#5b6a73;font-size:12px}.source-form-footer{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:40px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e9eef1}.source-form-footer>span{font-size:12px}.test-success{color:#2f855a}.test-error{color:#c53030}@media (max-width:640px){.source-manager-toolbar{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-form-grid-3,.source-form-grid{grid-template-columns:1fr;gap:0}}.panel-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;margin-bottom:12px;color:#748089;font-size:12px}.runtime-mail-hint{margin-bottom:10px}.runtime-mail-hint .ant-alert-message{font-size:12px}.panel-actions{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.panel-actions .ant-input{max-width:100%}.run-parameter-form{max-height:min(60vh,540px);overflow-y:auto}.run-parameter-form .ant-form-item{margin-bottom:12px}.retention-form{padding-top:6px}.retention-row{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:16px;margin-bottom:16px}.retention-row:last-child{margin-bottom:0}.retention-row .ant-checkbox-wrapper{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;margin:0;color:#5b6a73;font-size:12px}.retention-row .ant-btn{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.retention-field{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;-webkit-box-flex:1;-ms-flex:1 1 0px;flex:1 1 0;min-width:0}.retention-label{-webkit-box-flex:0;-ms-flex:0 0 6em;flex:0 0 6em;color:rgba(0,0,0,.85);font-size:14px;white-space:nowrap}.retention-day-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.retention-unit{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#5b6a73;font-size:12px}.retention-archive-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.run-error{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cf1322;vertical-align:middle}@media (max-width:640px){.retention-row{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px}.retention-field{width:100%}}
 </style>

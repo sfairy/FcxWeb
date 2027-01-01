@@ -1,0 +1,79 @@
+{
+  "route": "/DisPlay3DEditor/1",
+  "url": "http://127.0.0.1:8081/DisPlay3DEditor/1",
+  "title": "ISM 组态监控软件 | 3D场景编辑",
+  "capturedAt": "2027-01-01T11:09:15.762Z",
+  "page": {
+    "visibleText": "基本\n视频\n登录元素\n设备\n图形\n图表\n历史曲线\n地图\n箭头\n电力\n管道\nHVAC\n电机\n风机\n泵\n搅拌机\n保存导入导出加载模型撤销恢复复制聚焦删除选择移动旋转缩放场景设置灯光设置检查高级模板预览添加新建登录页重命名复制设为首页删除透视顶视正视侧视聚焦对象全景",
+    "controls": {
+      "buttons": [
+        "保存",
+        "导入",
+        "导出",
+        "加载模型",
+        "撤销",
+        "恢复",
+        "复制",
+        "聚焦",
+        "删除",
+        "选择",
+        "移动",
+        "旋转",
+        "缩放",
+        "场景设置",
+        "灯光设置",
+        "检查",
+        "高级",
+        "模板",
+        "预览",
+        "添加",
+        "新建登录页",
+        "重命名",
+        "复制",
+        "设为首页",
+        "删除",
+        "透视",
+        "顶视",
+        "正视",
+        "侧视",
+        "聚焦对象",
+        "全景"
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "type": "file",
+          "label": ""
+        },
+        {
+          "placeholder": "搜索 3D 组件...",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "搜索 2D 组件...",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "beauty-scroll",
+      "display-3d-editor-page",
+      "display-3d-editor-categories",
+      "display-3d-editor-shell-fixed",
+      "display-3d-editor-toolbar",
+      "display-3d-editor-search",
+      "ant-input css-1fwhify"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px"
+    }
+  }
+}

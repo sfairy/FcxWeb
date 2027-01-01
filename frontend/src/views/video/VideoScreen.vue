@@ -69,7 +69,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -89,7 +89,7 @@ const systemVideoModel = IndexComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_videoDiv = __ref(null);
 const __ref_systemVideoModel = __ref(null);
 const elementId = __ref(undefined);
@@ -112,40 +112,40 @@ const detectionTimers = __ref(undefined);
 const base = __ref(undefined);
 const videoServer = __computed(() => __vuex.state["setting"]["videoServer"]);
 function toggleScreen() {
-  __vm.fullScreen ? __vm.outFullScreen() : __vm.inFullScreen();
+  sfcVm.fullScreen ? sfcVm.outFullScreen() : sfcVm.inFullScreen();
 }
 function inFullScreen() {
-  var videoDivValue = __vm.$refs.videoDiv;
-  return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (__message.warn(__vm.$t("VideoManager.BrowserFullScreenUnsupported")), false);
+  var videoDivValue = sfcVm.$refs.videoDiv;
+  return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (__message.warn(sfcVm.$t("VideoManager.BrowserFullScreenUnsupported")), false);
 }
 function outFullScreen() {
   document.exitFullscreen ? document.exitFullscreen() : document.webkitCancelFullScreen ? document.webkitCancelFullScreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : (document as DynamicValue).msExitFullscreen && (document as DynamicValue).msExitFullscreen();
-  __vm.$refs.videoDiv.classList.remove("beauty-scroll");
+  sfcVm.$refs.videoDiv.classList.remove("beauty-scroll");
 }
 function addListener() {
-  document.addEventListener("fullscreenchange", __vm.fullScreenListener);
-  document.addEventListener("webkitfullscreenchange", __vm.fullScreenListener);
-  document.addEventListener("mozfullscreenchange", __vm.fullScreenListener);
-  document.addEventListener("msfullscreenchange", __vm.fullScreenListener);
+  document.addEventListener("fullscreenchange", sfcVm.fullScreenListener);
+  document.addEventListener("webkitfullscreenchange", sfcVm.fullScreenListener);
+  document.addEventListener("mozfullscreenchange", sfcVm.fullScreenListener);
+  document.addEventListener("msfullscreenchange", sfcVm.fullScreenListener);
 }
 function removeListener() {
-  document.removeEventListener("fullscreenchange", __vm.fullScreenListener);
-  document.removeEventListener("webkitfullscreenchange", __vm.fullScreenListener);
-  document.removeEventListener("mozfullscreenchange", __vm.fullScreenListener);
-  document.removeEventListener("msfullscreenchange", __vm.fullScreenListener);
+  document.removeEventListener("fullscreenchange", sfcVm.fullScreenListener);
+  document.removeEventListener("webkitfullscreenchange", sfcVm.fullScreenListener);
+  document.removeEventListener("mozfullscreenchange", sfcVm.fullScreenListener);
+  document.removeEventListener("msfullscreenchange", sfcVm.fullScreenListener);
 }
 function fullScreenListener(event) {
-  event.target.id === __vm.elementId && (__vm.fullScreen = !__vm.fullScreen);
+  event.target.id === sfcVm.elementId && (sfcVm.fullScreen = !sfcVm.fullScreen);
 }
 function showSystemVideoModel(fieldValue) {
-  __vm.$refs.systemVideoModel.showModal();
-  __vm.selectIndex = fieldValue;
+  sfcVm.$refs.systemVideoModel.showModal();
+  sfcVm.selectIndex = fieldValue;
 }
 function chargeVideoShow(eventInfo) {
-  "single" == eventInfo.target.value ? (__vm.gridShow.column = 1, __vm.videoStyle.height = __vm.windowHeight / 1 + "px", __vm.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (__vm.gridShow.column = 2, __vm.videoStyle.height = __vm.windowHeight / 2 + "px", __vm.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (__vm.gridShow.column = 3, __vm.getSystemVideoList(9), __vm.videoStyle.height = __vm.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (__vm.gridShow.column = 4, __vm.videoStyle.height = __vm.windowHeight / 4 + "px", __vm.getSystemVideoList(16));
+  "single" == eventInfo.target.value ? (sfcVm.gridShow.column = 1, sfcVm.videoStyle.height = sfcVm.windowHeight / 1 + "px", sfcVm.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (sfcVm.gridShow.column = 2, sfcVm.videoStyle.height = sfcVm.windowHeight / 2 + "px", sfcVm.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (sfcVm.gridShow.column = 3, sfcVm.getSystemVideoList(9), sfcVm.videoStyle.height = sfcVm.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (sfcVm.gridShow.column = 4, sfcVm.videoStyle.height = sfcVm.windowHeight / 4 + "px", sfcVm.getSystemVideoList(16));
 }
 function getSystemVideoList(entryValue) {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   Object.keys(componentInstanceTertiary.detectionTimers).forEach(function (entryItemSecondary?: DynamicValue) {
     return clearTimeout(componentInstanceTertiary.detectionTimers[entryItemSecondary]);
   });
@@ -164,18 +164,18 @@ function getSystemVideoList(entryValue) {
   }
 }
 function onSelectVideo(requestConfig) {
-  var memberValue = __vm.videoPlayerList[__vm.selectIndex];
-  memberValue && (requestConfig.type == 1 ? (__setProperty(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(__vm.videoServer, requestConfig.key)), __setProperty(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (__setProperty(memberValue, "url", requestConfig.url), __setProperty(memberValue, "uuid", "")) : requestConfig.type == 4 ? (__setProperty(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), __setProperty(memberValue, "uuid", "")) : (__setProperty(memberValue, "url", requestConfig.key), __setProperty(memberValue, "uuid", "")), __setProperty(memberValue, "Name", requestConfig.name), __setProperty(memberValue, "detections", []), __setProperty(memberValue, "analysisWidth", 0), __setProperty(memberValue, "analysisHeight", 0), __vm.visible = false);
+  var memberValue = sfcVm.videoPlayerList[sfcVm.selectIndex];
+  memberValue && (requestConfig.type == 1 ? (__setProperty(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(sfcVm.videoServer, requestConfig.key)), __setProperty(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (__setProperty(memberValue, "url", requestConfig.url), __setProperty(memberValue, "uuid", "")) : requestConfig.type == 4 ? (__setProperty(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), __setProperty(memberValue, "uuid", "")) : (__setProperty(memberValue, "url", requestConfig.key), __setProperty(memberValue, "uuid", "")), __setProperty(memberValue, "Name", requestConfig.name), __setProperty(memberValue, "detections", []), __setProperty(memberValue, "analysisWidth", 0), __setProperty(memberValue, "analysisHeight", 0), sfcVm.visible = false);
 }
 function detectionLabel(classNameValue) {
   return (classNameValue.className || classNameValue.modelName || "object") + " " + Math.round(100 * (classNameValue.confidence || 0)) + "%";
 }
 function onVideoDetections(deviceUuidValue) {
-  var componentInstanceQuaternary = __vm,
-    findValue = __vm.videoPlayerList.find(function (entryItemTertiary?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm,
+    findValue = sfcVm.videoPlayerList.find(function (entryItemTertiary?: DynamicValue) {
       return entryItemTertiary.uuid && entryItemTertiary.uuid === deviceUuidValue.DeviceUuid;
     });
-  findValue && (__vm.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(__vm.detectionTimers[deviceUuidValue.DeviceUuid]), __setProperty(findValue, "analysisWidth", deviceUuidValue.width || 0), __setProperty(findValue, "analysisHeight", deviceUuidValue.height || 0), __setProperty(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), __setProperty(__vm.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
+  findValue && (sfcVm.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(sfcVm.detectionTimers[deviceUuidValue.DeviceUuid]), __setProperty(findValue, "analysisWidth", deviceUuidValue.width || 0), __setProperty(findValue, "analysisHeight", deviceUuidValue.height || 0), __setProperty(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), __setProperty(sfcVm.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
     var findValueSecondary = componentInstanceQuaternary.videoPlayerList.find(function (entryItemQuaternary?: DynamicValue) {
       return entryItemQuaternary.uuid === deviceUuidValue.DeviceUuid;
     });
@@ -237,7 +237,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "videoDiv": __ref_videoDiv, "systemVideoModel": __ref_systemVideoModel };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -317,16 +317,16 @@ base.value = {
     }
   }
 };
-__watch(() => __vm["windowHeight"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __vm.videoStyle.height = __vm.windowHeight / __vm.gridShow.column + "px";
+__watch(() => sfcVm["windowHeight"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  sfcVm.videoStyle.height = sfcVm.windowHeight / sfcVm.gridShow.column + "px";
 });
-__watch(() => __vm["windowWidth"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+__watch(() => sfcVm["windowWidth"], function (newValue: DynamicValue, oldValue: DynamicValue) {
 
 });
 __onMounted(function () {
-  __vm.getSystemVideoList(1);
-  __vm.$EventBus.$on("VideoDetections", __vm.onVideoDetections);
-  var componentInstance = __vm;
+  sfcVm.getSystemVideoList(1);
+  sfcVm.$EventBus.$on("VideoDetections", sfcVm.onVideoDetections);
+  var componentInstance = sfcVm;
   window.onresize = function () {
     return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, componentInstance.windowHeight = window.fullHeight, componentInstance.windowWidth = window.fullWidth, void (componentInstance.videoStyle.height = componentInstance.windowHeight + "px");
   };
@@ -335,17 +335,17 @@ __onActivated(function () {
 
 });
 __onBeforeUnmount(function () {
-  var componentInstanceSecondary = __vm;
-  __vm.removeListener();
-  __vm.$EventBus.$off("VideoDetections", __vm.onVideoDetections);
-  Object.keys(__vm.detectionTimers).forEach(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.removeListener();
+  sfcVm.$EventBus.$off("VideoDetections", sfcVm.onVideoDetections);
+  Object.keys(sfcVm.detectionTimers).forEach(function (entryItem?: DynamicValue) {
     return clearTimeout(componentInstanceSecondary.detectionTimers[entryItem]);
   });
 });
-__provide("videoDiv", __vm);
+__provide("videoDiv", sfcVm);
 (() => {
-  __vm.addListener();
-  __vm.videoStyle.height = document.documentElement.clientHeight + "px";
+  sfcVm.addListener();
+  sfcVm.videoStyle.height = document.documentElement.clientHeight + "px";
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/video/VideoScreen.css"></style>

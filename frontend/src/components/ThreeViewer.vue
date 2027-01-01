@@ -8,7 +8,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -29,15 +29,15 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const p
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_holder = __ref(null);
 const height = __computed(() => __propsDecl["height"]);
 const modelUrl = __computed(() => __propsDecl["modelUrl"]);
 const disposed = __ref(undefined);
 const init = async function () {
   const THREE: DynamicValue = await import("three");
-  const holder = __vm.$refs.holder;
-  if (!holder || __vm.disposed) return;
+  const holder = sfcVm.$refs.holder;
+  if (!holder || sfcVm.disposed) return;
   const width = holder.clientWidth || 800;
   const height = holder.clientHeight || 540;
   const scene = new THREE.Scene();
@@ -51,7 +51,7 @@ const init = async function () {
   renderer.setSize(width, height);
   renderer.setPixelRatio(window.devicePixelRatio || 1);
   holder.appendChild(renderer.domElement);
-  __vm.renderer = renderer;
+  sfcVm.renderer = renderer;
   const light = new THREE.AmbientLight(0xffffff, 0.7);
   scene.add(light);
   const dir = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -66,10 +66,10 @@ const init = async function () {
   cube.position.y = 1;
   scene.add(cube);
   const animate = () => {
-    if (__vm.disposed) return;
+    if (sfcVm.disposed) return;
     cube.rotation.y += 0.01;
     renderer.render(scene, camera);
-    __vm.raf = window.requestAnimationFrame(animate);
+    sfcVm.raf = window.requestAnimationFrame(animate);
   };
   animate();
 };
@@ -83,7 +83,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "holder": __ref_holder };
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
 const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -111,13 +111,13 @@ const __vm: DynamicValue = new Proxy(__state, {
 });
 disposed.value = (false);
 __onMounted(function() {
-__vm.init();
+sfcVm.init();
 });
 __onBeforeUnmount(function() {
-__vm.disposed = true;
-if (__vm.renderer) __vm.renderer.dispose();
+sfcVm.disposed = true;
+if (sfcVm.renderer) sfcVm.renderer.dispose();
 });
-defineExpose(__vm);
+defineExpose(sfcVm);
 </script>
 <style>
 .three-viewer { width: 100%; background: #0b1a2b; border-radius: 2px; overflow: hidden; }

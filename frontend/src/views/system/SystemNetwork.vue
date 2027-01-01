@@ -76,7 +76,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -87,7 +87,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_NetForm = __ref(null);
 const NetForm = __createLegacyForm({ formRef: __form_ref_NetForm }) as unknown as Record<string, DynamicValue>;
 const mode = __ref(undefined);
@@ -103,13 +103,13 @@ function validateIP(fieldValueSecondary) {
   return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValueSecondary);
 }
 function SaveNetwork() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   componentInstance.messageShowLoad = true;
   var flagValue = true;
-  __vm.NetList[__vm.selectIndex].MacAddress = __vm.NetForm.getFieldValue("NetMAC");
-  __vm.NetList[__vm.selectIndex].GateWay = __vm.NetForm.getFieldValue("GateWay");
+  sfcVm.NetList[sfcVm.selectIndex].MacAddress = sfcVm.NetForm.getFieldValue("NetMAC");
+  sfcVm.NetList[sfcVm.selectIndex].GateWay = sfcVm.NetForm.getFieldValue("GateWay");
   for (var numericValue = 0; numericValue < componentInstance.NetList.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < componentInstance.NetList[numericValue].IPv4.length; numericValueSecondary++) componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValueSecondary].IP) && componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValueSecondary].Mask) || (flagValue = false);
-  if (!flagValue) return __vm.$error({
+  if (!flagValue) return sfcVm.$error({
     title: componentInstance.$t("NetWork.SystemNetwork.IPError"),
     content: componentInstance.$t("NetWork.SystemNetwork.IPErrorContent")
   }), void (componentInstance.messageShowLoad = false);
@@ -133,28 +133,28 @@ function SaveNetwork() {
   });
 }
 function DelList(fieldValue) {
-  __vm.IPList.splice(fieldValue, 1);
+  sfcVm.IPList.splice(fieldValue, 1);
 }
 function handleAdd() {
-  __vm.IPList.push({
+  sfcVm.IPList.push({
     IP: "192.168.1.2",
     Mask: "255.255.255.0"
   });
 }
 function onOpenChange(entryValue, dataValue) {
-  __vm.openKeys = entryValue;
-  var value22Value = __vm.NetList[dataValue];
-  __vm.selectIndex != dataValue && (__vm.NetList[__vm.selectIndex].MacAddress = __vm.NetForm.getFieldValue("NetMAC"), __vm.NetList[__vm.selectIndex].GateWay = __vm.NetForm.getFieldValue("GateWay"), __vm.NetList[__vm.selectIndex].IPv4 = __vm.IPList);
-  __vm.IPList = __vm.NetList[dataValue].IPv4;
-  __vm.NetForm.setFieldsValue({
+  sfcVm.openKeys = entryValue;
+  var value22Value = sfcVm.NetList[dataValue];
+  sfcVm.selectIndex != dataValue && (sfcVm.NetList[sfcVm.selectIndex].MacAddress = sfcVm.NetForm.getFieldValue("NetMAC"), sfcVm.NetList[sfcVm.selectIndex].GateWay = sfcVm.NetForm.getFieldValue("GateWay"), sfcVm.NetList[sfcVm.selectIndex].IPv4 = sfcVm.IPList);
+  sfcVm.IPList = sfcVm.NetList[dataValue].IPv4;
+  sfcVm.NetForm.setFieldsValue({
     NetName: value22Value.Name,
     NetMAC: value22Value.MacAddress,
     GateWay: value22Value.GateWay
   });
-  __vm.selectIndex = dataValue;
+  sfcVm.selectIndex = dataValue;
 }
 function GetSystemNetwork() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   componentInstanceSecondary.messageShowLoad = true;
   componentInstanceSecondary.NetList = [];
   systemApi.getSystemNetworkInfo().then(function (responseSecondary?: DynamicValue) {
@@ -176,7 +176,7 @@ function GetSystemNetwork() {
   });
 }
 function RebootSystemFunc() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   componentInstanceTertiary.messageShowLoad = true;
   systemApi.rebootSystem().then(function (responseTertiary?: DynamicValue) {
     responseTertiary.data.code == 0 || -5 == responseTertiary.data.code ? __message.success(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootSuccess")) : __message.error(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootFailed"));
@@ -218,7 +218,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -281,7 +281,7 @@ isMobile.value = false;
 selectIndex.value = 0;
 IPList.value = [];
 __onMounted(function () {
-  __vm.GetSystemNetwork();
+  sfcVm.GetSystemNetwork();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/system/SystemNetwork.css"></style>

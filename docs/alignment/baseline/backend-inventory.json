@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2027-01-01T05:28:26.895814+00:00",
+  "binary": {
+    "path": "原项目/ISMServer",
+    "exists": true,
+    "size": 247529320,
+    "sha256": "97485b7a34c866db0b0de89b1c254bb6685f33f1e75458d06655711e01521819"
+  },
+  "routes": {
+    "contractCount": 545,
+    "source": "legacy/contracts/routes.json"
+  },
+  "database": {
+    "tableCount": 74,
+    "source": "legacy/contracts/db.json",
+    "tables": []
+  },
+  "elf": {
+    "functions": 9743,
+    "symbols": 22339,
+    "missingSymbols": 0,
+    "source": "legacy/analysis/current-baseline/backend-symbol-gap.json"
+  },
+  "binarySurface": {
+    "summary": {
+      "generated": "tools/reverse/align_binary_surface.py (B2 业务对齐度量)",
+      "orig_binary": "/Users/sfairy/项目/FcxWeb/原项目/ISMServer",
+      "orig_binary_bytes": 247529320,
+      "note": "原二进制为 stripped ELF：指令级 1:1 不可行（backend/analysis/EVIDENCE.md）；符号面缺口由 pclntab 工具链判定（backend/analysis/gap.json true_gap=37 已解决）；短 ASCII 常量因 Go 字符串表按包拼接存储无法逐条检索，故常量面以中文业务常量度量。",
+      "overall_status": "pass"
+    }
+  },
+  "configs": [
+    "conf/.DS_Store",
+    "conf/AIHelpPrompt.md",
+    "conf/ISMNodeConfig.conf",
+    "conf/MenuConfig.json",
+    "conf/MonibucaServer.yaml",
+    "conf/NetWorker.json",
+    "conf/Speeker.conf",
+    "conf/ai.conf",
+    "conf/app.conf",
+    "conf/historyData.conf",
+    "conf/integrity.json",
+    "conf/mqtt.conf",
+    "conf/mqtt_broken_config.json",
+    "conf/mtls/client-ca.crt",
+    "conf/mtls/client-ca.key",
+    "conf/mtls/server.crt",
+    "conf/mtls/server.key",
+    "conf/opcuaserver.conf",
+    "conf/router/OptMenuConfig.json",
+    "conf/router/UserMenuConfig.json",
+    "conf/sim.conf",
+    "conf/skill/AIHelpPrompt.md",
+    "conf/skill/AiReportPrompt.md",
+    "conf/skill/ai_2d_aesthetics_guide.md",
+    "conf/skill/ai_2d_components_spec.md",
+    "conf/skill/ai_2d_generate.md",
+    "conf/skill/ai_2d_quality_scoring.md",
+    "conf/skill/ai_2d_reference_lock.md",
+    "conf/skill/ai_2d_system.md",
+    "conf/skill/ai_3d_components_spec.md",
+    "conf/skill/ai_3d_generate.md",
+    "conf/skill/ai_3d_system.md",
+    "conf/skill/ai_flow_components_spec.md",
+    "conf/skill/ai_flow_generate.md",
+    "conf/skill/ai_flow_system.md",
+    "conf/skill/ai_script_generate.md",
+    "conf/skill/ai_script_system.md",
+    "conf/skill/backup_20261027/ai_2d_generate.md.bak",
+    "conf/skill/backup_20261027/ai_2d_reference_lock.md.bak",
+    "conf/skill/backup_20261027/ai_2d_system.md.bak",
+    "conf/skill/templates/_schema.md",
+    "conf/skill/templates/tpl-alarm-center.json",
+    "conf/skill/templates/tpl-energy-analysis.json",
+    "conf/skill/templates/tpl-env-monitor.json",
+    "conf/skill/templates/tpl-factory-overview.json",
+    "conf/skill/templates/tpl-fire-safety.json",
+    "conf/skill/templates/tpl-logistics-monitor.json",
+    "conf/skill/templates/tpl-ops-cockpit.json",
+    "conf/skill/templates/tpl-power-load.json",
+    "conf/skill/templates/tpl-production-board.json",
+    "conf/skill/templates/tpl-water-quality.json",
+    "conf/systimeconfig.conf",
+    "conf/videoConfig.json",
+    "conf/x509/root.pem"
+  ],
+  "currentBackend": {
+    "controllerFiles": 82,
+    "serviceFiles": 8,
+    "repositoryFiles": 5,
+    "modelFiles": 80,
+    "controllersWithModelsRef": 39,
+    "controllerModelsRefs": 295,
+    "controllersWithServiceImport": 13,
+    "controllersWithDirectDB": 23
+  }
+}

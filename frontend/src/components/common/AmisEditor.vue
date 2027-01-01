@@ -9,7 +9,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -20,7 +20,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const p
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const preview = __ref(undefined);
 const schema = __ref(undefined);
 const __state: Record<string, DynamicValue> = {
@@ -32,7 +32,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
 const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -61,9 +61,9 @@ const __vm: DynamicValue = new Proxy(__state, {
 preview.value = (true);
 schema.value = ({});
 (() => {
-__vm.schema = {
+sfcVm.schema = {
   type: "page",
-  title: __vm.$t("amisEditor.cssSupport"),
+  title: sfcVm.$t("amisEditor.cssSupport"),
   body: [{
     type: "crud",
     draggable: true,
@@ -73,17 +73,17 @@ __vm.schema = {
     autoGenerateFilter: true,
     bulkActions: [{
       type: "button",
-      label: __vm.$t("amisEditor.batchDelete"),
+      label: sfcVm.$t("amisEditor.batchDelete"),
       actionType: "ajax",
       api: "delete:https://3xsw4ap8wah59.cfc-execute.bj.baidubce.com/api/amis-mock/mock2/sample/${ids|raw}",
-      confirmText: __vm.$t("amisEditor.confirmBatchDelete"),
+      confirmText: sfcVm.$t("amisEditor.confirmBatchDelete"),
       id: "u:cdd3f6a89ad7"
     }, {
       type: "button",
-      label: __vm.$t("amisEditor.batchModify"),
+      label: sfcVm.$t("amisEditor.batchModify"),
       actionType: "dialog",
       dialog: {
-        title: __vm.$t("amisEditor.batchEdit"),
+        title: sfcVm.$t("amisEditor.batchEdit"),
         name: "sample-bulk-edit",
         body: {
           type: "form",
@@ -104,14 +104,14 @@ __vm.schema = {
     quickSaveItemApi: "https://3xsw4ap8wah59.cfc-execute.bj.baidubce.com/api/amis-mock/mock2/sample/$id",
     headerToolbar: ["bulkActions", {
       type: "button",
-      label: __vm.$t("amisEditor.resetTestData"),
+      label: sfcVm.$t("amisEditor.resetTestData"),
       actionType: "ajax",
       size: "sm",
       api: "https://3xsw4ap8wah59.cfc-execute.bj.baidubce.com/api/amis-mock/mock2/sample/reset",
       id: "u:3b4250586b32"
     }, "export-excel", {
       type: "tpl",
-      tpl: __vm.$t("amisEditor.totalRows"),
+      tpl: sfcVm.$t("amisEditor.totalRows"),
       className: "v-middle",
       id: "u:c13c4d1b4ee5"
     }, {
@@ -132,8 +132,8 @@ __vm.schema = {
       searchable: {
         type: "input-text",
         name: "id",
-        label: __vm.$t("amisEditor.primaryKey"),
-        placeholder: __vm.$t("amisEditor.inputId"),
+        label: sfcVm.$t("amisEditor.primaryKey"),
+        placeholder: sfcVm.$t("amisEditor.inputId"),
         id: "u:f5d4e8272960"
       },
       id: "u:757100a0d226"
@@ -143,8 +143,8 @@ __vm.schema = {
       searchable: {
         type: "select",
         name: "browser",
-        label: __vm.$t("amisEditor.browser"),
-        placeholder: __vm.$t("amisEditor.selectBrowser"),
+        label: sfcVm.$t("amisEditor.browser"),
+        placeholder: sfcVm.$t("amisEditor.selectBrowser"),
         options: [{
           label: "Internet Explorer ",
           value: "ie"
@@ -160,12 +160,12 @@ __vm.schema = {
       id: "u:8672b62de77b"
     }, {
       name: "Platform",
-      label: __vm.$t("amisEditor.platform"),
+      label: sfcVm.$t("amisEditor.platform"),
       popOver: {
         trigger: "hover",
         body: {
           type: "tpl",
-          tpl: __vm.$t("amisEditor.popoverDemo")
+          tpl: sfcVm.$t("amisEditor.popoverDemo")
         }
       },
       sortable: true,
@@ -173,19 +173,19 @@ __vm.schema = {
       id: "u:5b2b605e5614"
     }, {
       name: "Grade",
-      label: __vm.$t("amisEditor.cssLevel"),
+      label: sfcVm.$t("amisEditor.cssLevel"),
       type: "select",
       options: ["A", "B", "C", "D", "X"],
       id: "u:abd42b710ce9"
     }, {
       type: "Operation",
-      label: __vm.$t("amisEditor.operation"),
+      label: sfcVm.$t("amisEditor.operation"),
       width: 100,
       buttons: [{
         type: "button",
         actionType: "ajax",
-        label: __vm.$t("amisEditor.delete"),
-        confirmText: __vm.$t("amisEditor.confirmDelete"),
+        label: sfcVm.$t("amisEditor.delete"),
+        confirmText: sfcVm.$t("amisEditor.confirmDelete"),
         api: "delete:https://3xsw4ap8wah59.cfc-execute.bj.baidubce.com/api/amis-mock/mock2/sample/$id",
         id: "u:536bacccc8a7"
       }],
@@ -193,9 +193,9 @@ __vm.schema = {
     }],
     id: "u:be141af79f8e"
   }],
-  remark: __vm.$t("amisEditor.dataDisclaimer"),
+  remark: sfcVm.$t("amisEditor.dataDisclaimer"),
   id: "u:b02ec829e806"
 };
 })();
-defineExpose(__vm);
+defineExpose(sfcVm);
 </script>

@@ -1,0 +1,1186 @@
+{
+  "POST /GetPhysicalIDCheck": {
+    "method": "POST",
+    "path": "/GetPhysicalIDCheck",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "id"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemParams": {
+    "method": "POST",
+    "path": "/GetSystemParams",
+    "fields": [],
+    "responseKeys": [
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemWebData": {
+    "method": "POST",
+    "path": "/GetSystemWebData",
+    "fields": [],
+    "responseKeys": [
+      "result"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /GetAuthLicenseInfo": {
+    "method": "GET",
+    "path": "/GetAuthLicenseInfo",
+    "fields": [],
+    "responseKeys": [
+      "SystemAPPName",
+      "SystemLogo",
+      "code",
+      "systemBg",
+      "systemCompany",
+      "systemLoginBg",
+      "systemName",
+      "systemUrl"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /login": {
+    "method": "POST",
+    "path": "/login",
+    "fields": [
+      "Username",
+      "password",
+      "appid"
+    ],
+    "responseKeys": [
+      "code",
+      "data"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /ProjectList": {
+    "method": "POST",
+    "path": "/ProjectList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemAnalysis": {
+    "method": "POST",
+    "path": "/GetSystemAnalysis",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /AlarmShieldList": {
+    "method": "POST",
+    "path": "/AlarmShieldList",
+    "fields": [
+      "deviceList",
+      "dataList"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /monitortree": {
+    "method": "POST",
+    "path": "/monitortree",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetDeviceModelDataList": {
+    "method": "POST",
+    "path": "/GetDeviceModelDataList",
+    "fields": [
+      "SelectDevice",
+      "getType"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetAlarmTriggerList": {
+    "method": "POST",
+    "path": "/GetAlarmTriggerList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /supportDevice": {
+    "method": "POST",
+    "path": "/supportDevice",
+    "fields": [],
+    "responseKeys": [
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /snmpmodellist": {
+    "method": "POST",
+    "path": "/snmpmodellist",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /DisplayLoginPage": {
+    "method": "POST",
+    "path": "/DisplayLoginPage",
+    "fields": [
+      "muid",
+      "pageType"
+    ],
+    "responseKeys": [
+      "Display",
+      "code",
+      "layer"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetCustomPel": {
+    "method": "POST",
+    "path": "/GetCustomPel",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /getDisplayModelLayerData": {
+    "method": "POST",
+    "path": "/getDisplayModelLayerData",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "Display",
+      "code",
+      "layer"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /displayModelList": {
+    "method": "POST",
+    "path": "/displayModelList",
+    "fields": [
+      "DisplayType"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /SystemDisplayUserList": {
+    "method": "POST",
+    "path": "/SystemDisplayUserList",
+    "fields": [],
+    "responseKeys": [
+      "List",
+      "code"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /CustomReport/Templates": {
+    "method": "GET",
+    "path": "/CustomReport/Templates",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /CustomReport/Groups": {
+    "method": "GET",
+    "path": "/CustomReport/Groups",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /CustomReport/Template/1": {
+    "method": "GET",
+    "path": "/CustomReport/Template/1",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /CustomReport/Dataset/Fields": {
+    "method": "GET",
+    "path": "/CustomReport/Dataset/Fields",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "databaseType",
+      "fields"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /CustomReport/Dataset/Preview": {
+    "method": "POST",
+    "path": "/CustomReport/Dataset/Preview",
+    "fields": [
+      "dataset",
+      "limit",
+      "deviceUuids",
+      "dataUuids",
+      "startTime",
+      "endTime",
+      "timeZone"
+    ],
+    "responseKeys": [
+      "code",
+      "error",
+      "rows"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetDbConfig": {
+    "method": "POST",
+    "path": "/GetDbConfig",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "config"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemHistoryConfig": {
+    "method": "POST",
+    "path": "/GetSystemHistoryConfig",
+    "fields": [],
+    "responseKeys": [
+      "result"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemDataInterfaceList": {
+    "method": "POST",
+    "path": "/GetSystemDataInterfaceList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemDataTemplete": {
+    "method": "POST",
+    "path": "/GetSystemDataTemplete",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /IEC104PushDataList": {
+    "method": "POST",
+    "path": "/IEC104PushDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /ModbusTcpPushDataList": {
+    "method": "POST",
+    "path": "/ModbusTcpPushDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /snmpmodelget": {
+    "method": "POST",
+    "path": "/snmpmodelget",
+    "fields": [
+      "uuid"
+    ],
+    "responseKeys": [
+      "code",
+      "data"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /bacnetModelList": {
+    "method": "POST",
+    "path": "/bacnetModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /bacnetModelNodeIDList": {
+    "method": "POST",
+    "path": "/bacnetModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /modbusModelList": {
+    "method": "POST",
+    "path": "/modbusModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Comlist": {
+    "method": "POST",
+    "path": "/Comlist",
+    "fields": [],
+    "responseKeys": [
+      "0"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /cjt188ModelNodeIDList": {
+    "method": "POST",
+    "path": "/cjt188ModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetCOMLIModelList": {
+    "method": "POST",
+    "path": "/GetCOMLIModelList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg",
+      "total"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetCOMLIDataList": {
+    "method": "POST",
+    "path": "/GetCOMLIDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /dlt64ModelNodeIDList": {
+    "method": "POST",
+    "path": "/dlt64ModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetCustomDataList": {
+    "method": "POST",
+    "path": "/GetCustomDataList",
+    "fields": [
+      "DisplayType"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetEthernetIPModelList": {
+    "method": "POST",
+    "path": "/GetEthernetIPModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg",
+      "total"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetEthernetIPDataList": {
+    "method": "POST",
+    "path": "/GetEthernetIPDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetFinsModelList": {
+    "method": "POST",
+    "path": "/GetFinsModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg",
+      "total"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetFinsDataList": {
+    "method": "POST",
+    "path": "/GetFinsDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /hj212ModelList": {
+    "method": "POST",
+    "path": "/hj212ModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /hj212ModelNodeIDList": {
+    "method": "POST",
+    "path": "/hj212ModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /hj212ModelDataTemplete": {
+    "method": "POST",
+    "path": "/hj212ModelDataTemplete",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /iec104ModelNodeIDList": {
+    "method": "POST",
+    "path": "/iec104ModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /IEC61850ModelList": {
+    "method": "POST",
+    "path": "/IEC61850ModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /IEC61850ModelNodeIDList": {
+    "method": "POST",
+    "path": "/IEC61850ModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /modbusModelRegisterGroupList": {
+    "method": "POST",
+    "path": "/modbusModelRegisterGroupList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /mqttModelList": {
+    "method": "POST",
+    "path": "/mqttModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /mqttModelNodeIDList": {
+    "method": "POST",
+    "path": "/mqttModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /opcuaModelList": {
+    "method": "POST",
+    "path": "/opcuaModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /OpcuaModelNodeIDList": {
+    "method": "POST",
+    "path": "/OpcuaModelNodeIDList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetRESTFulDataList": {
+    "method": "POST",
+    "path": "/GetRESTFulDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetRESTFulModelList": {
+    "method": "POST",
+    "path": "/GetRESTFulModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetS7DataList": {
+    "method": "POST",
+    "path": "/GetS7DataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetS7ModelList": {
+    "method": "POST",
+    "path": "/GetS7ModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetStaticDataList": {
+    "method": "POST",
+    "path": "/GetStaticDataList",
+    "fields": [
+      "DisplayType"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetVirtualDeviceModelList": {
+    "method": "POST",
+    "path": "/GetVirtualDeviceModelList",
+    "fields": [
+      "type"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetVirtualDeviceDataList": {
+    "method": "POST",
+    "path": "/GetVirtualDeviceDataList",
+    "fields": [
+      "muid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /systemImageList": {
+    "method": "POST",
+    "path": "/systemImageList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /getVideoList": {
+    "method": "POST",
+    "path": "/getVideoList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /SystemRolesList": {
+    "method": "POST",
+    "path": "/SystemRolesList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetScriptList": {
+    "method": "POST",
+    "path": "/GetScriptList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSQLReportTemplete": {
+    "method": "POST",
+    "path": "/GetSQLReportTemplete",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /WebComponents": {
+    "method": "GET",
+    "path": "/WebComponents",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /FlowComponents": {
+    "method": "POST",
+    "path": "/FlowComponents",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /FlowGet": {
+    "method": "POST",
+    "path": "/FlowGet",
+    "fields": [
+      "FlowUuid"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /FlowList": {
+    "method": "POST",
+    "path": "/FlowList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /p/alertserver/589c123e2b89c03d127000da_config/index.json": {
+    "method": "GET",
+    "path": "/p/alertserver/589c123e2b89c03d127000da_config/index.json",
+    "fields": [],
+    "responseKeys": [
+      "monitors",
+      "v"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /is_white_list.json": {
+    "method": "GET",
+    "path": "/is_white_list.json",
+    "fields": [],
+    "responseKeys": [
+      "content",
+      "errors",
+      "hasError"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /dwcookie": {
+    "method": "POST",
+    "path": "/dwcookie",
+    "fields": [
+      "data",
+      "time"
+    ],
+    "responseKeys": [
+      "code",
+      "code_v2"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /OnlineCheckUpgrade": {
+    "method": "POST",
+    "path": "/OnlineCheckUpgrade",
+    "fields": [
+      "timeout"
+    ],
+    "responseKeys": [
+      "Result",
+      "code"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetRuntimeLogConfig": {
+    "method": "POST",
+    "path": "/GetRuntimeLogConfig",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "levels",
+      "supportedLevels"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetRuntimeLog": {
+    "method": "POST",
+    "path": "/GetRuntimeLog",
+    "fields": [
+      "page",
+      "pageSize",
+      "startTime",
+      "endTime",
+      "level",
+      "module",
+      "deviceUUIDs",
+      "status",
+      "keyword"
+    ],
+    "responseKeys": [
+      "code",
+      "list",
+      "page",
+      "pageSize",
+      "stats",
+      "total"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetRuntimeLogModules": {
+    "method": "POST",
+    "path": "/GetRuntimeLogModules",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "modules"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/DeviceArchive/List": {
+    "method": "POST",
+    "path": "/Maintenance/DeviceArchive/List",
+    "fields": [
+      "keyword",
+      "status"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/Options": {
+    "method": "POST",
+    "path": "/Maintenance/Options",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/Stats": {
+    "method": "POST",
+    "path": "/Maintenance/Stats",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/MyWorkOrder/List": {
+    "method": "POST",
+    "path": "/Maintenance/MyWorkOrder/List",
+    "fields": [
+      "keyword",
+      "status"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/Plan/List": {
+    "method": "POST",
+    "path": "/Maintenance/Plan/List",
+    "fields": [
+      "keyword",
+      "status",
+      "target_type"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/Repair/List": {
+    "method": "POST",
+    "path": "/Maintenance/Repair/List",
+    "fields": [
+      "keyword",
+      "status"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /Maintenance/WorkOrder/List": {
+    "method": "POST",
+    "path": "/Maintenance/WorkOrder/List",
+    "fields": [
+      "keyword",
+      "status"
+    ],
+    "responseKeys": [
+      "code",
+      "data",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetNodeConfig": {
+    "method": "POST",
+    "path": "/GetNodeConfig",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "data"
+    ],
+    "sampleStatus": 200
+  },
+  "GET /redundancy/status": {
+    "method": "GET",
+    "path": "/redundancy/status",
+    "fields": [],
+    "responseKeys": [
+      "config",
+      "current_node_status",
+      "redundant_node_status",
+      "runtime_active",
+      "primary_confirmed",
+      "consecutive_failures",
+      "heartbeat_target",
+      "last_transition_at",
+      "last_transition_reason"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetSystemNetworkInfo": {
+    "method": "POST",
+    "path": "/GetSystemNetworkInfo",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetCurrentAlarmList": {
+    "method": "POST",
+    "path": "/GetCurrentAlarmList",
+    "fields": [
+      "deviceList",
+      "dataList"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetReportQuerySchemeList": {
+    "method": "POST",
+    "path": "/GetReportQuerySchemeList",
+    "fields": [
+      "reportType"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetReportTemplete": {
+    "method": "POST",
+    "path": "/GetReportTemplete",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetAIConfig": {
+    "method": "POST",
+    "path": "/GetAIConfig",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "result"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetAccessTokenList": {
+    "method": "POST",
+    "path": "/GetAccessTokenList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetUserInfo": {
+    "method": "POST",
+    "path": "/GetUserInfo",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "info"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /SystemUserList": {
+    "method": "POST",
+    "path": "/SystemUserList",
+    "fields": [],
+    "responseKeys": [
+      "List",
+      "code"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /getDisplayModelLayerDataByToken": {
+    "method": "POST",
+    "path": "/getDisplayModelLayerDataByToken",
+    "fields": [
+      "muid",
+      "token"
+    ],
+    "responseKeys": [
+      "Display",
+      "code",
+      "expireAt",
+      "layer",
+      "token"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetTaskPlanList": {
+    "method": "POST",
+    "path": "/GetTaskPlanList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetUserDisplayList": {
+    "method": "POST",
+    "path": "/GetUserDisplayList",
+    "fields": [
+      "uuid"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetMonibucaVideoList": {
+    "method": "POST",
+    "path": "/GetMonibucaVideoList",
+    "fields": [],
+    "responseKeys": [
+      "MonibucaServer",
+      "code",
+      "data",
+      "msg"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /GetVideoAlarmHistoryList": {
+    "method": "POST",
+    "path": "/GetVideoAlarmHistoryList",
+    "fields": [
+      "startTime",
+      "endTime",
+      "deviceList"
+    ],
+    "responseKeys": [
+      "code",
+      "list"
+    ],
+    "sampleStatus": 200
+  },
+  "POST /videoAnalysisModelList": {
+    "method": "POST",
+    "path": "/videoAnalysisModelList",
+    "fields": [],
+    "responseKeys": [
+      "code",
+      "msg"
+    ],
+    "sampleStatus": 200
+  }
+}

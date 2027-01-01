@@ -5,6 +5,7 @@ package controllers
 import (
 	"encoding/json"
 	"errors"
+	"fcxweb/backend/internal/service"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -44,7 +45,7 @@ func (videoController *VideoController) videoBody(valueItem interface{}) error {
 // videoUUID 生成视频通道 uuid
 func (videoController *VideoController) videoUUID(uuid string) string {
 	if uuid == "" {
-		return models.RandString(16)
+		return service.RandString(16)
 	}
 	return uuid
 }
@@ -54,11 +55,11 @@ func (videoController *VideoController) videoFind(recordID, uuid string) (*model
 	if recordID != "" {
 		number, err := strconv.ParseUint(recordID, 10, 64)
 		if err == nil {
-			return models.GetProjectVideoList(uint(number))
+			return service.GetProjectVideoList(uint(number))
 		}
 	}
 	if uuid != "" {
-		videoList, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
+		videoList, err := service.GetAllVideoList(videoController.GetString("project_uuid"))
 		if err != nil {
 			return nil, err
 		}
@@ -150,7 +151,7 @@ func (videoController *VideoController) AIModelSettings() {
 	}
 	for i := range analysisModelItemList {
 		if analysisModelItemList[i].UUID == "" {
-			analysisModelItemList[i].UUID = models.RandString(16)
+			analysisModelItemList[i].UUID = service.RandString(16)
 		}
 		analysisModelItemList[i].Engine = videoanalysis.NormalizeEngine(analysisModelItemList[i].Engine)
 	}
@@ -257,7 +258,7 @@ func (videoController *VideoController) SetVideoAnalysisModels() {
 		return
 	}
 	modelsValue.AnalysisModels = strings.Join(body.Models, ",")
-	if err := models.VideoUpdate(modelsValue); err != nil {
+	if err := service.VideoUpdate(modelsValue); err != nil {
 		videoController.videoFail(err)
 		return
 	}

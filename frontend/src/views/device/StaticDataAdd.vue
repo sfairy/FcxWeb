@@ -16,14 +16,7 @@
           </template>
         </a-select>
       </a-form-item>
-      <a-form-item :name="'DataDeviceType'" :rules="[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <template #label><span >
-          {{ $t('dataModel.static.DataDeviceType') }}
-          <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
-            <AppIcon name="question-circle-o">
-            </AppIcon>
-          </a-tooltip>
-        </span></template>
+      <a-form-item :name="'DataDeviceType'" :rules="[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]" :labelCol="{span:7}" :wrapperCol="{span:10}" :label="$t('dataModel.static.DataDeviceType')" :tooltip="$t('dataModel.static.DataDevicePublicTips')">
         <a-select v-model:value="form.model['DataDeviceType']" autocomplete="autocomplete" >
           <template :key="index" v-for="(item, index) in supportDeviceList">
             <a-select-option :value="item.type.toString()" >
@@ -58,7 +51,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -73,7 +66,7 @@ const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const error = __ref(undefined);
@@ -83,22 +76,21 @@ const supportDeviceList = __ref(undefined);
 const securityLevel = __ref(undefined);
 const DataTypeList = __ref(undefined);
 const desc = __computed(function () {
-  return __vm.$t("pageDesc");
+  return sfcVm.$t("pageDesc");
 });
 function getSupportDevice() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
     for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
-    componentInstance.supportDeviceList.push({
-      name: "dataModel.static.DataDevicePublic",
-      type: "158"
-    });
+    if (!componentInstance.supportDeviceList.some((it: DynamicValue) => String(it.type) === "158")) {
+      componentInstance.supportDeviceList.push({ name: "dataModel.static.DataDevicePublic", type: "158" });
+    }
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   event.preventDefault();
-  __vm.form.validateFields(function (itemValue?: DynamicValue) {
+  sfcVm.form.validateFields(function (itemValue?: DynamicValue) {
     if (!itemValue) {
       componentInstanceSecondary.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
@@ -114,11 +106,11 @@ function onSubmit(event) {
   });
 }
 function onBlackCLK() {
-  __vm.$router.push("/DeviceModel/SystemData");
+  sfcVm.$router.push("/DeviceModel/SystemData");
 }
 function addResponse(responseSecondary) {
-  __vm.logging = false;
-  responseSecondary.data.code == 0 ? (__message.success(__vm.$t("dataModel.modelAddSuccess"), 3), __vm.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? __message.error(__vm.$t("dataModel.modelNameRepeat"), 3) : __message.error(__vm.$t("dataModel.modelAddFailed"), 3);
+  sfcVm.logging = false;
+  responseSecondary.data.code == 0 ? (__message.success(sfcVm.$t("dataModel.modelAddSuccess"), 3), sfcVm.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? __message.error(sfcVm.$t("dataModel.modelNameRepeat"), 3) : __message.error(sfcVm.$t("dataModel.modelAddFailed"), 3);
 }
 const __state: Record<string, DynamicValue> = {
   get error() {return error.value;},
@@ -143,7 +135,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -172,25 +164,25 @@ const __vm: DynamicValue = new Proxy(__state, {
 error.value = "";
 version.value = 1;
 textAreValue.value = "";
-supportDeviceList.value = [];
+supportDeviceList.value = [{ name: "dataModel.static.DataDevicePublic", type: "158" }];
 securityLevel.value = 1;
 DataTypeList.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "DataDeviceType": '158' });
 __onMounted(function () {
-  __vm.DataTypeList = [{
-    name: __vm.$t("dataModel.static.DataTypeInt"),
+  sfcVm.DataTypeList = [{
+    name: sfcVm.$t("dataModel.static.DataTypeInt"),
     value: 1
   }, {
-    name: __vm.$t("dataModel.static.DataTypeString"),
+    name: sfcVm.$t("dataModel.static.DataTypeString"),
     value: 2
   }, {
-    name: __vm.$t("dataModel.static.DataTypeDouble"),
+    name: sfcVm.$t("dataModel.static.DataTypeDouble"),
     value: 3
   }, {
-    name: __vm.$t("dataModel.static.DataTypeJson"),
+    name: sfcVm.$t("dataModel.static.DataTypeJson"),
     value: 4
   }];
-  __vm.getSupportDevice();
+  sfcVm.getSupportDevice();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/StaticDataAdd.css"></style>

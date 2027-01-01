@@ -97,14 +97,7 @@
                                       </template>
                                     </a-select>
                                   </a-form-item>
-                                  <a-form-item :name="'DataDeviceType'" :rules="[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]">
-                                    <template #label><span >
-                                      {{ $t('dataModel.static.DataDeviceType') }}
-                                      <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
-                                        <AppIcon name="question-circle-o">
-                                        </AppIcon>
-                                      </a-tooltip>
-                                    </span></template>
+                                  <a-form-item :name="'DataDeviceType'" :rules="[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]" :label="$t('dataModel.static.DataDeviceType')" :tooltip="$t('dataModel.static.DataDevicePublicTips')">
                                     <a-select v-model:value="form.model['DataDeviceType']" autocomplete="autocomplete" >
                                       <template :key="index" v-for="(item, index) in supportDeviceList">
                                         <a-select-option :value="item.type.toString()" >
@@ -231,13 +224,6 @@
                                                                     </a-select>
                                                                   </a-form-item>
                                                                   <a-form-item :name="'DataDeviceType'" :rules="[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]">
-                                                                    <template #label><span >
-                                                                      {{ $t('dataModel.static.DataDeviceType') }}
-                                                                      <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
-                                                                        <AppIcon name="question-circle-o">
-                                                                        </AppIcon>
-                                                                      </a-tooltip>
-                                                                    </span></template>
                                                                     <a-select v-model:value="editForm.model['DataDeviceType']" autocomplete="autocomplete" disabled="" >
                                                                       <template :key="index" v-for="(item, index) in supportDeviceList">
                                                                         <a-select-option :value="item.type.toString()" >
@@ -351,7 +337,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -366,7 +352,7 @@ const Mtextarea = TextareaWithCountComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const __form_ref_editForm = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
@@ -394,24 +380,24 @@ const textAreValue = __ref(undefined);
 const fieldValue = __ref(undefined);
 function handleSearch(currentValue, fieldValue, entryValue) {
   fieldValue();
-  __vm.searchText = currentValue[0];
-  __vm.searchedColumn = entryValue;
+  sfcVm.searchText = currentValue[0];
+  sfcVm.searchedColumn = entryValue;
 }
 function handleReset(dataValue) {
   dataValue();
-  __vm.searchText = "";
+  sfcVm.searchText = "";
 }
 function recordCharge(optionValue) {
-  __vm.recordStatus = parseInt(optionValue);
+  sfcVm.recordStatus = parseInt(optionValue);
 }
 function chargeDataRecordType(inputValue) {
-  __vm.DataRecordType = parseInt(inputValue);
+  sfcVm.DataRecordType = parseInt(inputValue);
 }
 function alarmCharge(resultValue) {
-  __vm.alarmStatus = parseInt(resultValue);
+  sfcVm.alarmStatus = parseInt(resultValue);
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
     for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstanceSecondary.supportDeviceList.push(response.data.list[numericValue]);
     componentInstanceSecondary.supportDeviceList.push({
@@ -421,13 +407,13 @@ function getSupportDevice() {
   });
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.getModelList();
+  sfcVm.refIconLoading = true;
+  sfcVm.getModelList();
 }
 function getModelList() {
-  __vm.dataSource = [];
-  var componentInstanceTertiary = __vm;
-  __vm.messageShowLoad = true;
+  sfcVm.dataSource = [];
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.messageShowLoad = true;
   staticDataApi.getStaticDataList({
     DisplayType: 1
   }).then(function (responseSecondary?: DynamicValue) {
@@ -460,7 +446,7 @@ function deleteRecord(selectedValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: selectedValue
     },
-    componentInstanceQuaternary = __vm;
+    componentInstanceQuaternary = sfcVm;
   staticDataApi.delStaticData(uuidRecord).then(function (responseTertiary?: DynamicValue) {
     responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== selectedValue;
@@ -470,9 +456,9 @@ function deleteRecord(selectedValue) {
   });
 }
 function onSubmit(event) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   event.preventDefault();
-  __vm.form.validateFields(function (cellValue?: DynamicValue) {
+  sfcVm.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
       componentInstanceQuinary.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
@@ -490,10 +476,10 @@ function onSubmit(event) {
   });
 }
 function onEditSubmit(eventInfo) {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   eventInfo.preventDefault();
-  var componentInstanceSeptenary = __vm;
-  __vm.editForm.validateFields(function (rowValue?: DynamicValue) {
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.editForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
       componentInstanceSenary.logging = true;
       var entityRecordSecondary: Record<string, DynamicValue> = {
@@ -517,20 +503,20 @@ function onEditSubmit(eventInfo) {
   });
 }
 function addResponse(responseQuinary) {
-  __vm.logging = false;
-  responseQuinary.data.code == 0 ? (__message.success(__vm.$t("dataModel.modelAddSuccess"), 3), __vm.getModelList(), __vm.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(__vm.$t("dataModel.modelNameRepeat"), 3) : __message.error(__vm.$t("dataModel.modelAddFailed"), 3);
+  sfcVm.logging = false;
+  responseQuinary.data.code == 0 ? (__message.success(sfcVm.$t("dataModel.modelAddSuccess"), 3), sfcVm.getModelList(), sfcVm.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(sfcVm.$t("dataModel.modelNameRepeat"), 3) : __message.error(sfcVm.$t("dataModel.modelAddFailed"), 3);
 }
 function handleMenuClick(recordItem) {
-  "delete" === recordItem.key && __vm.remove();
+  "delete" === recordItem.key && sfcVm.remove();
 }
 function GoToEdit(recordData) {
-  __vm.editVisible = true;
-  __vm.editUuid = recordData.key;
-  var componentInstanceOctonary = __vm;
-  __vm.alarmStatus = recordData.dataAlarm;
-  __vm.recordStatus = recordData.dataRecord;
-  __vm.DataRecordType = recordData.RecordType ? recordData.RecordType : 0;
-  __message.loading(__vm.$t("monitor.loading"), 0.2);
+  sfcVm.editVisible = true;
+  sfcVm.editUuid = recordData.key;
+  var componentInstanceOctonary = sfcVm;
+  sfcVm.alarmStatus = recordData.dataAlarm;
+  sfcVm.recordStatus = recordData.dataRecord;
+  sfcVm.DataRecordType = recordData.RecordType ? recordData.RecordType : 0;
+  __message.loading(sfcVm.$t("monitor.loading"), 0.2);
   setTimeout(function () {
     componentInstanceOctonary.textAreValue = recordData.DataDescription;
     componentInstanceOctonary.editForm.setFieldsValue({
@@ -628,7 +614,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -734,16 +720,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: __vm.$t("dataModel.static.DataTypeInt"),
+  name: sfcVm.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: __vm.$t("dataModel.static.DataTypeString"),
+  name: sfcVm.$t("dataModel.static.DataTypeString"),
   value: 2
 }, {
-  name: __vm.$t("dataModel.static.DataTypeDouble"),
+  name: sfcVm.$t("dataModel.static.DataTypeDouble"),
   value: 3
 }, {
-  name: __vm.$t("dataModel.static.DataTypeJson"),
+  name: sfcVm.$t("dataModel.static.DataTypeJson"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -758,16 +744,16 @@ fieldValue.value = 1;
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "DataDeviceType": '158', "dataRecordType": '0', "DataAddCount": '1' });
 (editForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "DataDeviceType": '158', "dataRecordType": '0' });
 __onMounted(function () {
-  __vm.getSupportDevice();
-  __vm.dataSource = [];
-  __vm.getModelList();
+  sfcVm.getSupportDevice();
+  sfcVm.dataSource = [];
+  sfcVm.getModelList();
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getModelList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getModelList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/system/SystemData.css"></style>

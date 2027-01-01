@@ -19,8 +19,12 @@ const router = createRouter({
 });
 
 router.beforeEach((to, _from, next) => {
+  const meta = to.meta || {};
+  const entityName = (meta.name as string) || (to.name as string);
+  const title = entityName === "login" ? "login" : menuTitles[entityName] || (meta.title as string) || (to.meta && (to.meta.pageTitle as string));
+  document.title = title ? `ISM 组态监控软件 | ${title}` : "ISM 组态监控软件";
   const token = localStorage.getItem("ism-token");
-  if (to.meta && to.meta.public) return next();
+  if (meta.public) return next();
   if (!token && to.path !== "/login") {
     return next({
       path: "/login",
@@ -29,10 +33,6 @@ router.beforeEach((to, _from, next) => {
       }
     });
   }
-  const meta = to.meta || {};
-  const entityName = (meta.name as string) || (to.name as string);
-  const title = menuTitles[entityName] || (meta.title as string);
-  if (title) document.title = title + " - ISM 工业监控平台";
   next();
 });
 

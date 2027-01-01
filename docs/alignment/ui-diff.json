@@ -1,0 +1,3200 @@
+{
+  "generatedAt": "2027-01-01T11:14:40.004Z",
+  "demoRoutes": 150,
+  "currentRoutes": 150,
+  "summary": {
+    "inconsistent": 60,
+    "aligned": 90
+  },
+  "shellDiff": {},
+  "rows": [
+    {
+      "route": "/DeviceModel/COMLIModelDetail/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | COMLI模型详情",
+      "currentTitle": "ISM 组态监控软件 | COMLI模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_COMLIModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_COMLIModelDetail_1.png"
+    },
+    {
+      "route": "/ScriptCompare",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 404",
+      "currentTitle": "ISM 组态监控软件 | 比较脚本工作台",
+      "titleDiff": true,
+      "missing": [
+        "抱歉，你访问的页面不存在或仍在开发中",
+        "返回首页"
+      ],
+      "added": [
+        "新建",
+        "刷新",
+        "脚本名称",
+        "执行方式",
+        "脚本描述",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 返回首页"
+      ],
+      "extraControls": [
+        "buttons: 新建",
+        "buttons: 刷新",
+        "tableHeaders: 脚本名称",
+        "tableHeaders: 执行方式",
+        "tableHeaders: 脚本描述",
+        "tableHeaders: 操作",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/ScriptCompare.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/ScriptCompare.png"
+    },
+    {
+      "route": "/DeviceModel/DLT645ModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加DLT645数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加DLT645数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_DLT645ModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_DLT645ModelAdd.png"
+    },
+    {
+      "route": "/DeviceModel/IEC104ModelDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC104模型详情",
+      "currentTitle": "ISM 组态监控软件 | IEC104模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC104ModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC104ModelDetail_1.png"
+    },
+    {
+      "route": "/ShareApp/1/1",
+      "status": "aligned",
+      "demoTitle": "Token失效！",
+      "currentTitle": "Token失效！",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/ShareApp_1_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/ShareApp_1_1.png"
+    },
+    {
+      "route": "/UserDisplayList/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 普通用户应用列表",
+      "currentTitle": "ISM 组态监控软件 | 普通用户应用列表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/UserDisplayList_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/UserDisplayList_1.png"
+    },
+    {
+      "route": "/Journal/OperationJournal",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 操作日志",
+      "currentTitle": "ISM 组态监控软件 | 操作日志",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Journal_OperationJournal.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Journal_OperationJournal.png"
+    },
+    {
+      "route": "/Reporting/SqlReportTemplate",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | SQL报表",
+      "currentTitle": "ISM 组态监控软件 | SQL报表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_SqlReportTemplate.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_SqlReportTemplate.png"
+    },
+    {
+      "route": "/VideoManager/GB28281List",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 国标视频",
+      "currentTitle": "ISM 组态监控软件 | 国标视频",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager_GB28281List.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager_GB28281List.png"
+    },
+    {
+      "route": "/DisPlay3DLogin/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 3D组态登录",
+      "currentTitle": "ISM 组态监控软件 | 3D组态登录",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 场景为空"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DisPlay3DLogin_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DisPlay3DLogin_1.png"
+    },
+    {
+      "route": "/DataWarehouse",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 数据仓库",
+      "currentTitle": "ISM 组态监控软件 | 数据仓库",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current",
+        ".ant-card: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataWarehouse.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataWarehouse.png"
+    },
+    {
+      "route": "/FlowDesigner/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 流程设计器",
+      "currentTitle": "ISM 组态监控软件 | 流程设计器",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/FlowDesigner_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/FlowDesigner_1.png"
+    },
+    {
+      "route": "/DeviceModel/MqttDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | MQTT模型详情",
+      "currentTitle": "ISM 组态监控软件 | MQTT模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading...",
+        "\"rrr\":",
+        "\"{{.Identifier}}\",",
+        "\"SetValue\":",
+        "{{.SetValue}},",
+        "\"ID\":\"{{.ClientID}}\""
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_MqttDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_MqttDetail_1.png"
+    },
+    {
+      "route": "/DeviceModel/EthernetIPModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | EtherNet/IP点位配置",
+      "currentTitle": "ISM 组态监控软件 | EtherNet/IP点位配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_EthernetIPModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_EthernetIPModelData_1.png"
+    },
+    {
+      "route": "/AlarmStrategy/ModelTrigger",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 模型触发器",
+      "currentTitle": "ISM 组态监控软件 | 模型触发器",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AlarmStrategy_ModelTrigger.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AlarmStrategy_ModelTrigger.png"
+    },
+    {
+      "route": "/DataPush",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 数据接口",
+      "currentTitle": "ISM 组态监控软件 | 数据接口",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "新建",
+        "刷新",
+        "模版名称",
+        "数据内容",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 新建",
+        "buttons: 刷新",
+        "tableHeaders: 模版名称",
+        "tableHeaders: 数据内容",
+        "tableHeaders: 操作",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush.png"
+    },
+    {
+      "route": "/DeviceModel/OpcuaDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | OPCUA模型详情",
+      "currentTitle": "ISM 组态监控软件 | OPCUA模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_OpcuaDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_OpcuaDetail_1.png"
+    },
+    {
+      "route": "/FlowHelp",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 流程组件帮助",
+      "currentTitle": "ISM 组态监控软件 | 流程组件帮助",
+      "titleDiff": false,
+      "missing": [
+        "AI服务商",
+        "可选",
+        "地址",
+        "密钥",
+        "模型",
+        "提示词",
+        "图片数量",
+        "响应格式",
+        "图片质量",
+        "图片尺寸",
+        "图片风格"
+      ],
+      "added": [
+        "Provider",
+        "URL",
+        "Key",
+        "Model",
+        "Prompt",
+        "Number",
+        "of",
+        "Images",
+        "Response",
+        "Format",
+        "Quality",
+        "Size",
+        "Style"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current",
+        ".ant-table-thead > tr > th fontSize: demo=12px current=14px",
+        ".ant-table-thead > tr > th height: demo=35px current=42px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/FlowHelp.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/FlowHelp.png"
+    },
+    {
+      "route": "/DeviceModel/ModbusModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | Modbus设备",
+      "currentTitle": "ISM 组态监控软件 | Modbus设备",
+      "titleDiff": false,
+      "missing": [
+        "sssd",
+        "dddd",
+        "TCPClient",
+        "TCP/IP",
+        "编辑",
+        "寄存器",
+        "删除",
+        "test001",
+        "Serial",
+        "RTU"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_ModbusModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_ModbusModel.png"
+    },
+    {
+      "route": "/Reporting/DiyReportTemplete",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 报表模板",
+      "currentTitle": "ISM 组态监控软件 | 报表模板",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_DiyReportTemplete.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_DiyReportTemplete.png"
+    },
+    {
+      "route": "/DeviceModel/CJT188Model",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | CJT188仪表",
+      "currentTitle": "ISM 组态监控软件 | CJT188仪表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_CJT188Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_CJT188Model.png"
+    },
+    {
+      "route": "/DeviceModel/FinsModelDetail/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | FINS模型详情",
+      "currentTitle": "ISM 组态监控软件 | FINS模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_FinsModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_FinsModelDetail_1.png"
+    },
+    {
+      "route": "/Maintenance",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 维保管理",
+      "currentTitle": "ISM 组态监控软件 | 维保管理",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "设备档案",
+        "状态",
+        "新增",
+        "刷新",
+        "启用计划",
+        "待处理报修",
+        "未完成工单",
+        "逾期计划",
+        "设备",
+        "厂商",
+        "型号",
+        "序列号",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 新增",
+        "buttons: 刷新",
+        "inputs: 搜索名称或设备|text",
+        "tableHeaders: 设备",
+        "tableHeaders: 厂商",
+        "tableHeaders: 型号",
+        "tableHeaders: 序列号",
+        "tableHeaders: 状态",
+        "tableHeaders: 操作",
+        "selects: 状态",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance.png"
+    },
+    {
+      "route": "/DeviceModel/DeviceCustomData",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 自定义数据",
+      "currentTitle": "ISM 组态监控软件 | 自定义数据",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_DeviceCustomData.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_DeviceCustomData.png"
+    },
+    {
+      "route": "/DeviceModel/IEC61850Detail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC61850模型详情",
+      "currentTitle": "ISM 组态监控软件 | IEC61850模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC61850Detail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC61850Detail_1.png"
+    },
+    {
+      "route": "/DisPlay3DRunApp/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 3D场景预览",
+      "currentTitle": "ISM 组态监控软件 | 3D场景预览",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 场景为空"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DisPlay3DRunApp_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DisPlay3DRunApp_1.png"
+    },
+    {
+      "route": "/DeviceModel/SiemensS7Model",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 西门子S7设备",
+      "currentTitle": "ISM 组态监控软件 | 西门子S7设备",
+      "titleDiff": false,
+      "missing": [
+        "堆垛机01",
+        "编辑",
+        "数据列表",
+        "删除",
+        "罐装药剂S71200_DB",
+        "罐装药剂生产线S7-1500，液位、温度、泵状态采集"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SiemensS7Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SiemensS7Model.png"
+    },
+    {
+      "route": "/DeviceModel/CJT188ModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加CJT188数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加CJT188数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_CJT188ModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_CJT188ModelAdd.png"
+    },
+    {
+      "route": "/DeviceModel/MqttModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | MQTT设备",
+      "currentTitle": "ISM 组态监控软件 | MQTT设备",
+      "titleDiff": false,
+      "missing": [
+        "空压机",
+        "编辑",
+        "数据列表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_MqttModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_MqttModel.png"
+    },
+    {
+      "route": "/Setting/UserAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 用户添加",
+      "currentTitle": "ISM 组态监控软件 | 用户添加",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_UserAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_UserAdd.png"
+    },
+    {
+      "route": "/Project",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 项目",
+      "currentTitle": "ISM 组态监控软件 | 项目",
+      "titleDiff": false,
+      "missing": [
+        "zjwTest",
+        "智能制造设备监控界面",
+        "高效机房",
+        "冷站",
+        "test",
+        "a",
+        "城市地下管线综合管理",
+        "试试看",
+        "glxs_导入",
+        "glxs",
+        "好的",
+        "华策公共配电",
+        "华策3A1栋低压公共配电房",
+        "水处理"
+      ],
+      "added": [
+        "演示项目"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Project.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Project.png"
+    },
+    {
+      "route": "/AppLogin/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | login",
+      "currentTitle": "ISM 组态监控软件 | login",
+      "titleDiff": false,
+      "missing": [
+        "简体中文/繁體中文/English"
+      ],
+      "added": [
+        "简体中文/",
+        "繁體中文/",
+        "English"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AppLogin_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AppLogin_1.png"
+    },
+    {
+      "route": "/Setting",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 设置中心",
+      "currentTitle": "ISM 组态监控软件 | 设置中心",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "时间配置",
+        "系统",
+        "MQTT客户端",
+        "Modbus",
+        "DTU采集端口",
+        "IEC104",
+        "页面跳转",
+        "OPC",
+        "UA服务器",
+        "GB28181",
+        "标题",
+        "时区",
+        "设备时间",
+        "校时方式",
+        "手动校时",
+        "NTP服务器",
+        "NTP端口",
+        "设置时间",
+        "同步本机",
+        "保存并同步测试NTP服务"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 手动校时",
+        "buttons: 同步本机",
+        "buttons: 保存并同步",
+        "buttons: 测试NTP服务",
+        "inputs: |text",
+        "inputs: 请选择日期|text",
+        "labels: 时区",
+        "labels: 设备时间",
+        "labels: 校时方式",
+        "labels: NTP服务器",
+        "labels: NTP端口",
+        "labels: 设置时间",
+        "tabs: 时间配置",
+        "tabs: 系统",
+        "tabs: MQTT客户端",
+        "tabs: Modbus DTU采集端口",
+        "tabs: IEC104",
+        "tabs: 页面跳转",
+        "tabs: OPC UA服务器",
+        "tabs: GB28181 标题"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting.png"
+    },
+    {
+      "route": "/DeviceModel/IEC104Model",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC104设备",
+      "currentTitle": "ISM 组态监控软件 | IEC104设备",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC104Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC104Model.png"
+    },
+    {
+      "route": "/DeviceModel/SnmpAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加SNMP数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加SNMP数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SnmpAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SnmpAdd.png"
+    },
+    {
+      "route": "/CustomReportPreview/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 报表预览",
+      "currentTitle": "ISM 组态监控软件 | 报表预览",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/CustomReportPreview_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/CustomReportPreview_1.png"
+    },
+    {
+      "route": "/Real-timeAlarm",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 实时告警",
+      "currentTitle": "ISM 组态监控软件 | 实时告警",
+      "titleDiff": false,
+      "missing": [
+        "查询",
+        "导出"
+      ],
+      "added": [
+        "查",
+        "询导",
+        "出"
+      ],
+      "controlDiff": [
+        "inputs: |text"
+      ],
+      "extraControls": [
+        "selects: 选择设备",
+        "selects: 选择数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Real_timeAlarm.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Real_timeAlarm.png"
+    },
+    {
+      "route": "/Setting/AlarmTipsSetting",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 告警通知",
+      "currentTitle": "ISM 组态监控软件 | 告警通知",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_AlarmTipsSetting.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_AlarmTipsSetting.png"
+    },
+    {
+      "route": "/DeviceModel/IEC61850Model",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | IEC61850设备",
+      "currentTitle": "ISM 组态监控软件 | IEC61850设备",
+      "titleDiff": false,
+      "missing": [
+        "test",
+        "编辑",
+        "数据列表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC61850Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC61850Model.png"
+    },
+    {
+      "route": "/Maintenance/MaintenanceMyWorkOrder",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 我的工单",
+      "currentTitle": "ISM 组态监控软件 | 我的工单",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [
+        "selects: 状态"
+      ],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance_MaintenanceMyWorkOrder.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance_MaintenanceMyWorkOrder.png"
+    },
+    {
+      "route": "/VideoManager/videoScreen",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 分屏展示",
+      "currentTitle": "ISM 组态监控软件 | 分屏展示",
+      "titleDiff": false,
+      "missing": [
+        "视频已离线"
+      ],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager_videoScreen.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager_videoScreen.png"
+    },
+    {
+      "route": "/DeviceModel/SystemData",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 系统变量",
+      "currentTitle": "ISM 组态监控软件 | 系统变量",
+      "titleDiff": false,
+      "missing": [
+        "x",
+        "公用数据",
+        "整数型",
+        "编辑",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SystemData.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SystemData.png"
+    },
+    {
+      "route": "/DataPush/DataInterface",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 接口管理",
+      "currentTitle": "ISM 组态监控软件 | 接口管理",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_DataInterface.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_DataInterface.png"
+    },
+    {
+      "route": "/DeviceModel/MqttNodeid/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | MQTT配置",
+      "currentTitle": "ISM 组态监控软件 | MQTT配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_MqttNodeid_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_MqttNodeid_1.png"
+    },
+    {
+      "route": "/Maintenance/MaintenanceDeviceArchive",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 设备档案",
+      "currentTitle": "ISM 组态监控软件 | 设备档案",
+      "titleDiff": false,
+      "missing": [
+        "ISM",
+        "ISM-01",
+        "启用",
+        "编辑删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 编辑",
+        "buttons: 删除"
+      ],
+      "extraControls": [
+        "selects: 状态",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance_MaintenanceDeviceArchive.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance_MaintenanceDeviceArchive.png"
+    },
+    {
+      "route": "/FlowDesignerHelp",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 流程组件帮助",
+      "currentTitle": "ISM 组态监控软件 | 流程组件帮助",
+      "titleDiff": false,
+      "missing": [
+        "AI服务商",
+        "可选",
+        "地址",
+        "密钥",
+        "模型",
+        "提示词",
+        "图片数量",
+        "响应格式",
+        "图片质量",
+        "图片尺寸",
+        "图片风格"
+      ],
+      "added": [
+        "Provider",
+        "URL",
+        "Key",
+        "Model",
+        "Prompt",
+        "Number",
+        "of",
+        "Images",
+        "Response",
+        "Format",
+        "Quality",
+        "Size",
+        "Style"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-table-thead > tr > th fontSize: demo=12px current=14px",
+        ".ant-table-thead > tr > th height: demo=35px current=42px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/FlowDesignerHelp.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/FlowDesignerHelp.png"
+    },
+    {
+      "route": "/VideoManager/videoAnalysis",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 检测模型",
+      "currentTitle": "ISM 组态监控软件 | 检测模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "RKNN安装包提示",
+        "engine"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "tableHeaders: engine"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager_videoAnalysis.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager_videoAnalysis.png"
+    },
+    {
+      "route": "/DeviceModel/HJ212Model",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 环保HJ212-2017",
+      "currentTitle": "ISM 组态监控软件 | 环保HJ212-2017",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_HJ212Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_HJ212Model.png"
+    },
+    {
+      "route": "/DeviceModel/COMLIModel",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | ABB COMLI设备",
+      "currentTitle": "ISM 组态监控软件 | ABB COMLI设备",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_COMLIModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_COMLIModel.png"
+    },
+    {
+      "route": "/DeviceModel/FinsModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加FINS模型",
+      "currentTitle": "ISM 组态监控软件 | 添加FINS模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_FinsModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_FinsModelAdd.png"
+    },
+    {
+      "route": "/Setting/AIConfig",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | AI服务配置",
+      "currentTitle": "ISM 组态监控软件 | AI服务配置",
+      "titleDiff": false,
+      "missing": [
+        "已配置，当前显示为掩码：***********************************************zexc"
+      ],
+      "added": [
+        "已配置，当前显示为掩码：***********************************************dcqc"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "inputs: |search"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_AIConfig.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_AIConfig.png"
+    },
+    {
+      "route": "/DataBase/DbManager",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 实时数据库",
+      "currentTitle": "ISM 组态监控软件 | 实时数据库",
+      "titleDiff": false,
+      "missing": [
+        "数据库配置备份还原",
+        "Mysql",
+        "数据库服务器",
+        "数据库端口",
+        "数据库名",
+        "数据库用户名",
+        "数据库密码"
+      ],
+      "added": [
+        "数据库配置",
+        "备份",
+        "还原"
+      ],
+      "controlDiff": [
+        "inputs: |text",
+        "inputs: |password",
+        "labels: 数据库服务器",
+        "labels: 数据库端口",
+        "labels: 数据库名",
+        "labels: 数据库用户名",
+        "labels: 数据库密码"
+      ],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataBase_DbManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataBase_DbManager.png"
+    },
+    {
+      "route": "/DataPush/IEC104DataTemplete",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | IEC104数据模版",
+      "currentTitle": "ISM 组态监控软件 | IEC104数据模版",
+      "titleDiff": false,
+      "missing": [
+        "编辑",
+        "数据点表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_IEC104DataTemplete.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_IEC104DataTemplete.png"
+    },
+    {
+      "route": "/DeviceModel/FinsModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 欧姆龙FINS设备",
+      "currentTitle": "ISM 组态监控软件 | 欧姆龙FINS设备",
+      "titleDiff": false,
+      "missing": [
+        "编辑点位删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_FinsModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_FinsModel.png"
+    },
+    {
+      "route": "/TaskPlan",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 任务计划",
+      "currentTitle": "ISM 组态监控软件 | 任务计划",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/TaskPlan.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/TaskPlan.png"
+    },
+    {
+      "route": "/DeviceModel/SimS7Add",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加S7模型",
+      "currentTitle": "ISM 组态监控软件 | 添加S7模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SimS7Add.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SimS7Add.png"
+    },
+    {
+      "route": "/DeviceModel/EthernetIPModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | EtherNet/IP设备",
+      "currentTitle": "ISM 组态监控软件 | EtherNet/IP设备",
+      "titleDiff": false,
+      "missing": [
+        "编辑",
+        "点位",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_EthernetIPModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_EthernetIPModel.png"
+    },
+    {
+      "route": "/DeviceModel/EthernetIPModelDetail/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | EtherNet/IP模型详情",
+      "currentTitle": "ISM 组态监控软件 | EtherNet/IP模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_EthernetIPModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_EthernetIPModelDetail_1.png"
+    },
+    {
+      "route": "/DeviceModel/ModbusRegister/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | Modbus寄存器配置",
+      "currentTitle": "ISM 组态监控软件 | Modbus寄存器配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_ModbusRegister_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_ModbusRegister_1.png"
+    },
+    {
+      "route": "/DeviceModel/OpcuaNodeid/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | OPCUA Nodeid配置",
+      "currentTitle": "ISM 组态监控软件 | OPCUA Nodeid配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_OpcuaNodeid_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_OpcuaNodeid_1.png"
+    },
+    {
+      "route": "/DeviceModel/DLT645ModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | DLT645数据配置",
+      "currentTitle": "ISM 组态监控软件 | DLT645数据配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_DLT645ModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_DLT645ModelData_1.png"
+    },
+    {
+      "route": "/Maintenance/MaintenanceRepair",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 维保报修",
+      "currentTitle": "ISM 组态监控软件 | 维保报修",
+      "titleDiff": false,
+      "missing": [
+        "待处理",
+        "超级管理员",
+        "中",
+        "工单已生成"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "selects: 状态",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance_MaintenanceRepair.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance_MaintenanceRepair.png"
+    },
+    {
+      "route": "/VideoManager",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 视频管理",
+      "currentTitle": "ISM 组态监控软件 | 视频管理",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "添加",
+        "新增本地摄像头",
+        "刷新",
+        "名称",
+        "地址",
+        "端口",
+        "国标代码",
+        "用户名",
+        "密码",
+        "状态",
+        "通道检测模型",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 添加",
+        "buttons: 新增本地摄像头",
+        "buttons: 刷新",
+        "tableHeaders: 名称",
+        "tableHeaders: 地址",
+        "tableHeaders: 端口",
+        "tableHeaders: 国标代码",
+        "tableHeaders: 用户名",
+        "tableHeaders: 密码",
+        "tableHeaders: 状态",
+        "tableHeaders: 通道检测模型",
+        "tableHeaders: 操作",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager.png"
+    },
+    {
+      "route": "/DeviceModel/OpcuaAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加OPCUA数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加OPCUA数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_OpcuaAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_OpcuaAdd.png"
+    },
+    {
+      "route": "/DeviceModel/IEC61850Nodeid/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC61850 Nodeid配置",
+      "currentTitle": "ISM 组态监控软件 | IEC61850 Nodeid配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC61850Nodeid_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC61850Nodeid_1.png"
+    },
+    {
+      "route": "/DeviceModel/StaticDataAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加静态数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加静态数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_StaticDataAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_StaticDataAdd.png"
+    },
+    {
+      "route": "/Network/Redundancy",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 冗余",
+      "currentTitle": "ISM 组态监控软件 | 冗余",
+      "titleDiff": false,
+      "missing": [
+        "故障转移时间(ms",
+        "连接等待时间(ms",
+        "恢复方式",
+        "冗余节点状态:Disconnected"
+      ],
+      "added": [
+        "冗余节点状态:Connected"
+      ],
+      "controlDiff": [
+        "labels: 模式",
+        "labels: 故障转移时间(ms)",
+        "labels: 连接等待时间(ms)",
+        "labels: 恢复方式"
+      ],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Network_Redundancy.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Network_Redundancy.png"
+    },
+    {
+      "route": "/AIGenerate",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 智创中心",
+      "currentTitle": "ISM 组态监控软件 | 智创中心",
+      "titleDiff": false,
+      "missing": [
+        "监控画面设备卡片",
+        "数字孪生设备模型、材质与场景布局",
+        "脚本数据点读写与逻辑判断",
+        "流程编排触发、条件、处理、动作与异常分支"
+      ],
+      "added": [
+        "监控画面",
+        "设备卡片",
+        "数字孪生",
+        "设备模型、材质与场景布局",
+        "数据点读写与逻辑判断",
+        "触发、条件、处理、动作与异常分支"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary fontSize: demo=14px current=15px",
+        ".ant-btn-primary radius: demo=4px current=10px",
+        ".ant-btn-primary height: demo=32px current=44px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AIGenerate.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AIGenerate.png"
+    },
+    {
+      "route": "/DeviceModel",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 数据模型",
+      "currentTitle": "ISM 组态监控软件 | 数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "新建",
+        "刷新",
+        "序号",
+        "模型名称",
+        "模型描述",
+        "连接方式",
+        "模式",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 新建",
+        "buttons: 刷新",
+        "tableHeaders: 序号",
+        "tableHeaders: 模型名称",
+        "tableHeaders: 模型描述",
+        "tableHeaders: 连接方式",
+        "tableHeaders: 模式",
+        "tableHeaders: 操作",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel.png"
+    },
+    {
+      "route": "/DeviceModel/OPCUAModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | OPCUA设备",
+      "currentTitle": "ISM 组态监控软件 | OPCUA设备",
+      "titleDiff": false,
+      "missing": [
+        "opcuatest",
+        "嗡嗡嗡",
+        "TCP",
+        "匿名",
+        "编辑",
+        "数据列表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_OPCUAModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_OPCUAModel.png"
+    },
+    {
+      "route": "/AmisEditor/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 页面编辑",
+      "currentTitle": "ISM 组态监控软件 | 页面编辑",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AmisEditor_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AmisEditor_1.png"
+    },
+    {
+      "route": "/FlowManager",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 流程编排",
+      "currentTitle": "ISM 组态监控软件 | 流程编排",
+      "titleDiff": false,
+      "missing": [
+        "未发布",
+        "编辑",
+        "设计",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 编辑",
+        "buttons: 设计",
+        "buttons: 删除"
+      ],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/FlowManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/FlowManager.png"
+    },
+    {
+      "route": "/Setting/Account",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 个人设置",
+      "currentTitle": "ISM 组态监控软件 | 个人设置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_Account.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_Account.png"
+    },
+    {
+      "route": "/DeviceModel/CJT188ModelDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | CJT188模型详情",
+      "currentTitle": "ISM 组态监控软件 | CJT188模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading...",
+        "串口",
+        "串口波特率",
+        "数据位",
+        "校验位",
+        "停止位",
+        "流控"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "labels: 串口",
+        "labels: 串口波特率",
+        "labels: 数据位",
+        "labels: 校验位",
+        "labels: 停止位",
+        "labels: 流控"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_CJT188ModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_CJT188ModelDetail_1.png"
+    },
+    {
+      "route": "/dashboard",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 资源统计",
+      "currentTitle": "ISM 组态监控软件 | 资源统计",
+      "titleDiff": false,
+      "missing": [
+        "更新时间",
+        "实时刷新",
+        "应用数量",
+        "个",
+        "设备数量",
+        "离线设备数量",
+        "当前告警数量",
+        "数据点数",
+        "视频数量",
+        "CPU数",
+        "核心数",
+        "LA5",
+        "LA15",
+        "磁盘容量",
+        "已使用",
+        "剩余",
+        "使用率",
+        "内存容量",
+        "系统使用",
+        "操作系统",
+        "启动时间",
+        "运行时长",
+        "时区",
+        "中国标准时间",
+        "Asia/Shanghai",
+        "系统架构",
+        "x86_64",
+        "进程数量",
+        "机器码",
+        "F82959E552DC3901",
+        "当前版本",
+        "协程数量",
+        "网络接收",
+        "网络发送",
+        "www.ismctl.com",
+        "免费试用版"
+      ],
+      "added": [
+        "统计中,请稍等...更新时间",
+        "--实时刷新",
+        "应用数量0个",
+        "设备数量0个",
+        "离线设备数量0个",
+        "当前告警数量0个",
+        "数据点数0个",
+        "视频数量0个",
+        "CPU数0",
+        "核心数0",
+        "LA50",
+        "LA150",
+        "磁盘容量40",
+        "已使用10",
+        "剩余20",
+        "使用率0",
+        "内存容量0",
+        "已使用0",
+        "剩余0",
+        "系统使用0",
+        "版本V3.01.RC08",
+        "操作系统Microsoft",
+        "启动时间0",
+        "运行时长0",
+        "时区Fri",
+        "Jan",
+        "GMT+0800",
+        "系统架构x86_64",
+        "进程数量0",
+        "机器码--",
+        "当前版本V3.01.RC08",
+        "协程数量0",
+        "网络接收0",
+        "网络发送0",
+        "www.ismctl.com免费试用版"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/dashboard.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/dashboard.png"
+    },
+    {
+      "route": "/Reporting/DiyReport",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 自定义报表",
+      "currentTitle": "ISM 组态监控软件 | 自定义报表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "渲染中"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "inputs: |search",
+        "selects: 选择设备"
+      ],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_DiyReport.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_DiyReport.png"
+    },
+    {
+      "route": "/DeviceModel/SnmpDetail/1/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | SNMP数据模型详情",
+      "currentTitle": "ISM 组态监控软件 | SNMP数据模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SnmpDetail_1_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SnmpDetail_1_1.png"
+    },
+    {
+      "route": "/ISMScripts",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 系统脚本",
+      "currentTitle": "ISM 组态监控软件 | 系统脚本",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/ISMScripts.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/ISMScripts.png"
+    },
+    {
+      "route": "/DeviceModel/CJT188ModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | CJT188数据配置",
+      "currentTitle": "ISM 组态监控软件 | CJT188数据配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Excel导出",
+        "Excel导入"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: Excel导出",
+        "buttons: Excel导入"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_CJT188ModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_CJT188ModelData_1.png"
+    },
+    {
+      "route": "/DeviceModel/COMLIModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | COMLI点位配置",
+      "currentTitle": "ISM 组态监控软件 | COMLI点位配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_COMLIModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_COMLIModelData_1.png"
+    },
+    {
+      "route": "/DeviceModel/BACnetNodeid/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | BACnet配置",
+      "currentTitle": "ISM 组态监控软件 | BACnet配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_BACnetNodeid_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_BACnetNodeid_1.png"
+    },
+    {
+      "route": "/Journal",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 系统日志",
+      "currentTitle": "ISM 组态监控软件 | 系统日志",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "发生时间",
+        "级别",
+        "全部级别",
+        "模块",
+        "全部模块",
+        "状态",
+        "全部状态",
+        "设备",
+        "选择设备",
+        "关键词",
+        "共",
+        "条",
+        "未恢复",
+        "错误",
+        "写入设置",
+        "自动刷新",
+        "下载",
+        "查询",
+        "最近发生",
+        "事件",
+        "地址",
+        "次数",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 写入设置",
+        "buttons: 下载",
+        "buttons: 查询",
+        "inputs: 开始日期|text",
+        "inputs: 结束日期|text",
+        "inputs: 搜索事件或设备|text",
+        "labels: 发生时间",
+        "labels: 级别",
+        "labels: 模块",
+        "labels: 状态",
+        "labels: 设备",
+        "labels: 关键词",
+        "tableHeaders: 最近发生",
+        "tableHeaders: 级别",
+        "tableHeaders: 模块",
+        "tableHeaders: 事件",
+        "tableHeaders: 设备 / 地址",
+        "tableHeaders: 次数",
+        "tableHeaders: 状态",
+        "tableHeaders: 操作",
+        "selects: 选择设备",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Journal.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Journal.png"
+    },
+    {
+      "route": "/*",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 404",
+      "currentTitle": "ISM 组态监控软件 | 404",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/_.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/_.png"
+    },
+    {
+      "route": "/DataPush/ModbusDataTemplete",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | Modbus 数据模版",
+      "currentTitle": "ISM 组态监控软件 | Modbus 数据模版",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_ModbusDataTemplete.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_ModbusDataTemplete.png"
+    },
+    {
+      "route": "/500",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | Exp500",
+      "currentTitle": "ISM 组态监控软件 | Exp500",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/500.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/500.png"
+    },
+    {
+      "route": "/DeviceModel/IEC104ModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC104数据配置",
+      "currentTitle": "ISM 组态监控软件 | IEC104数据配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC104ModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC104ModelData_1.png"
+    },
+    {
+      "route": "/Help/SystemAuth",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 系统授权",
+      "currentTitle": "ISM 组态监控软件 | 系统授权",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Help_SystemAuth.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Help_SystemAuth.png"
+    },
+    {
+      "route": "/DataPush/ModbusTempleteData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | Modbus 数据模版配置",
+      "currentTitle": "ISM 组态监控软件 | Modbus 数据模版配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_ModbusTempleteData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_ModbusTempleteData_1.png"
+    },
+    {
+      "route": "/DeviceModel/VirtualDevice",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 虚拟设备",
+      "currentTitle": "ISM 组态监控软件 | 虚拟设备",
+      "titleDiff": false,
+      "missing": [
+        "admin",
+        "编辑",
+        "数据列表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_VirtualDevice.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_VirtualDevice.png"
+    },
+    {
+      "route": "/DataBase",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 数据库",
+      "currentTitle": "ISM 组态监控软件 | 数据库",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "数据库配置",
+        "备份",
+        "还原",
+        "数据库类型",
+        "确定"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 确定",
+        "labels: 数据库类型",
+        "tabs: 数据库配置",
+        "tabs: 备份",
+        "tabs: 还原"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataBase.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataBase.png"
+    },
+    {
+      "route": "/DeviceModel/HJ212Add",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加环保数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加环保数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_HJ212Add.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_HJ212Add.png"
+    },
+    {
+      "route": "/VideoManager/videoList",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 视频列表",
+      "currentTitle": "ISM 组态监控软件 | 视频列表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "新增本地摄像头",
+        "国标代码"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 新增本地摄像头",
+        "tableHeaders: 国标代码"
+      ],
+      "styleDiff": [
+        ".ant-table-thead > tr > th height: demo=44px current=63px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager_videoList.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager_videoList.png"
+    },
+    {
+      "route": "/DeviceModel/MqttAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加MQTT数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加MQTT数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_MqttAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_MqttAdd.png"
+    },
+    {
+      "route": "/Share3DApp/1/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 3D组态分享",
+      "currentTitle": "ISM 组态监控软件 | 3D组态分享",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 场景为空"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Share3DApp_1_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Share3DApp_1_1.png"
+    },
+    {
+      "route": "/VideoManager/videoAlarms",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 视频告警",
+      "currentTitle": "ISM 组态监控软件 | 视频告警",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [
+        "inputs: |text"
+      ],
+      "extraControls": [
+        "selects: 选择视频设备"
+      ],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/VideoManager_videoAlarms.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/VideoManager_videoAlarms.png"
+    },
+    {
+      "route": "/Setting/RoleManager",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 角色管理",
+      "currentTitle": "ISM 组态监控软件 | 角色管理",
+      "titleDiff": false,
+      "missing": [
+        "Operator",
+        "操作员",
+        "菜单权限设备权限编辑删除",
+        "User",
+        "普通用户",
+        "访客",
+        "只能部分内容查看"
+      ],
+      "added": [
+        "条/页"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_RoleManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_RoleManager.png"
+    },
+    {
+      "route": "/DeviceModel/RestFulModel",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | RESTFul设备",
+      "currentTitle": "ISM 组态监控软件 | RESTFul设备",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_RestFulModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_RestFulModel.png"
+    },
+    {
+      "route": "/Network",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 网络中心",
+      "currentTitle": "ISM 组态监控软件 | 网络中心",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "基本参数",
+        "出站连接",
+        "入站连接",
+        "节点名称",
+        "端口",
+        "入站配置",
+        "心跳频率(ms",
+        "心跳超时(ms",
+        "心跳失败最大次数",
+        "保存"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 保存",
+        "inputs: |text",
+        "labels: 节点名称",
+        "labels: 端口",
+        "labels: 心跳频率(ms)",
+        "labels: 心跳超时(ms)",
+        "labels: 心跳失败最大次数",
+        "tabs: 基本参数",
+        "tabs: 出站连接",
+        "tabs: 入站连接"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Network.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Network.png"
+    },
+    {
+      "route": "/DataBase/HistoryManager",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 历史数据库",
+      "currentTitle": "ISM 组态监控软件 | 历史数据库",
+      "titleDiff": false,
+      "missing": [
+        "数据库配置分区",
+        "TDengine",
+        "数据库服务器",
+        "数据库端口",
+        "数据库用户名",
+        "数据库密码"
+      ],
+      "added": [
+        "数据库配置",
+        "分区",
+        "内置"
+      ],
+      "controlDiff": [
+        "inputs: |text",
+        "labels: 数据库服务器",
+        "labels: 数据库端口",
+        "labels: 数据库用户名",
+        "labels: 数据库密码"
+      ],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataBase_HistoryManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataBase_HistoryManager.png"
+    },
+    {
+      "route": "/DeviceModel/DLT645Model",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | DLT645设备",
+      "currentTitle": "ISM 组态监控软件 | DLT645设备",
+      "titleDiff": false,
+      "missing": [
+        "Serial",
+        "编辑",
+        "数据点表",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_DLT645Model.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_DLT645Model.png"
+    },
+    {
+      "route": "/DeviceModel/ModbusDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | Modbus模型详情",
+      "currentTitle": "ISM 组态监控软件 | Modbus模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading...",
+        "模式",
+        "串口",
+        "串口波特率",
+        "数据位",
+        "校验位",
+        "停止位",
+        "流控"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "labels: 模式",
+        "labels: 串口",
+        "labels: 串口波特率",
+        "labels: 数据位",
+        "labels: 校验位",
+        "labels: 停止位",
+        "labels: 流控"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_ModbusDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_ModbusDetail_1.png"
+    },
+    {
+      "route": "/Journal/RuntimeJournal",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 运行日志",
+      "currentTitle": "ISM 组态监控软件 | 运行日志",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [
+        "inputs: |text",
+        "inputs: 事件、设备、地址或错误|text"
+      ],
+      "extraControls": [
+        "inputs: 搜索事件或设备|text",
+        "selects: 选择设备"
+      ],
+      "styleDiff": [
+        ".ant-table-thead > tr > th height: demo=38px current=42px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Journal_RuntimeJournal.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Journal_RuntimeJournal.png"
+    },
+    {
+      "route": "/DeviceModel/VirtualDeviceData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 虚拟模型数据",
+      "currentTitle": "ISM 组态监控软件 | 虚拟模型数据",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_VirtualDeviceData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_VirtualDeviceData_1.png"
+    },
+    {
+      "route": "/Reporting",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 数据报表",
+      "currentTitle": "ISM 组态监控软件 | 数据报表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting.png"
+    },
+    {
+      "route": "/DeviceModel/HJ212Detail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 环保模型详情",
+      "currentTitle": "ISM 组态监控软件 | 环保模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_HJ212Detail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_HJ212Detail_1.png"
+    },
+    {
+      "route": "/DeviceModel/IEC104ModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加IEC104数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加IEC104数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC104ModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC104ModelAdd.png"
+    },
+    {
+      "route": "/auth",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 授权",
+      "currentTitle": "ISM 组态监控软件 | 授权",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/auth.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/auth.png"
+    },
+    {
+      "route": "/DeviceModel/BACnetDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | BACnet模型详情",
+      "currentTitle": "ISM 组态监控软件 | BACnet模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_BACnetDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_BACnetDetail_1.png"
+    },
+    {
+      "route": "/AlarmStrategy/AlarmRestoreMask",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 告警恢复",
+      "currentTitle": "ISM 组态监控软件 | 告警恢复",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [
+        "inputs: |text"
+      ],
+      "extraControls": [
+        "selects: 选择设备"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AlarmStrategy_AlarmRestoreMask.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AlarmStrategy_AlarmRestoreMask.png"
+    },
+    {
+      "route": "/DeviceModel/FinsModelData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | FINS点位配置",
+      "currentTitle": "ISM 组态监控软件 | FINS点位配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_FinsModelData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_FinsModelData_1.png"
+    },
+    {
+      "route": "/AlarmStrategy",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 告警策略",
+      "currentTitle": "ISM 组态监控软件 | 告警策略",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "选择设备",
+        "选择数据",
+        "查询",
+        "设备名称",
+        "告警名称",
+        "屏蔽时间",
+        "等级",
+        "操作",
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 查询",
+        "labels: 选择设备",
+        "labels: 选择数据",
+        "tableHeaders: 设备名称",
+        "tableHeaders: 告警名称",
+        "tableHeaders: 屏蔽时间",
+        "tableHeaders: 等级",
+        "tableHeaders: 操作",
+        "selects: 选择设备",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [
+        ".ant-btn-primary color: demo=rgb(255, 255, 255) current=rgba(255, 255, 255, 1)",
+        ".ant-btn-primary bg: demo=rgb(19, 194, 194) current=rgb(20, 194, 194)"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AlarmStrategy.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AlarmStrategy.png"
+    },
+    {
+      "route": "/Reporting/AlarmHistory",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 告警报表",
+      "currentTitle": "ISM 组态监控软件 | 告警报表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [
+        "inputs: |text"
+      ],
+      "extraControls": [
+        "selects: 选择设备"
+      ],
+      "styleDiff": [
+        ".ant-table-thead > tr > th height: demo=42px current=63px",
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_AlarmHistory.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_AlarmHistory.png"
+    },
+    {
+      "route": "/CustomReportDesigner/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 报表设计器内容",
+      "currentTitle": "ISM 组态监控软件 | 报表设计器内容",
+      "titleDiff": false,
+      "missing": [
+        "字段函数",
+        "图表报表参数条件格式运行页面"
+      ],
+      "added": [
+        "字段",
+        "函数",
+        "图表",
+        "报表",
+        "参数",
+        "条件格式",
+        "页面"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "selects: 未分组"
+      ],
+      "styleDiff": [
+        ".ant-btn-primary color: demo=rgba(0, 0, 0, 0.25) current=rgb(255, 255, 255)"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/CustomReportDesigner_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/CustomReportDesigner_1.png"
+    },
+    {
+      "route": "/Setting/AccessToken",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | API令牌",
+      "currentTitle": "ISM 组态监控软件 | API令牌",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_AccessToken.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_AccessToken.png"
+    },
+    {
+      "route": "/DeviceModel/EthernetIPModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加EtherNet/IP模型",
+      "currentTitle": "ISM 组态监控软件 | 添加EtherNet/IP模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_EthernetIPModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_EthernetIPModelAdd.png"
+    },
+    {
+      "route": "/DeviceModel/COMLIModelAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 新增COMLI模型",
+      "currentTitle": "ISM 组态监控软件 | 新增COMLI模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_COMLIModelAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_COMLIModelAdd.png"
+    },
+    {
+      "route": "/DataPush/IEC104TempleteData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | IEC104数据模版配置",
+      "currentTitle": "ISM 组态监控软件 | IEC104数据模版配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "访问级别"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "tableHeaders: 访问级别"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_IEC104TempleteData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_IEC104TempleteData_1.png"
+    },
+    {
+      "route": "/DigitalTwin",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 数字孪生",
+      "currentTitle": "ISM 组态监控软件 | 数字孪生",
+      "titleDiff": false,
+      "missing": [
+        "上传缩略图",
+        "堆垛机01",
+        "设计",
+        "运行",
+        "更多",
+        "test",
+        "生成车间数字孪生，1",
+        "台中央设备",
+        "台周边机组，带地面"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DigitalTwin.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DigitalTwin.png"
+    },
+    {
+      "route": "/Application",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 应用管理",
+      "currentTitle": "ISM 组态监控软件 | 应用管理",
+      "titleDiff": false,
+      "missing": [
+        "上传缩略图",
+        "test",
+        "aa",
+        "设计",
+        "运行",
+        "更多"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Application.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Application.png"
+    },
+    {
+      "route": "/Network/ISMNetwork",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 组网",
+      "currentTitle": "ISM 组态监控软件 | 组网",
+      "titleDiff": false,
+      "missing": [
+        "基本参数出站连接入站连接"
+      ],
+      "added": [
+        "基本参数",
+        "出站连接",
+        "入站连接"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Network_ISMNetwork.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Network_ISMNetwork.png"
+    },
+    {
+      "route": "/DeviceModel/IEC61850Add",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加IEC61850数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加IEC61850数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_IEC61850Add.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_IEC61850Add.png"
+    },
+    {
+      "route": "/Help",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 帮助",
+      "currentTitle": "ISM 组态监控软件 | 帮助",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Help.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Help.png"
+    },
+    {
+      "route": "/DeviceLibraryConfig",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 设备管理",
+      "currentTitle": "ISM 组态监控软件 | 设备管理",
+      "titleDiff": false,
+      "missing": [
+        "操作",
+        "暂无数据"
+      ],
+      "added": [
+        "编辑",
+        "设备",
+        "条/页"
+      ],
+      "controlDiff": [
+        "tableHeaders: 操作",
+        "emptyText: 暂无数据"
+      ],
+      "extraControls": [
+        "tableHeaders: 编辑"
+      ],
+      "styleDiff": [
+        ".ant-table-thead > tr > th height: demo=42px current=63px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceLibraryConfig.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceLibraryConfig.png"
+    },
+    {
+      "route": "/Reporting/DataHistory",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 历史数据",
+      "currentTitle": "ISM 组态监控软件 | 历史数据",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [
+        "inputs: |text"
+      ],
+      "extraControls": [
+        "selects: 选择设备"
+      ],
+      "styleDiff": [
+        ".ant-input: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_DataHistory.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_DataHistory.png"
+    },
+    {
+      "route": "/Reporting/ReportTempleteContent/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 报表模板内容修改",
+      "currentTitle": "ISM 组态监控软件 | 报表模板内容修改",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "渲染中",
+        "A1",
+        "添加行(在底部添加",
+        "回到顶部",
+        "Sheet1"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 添加",
+        "buttons: 回到顶部",
+        "inputs: 100|text",
+        "inputs: |button"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_ReportTempleteContent_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_ReportTempleteContent_1.png"
+    },
+    {
+      "route": "/DeviceModel/ModbusAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加modbus数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加modbus数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_ModbusAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_ModbusAdd.png"
+    },
+    {
+      "route": "/CustomReport",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 报表设计器",
+      "currentTitle": "ISM 组态监控软件 | 报表设计器",
+      "titleDiff": false,
+      "missing": [
+        "设计预览删除",
+        "条/页"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 预览",
+        "buttons: 删除"
+      ],
+      "extraControls": [],
+      "styleDiff": [
+        ".ant-table-thead > tr > th fontSize: demo=12px current=14px",
+        ".ant-table-thead > tr > th radius: demo=4px 0px 0px current=0px",
+        ".ant-table-thead > tr > th height: demo=43px current=42px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/CustomReport.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/CustomReport.png"
+    },
+    {
+      "route": "/DeviceModel/SnmpModel",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | SNMP设备",
+      "currentTitle": "ISM 组态监控软件 | SNMP设备",
+      "titleDiff": false,
+      "missing": [
+        "V1",
+        "编辑",
+        "MIB库管理",
+        "删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SnmpModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SnmpModel.png"
+    },
+    {
+      "route": "/DeviceModel/RestFulData/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | RESTFul模型数据",
+      "currentTitle": "ISM 组态监控软件 | RESTFul模型数据",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_RestFulData_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_RestFulData_1.png"
+    },
+    {
+      "route": "/AppRun/1",
+      "status": "inconsistent",
+      "demoTitle": "undefined",
+      "currentTitle": "ISM 组态监控软件 | 组态预览",
+      "titleDiff": true,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/AppRun_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/AppRun_1.png"
+    },
+    {
+      "route": "/DeviceModel/S7DataList/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | S7数据配置",
+      "currentTitle": "ISM 组态监控软件 | S7数据配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_S7DataList_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_S7DataList_1.png"
+    },
+    {
+      "route": "/Reporting/DataHistoryReport",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 历史报表",
+      "currentTitle": "ISM 组态监控软件 | 历史报表",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [
+        "selects: 选择设备"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Reporting_DataHistoryReport.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Reporting_DataHistoryReport.png"
+    },
+    {
+      "route": "/DisPlay3DPreview/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 404",
+      "currentTitle": "ISM 组态监控软件 | 404",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DisPlay3DPreview_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DisPlay3DPreview_1.png"
+    },
+    {
+      "route": "/DisPlayEditor/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 组态编辑",
+      "currentTitle": "ISM 组态监控软件 | 组态编辑",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "基本31视频5登录元素4设备13图形35图表21柱状图9折线图7饼图3散点图3指标图4关系",
+        "分布图7历史曲线8地图4箭头54电力66管道161HVAC181电机32风机45泵108搅拌机23上传图库上传",
+        "Web",
+        "组件",
+        "页面属性",
+        "页面名称页面背景色页面背景图分辨率页面宽度页面高度自动适应拖拽与缩放进入动画软键盘"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 基本31",
+        "buttons: 视频5",
+        "buttons: 登录元素4",
+        "buttons: 设备13",
+        "buttons: 图形35",
+        "buttons: 图表21",
+        "buttons: 柱状图9",
+        "buttons: 折线图7",
+        "buttons: 饼图3",
+        "buttons: 散点图3",
+        "buttons: 指标图4",
+        "buttons: 关系 / 分布图7",
+        "buttons: 历史曲线8",
+        "buttons: 地图4",
+        "buttons: 箭头54",
+        "buttons: 电力66",
+        "buttons: 管道161",
+        "buttons: HVAC181",
+        "buttons: 电机32",
+        "buttons: 风机45",
+        "buttons: 泵108",
+        "buttons: 搅拌机23",
+        "buttons: 上传图库",
+        "buttons: 上传 Web 组件",
+        "inputs: |file",
+        "inputs: 搜索|text",
+        "inputs: |text",
+        "inputs: |color",
+        "inputs: |number",
+        "labels: 页面名称",
+        "labels: 页面背景色",
+        "labels: 页面背景图",
+        "labels: 分辨率",
+        "labels: 页面宽度",
+        "labels: 页面高度",
+        "labels: 自动适应",
+        "labels: 拖拽与缩放",
+        "labels: 进入动画",
+        "labels: 软键盘",
+        "tabs: 页面属性"
+      ],
+      "styleDiff": [
+        ".ant-card: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DisPlayEditor_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DisPlayEditor_1.png"
+    },
+    {
+      "route": "/Setting/SystemParams",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 系统参数",
+      "currentTitle": "ISM 组态监控软件 | 系统参数",
+      "titleDiff": false,
+      "missing": [
+        "Asia/Shanghai",
+        "NTP校时"
+      ],
+      "added": [
+        "GB28181",
+        "标题",
+        "手动校时"
+      ],
+      "controlDiff": [
+        "buttons: NTP校时"
+      ],
+      "extraControls": [
+        "buttons: 手动校时",
+        "tabs: GB28181 标题"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_SystemParams.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_SystemParams.png"
+    },
+    {
+      "route": "/DeviceModel/BACnetAdd",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 添加BACnet数据模型",
+      "currentTitle": "ISM 组态监控软件 | 添加BACnet数据模型",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_BACnetAdd.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_BACnetAdd.png"
+    },
+    {
+      "route": "/DeviceModel/StaticDataDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 静态数据模型详情",
+      "currentTitle": "ISM 组态监控软件 | 静态数据模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_StaticDataDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_StaticDataDetail_1.png"
+    },
+    {
+      "route": "/Network/SystemNetwork",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 网络",
+      "currentTitle": "ISM 组态监控软件 | 网络",
+      "titleDiff": false,
+      "missing": [
+        "eth0",
+        "br-5793f9827acd",
+        "删除"
+      ],
+      "added": [
+        "lo0",
+        "gif0",
+        "stf0",
+        "anpi1",
+        "anpi0",
+        "anpi2",
+        "en3",
+        "en4",
+        "en5",
+        "en1",
+        "en6",
+        "en2",
+        "bridge0",
+        "ap1",
+        "en0",
+        "utun0",
+        "awdl0",
+        "llw0",
+        "utun1",
+        "utun2",
+        "utun3",
+        "nan0",
+        "utun4"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Network_SystemNetwork.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Network_SystemNetwork.png"
+    },
+    {
+      "route": "/",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | login",
+      "currentTitle": "ISM 组态监控软件 | login",
+      "titleDiff": false,
+      "missing": [
+        "简体中文/繁體中文/English"
+      ],
+      "added": [
+        "简体中文/",
+        "繁體中文/",
+        "English"
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/root.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/root.png"
+    },
+    {
+      "route": "/DeviceModel/HJ212Nodeid/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 环保协议数据配置",
+      "currentTitle": "ISM 组态监控软件 | 环保协议数据配置",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_HJ212Nodeid_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_HJ212Nodeid_1.png"
+    },
+    {
+      "route": "/Help/AboutSystem",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 关于",
+      "currentTitle": "ISM 组态监控软件 | 关于",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Help_AboutSystem.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Help_AboutSystem.png"
+    },
+    {
+      "route": "/DisPlay3DEditor/1",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 3D场景编辑",
+      "currentTitle": "ISM 组态监控软件 | 3D场景编辑",
+      "titleDiff": false,
+      "missing": [
+        "基本视频登录元素设备图形图表柱状图折线图饼图散点图指标图关系",
+        "分布图历史曲线地图箭头电力管道HVAC电机风机泵搅拌机"
+      ],
+      "added": [
+        "基本",
+        "视频",
+        "登录元素",
+        "设备",
+        "图形",
+        "图表",
+        "历史曲线",
+        "地图",
+        "箭头",
+        "电力",
+        "管道",
+        "HVAC",
+        "电机",
+        "风机",
+        "泵",
+        "搅拌机",
+        "保存导入导出加载模型撤销恢复复制聚焦删除选择移动旋转缩放场景设置灯光设置检查高级模板预览添加新建登录页重命名复制设为首页删除透视顶视正视侧视聚焦对象全景"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "buttons: 保存",
+        "buttons: 导入",
+        "buttons: 导出",
+        "buttons: 加载模型",
+        "buttons: 撤销",
+        "buttons: 恢复",
+        "buttons: 复制",
+        "buttons: 聚焦",
+        "buttons: 删除",
+        "buttons: 选择",
+        "buttons: 移动",
+        "buttons: 旋转",
+        "buttons: 缩放",
+        "buttons: 场景设置",
+        "buttons: 灯光设置",
+        "buttons: 检查",
+        "buttons: 高级",
+        "buttons: 模板",
+        "buttons: 预览",
+        "buttons: 添加",
+        "buttons: 新建登录页",
+        "buttons: 重命名",
+        "buttons: 设为首页",
+        "buttons: 透视",
+        "buttons: 顶视",
+        "buttons: 正视",
+        "buttons: 侧视",
+        "buttons: 聚焦对象",
+        "buttons: 全景",
+        "inputs: |file",
+        "inputs: 搜索 3D 组件...|text",
+        "inputs: 搜索 2D 组件...|text"
+      ],
+      "styleDiff": [
+        ".ant-input height: demo=24px current=32px"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DisPlay3DEditor_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DisPlay3DEditor_1.png"
+    },
+    {
+      "route": "/403",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 403",
+      "currentTitle": "ISM 组态监控软件 | 403",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/403.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/403.png"
+    },
+    {
+      "route": "/DataPush/DataTemplete",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 数据模版",
+      "currentTitle": "ISM 组态监控软件 | 数据模版",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DataPush_DataTemplete.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DataPush_DataTemplete.png"
+    },
+    {
+      "route": "/DeviceModel/BACnetModel",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | BACnet设备",
+      "currentTitle": "ISM 组态监控软件 | BACnet设备",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_BACnetModel.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_BACnetModel.png"
+    },
+    {
+      "route": "/Maintenance/MaintenancePlan",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 维保计划",
+      "currentTitle": "ISM 组态监控软件 | 维保计划",
+      "titleDiff": false,
+      "missing": [
+        "zjwTest",
+        "天",
+        "启用",
+        "编辑删除"
+      ],
+      "added": [
+        "请选择组织",
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 编辑",
+        "buttons: 删除"
+      ],
+      "extraControls": [
+        "selects: 请选择组织",
+        "selects: 所有类型",
+        "selects: 状态",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance_MaintenancePlan.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance_MaintenancePlan.png"
+    },
+    {
+      "route": "/DeviceModel/SimS7Detail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | S7模型详细",
+      "currentTitle": "ISM 组态监控软件 | S7模型详细",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading..."
+      ],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_SimS7Detail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_SimS7Detail_1.png"
+    },
+    {
+      "route": "/Maintenance/MaintenanceWorkOrder",
+      "status": "inconsistent",
+      "demoTitle": "ISM 组态监控软件 | 工单管理",
+      "currentTitle": "ISM 组态监控软件 | 工单管理",
+      "titleDiff": false,
+      "missing": [
+        "待处理",
+        "系统自动派单",
+        "编辑删除"
+      ],
+      "added": [
+        "暂无数据"
+      ],
+      "controlDiff": [
+        "buttons: 编辑",
+        "buttons: 删除"
+      ],
+      "extraControls": [
+        "selects: 状态",
+        "emptyText: 暂无数据"
+      ],
+      "styleDiff": [
+        ".ant-btn-primary: missing in current"
+      ],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Maintenance_MaintenanceWorkOrder.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Maintenance_MaintenanceWorkOrder.png"
+    },
+    {
+      "route": "/Setting/UserManager",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | 用户管理",
+      "currentTitle": "ISM 组态监控软件 | 用户管理",
+      "titleDiff": false,
+      "missing": [],
+      "added": [],
+      "controlDiff": [],
+      "extraControls": [],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/Setting_UserManager.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/Setting_UserManager.png"
+    },
+    {
+      "route": "/DeviceModel/DLT645ModelDetail/1",
+      "status": "aligned",
+      "demoTitle": "ISM 组态监控软件 | DLT645模型详情",
+      "currentTitle": "ISM 组态监控软件 | DLT645模型详情",
+      "titleDiff": false,
+      "missing": [],
+      "added": [
+        "Loading...",
+        "串口",
+        "串口波特率",
+        "数据位",
+        "校验位",
+        "停止位",
+        "流控"
+      ],
+      "controlDiff": [],
+      "extraControls": [
+        "labels: 串口",
+        "labels: 串口波特率",
+        "labels: 数据位",
+        "labels: 校验位",
+        "labels: 停止位",
+        "labels: 流控"
+      ],
+      "styleDiff": [],
+      "screenshot": "docs/alignment/ui/demo/screenshots/DeviceModel_DLT645ModelDetail_1.png",
+      "currentScreenshot": "docs/alignment/ui/current/screenshots/DeviceModel_DLT645ModelDetail_1.png"
+    }
+  ]
+}

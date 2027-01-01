@@ -87,14 +87,14 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { createIterator } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import * as menuStorage from "@/utils/modules/MenuStorage";
 import md5 from "js-md5";
 import * as systemApi from "@/api/services/SystemApi";
@@ -106,7 +106,7 @@ const computedValue: DynamicValue = md5;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const logging = __ref(undefined);
@@ -116,17 +116,17 @@ const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
 const lang = __computed(() => __vuex.state["setting"]["lang"]);
 const skeletonLoading = __computed(() => __vuex.state["setting"]["skeletonLoading"]);
 const systemName = __computed(function () {
-  return __vm.$store.state.setting.systemName;
+  return sfcVm.$store.state.setting.systemName;
 });
 const systemLogo = __computed(function () {
-  return __vm.$store.state.setting.SystemLogo;
+  return sfcVm.$store.state.setting.SystemLogo;
 });
 const systemLoginBg = __computed(function () {
-  return __vm.$store.state.setting.systemLoginBg;
+  return sfcVm.$store.state.setting.systemLoginBg;
 });
 const styleVar = __computed(function () {
   return {
-    "--bgImage": "url('".concat(__vm.$store.state.setting.systemBg, "')")
+    "--bgImage": "url('".concat(sfcVm.$store.state.setting.systemBg, "')")
   };
 });
 function setLang(...args: DynamicValue[]) {return __vuex.dispatch("setting/setLang", ...args);}
@@ -135,18 +135,18 @@ function setPermissions(...args: DynamicValue[]) {return __vuex.dispatch("accoun
 function setRoles(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoles", ...args);}
 function setRoutesConfig(...args: DynamicValue[]) {return __vuex.dispatch("account/setRoutesConfig", ...args);}
 function autoLogin(itemValue, currentValue) {
-  var componentInstance = __vm,
+  var componentInstance = sfcVm,
     localValue = itemValue,
     currentValueSecondary = currentValue;
-  userAuthApi.login(localValue, currentValueSecondary).then(__vm.afterLogin).catch(function () {
+  userAuthApi.login(localValue, currentValueSecondary).then(sfcVm.afterLogin).catch(function () {
     componentInstance.logging = false;
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
 function onSubmit(event) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   event.preventDefault();
-  __vm.form.validateFields(function (entryValue?: DynamicValue) {
+  sfcVm.form.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       componentInstanceSecondary.logging = true;
       var currentValueTertiary = componentInstanceSecondary,
@@ -195,7 +195,7 @@ function getFirstMenuPath(inputValue) {
   return handleActionSecondary(inputValue, "") || "/dashboard";
 }
 function afterLogin(response) {
-  __vm.logging = false;
+  sfcVm.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
     var dataValueSecondary = dataValue.data,
@@ -203,20 +203,20 @@ function afterLogin(response) {
       rolesValue = dataValueSecondary.roles,
       permissionsValue = dataValueSecondary.permissions,
       selectedValueSecondary = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
-      hasBackendMenuValue = __vm.hasBackendMenu(userValue.Menu);
-    if (__vm.setUser(userValue), __vm.setRoles(rolesValue), __vm.setPermissions(permissionsValue || []), __vm.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
+      hasBackendMenuValue = sfcVm.hasBackendMenu(userValue.Menu);
+    if (sfcVm.setUser(userValue), sfcVm.setRoles(rolesValue), sfcVm.setPermissions(permissionsValue || []), sfcVm.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
       token: dataValue.data.token,
       expireAt: dataValue.data.expireAt
-    }), "Admin" === selectedValueSecondary) return request.clearAuthTokens(request.authModes.AUTH1), __vm.$router.push("/project"), void __message.success(__vm.$t("loginPage.logonSuccess"), 3);
+    }), "Admin" === selectedValueSecondary) return request.clearAuthTokens(request.authModes.AUTH1), sfcVm.$router.push("/project"), void __message.success(sfcVm.$t("loginPage.logonSuccess"), 3);
     "Admin" !== selectedValueSecondary && userValue.ProjectUUID && request.setAuthToken({
       token: userValue.ProjectUUID
     }, request.authModes.AUTH1);
-    hasBackendMenuValue ? __vm.$router.push(__vm.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? __vm.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValueSecondary ? __vm.$router.push("/dashboard") : __vm.$router.push("/project");
-    __message.success(__vm.$t("loginPage.logonSuccess"), 3);
-  } else __message.error(__vm.$t("loginPage.logonFailed"), 3);
+    hasBackendMenuValue ? sfcVm.$router.push(sfcVm.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? sfcVm.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValueSecondary ? sfcVm.$router.push("/dashboard") : sfcVm.$router.push("/project");
+    __message.success(sfcVm.$t("loginPage.logonSuccess"), 3);
+  } else __message.error(sfcVm.$t("loginPage.logonFailed"), 3);
 }
 function GetSystemCas() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   systemApi.getSystemParams().then(function (responseSecondary?: DynamicValue) {
     if (request.hasAuthToken() && null != responseSecondary.data.list.UserData) {
       var userDataValue = responseSecondary.data.list.UserData,
@@ -259,7 +259,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -291,12 +291,12 @@ __onMounted(function () {
 
 });
 (() => {
-  __vm.isMobile && __vm.$router.push("/loginPhone");
-  __vm.GetSystemCas();
+  sfcVm.isMobile && sfcVm.$router.push("/loginPhone");
+  sfcVm.GetSystemCas();
   var cachedValue = localStorage.getItem("autologin"),
     cachedValueSecondary = localStorage.getItem("User"),
     cachedValueTertiary = localStorage.getItem("Password");
-  cachedValue && cachedValueSecondary && cachedValueTertiary && __vm.autoLogin(cachedValueSecondary, cachedValueTertiary);
+  cachedValue && cachedValueSecondary && cachedValueTertiary && sfcVm.autoLogin(cachedValueSecondary, cachedValueTertiary);
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/auth/Login.css"></style>

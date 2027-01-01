@@ -1,0 +1,64 @@
+{
+  "route": "/VideoManager/videoAnalysis",
+  "url": "http://127.0.0.1:8081/VideoManager/videoAnalysis",
+  "title": "ISM 组态监控软件 | 检测模型",
+  "capturedAt": "2027-01-01T11:09:20.971Z",
+  "page": {
+    "visibleText": "检测模型\n0\n刷新\n选择 ONNX 文件\nRKNN安装包提示\n模型名称\tengine\t输出格式\t类别数\t类别名称\t检测阈值\t告警推送\t状态\t设置\n暂无已上传的检测模型\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "刷新",
+        "选择 ONNX 文件"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "模型名称",
+        "engine",
+        "输出格式",
+        "类别数",
+        "类别名称",
+        "检测阈值",
+        "告警推送",
+        "状态",
+        "设置"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "ant-card css-1fwhify ant-card-bordered video-analysis-page",
+      "ant-card-body",
+      "model-page-header",
+      "model-page-title",
+      "model-count",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "anticon anticon-reload",
+      "model-upload-bar",
+      "ant-upload-wrapper css-1fwhify",
+      "ant-upload ant-upload-select ant-upload-select-text",
+      "ant-upload",
+      "css-1fwhify ant-btn ant-btn-default",
+      "anticon anticon-upload",
+      "upload-hint",
+      "ant-table-wrapper model-table css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-table ant-table-empty",
+      "ant-table-container",
+      "ant-table-content",
+      "ant-table-thead",
+      "ant-table-cell",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 44px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 269px"
+    }
+  }
+}

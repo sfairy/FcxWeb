@@ -126,7 +126,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -141,7 +141,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const aiModelList = __ref(undefined);
@@ -154,12 +154,12 @@ const rknnPendingFile = __ref(undefined);
 const rknnForm = __ref(undefined);
 const modelColumns = __ref(undefined);
 const uploadedModels = __computed(function () {
-  return __vm.aiModelList.filter(function (entryItem?: DynamicValue) {
+  return sfcVm.aiModelList.filter(function (entryItem?: DynamicValue) {
     return entryItem.uploaded;
   });
 });
 function loadAIModels() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -186,11 +186,11 @@ function loadAIModels() {
   }))();
 }
 function selectModelFile(recordItemSecondary) {
-  return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (__vm.rknnPendingFile = recordItemSecondary, __vm.rknnForm = {
+  return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (sfcVm.rknnPendingFile = recordItemSecondary, sfcVm.rknnForm = {
     name: recordItemSecondary.name.replace(/\.rknn$/i, ""),
     classNames: "",
     chip: ""
-  }, __vm.rknnModalVisible = true, false) : (__vm.uploadAIModel(recordItemSecondary), false) : (__message.error(__vm.$t("VideoAI.unsupportedFormat")), false);
+  }, sfcVm.rknnModalVisible = true, false) : (sfcVm.uploadAIModel(recordItemSecondary), false) : (__message.error(sfcVm.$t("VideoAI.unsupportedFormat")), false);
 }
 function splitClassNames(fieldValueSecondary) {
   return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function (entryItemTertiary?: DynamicValue) {
@@ -200,25 +200,25 @@ function splitClassNames(fieldValueSecondary) {
   });
 }
 function confirmRKNNUpload() {
-  if (__vm.rknnPendingFile && !__vm.uploadingModel) {
-    var splitClassNamesValue = __vm.splitClassNames(__vm.rknnForm.classNames);
+  if (sfcVm.rknnPendingFile && !sfcVm.uploadingModel) {
+    var splitClassNamesValue = sfcVm.splitClassNames(sfcVm.rknnForm.classNames);
     if (splitClassNamesValue.length) {
       var output_formatRecord: Record<string, DynamicValue> = {
         output_format: "yolov8",
         class_names: JSON.stringify(splitClassNamesValue),
-        chip: String(__vm.rknnForm.chip || "").trim(),
-        name: String(__vm.rknnForm.name || "").trim()
+        chip: String(sfcVm.rknnForm.chip || "").trim(),
+        name: String(sfcVm.rknnForm.name || "").trim()
       };
-      __vm.uploadAIModel(__vm.rknnPendingFile, output_formatRecord);
-    } else __message.error(__vm.$t("VideoAI.rknnClassNamesRequired"));
+      sfcVm.uploadAIModel(sfcVm.rknnPendingFile, output_formatRecord);
+    } else __message.error(sfcVm.$t("VideoAI.rknnClassNamesRequired"));
   }
 }
 function cancelRKNNUpload() {
-  __vm.rknnModalVisible = false;
-  __vm.rknnPendingFile = null;
+  sfcVm.rknnModalVisible = false;
+  sfcVm.rknnPendingFile = null;
 }
 function uploadAIModel(itemValue, recordData) {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -264,7 +264,7 @@ function formatEngine(engineValue) {
   return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
 }
 function toggleAIModel(recordItem, currentValue) {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueQuaternary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -312,7 +312,7 @@ function modelSettingsChanged(confidenceValueSecondary) {
   return Number(confidenceValueSecondary.confidence) !== Number(confidenceValueSecondary.savedConfidence) || confidenceValueSecondary.allowAlerts !== confidenceValueSecondary.savedAllowAlerts;
 }
 function saveAIModelSettings(recordInfo) {
-  var componentInstanceQuaternary = __vm;
+  var componentInstanceQuaternary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuaternary() {
     var currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -347,7 +347,7 @@ function saveAIModelSettings(recordInfo) {
   }))();
 }
 function deleteAIModel(recordEntry) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueQuinary() {
     var currentValueSeptenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
@@ -432,7 +432,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -532,11 +532,11 @@ modelColumns.value = [{
   }
 }];
 __onActivated(function () {
-  __vm._justCreated ? __vm._justCreated = false : __vm.loadAIModels();
+  sfcVm._justCreated ? sfcVm._justCreated = false : sfcVm.loadAIModels();
 });
 (() => {
-  __vm.loadAIModels();
-  __vm._justCreated = true;
+  sfcVm.loadAIModels();
+  sfcVm._justCreated = true;
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/video/VideoAnalysis.css"></style>

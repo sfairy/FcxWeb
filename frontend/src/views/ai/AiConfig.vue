@@ -116,7 +116,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -143,7 +143,7 @@ var enabledRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const loading = __ref(undefined);
@@ -154,7 +154,7 @@ const modelLoading = __ref(undefined);
 const modelError = __ref(undefined);
 const modelOptions = __ref(undefined);
 function load() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, currentValue: DynamicValue, currentValueSecondary: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -198,7 +198,7 @@ function load() {
   }))();
 }
 function save() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue, currentValueQuinary: DynamicValue, currentValueSenary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -258,7 +258,7 @@ function save() {
   }))();
 }
 function fetchModels() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueSeptenary: DynamicValue, currentValueOctonary: DynamicValue, currentValueNonary: DynamicValue, currentValueDenary: DynamicValue, currentValueAuxiliary: DynamicValue, currentValueAlternate: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -319,7 +319,7 @@ function fetchModels() {
   }))();
 }
 function resetModelOptions() {
-  __vm.saving || (__vm.modelOptions = __vm.builtinModelOptions(__vm.form.model), __vm.modelError = "");
+  sfcVm.saving || (sfcVm.modelOptions = sfcVm.builtinModelOptions(sfcVm.form.model), sfcVm.modelError = "");
 }
 function builtinModelOptions(fieldValue) {
   var itemList: DynamicValue[] = [];
@@ -356,7 +356,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -389,14 +389,14 @@ apiKeyConfigured.value = false;
 modelLoading.value = false;
 modelError.value = "";
 modelOptions.value = [];
-__watch(() => __getPath(__vm, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+__watch(() => __getPath(sfcVm, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
-__watch(() => __getPath(__vm, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+__watch(() => __getPath(sfcVm, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
 __onMounted(function () {
-  __vm.load();
+  sfcVm.load();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ai/AiConfig.css"></style>

@@ -1,0 +1,125 @@
+{
+  "route": "/Setting/SystemParams",
+  "url": "http://demo.ismctl.cn:8081/#/Setting/SystemParams",
+  "title": "ISM 组态监控软件 | 系统参数",
+  "capturedAt": "2027-01-01T10:41:56.980Z",
+  "page": {
+    "visibleText": "时间配置 系统 MQTT客户端 Modbus DTU采集端口 IEC104 页面跳转 OPC UA服务器\n时区\nAsia/Shanghai\n设备时间\n校时方式\nNTP校时\nNTP服务器\nNTP端口\n设置时间\n同步本机\n保存并同步测试NTP服务",
+    "controls": {
+      "buttons": [
+        "NTP校时",
+        "同步本机",
+        "保存并同步",
+        "测试NTP服务"
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "placeholder": "请选择日期",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "时区",
+        "时区",
+        "设备时间",
+        "设备时间",
+        "校时方式",
+        "校时方式",
+        "NTP服务器",
+        "NTP服务器",
+        "NTP端口",
+        "NTP端口",
+        "设置时间",
+        "设置时间"
+      ],
+      "tableHeaders": [],
+      "tabs": [
+        "时间配置",
+        "系统",
+        "MQTT客户端",
+        "Modbus DTU采集端口",
+        "IEC104",
+        "页面跳转",
+        "OPC UA服务器"
+      ],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-tabs ant-tabs-top ant-tabs-line",
+      "ant-tabs-bar ant-tabs-top-bar",
+      "ant-tabs-nav-container ant-tabs-nav-container-scrolling",
+      "ant-tabs-tab-prev ant-tabs-tab-btn-disabled ant-tabs-tab-arrow-show",
+      "ant-tabs-tab-prev-icon",
+      "anticon anticon-left ant-tabs-tab-prev-icon-target",
+      "ant-tabs-tab-next ant-tabs-tab-arrow-show",
+      "ant-tabs-tab-next-icon",
+      "anticon anticon-right ant-tabs-tab-next-icon-target",
+      "ant-tabs-nav-wrap",
+      "ant-tabs-nav-scroll",
+      "ant-tabs-nav ant-tabs-nav-animated",
+      "ant-tabs-tab-active ant-tabs-tab",
+      "anticon",
+      " ant-tabs-tab",
+      "ant-tabs-ink-bar ant-tabs-ink-bar-animated",
+      "ant-tabs-content ant-tabs-content-animated ant-tabs-top-content",
+      "ant-tabs-tabpane ant-tabs-tabpane-active",
+      "ant-form ant-form-vertical",
+      "ant-row ant-form-item",
+      "ant-col ant-col-3 ant-form-item-label",
+      "ant-col ant-col-10 ant-form-item-control-wrapper",
+      "ant-form-item-control",
+      "ant-form-item-children",
+      "ant-select ant-select-enabled",
+      "ant-select-selection ant-select-selection--single",
+      "ant-select-selection__rendered",
+      "ant-select-selection-selected-value",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-arrow-icon",
+      "ant-input ant-input-disabled",
+      "ant-switch ant-switch-checked",
+      "ant-switch-inner",
+      "ant-input",
+      "ant-row",
+      "ant-col ant-col-18",
+      "ant-calendar-picker",
+      "ant-calendar-picker-input ant-input",
+      "anticon anticon-close-circle ant-calendar-picker-clear",
+      "anticon anticon-calendar ant-calendar-picker-icon",
+      "ant-col ant-col-4",
+      "ant-btn",
+      "ant-col ant-col-4 ant-form-item-label",
+      "ant-col ant-col-7 ant-form-item-control-wrapper",
+      "ant-btn ant-btn-primary",
+      "ant-btn ant-btn-default",
+      "ant-tabs-tabpane ant-tabs-tabpane-inactive"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-input": "rgba(0, 0, 0, 0.25) | rgb(245, 245, 245) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 414px"
+    }
+  }
+}

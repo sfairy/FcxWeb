@@ -1,0 +1,74 @@
+{
+  "route": "/DeviceModel/SiemensS7Model",
+  "url": "http://demo.ismctl.cn:8081/#/DeviceModel/SiemensS7Model",
+  "title": "ISM 组态监控软件 | 西门子S7设备",
+  "capturedAt": "2027-01-01T10:39:56.348Z",
+  "page": {
+    "visibleText": "新建\n刷新\n序号\n\t\n模型名称\n\t\n模型描述\n\t\n操作\n\n1\t堆垛机01\t堆垛机01\t\n编辑 | 数据列表 | 删除\n\n2\t罐装药剂S71200_DB\t罐装药剂生产线S7-1500，液位、温度、泵状态采集\t\n编辑 | 数据列表 | 删除\n1\n15",
+    "controls": {
+      "buttons": [
+        "新建",
+        "刷新"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [
+        "序号",
+        "模型名称",
+        "模型描述",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "operator ant-space ant-space-horizontal ant-space-align-center",
+      "ant-space-item",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn ant-btn-default",
+      "anticon anticon-sync",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table-wrapper",
+      "ant-table ant-table-scroll-position-left ant-table-default",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-row-cell-break-word",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-row ant-table-row-level-0",
+      "anticon anticon-edit",
+      "anticon anticon-import",
+      "anticon anticon-delete",
+      "ant-pagination ant-table-pagination",
+      "ant-pagination-disabled ant-pagination-prev",
+      "ant-pagination-item-link",
+      "anticon anticon-left",
+      "ant-pagination-item ant-pagination-item-1 ant-pagination-item-active",
+      "ant-pagination-disabled ant-pagination-next",
+      "anticon anticon-right",
+      "ant-pagination-options",
+      "ant-select ant-select-enabled ant-pagination-options-size-changer",
+      "ant-select-selection ant-select-selection--single",
+      "ant-select-selection__rendered",
+      "ant-select-selection-selected-value",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-arrow-icon"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 266px"
+    }
+  }
+}

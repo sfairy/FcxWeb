@@ -53,7 +53,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -72,7 +72,7 @@ const computedValue: DynamicValue = moment;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __data_moment = __ref(undefined);
 const loading = __ref(undefined);
 const dataSource = __ref(undefined);
@@ -85,15 +85,15 @@ const previewTitle = __ref(undefined);
 const pagination = __ref(undefined);
 const columnDefinitions = __ref(undefined);
 const columns = __computed(function () {
-  var componentInstanceSecondary = __vm;
-  return __vm.columnDefinitions.map(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  return sfcVm.columnDefinitions.map(function (entryItem?: DynamicValue) {
     return mergeRecords(mergeRecords({}, entryItem), {}, {
       title: componentInstanceSecondary.$t(entryItem.titleKey)
     });
   });
 });
 function loadVideoDevices() {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   videoApi.getVideoList().then(function (response?: DynamicValue) {
     response.data && response.data.code === 0 && (componentInstanceTertiary.videoDevices = response.data.list || []);
   });
@@ -102,16 +102,16 @@ function getVideoUuid(recordItem) {
   return recordItem.Uuid || recordItem.uuid;
 }
 function getVideoName(recordData) {
-  return recordData.Name || recordData.name || __vm.getVideoUuid(recordData);
+  return recordData.Name || recordData.name || sfcVm.getVideoUuid(recordData);
 }
 function queryAlarms() {
-  var componentInstanceQuaternary = __vm;
-  if (__vm.dateRange && __vm.dateRange.length === 2) {
-    __vm.loading = true;
+  var componentInstanceQuaternary = sfcVm;
+  if (sfcVm.dateRange && sfcVm.dateRange.length === 2) {
+    sfcVm.loading = true;
     var startTimeRecord: Record<string, DynamicValue> = {
-      startTime: __vm.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
-      endTime: __vm.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
-      deviceList: __vm.deviceList
+      startTime: sfcVm.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
+      endTime: sfcVm.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
+      deviceList: sfcVm.deviceList
     };
     dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (responseSecondary?: DynamicValue) {
       responseSecondary.data && responseSecondary.data.code === 0 ? componentInstanceQuaternary.dataSource = responseSecondary.data.list || [] : (componentInstanceQuaternary.dataSource = [], __message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed")));
@@ -121,12 +121,12 @@ function queryAlarms() {
     }).finally(function () {
       componentInstanceQuaternary.loading = false;
     });
-  } else __message.warning(__vm.$t("VideoAlarm.selectDate"));
+  } else __message.warning(sfcVm.$t("VideoAlarm.selectDate"));
 }
 function resetQuery() {
-  __vm.deviceList = [];
-  __vm.dateRange = [computedValue().startOf("day"), computedValue().endOf("day")];
-  __vm.queryAlarms();
+  sfcVm.deviceList = [];
+  sfcVm.dateRange = [computedValue().startOf("day"), computedValue().endOf("day")];
+  sfcVm.queryAlarms();
 }
 function formatTime(itemValue) {
   return itemValue ? computedValue(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
@@ -138,7 +138,7 @@ function translateMessage(fieldValue) {
   return i18nMessageUtils.formatLocalizedMessage(fieldValue, __getLocale());
 }
 function alarmLevelText(entryValue) {
-  return __vm.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
+  return sfcVm.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
 }
 function alarmLevelColor(dataValue) {
   return ["blue", "blue", "gold", "orange", "red"][Number(dataValue)] || "gold";
@@ -147,13 +147,13 @@ function resolveImageUrl(optionValue) {
   return filePathUtils.normalizeFilePath(optionValue);
 }
 function openPreview(inputValue, deviceNameValue) {
-  __vm.previewUrl = __vm.resolveImageUrl(inputValue);
-  __vm.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(__vm.formatTime(deviceNameValue.HappenTime)).trim();
-  __vm.previewVisible = true;
+  sfcVm.previewUrl = sfcVm.resolveImageUrl(inputValue);
+  sfcVm.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(sfcVm.formatTime(deviceNameValue.HappenTime)).trim();
+  sfcVm.previewVisible = true;
 }
 function closePreview() {
-  __vm.previewVisible = false;
-  __vm.previewUrl = "";
+  sfcVm.previewVisible = false;
+  sfcVm.previewUrl = "";
 }
 const __state: Record<string, DynamicValue> = {
   get moment() {return __data_moment.value;},
@@ -196,7 +196,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -279,8 +279,8 @@ columnDefinitions.value = [{
   width: 150
 }];
 (() => {
-  __vm.loadVideoDevices();
-  __vm.queryAlarms();
+  sfcVm.loadVideoDevices();
+  sfcVm.queryAlarms();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/video/VideoAlarms.css"></style>

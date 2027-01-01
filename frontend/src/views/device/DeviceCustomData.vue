@@ -361,7 +361,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -378,7 +378,7 @@ const deviceDataModel = DeviceDataModelComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const __form_ref_editForm = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
@@ -412,29 +412,29 @@ function isSpec(currentValue) {
 function isValidateTxtNonSpec(fieldValue, charAtValue, entryValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? entryValue(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : entryValue();
+    sfcVm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? entryValue(new Error(sfcVm.$t("status.noSpecialCharOrSpace"))) : entryValue();
   } else entryValue();
 }
 function handleSearch(dataValue, optionValue, inputValue) {
   optionValue();
-  __vm.searchText = dataValue[0];
-  __vm.searchedColumn = inputValue;
+  sfcVm.searchText = dataValue[0];
+  sfcVm.searchedColumn = inputValue;
 }
 function handleReset(resultValue) {
   resultValue();
-  __vm.searchText = "";
+  sfcVm.searchText = "";
 }
 function chargeDataRecordType(selectedValue) {
-  __vm.DataRecordType = parseInt(selectedValue);
+  sfcVm.DataRecordType = parseInt(selectedValue);
 }
 function alarmCharge(cellValue) {
-  __vm.alarmStatus = parseInt(cellValue);
+  sfcVm.alarmStatus = parseInt(cellValue);
 }
 function recordCharge(rowValue) {
-  __vm.recordStatus = parseInt(rowValue);
+  sfcVm.recordStatus = parseInt(rowValue);
 }
 function getSupportDevice() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
     componentInstanceSecondary.supportDeviceList = response.data.list;
     componentInstanceSecondary.supportDeviceList.push({
@@ -444,13 +444,13 @@ function getSupportDevice() {
   });
 }
 function refresh() {
-  __vm.refIconLoading = true;
-  __vm.getModelList();
+  sfcVm.refIconLoading = true;
+  sfcVm.getModelList();
 }
 function getModelList() {
-  __vm.dataSource = [];
-  var componentInstanceTertiary = __vm;
-  __vm.messageShowLoad = true;
+  sfcVm.dataSource = [];
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.messageShowLoad = true;
   customDataApi.getCustomDataList({
     DisplayType: 1
   }).then(function (responseSecondary?: DynamicValue) {
@@ -476,7 +476,7 @@ function deleteRecord(payloadValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: payloadValue
     },
-    componentInstanceQuaternary = __vm;
+    componentInstanceQuaternary = sfcVm;
   customDataApi.delCustomData(uuidRecord).then(function (responseTertiary?: DynamicValue) {
     responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== payloadValue;
@@ -486,9 +486,9 @@ function deleteRecord(payloadValue) {
   });
 }
 function addCustomData(event) {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   event.preventDefault();
-  __vm.form.validateFields(function (fieldValueSecondary?: DynamicValue) {
+  sfcVm.form.validateFields(function (fieldValueSecondary?: DynamicValue) {
     if (!fieldValueSecondary) {
       componentInstanceQuinary.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
@@ -511,10 +511,10 @@ function addCustomData(event) {
   });
 }
 function onEditSubmit(eventInfo) {
-  var componentInstanceSenary = __vm;
+  var componentInstanceSenary = sfcVm;
   eventInfo.preventDefault();
-  var componentInstanceSeptenary = __vm;
-  __vm.editForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
+  var componentInstanceSeptenary = sfcVm;
+  sfcVm.editForm.validateFields(function (fieldValueTertiary?: DynamicValue) {
     if (!fieldValueTertiary) {
       componentInstanceSenary.logging = true;
       var nameRecordSecondary: Record<string, DynamicValue> = {
@@ -539,20 +539,20 @@ function onEditSubmit(eventInfo) {
   });
 }
 function addResponse(responseQuinary) {
-  __vm.logging = false;
-  responseQuinary.data.code == 0 ? (__message.success(__vm.$t("dataModel.modelAddSuccess"), 3), __vm.getModelList(), __vm.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(__vm.$t("dataModel.modelNameRepeat"), 3) : __message.error(__vm.$t("dataModel.modelAddFailed"), 3);
+  sfcVm.logging = false;
+  responseQuinary.data.code == 0 ? (__message.success(sfcVm.$t("dataModel.modelAddSuccess"), 3), sfcVm.getModelList(), sfcVm.addVisible = false) : responseQuinary.data.code == 3001 ? __message.error(sfcVm.$t("dataModel.modelNameRepeat"), 3) : __message.error(sfcVm.$t("dataModel.modelAddFailed"), 3);
 }
 function handleMenuClick(recordData) {
-  "delete" === recordData.key && __vm.remove();
+  "delete" === recordData.key && sfcVm.remove();
 }
 function GoToEdit(recordItem) {
-  __vm.editVisible = true;
-  __vm.editUuid = recordItem.key;
-  var componentInstanceOctonary = __vm;
-  __message.loading(__vm.$t("monitor.loading"), 0.2);
-  __vm.alarmStatus = recordItem.tag.dataAlarm;
-  __vm.recordStatus = recordItem.tag.dataRecord;
-  __vm.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
+  sfcVm.editVisible = true;
+  sfcVm.editUuid = recordItem.key;
+  var componentInstanceOctonary = sfcVm;
+  __message.loading(sfcVm.$t("monitor.loading"), 0.2);
+  sfcVm.alarmStatus = recordItem.tag.dataAlarm;
+  sfcVm.recordStatus = recordItem.tag.dataRecord;
+  sfcVm.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
   setTimeout(function () {
     componentInstanceOctonary.textAreValue = recordItem.DataDescription;
     componentInstanceOctonary.editForm.setFieldsValue({
@@ -589,17 +589,17 @@ function GoToEdit(recordItem) {
   }, 500);
 }
 function onSelectData(recordInfo) {
-  __vm.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
-  __vm.DataFromInfo.IsDevice = recordInfo.IsDevice;
-  __vm.DataFromInfo.DataUuid = recordInfo.uuid;
-  __vm.DataFromInfo.DeviceType = recordInfo.DeviceType;
-  __vm.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
-  -1 != recordInfo.DeviceType ? __vm.form.setFieldsValue({
+  sfcVm.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
+  sfcVm.DataFromInfo.IsDevice = recordInfo.IsDevice;
+  sfcVm.DataFromInfo.DataUuid = recordInfo.uuid;
+  sfcVm.DataFromInfo.DeviceType = recordInfo.DeviceType;
+  sfcVm.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
+  -1 != recordInfo.DeviceType ? sfcVm.form.setFieldsValue({
     DataFrom: recordInfo.name
-  }) : __message.error(__vm.$t("dataModel.CustomData.DataErrorTips"), 3);
+  }) : __message.error(sfcVm.$t("dataModel.CustomData.DataErrorTips"), 3);
 }
 function ShowDeviceDataModel(fieldValueQuaternary, fieldValueQuinary) {
-  __vm.$refs.deviceDataModel.showDataModal();
+  sfcVm.$refs.deviceDataModel.showDataModal();
 }
 const __state: Record<string, DynamicValue> = {
   get pagination() {return pagination.value;},
@@ -670,7 +670,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -704,7 +704,7 @@ DataRecordType.value = 0;
 DataFromInfo.value = {
   DeviceSN: "",
   IsDevice: false,
-  name: __vm.$t("dataModel.custom.powerOnOff"),
+  name: sfcVm.$t("dataModel.custom.powerOnOff"),
   uuid: ""
 };
 searchText.value = "";
@@ -782,16 +782,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: __vm.$t("dataModel.static.DataTypeBool"),
+  name: sfcVm.$t("dataModel.static.DataTypeBool"),
   value: 2
 }, {
-  name: __vm.$t("dataModel.static.DataTypeBit"),
+  name: sfcVm.$t("dataModel.static.DataTypeBit"),
   value: 3
 }, {
-  name: __vm.$t("dataModel.static.DataTypeInt"),
+  name: sfcVm.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: __vm.$t("dataModel.static.DataTypeDouble"),
+  name: sfcVm.$t("dataModel.static.DataTypeDouble"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -809,13 +809,13 @@ __onMounted(function () {
 
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && (__vm.dataSource = [], __vm.getModelList());
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && (sfcVm.dataSource = [], sfcVm.getModelList());
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.getSupportDevice();
-  __vm.dataSource = [];
-  __vm.getModelList();
+  sfcVm.getSupportDevice();
+  sfcVm.dataSource = [];
+  sfcVm.getModelList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/DeviceCustomData.css"></style>

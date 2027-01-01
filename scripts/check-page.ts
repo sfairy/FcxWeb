@@ -1,0 +1,27 @@
+import path from "node:path";
+import { chromium } from "@playwright/test";
+import { createHash } from "node:crypto";
+const route = process.argv[2] || "/dashboard";
+const base = process.env.ISM_DEMO_URL || "http://127.0.0.1:8081";
+const b = await chromium.launch({ headless: true, executablePath: path.join(process.env.HOME || "", "Library/Caches/ms-playwright/chromium-1260/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing") });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+p.on("pageerror", e => console.log("PAGEERROR", e.message));
+p.on("console", m => { if (m.type()==="error") console.log("CONSOLE", m.text()); });
+const md5Password = createHash("md5").update(process.env.ISM_DEMO_PASSWORD || "").digest("hex");
+const login = await p.request.post(base + "/login", { data: { Username: process.env.ISM_DEMO_USER || "admin", password: md5Password, appid: "" } });
+const payload = await login.json().catch(() => ({}));
+const auth = payload?.data || payload || {};
+await p.goto(base + "/login", { waitUntil: "domcontentloaded" });
+await p.evaluate((auth: any) => {
+  localStorage.setItem("ism-token", auth.token);
+  if (auth.user) localStorage.setItem("ism-user", JSON.stringify(auth.user));
+  localStorage.setItem("ism-roles", JSON.stringify(auth.roles || []));
+  localStorage.setItem("ism-permissions", JSON.stringify(auth.permissions || []));
+  if (auth.user?.ProjectUUID) localStorage.setItem("ism-project", auth.user.ProjectUUID);
+}, auth);
+await p.goto(base + route, { waitUntil: "domcontentloaded" }).catch(e=>console.log('gotoerr',e.message));
+await p.waitForTimeout(2500);
+console.log('HTML', (await p.locator('body').innerHTML()).slice(0, 1500));
+console.log('TEXT', (await p.locator('body').innerText()).slice(0,1200));
+await b.close();

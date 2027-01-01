@@ -3,6 +3,7 @@
 package controllers
 
 import (
+	"fcxweb/backend/internal/service"
 	"github.com/beego/beego/v2/server/web"
 
 	"fcxweb/backend/internal/models"
@@ -23,9 +24,9 @@ func (customDataController *CustomDataController) AddCustomData() {
 	}
 	customData.ID = 0
 	if customData.Uuid == "" {
-		customData.Uuid = models.RandString(16)
+		customData.Uuid = service.RandString(16)
 	}
-	if err := models.CustomDataAdd(&customData); err != nil {
+	if err := service.CustomDataAdd(&customData); err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()
 		return
@@ -42,7 +43,7 @@ func (customDataController *CustomDataController) DelCustomData() {
 		customDataController.ServeJSON()
 		return
 	}
-	if err := models.CustomDataDel(uint(recordID)); err != nil {
+	if err := service.CustomDataDel(uint(recordID)); err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()
 		return
@@ -64,7 +65,7 @@ func (customDataController *CustomDataController) EditCustomData() {
 		customDataController.ServeJSON()
 		return
 	}
-	if err := models.CustomDataEdit(&customData); err != nil {
+	if err := service.CustomDataEdit(&customData); err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()
 		return
@@ -77,7 +78,7 @@ func (customDataController *CustomDataController) EditCustomData() {
 func (customDataController *CustomDataController) GetCustomDataList() {
 	page, _ := customDataController.GetInt("page", 1)
 	size, _ := customDataController.GetInt("size", 20)
-	customList, total, err := models.CustomDataList(page, size, customDataController.GetString("project_uuid"))
+	customList, total, err := service.CustomDataList(page, size, customDataController.GetString("project_uuid"))
 	if err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()

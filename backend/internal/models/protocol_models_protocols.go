@@ -170,17 +170,17 @@ func SnmpModelList(page, size int, muid string) ([]*SnmpDevicesDataModel, int64,
 
 // ==================== SNMP MIB ====================
 
-// snmpMibEntry MIB 表行（snmp_devices_data_model.oid_type 承载 MIB 名称，
+// SnmpMibEntry MIB 表行（snmp_devices_data_model.oid_type 承载 MIB 名称，
 // 此处用轻量投影避免引入新表模型）
-type snmpMibEntry struct {
+type SnmpMibEntry struct {
 	Name    string `gorm:"column:name"`
 	OID     string `gorm:"column:oid"`
 	OidType string `gorm:"column:oid_type"`
 }
 
 // SnmpModelMibsGet 查询某设备模型下的 MIB 条目（按 oid_type 归组，仅返回带 MIB 归属的点位）
-func SnmpModelMibsGet(muid string) ([]*snmpMibEntry, error) {
-	var snmpMibEntryList []*snmpMibEntry
+func SnmpModelMibsGet(muid string) ([]*SnmpMibEntry, error) {
+	var snmpMibEntryList []*SnmpMibEntry
 	err := ensureDB().Model(&SnmpDevicesDataModel{}).
 		Where("muid = ? AND oid_type <> ''", muid).
 		Order("oid asc").

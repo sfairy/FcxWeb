@@ -1,0 +1,47 @@
+{
+  "route": "/dashboard",
+  "url": "http://127.0.0.1:8081/dashboard",
+  "title": "ISM 组态监控软件 | 资源统计",
+  "capturedAt": "2027-01-01T11:09:21.202Z",
+  "page": {
+    "visibleText": "统计中,请稍等...\n资源统计\n\n平台运行状态与主机资源占用实时监控\n\n统计中,请稍等...更新时间 --实时刷新 · 3 秒\n平台概览\nDESKTOP-VDQD76M\n应用数量0个\n设备数量0个\n离线设备数量0个\n当前告警数量0个\n数据点数0个\n视频数量0个\n主机资源\nMicrosoft Windows 10 Pro\nCPU\n00.00%\nCPU数0\n核心数0\nLA50 %\nLA150 %\n硬盘\n10 / 40 GB\n磁盘容量40 GB\n已使用10 GB\n剩余20 GB\n使用率0 %\n内存\n0%\n内存容量0 GB\n已使用0 GB\n剩余0 GB\n系统使用0 MB\n运行环境信息 V3.01.RC08\n版本V3.01.RC08\n操作系统Microsoft Windows 10 Pro\n启动时间0\n运行时长0 小时\n时区Fri Jan 01 2027 19:09:20 GMT+0800\n系统架构x86_64\n进程数量0\n机器码--\n当前版本V3.01.RC08\n协程数量0\n网络接收0 MB\n网络发送0 MB\n系统使用0 MB\nwww.ismctl.com免费试用版\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "ds-page",
+      "ant-spin-nested-loading css-1fwhify",
+      "css-1fwhify ant-spin ant-spin-spinning ant-spin-show-text",
+      "ant-spin-dot ant-spin-dot-spin",
+      "ant-spin-dot-item",
+      "ant-spin-text",
+      "ant-spin-container ant-spin-blur",
+      "ds-resource",
+      "ds-resource-head",
+      "ds-resource-meta",
+      "ds-overview",
+      "ds-hostname",
+      "ds-kpi-grid",
+      "ds-kpi-item",
+      "ds-hardware",
+      "ds-os-name",
+      "ds-hw-grid",
+      "ds-hw-card",
+      "ds-hw-value",
+      "ds-hw-row",
+      "ds-runtime-info",
+      "ds-runtime-grid",
+      "ds-brand-mark",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

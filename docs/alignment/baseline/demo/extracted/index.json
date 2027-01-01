@@ -1,0 +1,15 @@
+{
+  "routeEntries": 153,
+  "uniquePaths": 152,
+  "menuNodes": 130,
+  "menuLeaves": 118,
+  "labelsLocales": [
+    "CN",
+    "US",
+    "HK"
+  ],
+  "labelCountCN": 98,
+  "chunks": 149,
+  "jsChunksPresent": 149,
+  "cssChunksPresent": 139
+}

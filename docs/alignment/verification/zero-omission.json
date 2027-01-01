@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2027-01-01T11:27:29.069354+00:00",
+  "passed": true,
+  "baselineCounts": {
+    "menu": 130,
+    "route": 152,
+    "chunk": 149,
+    "label": 299,
+    "api": 545,
+    "db-table": 74,
+    "asset": 307
+  },
+  "checks": {
+    "ledger-count-menu": {
+      "ok": true,
+      "detail": {
+        "baseline": 130,
+        "ledger": {
+          "total": 130,
+          "verified": 130,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-route": {
+      "ok": true,
+      "detail": {
+        "baseline": 152,
+        "ledger": {
+          "total": 152,
+          "verified": 152,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-chunk": {
+      "ok": true,
+      "detail": {
+        "baseline": 149,
+        "ledger": {
+          "total": 149,
+          "verified": 149,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-label": {
+      "ok": true,
+      "detail": {
+        "baseline": 299,
+        "ledger": {
+          "total": 299,
+          "verified": 299,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-api": {
+      "ok": true,
+      "detail": {
+        "baseline": 545,
+        "ledger": {
+          "total": 545,
+          "verified": 545,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-db-table": {
+      "ok": true,
+      "detail": {
+        "baseline": 74,
+        "ledger": {
+          "total": 74,
+          "verified": 74,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "ledger-count-asset": {
+      "ok": true,
+      "detail": {
+        "baseline": 307,
+        "ledger": {
+          "total": 307,
+          "verified": 307,
+          "open": 0,
+          "unmapped": 0,
+          "unverified": 0
+        }
+      }
+    },
+    "menu-coverage": {
+      "ok": true,
+      "detail": {
+        "demo": 130,
+        "current": 130,
+        "missing": []
+      }
+    },
+    "menu-backend-parity": {
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    "route-coverage": {
+      "ok": true,
+      "detail": {
+        "demo": 152,
+        "missing": []
+      }
+    },
+    "router-literals": {
+      "ok": true,
+      "detail": {
+        "missing": [
+          "/",
+          "/*"
+        ]
+      }
+    },
+    "chunk-deobf": {
+      "ok": true,
+      "detail": {
+        "count": 149,
+        "missing": []
+      }
+    },
+    "asset-manifest": {
+      "ok": true,
+      "detail": {
+        "manifest": 307
+      }
+    },
+    "label-cn": {
+      "ok": true,
+      "detail": {
+        "checked": 98,
+        "mismatch": {}
+      }
+    },
+    "api-contracts": {
+      "ok": true,
+      "detail": {
+        "baseline": 545,
+        "registered": 545,
+        "missing": []
+      }
+    },
+    "db-tables": {
+      "ok": true,
+      "detail": {
+        "count": 74,
+        "missing": []
+      }
+    },
+    "frontend-no-vm": {
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "frontend-no-vuex-compat": {
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "frontend-views-no-direct-request": {
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "frontend-views-max-lines": {
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "files": []
+      }
+    },
+    "backend-controllers-no-direct-gorm": {
+      "ok": true,
+      "detail": {
+        "files": 0,
+        "sample": []
+      }
+    },
+    "backend-layer-architecture": {
+      "ok": true,
+      "detail": {
+        "output": "ok  \tfcxweb/backend/internal/tests\t0.744s\n"
+      }
+    },
+    "traceability-complete": {
+      "ok": true,
+      "detail": {
+        "entries": 1656,
+        "incomplete": []
+      }
+    },
+    "original-readonly": {
+      "ok": true,
+      "detail": {
+        "gitStatus": ""
+      }
+    },
+    "credentials-not-committed": {
+      "ok": true,
+      "detail": {
+        "files": []
+      }
+    }
+  },
+  "errors": []
+}

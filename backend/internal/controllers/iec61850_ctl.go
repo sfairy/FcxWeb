@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (iEC61850Controller *IEC61850Controller) ModelDataAdd() {
 		return
 	}
 	iec61850DevicesDataModel.ID = 0
-	if err := iec61850DevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&iec61850DevicesDataModel); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (iEC61850Controller *IEC61850Controller) ModelDataDel() {
 		iEC61850Controller.ServeJSON()
 		return
 	}
-	delValue, err := models.FindIec61850DevicesDataModelByID(modelID)
+	delValue, err := service.FindIec61850DevicesDataModelByID(modelID)
 	if err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (iEC61850Controller *IEC61850Controller) ModelDataEdit() {
 		iEC61850Controller.ServeJSON()
 		return
 	}
-	old, err := models.FindIec61850DevicesDataModelByID(iEC61850Controller.GetString("id"))
+	old, err := service.FindIec61850DevicesDataModelByID(iEC61850Controller.GetString("id"))
 	if err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
 	}
 	iec61850DevicesDataModel.ID = old.ID
-	if err := iec61850DevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&iec61850DevicesDataModel); err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (iEC61850Controller *IEC61850Controller) ModelDataList() {
 	if previousTextValue := iEC61850Controller.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListIec61850DevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListIec61850DevicesDataModel(page, size, filters)
 	if err != nil {
 		iEC61850Controller.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC61850Controller.ServeJSON()
@@ -114,7 +115,7 @@ func (iEC61850Controller *IEC61850Controller) NodeIDImport() {
 	fail := 0
 	for i := range iec61850DevicesDataModelList {
 		iec61850DevicesDataModelList[i].ID = 0
-		if err := iec61850DevicesDataModelList[i].Create(); err != nil {
+		if err := service.CreateRecord(&iec61850DevicesDataModelList[i]); err != nil {
 			fail++
 		}
 	}

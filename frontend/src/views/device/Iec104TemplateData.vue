@@ -238,7 +238,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -246,7 +246,7 @@ import { toArray } from "@/utils/common/collection";
 import { getAsyncRuntime } from "@/utils/common/async-state";
 import { runAsync } from "@/utils/common/async-runner";
 import * as routes from "@/constants/Routes";
-import * as request from "@/api/client";
+import * as request from "@/api/services/ViewApi";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
 import type { DynamicValue } from "@/types/dynamic";
@@ -254,7 +254,7 @@ defineOptions({ name: "IEC104PushData" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(fieldValueSecondary?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResult.apply(__vm, arguments as DynamicValue);
+  return aResult.apply(sfcVm, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueQuinary(itemValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -268,7 +268,7 @@ var aResult: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValu
   }, resolveValueQuinary);
 }));
 function resolveValueSecondary(currentValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultSecondary.apply(__vm, arguments as DynamicValue);
+  return aResultSecondary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSenary(fieldValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -282,7 +282,7 @@ var aResultSecondary: DynamicValue = runAsync(getAsyncRuntime().mark(function re
   }, resolveValueSenary);
 }));
 function resolveValueTertiary(entryValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultTertiary.apply(__vm, arguments as DynamicValue);
+  return aResultTertiary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueSeptenary(dataValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -296,7 +296,7 @@ var aResultTertiary: DynamicValue = runAsync(getAsyncRuntime().mark(function res
   }, resolveValueSeptenary);
 }));
 function resolveValueQuaternary(optionValue?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
-  return aResultQuaternary.apply(__vm, arguments as DynamicValue);
+  return aResultQuaternary.apply(sfcVm, arguments as DynamicValue);
 }
 var aResultQuaternary: DynamicValue = runAsync(getAsyncRuntime().mark(function resolveValueOctonary(inputValue?: DynamicValue) {
   return getAsyncRuntime().wrap(function (iteratorStateTertiary?: DynamicValue) {
@@ -314,7 +314,7 @@ const deviceDataModel = DeviceDataModelComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_RegisterForm = __ref(null);
 const __form_ref_EditForm = __ref(null);
 const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
@@ -347,7 +347,7 @@ const dataSource = __ref(undefined);
 const registerGroupDataSource = __ref(undefined);
 const selectedRows = __ref(undefined);
 function handleExport() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueNonary() {
     return getAsyncRuntime().wrap(function (iteratorStateQuaternary?: DynamicValue) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
@@ -361,11 +361,11 @@ function handleExport() {
   }))();
 }
 function ShowDeviceDataModel() {
-  __vm.$refs.deviceDataModel.showDataModal();
+  sfcVm.$refs.deviceDataModel.showDataModal();
 }
 function onSelectData(recordData) {
   var combinedText = recordData.DeviceName + "->" + recordData.name;
-  __vm.RegisterForm.setFieldsValue({
+  sfcVm.RegisterForm.setFieldsValue({
     TempleteBandData: combinedText
   });
 }
@@ -375,51 +375,51 @@ function isSpec(cellValue) {
 function isValidateTxtNonSpec(rowValue, charAtValue, payloadValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValueSecondary = charAtValue.charAt(0);
-    __vm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? payloadValue(new Error(__vm.$t("status.noSpecialCharOrSpace"))) : payloadValue();
+    sfcVm.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? payloadValue(new Error(sfcVm.$t("status.noSpecialCharOrSpace"))) : payloadValue();
   } else payloadValue();
 }
 function chargeDataRecordType(fieldValueTertiary) {
-  __vm.DataRecordType = parseInt(fieldValueTertiary);
+  sfcVm.DataRecordType = parseInt(fieldValueTertiary);
 }
 function beforeUpload() {
   __message.loading({
-    content: __vm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    content: sfcVm.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     loadingKey: "updatable",
     duration: 0
   });
 }
 function localUpgradeCharge(fileValue) {
-  if (__vm.dataSource = [], __vm.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (sfcVm.dataSource = [], sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
     __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.importSuccess")), __vm.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.importSuccess")), sfcVm.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else fileValue.file.status;
-  __vm.messageShowLoad = false;
+  sfcVm.messageShowLoad = false;
 }
 function nodeidImport(fileValueSecondary) {
-  __vm.dataSource = [];
-  var componentInstanceSecondary = __vm;
-  (__vm.messageShowLoad = true, "done" === fileValueSecondary.file.status) && (fileValueSecondary.file.response.Code == 0 ? (__vm.NodeIdList(), __message.success(__vm.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function () {
+  sfcVm.dataSource = [];
+  var componentInstanceSecondary = sfcVm;
+  (sfcVm.messageShowLoad = true, "done" === fileValueSecondary.file.status) && (fileValueSecondary.file.response.Code == 0 ? (sfcVm.NodeIdList(), __message.success(sfcVm.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function () {
     __message.destroy();
-  }, 1000)) : (__message.error(__vm.$t("dataModel.opcuaModel.ImportNodeIDFailed")), setTimeout(function () {
+  }, 1000)) : (__message.error(sfcVm.$t("dataModel.opcuaModel.ImportNodeIDFailed")), setTimeout(function () {
     __message.destroy();
   }, 1000)));
-  __vm.messageShowLoad = false;
+  sfcVm.messageShowLoad = false;
 }
 function onClose() {
-  __vm.RegisterVisible = false;
+  sfcVm.RegisterVisible = false;
 }
 function edit(recordItem) {
-  var componentInstanceTertiary = __vm;
-  __vm.isEdit = true;
-  __vm.RegisterVisible = true;
-  __vm.editingKey = recordItem.uuid;
-  __vm.alarmStatus = recordItem.alarm;
-  __vm.recordStatus = recordItem.record;
-  __vm.ShowRegisterLoading = true;
-  __vm.DataRecordType = recordItem.RecordType;
-  __vm.SelectDataCategory = recordItem.DataCategory;
-  __vm.DataCategoryYaoTiaoType = recordItem.DataCategoryYaoTiaoType;
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.isEdit = true;
+  sfcVm.RegisterVisible = true;
+  sfcVm.editingKey = recordItem.uuid;
+  sfcVm.alarmStatus = recordItem.alarm;
+  sfcVm.recordStatus = recordItem.record;
+  sfcVm.ShowRegisterLoading = true;
+  sfcVm.DataRecordType = recordItem.RecordType;
+  sfcVm.SelectDataCategory = recordItem.DataCategory;
+  sfcVm.DataCategoryYaoTiaoType = recordItem.DataCategoryYaoTiaoType;
   recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
   setTimeout(function () {
     componentInstanceTertiary.RegisterForm.setFieldsValue({
@@ -435,11 +435,11 @@ function edit(recordItem) {
     });
     componentInstanceTertiary.ShowRegisterLoading = false;
   }, 500);
-  __vm.editVisible = true;
+  sfcVm.editVisible = true;
 }
 function save() {
-  var componentInstanceQuaternary = __vm;
-  __vm.RegisterForm.validateFields(function (fieldValueQuaternary?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm;
+  sfcVm.RegisterForm.validateFields(function (fieldValueQuaternary?: DynamicValue) {
     if (!fieldValueQuaternary) {
       var uuidRecord: Record<string, DynamicValue> = {
           uuid: componentInstanceQuaternary.editingKey,
@@ -472,12 +472,12 @@ function save() {
   });
 }
 function NodeIdList() {
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   var muidRecord: Record<string, DynamicValue> = {
-    muid: __vm.$route.params.uid
+    muid: sfcVm.$route.params.uid
   };
-  __vm.RegisterVisible = false;
-  var componentInstanceQuinary = __vm;
+  sfcVm.RegisterVisible = false;
+  var componentInstanceQuinary = sfcVm;
   componentInstanceQuinary.registerGroupDataSource = [];
   resolveValueQuaternary(muidRecord).then(function (responseSecondary?: DynamicValue) {
     componentInstanceQuinary.messageShowLoad = false;
@@ -488,8 +488,8 @@ function NodeIdList() {
   });
 }
 function AddNodeId() {
-  var componentInstanceSenary = __vm;
-  __vm.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
+  var componentInstanceSenary = sfcVm;
+  sfcVm.RegisterForm.validateFields(function (fieldValueQuinary?: DynamicValue) {
     if (!fieldValueQuinary) {
       componentInstanceSenary.messageShowLoad = true;
       var muidRecordSecondary: Record<string, DynamicValue> = {
@@ -517,7 +517,7 @@ function AddNodeId() {
   });
 }
 function deleteRecord(fieldValueSenary, fieldValueSeptenary) {
-  var componentInstanceSeptenary = __vm;
+  var componentInstanceSeptenary = sfcVm;
   resolveValueSecondary({
     uuid: fieldValueSenary,
     muid: fieldValueSeptenary
@@ -526,11 +526,11 @@ function deleteRecord(fieldValueSenary, fieldValueSeptenary) {
   });
 }
 function onBlackCLK() {
-  __vm.$router.push("/DataPush/IEC104DataTemplete");
+  sfcVm.$router.push("/DataPush/IEC104DataTemplete");
 }
 function alarmCharge(fieldValueOctonary) {
-  __vm.alarmStatus = parseInt(fieldValueOctonary);
-  var componentInstanceOctonary = __vm;
+  sfcVm.alarmStatus = parseInt(fieldValueOctonary);
+  var componentInstanceOctonary = sfcVm;
   __nextTick(function () {
     componentInstanceOctonary.RegisterForm.setFieldsValue({
       AlarmLevel: "0"
@@ -538,13 +538,13 @@ function alarmCharge(fieldValueOctonary) {
   });
 }
 function DataCategoryAlarmCharge(fieldValueNonary) {
-  __vm.SelectDataCategory = parseInt(fieldValueNonary);
+  sfcVm.SelectDataCategory = parseInt(fieldValueNonary);
 }
 function DataCategoryYaoTiaoGuiYiCharge(fieldValueDenary) {
-  __vm.DataCategoryYaoTiaoType = parseInt(fieldValueDenary);
+  sfcVm.DataCategoryYaoTiaoType = parseInt(fieldValueDenary);
 }
 function recordCharge(fieldValueAuxiliary) {
-  __vm.recordStatus = parseInt(fieldValueAuxiliary);
+  sfcVm.recordStatus = parseInt(fieldValueAuxiliary);
 }
 const __state: Record<string, DynamicValue> = {
   get isEdit() {return isEdit.value;},
@@ -625,7 +625,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -657,7 +657,7 @@ pagination.value = {
   showSizeChanger: true
 };
 DataRecordType.value = 0;
-importUrl.value = routes.ImportNodeID + "/" + __vm.$route.params.uid;
+importUrl.value = routes.ImportNodeID + "/" + sfcVm.$route.params.uid;
 registerGroupListTable.value = true;
 error.value = "";
 NodeIDAccessLevel.value = [];
@@ -666,8 +666,8 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 selectDataTableUuid.value = [];
 rowSelection.value = {
-  onSelect: __vm.onDataTableSelect,
-  onSelectAll: __vm.onDataTableSelectAll
+  onSelect: sfcVm.onDataTableSelect,
+  onSelectAll: sfcVm.onDataTableSelectAll
 };
 RegisterVisible.value = false;
 editVisible.value = false;
@@ -714,44 +714,53 @@ json_meta.value = [[{
   " value ": " utf- 8 "
 }]];
 exportName.value = "IEC104数据点表模板";
-localUpgradeUrl.value = routes.LOCALUPGATEDATAIEC104DATA + "/" + __vm.$route.params.uid;
+localUpgradeUrl.value = routes.LOCALUPGATEDATAIEC104DATA + "/" + sfcVm.$route.params.uid;
 registerGroupColumns.value = [{
-  slotName: __vm.$t("dataModel.opcuaModel.NodeIDName"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDName"),
   scopedSlots: {
     customRender: "name",
-    title: __vm.$t("dataModel.opcuaModel.NodeIDName")
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDName")
   },
   width: "15%",
   dataIndex: "name"
 }, {
-  slotName: __vm.$t("dataModel.IEC104Model.DataCategory"),
+  slotName: sfcVm.$t("dataModel.IEC104Model.DataCategory"),
   scopedSlots: {
     customRender: "DataCategory",
-    title: __vm.$t("dataModel.IEC104Model.DataCategory")
+    title: sfcVm.$t("dataModel.IEC104Model.DataCategory")
   },
   width: "15%",
   align: "left",
   dataIndex: "DataCategory"
 }, {
-  slotName: __vm.$t("dataModel.IEC104Model.DataFlag"),
+  slotName: sfcVm.$t("dataModel.IEC104Model.DataFlag"),
   scopedSlots: {
     customRender: "DataPoint",
-    title: __vm.$t("dataModel.IEC104Model.DataFlag")
+    title: sfcVm.$t("dataModel.IEC104Model.DataFlag")
   },
   width: "15%",
   align: "left",
   dataIndex: "DataPoint"
 }, {
-  slotName: __vm.$t("dataModel.opcuaModel.NodeIDDataType"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType"),
   scopedSlots: {
     customRender: "NodeIDDataType",
-    title: __vm.$t("dataModel.opcuaModel.NodeIDDataType")
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDDataType")
   },
   width: "15%",
   align: "center",
   dataIndex: "type"
 }, {
-  title: __vm.$t("dataModel.modelTableOpt"),
+  slotName: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  scopedSlots: {
+    customRender: "AccessLevel",
+    title: sfcVm.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+  },
+  width: "15%",
+  align: "center",
+  dataIndex: "AccessLevel"
+}, {
+  title: sfcVm.$t("dataModel.modelTableOpt"),
   width: "15%",
   scopedSlots: {
     customRender: "action"
@@ -768,8 +777,8 @@ __onActivated(function () {
 
 });
 (() => {
-  __vm.NodeIdList();
-  __vm.registerGroupListTable = true;
+  sfcVm.NodeIdList();
+  sfcVm.registerGroupListTable = true;
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/device/Iec104TemplateData.css"></style>

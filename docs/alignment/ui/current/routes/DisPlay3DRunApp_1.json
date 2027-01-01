@@ -1,0 +1,31 @@
+{
+  "route": "/DisPlay3DRunApp/1",
+  "url": "http://127.0.0.1:8081/DisPlay3DRunApp/1",
+  "title": "ISM 组态监控软件 | 3D场景预览",
+  "capturedAt": "2027-01-01T11:09:16.035Z",
+  "page": {
+    "visibleText": "场景为空",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "场景为空"
+      ]
+    },
+    "keyDomClasses": [
+      "beauty-scroll",
+      "display-3d-preview-page",
+      "display-3d-stage",
+      "ant-empty css-1fwhify",
+      "ant-empty-image",
+      "ant-empty-description"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

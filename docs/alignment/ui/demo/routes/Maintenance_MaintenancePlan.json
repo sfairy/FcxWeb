@@ -1,0 +1,99 @@
+{
+  "route": "/Maintenance/MaintenancePlan",
+  "url": "http://demo.ismctl.cn:8081/#/Maintenance/MaintenancePlan",
+  "title": "ISM 组态监控软件 | 维保计划",
+  "capturedAt": "2027-01-01T10:41:05.598Z",
+  "page": {
+    "visibleText": "维保计划\nzjwTest\n所有类型\n状态\n新增计划\n刷新\n启用计划\n1\n待处理报修\n0\n未完成工单\n103\n逾期计划\n0\n所属组织\n\t\n计划名称\n\t\n维保对象\n\t\n维保周期\n\t\n开始维保时间\n\t\n状态\n\t\n操作\n\nzjwTest\t11\ttestDevice001_copy_1\t1 天\t2026-09-23\t启用\t编辑删除\n1",
+    "controls": {
+      "buttons": [
+        "新增计划",
+        "刷新",
+        "编辑",
+        "删除"
+      ],
+      "inputs": [
+        {
+          "placeholder": "搜索名称或设备",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [
+        "所属组织",
+        "计划名称",
+        "维保对象",
+        "维保周期",
+        "开始维保时间",
+        "状态",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card",
+      "ant-card-head",
+      "ant-card-head-wrapper",
+      "ant-card-head-title",
+      "ant-card-body",
+      "maintenance-toolbar",
+      "ant-select ant-select-disabled",
+      "ant-select-selection ant-select-selection--single",
+      "ant-select-selection__rendered",
+      "ant-select-selection__placeholder",
+      "ant-select-selection-selected-value",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-arrow-icon",
+      "ant-select ant-select-enabled ant-select-allow-clear",
+      "ant-input-search ant-input-affix-wrapper",
+      "ant-input",
+      "ant-input-suffix",
+      "anticon anticon-search ant-input-search-icon",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-plus",
+      "ant-btn",
+      "anticon anticon-reload",
+      "maintenance-summary",
+      "maintenance-summary-item",
+      "maintenance-summary-label",
+      "maintenance-summary-value is-active_plans",
+      "maintenance-summary-value is-pending_repairs",
+      "maintenance-summary-value is-open_orders",
+      "maintenance-summary-value is-overdue_plans",
+      "ant-table-wrapper",
+      "ant-spin-nested-loading",
+      "ant-spin-container",
+      "ant-table ant-table-scroll-position-left ant-table-middle",
+      "ant-table-content",
+      "ant-table-body",
+      "ant-table-thead",
+      "ant-table-header-column",
+      "ant-table-column-title",
+      "ant-table-column-sorter",
+      "ant-table-row-cell-last",
+      "ant-table-tbody",
+      "ant-table-row ant-table-row-level-0",
+      "ant-tag ant-tag-green",
+      "ant-btn ant-btn-link ant-btn-sm",
+      "danger-link ant-btn ant-btn-link ant-btn-sm",
+      "ant-pagination mini ant-table-pagination",
+      "ant-pagination-disabled ant-pagination-prev",
+      "ant-pagination-item-link",
+      "anticon anticon-left",
+      "ant-pagination-item ant-pagination-item-1 ant-pagination-item-active",
+      "ant-pagination-disabled ant-pagination-next",
+      "anticon anticon-right"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 46px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 381.312px"
+    }
+  }
+}

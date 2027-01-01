@@ -4,7 +4,9 @@ package controllers
 import (
 	"encoding/json"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/native"
 	"fcxweb/backend/internal/protocol/common"
+	"fcxweb/backend/internal/service"
 	"fmt"
 	"net"
 	"net/http"
@@ -97,7 +99,7 @@ func handleISMSystem(currentActionRequest *actionRequest) {
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"hostname": host, "workingDir": wd, "goVersion": runtimeVersion(), "numCPU": numCPU(), "pid": os.Getpid()})
 	case strings.Contains(text, "analysis"):
 		var events int64
-		db.Table("runtime_log_event").Where("deleted_at IS NULL").Count(&events)
+		db.From("runtime_log_event").Filter("deleted_at IS NULL").Total(&events)
 		if currentActionRequest.projectUUID() == "" {
 			// 原契约：缺少项目 ID 时返回 code=-1 + 全字段 list + msg
 			respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{
@@ -112,7 +114,12 @@ func handleISMSystem(currentActionRequest *actionRequest) {
 			})
 			return
 		}
-		respondOK(currentActionRequest.currentValue, map[string]interface{}{"runtimeEvents": events, "realDataVersion": common.CurrentRealDataVersion(), "realDataPoints": len(common.RealDataSnapshot())})
+		_ = events
+		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{
+			"code": 0,
+			"list": native.CollectSystemAnalysis(),
+			"msg":  "成功",
+		})
 	case strings.Contains(text, "license") || strings.Contains(text, "authlicense"):
 		systemInfo := map[string]interface{}{}
 		for _, currentTextValue := range []string{filepath.Join("conf", "license.json"), filepath.Join("data", "license.json")} {
@@ -211,14 +218,14 @@ func handleISMSystem(currentActionRequest *actionRequest) {
 
 // handleSysScriptExec 执行系统脚本（ISMSystem.ExecSysScript）。
 // 原 ELF 中该函数独立实现（controllers.(*ISMSystem).ExecSysScript）；此处复用
-// ISM 脚本引擎 models.ExecuteISMScript，脚本来源优先取请求参数，其次取
+// ISM 脚本引擎 ExecuteISMScript，脚本来源优先取请求参数，其次取
 // ism_script 表中已登记且未禁用的系统脚本。
 func handleSysScriptExec(currentActionRequest *actionRequest) {
 	script := currentActionRequest.str("script", "script_content", "content", "script_name", "name")
 	if strings.TrimSpace(script) == "" {
 		if execName := currentActionRequest.str("script_uuid", "uuid", "id"); execName != "" {
 			var execRow map[string]interface{}
-			_ = currentActionRequest.db().Table("ism_script").Where("script_uuid = ?", execName).Take(&execRow).Error
+			_ = currentActionRequest.db().From("ism_script").Filter("script_uuid = ?", execName).One(&execRow).Error
 			script = fmt.Sprint(execRow["script_content"])
 			if script == "" || script == "<nil>" {
 				script = fmt.Sprint(execRow["content"])
@@ -245,7 +252,7 @@ func handleSysScriptExec(currentActionRequest *actionRequest) {
 }
 
 // handleSystemDataList 查询系统数据模型点表（ISMSystem.GetSystemData）。
-// 依据：models.GetSystemDataList / ListSystemDataModel（system_data_model 表）。
+// 依据：模型层 GetSystemDataList / ListSystemDataModel（system_data_model 表）。
 func handleSystemDataList(currentActionRequest *actionRequest) {
 	page := currentActionRequest.intVal(1, "page", "pageNo", "pageNum")
 	size := currentActionRequest.intVal(20, "size", "pageSize")
@@ -259,7 +266,7 @@ func handleSystemDataList(currentActionRequest *actionRequest) {
 	if pu := currentActionRequest.projectUUID(); pu != "" {
 		filters["project_uuid"] = pu
 	}
-	systemList, total, err := models.ListSystemDataModel(page, size, filters)
+	systemList, total, err := service.ListSystemDataModel(page, size, filters)
 	if err != nil {
 		respondErr(currentActionRequest.currentValue, err.Error())
 		return
@@ -280,7 +287,7 @@ func handleSystemDataList(currentActionRequest *actionRequest) {
 }
 
 // handleSystemDataModelUpdate 批量更新系统数据模型（ISMSystem.UpdateDataModel）。
-// 依据：models.SystemDataModel.Update()（按主键全量保存）与
+// 依据：models.SystemDataModel.Change()（按主键全量保存）与
 // controllers.(*ModbusTcpDataPushController).UpdateModbusTcpDataModel 同族实现模式。
 func handleSystemDataModelUpdate(currentActionRequest *actionRequest) {
 	var systemDataModelList []*models.SystemDataModel
@@ -297,7 +304,7 @@ func handleSystemDataModelUpdate(currentActionRequest *actionRequest) {
 		if modelValue.ProjectUuid == "" {
 			modelValue.ProjectUuid = currentActionRequest.projectUUID()
 		}
-		if err := modelValue.Update(); err != nil {
+		if err := service.UpdateRecord(modelValue); err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -319,7 +326,7 @@ func handleSystemRoles(currentActionRequest *actionRequest) {
 		roleKey := currentActionRequest.str("role_uuid", "role_id", "uuid", "roleId")
 		roleName := currentActionRequest.str("role_name", "roleName")
 		var rolesRow map[string]interface{}
-		_ = db.Table("roles_list").Where("uuid = ? OR role_id = ? OR role_name = ?", roleKey, roleKey, roleName).Take(&rolesRow).Error
+		_ = db.From("roles_list").Filter("uuid = ? OR role_id = ? OR role_name = ?", roleKey, roleKey, roleName).One(&rolesRow).Error
 		if strings.Contains(text, "update") || strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "edit") {
 			updates := map[string]interface{}{}
 			if rolesValue := currentActionRequest.str("permission"); rolesValue != "" {
@@ -334,7 +341,7 @@ func handleSystemRoles(currentActionRequest *actionRequest) {
 				updates["device_permission"] = string(currentPayload)
 			}
 			if len(updates) > 0 && roleKey != "" {
-				_ = db.Table("roles_list").Where("uuid = ? OR role_id = ?", roleKey, roleKey).Updates(updates).Error
+				_ = db.From("roles_list").Filter("uuid = ? OR role_id = ?", roleKey, roleKey).Modify(updates).Error
 			}
 			respondOK(currentActionRequest.currentValue, map[string]interface{}{"updated": true, "updates": updates, "role": rolesRow, "menus": readMenuCatalog()})
 			return
@@ -342,14 +349,14 @@ func handleSystemRoles(currentActionRequest *actionRequest) {
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"role": rolesRow, "menus": readMenuCatalog()})
 	case strings.Contains(text, "list"):
 		rolesRows := make([]map[string]interface{}, 0)
-		nextRolesValue := db.Table("roles_list")
+		nextRolesValue := db.From("roles_list")
 		if hasColumn(db, "roles_list", "deleted_at") {
-			nextRolesValue = nextRolesValue.Where("deleted_at IS NULL")
+			nextRolesValue = nextRolesValue.Filter("deleted_at IS NULL")
 		}
 		if hasColumn(db, "roles_list", "role_id") {
-			nextRolesValue = nextRolesValue.Where("LOWER(role_id) <> ?", "admin")
+			nextRolesValue = nextRolesValue.Filter("LOWER(role_id) <> ?", "admin")
 		}
-		_ = nextRolesValue.Order("id ASC").Find(&rolesRows).Error
+		_ = nextRolesValue.Sort("id ASC").All(&rolesRows).Error
 		// 原契约：{"code":0,"list":[...]}
 		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"code": 0, "list": rolesRows})
 	case strings.Contains(text, "get"):
@@ -543,6 +550,10 @@ func mergeKVConfig(path string, updates map[string]interface{}) error {
 	content, _ := os.ReadFile(path)
 	lines := strings.Split(string(content), "\n")
 	seen := map[string]bool{}
+	lowerUpdates := map[string]string{}
+	for updateKey := range updates {
+		lowerUpdates[strings.ToLower(updateKey)] = updateKey
+	}
 	var section string
 	for i, line := range lines {
 		trim := strings.TrimSpace(line)
@@ -556,22 +567,186 @@ func mergeKVConfig(path string, updates map[string]interface{}) error {
 			if section != "" {
 				full = section + "." + configKey
 			}
-			if configItem, ok := updates[configKey]; ok {
-				lines[i] = configKey + "=" + fmt.Sprint(configItem)
-				seen[configKey] = true
-			} else if currentConfigItem, ok := updates[full]; ok {
-				lines[i] = configKey + "=" + fmt.Sprint(currentConfigItem)
-				seen[full] = true
+			matchedKey := ""
+			matchedValue := interface{}(nil)
+			if value, ok := updates[configKey]; ok {
+				matchedKey, matchedValue = configKey, value
+			} else if value, ok := updates[full]; ok {
+				matchedKey, matchedValue = full, value
+			} else if updateKey, ok := lowerUpdates[strings.ToLower(configKey)]; ok {
+				matchedKey, matchedValue = updateKey, updates[updateKey]
+			}
+			if matchedKey != "" {
+				lines[i] = configKey + "=" + fmt.Sprint(matchedValue)
+				seen[strings.ToLower(matchedKey)] = true
 			}
 		}
 	}
 	for currentConfigKey, configValue := range updates {
-		if !seen[currentConfigKey] && !strings.Contains(currentConfigKey, ".") {
+		if !seen[strings.ToLower(currentConfigKey)] && !strings.Contains(currentConfigKey, ".") {
 			lines = append(lines, currentConfigKey+"="+fmt.Sprint(configValue))
 		}
 	}
 	_ = os.MkdirAll(filepath.Dir(path), 0o755)
 	return os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644)
+}
+
+func normalizeSystemParamUpdates(typ string, updates map[string]interface{}) map[string]interface{} {
+	aliases := map[string]string{}
+	switch typ {
+	case "web":
+		aliases = map[string]string{
+			"HTTPPort": "httpport", "WSPort": "wsport", "HTTPsPort": "httpsport",
+			"HTTPSEnable": "enablehttps", "HttpsKey": "httpskeyfile", "HttpsCert": "httpscertfile",
+		}
+	case "history":
+		aliases = map[string]string{
+			"InfluxdbUrl": "Url", "InfluxdbToken": "Token", "InfluxdbOrg": "Org", "InfluxdbBucket": "Bucket",
+		}
+	}
+	if len(aliases) == 0 {
+		return updates
+	}
+	out := make(map[string]interface{}, len(updates))
+	for k, v := range updates {
+		if alias, ok := aliases[k]; ok {
+			out[alias] = v
+		} else {
+			out[k] = v
+		}
+	}
+	return out
+}
+
+func kvConfigView(content string, prefixSection bool) map[string]interface{} {
+	cfg := parseKVConfig(content)
+	out := map[string]interface{}{}
+	for k, v := range cfg {
+		key := k
+		if dot := strings.Index(key, "."); dot >= 0 {
+			section := key[:dot]
+			leaf := key[dot+1:]
+			if !prefixSection || strings.HasPrefix(strings.ToLower(leaf), strings.ToLower(section)) {
+				key = leaf
+			} else {
+				key = section + leaf
+			}
+		}
+		out[key] = v
+	}
+	return out
+}
+
+func kvLookupCI(cfg map[string]interface{}, key string) (string, bool) {
+	lower := strings.ToLower(key)
+	for k, v := range cfg {
+		if strings.ToLower(k) == lower {
+			if v == nil {
+				return "", true
+			}
+			return fmt.Sprint(v), true
+		}
+	}
+	return "", false
+}
+
+func kvStringOrDefault(cfg map[string]interface{}, key, fallback string) string {
+	if v, ok := kvLookupCI(cfg, key); ok && v != "" && v != "<nil>" {
+		return v
+	}
+	return fallback
+}
+
+func kvBoolOrDefault(cfg map[string]interface{}, key string, fallback bool) bool {
+	v, ok := kvLookupCI(cfg, key)
+	if !ok || v == "" || v == "<nil>" {
+		return fallback
+	}
+	return strings.EqualFold(v, "true") || v == "1"
+}
+
+func kvIntOrDefault(cfg map[string]interface{}, key string, fallback int) int {
+	v, ok := kvLookupCI(cfg, key)
+	if !ok {
+		return fallback
+	}
+	if n, err := strconv.Atoi(v); err == nil {
+		return n
+	}
+	return fallback
+}
+
+func systemWebDataView() map[string]interface{} {
+	appCfg := parseKVConfig(stringMustRead(filepath.Join("conf", "app.conf")))
+	webCfg := parseKVConfig(stringMustRead(filepath.Join("conf", "systemweb.conf")))
+	merged := map[string]interface{}{}
+	for k, v := range appCfg {
+		merged[k] = v
+	}
+	for k, v := range webCfg {
+		merged[k] = v
+	}
+	timeCfg := parseKVConfig(stringMustRead(filepath.Join("conf", "systimeconfig.conf")))
+	return map[string]interface{}{
+		"CheckType":     kvStringOrDefault(timeCfg, "checktype", "1"),
+		"NTPCheckTime":  kvStringOrDefault(timeCfg, "ntpchecktime", "1440"),
+		"NTPPort":       kvStringOrDefault(timeCfg, "ntpport", "123"),
+		"NTPServer":     kvStringOrDefault(timeCfg, "ntpserver", "time.windows.com"),
+		"TimeZone":      kvStringOrDefault(timeCfg, "timezone", "Asia/Shanghai"),
+		"enablehttps":   kvBoolOrDefault(merged, "enablehttps", false),
+		"httpport":      kvIntOrDefault(merged, "httpport", 8081),
+		"httpscertfile": kvStringOrDefault(merged, "httpscertfile", ""),
+		"httpskeyfile":  kvStringOrDefault(merged, "httpskeyfile", ""),
+		"httpsport":     kvIntOrDefault(merged, "httpsport", 443),
+		"systemtime":    time.Now().Format("2006-01-02 15:04:05"),
+		"wsport":        kvIntOrDefault(merged, "wsport", 443),
+	}
+}
+
+func systemModbusDataView() map[string]interface{} {
+	cfg := kvConfigView(stringMustRead(filepath.Join("conf", "modbus.conf")), true)
+	return map[string]interface{}{
+		"modbusServerPort":    kvIntOrDefault(cfg, "modbusServerPort", 3000),
+		"iec104calldelaytime": kvIntOrDefault(cfg, "iec104calldelaytime", 3000),
+	}
+}
+
+func systemHistoryConfigView() map[string]interface{} {
+	cfg := kvConfigView(stringMustRead(filepath.Join("conf", "historyData.conf")), true)
+	defaults := map[string]string{
+		"HistoryRecordDbType": "1", "OnceWriteHistoryCounts": "100", "PartitionType": "",
+		"TDengineHost": "127.0.0.1", "TDenginePort": "6030", "TDengineUserName": "root", "TDenginePassWord": "taosdata",
+		"InfluxdbUrl": "", "InfluxdbVersion": "2", "InfluxdbToken": "", "InfluxdbOrg": "ISM", "InfluxdbBucket": "ismData",
+		"PGHost": "", "PGPort": "", "PGDbName": "", "PGUser": "", "PGPassWord": "",
+		"ChickHouseHost": "", "ChickHousePort": "", "ChickHouseUserName": "", "ChickHousePassWord": "",
+		"ChickHouseDataBase": "", "ChickHouseConnectTimeout": "", "ChickHouseReadTimeout": "",
+	}
+	out := map[string]interface{}{}
+	for k, fallback := range defaults {
+		out[k] = kvStringOrDefault(cfg, k, fallback)
+	}
+	return out
+}
+
+func systemMqttDataView() map[string]interface{} {
+	cfg := kvConfigView(stringMustRead(filepath.Join("conf", "mqtt.conf")), false)
+	keys := []string{
+		"isEnable", "mqttCloudPlat", "BrokerHost", "BrokerPort", "UserName", "PassWord", "ClientID",
+		"TLS", "certPath", "SubscribeTopic", "PublishTopic",
+	}
+	out := map[string]interface{}{}
+	for _, key := range keys {
+		if v, ok := kvLookupCI(cfg, key); ok {
+			out[key] = v
+		}
+	}
+	if _, ok := out["isEnable"]; !ok {
+		out["isEnable"] = "false"
+	}
+	if _, ok := out["mqttCloudPlat"]; !ok {
+		out["mqttCloudPlat"] = "1"
+	}
+	return out
 }
 
 // systemParamsView 构造原 /GetSystemParams 与 /GetSystemParamsList 的扁平参数视图。
@@ -621,20 +796,16 @@ func handleSystemParams(currentActionRequest *actionRequest) {
 	// 原系统配置 GET 契约：web/modbus/history 返回 {"result":{...}}；mqtt 返回 {"code":-1/0,"result":{...}}。
 	switch currentActionRequest.action {
 	case "GetSystemWebData":
-		cfg := parseKVConfig(stringMustRead(filepath.Join("conf", "systemweb.conf")))
-		if len(cfg) == 0 {
-			cfg = parseKVConfig(stringMustRead(filepath.Join("conf", "app.conf")))
-		}
-		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": cfg})
+		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": systemWebDataView()})
 		return
 	case "GetSystemModbusData":
-		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": parseKVConfig(stringMustRead(filepath.Join("conf", "modbus.conf")))})
+		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": systemModbusDataView()})
 		return
 	case "GetSystemHistoryConfig":
-		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": parseKVConfig(stringMustRead(filepath.Join("conf", "historyData.conf")))})
+		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"result": systemHistoryConfigView()})
 		return
 	case "GetSystemMqttData":
-		cfg := parseKVConfig(stringMustRead(filepath.Join("conf", "mqtt.conf")))
+		cfg := systemMqttDataView()
 		code := -1
 		if strings.EqualFold(fmt.Sprint(cfg["isEnable"]), "true") || fmt.Sprint(cfg["isEnable"]) == "1" {
 			code = 0
@@ -678,6 +849,7 @@ func handleSystemParams(currentActionRequest *actionRequest) {
 			respondOK(currentActionRequest.currentValue, existing)
 			return
 		}
+		updates = normalizeSystemParamUpdates(typ, updates)
 		if err := mergeKVConfig(path, updates); err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
@@ -839,11 +1011,11 @@ func handleSSE(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "Events", "Poll", "GetEvents":
 		var sseRows []map[string]interface{}
-		sseValue := currentActionRequest.db().Table("runtime_log_event").Where("deleted_at IS NULL")
+		sseValue := currentActionRequest.db().From("runtime_log_event").Filter("deleted_at IS NULL")
 		if currentActionRequest.str("since_version", "since") != "" {
-			sseValue = sseValue.Where("id > ?", currentActionRequest.intVal(0, "since_version", "since"))
+			sseValue = sseValue.Filter("id > ?", currentActionRequest.intVal(0, "since_version", "since"))
 		}
-		sseValue.Order("id asc").Limit(200).Find(&sseRows)
+		sseValue.Sort("id asc").LimitN(200).All(&sseRows)
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"version": common.CurrentRealDataVersion(), "items": sseRows})
 	case "RealData":
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"version": common.CurrentRealDataVersion(), "points": common.RealDataSnapshot()})

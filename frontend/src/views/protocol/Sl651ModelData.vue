@@ -120,7 +120,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -151,7 +151,7 @@ var entityRecord: Record<string, DynamicValue> = {
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const tableRows = __ref(undefined);
@@ -164,19 +164,19 @@ const recordStatus = __ref(undefined);
 const drawerWidth = __ref(undefined);
 const columns = __computed(function () {
   return [{
-    title: __vm.$t("sl651.name"),
+    title: sfcVm.$t("sl651.name"),
     dataIndex: "name"
   }, {
-    title: __vm.$t("sl651.identifier"),
+    title: sfcVm.$t("sl651.identifier"),
     key: "identifier",
     scopedSlots: {
       customRender: "identifier"
     }
   }, {
-    title: __vm.$t("sl651.unit"),
+    title: sfcVm.$t("sl651.unit"),
     dataIndex: "unit"
   }, {
-    title: __vm.$t("sl651.action"),
+    title: sfcVm.$t("sl651.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -188,10 +188,10 @@ function numberText(fieldValue) {
   return null == fieldValue ? "-" : String(fieldValue);
 }
 function resize() {
-  __vm.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
+  sfcVm.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
 }
 function load() {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getAsyncRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -221,18 +221,18 @@ function load() {
   }))();
 }
 function open(alarmValue) {
-  __vm.editing = Boolean(alarmValue);
-  __vm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  __vm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
-  __vm.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
-  __vm.form.identifier = String(__vm.form.identifier || "").toUpperCase();
-  __vm.visible = true;
+  sfcVm.editing = Boolean(alarmValue);
+  sfcVm.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  sfcVm.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  sfcVm.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
+  sfcVm.form.identifier = String(sfcVm.form.identifier || "").toUpperCase();
+  sfcVm.visible = true;
 }
 function close() {
-  __vm.visible = false;
+  sfcVm.visible = false;
 }
 function save() {
-  var componentInstanceSecondary = __vm;
+  var componentInstanceSecondary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueSecondary() {
     var currentValue: DynamicValue, currentValueSecondary: DynamicValue, currentValueTertiary: DynamicValue, currentValueQuaternary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorState?: DynamicValue) {
@@ -293,7 +293,7 @@ function save() {
   }))();
 }
 function remove(itemValue) {
-  var componentInstanceTertiary = __vm;
+  var componentInstanceTertiary = sfcVm;
   return runAsync(getAsyncRuntime().mark(function resolveValueTertiary() {
     var currentValueQuinary: DynamicValue;
     return getAsyncRuntime().wrap(function (iteratorStateSecondary?: DynamicValue) {
@@ -325,7 +325,7 @@ function remove(itemValue) {
   }))();
 }
 function back() {
-  __vm.$router.push("/DeviceModel/SL651Model");
+  sfcVm.$router.push("/DeviceModel/SL651Model");
 }
 const __state: Record<string, DynamicValue> = {
   get tableRows() {return tableRows.value;},
@@ -358,7 +358,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -393,12 +393,12 @@ alarmStatus.value = 0;
 recordStatus.value = 0;
 drawerWidth.value = 640;
 __onBeforeUnmount(function () {
-  window.removeEventListener("resize", __vm.resize);
+  window.removeEventListener("resize", sfcVm.resize);
 });
 (() => {
-  __vm.resize();
-  window.addEventListener("resize", __vm.resize);
-  __vm.load();
+  sfcVm.resize();
+  window.addEventListener("resize", sfcVm.resize);
+  sfcVm.load();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/protocol/Sl651ModelData.css"></style>

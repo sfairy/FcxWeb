@@ -383,7 +383,7 @@
 import { ref as __ref, shallowRef as __shallowRef, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -446,33 +446,33 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
       series: {
         deep: true,
         handler: function () {
-          __vm.render();
+          sfcVm.render();
         }
       }
     },
     mounted: function () {
-      __vm.$refs.chartEl && (__vm.chart = echarts.init(__vm.$refs.chartEl), __vm.render(), window.addEventListener("resize", __vm.onResize));
+      sfcVm.$refs.chartEl && (sfcVm.chart = echarts.init(sfcVm.$refs.chartEl), sfcVm.render(), window.addEventListener("resize", sfcVm.onResize));
     },
     beforeUnmount: function () {
-      __vm.disposeChart();
+      sfcVm.disposeChart();
     },
     methods: {
       onResize: function () {
-        __vm.chart && __vm.chart.resize();
+        sfcVm.chart && sfcVm.chart.resize();
       },
       disposeChart: function () {
-        window.removeEventListener("resize", __vm.onResize);
-        __vm.chart && (__vm.chart.dispose(), __vm.chart = null);
+        window.removeEventListener("resize", sfcVm.onResize);
+        sfcVm.chart && (sfcVm.chart.dispose(), sfcVm.chart = null);
       },
       render: function () {
-        var componentInstance = __vm;
-        if (__vm.chart) {
-          var derivedListSecondary = (__vm.series || []).filter(function (entryItemSecondary?: DynamicValue) {
+        var componentInstance = sfcVm;
+        if (sfcVm.chart) {
+          var derivedListSecondary = (sfcVm.series || []).filter(function (entryItemSecondary?: DynamicValue) {
             return entryItemSecondary && entryItemSecondary.data && entryItemSecondary.data.length;
           });
           if (derivedListSecondary.length) {
             var computedValueSeptenary = derivedListSecondary.length > 1;
-            __vm.chart.setOption({
+            sfcVm.chart.setOption({
               color: itemList,
               grid: {
                 left: 8,
@@ -582,7 +582,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                 };
               })
             }, true);
-          } else __vm.chart.clear();
+          } else sfcVm.chart.clear();
         }
       },
       formatNumber: function (resultValue?: DynamicValue) {
@@ -592,7 +592,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
     }
   },
   componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
-    return __vm._self._c("div", {
+    return sfcVm._self._c("div", {
       ref: "chartEl",
       staticClass: "analysis-trend-chart"
     });
@@ -601,7 +601,7 @@ const AnalysisTrendChart = componentOptionsSecondary;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __ref_importFileElem = __ref(null);
 const __ref_chartEl = __ref(null);
 const kind = __ref(undefined);
@@ -629,60 +629,60 @@ const analysisLoading = __ref(undefined);
 const analysisError = __ref(undefined);
 const analysisResult = __ref(undefined);
 const isAnalysis = __computed(function () {
-  return "analysis" === __vm.kind;
+  return "analysis" === sfcVm.kind;
 });
 const primaryActionText = __computed(function () {
-  return __vm.isAnalysis ? __vm.analysisLoading ? "分析中" : "开始分析" : __vm.loading ? "生成中" : "生成";
+  return sfcVm.isAnalysis ? sfcVm.analysisLoading ? "分析中" : "开始分析" : sfcVm.loading ? "生成中" : "生成";
 });
 const rangeText = __computed(function () {
-  var componentInstanceSecondary = __vm,
-    memberValueDenary = __vm.rangeOptions.filter(function (entryItemQuinary?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm,
+    memberValueDenary = sfcVm.rangeOptions.filter(function (entryItemQuinary?: DynamicValue) {
       return entryItemQuinary.key === componentInstanceSecondary.rangeKey;
     })[0];
   return memberValueDenary ? memberValueDenary.text : "";
 });
 const placeholder = __computed(function () {
-  return "2d" === __vm.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === __vm.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === __vm.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === __vm.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
+  return "2d" === sfcVm.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === sfcVm.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === sfcVm.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === sfcVm.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
 });
 const kindLabel = __computed(function () {
-  return "3d" === __vm.kind ? "3D 场景" : "script" === __vm.kind ? "脚本" : "flow" === __vm.kind ? "流程编排" : "analysis" === __vm.kind ? "数据分析" : "2D 画面";
+  return "3d" === sfcVm.kind ? "3D 场景" : "script" === sfcVm.kind ? "脚本" : "flow" === sfcVm.kind ? "流程编排" : "analysis" === sfcVm.kind ? "数据分析" : "2D 画面";
 });
 const charCount = __computed(function () {
-  return __vm.prompt ? __vm.prompt.length : 0;
+  return sfcVm.prompt ? sfcVm.prompt.length : 0;
 });
 const examples = __computed(function () {
-  return "analysis" === __vm.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === __vm.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === __vm.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === __vm.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
+  return "analysis" === sfcVm.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === sfcVm.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === sfcVm.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === sfcVm.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
 });
 const resultMeta = __computed(function () {
-  if (!__vm.displayResult) return "";
-  var selectedValueQuinary = __vm.parsedScene && __vm.parsedScene.components && __vm.parsedScene.components.cells;
-  if ("2d" === __vm.kind && Array.isArray(selectedValueQuinary)) return selectedValueQuinary.length + " 个组件";
-  if ("flow" === __vm.kind && __vm.parsedFlow) {
-    var selectedValueSenary = __vm.parsedFlow.metadata || {};
+  if (!sfcVm.displayResult) return "";
+  var selectedValueQuinary = sfcVm.parsedScene && sfcVm.parsedScene.components && sfcVm.parsedScene.components.cells;
+  if ("2d" === sfcVm.kind && Array.isArray(selectedValueQuinary)) return selectedValueQuinary.length + " 个组件";
+  if ("flow" === sfcVm.kind && sfcVm.parsedFlow) {
+    var selectedValueSenary = sfcVm.parsedFlow.metadata || {};
     return (selectedValueSenary.nodes || []).length + (selectedValueSenary.endpoints || []).length + " 个节点 · " + (selectedValueSenary.connections || []).length + " 条连线";
   }
-  return __vm.displayResult.length + " 字符";
+  return sfcVm.displayResult.length + " 字符";
 });
 const displayResult = __computed(function () {
-  return "2d" === __vm.kind && __vm.parsedScene ? JSON.stringify(__vm.parsedScene, null, 2) : "flow" === __vm.kind && __vm.parsedFlow ? JSON.stringify(__vm.parsedFlow, null, 2) : __vm.rawResult;
+  return "2d" === sfcVm.kind && sfcVm.parsedScene ? JSON.stringify(sfcVm.parsedScene, null, 2) : "flow" === sfcVm.kind && sfcVm.parsedFlow ? JSON.stringify(sfcVm.parsedFlow, null, 2) : sfcVm.rawResult;
 });
 const canExport2D = __computed(function () {
-  return "2d" === __vm.kind && __vm.parsedScene && Array.isArray(__vm.parsedScene.components.cells) && __vm.parsedScene.components.cells.length > 0;
+  return "2d" === sfcVm.kind && sfcVm.parsedScene && Array.isArray(sfcVm.parsedScene.components.cells) && sfcVm.parsedScene.components.cells.length > 0;
 });
 const flowSummaryMessage = __computed(function () {
-  if (!__vm.parsedFlow) return "";
-  var selectedValueSeptenary = __vm.parsedFlow.metadata || {};
+  if (!sfcVm.parsedFlow) return "";
+  var selectedValueSeptenary = sfcVm.parsedFlow.metadata || {};
   return "已识别 " + (Array.isArray(selectedValueSeptenary.nodes) ? selectedValueSeptenary.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValueSeptenary.endpoints) ? selectedValueSeptenary.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValueSeptenary.connections) ? selectedValueSeptenary.connections.length : 0) + " 条连线";
 });
 function onPrimaryAction() {
-  __vm.isAnalysis ? __vm.runAnalysis() : __vm.generate();
+  sfcVm.isAnalysis ? sfcVm.runAnalysis() : sfcVm.generate();
 }
 function useExample(fieldValueQuaternary) {
-  __vm.prompt = fieldValueQuaternary;
+  sfcVm.prompt = fieldValueQuaternary;
 }
 function copyResult() {
-  var componentInstanceTertiary = __vm,
-    displayResultValue = __vm.displayResult;
+  var componentInstanceTertiary = sfcVm,
+    displayResultValue = sfcVm.displayResult;
   if (displayResultValue) {
     var handleActionTertiary = function () {
         return __message.success("已复制到剪贴板");
@@ -706,98 +706,98 @@ function copyResult() {
   }
 }
 function loadDevices() {
-  return airequestMod.loadDevices.apply(__vm, arguments as DynamicValue);
+  return airequestMod.loadDevices.apply(sfcVm, arguments as DynamicValue);
 }
 function onDevicesChange(fieldValueQuinary) {
-  __vm.selectedDevices = Array.isArray(fieldValueQuinary) ? fieldValueQuinary : [];
-  __vm.loadDataPoints();
+  sfcVm.selectedDevices = Array.isArray(fieldValueQuinary) ? fieldValueQuinary : [];
+  sfcVm.loadDataPoints();
 }
 function onPointsChange(fieldValueSenary) {
-  __vm.selectedPoints = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
+  sfcVm.selectedPoints = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
 }
 function loadDataPoints() {
-  return airequestMod.loadDataPoints.apply(__vm, arguments as DynamicValue);
+  return airequestMod.loadDataPoints.apply(sfcVm, arguments as DynamicValue);
 }
 function detectRange(fieldValueSeptenary) {
-  return aianalysisMod.detectRange.apply(__vm, arguments as DynamicValue);
+  return aianalysisMod.detectRange.apply(sfcVm, arguments as DynamicValue);
 }
 function autoMatchPoints(indexOfValue) {
-  return aianalysisMod.autoMatchPoints.apply(__vm, arguments as DynamicValue);
+  return aianalysisMod.autoMatchPoints.apply(sfcVm, arguments as DynamicValue);
 }
 function rerunAnalysis() {
-  return aianalysisMod.rerunAnalysis.apply(__vm, arguments as DynamicValue);
+  return aianalysisMod.rerunAnalysis.apply(sfcVm, arguments as DynamicValue);
 }
 function runAnalysis() {
-  return aianalysisMod.runAnalysis.apply(__vm, arguments as DynamicValue);
+  return aianalysisMod.runAnalysis.apply(sfcVm, arguments as DynamicValue);
 }
 function buildAnalysis(forEachValueSecondary, forEachValueTertiary, textValue) {
-  return aianalysisMod.buildAnalysis.apply(__vm, arguments as DynamicValue);
+  return aianalysisMod.buildAnalysis.apply(sfcVm, arguments as DynamicValue);
 }
 function fetchDataSources() {
-  return airequestMod.fetchDataSources.apply(__vm, arguments as DynamicValue);
+  return airequestMod.fetchDataSources.apply(sfcVm, arguments as DynamicValue);
 }
 function fetchFlowContext() {
-  return airequestMod.fetchFlowContext.apply(__vm, arguments as DynamicValue);
+  return airequestMod.fetchFlowContext.apply(sfcVm, arguments as DynamicValue);
 }
 function flowPromptField(componentValue) {
-  return aiflowplanMod.flowPromptField.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.flowPromptField.apply(sfcVm, arguments as DynamicValue);
 }
 function generate() {
-  return airequestMod.generate.apply(__vm, arguments as DynamicValue);
+  return airequestMod.generate.apply(sfcVm, arguments as DynamicValue);
 }
 function parseJsonResult(fieldValueOctonary) {
-  return aiflowplanMod.parseJsonResult.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.parseJsonResult.apply(sfcVm, arguments as DynamicValue);
 }
 function applyParsedFlow() {
-  return aiflowplanMod.applyParsedFlow.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.applyParsedFlow.apply(sfcVm, arguments as DynamicValue);
 }
 function validateFlowDsl(fieldValueNonary) {
-  return aiflowplanMod.validateFlowDsl.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.validateFlowDsl.apply(sfcVm, arguments as DynamicValue);
 }
 function isFlowPlaceholder(someValue) {
-  return aiflowplanMod.isFlowPlaceholder.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.isFlowPlaceholder.apply(sfcVm, arguments as DynamicValue);
 }
 function applyFlow() {
-  return aiflowplanMod.applyFlow.apply(__vm, arguments as DynamicValue);
+  return aiflowplanMod.applyFlow.apply(sfcVm, arguments as DynamicValue);
 }
 function parseScene(fieldValueDenary) {
-  return aisceneplanMod.parseScene.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.parseScene.apply(sfcVm, arguments as DynamicValue);
 }
 function validate2DScene(layerValue) {
-  return aisceneplanMod.validate2DScene.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.validate2DScene.apply(sfcVm, arguments as DynamicValue);
 }
 function applyParsedScene() {
-  return aisceneplanMod.applyParsedScene.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.applyParsedScene.apply(sfcVm, arguments as DynamicValue);
 }
 function apply2D() {
-  return aisceneplanMod.apply2D.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.apply2D.apply(sfcVm, arguments as DynamicValue);
 }
 function createAndOpen2D(layerValueSecondary) {
-  return aisceneplanMod.createAndOpen2D.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.createAndOpen2D.apply(sfcVm, arguments as DynamicValue);
 }
 function export2DJson() {
-  return aisceneplanMod.export2DJson.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.export2DJson.apply(sfcVm, arguments as DynamicValue);
 }
 function choiceImportFile() {
-  return aisceneplanMod.choiceImportFile.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.choiceImportFile.apply(sfcVm, arguments as DynamicValue);
 }
 function import2DJson(event) {
-  return aisceneplanMod.import2DJson.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.import2DJson.apply(sfcVm, arguments as DynamicValue);
 }
 function fetchDefaultPageId(fieldValueAuxiliary) {
-  return airequestMod.fetchDefaultPageId.apply(__vm, arguments as DynamicValue);
+  return airequestMod.fetchDefaultPageId.apply(sfcVm, arguments as DynamicValue);
 }
 function apply3D() {
-  return aisceneplanMod.apply3D.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.apply3D.apply(sfcVm, arguments as DynamicValue);
 }
 function validate3DScene(sceneValueTertiary) {
-  return aisceneplanMod.validate3DScene.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.validate3DScene.apply(sfcVm, arguments as DynamicValue);
 }
 function goWorkbench() {
-  return aisceneplanMod.goWorkbench.apply(__vm, arguments as DynamicValue);
+  return aisceneplanMod.goWorkbench.apply(sfcVm, arguments as DynamicValue);
 }
 function saveScript() {
-  return airequestMod.saveScript.apply(__vm, arguments as DynamicValue);
+  return airequestMod.saveScript.apply(sfcVm, arguments as DynamicValue);
 }
 const __state: Record<string, DynamicValue> = {
   get kind() {return kind.value;},
@@ -897,7 +897,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = { "importFileElem": __ref_importFileElem, "chartEl": __ref_chartEl };
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -986,13 +986,13 @@ rangeOptions.value = [{
 analysisLoading.value = false;
 analysisError.value = "";
 analysisResult.value = null;
-__watch(() => __vm["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  "analysis" !== fieldValueTertiary || __vm.devicesLoaded || __vm.loadDevices();
-  __vm.rawResult = "";
-  __vm.parsedScene = null;
-  __vm.parsedFlow = null;
-  __vm.flowWarnings = [];
-  __vm.errorMsg = "";
+__watch(() => sfcVm["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  "analysis" !== fieldValueTertiary || sfcVm.devicesLoaded || sfcVm.loadDevices();
+  sfcVm.rawResult = "";
+  sfcVm.parsedScene = null;
+  sfcVm.parsedFlow = null;
+  sfcVm.flowWarnings = [];
+  sfcVm.errorMsg = "";
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ai/AiGenerate.css"></style>

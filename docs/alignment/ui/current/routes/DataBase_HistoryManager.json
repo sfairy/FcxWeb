@@ -1,0 +1,67 @@
+{
+  "route": "/DataBase/HistoryManager",
+  "url": "http://127.0.0.1:8081/DataBase/HistoryManager",
+  "title": "ISM 组态监控软件 | 历史数据库",
+  "capturedAt": "2027-01-01T11:09:08.835Z",
+  "page": {
+    "visibleText": "数据库配置\n分区\n数据库类型\n内置\n确 定\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "确 定"
+      ],
+      "inputs": [],
+      "labels": [
+        "数据库类型",
+        "数据库类型"
+      ],
+      "tableHeaders": [],
+      "tabs": [
+        "数据库配置",
+        "分区"
+      ],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "page-header-index-wide",
+      "ant-card css-1fwhify",
+      "ant-card-body",
+      "ant-tabs ant-tabs-top css-1fwhify",
+      "ant-tabs-nav",
+      "ant-tabs-nav-wrap",
+      "ant-tabs-nav-list",
+      "ant-tabs-tab ant-tabs-tab-active",
+      "ant-tabs-tab-btn",
+      "ant-tabs-tab",
+      "ant-tabs-ink-bar ant-tabs-ink-bar-animated",
+      "ant-tabs-content-holder",
+      "ant-tabs-content ant-tabs-content-top",
+      "ant-tabs-tabpane ant-tabs-tabpane-active",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-form ant-form-horizontal css-1fwhify",
+      "ant-form-item css-1fwhify",
+      "ant-row ant-form-item-row css-1fwhify",
+      "ant-col ant-col-5 ant-form-item-label css-1fwhify",
+      "ant-col ant-col-12 ant-form-item-control css-1fwhify",
+      "ant-form-item-control-input",
+      "ant-form-item-control-input-content",
+      "ant-select ant-select-in-form-item css-1fwhify ant-select-single ant-select-show-arrow",
+      "ant-select-selector",
+      "ant-select-selection-search",
+      "ant-select-selection-search-input",
+      "ant-select-selection-item",
+      "ant-select-arrow",
+      "anticon anticon-down ant-select-suffix",
+      "ant-col ant-col-12 ant-col-offset-5 ant-form-item-control css-1fwhify",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "ant-tabs-tabpane",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 182px"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 <template>
-  <a-config-provider :locale="antdLocale" :theme="themeConfig">
+  <a-config-provider :locale="antdLocale" :theme="themeConfig" :auto-insert-space-in-button="false">
     <router-view />
   </a-config-provider>
 </template>

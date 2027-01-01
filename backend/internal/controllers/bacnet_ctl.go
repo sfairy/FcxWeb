@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -23,7 +24,7 @@ func (bacnetController *BacnetController) ModelDataAdd() {
 		return
 	}
 	bacnetDevicesDataModel.ID = 0
-	if err := bacnetDevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&bacnetDevicesDataModel); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -40,13 +41,13 @@ func (bacnetController *BacnetController) ModelDataDel() {
 		bacnetController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindBacnetDevicesDataModelByID(modelID)
+	delValue, err := service.FindBacnetDevicesDataModelByID(modelID)
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -63,14 +64,14 @@ func (bacnetController *BacnetController) ModelDataEdit() {
 		bacnetController.ServeJSON()
 		return
 	}
-	old, err := models.FindBacnetDevicesDataModelByID(bacnetController.GetString("id"))
+	old, err := service.FindBacnetDevicesDataModelByID(bacnetController.GetString("id"))
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
 	}
 	bacnetDevicesDataModel.ID = old.ID
-	if err := bacnetDevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&bacnetDevicesDataModel); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -93,7 +94,7 @@ func (bacnetController *BacnetController) ModelDataList() {
 	if previousTextValue := bacnetController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListBacnetDevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListBacnetDevicesDataModel(page, size, filters)
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()

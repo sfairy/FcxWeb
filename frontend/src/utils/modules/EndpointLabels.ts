@@ -361,7 +361,14 @@ var endpointBeanstalkdTubesetRecord: DynamicValue = {
     US: endpointBeanstalkdTubesetRecordSecondary,
     HK: computedValue
   };
+function normalizeEndpointLocale(fieldValue?: DynamicValue) {
+  var normalized = String(fieldValue || "").toLowerCase();
+  if (normalized === "us" || normalized.startsWith("en")) return "US";
+  if (normalized === "hk" || normalized.includes("tw") || normalized.includes("hant")) return "HK";
+  return "CN";
+}
 function getEndpointLabel(fieldValue?: DynamicValue, itemValue?: DynamicValue) {
-  return (cNRecord[fieldValue] || endpointBeanstalkdTubesetRecordSecondary)[itemValue] || "";
+  var localeKey = normalizeEndpointLocale(fieldValue);
+  return (cNRecord[localeKey] || endpointBeanstalkdTubesetRecordSecondary)[itemValue] || "";
 }
 export { getEndpointLabel };

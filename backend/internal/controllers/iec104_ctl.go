@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 
 	"fcxweb/backend/internal/models"
 
@@ -31,7 +32,7 @@ func (iEC104ModelController *IEC104ModelController) ModelDataAdd() {
 		return
 	}
 	iec104DevicesDataModel.ID = 0
-	if err := iec104DevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&iec104DevicesDataModel); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -48,13 +49,13 @@ func (iEC104ModelController *IEC104ModelController) ModelDataDel() {
 		iEC104ModelController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindIec104DevicesDataModelByID(modelID)
+	delValue, err := service.FindIec104DevicesDataModelByID(modelID)
 	if err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -71,14 +72,14 @@ func (iEC104ModelController *IEC104ModelController) ModelDataEdit() {
 		iEC104ModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindIec104DevicesDataModelByID(iEC104ModelController.GetString("id"))
+	old, err := service.FindIec104DevicesDataModelByID(iEC104ModelController.GetString("id"))
 	if err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
 	}
 	iec104DevicesDataModel.ID = old.ID
-	if err := iec104DevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&iec104DevicesDataModel); err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()
 		return
@@ -101,7 +102,7 @@ func (iEC104ModelController *IEC104ModelController) ModelDataList() {
 	if previousTextValue := iEC104ModelController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListIec104DevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListIec104DevicesDataModel(page, size, filters)
 	if err != nil {
 		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iEC104ModelController.ServeJSON()

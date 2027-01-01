@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -28,7 +29,7 @@ func (oPCUAController *OPCUAController) ModelDataAdd() {
 		return
 	}
 	opcuaDevicesDataModel.ID = 0
-	if err := opcuaDevicesDataModel.Create(); err != nil {
+	if err := service.CreateRecord(&opcuaDevicesDataModel); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -45,13 +46,13 @@ func (oPCUAController *OPCUAController) ModelDataDel() {
 		oPCUAController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindOpcuaDevicesDataModelByID(modelID)
+	delValue, err := service.FindOpcuaDevicesDataModelByID(modelID)
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -68,14 +69,14 @@ func (oPCUAController *OPCUAController) ModelDataEdit() {
 		oPCUAController.ServeJSON()
 		return
 	}
-	old, err := models.FindOpcuaDevicesDataModelByID(oPCUAController.GetString("id"))
+	old, err := service.FindOpcuaDevicesDataModelByID(oPCUAController.GetString("id"))
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
 	opcuaDevicesDataModel.ID = old.ID
-	if err := opcuaDevicesDataModel.Update(); err != nil {
+	if err := service.UpdateRecord(&opcuaDevicesDataModel); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -98,7 +99,7 @@ func (oPCUAController *OPCUAController) ModelDataList() {
 	if previousTextValue := oPCUAController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListOpcuaDevicesDataModel(page, size, filters)
+	modelList, total, err := service.ListOpcuaDevicesDataModel(page, size, filters)
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
@@ -119,7 +120,7 @@ func (oPCUAController *OPCUAController) NodeIDImport() {
 	fail := 0
 	for i := range opcuaDevicesDataModelList {
 		opcuaDevicesDataModelList[i].ID = 0
-		if err := opcuaDevicesDataModelList[i].Create(); err != nil {
+		if err := service.CreateRecord(&opcuaDevicesDataModelList[i]); err != nil {
 			fail++
 		}
 	}

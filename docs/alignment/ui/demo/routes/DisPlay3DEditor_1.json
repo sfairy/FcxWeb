@@ -1,0 +1,36 @@
+{
+  "route": "/DisPlay3DEditor/1",
+  "url": "http://demo.ismctl.cn:8081/#/DisPlay3DEditor/1",
+  "title": "ISM 组态监控软件 | 3D场景编辑",
+  "capturedAt": "2027-01-01T10:40:22.959Z",
+  "page": {
+    "visibleText": "基本视频登录元素设备图形图表柱状图折线图饼图散点图指标图关系 / 分布图历史曲线地图箭头电力管道HVAC电机风机泵搅拌机",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "component-search",
+      "ant-input-affix-wrapper ant-input-affix-wrapper-sm",
+      "ant-input-prefix",
+      "anticon anticon-search",
+      "ant-input ant-input-sm",
+      "ant-input-suffix",
+      "ant-collapse ant-collapse-borderless ant-collapse-icon-position-left",
+      "ant-collapse-item",
+      "ant-collapse-header",
+      "anticon anticon-right ant-collapse-arrow",
+      "ant-collapse-extra",
+      "anticon anticon-double-right"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 24px"
+    }
+  }
+}

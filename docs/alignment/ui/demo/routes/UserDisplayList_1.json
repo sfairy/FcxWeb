@@ -1,0 +1,25 @@
+{
+  "route": "/UserDisplayList/1",
+  "url": "http://demo.ismctl.cn:8081/#/UserDisplayList/1",
+  "title": "ISM 组态监控软件 | 普通用户应用列表",
+  "capturedAt": "2027-01-01T10:42:10.082Z",
+  "page": {
+    "visibleText": "",
+    "controls": {
+      "buttons": [],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "card-list",
+      "ant-row"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

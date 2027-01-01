@@ -9,11 +9,28 @@ function loadUser(): DynamicRecord | null {
   }
 }
 
+function loadList(key: string): DynamicValue[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveList(key: string, value: DynamicValue[]): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(Array.isArray(value) ? value : []));
+  } catch {
+    // ignore storage failures
+  }
+}
+
 export const useAccountStore = defineStore("account", {
   state: () => ({
     user: loadUser(),
-    roles: [] as DynamicValue[],
-    permissions: [] as DynamicValue[],
+    roles: loadList("ism-roles"),
+    permissions: loadList("ism-permissions"),
     routesConfig: [] as DynamicValue[]
   }),
   actions: {
@@ -29,10 +46,12 @@ export const useAccountStore = defineStore("account", {
     },
     setRoles(roles: DynamicValue[]) {
       this.roles = Array.isArray(roles) ? roles : [];
+      saveList("ism-roles", this.roles);
       return roles;
     },
     setPermissions(permissions: DynamicValue[]) {
       this.permissions = Array.isArray(permissions) ? permissions : [];
+      saveList("ism-permissions", this.permissions);
       return permissions;
     },
     setRoutesConfig(config: DynamicValue[]) {

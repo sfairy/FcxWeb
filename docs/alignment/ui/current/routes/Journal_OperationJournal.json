@@ -1,0 +1,93 @@
+{
+  "route": "/Journal/OperationJournal",
+  "url": "http://127.0.0.1:8081/Journal/OperationJournal",
+  "title": "ISM 组态监控软件 | 操作日志",
+  "capturedAt": "2027-01-01T11:09:17.202Z",
+  "page": {
+    "visibleText": "日期类型\n日报\n周报\n月报\n自定义\n选择日期\n查 询\n导 出\n内容\t时间\t等级\t操作者\t客服端信息\n\n\n暂无数据\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "查 询",
+        "导 出"
+      ],
+      "inputs": [
+        {
+          "placeholder": "日报",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [
+        "日期类型",
+        "日期类型",
+        "日报",
+        "周报",
+        "月报",
+        "自定义",
+        "选择日期",
+        "选择日期"
+      ],
+      "tableHeaders": [
+        "内容",
+        "时间",
+        "等级",
+        "操作者",
+        "客服端信息"
+      ],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "ant-card css-1fwhify ant-card-bordered",
+      "ant-card-body",
+      "ant-form ant-form-horizontal css-1fwhify",
+      "ant-row css-1fwhify",
+      "ant-col ant-col-sm-24 ant-col-md-8 css-1fwhify",
+      "ant-form-item css-1fwhify",
+      "ant-row ant-form-item-row css-1fwhify",
+      "ant-col ant-col-5 ant-form-item-label css-1fwhify",
+      "ant-col ant-col-18 ant-col-offset-1 ant-form-item-control css-1fwhify",
+      "ant-form-item-control-input",
+      "ant-form-item-control-input-content",
+      "ant-radio-group ant-radio-group-outline css-1fwhify",
+      "ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-in-form-item css-1fwhify",
+      "ant-radio-button ant-radio-button-checked",
+      "ant-radio-button-input",
+      "ant-radio-button-inner",
+      "ant-radio-button-wrapper ant-radio-button-wrapper-in-form-item css-1fwhify",
+      "ant-radio-button",
+      "ant-picker ant-picker-default css-1fwhify",
+      "ant-picker-input",
+      "ant-picker-suffix",
+      "anticon anticon-calendar",
+      "ant-picker-clear",
+      "anticon anticon-close-circle",
+      "ant-col ant-col-sm-24 ant-col-md-2 css-1fwhify",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "css-1fwhify ant-btn ant-btn-default",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-table-wrapper css-1fwhify",
+      "ant-table ant-table-empty",
+      "ant-table-container",
+      "ant-table-content",
+      "ant-table-thead",
+      "ant-table-cell",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty css-1fwhify ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 317px"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "route": "/CustomReportPreview/1",
+  "url": "http://demo.ismctl.cn:8081/#/CustomReportPreview/1",
+  "title": "ISM 组态监控软件 | 报表预览",
+  "capturedAt": "2027-01-01T10:37:31.669Z",
+  "page": {
+    "visibleText": "返回\n报表预览\n数据\n查询\n导出\n打印\n查询失败\n数据预览失败（错误码 3002）\n\n模板中还没有内容\n\n数据预览失败（错误码 3002）",
+    "controls": {
+      "buttons": [
+        "返回",
+        "数据",
+        "查询",
+        "导出",
+        "打印"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": [
+        "模板中还没有内容"
+      ]
+    },
+    "keyDomClasses": [],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px"
+    }
+  }
+}

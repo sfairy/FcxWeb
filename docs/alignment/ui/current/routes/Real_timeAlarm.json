@@ -1,0 +1,82 @@
+{
+  "route": "/Real-timeAlarm",
+  "url": "http://127.0.0.1:8081/Real-timeAlarm",
+  "title": "ISM 组态监控软件 | 实时告警",
+  "capturedAt": "2027-01-01T11:09:18.304Z",
+  "page": {
+    "visibleText": "选择设备\n选择设备\n选择数据\n选择数据\n查 询导 出\n设备名称\t告警名称\t告警显示信息\t发生时间\t等级\t关联工单\t操作\n\n\n暂无数据\n\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [
+        "查 询",
+        "导 出"
+      ],
+      "inputs": [],
+      "labels": [
+        "选择设备",
+        "选择设备",
+        "选择数据",
+        "选择数据"
+      ],
+      "tableHeaders": [
+        "设备名称",
+        "告警名称",
+        "告警显示信息",
+        "发生时间",
+        "等级",
+        "关联工单",
+        "操作"
+      ],
+      "tabs": [],
+      "selects": [
+        "选择设备",
+        "选择数据"
+      ],
+      "emptyText": [
+        "暂无数据"
+      ]
+    },
+    "keyDomClasses": [
+      "alarm-page",
+      "ant-card css-1fwhify",
+      "ant-card-body",
+      "ant-form ant-form-inline css-1fwhify alarm-filter",
+      "ant-form-item css-1fwhify",
+      "ant-row ant-form-item-row css-1fwhify",
+      "ant-col ant-form-item-label css-1fwhify",
+      "ant-col ant-form-item-control css-1fwhify",
+      "ant-form-item-control-input",
+      "ant-form-item-control-input-content",
+      "ant-select ant-tree-select ant-select-in-form-item css-1fwhify ant-select-multiple ant-select-allow-clear ant-select-show-search",
+      "ant-select-selector",
+      "ant-select-selection-overflow",
+      "ant-select-selection-overflow-item ant-select-selection-overflow-item-suffix",
+      "ant-select-selection-search",
+      "ant-select-selection-search-input",
+      "ant-select-selection-search-mirror",
+      "ant-select-selection-placeholder",
+      "ant-select ant-select-in-form-item css-1fwhify ant-select-multiple ant-select-allow-clear ant-select-show-search",
+      "css-1fwhify ant-btn ant-btn-primary",
+      "css-1fwhify ant-btn ant-btn-default",
+      "ant-table-wrapper css-1fwhify",
+      "ant-spin-nested-loading css-1fwhify",
+      "ant-spin-container",
+      "ant-table ant-table-empty",
+      "ant-table-container",
+      "ant-table-content",
+      "ant-table-thead",
+      "ant-table-cell",
+      "ant-table-tbody",
+      "ant-table-placeholder",
+      "ant-empty css-1fwhify ant-empty-normal",
+      "ant-empty-image",
+      "ant-empty-description",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-table-thead > tr > th": "rgb(52, 68, 80) | rgb(244, 247, 250) | 14px | 4px 0px 0px | 42px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 355px"
+    }
+  }
+}

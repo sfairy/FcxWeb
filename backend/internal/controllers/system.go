@@ -24,7 +24,7 @@ func WriteSystemJournal(operator, content string) {
 		Operator:    operator,
 		UserName:    operator,
 	}
-	_ = models.WriteJournalModel(systemJournal)
+	_ = service.WriteJournalModel(systemJournal)
 }
 
 // extractImageURL 从文本中提取第一个图片 URL（http(s) 图片链接）

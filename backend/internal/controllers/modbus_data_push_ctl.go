@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 	"path/filepath"
 	"strings"
 	"time"
@@ -32,7 +33,7 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataAdd() {
 		return
 	}
 	modbusTcpDataPushModel.ID = 0
-	if err := modbusTcpDataPushModel.Create(); err != nil {
+	if err := service.CreateRecord(&modbusTcpDataPushModel); err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
@@ -49,13 +50,13 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataDel() {
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	delValue, err := models.FindModbusTcpDataPushModelByID(modelID)
+	delValue, err := service.FindModbusTcpDataPushModelByID(modelID)
 	if err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	if err := delValue.Delete(); err != nil {
+	if err := service.DeleteRecord(delValue); err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
@@ -72,14 +73,14 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataEdit() 
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	old, err := models.FindModbusTcpDataPushModelByID(modbusTcpDataPushController.GetString("id"))
+	old, err := service.FindModbusTcpDataPushModelByID(modbusTcpDataPushController.GetString("id"))
 	if err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
 	modbusTcpDataPushModel.ID = old.ID
-	if err := modbusTcpDataPushModel.Update(); err != nil {
+	if err := service.UpdateRecord(&modbusTcpDataPushModel); err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
@@ -102,7 +103,7 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataList() 
 	if previousTextValue := modbusTcpDataPushController.GetString("muid"); previousTextValue != "" {
 		filters["muid"] = previousTextValue
 	}
-	modelList, total, err := models.ListModbusTcpDataPushModel(page, size, filters)
+	modelList, total, err := service.ListModbusTcpDataPushModel(page, size, filters)
 	if err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
@@ -121,7 +122,7 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) UpdateModbusTcpD
 		return
 	}
 	for i := range modbusTcpDataPushModelList {
-		if err := modbusTcpDataPushModelList[i].Update(); err != nil {
+		if err := service.UpdateRecord(&modbusTcpDataPushModelList[i]); err != nil {
 			modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 			modbusTcpDataPushController.ServeJSON()
 			return
@@ -951,7 +952,7 @@ func (UserController *UserController) Login() {
 			loginParams.Password = lower.Password
 		}
 	}
-	loginValue, err := models.CheckPassword(strings.TrimSpace(loginParams.Username), loginParams.Password)
+	loginValue, err := service.CheckPassword(strings.TrimSpace(loginParams.Username), loginParams.Password)
 	if err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "用户名或密码错误"}
 		UserController.ServeJSON()
@@ -964,7 +965,7 @@ func (UserController *UserController) Login() {
 		UserController.ServeJSON()
 		return
 	}
-	menu := readMenuCatalog()
+	menu := loginMenuCatalog(readMenuCatalog())
 	ops := []string{"add", "edit", "delete", "view"}
 	userObj := map[string]interface{}{
 		"Username":    loginValue.Username,
@@ -1002,7 +1003,8 @@ func (UserController *UserController) Routes() {
 	if token := middleware.JwtToken(UserController.Ctx); token != "" {
 		if claims, err := middleware.ParseToken(token); err == nil && claims.Role != "" && claims.Role != "admin" {
 			var role models.RolesList
-			if err := models.EnsureDB().Where("role_name = ?", claims.Role).First(&role).Error; err == nil {
+			if foundRole, err := service.FindRoleByName(claims.Role); err == nil && foundRole != nil {
+				role = *foundRole
 				allowed := make(map[string]bool)
 				for _, routesValue := range maintenanceJSONList(role.MenuPermission) {
 					allowed[routesValue] = true

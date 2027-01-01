@@ -33,6 +33,7 @@ import (
 
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/license"
+	"fcxweb/backend/internal/middleware"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
 	"fcxweb/backend/internal/runstate"
@@ -41,7 +42,7 @@ import (
 	"fcxweb/backend/internal/utils/frontendintegrity"
 
 	// 路由注册：routers.init 挂 XSRF/权限过滤器与全部 /v1 控制器
-	_ "fcxweb/backend/internal/routers"
+	"fcxweb/backend/internal/routers"
 )
 
 // compileDateTime 编译时间（构建时经 -ldflags "-X main.compileDateTime=..." 注入）。
@@ -228,7 +229,7 @@ func setupBeego() {
 	}
 	frontendIndex := resolveFrontendIndex(staticDir)
 	if frontendIndex != "" || staticDir != "" {
-		web.InsertFilter("*", web.BeforeStatic, func(ctx *bctx.Context) {
+		web.InsertFilter("*", web.BeforeRouter, func(ctx *bctx.Context) {
 			spaFallback(ctx, frontendIndex)
 		})
 	}
@@ -350,6 +351,10 @@ func spaFallback(ctx *bctx.Context, itemIndex string) {
 			return
 		}
 	}
+	if routers.IsAPIRoute(fallbackValue, http.MethodGet) {
+		return
+	}
+	middleware.EnsureXSRFCookie(ctx)
 	fallbackData, err := os.ReadFile(itemIndex)
 	if err != nil {
 		return

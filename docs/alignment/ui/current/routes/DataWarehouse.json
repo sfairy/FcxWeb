@@ -1,0 +1,55 @@
+{
+  "route": "/DataWarehouse",
+  "url": "http://127.0.0.1:8081/DataWarehouse",
+  "title": "ISM 组态监控软件 | 数据仓库",
+  "capturedAt": "2027-01-01T11:09:09.584Z",
+  "page": {
+    "visibleText": "RootZone\n版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司\nCopyright2021 All rights reserved",
+    "controls": {
+      "buttons": [],
+      "inputs": [
+        {
+          "placeholder": "Search",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "data-warehouse-page",
+      "TreeBox",
+      "ant-input-group-wrapper ant-input-search css-1fwhify",
+      "ant-input-wrapper ant-input-group css-1fwhify",
+      "ant-input-affix-wrapper css-1fwhify",
+      "ant-input css-1fwhify",
+      "ant-input-suffix",
+      "ant-input-clear-icon-hidden ant-input-clear-icon",
+      "anticon anticon-close-circle",
+      "ant-input-group-addon",
+      "css-1fwhify ant-btn ant-btn-default ant-input-search-button ant-btn-icon-only",
+      "anticon anticon-search",
+      "ant-tree ant-tree-icon-hide css-1fwhify",
+      "ant-tree-treenode",
+      "ant-tree-indent",
+      "ant-tree-indent-unit",
+      "ant-tree-list",
+      "ant-tree-list-holder",
+      "ant-tree-list-holder-inner",
+      "ant-tree-treenode ant-tree-treenode-switcher-open ant-tree-treenode-leaf-last",
+      "ant-tree-switcher ant-tree-switcher-noop",
+      "ant-tree-node-content-wrapper ant-tree-node-content-wrapper-normal",
+      "ant-tree-title",
+      "data-warehouse-content",
+      "ism-footer"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-input": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 32px"
+    }
+  }
+}

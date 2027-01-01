@@ -92,7 +92,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -106,7 +106,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const dataZ = __ref(undefined);
@@ -129,7 +129,7 @@ const dataSource = __ref(undefined);
 const conditionExpress = __ref(undefined);
 const selectedRows = __ref(undefined);
 function ShieldAlarm(recordItem, itemValue) {
-  var componentInstance = __vm;
+  var componentInstance = sfcVm;
   componentInstance.dataSource = [];
   var entityRecord: Record<string, DynamicValue> = {
     type: 2,
@@ -139,7 +139,7 @@ function ShieldAlarm(recordItem, itemValue) {
       AlarmShield: itemValue
     }
   };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   alarmApi.alarmOpt(entityRecord).then(function (response?: DynamicValue) {
     response.data.code == 0 && componentInstance.QueryAlarmList();
     componentInstance.messageShowLoad = false;
@@ -151,43 +151,43 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
 function handleSearch(currentValue) {
-  var componentInstanceSecondary = __vm;
-  __vm.valueData = currentValue;
-  currentValue ? (__vm.frontDataZ = [], __vm.scrollPage = 1, __vm.dataZ.forEach(function (entryItem?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm;
+  sfcVm.valueData = currentValue;
+  currentValue ? (sfcVm.frontDataZ = [], sfcVm.scrollPage = 1, sfcVm.dataZ.forEach(function (entryItem?: DynamicValue) {
     entryItem.name.indexOf(currentValue) >= 0 && componentInstanceSecondary.frontDataZ.push(entryItem);
-  }), __vm.allDataZ = __vm.frontDataZ, __vm.frontDataZ = __vm.frontDataZ.slice(0, 100)) : __vm.GetDeviceModelDataList();
+  }), sfcVm.allDataZ = sfcVm.frontDataZ, sfcVm.frontDataZ = sfcVm.frontDataZ.slice(0, 100)) : sfcVm.GetDeviceModelDataList();
 }
 function handlePopupScroll(event) {
   var targetValue = event.target,
     computedValue = targetValue.scrollHeight - targetValue.scrollTop,
     clientHeightValue = targetValue.clientHeight;
-  if (computedValue === 0 && clientHeightValue === 0) __vm.scrollPage = 1;else {
+  if (computedValue === 0 && clientHeightValue === 0) sfcVm.scrollPage = 1;else {
     if (computedValue < clientHeightValue + 5) {
-      __vm.scrollPage = __vm.scrollPage + 1;
-      var scrollPageValue = __vm.scrollPage,
-        computedValueSecondary = __vm.treePageSize * (scrollPageValue || 1),
+      sfcVm.scrollPage = sfcVm.scrollPage + 1;
+      var scrollPageValue = sfcVm.scrollPage,
+        computedValueSecondary = sfcVm.treePageSize * (scrollPageValue || 1),
         itemList: DynamicValue[] = [],
         textValue = "";
-      textValue = __vm.dataZ.length > computedValueSecondary ? computedValueSecondary : __vm.dataZ.length;
-      __vm.valueData ? __vm.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
+      textValue = sfcVm.dataZ.length > computedValueSecondary ? computedValueSecondary : sfcVm.dataZ.length;
+      sfcVm.valueData ? sfcVm.allDataZ.forEach(function (entryItemSecondary?: DynamicValue, itemIndex?: DynamicValue) {
         itemIndex < textValue && itemList.push(entryItemSecondary);
-      }) : __vm.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
+      }) : sfcVm.dataZ.forEach(function (entryItemTertiary?: DynamicValue, itemIndexSecondary?: DynamicValue) {
         itemIndexSecondary < textValue && itemList.push(entryItemTertiary);
       });
-      __vm.frontDataZ = itemList;
+      sfcVm.frontDataZ = itemList;
     }
   }
 }
 function SelectTreeDevice(fieldValue, entryValue, dataValue) {
-  __vm.GetDeviceModelDataList();
+  sfcVm.GetDeviceModelDataList();
 }
 function GetDeviceModelDataList() {
-  var componentInstanceTertiary = __vm;
-  __vm.AlarmDataTree = [];
+  var componentInstanceTertiary = sfcVm;
+  sfcVm.AlarmDataTree = [];
   componentInstanceTertiary.dataZ = [];
   componentInstanceTertiary.frontDataZ = [];
   var selectDeviceRecord: Record<string, DynamicValue> = {
-    SelectDevice: __vm.SelectDevice,
+    SelectDevice: sfcVm.SelectDevice,
     getType: 1
   };
   monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseSecondary?: DynamicValue) {
@@ -203,20 +203,20 @@ function GetDeviceModelDataList() {
   });
 }
 function getMonitorTree() {
-  var componentInstanceQuaternary = __vm;
-  __vm.deviceTreeData = [];
+  var componentInstanceQuaternary = sfcVm;
+  sfcVm.deviceTreeData = [];
   monitorApi.monitorTree().then(function (responseTertiary?: DynamicValue) {
     responseTertiary.data.code == 0 && (componentInstanceQuaternary.deviceTreeData = responseTertiary.data.list);
   });
 }
 function QueryAlarmList() {
-  var componentInstanceQuinary = __vm;
+  var componentInstanceQuinary = sfcVm;
   componentInstanceQuinary.dataSource = [];
   var deviceListRecord: Record<string, DynamicValue> = {
-    deviceList: __vm.SelectDevice,
-    dataList: __vm.SelectAlarmData
+    deviceList: sfcVm.SelectDevice,
+    dataList: sfcVm.SelectAlarmData
   };
-  __vm.messageShowLoad = true;
+  sfcVm.messageShowLoad = true;
   alarmApi.alarmShieldList(deviceListRecord).then(function (responseQuaternary?: DynamicValue) {
     responseQuaternary.data.code == 0 && (componentInstanceQuinary.dataSource = responseQuaternary.data.list);
     componentInstanceQuinary.messageShowLoad = false;
@@ -280,7 +280,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -368,15 +368,15 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 __onMounted(function () {
-  __vm.getMonitorTree();
+  sfcVm.getMonitorTree();
 });
 __onActivated(function () {
-  __vm._hasBeenActivated && __vm.getMonitorTree();
-  __vm._hasBeenActivated = true;
+  sfcVm._hasBeenActivated && sfcVm.getMonitorTree();
+  sfcVm._hasBeenActivated = true;
 });
 (() => {
-  __vm.GetDeviceModelDataList();
-  __vm.QueryAlarmList();
+  sfcVm.GetDeviceModelDataList();
+  sfcVm.QueryAlarmList();
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/AlarmStrategy.css"></style>

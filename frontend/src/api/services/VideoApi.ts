@@ -63,6 +63,10 @@ function ptzControl(fieldValueDetailed?: DynamicValue, _extraArg2?: DynamicValue
 function getGB28181VideoList(fieldValueExpanded?: DynamicValue, _extraArg2?: DynamicValue, _extraArg3?: DynamicValue, _extraArg4?: DynamicValue, _extraArg5?: DynamicValue, _extraArg6?: DynamicValue, _extraArg7?: DynamicValue, _extraArg8?: DynamicValue) {
   return request.request(routes.GETGB28181VIDEOLIST, request.httpMethods.POST, fieldValueExpanded);
 }
+function getMonibucaVideoList(_payload?: DynamicValue) {
+  return request.request("/GetMonibucaVideoList", request.httpMethods.POST, _payload);
+}
+export { getMonibucaVideoList };
 export { getVideoList };
 export { videoAnalysisModelList };
 export { videoAnalysisModelUpload };

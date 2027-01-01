@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fcxweb/backend/internal/service"
 	"os"
 	"path/filepath"
 
@@ -30,9 +31,9 @@ func (iSMNetworkController *ISMNetworkController) AddOutConnect() {
 		return
 	}
 	if conn.Uuid == "" {
-		conn.Uuid = models.RandString(16)
+		conn.Uuid = service.RandString(16)
 	}
-	if err := models.AddConnect(&conn); err != nil {
+	if err := service.AddConnect(&conn); err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
 		return
@@ -49,7 +50,7 @@ func (iSMNetworkController *ISMNetworkController) DelOutConnect() {
 		iSMNetworkController.ServeJSON()
 		return
 	}
-	if err := models.DelConnectOut(uint(recordID)); err != nil {
+	if err := service.DelConnectOut(uint(recordID)); err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
 		return
@@ -71,7 +72,7 @@ func (iSMNetworkController *ISMNetworkController) EditOutConnect() {
 		iSMNetworkController.ServeJSON()
 		return
 	}
-	if err := models.EditConnect(&conn); err != nil {
+	if err := service.EditConnect(&conn); err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
 		return
@@ -88,7 +89,7 @@ func (iSMNetworkController *ISMNetworkController) GetConnectOut() {
 		iSMNetworkController.ServeJSON()
 		return
 	}
-	conn, err := models.FindOutConnectListByID(recordID)
+	conn, err := service.FindOutConnectListByID(recordID)
 	if err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
@@ -102,7 +103,7 @@ func (iSMNetworkController *ISMNetworkController) GetConnectOut() {
 func (iSMNetworkController *ISMNetworkController) GetInConnectList() {
 	page, _ := iSMNetworkController.GetInt("page", 1)
 	size, _ := iSMNetworkController.GetInt("size", 20)
-	connectList, total, err := models.GetConnectOutList(page, size, iSMNetworkController.GetString("project_uuid"))
+	connectList, total, err := service.GetConnectOutList(page, size, iSMNetworkController.GetString("project_uuid"))
 	if err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
@@ -121,7 +122,7 @@ func (iSMNetworkController *ISMNetworkController) OptOutConnect() {
 		return
 	}
 	isEnable, _ := iSMNetworkController.GetInt("is_enable")
-	if err := models.EditConnectStatus(uint(recordID), isEnable == 1); err != nil {
+	if err := service.EditConnectStatus(uint(recordID), isEnable == 1); err != nil {
 		iSMNetworkController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		iSMNetworkController.ServeJSON()
 		return

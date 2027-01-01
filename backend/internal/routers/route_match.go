@@ -4,6 +4,7 @@
 package routers
 
 import (
+	"net/http"
 	"strings"
 
 	bctx "github.com/beego/beego/v2/server/web/context"
@@ -89,6 +90,25 @@ func routeMappingAllowsMethod(mapping, method string) bool {
 		}
 	}
 	return false
+}
+
+// IsAPIRoute reports whether path+method is served by the backend API table
+// (including the extension video route). SPA fallback must not swallow these GETs.
+func IsAPIRoute(path, method string) bool {
+	// The SPA entry point owns GET "/" (the demo redirects it to /login); the
+	// backend MainController.Index compatibility route stays reachable via
+	// non-GET methods only.
+	if path == "/" || path == "" {
+		return false
+	}
+	// GET /login is the SPA history entry point; POST /login remains the API action.
+	if path == "/login" && strings.EqualFold(method, http.MethodGet) {
+		return false
+	}
+	if path == "/GetMonibucaVideoList" {
+		return true
+	}
+	return routeMethodStatus(path, method) == routeMatched
 }
 
 // routeMethodStatus 返回路径/方法在原始路由表中的匹配状态。

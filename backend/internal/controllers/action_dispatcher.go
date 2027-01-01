@@ -22,7 +22,6 @@ import (
 	"time"
 
 	"github.com/beego/beego/v2/server/web"
-	"gorm.io/gorm"
 
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/middleware"
@@ -200,7 +199,7 @@ func (currentActionRequest *actionRequest) intVal(def int, keys ...string) int {
 	return number
 }
 
-func (currentActionRequest *actionRequest) db() *gorm.DB { return models.EnsureDB() }
+func (currentActionRequest *actionRequest) db() *service.DispatchDB { return service.OpenDispatchDB() }
 
 func (currentActionRequest *actionRequest) claims() *middleware.MyClaims {
 	if claimsValue := middleware.GetClaims(currentActionRequest.currentValue.Ctx.Request); claimsValue != nil {
@@ -351,14 +350,14 @@ func respondErrCode(controller *web.Controller, code int, messageText string) {
 // ---------- 表结构/通用 CRUD 辅助 ----------
 
 // tableColumns 表结构列映射委托 service（Task 6 数据访问收口，语义一致）。
-func tableColumns(db *gorm.DB, table string) map[string]string {
+func tableColumns(db *service.DispatchDB, table string) map[string]string {
 	if db == nil {
 		return map[string]string{}
 	}
 	return service.TableColumns(table)
 }
 
-func hasColumn(db *gorm.DB, table, col string) bool {
+func hasColumn(db *service.DispatchDB, table, col string) bool {
 	return service.HasColumn(table, col)
 }
 
@@ -382,18 +381,18 @@ func listTable(currentActionRequest *actionRequest, table string, extra map[stri
 		respondErr(currentActionRequest.currentValue, "数据表不存在: "+table)
 		return
 	}
-	tableValue := db.Table(table)
+	tableValue := db.From(table)
 	if _, ok := cols["deleted_at"]; ok {
-		tableValue = tableValue.Where("deleted_at IS NULL")
+		tableValue = tableValue.Filter("deleted_at IS NULL")
 	}
 	if _, ok := cols["project_uuid"]; ok {
 		if currentTableValue := currentActionRequest.projectUUID(); currentTableValue != "" {
-			tableValue = tableValue.Where("project_uuid = ?", currentTableValue)
+			tableValue = tableValue.Filter("project_uuid = ?", currentTableValue)
 		}
 	}
 	for tableKey, previousTableValue := range extra {
 		if previousTableValue != nil && previousTableValue != "" {
-			tableValue = tableValue.Where(tableKey+" = ?", previousTableValue)
+			tableValue = tableValue.Filter(tableKey+" = ?", previousTableValue)
 		}
 	}
 	filters := map[string][]string{
@@ -408,20 +407,20 @@ func listTable(currentActionRequest *actionRequest, table string, extra map[stri
 			continue
 		}
 		if nextTableValue := currentActionRequest.str(keys...); nextTableValue != "" {
-			tableValue = tableValue.Where(col+" = ?", nextTableValue)
+			tableValue = tableValue.Filter(col+" = ?", nextTableValue)
 		}
 	}
 	search := currentActionRequest.str("search", "keyword", "key", "name")
 	if search != "" {
 		for _, col := range []string{"name", "title", "script_name", "task_name", "interface_name", "templete_name", "device_name", "role_name", "username", "login_name", "recipe_name"} {
 			if _, ok := cols[col]; ok {
-				tableValue = tableValue.Where(col+" LIKE ?", "%"+search+"%")
+				tableValue = tableValue.Filter(col+" LIKE ?", "%"+search+"%")
 				break
 			}
 		}
 	}
 	var total int64
-	tableValue.Count(&total)
+	tableValue.Total(&total)
 	page := currentActionRequest.intVal(1, "page", "pageNo", "current")
 	if page < 1 {
 		page = 1
@@ -441,7 +440,7 @@ func listTable(currentActionRequest *actionRequest, table string, extra map[stri
 		order = "created_at DESC"
 	}
 	tableRows := make([]map[string]interface{}, 0)
-	if err := tableValue.Order(order).Offset((page - 1) * size).Limit(size).Find(&tableRows).Error; err != nil {
+	if err := tableValue.Sort(order).Skip((page - 1) * size).LimitN(size).All(&tableRows).Error; err != nil {
 		respondErr(currentActionRequest.currentValue, "查询失败: "+err.Error())
 		return
 	}
@@ -523,32 +522,32 @@ func queryRow(currentActionRequest *actionRequest, table string) (*actionRequest
 	if queryText == "" {
 		return currentActionRequest, nil, false
 	}
-	currentValueItem := db.Table(table)
+	currentValueItem := db.From(table)
 	if _, ok := cols["deleted_at"]; ok {
-		currentValueItem = currentValueItem.Where("deleted_at IS NULL")
+		currentValueItem = currentValueItem.Filter("deleted_at IS NULL")
 	}
 	databaseRow := map[string]interface{}{}
 	switch {
 	case cols["uuid"] != "":
-		currentValueItem = currentValueItem.Where("uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("uuid = ?", queryText)
 	case cols["recipe_uuid"] != "":
-		currentValueItem = currentValueItem.Where("recipe_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("recipe_uuid = ?", queryText)
 	case cols["flow_uuid"] != "":
-		currentValueItem = currentValueItem.Where("flow_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("flow_uuid = ?", queryText)
 	case cols["script_uuid"] != "":
-		currentValueItem = currentValueItem.Where("script_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("script_uuid = ?", queryText)
 	case cols["task_uuid"] != "":
-		currentValueItem = currentValueItem.Where("task_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("task_uuid = ?", queryText)
 	case cols["templete_uuid"] != "":
-		currentValueItem = currentValueItem.Where("templete_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("templete_uuid = ?", queryText)
 	case cols["interface_uuid"] != "":
-		currentValueItem = currentValueItem.Where("interface_uuid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("interface_uuid = ?", queryText)
 	case cols["muid"] != "":
-		currentValueItem = currentValueItem.Where("muid = ?", queryText)
+		currentValueItem = currentValueItem.Filter("muid = ?", queryText)
 	default:
-		currentValueItem = currentValueItem.Where("id = ?", queryText)
+		currentValueItem = currentValueItem.Filter("id = ?", queryText)
 	}
-	if err := currentValueItem.First(&databaseRow).Error; err != nil {
+	if err := currentValueItem.FirstOne(&databaseRow).Error; err != nil {
 		return currentActionRequest, nil, false
 	}
 	return currentActionRequest, databaseRow, true
@@ -569,7 +568,7 @@ func createTable(currentActionRequest *actionRequest, table string) {
 		return
 	}
 	tableRow := sanitizeRow(currentActionRequest, table, currentActionRequest.requestParams, true)
-	if err := currentActionRequest.db().Table(table).Create(tableRow).Error; err != nil {
+	if err := currentActionRequest.db().From(table).Insert(tableRow).Error; err != nil {
 		respondErr(currentActionRequest.currentValue, "创建失败: "+err.Error())
 		return
 	}
@@ -591,16 +590,16 @@ func updateTable(currentActionRequest *actionRequest, table string) {
 		respondErr(currentActionRequest.currentValue, "无有效更新字段")
 		return
 	}
-	tableValue := currentActionRequest.db().Table(table)
+	tableValue := currentActionRequest.db().From(table)
 	if _, has := existing["uuid"]; has {
-		tableValue = tableValue.Where("uuid = ?", existing["uuid"])
+		tableValue = tableValue.Filter("uuid = ?", existing["uuid"])
 	} else if _, has := existing["id"]; has {
-		tableValue = tableValue.Where("id = ?", existing["id"])
+		tableValue = tableValue.Filter("id = ?", existing["id"])
 	} else {
 		respondErr(currentActionRequest.currentValue, "记录无主键")
 		return
 	}
-	if err := tableValue.Updates(tableRow).Error; err != nil {
+	if err := tableValue.Modify(tableRow).Error; err != nil {
 		respondErr(currentActionRequest.currentValue, "更新失败: "+err.Error())
 		return
 	}
@@ -644,18 +643,18 @@ func deleteTable(currentActionRequest *actionRequest, table string) {
 	}
 	affected := int64(0)
 	for _, recordID := range rawIDs {
-		currentTableValue := db.Table(table)
+		currentTableValue := db.From(table)
 		if keyCol == "id" {
 			number, _ := strconv.ParseInt(recordID, 10, 64)
-			currentTableValue = currentTableValue.Where("id = ?", number)
+			currentTableValue = currentTableValue.Filter("id = ?", number)
 		} else {
-			currentTableValue = currentTableValue.Where(keyCol+" = ?", recordID)
+			currentTableValue = currentTableValue.Filter(keyCol+" = ?", recordID)
 		}
 		if _, ok := cols["deleted_at"]; ok {
-			tx := currentTableValue.Update("deleted_at", time.Now())
+			tx := currentTableValue.Change("deleted_at", time.Now())
 			affected += tx.RowsAffected
 		} else {
-			tx := currentTableValue.Delete(map[string]interface{}{})
+			tx := currentTableValue.Remove(map[string]interface{}{})
 			affected += tx.RowsAffected
 		}
 	}
@@ -786,7 +785,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 			return true
 		}
 		var user models.User
-		if err := db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&user).Error; err != nil {
+		if err := db.Filter("uuid = ? OR username = ?", cl.UUID, cl.Username).FirstOne(&user).Error; err != nil {
 			respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"code": 404, "msg": "用户不存在"})
 			return true
 		}
@@ -811,13 +810,13 @@ func handleUser(currentActionRequest *actionRequest) bool {
 			}
 		}
 		if len(upd) > 0 {
-			if err := db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Updates(upd).Error; err != nil {
+			if err := db.Object(&models.User{}).Filter("uuid = ? OR username = ?", cl.UUID, cl.Username).Modify(upd).Error; err != nil {
 				respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"code": -1, "msg": "更新失败: " + err.Error()})
 				return true
 			}
 		}
 		var currentUser models.User
-		_ = db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&currentUser).Error
+		_ = db.Filter("uuid = ? OR username = ?", cl.UUID, cl.Username).FirstOne(&currentUser).Error
 		expireMinutes := 720
 		if numberValue := config.AppInt("tokenexpirestime", 720); numberValue > 0 {
 			expireMinutes = numberValue
@@ -849,17 +848,17 @@ func handleUser(currentActionRequest *actionRequest) bool {
 			return true
 		}
 		if oldPw != "" {
-			if _, err := models.CheckPassword(cl.Username, oldPw); err != nil {
+			if _, err := service.CheckPassword(cl.Username, oldPw); err != nil {
 				respondErr(currentActionRequest.currentValue, "原密码错误")
 				return true
 			}
 		}
-		hashed, err := models.ScryptPw(newPw)
+		hashed, err := service.ScryptPw(newPw)
 		if err != nil {
 			respondErr(currentActionRequest.currentValue, "密码加密失败")
 			return true
 		}
-		if err := db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Update("password", hashed).Error; err != nil {
+		if err := db.Object(&models.User{}).Filter("uuid = ? OR username = ?", cl.UUID, cl.Username).Change("password", hashed).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, "密码修改失败: "+err.Error())
 			return true
 		}
@@ -877,7 +876,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 		if pw == "" {
 			pw = "123456"
 		}
-		hashed, _ := models.ScryptPw(pw)
+		hashed, _ := service.ScryptPw(pw)
 		if _, has := userRow["password"]; !has || userRow["password"] == "" {
 			userRow["password"] = hashed
 		}
@@ -894,7 +893,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 		if _, has := userRow["uuid"]; !has || userRow["uuid"] == "" {
 			userRow["uuid"] = newUUID()
 		}
-		if err := db.Table("user").Create(userRow).Error; err != nil {
+		if err := db.From("user").Insert(userRow).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, "新增用户失败: "+err.Error())
 			return true
 		}
@@ -915,7 +914,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 				upd[currentTextValue] = currentUserValue
 			}
 		}
-		if err := db.Table("user").Where("uuid = ?", uuid).Updates(upd).Error; err != nil {
+		if err := db.From("user").Filter("uuid = ?", uuid).Modify(upd).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, "设备绑定更新失败: "+err.Error())
 			return true
 		}
@@ -942,7 +941,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 		}
 		url := "/static/upload/avatar/" + userName
 		if cl != nil && db != nil {
-			_ = db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Update("avatar", url).Error
+			_ = db.Object(&models.User{}).Filter("uuid = ? OR username = ?", cl.UUID, cl.Username).Change("avatar", url).Error
 		}
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"url": url, "avatar": url})
 		return true
@@ -964,7 +963,7 @@ func handleUser(currentActionRequest *actionRequest) bool {
 		if previousText, _ := currentUserRow["uuid"].(string); previousText == "" {
 			currentUserRow["uuid"] = newUUID()
 		}
-		if err := db.Table("user_api_access_token").Create(currentUserRow).Error; err != nil {
+		if err := db.From("user_api_access_token").Insert(currentUserRow).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, "创建失败: "+err.Error())
 			return true
 		}
@@ -983,21 +982,21 @@ func handleProject(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "ProjectList":
 		projectRows := make([]map[string]interface{}, 0)
-		projectValue := currentActionRequest.db().Table("project_lists")
+		projectValue := currentActionRequest.db().From("project_lists")
 		if hasColumn(currentActionRequest.db(), "project_lists", "deleted_at") {
-			projectValue = projectValue.Where("deleted_at IS NULL")
+			projectValue = projectValue.Filter("deleted_at IS NULL")
 		}
-		_ = projectValue.Order("id ASC").Find(&projectRows).Error
+		_ = projectValue.Sort("id ASC").All(&projectRows).Error
 		out := make([]map[string]interface{}, 0, len(projectRows))
 		for _, projectRow := range projectRows {
 			uuid := fmt.Sprint(projectRow["uuid"])
 			devCount := int64(0)
 			appCount := int64(0)
 			if hasColumn(currentActionRequest.db(), "monitor_list", "project_uuid") {
-				currentActionRequest.db().Table("monitor_list").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&devCount)
+				currentActionRequest.db().From("monitor_list").Filter("project_uuid = ? AND deleted_at IS NULL", uuid).Total(&devCount)
 			}
 			if hasColumn(currentActionRequest.db(), "display_models", "project_uuid") {
-				currentActionRequest.db().Table("display_models").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&appCount)
+				currentActionRequest.db().From("display_models").Filter("project_uuid = ? AND deleted_at IS NULL", uuid).Total(&appCount)
 			}
 			out = append(out, map[string]interface{}{"ProjectInfo": projectRow, "DeviceCount": devCount, "DeviceOffCount": 0, "AppCount": appCount})
 		}
@@ -1032,18 +1031,18 @@ func exportProjectZip(currentActionRequest *actionRequest) {
 			continue
 		}
 		zipRows := make([]map[string]interface{}, 0)
-		currentZipValue := db.Table(zipValue)
+		currentZipValue := db.From(zipValue)
 		if hasColumn(db, zipValue, "project_uuid") {
-			currentZipValue = currentZipValue.Where("project_uuid = ?", puid)
+			currentZipValue = currentZipValue.Filter("project_uuid = ?", puid)
 		} else if zipValue == "project_lists" {
-			currentZipValue = currentZipValue.Where("uuid = ?", puid)
+			currentZipValue = currentZipValue.Filter("uuid = ?", puid)
 		} else {
 			continue
 		}
 		if hasColumn(db, zipValue, "deleted_at") {
-			currentZipValue = currentZipValue.Where("deleted_at IS NULL")
+			currentZipValue = currentZipValue.Filter("deleted_at IS NULL")
 		}
-		_ = currentZipValue.Find(&zipRows).Error
+		_ = currentZipValue.All(&zipRows).Error
 		previousZipValue, _ := zw.Create(zipValue + ".json")
 		payload, _ := json.MarshalIndent(zipRows, "", "  ")
 		_, _ = previousZipValue.Write(payload)
@@ -1104,7 +1103,7 @@ func importProjectZip(currentActionRequest *actionRequest) {
 			if hasColumn(db, table, "deleted_at") {
 				zipRow["deleted_at"] = nil
 			}
-			_ = db.Table(table).Create(zipRow).Error
+			_ = db.From(table).Insert(zipRow).Error
 			imported++
 		}
 	}
@@ -1118,16 +1117,16 @@ func handleDeviceLibrary(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "GetSupportDeviceType":
 		libraryRows := make([]map[string]interface{}, 0)
-		libraryValue := db.Table("devices_support_list")
+		libraryValue := db.From("devices_support_list")
 		if hasColumn(db, "devices_support_list", "deleted_at") {
-			libraryValue = libraryValue.Where("deleted_at IS NULL")
+			libraryValue = libraryValue.Filter("deleted_at IS NULL")
 		}
-		_ = libraryValue.Order("id ASC").Find(&libraryRows).Error
+		_ = libraryValue.Sort("id ASC").All(&libraryRows).Error
 		// 原契约：{"list":[...]} 无 code/msg 包装
 		respondJSON(currentActionRequest.currentValue, http.StatusOK, map[string]interface{}{"list": libraryRows})
 	case "MonitorTree":
 		currentLibraryRows := make([]map[string]interface{}, 0)
-		_ = db.Table("monitor_list").Where("deleted_at IS NULL").Order("id ASC").Find(&currentLibraryRows).Error
+		_ = db.From("monitor_list").Filter("deleted_at IS NULL").Sort("id ASC").All(&currentLibraryRows).Error
 		respondOK(currentActionRequest.currentValue, buildMonitorTree(currentLibraryRows))
 	case "AddDeviceOrZone":
 		createTable(currentActionRequest, "monitor_list")
@@ -1150,7 +1149,7 @@ func handleDeviceLibrary(currentActionRequest *actionRequest) {
 		if hasColumn(db, "monitor_list", "updated_at") {
 			libraryRow["updated_at"] = time.Now()
 		}
-		if err := db.Table("monitor_list").Create(libraryRow).Error; err != nil {
+		if err := db.From("monitor_list").Insert(libraryRow).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -1159,11 +1158,11 @@ func handleDeviceLibrary(currentActionRequest *actionRequest) {
 		deleteTable(currentActionRequest, "monitor_list")
 	case "DelAllDevice":
 		currentLibraryValue := currentActionRequest.projectUUID()
-		previousLibraryValue := db.Table("monitor_list")
+		previousLibraryValue := db.From("monitor_list")
 		if currentLibraryValue != "" && hasColumn(db, "monitor_list", "project_uuid") {
-			previousLibraryValue = previousLibraryValue.Where("project_uuid = ?", currentLibraryValue)
+			previousLibraryValue = previousLibraryValue.Filter("project_uuid = ?", currentLibraryValue)
 		}
-		tx := previousLibraryValue.Update("deleted_at", time.Now())
+		tx := previousLibraryValue.Change("deleted_at", time.Now())
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"deleted": tx.RowsAffected})
 	case "Ping":
 		host := currentActionRequest.str("ip", "host", "address", "addr")
@@ -1190,7 +1189,7 @@ func handleDeviceLibrary(currentActionRequest *actionRequest) {
 			if uuid == "" || strings.Contains(libraryKey, uuid) || strings.Contains(nextLibraryValue.Device, uuid) {
 				devName := nextLibraryValue.Device
 				var drow map[string]interface{}
-				_ = currentActionRequest.db().Table("devices").Select("name").Where("uuid = ?", nextLibraryValue.Device).Take(&drow).Error
+				_ = currentActionRequest.db().From("devices").Columns("name").Filter("uuid = ?", nextLibraryValue.Device).One(&drow).Error
 				if len(drow) > 0 {
 					devName = fmt.Sprint(drow["name"])
 				}
@@ -1225,7 +1224,7 @@ func handleDeviceLibrary(currentActionRequest *actionRequest) {
 				cols := tableColumns(db, textValue)
 				for _, cand := range []string{"is_enable", "is_start", "enable", "status"} {
 					if _, ok := cols[cand]; ok {
-						_ = db.Table(textValue).Where("uuid = ?", uuid).Update(cand, enabled).Error
+						_ = db.From(textValue).Filter("uuid = ?", uuid).Change(cand, enabled).Error
 						break
 					}
 				}
@@ -1250,26 +1249,26 @@ func handleAlarm(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "GetCurrentAlarmList":
 		alarmRows := make([]map[string]interface{}, 0)
-		alarmValue := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
+		alarmValue := db.From("devices_alarm_list").Filter("deleted_at IS NULL")
 		if currentAlarmValue := currentActionRequest.projectUUID(); currentAlarmValue != "" && hasColumn(db, "devices_alarm_list", "project_uuid") {
-			alarmValue = alarmValue.Where("project_uuid = ?", currentAlarmValue)
+			alarmValue = alarmValue.Filter("project_uuid = ?", currentAlarmValue)
 		}
 		if currentActionRequest.str("status") != "" && hasColumn(db, "devices_alarm_list", "status") {
-			alarmValue = alarmValue.Where("status = ?", currentActionRequest.str("status"))
+			alarmValue = alarmValue.Filter("status = ?", currentActionRequest.str("status"))
 		}
-		_ = alarmValue.Order("created_at DESC").Limit(currentActionRequest.intVal(200, "page_size", "limit")).Find(&alarmRows).Error
+		_ = alarmValue.Sort("created_at DESC").LimitN(currentActionRequest.intVal(200, "page_size", "limit")).All(&alarmRows).Error
 		respondList(currentActionRequest.currentValue, alarmRows, int64(len(alarmRows)))
 	case "GetCurrentShieldAlarmList":
 		currentAlarmRows := make([]map[string]interface{}, 0)
-		previousAlarmValue := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
+		previousAlarmValue := db.From("devices_alarm_list").Filter("deleted_at IS NULL")
 		cols := tableColumns(db, "devices_alarm_list")
 		for _, textValue := range []string{"is_shield", "is_shielded", "shield"} {
 			if _, ok := cols[textValue]; ok {
-				previousAlarmValue = previousAlarmValue.Where(textValue + " = 1")
+				previousAlarmValue = previousAlarmValue.Filter(textValue + " = 1")
 				break
 			}
 		}
-		_ = previousAlarmValue.Order("created_at DESC").Limit(200).Find(&currentAlarmRows).Error
+		_ = previousAlarmValue.Sort("created_at DESC").LimitN(200).All(&currentAlarmRows).Error
 		respondList(currentActionRequest.currentValue, currentAlarmRows, int64(len(currentAlarmRows)))
 	case "AlarmOpt":
 		uuid := currentActionRequest.str("uuid", "alarm_uuid", "id")
@@ -1300,7 +1299,7 @@ func handleAlarm(currentActionRequest *actionRequest) {
 		if hasColumn(db, "devices_alarm_list", "updated_at") {
 			upd["updated_at"] = time.Now()
 		}
-		if err := db.Table("devices_alarm_list").Where("uuid = ? OR id = ?", uuid, uuid).Updates(upd).Error; err != nil {
+		if err := db.From("devices_alarm_list").Filter("uuid = ? OR id = ?", uuid, uuid).Modify(upd).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -1323,7 +1322,7 @@ func handleAlarmNotice(currentActionRequest *actionRequest) {
 	switch currentActionRequest.action {
 	case "GetAlarmNoticeParams":
 		alarmRow := map[string]interface{}{}
-		err := db.Table("alarm_notice").Where("deleted_at IS NULL").First(&alarmRow).Error
+		err := db.From("alarm_notice").Filter("deleted_at IS NULL").FirstOne(&alarmRow).Error
 		if err != nil {
 			if content, currentContent := os.ReadFile(filepath.Join("conf", "alarm_notice.json")); currentContent == nil {
 				_ = json.Unmarshal(content, &alarmRow)
@@ -1338,7 +1337,7 @@ func handleAlarmNotice(currentActionRequest *actionRequest) {
 			return
 		}
 		var cnt int64
-		db.Table("alarm_notice").Count(&cnt)
+		db.From("alarm_notice").Total(&cnt)
 		if cnt == 0 {
 			cr := sanitizeRow(currentActionRequest, "alarm_notice", currentActionRequest.requestParams, true)
 			if text, _ := cr["uuid"].(string); text == "" {
@@ -1350,14 +1349,14 @@ func handleAlarmNotice(currentActionRequest *actionRequest) {
 					cr["params"] = string(payload)
 				}
 			}
-			if err := db.Table("alarm_notice").Create(cr).Error; err != nil {
+			if err := db.From("alarm_notice").Insert(cr).Error; err != nil {
 				respondErr(currentActionRequest.currentValue, err.Error())
 				return
 			}
 			respondOK(currentActionRequest.currentValue, cr)
 			return
 		}
-		if err := db.Table("alarm_notice").Where("deleted_at IS NULL").Updates(currentAlarmRow).Error; err != nil {
+		if err := db.From("alarm_notice").Filter("deleted_at IS NULL").Modify(currentAlarmRow).Error; err != nil {
 			respondErr(currentActionRequest.currentValue, err.Error())
 			return
 		}
@@ -1376,7 +1375,7 @@ func handleAlarmNotice(currentActionRequest *actionRequest) {
 			return
 		}
 		noticeRecord := models.RuntimeLogEvent{Level: "info", Module: "alarm_notice", Message: "发送测试通知 channel=" + channel + " to=" + recipient, CreatedAt: time.Now()}
-		_ = db.Create(&noticeRecord).Error
+		_ = db.Insert(&noticeRecord).Error
 		respondOK(currentActionRequest.currentValue, map[string]interface{}{"queued": true, "channel": channel, "to": recipient})
 	default:
 		handleGenericAction(currentActionRequest)
@@ -1405,7 +1404,7 @@ func handleProtocolCRUD(currentActionRequest *actionRequest, table string) {
 
 // importProtocolData 处理协议点表批量导入（如 Fins ImportFinsData）。
 // 支持两种载荷：JSON 数组直接入库，或 CSV 文件（file/content 字段）经
-// readFinsImport 解析后再入库。依据：models.ImportFinsModelData 提供事务化
+// readFinsImport 解析后再入库。依据：模型层 ImportFinsModelData 提供事务化
 // 整表覆盖写入与失效实时数据清理。
 func importProtocolData(currentActionRequest *actionRequest, table string) {
 	if table != "fins_devices_data_model" {
@@ -1446,7 +1445,7 @@ func importProtocolData(currentActionRequest *actionRequest, table string) {
 		}
 	}
 
-	if err := models.ImportFinsModelData(muid, finsDevicesDataModelList); err != nil {
+	if err := service.ImportFinsModelData(muid, finsDevicesDataModelList); err != nil {
 		respondErr(currentActionRequest.currentValue, err.Error())
 		return
 	}

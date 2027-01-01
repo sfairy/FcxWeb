@@ -1,0 +1,45 @@
+{
+  "route": "/Reporting/ReportTempleteContent/1",
+  "url": "http://demo.ismctl.cn:8081/#/Reporting/ReportTempleteContent/1",
+  "title": "ISM 组态监控软件 | 报表模板内容修改",
+  "capturedAt": "2027-01-01T10:41:37.741Z",
+  "page": {
+    "visibleText": "保存重新加载返回\n注意: 模板变量中不能出现'.'字符,变量首字母不能以数字开头.如果有请修改！",
+    "controls": {
+      "buttons": [
+        "保存",
+        "重新加载",
+        "返回"
+      ],
+      "inputs": [],
+      "labels": [],
+      "tableHeaders": [],
+      "tabs": [],
+      "selects": [],
+      "emptyText": []
+    },
+    "keyDomClasses": [
+      "tabs-view-content side fixed",
+      "ant-card ant-card-bordered",
+      "ant-card-body",
+      "ant-row",
+      "ant-col ant-col-8",
+      "ant-btn ant-btn-primary",
+      "anticon anticon-save",
+      "ant-btn ant-btn-default",
+      "anticon anticon-reload",
+      "anticon anticon-backward",
+      "ant-col ant-col-12",
+      "ant-alert ant-alert-info",
+      "anticon anticon-info-circle ant-alert-icon",
+      "ant-alert-message",
+      "ant-alert-description",
+      "hello"
+    ],
+    "styleTokens": {
+      "body": "rgb(31, 41, 51) | rgb(255, 255, 255) | 14px | 0px | 900px",
+      ".ant-btn-primary": "rgb(255, 255, 255) | rgb(19, 194, 194) | 14px | 4px | 32px",
+      ".ant-card": "rgba(0, 0, 0, 0.65) | rgb(255, 255, 255) | 14px | 0px | 661px"
+    }
+  }
+}

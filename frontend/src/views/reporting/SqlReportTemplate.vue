@@ -110,7 +110,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -128,7 +128,7 @@ const codeEditor = CommonEditorComponent;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_AddForm = __ref(null);
 const __form_ref_EditForm = __ref(null);
 const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
@@ -150,17 +150,17 @@ const dataSource = __ref(undefined);
 const SelectDevice = __ref(undefined);
 const deviceTreeData = __ref(undefined);
 function changeCodeTextarea(itemValue) {
-  __vm.codePopUpValue = itemValue;
+  sfcVm.codePopUpValue = itemValue;
 }
 function localUpgradeCharge(fileValue) {
-  if (__vm.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (sfcVm.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
-    responseValue.Code == 0 ? __message.success("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.importSuccess")) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __vm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __vm.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? __message.success("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.importSuccess")) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + sfcVm.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else fileValue.file.status;
-  __vm.messageShowLoad = false;
+  sfcVm.messageShowLoad = false;
 }
 function ExportReport(uuidValue) {
-  var componentInstance = __vm,
+  var componentInstance = sfcVm,
     uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
@@ -191,9 +191,9 @@ function ExportReport(uuidValue) {
   });
 }
 function SQLAddTemplateAction() {
-  var componentInstanceSecondary = __vm,
-    componentInstanceTertiary = __vm;
-  __vm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  var componentInstanceSecondary = sfcVm,
+    componentInstanceTertiary = sfcVm;
+  sfcVm.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
         Name: componentInstanceSecondary.AddForm.getFieldValue("Name"),
@@ -206,9 +206,9 @@ function SQLAddTemplateAction() {
   });
 }
 function EditSQLTemplateAction() {
-  var componentInstanceQuaternary = __vm,
-    componentInstanceQuinary = __vm;
-  __vm.EditForm.validateFields(function (entryValue?: DynamicValue) {
+  var componentInstanceQuaternary = sfcVm,
+    componentInstanceQuinary = sfcVm;
+  sfcVm.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecordSecondary: Record<string, DynamicValue> = {
         uuid: componentInstanceQuinary.editUuid,
@@ -224,11 +224,11 @@ function EditSQLTemplateAction() {
   });
 }
 function goToEdit(uuidValueSecondary) {
-  __vm.editUuid = uuidValueSecondary.Uuid;
-  __vm.textAreValue = uuidValueSecondary.Describe;
-  var componentInstanceSenary = __vm;
-  __vm.editVisible = true;
-  __message.loading(__vm.$t("monitor.loading"), 0.5);
+  sfcVm.editUuid = uuidValueSecondary.Uuid;
+  sfcVm.textAreValue = uuidValueSecondary.Describe;
+  var componentInstanceSenary = sfcVm;
+  sfcVm.editVisible = true;
+  __message.loading(sfcVm.$t("monitor.loading"), 0.5);
   setTimeout(function () {
     componentInstanceSenary.EditForm.setFieldsValue({
       Name: uuidValueSecondary.Name,
@@ -237,12 +237,12 @@ function goToEdit(uuidValueSecondary) {
   }, 200);
 }
 function goToEditSql(uuidValueTertiary) {
-  __vm.editUuid = uuidValueTertiary.Uuid;
-  __vm.codePopUpValue = uuidValueTertiary.SqlScript;
-  __vm.sqlVisible = true;
+  sfcVm.editUuid = uuidValueTertiary.Uuid;
+  sfcVm.codePopUpValue = uuidValueTertiary.SqlScript;
+  sfcVm.sqlVisible = true;
 }
 function DelSQLTemplateAction(dataValue) {
-  var componentInstanceSeptenary = __vm,
+  var componentInstanceSeptenary = sfcVm,
     uuidRecordTertiary: Record<string, DynamicValue> = {
       Uuid: dataValue
     };
@@ -251,9 +251,9 @@ function DelSQLTemplateAction(dataValue) {
   });
 }
 function GetSQLReportTemplates() {
-  var componentInstanceOctonary = __vm;
+  var componentInstanceOctonary = sfcVm;
   componentInstanceOctonary.loading = true;
-  __vm.dataSource = [];
+  sfcVm.dataSource = [];
   sqlReportApi.getSQLReportTemplete().then(function (responseQuinary?: DynamicValue) {
     componentInstanceOctonary.loading = false;
     responseQuinary.data.code == 0 && (null == responseQuinary.data.list ? componentInstanceOctonary.dataSource = [] : componentInstanceOctonary.dataSource = responseQuinary.data.list);
@@ -262,11 +262,11 @@ function GetSQLReportTemplates() {
   });
 }
 function EditSQLTemplateQuery() {
-  var componentInstanceNonary = __vm,
+  var componentInstanceNonary = sfcVm,
     uuidRecordQuaternary: Record<string, DynamicValue> = {
       uuid: componentInstanceNonary.editUuid,
       data: {
-        SqlScript: __vm.codePopUpValue
+        SqlScript: sfcVm.codePopUpValue
       }
     };
   sqlReportApi.editSQLReportTemplete(uuidRecordQuaternary).then(function (responseSenary?: DynamicValue) {
@@ -326,7 +326,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -395,7 +395,7 @@ dataSource.value = [];
 SelectDevice.value = [];
 deviceTreeData.value = [];
 __onMounted(function () {
-  __vm.GetSQLReportTemplates();
+  sfcVm.GetSQLReportTemplates();
 });
 __onActivated(function () {
 
@@ -403,5 +403,5 @@ __onActivated(function () {
 (() => {
 
 })();
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/reporting/SqlReportTemplate.css"></style>

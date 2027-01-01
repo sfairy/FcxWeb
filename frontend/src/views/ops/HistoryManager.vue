@@ -173,7 +173,7 @@
 import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
 import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createVuexCompatible as __createVuexCompatible } from "@/stores/vuex-compat";
+import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
 import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
@@ -184,7 +184,7 @@ function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const pa
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createVuexCompatible();
+const __vuex = __createPiniaCompat();
 const __form_ref_form = __ref(null);
 const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const messageShowLoad = __ref(undefined);
@@ -196,11 +196,11 @@ const ChickHouse = __ref(undefined);
 const Influxdb = __ref(undefined);
 const pg = __ref(undefined);
 function chargeDb(fieldValue) {
-  __vm.DbType = fieldValue;
+  sfcVm.DbType = fieldValue;
 }
 function GetDbConfig() {
-  var componentInstance = __vm;
-  __vm.messageShowLoad = true;
+  var componentInstance = sfcVm;
+  sfcVm.messageShowLoad = true;
   systemApi.getSystemHistoryConfig({}).then(function (response?: DynamicValue) {
     componentInstance.messageShowLoad = false;
     componentInstance.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
@@ -232,7 +232,7 @@ function GetDbConfig() {
   });
 }
 function SetDbConfig() {
-  var componentInstanceSecondary = __vm,
+  var componentInstanceSecondary = sfcVm,
     historyRecordDbTypeRecord: Record<string, DynamicValue> = {
       HistoryRecordDbType: componentInstanceSecondary.DbType,
       PartitionType: componentInstanceSecondary.PartitionType,
@@ -259,7 +259,7 @@ function SetDbConfig() {
       PGUser: componentInstanceSecondary.pg.PGUser,
       PGPassWord: componentInstanceSecondary.pg.PGPassWord
     };
-  __vm.Configuring = true;
+  sfcVm.Configuring = true;
   systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (responseSecondary?: DynamicValue) {
     responseSecondary.data.code == 0 ? __message.success(componentInstanceSecondary.$t("DbBack.ConfigureSuccess")) : -3 == responseSecondary.data.code ? __message.error(componentInstanceSecondary.$t("DbBack.DbConnectError")) : __message.error(componentInstanceSecondary.$t("DbBack.ConfigureFailed"));
   }).finally(function () {
@@ -291,7 +291,7 @@ const __state: Record<string, DynamicValue> = {
 const __refsList: Record<string, DynamicValue> = {};
 const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
 const __i18nProxy: DynamicValue = { get locale() {return __locale.value;}, set locale(v: DynamicValue) {__locale.value = v;}, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
-const __vm: DynamicValue = new Proxy(__state, {
+const sfcVm: DynamicValue = new Proxy(__state, {
   get(target, key) {
     if (typeof key !== "string") return undefined;
     if (key in target) return target[key];
@@ -351,7 +351,7 @@ pg.value = {
   PGPassWord: ""
 };
 __onMounted(function () {
-  __vm.GetDbConfig();
+  sfcVm.GetDbConfig();
 });
-defineExpose(__vm);</script>
+defineExpose(sfcVm);</script>
 <style src="@/styles/views/ops/HistoryManager.css"></style>
