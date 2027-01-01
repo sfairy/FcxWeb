@@ -13,8 +13,8 @@ const menuPaths = uiRoutes.map((r) => r.path).filter(Boolean)
 const extraPaths = ["/login", "/license", "/403", "/404"]
 const allPaths = Array.from(new Set([...menuPaths, ...extraPaths]))
 
-const zhText = fs.readFileSync(path.join(__dirname, "../src/locales/Zh.js"), "utf8")
-const enText = fs.readFileSync(path.join(__dirname, "../src/locales/En.js"), "utf8")
+const zhText = fs.readFileSync(path.join(__dirname, "../src/locales/Zh.ts"), "utf8")
+const enText = fs.readFileSync(path.join(__dirname, "../src/locales/En.ts"), "utf8")
 function topNamespaces(text) {
   const start = text.indexOf("{")
   const end = text.lastIndexOf("}")

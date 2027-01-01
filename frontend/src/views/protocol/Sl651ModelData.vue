@@ -114,12 +114,14 @@
                             </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as sl651Api from "@/api/services/Sl651Api";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var entityRecord = {
+var entityRecord: Record<string, any> = {
   name: "",
   identifier: "",
   dataBytes: 2,
@@ -135,9 +137,9 @@ var entityRecord = {
   RecordDataCharge: "",
   Description: ""
 };
-export default {
+export default defineLooseComponent({
   name: "SL651Data",
-  data: function () {
+  data: function(this: any) {
     return {
       tableRows: [],
       loading: false,
@@ -151,7 +153,7 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("sl651.name"),
         dataIndex: "name"
@@ -174,26 +176,26 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.resize();
     window.addEventListener("resize", this.resize);
     this.load();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     window.removeEventListener("resize", this.resize);
   },
   methods: {
-    numberText: function (fieldValue) {
+    numberText: function(this: any, fieldValue?: any) {
       return null == fieldValue ? "-" : String(fieldValue);
     },
-    resize: function () {
+    resize: function(this: any) {
       this.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651DataList({
@@ -219,7 +221,7 @@ export default {
         }, resolveValue, null, [[1, 9, 13, 16]]);
       }))();
     },
-    open: function (alarmValue) {
+    open: function(this: any, alarmValue?: any) {
       this.editing = Boolean(alarmValue);
       this.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
       this.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
@@ -227,14 +229,14 @@ export default {
       this.form.identifier = String(this.form.identifier || "").toUpperCase();
       this.visible = true;
     },
-    close: function () {
+    close: function(this: any) {
       this.visible = false;
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValue, currentValueSecondary, currentValueTertiary, currentValueQuaternary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValue: any, currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if ((currentValue = componentInstanceSecondary.form).name && /^[0-9A-Fa-f]{2}$/.test(currentValue.identifier)) {
@@ -291,11 +293,11 @@ export default {
         }, resolveValueSecondary, null, [[5, 27, 30, 33]]);
       }))();
     },
-    remove: function (itemValue) {
+    remove: function(this: any, itemValue?: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, sl651Api.delSL651Data({
@@ -323,11 +325,10 @@ export default {
         }, resolveValueTertiary, null, [[0, 12]]);
       }))();
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/SL651Model");
     }
   }
-};</script>
-<style>
-.operator[data-v-5a29ff42]{margin-bottom:16px}.full[data-v-5a29ff42]{width:100%}.footer[data-v-5a29ff42]{position:absolute;bottom:0;width:100%;padding:12px 16px;text-align:right}.save[data-v-5a29ff42]{margin-right:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/Sl651ModelData.css"></style>

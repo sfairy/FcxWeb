@@ -95,11 +95,13 @@
                                     </a-card>
 </template>
 
-<script>import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as userAuthApi from "@/api/services/UserAuthApi";
+export default defineLooseComponent({
   name: "UserAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -184,83 +186,83 @@ export default {
       }]
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.SystemUserList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.SystemUserList();
     this._hasBeenActivated = true;
   },
   methods: {
-    resetLoading: function () {
+    resetLoading: function(this: any) {
       this.messageShowLoad = false;
       this.refIconLoading = false;
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.SystemUserList();
     },
-    SystemUserList: function () {
+    SystemUserList: function(this: any) {
       var componentInstance = this;
       componentInstance.UserList = [];
       this.messageShowLoad = true;
-      userAuthApi.systemUserList().then(function (response) {
+      userAuthApi.systemUserList().then(function(this: any, response?: any) {
         response.data.code == 0 && (componentInstance.UserList = response.data.List);
-      }).finally(function (fieldValueSecondary) {
+      }).finally(function(this: any) {
         componentInstance.resetLoading();
       });
     },
-    UserAdd: function () {
+    UserAdd: function(this: any) {
       this.$router.push("/Setting/UserAdd");
     },
-    UserDel: function (recordItem) {
+    UserDel: function(this: any, recordItem?: any) {
       var componentInstanceSecondary = this,
-        entityRecord = {
+        entityRecord: Record<string, any> = {
           id: recordItem.ID,
           Name: recordItem.name
         };
       componentInstanceSecondary.messageShowLoad = true;
-      userAuthApi.systemUserDel(entityRecord).then(function (responseSecondary) {
+      userAuthApi.systemUserDel(entityRecord).then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code == 200 && componentInstanceSecondary.SystemUserList();
-      }).finally(function (itemValue) {
+      }).finally(function(this: any) {
         componentInstanceSecondary.resetLoading();
       });
     },
-    bindDevice: function (currentValue) {
+    bindDevice: function(this: any, currentValue?: any) {
       this.bindingUser = currentValue;
       this.bindingPlatform = "windows";
       this.platformVisible = true;
     },
-    confirmBindDevice: function () {
+    confirmBindDevice: function(this: any) {
       var componentInstanceTertiary = this;
       componentInstanceTertiary.bindingUser && (componentInstanceTertiary.platformVisible = false, componentInstanceTertiary.messageShowLoad = true, userAuthApi.systemUserDeviceBinding({
         Uuid: componentInstanceTertiary.bindingUser.uuid,
         Enabled: true,
         Platform: componentInstanceTertiary.bindingPlatform
-      }).then(function (responseTertiary) {
+      }).then(function(this: any, responseTertiary?: any) {
         if (responseTertiary.data.code == 200) {
           componentInstanceTertiary.downloadInstaller(responseTertiary.data.installer, responseTertiary.data.filename);
           var selectedValue = "android" === componentInstanceTertiary.bindingPlatform || "ios" === componentInstanceTertiary.bindingPlatform;
           componentInstanceTertiary.$message.success(selectedValue ? "移动证书包已下载，请在 App 登录页导入" : "安装包已下载，请在目标电脑运行");
           componentInstanceTertiary.SystemUserList();
         } else componentInstanceTertiary.$message.error(responseTertiary.data.msg || "证书生成失败");
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceTertiary.resetLoading();
       }));
     },
-    unbindDevice: function (recordData) {
+    unbindDevice: function(this: any, recordData?: any) {
       var componentInstanceQuaternary = this;
       componentInstanceQuaternary.messageShowLoad = true;
       userAuthApi.systemUserDeviceBinding({
         Uuid: recordData.uuid,
         Enabled: false
-      }).then(function (responseQuaternary) {
+      }).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 ? (componentInstanceQuaternary.$message.success("设备绑定已解除"), componentInstanceQuaternary.SystemUserList()) : componentInstanceQuaternary.$message.error(responseQuaternary.data.msg || "解绑失败");
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceQuaternary.resetLoading();
       });
     },
-    downloadInstaller: function (fieldValue, entryValue) {
+    downloadInstaller: function(this: any, fieldValue?: any, entryValue?: any) {
       for (var atobValue = window.atob(fieldValue), uint8ArrayInstance = new Uint8Array(atobValue.length), numericValue = 0; numericValue < atobValue.length; numericValue++) uint8ArrayInstance[numericValue] = atobValue.charCodeAt(numericValue);
       var blobInstance = new Blob([uint8ArrayInstance], {
           type: "application/octet-stream"
@@ -275,7 +277,6 @@ export default {
       window.URL.revokeObjectURL(createObjectURLValue);
     }
   }
-};</script>
-<style>
-.week-mode[data-v-7188c005]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-7188c005]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-7188c005]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-7188c005]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-7188c005]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-7188c005],.ant-select-dropdown-menu[data-v-7188c005],.ant-select-tree[data-v-7188c005]{-ms-overflow-style:none}.ant-cascader-menu[data-v-7188c005]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-7188c005]::-webkit-scrollbar,.ant-select-tree[data-v-7188c005]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-7188c005]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-7188c005]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-7188c005]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-7188c005]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-7188c005]::-webkit-scrollbar-track,.ant-select-tree[data-v-7188c005]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-7188c005]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-7188c005]::-webkit-scrollbar-button,.ant-select-tree[data-v-7188c005]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-7188c005]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-7188c005]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-7188c005]{pointer-events:none}#nprogress .bar[data-v-7188c005]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-7188c005]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-7188c005]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-7188c005]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-7188c005 .4s linear infinite;animation:nprogress-spinner-7188c005 .4s linear infinite}.nprogress-custom-parent[data-v-7188c005]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-7188c005],.nprogress-custom-parent #nprogress .spinner[data-v-7188c005]{position:absolute}@-webkit-keyframes nprogress-spinner-7188c005{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-7188c005{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.operator[data-v-7188c005]{margin-bottom:18px}.platform-hint[data-v-7188c005]{margin-top:16px;color:rgba(0,0,0,.65)}.user-actions[data-v-7188c005]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:2px 4px;min-width:190px;white-space:nowrap}.user-actions .ant-btn[data-v-7188c005]{padding:0 3px;height:28px}.user-actions .danger-action[data-v-7188c005]{color:#eb2f96}[data-v-7188c005] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-7188c005] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-7188c005] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/system/UserAdd.css"></style>

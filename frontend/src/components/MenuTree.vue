@@ -16,13 +16,17 @@
   </span>
 </template>
 
-<script>import uiRoutes from "@/config/UiRoutes.json";
-import menuTitles from "@/config/MenuTitles.json";
-const PATH_BY_NAME = {};
-uiRoutes.forEach(menuPathEntry => {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import uiRoutes from "@/config/UiRoutes.json";
+import menuTitlesJson from "@/config/MenuTitles.json";
+const menuTitles: Record<string, any> = menuTitlesJson as Record<string, any>;
+const PATH_BY_NAME: any = {};
+uiRoutes.forEach((menuPathEntry?: any) => {
   PATH_BY_NAME[menuPathEntry.router] = menuPathEntry.path;
 });
-export default {
+export default defineLooseComponent({
   name: "MenuTree",
   props: {
     nodes: {
@@ -36,16 +40,16 @@ export default {
   },
   computed: {
     visibleNodes() {
-      return (this.nodes || []).map(menuNode => this.normalize(menuNode)).filter(menuNodeSecondary => menuNodeSecondary && menuNodeSecondary.title !== "root" && menuNodeSecondary.key !== "root");
+      return (this.nodes || []).map((menuNode?: any) => this.normalize(menuNode)).filter((menuNodeSecondary?: any) => menuNodeSecondary && menuNodeSecondary.title !== "root" && menuNodeSecondary.key !== "root");
     }
   },
   methods: {
-    normalize(menuNodeTertiary, parentPath) {
+    normalize(menuNodeTertiary?: any, parentPath?: any) {
       const base = parentPath || this.parentPath;
       const entityName = menuNodeTertiary.router || menuNodeTertiary.key || menuNodeTertiary.name;
       if (!entityName) return null;
       const path = menuNodeTertiary.path || PATH_BY_NAME[entityName] || (base + "/" + entityName).replace(/\/+/g, "/");
-      const children = (menuNodeTertiary.children || []).map(childNode => this.normalize(childNode, path)).filter(Boolean);
+      const children = (menuNodeTertiary.children || []).map((childNode?: any) => this.normalize(childNode, path)).filter(Boolean);
       // 只保留存在页面组件的路由项；目录项（如 root）递归其子项
       if (!PATH_BY_NAME[entityName] && entityName !== "root" && children.length === 0) return null;
       return {
@@ -57,4 +61,5 @@ export default {
       };
     }
   }
-};</script>
+});
+</script>

@@ -431,18 +431,19 @@
                                                                                                                                                   </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
 import * as scriptApi from "@/api/services/ScriptApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-function resolveValue(fieldValueSecondary) {
-  return aResult.apply(this, arguments);
+function resolveValue(this: any, fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResult.apply(this, arguments as any);
 }
-function aResult() {
-  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(itemValue) {
-    return regeneratorRuntime.a().wrap(function (prevValue) {
+var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any, itemValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.abrupt("return", request.request(routes.GETALARMNOTICEPAMAMS, request.httpMethods.POST, itemValue));
@@ -451,14 +452,12 @@ function aResult() {
           return prevValue.stop();
       }
     }, resolveValueQuaternary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueSecondary(this: any, currentValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultSecondary.apply(this, arguments as any);
 }
-function resolveValueSecondary(currentValue) {
-  return aResultSecondary.apply(this, arguments);
-}
-function aResultSecondary() {
-  return (aResultSecondary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(fieldValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorState) {
+var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any, fieldValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.abrupt("return", request.request(routes.UPDATEALARMNOTICEPAMAMS, request.httpMethods.POST, fieldValue));
@@ -467,14 +466,12 @@ function aResultSecondary() {
           return iteratorState.stop();
       }
     }, resolveValueQuinary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueTertiary(this: any, entryValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultTertiary.apply(this, arguments as any);
 }
-function resolveValueTertiary(entryValue) {
-  return aResultTertiary.apply(this, arguments);
-}
-function aResultTertiary() {
-  return (aResultTertiary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(dataValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any, dataValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.abrupt("return", request.request(routes.TESTESEND, request.httpMethods.POST, dataValue));
@@ -483,11 +480,10 @@ function aResultTertiary() {
           return iteratorStateSecondary.stop();
       }
     }, resolveValueSenary);
-  }))).apply(this, arguments);
-}
-export default {
+  }));
+export default defineLooseComponent({
   name: "AlarmTips",
-  data: function () {
+  data: function(this: any) {
     return {
       labelCol: {
         span: 2
@@ -537,7 +533,7 @@ export default {
     AddDingTalk: "add",
     DelDingTalk: "delete"
   },
-  created: function () {
+  created: function(this: any) {
     if (this.tabKey == 1) {
       var cachedValue = localStorage.getItem("Speech");
       if ("null" == cachedValue || null == cachedValue || "" == cachedValue) {
@@ -549,38 +545,38 @@ export default {
         this.WEBSpeechSpeed = parsedData.speed;
       }
     }
-    var cachedValueSecondary = localStorage.getItem("AlarmWindow");
+    var cachedValueSecondary: any = localStorage.getItem("AlarmWindow");
     "null" == cachedValueSecondary || null == cachedValueSecondary || "" == cachedValueSecondary ? (this.AlarmWindowsEnable = true, this.AlarmWindowsAutoClose = true) : (cachedValueSecondary = JSON.parse(cachedValueSecondary), this.AlarmWindowsEnable = cachedValueSecondary.enable, this.showWindowsAlarmItems = cachedValueSecondary.Level, this.AlarmWindowsAutoClose = cachedValueSecondary.isClose);
   },
   methods: {
-    DelDingTalk: function (optionValue) {
+    DelDingTalk: function(this: any, optionValue?: any) {
       this.DingTalkList.splice(optionValue, 1);
     },
-    AddDingTalk: function () {
-      this.DingTalkList instanceof Array == 0 && (this.DingTalkList = []);
+    AddDingTalk: function(this: any) {
+      !(this.DingTalkList instanceof Array) && (this.DingTalkList = []);
       this.DingTalkList.push({
         IsEnable: true,
         Webhook: "",
         Secret: ""
       });
     },
-    GetScriptList: function () {
+    GetScriptList: function(this: any) {
       var componentInstance = this;
       this.scriptList = [];
-      scriptApi.getScriptList().then(function (response) {
+      scriptApi.getScriptList().then(function(this: any, response?: any) {
         response.data.code == 200 && (componentInstance.scriptList = response.data.list || []);
       });
     },
-    GetAlarmNotice: function (inputValue) {
+    GetAlarmNotice: function(this: any, inputValue?: any) {
       var componentInstanceSecondary = this;
       componentInstanceSecondary.dataSource = [];
-      var entityRecord = {
+      var entityRecord: Record<string, any> = {
         type: inputValue
       };
       this.messageShowLoad = true;
-      resolveValue(entityRecord).then(function (responseSecondary) {
+      resolveValue(entityRecord).then(function(this: any, responseSecondary?: any) {
         if (responseSecondary.data.code == 0) {
-          var resultRecord = {};
+          var resultRecord: any = {};
           try {
             resultRecord = JSON.parse(responseSecondary.data.list.AlarmNoticeParams);
             "Mail" == inputValue ? componentInstanceSecondary.EmailForm.setFieldsValue({
@@ -617,33 +613,33 @@ export default {
             }), componentInstanceSecondary.showAlarmVoiceItems = resultRecord.SendAlarmLevel) : "Script" == inputValue && (componentInstanceSecondary.ScriptForm.setFieldsValue({
               ScriptNoticeEnable: resultRecord.IsEnable
             }), componentInstanceSecondary.ScriptNoticeList = resultRecord.ScriptList || [], componentInstanceSecondary.showScriptAlarmItems = resultRecord.SendAlarmLevel || [], componentInstanceSecondary.ScriptSendOnAlarm = false !== resultRecord.SendOnAlarm, componentInstanceSecondary.ScriptSendOnClear = true === resultRecord.SendOnClear);
-          } catch (localValue) {}
+          } catch (localValue: any) {}
         }
         componentInstanceSecondary.messageShowLoad = false;
-      }).catch(function (resultValue) {
+      }).catch(function(this: any, resultValue?: any) {
         componentInstanceSecondary.messageShowLoad = false;
         componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
       });
     },
-    UpdateAlarmNotice: function (selectedValue) {
+    UpdateAlarmNotice: function(this: any, selectedValue?: any) {
       var componentInstanceTertiary = this,
         componentInstanceQuaternary = this,
-        handleAction = function (cellValue) {
-          var requestRecord = {
+        handleAction = function(this: any, cellValue?: any) {
+          var requestRecord: Record<string, any> = {
             type: selectedValue,
             params: JSON.stringify(cellValue)
           };
           componentInstanceQuaternary.messageShowLoad = true;
-          resolveValueSecondary(requestRecord).then(function (responseTertiary) {
+          resolveValueSecondary(requestRecord).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 0 ? componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("AlarmTips.SaveSuccess")) : componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("AlarmTips.SaveFailed"));
             componentInstanceQuaternary.messageShowLoad = false;
-          }).catch(function (rowValue) {
+          }).catch(function(this: any, rowValue?: any) {
             componentInstanceQuaternary.messageShowLoad = false;
             componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
           });
         };
       if ("Mail" == selectedValue) {
-        var handleActionSecondary = function () {
+        var handleActionSecondary = function(this: any) {
           return {
             IsEnable: componentInstanceTertiary.EmailForm.getFieldValue("MailEnable"),
             MailServerIP: componentInstanceTertiary.EmailForm.getFieldValue("MailServerIP") || "",
@@ -657,12 +653,12 @@ export default {
             MailSendSubject: componentInstanceTertiary.EmailForm.getFieldValue("MailSendSubject") || ""
           };
         };
-        return this.EmailForm.getFieldValue("MailEnable") ? void this.EmailForm.validateFields(function (payloadValue) {
+        return this.EmailForm.getFieldValue("MailEnable") ? void this.EmailForm.validateFields(function(this: any, payloadValue?: any) {
           payloadValue || handleAction(handleActionSecondary());
         }) : void handleAction(handleActionSecondary());
       }
       if ("weChat" == selectedValue) {
-        var handleActionTertiary = function () {
+        var handleActionTertiary = function(this: any) {
           return {
             IsEnable: componentInstanceTertiary.weChatForm.getFieldValue("WeChatEnable"),
             EnterpriseID: componentInstanceTertiary.weChatForm.getFieldValue("EnterpriseID") || "",
@@ -670,12 +666,12 @@ export default {
             Secret: componentInstanceTertiary.weChatForm.getFieldValue("Secret") || ""
           };
         };
-        return this.weChatForm.getFieldValue("WeChatEnable") ? void this.weChatForm.validateFields(function (fieldValueTertiary) {
+        return this.weChatForm.getFieldValue("WeChatEnable") ? void this.weChatForm.validateFields(function(this: any, fieldValueTertiary?: any) {
           fieldValueTertiary || handleAction(handleActionTertiary());
         }) : void handleAction(handleActionTertiary());
       }
       if ("Phone" == selectedValue) {
-        var handleActionQuaternary = function () {
+        var handleActionQuaternary = function(this: any) {
           return {
             IsEnable: componentInstanceTertiary.PhoneForm.getFieldValue("PhoneNoticeEnable"),
             SmsType: parseInt(componentInstanceTertiary.PhoneForm.getFieldValue("SmsType")) ? parseInt(componentInstanceTertiary.PhoneForm.getFieldValue("SmsType")) : 1,
@@ -690,13 +686,13 @@ export default {
             EveryDayCount: parseInt(componentInstanceTertiary.PhoneForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstanceTertiary.PhoneForm.getFieldValue("EveryDayCount")) : 10
           };
         };
-        return this.PhoneForm.getFieldValue("PhoneNoticeEnable") ? void this.PhoneForm.validateFields(function (fieldValueQuaternary) {
+        return this.PhoneForm.getFieldValue("PhoneNoticeEnable") ? void this.PhoneForm.validateFields(function(this: any, fieldValueQuaternary?: any) {
           fieldValueQuaternary || handleAction(handleActionQuaternary());
         }) : void handleAction(handleActionQuaternary());
       }
       if ("dingTalk" != selectedValue) {
         if ("IhiyiVoice" == selectedValue) {
-          var handleActionQuinary = function () {
+          var handleActionQuinary = function(this: any) {
             return {
               IsEnable: componentInstanceTertiary.VoiceForm.getFieldValue("PhoneNoticeEnable"),
               VoiceType: parseInt(componentInstanceTertiary.VoiceForm.getFieldValue("SmsType")) ? parseInt(componentInstanceTertiary.VoiceForm.getFieldValue("SmsType")) : 1,
@@ -710,11 +706,11 @@ export default {
               EveryDayCount: parseInt(componentInstanceTertiary.VoiceForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstanceTertiary.VoiceForm.getFieldValue("EveryDayCount")) : 10
             };
           };
-          return this.VoiceForm.getFieldValue("PhoneNoticeEnable") ? void this.VoiceForm.validateFields(function (fieldValueQuinary) {
+          return this.VoiceForm.getFieldValue("PhoneNoticeEnable") ? void this.VoiceForm.validateFields(function(this: any, fieldValueQuinary?: any) {
             fieldValueQuinary || handleAction(handleActionQuinary());
           }) : void handleAction(handleActionQuinary());
         }
-        "Script" != selectedValue || this.ScriptForm.validateFields(function (fieldValueSenary) {
+        "Script" != selectedValue || this.ScriptForm.validateFields(function(this: any, fieldValueSenary?: any) {
           fieldValueSenary || handleAction({
             IsEnable: componentInstanceTertiary.ScriptForm.getFieldValue("ScriptNoticeEnable"),
             ScriptList: componentInstanceTertiary.ScriptNoticeList,
@@ -725,12 +721,12 @@ export default {
         });
       } else handleAction(this.DingTalkList);
     },
-    TestEmail: function () {
+    TestEmail: function(this: any) {
       var componentInstanceQuinary = this,
         componentInstanceSenary = this;
-      this.EmailForm.validateFields(function (fieldValueSeptenary) {
+      this.EmailForm.validateFields(function(this: any, fieldValueSeptenary?: any) {
         if (!fieldValueSeptenary) {
-          var resultRecordSecondary = {};
+          var resultRecordSecondary: any = {};
           resultRecordSecondary.IsEnable = componentInstanceQuinary.EmailForm.getFieldValue("MailEnable");
           resultRecordSecondary.MailServerIP = componentInstanceQuinary.EmailForm.getFieldValue("MailServerIP");
           resultRecordSecondary.MailServerPort = parseInt(componentInstanceQuinary.EmailForm.getFieldValue("MailServerPort"));
@@ -741,52 +737,52 @@ export default {
           resultRecordSecondary.TLS = componentInstanceQuinary.EmailForm.getFieldValue("TLS");
           resultRecordSecondary.MailSendUserName = componentInstanceQuinary.EmailForm.getFieldValue("MailSendUserName");
           resultRecordSecondary.MailSendSubject = componentInstanceQuinary.EmailForm.getFieldValue("MailSendSubject");
-          var requestRecordSecondary = {
+          var requestRecordSecondary: Record<string, any> = {
             type: "Mail",
             params: JSON.stringify(resultRecordSecondary)
           };
           componentInstanceQuinary.messageShowLoad = true;
-          resolveValueTertiary(requestRecordSecondary).then(function (responseQuaternary) {
+          resolveValueTertiary(requestRecordSecondary).then(function(this: any, responseQuaternary?: any) {
             responseQuaternary.data.code == 0 ? componentInstanceSenary.$message.success(componentInstanceSenary.$t("AlarmTips.Email.SendSuccess")) : componentInstanceSenary.$message.error(componentInstanceSenary.$t("AlarmTips.Email.SendFailed"));
             componentInstanceSenary.messageShowLoad = false;
-          }).catch(function (fieldValueOctonary) {
+          }).catch(function(this: any, fieldValueOctonary?: any) {
             componentInstanceSenary.messageShowLoad = false;
             componentInstanceSenary.$message.error(componentInstanceSenary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    TestWeChat: function () {
+    TestWeChat: function(this: any) {
       var componentInstanceSeptenary = this,
         componentInstanceOctonary = this;
-      this.weChatForm.validateFields(function (fieldValueNonary) {
+      this.weChatForm.validateFields(function(this: any, fieldValueNonary?: any) {
         if (!fieldValueNonary) {
-          var resultRecordTertiary = {};
+          var resultRecordTertiary: any = {};
           resultRecordTertiary.IsEnable = componentInstanceSeptenary.weChatForm.getFieldValue("WeChatEnable");
           resultRecordTertiary.EnterpriseID = componentInstanceSeptenary.weChatForm.getFieldValue("EnterpriseID");
           resultRecordTertiary.AgentId = parseInt(componentInstanceSeptenary.weChatForm.getFieldValue("AgentId"));
           resultRecordTertiary.Secret = componentInstanceSeptenary.weChatForm.getFieldValue("Secret");
-          var requestRecordTertiary = {
+          var requestRecordTertiary: Record<string, any> = {
             type: "weChat",
             params: JSON.stringify(resultRecordTertiary)
           };
           componentInstanceSeptenary.messageShowLoad = true;
-          resolveValueTertiary(requestRecordTertiary).then(function (responseQuinary) {
+          resolveValueTertiary(requestRecordTertiary).then(function(this: any, responseQuinary?: any) {
             responseQuinary.data.code == 0 ? componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("AlarmTips.Email.SendSuccess")) : -6 == responseQuinary.data.code ? componentInstanceOctonary.$message.error(responseQuinary.data.msg) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("AlarmTips.Email.SendFailed"));
             componentInstanceOctonary.messageShowLoad = false;
-          }).catch(function (fieldValueDenary) {
+          }).catch(function(this: any, fieldValueDenary?: any) {
             componentInstanceOctonary.messageShowLoad = false;
             componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    TestSms: function () {
+    TestSms: function(this: any) {
       var componentInstanceNonary = this,
         componentInstanceDenary = this;
-      this.PhoneForm.validateFields(function (fieldValueAuxiliary) {
+      this.PhoneForm.validateFields(function(this: any, fieldValueAuxiliary?: any) {
         if (!fieldValueAuxiliary) {
-          var resultRecordQuaternary = {};
+          var resultRecordQuaternary: any = {};
           resultRecordQuaternary.IsEnable = componentInstanceNonary.PhoneForm.getFieldValue("PhoneNoticeEnable");
           resultRecordQuaternary.SmsType = parseInt(componentInstanceNonary.PhoneForm.getFieldValue("SmsType"));
           resultRecordQuaternary.AliYunSms = {
@@ -798,47 +794,47 @@ export default {
           resultRecordQuaternary.SendAlarmLevel = componentInstanceNonary.showAlarmItems;
           resultRecordQuaternary.PhoneNumbers = componentInstanceNonary.PhoneForm.getFieldValue("SendPhoneNumbers");
           resultRecordQuaternary.EveryDayCount = parseInt(componentInstanceNonary.PhoneForm.getFieldValue("EveryDayCount"));
-          var requestRecordQuaternary = {
+          var requestRecordQuaternary: Record<string, any> = {
             type: "Phone",
             params: JSON.stringify(resultRecordQuaternary)
           };
           componentInstanceNonary.messageShowLoad = true;
-          resolveValueTertiary(requestRecordQuaternary).then(function (responseSenary) {
+          resolveValueTertiary(requestRecordQuaternary).then(function(this: any, responseSenary?: any) {
             responseSenary.data.code == 0 ? componentInstanceDenary.$message.success(componentInstanceDenary.$t("AlarmTips.Email.SendSuccess")) : -3 == responseSenary.data.code ? componentInstanceDenary.$message.error(responseSenary.data.msg) : componentInstanceDenary.$message.error(componentInstanceDenary.$t("AlarmTips.Email.SendFailed"));
             componentInstanceDenary.messageShowLoad = false;
-          }).catch(function (fieldValueAlternate) {
+          }).catch(function(this: any, fieldValueAlternate?: any) {
             componentInstanceDenary.messageShowLoad = false;
             componentInstanceDenary.$message.error(componentInstanceDenary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    TestDingTalk: function (fieldValueBackup) {
+    TestDingTalk: function(this: any, fieldValueBackup?: any) {
       var componentInstanceAuxiliary = this,
-        requestRecordQuinary = {
+        requestRecordQuinary: Record<string, any> = {
           type: "dingTalk",
           index: fieldValueBackup,
           params: JSON.stringify(this.DingTalkList)
         };
       this.messageShowLoad = true;
-      resolveValueTertiary(requestRecordQuinary).then(function (responseSeptenary) {
+      resolveValueTertiary(requestRecordQuinary).then(function(this: any, responseSeptenary?: any) {
         responseSeptenary.data.code == 0 ? componentInstanceAuxiliary.$message.success(componentInstanceAuxiliary.$t("AlarmTips.Email.SendSuccess")) : -2 == responseSeptenary.data.code ? componentInstanceAuxiliary.$message.error(responseSeptenary.data.msg) : -3 == responseSeptenary.data.code ? componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("AlarmTips.dingTalk.ParamError")) : componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("AlarmTips.Email.SendFailed"));
         componentInstanceAuxiliary.messageShowLoad = false;
-      }).catch(function (fieldValueCached) {
+      }).catch(function(this: any, fieldValueCached?: any) {
         componentInstanceAuxiliary.messageShowLoad = false;
         componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("loginPage.serverError"), 3);
       });
     },
-    saveSpeech: function () {
-      var enableRecord = {
+    saveSpeech: function(this: any) {
+      var enableRecord: Record<string, any> = {
         enable: this.WEBSpeechEnable,
         speed: this.WEBSpeechSpeed
       };
       localStorage.setItem("Speech", JSON.stringify(enableRecord));
       this.$message.success(this.$t("AlarmTips.SaveSuccess"));
     },
-    saveAlarmWindows: function () {
-      var enableRecordSecondary = {
+    saveAlarmWindows: function(this: any) {
+      var enableRecordSecondary: Record<string, any> = {
         enable: this.AlarmWindowsEnable,
         Level: this.showWindowsAlarmItems,
         isClose: this.AlarmWindowsAutoClose
@@ -846,7 +842,7 @@ export default {
       localStorage.setItem("AlarmWindow", JSON.stringify(enableRecordSecondary));
       this.$message.success(this.$t("AlarmTips.SaveSuccess"));
     },
-    callback: function (fieldValueCandidate) {
+    callback: function(this: any, fieldValueCandidate?: any) {
       if (this.tabKey = fieldValueCandidate, fieldValueCandidate == 1) {
         var cachedValueTertiary = localStorage.getItem("Speech");
         if ("null" == cachedValueTertiary || null == cachedValueTertiary || "" == cachedValueTertiary) {
@@ -859,12 +855,12 @@ export default {
         }
       } else fieldValueCandidate == 2 ? this.GetAlarmNotice("Mail") : fieldValueCandidate == 3 ? this.GetAlarmNotice("Phone") : fieldValueCandidate == 4 ? this.GetAlarmNotice("dingTalk") : fieldValueCandidate == 5 ? this.GetAlarmNotice("weChat") : fieldValueCandidate == 7 ? this.GetAlarmNotice("IhiyiVoice") : fieldValueCandidate == 8 && (this.GetScriptList(), this.GetAlarmNotice("Script"));
     },
-    TestVoice: function () {
+    TestVoice: function(this: any) {
       var componentInstanceAlternate = this,
         componentInstanceBackup = this;
-      this.VoiceForm.validateFields(function (fieldValueCaptured) {
+      this.VoiceForm.validateFields(function(this: any, fieldValueCaptured?: any) {
         if (!fieldValueCaptured) {
-          var resultRecordQuinary = {};
+          var resultRecordQuinary: any = {};
           resultRecordQuinary.IsEnable = componentInstanceAlternate.VoiceForm.getFieldValue("PhoneNoticeEnable");
           resultRecordQuinary.VoiceType = parseInt(componentInstanceAlternate.VoiceForm.getFieldValue("SmsType")) ? parseInt(componentInstanceAlternate.VoiceForm.getFieldValue("SmsType")) : 1;
           resultRecordQuinary.IhuyiVoice = {
@@ -875,15 +871,15 @@ export default {
           resultRecordQuinary.SendAlarmLevel = componentInstanceAlternate.showAlarmVoiceItems;
           resultRecordQuinary.PhoneNumbers = componentInstanceAlternate.VoiceForm.getFieldValue("SendPhoneNumbers");
           resultRecordQuinary.EveryDayCount = parseInt(componentInstanceAlternate.VoiceForm.getFieldValue("EveryDayCount")) ? parseInt(componentInstanceAlternate.VoiceForm.getFieldValue("EveryDayCount")) : 10;
-          var requestRecordSenary = {
+          var requestRecordSenary: Record<string, any> = {
             type: "IhiyiVoice",
             params: JSON.stringify(resultRecordQuinary)
           };
           componentInstanceAlternate.messageShowLoad = true;
-          resolveValueTertiary(requestRecordSenary).then(function (responseOctonary) {
+          resolveValueTertiary(requestRecordSenary).then(function(this: any, responseOctonary?: any) {
             responseOctonary.data.code == 0 ? componentInstanceBackup.$message.success(componentInstanceBackup.$t("AlarmTips.Email.SendSuccess")) : -3 == responseOctonary.data.code ? componentInstanceBackup.$message.error(responseOctonary.data.msg) : componentInstanceBackup.$message.error(componentInstanceBackup.$t("AlarmTips.Email.SendFailed"));
             componentInstanceBackup.messageShowLoad = false;
-          }).catch(function (fieldValueCombined) {
+          }).catch(function(this: any, fieldValueCombined?: any) {
             componentInstanceBackup.messageShowLoad = false;
             componentInstanceBackup.$message.error(componentInstanceBackup.$t("loginPage.serverError"), 3);
           });
@@ -891,7 +887,6 @@ export default {
       });
     }
   }
-};</script>
-<style>
-.ant-form-item[data-v-2ef31ba0]{margin-bottom:2px}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/AlarmTipsSetting.css"></style>

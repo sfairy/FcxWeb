@@ -101,17 +101,18 @@
                               </div>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-function resolveValue() {
-  return aResult.apply(this, arguments);
+function resolveValue(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResult.apply(this, arguments as any);
 }
-function aResult() {
-  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary() {
-    return regeneratorRuntime.a().wrap(function (prevValue) {
+var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.abrupt("return", request.request(routes.PLUGIN_LIST, request.httpMethods.GET));
@@ -120,14 +121,12 @@ function aResult() {
           return prevValue.stop();
       }
     }, resolveValueSenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueSecondary(this: any, fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultSecondary.apply(this, arguments as any);
 }
-function resolveValueSecondary(fieldValueSecondary) {
-  return aResultSecondary.apply(this, arguments);
-}
-function aResultSecondary() {
-  return (aResultSecondary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(itemValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorState) {
+var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any, itemValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.abrupt("return", request.request(routes.PLUGIN_UPLOAD, request.httpMethods.POST, itemValue, {
@@ -141,14 +140,12 @@ function aResultSecondary() {
           return iteratorState.stop();
       }
     }, resolveValueSeptenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueTertiary(this: any, currentValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultTertiary.apply(this, arguments as any);
 }
-function resolveValueTertiary(currentValue) {
-  return aResultTertiary.apply(this, arguments);
-}
-function aResultTertiary() {
-  return (aResultTertiary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(fieldValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any, fieldValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.abrupt("return", request.request(routes.PLUGIN_ENABLE, request.httpMethods.POST, fieldValue));
@@ -157,14 +154,12 @@ function aResultTertiary() {
           return iteratorStateSecondary.stop();
       }
     }, resolveValueOctonary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueQuaternary(this: any, entryValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultQuaternary.apply(this, arguments as any);
 }
-function resolveValueQuaternary(entryValue) {
-  return aResultQuaternary.apply(this, arguments);
-}
-function aResultQuaternary() {
-  return (aResultQuaternary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(dataValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+var aResultQuaternary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(this: any, dataValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           return iteratorStateTertiary.abrupt("return", request.request(routes.PLUGIN_DISABLE, request.httpMethods.POST, dataValue));
@@ -173,14 +168,12 @@ function aResultQuaternary() {
           return iteratorStateTertiary.stop();
       }
     }, resolveValueNonary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueQuinary(this: any, optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultQuinary.apply(this, arguments as any);
 }
-function resolveValueQuinary(optionValue) {
-  return aResultQuinary.apply(this, arguments);
-}
-function aResultQuinary() {
-  return (aResultQuinary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDenary(inputValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+var aResultQuinary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDenary(this: any, inputValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
       for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
         case 0:
           return iteratorStateQuaternary.abrupt("return", request.request(routes.PLUGIN_DELETE, request.httpMethods.POST, inputValue));
@@ -189,12 +182,11 @@ function aResultQuinary() {
           return iteratorStateQuaternary.stop();
       }
     }, resolveValueDenary);
-  }))).apply(this, arguments);
-}
+  }));
 var literalValue = /^[A-Za-z0-9_-]{1,64}$/;
-export default {
+export default defineLooseComponent({
   name: "PluginManager",
-  data: function () {
+  data: function(this: any) {
     return {
       loading: false,
       dataList: [],
@@ -297,7 +289,7 @@ export default {
     };
   },
   computed: {
-    uploadFileList: function () {
+    uploadFileList: function(this: any) {
       return this.uploadFile ? [{
         uid: "-1",
         name: this.uploadFile.name,
@@ -305,42 +297,42 @@ export default {
       }] : [];
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.loadList();
   },
   methods: {
-    ok: function (response, resultValue) {
+    ok: function(this: any, response?: any, resultValue?: any) {
       var selectedValue = response && response.data ? response.data : {};
       return selectedValue.code !== 0 ? (this.$message.error(selectedValue.msg || "操作失败"), false) : (resultValue && this.$message.success(resultValue), true);
     },
-    fail: function (responseValue) {
+    fail: function(this: any, responseValue?: any) {
       this.$message.error(responseValue && responseValue.response && responseValue.response.data && responseValue.response.data.msg || "请求失败");
     },
-    baseName: function (cellValue) {
+    baseName: function(this: any, cellValue?: any) {
       if (!cellValue) return "-";
       var derivedList = String(cellValue).replace(/\\/g, "/").split("/");
       return derivedList[derivedList.length - 1];
     },
-    statusColor: function (recordItemSecondary) {
+    statusColor: function(this: any, recordItemSecondary?: any) {
       return "running" === recordItemSecondary.status && recordItemSecondary.enabled ? "green" : "error" === recordItemSecondary.status ? "red" : "default";
     },
-    statusText: function (recordData) {
+    statusText: function(this: any, recordData?: any) {
       return "running" === recordData.status && recordData.enabled ? "运行中" : "error" === recordData.status ? "错误" : "已停用";
     },
-    formatSize: function (rowValue) {
+    formatSize: function(this: any, rowValue?: any) {
       return rowValue || rowValue === 0 ? rowValue < 1024 ? rowValue + " B" : rowValue < 1048576 ? (rowValue / 1024).toFixed(1) + " KB" : (rowValue / 1024 / 1024).toFixed(1) + " MB" : "-";
     },
-    loadList: function () {
+    loadList: function(this: any) {
       var componentInstance = this;
-      return this.loading = true, resolveValue().then(function (responseSecondary) {
+      return this.loading = true, resolveValue().then(function(this: any, responseSecondary?: any) {
         componentInstance.loading = false;
         componentInstance.ok(responseSecondary) && (componentInstance.dataList = responseSecondary.data.data && responseSecondary.data.data.list || []);
-      }).catch(function (payloadValue) {
+      }).catch(function(this: any, payloadValue?: any) {
         componentInstance.loading = false;
         componentInstance.fail(payloadValue);
       });
     },
-    openUpload: function () {
+    openUpload: function(this: any) {
       this.uploadForm = {
         id: "",
         name: ""
@@ -348,16 +340,16 @@ export default {
       this.uploadFile = null;
       this.uploadVisible = true;
     },
-    beforeUpload: function (recordItem) {
+    beforeUpload: function(this: any, recordItem?: any) {
       var selectedValueSecondary = recordItem && (recordItem.name || recordItem.originFileObj && recordItem.originFileObj.name) || "",
-        popValue = String(selectedValueSecondary).replace(/\\/g, "/").split("/").pop(),
+        popValue: any = String(selectedValueSecondary).replace(/\\/g, "/").split("/").pop(),
         selectedValueTertiary = popValue.includes(".") ? popValue.split(".").pop().toLowerCase() : "";
       return "dll" !== selectedValueTertiary && "so" !== selectedValueTertiary && "zip" !== selectedValueTertiary ? (this.$message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (this.$message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (this.uploadFile = recordItem.originFileObj || recordItem, false);
     },
-    removeUploadFile: function () {
+    removeUploadFile: function(this: any) {
       return this.uploadFile = null, true;
     },
-    submitUpload: function () {
+    submitUpload: function(this: any) {
       var componentInstanceSecondary = this,
         normalizedText = (this.uploadForm.id || "").trim();
       if (literalValue.test(normalizedText)) {
@@ -367,68 +359,67 @@ export default {
           formData.append("name", (this.uploadForm.name || "").trim());
           formData.append("file", this.uploadFile, this.uploadFile.name);
           this.uploading = true;
-          resolveValueSecondary(formData).then(function (responseTertiary) {
+          resolveValueSecondary(formData).then(function(this: any, responseTertiary?: any) {
             if (componentInstanceSecondary.uploading = false, componentInstanceSecondary.ok(responseTertiary)) {
               var selectedValueQuaternary = (responseTertiary.data.data || {}).hotLoaded ? "上传成功，已热加载新版本" : "上传成功（插件当前未启用）";
               componentInstanceSecondary.$message.success(selectedValueQuaternary);
               componentInstanceSecondary.uploadVisible = false;
               componentInstanceSecondary.loadList();
             }
-          }).catch(function (fieldValueTertiary) {
+          }).catch(function(this: any, fieldValueTertiary?: any) {
             componentInstanceSecondary.uploading = false;
             componentInstanceSecondary.fail(fieldValueTertiary);
           });
         } else this.$message.error("请选择动态库文件");
       } else this.$message.error("插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）");
     },
-    handleEnable: function (recordInfo) {
+    handleEnable: function(this: any, recordInfo?: any) {
       var componentInstanceTertiary = this;
       resolveValueTertiary({
         id: recordInfo.id
-      }).then(function (fieldValueQuaternary) {
+      }).then(function(this: any, fieldValueQuaternary?: any) {
         componentInstanceTertiary.ok(fieldValueQuaternary, "已启用") && componentInstanceTertiary.loadList();
-      }).catch(function (fieldValueQuinary) {
+      }).catch(function(this: any, fieldValueQuinary?: any) {
         return componentInstanceTertiary.fail(fieldValueQuinary);
       });
     },
-    handleDisable: function (recordEntry) {
+    handleDisable: function(this: any, recordEntry?: any) {
       var componentInstanceQuaternary = this;
       resolveValueQuaternary({
         id: recordEntry.id
-      }).then(function (fieldValueSenary) {
+      }).then(function(this: any, fieldValueSenary?: any) {
         componentInstanceQuaternary.ok(fieldValueSenary, "已停用") && componentInstanceQuaternary.loadList();
-      }).catch(function (fieldValueSeptenary) {
+      }).catch(function(this: any, fieldValueSeptenary?: any) {
         return componentInstanceQuaternary.fail(fieldValueSeptenary);
       });
     },
-    handleDelete: function (entityRecord) {
+    handleDelete: function(this: any, entityRecord?: any) {
       var componentInstanceQuinary = this;
       resolveValueQuinary({
         id: entityRecord.id
-      }).then(function (fieldValueOctonary) {
+      }).then(function(this: any, fieldValueOctonary?: any) {
         componentInstanceQuinary.ok(fieldValueOctonary, "已删除") && componentInstanceQuinary.loadList();
-      }).catch(function (fieldValueNonary) {
+      }).catch(function(this: any, fieldValueNonary?: any) {
         return componentInstanceQuinary.fail(fieldValueNonary);
       });
     },
-    openVersions: function (versionsValue) {
+    openVersions: function(this: any, versionsValue?: any) {
       this.activeVersionRecord = versionsValue;
       this.versionRows = (versionsValue.versions || []).slice().reverse();
       this.versionVisible = true;
     },
-    enableVersion: function (fileValue) {
+    enableVersion: function(this: any, fileValue?: any) {
       var componentInstanceSenary = this;
       resolveValueTertiary({
         id: this.activeVersionRecord.id,
         version: fileValue.file
-      }).then(function (fieldValueDenary) {
+      }).then(function(this: any, fieldValueDenary?: any) {
         componentInstanceSenary.ok(fieldValueDenary, "已切换到版本 " + componentInstanceSenary.baseName(fileValue.file)) && (componentInstanceSenary.versionVisible = false, componentInstanceSenary.loadList());
-      }).catch(function (fieldValueAuxiliary) {
+      }).catch(function(this: any, fieldValueAuxiliary?: any) {
         return componentInstanceSenary.fail(fieldValueAuxiliary);
       });
     }
   }
-};</script>
-<style>
-.plugin-manager[data-v-3de13750]{padding:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/PluginManager.css"></style>

@@ -3,7 +3,7 @@
   "elf_routes",
   "runtime_probe",
   "frontend",
-  "frontend/src/router/index.js + views/**/index.vue via constants/routes.js + constants/modules/*.js"
+  "frontend/src/router/index.ts + views/**/index.vue via constants/routes.js + constants/modules/*.js"
  ],
  "count": 545,
  "controller_count": 52,

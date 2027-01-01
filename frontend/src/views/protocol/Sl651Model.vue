@@ -25,23 +25,25 @@
           </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as sl651Api from "@/api/services/Sl651Api";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "SL651Model",
   authorize: {
     remove: "delete"
   },
-  data: function () {
+  data: function(this: any) {
     return {
       tableRows: [],
       loading: false
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("sl651.name"),
         dataIndex: "name"
@@ -58,18 +60,18 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.load();
   },
-  activated: function () {
+  activated: function(this: any) {
     this.load();
   },
   methods: {
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651ModelList({});
@@ -93,11 +95,11 @@ export default {
         }, resolveValue, null, [[1, 9, 13, 16]]);
       }))();
     },
-    remove: function (fieldValue) {
+    remove: function(this: any, fieldValue?: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValue;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               return iteratorState.prev = 0, iteratorState.next = 3, sl651Api.delSL651Model({
@@ -126,16 +128,6 @@ export default {
       }))();
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-07743724.css */
-.secondary {
-  margin-left: 8px;
-}
-</style>
-<style>
-/* 反编译自原项目编译样式 chunk-2d9e4e94.css */
-.operator {
-  margin-bottom: 16px;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/Sl651Model.css"></style>

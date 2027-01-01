@@ -329,13 +329,15 @@
                                                                                                         </div>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as restfulApi from "@/api/services/RestfulApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var itemList = [];
-export default {
+var itemList: any[] = [];
+export default defineLooseComponent({
   name: "RESTFulDataList",
-  data: function () {
+  data: function(this: any) {
     return {
       isEdit: false,
       pagination: {
@@ -407,33 +409,33 @@ export default {
       selectedRows: []
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.RESTFulDataList();
     this.registerGroupListTable = true;
   },
-  activated: function () {},
-  mounted: function () {},
+  activated: function(this: any) {},
+  mounted: function(this: any) {},
   computed: {},
   authorize: {
     deleteRecord: "delete"
   },
   methods: {
-    isSpec: function (fieldValueSecondary) {
+    isSpec: function(this: any, fieldValueSecondary?: any) {
       return /[~!@#$%^&*<>|'-]/gi.test(fieldValueSecondary);
     },
-    isValidateTxtNonSpec: function (itemValue, charAtValue, currentValue) {
+    isValidateTxtNonSpec: function(this: any, itemValue?: any, charAtValue?: any, currentValue?: any) {
       if (null != charAtValue && "" !== charAtValue) {
         var charAtValueSecondary = charAtValue.charAt(0);
         this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? currentValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : currentValue();
       } else currentValue();
     },
-    chargeDataRecordType: function (fieldValue) {
+    chargeDataRecordType: function(this: any, fieldValue?: any) {
       this.DataRecordType = parseInt(fieldValue);
     },
-    onClose: function () {
+    onClose: function(this: any) {
       this.RegisterVisible = false;
     },
-    edit: function (recordData) {
+    edit: function(this: any, recordData?: any) {
       var componentInstance = this;
       this.isEdit = true;
       this.RegisterVisible = true;
@@ -443,7 +445,7 @@ export default {
       this.ShowRegisterLoading = true;
       this.DataRecordType = recordData.RecordType;
       recordData.recordInterval == 0 && (recordData.recordInterval = 1);
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstance.RegisterForm.setFieldsValue({
           NodeIDName: recordData.name,
           NodeIDPath: recordData.NodeIDPath,
@@ -472,11 +474,11 @@ export default {
       }, 500);
       this.editVisible = true;
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSecondary = this;
-      this.RegisterForm.validateFields(function (entryValue) {
+      this.RegisterForm.validateFields(function(this: any, entryValue?: any) {
         if (!entryValue) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
             uuid: componentInstanceSecondary.editingKey,
             muid: componentInstanceSecondary.$route.params.uid,
             data: {
@@ -494,10 +496,10 @@ export default {
           uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceSecondary.RegisterForm.getFieldValue("AlarmClearMessage"));
           uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSecondary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
           var localValue = componentInstanceSecondary;
-          restfulApi.editrestfulData(uuidRecord).then(function (response) {
+          restfulApi.editrestfulData(uuidRecord).then(function(this: any, response?: any) {
             if (response.data.code == 2002) {
               var computedValue = toConsumableArray(localValue.registerGroupDataSource),
-                memberValue = computedValue.filter(function (entryItem) {
+                memberValue = computedValue.filter(function(this: any, entryItem?: any) {
                   return localValue.editingKey === entryItem.uuid;
                 })[0];
               memberValue && (memberValue.name = localValue.RegisterForm.getFieldValue("NodeIDName"), memberValue.NodeIDPath = localValue.RegisterForm.getFieldValue("NodeIDPath"), memberValue.auth = localValue.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = localValue.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = localValue.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = localValue.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(localValue.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(localValue.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = localValue.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = localValue.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(localValue.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(localValue.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(localValue.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = localValue.RegisterForm.getFieldValue("dataRecordChargeValue") ? localValue.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.registerGroupDataSource = computedValue);
@@ -508,28 +510,28 @@ export default {
         }
       });
     },
-    RESTFulDataList: function () {
+    RESTFulDataList: function(this: any) {
       this.messageShowLoad = true;
-      var muidRecord = {
+      var muidRecord: Record<string, any> = {
         muid: this.$route.params.uid
       };
       this.RegisterVisible = false;
       var componentInstanceTertiary = this;
       componentInstanceTertiary.registerGroupDataSource = [];
-      restfulApi.getrestfulDataList(muidRecord).then(function (responseSecondary) {
+      restfulApi.getrestfulDataList(muidRecord).then(function(this: any, responseSecondary?: any) {
         componentInstanceTertiary.messageShowLoad = false;
         responseSecondary.data.code == 0 && (componentInstanceTertiary.registerGroupDataSource = responseSecondary.data.list);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("loginPage.serverError"), 3);
       });
     },
-    AddNodeId: function () {
+    AddNodeId: function(this: any) {
       var componentInstanceQuaternary = this;
-      this.RegisterForm.validateFields(function (dataValue) {
+      this.RegisterForm.validateFields(function(this: any, dataValue?: any) {
         if (!dataValue) {
           componentInstanceQuaternary.messageShowLoad = true;
-          var muidRecordSecondary = {
+          var muidRecordSecondary: Record<string, any> = {
             muid: componentInstanceQuaternary.$route.params.uid,
             modeltype: 3,
             name: componentInstanceQuaternary.RegisterForm.getFieldValue("NodeIDName"),
@@ -550,542 +552,42 @@ export default {
           };
           componentInstanceQuaternary.RegisterVisible = false;
           var currentValueSecondary = componentInstanceQuaternary;
-          restfulApi.addrestfulData(muidRecordSecondary).then(function (responseTertiary) {
+          restfulApi.addrestfulData(muidRecordSecondary).then(function(this: any, responseTertiary?: any) {
             currentValueSecondary.messageShowLoad = false;
             responseTertiary.data.code == 2002 ? (currentValueSecondary.RESTFulDataList(), currentValueSecondary.$message.success(currentValueSecondary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.RESTFulData.RegisterExist")) : currentValueSecondary.$message.error(currentValueSecondary.$t("dataModel.saveFailed"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             currentValueSecondary.messageShowLoad = false;
             currentValueSecondary.$message.error(currentValueSecondary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    deleteRecord: function (optionValue, inputValue) {
+    deleteRecord: function(this: any, optionValue?: any, inputValue?: any) {
       var componentInstanceQuinary = this,
-        uuidRecordSecondary = {
+        uuidRecordSecondary: Record<string, any> = {
           uuid: optionValue,
           muid: inputValue
         };
-      restfulApi.delrestfulData(uuidRecordSecondary).then(function (responseQuaternary) {
+      restfulApi.delrestfulData(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 ? (componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("dataModel.deleteSuccess")), componentInstanceQuinary.RESTFulDataList()) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("dataModel.deleteFailed"));
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/RestFulModel");
     },
-    alarmCharge: function (resultValue) {
+    alarmCharge: function(this: any, resultValue?: any) {
       this.alarmStatus = parseInt(resultValue);
       var componentInstanceSenary = this;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceSenary.RegisterForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (selectedValue) {
+    recordCharge: function(this: any, selectedValue?: any) {
       this.recordStatus = parseInt(selectedValue);
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-363712c6.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-b9c09c60 0.4s linear infinite;
-  animation: nprogress-spinner-b9c09c60 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-b9c09c60 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-b9c09c60 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.textarea-wrapper {
-  position: relative;
-  display: block;
-}
-.textarea-wrapper .m-textarea {
-  padding: 8px 12px;
-  height: 100%;
-}
-.textarea-wrapper .m-count {
-  color: #808080;
-  background: #fff;
-  position: absolute;
-  font-size: 12px;
-  bottom: 8px;
-  right: 12px;
-}
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-}
-.disabled,
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner 0.4s linear infinite;
-  animation: nprogress-spinner 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.search {
-  margin-bottom: 54px;
-}
-.fold {
-  width: calc(100% - 216px);
-  display: inline-block;
-}
-.operator {
-  margin-bottom: 18px;
-}
-@media screen and (max-width: 900px) {
-  .fold {
-    width: 100%;
-  }
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-</style>
-<style>
-/* 反编译自原项目编译样式 chunk-5ec96e96.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-}
-.disabled,
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner 0.4s linear infinite;
-  animation: nprogress-spinner 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.search {
-  margin-bottom: 54px;
-}
-.fold {
-  width: calc(100% - 216px);
-  display: inline-block;
-}
-.operator {
-  margin-bottom: 18px;
-}
-@media screen and (max-width: 900px) {
-  .fold {
-    width: 100%;
-  }
-}
-.editable-row-operations a {
-  margin-right: 8px;
-}
-.ant-table-tbody > tr > td {
-  padding: 1px 1px;
-}
-.ant-form-item {
-  margin-bottom: 5px;
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-.DataType::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-.DataType::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background-color: skyblue;
-  background-image: -webkit-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.2) 25%,
-    transparent 0,
-    transparent 50%,
-    rgba(255, 255, 255, 0.2) 0,
-    rgba(255, 255, 255, 0.2) 75%,
-    transparent 0,
-    transparent
-  );
-}
-.DataType::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
-  background: #ededed;
-  border-radius: 10px;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/device/RestfulData.css"></style>

@@ -75,11 +75,13 @@
                       </a-card>
 </template>
 
-<script>import * as opcuaApi from "@/api/services/OpcuaApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as opcuaApi from "@/api/services/OpcuaApi";
+export default defineLooseComponent({
   name: "OpcuaModelList",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -142,28 +144,28 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {},
-  created: function () {
+  mounted: function(this: any) {},
+  created: function(this: any) {
     this.dataSource = [];
     this.getModelList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.dataSource = [], this.getModelList());
     this._hasBeenActivated = true;
   },
   methods: {
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.getModelList();
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.dataSource = [];
       var componentInstance = this;
       this.messageShowLoad = true;
       opcuaApi.opcuaModelList({
         type: 3
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.key = response.data.list[numericValue].uuid;
@@ -176,30 +178,29 @@ export default {
             resultRecord = {};
           }
         }
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    deleteRecord: function (fieldValue) {
-      var uuidRecord = {
+    deleteRecord: function(this: any, fieldValue?: any) {
+      var uuidRecord: Record<string, any> = {
           uuid: fieldValue
         },
         componentInstanceSecondary = this;
-      opcuaApi.opcuaModelDel(uuidRecord).then(function (responseSecondary) {
-        responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function (entryItem) {
+      opcuaApi.opcuaModelDel(uuidRecord).then(function(this: any, responseSecondary?: any) {
+        responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function(this: any, entryItem?: any) {
           return entryItem.key !== fieldValue;
-        }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function (entryItemSecondary) {
+        }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
           return entryItemSecondary.key !== fieldValue;
         })) : responseSecondary.data.code == 2004 && componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("dataModel.modelBand"));
       });
     },
-    opcuaAdd: function () {
+    opcuaAdd: function(this: any) {
       this.$router.push("/DeviceModel/OpcuaAdd");
     }
   }
-};</script>
-<style>
-.ant-form-item[data-v-626cd44c]{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/OpcuaModel.css"></style>
 

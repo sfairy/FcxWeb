@@ -63,26 +63,28 @@
                   </div>
 </template>
 
-<script>import { interopDefault } from "@/utils/Runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import { interopDefault } from "@/utils/Runtime";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as easyPlayer from "@/components/video/EasyPlayer.js";
+import * as easyPlayer from "@/components/video/EasyPlayer";
 import IndexComponent from "@/views/device/Gb28181Device.vue";
 import * as vuexHelpers from "vuex";
 import * as webrtcStreamUtils from "@/utils/modules/WebrtcStreamUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 const computedValue = interopDefault(easyPlayer);
-export default {
+export default defineLooseComponent({
   name: "VideoManager",
   components: {
     LivePlayer: computedValue.EasyPlayer,
     systemVideoModel: IndexComponent
   },
-  provide: function () {
+  provide: function(this: any) {
     return {
       videoDiv: this
     };
   },
-  data: function () {
+  data: function(this: any) {
     return {
       elementId: "".concat(new Date().getTime(), "-").concat(Math.floor(10 * Math.random())),
       fullScreen: false,
@@ -142,75 +144,75 @@ export default {
   },
   authorize: {},
   computed: extendsHelper({}, vuexHelpers.mapState("setting", ["videoServer"])),
-  mounted: function () {
+  mounted: function(this: any) {
     this.getSystemVideoList(1);
     this.$EventBus.$on("VideoDetections", this.onVideoDetections);
     var componentInstance = this;
-    window.onresize = function () {
+    window.onresize = function(this: any) {
       return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, componentInstance.windowHeight = window.fullHeight, componentInstance.windowWidth = window.fullWidth, void (componentInstance.videoStyle.height = componentInstance.windowHeight + "px");
     };
   },
-  activated: function () {},
-  created: function () {
+  activated: function(this: any) {},
+  created: function(this: any) {
     this.addListener();
     this.videoStyle.height = document.documentElement.clientHeight + "px";
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     var componentInstanceSecondary = this;
     this.removeListener();
     this.$EventBus.$off("VideoDetections", this.onVideoDetections);
-    Object.keys(this.detectionTimers).forEach(function (entryItem) {
+    Object.keys(this.detectionTimers).forEach(function(this: any, entryItem?: any) {
       return clearTimeout(componentInstanceSecondary.detectionTimers[entryItem]);
     });
   },
   watch: {
-    windowHeight: function (itemValue) {
+    windowHeight: function(this: any, itemValue?: any) {
       this.videoStyle.height = this.windowHeight / this.gridShow.column + "px";
     },
-    windowWidth: function (currentValue) {}
+    windowWidth: function(this: any, currentValue?: any) {}
   },
   methods: {
-    toggleScreen: function () {
+    toggleScreen: function(this: any) {
       this.fullScreen ? this.outFullScreen() : this.inFullScreen();
     },
-    inFullScreen: function () {
+    inFullScreen: function(this: any) {
       var videoDivValue = this.$refs.videoDiv;
       return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (this.$message.warn(this.$t("VideoManager.BrowserFullScreenUnsupported")), false);
     },
-    outFullScreen: function () {
-      document.exitFullscreen ? document.exitFullscreen() : document.webkitCancelFullScreen ? document.webkitCancelFullScreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : document.msExitFullscreen && document.msExitFullscreen();
+    outFullScreen: function(this: any) {
+      document.exitFullscreen ? document.exitFullscreen() : document.webkitCancelFullScreen ? document.webkitCancelFullScreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : (document as any).msExitFullscreen && (document as any).msExitFullscreen();
       this.$refs.videoDiv.classList.remove("beauty-scroll");
     },
-    addListener: function () {
+    addListener: function(this: any) {
       document.addEventListener("fullscreenchange", this.fullScreenListener);
       document.addEventListener("webkitfullscreenchange", this.fullScreenListener);
       document.addEventListener("mozfullscreenchange", this.fullScreenListener);
       document.addEventListener("msfullscreenchange", this.fullScreenListener);
     },
-    removeListener: function () {
+    removeListener: function(this: any) {
       document.removeEventListener("fullscreenchange", this.fullScreenListener);
       document.removeEventListener("webkitfullscreenchange", this.fullScreenListener);
       document.removeEventListener("mozfullscreenchange", this.fullScreenListener);
       document.removeEventListener("msfullscreenchange", this.fullScreenListener);
     },
-    fullScreenListener: function (event) {
+    fullScreenListener: function(this: any, event?: any) {
       event.target.id === this.elementId && (this.fullScreen = !this.fullScreen);
     },
-    showSystemVideoModel: function (fieldValue) {
+    showSystemVideoModel: function(this: any, fieldValue?: any) {
       this.$refs.systemVideoModel.showModal();
       this.selectIndex = fieldValue;
     },
-    chargeVideoShow: function (eventInfo) {
+    chargeVideoShow: function(this: any, eventInfo?: any) {
       "single" == eventInfo.target.value ? (this.gridShow.column = 1, this.videoStyle.height = this.windowHeight / 1 + "px", this.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (this.gridShow.column = 2, this.videoStyle.height = this.windowHeight / 2 + "px", this.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (this.gridShow.column = 3, this.getSystemVideoList(9), this.videoStyle.height = this.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (this.gridShow.column = 4, this.videoStyle.height = this.windowHeight / 4 + "px", this.getSystemVideoList(16));
     },
-    getSystemVideoList: function (entryValue) {
+    getSystemVideoList: function(this: any, entryValue?: any) {
       var componentInstanceTertiary = this;
-      Object.keys(componentInstanceTertiary.detectionTimers).forEach(function (entryItemSecondary) {
+      Object.keys(componentInstanceTertiary.detectionTimers).forEach(function(this: any, entryItemSecondary?: any) {
         return clearTimeout(componentInstanceTertiary.detectionTimers[entryItemSecondary]);
       });
       componentInstanceTertiary.detectionTimers = {};
       componentInstanceTertiary.videoPlayerList = [];
-      for (var resultRecord = {}, numericValue = 0; numericValue < entryValue; numericValue++) {
+      for (var resultRecord: any = {}, numericValue = 0; numericValue < entryValue; numericValue++) {
         resultRecord.url = "";
         resultRecord.Name = "";
         resultRecord.status = 0;
@@ -222,20 +224,20 @@ export default {
         resultRecord = {};
       }
     },
-    onSelectVideo: function (requestConfig) {
+    onSelectVideo: function(this: any, requestConfig?: any) {
       var memberValue = this.videoPlayerList[this.selectIndex];
       memberValue && (requestConfig.type == 1 ? (this.$set(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(this.videoServer, requestConfig.key)), this.$set(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (this.$set(memberValue, "url", requestConfig.url), this.$set(memberValue, "uuid", "")) : requestConfig.type == 4 ? (this.$set(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), this.$set(memberValue, "uuid", "")) : (this.$set(memberValue, "url", requestConfig.key), this.$set(memberValue, "uuid", "")), this.$set(memberValue, "Name", requestConfig.name), this.$set(memberValue, "detections", []), this.$set(memberValue, "analysisWidth", 0), this.$set(memberValue, "analysisHeight", 0), this.visible = false);
     },
-    detectionLabel: function (classNameValue) {
+    detectionLabel: function(this: any, classNameValue?: any) {
       return (classNameValue.className || classNameValue.modelName || "object") + " " + Math.round(100 * (classNameValue.confidence || 0)) + "%";
     },
-    onVideoDetections: function (deviceUuidValue) {
+    onVideoDetections: function(this: any, deviceUuidValue?: any) {
       var componentInstanceQuaternary = this,
-        findValue = this.videoPlayerList.find(function (entryItemTertiary) {
+        findValue = this.videoPlayerList.find(function(this: any, entryItemTertiary?: any) {
           return entryItemTertiary.uuid && entryItemTertiary.uuid === deviceUuidValue.DeviceUuid;
         });
-      findValue && (this.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(this.detectionTimers[deviceUuidValue.DeviceUuid]), this.$set(findValue, "analysisWidth", deviceUuidValue.width || 0), this.$set(findValue, "analysisHeight", deviceUuidValue.height || 0), this.$set(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), this.$set(this.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
-        var findValueSecondary = componentInstanceQuaternary.videoPlayerList.find(function (entryItemQuaternary) {
+      findValue && (this.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(this.detectionTimers[deviceUuidValue.DeviceUuid]), this.$set(findValue, "analysisWidth", deviceUuidValue.width || 0), this.$set(findValue, "analysisHeight", deviceUuidValue.height || 0), this.$set(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), this.$set(this.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function(this: any) {
+        var findValueSecondary = componentInstanceQuaternary.videoPlayerList.find(function(this: any, entryItemQuaternary?: any) {
           return entryItemQuaternary.uuid === deviceUuidValue.DeviceUuid;
         });
         findValueSecondary && componentInstanceQuaternary.$set(findValueSecondary, "detections", []);
@@ -243,8 +245,7 @@ export default {
       }, 5000)));
     }
   }
-};</script>
-<style>
-.week-mode[data-v-0cb3bd88]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-0cb3bd88]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-0cb3bd88]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-0cb3bd88],.ant-select-dropdown-menu[data-v-0cb3bd88],.ant-select-tree[data-v-0cb3bd88]{-ms-overflow-style:none}.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar,.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-track,.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-0cb3bd88]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-0cb3bd88]::-webkit-scrollbar-button,.ant-select-tree[data-v-0cb3bd88]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-0cb3bd88]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-0cb3bd88]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-0cb3bd88]{pointer-events:none}#nprogress .bar[data-v-0cb3bd88]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-0cb3bd88]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-0cb3bd88]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-0cb3bd88]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-0cb3bd88 .4s linear infinite;animation:nprogress-spinner-0cb3bd88 .4s linear infinite}.nprogress-custom-parent[data-v-0cb3bd88]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-0cb3bd88],.nprogress-custom-parent #nprogress .spinner[data-v-0cb3bd88]{position:absolute}@-webkit-keyframes nprogress-spinner-0cb3bd88{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-0cb3bd88{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-0cb3bd88] .ant-card-body{padding:0;zoom:1}[data-v-0cb3bd88] .ant-card-bordered{border:1px solid #f0f0f0}[data-v-0cb3bd88] .ant-list-grid .ant-col>.ant-list-item{margin-bottom:0}.video-close[data-v-0cb3bd88],.video-title[data-v-0cb3bd88]{position:absolute;top:5px;color:#fff;background-color:hsla(0,0%,50%,.5);padding:2px 5px;border-radius:2px;max-width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.view-list .video-show[data-v-0cb3bd88]{border-left-color:transparent}.video-close[data-v-0cb3bd88]{font-size:12px;cursor:pointer}.h5video[data-v-0cb3bd88]{position:relative;border:1px solid black;background-color:#000000}.h5video1[data-v-0cb3bd88]{width:100%;height:100%;border:1px solid black;background-color:#000000}.h5videodiv[data-v-0cb3bd88]{border:1px solid black;background-color:#000000;position:relative}.s-full[data-v-0cb3bd88]{position:absolute;left:35%;top:45%;color:white;z-index:999;font-size:20px;cursor:pointer}.h5videodiv1[data-v-0cb3bd88]{width:100%;height:100%;position:relative;background-color:#000000}.video-cell-card[data-v-0cb3bd88]{position:relative;overflow:hidden}[data-v-0cb3bd88] .video-cell-card>.ant-card-body{height:100%}[data-v-0cb3bd88] .video-cell-card .player-wrapper,[data-v-0cb3bd88] .video-cell-card .video-inner,[data-v-0cb3bd88] .video-cell-card .video-js,[data-v-0cb3bd88] .video-cell-card .video-wrapper{width:100%!important;height:100%!important}.detection-overlay[data-v-0cb3bd88]{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.detection-box[data-v-0cb3bd88]{fill:none;stroke:#00ff00;stroke-width:1.5;vector-effect:non-scaling-stroke}.detection-label[data-v-0cb3bd88]{fill:#00ff00;stroke:#111;stroke-width:.5;paint-order:stroke;font-size:18px;font-weight:700}
-</style>
+});
+</script>
+<style src="@/styles/views/video/VideoScreen.css"></style>
 

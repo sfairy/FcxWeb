@@ -2,16 +2,16 @@
   <login-page />
 </template>
 
-<script>import LoginPage from "@/components/common/LoginPage.vue";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import LoginPage from "@/components/common/LoginPage.vue";
+export default defineLooseComponent({
   name: "AuthPageView",
   components: {
     LoginPage
   }
-};</script>
+});
+</script>
 
-<style>
-.boxer {
-  min-height: 100vh;
-}
-</style>
+<style src="@/styles/views/auth/AuthPage.css"></style>

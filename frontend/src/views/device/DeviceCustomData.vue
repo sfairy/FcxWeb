@@ -360,14 +360,16 @@
                                                                                             </a-card>
 </template>
 
-<script>import * as customDataApi from "@/api/services/CustomDataApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as customDataApi from "@/api/services/CustomDataApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "CustomDataModel",
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
     return {
       pagination: {
@@ -407,11 +409,11 @@ export default {
           title: "dataModel.static.DataName"
         },
         dataIndex: "Name",
-        onFilter: function (toLowerCaseValue, recordItemSecondary) {
+        onFilter: function(this: any, toLowerCaseValue?: any, recordItemSecondary?: any) {
           return recordItemSecondary.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (itemValue) {
-          itemValue && setTimeout(function () {
+        onFilterDropdownVisibleChange: function(this: any, itemValue?: any) {
+          itemValue && setTimeout(function(this: any) {
             componentInstance.searchInput.focus();
           }, 0);
         }
@@ -488,47 +490,47 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {},
-  activated: function () {
+  mounted: function(this: any) {},
+  activated: function(this: any) {
     this._hasBeenActivated && (this.dataSource = [], this.getModelList());
     this._hasBeenActivated = true;
   },
-  created: function () {
+  created: function(this: any) {
     this.getSupportDevice();
     this.dataSource = [];
     this.getModelList();
   },
   methods: {
-    isSpec: function (currentValue) {
+    isSpec: function(this: any, currentValue?: any) {
       return /[~!@#$%^&*<>|'-]/gi.test(currentValue);
     },
-    isValidateTxtNonSpec: function (fieldValue, charAtValue, entryValue) {
+    isValidateTxtNonSpec: function(this: any, fieldValue?: any, charAtValue?: any, entryValue?: any) {
       if (null != charAtValue && "" !== charAtValue) {
         var charAtValueSecondary = charAtValue.charAt(0);
         this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? entryValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : entryValue();
       } else entryValue();
     },
-    handleSearch: function (dataValue, optionValue, inputValue) {
+    handleSearch: function(this: any, dataValue?: any, optionValue?: any, inputValue?: any) {
       optionValue();
       this.searchText = dataValue[0];
       this.searchedColumn = inputValue;
     },
-    handleReset: function (resultValue) {
+    handleReset: function(this: any, resultValue?: any) {
       resultValue();
       this.searchText = "";
     },
-    chargeDataRecordType: function (selectedValue) {
+    chargeDataRecordType: function(this: any, selectedValue?: any) {
       this.DataRecordType = parseInt(selectedValue);
     },
-    alarmCharge: function (cellValue) {
+    alarmCharge: function(this: any, cellValue?: any) {
       this.alarmStatus = parseInt(cellValue);
     },
-    recordCharge: function (rowValue) {
+    recordCharge: function(this: any, rowValue?: any) {
       this.recordStatus = parseInt(rowValue);
     },
-    getSupportDevice: function () {
+    getSupportDevice: function(this: any) {
       var componentInstanceSecondary = this;
-      monitorApi.supportDevice().then(function (response) {
+      monitorApi.supportDevice().then(function(this: any, response?: any) {
         componentInstanceSecondary.supportDeviceList = response.data.list;
         componentInstanceSecondary.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
@@ -536,18 +538,18 @@ export default {
         });
       });
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.getModelList();
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.dataSource = [];
       var componentInstanceTertiary = this;
       this.messageShowLoad = true;
       customDataApi.getCustomDataList({
         DisplayType: 1
-      }).then(function (responseSecondary) {
-        var resultRecord = {};
+      }).then(function(this: any, responseSecondary?: any) {
+        var resultRecord: any = {};
         if (componentInstanceTertiary.refIconLoading = false, componentInstanceTertiary.messageShowLoad = false, null != responseSecondary.data.list) {
           for (var numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
             resultRecord.key = responseSecondary.data.list[numericValue].uuid;
@@ -565,26 +567,26 @@ export default {
         }
       });
     },
-    deleteRecord: function (payloadValue) {
-      var uuidRecord = {
+    deleteRecord: function(this: any, payloadValue?: any) {
+      var uuidRecord: Record<string, any> = {
           uuid: payloadValue
         },
         componentInstanceQuaternary = this;
-      customDataApi.delCustomData(uuidRecord).then(function (responseTertiary) {
-        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem) {
+      customDataApi.delCustomData(uuidRecord).then(function(this: any, responseTertiary?: any) {
+        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function(this: any, entryItem?: any) {
           return entryItem.key !== payloadValue;
-        }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function (entryItemSecondary) {
+        }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
           return entryItemSecondary.key !== payloadValue;
         })) : componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
       });
     },
-    addCustomData: function (event) {
+    addCustomData: function(this: any, event?: any) {
       var componentInstanceQuinary = this;
       event.preventDefault();
-      this.form.validateFields(function (fieldValueSecondary) {
+      this.form.validateFields(function(this: any, fieldValueSecondary?: any) {
         if (!fieldValueSecondary) {
           componentInstanceQuinary.logging = true;
-          var nameRecord = {
+          var nameRecord: Record<string, any> = {
             Name: componentInstanceQuinary.form.getFieldValue("name"),
             DataType: parseInt(componentInstanceQuinary.form.getFieldValue("DataType")),
             DataDefaultValue: componentInstanceQuinary.form.getFieldValue("DataDefaultValue"),
@@ -603,14 +605,14 @@ export default {
         }
       });
     },
-    onEditSubmit: function (eventInfo) {
+    onEditSubmit: function(this: any, eventInfo?: any) {
       var componentInstanceSenary = this;
       eventInfo.preventDefault();
       var componentInstanceSeptenary = this;
-      this.editForm.validateFields(function (fieldValueTertiary) {
+      this.editForm.validateFields(function(this: any, fieldValueTertiary?: any) {
         if (!fieldValueTertiary) {
           componentInstanceSenary.logging = true;
-          var nameRecordSecondary = {
+          var nameRecordSecondary: Record<string, any> = {
             Name: componentInstanceSenary.editForm.getFieldValue("name"),
             DataType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataType")),
             DataDefaultValue: componentInstanceSenary.editForm.getFieldValue("DataDefaultValue"),
@@ -620,25 +622,25 @@ export default {
             DataDescription: componentInstanceSenary.editForm.getFieldValue("description")
           };
           componentInstanceSenary.alarmStatus == 1 ? (nameRecordSecondary.dataAlarm = parseInt(componentInstanceSenary.editForm.getFieldValue("dataAlarm")), nameRecordSecondary.AlarmLevel = parseInt(componentInstanceSenary.editForm.getFieldValue("AlarmLevel")), nameRecordSecondary.dataRecord = 0, nameRecordSecondary.AlarmMessage = componentInstanceSenary.editForm.getFieldValue("AlarmMessage"), nameRecordSecondary.AlarmClearMessage = componentInstanceSenary.editForm.getFieldValue("AlarmClearMessage")) : componentInstanceSenary.recordStatus == 1 ? (nameRecordSecondary.dataAlarm = 0, nameRecordSecondary.dataRecord = parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecord")), nameRecordSecondary.recordInterval = componentInstanceSenary.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordTime")) : 0, nameRecordSecondary.RecordType = componentInstanceSenary.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordType")) : 0, nameRecordSecondary.RecordDataCharge = componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecordSecondary.dataRecord = 0, nameRecordSecondary.dataAlarm = 0);
-          var uuidRecordSecondary = {
+          var uuidRecordSecondary: Record<string, any> = {
             uuid: componentInstanceSeptenary.editUuid,
             Data: nameRecordSecondary
           };
-          customDataApi.editCustomData(uuidRecordSecondary).then(function (responseQuaternary) {
+          customDataApi.editCustomData(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
             componentInstanceSeptenary.logging = false;
             responseQuaternary.data.code == 0 ? (componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("dataModel.static.EditSuccess"), 2), componentInstanceSeptenary.getModelList(), componentInstanceSeptenary.editVisible = false) : responseQuaternary.data.code == 3001 ? componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.modelNameRepeat"), 2) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.static.EditFailed"), 2);
           });
         }
       });
     },
-    addResponse: function (responseQuinary) {
+    addResponse: function(this: any, responseQuinary?: any) {
       this.logging = false;
       responseQuinary.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.getModelList(), this.addVisible = false) : responseQuinary.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     },
-    handleMenuClick: function (recordData) {
+    handleMenuClick: function(this: any, recordData?: any) {
       "delete" === recordData.key && this.remove();
     },
-    GoToEdit: function (recordItem) {
+    GoToEdit: function(this: any, recordItem?: any) {
       this.editVisible = true;
       this.editUuid = recordItem.key;
       var componentInstanceOctonary = this;
@@ -646,7 +648,7 @@ export default {
       this.alarmStatus = recordItem.tag.dataAlarm;
       this.recordStatus = recordItem.tag.dataRecord;
       this.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceOctonary.textAreValue = recordItem.DataDescription;
         componentInstanceOctonary.editForm.setFieldsValue({
           name: recordItem.Name,
@@ -681,7 +683,7 @@ export default {
         });
       }, 500);
     },
-    onSelectData: function (recordInfo) {
+    onSelectData: function(this: any, recordInfo?: any) {
       this.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
       this.DataFromInfo.IsDevice = recordInfo.IsDevice;
       this.DataFromInfo.DataUuid = recordInfo.uuid;
@@ -691,11 +693,10 @@ export default {
         DataFrom: recordInfo.name
       }) : this.$message.error(this.$t("dataModel.CustomData.DataErrorTips"), 3);
     },
-    ShowDeviceDataModel: function (fieldValueQuaternary, fieldValueQuinary) {
+    ShowDeviceDataModel: function(this: any, fieldValueQuaternary?: any, fieldValueQuinary?: any) {
       this.$refs.deviceDataModel.showDataModal();
     }
   }
-};</script>
-<style>
-.week-mode[data-v-b9c09c60]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-b9c09c60]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60],.ant-select-dropdown-menu[data-v-b9c09c60],.ant-select-tree[data-v-b9c09c60]{-ms-overflow-style:none}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-b9c09c60]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-b9c09c60]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-b9c09c60]{pointer-events:none}#nprogress .bar[data-v-b9c09c60]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-b9c09c60]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-b9c09c60]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-b9c09c60]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-b9c09c60 .4s linear infinite;animation:nprogress-spinner-b9c09c60 .4s linear infinite}.nprogress-custom-parent[data-v-b9c09c60]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-b9c09c60],.nprogress-custom-parent #nprogress .spinner[data-v-b9c09c60]{position:absolute}@-webkit-keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.textarea-wrapper[data-v-b9c09c60]{position:relative;display:block}.textarea-wrapper .m-textarea[data-v-b9c09c60]{padding:8px 12px;height:100%}.textarea-wrapper .m-count[data-v-b9c09c60]{color:#808080;background:#fff;position:absolute;font-size:12px;bottom:8px;right:12px}.week-mode[data-v-2d9aeda2]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-2d9aeda2]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-2d9aeda2]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-2d9aeda2]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-2d9aeda2]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-2d9aeda2],.ant-select-dropdown-menu[data-v-2d9aeda2],.ant-select-tree[data-v-2d9aeda2]{-ms-overflow-style:none}.ant-cascader-menu[data-v-2d9aeda2]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-2d9aeda2]::-webkit-scrollbar,.ant-select-tree[data-v-2d9aeda2]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-2d9aeda2]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-2d9aeda2]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-2d9aeda2]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-2d9aeda2]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-2d9aeda2]::-webkit-scrollbar-track,.ant-select-tree[data-v-2d9aeda2]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-2d9aeda2]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-2d9aeda2]::-webkit-scrollbar-button,.ant-select-tree[data-v-2d9aeda2]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-2d9aeda2]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-2d9aeda2]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-2d9aeda2]{pointer-events:none}#nprogress .bar[data-v-2d9aeda2]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-2d9aeda2]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-2d9aeda2]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-2d9aeda2]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-2d9aeda2 .4s linear infinite;animation:nprogress-spinner-2d9aeda2 .4s linear infinite}.nprogress-custom-parent[data-v-2d9aeda2]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-2d9aeda2],.nprogress-custom-parent #nprogress .spinner[data-v-2d9aeda2]{position:absolute}@-webkit-keyframes nprogress-spinner-2d9aeda2{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-2d9aeda2{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-2d9aeda2] .search{margin-bottom:54px}[data-v-2d9aeda2] .fold{width:calc(100% - 216px);display:inline-block}[data-v-2d9aeda2] .operator{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-2d9aeda2]{width:100%}}[data-v-2d9aeda2] .ant-form-item{margin-bottom:10px}[data-v-2d9aeda2] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-2d9aeda2] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-2d9aeda2] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/device/DeviceCustomData.css"></style>

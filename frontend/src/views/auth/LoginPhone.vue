@@ -44,7 +44,10 @@
     </common-layout>
 </template>
 
-<script>import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import CommonLayoutComponent from "@/components/common/CommonLayout.vue";
 import * as userAuthApi from "@/api/services/UserAuthApi";
@@ -52,21 +55,20 @@ import * as request from "@/api/services/Request";
 import * as vuexHelpers from "vuex";
 import md5 from "js-md5";
 import * as menuStorage from "@/utils/modules/MenuStorage";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = md5;
-export default {
+const computedValue: any = md5;
+export default defineLooseComponent({
   name: "Login",
   components: {
     CommonLayout: CommonLayoutComponent
   },
-  data: function () {
+  data: function(this: any) {
     return {
       logging: false,
       error: "",
       form: this.$form.createForm(this)
     };
   },
-  created: function () {
+  created: function(this: any) {
     if (this.isMobile) {
       var cachedValue = localStorage.getItem("phoneUser"),
         cachedValueSecondary = localStorage.getItem("phonePassword");
@@ -74,27 +76,27 @@ export default {
     } else this.$router.push("/login");
   },
   computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["langList", "isMobile", "lang"])), {}, {
-    systemName: function () {
+    systemName: function(this: any) {
       return this.$store.state.setting.systemName;
     },
-    systemLogo: function () {
+    systemLogo: function(this: any) {
       return this.$store.state.setting.SystemLogo;
     }
   }),
   methods: extendsHelper(extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["setLang"])), vuexHelpers.mapActions("account", ["setUser", "setPermissions", "setRoles", "setRoutesConfig"])), {}, {
-    autoLogin: function (itemValue, currentValue) {
+    autoLogin: function(this: any, itemValue?: any, currentValue?: any) {
       var componentInstance = this,
         localValue = itemValue,
         currentValueSecondary = currentValue;
-      userAuthApi.login(localValue, currentValueSecondary).then(this.afterLogin).catch(function () {
+      userAuthApi.login(localValue, currentValueSecondary).then(this.afterLogin).catch(function(this: any) {
         componentInstance.logging = false;
         componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceSecondary = this;
       event.preventDefault();
-      this.form.validateFields(function (entryValue) {
+      this.form.validateFields(function(this: any, entryValue?: any) {
         if (!entryValue) {
           componentInstanceSecondary.logging = true;
           var currentValueTertiary = componentInstanceSecondary,
@@ -102,7 +104,7 @@ export default {
             resolvedValue = computedValue.a(componentInstanceSecondary.form.getFieldValue("password"));
           localStorage.setItem("phoneUser", getFieldValueValue);
           localStorage.setItem("phonePassword", resolvedValue);
-          userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstanceSecondary.afterLogin).catch(function () {
+          userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstanceSecondary.afterLogin).catch(function(this: any) {
             currentValueTertiary.logging = false;
             localStorage.removeItem("phoneUser");
             localStorage.removeItem("phonePassword");
@@ -111,19 +113,19 @@ export default {
         }
       });
     },
-    hasBackendMenu: function (optionValue) {
+    hasBackendMenu: function(this: any, optionValue?: any) {
       if (!Array.isArray(optionValue)) return false;
-      var handleAction = function (someValue) {
-        return !!Array.isArray(someValue) && someValue.some(function (entryItem) {
+      var handleAction = function(this: any, someValue?: any): any {
+        return !!Array.isArray(someValue) && someValue.some(function(this: any, entryItem?: any) {
           return !(!entryItem || !entryItem.router) && ("root" !== entryItem.router && "Application" !== entryItem.router || handleAction(entryItem.children));
         });
       };
       return handleAction(optionValue);
     },
-    getFirstMenuPath: function (inputValue) {
-      var handleActionSecondary = function (resultValue, cellValue) {
+    getFirstMenuPath: function(this: any, inputValue?: any) {
+      var handleActionSecondary = function(this: any, resultValue?: any, cellValue?: any): any {
         if (!Array.isArray(resultValue)) return "";
-        var currentValueQuaternary,
+        var currentValueQuaternary: any,
           computedValueSecondary = createForOfIteratorHelper(resultValue);
         try {
           for (computedValueSecondary.s(); !(currentValueQuaternary = computedValueSecondary.n()).done;) {
@@ -131,11 +133,11 @@ export default {
             if (fieldValue && fieldValue.router) {
               var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
               if ("root" !== fieldValue.router) return selectedValue;
-              var computedValueTertiary = handleActionSecondary(fieldValue.children, selectedValue);
+              var computedValueTertiary: any = handleActionSecondary(fieldValue.children, selectedValue);
               if (computedValueTertiary) return computedValueTertiary;
             }
           }
-        } catch (currentValueQuinary) {
+        } catch (currentValueQuinary: any) {
           computedValueSecondary.e(currentValueQuinary);
         } finally {
           computedValueSecondary.f();
@@ -144,7 +146,7 @@ export default {
       };
       return handleActionSecondary(inputValue, "") || "/dashboard";
     },
-    afterLogin: function (response) {
+    afterLogin: function(this: any, response?: any) {
       this.logging = false;
       var dataValue = response.data;
       if (dataValue.code == 1000) {
@@ -172,348 +174,6 @@ export default {
       }
     }
   })
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-a0afa286.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-63c094a6 0.4s linear infinite;
-  animation: nprogress-spinner-63c094a6 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-63c094a6 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-63c094a6 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.common-layout {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  height: 100vh;
-  overflow: auto;
-  background-color: #f0f2f5;
-  background-image: url(https://gw.alipayobjects.com/zos/rmsportal/TVYTbAXWheQpRcWDaDMu.svg);
-  background-repeat: no-repeat;
-  background-position-x: center;
-  background-position-y: 110px;
-  background-size: 100%;
-}
-.common-layout .content {
-  padding: 32px 0;
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-}
-@media (min-width: 768px) {
-  .common-layout .content {
-    padding: 112px 0 24px;
-  }
-}
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-62cb8f58 0.4s linear infinite;
-  animation: nprogress-spinner-62cb8f58 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-62cb8f58 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-62cb8f58 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.common-layout .top {
-  text-align: center;
-}
-.common-layout .top .header {
-  height: 44px;
-  line-height: 44px;
-}
-.common-layout .top .header a {
-  text-decoration: none;
-}
-.common-layout .top .header .logo {
-  height: 44px;
-  vertical-align: top;
-  margin-right: 16px;
-}
-.common-layout .top .header .title {
-  font-size: 33px;
-  color: rgba(0, 0, 0, 0.85);
-  font-family: Myriad Pro, Helvetica Neue, Arial, Helvetica, sans-serif;
-  font-weight: 600;
-  position: relative;
-  top: 2px;
-}
-.common-layout .top .desc {
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.45);
-  margin-top: 12px;
-  margin-bottom: 40px;
-}
-.common-layout .login {
-  width: 368px;
-  margin: 0 auto;
-}
-@media screen and (max-width: 576px) {
-  .common-layout .login {
-    width: 95%;
-  }
-}
-@media screen and (max-width: 320px) {
-  .common-layout .login .captcha-button {
-    font-size: 14px;
-  }
-}
-.common-layout .login .icon {
-  font-size: 24px;
-  color: rgba(0, 0, 0, 0.45);
-  margin-left: 16px;
-  vertical-align: middle;
-  cursor: pointer;
-  -webkit-transition: color 0.3s;
-  transition: color 0.3s;
-}
-.common-layout .login .icon:hover {
-  color: #13c2c2;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/auth/LoginPhone.css"></style>

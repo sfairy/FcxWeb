@@ -70,14 +70,16 @@
                       </a-card>
 </template>
 
-<script>import * as systemApi from "@/api/services/SystemApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as systemApi from "@/api/services/SystemApi";
 import * as projectApi from "@/api/services/ProjectApi";
 import * as request from "@/api/services/Request";
 import cookie from "js-cookie";
 import * as menuStorage from "@/utils/modules/MenuStorage";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = cookie;
-var cNRecord = {
+const computedValue: any = cookie;
+var cNRecord: Record<string, any> = {
   CN: {
     title: "项目菜单配置",
     desc: "列表为系统全量菜单，默认全部勾选。取消勾选要排除的菜单并保存后，勾选项立即纳入全局菜单池；普通角色授权时只能从全局菜单池中选择，管理员不受此限制。所有项目保存的配置合并构成全局菜单池。仅超级管理员可配置。",
@@ -125,9 +127,9 @@ var cNRecord = {
     clearOk: "Config cleared"
   }
 };
-export default {
+export default defineLooseComponent({
   name: "MenuManager",
-  data: function () {
+  data: function(this: any) {
     return {
       ui: cNRecord.CN,
       projectUuid: "",
@@ -143,55 +145,55 @@ export default {
     };
   },
   computed: {
-    totalNodes: function () {
+    totalNodes: function(this: any) {
       return this.catalogNodes;
     }
   },
-  created: function () {
+  created: function(this: any) {
     var normalizedText = (this.$store.state.setting.lang || "CN").toUpperCase();
     this.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
     this.initCurrentProject();
   },
   methods: {
-    initCurrentProject: function () {
+    initCurrentProject: function(this: any) {
       var componentInstance = this,
         selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
         selectedValueSecondary = computedValue.a.get("ProjectName") || "";
       componentInstance.projectUuid = selectedValue;
       componentInstance.projectName = selectedValueSecondary;
-      projectApi.getProjectList().then(function (response) {
-        var derivedList = (response.data && response.data.list ? response.data.list : []).map(function (entryItem) {
+      projectApi.getProjectList().then(function(this: any, response?: any) {
+        var derivedList = (response.data && response.data.list ? response.data.list : []).map(function(this: any, entryItem?: any) {
           var selectedValueTertiary = entryItem.ProjectInfo || {};
           return {
             uuid: selectedValueTertiary.uuid || entryItem.uuid || "",
             name: selectedValueTertiary.name || entryItem.name || ""
           };
-        }).filter(function (entryItemSecondary) {
+        }).filter(function(this: any, entryItemSecondary?: any) {
           return !!entryItemSecondary.uuid;
         });
         componentInstance.projectUuid || derivedList.length !== 1 || (componentInstance.projectUuid = derivedList[0].uuid, componentInstance.projectName = derivedList[0].name);
-        var findValue = derivedList.find(function (entryItemTertiary) {
+        var findValue = derivedList.find(function(this: any, entryItemTertiary?: any) {
           return entryItemTertiary.uuid === componentInstance.projectUuid;
         });
         findValue && findValue.name && (componentInstance.projectName = findValue.name);
         componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
-      }).finally(function () {
+      }).finally(function(this: any) {
         selectedValue && request.setAuthToken({
           token: selectedValue
         }, request.authModes.AUTH1);
       });
     },
-    reload: function () {
+    reload: function(this: any) {
       this.initCurrentProject();
     },
-    loadConfig: function (fieldValueSecondary) {
+    loadConfig: function(this: any, fieldValueSecondary?: any) {
       var componentInstanceSecondary = this;
       componentInstanceSecondary.loading = true;
       systemApi.projectMenuGet({
         ProjectUuid: fieldValueSecondary
-      }).then(function (responseSecondary) {
+      }).then(function(this: any, responseSecondary?: any) {
         var selectedValueQuaternary = responseSecondary.data || {};
         if (selectedValueQuaternary.code == 0 || selectedValueQuaternary.code == 200) {
           componentInstanceSecondary.configured = !!selectedValueQuaternary.configured;
@@ -203,17 +205,17 @@ export default {
           componentInstanceSecondary.halfKeys = [];
           componentInstanceSecondary.dirty = false;
         } else componentInstanceSecondary.$message.error(componentInstanceSecondary.ui.loadFail);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceSecondary.$message.error(componentInstanceSecondary.ui.loadFail);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceSecondary.loading = false;
       });
     },
-    buildTree: function (itemValue, currentValue) {
+    buildTree: function(this: any, itemValue?: any, currentValue?: any) {
       var componentInstanceTertiary = this,
         numericValue = 0,
-        handleAction = function (fieldValue, entryValue) {
-          return (fieldValue || []).map(function (entryItemQuaternary) {
+        handleAction = function(this: any, fieldValue?: any, entryValue?: any) {
+          return (fieldValue || []).map(function(this: any, entryItemQuaternary?: any) {
             var selectedValueSenary = entryItemQuaternary.router || "",
               selectedValueSeptenary = "root" === selectedValueSenary ? "" : entryValue ? entryValue + "/" + selectedValueSenary : "/" + selectedValueSenary,
               computedValueTertiary = handleAction(entryItemQuaternary.children, selectedValueSeptenary);
@@ -231,71 +233,70 @@ export default {
         count: numericValue
       };
     },
-    menuLabel: function (dataValue, optionValue) {
+    menuLabel: function(this: any, dataValue?: any, optionValue?: any) {
       var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
         textValue = "";
       try {
         textValue = this.$t(loadMenuStorageValue);
-      } catch (currentValueSecondary) {
+      } catch (currentValueSecondary: any) {
         textValue = "";
       }
       return textValue && textValue !== loadMenuStorageValue ? textValue : optionValue;
     },
-    onCheck: function (inputValue, halfCheckedKeysValue) {
+    onCheck: function(this: any, inputValue?: any, halfCheckedKeysValue?: any) {
       this.checkedKeys = inputValue || [];
       this.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
       this.dirty = true;
     },
-    collectLeaves: function (resultValue, pushValue) {
+    collectLeaves: function(this: any, resultValue?: any, pushValue?: any) {
       var componentInstanceQuaternary = this;
-      return (resultValue || []).forEach(function (entryItemQuinary) {
+      return (resultValue || []).forEach(function(this: any, entryItemQuinary?: any) {
         entryItemQuinary.children && entryItemQuinary.children.length ? componentInstanceQuaternary.collectLeaves(entryItemQuinary.children, pushValue) : entryItemQuinary.key && pushValue.push(entryItemQuinary.key);
       }), pushValue;
     },
-    selectAll: function () {
+    selectAll: function(this: any) {
       this.checkedKeys = this.collectLeaves(this.treeData, []);
       this.halfKeys = [];
       this.dirty = true;
     },
-    unselectAll: function () {
+    unselectAll: function(this: any) {
       this.checkedKeys = [];
       this.halfKeys = [];
       this.dirty = true;
     },
-    clearAll: function () {
+    clearAll: function(this: any) {
       var componentInstanceQuinary = this;
       componentInstanceQuinary.projectUuid && (componentInstanceQuinary.saving = true, systemApi.projectMenuSave({
         ProjectUuid: componentInstanceQuinary.projectUuid,
         Menus: []
-      }).then(function (responseTertiary) {
+      }).then(function(this: any, responseTertiary?: any) {
         !responseTertiary.data || responseTertiary.data.code != 0 && responseTertiary.data.code != 200 ? componentInstanceQuinary.$message.error(componentInstanceQuinary.ui.saveFail) : (componentInstanceQuinary.$message.success(componentInstanceQuinary.ui.clearOk), componentInstanceQuinary.loadConfig(componentInstanceQuinary.projectUuid));
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceQuinary.$message.error(componentInstanceQuinary.ui.saveFail);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceQuinary.saving = false;
       }));
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSenary = this;
       if (componentInstanceSenary.projectUuid) {
         componentInstanceSenary.saving = true;
-        var derivedListSecondary = componentInstanceSenary.checkedKeys.concat(componentInstanceSenary.halfKeys).filter(function (entryItemSenary, itemIndex, itemIndexSecondary) {
+        var derivedListSecondary = componentInstanceSenary.checkedKeys.concat(componentInstanceSenary.halfKeys).filter(function(this: any, entryItemSenary?: any, itemIndex?: any, itemIndexSecondary?: any) {
           return !!entryItemSenary && itemIndexSecondary.indexOf(entryItemSenary) === itemIndex;
         });
         systemApi.projectMenuSave({
           ProjectUuid: componentInstanceSenary.projectUuid,
           Menus: derivedListSecondary
-        }).then(function (responseQuaternary) {
+        }).then(function(this: any, responseQuaternary?: any) {
           !responseQuaternary.data || responseQuaternary.data.code != 0 && responseQuaternary.data.code != 200 ? componentInstanceSenary.$message.error(componentInstanceSenary.ui.saveFail) : (componentInstanceSenary.$message.success(componentInstanceSenary.ui.saveOk), componentInstanceSenary.dirty = false, componentInstanceSenary.configured = true);
-        }).catch(function () {
+        }).catch(function(this: any) {
           componentInstanceSenary.$message.error(componentInstanceSenary.ui.saveFail);
-        }).finally(function () {
+        }).finally(function(this: any) {
           componentInstanceSenary.saving = false;
         });
       }
     }
   }
-};</script>
-<style>
-.week-mode[data-v-17a9edc1]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-17a9edc1]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-17a9edc1]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-17a9edc1]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-17a9edc1]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-17a9edc1],.ant-select-dropdown-menu[data-v-17a9edc1],.ant-select-tree[data-v-17a9edc1]{-ms-overflow-style:none}.ant-cascader-menu[data-v-17a9edc1]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-17a9edc1]::-webkit-scrollbar,.ant-select-tree[data-v-17a9edc1]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-17a9edc1]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-17a9edc1]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-17a9edc1]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-17a9edc1]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-17a9edc1]::-webkit-scrollbar-track,.ant-select-tree[data-v-17a9edc1]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-17a9edc1]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-17a9edc1]::-webkit-scrollbar-button,.ant-select-tree[data-v-17a9edc1]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-17a9edc1]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-17a9edc1]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-17a9edc1]{pointer-events:none}#nprogress .bar[data-v-17a9edc1]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-17a9edc1]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-17a9edc1]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-17a9edc1]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-17a9edc1 .4s linear infinite;animation:nprogress-spinner-17a9edc1 .4s linear infinite}.nprogress-custom-parent[data-v-17a9edc1]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-17a9edc1],.nprogress-custom-parent #nprogress .spinner[data-v-17a9edc1]{position:absolute}@-webkit-keyframes nprogress-spinner-17a9edc1{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-17a9edc1{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.mm-head[data-v-17a9edc1]{margin-bottom:16px}.mm-title[data-v-17a9edc1]{font-size:20px;font-weight:600;color:#1d2739}.mm-desc[data-v-17a9edc1]{margin-top:6px;font-size:13px;color:#61708a;line-height:1.6}.mm-alert[data-v-17a9edc1],.mm-toolbar[data-v-17a9edc1]{margin-bottom:16px}.mm-current-project[data-v-17a9edc1]{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;height:32px;padding:0 12px;border:1px solid #e8ecf2;border-radius:4px;color:#1d2739;font-size:14px}.mm-current-project .anticon[data-v-17a9edc1]{margin-right:6px;color:#13c2c2}.mm-empty[data-v-17a9edc1]{padding:60px 0}.mm-tree-toolbar[data-v-17a9edc1]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-bottom:8px}.mm-count[data-v-17a9edc1]{margin-left:auto;font-size:12px;color:#61708a}.mm-count b[data-v-17a9edc1]{color:#13c2c2}.mm-tree-wrap[data-v-17a9edc1]{border:1px solid #e8ecf2;border-radius:7px;padding:14px 16px;max-height:460px;overflow:auto}.mm-footer[data-v-17a9edc1]{margin-top:16px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.mm-dirty[data-v-17a9edc1]{margin-left:12px;font-size:12px;color:#fa8c16}
-</style>
+});
+</script>
+<style src="@/styles/views/system/MenuManager.css"></style>

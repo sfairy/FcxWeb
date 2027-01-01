@@ -25,17 +25,19 @@
           </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as finsApi from "@/api/services/FinsApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "FinsModel",
   authorize: {
     addModel: "add",
     remove: "delete"
   },
-  data: function () {
+  data: function(this: any) {
     return {
       loading: false,
       tableRows: [],
@@ -47,7 +49,7 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("fins.name"),
         dataIndex: "name"
@@ -64,25 +66,25 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.load();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.load();
     this._hasBeenActivated = true;
   },
   methods: {
-    addModel: function () {
+    addModel: function(this: any) {
       this.$router.push("/DeviceModel/FinsModelAdd");
     },
-    errorMessage: function (response, itemValue) {
+    errorMessage: function(this: any, response?: any, itemValue?: any) {
       return response && response.data && response.data.msg ? response.data.msg : this.$t(itemValue);
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, finsApi.getFinsModelList({
@@ -114,11 +116,11 @@ export default {
         }, resolveValue, null, [[1, 14, 19, 22]]);
       }))();
     },
-    remove: function (fieldValue) {
+    remove: function(this: any, fieldValue?: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValue;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               return iteratorState.prev = 0, iteratorState.next = 3, finsApi.delFinsModel({
@@ -147,8 +149,7 @@ export default {
       }))();
     }
   }
-};</script>
-<style>
-.secondary[data-v-7d7d3afa]{margin-left:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/FinsModel.css"></style>
 

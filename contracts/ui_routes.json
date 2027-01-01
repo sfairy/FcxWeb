@@ -4,9 +4,9 @@
     "docs/analysis/chunks/deobf/*.js",
     "原项目/static/css",
     "docs/analysis/page_baseline.json",
-    "frontend/src/router/index.js",
-    "frontend/src/constants/routes.js",
-    "frontend/src/constants/modules/*.js",
+    "frontend/src/router/index.ts",
+    "frontend/src/constants/routes.ts",
+    "frontend/src/constants/*.ts",
     "frontend/src/api/services/*.js",
     "frontend/src/views/**/index.vue",
     "frontend/src/views/**/*.vue"

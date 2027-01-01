@@ -43,11 +43,13 @@
               </a-card>
 </template>
 
-<script>import * as s7Api from "@/api/services/S7Api";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as s7Api from "@/api/services/S7Api";
+export default defineLooseComponent({
   name: "SimS7ModelList",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -94,28 +96,28 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {},
-  created: function () {
+  mounted: function(this: any) {},
+  created: function(this: any) {
     this.dataSource = [];
     this.getModelList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.dataSource = [], this.getModelList());
     this._hasBeenActivated = true;
   },
   methods: {
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.getModelList();
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.dataSource = [];
       var componentInstance = this;
       this.messageShowLoad = true;
       s7Api.getS7ModelList({
         type: 15
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.key = response.data.list[numericValue].uuid;
@@ -128,30 +130,29 @@ export default {
             resultRecord = {};
           }
         }
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    deleteRecord: function (fieldValue) {
-      var uuidRecord = {
+    deleteRecord: function(this: any, fieldValue?: any) {
+      var uuidRecord: Record<string, any> = {
           uuid: fieldValue
         },
         componentInstanceSecondary = this;
-      s7Api.delS7Model(uuidRecord).then(function (responseSecondary) {
-        responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function (entryItem) {
+      s7Api.delS7Model(uuidRecord).then(function(this: any, responseSecondary?: any) {
+        responseSecondary.data.code == 200 ? (componentInstanceSecondary.dataSource = componentInstanceSecondary.dataSource.filter(function(this: any, entryItem?: any) {
           return entryItem.key !== fieldValue;
-        }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function (entryItemSecondary) {
+        }), componentInstanceSecondary.selectedRows = componentInstanceSecondary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
           return entryItemSecondary.key !== fieldValue;
         })) : responseSecondary.data.code == 2004 && componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("dataModel.modelBand"));
       });
     },
-    S7ModelAdd: function () {
+    S7ModelAdd: function(this: any) {
       this.$router.push("/DeviceModel/SimS7Add");
     }
   }
-};</script>
-<style>
-.week-mode[data-v-80c6b85e]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-80c6b85e]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-80c6b85e]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-80c6b85e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-80c6b85e]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-80c6b85e],.ant-select-dropdown-menu[data-v-80c6b85e],.ant-select-tree[data-v-80c6b85e]{-ms-overflow-style:none}.ant-cascader-menu[data-v-80c6b85e]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-80c6b85e]::-webkit-scrollbar,.ant-select-tree[data-v-80c6b85e]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-80c6b85e]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-80c6b85e]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-80c6b85e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-80c6b85e]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-80c6b85e]::-webkit-scrollbar-track,.ant-select-tree[data-v-80c6b85e]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-80c6b85e]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-80c6b85e]::-webkit-scrollbar-button,.ant-select-tree[data-v-80c6b85e]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-80c6b85e]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-80c6b85e]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-80c6b85e]{pointer-events:none}#nprogress .bar[data-v-80c6b85e]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-80c6b85e]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-80c6b85e]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-80c6b85e]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-80c6b85e .4s linear infinite;animation:nprogress-spinner-80c6b85e .4s linear infinite}.nprogress-custom-parent[data-v-80c6b85e]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-80c6b85e],.nprogress-custom-parent #nprogress .spinner[data-v-80c6b85e]{position:absolute}@-webkit-keyframes nprogress-spinner-80c6b85e{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-80c6b85e{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.search[data-v-80c6b85e]{margin-bottom:54px}.fold[data-v-80c6b85e]{width:calc(100% - 216px);display:inline-block}.operator[data-v-80c6b85e]{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-80c6b85e]{width:100%}}.editable-row-operations a[data-v-80c6b85e]{margin-right:8px}.ant-table-tbody>tr>td[data-v-80c6b85e]{padding:1px 1px;overflow-wrap:break-word}.ant-form-item[data-v-80c6b85e]{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/SiemensS7Model.css"></style>
 

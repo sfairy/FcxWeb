@@ -504,14 +504,16 @@
                                                                                                                                                                             </a-card>
 </template>
 
-<script>import * as systemApi from "@/api/services/SystemApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as systemApi from "@/api/services/SystemApi";
 import * as dateTime from "@/utils/modules/DateTime";
 import moment from "moment";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "SystemParams",
-  data: function () {
+  data: function(this: any) {
     return {
       moment: computedValue.a,
       jump: {
@@ -628,37 +630,37 @@ export default {
     };
   },
   components: {},
-  created: function () {
+  created: function(this: any) {
     var componentInstance = this;
     this.GetSystemWeb();
     this.loadGB28181Status();
-    this.gbStatusTimer = setInterval(function () {
+    this.gbStatusTimer = setInterval(function(this: any) {
       return componentInstance.loadGB28181Status();
     }, 5000);
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.gbStatusTimer && (clearInterval(this.gbStatusTimer), this.gbStatusTimer = null);
   },
   methods: {
-    loadGB28181Status: function () {
+    loadGB28181Status: function(this: any) {
       var componentInstanceSecondary = this;
-      systemApi.getGb28181Status().then(function (codeValue) {
+      systemApi.getGb28181Status().then(function(this: any, codeValue?: any) {
         codeValue && codeValue.code === 0 && Array.isArray(codeValue.result) && (componentInstanceSecondary.gbStatusList = codeValue.result);
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    SyncLocal: function () {
+    SyncLocal: function(this: any) {
       this.time.setDeviceTime = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD HH:mm:ss");
     },
-    callback: function (fieldValueSecondary) {
+    callback: function(this: any, fieldValueSecondary?: any) {
       fieldValueSecondary == 1 || fieldValueSecondary == 0 ? this.GetSystemWeb() : fieldValueSecondary == 2 ? this.GetSystemMqtt() : fieldValueSecondary == 3 ? this.GetSystemModbus() : fieldValueSecondary == 4 ? this.GetSystemIec104() : fieldValueSecondary == 6 ? this.GetSystemOpcua() : fieldValueSecondary == 7 && this.GetSystemGB28181();
     },
-    GetSystemWeb: function () {
+    GetSystemWeb: function(this: any) {
       var componentInstanceTertiary = this,
-        debugEnableRecord = {
+        debugEnableRecord: Record<string, any> = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      systemApi.getSystemWebData(debugEnableRecord).then(function (response) {
+      systemApi.getSystemWebData(debugEnableRecord).then(function(this: any, response?: any) {
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.WSPort = response.data.result.wsport;
         componentInstanceTertiary.HTTPPort = response.data.result.httpport;
@@ -672,15 +674,15 @@ export default {
         componentInstanceTertiary.time.timeNTPServer = response.data.result.NTPServer;
         componentInstanceTertiary.time.timeNTPPort = response.data.result.NTPPort;
         componentInstanceTertiary.time.timeZone = response.data.result.TimeZone;
-      }).catch(function (itemValue) {
+      }).catch(function(this: any, itemValue?: any) {
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("loginPage.serverError"), 3);
       });
     },
-    GetSystemMqtt: function () {
+    GetSystemMqtt: function(this: any) {
       var componentInstanceQuaternary = this;
       this.messageShowLoad = true;
-      systemApi.getSystemMqttData().then(function (responseSecondary) {
+      systemApi.getSystemMqttData().then(function(this: any, responseSecondary?: any) {
         componentInstanceQuaternary.messageShowLoad = false;
         componentInstanceQuaternary.mqtt.isEnable = responseSecondary.data.result.isEnable;
         componentInstanceQuaternary.mqtt.BrokerHost = responseSecondary.data.result.BrokerHost;
@@ -692,14 +694,14 @@ export default {
         componentInstanceQuaternary.mqtt.certPath = responseSecondary.data.result.certPath;
         componentInstanceQuaternary.mqtt.SubscribeTopic = responseSecondary.data.result.SubscribeTopic;
         componentInstanceQuaternary.mqtt.PublishTopic = responseSecondary.data.result.PublishTopic;
-      }).catch(function (currentValue) {
+      }).catch(function(this: any, currentValue?: any) {
         componentInstanceQuaternary.messageShowLoad = false;
         componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemWeb: function () {
+    SaveSystemWeb: function(this: any) {
       var componentInstanceQuinary = this,
-        hTTPPortRecord = {
+        hTTPPortRecord: Record<string, any> = {
           HTTPPort: parseInt(componentInstanceQuinary.HTTPPort),
           WSPort: parseInt(componentInstanceQuinary.WSPort),
           HTTPsPort: parseInt(componentInstanceQuinary.HTTPS_Port),
@@ -708,18 +710,18 @@ export default {
           HttpsCert: componentInstanceQuinary.HttpsCert
         };
       this.messageShowLoad = true;
-      systemApi.saveSystemWebData(hTTPPortRecord).then(function (responseTertiary) {
+      systemApi.saveSystemWebData(hTTPPortRecord).then(function(this: any, responseTertiary?: any) {
         componentInstanceQuinary.messageShowLoad = false;
         responseTertiary.data.code == 0 ? componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (fieldValue) {
+      }).catch(function(this: any, fieldValue?: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemMqtt: function () {
+    SaveSystemMqtt: function(this: any) {
       var componentInstanceSenary = this;
       if (-1 != componentInstanceSenary.mqtt.SubscribeTopic.indexOf("${ClientID}") && -1 != componentInstanceSenary.mqtt.PublishTopic.indexOf("${ClientID}")) {
-        var isEnableRecord = {
+        var isEnableRecord: Record<string, any> = {
           isEnable: componentInstanceSenary.mqtt.isEnable,
           BrokerHost: componentInstanceSenary.mqtt.BrokerHost,
           BrokerPort: parseInt(componentInstanceSenary.mqtt.BrokerPort),
@@ -732,83 +734,83 @@ export default {
           PublishTopic: componentInstanceSenary.mqtt.PublishTopic
         };
         this.messageShowLoad = true;
-        systemApi.saveSystemMqttData(isEnableRecord).then(function (responseQuaternary) {
+        systemApi.saveSystemMqttData(isEnableRecord).then(function(this: any, responseQuaternary?: any) {
           componentInstanceSenary.messageShowLoad = false;
           responseQuaternary.data.code == 0 ? componentInstanceSenary.$message.success(componentInstanceSenary.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstanceSenary.$message.error(componentInstanceSenary.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-        }).catch(function (entryValue) {
+        }).catch(function(this: any, entryValue?: any) {
           componentInstanceSenary.messageShowLoad = false;
           componentInstanceSenary.$message.error(componentInstanceSenary.$t("loginPage.serverError"), 3);
         });
       } else componentInstanceSenary.$message.error(componentInstanceSenary.$t("SystemParams.Mqtt.TopicError"), 3);
     },
-    GetSystemModbus: function () {
+    GetSystemModbus: function(this: any) {
       var componentInstanceSeptenary = this,
-        debugEnableRecordSecondary = {
+        debugEnableRecordSecondary: Record<string, any> = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      systemApi.getSystemModbusData(debugEnableRecordSecondary).then(function (responseQuinary) {
+      systemApi.getSystemModbusData(debugEnableRecordSecondary).then(function(this: any, responseQuinary?: any) {
         componentInstanceSeptenary.messageShowLoad = false;
         componentInstanceSeptenary.modbus.port = responseQuinary.data.result.modbusServerPort;
-      }).catch(function (dataValue) {
+      }).catch(function(this: any, dataValue?: any) {
         componentInstanceSeptenary.messageShowLoad = false;
         componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemModbus: function () {
+    SaveSystemModbus: function(this: any) {
       var componentInstanceOctonary = this,
-        modbusServerPortRecord = {
+        modbusServerPortRecord: Record<string, any> = {
           ModbusServerPort: parseInt(componentInstanceOctonary.modbus.port)
         };
       this.messageShowLoad = true;
-      systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (responseSenary) {
+      systemApi.saveSystemModbusData(modbusServerPortRecord).then(function(this: any, responseSenary?: any) {
         componentInstanceOctonary.messageShowLoad = false;
         responseSenary.data.code == 0 ? componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (optionValue) {
+      }).catch(function(this: any, optionValue?: any) {
         componentInstanceOctonary.messageShowLoad = false;
         componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("loginPage.serverError"), 3);
       });
     },
-    GetSystemIec104: function () {
+    GetSystemIec104: function(this: any) {
       var componentInstanceNonary = this,
-        debugEnableRecordTertiary = {
+        debugEnableRecordTertiary: Record<string, any> = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      systemApi.getSystemModbusData(debugEnableRecordTertiary).then(function (responseSeptenary) {
+      systemApi.getSystemModbusData(debugEnableRecordTertiary).then(function(this: any, responseSeptenary?: any) {
         componentInstanceNonary.messageShowLoad = false;
         componentInstanceNonary.IECCallTime = responseSeptenary.data.result.iec104calldelaytime;
-      }).catch(function (inputValue) {
+      }).catch(function(this: any, inputValue?: any) {
         componentInstanceNonary.messageShowLoad = false;
         componentInstanceNonary.$message.error(componentInstanceNonary.$t("loginPage.serverError"), 3);
       });
     },
-    saveJumpWindows: function () {
-      var enableRecord = {
+    saveJumpWindows: function(this: any) {
+      var enableRecord: Record<string, any> = {
         enable: this.jump.enable
       };
       localStorage.setItem("JumpWindow", JSON.stringify(enableRecord));
       this.$message.success(this.$t("AlarmTips.SaveSuccess"));
     },
-    SaveSystemIec104: function () {
+    SaveSystemIec104: function(this: any) {
       var componentInstanceDenary = this,
-        modbusServerPortRecordSecondary = {
+        modbusServerPortRecordSecondary: Record<string, any> = {
           ModbusServerPort: parseInt(componentInstanceDenary.modbus.port),
           iec104calldelaytime: parseInt(componentInstanceDenary.IECCallTime)
         };
       this.messageShowLoad = true;
-      systemApi.saveSystemModbusData(modbusServerPortRecordSecondary).then(function (responseOctonary) {
+      systemApi.saveSystemModbusData(modbusServerPortRecordSecondary).then(function(this: any, responseOctonary?: any) {
         componentInstanceDenary.messageShowLoad = false;
         responseOctonary.data.code == 0 ? componentInstanceDenary.$message.success(componentInstanceDenary.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstanceDenary.$message.error(componentInstanceDenary.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (cellValue) {
+      }).catch(function(this: any, cellValue?: any) {
         componentInstanceDenary.messageShowLoad = false;
         componentInstanceDenary.$message.error(componentInstanceDenary.$t("loginPage.serverError"), 3);
       });
     },
-    GetSystemOpcua: function () {
+    GetSystemOpcua: function(this: any) {
       var componentInstanceAuxiliary = this;
       this.messageShowLoad = true;
-      systemApi.opcuaServerConfig().then(function (responseNonary) {
+      systemApi.opcuaServerConfig().then(function(this: any, responseNonary?: any) {
         componentInstanceAuxiliary.messageShowLoad = false;
         componentInstanceAuxiliary.opcua.publish_enable = responseNonary.data.result.opcua_publish_enable;
         componentInstanceAuxiliary.opcua.require_external_cert = responseNonary.data.result.opcua_publish_require_external_cert;
@@ -829,14 +831,14 @@ export default {
         componentInstanceAuxiliary.opcua.key = responseNonary.data.result.opcua_publish_key;
         componentInstanceAuxiliary.opcua.username = responseNonary.data.result.opcua_publish_username;
         componentInstanceAuxiliary.opcua.password = responseNonary.data.result.opcua_publish_password;
-      }).catch(function (rowValue) {
+      }).catch(function(this: any, rowValue?: any) {
         componentInstanceAuxiliary.messageShowLoad = false;
         componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemOpcua: function () {
+    SaveSystemOpcua: function(this: any) {
       var componentInstanceAlternate = this,
-        opcua_publish_enableRecord = {
+        opcua_publish_enableRecord: Record<string, any> = {
           opcua_publish_enable: componentInstanceAlternate.opcua.publish_enable,
           opcua_publish_require_external_cert: componentInstanceAlternate.opcua.require_external_cert,
           opcua_publish_allow_anonymous: componentInstanceAlternate.opcua.allow_anonymous,
@@ -858,18 +860,18 @@ export default {
           opcua_publish_password: componentInstanceAlternate.opcua.password
         };
       this.messageShowLoad = true;
-      systemApi.opcuaServerConfigSet(opcua_publish_enableRecord).then(function (responseDenary) {
+      systemApi.opcuaServerConfigSet(opcua_publish_enableRecord).then(function(this: any, responseDenary?: any) {
         componentInstanceAlternate.messageShowLoad = false;
         responseDenary.data.code == 0 ? componentInstanceAlternate.$message.success(componentInstanceAlternate.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstanceAlternate.$message.error(componentInstanceAlternate.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (payloadValue) {
+      }).catch(function(this: any, payloadValue?: any) {
         componentInstanceAlternate.messageShowLoad = false;
         componentInstanceAlternate.$message.error(componentInstanceAlternate.$t("loginPage.serverError"), 3);
       });
     },
-    GetSystemGB28181: function () {
+    GetSystemGB28181: function(this: any) {
       var componentInstanceBackup = this;
       this.messageShowLoad = true;
-      systemApi.getGb28181Data().then(function (responseAuxiliary) {
+      systemApi.getGb28181Data().then(function(this: any, responseAuxiliary?: any) {
         if (componentInstanceBackup.messageShowLoad = false, responseAuxiliary.data.code == 0 && responseAuxiliary.data.result) {
           var resultValue = responseAuxiliary.data.result;
           componentInstanceBackup.gb28181.enable = true === resultValue.enable;
@@ -894,14 +896,14 @@ export default {
           componentInstanceBackup.gb28181.civilCode = resultValue.civilCode || "";
           componentInstanceBackup.gb28181.address = resultValue.address || "";
         }
-      }).catch(function (fieldValueTertiary) {
+      }).catch(function(this: any, fieldValueTertiary?: any) {
         componentInstanceBackup.messageShowLoad = false;
         componentInstanceBackup.$message.error(componentInstanceBackup.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemGB28181: function () {
+    SaveSystemGB28181: function(this: any) {
       var componentInstanceCached = this,
-        enableRecordSecondary = {
+        enableRecordSecondary: Record<string, any> = {
           enable: componentInstanceCached.gb28181.enable,
           localSipPort: parseInt(componentInstanceCached.gb28181.localSipPort),
           serverID: componentInstanceCached.gb28181.serverID,
@@ -925,19 +927,19 @@ export default {
           address: componentInstanceCached.gb28181.address
         };
       this.messageShowLoad = true;
-      systemApi.saveGb28181Data(enableRecordSecondary).then(function (responseAlternate) {
+      systemApi.saveGb28181Data(enableRecordSecondary).then(function(this: any, responseAlternate?: any) {
         if (componentInstanceCached.messageShowLoad = false, responseAlternate.data.code == 0) componentInstanceCached.$message.success(componentInstanceCached.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
           var selectedValue = responseAlternate.data && responseAlternate.data.result ? responseAlternate.data.result : "";
           componentInstanceCached.$message.error(selectedValue || componentInstanceCached.$t("NetWork.SystemNetwork.SaveFailed"), 5);
         }
-      }).catch(function (fieldValueQuaternary) {
+      }).catch(function(this: any, fieldValueQuaternary?: any) {
         componentInstanceCached.messageShowLoad = false;
         componentInstanceCached.$message.error(componentInstanceCached.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSysTime: function () {
+    SaveSysTime: function(this: any) {
       var componentInstanceCandidate = this,
-        timeZoneRecord = {
+        timeZoneRecord: Record<string, any> = {
           TimeZone: componentInstanceCandidate.time.timeZone,
           CheckType: componentInstanceCandidate.time.timeCheckType ? 1 : 0,
           NTPServer: componentInstanceCandidate.time.timeNTPServer,
@@ -946,44 +948,43 @@ export default {
           SetTime: componentInstanceCandidate.time.setDeviceTime
         };
       this.messageShowLoad = true;
-      systemApi.saveSystemTimeConfig(timeZoneRecord).then(function (responseBackup) {
+      systemApi.saveSystemTimeConfig(timeZoneRecord).then(function(this: any, responseBackup?: any) {
         componentInstanceCandidate.messageShowLoad = false;
         responseBackup.data.code == 0 ? (componentInstanceCandidate.$store.state.setting.siteTimeZone = componentInstanceCandidate.time.timeZone, dateTime.formatDateTimeLocalized(componentInstanceCandidate.time.timeZone), componentInstanceCandidate.$message.success(componentInstanceCandidate.$t("NetWork.SystemNetwork.SaveSuccess"), 3)) : componentInstanceCandidate.$message.error(componentInstanceCandidate.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (fieldValueQuinary) {
+      }).catch(function(this: any, fieldValueQuinary?: any) {
         componentInstanceCandidate.messageShowLoad = false;
         componentInstanceCandidate.$message.error(componentInstanceCandidate.$t("loginPage.serverError"), 3);
       });
     },
-    TestNtpServer: function () {
+    TestNtpServer: function(this: any) {
       var componentInstanceCaptured = this,
-        nTPServerRecord = {
+        nTPServerRecord: Record<string, any> = {
           NTPServer: componentInstanceCaptured.time.timeNTPServer,
           NTPPort: parseInt(componentInstanceCaptured.time.timeNTPPort)
         };
       this.messageShowLoad = true;
-      systemApi.testNtpServer(nTPServerRecord).then(function (responseCached) {
+      systemApi.testNtpServer(nTPServerRecord).then(function(this: any, responseCached?: any) {
         componentInstanceCaptured.messageShowLoad = false;
         responseCached.data.code == 0 ? componentInstanceCaptured.$message.success(componentInstanceCaptured.$t("SystemParams.SystemTime.TestNtpSuccess"), 3) : componentInstanceCaptured.$message.error(componentInstanceCaptured.$t("SystemParams.SystemTime.TestNtpError"), 3);
-      }).catch(function (fieldValueSenary) {
+      }).catch(function(this: any, fieldValueSenary?: any) {
         componentInstanceCaptured.messageShowLoad = false;
         componentInstanceCaptured.$message.error(componentInstanceCaptured.$t("SystemParams.SystemTime.TestNtpError"), 3);
       });
     },
-    RebootSystemFunc: function () {
+    RebootSystemFunc: function(this: any) {
       var componentInstanceCombined = this;
       componentInstanceCombined.messageShowLoad = true;
-      systemApi.rebootIsmSystem().then(function (responseCandidate) {
+      systemApi.rebootIsmSystem().then(function(this: any, responseCandidate?: any) {
         responseCandidate.data.code == 0 || -5 == responseCandidate.data.code ? componentInstanceCombined.$message.success(componentInstanceCombined.$t("NetWork.SystemNetwork.RebootSuccess")) : componentInstanceCombined.$message.error(componentInstanceCombined.$t("NetWork.SystemNetwork.RebootFailed"));
-      }).catch(function (fieldValueSeptenary) {
+      }).catch(function(this: any, fieldValueSeptenary?: any) {
         componentInstanceCombined.messageShowLoad = false;
         componentInstanceCombined.$message.success(componentInstanceCombined.$t("NetWork.SystemNetwork.RebootSuccess"));
-      }).finally(function (fieldValueOctonary) {
+      }).finally(function(this: any) {
         componentInstanceCombined.messageShowLoad = false;
       });
     }
   }
-};</script>
-<style>
-.ant-form-item[data-v-3730e7b2]{margin-bottom:2px}
-</style>
+});
+</script>
+<style src="@/styles/views/system/SystemParams.css"></style>
 

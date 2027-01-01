@@ -111,14 +111,16 @@
                     </div>
 </template>
 
-<script>import * as displayModelApi from "@/api/services/DisplayModelApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as displayModelApi from "@/api/services/DisplayModelApi";
 import VueHoverMaskComponent from "@/components/common/VueHoverMask.vue";
 import * as routes from "@/constants/Routes";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "ISM3DAppList",
-  data: function () {
+  data: function(this: any) {
     return {
       editIndex: 0,
       isEditStatus: 0,
@@ -153,49 +155,49 @@ export default {
     DelModelUser: "edit",
     delModel: "delete"
   },
-  created: function () {
+  created: function(this: any) {
     this.modelList = [];
     this.SystemUserList();
     this.getModelList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.modelList = [], this.SystemUserList(), this.getModelList());
     this._hasBeenActivated = true;
   },
   methods: {
-    filterOption: function (fieldValueSecondary, descriptionValue) {
+    filterOption: function(this: any, fieldValueSecondary?: any, descriptionValue?: any) {
       return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
     },
-    handleChange: function (itemValue, currentValue, lengthValue) {
+    handleChange: function(this: any, itemValue?: any, currentValue?: any, lengthValue?: any) {
       this.targetKeys = [];
-      for (var itemList = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < this.UserList.length; numericValueSecondary++) lengthValue[numericValue] == this.UserList[numericValueSecondary].key && itemList.push(this.UserList[numericValueSecondary]);
+      for (var itemList: any[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < this.UserList.length; numericValueSecondary++) lengthValue[numericValue] == this.UserList[numericValueSecondary].key && itemList.push(this.UserList[numericValueSecondary]);
       "right" == currentValue ? this.AddModelUser(itemList) : "left" == currentValue && this.DelModelUser(itemList);
       this.targetKeys = itemValue;
     },
-    ShowModelUser: function (fieldValue) {
+    ShowModelUser: function(this: any, fieldValue?: any) {
       this.targetKeys = [];
       this.selectDisplayUuid = fieldValue;
       this.addAuthVisible = true;
       this.GetDisplayModelUser();
     },
-    handleSearch: function (entryValue, dataValue) {},
-    updateImageIndex: function (optionValue) {
+    handleSearch: function(this: any, entryValue?: any, dataValue?: any) {},
+    updateImageIndex: function(this: any, optionValue?: any) {
       this.listIndex = optionValue;
     },
-    beforeUpload: function () {
+    beforeUpload: function(this: any) {
       this.$message.loading({
         content: this.$t("configComponent.uploading"),
         duration: 0
       });
     },
-    SystemUserList: function () {
+    SystemUserList: function(this: any) {
       var componentInstance = this;
       componentInstance.UserList = [];
-      userAuthApi.systemDisplayUserList().then(function (response) {
+      userAuthApi.systemDisplayUserList().then(function(this: any, response?: any) {
         if (response.data.code == 0) {
           var localUserList = response.data.List || response.data.list || [];
           for (var numericValueTertiary = 0; numericValueTertiary < localUserList.length; numericValueTertiary++) {
-            var entityRecord = {
+            var entityRecord: Record<string, any> = {
               key: numericValueTertiary.toString(),
               title: localUserList[numericValueTertiary].name,
               uuid: localUserList[numericValueTertiary].uuid,
@@ -205,12 +207,12 @@ export default {
             componentInstance.UserList.push(entityRecord);
           }
         }
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.refIconLoading = false;
       });
     },
-    copyFn: function (inputValue) {
+    copyFn: function(this: any, inputValue?: any) {
       inputValue = location.protocol + "//" + location.hostname + ":" + location.port + inputValue;
       var createElementValue = document.createElement("input");
       createElementValue.setAttribute("value", inputValue);
@@ -218,43 +220,43 @@ export default {
       createElementValue.select();
       try {
         document.execCommand("copy") && (document.body.removeChild(createElementValue), this.$message.success(this.$t("device.CopySuccess")));
-      } catch (localValue) {
+      } catch (localValue: any) {
         this.$message.error(this.$t("device.CopyFailed"));
       }
     },
-    afterUpload: function (fileValue) {
+    afterUpload: function(this: any, fileValue?: any) {
       if ("done" === fileValue.file.status) {
         var responseValue = fileValue.file.response;
         this.$message.destroy();
         responseValue.Code == 200 ? (this.modelList[this.listIndex].DisplayImage = responseValue.Path, this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : this.$message.error(this.$t("component.systemImageModel.uploadFailed"));
       }
     },
-    doWhat: function (resultValue) {
+    doWhat: function(this: any, resultValue?: any) {
       this.isEditStatus == 0 ? this.addModel(resultValue) : this.editModel();
     },
-    addModel: function (event) {
+    addModel: function(this: any, event?: any) {
       var componentInstanceSecondary = this;
       event.preventDefault();
-      this.AddModelForm.validateFields(function (selectedValue) {
+      this.AddModelForm.validateFields(function(this: any, selectedValue?: any) {
         if (!selectedValue) {
-          var entityRecordSecondary = {
+          var entityRecordSecondary: Record<string, any> = {
               name: componentInstanceSecondary.AddModelForm.getFieldValue("name"),
               description: componentInstanceSecondary.AddModelForm.getFieldValue("description"),
               DisplayType: 2
             },
             currentValueSecondary = componentInstanceSecondary;
-          displayModelApi.displayModelAdd(entityRecordSecondary).then(function (responseSecondary) {
+          displayModelApi.displayModelAdd(entityRecordSecondary).then(function(this: any, responseSecondary?: any) {
             responseSecondary.data.code == 4002 ? (currentValueSecondary.getModelList(), currentValueSecondary.visible = false, currentValueSecondary.$message.success(currentValueSecondary.$t("displayModel3D.AddModelSuccess"), 3)) : responseSecondary.data.code == 4001 ? currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel3D.ModelExist"), 3) : responseSecondary.data.code == 4003 ? currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel3D.AddModelFailed"), 3) : responseSecondary.data.code == 4005 && currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel3D.AppOutCount"), 3);
           });
         }
       });
     },
-    showEditModel: function (recordItem, cellValue) {
+    showEditModel: function(this: any, recordItem?: any, cellValue?: any) {
       this.visible = true;
       this.isEditStatus = 1;
       this.editIndex = cellValue;
       var componentInstanceTertiary = this;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceTertiary.AddModelForm.setFieldsValue({
           name: recordItem.name,
           uuid: recordItem.uuid,
@@ -262,11 +264,11 @@ export default {
         });
       }, 300);
     },
-    editModel: function () {
+    editModel: function(this: any) {
       var componentInstanceQuaternary = this;
-      this.AddModelForm.validateFields(function (rowValue) {
+      this.AddModelForm.validateFields(function(this: any, rowValue?: any) {
         if (!rowValue) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
               uuid: componentInstanceQuaternary.AddModelForm.getFieldValue("uuid"),
               updateData: {
                 name: componentInstanceQuaternary.AddModelForm.getFieldValue("name"),
@@ -274,7 +276,7 @@ export default {
               }
             },
             currentValueTertiary = componentInstanceQuaternary;
-          displayModelApi.displayModelEdit(uuidRecord).then(function (responseTertiary) {
+          displayModelApi.displayModelEdit(uuidRecord).then(function(this: any, responseTertiary?: any) {
             if (responseTertiary.data.code == 200) {
               currentValueTertiary.visible = false;
               for (var numericValueQuaternary = 0; numericValueQuaternary < currentValueTertiary.modelList.length; numericValueQuaternary++) if (currentValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
@@ -288,71 +290,71 @@ export default {
         }
       });
     },
-    DelModelUser: function (lengthValueSecondary) {
-      for (var componentInstanceQuinary = this, itemListSecondary = [], numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) itemListSecondary.push(lengthValueSecondary[numericValueQuinary].uuid);
-      var displayuuidRecord = {
+    DelModelUser: function(this: any, lengthValueSecondary?: any) {
+      for (var componentInstanceQuinary = this, itemListSecondary: any[] = [], numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) itemListSecondary.push(lengthValueSecondary[numericValueQuinary].uuid);
+      var displayuuidRecord: Record<string, any> = {
         displayuuid: this.selectDisplayUuid,
         users: itemListSecondary
       };
-      displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
+      displayModelApi.modelDelUser(displayuuidRecord).finally(function(this: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.refIconLoading = false;
       });
     },
-    AddModelUser: function (payloadValue) {
+    AddModelUser: function(this: any, payloadValue?: any) {
       var componentInstanceSenary = this,
-        displayuuidRecordSecondary = {
+        displayuuidRecordSecondary: Record<string, any> = {
           displayuuid: this.selectDisplayUuid,
           users: payloadValue
         };
-      displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function () {
+      displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function(this: any) {
         componentInstanceSenary.messageShowLoad = false;
         componentInstanceSenary.refIconLoading = false;
       });
     },
-    GetDisplayModelUser: function () {
+    GetDisplayModelUser: function(this: any) {
       var componentInstanceSeptenary = this,
-        displayuuidRecordTertiary = {
+        displayuuidRecordTertiary: Record<string, any> = {
           displayuuid: this.selectDisplayUuid
         };
-      displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuaternary) {
+      displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function(this: any, responseQuaternary?: any) {
         if (responseQuaternary.data.code == 200) {
           for (var numericValueSenary = 0; numericValueSenary < (responseQuaternary.data.List || []).length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < componentInstanceSeptenary.UserList.length; numericValueSeptenary++) (responseQuaternary.data.List || [])[numericValueSenary].suuid == componentInstanceSeptenary.UserList[numericValueSeptenary].uuid && componentInstanceSeptenary.targetKeys.push(componentInstanceSeptenary.UserList[numericValueSeptenary].key);
         }
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceSeptenary.messageShowLoad = false;
         componentInstanceSeptenary.refIconLoading = false;
       });
     },
-    delModel: function (fieldValueTertiary, fieldValueQuaternary) {
+    delModel: function(this: any, fieldValueTertiary?: any, fieldValueQuaternary?: any) {
       var componentInstanceOctonary = this;
       this.$confirm({
         title: componentInstanceOctonary.$t("displayModel3D.DelModelConfirm"),
         okText: componentInstanceOctonary.$t("displayModel3D.ConfirmOk"),
-        onOk: function () {
-          var displayUidRecord = {
+        onOk: function(this: any) {
+          var displayUidRecord: Record<string, any> = {
             displayUid: fieldValueTertiary
           };
-          displayModelApi.displayModelDel(displayUidRecord).then(function (responseQuinary) {
+          displayModelApi.displayModelDel(displayUidRecord).then(function(this: any, responseQuinary?: any) {
             responseQuinary.data.code == 200 ? (componentInstanceOctonary.getModelList(), componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("displayModel3D.DelModelSuccess"), 3)) : responseQuinary.data.code == 2004 ? componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("displayModel3D.modelHavedBind"), 3) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("displayModel3D.DelModelFailed"), 3);
           });
         },
         cancelText: componentInstanceOctonary.$t("displayModel3D.ConfirmCancel"),
-        onCancel: function () {}
+        onCancel: function(this: any) {}
       });
     },
-    handleCancel: function () {
+    handleCancel: function(this: any) {
       this.visible = false;
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.modelList = [];
       var componentInstanceNonary = this;
       this.loading = true;
       displayModelApi.displayModelList({
         DisplayType: 2
-      }).then(function (responseSenary) {
+      }).then(function(this: any, responseSenary?: any) {
         if (null != responseSenary.data.list) for (var numericValueOctonary = 0; numericValueOctonary < responseSenary.data.list.length; numericValueOctonary++) {
-          var resultRecord = {};
+          var resultRecord: any = {};
           resultRecord.name = responseSenary.data.list[numericValueOctonary].name;
           resultRecord.description = responseSenary.data.list[numericValueOctonary].description;
           resultRecord.uuid = responseSenary.data.list[numericValueOctonary].displayUid;
@@ -364,8 +366,7 @@ export default {
       });
     }
   }
-};</script>
-<style>
-.vue-hover-mask{overflow:hidden;position:relative;line-height:1;background-color:#fff;border-radius:6px;-webkit-box-sizing:border-box;box-sizing:border-box;display:inline-block;font-size:0;vertical-align:middle}.vue-hover-mask_action{position:absolute;width:100%;height:100%;left:0;top:0;cursor:pointer;text-align:center;color:#fff;opacity:0;font-size:20px;z-index:1;background-color:rgba(0,0,0,.4);-webkit-transition:opacity .3s;transition:opacity .3s}.vue-hover-mask_action:after{display:inline-block;content:"";height:100%;vertical-align:middle}.vue-hover-mask_action:hover{opacity:1}.week-mode[data-v-d814995c]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-d814995c]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-d814995c]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-d814995c]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-d814995c]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-d814995c],.ant-select-dropdown-menu[data-v-d814995c],.ant-select-tree[data-v-d814995c]{-ms-overflow-style:none}.ant-cascader-menu[data-v-d814995c]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-d814995c]::-webkit-scrollbar,.ant-select-tree[data-v-d814995c]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-d814995c]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-d814995c]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-d814995c]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-d814995c]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-d814995c]::-webkit-scrollbar-track,.ant-select-tree[data-v-d814995c]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-d814995c]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-d814995c]::-webkit-scrollbar-button,.ant-select-tree[data-v-d814995c]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-d814995c]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-d814995c]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-d814995c]{pointer-events:none}#nprogress .bar[data-v-d814995c]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-d814995c]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-d814995c]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-d814995c]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-d814995c .4s linear infinite;animation:nprogress-spinner-d814995c .4s linear infinite}.nprogress-custom-parent[data-v-d814995c]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-d814995c],.nprogress-custom-parent #nprogress .spinner[data-v-d814995c]{position:absolute}@-webkit-keyframes nprogress-spinner-d814995c{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-d814995c{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.digital-twin-page[data-v-d814995c]{min-height:calc(100vh - 156px);padding:8px 10px 12px;background:#f5f7fa}[data-v-d814995c] .digital-twin-list-card{min-height:464px;overflow:hidden;border:1px solid #e4eaf1!important;border-radius:8px!important;background:#fff;-webkit-box-shadow:0 3px 14px rgba(23,35,44,.04)!important;box-shadow:0 3px 14px rgba(23,35,44,.04)!important}[data-v-d814995c] .digital-twin-list-card>.ant-card-head{min-height:52px;padding:0 20px;background:#fff!important;border-bottom:1px solid #e4eaf1!important}[data-v-d814995c] .digital-twin-list-card>.ant-card-head .ant-card-head-title{position:relative;padding:15px 0 15px 12px;color:#1f2933;font-size:16px;font-weight:700}[data-v-d814995c] .digital-twin-list-card>.ant-card-head .ant-card-head-title:before{content:"";position:absolute;left:0;top:50%;width:3px;height:16px;border-radius:2px;background:#13c2c2;-webkit-transform:translateY(-50%);transform:translateY(-50%)}[data-v-d814995c] .digital-twin-list-card>.ant-card-head .ant-card-extra{padding:10px 0}[data-v-d814995c] .digital-twin-list-card>.ant-card-body{min-height:398px;padding:16px 20px 24px}[data-v-d814995c] .digital-twin-list-card .ant-list-item{padding:0 0 18px}[data-v-d814995c] .digital-twin-card{width:300px;overflow:hidden;border:1px solid #e4eaf1!important;border-radius:8px!important;background:#fff;-webkit-box-shadow:0 2px 10px rgba(23,35,44,.04)!important;box-shadow:0 2px 10px rgba(23,35,44,.04)!important;-webkit-transition:border-color .18s ease,-webkit-transform .18s ease,-webkit-box-shadow .18s ease;transition:border-color .18s ease,-webkit-transform .18s ease,-webkit-box-shadow .18s ease;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,-webkit-transform .18s ease,-webkit-box-shadow .18s ease}[data-v-d814995c] .digital-twin-card:hover{border-color:#8bdede!important;-webkit-box-shadow:0 6px 18px rgba(23,35,44,.08)!important;box-shadow:0 6px 18px rgba(23,35,44,.08)!important;-webkit-transform:translateY(-1px);transform:translateY(-1px)}[data-v-d814995c] .digital-twin-cover{display:block;width:100%;height:184px;-o-object-fit:cover;object-fit:cover;cursor:pointer;background:#f1f4f7}.digital-twin-upload-mask[data-v-d814995c]{margin-top:20%}[data-v-d814995c] .digital-twin-upload-icon{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#526170;font-size:21px}[data-v-d814995c] .digital-twin-upload-text{display:inline-block;margin-top:8px;color:#fff;font-size:14px}[data-v-d814995c] #display3dCard .ant-card-body{padding:0;margin-top:0;margin-bottom:0;border-top:1px solid #edf1f5}[data-v-d814995c] .vue-hover-mask{border-radius:8px 8px 0 0}[data-v-d814995c] #display3dCard .ant-card-meta-detail{min-height:58px;margin:0;padding:11px 14px 10px}[data-v-d814995c] #display3dCard .ant-card-meta-detail>div:not(:last-child){margin-bottom:3px}[data-v-d814995c] #display3dCard .ant-card-meta-title{color:#17232c;font-size:14px;font-weight:700;line-height:20px}[data-v-d814995c] #display3dCard .ant-card-meta-description{color:#6b7785;font-size:13px;line-height:18px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}[data-v-d814995c] #display3dCard .ant-card-head{min-height:28px;margin-bottom:-1px;padding:0 8px;color:#000;font-weight:500;font-size:13px;background-color:#fff;border-bottom:1px solid #f0f0f0;border-radius:2px 2px 0 0;zoom:1}[data-v-d814995c] .ant-card-actions{background:#fbfcfd;border-top:1px solid #edf1f5}[data-v-d814995c] #display3dCard .ant-card-actions>li{margin:8px 0}[data-v-d814995c] #display3dCard .digital-twin-action{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;gap:4px;color:#526170;font-size:13px!important;line-height:20px;-webkit-transition:color .16s ease;transition:color .16s ease}[data-v-d814995c] #display3dCard .digital-twin-action:hover{color:#13c2c2}[data-v-d814995c] #display3dCard .digital-twin-action-muted{color:#6b7785}
-</style>
+});
+</script>
+<style src="@/styles/views/device/DigitalTwin.css"></style>
 

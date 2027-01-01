@@ -105,16 +105,18 @@
                           </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as runtimeLogApi from "@/api/services/RuntimeLogApi";
 import moment from "moment";
 import * as dateRangeUtils from "@/utils/modules/DateRangeUtils";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "OperationLogger",
   components: {},
   props: {
@@ -127,7 +129,7 @@ export default {
       default: "light"
     }
   },
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
     return {
       moment: computedValue.a,
@@ -141,20 +143,20 @@ export default {
       json_fields_cn: {
         "内容": {
           field: "Content",
-          callback: function (splitValue) {
+          callback: function(this: any, splitValue?: any) {
             for (var derivedList = splitValue.split("&"), textValue = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textValue += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
             return textValue;
           }
         },
         "时间": {
           field: "Time",
-          callback: function (itemValue) {
+          callback: function(this: any, itemValue?: any) {
             return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "等级": {
           field: "JournalLevel",
-          callback: function (currentValue) {
+          callback: function(this: any, currentValue?: any) {
             switch (currentValue) {
               case "1001":
                 return componentInstance.$t("journal.JournalLevelInfo");
@@ -167,13 +169,13 @@ export default {
         },
         "操作者": {
           field: "Operator",
-          callback: function (entryValue) {
+          callback: function(this: any, entryValue?: any) {
             return componentInstance.$t(entryValue);
           }
         },
         "请求信息": {
           field: "ClientInfo",
-          callback: function (dataValue) {
+          callback: function(this: any, dataValue?: any) {
             return componentInstance.$t(dataValue);
           }
         }
@@ -181,20 +183,20 @@ export default {
       json_fields_en: {
         Content: {
           field: "Content",
-          callback: function (splitValueSecondary) {
+          callback: function(this: any, splitValueSecondary?: any) {
             for (var derivedListSecondary = splitValueSecondary.split("&"), textValueSecondary = "", numericValueSecondary = 0; numericValueSecondary < derivedListSecondary.length; numericValueSecondary++) textValueSecondary += numericValueSecondary % 2 == 0 ? componentInstance.$t(derivedListSecondary[numericValueSecondary]) : derivedListSecondary[numericValueSecondary];
             return textValueSecondary;
           }
         },
         Time: {
           field: "Time",
-          callback: function (optionValue) {
+          callback: function(this: any, optionValue?: any) {
             return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         Level: {
           field: "JournalLevel",
-          callback: function (inputValue) {
+          callback: function(this: any, inputValue?: any) {
             switch (inputValue) {
               case "1001":
                 return componentInstance.$t("journal.JournalLevelInfo");
@@ -207,13 +209,13 @@ export default {
         },
         Operator: {
           field: "Operator",
-          callback: function (resultValue) {
+          callback: function(this: any, resultValue?: any) {
             return componentInstance.$t(resultValue);
           }
         },
         RequestInfo: {
           field: "ClientInfo",
-          callback: function (selectedValue) {
+          callback: function(this: any, selectedValue?: any) {
             return componentInstance.$t(selectedValue);
           }
         }
@@ -281,35 +283,35 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
     this.pagination.pageSize = this.ShowPageCount;
     this.exportName = this.$t("journal.title") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
   },
-  activated: function () {},
+  activated: function(this: any) {},
   filters: {
-    formatDate: function (cellValue) {
+    formatDate: function(this: any, cellValue?: any) {
       return dateFormat.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
     },
-    ContentSplit: function (splitValueTertiary, $tValue) {
+    ContentSplit: function(this: any, splitValueTertiary?: any, $tValue?: any) {
       for (var derivedListTertiary = splitValueTertiary.split("&"), textValueTertiary = "", numericValueTertiary = 0; numericValueTertiary < derivedListTertiary.length; numericValueTertiary++) textValueTertiary += numericValueTertiary % 2 == 0 ? $tValue.$t(derivedListTertiary[numericValueTertiary]) : derivedListTertiary[numericValueTertiary];
       return textValueTertiary;
     }
   },
-  created: function () {},
+  created: function(this: any) {},
   watch: {},
   methods: {
-    getCalendarContainer: function (closestValue) {
+    getCalendarContainer: function(this: any, closestValue?: any) {
       return closestValue.closest(".operation-log-component") || document.body;
     },
-    chargeDateType: function (event) {
+    chargeDateType: function(this: any, event?: any) {
       var fieldValue = event.target.value;
       this.SelectDateRange = "Day" == fieldValue ? computedValue.a().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateRangeUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue.a().format("YYYY-MM") : [computedValue.a().add(-1, "day"), computedValue.a()];
     },
-    handleExport: function () {
+    handleExport: function(this: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstanceSecondary.isLoadExecl = true, componentInstanceSecondary.loadExecl = componentInstanceSecondary.$message.loading(componentInstanceSecondary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSecondary.dataSource, componentInstanceSecondary.json_fields, componentInstanceSecondary.exportName.replace(".xls", ""));
@@ -322,33 +324,32 @@ export default {
         }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+    filterOption: function(this: any, toLowerCaseValue?: any, componentOptionsValue?: any) {
       return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    onDateChange: function (rowValue, payloadValue) {
+    onDateChange: function(this: any, rowValue?: any, payloadValue?: any) {
       this.SelectDateRange = payloadValue;
     },
-    onCustomDateChange: function (fieldValueSecondary) {
+    onCustomDateChange: function(this: any, fieldValueSecondary?: any) {
       this.DiyDateValue = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [];
       this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
     },
-    onWeeklyDateChange: function (fieldValueTertiary, fieldValueQuaternary) {
+    onWeeklyDateChange: function(this: any, fieldValueTertiary?: any, fieldValueQuaternary?: any) {
       this.SelectDateRange = fieldValueTertiary ? dateRangeUtils.getWeekDateRange(fieldValueTertiary) : [];
     },
-    QueryJournal: function () {
+    QueryJournal: function(this: any) {
       var componentInstanceTertiary = this;
       componentInstanceTertiary.dataSource = [];
-      var dateTypeRecord = {
+      var dateTypeRecord: Record<string, any> = {
         dateType: this.SelectDateType,
         dateRange: "Diy" === this.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue) : this.SelectDateRange
       };
-      "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (this.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response) {
+      "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (this.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function(this: any, response?: any) {
         response.data.code == 0 && (componentInstanceTertiary.dataSource = response.data.list);
         componentInstanceTertiary.messageShowLoad = false;
       })) : this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError"));
     }
   }
-};</script>
-<style>
-.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}.disabled,#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner .4s linear infinite;animation:nprogress-spinner .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.ant-select-dropdown-menu-item-group-title{height:32px;padding:0 12px;color:rgba(0,0,0,.45);font-size:12px;background-color:#f8f8f8;line-height:32px}.plus-icon-enter-active{-webkit-transition:opacity .5s;transition:opacity .5s}.plus-icon-enter{opacity:0}.plus-icon-leave-active{-webkit-transition:opacity .5s;transition:opacity .5s}.plus-icon-leave-to{opacity:0}.plus-icon-enter-to{opacity:1}.code-box-actions{padding-top:12px;text-align:center;opacity:.7;-webkit-transition:opacity .3s;transition:opacity .3s}.code-box-meta .demo-description>h4,.code-box-meta>h4{position:absolute;top:-14px;padding:1px 8px;margin-left:16px;color:#777;border-radius:2px 2px 0 0;background:#fff;font-size:14px;width:auto}.code-box{border:1px solid #ebedf0;border-radius:2px;display:inline-block;width:100%;position:relative;margin:0 0 16px;-webkit-transition:all .2s;transition:all .2s}.search{margin-bottom:54px}.fold{width:calc(100% - 216px);display:inline-block}.operator{margin-bottom:18px}@media screen and (max-width:900px){.fold{width:100%}}.ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}.ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}.ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/OperationJournal.css"></style>

@@ -35,12 +35,14 @@
           </a-card>
 </template>
 
-<script>import * as userAuthApi from "@/api/services/UserAuthApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as dateFormat from "@/utils/modules/DateFormat";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "ApiToken",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -82,59 +84,58 @@ export default {
       }]
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.SystemTokenList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.SystemTokenList();
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (fieldValueSecondary) {
+    formatDate: function(this: any, fieldValueSecondary?: any) {
       return dateFormat.formatDateTimeValue(fieldValueSecondary, "yyyy-MM-dd hh:mm:ss");
     }
   },
   methods: {
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.SystemTokenList();
     },
-    SystemTokenList: function () {
+    SystemTokenList: function(this: any) {
       var componentInstance = this;
       componentInstance.TokenList = [];
       this.messageShowLoad = true;
-      userAuthApi.getAccessTokenList().then(function (response) {
+      userAuthApi.getAccessTokenList().then(function(this: any, response?: any) {
         response.data.code == 0 && (componentInstance.TokenList = response.data.list);
-      }).finally(function (itemValue) {
+      }).finally(function(this: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.refIconLoading = false;
       });
     },
-    TokenAdd: function () {
+    TokenAdd: function(this: any) {
       var componentInstanceSecondary = this;
       componentInstanceSecondary.messageShowLoad = true;
-      userAuthApi.createAccessToken({}).then(function (currentValue) {
+      userAuthApi.createAccessToken({}).then(function(this: any, currentValue?: any) {
         componentInstanceSecondary.SystemTokenList();
-      }).finally(function (fieldValue) {
+      }).finally(function(this: any) {
         componentInstanceSecondary.messageShowLoad = false;
         componentInstanceSecondary.refIconLoading = false;
       });
     },
-    TokenDel: function (accessTokenValue) {
+    TokenDel: function(this: any, accessTokenValue?: any) {
       var componentInstanceTertiary = this,
-        accesstokenRecord = {
+        accesstokenRecord: Record<string, any> = {
           accesstoken: accessTokenValue.AccessToken
         };
       componentInstanceTertiary.messageShowLoad = true;
-      userAuthApi.delAccessToken(accesstokenRecord).then(function (entryValue) {
+      userAuthApi.delAccessToken(accesstokenRecord).then(function(this: any, entryValue?: any) {
         componentInstanceTertiary.SystemTokenList();
-      }).finally(function (dataValue) {
+      }).finally(function(this: any) {
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.refIconLoading = false;
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-5acc47fa]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-5acc47fa]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-5acc47fa]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-5acc47fa],.ant-select-dropdown-menu[data-v-5acc47fa],.ant-select-tree[data-v-5acc47fa]{-ms-overflow-style:none}.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar,.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-track,.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-5acc47fa]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-5acc47fa]::-webkit-scrollbar-button,.ant-select-tree[data-v-5acc47fa]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-5acc47fa]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-5acc47fa]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-5acc47fa]{pointer-events:none}#nprogress .bar[data-v-5acc47fa]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-5acc47fa]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-5acc47fa]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-5acc47fa]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-5acc47fa .4s linear infinite;animation:nprogress-spinner-5acc47fa .4s linear infinite}.nprogress-custom-parent[data-v-5acc47fa]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-5acc47fa],.nprogress-custom-parent #nprogress .spinner[data-v-5acc47fa]{position:absolute}@-webkit-keyframes nprogress-spinner-5acc47fa{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-5acc47fa{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.operator[data-v-5acc47fa]{margin-bottom:18px}[data-v-5acc47fa] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-5acc47fa] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-5acc47fa] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/auth/AccessToken.css"></style>

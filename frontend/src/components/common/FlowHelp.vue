@@ -160,15 +160,17 @@
                                                                       </div>
 </template>
 
-<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as flowApi from "@/api/services/FlowApi";
 import * as endpointLabels from "@/utils/modules/EndpointLabels";
 import * as endpointI18nMessages from "@/utils/modules/EndpointI18nMessages";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var delayRecord = {
+var delayRecord: Record<string, any> = {
     delay: ["延迟消息后再继续执行，适合等待设备响应或流程节流。", "设置延迟时间和最大等待消息数；延迟结束后从 Success 关系继续。", "延迟会占用待处理队列，不要设置过大的等待数量。"],
     exec: ["在服务器上执行受控命令。", "配置允许执行的命令及参数，仅用于可信的运维流程。", "高风险组件。命令权限和白名单必须由管理员严格限制。"],
     fetchNodeOutput: ["获取指定节点最近一次输出，供后续节点复用。", "填写目标节点 ID，并决定找不到输出时是否使用当前消息。", "目标节点必须已经执行，否则可能只能取得当前消息或空结果。"],
@@ -223,7 +225,7 @@ var delayRecord = {
     "ism/alarmAction": ["对指定告警数据点执行清除、屏蔽或取消屏蔽。", "选择设备和告警数据点，再选择操作类型。", "目标不存在走 NotFound；数据库操作失败走 Failure，成功走 Success。"],
     "ism/historyStats": ["直接计算多个数据点历史数值的统计结果。", "选择数据点并设置回看分钟数和最大记录数。", "每个点输出 count、min、max、sum、average、first、last；没有数值记录走 Empty。"]
   },
-  deviceUuidRecord = {
+  deviceUuidRecord: Record<string, any> = {
     deviceUuid: "device-001",
     deviceName: "Cooling unit",
     dataUuid: "temperature-uuid",
@@ -257,7 +259,7 @@ var delayRecord = {
     complete: true,
     updatedAt: 1784606400000
   },
-  itemList = [{
+  itemList: any[] = [{
     name: "Success",
     CN: "所有已选数据点都至少收到一次数据后，输出完整的最新值快照；之后任一点更新都会再次输出。",
     US: "Emits a complete latest-value snapshot after every selected point has reported once; every later update emits again.",
@@ -273,7 +275,7 @@ var delayRecord = {
     US: "The input is not JSON, dataUuid/value is missing, or the point is not in the upstream selection.",
     HK: "輸入不是 JSON、缺少 dataUuid/value，或數據點不在上游選擇列表中。"
   }],
-  itemListSecondary = [{
+  itemListSecondary: any[] = [{
     name: "deviceUuid / deviceName",
     type: "string",
     CN: "当前设备的 UUID 和名称。",
@@ -340,7 +342,7 @@ var delayRecord = {
     US: "UUID metadata for the point that triggered this update.",
     HK: "本次觸發更新的數據點 UUID 元數據。"
   }],
-  cNRecord = {
+  cNRecord: Record<string, any> = {
     CN: {
       purpose: "汇总同一设备的多个实时数据点，输出一份包含各点最新值的完整快照。",
       usage: "在设备数据输入中选择多个点，将 Success 连接到聚合节点，再把聚合节点的 Success 连接到条件判断或输出节点。",
@@ -369,9 +371,9 @@ var delayRecord = {
       conditions: "msg.values[\"temperature-uuid\"] > 50 && msg.values[\"pressure-uuid\"] > 1.2\n\n// 名稱唯一時也可以使用：\nmsg.byName[\"Temperature\"] > 50 && msg.byName[\"Pressure\"] > 1.2"
     }
   };
-export default {
+export default defineLooseComponent({
   name: "FlowHelp",
-  data: function () {
+  data: function(this: any) {
     return {
       components: [],
       selected: null,
@@ -379,10 +381,10 @@ export default {
     };
   },
   computed: {
-    standaloneHelp: function () {
+    standaloneHelp: function(this: any) {
       return this.$route && "FlowDesignerHelp" === this.$route.name;
     },
-    fieldColumns: function () {
+    fieldColumns: function(this: any) {
       return [{
         title: this.$t("FlowHelp.fieldName"),
         dataIndex: "name",
@@ -413,7 +415,7 @@ export default {
         }
       }];
     },
-    outputColumns: function () {
+    outputColumns: function(this: any) {
       return [{
         title: this.$t("FlowHelp.outputField"),
         dataIndex: "name",
@@ -427,21 +429,21 @@ export default {
         dataIndex: "description"
       }];
     },
-    componentGuide: function () {
+    componentGuide: function(this: any) {
       return this.guideFor(this.selected);
     },
-    aggregateOutputExample: function () {
+    aggregateOutputExample: function(this: any) {
       return JSON.stringify(deviceUuidRecord, null, 2);
     },
-    groups: function () {
+    groups: function(this: any) {
       var componentInstance = this,
         normalizedText = this.keyword.trim().toLowerCase(),
-        resultRecord = {};
-      return this.components.filter(function (entryItem) {
+        resultRecord: Record<string, any> = {};
+      return this.components.filter(function(this: any, entryItem?: any) {
         return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
-      }).forEach(function (entryItemSecondary) {
+      }).forEach(function(this: any, entryItemSecondary?: any) {
         (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
-      }), Object.keys(resultRecord).map(function (entryItemTertiary) {
+      }), Object.keys(resultRecord).map(function(this: any, entryItemTertiary?: any) {
         return {
           category: entryItemTertiary,
           components: resultRecord[entryItemTertiary]
@@ -449,11 +451,11 @@ export default {
       });
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     var componentInstanceSecondary = this;
-    return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-      var localValue, currentValueSecondary;
-      return regeneratorRuntime.a().wrap(function (prevValue) {
+    return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+      var localValue: any, currentValueSecondary: any;
+      return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
             return prevValue.next = 2, flowApi.flowComponents();
@@ -461,7 +463,7 @@ export default {
             localValue = prevValue.sent;
             componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
             currentValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
-            componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function (entryItemQuaternary) {
+            componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function(this: any, entryItemQuaternary?: any) {
               return entryItemQuaternary.type === currentValueSecondary;
             }) || componentInstanceSecondary.components[0] || null;
           case 6:
@@ -472,12 +474,12 @@ export default {
     }))();
   },
   methods: {
-    closeHelp: function () {
+    closeHelp: function(this: any) {
       this.standaloneHelp && window.opener && !window.opener.closed ? window.close() : this.standaloneHelp ? this.$router.push({
         name: "FlowManager"
       }) : this.$router.back();
     },
-    componentName: function (recordItemSecondary) {
+    componentName: function(this: any, recordItemSecondary?: any) {
       var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, recordItemSecondary.type);
       if (getEndpointLabelValue) return getEndpointLabelValue;
       if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, recordItemSecondary.labelCn, recordItemSecondary.label);
@@ -485,11 +487,11 @@ export default {
         $tValue = this.$t(derivedList);
       return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
     },
-    componentDescription: function (descValue) {
+    componentDescription: function(this: any, descValue?: any) {
       var docForValue = this.docFor(descValue);
       return this.plainHelpText("US" === this.$i18n.locale && descValue.desc || docForValue.usage);
     },
-    fieldText: function (recordData, itemValue) {
+    fieldText: function(this: any, recordData?: any, itemValue?: any) {
       var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(this.$i18n.locale, this.selected && this.selected.type, recordData, itemValue);
       if (localizeEndpointMessageValue) return "desc" === itemValue ? this.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
       var selectedValue = "label" === itemValue ? recordData.labelCn : recordData.descCn;
@@ -499,13 +501,13 @@ export default {
       }
       return "label" === itemValue ? recordData.label || recordData.name : this.plainHelpText(recordData.desc || "");
     },
-    categoryName: function (currentValue) {
+    categoryName: function(this: any, currentValue?: any) {
       var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
         $tValueSecondary = this.$t(derivedListSecondary);
       return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
     },
-    categoryColor: function (fieldValue) {
-      return {
+    categoryColor: function(this: any, fieldValue?: any) {
+      return ({
         action: "green",
         common: "purple",
         flow: "purple",
@@ -520,19 +522,19 @@ export default {
         file: "gold",
         knowledge: "purple",
         ism: "cyan"
-      }[fieldValue] || "default";
+      } as Record<string, any>)[fieldValue] || "default";
     },
-    guideFor: function (recordItem) {
+    guideFor: function(this: any, recordItem?: any) {
       if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
       var selectedValueSecondary = cNRecord[this.$i18n.locale] ? this.$i18n.locale : "US";
       return extendsHelper(extendsHelper({}, cNRecord[selectedValueSecondary]), {}, {
-        relations: itemList.map(function (entryItemQuinary) {
+        relations: itemList.map(function(this: any, entryItemQuinary?: any) {
           return {
             name: entryItemQuinary.name,
             description: entryItemQuinary[selectedValueSecondary]
           };
         }),
-        fields: itemListSecondary.map(function (entryItemSenary) {
+        fields: itemListSecondary.map(function(this: any, entryItemSenary?: any) {
           return {
             name: entryItemSenary.name,
             type: entryItemSenary.type,
@@ -541,7 +543,7 @@ export default {
         })
       });
     },
-    docFor: function (recordInfo) {
+    docFor: function(this: any, recordInfo?: any) {
       var guideForValue = this.guideFor(recordInfo);
       if (guideForValue) return {
         purpose: guideForValue.purpose,
@@ -559,12 +561,12 @@ export default {
         note: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[2], selectedValueTertiary[2])
       };
     },
-    relations: function (relationTypesValue) {
+    relations: function(this: any, relationTypesValue?: any) {
       return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
     },
-    relationText: function (relationTypeLabelsValue, entryValue) {
+    relationText: function(this: any, relationTypeLabelsValue?: any, entryValue?: any) {
       var selectedValueQuaternary = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
-      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueQuaternary && selectedValueQuaternary[entryValue] || {
+      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueQuaternary && selectedValueQuaternary[entryValue] || ({
         Success: "成功",
         Pending: "等待",
         Failure: "失败",
@@ -585,18 +587,18 @@ export default {
         Uncertain: "质量不确定",
         NotFound: "未找到",
         Empty: "无数据"
-      }[entryValue] || entryValue, entryValue);
+      } as Record<string, any>)[entryValue] || entryValue, entryValue);
     },
-    plainHelpText: function (dataValue) {
+    plainHelpText: function(this: any, dataValue?: any) {
       return String(dataValue || "").replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ").replace(/https?:\/\/[^\s"'<>]+/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
     },
-    displayValue: function (optionValue) {
+    displayValue: function(this: any, optionValue?: any) {
       return null == optionValue || "" === optionValue ? "-" : "object" === typeofValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
     },
-    exampleFor: function (recordEntry) {
+    exampleFor: function(this: any, recordEntry?: any) {
       if ("ism/dataAggregate" === recordEntry.type) return this.aggregateDslExample();
-      var resultRecordSecondary = {};
-      (recordEntry.fields || []).forEach(function (entryItemSeptenary) {
+      var resultRecordSecondary: any = {};
+      (recordEntry.fields || []).forEach(function(this: any, entryItemSeptenary?: any) {
         void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
           deviceUuid: "device-uuid",
           dataUuid: "data-point-uuid",
@@ -624,7 +626,7 @@ export default {
         }
       }, null, 2);
     },
-    aggregateDslExample: function () {
+    aggregateDslExample: function(this: any) {
       return JSON.stringify({
         ruleChain: {
           id: "multi_point_condition",
@@ -701,11 +703,12 @@ export default {
         }
       }, null, 2);
     },
-    defaultFor: function (entityRecord) {
+    defaultFor: function(this: any, entityRecord?: any) {
       return "bool" !== entityRecord.type && (/^(u?int|float)/.test(entityRecord.type || "") ? 0 : /^map/.test(entityRecord.type || "") ? {} : /^\[/.test(entityRecord.type || "") ? [] : "");
     }
   }
-};</script>
+});
+</script>
 <style>
 .help-page[data-v-40bacef4]{height:calc(100vh - 122px);min-height:620px;background:#fff;overflow:hidden}.help-page.standalone-help[data-v-40bacef4]{height:100vh;min-height:560px}.help-header[data-v-40bacef4]{height:52px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #dfe5ea}.help-header strong[data-v-40bacef4]{font-size:15px}.help-search[data-v-40bacef4]{width:320px;margin-left:auto}.help-body[data-v-40bacef4]{height:calc(100% - 52px);display:grid;grid-template-columns:260px minmax(0,1fr)}.help-nav[data-v-40bacef4]{overflow-y:auto;border-right:1px solid #dfe5ea;background:#f7f9fb;padding:8px}.nav-title[data-v-40bacef4]{padding:8px 9px 5px;font-size:12px;font-weight:600;color:#596b78}.nav-item[data-v-40bacef4]{width:100%;border:0;background:transparent;padding:7px 9px;cursor:pointer;text-align:left}.nav-item.active[data-v-40bacef4],.nav-item[data-v-40bacef4]:hover{background:#e6f7ff;color:#0759a5}.help-detail[data-v-40bacef4]{width:100%;min-width:0;-webkit-box-sizing:border-box;box-sizing:border-box;overflow-y:auto;padding:18px 24px 40px}.detail-title[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;border-bottom:1px solid #e5e9ec;padding-bottom:12px}.detail-title h1[data-v-40bacef4]{display:inline;margin:0 12px 0 0;font-size:22px}.detail-title code[data-v-40bacef4]{color:#607d8b}.example-page section[data-v-40bacef4],.help-detail section[data-v-40bacef4]{margin-top:22px}.example-page h2[data-v-40bacef4],.help-detail h2[data-v-40bacef4]{font-size:15px;margin:0 0 9px}.example-page li[data-v-40bacef4],.example-page p[data-v-40bacef4],.help-detail li[data-v-40bacef4],.help-detail p[data-v-40bacef4]{font-size:13px;line-height:1.8}.muted[data-v-40bacef4]{color:#6f7f89}.relations[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;gap:6px}.example-page pre[data-v-40bacef4],.help-detail pre[data-v-40bacef4]{margin:0;padding:14px;background:#17212b;color:#e8edf1;border-radius:4px;overflow:auto;font-size:12px;line-height:1.6}.example-page[data-v-40bacef4]{width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(100% - 52px);overflow-y:auto;padding:18px 28px 48px}.example-intro[data-v-40bacef4]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;border-bottom:1px solid #e5e9ec;padding-bottom:14px}.example-intro h1[data-v-40bacef4]{font-size:22px;margin:0 0 6px}.sample-flow[data-v-40bacef4]{display:grid;grid-template-columns:auto auto auto auto auto auto auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;padding:18px;background:#f7f9fb;border:1px solid #dfe5ea}.sample-flow span[data-v-40bacef4]{padding:8px 12px;border:1px solid #91b7cf;background:#fff;border-radius:4px}.sample-flow em[data-v-40bacef4]{grid-column:3/8;font-style:normal;color:#5b6f7d}.example-page .ant-alert[data-v-40bacef4]{margin-top:8px}.relation-detail[data-v-40bacef4]{margin:10px 0 0;border-top:1px solid #e5e9ec}.relation-detail>div[data-v-40bacef4]{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid #e5e9ec;padding:8px 0}.relation-detail dd[data-v-40bacef4],.relation-detail dt[data-v-40bacef4]{margin:0;font-size:13px;line-height:1.7}.relation-detail code[data-v-40bacef4]{color:#135f52}.flow-route[data-v-40bacef4]{white-space:pre-wrap}.help-detail h3[data-v-40bacef4]{margin:18px 0 8px;font-size:13px}.help-detail[data-v-40bacef4] .ant-table{font-size:12px}.help-detail[data-v-40bacef4] .ant-table-tbody>tr>td,.help-detail[data-v-40bacef4] .ant-table-thead>tr>th{padding:8px 10px}
 </style>

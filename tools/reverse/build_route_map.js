@@ -9,7 +9,7 @@
  *
  * Every route entry resolves to the exact recovered component that owns its
  * route view (directly or through a declared alias wrapper). meta.chunk in
- * frontend/src/router/Index.js, contracts/ui_routes.json and
+ * frontend/src/router/Index.ts, contracts/ui_routes.json and
  * frontend/src/config/UiRoutes.json are rewritten from that component's
  * canonical chunk file so mismatched contract inferences cannot linger.
  *
@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
-const ROUTER = path.join(ROOT, 'frontend/src/router/Index.js');
+const ROUTER = path.join(ROOT, 'frontend/src/router/Index.ts');
 const RECOVERED = path.join(ROOT, 'docs/analysis/recovered-components.json');
 const ALIASES = path.join(ROOT, 'docs/analysis/parity/route-view-aliases.json');
 const UI_ROUTES = path.join(ROOT, 'contracts/ui_routes.json');
@@ -206,7 +206,7 @@ function main() {
 
   const ledger = {
     source: ['原项目/static/js/chunk-*.js.gz', 'docs/analysis/recovered-components.json',
-      'docs/analysis/parity/route-view-aliases.json', 'frontend/src/router/Index.js',
+      'docs/analysis/parity/route-view-aliases.json', 'frontend/src/router/Index.ts',
       'contracts/ui_routes.json'],
     routerEntries: entries.length,
     menuPages: (ui.pages || []).length,

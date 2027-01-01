@@ -10,8 +10,12 @@
   - `login.vue` → `Login.vue`、`flowManager.vue` → `FlowManager.vue`
   - `IEC104ModelNodeID.vue` → `Iec104ModelNodeId.vue`、`GB28181DeviceManager.vue` → `Gb28181DeviceManager.vue`
   - `menu-titles.json` → `MenuTitles.json`、`ui-routes.json` → `UiRoutes.json`
-- 目录名、业务域目录（`views/auth`、`api/services`、`styles/pages` 等）保持不动。
-- CSS/SCSS 分片文件仅纳入分析，不作为代码文件强制改名。
+- `frontend/src/views/**/*.vue` 禁止内联 CSS：SFC 内的 `<style>` 必须通过 `<style src="@/styles/views/<domain>/<ViewName>.css"></style>` 引用外置样式表，不得保留 CSS 规则正文。
+- 页面样式统一分离至 `frontend/src/styles/views/<domain>/<ViewName>.css`：目录与 `views/<domain>` 对应，文件名使用与 SFC 同名的 PascalCase（如 `views/ops/Dashboard.vue` → `styles/views/ops/Dashboard.css`），禁止 `chunk-*` 与构建哈希，并统一 Prettier 多行格式化。
+- 多块视图样式在同一外置文件内按原始 `<style>` 顺序拼接，并用 `/* @style-block: N */` 注释分隔原始样式块，供 `verify_css_parity.py` 做规则级对拍。
+- `frontend/parity/styles/pages/**/*.css` 使用页面/模块语义的 kebab-case 文件名（如 `custom-report-dialog.css`、`ops-dashboard-base.css`），禁止 `chunk-*` 与构建哈希，且统一 Prettier 多行格式化；零散 CSS 分片不再内联进视图 SFC，而是由 `styles/views/**` 承载。
+- 目录名、业务域目录（`views/auth`、`api/services`、`styles/pages`、`styles/views` 等）保持不动。
+- 其余 CSS/SCSS 分片文件不强制 PascalCase，但样式源码须保持多行可读格式。
 - 入口与桶文件改为 PascalCase 后：
   - `vue.config.js` 显式配置 `pages.index.entry = "src/Main.js"`；
   - 所有桶导入使用显式 `@/api/Index`、`@/store/Index`、`@/router/Index`、`@/locales/Index`、`@/mixins/Index` 路径。

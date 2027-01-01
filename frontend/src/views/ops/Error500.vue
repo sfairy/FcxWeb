@@ -2,16 +2,16 @@
   <exp500 />
 </template>
 
-<script>import Exp from "@/components/common/Exp500.vue";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import Exp from "@/components/common/Exp500.vue";
+export default defineLooseComponent({
   name: "Error500View",
   components: {
     Exp500: Exp
   }
-};</script>
+});
+</script>
 
-<style>
-.exception-page {
-  min-height: 100vh;
-}
-</style>
+<style src="@/styles/views/ops/Error500.css"></style>

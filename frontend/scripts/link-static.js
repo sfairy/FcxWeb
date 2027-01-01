@@ -1,7 +1,7 @@
 // 将原项目 static 运行时素材同步到前端自有目录（复制，不使用软链），
 // 保持前后端分离且不依赖原项目目录参与运行时。
 // 原项目编译产物（static/css、static/js）已反编译还原为源码：
-// - 页面样式内联到各 .vue 的 <style> 源码块；
+// - 页面样式分离到 frontend/src/styles/views/**/*.css，由视图 SFC 通过 <style src> 引用；
 // - 全局样式还原为 frontend/src/styles/{vendor,app}.css；
 // 因此这里只同步图片、字体、第三方静态库等原创素材，跳过 css/js 构建产物。
 const fs = require("fs")

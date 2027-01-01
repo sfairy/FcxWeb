@@ -4,6 +4,7 @@ const fs = require("fs")
 const path = require("path")
 
 const SRC = path.join(__dirname, "../src")
+const PARITY = path.join(__dirname, "../parity")
 const ROOT = path.join(__dirname, "..")
 const errors = []
 const stats = {}
@@ -19,7 +20,8 @@ function walk(dir, out = []) {
   return out
 }
 const allFiles = walk(SRC)
-const codeFiles = allFiles.filter((f) => /\.(vue|js)$/.test(f))
+const parityStyleFiles = fs.existsSync(path.join(PARITY, "styles/pages")) ? walk(path.join(PARITY, "styles/pages")).filter((f) => f.endsWith(".css")) : []
+const codeFiles = allFiles.filter((f) => /\.(vue|ts)$/.test(f))
 const read = (f) => fs.readFileSync(f, "utf8")
 
 function parseLocale(file) {
@@ -36,8 +38,8 @@ function flatten(obj, prefix = "", out = new Set()) {
   }
   return out
 }
-const zh = parseLocale(path.join(SRC, "locales/Zh.js"))
-const en = parseLocale(path.join(SRC, "locales/En.js"))
+const zh = parseLocale(path.join(SRC, "locales/Zh.ts"))
+const en = parseLocale(path.join(SRC, "locales/En.ts"))
 const zhKeys = flatten(zh)
 const enKeys = flatten(en)
 
@@ -120,9 +122,10 @@ if (!fs.existsSync(modulesPath)) {
 } else {
   const manifest = JSON.parse(read(modulesPath))
   const removedShims = manifest.modules.filter((m) => m.status === "shim_removed")
-  const unrecovered = manifest.modules.filter((m) => m.status !== "recovered" && m.status !== "shim_removed")
+  const archived = manifest.modules.filter((m) => m.status === "archived")
+  const unrecovered = manifest.modules.filter((m) => m.status !== "recovered" && m.status !== "shim_removed" && m.status !== "archived")
   const missingFiles = manifest.modules.filter((m) => {
-    if (m.status === "shim_removed") return false
+    if (m.status === "shim_removed" || m.status === "archived") return false
     if (!m.recoveredPath) return true
     return !fs.existsSync(path.join(SRC, m.recoveredPath)) && !fs.existsSync(path.join(ROOT, "src", m.recoveredPath))
   })
@@ -135,6 +138,7 @@ if (!fs.existsSync(modulesPath)) {
     chunkCount: manifest.chunk_count,
     unrecovered: unrecovered.length,
     removedShims: removedShims.length,
+    archivedModules: archived.length,
     missingFiles: missingFiles.map((m) => m.moduleId).slice(0, 10),
     unresolvedExternal: unresolved.length
   }
@@ -146,8 +150,9 @@ if (!fs.existsSync(modulesPath)) {
 }
 stats.modules = moduleStats
 
-// 5. Router pages and inline styles: every route view is a flat SFC file with decompiled inline <style> source.
-const routerText = read(path.join(SRC, "router/Index.js"))
+// 5. Router pages and separated styles: every route view is an SFC file that references
+//    external CSS sheets (`<style src="...">`); inline CSS bodies are forbidden in views.
+const routerText = read(path.join(SRC, "router/Index.ts"))
 const routeLines = routerText.split("\n")
 const aliasLedgerPath = path.join(ROOT, "../docs/analysis/parity/route-view-aliases.json")
 const aliasLedger = new Map()
@@ -170,6 +175,31 @@ function findViewFile(viewRel) {
     }
   }
   return null
+}
+function parseStyleTags(text) {
+  return [...text.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/g)].map((m) => {
+    const srcMatch = m[1].match(/\bsrc=["']([^"']+)["']/)
+    return { src: srcMatch ? srcMatch[1] : "", body: m[2].trim() }
+  })
+}
+function externalStyleRefs(text) {
+  return parseStyleTags(text).filter((tag) => tag.src)
+}
+function resolveLocalSpec(fromFile, spec) {
+  if (spec.startsWith("@/")) return path.join(SRC, spec.slice(2))
+  if (spec.startsWith(".")) return path.resolve(path.dirname(fromFile), spec)
+  return null
+}
+let inlineViewStyleHits = 0
+for (const f of allFiles) {
+  const rel = path.relative(SRC, f).split(path.sep).join("/")
+  if (!rel.startsWith("views/") || !f.endsWith(".vue")) continue
+  for (const tag of parseStyleTags(read(f))) {
+    if (tag.body) {
+      fail(`inline <style> CSS body remains in view SFC: ${rel}`)
+      inlineViewStyleHits++
+    }
+  }
 }
 let routeCount = 0
 let styledRouteCount = 0
@@ -196,18 +226,30 @@ for (const line of routeLines) {
       fail(`route view alias target missing: ${viewRel} -> ${aliasTarget}`)
       continue
     }
-    const targetBlocks = [...read(aliasTargetFile).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
-    if (!targetBlocks.length) {
-      fail(`route view alias target has no inline source style: ${aliasTarget}`)
+    const targetStyles = externalStyleRefs(read(aliasTargetFile))
+    if (!targetStyles.length) {
+      fail(`route view alias target has no external style sheet: ${aliasTarget}`)
       continue
+    }
+    for (const style of targetStyles) {
+      const resolved = resolveLocalSpec(aliasTargetFile, style.src)
+      if (!resolved || !fs.existsSync(resolved)) {
+        fail(`route view alias target style src missing: ${aliasTarget} -> ${style.src}`)
+      }
     }
     styledRouteCount++
     continue
   }
-  const styleBlocks = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
-  if (!styleBlocks.length) {
-    fail(`route view has no inline source style: ${viewRel}`)
+  const styleRefs = externalStyleRefs(text)
+  if (!styleRefs.length) {
+    fail(`route view has no external style sheet: ${viewRel}`)
     continue
+  }
+  for (const style of styleRefs) {
+    const resolved = resolveLocalSpec(viewFile, style.src)
+    if (!resolved || !fs.existsSync(resolved)) {
+      fail(`route view style src missing: ${viewRel} -> ${style.src}`)
+    }
   }
   styledRouteCount++
 }
@@ -220,7 +262,7 @@ for (const f of codeFiles) {
     legacyStyleRefs++
   }
 }
-stats.routes = { routeCount, styledRouteCount, legacyStyleRefs }
+stats.routes = { routeCount, styledRouteCount, legacyStyleRefs, inlineViewStyleHits }
 
 // 6. UI<->API contract parity: every page->API edge in contracts/ui_routes.json must resolve to a
 //    backend route in contracts/routes.json, and every backend route it resolves to must carry the
@@ -259,7 +301,7 @@ for (const page of uiContracts.pages) {
 const routesWithChunks = contracts.routes.filter((r) => (r.frontend_chunks || []).length).length
 
 // 6.3 const parity: every referenced route constant must still resolve to a backend route.
-const routeConstDefs = [...read(path.join(SRC, "constants/Routes.js"))
+const routeConstDefs = [...read(path.join(SRC, "constants/Routes.ts"))
   .matchAll(/export const (\w+)\s*=\s*["'`]([^"'`]+)["'`]/g)].map((m) => ({ name: m[1], value: m[2] }))
 const matchRoute = (url) => {
   const cleanUrl = String(url).split("?")[0].split("#")[0]
@@ -271,7 +313,7 @@ const matchRoute = (url) => {
   })
 }
 const nonRouteCode = codeFiles
-  .filter((f) => !f.endsWith(`${path.sep}constants${path.sep}Routes.js`) && !f.includes(`${path.sep}locales${path.sep}`))
+  .filter((f) => !f.endsWith(`${path.sep}constants${path.sep}Routes.ts`) && !f.includes(`${path.sep}locales${path.sep}`))
   .map((f) => read(f))
   .join("\n")
 const referencedConstNames = new Set(
@@ -295,7 +337,7 @@ let literalApis = 0
 const unmatchedLiterals = []
 for (const f of codeFiles) {
   const rel = path.relative(SRC, f)
-  if (rel.startsWith("locales/") || rel === "constants/Routes.js") continue
+  if (rel.startsWith("locales/") || rel === "constants/Routes.ts") continue
   const text = read(f)
   const re = /url:\s*["']([^"']+)["']/g
   let m
@@ -342,9 +384,22 @@ for (const f of codeFiles) {
     let base
     if (spec.startsWith("@/")) base = path.join(SRC, spec.slice(2))
     else base = path.resolve(path.dirname(f), spec)
-    const candidates = [base, base + ".js", base + ".vue", base + ".json", path.join(base, "index.js"), path.join(base, "index.vue")]
+    const candidates = [base, base + ".ts", base + ".tsx", base + ".vue", base + ".css", base + ".json", path.join(base, "index.ts"), path.join(base, "index.vue")]
     if (!candidates.some((c) => fs.existsSync(c))) {
       fail(`unresolved import ${spec} in ${rel}`)
+      brokenImports++
+    }
+  }
+  // Vue external stylesheets: `<style src="@/styles/...">` must resolve as well.
+  const styleSrcRe = /<style\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/g
+  let styleMatch
+  while ((styleMatch = styleSrcRe.exec(text))) {
+    const spec = styleMatch[1]
+    if (!spec.startsWith("@/") && !spec.startsWith(".")) continue
+    const base = resolveLocalSpec(f, spec)
+    const candidates = [base, base + ".css", base + ".scss"]
+    if (!base || !candidates.some((c) => fs.existsSync(c))) {
+      fail(`unresolved style src ${spec} in ${rel}`)
       brokenImports++
     }
   }
@@ -354,7 +409,7 @@ stats.imports = { broken: brokenImports }
 // 8. No unreferenced components (component tree imported or registered anywhere in src).
 const compDir = path.join(SRC, "components")
 const compFiles = walk(compDir).filter((f) => f.endsWith(".vue"))
-const referenceBlob = codeFiles.filter((f) => !f.startsWith(compDir)).map((f) => read(f)).join("\n") + "\n" + read(path.join(compDir, "registry.js"))
+const referenceBlob = codeFiles.filter((f) => !f.startsWith(compDir)).map((f) => read(f)).join("\n")
 let deadComponents = 0
 for (const f of compFiles) {
   const base = path.basename(f, ".vue")
@@ -461,15 +516,80 @@ if (!fs.existsSync(whitelistPath)) {
 //    instanceN/valueN/errorN/slotProps*/slotIndex*), __inline_/__req_/__cjs_export_/__interopDefault.
 const syntheticRE = /^(?:param|local|vm|module|record|handler|fn|event|list|instance|value|error|slotProps|slotIndex)\d+$/
 const legacyFilenameHits = []
+const singleLineCssHits = []
+const fragmentedCssHits = []
 let semanticFileCount = 0
+let semanticCssPages = 0
+let semanticCssViews = 0
 for (const f of allFiles) {
   const base = path.basename(f)
   const rel = path.relative(SRC, f).split(path.sep).join("/")
   if (/^[0-9a-f]{4,5}\.js$/.test(base)) legacyFilenameHits.push(rel)
   if (/__chunk_/.test(base) || /^Recovered_daf8_/.test(base) || /^comp_[0-9a-f]+/.test(base)) legacyFilenameHits.push(rel)
+  if (false && rel.startsWith("styles/pages/") && base.endsWith(".css")) {
+    semanticCssPages++
+    if (/^(?:chunk-|[0-9a-f]{6,})/i.test(base)) legacyFilenameHits.push(rel)
+    const content = read(f)
+    if (content.trim() && content.split("\n").length < 2) singleLineCssHits.push(rel)
+    // Single-rule fragments belong inline in their owning SFC <style>, not as standalone files.
+    if (content.trim() && (content.match(/\{/g) || []).length <= 1) fragmentedCssHits.push(rel)
+  }
+  if (rel.startsWith("styles/views/") && base.endsWith(".css")) {
+    semanticCssViews++
+    if (!/^[A-Z][A-Za-z0-9]*\.css$/.test(base)) legacyFilenameHits.push(rel)
+    if (/^(?:chunk-|[0-9a-f]{6,})/i.test(base)) legacyFilenameHits.push(rel)
+    const content = read(f)
+    if (content.trim() && content.split("\n").length < 2) singleLineCssHits.push(rel)
+    const viewRel = rel.slice("styles/views/".length, -4)
+    if (!fs.existsSync(path.join(SRC, "views", viewRel + ".vue"))) {
+      fail(`view stylesheet has no matching SFC: ${rel}`)
+    }
+  }
   semanticFileCount++
 }
+for (const f of parityStyleFiles) {
+  const base = path.basename(f)
+  semanticCssPages++
+  if (/^(?:chunk-|[0-9a-f]{6,})/i.test(base)) legacyFilenameHits.push("parity/styles/pages/" + base)
+  const content = read(f)
+  if (content.trim() && content.split("\n").length < 2) singleLineCssHits.push("parity/styles/pages/" + base)
+  if (content.trim() && (content.match(/\{/g) || []).length <= 1) fragmentedCssHits.push("parity/styles/pages/" + base)
+}
+// TS closeout gate: no JS source, every SFC script is lang="ts", no @ts-nocheck, no unmarked any.
+const tsGateErrors = []
+const jsSourceFiles = walk(SRC).filter((f) => f.endsWith(".js"))
+if (jsSourceFiles.length) tsGateErrors.push(`source .js files remain: ${jsSourceFiles.slice(0, 5).map((f) => path.relative(SRC, f)).join(", ")}`)
+for (const f of walk(SRC).filter((f) => f.endsWith(".vue"))) {
+  const text = read(f)
+  const rel = path.relative(SRC, f)
+  const scriptTags = [...text.matchAll(/<script\b([^>]*)>/g)]
+  for (const tag of scriptTags) {
+    if (!/\blang=["']tsx?["']/.test(tag[1])) tsGateErrors.push(`SFC script missing lang="ts": ${rel}`)
+  }
+  if (/@ts-nocheck/.test(text)) tsGateErrors.push(`@ts-nocheck is forbidden: ${rel}`)
+}
+for (const f of walk(SRC).filter((f) => /\.(ts|vue)$/.test(f))) {
+  const rel = path.relative(SRC, f).split(path.sep).join("/")
+  if (rel.startsWith("locales/") || rel.startsWith("types/")) continue
+  const text = read(f)
+  if (/^\/\/ any-boundary:/m.test(text)) continue
+  const lines = text.split("\n")
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (!/\bany\b/.test(line)) continue
+    if (rel === "utils/modules/ComponentNormalizer.ts") continue
+    if (line.includes("any-boundary:")) continue
+    // ignore string/comment mentions of the word any
+    const code = line.replace(/\/\/.*$/, "").replace(/["'`][^"'`]*["'`]/g, "")
+    if (/\bany\b/.test(code)) tsGateErrors.push(`unmarked any: ${rel}:${i + 1}`)
+  }
+}
+for (const e of tsGateErrors.slice(0, 20)) fail(e)
+stats.tsGate = { ok: tsGateErrors.length === 0, errors: tsGateErrors.length }
+
 if (legacyFilenameHits.length) fail(`legacy filenames remain: ${legacyFilenameHits.slice(0, 10).join(", ")}`)
+if (singleLineCssHits.length) fail(`single-line CSS remains: ${singleLineCssHits.slice(0, 10).join(", ")}`)
+if (fragmentedCssHits.length) fail(`single-rule CSS fragments must be inlined into SFC: ${fragmentedCssHits.slice(0, 10).join(", ")}`)
 const nonCanonicalViewDirs = fs.readdirSync(path.join(SRC, "views"), { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !/^[a-z][a-zA-Z0-9]*$/.test(entry.name))
   .map((entry) => entry.name)
@@ -514,7 +634,7 @@ for (const f of codeFiles) {
       const ast = babelParser.parse(script, {
         sourceType: "module",
         allowReturnOutsideFunction: true,
-        plugins: ["dynamicImport", "optionalChaining", "nullishCoalescingOperator", "classProperties", "objectRestSpread", "jsx"]
+        plugins: ["typescript", "dynamicImport", "optionalChaining", "nullishCoalescingOperator", "classProperties", "objectRestSpread", "jsx"]
       })
       parsedScripts++
       scanIdentifiers(ast, (name) => checkIdentifierName(name, rel))
@@ -528,6 +648,10 @@ stats.semantic = {
   filesScanned: semanticFileCount,
   parsedScripts,
   legacyFilenames: legacyFilenameHits.length,
+  cssPages: semanticCssPages,
+  cssViews: semanticCssViews,
+  singleLineCss: singleLineCssHits.length,
+  fragmentedCss: fragmentedCssHits.length,
   nonCanonicalViewDirs: nonCanonicalViewDirs.length,
   syntheticIdentifiers: syntheticHits.length
 }

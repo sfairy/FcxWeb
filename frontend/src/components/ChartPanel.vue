@@ -2,10 +2,13 @@
   <div ref="chart" class="chart-panel" :style="{ height: height }"></div>
 </template>
 
-<script>import * as echarts from "echarts";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as echarts from "echarts";
 
 // 通用 ECharts 图表容器：option 变更自动重绘，窗口尺寸变化自适应。
-export default {
+export default defineLooseComponent({
   name: "ChartPanel",
   props: {
     option: {
@@ -50,7 +53,8 @@ export default {
       if (this.chart) this.chart.resize();
     }
   }
-};</script>
+});
+</script>
 <style scoped>
 .chart-panel { width: 100%; min-height: 200px; }
 </style>

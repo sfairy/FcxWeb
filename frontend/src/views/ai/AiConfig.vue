@@ -110,11 +110,13 @@
                         </div>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as aiApi from "@/api/services/AiApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var enabledRecord = {
+var enabledRecord: Record<string, any> = {
   enabled: true,
   apiKey: "",
   baseUrl: "",
@@ -127,9 +129,9 @@ var enabledRecord = {
   timeoutSeconds: 120,
   helpPromptBudget: 0
 };
-export default {
+export default defineLooseComponent({
   name: "AIConfig",
-  data: function () {
+  data: function(this: any) {
     return {
       loading: false,
       saving: false,
@@ -145,15 +147,15 @@ export default {
     "form.baseUrl": "resetModelOptions",
     "form.apiKey": "resetModelOptions"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.load();
   },
   methods: {
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue, currentValue, currentValueSecondary;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any, currentValue: any, currentValueSecondary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, componentInstance.errorMsg = "", prevValue.prev = 2, prevValue.next = 5, aiApi.getAiConfig({});
@@ -193,11 +195,11 @@ export default {
         }, resolveValue, null, [[2, 26, 29, 32]]);
       }))();
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueTertiary, currentValueQuaternary, currentValueQuinary, currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if (componentInstanceSecondary.form.model) {
@@ -253,11 +255,11 @@ export default {
         }, resolveValueSecondary, null, [[9, 25, 28, 31]]);
       }))();
     },
-    fetchModels: function () {
+    fetchModels: function(this: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueSeptenary, currentValueOctonary, currentValueNonary, currentValueDenary, currentValueAuxiliary, currentValueAlternate;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueSeptenary: any, currentValueOctonary: any, currentValueNonary: any, currentValueDenary: any, currentValueAuxiliary: any, currentValueAlternate: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return componentInstanceTertiary.modelLoading = true, componentInstanceTertiary.modelError = "", currentValueSeptenary = componentInstanceTertiary.form.baseUrl, currentValueOctonary = componentInstanceTertiary.form.apiKey, iteratorStateSecondary.prev = 4, iteratorStateSecondary.next = 7, aiApi.getAiModels({
@@ -284,9 +286,9 @@ export default {
               }
               throw new Error("服务商没有返回可用模型");
             case 16:
-              currentValueAlternate = currentValueAuxiliary.filter(function (entryItem) {
+              currentValueAlternate = currentValueAuxiliary.filter(function(this: any, entryItem?: any) {
                 return entryItem && entryItem.id;
-              }).map(function (entryItemSecondary) {
+              }).map(function(this: any, entryItemSecondary?: any) {
                 var selectedValue = entryItemSecondary.name || entryItemSecondary.id;
                 return {
                   id: entryItemSecondary.id,
@@ -294,7 +296,7 @@ export default {
                   label: selectedValue === entryItemSecondary.id ? entryItemSecondary.id : selectedValue + " (" + entryItemSecondary.id + ")"
                 };
               });
-              componentInstanceTertiary.form.model && !currentValueAlternate.some(function (entryItemTertiary) {
+              componentInstanceTertiary.form.model && !currentValueAlternate.some(function(this: any, entryItemTertiary?: any) {
                 return entryItemTertiary.id === componentInstanceTertiary.form.model;
               }) && (componentInstanceTertiary.form.model = "", componentInstanceTertiary.modelError = "当前配置的模型不在服务商清单中，请重新选择");
               componentInstanceTertiary.modelOptions = currentValueAlternate;
@@ -314,12 +316,12 @@ export default {
         }, resolveValueTertiary, null, [[4, 22, 25, 28]]);
       }))();
     },
-    resetModelOptions: function () {
+    resetModelOptions: function(this: any) {
       this.saving || (this.modelOptions = this.builtinModelOptions(this.form.model), this.modelError = "");
     },
-    builtinModelOptions: function (fieldValue) {
-      var itemList = [];
-      return fieldValue && !itemList.some(function (entryItemQuaternary) {
+    builtinModelOptions: function(this: any, fieldValue?: any) {
+      var itemList: any[] = [];
+      return fieldValue && !itemList.some(function(this: any, entryItemQuaternary?: any) {
         return entryItemQuaternary.id === fieldValue;
       }) && itemList.unshift({
         id: fieldValue,
@@ -328,8 +330,7 @@ export default {
       }), itemList;
     }
   }
-};</script>
-<style>
-.ai-config-page[data-v-be04cdec]{padding:16px;height:100%;overflow:auto}.ai-config-form[data-v-be04cdec] .ant-form-item{margin-bottom:10px}.ai-config-form[data-v-be04cdec] .ant-divider{margin:10px 0 14px}.page-alert[data-v-be04cdec]{margin-bottom:10px}.hint[data-v-be04cdec]{margin-top:2px;font-size:12px;color:#8c8c8c}.hint.warn[data-v-be04cdec]{color:#cf1322}.timeout-input[data-v-be04cdec]{width:110px}.basic-config-row[data-v-be04cdec] .ant-form-item{margin-bottom:6px}.field-hints[data-v-be04cdec]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:2px 20px;margin:0 0 10px;font-size:12px;line-height:1.6;color:#8c8c8c}.ai-budget-note[data-v-be04cdec]{margin:0 0 14px;padding:8px 12px;background:#f6f8fa;border:1px solid #e3e8ee;border-radius:4px;font-size:12px;line-height:1.65;color:#5f6b7a;white-space:normal;word-break:break-word}@media (max-width:991px){.field-hints[data-v-be04cdec]{-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:2px}}.model-selector[data-v-be04cdec]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.model-selector .ant-select[data-v-be04cdec]{-webkit-box-flex:1;-ms-flex:1;flex:1;min-width:0}@media (max-width:767px){.model-selector[data-v-be04cdec]{-ms-flex-wrap:wrap;flex-wrap:wrap}.model-selector .ant-select[data-v-be04cdec]{-webkit-box-flex:1;-ms-flex:1 1 100%;flex:1 1 100%}}
-</style>
+});
+</script>
+<style src="@/styles/views/ai/AiConfig.css"></style>
 

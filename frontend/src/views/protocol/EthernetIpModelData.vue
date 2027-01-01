@@ -183,13 +183,15 @@
                                                     </a-card>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as ethernetIpApi from "@/api/services/EthernetIpApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var entityRecord = {
+var entityRecord: Record<string, any> = {
   name: "",
   tagName: "",
   type: "DINT",
@@ -204,14 +206,14 @@ var entityRecord = {
   RecordDataCharge: "",
   Description: ""
 };
-export default {
+export default defineLooseComponent({
   name: "EthernetIPModelData",
   authorize: {
     openNew: "add",
     openEdit: "edit",
     remove: "delete"
   },
-  data: function () {
+  data: function(this: any) {
     return {
       tableRows: [],
       loading: false,
@@ -244,7 +246,7 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("ethernetip.name"),
         dataIndex: "name"
@@ -273,30 +275,30 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.load();
   },
   methods: {
-    integerOrDefault: function (trimValue, itemValue) {
+    integerOrDefault: function(this: any, trimValue?: any, itemValue?: any) {
       if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return itemValue;
       var numericValue = Number(trimValue);
       return Number.isInteger(numericValue) ? numericValue : itemValue;
     },
-    typeLabel: function (fieldValueSecondary) {
+    typeLabel: function(this: any, fieldValueSecondary?: any) {
       return this.typeLabels[fieldValueSecondary] || fieldValueSecondary;
     },
-    authName: function (currentValue) {
-      return this.$t({
+    authName: function(this: any, currentValue?: any) {
+      return this.$t(({
         ReadOnly: "ethernetip.readOnly",
         ReadWrite: "ethernetip.readWrite",
         WriteOnly: "ethernetip.writeOnly"
-      }[currentValue] || currentValue);
+      } as Record<string, any>)[currentValue] || currentValue);
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, ethernetIpApi.getEthernetIPDataList({
@@ -326,13 +328,13 @@ export default {
         }, resolveValue, null, [[1, 12, 16, 19]]);
       }))();
     },
-    openNew: function () {
+    openNew: function(this: any) {
       this.open();
     },
-    openEdit: function (fieldValue) {
+    openEdit: function(this: any, fieldValue?: any) {
       this.open(fieldValue);
     },
-    open: function (alarmValue) {
+    open: function(this: any, alarmValue?: any) {
       this.editing = Boolean(alarmValue);
       this.errors = {};
       this.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
@@ -355,19 +357,19 @@ export default {
       });
       this.visible = true;
     },
-    changeDataType: function (entryValue) {
+    changeDataType: function(this: any, entryValue?: any) {
       this.numericTypes.includes(entryValue) || (this.$set(this.form, "conversionExpression", ""), this.$delete(this.errors, "conversionExpression"));
     },
-    close: function () {
+    close: function(this: any) {
       this.submitting || (this.visible = false);
     },
-    requiredNumber: function (trimValueSecondary) {
+    requiredNumber: function(this: any, trimValueSecondary?: any) {
       return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
     },
-    validatePoint: function (recordData) {
+    validatePoint: function(this: any, recordData?: any) {
       var componentInstanceSecondary = this,
-        resultRecord = {};
-      if (recordData.name || (resultRecord.name = this.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = this.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem) {
+        resultRecord: Record<string, any> = {};
+      if (recordData.name || (resultRecord.name = this.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = this.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function(this: any, entryItem?: any) {
         toConsumableArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = componentInstanceSecondary.$t("fins.invalidPoint"));
       }), this.types.includes(recordData.type) || (resultRecord.type = this.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = this.$t("fins.invalidPoint")), "BIT" === recordData.type) {
         var matchValue = String(recordData.tagName || "").match(/\.(\d+)$/);
@@ -385,7 +387,7 @@ export default {
       }
       return this.errors = resultRecord, Object.keys(resultRecord).length === 0;
     },
-    buildPayload: function () {
+    buildPayload: function(this: any) {
       var selectedValueTertiary = this.recordStatus ? this.requiredNumber(this.form.RecordType) : 0;
       return {
         name: String(this.form.name || "").trim(),
@@ -406,11 +408,11 @@ export default {
         Description: String(this.form.Description || "")
       };
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueSecondary, currentValueTertiary, currentValueQuaternary, currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if (!componentInstanceTertiary.submitting) {
@@ -454,11 +456,11 @@ export default {
         }, resolveValueSecondary, null, [[7, 22, 25, 28]]);
       }))();
     },
-    remove: function (dataValue) {
+    remove: function(this: any, dataValue?: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, ethernetIpApi.delEthernetIPData({
@@ -486,22 +488,21 @@ export default {
         }, resolveValueTertiary, null, [[0, 12]]);
       }))();
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/EthernetIPModel");
     },
-    alarmCharge: function (optionValue) {
+    alarmCharge: function(this: any, optionValue?: any) {
       this.alarmStatus = Number(optionValue) === 1 ? 1 : 0;
       this.$delete(this.errors, "alarmLevel");
       this.$delete(this.errors, "AlarmMessage");
     },
-    recordCharge: function (inputValue) {
+    recordCharge: function(this: any, inputValue?: any) {
       this.recordStatus = Number(inputValue) === 1 ? 1 : 0;
       this.$delete(this.errors, "RecordType");
       this.$delete(this.errors, "recordInterval");
       this.$delete(this.errors, "RecordDataCharge");
     }
   }
-};</script>
-<style>
-.operator[data-v-4d7fa886]{margin-bottom:16px}.full-width[data-v-4d7fa886]{width:100%}.drawer-footer[data-v-4d7fa886]{position:absolute;right:0;bottom:0;width:100%;padding:10px 16px;text-align:right;background:#fff;border-top:1px solid #e9e9e9;z-index:1}.footer-action[data-v-4d7fa886]{margin-right:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/EthernetIpModelData.css"></style>

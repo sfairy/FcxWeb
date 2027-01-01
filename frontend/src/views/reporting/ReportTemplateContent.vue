@@ -440,17 +440,19 @@
                                                                                                                                                   </a-modal>
 </template>
 
-<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+import * as reportscheduleMod from "@/features/reporting/runtime/ReportSchedule";
+import * as reportruntimeserviceMod from "@/features/reporting/runtime/ReportRuntimeService";
+export default defineLooseComponent({
   name: "CustomReportRuntimePanel",
-  data: function () {
+  data: function(this: any) {
     return {
       visible: false,
       activeTab: "events",
@@ -514,11 +516,11 @@ export default {
       }
     };
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.requestGeneration += 1;
   },
   computed: {
-    weekdayOptions: function () {
+    weekdayOptions: function(this: any) {
       return [{
         value: 1,
         label: this.$t("customReport.runtimeMonday")
@@ -542,7 +544,7 @@ export default {
         label: this.$t("customReport.runtimeSunday")
       }];
     },
-    eventColumns: function () {
+    eventColumns: function(this: any) {
       var componentInstance = this;
       return [{
         title: this.$t("customReport.runtimeEventName"),
@@ -559,7 +561,7 @@ export default {
       }, {
         title: this.$t("customReport.runtimeSchedule"),
         key: "schedule",
-        customRender: function (itemValue, currentValue) {
+        customRender: function(this: any, itemValue?: any, currentValue?: any) {
           return componentInstance.scheduleLabel(currentValue);
         },
         width: 120,
@@ -583,13 +585,13 @@ export default {
         align: "center"
       }];
     },
-    runColumns: function () {
+    runColumns: function(this: any) {
       return [{
         title: this.$t("customReport.runtimeStartTime"),
         dataIndex: "startedAt",
         key: "startedAt",
         width: 170,
-        customRender: function (fieldValue) {
+        customRender: function(this: any, fieldValue?: any) {
           return fieldValue ? new Date(fieldValue).toLocaleString() : "-";
         }
       }, {
@@ -619,7 +621,7 @@ export default {
         key: "durationMs",
         width: 90,
         align: "center",
-        customRender: function (entryValue) {
+        customRender: function(this: any, entryValue?: any) {
           return "".concat(entryValue || 0, " ms");
         }
       }, {
@@ -640,15 +642,15 @@ export default {
         ellipsis: true
       }];
     },
-    jsonHelpExampleText: function () {
+    jsonHelpExampleText: function(this: any) {
       var componentInstanceSecondary = this;
       if (!this.runParameterDefinitions.length) return null;
-      var derivedList = this.runParameterDefinitions.map(function (entryItem) {
+      var derivedList = this.runParameterDefinitions.map(function(this: any, entryItem?: any) {
         return "    ".concat(JSON.stringify(entryItem.name), ": ").concat(JSON.stringify(componentInstanceSecondary.parameterExampleValue(entryItem)));
       });
       return "event" === this.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(derivedList.join(",\n"), "\n  }\n}") : "{\n".concat(derivedList.join(",\n"), ",\n  \"periodOffset\": -1\n}");
     },
-    timeZoneOptions: function () {
+    timeZoneOptions: function(this: any) {
       return [{
         value: "Asia/Shanghai",
         label: this.$t("customReport.timezoneAsiaShanghai")
@@ -713,10 +715,10 @@ export default {
     }
   },
   methods: {
-    open: function (dataValue, optionValue) {
+    open: function(this: any, dataValue?: any, optionValue?: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               if (dataValue) {
@@ -736,11 +738,11 @@ export default {
         }, resolveValue);
       }))();
     },
-    loadRunParameters: function () {
+    loadRunParameters: function(this: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var localValue, currentValueSecondary, currentValueTertiary, currentValueQuaternary, currentValueQuinary, currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var localValue: any, currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               return localValue = componentInstanceQuaternary.requestGeneration, iteratorState.prev = 1, iteratorState.next = 4, customReportApi.customReportTemplateSeptenary(componentInstanceQuaternary.templateUuid);
@@ -758,14 +760,14 @@ export default {
               return iteratorState.abrupt("return");
             case 10:
               currentValueQuaternary = "string" == typeof currentValueTertiary.data.schema ? JSON.parse(currentValueTertiary.data.schema) : currentValueTertiary.data.schema;
-              currentValueQuinary = Array.isArray(currentValueQuaternary && currentValueQuaternary.parameters) ? currentValueQuaternary.parameters.filter(function (entryItemSecondary) {
+              currentValueQuinary = Array.isArray(currentValueQuaternary && currentValueQuaternary.parameters) ? currentValueQuaternary.parameters.filter(function(this: any, entryItemSecondary?: any) {
                 return entryItemSecondary && entryItemSecondary.name;
               }) : [];
               currentValueSenary = {};
-              currentValueQuinary.forEach(function (entryItemTertiary) {
+              currentValueQuinary.forEach(function(this: any, entryItemTertiary?: any) {
                 var selectedValue = void 0 !== entryItemTertiary.defaultValue ? entryItemTertiary.defaultValue : void 0 !== entryItemTertiary.default ? entryItemTertiary.default : entryItemTertiary.value,
                   normalizedText = String(entryItemTertiary.type || "").toLowerCase();
-                currentValueSenary[entryItemTertiary.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (entryItemQuaternary) {
+                currentValueSenary[entryItemTertiary.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function(this: any, entryItemQuaternary?: any) {
                   return entryItemQuaternary.trim();
                 }).filter(Boolean) : [] : "boolean" === normalizedText ? true === selectedValue || selectedValue === 1 || "true" === selectedValue || "1" === selectedValue : "number" === normalizedText && void 0 !== selectedValue && "" !== selectedValue ? Number(selectedValue) : void 0 !== selectedValue ? selectedValue : "";
               });
@@ -784,48 +786,14 @@ export default {
         }, resolveValueSecondary, null, [[1, 18]]);
       }))();
     },
-    loadEvents: function () {
-      var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueSeptenary, currentValueOctonary, currentValueNonary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
-          for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
-            case 0:
-              return currentValueSeptenary = componentInstanceQuinary.requestGeneration, componentInstanceQuinary.eventsLoading = true, iteratorStateSecondary.prev = 2, iteratorStateSecondary.next = 5, customReportApi.customReportEvents(componentInstanceQuinary.templateUuid);
-            case 5:
-              if (currentValueOctonary = iteratorStateSecondary.sent, currentValueSeptenary === componentInstanceQuinary.requestGeneration) {
-                iteratorStateSecondary.next = 8;
-                break;
-              }
-              return iteratorStateSecondary.abrupt("return");
-            case 8:
-              if ((currentValueNonary = currentValueOctonary && currentValueOctonary.data) && Number(currentValueNonary.code) === 0) {
-                iteratorStateSecondary.next = 11;
-                break;
-              }
-              throw new Error(currentValueNonary && currentValueNonary.error || componentInstanceQuinary.$t("customReport.runtimeEventsLoadFailed"));
-            case 11:
-              componentInstanceQuinary.events = Array.isArray(currentValueNonary.list) ? currentValueNonary.list : [];
-              iteratorStateSecondary.next = 17;
-              break;
-            case 14:
-              iteratorStateSecondary.prev = 14;
-              iteratorStateSecondary.t0 = iteratorStateSecondary.catch(2);
-              currentValueSeptenary === componentInstanceQuinary.requestGeneration && componentInstanceQuinary.$message.error(iteratorStateSecondary.t0.message || componentInstanceQuinary.$t("customReport.runtimeEventsLoadFailed"));
-            case 17:
-              return iteratorStateSecondary.prev = 17, currentValueSeptenary === componentInstanceQuinary.requestGeneration && (componentInstanceQuinary.eventsLoading = false), iteratorStateSecondary.finish(17);
-            case 20:
-            case "end":
-              return iteratorStateSecondary.stop();
-          }
-        }, resolveValueTertiary, null, [[2, 14, 17, 20]]);
-      }))();
+    loadEvents: function(this: any) {
+      return reportscheduleMod.loadEvents.apply(this, arguments as any);
     },
-    loadRuns: function () {
+    loadRuns: function(this: any) {
       var componentInstanceSenary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueDenary, currentValueAuxiliary, currentValueAlternate;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueDenary: any, currentValueAuxiliary: any, currentValueAlternate: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               return currentValueDenary = componentInstanceSenary.requestGeneration, componentInstanceSenary.runsLoading = true, iteratorStateTertiary.prev = 2, iteratorStateTertiary.next = 5, customReportApi.customReportRuns(componentInstanceSenary.templateUuid, componentInstanceSenary.runsPagination.current, componentInstanceSenary.runsPagination.pageSize);
@@ -863,11 +831,11 @@ export default {
         }, resolveValueQuaternary, null, [[2, 15, 18, 21]]);
       }))();
     },
-    loadRetention: function () {
+    loadRetention: function(this: any) {
       var componentInstanceSeptenary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueBackup, currentValueCached;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+        var currentValueBackup: any, currentValueCached: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
               return iteratorStateQuaternary.prev = 0, iteratorStateQuaternary.next = 3, customReportApi.customReportRetention();
@@ -887,11 +855,11 @@ export default {
         }, resolveValueQuinary, null, [[0, 8]]);
       }))();
     },
-    loadArchiveDirs: function (inputValue) {
+    loadArchiveDirs: function(this: any, inputValue?: any) {
       var componentInstanceOctonary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary() {
-        var currentValueCandidate, currentValueCaptured, currentValueCombined;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuinary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any) {
+        var currentValueCandidate: any, currentValueCaptured: any, currentValueCombined: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuinary?: any) {
           for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
             case 0:
               return componentInstanceOctonary.archiveDirsLoading = true, iteratorStateQuinary.prev = 1, iteratorStateQuinary.next = 4, customReportApi.customReportArchiveDirs(inputValue || "");
@@ -921,11 +889,11 @@ export default {
         }, resolveValueSenary, null, [[1, 13, 17, 20]]);
       }))();
     },
-    changeArchivePath: function (resultValue) {
+    changeArchivePath: function(this: any, resultValue?: any) {
       var componentInstanceNonary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary() {
-        var currentValueCompact;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSenary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any) {
+        var currentValueCompact: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSenary?: any) {
           for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
             case 0:
               if (void 0 !== resultValue && "" !== resultValue) {
@@ -951,501 +919,56 @@ export default {
         }, resolveValueSeptenary);
       }))();
     },
-    changeRunsPage: function (pagination) {
+    changeRunsPage: function(this: any, pagination?: any) {
       this.runsPagination = extendsHelper(extendsHelper({}, this.runsPagination), {}, {
         current: pagination.current,
         pageSize: pagination.pageSize
       });
       this.loadRuns();
     },
-    openEvent: function () {
-      this.editingEvent = false;
-      this.eventFormats = ["xlsx"];
-      this.fillTargetPath = "";
-      this.eventPeriodOffset = 0;
-      this.eventDraft = {
-        uuid: "",
-        templateUuid: this.templateUuid,
-        name: "",
-        eventType: "output",
-        cronExpression: "0 0 8 * * *",
-        intervalSeconds: 0,
-        timeZone: "Asia/Shanghai",
-        enabled: true,
-        outputFormats: "[]",
-        recipients: "",
-        config: ""
-      };
-      this.scheduleMode = "daily";
-      this.scheduleTime = "08:00";
-      this.scheduleWeekdays = [1];
-      this.scheduleMonthDay = 1;
-      this.eventVisible = true;
+    openEvent: function(this: any) {
+      return reportscheduleMod.openEvent.apply(this, arguments as any);
     },
-    editEvent: function (timeZoneValue) {
-      var componentInstanceDenary = this;
-      this.editingEvent = true;
-      this.eventDraft = extendsHelper(extendsHelper({}, timeZoneValue), {}, {
-        timeZone: timeZoneValue.timeZone || "Asia/Shanghai",
-        templateUuid: this.templateUuid
-      });
-      try {
-        var parsedData = JSON.parse(timeZoneValue.outputFormats || "[]");
-        this.eventFormats = Array.isArray(parsedData) ? parsedData.filter(function (entryItemQuinary) {
-          return componentInstanceDenary.supportedFormats.includes(entryItemQuinary);
-        }) : ["xlsx"];
-      } catch (currentValueComputed) {
-        this.eventFormats = ["xlsx"];
-      }
-      try {
-        var selectedValueSecondary = JSON.parse(timeZoneValue.config || "{}") || {};
-        this.fillTargetPath = selectedValueSecondary.fill && selectedValueSecondary.fill.targetPath || selectedValueSecondary.target && selectedValueSecondary.target.path || selectedValueSecondary.fillTargetPath || selectedValueSecondary.targetPath || "";
-        this.eventPeriodOffset = Number((selectedValueSecondary.parameters || selectedValueSecondary).periodOffset) || 0;
-      } catch (currentValueContextual) {
-        this.fillTargetPath = "";
-        this.eventPeriodOffset = 0;
-      }
-      this.parseSchedule(timeZoneValue);
-      this.eventVisible = true;
+    editEvent: function(this: any, timeZoneValue?: any) {
+      return reportscheduleMod.editEvent.apply(this, arguments as any);
     },
-    parseSchedule: function () {
-      var selectedValueTertiary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        selectedValueQuaternary = Number(selectedValueTertiary.intervalSeconds) || 0,
-        derivedListSecondary = String(selectedValueTertiary.cronExpression || "").trim().split(/\s+/);
-      if (!selectedValueTertiary.cronExpression && selectedValueQuaternary > 0) this.scheduleMode = "interval";else {
-        if (derivedListSecondary.length === 6 && "0" === derivedListSecondary[0] && "*" === derivedListSecondary[3] && "*" === derivedListSecondary[4]) {
-          var derivedListTertiary = "".concat(String(derivedListSecondary[1]).padStart(2, "0"), ":").concat(String(derivedListSecondary[2]).padStart(2, "0")),
-            sUNRecord = {
-              SUN: 7,
-              MON: 1,
-              TUE: 2,
-              WED: 3,
-              THU: 4,
-              FRI: 5,
-              SAT: 6
-            };
-          if ("*" === derivedListSecondary[5] && /^\d+$/.test(derivedListSecondary[1]) && /^\d+$/.test(derivedListSecondary[2])) return this.scheduleMode = "daily", void (this.scheduleTime = derivedListTertiary);
-          if ("*" !== derivedListSecondary[5]) {
-            var derivedListQuaternary = derivedListSecondary[5].split(",").map(function (entryItemSenary) {
-              return /^\d+$/.test(entryItemSenary) ? Number(entryItemSenary) === 0 ? 7 : Number(entryItemSenary) : sUNRecord[String(entryItemSenary).toUpperCase()];
-            }).filter(function (entryItemSeptenary) {
-              return entryItemSeptenary >= 1 && entryItemSeptenary <= 7;
-            });
-            if (derivedListQuaternary.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = toConsumableArray(new Set(derivedListQuaternary)).sort(function (leftItem, leftItemSecondary) {
-              return leftItem - leftItemSecondary;
-            }), void (this.scheduleTime = derivedListTertiary);
-          }
-        }
-        if (derivedListSecondary.length === 6 && "0" === derivedListSecondary[0] && "*" === derivedListSecondary[5] && "*" === derivedListSecondary[4] && /^\d+$/.test(derivedListSecondary[3]) && /^\d+$/.test(derivedListSecondary[1]) && /^\d+$/.test(derivedListSecondary[2])) return this.scheduleMode = "monthly", this.scheduleMonthDay = Math.min(Math.max(Number(derivedListSecondary[3]), 1), 31), void (this.scheduleTime = "".concat(String(derivedListSecondary[1]).padStart(2, "0"), ":").concat(String(derivedListSecondary[2]).padStart(2, "0")));
-        this.scheduleMode = "advanced";
-      }
+    parseSchedule: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+      return reportscheduleMod.parseSchedule.apply(this, arguments as any);
     },
-    scheduleLabel: function () {
-      var selectedValueQuinary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-      if (!selectedValueQuinary.cronExpression && Number(selectedValueQuinary.intervalSeconds) > 0) return this.$t("customReport.runtimeScheduleLabelInterval", {
-        seconds: selectedValueQuinary.intervalSeconds
-      });
-      var derivedListQuinary = String(selectedValueQuinary.cronExpression || "").trim().split(/\s+/);
-      if (derivedListQuinary.length === 6 && "0" === derivedListQuinary[0] && "*" === derivedListQuinary[3] && "*" === derivedListQuinary[4] && /^\d+$/.test(derivedListQuinary[1]) && /^\d+$/.test(derivedListQuinary[2])) {
-        var derivedListSenary = "".concat(String(derivedListQuinary[1]).padStart(2, "0"), ":").concat(String(derivedListQuinary[2]).padStart(2, "0"));
-        if ("*" === derivedListQuinary[5]) return this.$t("customReport.runtimeScheduleLabelDaily", {
-          time: derivedListSenary
-        });
-        var resultRecord = {
-            1: this.$t("customReport.monday"),
-            2: this.$t("customReport.tuesday"),
-            3: this.$t("customReport.wednesday"),
-            4: this.$t("customReport.thursday"),
-            5: this.$t("customReport.friday"),
-            6: this.$t("customReport.saturday"),
-            0: this.$t("customReport.sunday")
-          },
-          derivedListSeptenary = derivedListQuinary[5].split(",").map(function (entryItemOctonary) {
-            return /^\d+$/.test(entryItemOctonary) ? resultRecord[Number(entryItemOctonary) === 0 ? 0 : Number(entryItemOctonary)] : void 0;
-          }).filter(Boolean);
-        if (derivedListSeptenary.length) return this.$t("customReport.runtimeScheduleLabelWeekly", {
-          days: derivedListSeptenary.join("、"),
-          time: derivedListSenary
-        });
-      }
-      return derivedListQuinary.length === 6 && "0" === derivedListQuinary[0] && "*" === derivedListQuinary[5] && "*" === derivedListQuinary[4] && /^\d+$/.test(derivedListQuinary[3]) && /^\d+$/.test(derivedListQuinary[1]) && /^\d+$/.test(derivedListQuinary[2]) ? this.$t("customReport.runtimeScheduleLabelMonthly", {
-        day: Number(derivedListQuinary[3]),
-        time: "".concat(String(derivedListQuinary[1]).padStart(2, "0"), ":").concat(String(derivedListQuinary[2]).padStart(2, "0"))
-      }) : selectedValueQuinary.cronExpression || this.$t("customReport.runtimeScheduleLabelNone");
+    scheduleLabel: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+      return reportscheduleMod.scheduleLabel.apply(this, arguments as any);
     },
-    buildSchedule: function () {
-      if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), true) : (this.$message.warning(this.$t("customReport.runtimeIntervalInvalid")), false);
-      if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (this.$message.warning(this.$t("customReport.runtimeCronInvalid")), false);
-      var execValue = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
-      if (!execValue || Number(execValue[1]) > 23 || Number(execValue[2]) > 59) return this.$message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
-      var padStartValue = String(Number(execValue[2])).padStart(2, "0"),
-        padStartValueSecondary = String(Number(execValue[1])).padStart(2, "0");
-      if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValueSecondary, " * * *"), true;
-      if ("weekly" === this.scheduleMode) {
-        if (!this.scheduleWeekdays.length) return this.$message.warning(this.$t("customReport.runtimeWeekdayRequired")), false;
-        var joinedText = toConsumableArray(new Set(this.scheduleWeekdays)).sort(function (leftItemTertiary, leftItemQuaternary) {
-          return leftItemTertiary - leftItemQuaternary;
-        }).map(function (entryItemNonary) {
-          return entryItemNonary === 7 ? 0 : entryItemNonary;
-        }).join(",");
-        return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValueSecondary, " * * ").concat(joinedText), true;
-      }
-      if ("monthly" === this.scheduleMode) {
-        var minValue = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
-        return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValueSecondary, " ").concat(minValue, " * *"), true;
-      }
-      return true;
+    buildSchedule: function(this: any) {
+      return reportscheduleMod.buildSchedule.apply(this, arguments as any);
     },
-    saveEvent: function () {
-      var componentInstanceAuxiliary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary() {
-        var currentValueCurrent, currentValueDerived, currentValueDetailed, currentValueEffective;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSeptenary) {
-          for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
-            case 0:
-              if (!componentInstanceAuxiliary.eventSaving) {
-                iteratorStateSeptenary.next = 2;
-                break;
-              }
-              return iteratorStateSeptenary.abrupt("return");
-            case 2:
-              if (componentInstanceAuxiliary.eventDraft.name) {
-                iteratorStateSeptenary.next = 5;
-                break;
-              }
-              return componentInstanceAuxiliary.$message.warning(componentInstanceAuxiliary.$t("customReport.runtimeEventNameRequired")), iteratorStateSeptenary.abrupt("return");
-            case 5:
-              if (componentInstanceAuxiliary.buildSchedule()) {
-                iteratorStateSeptenary.next = 7;
-                break;
-              }
-              return iteratorStateSeptenary.abrupt("return");
-            case 7:
-              if (componentInstanceAuxiliary.eventFormats.length) {
-                iteratorStateSeptenary.next = 10;
-                break;
-              }
-              return componentInstanceAuxiliary.$message.warning(componentInstanceAuxiliary.$t("customReport.runtimeOutputFormatRequired")), iteratorStateSeptenary.abrupt("return");
-            case 10:
-              if ("fill" !== componentInstanceAuxiliary.eventDraft.eventType || componentInstanceAuxiliary.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(componentInstanceAuxiliary.fillTargetPath)) {
-                iteratorStateSeptenary.next = 13;
-                break;
-              }
-              return componentInstanceAuxiliary.$message.warning(componentInstanceAuxiliary.$t("customReport.runtimeFillPathInvalid")), iteratorStateSeptenary.abrupt("return");
-            case 13:
-              if (!("fill" === componentInstanceAuxiliary.eventDraft.eventType && componentInstanceAuxiliary.eventFormats.length > 1)) {
-                iteratorStateSeptenary.next = 16;
-                break;
-              }
-              return componentInstanceAuxiliary.$message.warning(componentInstanceAuxiliary.$t("customReport.runtimeFillMultiFormat")), iteratorStateSeptenary.abrupt("return");
-            case 16:
-              if (iteratorStateSeptenary.prev = 16, (currentValueCurrent = componentInstanceAuxiliary.eventDraft.config ? JSON.parse(componentInstanceAuxiliary.eventDraft.config) : {}) && "object" === typeofValue(currentValueCurrent) && !Array.isArray(currentValueCurrent)) {
-                iteratorStateSeptenary.next = 20;
-                break;
-              }
-              throw new Error();
-            case 20:
-              if (void 0 === currentValueCurrent.parameters || currentValueCurrent.parameters && "object" === typeofValue(currentValueCurrent.parameters) && !Array.isArray(currentValueCurrent.parameters)) {
-                iteratorStateSeptenary.next = 22;
-                break;
-              }
-              throw new Error();
-            case 22:
-              iteratorStateSeptenary.next = 28;
-              break;
-            case 24:
-              return iteratorStateSeptenary.prev = 24, iteratorStateSeptenary.t0 = iteratorStateSeptenary.catch(16), componentInstanceAuxiliary.$message.warning(componentInstanceAuxiliary.$t("customReport.runtimeParamInvalid")), iteratorStateSeptenary.abrupt("return");
-            case 28:
-              if (currentValueCurrent.parameters ? currentValueCurrent.parameters = extendsHelper(extendsHelper({}, currentValueCurrent.parameters), {}, {
-                periodOffset: componentInstanceAuxiliary.eventPeriodOffset
-              }) : currentValueCurrent.periodOffset = componentInstanceAuxiliary.eventPeriodOffset, "fill" === componentInstanceAuxiliary.eventDraft.eventType && (currentValueCurrent.fill = extendsHelper(extendsHelper({}, currentValueCurrent.fill || {}), {}, {
-                targetPath: componentInstanceAuxiliary.fillTargetPath
-              })), componentInstanceAuxiliary.eventSaving = true, iteratorStateSeptenary.prev = 31, currentValueDerived = extendsHelper(extendsHelper({}, componentInstanceAuxiliary.eventDraft), {}, {
-                config: JSON.stringify(currentValueCurrent),
-                templateUuid: componentInstanceAuxiliary.templateUuid,
-                intervalSeconds: Number(componentInstanceAuxiliary.eventDraft.intervalSeconds) || 0,
-                outputFormats: JSON.stringify(componentInstanceAuxiliary.eventFormats)
-              }), !componentInstanceAuxiliary.editingEvent) {
-                iteratorStateSeptenary.next = 39;
-                break;
-              }
-              return iteratorStateSeptenary.next = 36, customReportApi.customReportEventSecondary(componentInstanceAuxiliary.eventDraft.uuid, currentValueDerived);
-            case 36:
-              iteratorStateSeptenary.t1 = iteratorStateSeptenary.sent;
-              iteratorStateSeptenary.next = 42;
-              break;
-            case 39:
-              return iteratorStateSeptenary.next = 41, customReportApi.customReportEvent(currentValueDerived);
-            case 41:
-              iteratorStateSeptenary.t1 = iteratorStateSeptenary.sent;
-            case 42:
-              if (currentValueDetailed = iteratorStateSeptenary.t1, (currentValueEffective = currentValueDetailed && currentValueDetailed.data) && Number(currentValueEffective.code) === 0) {
-                iteratorStateSeptenary.next = 46;
-                break;
-              }
-              throw new Error(currentValueEffective && currentValueEffective.error || componentInstanceAuxiliary.$t("customReport.runtimeEventSaveFailed"));
-            case 46:
-              return componentInstanceAuxiliary.eventVisible = false, iteratorStateSeptenary.next = 49, componentInstanceAuxiliary.loadEvents();
-            case 49:
-              componentInstanceAuxiliary.$emit("changed");
-              iteratorStateSeptenary.next = 55;
-              break;
-            case 52:
-              iteratorStateSeptenary.prev = 52;
-              iteratorStateSeptenary.t2 = iteratorStateSeptenary.catch(31);
-              componentInstanceAuxiliary.$message.error(iteratorStateSeptenary.t2.message || componentInstanceAuxiliary.$t("customReport.runtimeEventSaveFailed"));
-            case 55:
-              return iteratorStateSeptenary.prev = 55, componentInstanceAuxiliary.eventSaving = false, iteratorStateSeptenary.finish(55);
-            case 58:
-            case "end":
-              return iteratorStateSeptenary.stop();
-          }
-        }, resolveValueOctonary, null, [[16, 24], [31, 52, 55, 58]]);
-      }))();
+    saveEvent: function(this: any) {
+      return reportscheduleMod.saveEvent.apply(this, arguments as any);
     },
-    toggleEvent: function (recordItemSecondary) {
-      var componentInstanceAlternate = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary() {
-        var currentValueExpanded, currentValueExtended, currentValueFallback;
-        return regeneratorRuntime.a().wrap(function (iteratorStateOctonary) {
-          for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
-            case 0:
-              if (recordItemSecondary && !componentInstanceAlternate.eventTogglingUuid) {
-                iteratorStateOctonary.next = 2;
-                break;
-              }
-              return iteratorStateOctonary.abrupt("return");
-            case 2:
-              return componentInstanceAlternate.eventTogglingUuid = recordItemSecondary.uuid, iteratorStateOctonary.prev = 3, currentValueExpanded = extendsHelper(extendsHelper({}, recordItemSecondary), {}, {
-                enabled: !recordItemSecondary.enabled,
-                templateUuid: componentInstanceAlternate.templateUuid
-              }), iteratorStateOctonary.next = 7, customReportApi.customReportEventSecondary(recordItemSecondary.uuid, currentValueExpanded);
-            case 7:
-              if (currentValueExtended = iteratorStateOctonary.sent, (currentValueFallback = currentValueExtended && currentValueExtended.data) && Number(currentValueFallback.code) === 0) {
-                iteratorStateOctonary.next = 11;
-                break;
-              }
-              throw new Error(currentValueFallback && currentValueFallback.error || componentInstanceAlternate.$t("customReport.runtimeToggleFailed"));
-            case 11:
-              return iteratorStateOctonary.next = 13, componentInstanceAlternate.loadEvents();
-            case 13:
-              componentInstanceAlternate.$emit("changed");
-              componentInstanceAlternate.$message.success(currentValueExpanded.enabled ? componentInstanceAlternate.$t("customReport.runtimeEventEnabled") : componentInstanceAlternate.$t("customReport.runtimeEventDisabled"));
-              iteratorStateOctonary.next = 20;
-              break;
-            case 17:
-              iteratorStateOctonary.prev = 17;
-              iteratorStateOctonary.t0 = iteratorStateOctonary.catch(3);
-              componentInstanceAlternate.$message.error(iteratorStateOctonary.t0.message || componentInstanceAlternate.$t("customReport.runtimeToggleFailed"));
-            case 20:
-              return iteratorStateOctonary.prev = 20, componentInstanceAlternate.eventTogglingUuid = "", iteratorStateOctonary.finish(20);
-            case 23:
-            case "end":
-              return iteratorStateOctonary.stop();
-          }
-        }, resolveValueNonary, null, [[3, 17, 20, 23]]);
-      }))();
+    toggleEvent: function(this: any, recordItemSecondary?: any) {
+      return reportscheduleMod.toggleEvent.apply(this, arguments as any);
     },
-    removeEvent: function (recordData) {
-      var componentInstanceBackup = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDenary() {
-        var currentValueFiltered, currentValueGrouped;
-        return regeneratorRuntime.a().wrap(function (iteratorStateNonary) {
-          for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
-            case 0:
-              return iteratorStateNonary.prev = 0, iteratorStateNonary.next = 3, customReportApi.customReportEventDelete(recordData.uuid);
-            case 3:
-              if (currentValueFiltered = iteratorStateNonary.sent, (currentValueGrouped = currentValueFiltered && currentValueFiltered.data) && Number(currentValueGrouped.code) === 0) {
-                iteratorStateNonary.next = 7;
-                break;
-              }
-              throw new Error(currentValueGrouped && currentValueGrouped.error ? currentValueGrouped.error : componentInstanceBackup.$t("customReport.runtimeEventDeleteFailed"));
-            case 7:
-              return iteratorStateNonary.next = 9, componentInstanceBackup.loadEvents();
-            case 9:
-              componentInstanceBackup.$emit("changed");
-              iteratorStateNonary.next = 15;
-              break;
-            case 12:
-              iteratorStateNonary.prev = 12;
-              iteratorStateNonary.t0 = iteratorStateNonary.catch(0);
-              componentInstanceBackup.$message.error(iteratorStateNonary.t0.message || componentInstanceBackup.$t("customReport.runtimeEventDeleteFailed"));
-            case 15:
-            case "end":
-              return iteratorStateNonary.stop();
-          }
-        }, resolveValueDenary, null, [[0, 12]]);
-      }))();
+    removeEvent: function(this: any, recordData?: any) {
+      return reportscheduleMod.removeEvent.apply(this, arguments as any);
     },
-    retry: function (recordItem) {
-      var componentInstanceCached = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAuxiliary() {
-        var currentValueHandled, currentValueIncoming;
-        return regeneratorRuntime.a().wrap(function (iteratorStateDenary) {
-          for (;;) switch (iteratorStateDenary.prev = iteratorStateDenary.next) {
-            case 0:
-              return iteratorStateDenary.prev = 0, iteratorStateDenary.next = 3, customReportApi.customReportRunsSecondary(recordItem.uuid);
-            case 3:
-              if (currentValueHandled = iteratorStateDenary.sent, (currentValueIncoming = currentValueHandled && currentValueHandled.data) && Number(currentValueIncoming.code) === 0) {
-                iteratorStateDenary.next = 7;
-                break;
-              }
-              throw new Error(currentValueIncoming && currentValueIncoming.error ? currentValueIncoming.error : componentInstanceCached.$t("customReport.runtimeRunRetryFailed"));
-            case 7:
-              return iteratorStateDenary.next = 9, componentInstanceCached.loadRuns();
-            case 9:
-              iteratorStateDenary.next = 14;
-              break;
-            case 11:
-              iteratorStateDenary.prev = 11;
-              iteratorStateDenary.t0 = iteratorStateDenary.catch(0);
-              componentInstanceCached.$message.error(iteratorStateDenary.t0.message || componentInstanceCached.$t("customReport.runtimeRunRetryFailed"));
-            case 14:
-            case "end":
-              return iteratorStateDenary.stop();
-          }
-        }, resolveValueAuxiliary, null, [[0, 11]]);
-      }))();
+    retry: function(this: any, recordItem?: any) {
+      return reportruntimeserviceMod.retry.apply(this, arguments as any);
     },
-    download: function (recordInfo) {
-      var componentInstanceCandidate = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAlternate() {
-        var currentValueIndexed, currentValueJoined, currentValueKeyed, currentValueLinked, currentValueLocal, currentValueMapped;
-        return regeneratorRuntime.a().wrap(function (iteratorStateAuxiliary) {
-          for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
-            case 0:
-              return iteratorStateAuxiliary.prev = 0, iteratorStateAuxiliary.next = 3, customReportApi.customReportRun(recordInfo.uuid);
-            case 3:
-              currentValueIndexed = iteratorStateAuxiliary.sent;
-              currentValueJoined = currentValueIndexed.data instanceof Blob ? currentValueIndexed.data : new Blob([currentValueIndexed.data]);
-              currentValueKeyed = window.URL.createObjectURL(currentValueJoined);
-              (currentValueLinked = document.createElement("a")).href = currentValueKeyed;
-              currentValueLocal = componentInstanceCandidate.templateName || componentInstanceCandidate.templateUuid;
-              currentValueMapped = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-              currentValueLinked.download = "".concat(currentValueLocal, "_").concat(currentValueMapped, ".").concat(recordInfo.outputFormat || "xlsx");
-              document.body.appendChild(currentValueLinked);
-              currentValueLinked.click();
-              document.body.removeChild(currentValueLinked);
-              window.setTimeout(function () {
-                return window.URL.revokeObjectURL(currentValueKeyed);
-              }, 0);
-              iteratorStateAuxiliary.next = 20;
-              break;
-            case 17:
-              iteratorStateAuxiliary.prev = 17;
-              iteratorStateAuxiliary.t0 = iteratorStateAuxiliary.catch(0);
-              componentInstanceCandidate.$message.error(componentInstanceCandidate.$t("customReport.runtimeRunDownloadFailed"));
-            case 20:
-            case "end":
-              return iteratorStateAuxiliary.stop();
-          }
-        }, resolveValueAlternate, null, [[0, 17]]);
-      }))();
+    download: function(this: any, recordInfo?: any) {
+      return reportruntimeserviceMod.download.apply(this, arguments as any);
     },
-    execute: function () {
-      var componentInstanceCaptured = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueBackup() {
-        var currentValueMerged, currentValueNested, currentValueNormalized, currentValueOrdered;
-        return regeneratorRuntime.a().wrap(function (iteratorStateAlternate) {
-          for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
-            case 0:
-              if (!componentInstanceCaptured.executing) {
-                iteratorStateAlternate.next = 2;
-                break;
-              }
-              return iteratorStateAlternate.abrupt("return");
-            case 2:
-              if (currentValueMerged = {}, !componentInstanceCaptured.runParametersText) {
-                iteratorStateAlternate.next = 14;
-                break;
-              }
-              if (iteratorStateAlternate.prev = 4, (currentValueMerged = JSON.parse(componentInstanceCaptured.runParametersText)) && "object" === typeofValue(currentValueMerged) && !Array.isArray(currentValueMerged)) {
-                iteratorStateAlternate.next = 8;
-                break;
-              }
-              throw new Error();
-            case 8:
-              iteratorStateAlternate.next = 14;
-              break;
-            case 10:
-              return iteratorStateAlternate.prev = 10, iteratorStateAlternate.t0 = iteratorStateAlternate.catch(4), componentInstanceCaptured.$message.warning(componentInstanceCaptured.$t("customReport.runtimeParamInvalid")), iteratorStateAlternate.abrupt("return");
-            case 14:
-              iteratorStateAlternate.prev = 14;
-              currentValueNested = chartRangeOptions.createChartRangeSelection({}, componentInstanceCaptured.runParameterDefinitions, extendsHelper(extendsHelper({}, componentInstanceCaptured.runParameterValues), currentValueMerged));
-              iteratorStateAlternate.next = 23;
-              break;
-            case 18:
-              return iteratorStateAlternate.prev = 18, iteratorStateAlternate.t1 = iteratorStateAlternate.catch(14), componentInstanceCaptured.$message.warning(iteratorStateAlternate.t1.message || componentInstanceCaptured.$t("customReport.runtimeParamLoading")), componentInstanceCaptured.runParameterVisible = true, iteratorStateAlternate.abrupt("return");
-            case 23:
-              return componentInstanceCaptured.executing = true, iteratorStateAlternate.prev = 24, iteratorStateAlternate.next = 27, customReportApi.customReportTemplateOctonary(componentInstanceCaptured.templateUuid, {
-                format: componentInstanceCaptured.runFormat,
-                parameters: currentValueNested
-              });
-            case 27:
-              if (currentValueNormalized = iteratorStateAlternate.sent, (currentValueOrdered = currentValueNormalized && currentValueNormalized.data) && Number(currentValueOrdered.code) === 0) {
-                iteratorStateAlternate.next = 31;
-                break;
-              }
-              throw new Error(componentInstanceCaptured.friendlyError(currentValueOrdered && currentValueOrdered.error, componentInstanceCaptured.$t("customReport.runtimeRunFailed")));
-            case 31:
-              componentInstanceCaptured.$message.success(componentInstanceCaptured.$t("customReport.runtimeRunGenerateSuccess"));
-              iteratorStateAlternate.next = 37;
-              break;
-            case 34:
-              iteratorStateAlternate.prev = 34;
-              iteratorStateAlternate.t2 = iteratorStateAlternate.catch(24);
-              componentInstanceCaptured.$message.error(componentInstanceCaptured.friendlyError(iteratorStateAlternate.t2, componentInstanceCaptured.$t("customReport.runtimeRunGenerateFailed")));
-            case 37:
-              return iteratorStateAlternate.prev = 37, componentInstanceCaptured.executing = false, componentInstanceCaptured.runsPagination.current = 1, iteratorStateAlternate.next = 42, componentInstanceCaptured.loadRuns();
-            case 42:
-              return iteratorStateAlternate.finish(37);
-            case 43:
-            case "end":
-              return iteratorStateAlternate.stop();
-          }
-        }, resolveValueBackup, null, [[4, 10], [14, 18], [24, 34, 37, 43]]);
-      }))();
+    execute: function(this: any) {
+      return reportruntimeserviceMod.execute.apply(this, arguments as any);
     },
-    saveRetention: function () {
-      var componentInstanceCombined = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCached() {
-        var currentValueOutgoing, currentValuePending, currentValuePreferred;
-        return regeneratorRuntime.a().wrap(function (iteratorStateBackup) {
-          for (;;) switch (iteratorStateBackup.prev = iteratorStateBackup.next) {
-            case 0:
-              return componentInstanceCombined.retentionSaving = true, iteratorStateBackup.prev = 1, currentValueOutgoing = extendsHelper(extendsHelper({}, componentInstanceCombined.retention), {}, {
-                archivePath: ""
-              }), iteratorStateBackup.next = 5, customReportApi.customReportRetentionSecondary(currentValueOutgoing);
-            case 5:
-              if (currentValuePending = iteratorStateBackup.sent, (currentValuePreferred = currentValuePending && currentValuePending.data) && Number(currentValuePreferred.code) === 0) {
-                iteratorStateBackup.next = 9;
-                break;
-              }
-              throw new Error(currentValuePreferred && currentValuePreferred.error ? currentValuePreferred.error : componentInstanceCombined.$t("customReport.runtimeRetentionSaveFailed"));
-            case 9:
-              componentInstanceCombined.$message.success(componentInstanceCombined.$t("customReport.runtimeRetentionSaveSuccess"));
-              iteratorStateBackup.next = 15;
-              break;
-            case 12:
-              iteratorStateBackup.prev = 12;
-              iteratorStateBackup.t0 = iteratorStateBackup.catch(1);
-              componentInstanceCombined.$message.error(iteratorStateBackup.t0.message || componentInstanceCombined.$t("customReport.runtimeRetentionSaveFailed"));
-            case 15:
-              return iteratorStateBackup.prev = 15, componentInstanceCombined.retentionSaving = false, iteratorStateBackup.finish(15);
-            case 18:
-            case "end":
-              return iteratorStateBackup.stop();
-          }
-        }, resolveValueCached, null, [[1, 12, 15, 18]]);
-      }))();
+    saveRetention: function(this: any) {
+      return reportruntimeserviceMod.saveRetention.apply(this, arguments as any);
     },
-    runColor: function (cellValue) {
+    runColor: function(this: any, cellValue?: any) {
       return "success" === cellValue ? "green" : "running" === cellValue ? "blue" : "red";
     },
-    runText: function (rowValue) {
+    runText: function(this: any, rowValue?: any) {
       return "success" === rowValue ? this.$t("customReport.runtimeRunStatusSuccess") : "running" === rowValue ? this.$t("customReport.runtimeRunStatusRunning") : this.$t("customReport.runtimeRunStatusFailed");
     },
-    friendlyError: function (messageValue, payloadValue) {
+    friendlyError: function(this: any, messageValue?: any, payloadValue?: any) {
       var selectedValueSenary = messageValue && messageValue.message || messageValue || "";
       if (/published version/i.test(selectedValueSenary)) return this.$t("customReport.runtimeRunNotPublished");
       var matchValue = selectedValueSenary.match(/more than the configured (\d+) detail rows/i);
@@ -1453,13 +976,13 @@ export default {
         limit: matchValue[1]
       }) : selectedValueSenary || payloadValue;
     },
-    openJsonHelp: function (fieldValueSecondary) {
+    openJsonHelp: function(this: any, fieldValueSecondary?: any) {
       this.jsonHelpTarget = fieldValueSecondary;
       this.jsonHelpVisible = true;
     },
-    parameterTypeText: function (fieldValueTertiary) {
+    parameterTypeText: function(this: any, fieldValueTertiary?: any) {
       var normalizedTextSecondary = String(fieldValueTertiary || "text").toLowerCase();
-      return {
+      return ({
         text: this.$t("customReport.parameterTypeText"),
         number: this.$t("customReport.parameterTypeNumber"),
         boolean: this.$t("customReport.parameterTypeBoolean"),
@@ -1467,235 +990,23 @@ export default {
         datetime: this.$t("customReport.parameterTypeDatetime"),
         select: this.$t("customReport.parameterTypeSelect"),
         multiselect: this.$t("customReport.parameterTypeMultiselect")
-      }[normalizedTextSecondary] || this.$t("customReport.parameterTypeText");
+      } as Record<string, any>)[normalizedTextSecondary] || this.$t("customReport.parameterTypeText");
     },
-    parameterOptionsText: function (optionsValue) {
-      return optionsValue.options.map(function (entryItemDenary) {
+    parameterOptionsText: function(this: any, optionsValue?: any) {
+      return optionsValue.options.map(function(this: any, entryItemDenary?: any) {
         return entryItemDenary && "object" === typeofValue(entryItemDenary) ? String(void 0 !== entryItemDenary.label ? entryItemDenary.label : entryItemDenary.value) : String(entryItemDenary);
       }).join("、");
     },
-    parameterDefault: function (defaultValueValue) {
+    parameterDefault: function(this: any, defaultValueValue?: any) {
       return void 0 !== defaultValueValue.defaultValue ? defaultValueValue.defaultValue : defaultValueValue.default;
     },
-    parameterExampleValue: function (recordEntry) {
+    parameterExampleValue: function(this: any, recordEntry?: any) {
       var normalizedTextTertiary = String(recordEntry.type || "text").toLowerCase(),
         selectedValueSeptenary = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeofValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
         parameterDefaultValue = this.parameterDefault(recordEntry);
       return "number" === normalizedTextTertiary ? "number" == typeof parameterDefaultValue ? parameterDefaultValue : 100 : "boolean" === normalizedTextTertiary ? "boolean" != typeof parameterDefaultValue || parameterDefaultValue : "date" === normalizedTextTertiary ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23" : "datetime" === normalizedTextTertiary ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23 08:00:00" : "multiselect" === normalizedTextTertiary ? [void 0 !== selectedValueSeptenary ? selectedValueSeptenary : this.$t("customReport.parameterValueOptionOne")] : "select" === normalizedTextTertiary ? void 0 !== selectedValueSeptenary ? selectedValueSeptenary : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : this.$t("customReport.parameterValueOptionOne") : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : this.$t("customReport.parameterValueExample");
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-195292e5.css */
-.source-manager-toolbar {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  min-height: 32px;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  color: #68737d;
-  font-size: 12px;
-}
-.source-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 16px;
-}
-.source-form-grid-3 {
-  grid-template-columns: 1fr 0.65fr 1fr;
-}
-.source-form .ant-form-item {
-  margin-bottom: 12px;
-}
-.source-form .ant-checkbox-wrapper {
-  margin-top: 2px;
-  color: #5b6a73;
-  font-size: 12px;
-}
-.source-form-footer {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  min-height: 40px;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid #e9eef1;
-}
-.source-form-footer > span {
-  font-size: 12px;
-}
-.test-success {
-  color: #2f855a;
-}
-.test-error {
-  color: #c53030;
-}
-@media (max-width: 640px) {
-  .source-manager-toolbar {
-    -webkit-box-align: start;
-    -ms-flex-align: start;
-    align-items: flex-start;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
-    flex-direction: column;
-  }
-  .source-form-grid-3,
-  .source-form-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-.panel-toolbar {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  min-height: 32px;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: #748089;
-  font-size: 12px;
-}
-.runtime-mail-hint {
-  margin-bottom: 10px;
-}
-.runtime-mail-hint .ant-alert-message {
-  font-size: 12px;
-}
-.panel-actions {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 8px;
-}
-.panel-actions .ant-input {
-  max-width: 100%;
-}
-.run-parameter-form {
-  max-height: min(60vh, 540px);
-  overflow-y: auto;
-}
-.run-parameter-form .ant-form-item {
-  margin-bottom: 12px;
-}
-.retention-form {
-  padding-top: 6px;
-}
-.retention-row {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.retention-row:last-child {
-  margin-bottom: 0;
-}
-.retention-row .ant-checkbox-wrapper {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 auto;
-  flex: 0 0 auto;
-  margin: 0;
-  color: #5b6a73;
-  font-size: 12px;
-}
-.retention-row .ant-btn {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 auto;
-  flex: 0 0 auto;
-}
-.retention-field {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 8px;
-  -webkit-box-flex: 1;
-  -ms-flex: 1 1 0px;
-  flex: 1 1 0;
-  min-width: 0;
-}
-.retention-label {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 6em;
-  flex: 0 0 6em;
-  color: rgba(0, 0, 0, 0.85);
-  font-size: 14px;
-  white-space: nowrap;
-}
-.retention-day-input {
-  -webkit-box-flex: 1;
-  -ms-flex: 1 1 auto;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.retention-unit {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 auto;
-  flex: 0 0 auto;
-  color: #5b6a73;
-  font-size: 12px;
-}
-.retention-archive-input {
-  -webkit-box-flex: 1;
-  -ms-flex: 1 1 auto;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.run-error {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #cf1322;
-  vertical-align: middle;
-}
-@media (max-width: 640px) {
-  .retention-row {
-    -webkit-box-align: start;
-    -ms-flex-align: start;
-    align-items: flex-start;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .retention-field {
-    width: 100%;
-  }
-}
-</style>
+});
+</script>
+<style src="@/styles/views/reporting/ReportTemplateContent.css"></style>

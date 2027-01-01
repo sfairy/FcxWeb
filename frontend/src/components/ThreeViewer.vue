@@ -2,8 +2,11 @@
   <div ref="holder" class="three-viewer" :style="{ height: height }"></div>
 </template>
 
-<script>// 3D 数字孪生/组态场景容器：three.js WebGL 渲染器 + 旋转相机示例骨架。
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+// 3D 数字孪生/组态场景容器：three.js WebGL 渲染器 + 旋转相机示例骨架。
+export default defineLooseComponent({
   name: "ThreeViewer",
   props: {
     height: {
@@ -29,7 +32,7 @@ export default {
   },
   methods: {
     async init() {
-      const THREE = await import("three");
+      const THREE: any = await import("three");
       const holder = this.$refs.holder;
       if (!holder || this.disposed) return;
       const width = holder.clientWidth || 800;
@@ -68,7 +71,8 @@ export default {
       animate();
     }
   }
-};</script>
+});
+</script>
 <style scoped>
 .three-viewer { width: 100%; background: #0b1a2b; border-radius: 2px; overflow: hidden; }
 </style>

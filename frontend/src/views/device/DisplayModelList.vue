@@ -137,14 +137,16 @@
                           </div>
 </template>
 
-<script>import * as displayModelApi from "@/api/services/DisplayModelApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as displayModelApi from "@/api/services/DisplayModelApi";
 import VueHoverMaskComponent from "@/components/common/VueHoverMask.vue";
 import * as routes from "@/constants/Routes";
 import * as userAuthApi from "@/api/services/UserAuthApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "DisplayModelList",
-  data: function () {
+  data: function(this: any) {
     return {
       editIndex: 0,
       isEditStatus: 0,
@@ -204,49 +206,49 @@ export default {
     downloadRuntimeApp: "edit",
     delModel: "delete"
   },
-  mounted: function () {},
-  created: function () {
+  mounted: function(this: any) {},
+  created: function(this: any) {
     this.modelList = [];
     this.SystemUserList();
     this.getModelList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.modelList = [], this.SystemUserList(), this.getModelList());
     this._hasBeenActivated = true;
   },
   methods: {
-    filterOption: function (fieldValueSecondary, descriptionValue) {
+    filterOption: function(this: any, fieldValueSecondary?: any, descriptionValue?: any) {
       return descriptionValue.description.indexOf(fieldValueSecondary) > -1;
     },
-    handleChange: function (itemValue, currentValue, lengthValue) {
+    handleChange: function(this: any, itemValue?: any, currentValue?: any, lengthValue?: any) {
       this.targetKeys = [];
-      for (var itemList = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < this.UserList.length; numericValueSecondary++) lengthValue[numericValue] == this.UserList[numericValueSecondary].key && itemList.push(this.UserList[numericValueSecondary]);
+      for (var itemList: any[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValueSecondary = 0; numericValueSecondary < this.UserList.length; numericValueSecondary++) lengthValue[numericValue] == this.UserList[numericValueSecondary].key && itemList.push(this.UserList[numericValueSecondary]);
       "right" == currentValue ? this.AddModelUser(itemList) : "left" == currentValue && this.DelModelUser(itemList);
       this.targetKeys = itemValue;
     },
-    ShowModelUser: function (fieldValue) {
+    ShowModelUser: function(this: any, fieldValue?: any) {
       this.targetKeys = [];
       this.selectDisplayUuid = fieldValue;
       this.addAuthVisible = true;
       this.GetDisplayModelUser();
     },
-    handleSearch: function (entryValue, dataValue) {},
-    updateImageIndex: function (optionValue) {
+    handleSearch: function(this: any, entryValue?: any, dataValue?: any) {},
+    updateImageIndex: function(this: any, optionValue?: any) {
       this.listIndex = optionValue;
     },
-    beforeUpload: function () {
+    beforeUpload: function(this: any) {
       this.$message.loading({
         content: this.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
         duration: 0
       });
     },
-    SystemUserList: function () {
+    SystemUserList: function(this: any) {
       var componentInstance = this;
       componentInstance.UserList = [];
       this.messageShowLoad = true;
-      userAuthApi.systemDisplayUserList().then(function (response) {
+      userAuthApi.systemDisplayUserList().then(function(this: any, response?: any) {
         if (response.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < response.data.List.length; numericValueTertiary++) {
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             key: numericValueTertiary.toString(),
             title: response.data.List[numericValueTertiary].name,
             uuid: response.data.List[numericValueTertiary].uuid,
@@ -255,12 +257,12 @@ export default {
           };
           componentInstance.UserList.push(entityRecord);
         }
-      }).finally(function (inputValue) {
+      }).finally(function(this: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.refIconLoading = false;
       });
     },
-    copyFn: function (resultValue) {
+    copyFn: function(this: any, resultValue?: any) {
       resultValue = location.protocol + "//" + location.hostname + ":" + location.port + resultValue;
       var createElementValue = document.createElement("input");
       createElementValue.setAttribute("value", resultValue);
@@ -268,46 +270,46 @@ export default {
       createElementValue.select();
       try {
         document.execCommand("copy") && (document.body.removeChild(createElementValue), this.$message.success(this.$t("device.CopySuccess")));
-      } catch (localValue) {
+      } catch (localValue: any) {
         this.$message.error(this.$t("device.CopyFailed"));
       }
     },
-    openRuntimeDownloadModal: function (cellValue) {
+    openRuntimeDownloadModal: function(this: any, cellValue?: any) {
       this.runtimeDownloadApp = cellValue;
       this.runtimeDownloadVisible = true;
       this.discoverRuntimeDevices();
     },
-    discoverRuntimeDevices: function () {
+    discoverRuntimeDevices: function(this: any) {
       var componentInstanceSecondary = this;
       this.runtimeSearching = true;
-      displayModelApi.discoverLvglRuntimeDevices({}).then(function (responseSecondary) {
+      displayModelApi.discoverLvglRuntimeDevices({}).then(function(this: any, responseSecondary?: any) {
         var selectedValue = responseSecondary.data.devices || responseSecondary.data.Devices || [];
         componentInstanceSecondary.runtimeDevices = selectedValue;
-        var derivedList = selectedValue.map(function (entryItem) {
+        var derivedList = selectedValue.map(function(this: any, entryItem?: any) {
           return entryItem.ip;
         });
-        componentInstanceSecondary.runtimeSelectedKeys = componentInstanceSecondary.runtimeSelectedKeys.filter(function (entryItemSecondary) {
+        componentInstanceSecondary.runtimeSelectedKeys = componentInstanceSecondary.runtimeSelectedKeys.filter(function(this: any, entryItemSecondary?: any) {
           return -1 !== derivedList.indexOf(entryItemSecondary);
         });
         selectedValue.length === 1 && componentInstanceSecondary.runtimeSelectedKeys.length === 0 && (componentInstanceSecondary.runtimeSelectedKeys = [selectedValue[0].ip]);
         selectedValue.length === 0 && componentInstanceSecondary.$message.warning("未搜索到在线的LVGL运行时板子", 3);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceSecondary.$message.error("搜索LVGL运行时板子失败", 3);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceSecondary.runtimeSearching = false;
       });
     },
-    onRuntimeDeviceSelect: function (rowValue) {
+    onRuntimeDeviceSelect: function(this: any, rowValue?: any) {
       this.runtimeSelectedKeys = rowValue;
     },
-    downloadRuntimeApp: function () {
+    downloadRuntimeApp: function(this: any) {
       if (this.runtimeDownloadApp && this.runtimeDownloadApp.uuid) {
         var derivedListSecondary = this.runtimeSelectedKeys.slice();
         if (derivedListSecondary.length !== 0) {
           if (this.runtimeCredential.username && this.runtimeCredential.password) {
             var componentInstanceTertiary = this,
               selectedValueSecondary = this.$store && this.$store.state && this.$store.state.setting && this.$store.state.setting.lang || "CN",
-              derivedListTertiary = derivedListSecondary.map(function (entryItemTertiary) {
+              derivedListTertiary = derivedListSecondary.map(function(this: any, entryItemTertiary?: any) {
                 return displayModelApi.downloadDisplayModelToRuntime({
                   displayUid: componentInstanceTertiary.runtimeDownloadApp.uuid,
                   targetIp: entryItemTertiary,
@@ -321,55 +323,55 @@ export default {
               content: "正在下载/升级LVGL运行时...",
               duration: 0
             });
-            Promise.all(derivedListTertiary).then(function (findValue) {
+            Promise.all(derivedListTertiary).then(function(this: any, findValue?: any) {
               componentInstanceTertiary.$message.destroy();
-              var findValueSecondary = findValue.find(function (entryItemQuaternary) {
+              var findValueSecondary = findValue.find(function(this: any, entryItemQuaternary?: any) {
                 return entryItemQuaternary.data.code != 200;
               });
               findValueSecondary ? componentInstanceTertiary.$message.error(findValueSecondary.data.msg || "下载/升级LVGL运行时失败", 3) : (componentInstanceTertiary.runtimeDownloadVisible = false, componentInstanceTertiary.$message.success("已下载/升级LVGL运行时", 3));
-            }).catch(function () {
+            }).catch(function(this: any) {
               componentInstanceTertiary.$message.destroy();
               componentInstanceTertiary.$message.error("下载/升级LVGL运行时失败", 3);
-            }).finally(function () {
+            }).finally(function(this: any) {
               componentInstanceTertiary.runtimeDownloading = false;
             });
           } else this.$message.error("请输入运行账号和密码", 3);
         } else this.$message.error("请选择要下载的LVGL运行时板子", 3);
       } else this.$message.error("请选择要下载的应用", 3);
     },
-    afterUpload: function (fileValue) {
+    afterUpload: function(this: any, fileValue?: any) {
       if ("done" === fileValue.file.status) {
         var responseValue = fileValue.file.response;
         this.$message.destroy();
         responseValue.Code == 200 ? (this.modelList[this.listIndex].DisplayImage = responseValue.Path, this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : this.$message.error(this.$t("component.systemImageModel.uploadFailed"));
       }
     },
-    doWhat: function (payloadValue) {
+    doWhat: function(this: any, payloadValue?: any) {
       this.isEditStatus == 0 ? this.addModel(payloadValue) : this.editModel();
     },
-    addModel: function (event) {
+    addModel: function(this: any, event?: any) {
       var componentInstanceQuaternary = this;
       event.preventDefault();
-      this.AddModelForm.validateFields(function (fieldValueTertiary) {
+      this.AddModelForm.validateFields(function(this: any, fieldValueTertiary?: any) {
         if (!fieldValueTertiary) {
-          var entityRecordSecondary = {
+          var entityRecordSecondary: Record<string, any> = {
               name: componentInstanceQuaternary.AddModelForm.getFieldValue("name"),
               description: componentInstanceQuaternary.AddModelForm.getFieldValue("description"),
               DisplayType: 1
             },
             currentValueSecondary = componentInstanceQuaternary;
-          displayModelApi.displayModelAdd(entityRecordSecondary).then(function (responseTertiary) {
+          displayModelApi.displayModelAdd(entityRecordSecondary).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 4002 ? (currentValueSecondary.getModelList(), currentValueSecondary.visible = false, currentValueSecondary.$message.success(currentValueSecondary.$t("displayModel.AddModelSuccess"), 3)) : responseTertiary.data.code == 4001 ? currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 4003 ? currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel.AddModelFailed"), 3) : responseTertiary.data.code == 4005 && currentValueSecondary.$message.error(currentValueSecondary.$t("displayModel.AppOutCount"), 3);
           });
         }
       });
     },
-    showEditModel: function (recordItem, fieldValueQuaternary) {
+    showEditModel: function(this: any, recordItem?: any, fieldValueQuaternary?: any) {
       this.visible = true;
       this.isEditStatus = 1;
       this.editIndex = fieldValueQuaternary;
       var componentInstanceQuinary = this;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceQuinary.AddModelForm.setFieldsValue({
           name: recordItem.name,
           uuid: recordItem.uuid,
@@ -377,11 +379,11 @@ export default {
         });
       }, 300);
     },
-    editModel: function () {
+    editModel: function(this: any) {
       var componentInstanceSenary = this;
-      this.AddModelForm.validateFields(function (fieldValueQuinary) {
+      this.AddModelForm.validateFields(function(this: any, fieldValueQuinary?: any) {
         if (!fieldValueQuinary) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
               uuid: componentInstanceSenary.AddModelForm.getFieldValue("uuid"),
               updateData: {
                 name: componentInstanceSenary.AddModelForm.getFieldValue("name"),
@@ -389,7 +391,7 @@ export default {
               }
             },
             currentValueTertiary = componentInstanceSenary;
-          displayModelApi.displayModelEdit(uuidRecord).then(function (responseQuaternary) {
+          displayModelApi.displayModelEdit(uuidRecord).then(function(this: any, responseQuaternary?: any) {
             if (responseQuaternary.data.code == 200) {
               currentValueTertiary.visible = false;
               for (var numericValueQuaternary = 0; numericValueQuaternary < currentValueTertiary.modelList.length; numericValueQuaternary++) if (currentValueTertiary.modelList[numericValueQuaternary].uuid == uuidRecord.uuid) {
@@ -403,76 +405,76 @@ export default {
         }
       });
     },
-    DelModelUser: function (lengthValueSecondary) {
+    DelModelUser: function(this: any, lengthValueSecondary?: any) {
       var componentInstanceSeptenary = this,
-        itemListSecondary = [];
+        itemListSecondary: any[] = [];
       this.messageShowLoad = true;
       for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) itemListSecondary.push(lengthValueSecondary[numericValueQuinary].uuid);
-      var displayuuidRecord = {
+      var displayuuidRecord: Record<string, any> = {
         displayuuid: this.selectDisplayUuid,
         users: itemListSecondary
       };
-      displayModelApi.modelDelUser(displayuuidRecord).finally(function (fieldValueSenary) {
+      displayModelApi.modelDelUser(displayuuidRecord).finally(function(this: any) {
         componentInstanceSeptenary.messageShowLoad = false;
         componentInstanceSeptenary.refIconLoading = false;
       });
     },
-    AddModelUser: function (fieldValueSeptenary) {
+    AddModelUser: function(this: any, fieldValueSeptenary?: any) {
       var componentInstanceOctonary = this,
-        displayuuidRecordSecondary = {
+        displayuuidRecordSecondary: Record<string, any> = {
           displayuuid: this.selectDisplayUuid,
           users: fieldValueSeptenary
         };
       this.messageShowLoad = true;
-      displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function (fieldValueOctonary) {
+      displayModelApi.modelAddUser(displayuuidRecordSecondary).finally(function(this: any) {
         componentInstanceOctonary.messageShowLoad = false;
         componentInstanceOctonary.refIconLoading = false;
       });
     },
-    GetDisplayModelUser: function (fieldValueNonary) {
+    GetDisplayModelUser: function(this: any, fieldValueNonary?: any) {
       var componentInstanceNonary = this,
-        displayuuidRecordTertiary = {
+        displayuuidRecordTertiary: Record<string, any> = {
           displayuuid: this.selectDisplayUuid
         };
       this.messageShowLoad = true;
-      displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function (responseQuinary) {
+      displayModelApi.getModelUsers(displayuuidRecordTertiary).then(function(this: any, responseQuinary?: any) {
         if (responseQuinary.data.code == 200) {
           for (var numericValueSenary = 0; numericValueSenary < responseQuinary.data.List.length; numericValueSenary++) for (var numericValueSeptenary = 0; numericValueSeptenary < componentInstanceNonary.UserList.length; numericValueSeptenary++) responseQuinary.data.List[numericValueSenary].suuid == componentInstanceNonary.UserList[numericValueSeptenary].uuid && componentInstanceNonary.targetKeys.push(componentInstanceNonary.UserList[numericValueSeptenary].key);
         }
-      }).finally(function (fieldValueDenary) {
+      }).finally(function(this: any) {
         componentInstanceNonary.messageShowLoad = false;
         componentInstanceNonary.refIconLoading = false;
       });
     },
-    delModel: function (fieldValueAuxiliary, fieldValueAlternate) {
+    delModel: function(this: any, fieldValueAuxiliary?: any, fieldValueAlternate?: any) {
       var componentInstanceDenary = this;
       this.$confirm({
         title: componentInstanceDenary.$t("displayModel.DelModelConfirm"),
         okText: componentInstanceDenary.$t("displayModel.ConfirmOk"),
-        onOk: function () {
-          var displayUidRecord = {
+        onOk: function(this: any) {
+          var displayUidRecord: Record<string, any> = {
             displayUid: fieldValueAuxiliary
           };
-          displayModelApi.displayModelDel(displayUidRecord).then(function (responseSenary) {
+          displayModelApi.displayModelDel(displayUidRecord).then(function(this: any, responseSenary?: any) {
             responseSenary.data.code == 200 ? (componentInstanceDenary.getModelList(), componentInstanceDenary.$message.success(componentInstanceDenary.$t("displayModel.DelModelSuccess"), 3)) : responseSenary.data.code == 2004 ? componentInstanceDenary.$message.error(componentInstanceDenary.$t("displayModel.modelHavedBind"), 3) : componentInstanceDenary.$message.error(componentInstanceDenary.$t("displayModel.DelModelFailed"), 3);
           });
         },
         cancelText: componentInstanceDenary.$t("displayModel.ConfirmCancel"),
-        onCancel: function () {}
+        onCancel: function(this: any) {}
       });
     },
-    handleCancel: function (fieldValueBackup) {
+    handleCancel: function(this: any, fieldValueBackup?: any) {
       this.visible = false;
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.modelList = [];
       var componentInstanceAuxiliary = this;
       this.loading = true;
       displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (responseSeptenary) {
+      }).then(function(this: any, responseSeptenary?: any) {
         if (null != responseSeptenary.data.list) for (var numericValueOctonary = 0; numericValueOctonary < responseSeptenary.data.list.length; numericValueOctonary++) {
-          var resultRecord = {};
+          var resultRecord: any = {};
           resultRecord.name = responseSeptenary.data.list[numericValueOctonary].name;
           resultRecord.description = responseSeptenary.data.list[numericValueOctonary].description;
           resultRecord.uuid = responseSeptenary.data.list[numericValueOctonary].displayUid;
@@ -484,352 +486,6 @@ export default {
       });
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-6d812022.css */
-.vue-hover-mask {
-  overflow: hidden;
-  position: relative;
-  line-height: 1;
-  background-color: #fff;
-  border-radius: 6px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  display: inline-block;
-  font-size: 0;
-  vertical-align: middle;
-}
-.vue-hover-mask_action {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-  cursor: pointer;
-  text-align: center;
-  color: #fff;
-  opacity: 0;
-  font-size: 20px;
-  z-index: 1;
-  background-color: rgba(0, 0, 0, 0.4);
-  -webkit-transition: opacity 0.3s;
-  transition: opacity 0.3s;
-}
-.vue-hover-mask_action:after {
-  display: inline-block;
-  content: "";
-  height: 100%;
-  vertical-align: middle;
-}
-.vue-hover-mask_action:hover {
-  opacity: 1;
-}
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-679534e3 0.4s linear infinite;
-  animation: nprogress-spinner-679534e3 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-679534e3 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-679534e3 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.display-model-page {
-  min-height: calc(100vh - 156px);
-  padding: 8px 10px 12px;
-  background: #f5f7fa;
-}
-.display-model-list-card {
-  min-height: 464px;
-  overflow: hidden;
-  border: 1px solid #e4eaf1 !important;
-  border-radius: 8px !important;
-  background: #fff;
-  -webkit-box-shadow: 0 3px 14px rgba(23, 35, 44, 0.04) !important;
-  box-shadow: 0 3px 14px rgba(23, 35, 44, 0.04) !important;
-}
-.display-model-list-card > .ant-card-head {
-  min-height: 52px;
-  padding: 0 20px;
-  background: #fff !important;
-  border-bottom: 1px solid #e4eaf1 !important;
-}
-.display-model-list-card > .ant-card-head .ant-card-head-title {
-  position: relative;
-  padding: 15px 0 15px 12px;
-  color: #1f2933;
-  font-size: 16px;
-  font-weight: 700;
-}
-.display-model-list-card > .ant-card-head .ant-card-head-title:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 3px;
-  height: 16px;
-  border-radius: 2px;
-  background: #13c2c2;
-  -webkit-transform: translateY(-50%);
-  transform: translateY(-50%);
-}
-.display-model-list-card > .ant-card-head .ant-card-extra {
-  padding: 10px 0;
-}
-.display-model-list-card > .ant-card-body {
-  min-height: 398px;
-  padding: 16px 20px 24px;
-}
-.display-model-list-card .ant-list-item {
-  padding: 0 0 18px;
-}
-.display-model-card {
-  width: 300px;
-  overflow: hidden;
-  border: 1px solid #e4eaf1 !important;
-  border-radius: 8px !important;
-  background: #fff;
-  -webkit-box-shadow: 0 2px 10px rgba(23, 35, 44, 0.04) !important;
-  box-shadow: 0 2px 10px rgba(23, 35, 44, 0.04) !important;
-  -webkit-transition: border-color 0.18s ease, -webkit-transform 0.18s ease, -webkit-box-shadow 0.18s ease;
-  transition: border-color 0.18s ease, -webkit-transform 0.18s ease, -webkit-box-shadow 0.18s ease;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, -webkit-transform 0.18s ease,
-    -webkit-box-shadow 0.18s ease;
-}
-.display-model-card:hover {
-  border-color: #8bdede !important;
-  -webkit-box-shadow: 0 6px 18px rgba(23, 35, 44, 0.08) !important;
-  box-shadow: 0 6px 18px rgba(23, 35, 44, 0.08) !important;
-  -webkit-transform: translateY(-1px);
-  transform: translateY(-1px);
-}
-.display-model-cover {
-  display: block;
-  width: 100%;
-  height: 184px;
-  -o-object-fit: cover;
-  object-fit: cover;
-  cursor: pointer;
-  background: #f1f4f7;
-}
-.display-model-upload-mask {
-  margin-top: 20%;
-}
-.display-model-upload-icon {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #526170;
-  font-size: 21px;
-}
-.display-model-upload-text {
-  display: inline-block;
-  margin-top: 8px;
-  color: #fff;
-  font-size: 14px;
-}
-#displayCard .ant-card-body {
-  padding: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-  border-top: 1px solid #edf1f5;
-}
-.vue-hover-mask {
-  border-radius: 8px 8px 0 0;
-}
-#displayCard .ant-card-meta-detail {
-  min-height: 58px;
-  margin: 0;
-  padding: 11px 14px 10px;
-}
-#displayCard .ant-card-meta-detail > div:not(:last-child) {
-  margin-bottom: 3px;
-}
-#displayCard .ant-card-meta-title {
-  color: #17232c;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-}
-#displayCard .ant-card-meta-description {
-  color: #6b7785;
-  font-size: 13px;
-  line-height: 18px;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-#displayCard .ant-card-head {
-  min-height: 28px;
-  margin-bottom: -1px;
-  padding: 0 8px;
-  color: #000;
-  font-weight: 500;
-  font-size: 13px;
-  background-color: #fff;
-  border-bottom: 1px solid #f0f0f0;
-  border-radius: 2px 2px 0 0;
-  zoom: 1;
-}
-.ant-card-actions {
-  background: #fbfcfd;
-  border-top: 1px solid #edf1f5;
-}
-#displayCard .ant-card-actions > li {
-  margin: 8px 0;
-}
-#displayCard .display-model-action {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  gap: 4px;
-  color: #526170;
-  font-size: 13px !important;
-  line-height: 20px;
-  -webkit-transition: color 0.16s ease;
-  transition: color 0.16s ease;
-}
-#displayCard .display-model-action:hover {
-  color: #13c2c2;
-}
-#displayCard .display-model-action-muted {
-  color: #6b7785;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/device/DisplayModelList.css"></style>

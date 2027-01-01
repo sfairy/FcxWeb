@@ -2,8 +2,11 @@
 """CSS rule-level parity verifier.
 
 Compares every 原项目/static/css/*.css baseline against its restored source
-(inline SFC <style> block, src/styles/app.css, src/styles/vendor.css or
-src/styles/pages/*.css). Normalization mirrors tools/reverse/build_parity_ledgers.py:
+(inline SFC <style> block, src/styles/app.css, src/styles/vendor.css,
+frontend/parity/styles/pages/*.css or separated src/styles/views/**/*.css). Multi-block
+view stylesheets delimit each original style block with
+`/* @style-block: N */` comments so every baseline chunk still maps to an
+exact normalized block segment. Normalization mirrors tools/reverse/build_parity_ledgers.py:
 comments, scoped attributes, whitespace, hex case, media query spacing and
 zero-unit decimals are normalized before comparison.
 
@@ -37,6 +40,16 @@ def norm_css(text):
     return text.strip()
 
 
+STYLE_BLOCK_MARKER = re.compile(r"/\*\s*@style-block\s*:\s*\d+\s*\*/")
+
+
+def split_style_blocks(raw):
+    """Split an external view stylesheet into its original style block segments."""
+    if not STYLE_BLOCK_MARKER.search(raw):
+        return [raw]
+    return [part for part in STYLE_BLOCK_MARKER.split(raw) if norm_css(part)]
+
+
 def target_blocks(rel_target):
     target_path = os.path.join(ROOT, rel_target)
     if not os.path.exists(target_path):
@@ -44,6 +57,8 @@ def target_blocks(rel_target):
     raw = open(target_path, encoding="utf-8", errors="ignore").read()
     if target_path.endswith(".vue"):
         return re.findall(r"<style[^>]*>([\s\S]*?)</style>", raw)
+    if target_path.endswith(".css"):
+        return split_style_blocks(raw)
     return [raw]
 
 

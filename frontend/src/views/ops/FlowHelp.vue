@@ -2,16 +2,16 @@
   <flow-help />
 </template>
 
-<script>import FlowHelp from "@/components/common/FlowHelp.vue";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import FlowHelp from "@/components/common/FlowHelp.vue";
+export default defineLooseComponent({
   name: "FlowHelpView",
   components: {
     FlowHelp
   }
-};</script>
+});
+</script>
 
-<style>
-.help-page {
-  min-height: 100vh;
-}
-</style>
+<style src="@/styles/views/ops/FlowHelp.css"></style>

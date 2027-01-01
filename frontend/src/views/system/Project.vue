@@ -180,7 +180,10 @@
                                                                       </project-layout>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as request from "@/api/services/Request";
@@ -188,16 +191,15 @@ import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import md5 from "js-md5";
 import * as projectApi from "@/api/services/ProjectApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = md5;
+const computedValue: any = md5;
 var textValue = "updatable";
-export default {
+export default defineLooseComponent({
   name: "Project",
   components: {
     ProjectLayout: ProjectLayoutComponent,
     Mtextarea: TextareaWithCountComponent
   },
-  data: function () {
+  data: function(this: any) {
     return {
       loading: false,
       importingProject: false,
@@ -246,21 +248,21 @@ export default {
     };
   },
   filters: {
-    formatDate: function (itemValue) {
+    formatDate: function(this: any, itemValue?: any) {
       return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   computed: {
-    SystemDynamicUrl: function () {
+    SystemDynamicUrl: function(this: any) {
       return this.$store.state.setting.SystemDynamicUrl;
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.GetProjectList();
   },
   methods: {
-    getI18nUserName: function (currentValue) {
-      var itemRecord = {
+    getI18nUserName: function(this: any, currentValue?: any) {
+      var itemRecord: Record<string, any> = {
         "超级管理员": "project.SuperAdmin",
         "超級管理員": "project.SuperAdmin",
         "Super Administrator": "project.SuperAdmin",
@@ -268,20 +270,20 @@ export default {
       };
       return itemRecord[currentValue] ? this.$t(itemRecord[currentValue]) : currentValue;
     },
-    openAddProject: function () {
+    openAddProject: function(this: any) {
       var componentInstance = this;
       this.projectVisible = true;
       this.isEditStatus = 0;
       this.editProjectUUid = "";
       this.textAreValue = "";
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstance.AddModelForm.resetFields();
       });
     },
-    selectImportProject: function () {
+    selectImportProject: function(this: any) {
       this.$refs.projectImportInput && (this.$refs.projectImportInput.value = "", this.$refs.projectImportInput.click());
     },
-    ImportProject: function (event) {
+    ImportProject: function(this: any, event?: any) {
       var componentInstanceSecondary = this,
         selectedValue = event.target.files && event.target.files[0];
       if (selectedValue) {
@@ -289,28 +291,28 @@ export default {
           var formData = new FormData();
           formData.append("file", selectedValue);
           this.importingProject = true;
-          projectApi.importProject(formData).then(function (response) {
+          projectApi.importProject(formData).then(function(this: any, response?: any) {
             response.data && response.data.code === 0 ? (componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("project.ImportProject") + " success", 3), componentInstanceSecondary.GetProjectList()) : response.data && response.data.code === 4001 ? componentInstanceSecondary.$message.warning("项目已存在，请不要重复导入", 3) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("project.ImportProject") + " failed", 3);
-          }).finally(function () {
+          }).finally(function(this: any) {
             componentInstanceSecondary.importingProject = false;
           });
         } else this.$message.error(this.$t("project.ImportProject") + " failed");
       }
     },
-    GoProject: function (fieldValue) {
+    GoProject: function(this: any, fieldValue?: any) {
       request.setAuthToken({
         token: fieldValue
       }, request.authModes.AUTH1);
       this.$router.push("/dashboard");
     },
-    editProject: function (entryValue, recordItem) {
+    editProject: function(this: any, entryValue?: any, recordItem?: any) {
       this.projectVisible = true;
       this.isEditStatus = 1;
       var componentInstanceTertiary = this;
       this.editProjectUUid = recordItem.uuid;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceTertiary.textAreValue = recordItem.description;
         componentInstanceTertiary.AddModelForm.setFieldsValue({
           ProjectName: recordItem.name,
@@ -319,7 +321,7 @@ export default {
         });
       });
     },
-    openExportProject: function (dataValue, optionValue) {
+    openExportProject: function(this: any, dataValue?: any, optionValue?: any) {
       this.exportProjectItem = optionValue;
       this.exportOptions = {
         password: "",
@@ -329,16 +331,16 @@ export default {
       };
       this.exportVisible = true;
     },
-    closeExportProject: function () {
+    closeExportProject: function(this: any) {
       this.exportVisible = false;
       this.exportProjectItem = null;
     },
-    ExportProject: function () {
+    ExportProject: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var exportProjectItemValue = this.exportProjectItem;
       if (exportProjectItemValue) {
         if (this.exportOptions.password) {
           var componentInstanceQuaternary = this,
-            uuidRecord = {
+            uuidRecord: Record<string, any> = {
               uuid: exportProjectItemValue.uuid,
               password: computedValue.a(this.exportOptions.password),
               includeHistory: this.exportOptions.includeHistory,
@@ -351,10 +353,10 @@ export default {
             key: textValue,
             duration: 0
           });
-          projectApi.exportProject(uuidRecord).then(function () {
-            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(responseSecondary) {
-              var localValue, currentValueSecondary, currentValueTertiary, currentValueQuaternary, currentValueQuinary;
-              return regeneratorRuntime.a().wrap(function (prevValue) {
+          projectApi.exportProject(uuidRecord).then(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any, responseSecondary?: any) {
+              var localValue: any, currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any;
+              return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
                 for (;;) switch (prevValue.prev = prevValue.next) {
                   case 0:
                     if (!(responseSecondary.data && responseSecondary.data.type && responseSecondary.data.type.indexOf("application/json") > -1)) {
@@ -367,7 +369,7 @@ export default {
                     currentValueSecondary = {};
                     try {
                       currentValueSecondary = JSON.parse(localValue);
-                    } catch (currentValueSenary) {
+                    } catch (currentValueSenary: any) {
                       currentValueSecondary = {};
                     }
                     return -10 === currentValueSecondary.code ? componentInstanceQuaternary.$message.error({
@@ -411,59 +413,59 @@ export default {
                 }
               }, resolveValue);
             }));
-            return function (inputValue) {
-              return resolvedValue.apply(this, arguments);
+            return function(this: any, inputValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+              return resolvedValue.apply(this, arguments as any);
             };
-          }()).catch(function () {
+          }()).catch(function(this: any) {
             componentInstanceQuaternary.$message.error({
               content: componentInstanceQuaternary.$t("project.ExportProject") + " failed",
               key: textValue,
               duration: 3
             });
-          }).finally(function () {
+          }).finally(function(this: any) {
             componentInstanceQuaternary.exportingProject = false;
           });
         } else this.$message.warning(this.$t("project.ExportPasswordRequired"), 3);
       }
     },
-    delProject: function (resultValue, recordData) {
+    delProject: function(this: any, resultValue?: any, recordData?: any) {
       var componentInstanceQuinary = this;
       this.$confirm({
         title: recordData.name,
         content: componentInstanceQuinary.$t("project.DelProjectTips"),
         okText: componentInstanceQuinary.$t("displayModel.ConfirmOk"),
-        onOk: function () {
+        onOk: function(this: any) {
           componentInstanceQuinary.$message.loading({
             content: "Loading...",
             loadingKey: textValue,
             duration: 0
           });
-          var uuidRecordSecondary = {
+          var uuidRecordSecondary: Record<string, any> = {
             uuid: recordData.uuid
           };
-          projectApi.deleteProject(uuidRecordSecondary).then(function (responseTertiary) {
-            responseTertiary.data.code == 200 ? (componentInstanceQuinary.GetProjectList(), componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
+          projectApi.deleteProject(uuidRecordSecondary).then(function(this: any, responseTertiary?: any) {
+            responseTertiary.data.code == 200 ? (componentInstanceQuinary.GetProjectList(), componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("project.ProjectDelSuccess"), 3), setTimeout(function(this: any) {
               componentInstanceQuinary.$message.destroy();
-            }, 300)) : (componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
+            }, 300)) : (componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("project.ProjectDelFailed"), 3), setTimeout(function(this: any) {
               componentInstanceQuinary.$message.destroy();
             }, 300));
           });
         },
         cancelText: componentInstanceQuinary.$t("displayModel.ConfirmCancel"),
-        onCancel: function () {}
+        onCancel: function(this: any) {}
       });
     },
-    doAddProject: function (cellValue) {
+    doAddProject: function(this: any, cellValue?: any) {
       this.isEditStatus == 0 ? this.addProjectModel(cellValue) : this.editProjectModel(cellValue);
     },
-    editProjectModel: function (eventInfo) {
+    editProjectModel: function(this: any, eventInfo?: any) {
       var componentInstanceSenary = this,
         componentInstanceSeptenary = this;
       eventInfo.preventDefault();
-      this.AddModelForm.validateFields(function (rowValue) {
+      this.AddModelForm.validateFields(function(this: any, rowValue?: any) {
         if (!rowValue) {
           componentInstanceSeptenary.OptLoading = true;
-          var uuidRecordTertiary = {
+          var uuidRecordTertiary: Record<string, any> = {
             uuid: componentInstanceSeptenary.editProjectUUid,
             data: {
               name: componentInstanceSenary.AddModelForm.getFieldValue("ProjectName"),
@@ -471,45 +473,44 @@ export default {
               description: componentInstanceSenary.AddModelForm.getFieldValue("description")
             }
           };
-          projectApi.editProject(uuidRecordTertiary).then(function (responseQuaternary) {
+          projectApi.editProject(uuidRecordTertiary).then(function(this: any, responseQuaternary?: any) {
             componentInstanceSeptenary.OptLoading = false;
             responseQuaternary.data.code == 200 ? (componentInstanceSeptenary.GetProjectList(), componentInstanceSeptenary.projectVisible = false, componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("project.ProjectEditSuccess"), 3)) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("project.ProjectEditFailed"), 3);
           });
         }
       });
     },
-    addProjectModel: function (eventPayload) {
+    addProjectModel: function(this: any, eventPayload?: any) {
       var componentInstanceOctonary = this,
         componentInstanceNonary = this;
       eventPayload.preventDefault();
-      this.AddModelForm.validateFields(function (payloadValue) {
+      this.AddModelForm.validateFields(function(this: any, payloadValue?: any) {
         if (!payloadValue) {
           componentInstanceNonary.OptLoading = true;
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceOctonary.AddModelForm.getFieldValue("ProjectName"),
             industry: parseInt(componentInstanceOctonary.AddModelForm.getFieldValue("ProjectIndustry")),
             description: componentInstanceOctonary.AddModelForm.getFieldValue("description")
           };
-          projectApi.addProject(entityRecord).then(function (responseQuinary) {
+          projectApi.addProject(entityRecord).then(function(this: any, responseQuinary?: any) {
             componentInstanceNonary.OptLoading = false;
             responseQuinary.data.code == 4002 ? (componentInstanceNonary.GetProjectList(), componentInstanceNonary.projectVisible = false, componentInstanceNonary.$message.success(componentInstanceNonary.$t("project.ProjectAddSuccess"), 3)) : componentInstanceNonary.$message.error(componentInstanceNonary.$t("project.ProjectAddFailed"), 3);
           });
         }
       });
     },
-    GetProjectList: function () {
+    GetProjectList: function(this: any) {
       var componentInstanceDenary = this;
       componentInstanceDenary.loading = true;
       this.projects = [];
-      projectApi.getProjectList().then(function (responseSenary) {
+      projectApi.getProjectList().then(function(this: any, responseSenary?: any) {
         componentInstanceDenary.loading = false;
         responseSenary.data.code == 0 && (null == responseSenary.data.list ? componentInstanceDenary.projects = [] : componentInstanceDenary.projects = responseSenary.data.list);
-      }).finally(function (fieldValueSecondary) {
+      }).finally(function(this: any) {
         componentInstanceDenary.loading = false;
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-b9c09c60]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-b9c09c60]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60],.ant-select-dropdown-menu[data-v-b9c09c60],.ant-select-tree[data-v-b9c09c60]{-ms-overflow-style:none}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-b9c09c60]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-b9c09c60]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-b9c09c60]{pointer-events:none}#nprogress .bar[data-v-b9c09c60]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-b9c09c60]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-b9c09c60]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-b9c09c60]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-b9c09c60 .4s linear infinite;animation:nprogress-spinner-b9c09c60 .4s linear infinite}.nprogress-custom-parent[data-v-b9c09c60]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-b9c09c60],.nprogress-custom-parent #nprogress .spinner[data-v-b9c09c60]{position:absolute}@-webkit-keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.textarea-wrapper[data-v-b9c09c60]{position:relative;display:block}.textarea-wrapper .m-textarea[data-v-b9c09c60]{padding:8px 12px;height:100%}.textarea-wrapper .m-count[data-v-b9c09c60]{color:#808080;background:#fff;position:absolute;font-size:12px;bottom:8px;right:12px}.week-mode[data-v-676c2958]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-676c2958]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-676c2958]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-676c2958]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-676c2958]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-676c2958],.ant-select-dropdown-menu[data-v-676c2958],.ant-select-tree[data-v-676c2958]{-ms-overflow-style:none}.ant-cascader-menu[data-v-676c2958]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-676c2958]::-webkit-scrollbar,.ant-select-tree[data-v-676c2958]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-676c2958]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-676c2958]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-676c2958]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-676c2958]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-676c2958]::-webkit-scrollbar-track,.ant-select-tree[data-v-676c2958]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-676c2958]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-676c2958]::-webkit-scrollbar-button,.ant-select-tree[data-v-676c2958]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-676c2958]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-676c2958]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-676c2958]{pointer-events:none}#nprogress .bar[data-v-676c2958]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-676c2958]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-676c2958]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-676c2958]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-676c2958 .4s linear infinite;animation:nprogress-spinner-676c2958 .4s linear infinite}.nprogress-custom-parent[data-v-676c2958]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-676c2958],.nprogress-custom-parent #nprogress .spinner[data-v-676c2958]{position:absolute}@-webkit-keyframes nprogress-spinner-676c2958{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-676c2958{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.right-guide-item[data-v-676c2958]{margin-left:20px;height:auto}.right-guide-dt[data-v-676c2958]{margin-left:20px;height:500px}.right-guide-item p[data-v-676c2958]{display:block;-webkit-margin-before:1em;margin-block-start:1em;-webkit-margin-after:1em;margin-block-end:1em;-webkit-margin-start:0;margin-inline-start:0;-webkit-margin-end:0;margin-inline-end:0;font-size:14px;font-weight:400;color:#333;line-height:20px;-webkit-font-feature-settings:"kern";font-feature-settings:"kern";cursor:pointer}[data-v-676c2958] .ant-modal-header{padding:16px 24px 5px;border-bottom:0 solid #f0f0f0}[data-v-676c2958] .ant-form-item{margin-bottom:15px}[data-v-676c2958] .ant-modal-body{padding:20px 30px;max-height:60vh;font-size:14px;line-height:1.5;word-wrap:break-word}[data-v-676c2958] .ant-modal .ant-modal-content{width:640px}[data-v-676c2958] .ant-modal-footer{padding:1px 16px 20px;border-top:0 solid #f0f0f0}.project-card .operate-box .operate-btn button i[data-v-676c2958]{width:22px;height:22px;font-size:22px;color:#13c2c2}.project-card .operate-box .operate-btn button[data-v-676c2958]{width:25px;height:24px;border:0;background:transparent;text-align:center;line-height:24px;float:left;margin:0 5px;cursor:pointer;-webkit-box-sizing:border-box;box-sizing:border-box;padding-top:2px}[data-v-676c2958] .ant-card-head-title{font-size:16px;font-weight:650;color:#333;line-height:21px;-webkit-font-feature-settings:"kern";font-feature-settings:"kern"}.project-card .operate-box .create-time span[data-v-676c2958]{font-size:14px;font-weight:400;color:#333;line-height:normal;-webkit-font-feature-settings:"kern";font-feature-settings:"kern"}[data-v-676c2958] .ant-card-hoverable:hover{border:1px solid #13c2c2;-webkit-box-shadow:10px 5px 5px rgba(0,0,0,.09);box-shadow:10px 5px 5px rgba(0,0,0,.09)}[data-v-676c2958] .ant-card-body{padding:10px;zoom:1}[data-v-676c2958] .ant-card-head{border-bottom:0 solid #f0f0f0}.project-card[data-v-676c2958]{background-color:#fff;border:1px solid #e6e6e6;border-radius:0;-webkit-box-sizing:border-box;box-sizing:border-box;padding:10px;height:100%;cursor:pointer;margin-bottom:10px}.project-card .projectTitle[data-v-676c2958]{font-weight:550}.project-card .projectTitle[data-v-676c2958],.project-card .description[data-v-676c2958]{font-size:20px;width:100%;color:#333;height:30px;overflow:hidden;text-overflow:ellipsis;word-break:break-all;z-index:2}.project-card .description[data-v-676c2958]{font-weight:200}.project-card .nav-box[data-v-676c2958]{margin-top:20px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.project-card h2[data-v-676c2958]{font-size:20px;font-weight:400;color:#333;-webkit-font-feature-settings:"kern";font-feature-settings:"kern";line-height:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-card .nav-box .nav-item[data-v-676c2958]{-webkit-box-flex:1;-ms-flex:1;flex:1}.project-card .nav-box .nav-item .top[data-v-676c2958]{font-size:14px;font-weight:400;color:#999;line-height:normal;-webkit-font-feature-settings:"kern";font-feature-settings:"kern"}.project-card .nav-box .nav-item .bottom[data-v-676c2958]{font-size:18px;font-weight:500;color:#333;line-height:normal;-webkit-font-feature-settings:"kern";font-feature-settings:"kern";overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-card .operate-box[data-v-676c2958]{margin-top:20px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.project-card .operate-box .create-time label[data-v-676c2958]{font-size:14px;font-weight:400;color:#999;line-height:normal;-webkit-font-feature-settings:"kern";font-feature-settings:"kern";margin-right:5px}.export-password-row[data-v-676c2958]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-bottom:12px}.export-password-label[data-v-676c2958]{-webkit-box-flex:0;-ms-flex:0 0 76px;flex:0 0 76px;color:#333;text-align:right}.export-password-input[data-v-676c2958]{width:240px}
-</style>
+});
+</script>
+<style src="@/styles/views/system/Project.css"></style>

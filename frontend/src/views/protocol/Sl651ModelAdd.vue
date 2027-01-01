@@ -31,26 +31,28 @@
             </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as sl651Api from "@/api/services/Sl651Api";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "SL651ModelAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       form: this.$form.createForm(this),
       submitting: false
     };
   },
   methods: {
-    submit: function (event) {
+    submit: function(this: any, event?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstance = this;
       event.preventDefault();
-      this.form.validateFields(function () {
-        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(fieldValue, recordItem) {
-          var localValue;
-          return regeneratorRuntime.a().wrap(function (prevValue) {
+      this.form.validateFields(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any, fieldValue?: any, recordItem?: any) {
+          var localValue: any;
+          return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
             for (;;) switch (prevValue.prev = prevValue.next) {
               case 0:
                 if (!fieldValue && !componentInstance.submitting) {
@@ -87,17 +89,16 @@ export default {
             }
           }, resolveValue, null, [[3, 14, 17, 20]]);
         }));
-        return function (itemValue, currentValue) {
-          return resolvedValue.apply(this, arguments);
+        return function(this: any, itemValue?: any, currentValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+          return resolvedValue.apply(this, arguments as any);
         };
       }());
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/SL651Model");
     }
   }
-};</script>
-<style>
-.secondary[data-v-2fcd39dc]{margin-left:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/Sl651ModelAdd.css"></style>
 

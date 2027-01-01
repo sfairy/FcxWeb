@@ -27,16 +27,18 @@
     </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as ethernetIpApi from "@/api/services/EthernetIpApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "EthernetIPModelDetail",
   authorize: {
     submit: "edit"
   },
-  data: function () {
+  data: function(this: any) {
     return {
       form: this.$form.createForm(this),
       current: null,
@@ -44,15 +46,15 @@ export default {
       submitting: false
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.load();
   },
   methods: {
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue, currentValueSecondary;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any, currentValueSecondary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, componentInstance.current = null, prevValue.prev = 2, prevValue.next = 5, ethernetIpApi.getEthernetIPModelList({
@@ -63,7 +65,7 @@ export default {
               currentValueSecondary = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list);
               componentInstance.current = currentValueSecondary ? localValue.data.list[0] : null;
               currentValueSecondary || componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("ethernetip.loadFailed"));
-              componentInstance.current && componentInstance.$nextTick(function () {
+              componentInstance.current && componentInstance.$nextTick(function(this: any) {
                 return componentInstance.form.setFieldsValue({
                   name: componentInstance.current.name,
                   dec: componentInstance.current.dec
@@ -85,13 +87,13 @@ export default {
         }, resolveValue, null, [[2, 12, 16, 19]]);
       }))();
     },
-    submit: function (event) {
+    submit: function(this: any, event?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceSecondary = this;
       event.preventDefault();
-      !this.submitting && this.current && this.form.validateFields(function () {
-        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(fieldValue, recordItem) {
-          var currentValueTertiary;
-          return regeneratorRuntime.a().wrap(function (iteratorState) {
+      !this.submitting && this.current && this.form.validateFields(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any, fieldValue?: any, recordItem?: any) {
+          var currentValueTertiary: any;
+          return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
             for (;;) switch (iteratorState.prev = iteratorState.next) {
               case 0:
                 if (!fieldValue) {
@@ -130,16 +132,15 @@ export default {
             }
           }, resolveValueSecondary, null, [[3, 14, 17, 20]]);
         }));
-        return function (itemValue, currentValue) {
-          return resolvedValue.apply(this, arguments);
+        return function(this: any, itemValue?: any, currentValue?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+          return resolvedValue.apply(this, arguments as any);
         };
       }());
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/EthernetIPModel");
     }
   }
-};</script>
-<style>
-.secondary[data-v-cc0f9218]{margin-left:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/EthernetIpModelDetail.css"></style>

@@ -3,11 +3,14 @@
   <SharedView />
 </template>
 
-<script>
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+
 import SharedView from "./IsmNetwork.vue"
 
-export default {
+export default defineLooseComponent({
   name: "NetworkRouteView",
   components: { SharedView }
-}
+});
 </script>

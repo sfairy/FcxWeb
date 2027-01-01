@@ -18,16 +18,18 @@
 </project-layout>
 </template>
 
-<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
 import * as vuexHelpers from "vuex";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "UserDisplayModelList",
-  data: function () {
+  data: function(this: any) {
     return {
       editIndex: 0,
       isEditStatus: 0,
@@ -47,31 +49,31 @@ export default {
     ProjectLayout: ProjectLayoutComponent
   },
   computed: extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile"])),
-  mounted: function () {},
-  activated: function () {},
-  created: function () {
+  mounted: function(this: any) {},
+  activated: function(this: any) {},
+  created: function(this: any) {
     this.getModelList();
   },
   watch: {
-    "$route.params.uuid": function (fieldValue) {
+    "$route.params.uuid": function(this: any, fieldValue?: any) {
       fieldValue && (this.modelList = [], this.getModelList());
     }
   },
   methods: {
-    GoToRun: function (itemValue) {
+    GoToRun: function(this: any, itemValue?: any) {
       this.$router.push("/AppRun/" + itemValue);
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.modelList = [];
       var componentInstance = this,
-        uuidRecord = {
+        uuidRecord: Record<string, any> = {
           uuid: this.$route.params.uuid
         };
       this.loading = true;
-      displayModelApi.getUserDisplayList(uuidRecord).then(function (response) {
+      displayModelApi.getUserDisplayList(uuidRecord).then(function(this: any, response?: any) {
         if (null != response.data.list) {
           if (response.data.list.length > 1) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
-            var resultRecord = {};
+            var resultRecord: any = {};
             resultRecord.name = response.data.list[numericValue].name;
             resultRecord.description = response.data.list[numericValue].description;
             resultRecord.uuid = response.data.list[numericValue].displayUid;
@@ -86,7 +88,6 @@ export default {
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-4ab45959]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-4ab45959]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-4ab45959]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-4ab45959]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-4ab45959]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-4ab45959],.ant-select-dropdown-menu[data-v-4ab45959],.ant-select-tree[data-v-4ab45959]{-ms-overflow-style:none}.ant-cascader-menu[data-v-4ab45959]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-4ab45959]::-webkit-scrollbar,.ant-select-tree[data-v-4ab45959]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-4ab45959]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-4ab45959]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-4ab45959]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-4ab45959]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-4ab45959]::-webkit-scrollbar-track,.ant-select-tree[data-v-4ab45959]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-4ab45959]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-4ab45959]::-webkit-scrollbar-button,.ant-select-tree[data-v-4ab45959]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-4ab45959]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-4ab45959]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-4ab45959]{pointer-events:none}#nprogress .bar[data-v-4ab45959]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-4ab45959]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-4ab45959]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-4ab45959]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-4ab45959 .4s linear infinite;animation:nprogress-spinner-4ab45959 .4s linear infinite}.nprogress-custom-parent[data-v-4ab45959]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-4ab45959],.nprogress-custom-parent #nprogress .spinner[data-v-4ab45959]{position:absolute}@-webkit-keyframes nprogress-spinner-4ab45959{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-4ab45959{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-4ab45959] #displayCard .ant-card-body{padding:0;margin-top:5px;border-top:1px solid #f0f0f0;margin-bottom:10px;zoom:1}[data-v-4ab45959] .vue-hover-mask{border-radius:0}[data-v-4ab45959] #displayCard .ant-card-meta-detail{margin-top:5px;margin-left:10px}[data-v-4ab45959] #displayCard .ant-card-meta-detail>div:not(:last-child){margin-bottom:0}[data-v-4ab45959] #displayCard .ant-card-head{min-height:28px;margin-bottom:-1px;padding:0 8px;color:#000;font-weight:500;font-size:13px;background-color:#fff;border-bottom:1px solid #f0f0f0;border-radius:2px 2px 0 0;zoom:1}[data-v-4ab45959] .ant-card-actions{background-color:#fff}
-</style>
+});
+</script>
+<style src="@/styles/views/device/UserDisplayModelList.css"></style>

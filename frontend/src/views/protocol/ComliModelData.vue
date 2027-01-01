@@ -245,13 +245,15 @@
                                                             </a-card>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as comliApi from "@/api/services/ComliApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var entityRecord = {
+var entityRecord: Record<string, any> = {
   name: "",
   station: 1,
   area: 0,
@@ -272,9 +274,9 @@ var entityRecord = {
   RecordDataCharge: "",
   Description: ""
 };
-export default {
+export default defineLooseComponent({
   name: "COMLIModelData",
-  data: function () {
+  data: function(this: any) {
     return {
       tableRows: [],
       loading: false,
@@ -288,16 +290,16 @@ export default {
     };
   },
   computed: {
-    availableTypes: function () {
+    availableTypes: function(this: any) {
       return this.form.area === 0 ? ["BIT"] : ["INT16", "UINT16", "INT32", "UINT32", "INT64", "UINT64", "FLOAT", "DOUBLE", "BIT", "STRING"];
     },
-    numericType: function () {
+    numericType: function(this: any) {
       return !["BIT", "STRING"].includes(this.form.type);
     },
-    endianOptions: function () {
+    endianOptions: function(this: any) {
       return ["INT32", "UINT32", "FLOAT"].includes(this.form.type) ? ["LL", "LB", "BB", "BL"] : ["L", "B"];
     },
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("comli.name"),
         dataIndex: "name"
@@ -326,31 +328,31 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.resize();
     window.addEventListener("resize", this.resize);
     this.load();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     window.removeEventListener("resize", this.resize);
   },
   methods: {
-    integerOrDefault: function (trimValue, itemValue) {
+    integerOrDefault: function(this: any, trimValue?: any, itemValue?: any) {
       if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return itemValue;
       var numericValue = Number(trimValue);
       return Number.isInteger(numericValue) ? numericValue : itemValue;
     },
-    requiredNumber: function (trimValueSecondary) {
+    requiredNumber: function(this: any, trimValueSecondary?: any) {
       return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
     },
-    resize: function () {
+    resize: function(this: any) {
       this.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIDataList({
@@ -376,7 +378,7 @@ export default {
         }, resolveValue, null, [[1, 9, 13, 16]]);
       }))();
     },
-    open: function (alarmValue) {
+    open: function(this: any, alarmValue?: any) {
       var selectedValue = alarmValue || {};
       this.editing = Boolean(alarmValue);
       this.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
@@ -405,30 +407,30 @@ export default {
       this.form.area === 1 && "BIT" === this.form.type && (this.form.auth = "ReadOnly");
       this.visible = true;
     },
-    close: function () {
+    close: function(this: any) {
       this.submitting || (this.visible = false);
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/COMLIModel");
     },
-    areaChanged: function (fieldValueSecondary) {
+    areaChanged: function(this: any, fieldValueSecondary?: any) {
       fieldValueSecondary === 0 ? (this.form.type = "BIT", this.form.bit = 0, this.form.endian = "", this.form.conversionExpression = "") : this.availableTypes.includes(this.form.type) ? "BIT" === this.form.type && (this.form.auth = "ReadOnly") : (this.form.type = "INT16", this.form.endian = "L");
     },
-    typeChanged: function (currentValue) {
+    typeChanged: function(this: any, currentValue?: any) {
       "BIT" === currentValue ? (this.form.endian = "", this.form.conversionExpression = "", this.form.area === 1 && (this.form.auth = "ReadOnly")) : "STRING" === currentValue ? (this.form.endian = "", this.form.conversionExpression = "", this.form.stringMode = this.form.stringMode || "L") : this.form.endian = ["INT32", "UINT32", "FLOAT"].includes(currentValue) ? "LL" : "L";
     },
-    authText: function (fieldValue) {
-      return this.$t({
+    authText: function(this: any, fieldValue?: any) {
+      return this.$t(({
         ReadOnly: "comli.readOnly",
         ReadWrite: "comli.readWrite",
         WriteOnly: "comli.writeOnly"
-      }[fieldValue] || fieldValue);
+      } as Record<string, any>)[fieldValue] || fieldValue);
     },
-    addressText: function (recordData) {
+    addressText: function(this: any, recordData?: any) {
       var derivedList = "".concat(recordData.station, "!").concat(recordData.area, ".").concat(recordData.address);
       return recordData.area === 1 && "BIT" === recordData.type && (derivedList += ".".concat(recordData.bit)), recordData.endian && (derivedList += "#".concat(recordData.endian)), "STRING" === recordData.type && (derivedList += ".".concat(recordData.stringLength).concat(recordData.stringMode)), derivedList;
     },
-    payload: function () {
+    payload: function(this: any) {
       var selectedValueSecondary = this.recordStatus ? this.requiredNumber(this.form.RecordType) : 0;
       return {
         name: String(this.form.name || "").trim(),
@@ -455,8 +457,8 @@ export default {
         Description: String(this.form.Description || "").trim()
       };
     },
-    valid: function (recordItem) {
-      if (["name", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].some(function (entryItem) {
+    valid: function(this: any, recordItem?: any) {
+      if (["name", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].some(function(this: any, entryItem?: any) {
         return toConsumableArray(String(recordItem[entryItem] || "")).length > 250;
       })) return false;
       if (!recordItem.name || !Number.isInteger(recordItem.station) || recordItem.station < 1 || recordItem.station > 247) return false;
@@ -479,11 +481,11 @@ export default {
       }
       return true;
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueSecondary, currentValueTertiary, currentValueQuaternary, currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if (currentValueSecondary = componentInstanceSecondary.payload(), componentInstanceSecondary.valid(currentValueSecondary)) {
@@ -521,11 +523,11 @@ export default {
         }, resolveValueSecondary, null, [[5, 20, 23, 26]]);
       }))();
     },
-    remove: function (entryValue) {
+    remove: function(this: any, entryValue?: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return iteratorStateSecondary.prev = 0, iteratorStateSecondary.next = 3, comliApi.delCOMLIData({
@@ -554,7 +556,6 @@ export default {
       }))();
     }
   }
-};</script>
-<style>
-.operator[data-v-36545e6e]{margin-bottom:16px}.full[data-v-36545e6e]{width:100%}.footer[data-v-36545e6e]{position:absolute;right:0;bottom:0;width:100%;padding:10px 16px;text-align:right;background:#fff;border-top:1px solid #e8e8e8}.save[data-v-36545e6e]{margin-right:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/ComliModelData.css"></style>

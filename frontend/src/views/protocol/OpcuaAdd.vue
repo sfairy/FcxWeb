@@ -116,12 +116,14 @@
                               </a-spin>
 </template>
 
-<script>import * as opcuaApi from "@/api/services/OpcuaApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as opcuaApi from "@/api/services/OpcuaApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "OpcuaModelAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       error: "",
       COMList: [],
@@ -139,9 +141,9 @@ export default {
       fieldValue: 1
     };
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getConfigurationModel();
-    this.$nextTick(function () {
+    this.$nextTick(function(this: any) {
       this.form.setFieldsValue({
         gatherNumber: "30",
         opcuaConnectType: "1",
@@ -152,18 +154,18 @@ export default {
     });
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
   methods: {
-    getConfigurationModel: function () {
+    getConfigurationModel: function(this: any) {
       this.configurationModel = [];
       var componentInstance = this;
       displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.name = response.data.list[numericValue].name;
@@ -175,16 +177,16 @@ export default {
         }
       });
     },
-    GetDisplayPage: function (itemValue) {
-      var muidRecord = {
+    GetDisplayPage: function(this: any, itemValue?: any) {
+      var muidRecord: Record<string, any> = {
           muid: itemValue
         },
         componentInstanceSecondary = this;
-      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary) {
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function(this: any, responseSecondary?: any) {
         if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
           var layerValue = responseSecondary.data.layer;
           if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-            var resultRecordSecondary = {};
+            var resultRecordSecondary: any = {};
             resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
             resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
             resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
@@ -194,14 +196,14 @@ export default {
         }
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceTertiary = this;
       event.preventDefault();
       var componentInstanceQuaternary = this;
-      this.form.validateFields(function (currentValue) {
+      this.form.validateFields(function(this: any, currentValue?: any) {
         if (!currentValue) {
           componentInstanceTertiary.messageShowLoad = true;
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceTertiary.form.getFieldValue("name"),
             dec: componentInstanceTertiary.form.getFieldValue("dec"),
             configUid: componentInstanceTertiary.form.getFieldValue("configurationModel"),
@@ -214,198 +216,32 @@ export default {
             OPCUAAuthModes: parseInt(componentInstanceTertiary.form.getFieldValue("Authentication"))
           };
           entityRecord.OPCUAAuthModes == 2 ? (entityRecord.OPCUAConnectUserName = componentInstanceTertiary.form.getFieldValue("AuthenticationUser"), entityRecord.OPCUAConnectPassword = componentInstanceTertiary.form.getFieldValue("AuthenticationPassword")) : entityRecord.OPCUAAuthModes == 3 && (entityRecord.OPCUACertificatePath = componentInstanceTertiary.form.getFieldValue("CertificatePath"), entityRecord.OPCUAPrivateKeyPath = componentInstanceTertiary.form.getFieldValue("CertificatePrivateKey"));
-          opcuaApi.opcuaModelAdd(entityRecord).then(function (responseTertiary) {
+          opcuaApi.opcuaModelAdd(entityRecord).then(function(this: any, responseTertiary?: any) {
             componentInstanceQuaternary.messageShowLoad = false;
             responseTertiary.data.code == 2002 && (componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("dataModel.modelAddSuccess"), 3), componentInstanceQuaternary.$router.push("/DeviceModel/OPCUAModel"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceQuaternary.messageShowLoad = false;
             componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/OPCUAModel");
     },
-    handleConnectionSelectChange: function (fieldValue) {
+    handleConnectionSelectChange: function(this: any, fieldValue?: any) {
       this.OPCUAConnectType = fieldValue;
     },
-    handleSecurityModesChange: function (entryValue) {
+    handleSecurityModesChange: function(this: any, entryValue?: any) {
       this.SecurityModes = entryValue;
     },
-    handleSecurityPolicyChange: function (dataValue) {
+    handleSecurityPolicyChange: function(this: any, dataValue?: any) {
       this.SecurityPolicy = dataValue;
     },
-    handleAuthenticationChange: function (optionValue) {
+    handleAuthenticationChange: function(this: any, optionValue?: any) {
       this.Authentication = optionValue;
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-45eff2f4.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-}
-.disabled,
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner 0.4s linear infinite;
-  animation: nprogress-spinner 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.search {
-  margin-bottom: 54px;
-}
-.fold {
-  width: calc(100% - 216px);
-  display: inline-block;
-}
-.operator {
-  margin-bottom: 18px;
-}
-@media screen and (max-width: 900px) {
-  .fold {
-    width: 100%;
-  }
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-</style>
-<style>
-/* 反编译自原项目编译样式 chunk-0056d488.css */
-.ant-form-item {
-  margin-bottom: 5px;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/OpcuaAdd.css"></style>

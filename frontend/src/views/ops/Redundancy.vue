@@ -101,17 +101,18 @@
                               </section>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-function resolveValue() {
-  return aResult.apply(this, arguments);
+function resolveValue(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResult.apply(this, arguments as any);
 }
-function aResult() {
-  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-    return regeneratorRuntime.a().wrap(function (prevValue) {
+var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.abrupt("return", request.request(routes.REDUNDANCYSTATUS, request.httpMethods.GET, {}));
@@ -120,14 +121,12 @@ function aResult() {
           return prevValue.stop();
       }
     }, resolveValueQuaternary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueSecondary(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultSecondary.apply(this, arguments as any);
 }
-function resolveValueSecondary() {
-  return aResultSecondary.apply(this, arguments);
-}
-function aResultSecondary() {
-  return (aResultSecondary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-    return regeneratorRuntime.a().wrap(function (iteratorState) {
+var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.abrupt("return", request.request(routes.REDUNDANCYSWITCHOVER, request.httpMethods.POST, {}));
@@ -136,14 +135,12 @@ function aResultSecondary() {
           return iteratorState.stop();
       }
     }, resolveValueQuinary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueTertiary(this: any, fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultTertiary.apply(this, arguments as any);
 }
-function resolveValueTertiary(fieldValueSecondary) {
-  return aResultTertiary.apply(this, arguments);
-}
-function aResultTertiary() {
-  return (aResultTertiary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(itemValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any, itemValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.abrupt("return", request.request(routes.REDUNDANCYCONFIG, request.httpMethods.POST, itemValue, {
@@ -156,13 +153,12 @@ function aResultTertiary() {
           return iteratorStateSecondary.stop();
       }
     }, resolveValueSenary);
-  }))).apply(this, arguments);
-}
-export default {
+  }));
+export default defineLooseComponent({
   name: "RedundancySettings",
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this,
-      handleAction = function (currentValue, fieldValue, entryValue) {
+      handleAction = function(this: any, currentValue?: any, fieldValue?: any, entryValue?: any) {
         Number(fieldValue) > 0 ? entryValue() : entryValue(new Error(componentInstance.$t("redundancy.positiveRequired")));
       };
     return {
@@ -245,38 +241,38 @@ export default {
       }
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.startRefresh();
   },
-  activated: function () {
+  activated: function(this: any) {
     this.startRefresh();
   },
-  deactivated: function () {
+  deactivated: function(this: any) {
     this.stopRefresh();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.stopRefresh();
   },
-  beforeRouteLeave: function (dataValue, optionValue, inputValue) {
+  beforeRouteLeave: function(this: any, dataValue?: any, optionValue?: any, inputValue?: any) {
     this.stopRefresh();
     inputValue();
   },
   methods: {
-    startRefresh: function () {
+    startRefresh: function(this: any) {
       var componentInstanceSecondary = this;
-      null === this.refreshTimer && (this.loadStatus(), this.refreshTimer = window.setInterval(function () {
+      null === this.refreshTimer && (this.loadStatus(), this.refreshTimer = window.setInterval(function(this: any) {
         return componentInstanceSecondary.loadStatus(false);
       }, 3000));
     },
-    stopRefresh: function () {
+    stopRefresh: function(this: any) {
       null !== this.refreshTimer && (window.clearInterval(this.refreshTimer), this.refreshTimer = null);
     },
-    loadStatus: function () {
+    loadStatus: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var localValue = arguments,
         componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary() {
-        var currentValueSecondary, currentValueTertiary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any) {
+        var currentValueSecondary: any, currentValueTertiary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               if (currentValueSecondary = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !componentInstanceTertiary.loading) {
@@ -320,12 +316,12 @@ export default {
         }, resolveValueSeptenary, null, [[4, 12, 15, 18]]);
       }))();
     },
-    saveConfig: function () {
+    saveConfig: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceQuaternary = this;
-      this.$refs.form.validate(function () {
-        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(resultValue) {
-          var currentValueQuaternary;
-          return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      this.$refs.form.validate(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any, resultValue?: any) {
+          var currentValueQuaternary: any;
+          return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
             for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
               case 0:
                 if (resultValue) {
@@ -357,16 +353,16 @@ export default {
             }
           }, resolveValueOctonary, null, [[3, 12, 15, 18]]);
         }));
-        return function (selectedValue) {
-          return resolvedValue.apply(this, arguments);
+        return function(this: any, selectedValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+          return resolvedValue.apply(this, arguments as any);
         };
       }());
     },
-    switchRole: function () {
+    switchRole: function(this: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary() {
-        var currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuinary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(this: any) {
+        var currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuinary?: any) {
           for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
             case 0:
               return componentInstanceQuinary.switching = true, iteratorStateQuinary.prev = 1, iteratorStateQuinary.next = 4, resolveValueSecondary();
@@ -394,11 +390,10 @@ export default {
         }, resolveValueNonary, null, [[1, 11, 14, 17]]);
       }))();
     },
-    statusClass: function (cellValue) {
+    statusClass: function(this: any, cellValue?: any) {
       return "Running" === cellValue || "Connected" === cellValue ? "status-ok" : "status-muted";
     }
   }
-};</script>
-<style>
-.week-mode[data-v-86639b9e]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-86639b9e]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-86639b9e]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-86639b9e],.ant-select-dropdown-menu[data-v-86639b9e],.ant-select-tree[data-v-86639b9e]{-ms-overflow-style:none}.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar,.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-track,.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-86639b9e]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-86639b9e]::-webkit-scrollbar-button,.ant-select-tree[data-v-86639b9e]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-86639b9e]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-86639b9e]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-86639b9e]{pointer-events:none}#nprogress .bar[data-v-86639b9e]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-86639b9e]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-86639b9e]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-86639b9e]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-86639b9e .4s linear infinite;animation:nprogress-spinner-86639b9e .4s linear infinite}.nprogress-custom-parent[data-v-86639b9e]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-86639b9e],.nprogress-custom-parent #nprogress .spinner[data-v-86639b9e]{position:absolute}@-webkit-keyframes nprogress-spinner-86639b9e{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-86639b9e{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.redundancy-page[data-v-86639b9e]{min-height:100%;padding:10px;background:#f5f7fa}.page-actions[data-v-86639b9e]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:end;-ms-flex-pack:end;justify-content:flex-end;gap:8px;margin-bottom:8px}.settings-section[data-v-86639b9e]{background:#fff;margin-bottom:8px;padding:12px 18px 8px;border:1px solid #e3e7eb}.settings-section h2[data-v-86639b9e]{margin:0 0 10px;padding-left:10px;border-left:4px solid #52c41a;color:#243044;font-size:17px;font-weight:500;line-height:24px}.section-content[data-v-86639b9e]{display:grid;grid-template-columns:repeat(2,minmax(320px,1fr));-webkit-column-gap:24px;-moz-column-gap:24px;column-gap:24px;max-width:1080px;margin:0 auto}.section-content[data-v-86639b9e] .ant-form-item{margin-bottom:10px}.section-content[data-v-86639b9e] .ant-input,.section-content[data-v-86639b9e] .ant-input-number,.section-content[data-v-86639b9e] .ant-select{width:100%}.switch-button[data-v-86639b9e]{-ms-flex-item-align:start;align-self:start;justify-self:start;margin:4px 0 10px}.status-grid[data-v-86639b9e]{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:12px 32px;max-width:760px;margin:12px auto 6px;font-size:16px}.status-grid strong[data-v-86639b9e]{margin-left:12px}.status-ok[data-v-86639b9e]{color:#52c41a}.status-muted[data-v-86639b9e]{color:#8c8c8c}@media (max-width:767px){.redundancy-page[data-v-86639b9e]{padding:8px}.settings-section[data-v-86639b9e]{padding:12px 12px 6px}.section-content[data-v-86639b9e]{grid-template-columns:1fr}.switch-button[data-v-86639b9e]{width:100%}.status-grid[data-v-86639b9e]{grid-template-columns:1fr;font-size:16px}}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/Redundancy.css"></style>

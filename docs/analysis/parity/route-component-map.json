@@ -3,7 +3,7 @@
     "原项目/static/js/chunk-*.js.gz",
     "docs/analysis/recovered-components.json",
     "docs/analysis/parity/route-view-aliases.json",
-    "frontend/src/router/Index.js",
+    "frontend/src/router/Index.ts",
     "contracts/ui_routes.json"
   ],
   "routerEntries": 175,

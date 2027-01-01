@@ -81,13 +81,15 @@
                   </a-card>
 </template>
 
-<script>import CommonEditorComponent from "@/components/common/CommonEditor.vue";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import CommonEditorComponent from "@/components/common/CommonEditor.vue";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "DataTemplete",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -143,100 +145,99 @@ export default {
     deleteRecord: "delete"
   },
   filters: {
-    formatDate: function (itemValue) {
+    formatDate: function(this: any, itemValue?: any) {
       return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.GetTempleteList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.GetTempleteList();
     this._hasBeenActivated = true;
   },
-  created: function () {},
+  created: function(this: any) {},
   methods: {
-    truncateString: function (substringValue, currentValue, fieldValue) {
+    truncateString: function(this: any, substringValue?: any, currentValue?: any, fieldValue?: any) {
       return substringValue.substring(currentValue, fieldValue);
     },
-    changeTextarea: function (entryValue) {
+    changeTextarea: function(this: any, entryValue?: any) {
       this.CodeContent = entryValue;
     },
-    onClose: function () {
+    onClose: function(this: any) {
       this.addVisible = false;
     },
-    GetTempleteList: function () {
+    GetTempleteList: function(this: any) {
       var componentInstance = this;
       this.dataSource = [];
-      dataTemplateApi.getSystemDataTemplete().then(function (response) {
+      dataTemplateApi.getSystemDataTemplete().then(function(this: any, response?: any) {
         if (componentInstance.refIconLoading = false, response.data.code == 200) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType != 1 && response.data.list[numericValue].TempleteType != 0 || componentInstance.dataSource.push(response.data.list[numericValue]);
           componentInstance.addVisible = false;
         } else response.data.code == 2001 ? componentInstance.$message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && componentInstance.$message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
       });
     },
-    AddScript: function () {
+    AddScript: function(this: any) {
       var componentInstanceSecondary = this;
-      this.PlanForm.validateFields(function (dataValue) {
+      this.PlanForm.validateFields(function(this: any, dataValue?: any) {
         if (!dataValue) {
-          var templeteNameRecord = {
+          var templeteNameRecord: Record<string, any> = {
             TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
             TempleteContent: componentInstanceSecondary.CodeContent,
             TempleteType: 1
           };
-          dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function (responseSecondary) {
+          dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function(this: any, responseSecondary?: any) {
             responseSecondary.data.code == 2002 ? (componentInstanceSecondary.GetTempleteList(), componentInstanceSecondary.addVisible = false, componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("ISMDataTemplete.AddSuccess"), 3)) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("ISMDataTemplete.AddFailed"), 3);
           });
         }
       });
     },
-    EditScript: function () {
+    EditScript: function(this: any) {
       var componentInstanceTertiary = this;
-      this.PlanForm.validateFields(function (optionValue) {
+      this.PlanForm.validateFields(function(this: any, optionValue?: any) {
         if (!optionValue) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
             Uuid: componentInstanceTertiary.EditUUid,
             data: {
               TempleteName: componentInstanceTertiary.PlanForm.getFieldValue("TempleteName"),
               TempleteContent: componentInstanceTertiary.CodeContent
             }
           };
-          dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function (responseTertiary) {
+          dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 200 ? (componentInstanceTertiary.GetTempleteList(), componentInstanceTertiary.addVisible = false, componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("ISMDataTemplete.EditSuccess"), 3)) : componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("ISMDataTemplete.EditFailed"), 3);
           });
         }
       });
     },
-    GoToEdit: function (templeteUuidValue) {
+    GoToEdit: function(this: any, templeteUuidValue?: any) {
       var componentInstanceQuaternary = this;
       componentInstanceQuaternary.isCharge = false;
       this.isEdit = true;
       this.addVisible = true;
       componentInstanceQuaternary.EditUUid = templeteUuidValue.TempleteUuid;
       componentInstanceQuaternary.CodeContent = templeteUuidValue.TempleteContent;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceQuaternary.isCharge = true;
         componentInstanceQuaternary.PlanForm.setFieldsValue({
           TempleteName: templeteUuidValue.TempleteName
         });
       }, 200);
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.GetTempleteList();
     },
-    deleteRecord: function (inputValue) {
+    deleteRecord: function(this: any, inputValue?: any) {
       var componentInstanceQuinary = this,
-        templeteUuidRecord = {
+        templeteUuidRecord: Record<string, any> = {
           TempleteUuid: inputValue
         };
-      dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function (responseQuaternary) {
+      dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 ? (componentInstanceQuinary.GetTempleteList(), componentInstanceQuinary.addVisible = false, componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("ISMDataTemplete.DelSuccess"), 3)) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("ISMDataTemplete.DelFailed"), 3);
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-4c0d1130]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-4c0d1130]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-4c0d1130]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-4c0d1130]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-4c0d1130]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-4c0d1130],.ant-select-dropdown-menu[data-v-4c0d1130],.ant-select-tree[data-v-4c0d1130]{-ms-overflow-style:none}.ant-cascader-menu[data-v-4c0d1130]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-4c0d1130]::-webkit-scrollbar,.ant-select-tree[data-v-4c0d1130]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-4c0d1130]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-4c0d1130]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-4c0d1130]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-4c0d1130]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-4c0d1130]::-webkit-scrollbar-track,.ant-select-tree[data-v-4c0d1130]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-4c0d1130]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-4c0d1130]::-webkit-scrollbar-button,.ant-select-tree[data-v-4c0d1130]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-4c0d1130]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-4c0d1130]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-4c0d1130]{pointer-events:none}#nprogress .bar[data-v-4c0d1130]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-4c0d1130]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-4c0d1130]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-4c0d1130]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-4c0d1130 .4s linear infinite;animation:nprogress-spinner-4c0d1130 .4s linear infinite}.nprogress-custom-parent[data-v-4c0d1130]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-4c0d1130],.nprogress-custom-parent #nprogress .spinner[data-v-4c0d1130]{position:absolute}@-webkit-keyframes nprogress-spinner-4c0d1130{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-4c0d1130{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.common-editor[data-v-4c0d1130]{width:100%;height:100%}.common-editor .CodeMirror[data-v-4c0d1130]{direction:ltr;line-height:20px;width:100%;height:100%}.common-editor .CodeMirror-hints[data-v-4c0d1130]{z-index:9999!important}.common-editor .custom-class .CodeMirror[data-v-4c0d1130]{width:100%}.CodeMirror-hints[data-v-4c0d1130]{z-index:1000}.week-mode[data-v-f112bb5e]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-f112bb5e]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-f112bb5e]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-f112bb5e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-f112bb5e]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-f112bb5e],.ant-select-dropdown-menu[data-v-f112bb5e],.ant-select-tree[data-v-f112bb5e]{-ms-overflow-style:none}.ant-cascader-menu[data-v-f112bb5e]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-f112bb5e]::-webkit-scrollbar,.ant-select-tree[data-v-f112bb5e]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-f112bb5e]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-f112bb5e]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-f112bb5e]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-f112bb5e]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-f112bb5e]::-webkit-scrollbar-track,.ant-select-tree[data-v-f112bb5e]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-f112bb5e]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-f112bb5e]::-webkit-scrollbar-button,.ant-select-tree[data-v-f112bb5e]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-f112bb5e]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-f112bb5e]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-f112bb5e]{pointer-events:none}#nprogress .bar[data-v-f112bb5e]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-f112bb5e]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-f112bb5e]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-f112bb5e]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-f112bb5e .4s linear infinite;animation:nprogress-spinner-f112bb5e .4s linear infinite}.nprogress-custom-parent[data-v-f112bb5e]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-f112bb5e],.nprogress-custom-parent #nprogress .spinner[data-v-f112bb5e]{position:absolute}@-webkit-keyframes nprogress-spinner-f112bb5e{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-f112bb5e{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-f112bb5e] .search{margin-bottom:54px}[data-v-f112bb5e] .ant-form-item,[data-v-f112bb5e] .ant-row .ant-form-item{margin-bottom:1px}[data-v-f112bb5e] .fold{width:calc(100% - 216px);display:inline-block}[data-v-f112bb5e] .text-container{width:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-v-f112bb5e] .operator{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-f112bb5e]{width:100%}}[data-v-f112bb5e] .ant-form-item{margin-bottom:10px}[data-v-f112bb5e] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-f112bb5e] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-f112bb5e] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/device/DataTemplate.css"></style>
 

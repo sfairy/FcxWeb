@@ -1,0 +1,23 @@
+/* 页面样式：frontend/src/views/protocol/EthernetIpModelData.vue（从 SFC 内联 <style> 分离） */
+
+/* @style-block: 1 */
+.operator[data-v-4d7fa886] {
+  margin-bottom: 16px;
+}
+.full-width[data-v-4d7fa886] {
+  width: 100%;
+}
+.drawer-footer[data-v-4d7fa886] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: right;
+  background: #fff;
+  border-top: 1px solid #e9e9e9;
+  z-index: 1;
+}
+.footer-action[data-v-4d7fa886] {
+  margin-right: 8px;
+}

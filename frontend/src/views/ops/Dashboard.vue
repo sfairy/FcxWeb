@@ -336,7 +336,10 @@
                                                                                                                                     </div>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as echarts from "echarts";
 import * as systemApi from "@/api/services/SystemApi";
@@ -344,13 +347,12 @@ import * as alarmApi from "@/api/services/AlarmApi";
 import * as maintenanceApi from "@/api/services/MaintenanceApi";
 import * as vuexHelpers from "vuex";
 import * as dateTime from "@/utils/modules/DateTime";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var resultRecord = {},
+var resultRecord: any = {},
   flagValue = false,
-  handleAction = function (itemValue, currentValue) {
+  handleAction = function(this: any, itemValue?: any, currentValue?: any) {
     var textValue = "1.23452384164.123412416";
-    null !== document.getElementById(textValue) && document.body.removeChild(document.getElementById(textValue));
-    (function () {
+    null !== document.getElementById(textValue) && document.body.removeChild(document.getElementById(textValue)!);
+    (function(this: any) {
       if (!flagValue) {
         var createElementValueSecondary = document.createElement("style");
         createElementValueSecondary.id = "wm-anim-styles";
@@ -386,9 +388,10 @@ var resultRecord = {},
     return null != getElementByIdValue && getElementByIdValue.appendChild(createElementValue), textValue;
   };
 var localValue = resultRecord;
-export default {
+void handleAction;
+export default defineLooseComponent({
   name: "Analysis",
-  data: function () {
+  data: function(this: any) {
     return {
       loading: true,
       OptLoading: true,
@@ -618,28 +621,28 @@ export default {
     };
   },
   computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["langList", "isMobile", "systemVersion", "ProtectedID"])), {}, {
-    deviceCount: function () {
+    deviceCount: function(this: any) {
       return Number(this.SystemInfo.DeviceCount || 0);
     },
-    offlineCount: function () {
+    offlineCount: function(this: any) {
       return Number(this.SystemInfo.DeviceOffCount || 0);
     },
-    onlineCount: function () {
+    onlineCount: function(this: any) {
       return Math.max(this.deviceCount - this.offlineCount, 0);
     },
-    onlineRatePct: function () {
+    onlineRatePct: function(this: any) {
       return this.deviceCount ? (this.onlineCount / this.deviceCount * 100).toFixed(1) : 0;
     },
-    cpuPercent: function () {
+    cpuPercent: function(this: any) {
       return parseFloat(this.SystemInfo.CpuInfo.UsedPercent[0]) || 0;
     },
-    memPercent: function () {
+    memPercent: function(this: any) {
       return Number(this.SystemInfo.MemInfo.usedPercent) || 0;
     },
-    diskPercent: function () {
+    diskPercent: function(this: any) {
       return Number(this.SystemInfo.DiskInfo.usedPercent) || 0;
     },
-    kpiList: function () {
+    kpiList: function(this: any) {
       var systemInfoValue = this.SystemInfo,
         selectedValue = this.systemVersion || "";
       return [{
@@ -692,7 +695,7 @@ export default {
         footTone: ""
       }];
     },
-    quickList: function () {
+    quickList: function(this: any) {
       return [{
         name: this.L.videoDetection,
         desc: this.L.videoDetectionDesc,
@@ -717,82 +720,82 @@ export default {
     }
   }),
   watch: {
-    "$i18n.locale": function () {
+    "$i18n.locale": function(this: any) {
       this.updateChartLocale();
     }
   },
   methods: {
-    formatSiteTimeZone: function (fieldValue) {
+    formatSiteTimeZone: function(this: any, fieldValue?: any) {
       return dateTime.getCurrentTimezoneMoment(fieldValue, this.$i18n.locale);
     },
-    createPercentTooltipFormatter: function (entryValue) {
+    createPercentTooltipFormatter: function(this: any, entryValue?: any) {
       var componentInstance = this;
-      return function (lengthValue) {
+      return function(this: any, lengthValue?: any) {
         return lengthValue.length ? lengthValue[0].axisValue + "<br/>" + componentInstance.$t(entryValue) + ": " + lengthValue[0].value + "%" : "";
       };
     },
-    updateChartLocale: function () {
+    updateChartLocale: function(this: any) {
       this.optionTrend.series[0].name = this.$t("dashBoard.CPU");
       this.optionTrend.series[1].name = this.$t("dashBoard.MemoryShort");
       this.echartsViewTrend && this.echartsViewTrend.setOption(this.optionTrend, true);
     },
-    startClock: function () {
+    startClock: function(this: any) {
       var componentInstanceSecondary = this;
       this.stopClock();
       this.updateClock();
-      this.clockTimer = setInterval(function () {
+      this.clockTimer = setInterval(function(this: any) {
         return componentInstanceSecondary.updateClock();
       }, 1000);
     },
-    stopClock: function () {
+    stopClock: function(this: any) {
       this.clockTimer && (clearInterval(this.clockTimer), this.clockTimer = null);
     },
-    updateClock: function () {
+    updateClock: function(this: any) {
       this.nowLabel = dateTime.formatDateTime(Date.now(), "MM-DD HH:mm:ss");
     },
-    updateCpuChart: function (dataValue) {
+    updateCpuChart: function(this: any, dataValue?: any) {
       var numericValue = Number(parseFloat(dataValue).toFixed(2));
       this.cpuHistoryLabels.push(this.getCurrentTimeLabel());
       this.cpuHistoryValues.push(numericValue);
       this.cpuHistoryLabels.length > this.cpuHistoryLimit && (this.cpuHistoryLabels.shift(), this.cpuHistoryValues.shift());
     },
-    updateMemChart: function (optionValue) {
+    updateMemChart: function(this: any, optionValue?: any) {
       var numericValueSecondary = Number(parseFloat(optionValue).toFixed(2));
       this.memHistoryLabels.push(this.getCurrentTimeLabel());
       this.memHistoryValues.push(numericValueSecondary);
       this.memHistoryLabels.length > this.memHistoryLimit && (this.memHistoryLabels.shift(), this.memHistoryValues.shift());
     },
-    updateTrend: function () {
+    updateTrend: function(this: any) {
       this.optionTrend.xAxis.data = toConsumableArray(this.cpuHistoryLabels);
       this.optionTrend.series[0].data = toConsumableArray(this.cpuHistoryValues);
       this.optionTrend.series[1].data = toConsumableArray(this.memHistoryValues);
       this.echartsViewTrend && this.echartsViewTrend.setOption(this.optionTrend, true);
     },
-    getCurrentTimeLabel: function () {
+    getCurrentTimeLabel: function(this: any) {
       return dateTime.formatDateTime(Date.now(), "HH:mm:ss");
     },
-    startAutoRefresh: function () {
+    startAutoRefresh: function(this: any) {
       var componentInstanceTertiary = this;
       this.stopAutoRefresh();
-      this.refreshTimer = setInterval(function () {
+      this.refreshTimer = setInterval(function(this: any) {
         componentInstanceTertiary.GetSystemAnalysis();
       }, 3000);
     },
-    stopAutoRefresh: function () {
+    stopAutoRefresh: function(this: any) {
       this.refreshTimer && (clearInterval(this.refreshTimer), this.refreshTimer = null);
     },
-    resizeCharts: function () {
+    resizeCharts: function(this: any) {
       var componentInstanceQuaternary = this;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceQuaternary.echartsViewOnline && componentInstanceQuaternary.echartsViewOnline.resize();
         componentInstanceQuaternary.echartsViewTrend && componentInstanceQuaternary.echartsViewTrend.resize();
       });
     },
-    GetSystemAnalysis: function () {
+    GetSystemAnalysis: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var selectedValueSecondary = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         componentInstanceQuinary = this;
       selectedValueSecondary && (componentInstanceQuinary.OptLoading = true);
-      systemApi.getSystemAnalysis().then(function (response) {
+      systemApi.getSystemAnalysis().then(function(this: any, response?: any) {
         selectedValueSecondary && (componentInstanceQuinary.OptLoading = false);
         var listValue = response.data.list;
         componentInstanceQuinary.SystemInfo = Object.assign({}, componentInstanceQuinary.SystemInfo, listValue);
@@ -820,33 +823,33 @@ export default {
         componentInstanceQuinary.optionOnlineDonut.series[0].data[0] = Number(componentInstanceQuinary.onlineRatePct);
         componentInstanceQuinary.echartsViewOnline && componentInstanceQuinary.echartsViewOnline.setOption(componentInstanceQuinary.optionOnlineDonut, true);
         componentInstanceQuinary.resizeCharts();
-      }).catch(function () {
+      }).catch(function(this: any) {
         selectedValueSecondary && (componentInstanceQuinary.OptLoading = false);
       });
     },
-    loadOrders: function () {
+    loadOrders: function(this: any) {
       var componentInstanceSenary = this;
       maintenanceApi.actiona.myWorkOrderList({
         keyword: "",
         status: ""
-      }).then(function (responseSecondary) {
+      }).then(function(this: any, responseSecondary?: any) {
         var selectedValueTertiary = responseSecondary.data || {},
           selectedValueQuaternary = selectedValueTertiary.list || selectedValueTertiary.data || [],
-          pendingRecord = {
+          pendingRecord: Record<string, any> = {
             pending: componentInstanceSenary.$t("maintenance.status.pending"),
             assigned: componentInstanceSenary.$t("maintenance.status.assigned"),
             in_progress: componentInstanceSenary.$t("maintenance.status.inProgress"),
             paused: componentInstanceSenary.$t("maintenance.status.paused"),
             closed: componentInstanceSenary.$t("maintenance.status.completed")
           },
-          resultRecordSecondary = {
+          resultRecordSecondary: Record<string, any> = {
             1: componentInstanceSenary.L.pri1,
             2: componentInstanceSenary.L.pri2,
             3: componentInstanceSenary.L.pri3
           };
-        componentInstanceSenary.todoOrders = selectedValueQuaternary.filter(function (entryItem) {
+        componentInstanceSenary.todoOrders = selectedValueQuaternary.filter(function(this: any, entryItem?: any) {
           return "closed" !== entryItem.status;
-        }).slice(0, 5).map(function (entryItemSecondary) {
+        }).slice(0, 5).map(function(this: any, entryItemSecondary?: any) {
           return {
             title: entryItemSecondary.title || "-",
             status: entryItemSecondary.status || "pending",
@@ -855,23 +858,23 @@ export default {
             priorityText: resultRecordSecondary[entryItemSecondary.priority] || ""
           };
         });
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    loadAlarms: function () {
+    loadAlarms: function(this: any) {
       var componentInstanceSeptenary = this;
       alarmApi.getCurrentAlarmList({
         deviceList: [],
         dataList: []
-      }).then(function (responseTertiary) {
+      }).then(function(this: any, responseTertiary?: any) {
         if (responseTertiary.data.code === 0 && Array.isArray(responseTertiary.data.list)) {
-          var resultRecordTertiary = {
+          var resultRecordTertiary: Record<string, any> = {
             0: componentInstanceSeptenary.L.lv0,
             1: componentInstanceSeptenary.L.lv1,
             2: componentInstanceSeptenary.L.lv2,
             3: componentInstanceSeptenary.L.lv3,
             4: componentInstanceSeptenary.L.lv4
           };
-          componentInstanceSeptenary.alarms = responseTertiary.data.list.slice(0, 5).map(function (entryItemTertiary) {
+          componentInstanceSeptenary.alarms = responseTertiary.data.list.slice(0, 5).map(function(this: any, entryItemTertiary?: any) {
             var numericValueTertiary = Number(void 0 !== entryItemTertiary.AlarmLevel ? entryItemTertiary.AlarmLevel : void 0 !== entryItemTertiary.alarmLevel ? entryItemTertiary.alarmLevel : 0);
             return {
               level: numericValueTertiary,
@@ -883,18 +886,18 @@ export default {
             };
           });
         }
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    loadTodo: function () {
+    loadTodo: function(this: any) {
       var componentInstanceOctonary = this;
-      maintenanceApi.actiona.stats().then(function (responseQuaternary) {
+      maintenanceApi.actiona.stats().then(function(this: any, responseQuaternary?: any) {
         var selectedValueQuinary = responseQuaternary.data || {},
           selectedValueSenary = selectedValueQuinary.data && !Array.isArray(selectedValueQuinary.data) ? selectedValueQuinary.data : selectedValueQuinary;
         componentInstanceOctonary.todoCount = Number(selectedValueSenary.open_orders || 0);
         componentInstanceOctonary.overdueCount = Number(selectedValueSenary.overdue_plans || 0);
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    initMap: function () {
+    initMap: function(this: any) {
       var componentInstanceNonary = this;
       this.echartsViewOnline && (this.echartsViewOnline.dispose(), this.echartsViewOnline = null);
       this.echartsViewTrend && (this.echartsViewTrend.dispose(), this.echartsViewTrend = null);
@@ -903,35 +906,35 @@ export default {
       onlineDonutValue && (this.echartsViewOnline = echarts.init(onlineDonutValue, null), this.optionOnlineDonut.series[0].data[0] = Number(this.onlineRatePct), this.echartsViewOnline.setOption(this.optionOnlineDonut, true));
       trendChartValue && (this.echartsViewTrend = echarts.init(trendChartValue, null), this.updateChartLocale(), this.updateTrend(), this.echartsViewTrend.setOption(this.optionTrend, true));
       this.resizeCharts();
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         return componentInstanceNonary.resizeCharts();
       }, 100);
     },
-    GetSystemParams: function () {
+    GetSystemParams: function(this: any) {
       var componentInstanceDenary = this;
-      systemApi.getSystemParams().then(function (responseQuinary) {
+      systemApi.getSystemParams().then(function(this: any, responseQuinary?: any) {
         componentInstanceDenary.$store.state.setting.IsOEM = responseQuinary.data.list.IsOEM;
         componentInstanceDenary.IsLicense = componentInstanceDenary.$store.state.setting.IsOEM;
         componentInstanceDenary.IsLicense || localValue.set("www.ismctl.com", componentInstanceDenary.$t("previewWatermark.trial"));
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    goAlarm: function () {
+    goAlarm: function(this: any) {
       this.$router.push("/Real-timeAlarm");
     },
-    goMyOrder: function () {
+    goMyOrder: function(this: any) {
       this.$router.push("/MaintenanceMyWorkOrder");
     },
-    goProjectMgr: function () {
+    goProjectMgr: function(this: any) {
       this.$router.push("/Project");
     },
-    goQuick: function (recordItem) {
+    goQuick: function(this: any, recordItem?: any) {
       "videoDetection" === recordItem.key ? this.$router.push("/VideoManager/videoAnalysis") : "report" === recordItem.key ? this.$router.push("/Reporting") : "alarm" === recordItem.key ? this.goAlarm() : "myOrder" === recordItem.key && this.$router.push("/MaintenanceMyWorkOrder");
     },
-    refreshDashboard: function () {
+    refreshDashboard: function(this: any) {
       var componentInstanceAuxiliary = this;
       this.loadAlarms();
       this.loadTodo();
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceAuxiliary.initMap();
         componentInstanceAuxiliary.GetSystemAnalysis(true);
         componentInstanceAuxiliary.startAutoRefresh();
@@ -939,1355 +942,27 @@ export default {
       this.loadOrders();
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.GetSystemParams();
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.startClock();
     this.refreshDashboard();
   },
-  deactivated: function () {
+  deactivated: function(this: any) {
     this.stopAutoRefresh();
     this.stopClock();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.startClock(), this.refreshDashboard());
     this._hasBeenActivated = true;
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.stopAutoRefresh();
     this.stopClock();
     this.echartsViewOnline && (this.echartsViewOnline.dispose(), this.echartsViewOnline = null);
     this.echartsViewTrend && (this.echartsViewTrend.dispose(), this.echartsViewTrend = null);
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-4647540c.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-  animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.operator {
-  margin-bottom: 18px;
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-.permission-block {
-  margin-bottom: 8px;
-}
-.permission-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-weight: 500;
-}
-.menu-permission-panel {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 320px;
-}
-.menu-operation-pane,
-.menu-tree-pane {
-  max-height: 470px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  background: #fff;
-}
-.menu-tree-pane {
-  padding: 8px 8px 8px 4px;
-  min-height: 310px;
-}
-.menu-operation-pane {
-  padding: 10px 12px;
-  max-height: none;
-}
-.menu-operation-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-size: 13px;
-  font-weight: 500;
-}
-.menu-operation-list {
-  display: block;
-}
-.menu-operation-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 160px) 1fr;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 16px;
-  min-height: 38px;
-  padding: 4px 0;
-}
-.menu-operation-name {
-  min-width: 0;
-  overflow: hidden;
-  color: #303133;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.menu-operation-group {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  min-width: 0;
-  -webkit-column-gap: 22px;
-  -moz-column-gap: 22px;
-  column-gap: 22px;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-.menu-operation-group .ant-checkbox-wrapper {
-  margin-left: 0;
-  line-height: 24px;
-  white-space: nowrap;
-}
-.device-permission-block {
-  height: 100%;
-  margin-bottom: 0;
-}
-.device-permission-tip {
-  margin-bottom: 8px;
-  color: #909399;
-  font-size: 12px;
-}
-.device-tree-pane {
-  height: 430px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  padding: 8px 8px 8px 4px;
-  background: #fff;
-}
-</style>
-<style>
-/* 反编译自原项目编译样式 chunk-6b2ec940.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-d872e492 0.4s linear infinite;
-  animation: nprogress-spinner-d872e492 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-d872e492 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-d872e492 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.ds-page {
-  --ds-primary: #13c2c2;
-  --ds-primary-deep: #0e9c9c;
-  --ds-primary-soft: #e8fafa;
-  --ds-text: rgba(0, 0, 0, 0.88);
-  --ds-text-2: rgba(0, 0, 0, 0.5);
-  --ds-text-3: rgba(0, 0, 0, 0.32);
-  --ds-border: #e8eef0;
-  --ds-bg-subtle: #f6fafb;
-  --ds-shadow: 0 1px 2px rgba(14, 156, 156, 0.04), 0 8px 22px rgba(14, 156, 156, 0.05);
-  position: relative;
-  z-index: 99;
-  min-height: calc(100vh - 142px);
-  padding: 2px 16px 20px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  background: transparent;
-}
-.ds-inner {
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-}
-.ds-inner,
-.ds-head {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 16px;
-}
-.ds-head {
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  padding: 2px 2px 0;
-}
-.ds-head-main {
-  min-width: 0;
-}
-.ds-crumb {
-  font-size: 12px;
-  color: var(--ds-text-3);
-  margin-bottom: 4px;
-}
-.ds-crumb b {
-  color: var(--ds-text-2);
-  font-weight: 600;
-}
-.ds-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ds-text);
-}
-.ds-head-side {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 12px;
-}
-.ds-clock {
-  font-size: 12px;
-  color: var(--ds-text-2);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.ds-status {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 13px;
-  border: 1px solid rgba(19, 194, 194, 0.28);
-  border-radius: 16px;
-  background: -webkit-gradient(linear, left top, left bottom, from(#ffffff), to(var(--ds-primary-soft)));
-  background: linear-gradient(180deg, #ffffff, var(--ds-primary-soft));
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ds-primary-deep);
-  white-space: nowrap;
-}
-.ds-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ds-primary);
-  -webkit-animation: ds-pulse-d872e492 1.8s ease-in-out infinite;
-  animation: ds-pulse-d872e492 1.8s ease-in-out infinite;
-}
-@-webkit-keyframes ds-pulse-d872e492 {
-  0%,
-  to {
-    -webkit-box-shadow: 0 0 0 3px rgba(19, 194, 194, 0.16);
-    box-shadow: 0 0 0 3px rgba(19, 194, 194, 0.16);
-  }
-  50% {
-    -webkit-box-shadow: 0 0 0 6px rgba(19, 194, 194, 0);
-    box-shadow: 0 0 0 6px rgba(19, 194, 194, 0);
-  }
-}
-@keyframes ds-pulse-d872e492 {
-  0%,
-  to {
-    -webkit-box-shadow: 0 0 0 3px rgba(19, 194, 194, 0.16);
-    box-shadow: 0 0 0 3px rgba(19, 194, 194, 0.16);
-  }
-  50% {
-    -webkit-box-shadow: 0 0 0 6px rgba(19, 194, 194, 0);
-    box-shadow: 0 0 0 6px rgba(19, 194, 194, 0);
-  }
-}
-.ds-kpis {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-.ds-kpi {
-  position: relative;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 10px;
-  padding: 15px 15px 13px;
-  border: 1px solid var(--ds-border);
-  border-radius: 11px;
-  background: #fff;
-  -webkit-box-shadow: var(--ds-shadow);
-  box-shadow: var(--ds-shadow);
-  overflow: hidden;
-}
-.ds-kpi:after {
-  content: "";
-  position: absolute;
-  right: -18px;
-  top: -18px;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: var(--ds-primary-soft);
-  opacity: 0.55;
-}
-.ds-kpi-h {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 8px;
-  position: relative;
-  z-index: 1;
-}
-.ds-kpi-l {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ds-text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ds-kpi-ic {
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--ds-primary-soft);
-  color: var(--ds-primary-deep);
-  font-size: 14px;
-  position: relative;
-  z-index: 1;
-}
-.ds-kpi.kpi-1 .ds-kpi-ic {
-  background: rgba(22, 163, 74, 0.1);
-  color: #16a34a;
-}
-.ds-kpi.kpi-3 .ds-kpi-ic {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-}
-.ds-kpi.kpi-4 .ds-kpi-ic {
-  background: rgba(245, 158, 11, 0.12);
-  color: #f59e0b;
-}
-.ds-kpi-v {
-  font-size: 27px;
-  font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -0.6px;
-  color: var(--ds-text);
-  font-variant-numeric: tabular-nums;
-  position: relative;
-  z-index: 1;
-}
-.ds-kpi-v small {
-  margin-left: 3px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ds-text-3);
-}
-.ds-kpi-f {
-  font-size: 11.5px;
-  color: var(--ds-text-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  position: relative;
-  z-index: 1;
-}
-.ds-kpi-f .ft-ok {
-  color: #16a34a;
-  font-weight: 700;
-}
-.ds-kpi-f .ft-down {
-  color: #ef4444;
-  font-weight: 700;
-}
-.ds-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.ds-grid2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.ds-card {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 18px;
-  border: 1px solid var(--ds-border);
-  border-radius: 12px;
-  background: #fff;
-  -webkit-box-shadow: var(--ds-shadow);
-  box-shadow: var(--ds-shadow);
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-transition: -webkit-box-shadow 0.18s;
-  transition: -webkit-box-shadow 0.18s;
-  transition: box-shadow 0.18s;
-  transition: box-shadow 0.18s, -webkit-box-shadow 0.18s;
-}
-.ds-card:hover {
-  -webkit-box-shadow: 0 8px 24px rgba(14, 156, 156, 0.1);
-  box-shadow: 0 8px 24px rgba(14, 156, 156, 0.1);
-}
-.ds-card-h {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 22px;
-}
-.ds-card-h b {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ds-text);
-}
-.ds-card-h > span {
-  font-size: 11.5px;
-  color: var(--ds-text-3);
-}
-.ds-card-b {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 12px;
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-}
-.ds-link {
-  font-size: 11.5px;
-  color: var(--ds-primary-deep);
-  cursor: pointer;
-  text-decoration: none;
-}
-.ds-link:hover {
-  color: var(--ds-primary);
-}
-.ds-empty {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  min-height: 180px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--ds-text-3);
-}
-.ds-donut-wrap {
-  position: relative;
-  width: 150px;
-  height: 150px;
-  margin: 2px auto 0;
-}
-.ds-donut {
-  width: 150px;
-  height: 150px;
-}
-.ds-donut-c {
-  position: absolute;
-  inset: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  pointer-events: none;
-}
-.ds-donut-c b {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ds-text);
-  font-variant-numeric: tabular-nums;
-}
-.ds-donut-c span {
-  margin-top: 6px;
-  font-size: 11px;
-  color: var(--ds-text-3);
-}
-.ds-dev-lg {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  gap: 22px;
-  font-size: 12px;
-  color: var(--ds-text-2);
-}
-.ds-dev-lg div {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 6px;
-}
-.ds-dev-lg b {
-  color: var(--ds-text);
-}
-.lg-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  display: inline-block;
-}
-.lg-dot.on {
-  background: #13c2c2;
-}
-.lg-dot.off {
-  background: #f59e0b;
-}
-.lg-dot.cyan {
-  background: #08979c;
-}
-.ds-mini-hr {
-  height: 1px;
-  background: var(--ds-border);
-}
-.ds-res {
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-}
-.ds-res,
-.ds-res-row {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 10px;
-}
-.ds-res-row {
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  font-size: 12px;
-  color: var(--ds-text-2);
-}
-.ds-res-row > span {
-  width: 40px;
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-}
-.ds-res-row > b {
-  width: 38px;
-  text-align: right;
-  color: var(--ds-text);
-  font-variant-numeric: tabular-nums;
-}
-.ds-res-bar {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  height: 7px;
-  border-radius: 4px;
-  background: #eef1f3;
-  overflow: hidden;
-}
-.ds-res-bar i {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: #13c2c2;
-  -webkit-transition: width 0.4s;
-  transition: width 0.4s;
-}
-.ds-res-bar i.g {
-  background: #08979c;
-}
-.ds-res-bar i.o {
-  background: #f59e0b;
-}
-.ds-chart-wrap {
-  position: relative;
-  min-height: 260px;
-}
-.ds-trend {
-  width: 100%;
-  height: 240px;
-  border-radius: 8px;
-  background: -webkit-gradient(
-    linear,
-    left top,
-    left bottom,
-    from(rgba(246, 250, 251, 0.7)),
-    to(rgba(255, 255, 255, 0))
-  );
-  background: linear-gradient(180deg, rgba(246, 250, 251, 0.7), rgba(255, 255, 255, 0));
-}
-.ds-lg2 {
-  position: absolute;
-  left: 12px;
-  bottom: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 18px;
-  font-size: 11.5px;
-  color: var(--ds-text-2);
-}
-.ds-lg2 span {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 6px;
-}
-.ds-plist {
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 14px;
-}
-.ds-plist,
-.ds-pi {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-}
-.ds-pi {
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 8px;
-  -webkit-transition: background 0.15s;
-  transition: background 0.15s;
-}
-.ds-pi:hover {
-  background: var(--ds-bg-subtle);
-}
-.ds-pi-ic {
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  font-size: 15px;
-  background: #e8fafa;
-  color: #0e9c9c;
-}
-.ds-pi-ic.pi-1 {
-  background: rgba(54, 207, 201, 0.12);
-  color: #0fb9b1;
-}
-.ds-pi-ic.pi-2 {
-  background: rgba(245, 158, 11, 0.12);
-  color: #f59e0b;
-}
-.ds-pi-ic.pi-3 {
-  background: rgba(167, 139, 250, 0.12);
-  color: #a78bfa;
-}
-.ds-pi-main {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  min-width: 0;
-}
-.ds-pi-t {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 7px;
-}
-.ds-pi-t b {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ds-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ds-pi-t span {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ds-primary-deep);
-}
-.ds-pi-sub {
-  font-size: 11px;
-  color: var(--ds-text-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ds-pi-sub em {
-  font-style: normal;
-}
-.ds-pi-t span {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 9px;
-  background: #e8fafa;
-  color: #0e9c9c;
-}
-.ds-pi-t span.st-in_progress {
-  background: #e6f7ff;
-  color: #1677ff;
-}
-.ds-pi-t span.st-paused {
-  background: #fff7e6;
-  color: #d46b08;
-}
-.ds-pi-t span.st-assigned,
-.ds-pi-t span.st-pending {
-  background: #f5f5f5;
-  color: #8c8c8c;
-}
-.ds-alist {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-}
-.ds-arow {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 8px 4px;
-  border-top: 1px dashed var(--ds-border);
-  cursor: pointer;
-  -webkit-transition: background 0.15s;
-  transition: background 0.15s;
-}
-.ds-arow:hover {
-  background: var(--ds-bg-subtle);
-}
-.ds-arow:first-child {
-  border-top: 0;
-}
-.ds-lv {
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  min-width: 40px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 11px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.ds-lv.lv0 {
-  background: #e6f7ff;
-  color: #1890ff;
-}
-.ds-lv.lv1 {
-  background: #f0f5ff;
-  color: #2f54eb;
-}
-.ds-lv.lv2 {
-  background: #fff7e6;
-  color: #d46b08;
-}
-.ds-lv.lv3 {
-  background: #fff2e8;
-  color: #d4380d;
-}
-.ds-lv.lv4 {
-  background: #fff1f0;
-  color: #cf1322;
-}
-.ds-a-main {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  min-width: 0;
-  font-size: 12.5px;
-  color: var(--ds-text);
-}
-.ds-a-main b {
-  font-weight: 600;
-}
-.ds-a-main span {
-  color: var(--ds-text-2);
-}
-.ds-a-dev {
-  margin-top: 3px;
-  font-size: 11px;
-  color: var(--ds-text-3);
-}
-.ds-a-time {
-  -ms-flex-negative: 0;
-  flex-shrink: 0;
-  font-size: 11.5px;
-  color: var(--ds-text-3);
-  font-variant-numeric: tabular-nums;
-}
-.ds-quick {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  -ms-flex-line-pack: center;
-  align-content: center;
-}
-.ds-qi {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 7px;
-  padding: 16px 6px;
-  border: 1px solid var(--ds-border);
-  border-radius: 10px;
-  background: #fff;
-  cursor: pointer;
-  text-align: center;
-  -webkit-transition: border-color 0.18s, -webkit-transform 0.18s, -webkit-box-shadow 0.18s;
-  transition: border-color 0.18s, -webkit-transform 0.18s, -webkit-box-shadow 0.18s;
-  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
-  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s, -webkit-transform 0.18s, -webkit-box-shadow 0.18s;
-}
-.ds-qi:hover {
-  -webkit-transform: translateY(-2px);
-  transform: translateY(-2px);
-  border-color: rgba(19, 194, 194, 0.42);
-  -webkit-box-shadow: 0 6px 16px rgba(14, 156, 156, 0.1);
-  box-shadow: 0 6px 16px rgba(14, 156, 156, 0.1);
-}
-.ds-qi b {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ds-text);
-}
-.ds-qi span {
-  font-size: 11px;
-  color: var(--ds-text-3);
-}
-.ds-qi-ic {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  font-size: 18px;
-  background: #e8fafa;
-  color: #0e9c9c;
-}
-.ds-qi-ic.qi-1 {
-  background: rgba(167, 139, 250, 0.12);
-  color: #a78bfa;
-}
-.ds-qi-ic.qi-2 {
-  background: rgba(22, 163, 74, 0.1);
-  color: #16a34a;
-}
-.ds-qi-ic.qi-3 {
-  background: rgba(245, 158, 11, 0.13);
-  color: #f59e0b;
-}
-.ds-runtime-sec {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 10px;
-}
-.ds-collapse-bar {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  padding: 8px 12px;
-  border: 1px solid var(--ds-border);
-  border-radius: 10px;
-  background: #fff;
-  cursor: pointer;
-}
-.ds-collapse-bar b {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ds-text);
-}
-.ds-collapse-bar span {
-  font-size: 11.5px;
-  color: var(--ds-text-3);
-}
-.ds-collapse-bar:hover {
-  border-color: rgba(19, 194, 194, 0.42);
-}
-.ds-runtime-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  -webkit-column-gap: 36px;
-  -moz-column-gap: 36px;
-  column-gap: 36px;
-}
-.ds-runtime-col {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-}
-.ds-runtime-col .ds-meta-row,
-.ds-runtime .ds-meta-row {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 32px;
-  font-size: 12px;
-  border-top: 1px dashed var(--ds-border);
-}
-.ds-runtime-col .ds-meta-row:first-child,
-.ds-runtime .ds-meta-row:first-child {
-  border-top: 0;
-}
-.ds-runtime-col .ds-meta-row span,
-.ds-runtime .ds-meta-row span {
-  color: var(--ds-text-2);
-  white-space: nowrap;
-}
-.ds-runtime-col .ds-meta-row b,
-.ds-runtime .ds-meta-row b {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ds-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-@media screen and (max-width: 1440px) {
-  .ds-kpis {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .ds-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media screen and (max-width: 1180px) {
-  .ds-page {
-    padding: 0 12px 16px;
-  }
-  .ds-grid2,
-  .ds-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ds-runtime-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    -webkit-column-gap: 24px;
-    -moz-column-gap: 24px;
-    column-gap: 24px;
-  }
-}
-@media screen and (max-width: 768px) {
-  .ds-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ds-runtime-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ds-head-side {
-    width: 100%;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
-    -ms-flex-wrap: wrap;
-    flex-wrap: wrap;
-  }
-  .ds-title {
-    font-size: 19px;
-  }
-  .ds-kpi-v {
-    font-size: 24px;
-  }
-  .ds-quick {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/Dashboard.css"></style>

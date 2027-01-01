@@ -138,14 +138,16 @@
                         </div>
 </template>
 
-<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "CustomReportDataSourceManager",
-  data: function () {
+  data: function(this: any) {
     return {
       visible: false,
       formVisible: false,
@@ -173,7 +175,7 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("customReport.dataSourceName"),
         dataIndex: "name",
@@ -211,10 +213,10 @@ export default {
     }
   },
   methods: {
-    open: function () {
+    open: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.visible = true, prevValue.next = 3, componentInstance.load();
@@ -225,15 +227,15 @@ export default {
         }, resolveValue);
       }))();
     },
-    close: function () {
+    close: function(this: any) {
       this.visible = false;
       this.formVisible = false;
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var localValue, currentValueSecondary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var localValue: any, currentValueSecondary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               return componentInstanceSecondary.loading = true, iteratorState.prev = 1, iteratorState.next = 4, customReportApi.customReportDataSources();
@@ -261,7 +263,7 @@ export default {
         }, resolveValueSecondary, null, [[1, 12, 15, 18]]);
       }))();
     },
-    openCreate: function () {
+    openCreate: function(this: any) {
       this.editingUuid = "";
       this.draft = {
         name: "",
@@ -279,7 +281,7 @@ export default {
       this.resetTest();
       this.formVisible = true;
     },
-    openEdit: function (recordItem) {
+    openEdit: function(this: any, recordItem?: any) {
       this.editingUuid = recordItem.uuid;
       this.draft = extendsHelper(extendsHelper(extendsHelper({}, {
         name: "",
@@ -299,14 +301,14 @@ export default {
       this.resetTest();
       this.formVisible = true;
     },
-    changeDriver: function () {
+    changeDriver: function(this: any) {
       this.resetTest();
     },
-    resetTest: function () {
+    resetTest: function(this: any) {
       this.testState = "";
       this.testMessage = "";
     },
-    resetDraft: function () {
+    resetDraft: function(this: any) {
       this.formVisible = false;
       this.draft = {
         name: "",
@@ -324,21 +326,21 @@ export default {
       this.editingUuid = "";
       this.resetTest();
     },
-    payload: function () {
+    payload: function(this: any) {
       return extendsHelper(extendsHelper({}, this.draft), {}, {
         uuid: this.editingUuid
       });
     },
-    defaultPort: function (itemValue, currentValue) {
-      return "influxdb" === itemValue ? "3" === currentValue ? "8181" : "8086" : {
+    defaultPort: function(this: any, itemValue?: any, currentValue?: any) {
+      return "influxdb" === itemValue ? "3" === currentValue ? "8181" : "8086" : ({
         mysql: "3306",
         postgres: "5432",
         sqlserver: "1433",
         clickhouse: "9000",
         taos: "6041"
-      }[itemValue] || "";
+      } as Record<string, any>)[itemValue] || "";
     },
-    validate: function () {
+    validate: function(this: any) {
       if (!this.draft.name) return this.$t("customReport.dataSourceNameRequired");
       if ("sqlite" === this.draft.driver) {
         if (!this.draft.filePath) return this.$t("customReport.dataSourceFilePathRequired");
@@ -351,11 +353,11 @@ export default {
       }
       return "";
     },
-    testConnection: function () {
+    testConnection: function(this: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueTertiary, currentValueQuaternary, currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               if (!(currentValueTertiary = componentInstanceTertiary.validate())) {
@@ -390,11 +392,11 @@ export default {
         }, resolveValueTertiary, null, [[6, 17, 21, 24]]);
       }))();
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueSenary, currentValueSeptenary, currentValueOctonary, currentValueNonary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueSenary: any, currentValueSeptenary: any, currentValueOctonary: any, currentValueNonary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               if (!(currentValueSenary = componentInstanceQuaternary.validate())) {
@@ -441,11 +443,11 @@ export default {
         }, resolveValueQuaternary, null, [[5, 27, 30, 33]]);
       }))();
     },
-    remove: function (recordData) {
+    remove: function(this: any, recordData?: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueDenary, currentValueAuxiliary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+        var currentValueDenary: any, currentValueAuxiliary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
               return iteratorStateQuaternary.prev = 0, iteratorStateQuaternary.next = 3, customReportApi.customReportDataSourceDelete(recordData.uuid);
@@ -472,19 +474,20 @@ export default {
         }, resolveValueQuinary, null, [[0, 13]]);
       }))();
     },
-    driverLabel: function (fieldValue) {
-      var findValue = this.drivers.find(function (entryItem) {
+    driverLabel: function(this: any, fieldValue?: any) {
+      var findValue = this.drivers.find(function(this: any, entryItem?: any) {
         return entryItem.value === fieldValue;
       });
       return findValue ? findValue.label : fieldValue;
     },
-    endpoint: function (driverValue) {
+    endpoint: function(this: any, driverValue?: any) {
       if ("sqlite" === driverValue.driver) return driverValue.filePath || "-";
       var derivedList = "".concat(driverValue.host || "-").concat(driverValue.port ? ":".concat(driverValue.port) : "");
       return "influxdb" === driverValue.driver ? "".concat(derivedList, " / ").concat(driverValue.schema || "-", " / ").concat(driverValue.database || "-") : "".concat(derivedList, " / ").concat(driverValue.database || "-");
     }
   }
-};</script>
+});
+</script>
 <style>
 .source-manager-toolbar[data-v-4edf2fca]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-bottom:14px;color:#68737d;font-size:12px}.source-form-grid[data-v-4edf2fca]{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.source-form-grid-3[data-v-4edf2fca]{grid-template-columns:1fr .65fr 1fr}.source-form[data-v-4edf2fca] .ant-form-item{margin-bottom:12px}.source-form[data-v-4edf2fca] .ant-checkbox-wrapper{margin-top:2px;color:#5b6a73;font-size:12px}.source-form-footer[data-v-4edf2fca]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:40px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e9eef1}.source-form-footer>span[data-v-4edf2fca]{font-size:12px}.test-success[data-v-4edf2fca]{color:#2f855a}.test-error[data-v-4edf2fca]{color:#c53030}@media (max-width:640px){.source-manager-toolbar[data-v-4edf2fca]{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-form-grid-3[data-v-4edf2fca],.source-form-grid[data-v-4edf2fca]{grid-template-columns:1fr;gap:0}}.panel-toolbar[data-v-616412b6]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;margin-bottom:12px;color:#748089;font-size:12px}.runtime-mail-hint[data-v-616412b6]{margin-bottom:10px}.runtime-mail-hint[data-v-616412b6] .ant-alert-message{font-size:12px}.panel-actions[data-v-616412b6]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.panel-actions[data-v-616412b6] .ant-input{max-width:100%}.run-parameter-form[data-v-616412b6]{max-height:min(60vh,540px);overflow-y:auto}.run-parameter-form[data-v-616412b6] .ant-form-item{margin-bottom:12px}.retention-form[data-v-616412b6]{padding-top:6px}.retention-row[data-v-616412b6]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:16px;margin-bottom:16px}.retention-row[data-v-616412b6]:last-child{margin-bottom:0}.retention-row .ant-checkbox-wrapper[data-v-616412b6]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;margin:0;color:#5b6a73;font-size:12px}.retention-row .ant-btn[data-v-616412b6]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.retention-field[data-v-616412b6]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;-webkit-box-flex:1;-ms-flex:1 1 0px;flex:1 1 0;min-width:0}.retention-label[data-v-616412b6]{-webkit-box-flex:0;-ms-flex:0 0 6em;flex:0 0 6em;color:rgba(0,0,0,.85);font-size:14px;white-space:nowrap}.retention-day-input[data-v-616412b6]{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.retention-unit[data-v-616412b6]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#5b6a73;font-size:12px}.retention-archive-input[data-v-616412b6]{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.run-error[data-v-616412b6]{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cf1322;vertical-align:middle}@media (max-width:640px){.retention-row[data-v-616412b6]{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px}.retention-field[data-v-616412b6]{width:100%}}
 </style>

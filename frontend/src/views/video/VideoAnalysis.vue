@@ -125,13 +125,15 @@
                                                         </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as videoApi from "@/api/services/VideoApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "VideoAnalysis",
-  data: function () {
+  data: function(this: any) {
     return {
       aiModelList: [],
       uploadOutputFormat: "",
@@ -209,30 +211,30 @@ export default {
     };
   },
   computed: {
-    uploadedModels: function () {
-      return this.aiModelList.filter(function (entryItem) {
+    uploadedModels: function(this: any) {
+      return this.aiModelList.filter(function(this: any, entryItem?: any) {
         return entryItem.uploaded;
       });
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.loadAIModels();
     this._justCreated = true;
   },
-  activated: function () {
+  activated: function(this: any) {
     this._justCreated ? this._justCreated = false : this.loadAIModels();
   },
   methods: {
-    loadAIModels: function () {
+    loadAIModels: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
             case 4:
-              (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (entryItemSecondary) {
+              (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function(this: any, entryItemSecondary?: any) {
                 return componentInstance.prepareModel(entryItemSecondary);
               }) : componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
               prevValue.next = 11;
@@ -250,25 +252,25 @@ export default {
         }, resolveValue, null, [[1, 8, 11, 14]]);
       }))();
     },
-    selectModelFile: function (recordItemSecondary) {
+    selectModelFile: function(this: any, recordItemSecondary?: any) {
       return recordItemSecondary && /\.(onnx|zip|rknn)$/i.test(recordItemSecondary.name) ? /\.rknn$/i.test(recordItemSecondary.name) ? (this.rknnPendingFile = recordItemSecondary, this.rknnForm = {
         name: recordItemSecondary.name.replace(/\.rknn$/i, ""),
         classNames: "",
         chip: ""
       }, this.rknnModalVisible = true, false) : (this.uploadAIModel(recordItemSecondary), false) : (this.$message.error(this.$t("VideoAI.unsupportedFormat")), false);
     },
-    splitClassNames: function (fieldValueSecondary) {
-      return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function (entryItemTertiary) {
+    splitClassNames: function(this: any, fieldValueSecondary?: any) {
+      return String(fieldValueSecondary || "").split(/[\n,，、;；]+/).map(function(this: any, entryItemTertiary?: any) {
         return entryItemTertiary.trim();
-      }).filter(function (entryItemQuaternary) {
+      }).filter(function(this: any, entryItemQuaternary?: any) {
         return entryItemQuaternary;
       });
     },
-    confirmRKNNUpload: function () {
+    confirmRKNNUpload: function(this: any) {
       if (this.rknnPendingFile && !this.uploadingModel) {
         var splitClassNamesValue = this.splitClassNames(this.rknnForm.classNames);
         if (splitClassNamesValue.length) {
-          var output_formatRecord = {
+          var output_formatRecord: Record<string, any> = {
             output_format: "yolov8",
             class_names: JSON.stringify(splitClassNamesValue),
             chip: String(this.rknnForm.chip || "").trim(),
@@ -278,15 +280,15 @@ export default {
         } else this.$message.error(this.$t("VideoAI.rknnClassNamesRequired"));
       }
     },
-    cancelRKNNUpload: function () {
+    cancelRKNNUpload: function(this: any) {
       this.rknnModalVisible = false;
       this.rknnPendingFile = null;
     },
-    uploadAIModel: function (itemValue, recordData) {
+    uploadAIModel: function(this: any, itemValue?: any, recordData?: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueSecondary, currentValueTertiary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueSecondary: any, currentValueTertiary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if (itemValue && !componentInstanceSecondary.uploadingModel) {
@@ -323,16 +325,16 @@ export default {
         }, resolveValueSecondary, null, [[7, 23, 26, 29]]);
       }))();
     },
-    formatEngine: function (engineValue) {
+    formatEngine: function(this: any, engineValue?: any) {
       if (!engineValue) return "-";
       var normalizedText = String(engineValue.engine || "onnx").toLowerCase();
       return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
     },
-    toggleAIModel: function (recordItem, currentValue) {
+    toggleAIModel: function(this: any, recordItem?: any, currentValue?: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueQuaternary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueQuaternary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return componentInstanceTertiary.$set(recordItem, "toggling", true), iteratorStateSecondary.prev = 1, iteratorStateSecondary.next = 4, videoApi.videoAnalysisModelEnable({
@@ -356,7 +358,7 @@ export default {
         }, resolveValueTertiary, null, [[1, 8, 11, 14]]);
       }))();
     },
-    prepareModel: function (confidenceValue) {
+    prepareModel: function(this: any, confidenceValue?: any) {
       var selectedValue = Number(confidenceValue.confidence) || 0.45,
         booleanValue = Boolean(confidenceValue.allowAlerts);
       return Object.assign({}, confidenceValue, {
@@ -367,20 +369,20 @@ export default {
         savedAllowAlerts: booleanValue
       });
     },
-    setModelConfidence: function (fieldValue, entryValue) {
+    setModelConfidence: function(this: any, fieldValue?: any, entryValue?: any) {
       null != entryValue && this.$set(fieldValue, "confidence", entryValue);
     },
-    setModelAllowAlerts: function (dataValue, optionValue) {
+    setModelAllowAlerts: function(this: any, dataValue?: any, optionValue?: any) {
       this.$set(dataValue, "allowAlerts", optionValue);
     },
-    modelSettingsChanged: function (confidenceValueSecondary) {
+    modelSettingsChanged: function(this: any, confidenceValueSecondary?: any) {
       return Number(confidenceValueSecondary.confidence) !== Number(confidenceValueSecondary.savedConfidence) || confidenceValueSecondary.allowAlerts !== confidenceValueSecondary.savedAllowAlerts;
     },
-    saveAIModelSettings: function (recordInfo) {
+    saveAIModelSettings: function(this: any, recordInfo?: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueQuinary, currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueQuinary: any, currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               if (componentInstanceQuaternary.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
@@ -411,11 +413,11 @@ export default {
         }, resolveValueQuaternary, null, [[3, 10, 13, 16]]);
       }))();
     },
-    deleteAIModel: function (recordEntry) {
+    deleteAIModel: function(this: any, recordEntry?: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueSeptenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+        var currentValueSeptenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
               if (recordEntry && !recordEntry.deleting) {
@@ -428,7 +430,7 @@ export default {
                 name: recordEntry.name
               });
             case 6:
-              (currentValueSeptenary = iteratorStateQuaternary.sent).data && currentValueSeptenary.data.code === 0 ? (componentInstanceQuinary.aiModelList = componentInstanceQuinary.aiModelList.filter(function (entryItemQuinary) {
+              (currentValueSeptenary = iteratorStateQuaternary.sent).data && currentValueSeptenary.data.code === 0 ? (componentInstanceQuinary.aiModelList = componentInstanceQuinary.aiModelList.filter(function(this: any, entryItemQuinary?: any) {
                 return entryItemQuinary.name !== recordEntry.name;
               }), componentInstanceQuinary.lastAnalyzedModel && componentInstanceQuinary.lastAnalyzedModel.name === recordEntry.name && (componentInstanceQuinary.lastAnalyzedModel = null), componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("VideoAI.deleteSuccess"))) : currentValueSeptenary.data && "model_in_use" === currentValueSeptenary.data.msg ? componentInstanceQuinary.$message.warning(componentInstanceQuinary.$t("VideoAI.modelInUse")) : componentInstanceQuinary.$message.error(currentValueSeptenary.data && currentValueSeptenary.data.msg ? currentValueSeptenary.data.msg : componentInstanceQuinary.$t("VideoAI.deleteFailed"));
               iteratorStateQuaternary.next = 13;
@@ -446,18 +448,17 @@ export default {
         }, resolveValueQuinary, null, [[3, 10, 13, 16]]);
       }))();
     },
-    formatShape: function (joinValue) {
+    formatShape: function(this: any, joinValue?: any) {
       return Array.isArray(joinValue) ? "[" + joinValue.join(", ") + "]" : "-";
     },
-    hasMetadata: function (inputValue) {
+    hasMetadata: function(this: any, inputValue?: any) {
       return inputValue && Object.keys(inputValue).length > 0;
     },
-    formatMetadata: function (resultValue) {
+    formatMetadata: function(this: any, resultValue?: any) {
       return JSON.stringify(resultValue, null, 2);
     }
   }
-};</script>
-<style>
-.week-mode[data-v-e4526ea8]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-e4526ea8]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-e4526ea8]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-e4526ea8]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-e4526ea8]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-e4526ea8],.ant-select-dropdown-menu[data-v-e4526ea8],.ant-select-tree[data-v-e4526ea8]{-ms-overflow-style:none}.ant-cascader-menu[data-v-e4526ea8]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-e4526ea8]::-webkit-scrollbar,.ant-select-tree[data-v-e4526ea8]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-e4526ea8]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-e4526ea8]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-e4526ea8]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-e4526ea8]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-e4526ea8]::-webkit-scrollbar-track,.ant-select-tree[data-v-e4526ea8]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-e4526ea8]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-e4526ea8]::-webkit-scrollbar-button,.ant-select-tree[data-v-e4526ea8]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-e4526ea8]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-e4526ea8]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-e4526ea8]{pointer-events:none}#nprogress .bar[data-v-e4526ea8]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-e4526ea8]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-e4526ea8]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-e4526ea8]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-e4526ea8 .4s linear infinite;animation:nprogress-spinner-e4526ea8 .4s linear infinite}.nprogress-custom-parent[data-v-e4526ea8]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-e4526ea8],.nprogress-custom-parent #nprogress .spinner[data-v-e4526ea8]{position:absolute}@-webkit-keyframes nprogress-spinner-e4526ea8{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-e4526ea8{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.model-page-header[data-v-e4526ea8]{-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;min-height:40px;margin-bottom:14px}.model-page-header[data-v-e4526ea8],.model-page-title[data-v-e4526ea8]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.model-page-title[data-v-e4526ea8]{gap:9px}.model-page-title h2[data-v-e4526ea8]{margin:0;color:#263746;font-size:20px;line-height:28px;font-weight:600}.model-count[data-v-e4526ea8]{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;min-width:23px;height:21px;padding:0 7px;border-radius:11px;background:#edf3f6;color:#657584;font-size:12px}.model-count[data-v-e4526ea8],.model-upload-bar[data-v-e4526ea8]{-webkit-box-align:center;-ms-flex-align:center;align-items:center}.model-upload-bar[data-v-e4526ea8]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:9px;min-height:58px;padding:11px 12px;margin-bottom:16px;border:1px solid #e3ebf1;border-radius:5px;background:#f7f9fb}.format-select[data-v-e4526ea8]{width:210px}.upload-hint[data-v-e4526ea8]{color:#71808f;font-size:12px;line-height:18px}.rknn-file-name[data-v-e4526ea8]{margin-bottom:12px;color:#526170;font-size:13px;word-break:break-all}.confidence-input[data-v-e4526ea8]{width:88px}.analysis-result[data-v-e4526ea8]{margin-bottom:16px;padding:14px 16px 12px;border:1px solid #dceaea;border-left:3px solid #13c2c2;border-radius:4px;background:#fbfefe}.analysis-result h3[data-v-e4526ea8]{margin:0 0 10px;color:#354656;font-size:16px;font-weight:600}.model-metadata[data-v-e4526ea8]{max-height:180px;margin:12px 0 0;padding:10px;overflow:auto;background:#f5f7fa;white-space:pre-wrap;overflow-wrap:anywhere;color:#526170;font-size:12px}.model-class-names[data-v-e4526ea8]{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.model-status[data-v-e4526ea8]{display:block;margin-top:4px;color:#71808f;font-size:12px}.model-actions[data-v-e4526ea8]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:6px}.model-table[data-v-e4526ea8] .ant-table-content{overflow-x:auto}.model-table[data-v-e4526ea8] .ant-table-thead>tr>th{padding:11px 12px;color:#526170;font-weight:600}.model-table[data-v-e4526ea8] .ant-table-tbody>tr>td{padding:11px 12px;vertical-align:middle}@media (max-width:640px){.model-page-header[data-v-e4526ea8]{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;gap:10px}.model-upload-bar[data-v-e4526ea8]{-webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.format-select[data-v-e4526ea8]{width:100%}}
-</style>
+});
+</script>
+<style src="@/styles/views/video/VideoAnalysis.css"></style>
 

@@ -69,15 +69,19 @@
   </a-layout>
 </template>
 
-<script>import MenuTree from "@/components/MenuTree.vue";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import MenuTree from "@/components/MenuTree.vue";
 import { mapState } from "vuex";
 import uiRoutes from "@/config/UiRoutes.json";
-import menuTitles from "@/config/MenuTitles.json";
-const PATH_BY_NAME = {};
-uiRoutes.forEach(menuPathEntry => {
+import menuTitlesJson from "@/config/MenuTitles.json";
+const menuTitles: Record<string, any> = menuTitlesJson as Record<string, any>;
+const PATH_BY_NAME: any = {};
+uiRoutes.forEach((menuPathEntry?: any) => {
   PATH_BY_NAME[menuPathEntry.router] = menuPathEntry.path;
 });
-export default {
+export default defineLooseComponent({
   name: "BasicLayout",
   components: {
     MenuTree
@@ -93,8 +97,8 @@ export default {
     ...mapState("user", ["info"]),
     ...mapState("permission", ["menus"]),
     ...mapState("project", {
-      projects: projectState => projectState.list || [],
-      currentProject: projectStateSecondary => projectStateSecondary.uuid || ""
+      projects: (projectState?: any) => projectState.list || [],
+      currentProject: (projectStateSecondary?: any) => projectStateSecondary.uuid || ""
     }),
     userName() {
       return this.info && (this.info.name || this.info.Username || this.info.username) || "admin";
@@ -107,15 +111,15 @@ export default {
       return [path];
     },
     breadcrumbs() {
-      const out = [{
+      const out: any[] = [{
         title: "首页",
         path: "/dashboard"
       }];
       const segs = this.$route.path.split("/").filter(Boolean);
       let acc = "";
-      segs.forEach(pathSegment => {
+      segs.forEach((pathSegment?: any) => {
         acc += "/" + pathSegment;
-        const page = uiRoutes.find(menuPathEntrySecondary => menuPathEntrySecondary.path === acc);
+        const page = uiRoutes.find((menuPathEntrySecondary?: any) => menuPathEntrySecondary.path === acc);
         out.push({
           title: menuTitles[page ? page.router : pathSegment] || (page ? page.router : pathSegment),
           path: acc
@@ -127,11 +131,11 @@ export default {
   watch: {
     "$route.path": {
       immediate: true,
-      handler(path) {
+      handler(path?: any) {
         const segs = path.split("/").filter(Boolean);
-        const keys = [];
+        const keys: any[] = [];
         let acc = "";
-        segs.forEach(pathSegmentSecondary => {
+        segs.forEach((pathSegmentSecondary?: any) => {
           acc += "/" + pathSegmentSecondary;
           keys.push(acc);
         });
@@ -145,12 +149,12 @@ export default {
     }
   },
   methods: {
-    onOpenChange(keys) {
+    onOpenChange(keys?: any) {
       this.openKeys = keys;
     },
     onMenuClick({
       key: entryKey
-    }) {
+    }: any) {
       if (entryKey && entryKey.startsWith("/")) this.$router.push(entryKey).catch(() => {});
     },
     toggleFullscreen() {
@@ -160,12 +164,12 @@ export default {
         document.exitFullscreen && document.exitFullscreen();
       }
     },
-    switchProject(uuid) {
+    switchProject(uuid?: any) {
       this.$store.dispatch("project/switchProject", uuid);
     },
     onUserMenu({
       key: entryKeySecondary
-    }) {
+    }: any) {
       if (entryKeySecondary === "logout") {
         this.$store.dispatch("user/logout");
         this.$router.push("/login");
@@ -177,7 +181,8 @@ export default {
     }
   },
   PATH_BY_NAME
-};</script>
+});
+</script>
 
 <style lang="scss">
 .ism-layout {

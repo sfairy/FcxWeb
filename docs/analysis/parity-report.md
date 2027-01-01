@@ -22,7 +22,7 @@
 
 - 入口壳 `frontend/src/main.js`、全局路由、165 条路由与权限守卫：`routes.spec` 契约对齐。
 - 163 个组件模板 AST 校验：`tools/reverse/verify_template_parity.js` 通过（163/163）。
-- 语义化样式：`frontend/src/styles/app.css`、`vendor.css`、`pages/` 下 7 个未压缩孤立 chunk 样式归档（语义化命名）；148 个基线 CSS 文件规则级映射为 138 个已内联还原至对应 SFC `<style>` + 7 个归档至 `pages/` + 3 个全局（`app.css`/`vendor.css`/`theme-colors.css`）；`verify_css_parity.py --gate` 148/148 文件 0 drift / 0 unmapped。
+- 语义化样式：`frontend/src/styles/app.css`、`vendor.css` 承载全局样式；视图内联样式全部分离至 `frontend/src/styles/views/<domain>/<ViewName>.css`（129 个外部样式表，SFC 通过 `<style src="@/styles/views/...">` 引用，多块文件以 `/* @style-block: N */` 分隔）；`styles/pages/` 保留 20 个可复用/归档基础样式表（语义化命名）；148 个基线 CSS 文件规则级映射为 108 个视图外置样式文件（按块段匹配）+ 18 个组件 SFC 内联样式 + 20 个 `pages/` 样式 + 2 个全局（`app.css`/`vendor.css`）；`verify_css_parity.py --gate` 148/148 文件 0 drift / 0 unmapped。
 - 业务模块还原：
   - 流程、报表/Univer、视频、AI、权限、运维、配方、报警等 678 个业务模块注册定义（`node frontend/scripts/check-quality.js` 通过）。
   - `excelExportUtils.js` 使用 `xlsx` + `file-saver` 完成真实 Excel 导出。

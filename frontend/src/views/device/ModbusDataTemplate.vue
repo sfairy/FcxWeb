@@ -73,12 +73,14 @@
                   </a-card>
 </template>
 
-<script>import * as dateFormat from "@/utils/modules/DateFormat";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as dateFormat from "@/utils/modules/DateFormat";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "ModbusTcpDataTemplete",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -132,72 +134,72 @@ export default {
     deleteRecord: "delete"
   },
   filters: {
-    formatDate: function (itemValue) {
+    formatDate: function(this: any, itemValue?: any) {
       return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.GetTempleteList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.GetTempleteList();
     this._hasBeenActivated = true;
   },
-  created: function () {},
+  created: function(this: any) {},
   methods: {
-    onClose: function () {
+    onClose: function(this: any) {
       this.addVisible = false;
     },
-    GetTempleteList: function () {
+    GetTempleteList: function(this: any) {
       var componentInstance = this;
       this.dataSource = [];
-      dataTemplateApi.getSystemDataTemplete().then(function (response) {
+      dataTemplateApi.getSystemDataTemplete().then(function(this: any, response?: any) {
         if (componentInstance.refIconLoading = false, response.data.code == 200) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType == 5 && componentInstance.dataSource.push(response.data.list[numericValue]);
           componentInstance.addVisible = false;
         } else response.data.code == 2001 ? componentInstance.$message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && componentInstance.$message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
       });
     },
-    AddScript: function () {
+    AddScript: function(this: any) {
       var componentInstanceSecondary = this;
-      this.PlanForm.validateFields(function (currentValue) {
+      this.PlanForm.validateFields(function(this: any, currentValue?: any) {
         if (!currentValue) {
-          var templeteNameRecord = {
+          var templeteNameRecord: Record<string, any> = {
             TempleteName: componentInstanceSecondary.PlanForm.getFieldValue("TempleteName"),
             TempleteDes: componentInstanceSecondary.PlanForm.getFieldValue("TempleteDes"),
             TempleteType: 5
           };
-          dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function (responseSecondary) {
+          dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function(this: any, responseSecondary?: any) {
             responseSecondary.data.code == 2002 ? (componentInstanceSecondary.GetTempleteList(), componentInstanceSecondary.addVisible = false, componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("ISMDataTemplete.AddSuccess"), 3)) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("ISMDataTemplete.AddFailed"), 3);
           });
         }
       });
     },
-    EditScript: function () {
+    EditScript: function(this: any) {
       var componentInstanceTertiary = this;
-      this.PlanForm.validateFields(function (fieldValue) {
+      this.PlanForm.validateFields(function(this: any, fieldValue?: any) {
         if (!fieldValue) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
             Uuid: componentInstanceTertiary.EditUUid,
             data: {
               TempleteName: componentInstanceTertiary.PlanForm.getFieldValue("TempleteName"),
               TempleteDes: componentInstanceTertiary.PlanForm.getFieldValue("TempleteDes")
             }
           };
-          dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function (responseTertiary) {
+          dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 200 ? (componentInstanceTertiary.GetTempleteList(), componentInstanceTertiary.addVisible = false, componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("ISMDataTemplete.EditSuccess"), 3)) : componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("ISMDataTemplete.EditFailed"), 3);
           });
         }
       });
     },
-    GoToEdit: function (templeteUuidValue) {
+    GoToEdit: function(this: any, templeteUuidValue?: any) {
       var componentInstanceQuaternary = this;
       componentInstanceQuaternary.isCharge = false;
       this.isEdit = true;
       this.addVisible = true;
       componentInstanceQuaternary.EditUUid = templeteUuidValue.TempleteUuid;
       componentInstanceQuaternary.CodeContent = templeteUuidValue.TempleteContent;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceQuaternary.isCharge = true;
         componentInstanceQuaternary.PlanForm.setFieldsValue({
           TempleteName: templeteUuidValue.TempleteName,
@@ -205,22 +207,21 @@ export default {
         });
       }, 200);
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.GetTempleteList();
     },
-    deleteRecord: function (entryValue) {
+    deleteRecord: function(this: any, entryValue?: any) {
       var componentInstanceQuinary = this,
-        templeteUuidRecord = {
+        templeteUuidRecord: Record<string, any> = {
           TempleteUuid: entryValue
         };
-      dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function (responseQuaternary) {
+      dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 ? (componentInstanceQuinary.GetTempleteList(), componentInstanceQuinary.addVisible = false, componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("ISMDataTemplete.DelSuccess"), 3)) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("ISMDataTemplete.DelFailed"), 3);
       });
     }
   }
-};</script>
-<style>
-.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}.disabled,#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner .4s linear infinite;animation:nprogress-spinner .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.search{margin-bottom:54px}.fold{width:calc(100% - 216px);display:inline-block}.operator{margin-bottom:18px}@media screen and (max-width:900px){.fold{width:100%}}.editable-row-operations a{margin-right:8px}.ant-table-tbody>tr>td{padding:1px 1px}.ant-form-item{margin-bottom:5px}.ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}.ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}.ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}.DataType::-webkit-scrollbar{width:4px;height:4px}.DataType::-webkit-scrollbar-thumb{border-radius:10px;background-color:skyblue;background-image:-webkit-linear-gradient(45deg,rgba(255,255,255,.2) 25%,transparent 0,transparent 50%,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 75%,transparent 0,transparent)}.DataType::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 5px rgba(0,0,0,.2);box-shadow:inset 0 0 5px rgba(0,0,0,.2);background:#ededed;border-radius:10px}
-</style>
+});
+</script>
+<style src="@/styles/views/device/ModbusDataTemplate.css"></style>
 

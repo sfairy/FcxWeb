@@ -158,12 +158,14 @@
                                     </a-spin>
 </template>
 
-<script>import * as modbusApi from "@/api/services/ModbusApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as modbusApi from "@/api/services/ModbusApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "ModbusModelAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       error: "",
       COMList: [],
@@ -183,23 +185,23 @@ export default {
       fieldValue: 1
     };
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getConfigurationModel();
     this.getCommList();
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
   methods: {
-    getConfigurationModel: function () {
+    getConfigurationModel: function(this: any) {
       this.configurationModel = [];
       var componentInstance = this;
       displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.name = response.data.list[numericValue].name;
@@ -211,16 +213,16 @@ export default {
         }
       });
     },
-    GetDisplayPage: function (itemValue) {
-      var muidRecord = {
+    GetDisplayPage: function(this: any, itemValue?: any) {
+      var muidRecord: Record<string, any> = {
           muid: itemValue
         },
         componentInstanceSecondary = this;
-      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary) {
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function(this: any, responseSecondary?: any) {
         if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
           var layerValue = responseSecondary.data.layer;
           if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-            var resultRecordSecondary = {};
+            var resultRecordSecondary: any = {};
             resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
             resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
             resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
@@ -230,14 +232,14 @@ export default {
         }
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceTertiary = this;
       event.preventDefault();
       var componentInstanceQuaternary = this;
-      this.form.validateFields(function (currentValue) {
+      this.form.validateFields(function(this: any, currentValue?: any) {
         if (!currentValue) {
           componentInstanceTertiary.messageShowLoad = true;
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceTertiary.form.getFieldValue("name"),
             dec: componentInstanceTertiary.form.getFieldValue("dec"),
             type: 2,
@@ -257,23 +259,23 @@ export default {
             serialStopBits: componentInstanceTertiary.form.getFieldValue("SerialPortStopBit"),
             serialFlow: componentInstanceTertiary.form.getFieldValue("SerialPortFlow")
           };
-          modbusApi.modbusModelAdd(entityRecord).then(function (responseTertiary) {
+          modbusApi.modbusModelAdd(entityRecord).then(function(this: any, responseTertiary?: any) {
             componentInstanceQuaternary.messageShowLoad = false;
             responseTertiary.data.code == 2002 && (componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("dataModel.modelAddSuccess"), 3), componentInstanceQuaternary.$router.push("/DeviceModel/ModbusModel"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceQuaternary.messageShowLoad = false;
             componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/ModbusModel");
     },
-    getCommList: function () {
+    getCommList: function(this: any) {
       var componentInstanceQuinary = this;
       componentInstanceQuinary.messageShowLoad = true;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceQuinary.form.setFieldsValue({
           timeout: "1000",
           modbusConnectType: componentInstanceQuinary.modbusConnectType,
@@ -287,7 +289,7 @@ export default {
           SerialPortFlow: "None"
         });
       });
-      modbusApi.comlist().then(function (responseQuaternary) {
+      modbusApi.comlist().then(function(this: any, responseQuaternary?: any) {
         componentInstanceQuinary.COMList = responseQuaternary.data;
         componentInstanceQuinary.form.setFieldsValue({
           modbusConnectType: componentInstanceQuinary.modbusConnectType,
@@ -302,12 +304,11 @@ export default {
         componentInstanceQuinary.messageShowLoad = false;
       });
     },
-    handleSelectChange: function (fieldValue) {
+    handleSelectChange: function(this: any, fieldValue?: any) {
       this.modbusConnectType = fieldValue;
     }
   }
-};</script>
-<style>
-.ant-form-item[data-v-666c473b]{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/ModbusAdd.css"></style>
 

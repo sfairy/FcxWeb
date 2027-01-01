@@ -316,19 +316,21 @@
                                                                                                                             </div>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as alarmApi from "@/api/services/AlarmApi";
 import moment from "moment";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "CurrentAlarm",
   components: {},
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
     return {
       dataZ: [],
@@ -346,26 +348,26 @@ export default {
       json_fields_cn: {
         "名称": {
           field: "AlarmName",
-          callback: function (fieldValueSecondary) {
+          callback: function(this: any, fieldValueSecondary?: any) {
             return componentInstance.$t(fieldValueSecondary);
           }
         },
         "设备": "DeviceName",
         "告警显示": {
           field: "AlarmMessage",
-          callback: function (itemValue) {
+          callback: function(this: any, itemValue?: any) {
             return componentInstance.$t(itemValue);
           }
         },
         "告警时间": {
           field: "HappenTime",
-          callback: function (fieldValue) {
+          callback: function(this: any, fieldValue?: any) {
             return dateFormat.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "告警等级": {
           field: "alarmLevel",
-          callback: function (entryValue) {
+          callback: function(this: any, entryValue?: any) {
             return componentInstance.levelText(entryValue);
           }
         }
@@ -373,26 +375,26 @@ export default {
       json_fields_en: {
         AlarmName: {
           field: "AlarmName",
-          callback: function (dataValue) {
+          callback: function(this: any, dataValue?: any) {
             return componentInstance.$t(dataValue);
           }
         },
         DeviceName: "DeviceName",
         AlarmMessage: {
           field: "AlarmMessage",
-          callback: function (optionValue) {
+          callback: function(this: any, optionValue?: any) {
             return componentInstance.$t(optionValue);
           }
         },
         HappenTime: {
           field: "HappenTime",
-          callback: function (inputValue) {
+          callback: function(this: any, inputValue?: any) {
             return dateFormat.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         AlarmLevel: {
           field: "alarmLevel",
-          callback: function (resultValue) {
+          callback: function(this: any, resultValue?: any) {
             return componentInstance.levelText(resultValue);
           }
         }
@@ -425,15 +427,15 @@ export default {
     };
   },
   computed: {
-    canCreateMaintenanceOrder: function () {
-      return (this.$store.getters["account/roles"] || []).some(function (entryItem) {
+    canCreateMaintenanceOrder: function(this: any) {
+      return (this.$store.getters["account/roles"] || []).some(function(this: any, entryItem?: any) {
         return "Admin" === entryItem || "Operator" === entryItem || "Admin" === entryItem.id || "Operator" === entryItem.id;
       });
     },
-    zh: function () {
+    zh: function(this: any) {
       return "CN" === this.$i18n.locale;
     },
-    ui: function () {
+    ui: function(this: any) {
       var zhValue = this.zh;
       return {
         title: zhValue ? "实时告警工作台" : "Live Alarm Workbench",
@@ -505,7 +507,7 @@ export default {
         tipsFoot: zhValue ? "今日新增 6 条" : "6 new today"
       };
     },
-    statCards: function () {
+    statCards: function(this: any) {
       var levelCountsValue = this.levelCounts;
       return this.zh, [{
         lv: "4",
@@ -537,23 +539,23 @@ export default {
         foot: "".concat(this.ui.tipsFoot)
       }];
     },
-    levelCounts: function () {
-      var resultRecord = {
+    levelCounts: function(this: any) {
+      var resultRecord: Record<string, any> = {
         0: 0,
         1: 0,
         2: 0,
         3: 0,
         4: 0
       };
-      return this.dataSource.forEach(function (entryItemSecondary) {
+      return this.dataSource.forEach(function(this: any, entryItemSecondary?: any) {
         var numericValue = Number(entryItemSecondary.AlarmLevel);
         numericValue in resultRecord && resultRecord[numericValue]++;
       }), resultRecord;
     },
-    filteredAlarms: function () {
+    filteredAlarms: function(this: any) {
       var componentInstanceSecondary = this,
         normalizedText = (this.keyword || "").trim().toLowerCase();
-      return this.dataSource.filter(function (entryItemTertiary) {
+      return this.dataSource.filter(function(this: any, entryItemTertiary?: any) {
         var levelGroupValue = componentInstanceSecondary.levelGroup(entryItemTertiary.AlarmLevel),
           statusOfValue = componentInstanceSecondary.statusOf(entryItemTertiary);
         if (componentInstanceSecondary.levelFilter && levelGroupValue !== String(componentInstanceSecondary.levelFilter)) return false;
@@ -562,63 +564,63 @@ export default {
         return true;
       });
     },
-    pagedAlarms: function () {
+    pagedAlarms: function(this: any) {
       var computedValueSecondary = (this.page - 1) * this.pageSize;
       return this.filteredAlarms.slice(computedValueSecondary, computedValueSecondary + this.pageSize);
     },
-    rangeText: function () {
+    rangeText: function(this: any) {
       var itemCount = this.filteredAlarms.length;
       if (!itemCount) return "0 - 0 / 0";
       var combinedText = (this.page - 1) * this.pageSize + 1,
         minValue = Math.min(this.page * this.pageSize, itemCount);
       return "".concat(combinedText, "-").concat(minValue, " / ").concat(itemCount);
     },
-    updateTime: function () {
+    updateTime: function(this: any) {
       return dateFormat.formatDateTimeValue(new Date(this.nowTick), "hh:mm:ss");
     }
   },
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     var componentInstanceTertiary = this;
     this.getMonitorTree();
     this.GetDeviceModelDataList();
     "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
     this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
     this.QueryAlarmList();
-    this._tick = setInterval(function () {
+    this._tick = setInterval(function(this: any) {
       componentInstanceTertiary.nowTick = Date.now();
     }, 1000);
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.getMonitorTree();
     this._hasBeenActivated = true;
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this._tick && clearInterval(this._tick);
   },
   filters: {
-    formatDate: function (selectedValue) {
+    formatDate: function(this: any, selectedValue?: any) {
       return dateFormat.formatDateTimeValue(selectedValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
-  created: function () {},
+  created: function(this: any) {},
   watch: {
-    $i18n: function () {
+    $i18n: function(this: any) {
       "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
       this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
     },
-    filteredAlarms: function () {
+    filteredAlarms: function(this: any) {
       this.page > Math.max(1, Math.ceil(this.filteredAlarms.length / this.pageSize)) && (this.page = 1);
     }
   },
   methods: {
-    levelGroup: function (cellValue) {
+    levelGroup: function(this: any, cellValue?: any) {
       var numericValueSecondary = Number(cellValue);
       return numericValueSecondary >= 3 ? "4" : numericValueSecondary === 2 ? "3" : numericValueSecondary === 1 ? "2" : "1";
     },
-    levelInfo: function (rowValue) {
+    levelInfo: function(this: any, rowValue?: any) {
       var numericValueTertiary = Number(rowValue);
       return numericValueTertiary >= 4 ? {
         cls: "l4",
@@ -637,10 +639,10 @@ export default {
         text: this.$t("dataModel.alarm.Tips")
       };
     },
-    levelText: function (payloadValue) {
+    levelText: function(this: any, payloadValue?: any) {
       return this.levelInfo(payloadValue).text;
     },
-    tr: function (indexOfValue) {
+    tr: function(this: any, indexOfValue?: any) {
       if (!indexOfValue) return "";
       if ("string" == typeof indexOfValue && indexOfValue.indexOf(".") >= 0) {
         var $tValue = this.$t(indexOfValue);
@@ -648,19 +650,19 @@ export default {
       }
       return indexOfValue;
     },
-    alarmText: function (alarmNameValue) {
+    alarmText: function(this: any, alarmNameValue?: any) {
       return this.tr(alarmNameValue.AlarmName) || this.tr(alarmNameValue.AlarmMessage) || "-";
     },
-    ruleText: function (dataNameValue) {
+    ruleText: function(this: any, dataNameValue?: any) {
       return this.tr(dataNameValue.DataName) || this.tr(dataNameValue.AlarmName) || "-";
     },
-    currentValue: function (currentValueValue) {
+    currentValue: function(this: any, currentValueValue?: any) {
       return this.tr(currentValueValue.CurrentValue || currentValueValue.Value || currentValueValue.AlarmValue) || this.tr(currentValueValue.AlarmMessage) || "-";
     },
-    formatTime: function (fieldValueTertiary) {
+    formatTime: function(this: any, fieldValueTertiary?: any) {
       return fieldValueTertiary ? dateFormat.formatDateTimeValue(fieldValueTertiary, "hh:mm:ss") : "-";
     },
-    durationOf: function (fieldValueQuaternary) {
+    durationOf: function(this: any, fieldValueQuaternary?: any) {
       if (!fieldValueQuaternary) return "-";
       var resolvedValue = computedValue.a(fieldValueQuaternary);
       if (!resolvedValue.isValid()) return "-";
@@ -671,10 +673,10 @@ export default {
         computedValueTertiary = maxValue % 60;
       return this.zh ? floorValue + " 小时" + (computedValueTertiary ? " " + computedValueTertiary + " 分钟" : "") : floorValue + " h" + (computedValueTertiary ? " " + computedValueTertiary + " m" : "");
     },
-    timelineOf: function (happenTimeValue) {
+    timelineOf: function(this: any, happenTimeValue?: any) {
       if (!happenTimeValue) return [];
       var uiValue = this.ui,
-        itemList = [];
+        itemList: any[] = [];
       return itemList.push({
         cls: "warn",
         title: uiValue.tlTrigger,
@@ -697,37 +699,37 @@ export default {
         desc: uiValue.tlCurrent + this.durationOf(happenTimeValue.HappenTime)
       }), itemList;
     },
-    isCleared: function (clearTimeValue) {
+    isCleared: function(this: any, clearTimeValue?: any) {
       if (!clearTimeValue || !clearTimeValue.ClearTime) return false;
       var resolvedValueSecondary = computedValue.a(clearTimeValue.ClearTime);
       return !!resolvedValueSecondary.isValid() && resolvedValueSecondary.year() > 2007;
     },
-    statusOf: function (workOrderUuidValue) {
+    statusOf: function(this: any, workOrderUuidValue?: any) {
       return this.isCleared(workOrderUuidValue) ? "done" : workOrderUuidValue.work_order_uuid ? "2" : "1";
     },
-    statusText: function (fieldValueQuinary) {
+    statusText: function(this: any, fieldValueQuinary?: any) {
       var statusOfValueSecondary = this.statusOf(fieldValueQuinary);
       return "done" === statusOfValueSecondary ? this.ui.stRestored : "2" === statusOfValueSecondary ? this.ui.stProcessing : this.ui.stUnconfirmed;
     },
-    rowKey: function (deviceUuidValue, fieldValueSenary) {
+    rowKey: function(this: any, deviceUuidValue?: any, fieldValueSenary?: any) {
       return (deviceUuidValue.DeviceUuid || "") + "_" + (deviceUuidValue.DataUuid || "") + "_" + fieldValueSenary;
     },
-    selectAlarm: function (fieldValueSeptenary, fieldValueOctonary) {
+    selectAlarm: function(this: any, fieldValueSeptenary?: any, fieldValueOctonary?: any) {
       this.selectedAlarm = fieldValueSeptenary;
       this.selectedKey = this.rowKey(fieldValueSeptenary, fieldValueOctonary);
       this.detailVisible = true;
     },
-    clickStat: function (fieldValueNonary) {
+    clickStat: function(this: any, fieldValueNonary?: any) {
       this.levelFilter = this.levelFilter === fieldValueNonary ? void 0 : fieldValueNonary;
       this.page = 1;
     },
-    onPageChange: function (fieldValueDenary) {
+    onPageChange: function(this: any, fieldValueDenary?: any) {
       this.page = fieldValueDenary;
     },
-    onFilterChange: function () {
+    onFilterChange: function(this: any) {
       this.page = 1;
     },
-    resetFilters: function () {
+    resetFilters: function(this: any) {
       this.SelectDevice = [];
       this.SelectAlarmData = [];
       this.levelFilter = void 0;
@@ -737,14 +739,14 @@ export default {
       this.GetDeviceModelDataList();
       this.QueryAlarmList();
     },
-    quickClear: function (fieldValueAuxiliary, event) {
+    quickClear: function(this: any, fieldValueAuxiliary?: any, event?: any) {
       event.stopPropagation();
       this.ClearAlarm(fieldValueAuxiliary);
     },
-    ClearAlarm: function (deviceUuidValueSecondary) {
+    ClearAlarm: function(this: any, deviceUuidValueSecondary?: any) {
       var componentInstanceQuaternary = this;
       componentInstanceQuaternary.dataSource = [];
-      var entityRecord = {
+      var entityRecord: Record<string, any> = {
         type: 1,
         update: {
           duid: deviceUuidValueSecondary.DeviceUuid,
@@ -752,17 +754,17 @@ export default {
         }
       };
       this.messageShowLoad = true;
-      alarmApi.alarmOpt(entityRecord).then(function (response) {
+      alarmApi.alarmOpt(entityRecord).then(function(this: any, response?: any) {
         response.data.code == 0 ? (componentInstanceQuaternary.QueryAlarmList(), componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("alarm.current.ClearSuccess"), 3)) : componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("alarm.current.ClearFailed"), 3);
         componentInstanceQuaternary.messageShowLoad = false;
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceQuaternary.messageShowLoad = false;
         componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
       });
     },
-    ShieldAlarm: function (deviceUuidValueTertiary, fieldValueAlternate) {
+    ShieldAlarm: function(this: any, deviceUuidValueTertiary?: any, fieldValueAlternate?: any) {
       var componentInstanceQuinary = this,
-        entityRecordSecondary = {
+        entityRecordSecondary: Record<string, any> = {
           type: 2,
           update: {
             duid: deviceUuidValueTertiary.DeviceUuid,
@@ -771,15 +773,15 @@ export default {
           }
         };
       this.messageShowLoad = true;
-      alarmApi.alarmOpt(entityRecordSecondary).then(function (responseSecondary) {
+      alarmApi.alarmOpt(entityRecordSecondary).then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code == 0 ? (componentInstanceQuinary.QueryAlarmList(), componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("alarm.current.ShieldSuccess"), 3)) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("alarm.current.ShieldFailed"), 3);
         componentInstanceQuinary.messageShowLoad = false;
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     },
-    CreateMaintenanceRepair: function (iDValue) {
+    CreateMaintenanceRepair: function(this: any, iDValue?: any) {
       this.$router.push({
         path: "/Maintenance/MaintenanceRepair",
         query: {
@@ -790,14 +792,14 @@ export default {
         }
       });
     },
-    handleSearch: function (fieldValueBackup) {
+    handleSearch: function(this: any, fieldValueBackup?: any) {
       var componentInstanceSenary = this;
       this.valueData = fieldValueBackup;
-      fieldValueBackup ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (entryItemQuaternary) {
+      fieldValueBackup ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function(this: any, entryItemQuaternary?: any) {
         entryItemQuaternary.name.indexOf(fieldValueBackup) >= 0 && componentInstanceSenary.frontDataZ.push(entryItemQuaternary);
       }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
     },
-    handlePopupScroll: function (eventInfo) {
+    handlePopupScroll: function(this: any, eventInfo?: any) {
       var targetValue = eventInfo.target,
         computedValueQuaternary = targetValue.scrollHeight - targetValue.scrollTop,
         clientHeightValue = targetValue.clientHeight;
@@ -806,22 +808,22 @@ export default {
           this.scrollPage = this.scrollPage + 1;
           var scrollPageValue = this.scrollPage,
             computedValueQuinary = this.treePageSize * (scrollPageValue || 1),
-            itemListSecondary = [],
+            itemListSecondary: any[] = [],
             textValue = "";
           textValue = this.dataZ.length > computedValueQuinary ? computedValueQuinary : this.dataZ.length;
-          this.valueData ? this.allDataZ.forEach(function (entryItemQuinary, itemIndex) {
+          this.valueData ? this.allDataZ.forEach(function(this: any, entryItemQuinary?: any, itemIndex?: any) {
             itemIndex < textValue && itemListSecondary.push(entryItemQuinary);
-          }) : this.dataZ.forEach(function (entryItemSenary, itemIndexSecondary) {
+          }) : this.dataZ.forEach(function(this: any, entryItemSenary?: any, itemIndexSecondary?: any) {
             itemIndexSecondary < textValue && itemListSecondary.push(entryItemSenary);
           });
           this.frontDataZ = itemListSecondary;
         }
       }
     },
-    handleExport: function () {
+    handleExport: function(this: any) {
       var componentInstanceSeptenary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstanceSeptenary.isLoadExecl = true, componentInstanceSeptenary.loadExecl = componentInstanceSeptenary.$message.loading(componentInstanceSeptenary.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceSeptenary.dataSource, componentInstanceSeptenary.json_fields, componentInstanceSeptenary.exportName.replace(".xls", ""));
@@ -834,22 +836,22 @@ export default {
         }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+    filterOption: function(this: any, toLowerCaseValue?: any, componentOptionsValue?: any) {
       return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    SelectTreeDevice: function (fieldValueCached, fieldValueCandidate, fieldValueCaptured) {
+    SelectTreeDevice: function(this: any, fieldValueCached?: any, fieldValueCandidate?: any, fieldValueCaptured?: any) {
       this.GetDeviceModelDataList();
     },
-    GetDeviceModelDataList: function () {
+    GetDeviceModelDataList: function(this: any) {
       var componentInstanceOctonary = this;
       this.AlarmDataTree = [];
       componentInstanceOctonary.dataZ = [];
       componentInstanceOctonary.frontDataZ = [];
-      var selectDeviceRecord = {
+      var selectDeviceRecord: Record<string, any> = {
         SelectDevice: this.SelectDevice,
         getType: 1
       };
-      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseTertiary) {
+      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function(this: any, responseTertiary?: any) {
         if (responseTertiary.data.code == 0) {
           for (var numericValueQuaternary = 0; numericValueQuaternary < responseTertiary.data.list.length; numericValueQuaternary++) if (void 0 !== responseTertiary.data.list[numericValueQuaternary].DataList && null != responseTertiary.data.list[numericValueQuaternary].DataList) {
             for (var numericValueQuinary = 0; numericValueQuinary < responseTertiary.data.list[numericValueQuaternary].DataList.length; numericValueQuinary++) {
@@ -861,1054 +863,29 @@ export default {
         }
       });
     },
-    getMonitorTree: function () {
+    getMonitorTree: function(this: any) {
       var componentInstanceNonary = this;
       this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function (responseQuaternary) {
+      monitorApi.monitorTree().then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 0 && (componentInstanceNonary.deviceTreeData = responseQuaternary.data.list);
       });
     },
-    QueryAlarmList: function () {
+    QueryAlarmList: function(this: any) {
       var componentInstanceDenary = this,
-        deviceListRecord = {
+        deviceListRecord: Record<string, any> = {
           deviceList: this.SelectDevice,
           dataList: this.SelectAlarmData
         };
       this.messageShowLoad = true;
-      alarmApi.getCurrentAlarmList(deviceListRecord).then(function (responseQuinary) {
+      alarmApi.getCurrentAlarmList(deviceListRecord).then(function(this: any, responseQuinary?: any) {
         responseQuinary.data.code == 0 && (componentInstanceDenary.dataSource = responseQuinary.data.list || [], componentInstanceDenary.dataSource.length && !componentInstanceDenary.selectedAlarm && (componentInstanceDenary.selectedAlarm = componentInstanceDenary.dataSource[0], componentInstanceDenary.selectedKey = componentInstanceDenary.rowKey(componentInstanceDenary.dataSource[0], 0)), componentInstanceDenary.dataSource.length || (componentInstanceDenary.selectedAlarm = null));
         componentInstanceDenary.messageShowLoad = false;
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceDenary.messageShowLoad = false;
         componentInstanceDenary.$message.error(componentInstanceDenary.$t("loginPage.serverError"), 3);
       });
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-4647540c.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-  animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.operator {
-  margin-bottom: 18px;
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-.permission-block {
-  margin-bottom: 8px;
-}
-.permission-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-weight: 500;
-}
-.menu-permission-panel {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 320px;
-}
-.menu-operation-pane,
-.menu-tree-pane {
-  max-height: 470px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  background: #fff;
-}
-.menu-tree-pane {
-  padding: 8px 8px 8px 4px;
-  min-height: 310px;
-}
-.menu-operation-pane {
-  padding: 10px 12px;
-  max-height: none;
-}
-.menu-operation-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-size: 13px;
-  font-weight: 500;
-}
-.menu-operation-list {
-  display: block;
-}
-.menu-operation-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 160px) 1fr;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 16px;
-  min-height: 38px;
-  padding: 4px 0;
-}
-.menu-operation-name {
-  min-width: 0;
-  overflow: hidden;
-  color: #303133;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.menu-operation-group {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  min-width: 0;
-  -webkit-column-gap: 22px;
-  -moz-column-gap: 22px;
-  column-gap: 22px;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-.menu-operation-group .ant-checkbox-wrapper {
-  margin-left: 0;
-  line-height: 24px;
-  white-space: nowrap;
-}
-.device-permission-block {
-  height: 100%;
-  margin-bottom: 0;
-}
-.device-permission-tip {
-  margin-bottom: 8px;
-  color: #909399;
-  font-size: 12px;
-}
-.device-tree-pane {
-  height: 430px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  padding: 8px 8px 8px 4px;
-  background: #fff;
-}
-</style>
-<style>
-/* 反编译自原项目编译样式 chunk-15063817.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-ad09d550 0.4s linear infinite;
-  animation: nprogress-spinner-ad09d550 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-ad09d550 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-ad09d550 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.alarm-workbench {
-  --aw-primary: #13c2c2;
-  --aw-bg: #f0f2f5;
-  --aw-panel: #fff;
-  --aw-panel2: #fafbfd;
-  --aw-line: #e8ecf2;
-  --aw-line2: #eef1f6;
-  --aw-t1: #1d2739;
-  --aw-t2: #61708a;
-  --aw-t3: #9aa7bb;
-  --aw-ok: #16a34a;
-  --aw-warn: #f59e0b;
-  --aw-danger: #ef4444;
-}
-.aw-head {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: end;
-  -ms-flex-align: end;
-  align-items: flex-end;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.aw-title {
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -0.3px;
-  gap: 9px;
-  margin: 0;
-  color: var(--aw-t1);
-}
-.aw-title,
-.aw-live {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-}
-.aw-live {
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 650;
-  color: var(--aw-ok);
-  background: rgba(22, 163, 74, 0.1);
-  padding: 4px 9px;
-  border-radius: 20px;
-}
-.aw-live i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--aw-ok);
-  -webkit-animation: awPulse-ad09d550 1.8s infinite;
-  animation: awPulse-ad09d550 1.8s infinite;
-}
-@-webkit-keyframes awPulse-ad09d550 {
-  50% {
-    opacity: 0.35;
-  }
-}
-@keyframes awPulse-ad09d550 {
-  50% {
-    opacity: 0.35;
-  }
-}
-.aw-head-r {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 8px;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  color: var(--aw-t2);
-  font-size: 12px;
-}
-.aw-updated {
-  white-space: nowrap;
-}
-.aw-btn {
-  border-radius: 7px;
-  font-size: 12px;
-}
-.aw-btn-pri {
-  background: var(--aw-primary);
-  border-color: var(--aw-primary);
-  color: #fff;
-}
-.aw-btn-pri:hover {
-  -webkit-filter: brightness(1.08);
-  filter: brightness(1.08);
-  color: #fff;
-}
-.aw-btn-ok {
-  background: var(--aw-ok);
-  border-color: var(--aw-ok);
-  color: #fff !important;
-}
-.aw-btn-ok:hover {
-  -webkit-filter: brightness(1.08);
-  filter: brightness(1.08);
-  color: #fff !important;
-}
-.aw-btn-ok.ant-btn-disabled,
-.aw-btn-ok.aw-btn-done {
-  background: var(--aw-ok) !important;
-  border-color: var(--aw-ok) !important;
-  color: #fff !important;
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.aw-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 15px;
-}
-.aw-st {
-  background: var(--aw-panel);
-  border: 1px solid var(--aw-line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  -webkit-box-shadow: 0 1px 3px rgba(20, 40, 70, 0.05), 0 6px 20px rgba(20, 40, 70, 0.04);
-  box-shadow: 0 1px 3px rgba(20, 40, 70, 0.05), 0 6px 20px rgba(20, 40, 70, 0.04);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  -webkit-transition: 0.18s;
-  transition: 0.18s;
-}
-.aw-st .on,
-.aw-st:hover {
-  border-color: var(--aw-primary);
-  -webkit-transform: translateY(-2px);
-  transform: translateY(-2px);
-}
-.aw-st.on:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: var(--aw-primary);
-}
-.aw-st-h {
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-}
-.aw-st-h,
-.aw-st-l {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-}
-.aw-st-l {
-  font-size: 12px;
-  color: var(--aw-t2);
-  font-weight: 600;
-  gap: 7px;
-}
-.aw-st-l i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-}
-.aw-st-v {
-  font-size: 27px;
-  font-weight: 750;
-  margin: 8px 0 4px;
-  letter-spacing: -0.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--aw-t1);
-}
-.aw-st-v small {
-  font-weight: 500;
-  margin-left: 6px;
-}
-.aw-st-v small,
-.aw-st-f {
-  font-size: 11px;
-  color: var(--aw-t3);
-}
-.aw-st-f b {
-  font-weight: 700;
-}
-.aw-filter {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 8px;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.aw-main {
-  width: 100%;
-}
-.aw-card {
-  background: var(--aw-panel);
-  border: 1px solid var(--aw-line);
-  border-radius: 10px;
-  -webkit-box-shadow: 0 1px 3px rgba(20, 40, 70, 0.05), 0 6px 20px rgba(20, 40, 70, 0.04);
-  box-shadow: 0 1px 3px rgba(20, 40, 70, 0.05), 0 6px 20px rgba(20, 40, 70, 0.04);
-  overflow: hidden;
-}
-.aw-ch {
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  padding: 12px 15px;
-  border-bottom: 1px solid var(--aw-line);
-}
-.aw-ch,
-.aw-ch b {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-}
-.aw-ch b {
-  font-size: 13.5px;
-  font-weight: 700;
-  gap: 8px;
-  color: var(--aw-t1);
-}
-.aw-ch b span {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--aw-primary);
-  background: #e6fffb;
-  padding: 2px 7px;
-  border-radius: 10px;
-}
-.aw-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-.aw-table th {
-  text-align: left;
-  color: var(--aw-t3);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 10px 12px;
-  background: var(--aw-panel2);
-  border-bottom: 1px solid var(--aw-line);
-  white-space: nowrap;
-}
-.aw-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--aw-line2);
-  color: var(--aw-t2);
-  white-space: nowrap;
-}
-.aw-table tbody tr {
-  cursor: pointer;
-  -webkit-transition: 0.13s;
-  transition: 0.13s;
-}
-.aw-table tbody tr:hover {
-  background: var(--aw-panel2);
-}
-.aw-table tbody tr.sel {
-  background: #e6fffb;
-}
-.aw-table tbody tr.sel td:first-child {
-  -webkit-box-shadow: inset 3px 0 0 var(--aw-primary);
-  box-shadow: inset 3px 0 0 var(--aw-primary);
-}
-.aw-lv {
-  font-size: 10.5px;
-  font-weight: 750;
-  padding: 3px 7px;
-  border-radius: 5px;
-  display: inline-block;
-}
-.aw-lv.l4 {
-  background: rgba(239, 68, 68, 0.13);
-  color: var(--aw-danger);
-}
-.aw-lv.l3 {
-  background: rgba(245, 158, 11, 0.14);
-  color: #d97706;
-}
-.aw-lv.l2 {
-  background: #e6fffb;
-  color: var(--aw-primary);
-}
-.aw-lv.l1 {
-  background: rgba(107, 114, 128, 0.13);
-  color: var(--aw-t2);
-}
-.aw-ct {
-  color: var(--aw-t1);
-  font-weight: 600;
-  max-width: 260px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.aw-val {
-  font-family: Consolas, monospace;
-  color: var(--aw-danger);
-  font-weight: 650;
-}
-.aw-stt {
-  font-size: 11px;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 5px;
-  color: var(--aw-t2);
-}
-.aw-stt i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--aw-warn);
-}
-.aw-stt.done {
-  color: var(--aw-ok);
-}
-.aw-stt.done i {
-  background: var(--aw-ok);
-}
-.aw-empty-row {
-  text-align: center;
-  color: var(--aw-t3);
-  padding: 28px 12px !important;
-}
-.aw-pager {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  padding: 10px 15px;
-  font-size: 11.5px;
-  color: var(--aw-t3);
-}
-.aw-det-h {
-  position: relative;
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--aw-line);
-}
-.aw-det-close {
-  position: absolute;
-  right: 14px;
-  top: 14px;
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 8px;
-  background: #f2f5f9;
-  color: var(--aw-t2);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  cursor: pointer;
-  -webkit-transition: background 0.15s, color 0.15s;
-  transition: background 0.15s, color 0.15s;
-  outline: none;
-}
-.aw-det-close .anticon {
-  font-size: 13px;
-}
-.aw-det-close:hover {
-  background: #e6fffb;
-  color: var(--aw-primary);
-}
-.aw-det-t {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 9px;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  padding-right: 38px;
-}
-.aw-det-t h3 {
-  font-size: 15px;
-  font-weight: 750;
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  min-width: 180px;
-  line-height: 1.4;
-  margin: 0;
-  color: var(--aw-t1);
-}
-.aw-tag-s {
-  font-size: 10.5px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: rgba(245, 158, 11, 0.13);
-  color: #d97706;
-  font-weight: 700;
-}
-.aw-det-sub {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 14px;
-  font-size: 11.5px;
-  color: var(--aw-t3);
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
-.aw-det-body {
-  padding: 15px 16px;
-}
-.aw-sec {
-  margin-bottom: 17px;
-}
-.aw-sec-t {
-  font-size: 11px;
-  color: var(--aw-t3);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 10px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 7px;
-}
-.aw-sec-t em {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 10px;
-  color: #c0c8d4;
-}
-.aw-sec-t:before {
-  content: "";
-  width: 3px;
-  height: 11px;
-  background: var(--aw-primary);
-  border-radius: 2px;
-}
-.aw-dev {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 11px;
-  border: 1px solid var(--aw-line);
-  border-radius: 8px;
-  padding: 10px 11px;
-  background: var(--aw-panel2);
-}
-.aw-dev-ic {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: rgba(19, 194, 194, 0.1);
-  color: var(--aw-primary);
-  display: grid;
-  place-items: center;
-  -webkit-box-flex: 0;
-  -ms-flex: none;
-  flex: none;
-}
-.aw-dev-txt {
-  min-width: 0;
-}
-.aw-dev-n {
-  font-size: 12.5px;
-  font-weight: 700;
-  margin-bottom: 3px;
-  color: var(--aw-t1);
-}
-.aw-dev-m,
-.aw-dev-st {
-  font-size: 11px;
-  color: var(--aw-t3);
-}
-.aw-dev-st {
-  margin-left: auto;
-  text-align: right;
-}
-.aw-dev-st b {
-  display: block;
-  color: var(--aw-ok);
-  font-size: 12px;
-  margin-bottom: 2px;
-}
-.aw-kv {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px 12px;
-}
-.aw-kv div {
-  font-size: 11.5px;
-}
-.aw-kv span {
-  color: var(--aw-t3);
-  display: block;
-  margin-bottom: 3px;
-}
-.aw-kv b {
-  font-weight: 650;
-  color: var(--aw-t1);
-  font-variant-numeric: tabular-nums;
-}
-.aw-kv b.red {
-  color: var(--aw-danger);
-}
-.aw-chart {
-  height: 118px;
-  border: 1px solid var(--aw-line);
-  border-radius: 8px;
-  background: var(--aw-panel2);
-  padding: 8px 9px;
-}
-.aw-chart svg {
-  width: 100%;
-  height: 100%;
-}
-.aw-tl {
-  position: relative;
-  padding-left: 20px;
-}
-.aw-tl:before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 7px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--aw-line);
-}
-.aw-ti {
-  position: relative;
-  margin-bottom: 14px;
-}
-.aw-ti:last-child {
-  margin-bottom: 0;
-}
-.aw-ti:before {
-  content: "";
-  position: absolute;
-  left: -19px;
-  top: 3px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--aw-panel);
-  border: 2px solid var(--aw-t3);
-}
-.aw-ti.act:before {
-  background: var(--aw-primary);
-  border-color: var(--aw-primary);
-  -webkit-box-shadow: 0 0 0 3px #e6fffb;
-  box-shadow: 0 0 0 3px #e6fffb;
-}
-.aw-ti.warn:before {
-  border-color: var(--aw-danger);
-}
-.aw-ti b {
-  font-size: 11.5px;
-  font-weight: 650;
-  display: block;
-  margin-bottom: 3px;
-  color: var(--aw-t1);
-}
-.aw-ti span {
-  font-size: 11px;
-  color: var(--aw-t3);
-}
-.aw-det-foot {
-  border-top: 1px solid var(--aw-line);
-  padding: 12px 16px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 8px;
-}
-.aw-det-foot .aw-btn {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  font-size: 11.5px;
-}
-.aw-detail-pop {
-  --aw-primary: #13c2c2;
-  --aw-panel: #fff;
-  --aw-panel2: #fafbfd;
-  --aw-line: #e8ecf2;
-  --aw-line2: #eef1f6;
-  --aw-t1: #1d2739;
-  --aw-t2: #61708a;
-  --aw-t3: #9aa7bb;
-  --aw-ok: #16a34a;
-  --aw-warn: #f59e0b;
-  --aw-danger: #ef4444;
-  min-height: 100%;
-  background: #fff;
-}
-.aw-detail-pop .aw-det-foot {
-  position: sticky;
-  bottom: 0;
-  background: #fff;
-  z-index: 2;
-}
-@media (max-width: 1200px) {
-  .aw-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/RealTimeAlarm.css"></style>

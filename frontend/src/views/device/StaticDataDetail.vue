@@ -52,13 +52,15 @@
         </a-card>
 </template>
 
-<script>import * as monitorApi from "@/api/services/MonitorApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as staticDataApi from "@/api/services/StaticDataApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "StaticModelDetail",
-  data: function () {
+  data: function(this: any) {
     return {
       error: "",
       form: this.$form.createForm(this),
@@ -73,11 +75,11 @@ export default {
     Mtextarea: TextareaWithCountComponent
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.DataTypeList = [{
       name: this.$t("dataModel.static.DataTypeInt"),
       value: 1
@@ -94,18 +96,18 @@ export default {
     this.getSupportDevice();
   },
   methods: {
-    isSpec: function (itemValue) {
+    isSpec: function(this: any, itemValue?: any) {
       return /[~!@#$%^&*<>|'-]/gi.test(itemValue);
     },
-    isValidateTxtNonSpec: function (currentValue, charAtValue, fieldValue) {
+    isValidateTxtNonSpec: function(this: any, currentValue?: any, charAtValue?: any, fieldValue?: any) {
       if (null != charAtValue && "" !== charAtValue) {
         var charAtValueSecondary = charAtValue.charAt(0);
         this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : fieldValue();
       } else fieldValue();
     },
-    getSupportDevice: function () {
+    getSupportDevice: function(this: any) {
       var componentInstance = this;
-      monitorApi.supportDevice().then(function (response) {
+      monitorApi.supportDevice().then(function(this: any, response?: any) {
         for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
         componentInstance.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
@@ -113,13 +115,13 @@ export default {
         });
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceSecondary = this;
       event.preventDefault();
-      this.form.validateFields(function (entryValue) {
+      this.form.validateFields(function(this: any, entryValue?: any) {
         if (!entryValue) {
           componentInstanceSecondary.logging = true;
-          var nameRecord = {
+          var nameRecord: Record<string, any> = {
             Name: componentInstanceSecondary.form.getFieldValue("name"),
             DataDeviceType: parseInt(componentInstanceSecondary.form.getFieldValue("DataDeviceType")),
             DataType: parseInt(componentInstanceSecondary.form.getFieldValue("DataType")),
@@ -131,15 +133,14 @@ export default {
         }
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/SystemData");
     },
-    addResponse: function (responseSecondary) {
+    addResponse: function(this: any, responseSecondary?: any) {
       this.logging = false;
       responseSecondary.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     }
   }
-};</script>
-<style>
-.week-mode[data-v-b9c09c60]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-b9c09c60]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60],.ant-select-dropdown-menu[data-v-b9c09c60],.ant-select-tree[data-v-b9c09c60]{-ms-overflow-style:none}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-b9c09c60]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-b9c09c60]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-b9c09c60]{pointer-events:none}#nprogress .bar[data-v-b9c09c60]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-b9c09c60]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-b9c09c60]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-b9c09c60]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-b9c09c60 .4s linear infinite;animation:nprogress-spinner-b9c09c60 .4s linear infinite}.nprogress-custom-parent[data-v-b9c09c60]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-b9c09c60],.nprogress-custom-parent #nprogress .spinner[data-v-b9c09c60]{position:absolute}@-webkit-keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.textarea-wrapper[data-v-b9c09c60]{position:relative;display:block}.textarea-wrapper .m-textarea[data-v-b9c09c60]{padding:8px 12px;height:100%}.textarea-wrapper .m-count[data-v-b9c09c60]{color:#808080;background:#fff;position:absolute;font-size:12px;bottom:8px;right:12px}.ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}.ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}.ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}.ant-form-item{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/device/StaticDataDetail.css"></style>

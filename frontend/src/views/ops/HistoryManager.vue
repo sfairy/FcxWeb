@@ -167,10 +167,12 @@
                             </div>
 </template>
 
-<script>import * as systemApi from "@/api/services/SystemApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
-  data: function () {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as systemApi from "@/api/services/SystemApi";
+export default defineLooseComponent({
+  data: function(this: any) {
     return {
       messageShowLoad: false,
       DbType: "1",
@@ -208,17 +210,17 @@ export default {
     };
   },
   components: {},
-  mounted: function () {
+  mounted: function(this: any) {
     this.GetDbConfig();
   },
   methods: {
-    chargeDb: function (fieldValue) {
+    chargeDb: function(this: any, fieldValue?: any) {
       this.DbType = fieldValue;
     },
-    GetDbConfig: function () {
+    GetDbConfig: function(this: any) {
       var componentInstance = this;
       this.messageShowLoad = true;
-      systemApi.getSystemHistoryConfig({}).then(function (response) {
+      systemApi.getSystemHistoryConfig({}).then(function(this: any, response?: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
         componentInstance.DbType = response.data.result.HistoryRecordDbType;
@@ -244,13 +246,13 @@ export default {
         componentInstance.pg.PGDbName = response.data.result.PGDbName;
         componentInstance.pg.PGUser = response.data.result.PGUser;
         componentInstance.pg.PGPassWord = response.data.result.PGPassWord;
-      }).catch(function (itemValue) {
+      }).catch(function(this: any, itemValue?: any) {
         componentInstance.messageShowLoad = false;
       });
     },
-    SetDbConfig: function () {
+    SetDbConfig: function(this: any) {
       var componentInstanceSecondary = this,
-        historyRecordDbTypeRecord = {
+        historyRecordDbTypeRecord: Record<string, any> = {
           HistoryRecordDbType: componentInstanceSecondary.DbType,
           PartitionType: componentInstanceSecondary.PartitionType,
           OnceWriteHistoryCounts: componentInstanceSecondary.OnceWriteHistoryCounts,
@@ -277,15 +279,14 @@ export default {
           PGPassWord: componentInstanceSecondary.pg.PGPassWord
         };
       this.Configuring = true;
-      systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (responseSecondary) {
+      systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code == 0 ? componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("DbBack.ConfigureSuccess")) : -3 == responseSecondary.data.code ? componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("DbBack.DbConnectError")) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("DbBack.ConfigureFailed"));
-      }).finally(function (currentValue) {
+      }).finally(function(this: any) {
         componentInstanceSecondary.Configuring = false;
       });
     }
   },
   watch: {}
-};</script>
-<style>
-.week-mode[data-v-26e376cb]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-26e376cb]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-26e376cb]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-26e376cb]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-26e376cb]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-26e376cb],.ant-select-dropdown-menu[data-v-26e376cb],.ant-select-tree[data-v-26e376cb]{-ms-overflow-style:none}.ant-cascader-menu[data-v-26e376cb]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-26e376cb]::-webkit-scrollbar,.ant-select-tree[data-v-26e376cb]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-26e376cb]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-26e376cb]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-26e376cb]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-26e376cb]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-26e376cb]::-webkit-scrollbar-track,.ant-select-tree[data-v-26e376cb]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-26e376cb]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-26e376cb]::-webkit-scrollbar-button,.ant-select-tree[data-v-26e376cb]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-26e376cb]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-26e376cb]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-26e376cb]{pointer-events:none}#nprogress .bar[data-v-26e376cb]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-26e376cb]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-26e376cb]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-26e376cb]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-26e376cb .4s linear infinite;animation:nprogress-spinner-26e376cb .4s linear infinite}.nprogress-custom-parent[data-v-26e376cb]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-26e376cb],.nprogress-custom-parent #nprogress .spinner[data-v-26e376cb]{position:absolute}@-webkit-keyframes nprogress-spinner-26e376cb{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-26e376cb{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-26e376cb] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-26e376cb] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-26e376cb] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}[data-v-26e376cb] .ant-form-item{margin-bottom:5px}.page-header-index-wide[data-v-26e376cb]{padding:20px}.account-settings-info-main[data-v-26e376cb]{width:100%;display:-webkit-box;display:-ms-flexbox;display:flex;height:100%;overflow:auto}.account-settings-info-main.mobile[data-v-26e376cb]{display:block}.account-settings-info-main.mobile .account-settings-info-left[data-v-26e376cb]{border-right:unset;border-bottom:1px solid #e8e8e8;width:100%;height:50px;overflow-x:auto;overflow-y:scroll}.account-settings-info-main.mobile .account-settings-info-right[data-v-26e376cb]{padding:20px 40px}.account-settings-info-main .account-settings-info-left[data-v-26e376cb]{border-right:1px solid #e8e8e8;width:224px}.account-settings-info-main .account-settings-info-right[data-v-26e376cb]{-webkit-box-flex:1;-ms-flex:1 1;flex:1 1;padding:8px 40px}.account-settings-info-main .account-settings-info-right .account-settings-info-title[data-v-26e376cb]{color:rgba(0,0,0,.85);font-size:20px;font-weight:500;line-height:28px;margin-bottom:12px}.account-settings-info-main .account-settings-info-right .account-settings-info-view[data-v-26e376cb]{padding-top:12px}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/HistoryManager.css"></style>

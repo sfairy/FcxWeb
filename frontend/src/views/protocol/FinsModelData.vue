@@ -291,14 +291,16 @@
                                                                             </a-card>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as finsApi from "@/api/services/FinsApi";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var entityRecord = {
+var entityRecord: Record<string, any> = {
     name: "",
     area: "DM",
     emBank: 0,
@@ -321,7 +323,7 @@ var entityRecord = {
     RecordDataCharge: "",
     Description: ""
   },
-  nameRecord = {
+  nameRecord: Record<string, any> = {
     Name: "name",
     "Memory Area": "area",
     "EM Bank": "emBank",
@@ -348,7 +350,7 @@ var entityRecord = {
     "Model Type (Do Not Modify)": "modeltype",
     "Data ID (Do Not Modify, Leave Empty to Add)": "uuid"
   };
-export default {
+export default defineLooseComponent({
   name: "FinsModelData",
   authorize: {
     openNew: "add",
@@ -356,7 +358,7 @@ export default {
     remove: "delete",
     importPoints: "add"
   },
-  data: function () {
+  data: function(this: any) {
     return {
       tableRows: [],
       loading: false,
@@ -375,7 +377,7 @@ export default {
       areas: ["CIO", "DM", "WR", "HR", "AR", "EM"],
       emBanks: Array.from({
         length: 25
-      }, function (itemValue, itemIndex) {
+      }, function(this: any, itemValue?: any, itemIndex?: any) {
         return {
           value: itemIndex,
           label: "E".concat(itemIndex.toString(16).toUpperCase())
@@ -410,7 +412,7 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       return [{
         title: this.$t("fins.name"),
         dataIndex: "name"
@@ -442,15 +444,15 @@ export default {
       }];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.load();
   },
   methods: {
-    exportPoints: function () {
+    exportPoints: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               if (componentInstance.tableRows.length) {
@@ -459,9 +461,9 @@ export default {
               }
               return componentInstance.$message.warning(componentInstance.$t("fins.exportEmpty")), prevValue.abrupt("return");
             case 3:
-              return localValue = componentInstance.tableRows.map(function (entryItem) {
-                var resultRecord = {};
-                return Object.keys(nameRecord).forEach(function (entryItemSecondary) {
+              return localValue = componentInstance.tableRows.map(function(this: any, entryItem?: any) {
+                var resultRecord: any = {};
+                return Object.keys(nameRecord).forEach(function(this: any, entryItemSecondary?: any) {
                   var item2Value = nameRecord[entryItemSecondary];
                   resultRecord[entryItemSecondary] = "type" === item2Value ? componentInstance.types[entryItem.type] || entryItem.type : entryItem[item2Value];
                 }), resultRecord["Model Type (Do Not Modify)"] = 25, resultRecord;
@@ -473,7 +475,7 @@ export default {
         }, resolveValue);
       }))();
     },
-    importPoints: function (fileValue) {
+    importPoints: function(this: any, fileValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceSecondary = this,
         fileValueSecondary = fileValue.file,
         onProgressValue = fileValue.onProgress,
@@ -487,14 +489,14 @@ export default {
       formData.append("file", fileValueSecondary);
       this.importing = true;
       finsApi.importFinsData(this.$route.params.uid, formData, {
-        onUploadProgress: function (pagination) {
+        onUploadProgress: function(this: any, pagination?: any) {
           onProgressValue && pagination.total && onProgressValue({
             percent: Math.round(100 * pagination.loaded / pagination.total)
           }, fileValueSecondary);
         }
-      }).then(function () {
-        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(response) {
-          return regeneratorRuntime.a().wrap(function (iteratorState) {
+      }).then(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any, response?: any) {
+          return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
             for (;;) switch (iteratorState.prev = iteratorState.next) {
               case 0:
                 if (response.data && response.data.code === 0) {
@@ -512,45 +514,45 @@ export default {
             }
           }, resolveValueSecondary);
         }));
-        return function (currentValue) {
-          return resolvedValue.apply(this, arguments);
+        return function(this: any, currentValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+          return resolvedValue.apply(this, arguments as any);
         };
-      }()).catch(function (messageValue) {
+      }()).catch(function(this: any, messageValue?: any) {
         componentInstanceSecondary.$message.error(messageValue.message || componentInstanceSecondary.$t("fins.importFailed"));
         onErrorValue && onErrorValue(messageValue);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceSecondary.importing = false;
       });
     },
-    openNew: function () {
+    openNew: function(this: any) {
       this.open();
     },
-    openEdit: function (fieldValue) {
+    openEdit: function(this: any, fieldValue?: any) {
       this.open(fieldValue);
     },
-    integerOrDefault: function (trimValue, entryValue) {
+    integerOrDefault: function(this: any, trimValue?: any, entryValue?: any) {
       if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return entryValue;
       var numericValue = Number(trimValue);
       return Number.isInteger(numericValue) ? numericValue : entryValue;
     },
-    authName: function (dataValue) {
-      return this.$t({
+    authName: function(this: any, dataValue?: any) {
+      return this.$t(({
         ReadOnly: "fins.readOnly",
         ReadWrite: "fins.readWrite",
         WriteOnly: "fins.writeOnly"
-      }[dataValue] || dataValue);
+      } as Record<string, any>)[dataValue] || dataValue);
     },
-    formatAddress: function (recordData) {
+    formatAddress: function(this: any, recordData?: any) {
       var selectedValue = Number(recordData.emBank) || 0,
         selectedValueSecondary = "EM" === recordData.area ? "E".concat(selectedValue.toString(16).toUpperCase()) : recordData.area,
         selectedValueTertiary = "0" === recordData.type ? ".".concat(recordData.bit || 0) : "";
       return "".concat(selectedValueSecondary, ":").concat(recordData.address).concat(selectedValueTertiary);
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueSecondary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueSecondary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return componentInstanceTertiary.loading = true, iteratorStateSecondary.prev = 1, iteratorStateSecondary.next = 4, finsApi.getFinsDataList({
@@ -580,7 +582,7 @@ export default {
         }, resolveValueTertiary, null, [[1, 12, 16, 19]]);
       }))();
     },
-    open: function (recordValue) {
+    open: function(this: any, recordValue?: any) {
       this.editing = Boolean(recordValue);
       this.errors = {};
       this.recordStatus = recordValue && Number(recordValue.record) === 1 ? 1 : 0;
@@ -611,7 +613,7 @@ export default {
       });
       this.visible = true;
     },
-    changeDataType: function (optionValue) {
+    changeDataType: function(this: any, optionValue?: any) {
       if (this.numericTypes.includes(optionValue) || (this.$set(this.form, "conversionExpression", ""), this.$delete(this.errors, "conversionExpression")), this.stringTypes.includes(optionValue)) {
         var numericValueSecondary = Number(this.form.stringMaxLength);
         (!Number.isInteger(numericValueSecondary) || numericValueSecondary < 1 || numericValueSecondary > 250) && (numericValueSecondary = 16);
@@ -624,11 +626,11 @@ export default {
         this.$delete(this.errors, "wordCount");
       }
     },
-    close: function () {
+    close: function(this: any) {
       this.submitting || (this.visible = false);
     },
-    pointWordCount: function (recordItem) {
-      var resultRecordSecondary = {
+    pointWordCount: function(this: any, recordItem?: any) {
+      var resultRecordSecondary: Record<string, any> = {
         4: 2,
         7: 2,
         9: 2,
@@ -640,11 +642,11 @@ export default {
       };
       return resultRecordSecondary[recordItem.type] ? resultRecordSecondary[recordItem.type] : "16" === recordItem.type ? Math.max(recordItem.wordCount, recordItem.stringMaxLength) : "17" === recordItem.type ? Math.max(recordItem.wordCount, Math.ceil(recordItem.stringMaxLength / 2)) : 1;
     },
-    requiredNumber: function (trimValueSecondary) {
+    requiredNumber: function(this: any, trimValueSecondary?: any) {
       return null == trimValueSecondary || "string" == typeof trimValueSecondary && "" === trimValueSecondary.trim() ? NaN : Number(trimValueSecondary);
     },
-    validatePoint: function (recordInfo) {
-      var resultRecordTertiary = {};
+    validatePoint: function(this: any, recordInfo?: any) {
+      var resultRecordTertiary: any = {};
       (recordInfo.name ? toConsumableArray(recordInfo.name).length > 250 && (resultRecordTertiary.name = this.$t("fins.invalidPoint")) : resultRecordTertiary.name = this.$t("fins.required"), toConsumableArray(String(recordInfo.unit || "")).length > 250 && (resultRecordTertiary.unit = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.conversionExpression || "")).length > 250 && (resultRecordTertiary.conversionExpression = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.AlarmMessage || "")).length > 250 && (resultRecordTertiary.AlarmMessage = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.AlarmClearMessage || "")).length > 250 && (resultRecordTertiary.AlarmClearMessage = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.RecordDataCharge || "")).length > 250 && (resultRecordTertiary.RecordDataCharge = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.Description || "")).length > 250 && (resultRecordTertiary.Description = this.$t("fins.invalidPoint")), this.areas.includes(recordInfo.area) || (resultRecordTertiary.area = this.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.address) || recordInfo.address < 0 || recordInfo.address > 65535) && (resultRecordTertiary.address = this.$t("fins.invalidPoint")), "EM" === recordInfo.area && (!Number.isInteger(recordInfo.emBank) || recordInfo.emBank < 0 || recordInfo.emBank > 24) && (resultRecordTertiary.emBank = this.$t("fins.invalidPoint")), "0" === recordInfo.type && (!Number.isInteger(recordInfo.bit) || recordInfo.bit < 0 || recordInfo.bit > 15) && (resultRecordTertiary.bit = this.$t("fins.invalidPoint")), Object.prototype.hasOwnProperty.call(this.types, recordInfo.type) || (resultRecordTertiary.type = this.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordInfo.auth) || (resultRecordTertiary.auth = this.$t("fins.invalidPoint")), this.multiWordTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.wordOrder) && (resultRecordTertiary.wordOrder = this.$t("fins.invalidPoint")), this.byteTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.bytePosition) && (resultRecordTertiary.bytePosition = this.$t("fins.invalidPoint")), "1" !== recordInfo.type || [0, 1].includes(recordInfo.isHaveUnsigned) || (resultRecordTertiary.isHaveUnsigned = this.$t("fins.invalidPoint")), this.stringTypes.includes(recordInfo.type)) && ((!Number.isInteger(recordInfo.wordCount) || recordInfo.wordCount < 1 || recordInfo.wordCount > 65535) && (resultRecordTertiary.wordCount = this.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.stringMaxLength) || recordInfo.stringMaxLength < 1 || recordInfo.stringMaxLength > 250) && (resultRecordTertiary.stringMaxLength = this.$t("fins.invalidPoint")));
       var conversionExpressionValue = recordInfo.conversionExpression;
       if (conversionExpressionValue) {
@@ -659,7 +661,7 @@ export default {
       var pointWordCountValue = this.pointWordCount(recordInfo);
       return Number.isInteger(recordInfo.address) && (pointWordCountValue < 1 || pointWordCountValue > 65535 || recordInfo.address + pointWordCountValue > 65536) && (resultRecordTertiary.address = this.$t("fins.invalidPoint")), this.errors = resultRecordTertiary, Object.keys(resultRecordTertiary).length === 0;
     },
-    buildPayload: function () {
+    buildPayload: function(this: any) {
       var selectedValueSeptenary = this.recordStatus ? this.requiredNumber(this.form.RecordType) : 0;
       return {
         name: String(this.form.name || "").trim(),
@@ -688,11 +690,11 @@ export default {
         Description: String(this.form.Description || "")
       };
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueTertiary, currentValueQuaternary, currentValueQuinary, currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               if (!componentInstanceQuaternary.submitting) {
@@ -736,11 +738,11 @@ export default {
         }, resolveValueQuaternary, null, [[7, 22, 25, 28]]);
       }))();
     },
-    remove: function (inputValue) {
+    remove: function(this: any, inputValue?: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueSeptenary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+        var currentValueSeptenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
               return iteratorStateQuaternary.prev = 0, iteratorStateQuaternary.next = 3, finsApi.delFinsData({
@@ -768,23 +770,22 @@ export default {
         }, resolveValueQuinary, null, [[0, 12]]);
       }))();
     },
-    back: function () {
+    back: function(this: any) {
       this.$router.push("/DeviceModel/FinsModel");
     },
-    alarmCharge: function (resultValue) {
+    alarmCharge: function(this: any, resultValue?: any) {
       this.alarmStatus = Number(resultValue) === 1 ? 1 : 0;
       this.alarmStatus && (this.form.alarmLevel = 0);
       this.$delete(this.errors, "alarmLevel");
       this.$delete(this.errors, "AlarmMessage");
     },
-    recordCharge: function (cellValue) {
+    recordCharge: function(this: any, cellValue?: any) {
       this.recordStatus = Number(cellValue) === 1 ? 1 : 0;
       this.$delete(this.errors, "RecordType");
       this.$delete(this.errors, "recordInterval");
       this.$delete(this.errors, "RecordDataCharge");
     }
   }
-};</script>
-<style>
-.operator[data-v-e7365e20]{margin-bottom:16px}.full-width[data-v-e7365e20]{width:100%}.drawer-footer[data-v-e7365e20]{position:absolute;right:0;bottom:0;width:100%;padding:10px 16px;text-align:right;background:#fff;border-top:1px solid #e9e9e9;z-index:1}.footer-action[data-v-e7365e20]{margin-right:8px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/FinsModelData.css"></style>

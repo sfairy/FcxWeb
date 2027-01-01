@@ -141,7 +141,7 @@ function analyzeFile(file, errors) {
   const text = read(file);
   const ext = path.extname(file).toLowerCase();
   const isVue = ext === '.vue';
-  const isJs = ext === '.js';
+  const isJs = ext === '.ts';
   const isCfgJson = ext === '.json';
   const record = {
     path: rel,
@@ -407,8 +407,8 @@ function analyzeFile(file, errors) {
 const DOMAIN_REVIEW_LINES = [
   '## 分域职责与数据流分析',
   '',
-  '- **入口装配与路由**：`Main.js` 显式挂载 `App.vue`、Vuex `Store/Index.js`、Vue Router `Router/Index.js`、i18n 与权限/全屏指令；路由表由 `config/UiRoutes.json` 与 `Router/Index.js` 共同描述，按业务域懒加载 `views/<domain>/*.vue`，通过 `BasicLayout`/`BlankLayout` 承载。',
-  '- **认证与权限（views/auth、store/modules、api/User.js）**：登录页经 `api/services/AuthApi.js` 或 `api/User.js` 获取令牌，`Request.js` 统一写入 Cookie/Authorization，`authMode` 控制鉴权头；路由守卫与 `directives/Permission.js` 做菜单/按钮级权限校验。',
+  '- **入口装配与路由**：`Main.ts` 显式挂载 `App.vue`、Vuex `Store/Index.js`、Vue Router `Router/Index.ts`、i18n 与权限/全屏指令；路由表由 `config/UiRoutes.json` 与 `Router/Index.ts` 共同描述，按业务域懒加载 `views/<domain>/*.vue`，通过 `BasicLayout`/`BlankLayout` 承载。',
+  '- **认证与权限（views/auth、store/modules、api/User.ts）**：登录页经 `api/services/AuthApi.js` 或 `api/User.ts` 获取令牌，`Request.ts` 统一写入 Cookie/Authorization，`authMode` 控制鉴权头；路由守卫与 `directives/Permission.js` 做菜单/按钮级权限校验。',
   '- **设备域（views/device、components/device、api/services/CustomDataApi.js）**：`DataTemplate.vue` 作为自定义数据模板入口，`DataPush.vue`/`DeviceModel.vue`/`DeviceCustomData.vue` 等薄包装视图复用模板；`IsmDeviceConfig.vue`（3,064 行）承载设备配置树、点位映射与表单联动，是设备域最高复杂度节点；`Gb28181Device.vue` 负责国标设备管理入口。',
   '- **协议域（views/protocol、api/services/*ProtocolApi.js）**：按协议族分为 Modbus、BACnet、MQTT、OPC UA、IEC104、IEC61850、HJ212、CJT188、DLT645、FINS、SL651、SNMP、S7/EthernetIP/DataInterface 等建模页，均复用“列表 Model → 新增/编辑 Add/Data → 详情 Detail → NodeId 点位”的分层交互；`Gb28181DeviceManager.vue` 处理国标设备/通道/录像控制；大量 140–200 行 CRUD 服务存在模式重复，后续可抽象协议公共表单策略。',
   '- **运维域（views/ops、api/services/FlowApi.js、MaintenanceApi.js、RuntimeLogApi.js）**：`FlowManager.vue`（流程编排，原编号合成标识符 586 处）包含画布节点、属性面板、流程保存/调试状态机；`Maintenance*.vue` 由 `Maintenance.vue` 按路由模式复用（计划/报修/工单/档案）并以薄包装视图承接；`RuntimeJournal.vue`/`OperationJournal.vue` 负责运行日志与操作审计，`PluginManager.vue`/`TaskPlan.vue`/`IsmScripts.vue` 管理插件、任务计划与脚本。',
@@ -416,7 +416,7 @@ const DOMAIN_REVIEW_LINES = [
   '- **系统管理域（views/system、views/auth、api/services/SystemApi.js）**：用户、角色、项目、菜单、系统参数、系统数据与网络配置页面；`SystemParams.vue`/`RoleManager.vue`/`Project.vue` 以表单抽屉 + 表格 CRUD 为主，权限点与菜单配置联动。',
   '- **视频与 AI 域（views/video、views/ai、components/video/EasyPlayer.js）**：视频列表/分析/告警/分屏与 `VideoScreen.vue` 播放承载；`EasyPlayer.js` 承接播放器生命周期；`AiGenerate.vue`/`AiHelp.vue` 聚合 AI 模型配置、流式会话与模板生成，依赖 `AiApi.js` 长超时请求。',
   '- **共享层（components/common、layouts、directives、mixins、utils、store）**：`components/common/*` 提供通用编辑器/查询控件/图标/弹窗等基础件，`Registry.js` 统一注册；`layouts/*` 承担侧边菜单与面包屑；`utils/modules/*` 含日期/加密/公式/文件/导出等纯函数；`store/modules/*` 管理账号、权限、菜单与字典状态。',
-  '- **API 层（api/services/*、utils/Request.js）**：38 个服务模块按业务域划分，统一经 `Request.js` 的 axios 实例发送请求并处理响应结构/错误提示；`api/Index.js` 汇总导出。',
+  '- **API 层（api/services/*、utils/Request.ts）**：38 个服务模块按业务域划分，统一经 `Request.ts` 的 axios 实例发送请求并处理响应结构/错误提示；`api/Index.ts` 汇总导出。',
   '',
   '## 重点复杂文件人工复核',
   '',
@@ -449,16 +449,16 @@ function buildReport(files, summary, errors) {
   lines.push('');
   lines.push('```mermaid');
   lines.push('flowchart LR');
-  lines.push('  Entry[Main.js] --> App[App.vue]');
-  lines.push('  App --> Router[Router/Index.js]');
+  lines.push('  Entry[Main.ts] --> App[App.vue]');
+  lines.push('  App --> Router[Router/Index.ts]');
   lines.push('  Router --> Layout[BasicLayout / BlankLayout]');
   lines.push('  Router --> Views[views/* 业务页面]');
   lines.push('  Layout --> Store[Store 模块]');
   lines.push('  Views --> Components[components/*]');
-  lines.push('  Views --> Api[api/Index.js]');
+  lines.push('  Views --> Api[api/Index.ts]');
   lines.push('  Components --> Api');
   lines.push('  Api --> Services[api/services/*Api.js]');
-  lines.push('  Services --> Request[api/services/Request.js]');
+  lines.push('  Services --> Request[api/services/Request.ts]');
   lines.push('  Request --> Backend[Backend /routes]');
   lines.push('  Views --> Utils[utils/modules/*]');
   lines.push('```');
@@ -530,7 +530,7 @@ function main() {
   const summary = {
     totalFiles: files.length,
     vueFiles: files.filter((f) => f.ext === '.vue').length,
-    jsFiles: files.filter((f) => f.ext === '.js').length,
+    jsFiles: files.filter((f) => f.ext === '.ts').length,
     jsonFiles: files.filter((f) => f.ext === '.json').length,
     totalLines: files.reduce((a, f) => a + f.lines, 0),
     templateLines: files.reduce((a, f) => a + f.templateLines, 0),

@@ -52,13 +52,15 @@
         </a-card>
 </template>
 
-<script>import * as monitorApi from "@/api/services/MonitorApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as staticDataApi from "@/api/services/StaticDataApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "StaticModelAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       error: "",
       form: this.$form.createForm(this),
@@ -73,11 +75,11 @@ export default {
     Mtextarea: TextareaWithCountComponent
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.DataTypeList = [{
       name: this.$t("dataModel.static.DataTypeInt"),
       value: 1
@@ -94,9 +96,9 @@ export default {
     this.getSupportDevice();
   },
   methods: {
-    getSupportDevice: function () {
+    getSupportDevice: function(this: any) {
       var componentInstance = this;
-      monitorApi.supportDevice().then(function (response) {
+      monitorApi.supportDevice().then(function(this: any, response?: any) {
         for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
         componentInstance.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
@@ -104,13 +106,13 @@ export default {
         });
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceSecondary = this;
       event.preventDefault();
-      this.form.validateFields(function (itemValue) {
+      this.form.validateFields(function(this: any, itemValue?: any) {
         if (!itemValue) {
           componentInstanceSecondary.logging = true;
-          var nameRecord = {
+          var nameRecord: Record<string, any> = {
             Name: componentInstanceSecondary.form.getFieldValue("name"),
             DataDeviceType: parseInt(componentInstanceSecondary.form.getFieldValue("DataDeviceType")),
             DataType: parseInt(componentInstanceSecondary.form.getFieldValue("DataType")),
@@ -122,178 +124,14 @@ export default {
         }
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/SystemData");
     },
-    addResponse: function (responseSecondary) {
+    addResponse: function(this: any, responseSecondary?: any) {
       this.logging = false;
       responseSecondary.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : responseSecondary.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-e8e26c4a.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-b9c09c60 0.4s linear infinite;
-  animation: nprogress-spinner-b9c09c60 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-b9c09c60 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-b9c09c60 {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.textarea-wrapper {
-  position: relative;
-  display: block;
-}
-.textarea-wrapper .m-textarea {
-  padding: 8px 12px;
-  height: 100%;
-}
-.textarea-wrapper .m-count {
-  color: #808080;
-  background: #fff;
-  position: absolute;
-  font-size: 12px;
-  bottom: 8px;
-  right: 12px;
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-.ant-form-item {
-  margin-bottom: 5px;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/device/StaticDataAdd.css"></style>

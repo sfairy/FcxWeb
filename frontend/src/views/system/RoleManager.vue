@@ -117,15 +117,17 @@
                           </a-card>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
 import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as systemApi from "@/api/services/SystemApi";
 import * as monitorApi from "@/api/services/MonitorApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var itemList = [{
+var itemList: any[] = [{
     label: "account.settings.roleManager.menuLabels.dashboard",
     value: "/dashboard"
   }, {
@@ -355,7 +357,7 @@ var itemList = [{
       value: "/Journal/OperationJournal"
     }]
   }],
-  settingUserManagerRecord = {
+  settingUserManagerRecord: Record<string, any> = {
     "/Setting/UserManager": ["/Setting/UserAdd"],
     "/Reporting": ["/CustomReport", "/CustomReportDesigner", "/CustomReportPreview"],
     "/Reporting/DiyReportTemplete": ["/Reporting/ReportTempleteContent"],
@@ -379,20 +381,20 @@ var itemList = [{
     "/DeviceModel/VirtualDevice": ["/DeviceModel/VirtualDeviceData"],
     "/DeviceModel/SystemData": ["/DeviceModel/StaticDataAdd", "/DeviceModel/StaticDataDetail"]
   };
-function fromResult(itemValue) {
+function fromResult(this: any, itemValue?: any) {
   for (var valueSet = new Set(itemValue), flagValue = true; flagValue;) {
     flagValue = false;
-    Array.from(valueSet).forEach(function (entryItem) {
-      (settingUserManagerRecord[entryItem] || []).forEach(function (entryItemSecondary) {
+    Array.from(valueSet).forEach(function(this: any, entryItem?: any) {
+      (settingUserManagerRecord[entryItem] || []).forEach(function(this: any, entryItemSecondary?: any) {
         valueSet.has(entryItemSecondary) || (valueSet.add(entryItemSecondary), flagValue = true);
       });
     });
   }
   return Array.from(valueSet);
 }
-export default {
+export default defineLooseComponent({
   name: "RoleManager",
-  data: function () {
+  data: function(this: any) {
     return {
       pagination: {
         pageSize: 15,
@@ -455,25 +457,25 @@ export default {
       }]
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.loadMenuScope();
     this.GetRoleList();
   },
   methods: {
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.GetRoleList();
     },
-    loadMenuScope: function () {
+    loadMenuScope: function(this: any) {
       var componentInstance = this;
       componentInstance.menuScopeReady = false;
       componentInstance.fullMenuPermissions = itemList;
-      systemApi.projectMenuGetPool().then(function (response) {
+      systemApi.projectMenuGetPool().then(function(this: any, response?: any) {
         var selectedValue = response.data || {},
           localValue = itemList;
         if ((selectedValue.code == 0 || selectedValue.code == 200) && selectedValue.configured && Array.isArray(selectedValue.menus) && selectedValue.menus.length > 0) {
-          var resultRecord = {};
-          selectedValue.menus.forEach(function (entryItemTertiary) {
+          var resultRecord: any = {};
+          selectedValue.menus.forEach(function(this: any, entryItemTertiary?: any) {
             resultRecord[entryItemTertiary] = true;
           });
           localValue = componentInstance.filterPermissionsByWhitelist(itemList, resultRecord);
@@ -482,18 +484,18 @@ export default {
         componentInstance.allMenuPermissions = localValue;
         componentInstance.permissionLabelMap = componentInstance.buildPermissionLabelMap(localValue);
         componentInstance.permissionTree = componentInstance.buildPermissionTree(localValue);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstance.scopedMenuPermissions = itemList;
         componentInstance.allMenuPermissions = itemList;
         componentInstance.permissionTree = componentInstance.buildPermissionTree(itemList);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstance.menuScopeReady = true;
       });
     },
-    filterPermissionsByWhitelist: function (currentValue, entryValue) {
+    filterPermissionsByWhitelist: function(this: any, currentValue?: any, entryValue?: any) {
       var componentInstanceSecondary = this,
-        itemListSecondary = [];
-      return (currentValue || []).forEach(function (entryItemQuaternary) {
+        itemListSecondary: any[] = [];
+      return (currentValue || []).forEach(function(this: any, entryItemQuaternary?: any) {
         var selectedValueSecondary = entryItemQuaternary.children && entryItemQuaternary.children.length ? componentInstanceSecondary.filterPermissionsByWhitelist(entryItemQuaternary.children, entryValue) : [];
         if (entryValue[entryItemQuaternary.value] || selectedValueSecondary.length > 0) {
           var computedValue = extendsHelper({}, entryItemQuaternary);
@@ -502,56 +504,56 @@ export default {
         }
       }), itemListSecondary;
     },
-    buildPermissionTree: function (mapValue) {
+    buildPermissionTree: function(this: any, mapValue?: any) {
       var componentInstanceTertiary = this;
-      return mapValue.map(function (entryItemQuinary) {
+      return mapValue.map(function(this: any, entryItemQuinary?: any) {
         return extendsHelper(extendsHelper({}, entryItemQuinary), {}, {
           displayLabel: componentInstanceTertiary.$t(entryItemQuinary.label),
           children: entryItemQuinary.children ? componentInstanceTertiary.buildPermissionTree(entryItemQuinary.children) : void 0
         });
       });
     },
-    buildPermissionLabelMap: function (forEachValue) {
+    buildPermissionLabelMap: function(this: any, forEachValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceQuaternary = this,
         selectedValueTertiary = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-      return forEachValue.forEach(function (entryItemSenary) {
+      return forEachValue.forEach(function(this: any, entryItemSenary?: any) {
         selectedValueTertiary[entryItemSenary.value] = entryItemSenary.label;
         entryItemSenary.children && entryItemSenary.children.length > 0 && componentInstanceQuaternary.buildPermissionLabelMap(entryItemSenary.children, selectedValueTertiary);
       }), selectedValueTertiary;
     },
-    GetRoleList: function () {
+    GetRoleList: function(this: any) {
       var componentInstanceQuinary = this;
       componentInstanceQuinary.roleList = [];
       componentInstanceQuinary.messageShowLoad = true;
-      systemApi.systemRolesList().then(function (responseSecondary) {
+      systemApi.systemRolesList().then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code == 0 && (componentInstanceQuinary.roleList = responseSecondary.data.list);
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.refIconLoading = false;
       });
     },
-    getRoleColor: function (dataValue) {
-      return {
+    getRoleColor: function(this: any, dataValue?: any) {
+      return ({
         Admin: "red",
         Operator: "blue",
         User: "green"
-      }[dataValue] || "orange";
+      } as Record<string, any>)[dataValue] || "orange";
     },
-    showAddModal: function () {
+    showAddModal: function(this: any) {
       var componentInstanceSenary = this;
       this.isEdit = false;
       this.currentRole = {};
       this.roleModalVisible = true;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceSenary.roleForm.resetFields();
       });
     },
-    showEditModal: function (roleIdValue) {
+    showEditModal: function(this: any, roleIdValue?: any) {
       var componentInstanceSeptenary = this;
       this.isEdit = true;
       this.currentRole = extendsHelper({}, roleIdValue);
       this.roleModalVisible = true;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceSeptenary.roleForm.setFieldsValue({
           RoleId: roleIdValue.RoleId,
           RoleName: roleIdValue.RoleName,
@@ -559,39 +561,39 @@ export default {
         });
       });
     },
-    handleRoleSubmit: function () {
+    handleRoleSubmit: function(this: any) {
       var componentInstanceOctonary = this;
-      this.roleForm.validateFields(function (optionValue, itemIndex) {
+      this.roleForm.validateFields(function(this: any, optionValue?: any, itemIndex?: any) {
         if (!optionValue) {
           componentInstanceOctonary.submitLoading = true;
-          var roleIdRecord = {
+          var roleIdRecord: Record<string, any> = {
             RoleId: itemIndex.RoleId,
             RoleName: itemIndex.RoleName,
             Description: itemIndex.Description || ""
           };
-          (componentInstanceOctonary.isEdit ? systemApi.systemRoleEdit : systemApi.systemRoleAdd)(roleIdRecord).then(function (responseTertiary) {
+          (componentInstanceOctonary.isEdit ? systemApi.systemRoleEdit : systemApi.systemRoleAdd)(roleIdRecord).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 200 || responseTertiary.data.code == 0 ? (componentInstanceOctonary.$message.success(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editSuccess") : componentInstanceOctonary.$t("account.settings.roleManager.addSuccess")), componentInstanceOctonary.roleModalVisible = false, componentInstanceOctonary.GetRoleList()) : responseTertiary.data.code == 1009 ? componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("account.settings.roleManager.roleExist")) : componentInstanceOctonary.$message.error(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editFailed") : componentInstanceOctonary.$t("account.settings.roleManager.addFailed"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceOctonary.$message.error(componentInstanceOctonary.isEdit ? componentInstanceOctonary.$t("account.settings.roleManager.editFailed") : componentInstanceOctonary.$t("account.settings.roleManager.addFailed"));
-          }).finally(function () {
+          }).finally(function(this: any) {
             componentInstanceOctonary.submitLoading = false;
           });
         }
       });
     },
-    RoleDel: function (roleIdValueSecondary) {
+    RoleDel: function(this: any, roleIdValueSecondary?: any) {
       var componentInstanceNonary = this,
-        roleIdRecordSecondary = {
+        roleIdRecordSecondary: Record<string, any> = {
           RoleId: roleIdValueSecondary.RoleId
         };
       componentInstanceNonary.messageShowLoad = true;
-      systemApi.systemRoleDel(roleIdRecordSecondary).then(function (responseQuaternary) {
+      systemApi.systemRoleDel(roleIdRecordSecondary).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 || responseQuaternary.data.code == 0 ? componentInstanceNonary.GetRoleList() : responseQuaternary.data.code == 1011 ? componentInstanceNonary.$message.error(componentInstanceNonary.$t("account.settings.roleManager.roleUserBound")) : componentInstanceNonary.$message.error(componentInstanceNonary.$t("account.settings.roleManager.delFailed"));
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceNonary.messageShowLoad = false;
       });
     },
-    showPermissionModal: function (roleIdValueTertiary) {
+    showPermissionModal: function(this: any, roleIdValueTertiary?: any) {
       var componentInstanceDenary = this;
       componentInstanceDenary.currentRole = extendsHelper({}, roleIdValueTertiary);
       componentInstanceDenary.checkedKeys = [];
@@ -605,34 +607,34 @@ export default {
       componentInstanceDenary.permissionTree = componentInstanceDenary.buildPermissionTree(selectedValueQuaternary);
       systemApi.systemRolePermissions({
         RoleId: roleIdValueTertiary.RoleId
-      }).then(function (responseQuinary) {
-        responseQuinary.data.code == 0 && (componentInstanceDenary.checkedKeys = (responseQuinary.data.permissions || []).filter(function (entryItemSeptenary) {
+      }).then(function(this: any, responseQuinary?: any) {
+        responseQuinary.data.code == 0 && (componentInstanceDenary.checkedKeys = (responseQuinary.data.permissions || []).filter(function(this: any, entryItemSeptenary?: any) {
           return Object.prototype.hasOwnProperty.call(componentInstanceDenary.permissionLabelMap, entryItemSeptenary);
         }), componentInstanceDenary.operationPermissions = responseQuinary.data.operationPermissions || {}, componentInstanceDenary.ensureCheckedOperationPermissions(), componentInstanceDenary.selectedMenuKey = componentInstanceDenary.checkedKeys.length > 0 ? componentInstanceDenary.checkedKeys[0] : "");
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceDenary.$message.error(componentInstanceDenary.$t("account.settings.roleManager.loadPermissionFailed"));
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceDenary.permissionLoading = false;
       });
     },
-    handlePermissionSubmit: function () {
+    handlePermissionSubmit: function(this: any) {
       var componentInstanceAuxiliary = this;
       componentInstanceAuxiliary.submitLoading = true;
       componentInstanceAuxiliary.ensureCheckedOperationPermissions();
-      var roleIdRecordTertiary = {
+      var roleIdRecordTertiary: Record<string, any> = {
         RoleId: componentInstanceAuxiliary.currentRole.RoleId,
         Permissions: componentInstanceAuxiliary.getCheckedMenuRoutes(),
         OperationPermissions: componentInstanceAuxiliary.getCheckedOperationPermissions()
       };
-      systemApi.systemRoleUpdatePermissions(roleIdRecordTertiary).then(function (responseSenary) {
+      systemApi.systemRoleUpdatePermissions(roleIdRecordTertiary).then(function(this: any, responseSenary?: any) {
         responseSenary.data.code == 200 || responseSenary.data.code == 0 ? (componentInstanceAuxiliary.$message.success(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstanceAuxiliary.permissionModalVisible = false) : componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionFailed"));
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("account.settings.roleManager.updatePermissionFailed"));
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceAuxiliary.submitLoading = false;
       });
     },
-    showDevicePermissionModal: function (roleIdValueQuaternary) {
+    showDevicePermissionModal: function(this: any, roleIdValueQuaternary?: any) {
       this.currentRole = extendsHelper({}, roleIdValueQuaternary);
       this.checkedDeviceKeys = [];
       this.devicePermissionTree = [];
@@ -641,39 +643,39 @@ export default {
       var componentInstanceAlternate = this;
       Promise.all([systemApi.systemRolePermissions({
         RoleId: roleIdValueQuaternary.RoleId
-      }), monitorApi.monitorTree()]).then(function (inputValue) {
+      }), monitorApi.monitorTree()]).then(function(this: any, inputValue?: any) {
         var computedValueSecondary = slicedToArray(inputValue, 2),
           memberValue = computedValueSecondary[0],
           memberValueSecondary = computedValueSecondary[1];
         memberValue.data.code == 0 && (componentInstanceAlternate.checkedDeviceKeys = memberValue.data.devicePermissions || []);
         componentInstanceAlternate.devicePermissionTree = componentInstanceAlternate.normalizeDeviceTree(memberValueSecondary.data.list || []);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceAlternate.$message.error(componentInstanceAlternate.$t("account.settings.roleManager.loadPermissionFailed"));
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceAlternate.devicePermissionLoading = false;
       });
     },
-    handleDevicePermissionSubmit: function () {
+    handleDevicePermissionSubmit: function(this: any) {
       var componentInstanceBackup = this;
       componentInstanceBackup.devicePermissionSubmitLoading = true;
-      var roleIdRecordQuaternary = {
+      var roleIdRecordQuaternary: Record<string, any> = {
         RoleId: componentInstanceBackup.currentRole.RoleId,
         DevicePermissions: componentInstanceBackup.getCheckedDevicePermissions()
       };
-      systemApi.systemRoleUpdateDevicePermissions(roleIdRecordQuaternary).then(function (responseSeptenary) {
+      systemApi.systemRoleUpdateDevicePermissions(roleIdRecordQuaternary).then(function(this: any, responseSeptenary?: any) {
         responseSeptenary.data.code == 200 || responseSeptenary.data.code == 0 ? (componentInstanceBackup.$message.success(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstanceBackup.devicePermissionModalVisible = false) : componentInstanceBackup.$message.error(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionFailed"));
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceBackup.$message.error(componentInstanceBackup.$t("account.settings.roleManager.updatePermissionFailed"));
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceBackup.devicePermissionSubmitLoading = false;
       });
     },
-    handleDeviceCheck: function (resultValue) {
+    handleDeviceCheck: function(this: any, resultValue?: any) {
       this.checkedDeviceKeys = resultValue;
     },
-    normalizeDeviceTree: function (mapValueSecondary) {
+    normalizeDeviceTree: function(this: any, mapValueSecondary?: any) {
       var componentInstanceCached = this;
-      return Array.isArray(mapValueSecondary) ? mapValueSecondary.map(function (entryItemOctonary) {
+      return Array.isArray(mapValueSecondary) ? mapValueSecondary.map(function(this: any, entryItemOctonary?: any) {
         var normalizeDeviceTreeValue = componentInstanceCached.normalizeDeviceTree(entryItemOctonary.children || []),
           selectedValueQuinary = entryItemOctonary.value && entryItemOctonary.value.type === 1;
         return extendsHelper(extendsHelper({}, entryItemOctonary), {}, {
@@ -683,14 +685,14 @@ export default {
         });
       }) : [];
     },
-    getCheckedDevicePermissions: function () {
+    getCheckedDevicePermissions: function(this: any) {
       var componentInstanceCandidate = this;
-      return this.checkedDeviceKeys.filter(function (entryItemNonary) {
+      return this.checkedDeviceKeys.filter(function(this: any, entryItemNonary?: any) {
         return componentInstanceCandidate.findDeviceNode(componentInstanceCandidate.devicePermissionTree, entryItemNonary);
       });
     },
-    findDeviceNode: function (cellValue, rowValue) {
-      var currentValueSecondary,
+    findDeviceNode: function(this: any, cellValue?: any, rowValue?: any) {
+      var currentValueSecondary: any,
         computedValueTertiary = createForOfIteratorHelper(cellValue);
       try {
         for (computedValueTertiary.s(); !(currentValueSecondary = computedValueTertiary.n()).done;) {
@@ -698,27 +700,27 @@ export default {
           if (fieldValue.key === rowValue && fieldValue.value && fieldValue.value.type === 1) return true;
           if (fieldValue.children && this.findDeviceNode(fieldValue.children, rowValue)) return true;
         }
-      } catch (currentValueTertiary) {
+      } catch (currentValueTertiary: any) {
         computedValueTertiary.e(currentValueTertiary);
       } finally {
         computedValueTertiary.f();
       }
       return false;
     },
-    handleMenuSelect: function (lengthValue) {
+    handleMenuSelect: function(this: any, lengthValue?: any) {
       lengthValue && lengthValue.length > 0 && (this.selectedMenuKey = lengthValue[0]);
     },
-    handleMenuCheck: function (lengthValueSecondary, nodeValue) {
+    handleMenuCheck: function(this: any, lengthValueSecondary?: any, nodeValue?: any) {
       this.checkedKeys = lengthValueSecondary;
       nodeValue && nodeValue.node && nodeValue.node.eventKey ? this.selectedMenuKey = nodeValue.node.eventKey : !this.selectedMenuKey && lengthValueSecondary.length > 0 && (this.selectedMenuKey = lengthValueSecondary[0]);
       this.selectedMenuKey && -1 === lengthValueSecondary.indexOf(this.selectedMenuKey) && (this.selectedMenuKey = lengthValueSecondary.length > 0 ? lengthValueSecondary[0] : "");
       this.ensureCheckedOperationPermissions();
     },
-    getMenuOperations: function (payloadValue) {
+    getMenuOperations: function(this: any, payloadValue?: any) {
       return this.operationPermissions[payloadValue] || ["view"];
     },
-    getOperationOptions: function (fieldValueSecondary) {
-      var itemListTertiary = [{
+    getOperationOptions: function(this: any, fieldValueSecondary?: any) {
+      var itemListTertiary: any[] = [{
         label: this.$t("account.settings.roleManager.operationView"),
         value: "view"
       }, {
@@ -739,293 +741,44 @@ export default {
         value: "approve"
       })), itemListTertiary;
     },
-    getMenuLabel: function (fieldValueTertiary) {
+    getMenuLabel: function(this: any, fieldValueTertiary?: any) {
       var value11Value = this.permissionLabelMap[fieldValueTertiary];
       return value11Value ? this.$t(value11Value) : fieldValueTertiary;
     },
-    updateMenuOperations: function (fieldValueQuaternary, lengthValueTertiary) {
+    updateMenuOperations: function(this: any, fieldValueQuaternary?: any, lengthValueTertiary?: any) {
       var selectedValueSenary = lengthValueTertiary.length > 0 ? lengthValueTertiary : ["view"];
       this.operationPermissions = extendsHelper(extendsHelper({}, this.operationPermissions), {}, objectSpread({}, fieldValueQuaternary, selectedValueSenary));
     },
-    ensureCheckedOperationPermissions: function () {
+    ensureCheckedOperationPermissions: function(this: any) {
       var computedValueQuaternary = extendsHelper({}, this.operationPermissions);
-      this.checkedKeys.forEach(function (entryItemDenary) {
+      this.checkedKeys.forEach(function(this: any, entryItemDenary?: any) {
         computedValueQuaternary[entryItemDenary] && computedValueQuaternary[entryItemDenary].length !== 0 || (computedValueQuaternary[entryItemDenary] = ["view"]);
       });
       this.operationPermissions = computedValueQuaternary;
     },
-    getCheckedOperationPermissions: function () {
+    getCheckedOperationPermissions: function(this: any) {
       var componentInstanceCaptured = this,
-        resultRecordSecondary = {};
-      return this.checkedKeys.forEach(function (entryItemAuxiliary) {
+        resultRecordSecondary: Record<string, any> = {};
+      return this.checkedKeys.forEach(function(this: any, entryItemAuxiliary?: any) {
         resultRecordSecondary[entryItemAuxiliary] = componentInstanceCaptured.operationPermissions[entryItemAuxiliary] && componentInstanceCaptured.operationPermissions[entryItemAuxiliary].length > 0 ? componentInstanceCaptured.operationPermissions[entryItemAuxiliary] : ["view"];
-      }), fromResult(this.checkedKeys).forEach(function (entryItemAlternate) {
+      }), fromResult(this.checkedKeys).forEach(function(this: any, entryItemAlternate?: any) {
         if (!resultRecordSecondary[entryItemAlternate]) {
-          var findValue = Object.keys(settingUserManagerRecord).find(function (entryItemBackup) {
+          var findValue = Object.keys(settingUserManagerRecord).find(function(this: any, entryItemBackup?: any) {
             return -1 !== (settingUserManagerRecord[entryItemBackup] || []).indexOf(entryItemAlternate) && resultRecordSecondary[entryItemBackup];
           });
           resultRecordSecondary[entryItemAlternate] = findValue ? toConsumableArray(resultRecordSecondary[findValue]) : ["view"];
         }
       }), resultRecordSecondary;
     },
-    getCheckedMenuRoutes: function () {
+    getCheckedMenuRoutes: function(this: any) {
       return fromResult(this.checkedKeys);
     }
   },
   watch: {
-    "$i18n.locale": function () {
+    "$i18n.locale": function(this: any) {
       this.permissionTree = this.buildPermissionTree(this.allMenuPermissions);
     }
   }
-};</script>
-<style>
-/* 反编译自原项目编译样式 chunk-4647540c.css */
-.week-mode {
-  overflow: hidden;
-  -webkit-filter: invert(80%);
-  filter: invert(80%);
-}
-.beauty-scroll {
-  -ms-overflow-style: none;
-  position: relative;
-}
-.beauty-scroll::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.beauty-scroll::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.beauty-scroll::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu,
-.ant-select-dropdown-menu,
-.ant-select-tree {
-  -ms-overflow-style: none;
-}
-.ant-cascader-menu::-webkit-scrollbar,
-.ant-select-dropdown-menu::-webkit-scrollbar,
-.ant-select-tree::-webkit-scrollbar {
-  width: 3px;
-  height: 1px;
-}
-.ant-cascader-menu::-webkit-scrollbar-thumb,
-.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
-.ant-select-tree::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #13c2c2;
-}
-.ant-cascader-menu::-webkit-scrollbar-track,
-.ant-select-dropdown-menu::-webkit-scrollbar-track,
-.ant-select-tree::-webkit-scrollbar-track {
-  border-radius: 3px;
-  background: #87e8de;
-}
-.ant-cascader-menu::-webkit-scrollbar-button,
-.ant-select-dropdown-menu::-webkit-scrollbar-button,
-.ant-select-tree::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.split-right:not(:last-child) {
-  border-right: 1px solid rgba(98, 98, 98, 0.2);
-}
-.disabled {
-  cursor: not-allowed;
-  color: rgba(0, 0, 0, 0.25);
-  pointer-events: none;
-}
-#nprogress {
-  pointer-events: none;
-}
-#nprogress .bar {
-  background: #13c2c2;
-  position: fixed;
-  z-index: 1031;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-}
-#nprogress .peg {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
-  opacity: 1;
-  -webkit-transform: rotate(3deg) translateY(-4px);
-  transform: rotate(3deg) translateY(-4px);
-}
-#nprogress .spinner {
-  display: block;
-  position: fixed;
-  z-index: 1031;
-  top: 15px;
-  right: 15px;
-}
-#nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-top-color: #13c2c2;
-  border-left-color: #13c2c2;
-  border-radius: 50%;
-  -webkit-animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-  animation: nprogress-spinner-5fe1246f 0.4s linear infinite;
-}
-.nprogress-custom-parent {
-  overflow: hidden;
-  position: relative;
-}
-.nprogress-custom-parent #nprogress .bar,
-.nprogress-custom-parent #nprogress .spinner {
-  position: absolute;
-}
-@-webkit-keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-  }
-}
-@keyframes nprogress-spinner-5fe1246f {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-.operator {
-  margin-bottom: 18px;
-}
-.ant-table-thead > tr > th {
-  padding: 10px 10px;
-  overflow-wrap: break-word;
-}
-.ant-table-tbody > tr > td {
-  padding: 7px 5px;
-  overflow-wrap: break-word;
-}
-.ant-table-thead > tr > th {
-  color: #909399;
-  font-weight: 500;
-  text-align: left;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
-}
-.permission-block {
-  margin-bottom: 8px;
-}
-.permission-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-weight: 500;
-}
-.menu-permission-panel {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 320px;
-}
-.menu-operation-pane,
-.menu-tree-pane {
-  max-height: 470px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  background: #fff;
-}
-.menu-tree-pane {
-  padding: 8px 8px 8px 4px;
-  min-height: 310px;
-}
-.menu-operation-pane {
-  padding: 10px 12px;
-  max-height: none;
-}
-.menu-operation-title {
-  margin-bottom: 10px;
-  color: #606266;
-  font-size: 13px;
-  font-weight: 500;
-}
-.menu-operation-list {
-  display: block;
-}
-.menu-operation-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 160px) 1fr;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 16px;
-  min-height: 38px;
-  padding: 4px 0;
-}
-.menu-operation-name {
-  min-width: 0;
-  overflow: hidden;
-  color: #303133;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.menu-operation-group {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  min-width: 0;
-  -webkit-column-gap: 22px;
-  -moz-column-gap: 22px;
-  column-gap: 22px;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-.menu-operation-group .ant-checkbox-wrapper {
-  margin-left: 0;
-  line-height: 24px;
-  white-space: nowrap;
-}
-.device-permission-block {
-  height: 100%;
-  margin-bottom: 0;
-}
-.device-permission-tip {
-  margin-bottom: 8px;
-  color: #909399;
-  font-size: 12px;
-}
-.device-tree-pane {
-  height: 430px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  border: 1px solid #ebeef5;
-  border-radius: 4px;
-  padding: 8px 8px 8px 4px;
-  background: #fff;
-}
-</style>
+});
+</script>
+<style src="@/styles/views/system/RoleManager.css"></style>

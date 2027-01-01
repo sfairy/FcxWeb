@@ -180,17 +180,19 @@
                                             </div>
 </template>
 
-<script>import * as videoApi from "@/api/services/VideoApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as videoApi from "@/api/services/VideoApi";
 import * as systemApi from "@/api/services/SystemApi";
 import moment from "moment";
 import * as systemImageApi from "@/api/services/SystemImageApi";
 import * as routes from "@/constants/Routes";
 import * as webrtcStreamUtils from "@/utils/modules/WebrtcStreamUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "SystemVideoModel",
-  data: function () {
+  data: function(this: any) {
     return {
       videoServer: location.host,
       isMobile: false,
@@ -343,46 +345,46 @@ export default {
       required: true
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getSystemVideoList();
   },
   computed: {
-    gbPagination: function () {
+    gbPagination: function(this: any) {
       var componentInstance = this;
       return this.isMobile ? this.paginationPhone : Object.assign({}, this.pagination, {
         current: this.gbPage,
         pageSize: this.gbPageSize,
         total: this.gbTotal,
-        showTotal: function (itemValue) {
+        showTotal: function(this: any, itemValue?: any) {
           return "".concat(componentInstance.$t("SystemParams.GB28181Server.TotalChannels"), ": ").concat(itemValue);
         }
       });
     }
   },
   methods: {
-    formatDateTime: function (currentValue) {
+    formatDateTime: function(this: any, currentValue?: any) {
       var dateValue = new Date(currentValue),
         getFullYearValue = dateValue.getFullYear(),
-        combinedText = dateValue.getMonth() + 1;
+        combinedText: any = dateValue.getMonth() + 1;
       combinedText = combinedText < 10 ? "0" + combinedText : combinedText;
-      var getDateValue = dateValue.getDate();
+      var getDateValue: any = dateValue.getDate();
       getDateValue = getDateValue < 10 ? "0" + getDateValue : getDateValue;
-      var getHoursValue = dateValue.getHours();
+      var getHoursValue: any = dateValue.getHours();
       getHoursValue = getHoursValue < 10 ? "0" + getHoursValue : getHoursValue;
-      var getMinutesValue = dateValue.getMinutes();
+      var getMinutesValue: any = dateValue.getMinutes();
       getMinutesValue = getMinutesValue < 10 ? "0" + getMinutesValue : getMinutesValue;
-      var getSecondsValue = dateValue.getSeconds();
+      var getSecondsValue: any = dateValue.getSeconds();
       return getFullYearValue + "-" + combinedText + "-" + getDateValue + " " + getHoursValue + ":" + getMinutesValue + ":" + (getSecondsValue = getSecondsValue < 10 ? "0" + getSecondsValue : getSecondsValue);
     },
-    onChangeGroup: function (event) {
+    onChangeGroup: function(this: any, event?: any) {
       event.target.value == 1 ? this.getSystemVideoList() : event.target.value == 3 ? (this.gbPage = 1, this.getGB28281VideoList()) : event.target.value == 4 && this.getSystemLocalVideoList();
     },
-    AddVideoAction: function () {
+    AddVideoAction: function(this: any) {
       var componentInstanceSecondary = this,
         componentInstanceTertiary = this;
-      this.AddForm.validateFields(function (fieldValue) {
+      this.AddForm.validateFields(function(this: any, fieldValue?: any) {
         if (!fieldValue) {
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceSecondary.AddForm.getFieldValue("name"),
             ip: componentInstanceSecondary.AddForm.getFieldValue("ip"),
             port: parseInt(componentInstanceSecondary.AddForm.getFieldValue("port")),
@@ -390,19 +392,19 @@ export default {
             password: componentInstanceSecondary.AddForm.getFieldValue("password"),
             url: componentInstanceSecondary.AddForm.getFieldValue("RtspUrl")
           };
-          videoApi.addVideo(entityRecord).then(function (response) {
+          videoApi.addVideo(entityRecord).then(function(this: any, response?: any) {
             response.data.code == 0 ? (componentInstanceTertiary.getSystemVideoList(), componentInstanceTertiary.addVisible = false) : componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("alarm.trigger.AddFailed"));
           });
         }
       });
     },
-    getSystemVideoList: function () {
+    getSystemVideoList: function(this: any) {
       var componentInstanceQuaternary = this;
       componentInstanceQuaternary.videoList = [];
       componentInstanceQuaternary.messageShowLoad = true;
-      videoApi.getVideoList().then(function (responseSecondary) {
+      videoApi.getVideoList().then(function(this: any, responseSecondary?: any) {
         if (null != responseSecondary.data.list) {
-          for (var resultRecord = {}, numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
+          for (var resultRecord: any = {}, numericValue = 0; numericValue < responseSecondary.data.list.length; numericValue++) {
             resultRecord.key = responseSecondary.data.list[numericValue].Uuid;
             resultRecord.ip = responseSecondary.data.list[numericValue].Ip;
             resultRecord.Name = responseSecondary.data.list[numericValue].Name;
@@ -418,16 +420,16 @@ export default {
         componentInstanceQuaternary.messageShowLoad = false;
       });
     },
-    onGBSearch: function () {
+    onGBSearch: function(this: any) {
       this.gbPage = 1;
       this.getGB28281VideoList();
     },
-    onGBTableChange: function (pagination) {
+    onGBTableChange: function(this: any, pagination?: any) {
       this.gbPage = pagination && pagination.current ? pagination.current : 1;
       this.gbPageSize = pagination && pagination.pageSize ? pagination.pageSize : this.gbPageSize;
       this.getGB28281VideoList();
     },
-    getGB28281VideoList: function () {
+    getGB28281VideoList: function(this: any) {
       var componentInstanceQuinary = this;
       componentInstanceQuinary.messageShowLoad = true;
       componentInstanceQuinary.GBVideoList = [];
@@ -437,22 +439,22 @@ export default {
         channelKeyword: normalizedText,
         channelOffset: computedValueSecondary,
         channelLimit: componentInstanceQuinary.gbPageSize
-      }).then(function (responseTertiary) {
+      }).then(function(this: any, responseTertiary?: any) {
         var selectedValue = responseTertiary && void 0 !== responseTertiary.data ? responseTertiary.data : responseTertiary,
           selectedValueSecondary = selectedValue && selectedValue.result;
         if (selectedValue && selectedValue.code === 0 && selectedValueSecondary && Array.isArray(selectedValueSecondary.channels)) {
           componentInstanceQuinary.GB28181Server = "/gb28181";
-          var resultRecordSecondary = {},
-            resultRecordTertiary = {};
-          (selectedValueSecondary.devices || []).forEach(function (entryItem) {
+          var resultRecordSecondary: any = {},
+            resultRecordTertiary: Record<string, any> = {};
+          (selectedValueSecondary.devices || []).forEach(function(this: any, entryItem?: any) {
             resultRecordSecondary[entryItem.deviceId] = !!entryItem.online;
             resultRecordTertiary[entryItem.deviceId] = entryItem.name || entryItem.deviceId;
           });
           var channelsValue = selectedValueSecondary.channels;
           componentInstanceQuinary.gbTotal = selectedValueSecondary.channelPaged ? selectedValueSecondary.totalChannels || 0 : channelsValue.length;
           componentInstanceQuinary.gbPaged = !!selectedValueSecondary.channelPaged;
-          var itemList = [];
-          return channelsValue.forEach(function (entryItemSecondary, itemIndex) {
+          var itemList: any[] = [];
+          return channelsValue.forEach(function(this: any, entryItemSecondary?: any, itemIndex?: any) {
             var selectedValueTertiary = entryItemSecondary.parentId || entryItemSecondary.deviceId;
             itemList.push({
               TableVideoIndex: computedValueSecondary + itemIndex + 1,
@@ -468,22 +470,22 @@ export default {
           }), componentInstanceQuinary.GBVideoList = itemList, void (componentInstanceQuinary.messageShowLoad = false);
         }
         componentInstanceQuinary.getGB28281LegacyVideoList();
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceQuinary.getGB28281LegacyVideoList();
       });
     },
-    getGB28281LegacyVideoList: function () {
+    getGB28281LegacyVideoList: function(this: any) {
       var componentInstanceSenary = this;
-      videoApi.getGB28181VideoList().then(function (responseQuaternary) {
+      videoApi.getGB28181VideoList().then(function(this: any, responseQuaternary?: any) {
         var selectedValueQuaternary = responseQuaternary && void 0 !== responseQuaternary.data ? responseQuaternary.data : responseQuaternary;
         componentInstanceSenary.GB28181Server = selectedValueQuaternary && selectedValueQuaternary.GB28181Server || "/gb28181";
-        var itemListSecondary = [];
+        var itemListSecondary: any[] = [];
         try {
           itemListSecondary = "string" == typeof selectedValueQuaternary.data ? JSON.parse(selectedValueQuaternary.data) : selectedValueQuaternary.data || [];
-        } catch (localValue) {
+        } catch (localValue: any) {
           itemListSecondary = [];
         }
-        for (var itemListTertiary = [], numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < itemListSecondary.length; numericValueTertiary++) for (var numericValue3Value = itemListSecondary[numericValueTertiary], selectedValueQuinary = numericValue3Value.Channels || [], numericValueQuaternary = 0; numericValueQuaternary < selectedValueQuinary.length; numericValueQuaternary++) {
+        for (var itemListTertiary: any[] = [], numericValueSecondary = 0, numericValueTertiary = 0; numericValueTertiary < itemListSecondary.length; numericValueTertiary++) for (var numericValue3Value = itemListSecondary[numericValueTertiary], selectedValueQuinary = numericValue3Value.Channels || [], numericValueQuaternary = 0; numericValueQuaternary < selectedValueQuinary.length; numericValueQuaternary++) {
           numericValueSecondary++;
           var numericValue4Value = selectedValueQuinary[numericValueQuaternary];
           itemListTertiary.push({
@@ -502,7 +504,7 @@ export default {
           });
         }
         var normalizedTextSecondary = String(componentInstanceSenary.gbKeyword || "").trim().toLowerCase(),
-          selectedValueSenary = normalizedTextSecondary ? itemListTertiary.filter(function (entryItemTertiary) {
+          selectedValueSenary = normalizedTextSecondary ? itemListTertiary.filter(function(this: any, entryItemTertiary?: any) {
             return -1 !== String(entryItemTertiary.Name).toLowerCase().indexOf(normalizedTextSecondary) || -1 !== String(entryItemTertiary.DeviceID).toLowerCase().indexOf(normalizedTextSecondary) || -1 !== String(entryItemTertiary.ParentID).toLowerCase().indexOf(normalizedTextSecondary);
           }) : itemListTertiary;
         componentInstanceSenary.gbTotal = selectedValueSenary.length;
@@ -510,21 +512,21 @@ export default {
         var computedValueTertiary = (componentInstanceSenary.gbPage - 1) * componentInstanceSenary.gbPageSize;
         componentInstanceSenary.GBVideoList = selectedValueSenary.slice(computedValueTertiary, computedValueTertiary + componentInstanceSenary.gbPageSize);
         componentInstanceSenary.messageShowLoad = false;
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceSenary.GBVideoList = [];
         componentInstanceSenary.gbTotal = 0;
         componentInstanceSenary.messageShowLoad = false;
       });
     },
-    getSystemLocalVideoList: function () {
+    getSystemLocalVideoList: function(this: any) {
       var componentInstanceSeptenary = this;
       componentInstanceSeptenary.LocalVideoList = [];
-      systemImageApi.systemImageList().then(function (responseQuinary) {
+      systemImageApi.systemImageList().then(function(this: any, responseQuinary?: any) {
         if (null != responseQuinary.data.list) {
           componentInstanceSeptenary.imageList = [];
           componentInstanceSeptenary.model3DList = [];
           for (var numericValueQuinary = 0; numericValueQuinary < responseQuinary.data.list.length; numericValueQuinary++) {
-            var resultRecordQuaternary = {};
+            var resultRecordQuaternary: any = {};
             resultRecordQuaternary.imgurl = responseQuinary.data.list[numericValueQuinary].path;
             resultRecordQuaternary.name = responseQuinary.data.list[numericValueQuinary].name;
             resultRecordQuaternary.startAt = componentInstanceSeptenary.formatDateTime(responseQuinary.data.list[numericValueQuinary].UpdatedAt);
@@ -534,11 +536,11 @@ export default {
         }
       });
     },
-    showModal: function () {
+    showModal: function(this: any) {
       this.visible = true;
       this.radioValue === 3 && this.getGB28281VideoList();
     },
-    selectVideo: function (entryValue, dataValue, optionValue) {
+    selectVideo: function(this: any, entryValue?: any, dataValue?: any, optionValue?: any) {
       var textValue = "";
       textValue = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(this.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(this.GB28181Server, dataValue) : dataValue;
       this.$emit("onSelectVideo", {
@@ -550,22 +552,22 @@ export default {
       });
       this.visible = false;
     },
-    delVideo: function (inputValue) {
+    delVideo: function(this: any, inputValue?: any) {
       var componentInstanceOctonary = this,
-        uuidRecord = {
+        uuidRecord: Record<string, any> = {
           uuid: inputValue
         };
-      videoApi.delVideo(uuidRecord).then(function (responseSenary) {
+      videoApi.delVideo(uuidRecord).then(function(this: any, responseSenary?: any) {
         responseSenary.data.code == 0 ? (componentInstanceOctonary.getSystemVideoList(), componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("component.systemImageModel.delImageSuccess"))) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("component.systemImageModel.delImageFailed"));
       });
     },
-    handleCancel: function () {
+    handleCancel: function(this: any) {
       this.visible = false;
     },
-    resetUploadProgress: function () {
+    resetUploadProgress: function(this: any) {
       var componentInstanceNonary = this;
       this.uploadProgressTimer && clearTimeout(this.uploadProgressTimer);
-      this.uploadProgressTimer = setTimeout(function () {
+      this.uploadProgressTimer = setTimeout(function(this: any) {
         componentInstanceNonary.uploading = false;
         componentInstanceNonary.uploadPercent = 0;
         componentInstanceNonary.uploadStatus = "active";
@@ -573,32 +575,31 @@ export default {
         componentInstanceNonary.uploadProgressTimer = null;
       }, 800);
     },
-    updateUploadProgress: function (recordItem) {
+    updateUploadProgress: function(this: any, recordItem?: any) {
       this.uploadProgressTimer && (clearTimeout(this.uploadProgressTimer), this.uploadProgressTimer = null);
       this.uploadFileName = recordItem && recordItem.name ? recordItem.name : "";
       this.uploadPercent = Math.min(99, Math.floor(recordItem && recordItem.percent || 0));
       this.uploadStatus = "active";
     },
-    hasUploadingFile: function (fileListValue) {
-      return !(!fileListValue.fileList || !fileListValue.fileList.some(function (entryItemQuaternary) {
+    hasUploadingFile: function(this: any, fileListValue?: any) {
+      return !(!fileListValue.fileList || !fileListValue.fileList.some(function(this: any, entryItemQuaternary?: any) {
         return "uploading" === entryItemQuaternary.status;
       }));
     },
-    afterUpload: function (fileValue) {
+    afterUpload: function(this: any, fileValue?: any) {
       if ("uploading" === fileValue.file.status) return this.uploading = true, void this.updateUploadProgress(fileValue.file);
       var hasUploadingFileValue = this.hasUploadingFile(fileValue);
       (this.uploading = hasUploadingFileValue, "done" === fileValue.file.status) ? (this.uploadPercent = 100, fileValue.file.response.Code == 2002 ? (this.uploadStatus = "success", this.getSystemLocalVideoList(), this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : (this.uploadStatus = "exception", this.$message.error(this.$t("component.systemImageModel.uploadFailed"))), hasUploadingFileValue ? this.uploadStatus = "active" : this.resetUploadProgress()) : "error" === fileValue.file.status && (this.uploadStatus = "exception", this.$message.error(this.$t("component.systemImageModel.uploadFailed")), hasUploadingFileValue ? this.uploadStatus = "active" : this.resetUploadProgress());
     }
   },
-  created: function () {
+  created: function(this: any) {
     var componentInstanceDenary = this;
-    this.$EventBus.$on("cell-vuex", function (pStoreValue) {
+    this.$EventBus.$on("cell-vuex", function(this: any, pStoreValue?: any) {
       componentInstanceDenary.videoServer = pStoreValue.PStore.state.setting.videoServer;
       componentInstanceDenary.isMobile = pStoreValue.PStore.state.setting.isMobile;
     });
   }
-};</script>
-<style>
-.week-mode[data-v-db61107c]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-db61107c]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-db61107c]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-db61107c]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-db61107c]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-db61107c],.ant-select-dropdown-menu[data-v-db61107c],.ant-select-tree[data-v-db61107c]{-ms-overflow-style:none}.ant-cascader-menu[data-v-db61107c]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-db61107c]::-webkit-scrollbar,.ant-select-tree[data-v-db61107c]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-db61107c]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-db61107c]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-db61107c]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-db61107c]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-db61107c]::-webkit-scrollbar-track,.ant-select-tree[data-v-db61107c]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-db61107c]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-db61107c]::-webkit-scrollbar-button,.ant-select-tree[data-v-db61107c]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-db61107c]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-db61107c]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-db61107c]{pointer-events:none}#nprogress .bar[data-v-db61107c]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-db61107c]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-db61107c]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-db61107c]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-db61107c .4s linear infinite;animation:nprogress-spinner-db61107c .4s linear infinite}.nprogress-custom-parent[data-v-db61107c]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-db61107c],.nprogress-custom-parent #nprogress .spinner[data-v-db61107c]{position:absolute}@-webkit-keyframes nprogress-spinner-db61107c{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-db61107c{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-db61107c] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-db61107c] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-db61107c] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}.gb-video-toolbar[data-v-db61107c]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-bottom:10px}.upload-progress[data-v-db61107c]{margin-top:8px;max-width:360px}.upload-progress-name[data-v-db61107c]{margin-bottom:2px;color:#606266;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-</style>
+});
+</script>
+<style src="@/styles/views/device/Gb28181Device.css"></style>
 

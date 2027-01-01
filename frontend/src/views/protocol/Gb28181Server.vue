@@ -306,11 +306,13 @@
                                                 </a-card>
 </template>
 
-<script>import * as systemApi from "@/api/services/SystemApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as systemApi from "@/api/services/SystemApi";
+export default defineLooseComponent({
   name: "GB28181ServerConfig",
-  data: function () {
+  data: function(this: any) {
     return {
       messageShowLoad: false,
       labelCol: {
@@ -382,10 +384,10 @@ export default {
     };
   },
   computed: {
-    health: function () {
+    health: function(this: any) {
       return this.gbServerStatus && this.gbServerStatus.health || {};
     },
-    cascadeState: function () {
+    cascadeState: function(this: any) {
       var cascadeValue = this.health.cascade;
       if (!cascadeValue) return "-";
       var selectedValue = void 0 !== cascadeValue.enabled ? cascadeValue.enabled : cascadeValue.Enabled,
@@ -393,26 +395,26 @@ export default {
       return selectedValue ? selectedValueSecondary ? "OK" : "Registering" : "Disabled";
     }
   },
-  created: function () {
+  created: function(this: any) {
     var componentInstance = this;
     this.GetSystemGB28181Server();
     this.loadGB28181ServerStatus(true);
-    this.gbServerStatusTimer = setInterval(function () {
+    this.gbServerStatusTimer = setInterval(function(this: any) {
       return componentInstance.loadGB28181ServerStatus();
     }, 15000);
-    this.gbVisibilityHandler = function () {
+    this.gbVisibilityHandler = function(this: any) {
       "undefined" == typeof document || document.hidden || componentInstance.loadGB28181ServerStatus(true);
     };
     "undefined" != typeof document && document.addEventListener("visibilitychange", this.gbVisibilityHandler);
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.gbServerStatusTimer && (clearInterval(this.gbServerStatusTimer), this.gbServerStatusTimer = null);
     this.gbVisibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", this.gbVisibilityHandler), this.gbVisibilityHandler = null);
   },
   methods: {
-    loadGB28181ServerStatus: function (fieldValueSecondary) {
+    loadGB28181ServerStatus: function(this: any, fieldValueSecondary?: any) {
       var componentInstanceSecondary = this;
-      this.gbHealthLoading || !fieldValueSecondary && "undefined" != typeof document && document.hidden || (this.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response) {
+      this.gbHealthLoading || !fieldValueSecondary && "undefined" != typeof document && document.hidden || (this.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function(this: any, response?: any) {
         var selectedValueTertiary = response && void 0 !== response.data ? response.data : response;
         if (selectedValueTertiary && selectedValueTertiary.code === 0 && selectedValueTertiary.result) {
           var resultValue = selectedValueTertiary.result;
@@ -424,23 +426,23 @@ export default {
           };
           resultValue.running ? componentInstanceSecondary.gbServerStatus.lastError = "" : componentInstanceSecondary.loadGB28181LastError();
         }
-      }).catch(function () {}).then(function () {
+      }).catch(function(this: any) {}).then(function(this: any) {
         componentInstanceSecondary.gbHealthLoading = false;
       }));
     },
-    loadGB28181LastError: function () {
+    loadGB28181LastError: function(this: any) {
       var componentInstanceTertiary = this;
       systemApi.getGb28181ServerStatus({
         channelLimit: 1
-      }).then(function (responseSecondary) {
+      }).then(function(this: any, responseSecondary?: any) {
         var selectedValueQuaternary = responseSecondary && void 0 !== responseSecondary.data ? responseSecondary.data : responseSecondary;
         selectedValueQuaternary && selectedValueQuaternary.code === 0 && selectedValueQuaternary.result && (componentInstanceTertiary.gbServerStatus.lastError = selectedValueQuaternary.result.lastError || "");
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    GetSystemGB28181Server: function () {
+    GetSystemGB28181Server: function(this: any) {
       var componentInstanceQuaternary = this;
       this.messageShowLoad = true;
-      systemApi.getGb28181ServerData().then(function (responseTertiary) {
+      systemApi.getGb28181ServerData().then(function(this: any, responseTertiary?: any) {
         if (componentInstanceQuaternary.messageShowLoad = false, responseTertiary && responseTertiary.data && responseTertiary.data.code === 0 && responseTertiary.data.result) {
           var resultValueSecondary = responseTertiary.data.result,
             gb28181ServerValue = componentInstanceQuaternary.gb28181Server;
@@ -495,22 +497,22 @@ export default {
             catalogCycle: selectedValueQuinary.catalogCycle || 60
           };
         } else responseTertiary && responseTertiary.data && responseTertiary.data.result && componentInstanceQuaternary.$message.error(String(responseTertiary.data.result), 5);
-      }).catch(function (itemValue) {
+      }).catch(function(this: any, itemValue?: any) {
         componentInstanceQuaternary.messageShowLoad = false;
         componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
       });
     },
-    SaveSystemGB28181Server: function () {
+    SaveSystemGB28181Server: function(this: any) {
       var componentInstanceQuinary = this,
         gb28181ServerValue2 = componentInstanceQuinary.gb28181Server,
         cascadeValueSecondary = gb28181ServerValue2.cascade;
       if (cascadeValueSecondary.enable) {
-        var handleAction = function (currentValue, fieldValue) {
+        var handleAction = function(this: any, currentValue?: any, fieldValue?: any) {
           return new RegExp("^\\d{" + fieldValue + "}$").test(currentValue || "");
         };
         if (!(handleAction(cascadeValueSecondary.parentId, 20) && handleAction(cascadeValueSecondary.serverId, 20) && handleAction(cascadeValueSecondary.realm, 10) && cascadeValueSecondary.parentIp)) return void componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
       }
-      var enableRecord = {
+      var enableRecord: Record<string, any> = {
         enable: gb28181ServerValue2.enable,
         sipIp: gb28181ServerValue2.sipIp,
         sipPort: parseInt(gb28181ServerValue2.sipPort),
@@ -562,7 +564,7 @@ export default {
         }
       };
       this.messageShowLoad = true;
-      systemApi.saveGb28181ServerData(enableRecord).then(function (responseQuaternary) {
+      systemApi.saveGb28181ServerData(enableRecord).then(function(this: any, responseQuaternary?: any) {
         if (componentInstanceQuinary.messageShowLoad = false, responseQuaternary && responseQuaternary.data && responseQuaternary.data.code === 0) {
           componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
           componentInstanceQuinary.loadGB28181ServerStatus();
@@ -570,13 +572,12 @@ export default {
           var selectedValueSenary = responseQuaternary && responseQuaternary.data && responseQuaternary.data.result ? responseQuaternary.data.result : "";
           componentInstanceQuinary.$message.error(selectedValueSenary || componentInstanceQuinary.$t("NetWork.SystemNetwork.SaveFailed"), 5);
         }
-      }).catch(function (entryValue) {
+      }).catch(function(this: any, entryValue?: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     }
   }
-};</script>
-<style>
-.gb28181-form[data-v-88d6c7ca]{padding:20px 24px 8px;max-width:920px}.gb28181-form .ant-form-item[data-v-88d6c7ca]{margin-bottom:18px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/Gb28181Server.css"></style>

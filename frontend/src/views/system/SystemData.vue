@@ -350,13 +350,15 @@
                                                                                           </a-card>
 </template>
 
-<script>import * as staticDataApi from "@/api/services/StaticDataApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as staticDataApi from "@/api/services/StaticDataApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "StaticModel",
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
     return {
       pagination: {
@@ -390,11 +392,11 @@ export default {
           title: "dataModel.static.DataName"
         },
         dataIndex: "Name",
-        onFilter: function (toLowerCaseValue, nameValue) {
+        onFilter: function(this: any, toLowerCaseValue?: any, nameValue?: any) {
           return nameValue.Name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (itemValue) {
-          itemValue && setTimeout(function () {
+        onFilterDropdownVisibleChange: function(this: any, itemValue?: any) {
+          itemValue && setTimeout(function(this: any) {
             componentInstance.searchInput.focus();
           }, 0);
         }
@@ -470,38 +472,38 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getSupportDevice();
     this.dataSource = [];
     this.getModelList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.dataSource = [], this.getModelList());
     this._hasBeenActivated = true;
   },
-  created: function () {},
+  created: function(this: any) {},
   methods: {
-    handleSearch: function (currentValue, fieldValue, entryValue) {
+    handleSearch: function(this: any, currentValue?: any, fieldValue?: any, entryValue?: any) {
       fieldValue();
       this.searchText = currentValue[0];
       this.searchedColumn = entryValue;
     },
-    handleReset: function (dataValue) {
+    handleReset: function(this: any, dataValue?: any) {
       dataValue();
       this.searchText = "";
     },
-    recordCharge: function (optionValue) {
+    recordCharge: function(this: any, optionValue?: any) {
       this.recordStatus = parseInt(optionValue);
     },
-    chargeDataRecordType: function (inputValue) {
+    chargeDataRecordType: function(this: any, inputValue?: any) {
       this.DataRecordType = parseInt(inputValue);
     },
-    alarmCharge: function (resultValue) {
+    alarmCharge: function(this: any, resultValue?: any) {
       this.alarmStatus = parseInt(resultValue);
     },
-    getSupportDevice: function () {
+    getSupportDevice: function(this: any) {
       var componentInstanceSecondary = this;
-      monitorApi.supportDevice().then(function (response) {
+      monitorApi.supportDevice().then(function(this: any, response?: any) {
         for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstanceSecondary.supportDeviceList.push(response.data.list[numericValue]);
         componentInstanceSecondary.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
@@ -509,18 +511,18 @@ export default {
         });
       });
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.getModelList();
     },
-    getModelList: function () {
+    getModelList: function(this: any) {
       this.dataSource = [];
       var componentInstanceTertiary = this;
       this.messageShowLoad = true;
       staticDataApi.getStaticDataList({
         DisplayType: 1
-      }).then(function (responseSecondary) {
-        var resultRecord = {};
+      }).then(function(this: any, responseSecondary?: any) {
+        var resultRecord: any = {};
         if (componentInstanceTertiary.refIconLoading = false, componentInstanceTertiary.messageShowLoad = false, null != responseSecondary.data.list) {
           for (var numericValueSecondary = 0; numericValueSecondary < responseSecondary.data.list.length; numericValueSecondary++) {
             resultRecord.key = responseSecondary.data.list[numericValueSecondary].uuid;
@@ -545,26 +547,26 @@ export default {
         }
       });
     },
-    deleteRecord: function (selectedValue) {
-      var uuidRecord = {
+    deleteRecord: function(this: any, selectedValue?: any) {
+      var uuidRecord: Record<string, any> = {
           uuid: selectedValue
         },
         componentInstanceQuaternary = this;
-      staticDataApi.delStaticData(uuidRecord).then(function (responseTertiary) {
-        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function (entryItem) {
+      staticDataApi.delStaticData(uuidRecord).then(function(this: any, responseTertiary?: any) {
+        responseTertiary.data.code == 0 ? (componentInstanceQuaternary.dataSource = componentInstanceQuaternary.dataSource.filter(function(this: any, entryItem?: any) {
           return entryItem.key !== selectedValue;
-        }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function (entryItemSecondary) {
+        }), componentInstanceQuaternary.selectedRows = componentInstanceQuaternary.selectedRows.filter(function(this: any, entryItemSecondary?: any) {
           return entryItemSecondary.key !== selectedValue;
         })) : componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("dataModel.modelBand"));
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceQuinary = this;
       event.preventDefault();
-      this.form.validateFields(function (cellValue) {
+      this.form.validateFields(function(this: any, cellValue?: any) {
         if (!cellValue) {
           componentInstanceQuinary.logging = true;
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceQuinary.form.getFieldValue("name"),
             DataDeviceType: parseInt(componentInstanceQuinary.form.getFieldValue("DataDeviceType")),
             DataType: parseInt(componentInstanceQuinary.form.getFieldValue("DataType")),
@@ -578,14 +580,14 @@ export default {
         }
       });
     },
-    onEditSubmit: function (eventInfo) {
+    onEditSubmit: function(this: any, eventInfo?: any) {
       var componentInstanceSenary = this;
       eventInfo.preventDefault();
       var componentInstanceSeptenary = this;
-      this.editForm.validateFields(function (rowValue) {
+      this.editForm.validateFields(function(this: any, rowValue?: any) {
         if (!rowValue) {
           componentInstanceSenary.logging = true;
-          var entityRecordSecondary = {
+          var entityRecordSecondary: Record<string, any> = {
             name: componentInstanceSenary.editForm.getFieldValue("name"),
             DataDeviceType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataDeviceType")),
             DataType: parseInt(componentInstanceSenary.editForm.getFieldValue("DataType")),
@@ -594,25 +596,25 @@ export default {
             DataDescription: componentInstanceSenary.editForm.getFieldValue("description")
           };
           componentInstanceSenary.alarmStatus == 1 ? (entityRecordSecondary.dataAlarm = parseInt(componentInstanceSenary.editForm.getFieldValue("dataAlarm")), entityRecordSecondary.AlarmLevel = parseInt(componentInstanceSenary.editForm.getFieldValue("AlarmLevel")), entityRecordSecondary.dataRecord = 0, entityRecordSecondary.AlarmMessage = componentInstanceSenary.editForm.getFieldValue("AlarmMessage"), entityRecordSecondary.AlarmClearMessage = componentInstanceSenary.editForm.getFieldValue("AlarmClearMessage")) : componentInstanceSenary.recordStatus == 1 ? (entityRecordSecondary.dataAlarm = 0, entityRecordSecondary.dataRecord = parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecord")), entityRecordSecondary.RecordInterval = componentInstanceSenary.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordTime")) : 0, entityRecordSecondary.RecordType = componentInstanceSenary.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstanceSenary.editForm.getFieldValue("dataRecordType")) : 0, entityRecordSecondary.RecordDataCharge = componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue") ? componentInstanceSenary.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (entityRecordSecondary.dataRecord = 0, entityRecordSecondary.dataAlarm = 0);
-          var uuidRecordSecondary = {
+          var uuidRecordSecondary: Record<string, any> = {
             uuid: componentInstanceSeptenary.editUuid,
             Data: entityRecordSecondary
           };
-          staticDataApi.editStaticData(uuidRecordSecondary).then(function (responseQuaternary) {
+          staticDataApi.editStaticData(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
             componentInstanceSeptenary.logging = false;
             responseQuaternary.data.code == 0 ? (componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("dataModel.static.EditSuccess"), 2), componentInstanceSeptenary.getModelList(), componentInstanceSeptenary.editVisible = false) : responseQuaternary.data.code == 3001 ? componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.modelNameRepeat"), 2) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.static.EditFailed"), 2);
           });
         }
       });
     },
-    addResponse: function (responseQuinary) {
+    addResponse: function(this: any, responseQuinary?: any) {
       this.logging = false;
       responseQuinary.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.getModelList(), this.addVisible = false) : responseQuinary.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     },
-    handleMenuClick: function (recordItem) {
+    handleMenuClick: function(this: any, recordItem?: any) {
       "delete" === recordItem.key && this.remove();
     },
-    GoToEdit: function (recordData) {
+    GoToEdit: function(this: any, recordData?: any) {
       this.editVisible = true;
       this.editUuid = recordData.key;
       var componentInstanceOctonary = this;
@@ -620,7 +622,7 @@ export default {
       this.recordStatus = recordData.dataRecord;
       this.DataRecordType = recordData.RecordType ? recordData.RecordType : 0;
       this.$message.loading(this.$t("monitor.loading"), 0.2);
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceOctonary.textAreValue = recordData.DataDescription;
         componentInstanceOctonary.editForm.setFieldsValue({
           name: recordData.Name,
@@ -655,8 +657,7 @@ export default {
       }, 500);
     }
   }
-};</script>
-<style>
-.week-mode[data-v-b9c09c60]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-b9c09c60]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-b9c09c60]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60],.ant-select-dropdown-menu[data-v-b9c09c60],.ant-select-tree[data-v-b9c09c60]{-ms-overflow-style:none}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-track,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-b9c09c60]::-webkit-scrollbar-button,.ant-select-tree[data-v-b9c09c60]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-b9c09c60]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-b9c09c60]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-b9c09c60]{pointer-events:none}#nprogress .bar[data-v-b9c09c60]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-b9c09c60]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-b9c09c60]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-b9c09c60]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-b9c09c60 .4s linear infinite;animation:nprogress-spinner-b9c09c60 .4s linear infinite}.nprogress-custom-parent[data-v-b9c09c60]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-b9c09c60],.nprogress-custom-parent #nprogress .spinner[data-v-b9c09c60]{position:absolute}@-webkit-keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-b9c09c60{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.textarea-wrapper[data-v-b9c09c60]{position:relative;display:block}.textarea-wrapper .m-textarea[data-v-b9c09c60]{padding:8px 12px;height:100%}.textarea-wrapper .m-count[data-v-b9c09c60]{color:#808080;background:#fff;position:absolute;font-size:12px;bottom:8px;right:12px}.week-mode[data-v-b75bc788]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-b75bc788]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-b75bc788]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-b75bc788]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-b75bc788]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b75bc788],.ant-select-dropdown-menu[data-v-b75bc788],.ant-select-tree[data-v-b75bc788]{-ms-overflow-style:none}.ant-cascader-menu[data-v-b75bc788]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-b75bc788]::-webkit-scrollbar,.ant-select-tree[data-v-b75bc788]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-b75bc788]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-b75bc788]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-b75bc788]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-b75bc788]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-b75bc788]::-webkit-scrollbar-track,.ant-select-tree[data-v-b75bc788]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-b75bc788]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-b75bc788]::-webkit-scrollbar-button,.ant-select-tree[data-v-b75bc788]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-b75bc788]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-b75bc788]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-b75bc788]{pointer-events:none}#nprogress .bar[data-v-b75bc788]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-b75bc788]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-b75bc788]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-b75bc788]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-b75bc788 .4s linear infinite;animation:nprogress-spinner-b75bc788 .4s linear infinite}.nprogress-custom-parent[data-v-b75bc788]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-b75bc788],.nprogress-custom-parent #nprogress .spinner[data-v-b75bc788]{position:absolute}@-webkit-keyframes nprogress-spinner-b75bc788{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-b75bc788{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-b75bc788] .search{margin-bottom:54px}[data-v-b75bc788] .fold{width:calc(100% - 216px);display:inline-block}[data-v-b75bc788] .operator{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-b75bc788]{width:100%}}[data-v-b75bc788] .ant-form-item{margin-bottom:10px}[data-v-b75bc788] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-b75bc788] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-b75bc788] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/system/SystemData.css"></style>
 

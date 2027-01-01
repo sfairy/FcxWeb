@@ -4,8 +4,11 @@
   </div>
 </template>
 
-<script>// Luckysheet 在线表格容器：window.luckysheet 由 public/index.html 全局引入。
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+// Luckysheet 在线表格容器：window.luckysheet 由 public/index.html 全局引入。
+export default defineLooseComponent({
   name: "LuckysheetPanel",
   props: {
     sheetData: {
@@ -40,7 +43,7 @@ export default {
     if (window.luckysheet && window.luckysheet.destroy) {
       try {
         window.luckysheet.destroy();
-      } catch (caughtError) {/* ignore */}
+      } catch (caughtError: any) {/* ignore */}
     }
   },
   methods: {
@@ -70,7 +73,8 @@ export default {
       });
     }
   }
-};</script>
+});
+</script>
 <style scoped>
 .luckysheet-panel { width: 100%; position: relative; }
 .luckysheet-panel__sheet { position: relative; width: 100%; margin: 0 auto; }

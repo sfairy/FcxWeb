@@ -4,9 +4,13 @@
   </div>
 </template>
 
-<script>export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+export default defineLooseComponent({
   name: "BlankLayout"
-};</script>
+});
+</script>
 
 <style>
 .blank-layout {

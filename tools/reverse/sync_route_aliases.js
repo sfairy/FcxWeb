@@ -204,7 +204,7 @@ function main() {
 
   const ledger = {
     source: ['原项目/static/js/chunk-*.js.gz', 'docs/analysis/recovered-components.json',
-      'frontend/src/router/Index.js', 'frontend/src/views/*.vue'],
+      'frontend/src/router/Index.ts', 'frontend/src/views/*.vue'],
     rule: 'Route-path view files are canonical recovered SFCs or thin wrappers reusing them; no clones.',
     aliases: entries,
     componentWrappers,

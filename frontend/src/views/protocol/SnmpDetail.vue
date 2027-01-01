@@ -377,19 +377,21 @@
                                                                                                                         </a-card>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as routes from "@/constants/Routes";
 import * as uuidGenerator from "@/utils/modules/UuidGenerator";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-var itemList = [];
-export default {
+var itemList: any[] = [];
+export default defineLooseComponent({
   name: "SnmpModelImport",
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
-    return this.cacheData = itemList.map(function (entryItem) {
+    return this.cacheData = itemList.map(function(this: any, entryItem?: any) {
       return extendsHelper({}, entryItem);
     }), {
       pagination: {
@@ -429,11 +431,11 @@ export default {
         },
         width: "20%",
         dataIndex: "oidName",
-        onFilter: function (toLowerCaseValue, oidNameValue) {
+        onFilter: function(this: any, toLowerCaseValue?: any, oidNameValue?: any) {
           return oidNameValue.oidName.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (itemValue) {
-          itemValue && setTimeout(function () {
+        onFilterDropdownVisibleChange: function(this: any, itemValue?: any) {
+          itemValue && setTimeout(function(this: any) {
             componentInstance.searchInput.focus();
           }, 0);
         }
@@ -481,16 +483,16 @@ export default {
       value: 1
     };
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.refreshRouteData();
     this._hasBeenActivated = true;
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getConfigurationModel();
     this.refreshRouteData();
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
@@ -499,23 +501,23 @@ export default {
     DelMibs: "delete"
   },
   methods: {
-    refreshRouteData: function () {
+    refreshRouteData: function(this: any) {
       this.defaultTabKey = this.$route.params.tab;
       this.defaultTabKey == 1 ? this.getSingleModelDetail() : this.getAllMibs();
     },
-    beforeUpload: function () {
+    beforeUpload: function(this: any) {
       this.$message.loading({
         content: this.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
         duration: 0
       });
     },
-    getConfigurationModel: function () {
+    getConfigurationModel: function(this: any) {
       this.configurationModel = [];
       var componentInstanceSecondary = this;
       displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.name = response.data.list[numericValue].name;
@@ -527,16 +529,16 @@ export default {
         }
       });
     },
-    GetDisplayPage: function (currentValue) {
-      var muidRecord = {
+    GetDisplayPage: function(this: any, currentValue?: any) {
+      var muidRecord: Record<string, any> = {
           muid: currentValue
         },
         componentInstanceTertiary = this;
-      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary) {
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function(this: any, responseSecondary?: any) {
         if (componentInstanceTertiary.displayPageList = [], responseSecondary.data.code == 0) {
           var layerValue = responseSecondary.data.layer;
           if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-            var resultRecordSecondary = {};
+            var resultRecordSecondary: any = {};
             resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
             resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
             resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
@@ -546,26 +548,26 @@ export default {
         }
       });
     },
-    handleSearch: function (fieldValue, entryValue, dataValue) {
+    handleSearch: function(this: any, fieldValue?: any, entryValue?: any, dataValue?: any) {
       entryValue();
       this.searchText = fieldValue[0];
       this.searchedColumn = dataValue;
     },
-    handleReset: function (optionValue) {
+    handleReset: function(this: any, optionValue?: any) {
       optionValue();
       this.searchText = "";
     },
-    findDataTableSelectIndex: function (inputValue) {
+    findDataTableSelectIndex: function(this: any, inputValue?: any) {
       for (var numericValueTertiary = 0; numericValueTertiary < this.selectDataTableUuid.length; numericValueTertiary++) if (this.selectDataTableUuid[numericValueTertiary] == inputValue) return numericValueTertiary;
       return -1;
     },
-    onDataTableSelect: function (recordData, resultValue, selectedValue) {
+    onDataTableSelect: function(this: any, recordData?: any, resultValue?: any, selectedValue?: any) {
       if (resultValue) this.selectDataTableUuid.push(recordData.uuid);else {
         var findDataTableSelectIndexValue = this.findDataTableSelectIndex(recordData.uuid);
         -1 != findDataTableSelectIndexValue && this.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
       }
     },
-    onDataTableSelectAll: function (cellValue, lengthValue, lengthValueSecondary) {
+    onDataTableSelectAll: function(this: any, cellValue?: any, lengthValue?: any, lengthValueSecondary?: any) {
       if (cellValue) for (var numericValueQuaternary = 0; numericValueQuaternary < lengthValue.length; numericValueQuaternary++) {
         -1 == this.findDataTableSelectIndex(lengthValue[numericValueQuaternary].uuid) && this.selectDataTableUuid.push(lengthValue[numericValueQuaternary].uuid);
       } else for (var numericValueQuinary = 0; numericValueQuinary < lengthValueSecondary.length; numericValueQuinary++) {
@@ -573,21 +575,21 @@ export default {
         -1 != findDataTableSelectIndexValueSecondary && this.selectDataTableUuid.splice(findDataTableSelectIndexValueSecondary, 1);
       }
     },
-    onClose: function () {
+    onClose: function(this: any) {
       this.editVisible = false;
       this.messageShowLoad = false;
     },
-    getAllMibs: function () {
-      var muidRecordSecondary = {
+    getAllMibs: function(this: any) {
+      var muidRecordSecondary: Record<string, any> = {
         muid: this.$route.params.uid,
         type: 1
       };
       this.dataSource = [];
       var componentInstanceQuaternary = this;
       this.messageShowLoad = true;
-      snmpApi.snmpmodelgetmibs(muidRecordSecondary).then(function (responseTertiary) {
+      snmpApi.snmpmodelgetmibs(muidRecordSecondary).then(function(this: any, responseTertiary?: any) {
         if (componentInstanceQuaternary.messageShowLoad = false, responseTertiary.data.mibs.length > 0) {
-          for (var resultRecordTertiary = {}, numericValueSenary = 0; numericValueSenary < responseTertiary.data.mibs.length; numericValueSenary++) {
+          for (var resultRecordTertiary: any = {}, numericValueSenary = 0; numericValueSenary < responseTertiary.data.mibs.length; numericValueSenary++) {
             resultRecordTertiary.key = numericValueSenary.toString();
             resultRecordTertiary.oidName = responseTertiary.data.mibs[numericValueSenary].name;
             resultRecordTertiary.oidPath = responseTertiary.data.mibs[numericValueSenary].oid;
@@ -607,27 +609,27 @@ export default {
             componentInstanceQuaternary.dataSource.push(resultRecordTertiary);
             resultRecordTertiary = {};
           }
-          componentInstanceQuaternary.cacheData = componentInstanceQuaternary.dataSource.map(function (entryItemSecondary) {
+          componentInstanceQuaternary.cacheData = componentInstanceQuaternary.dataSource.map(function(this: any, entryItemSecondary?: any) {
             return extendsHelper({}, entryItemSecondary);
           });
         }
       });
     },
-    handleChange: function (rowValue, payloadValue, fieldValueSecondary) {
+    handleChange: function(this: any, rowValue?: any, payloadValue?: any, fieldValueSecondary?: any) {
       var computedValue = toConsumableArray(this.dataSource),
-        memberValue = computedValue.filter(function (entryItemTertiary) {
+        memberValue = computedValue.filter(function(this: any, entryItemTertiary?: any) {
           return payloadValue === entryItemTertiary.key;
         })[0];
       memberValue && (memberValue[fieldValueSecondary] = rowValue, this.dataSource = computedValue);
     },
-    selectChange: function (fieldValueTertiary, fieldValueQuaternary, fieldValueQuinary) {
+    selectChange: function(this: any, fieldValueTertiary?: any, fieldValueQuaternary?: any, fieldValueQuinary?: any) {
       var computedValueSecondary = toConsumableArray(this.dataSource),
-        memberValueSecondary = computedValueSecondary.filter(function (entryItemQuaternary) {
+        memberValueSecondary = computedValueSecondary.filter(function(this: any, entryItemQuaternary?: any) {
           return fieldValueQuaternary === entryItemQuaternary.key;
         })[0];
       memberValueSecondary && (memberValueSecondary[fieldValueQuinary] = fieldValueTertiary, this.dataSource = computedValueSecondary);
     },
-    edit: function (recordItem) {
+    edit: function(this: any, recordItem?: any) {
       var componentInstanceQuinary = this;
       this.messageShowLoad = true;
       this.editingKey = recordItem.uuid;
@@ -636,7 +638,7 @@ export default {
       this.ShowRegisterLoading = true;
       this.DataRecordType = recordItem.RecordType ? recordItem.RecordType : 0;
       recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceQuinary.EditForm.setFieldsValue({
           name: recordItem.oidName,
           oid: recordItem.oidPath,
@@ -666,12 +668,12 @@ export default {
       }, 500);
       this.editVisible = true;
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceSenary = this;
-      this.EditForm.validateFields(function (fieldValueSenary) {
+      this.EditForm.validateFields(function(this: any, fieldValueSenary?: any) {
         if (!fieldValueSenary) {
           componentInstanceSenary.messageShowLoad = true;
-          var muidRecordTertiary = {
+          var muidRecordTertiary: Record<string, any> = {
               muid: componentInstanceSenary.$route.params.uid,
               uuid: componentInstanceSenary.editingKey,
               editData: {
@@ -692,10 +694,10 @@ export default {
               }
             },
             localValue = componentInstanceSenary;
-          snmpApi.modelDataEdit(muidRecordTertiary).then(function (responseQuaternary) {
+          snmpApi.modelDataEdit(muidRecordTertiary).then(function(this: any, responseQuaternary?: any) {
             if (responseQuaternary.data.code == 0) {
               var computedValueTertiary = toConsumableArray(localValue.dataSource),
-                memberValueTertiary = computedValueTertiary.filter(function (entryItemQuinary) {
+                memberValueTertiary = computedValueTertiary.filter(function(this: any, entryItemQuinary?: any) {
                   return localValue.editingKey === entryItemQuinary.uuid;
                 })[0];
               memberValueTertiary && (memberValueTertiary.oidName = localValue.EditForm.getFieldValue("name"), memberValueTertiary.oidPath = localValue.EditForm.getFieldValue("oid"), memberValueTertiary.oidAuth = localValue.EditForm.getFieldValue("dataAuth"), memberValueTertiary.oidType = localValue.EditForm.getFieldValue("dataType"), memberValueTertiary.dataUnit = localValue.EditForm.getFieldValue("dataUnit"), memberValueTertiary.alarm = parseInt(localValue.EditForm.getFieldValue("dataAlarm")), memberValueTertiary.conversionExpression = localValue.EditForm.getFieldValue("ConversionExpression"), memberValueTertiary.alarmLevel = parseInt(localValue.EditForm.getFieldValue("AlarmLevel")), memberValueTertiary.AlarmMessage = localValue.EditForm.getFieldValue("AlarmMessage"), memberValueTertiary.AlarmClearMessage = localValue.EditForm.getFieldValue("AlarmClearMessage"), memberValueTertiary.record = parseInt(localValue.EditForm.getFieldValue("dataRecord")), memberValueTertiary.recordInterval = parseInt(localValue.EditForm.getFieldValue("dataRecordTime")), memberValueTertiary.RecordType = parseInt(localValue.EditForm.getFieldValue("dataRecordType")), memberValueTertiary.RecordDataCharge = localValue.EditForm.getFieldValue("dataRecordChargeValue") ? localValue.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.dataSource = computedValueTertiary);
@@ -703,21 +705,21 @@ export default {
               localValue.editVisible = false;
             } else localValue.$message.error(localValue.$t("dataModel.saveFailed"));
             localValue.messageShowLoad = false;
-          }).finally(function () {
+          }).finally(function(this: any) {
             localValue.messageShowLoad = false;
           });
         }
       });
     },
-    saveMibData: function () {
-      var itemListSecondary = [];
+    saveMibData: function(this: any) {
+      var itemListSecondary: any[] = [];
       this.messageShowLoad = true;
       for (var numericValueSeptenary = 0; numericValueSeptenary < this.dataSource.length; numericValueSeptenary++) {
-        var resultRecordQuaternary = {};
+        var resultRecordQuaternary: any = {};
         resultRecordQuaternary.muid = this.$route.params.uid;
         resultRecordQuaternary.name = this.dataSource[numericValueSeptenary].oidName;
         resultRecordQuaternary.oid = this.dataSource[numericValueSeptenary].oidPath;
-        "" == this.dataSource[numericValueSeptenary].uuid || void 0 === this.dataSource[numericValueSeptenary].uuid ? resultRecordQuaternary.uuid = uuidGenerator.generateUuid.v1() : resultRecordQuaternary.uuid = this.dataSource[numericValueSeptenary].uuid;
+        "" == this.dataSource[numericValueSeptenary].uuid || void 0 === this.dataSource[numericValueSeptenary].uuid ? resultRecordQuaternary.uuid = (uuidGenerator.generateUuid as any).v1() : resultRecordQuaternary.uuid = this.dataSource[numericValueSeptenary].uuid;
         resultRecordQuaternary.auth = this.dataSource[numericValueSeptenary].oidAuth;
         resultRecordQuaternary.type = this.dataSource[numericValueSeptenary].oidType;
         resultRecordQuaternary.conversionExpression = void 0 !== this.dataSource[numericValueSeptenary].conversionExpression ? this.dataSource[numericValueSeptenary].conversionExpression : "";
@@ -733,23 +735,23 @@ export default {
         resultRecordQuaternary = {};
       }
       var componentInstanceSeptenary = this;
-      snmpApi.snmpmodelsavemib(itemListSecondary).then(function (responseQuinary) {
+      snmpApi.snmpmodelsavemib(itemListSecondary).then(function(this: any, responseQuinary?: any) {
         responseQuinary.data.code == 0 ? (componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("dataModel.saveSuccess")), componentInstanceSeptenary.getAllMibs()) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.saveFailed"));
         componentInstanceSeptenary.messageShowLoad = false;
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceSeptenary.messageShowLoad = false;
         componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("loginPage.serverError"), 3);
       });
     },
-    mibImport: function (fileValue) {
+    mibImport: function(this: any, fileValue?: any) {
       if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
         var responseValue = fileValue.file.response;
         if (this.$message.destroy(), responseValue.Code == 0) {
-          var resultRecordQuinary = {};
+          var resultRecordQuinary: any = {};
           if (null != responseValue.Nodes) {
             this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.parseSuccess"));
             for (var numericValueOctonary = 0; numericValueOctonary < responseValue.Nodes.length; numericValueOctonary++) "Unknown" != responseValue.Nodes[numericValueOctonary].Access && null != responseValue.Nodes[numericValueOctonary].Oid && (resultRecordQuinary.key = numericValueOctonary.toString(), resultRecordQuinary.oidName = responseValue.Nodes[numericValueOctonary].Name, resultRecordQuinary.oidPath = responseValue.Nodes[numericValueOctonary].Oid.join(".") + ".0", null == responseValue.Nodes[numericValueOctonary].Type ? resultRecordQuinary.oidType = responseValue.Nodes[numericValueOctonary].Decl : resultRecordQuinary.oidType = responseValue.Nodes[numericValueOctonary].Type.BaseType, resultRecordQuinary.oidAuth = responseValue.Nodes[numericValueOctonary].Access, resultRecordQuinary.uuid = "", resultRecordQuinary.dataAlarm = 0, resultRecordQuinary.dataRecord = 0, resultRecordQuinary.dataRecordTime = 0, this.dataSource.push(resultRecordQuinary), resultRecordQuinary = {});
-            this.cacheData = this.dataSource.map(function (entryItemSenary) {
+            this.cacheData = this.dataSource.map(function(this: any, entryItemSenary?: any) {
               return extendsHelper({}, entryItemSenary);
             });
           } else this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.parseFailed"));
@@ -757,11 +759,11 @@ export default {
       }
       this.messageShowLoad = false;
     },
-    mibImportxml: function (fileValueSecondary) {
+    mibImportxml: function(this: any, fileValueSecondary?: any) {
       if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValueSecondary.file.status) {
         var responseValueSecondary = fileValueSecondary.file.response;
         if (this.$message.destroy(), responseValueSecondary.Code == 0) {
-          var resultRecordSenary = {};
+          var resultRecordSenary: any = {};
           try {
             if (null != responseValueSecondary.Nodes && null != responseValueSecondary.Nodes.Instances) {
               this.$message.success("".concat(fileValueSecondary.file.name, " ") + this.$t("dataModel.parseSuccess"));
@@ -779,27 +781,27 @@ export default {
                 this.dataSource.push(resultRecordSenary);
                 resultRecordSenary = {};
               }
-              this.cacheData = this.dataSource.map(function (entryItemSeptenary) {
+              this.cacheData = this.dataSource.map(function(this: any, entryItemSeptenary?: any) {
                 return extendsHelper({}, entryItemSeptenary);
               });
             } else this.$message.error("".concat(fileValueSecondary.file.name, " ") + this.$t("dataModel.parseFailed"));
-          } catch (currentValueSecondary) {
+          } catch (currentValueSecondary: any) {
             this.$message.error("".concat(fileValueSecondary.file.name, " ") + this.$t("dataModel.parseFailed"));
           }
         } else this.$message.error("".concat(fileValueSecondary.file.name, " ") + this.$t("dataModel.parseFailed"));
       }
       this.messageShowLoad = false;
     },
-    getSingleModelDetail: function () {
+    getSingleModelDetail: function(this: any) {
       var componentInstanceOctonary = this,
-        uuidRecord = {
+        uuidRecord: Record<string, any> = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      snmpApi.snmpmodelget(uuidRecord).then(function (responseSenary) {
+      snmpApi.snmpmodelget(uuidRecord).then(function(this: any, responseSenary?: any) {
         componentInstanceOctonary.version = responseSenary.data.data.version;
         componentInstanceOctonary.GetDisplayPage(responseSenary.data.data.configUid);
-        componentInstanceOctonary.$nextTick(function () {
+        componentInstanceOctonary.$nextTick(function(this: any) {
           componentInstanceOctonary.messageShowLoad = false;
           componentInstanceOctonary.form.setFieldsValue({
             name: responseSenary.data.data.name,
@@ -824,14 +826,14 @@ export default {
         }, 500);
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceNonary = this;
       event.preventDefault();
-      this.form.validateFields(function (fieldValueSeptenary) {
+      this.form.validateFields(function(this: any, fieldValueSeptenary?: any) {
         if (!fieldValueSeptenary) {
           componentInstanceNonary.logging = true;
           componentInstanceNonary.messageShowLoad = true;
-          var uuidRecordSecondary = {
+          var uuidRecordSecondary: Record<string, any> = {
             uuid: componentInstanceNonary.$route.params.uid,
             data: {
               name: componentInstanceNonary.form.getFieldValue("name"),
@@ -855,37 +857,37 @@ export default {
         }
       });
     },
-    afterLogin: function (responseSeptenary) {
+    afterLogin: function(this: any, responseSeptenary?: any) {
       this.logging = false;
       responseSeptenary.data.code == 200 ? this.$message.success(this.$t("dataModel.editSuccess"), 3) : this.$message.error(this.$t("dataModel.editFailed"), 3);
       this.messageShowLoad = false;
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/SnmpModel");
     },
-    handleSelectChange: function (fieldValueOctonary) {
+    handleSelectChange: function(this: any, fieldValueOctonary?: any) {
       this.version = parseInt(fieldValueOctonary);
     },
-    deleteRecord: function () {
+    deleteRecord: function(this: any) {
       var componentInstanceDenary = this;
       this.$confirm({
         content: componentInstanceDenary.$t("dataModel.deleteConfirm"),
         okText: componentInstanceDenary.$t("displayModel.ConfirmOk"),
-        onOk: function () {
+        onOk: function(this: any) {
           if (componentInstanceDenary.selectDataTableUuid.length != 0) {
             componentInstanceDenary.messageShowLoad = true;
-            var muidRecordQuaternary = {
+            var muidRecordQuaternary: Record<string, any> = {
               muid: componentInstanceDenary.$route.params.uid,
               uuid: componentInstanceDenary.selectDataTableUuid
             };
-            snmpApi.snmpmodeldeletemibs(muidRecordQuaternary).then(function (responseOctonary) {
+            snmpApi.snmpmodeldeletemibs(muidRecordQuaternary).then(function(this: any, responseOctonary?: any) {
               if (responseOctonary.data.code == 0) {
                 componentInstanceDenary.$message.success(componentInstanceDenary.$t("dataModel.deleteSuccess"));
-                for (var handleAction = function (fieldValueNonary) {
-                    componentInstanceDenary.dataSource = componentInstanceDenary.dataSource.filter(function (entryItemOctonary) {
+                for (var handleAction = function(this: any, fieldValueNonary?: any) {
+                    componentInstanceDenary.dataSource = componentInstanceDenary.dataSource.filter(function(this: any, entryItemOctonary?: any) {
                       return entryItemOctonary.uuid !== componentInstanceDenary.selectDataTableUuid[fieldValueNonary];
                     });
-                    componentInstanceDenary.selectedRows = componentInstanceDenary.selectedRows.filter(function (entryItemNonary) {
+                    componentInstanceDenary.selectedRows = componentInstanceDenary.selectedRows.filter(function(this: any, entryItemNonary?: any) {
                       return entryItemNonary.uuid !== componentInstanceDenary.selectDataTableUuid[fieldValueNonary];
                     });
                   }, numericValueDenary = 0; numericValueDenary < componentInstanceDenary.selectDataTableUuid.length; numericValueDenary++) handleAction(numericValueDenary);
@@ -896,29 +898,28 @@ export default {
           }
         },
         cancelText: componentInstanceDenary.$t("displayModel.ConfirmCancel"),
-        onCancel: function () {}
+        onCancel: function(this: any) {}
       });
     },
-    alarmCharge: function (fieldValueDenary) {
+    alarmCharge: function(this: any, fieldValueDenary?: any) {
       this.alarmStatus = parseInt(fieldValueDenary);
       var componentInstanceAuxiliary = this;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceAuxiliary.EditForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (fieldValueAuxiliary) {
+    recordCharge: function(this: any, fieldValueAuxiliary?: any) {
       this.recordStatus = parseInt(fieldValueAuxiliary);
     },
-    backToList: function () {
+    backToList: function(this: any) {
       this.$router.push("/DeviceModel/SnmpModel");
     },
-    chargeDataRecordType: function (fieldValueAlternate) {
+    chargeDataRecordType: function(this: any, fieldValueAlternate?: any) {
       this.DataRecordType = parseInt(fieldValueAlternate);
     }
   }
-};</script>
-<style>
-.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}.disabled,#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner .4s linear infinite;animation:nprogress-spinner .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.search{margin-bottom:54px}.fold{width:calc(100% - 216px);display:inline-block}.operator{margin-bottom:18px}@media screen and (max-width:900px){.fold{width:100%}}.editable-row-operations a{margin-right:8px}.ant-table-tbody>tr>td{padding:7px 7px;overflow-wrap:break-word}.ant-form-item{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/SnmpDetail.css"></style>

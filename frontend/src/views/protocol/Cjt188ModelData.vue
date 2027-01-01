@@ -353,20 +353,21 @@
                                                                                                           </div>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-function resolveValue(fieldValueSecondary) {
-  return aResult.apply(this, arguments);
+function resolveValue(this: any, fieldValueSecondary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResult.apply(this, arguments as any);
 }
-function aResult() {
-  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(itemValue) {
-    return regeneratorRuntime.a().wrap(function (prevValue) {
+var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any, itemValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.abrupt("return", request.request(routes.DLT645MODELNODEIDADD, request.httpMethods.POST, itemValue));
@@ -375,14 +376,12 @@ function aResult() {
           return prevValue.stop();
       }
     }, resolveValueQuinary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueSecondary(this: any, currentValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultSecondary.apply(this, arguments as any);
 }
-function resolveValueSecondary(currentValue) {
-  return aResultSecondary.apply(this, arguments);
-}
-function aResultSecondary() {
-  return (aResultSecondary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(fieldValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorState) {
+var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any, fieldValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.abrupt("return", request.request(routes.DLT645MODELNODEIDDEL, request.httpMethods.POST, fieldValue));
@@ -391,14 +390,12 @@ function aResultSecondary() {
           return iteratorState.stop();
       }
     }, resolveValueSenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueTertiary(this: any, entryValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultTertiary.apply(this, arguments as any);
 }
-function resolveValueTertiary(entryValue) {
-  return aResultTertiary.apply(this, arguments);
-}
-function aResultTertiary() {
-  return (aResultTertiary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(dataValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any, dataValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.abrupt("return", request.request(routes.DLT645MODELNODEIDEDIT, request.httpMethods.POST, dataValue));
@@ -407,14 +404,12 @@ function aResultTertiary() {
           return iteratorStateSecondary.stop();
       }
     }, resolveValueSeptenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueQuaternary(this: any, optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultQuaternary.apply(this, arguments as any);
 }
-function resolveValueQuaternary(optionValue) {
-  return aResultQuaternary.apply(this, arguments);
-}
-function aResultQuaternary() {
-  return (aResultQuaternary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(inputValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+var aResultQuaternary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any, inputValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           return iteratorStateTertiary.abrupt("return", request.request(routes.DLT645MODELNODEIDLIST, request.httpMethods.POST, inputValue));
@@ -423,12 +418,11 @@ function aResultQuaternary() {
           return iteratorStateTertiary.stop();
       }
     }, resolveValueOctonary);
-  }))).apply(this, arguments);
-}
-var itemList = [];
-export default {
+  }));
+var itemList: any[] = [];
+export default defineLooseComponent({
   name: "DLT645ModelNodeID",
-  data: function () {
+  data: function(this: any) {
     return {
       isEdit: false,
       pagination: {
@@ -460,7 +454,7 @@ export default {
         "权限(ReadOnly,ReadWrite)": "auth",
         "类型": {
           field: "type",
-          callback: function (resultValue) {
+          callback: function(this: any, resultValue?: any) {
             switch (resultValue) {
               case "1":
                 return "Boolean";
@@ -493,7 +487,7 @@ export default {
         "转换关系": "conversionExpression",
         "是否告警(是,否)": {
           field: "alarm",
-          callback: function (selectedValue) {
+          callback: function(this: any, selectedValue?: any) {
             switch (selectedValue) {
               case 0:
                 return "否";
@@ -504,7 +498,7 @@ export default {
         },
         "告警等级(提示、次要、重要、紧急、致命)": {
           field: "alarmLevel",
-          callback: function (cellValue) {
+          callback: function(this: any, cellValue?: any) {
             switch (cellValue) {
               case 0:
                 return "提示";
@@ -523,7 +517,7 @@ export default {
         "告警消除消息": "AlarmClearMessage",
         "是否存储(是,否)": {
           field: "record",
-          callback: function (rowValue) {
+          callback: function(this: any, rowValue?: any) {
             switch (rowValue) {
               case 0:
                 return "否";
@@ -534,7 +528,7 @@ export default {
         },
         "存储类型(变化存储、定时存储、即时存储)": {
           field: "RecordType",
-          callback: function (payloadValue) {
+          callback: function(this: any, payloadValue?: any) {
             switch (payloadValue) {
               case 0:
                 return "变化存储";
@@ -604,26 +598,26 @@ export default {
       selectedRows: []
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.NodeIdList();
     this.registerGroupListTable = true;
   },
-  activated: function () {},
-  mounted: function () {},
+  activated: function(this: any) {},
+  mounted: function(this: any) {},
   computed: {},
   authorize: {
     deleteRecord: "delete"
   },
   methods: {
-    handleExport: function () {
+    handleExport: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
-              return localValue = componentInstance.registerGroupDataSource.map(function (entryItem) {
-                var resultRecord = {};
+              return localValue = componentInstance.registerGroupDataSource.map(function(this: any, entryItem?: any) {
+                var resultRecord: any = {};
                 for (var currentValueSecondary in componentInstance.json_fields_cn) {
                   var localValue2Value = componentInstance.json_fields_cn[currentValueSecondary];
                   if ("string" == typeof localValue2Value) resultRecord[currentValueSecondary] = entryItem[localValue2Value];else {
@@ -642,16 +636,16 @@ export default {
         }, resolveValueNonary);
       }))();
     },
-    isSpec: function (fieldValueTertiary) {
+    isSpec: function(this: any, fieldValueTertiary?: any) {
       return /[~!@#$%^&*<>|'-]/gi.test(fieldValueTertiary);
     },
-    isValidateTxtNonSpec: function (fieldValueQuaternary, charAtValue, fieldValueQuinary) {
+    isValidateTxtNonSpec: function(this: any, fieldValueQuaternary?: any, charAtValue?: any, fieldValueQuinary?: any) {
       if (null != charAtValue && "" !== charAtValue) {
         var charAtValueSecondary = charAtValue.charAt(0);
         this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValueSecondary)) && isFinite(charAtValueSecondary) ? fieldValueQuinary(new Error(this.$t("status.noSpecialCharOrSpace"))) : fieldValueQuinary();
       } else fieldValueQuinary();
     },
-    localUpgradeCharge: function (fileValue) {
+    localUpgradeCharge: function(this: any, fileValue?: any) {
       if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
         var responseValue = fileValue.file.response;
         this.$message.destroy();
@@ -659,30 +653,30 @@ export default {
       } else fileValue.file.status;
       this.messageShowLoad = false;
     },
-    chargeDataRecordType: function (fieldValueSenary) {
+    chargeDataRecordType: function(this: any, fieldValueSenary?: any) {
       this.DataRecordType = parseInt(fieldValueSenary);
     },
-    beforeUpload: function () {
+    beforeUpload: function(this: any) {
       this.$message.loading({
         content: this.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
         loadingKey: "updatable",
         duration: 0
       });
     },
-    nodeidImport: function (fileValueSecondary) {
+    nodeidImport: function(this: any, fileValueSecondary?: any) {
       this.dataSource = [];
       var componentInstanceSecondary = this;
-      (this.messageShowLoad = true, "done" === fileValueSecondary.file.status) && (fileValueSecondary.file.response.Code == 0 ? (this.NodeIdList(), this.$message.success(this.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function () {
+      (this.messageShowLoad = true, "done" === fileValueSecondary.file.status) && (fileValueSecondary.file.response.Code == 0 ? (this.NodeIdList(), this.$message.success(this.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function(this: any) {
         componentInstanceSecondary.$message.destroy();
-      }, 1000)) : (this.$message.error(this.$t("dataModel.opcuaModel.ImportNodeIDFailed")), setTimeout(function () {
+      }, 1000)) : (this.$message.error(this.$t("dataModel.opcuaModel.ImportNodeIDFailed")), setTimeout(function(this: any) {
         componentInstanceSecondary.$message.destroy();
       }, 1000)));
       this.messageShowLoad = false;
     },
-    onClose: function () {
+    onClose: function(this: any) {
       this.RegisterVisible = false;
     },
-    edit: function (recordData) {
+    edit: function(this: any, recordData?: any) {
       var componentInstanceTertiary = this;
       this.isEdit = true;
       this.RegisterVisible = true;
@@ -692,7 +686,7 @@ export default {
       this.ShowRegisterLoading = true;
       this.DataRecordType = recordData.RecordType;
       recordData.recordInterval == 0 && (recordData.recordInterval = 1);
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceTertiary.RegisterForm.setFieldsValue({
           NodeIDName: recordData.name,
           DataFlag: recordData.DataIdentification,
@@ -723,11 +717,11 @@ export default {
       }, 500);
       this.editVisible = true;
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceQuaternary = this;
-      this.RegisterForm.validateFields(function (fieldValueSeptenary) {
+      this.RegisterForm.validateFields(function(this: any, fieldValueSeptenary?: any) {
         if (!fieldValueSeptenary) {
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
             uuid: componentInstanceQuaternary.editingKey,
             muid: componentInstanceQuaternary.$route.params.uid,
             data: {
@@ -745,10 +739,10 @@ export default {
           uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstanceQuaternary.RegisterForm.getFieldValue("AlarmClearMessage"));
           uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", uuidRecord.data.RecordDataTimely = componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordExactlyInterval") ? componentInstanceQuaternary.RegisterForm.getFieldValue("dataRecordExactlyInterval").toString() : "");
           var currentValueTertiary = componentInstanceQuaternary;
-          resolveValueTertiary(uuidRecord).then(function (response) {
+          resolveValueTertiary(uuidRecord).then(function(this: any, response?: any) {
             if (response.data.code == 2002) {
               var computedValue = toConsumableArray(currentValueTertiary.registerGroupDataSource),
-                memberValueSecondary = computedValue.filter(function (entryItemSecondary) {
+                memberValueSecondary = computedValue.filter(function(this: any, entryItemSecondary?: any) {
                   return currentValueTertiary.editingKey === entryItemSecondary.uuid;
                 })[0];
               memberValueSecondary && (memberValueSecondary.name = currentValueTertiary.RegisterForm.getFieldValue("NodeIDName"), memberValueSecondary.DataIdentification = currentValueTertiary.RegisterForm.getFieldValue("DataFlag"), memberValueSecondary.auth = currentValueTertiary.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValueSecondary.type = currentValueTertiary.RegisterForm.getFieldValue("NodeIDDataType"), memberValueSecondary.unit = currentValueTertiary.RegisterForm.getFieldValue("dataUnit"), memberValueSecondary.conversionExpression = currentValueTertiary.RegisterForm.getFieldValue("ConversionExpression"), memberValueSecondary.alarm = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataAlarm")), memberValueSecondary.alarmLevel = parseInt(currentValueTertiary.RegisterForm.getFieldValue("AlarmLevel")), memberValueSecondary.AlarmMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmMessage"), memberValueSecondary.AlarmClearMessage = currentValueTertiary.RegisterForm.getFieldValue("AlarmClearMessage"), memberValueSecondary.record = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecord")), memberValueSecondary.RecordType = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordType")), memberValueSecondary.recordInterval = parseInt(currentValueTertiary.RegisterForm.getFieldValue("dataRecordTime")), memberValueSecondary.RecordDataCharge = currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue") ? currentValueTertiary.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", memberValueSecondary.RecordDataTimely = currentValueTertiary.RegisterForm.getFieldValue("dataRecordExactlyInterval") ? currentValueTertiary.RegisterForm.getFieldValue("dataRecordExactlyInterval").toString() : "", currentValueTertiary.registerGroupDataSource = computedValue);
@@ -759,28 +753,28 @@ export default {
         }
       });
     },
-    NodeIdList: function () {
+    NodeIdList: function(this: any) {
       this.messageShowLoad = true;
-      var muidRecord = {
+      var muidRecord: Record<string, any> = {
         muid: this.$route.params.uid
       };
       this.RegisterVisible = false;
       var componentInstanceQuinary = this;
       componentInstanceQuinary.registerGroupDataSource = [];
-      resolveValueQuaternary(muidRecord).then(function (responseSecondary) {
+      resolveValueQuaternary(muidRecord).then(function(this: any, responseSecondary?: any) {
         componentInstanceQuinary.messageShowLoad = false;
         responseSecondary.data.code == 0 && (componentInstanceQuinary.registerGroupDataSource = responseSecondary.data.list);
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceQuinary.messageShowLoad = false;
         componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
       });
     },
-    AddNodeId: function () {
+    AddNodeId: function(this: any) {
       var componentInstanceSenary = this;
-      this.RegisterForm.validateFields(function (fieldValueOctonary) {
+      this.RegisterForm.validateFields(function(this: any, fieldValueOctonary?: any) {
         if (!fieldValueOctonary) {
           componentInstanceSenary.messageShowLoad = true;
-          var muidRecordSecondary = {
+          var muidRecordSecondary: Record<string, any> = {
             muid: componentInstanceSenary.$route.params.uid,
             modeltype: 30,
             name: componentInstanceSenary.RegisterForm.getFieldValue("NodeIDName"),
@@ -802,42 +796,41 @@ export default {
           };
           componentInstanceSenary.RegisterVisible = false;
           var currentValueQuaternary = componentInstanceSenary;
-          resolveValue(muidRecordSecondary).then(function (responseTertiary) {
+          resolveValue(muidRecordSecondary).then(function(this: any, responseTertiary?: any) {
             currentValueQuaternary.messageShowLoad = false;
             responseTertiary.data.code == 2002 ? (currentValueQuaternary.NodeIdList(), currentValueQuaternary.$message.success(currentValueQuaternary.$t("dataModel.saveSuccess"))) : responseTertiary.data.code == 2001 ? currentValueQuaternary.$message.error(currentValueQuaternary.$t("dataModel.modbusModel.RegisterExist")) : currentValueQuaternary.$message.error(currentValueQuaternary.$t("dataModel.saveFailed"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             currentValueQuaternary.messageShowLoad = false;
             currentValueQuaternary.$message.error(currentValueQuaternary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    deleteRecord: function (fieldValueNonary, fieldValueDenary) {
+    deleteRecord: function(this: any, fieldValueNonary?: any, fieldValueDenary?: any) {
       var componentInstanceSeptenary = this;
       resolveValueSecondary({
         uuid: fieldValueNonary,
         muid: fieldValueDenary
-      }).then(function (responseQuaternary) {
+      }).then(function(this: any, responseQuaternary?: any) {
         responseQuaternary.data.code == 200 ? (componentInstanceSeptenary.$message.success(componentInstanceSeptenary.$t("dataModel.deleteSuccess")), componentInstanceSeptenary.NodeIdList()) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("dataModel.deleteFailed"));
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/DLT645Model");
     },
-    alarmCharge: function (fieldValueAuxiliary) {
+    alarmCharge: function(this: any, fieldValueAuxiliary?: any) {
       this.alarmStatus = parseInt(fieldValueAuxiliary);
       var componentInstanceOctonary = this;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstanceOctonary.RegisterForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (fieldValueAlternate) {
+    recordCharge: function(this: any, fieldValueAlternate?: any) {
       this.recordStatus = parseInt(fieldValueAlternate);
     }
   }
-};</script>
-<style>
-.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}.disabled,#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner .4s linear infinite;animation:nprogress-spinner .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.search{margin-bottom:54px}.fold{width:calc(100% - 216px);display:inline-block}.operator{margin-bottom:18px}@media screen and (max-width:900px){.fold{width:100%}}.editable-row-operations a{margin-right:8px}.ant-table-tbody>tr>td{padding:1px 1px}.ant-form-item{margin-bottom:5px}.ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}.ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}.ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}.DataType::-webkit-scrollbar{width:4px;height:4px}.DataType::-webkit-scrollbar-thumb{border-radius:10px;background-color:skyblue;background-image:-webkit-linear-gradient(45deg,rgba(255,255,255,.2) 25%,transparent 0,transparent 50%,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 75%,transparent 0,transparent)}.DataType::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 5px rgba(0,0,0,.2);box-shadow:inset 0 0 5px rgba(0,0,0,.2);background:#ededed;border-radius:10px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/Cjt188ModelData.css"></style>

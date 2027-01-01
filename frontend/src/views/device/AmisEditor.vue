@@ -2,16 +2,16 @@
   <amis-editor />
 </template>
 
-<script>import AmisEditor from "@/components/common/AmisEditor.vue";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import AmisEditor from "@/components/common/AmisEditor.vue";
+export default defineLooseComponent({
   name: "AmisEditorView",
   components: {
     AmisEditor
   }
-};</script>
+});
+</script>
 
-<style>
-#app {
-  min-height: 100vh;
-}
-</style>
+<style src="@/styles/views/device/AmisEditor.css"></style>

@@ -47,17 +47,19 @@
                 </a-card>
 </template>
 
-<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import moment from "moment";
 import * as videoApi from "@/api/services/VideoApi";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import * as filePathUtils from "@/utils/modules/FilePathUtils";
 import * as i18nMessageUtils from "@/utils/modules/I18nMessageUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "VideoAlarms",
-  data: function () {
+  data: function(this: any) {
     var componentInstance = this;
     return {
       moment: computedValue.a,
@@ -72,7 +74,7 @@ export default {
       pagination: {
         pageSize: 15,
         showSizeChanger: true,
-        showTotal: function (fieldValueSecondary) {
+        showTotal: function(this: any, fieldValueSecondary?: any) {
           return "".concat(fieldValueSecondary, " ").concat(componentInstance.$t("VideoAlarm.records"));
         }
       },
@@ -119,85 +121,84 @@ export default {
     };
   },
   computed: {
-    columns: function () {
+    columns: function(this: any) {
       var componentInstanceSecondary = this;
-      return this.columnDefinitions.map(function (entryItem) {
+      return this.columnDefinitions.map(function(this: any, entryItem?: any) {
         return extendsHelper(extendsHelper({}, entryItem), {}, {
           title: componentInstanceSecondary.$t(entryItem.titleKey)
         });
       });
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.loadVideoDevices();
     this.queryAlarms();
   },
   methods: {
-    loadVideoDevices: function () {
+    loadVideoDevices: function(this: any) {
       var componentInstanceTertiary = this;
-      videoApi.getVideoList().then(function (response) {
+      videoApi.getVideoList().then(function(this: any, response?: any) {
         response.data && response.data.code === 0 && (componentInstanceTertiary.videoDevices = response.data.list || []);
       });
     },
-    getVideoUuid: function (recordItem) {
+    getVideoUuid: function(this: any, recordItem?: any) {
       return recordItem.Uuid || recordItem.uuid;
     },
-    getVideoName: function (recordData) {
+    getVideoName: function(this: any, recordData?: any) {
       return recordData.Name || recordData.name || this.getVideoUuid(recordData);
     },
-    queryAlarms: function () {
+    queryAlarms: function(this: any) {
       var componentInstanceQuaternary = this;
       if (this.dateRange && this.dateRange.length === 2) {
         this.loading = true;
-        var startTimeRecord = {
+        var startTimeRecord: Record<string, any> = {
           startTime: this.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
           endTime: this.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
           deviceList: this.deviceList
         };
-        dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (responseSecondary) {
+        dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function(this: any, responseSecondary?: any) {
           responseSecondary.data && responseSecondary.data.code === 0 ? componentInstanceQuaternary.dataSource = responseSecondary.data.list || [] : (componentInstanceQuaternary.dataSource = [], componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed")));
-        }).catch(function () {
+        }).catch(function(this: any) {
           componentInstanceQuaternary.dataSource = [];
           componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("VideoAlarm.queryFailed"));
-        }).finally(function () {
+        }).finally(function(this: any) {
           componentInstanceQuaternary.loading = false;
         });
       } else this.$message.warning(this.$t("VideoAlarm.selectDate"));
     },
-    resetQuery: function () {
+    resetQuery: function(this: any) {
       this.deviceList = [];
       this.dateRange = [computedValue.a().startOf("day"), computedValue.a().endOf("day")];
       this.queryAlarms();
     },
-    formatTime: function (itemValue) {
+    formatTime: function(this: any, itemValue?: any) {
       return itemValue ? computedValue.a(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
     },
-    translateClass: function (currentValue) {
+    translateClass: function(this: any, currentValue?: any) {
       return i18nMessageUtils.translateLocalizedMessage(currentValue, this.$i18n.locale);
     },
-    translateMessage: function (fieldValue) {
+    translateMessage: function(this: any, fieldValue?: any) {
       return i18nMessageUtils.formatLocalizedMessage(fieldValue, this.$i18n.locale);
     },
-    alarmLevelText: function (entryValue) {
+    alarmLevelText: function(this: any, entryValue?: any) {
       return this.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
     },
-    alarmLevelColor: function (dataValue) {
+    alarmLevelColor: function(this: any, dataValue?: any) {
       return ["blue", "blue", "gold", "orange", "red"][Number(dataValue)] || "gold";
     },
-    resolveImageUrl: function (optionValue) {
+    resolveImageUrl: function(this: any, optionValue?: any) {
       return filePathUtils.normalizeFilePath(optionValue);
     },
-    openPreview: function (inputValue, deviceNameValue) {
+    openPreview: function(this: any, inputValue?: any, deviceNameValue?: any) {
       this.previewUrl = this.resolveImageUrl(inputValue);
       this.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(this.formatTime(deviceNameValue.HappenTime)).trim();
       this.previewVisible = true;
     },
-    closePreview: function () {
+    closePreview: function(this: any) {
       this.previewVisible = false;
       this.previewUrl = "";
     }
   }
-};</script>
-<style>
-.week-mode[data-v-41aa2498]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-41aa2498]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-41aa2498]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-41aa2498]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-41aa2498]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-41aa2498],.ant-select-dropdown-menu[data-v-41aa2498],.ant-select-tree[data-v-41aa2498]{-ms-overflow-style:none}.ant-cascader-menu[data-v-41aa2498]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-41aa2498]::-webkit-scrollbar,.ant-select-tree[data-v-41aa2498]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-41aa2498]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-41aa2498]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-41aa2498]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-41aa2498]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-41aa2498]::-webkit-scrollbar-track,.ant-select-tree[data-v-41aa2498]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-41aa2498]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-41aa2498]::-webkit-scrollbar-button,.ant-select-tree[data-v-41aa2498]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-41aa2498]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-41aa2498]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-41aa2498]{pointer-events:none}#nprogress .bar[data-v-41aa2498]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-41aa2498]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-41aa2498]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-41aa2498]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-41aa2498 .4s linear infinite;animation:nprogress-spinner-41aa2498 .4s linear infinite}.nprogress-custom-parent[data-v-41aa2498]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-41aa2498],.nprogress-custom-parent #nprogress .spinner[data-v-41aa2498]{position:absolute}@-webkit-keyframes nprogress-spinner-41aa2498{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-41aa2498{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.video-alarm-filters[data-v-41aa2498]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:12px;margin-bottom:16px}.video-alarm-device-select[data-v-41aa2498]{min-width:260px;-webkit-box-flex:1;-ms-flex:1 1 280px;flex:1 1 280px}.video-alarm-date-range[data-v-41aa2498]{-webkit-box-flex:0;-ms-flex:0 1 390px;flex:0 1 390px}.video-alarm-thumbnail-button[data-v-41aa2498]{position:relative;display:block;width:112px;height:68px;padding:0;overflow:hidden;border:1px solid #d9d9d9;background:#f5f5f5;cursor:-webkit-zoom-in;cursor:zoom-in}.video-alarm-thumbnail[data-v-41aa2498]{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.video-alarm-thumbnail-icon[data-v-41aa2498]{position:absolute;right:5px;bottom:4px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}.video-alarm-no-image[data-v-41aa2498]{color:rgba(0,0,0,.45)}.video-alarm-preview-image[data-v-41aa2498]{display:block;max-width:100%;max-height:70vh;margin:0 auto;-o-object-fit:contain;object-fit:contain}
-</style>
+});
+</script>
+<style src="@/styles/views/video/VideoAlarms.css"></style>

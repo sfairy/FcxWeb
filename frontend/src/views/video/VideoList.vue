@@ -321,18 +321,20 @@
                                                                                 </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as videoApi from "@/api/services/VideoApi";
 import * as vuexHelpers from "vuex";
 import * as webrtcStreamUtils from "@/utils/modules/WebrtcStreamUtils";
 import * as systemApi from "@/api/services/SystemApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "VideoManager",
   components: {},
-  data: function () {
+  data: function(this: any) {
     return {
       editVisible: false,
       AddForm: this.$form.createForm(this),
@@ -450,8 +452,8 @@ export default {
     };
   },
   computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["videoServer"])), {}, {
-    enabledAnalysisModels: function () {
-      return this.analysisModelList.filter(function (entryItem) {
+    enabledAnalysisModels: function(this: any) {
+      return this.analysisModelList.filter(function(this: any, entryItem?: any) {
         return entryItem.enabled;
       });
     }
@@ -459,40 +461,40 @@ export default {
   authorize: {
     delVideo: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.getSystemVideoList();
     this.loadAnalysisModels();
     this._justMounted = true;
   },
-  activated: function () {
+  activated: function(this: any) {
     var componentInstance = this;
-    this._justMounted ? this._justMounted = false : this.loadAnalysisModels().then(function () {
+    this._justMounted ? this._justMounted = false : this.loadAnalysisModels().then(function(this: any) {
       return componentInstance.getSystemVideoList();
     });
   },
-  created: function () {},
+  created: function(this: any) {},
   watch: {},
   methods: {
-    validateEditIp: function (fieldValueSecondary, itemValue, currentValue) {
+    validateEditIp: function(this: any, fieldValueSecondary?: any, itemValue?: any, currentValue?: any) {
       (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != itemValue && "" !== String(itemValue).trim() ? currentValue() : currentValue(new Error(this.$t("configComponent.video.TableVideoIP") + " is required")) : currentValue();
     },
-    validateEditPort: function (fieldValue, entryValue, dataValue) {
+    validateEditPort: function(this: any, fieldValue?: any, entryValue?: any, dataValue?: any) {
       (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != entryValue && "" !== String(entryValue).trim() ? dataValue() : dataValue(new Error(this.$t("configComponent.video.TableVideoPort") + " is required")) : dataValue();
     },
-    onGBEnableChange: function (optionValue, inputValue) {
+    onGBEnableChange: function(this: any, optionValue?: any, inputValue?: any) {
       if (optionValue) {
         var selectedValue = "edit" === inputValue ? this.EditForm : this.AddForm;
         selectedValue && selectedValue.getFieldValue && selectedValue.getFieldValue("GBCode") || this.genGBCode(inputValue);
       }
     },
-    genGBCode: function (resultValue) {
+    genGBCode: function(this: any, resultValue?: any) {
       var componentInstanceSecondary = this;
-      systemApi.getGb28181Data().then(function (response) {
+      systemApi.getGb28181Data().then(function(this: any, response?: any) {
         if (response.data.code == 0 && response.data.result) {
           var selectedValueSecondary = response.data.result.codePrefix || "";
           if (selectedValueSecondary.length == 13) {
-            var resultRecord = {};
-            componentInstanceSecondary.videoList.forEach(function (entryItemSecondary) {
+            var resultRecord: any = {};
+            componentInstanceSecondary.videoList.forEach(function(this: any, entryItemSecondary?: any) {
               entryItemSecondary.GBCode && (resultRecord[entryItemSecondary.GBCode] = true);
             });
             for (var textValue = "", numericValue = 0; numericValue < 50; numericValue++) {
@@ -504,15 +506,15 @@ export default {
             });
           } else componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("configComponent.video.GBPrefixInvalid"), 3);
         } else componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("configComponent.video.GBGenFail"), 3);
-      }).catch(function (cellValue) {
+      }).catch(function(this: any, cellValue?: any) {
         componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("loginPage.serverError"), 3);
       });
     },
-    loadAnalysisModels: function () {
+    loadAnalysisModels: function(this: any) {
       var componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstanceTertiary.loadingAnalysisModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
@@ -540,29 +542,29 @@ export default {
         }, resolveValue, null, [[1, 12, 15, 18]]);
       }))();
     },
-    applyDefaultChannelModels: function () {
+    applyDefaultChannelModels: function(this: any) {
       var componentInstanceQuaternary = this,
-        derivedList = this.enabledAnalysisModels.map(function (entryItemTertiary) {
+        derivedList = this.enabledAnalysisModels.map(function(this: any, entryItemTertiary?: any) {
           return entryItemTertiary.name;
         });
-      this.videoList.forEach(function (entryItemQuaternary) {
+      this.videoList.forEach(function(this: any, entryItemQuaternary?: any) {
         entryItemQuaternary.AnalysisModelsConfigured || componentInstanceQuaternary.$set(entryItemQuaternary, "AnalysisModels", derivedList.slice());
       });
     },
-    updateChannelModelSelection: function (rowValue, sliceValue) {
+    updateChannelModelSelection: function(this: any, rowValue?: any, sliceValue?: any) {
       this.$set(rowValue, "AnalysisModels", sliceValue.slice());
     },
-    saveChannelModels: function (payloadValue, fieldValueTertiary) {
+    saveChannelModels: function(this: any, payloadValue?: any, fieldValueTertiary?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var currentValueSecondary = arguments,
         componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueTertiary, currentValueQuaternary, currentValueQuinary, currentValueSenary, currentValueSeptenary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any, currentValueSenary: any, currentValueSeptenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
-              return currentValueTertiary = !(currentValueSecondary.length > 2 && void 0 !== currentValueSecondary[2]) || currentValueSecondary[2], currentValueQuaternary = new Set(componentInstanceQuinary.enabledAnalysisModels.map(function (entryItemQuinary) {
+              return currentValueTertiary = !(currentValueSecondary.length > 2 && void 0 !== currentValueSecondary[2]) || currentValueSecondary[2], currentValueQuaternary = new Set(componentInstanceQuinary.enabledAnalysisModels.map(function(this: any, entryItemQuinary?: any) {
                 return entryItemQuinary.name;
-              })), currentValueQuinary = (fieldValueTertiary || []).filter(function (entryItemSenary) {
+              })), currentValueQuinary = (fieldValueTertiary || []).filter(function(this: any, entryItemSenary?: any) {
                 return currentValueQuaternary.has(entryItemSenary);
               }), iteratorState.prev = 3, iteratorState.next = 6, videoApi.videoAnalysisChannelModels({
                 uuid: payloadValue,
@@ -573,7 +575,7 @@ export default {
                 iteratorState.next = 14;
                 break;
               }
-              return (currentValueSeptenary = componentInstanceQuinary.videoList.find(function (entryItemSeptenary) {
+              return (currentValueSeptenary = componentInstanceQuinary.videoList.find(function(this: any, entryItemSeptenary?: any) {
                 return entryItemSeptenary.uuid === payloadValue;
               })) && (componentInstanceQuinary.$set(currentValueSeptenary, "AnalysisModels", currentValueQuinary.slice()), componentInstanceQuinary.$set(currentValueSeptenary, "SavedAnalysisModels", currentValueQuinary.slice()), componentInstanceQuinary.$set(currentValueSeptenary, "AnalysisModelsConfigured", true)), currentValueTertiary && componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("VideoAI.saveSuccess")), iteratorState.abrupt("return", true);
             case 14:
@@ -594,7 +596,7 @@ export default {
         }, resolveValueSecondary, null, [[3, 17]]);
       }))();
     },
-    goToEdit: function (requestConfig) {
+    goToEdit: function(this: any, requestConfig?: any) {
       this.editUuid = requestConfig.uuid;
       var componentInstanceSenary = this;
       this.editVisible = true;
@@ -602,7 +604,7 @@ export default {
       this.IsRecord = requestConfig.IsRecord;
       this.editAnalysisModels = (requestConfig.AnalysisModels || []).slice();
       this.$message.loading(this.$t("monitor.loading"), 0.5);
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceSenary.EditForm.setFieldsValue({
           name: requestConfig.Name,
           ip: requestConfig.ip,
@@ -617,14 +619,14 @@ export default {
         });
       }, 500);
     },
-    editVideoAction: function () {
+    editVideoAction: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceSeptenary = this,
         componentInstanceOctonary = this;
-      this.EditForm.validateFields(function (fieldValueQuaternary) {
+      this.EditForm.validateFields(function(this: any, fieldValueQuaternary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
         if (!fieldValueQuaternary) {
           if (componentInstanceSeptenary.EditForm.getFieldValue("GBEnable") && !componentInstanceSeptenary.EditForm.getFieldValue("GBCode")) return void componentInstanceOctonary.$message.warning(componentInstanceOctonary.$t("configComponent.video.GBCodeRequired"), 3);
           componentInstanceOctonary.savingEditVideo = true;
-          var uuidRecord = {
+          var uuidRecord: Record<string, any> = {
             uuid: componentInstanceOctonary.editUuid,
             data: {
               name: componentInstanceSeptenary.EditForm.getFieldValue("name"),
@@ -640,9 +642,9 @@ export default {
               GBCodec: componentInstanceSeptenary.EditForm.getFieldValue("GBCodec") || "h264"
             }
           };
-          videoApi.editVideo(uuidRecord).then(function () {
-            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(responseSecondary) {
-              return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+          videoApi.editVideo(uuidRecord).then(function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any, responseSecondary?: any) {
+              return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
                 for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
                   case 0:
                     if (responseSecondary.data.code != 0) {
@@ -670,24 +672,24 @@ export default {
                 }
               }, resolveValueTertiary);
             }));
-            return function (fieldValueQuinary) {
-              return resolvedValue.apply(this, arguments);
+            return function(this: any, fieldValueQuinary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+              return resolvedValue.apply(this, arguments as any);
             };
-          }()).catch(function () {
+          }()).catch(function(this: any) {
             componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("VideoManager.EditFailed"));
-          }).finally(function () {
+          }).finally(function(this: any) {
             componentInstanceOctonary.savingEditVideo = false;
           });
         }
       });
     },
-    AddVideoAction: function () {
+    AddVideoAction: function(this: any) {
       var componentInstanceNonary = this,
         componentInstanceDenary = this;
-      this.AddForm.validateFields(function (fieldValueSenary) {
+      this.AddForm.validateFields(function(this: any, fieldValueSenary?: any) {
         if (!fieldValueSenary) {
           if (componentInstanceNonary.AddForm.getFieldValue("GBEnable") && !componentInstanceNonary.AddForm.getFieldValue("GBCode")) return void componentInstanceNonary.$message.warning(componentInstanceNonary.$t("configComponent.video.GBCodeRequired"), 3);
-          var entityRecord = {
+          var entityRecord: Record<string, any> = {
             name: componentInstanceNonary.AddForm.getFieldValue("name"),
             ip: componentInstanceNonary.AddForm.getFieldValue("ip"),
             port: parseInt(componentInstanceNonary.AddForm.getFieldValue("port")),
@@ -700,19 +702,19 @@ export default {
             GBEnable: componentInstanceNonary.AddForm.getFieldValue("GBEnable") ? 1 : 0,
             GBCodec: componentInstanceNonary.AddForm.getFieldValue("GBCodec") || "h264"
           };
-          videoApi.addVideo(entityRecord).then(function (responseTertiary) {
+          videoApi.addVideo(entityRecord).then(function(this: any, responseTertiary?: any) {
             responseTertiary.data.code == 0 ? (componentInstanceDenary.getSystemVideoList(), componentInstanceDenary.addVisible = false) : componentInstanceDenary.$message.success(componentInstanceDenary.$t("alarm.trigger.AddFailed"));
           });
         }
       });
     },
-    getSystemVideoList: function () {
+    getSystemVideoList: function(this: any) {
       var componentInstanceAuxiliary = this;
       componentInstanceAuxiliary.messageShowLoad = true;
       componentInstanceAuxiliary.videoList = [];
-      videoApi.getVideoList().then(function (responseQuaternary) {
+      videoApi.getVideoList().then(function(this: any, responseQuaternary?: any) {
         if (null != responseQuaternary.data.list) {
-          for (var resultRecordSecondary = {}, numericValueSecondary = 0; numericValueSecondary < responseQuaternary.data.list.length; numericValueSecondary++) {
+          for (var resultRecordSecondary: any = {}, numericValueSecondary = 0; numericValueSecondary < responseQuaternary.data.list.length; numericValueSecondary++) {
             resultRecordSecondary.key = responseQuaternary.data.list[numericValueSecondary].Uuid;
             resultRecordSecondary.ip = responseQuaternary.data.list[numericValueSecondary].Ip;
             resultRecordSecondary.Name = responseQuaternary.data.list[numericValueSecondary].Name;
@@ -732,7 +734,7 @@ export default {
             resultRecordSecondary.isLocalCamera = (responseQuaternary.data.list[numericValueSecondary].StreamURL || "").indexOf("localcam://") === 0;
             resultRecordSecondary.AnalysisModelsConfigured = !!responseQuaternary.data.list[numericValueSecondary].AnalysisModelsConfigured;
             resultRecordSecondary.SavedAnalysisModels = (responseQuaternary.data.list[numericValueSecondary].AnalysisModels || []).slice();
-            resultRecordSecondary.AnalysisModels = resultRecordSecondary.AnalysisModelsConfigured ? resultRecordSecondary.SavedAnalysisModels.slice() : componentInstanceAuxiliary.enabledAnalysisModels.map(function (entryItemOctonary) {
+            resultRecordSecondary.AnalysisModels = resultRecordSecondary.AnalysisModelsConfigured ? resultRecordSecondary.SavedAnalysisModels.slice() : componentInstanceAuxiliary.enabledAnalysisModels.map(function(this: any, entryItemOctonary?: any) {
               return entryItemOctonary.name;
             });
             componentInstanceAuxiliary.videoList.push(resultRecordSecondary);
@@ -741,14 +743,14 @@ export default {
           componentInstanceAuxiliary.applyDefaultChannelModels();
         }
         componentInstanceAuxiliary.messageShowLoad = false;
-      }).catch(function (fieldValueSeptenary) {
+      }).catch(function(this: any, fieldValueSeptenary?: any) {
         componentInstanceAuxiliary.messageShowLoad = false;
       });
     },
-    showModal: function () {
+    showModal: function(this: any) {
       this.visible = true;
     },
-    selectVideo: function (fieldValueOctonary, fieldValueNonary, fieldValueDenary) {
+    selectVideo: function(this: any, fieldValueOctonary?: any, fieldValueNonary?: any, fieldValueDenary?: any) {
       var textValueSecondary = "";
       textValueSecondary = fieldValueOctonary == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(this.videoServer, fieldValueNonary) : fieldValueNonary;
       this.$emit("onSelectVideo", {
@@ -759,31 +761,31 @@ export default {
       });
       this.visible = false;
     },
-    delVideo: function (fieldValueAuxiliary) {
+    delVideo: function(this: any, fieldValueAuxiliary?: any) {
       var componentInstanceAlternate = this,
-        uuidRecordSecondary = {
+        uuidRecordSecondary: Record<string, any> = {
           uuid: fieldValueAuxiliary
         };
-      videoApi.delVideo(uuidRecordSecondary).then(function (responseQuinary) {
+      videoApi.delVideo(uuidRecordSecondary).then(function(this: any, responseQuinary?: any) {
         responseQuinary.data.code == 0 ? (componentInstanceAlternate.getSystemVideoList(), componentInstanceAlternate.$message.success(componentInstanceAlternate.$t("component.systemImageModel.delImageSuccess"))) : componentInstanceAlternate.$message.error(componentInstanceAlternate.$t("component.systemImageModel.delImageFailed"));
       });
     },
-    StopOrStartVideo: function (fieldValueAlternate, fieldValueBackup) {
+    StopOrStartVideo: function(this: any, fieldValueAlternate?: any, fieldValueBackup?: any) {
       var componentInstanceBackup = this,
-        uuidRecordTertiary = {
+        uuidRecordTertiary: Record<string, any> = {
           uuid: fieldValueBackup,
           data: {
             IsUsed: fieldValueAlternate
           }
         };
-      videoApi.setVideoStopOrStart(uuidRecordTertiary).then(function (responseSenary) {
+      videoApi.setVideoStopOrStart(uuidRecordTertiary).then(function(this: any, responseSenary?: any) {
         responseSenary.data.code == 0 ? (componentInstanceBackup.getSystemVideoList(), componentInstanceBackup.$message.success(componentInstanceBackup.$t("monitor.OptResultSuccess"))) : componentInstanceBackup.$message.success(componentInstanceBackup.$t("monitor.OptResultFailed"));
       });
     },
-    handleCancel: function () {
+    handleCancel: function(this: any) {
       this.visible = false;
     },
-    openLocalCameraModal: function () {
+    openLocalCameraModal: function(this: any) {
       this.localCameraVisible = true;
       this.localCameraForm.resetFields();
       this.selectedLocalDevice = null;
@@ -791,11 +793,11 @@ export default {
       this.localRecordEnabled = false;
       this.loadLocalCameras();
     },
-    loadLocalCameras: function () {
+    loadLocalCameras: function(this: any) {
       var componentInstanceCached = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueOctonary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueOctonary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               return componentInstanceCached.loadingLocalCameras = true, iteratorStateTertiary.prev = 1, iteratorStateTertiary.next = 4, videoApi.getLocalCameras();
@@ -816,34 +818,34 @@ export default {
         }, resolveValueQuaternary, null, [[1, 8, 11, 14]]);
       }))();
     },
-    selectLocalDevice: function (recordItemSecondary) {
+    selectLocalDevice: function(this: any, recordItemSecondary?: any) {
       this.selectedLocalDevice = recordItemSecondary;
       recordItemSecondary && !this.localCameraNameEdited && this.localCameraForm.setFieldsValue({
         name: recordItemSecondary.name || recordItemSecondary.id
       });
     },
-    onLocalCameraNameChange: function () {
+    onLocalCameraNameChange: function(this: any) {
       this.localCameraNameEdited = true;
     },
-    selectLocalCameraRow: function (fieldValueCached) {
+    selectLocalCameraRow: function(this: any, fieldValueCached?: any) {
       var componentInstanceCandidate = this;
       return {
         on: {
-          click: function () {
+          click: function(this: any) {
             return componentInstanceCandidate.selectLocalDevice(fieldValueCached);
           }
         }
       };
     },
-    localCameraRowClassName: function (recordData) {
+    localCameraRowClassName: function(this: any, recordData?: any) {
       return this.selectedLocalDevice && this.selectedLocalDevice.id === recordData.id ? "local-camera-row-selected" : "";
     },
-    addLocalCameraAction: function () {
+    addLocalCameraAction: function(this: any) {
       var componentInstanceCaptured = this;
-      this.selectedLocalDevice ? this.localCameraForm.validateFields(function (fieldValueCandidate, recordItem) {
+      this.selectedLocalDevice ? this.localCameraForm.validateFields(function(this: any, fieldValueCandidate?: any, recordItem?: any) {
         if (!fieldValueCandidate) {
           var derivedListSecondary = (recordItem.resolution || "640x480").split("x"),
-            nameRecord = {
+            nameRecord: Record<string, any> = {
               Name: recordItem.name,
               DeviceID: componentInstanceCaptured.selectedLocalDevice.id,
               Width: parseInt(derivedListSecondary[0], 10) || 640,
@@ -854,31 +856,30 @@ export default {
               RecordInter: recordItem.IsRecord && Number(recordItem.RecordInter) || 60
             };
           componentInstanceCaptured.addingLocalCamera = true;
-          videoApi.addLocalCamera(nameRecord).then(function (responseSeptenary) {
+          videoApi.addLocalCamera(nameRecord).then(function(this: any, responseSeptenary?: any) {
             responseSeptenary.data && responseSeptenary.data.code === 0 ? (componentInstanceCaptured.localCameraVisible = false, componentInstanceCaptured.getSystemVideoList(), componentInstanceCaptured.$message.success(componentInstanceCaptured.$t("configComponent.video.LocalCameraAddSuccess"))) : componentInstanceCaptured.$message.error(responseSeptenary.data && responseSeptenary.data.msg ? responseSeptenary.data.msg : componentInstanceCaptured.$t("alarm.trigger.AddFailed"));
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceCaptured.$message.error(componentInstanceCaptured.$t("alarm.trigger.AddFailed"));
-          }).finally(function () {
+          }).finally(function(this: any) {
             componentInstanceCaptured.addingLocalCamera = false;
           });
         }
       }) : this.$message.warning(this.$t("configComponent.video.LocalCameraSelectDevice"));
     },
-    setVideoRecord: function (recordInfo, fieldValueCaptured) {
+    setVideoRecord: function(this: any, recordInfo?: any, fieldValueCaptured?: any) {
       var componentInstanceCombined = this;
       videoApi.setVideoRecord({
         uuid: recordInfo.uuid,
         IsRecord: fieldValueCaptured,
         RecordInter: Number(recordInfo.RecordInter) || 60
-      }).then(function (responseOctonary) {
+      }).then(function(this: any, responseOctonary?: any) {
         responseOctonary.data && responseOctonary.data.code === 0 ? (componentInstanceCombined.getSystemVideoList(), componentInstanceCombined.$message.success(componentInstanceCombined.$t("monitor.OptResultSuccess"))) : componentInstanceCombined.$message.error(componentInstanceCombined.$t("monitor.OptResultFailed"));
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceCombined.$message.error(componentInstanceCombined.$t("monitor.OptResultFailed"));
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-f9a13b60]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-f9a13b60]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-f9a13b60]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-f9a13b60],.ant-select-dropdown-menu[data-v-f9a13b60],.ant-select-tree[data-v-f9a13b60]{-ms-overflow-style:none}.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar,.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-track,.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-f9a13b60]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-f9a13b60]::-webkit-scrollbar-button,.ant-select-tree[data-v-f9a13b60]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-f9a13b60]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-f9a13b60]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-f9a13b60]{pointer-events:none}#nprogress .bar[data-v-f9a13b60]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-f9a13b60]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-f9a13b60]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-f9a13b60]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-f9a13b60 .4s linear infinite;animation:nprogress-spinner-f9a13b60 .4s linear infinite}.nprogress-custom-parent[data-v-f9a13b60]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-f9a13b60],.nprogress-custom-parent #nprogress .spinner[data-v-f9a13b60]{position:absolute}@-webkit-keyframes nprogress-spinner-f9a13b60{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-f9a13b60{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.video-manager-card[data-v-f9a13b60]{min-height:100%}.video-toolbar[data-v-f9a13b60]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;margin-bottom:14px}.video-table-wrap[data-v-f9a13b60]{overflow-x:auto}[data-v-f9a13b60] .ant-table-thead>tr>th{padding:11px 12px;overflow-wrap:break-word}[data-v-f9a13b60] .ant-table-tbody>tr>td{padding:10px 12px;overflow-wrap:break-word;vertical-align:top}[data-v-f9a13b60] .ant-table-thead>tr>th{color:#526170;font-weight:600;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}[data-v-f9a13b60] .ant-form-item{margin-bottom:5px}.video-actions[data-v-f9a13b60]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:2px 4px;min-width:220px;white-space:nowrap}.local-camera-body[data-v-f9a13b60]{padding-top:4px}[data-v-f9a13b60] .local-camera-table table{table-layout:fixed;width:100%}[data-v-f9a13b60] .local-camera-table .ant-table-tbody>tr>td,[data-v-f9a13b60] .local-camera-table .ant-table-thead>tr>th{overflow:hidden;overflow-wrap:normal;word-break:keep-all;white-space:nowrap}.local-camera-toolbar[data-v-f9a13b60]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;margin-bottom:10px}.local-camera-title[data-v-f9a13b60]{color:#526170;font-weight:600}.local-camera-path[data-v-f9a13b60]{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;color:#71808f;font-size:12px}.local-camera-form[data-v-f9a13b60]{margin-top:16px}.local-camera-unit[data-v-f9a13b60]{margin-left:8px;color:#8b98a5}[data-v-f9a13b60] .local-camera-table .ant-table-tbody>tr>td{cursor:pointer}[data-v-f9a13b60] .local-camera-table tr.local-camera-row-selected>td{background:#e6f7ff}.local-camera-check[data-v-f9a13b60]{color:#1890ff;margin-right:6px}.local-camera-body[data-v-f9a13b60] .ant-table-tbody>tr>td{padding:6px 10px;cursor:pointer}.video-actions[data-v-f9a13b60] .ant-btn{height:28px;padding:0 3px}.video-actions .danger-action[data-v-f9a13b60]{color:#eb2f96}.video-actions .warning-action[data-v-f9a13b60]{color:#d48806}.video-actions .success-action[data-v-f9a13b60]{color:#389e0d}.channel-model-cell[data-v-f9a13b60]{min-width:230px}.model-display[data-v-f9a13b60]{gap:8px;min-width:220px;overflow:hidden;white-space:nowrap}.model-display[data-v-f9a13b60],.model-display-head[data-v-f9a13b60]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.model-display-head[data-v-f9a13b60]{gap:7px;-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.model-display-label[data-v-f9a13b60]{color:#71808f;font-size:12px}.model-display-count[data-v-f9a13b60]{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e6fffb;color:#08979c;font-size:12px;line-height:20px}.model-display-list[data-v-f9a13b60]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0;-ms-flex-wrap:nowrap;flex-wrap:nowrap;gap:4px;overflow:hidden}.model-display-list[data-v-f9a13b60] .ant-tag{margin:0;-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;line-height:22px}.model-display-empty[data-v-f9a13b60]{display:inline-block;padding:5px 0;color:#9aa7b2;font-size:12px}.edit-model-selection[data-v-f9a13b60]{padding:9px 11px;border:1px solid #e3ebf1;border-radius:4px;background:#f8fafc}.edit-model-selection[data-v-f9a13b60] .ant-checkbox-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;width:100%}.edit-model-selection[data-v-f9a13b60] .ant-checkbox-wrapper{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;min-width:0;margin-left:0;color:#354656;line-height:22px}.edit-model-selection[data-v-f9a13b60] .ant-checkbox+span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.edit-model-disabled[data-v-f9a13b60]{margin-left:5px;color:#a3adb6;font-size:12px}.edit-model-hint[data-v-f9a13b60]{margin-top:8px;padding-top:8px;border-top:1px solid #e8eef3;color:#8b98a5;font-size:12px}@media (max-width:640px){.edit-model-selection[data-v-f9a13b60] .ant-checkbox-group{grid-template-columns:1fr}}
-</style>
+});
+</script>
+<style src="@/styles/views/video/VideoList.css"></style>
 

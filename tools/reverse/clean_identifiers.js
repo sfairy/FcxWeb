@@ -197,7 +197,19 @@ function processVue(file) {
           'chunk-3f39f833': 'preview-toolbar-base.css',
           'chunk-4673553b': 'share-preview-base.css',
           'chunk-589c9238': 'scene-template-ai-editor.css',
-          'chunk-6ba85786': 'shared-page-base.css'
+          'chunk-6ba85786': 'shared-page-base.css',
+          'chunk-15063817': 'real-time-alarm-base.css',
+          'chunk-45eff2f4': 'opcua-model-base.css',
+          'chunk-5b3be599': 'virtual-device-data-base.css',
+          'chunk-5ec96e96': 'restful-data-base.css',
+          'chunk-6b2ec940': 'ops-dashboard-base.css',
+          'chunk-6f18a6cb': 'siemens-s7-model-base.css',
+          'chunk-7ba2c7b0': 'reporting-database-base.css',
+          'chunk-9688f356': 'iec104-model-base.css',
+          'chunk-a077461a': 'dlt645-model-add-base.css',
+          'chunk-ecd906dc': 'modbus-register-base.css',
+          'chunk-f30b4c2c': 'custom-report-dialog.css',
+          'chunk-f5ca547c': 'modbus-data-template-base.css',
         };
         const cssFile = fs.readdirSync(cssDir).find(f => f === (semanticMap[rec.chunk] || rec.chunk + '.css'));
         if (cssFile) chunkCss = cssFile;

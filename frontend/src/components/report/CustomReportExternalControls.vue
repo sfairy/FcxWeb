@@ -123,14 +123,16 @@
                                             </section>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   model: {
     prop: "externalControlsValue",
     event: "input"
@@ -143,12 +145,12 @@ export default {
     },
     externalControlsValue: {
       type: Object,
-      default: function () {
+      default: function(this: any) {
         return {};
       }
     }
   },
-  data: function () {
+  data: function(this: any) {
     return {
       tables: [],
       fields: [],
@@ -166,26 +168,26 @@ export default {
     };
   },
   computed: {
-    isExternal: function () {
+    isExternal: function(this: any) {
       return String(this.dataset || "").startsWith("external:");
     },
-    sourceUuid: function () {
+    sourceUuid: function(this: any) {
       return this.isExternal ? this.dataset.slice(9) : "";
     },
-    outputFields: function () {
-      return this.fields.filter(function (entryItem) {
+    outputFields: function(this: any) {
+      return this.fields.filter(function(this: any, entryItem?: any) {
         return !entryItem.filterOnly;
       });
     },
-    sqlMode: function () {
+    sqlMode: function(this: any) {
       return this.isExternal && Boolean(this.externalControlsValue.externalSqlMode);
     }
   },
   watch: {
-    "externalControlsValue.externalTable": function (itemValue) {
+    "externalControlsValue.externalTable": function(this: any, itemValue?: any) {
       this.isExternal && !this.sqlMode && itemValue && itemValue !== this.activeTable && this.loadColumns(itemValue, ++this.requestGeneration);
     },
-    dataset: function (currentValue, fieldValue) {
+    dataset: function(this: any, currentValue?: any, fieldValue?: any) {
       this.requestGeneration += 1;
       this.tables = [];
       this.fields = [];
@@ -208,21 +210,21 @@ export default {
       }), this.externalControlsValue.externalSqlMode ? this.$emit("fields", []) : this.$nextTick(this.loadTables)) : this.isExternal && !this.sqlMode && this.loadTables();
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.isExternal && !this.sqlMode && this.loadTables();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.requestGeneration += 1;
   },
   methods: {
-    emitValue: function (entryValue) {
+    emitValue: function(this: any, entryValue?: any) {
       this.$emit("input", extendsHelper(extendsHelper({}, this.externalControlsValue), entryValue));
     },
-    loadTables: function () {
+    loadTables: function(this: any) {
       var componentInstance = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue, currentValueSecondary, currentValueTertiary, currentValueQuaternary, currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var localValue: any, currentValueSecondary: any, currentValueTertiary: any, currentValueQuaternary: any, currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               if (componentInstance.sourceUuid) {
@@ -245,7 +247,7 @@ export default {
               }
               return prevValue.abrupt("return");
             case 13:
-              if (componentInstance.tables = Array.isArray(currentValueTertiary.tables) ? currentValueTertiary.tables : [], currentValueQuaternary = componentInstance.tables.find(function (entryItemSecondary) {
+              if (componentInstance.tables = Array.isArray(currentValueTertiary.tables) ? currentValueTertiary.tables : [], currentValueQuaternary = componentInstance.tables.find(function(this: any, entryItemSecondary?: any) {
                 return entryItemSecondary.name === componentInstance.externalControlsValue.externalTable;
               }), currentValueQuinary = currentValueQuaternary ? currentValueQuaternary.name : componentInstance.externalControlsValue.externalTable || componentInstance.tables[0] && componentInstance.tables[0].name || "", componentInstance.activeTable = currentValueQuinary, currentValueQuinary !== componentInstance.externalControlsValue.externalTable && componentInstance.emitValue({
                 externalTable: currentValueQuinary,
@@ -281,11 +283,11 @@ export default {
         }, resolveValue, null, [[4, 26, 29, 32]]);
       }))();
     },
-    changeTable: function (dataValue) {
+    changeTable: function(this: any, dataValue?: any) {
       var componentInstanceSecondary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueSenary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueSenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               if (componentInstanceSecondary.activeTable = dataValue || "", componentInstanceSecondary.emitValue({
@@ -313,12 +315,12 @@ export default {
         }, resolveValueSecondary);
       }))();
     },
-    loadColumns: function (optionValue) {
+    loadColumns: function(this: any, optionValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var currentValueSeptenary = arguments,
         componentInstanceTertiary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueOctonary, currentValueNonary, currentValueDenary, currentValueAuxiliary, currentValueAlternate, currentValueBackup, currentValueCached, currentValueCandidate, currentValueCaptured, currentValueCombined, currentValueCompact, currentValueComputed;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary(this: any) {
+        var currentValueOctonary: any, currentValueNonary: any, currentValueDenary: any, currentValueAuxiliary: any, currentValueAlternate: any, currentValueBackup: any, currentValueCached: any, currentValueCandidate: any, currentValueCaptured: any, currentValueCombined: any, currentValueCompact: any, currentValueComputed: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
           for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
             case 0:
               return currentValueOctonary = currentValueSeptenary.length > 1 && void 0 !== currentValueSeptenary[1] ? currentValueSeptenary[1] : componentInstanceTertiary.requestGeneration, componentInstanceTertiary.activeTable = optionValue, componentInstanceTertiary.columnsLoading = true, iteratorStateSecondary.prev = 3, iteratorStateSecondary.next = 6, customReportApi.customReportDataSourceColumns(componentInstanceTertiary.sourceUuid, optionValue);
@@ -335,22 +337,22 @@ export default {
               }
               return iteratorStateSecondary.abrupt("return");
             case 12:
-              return componentInstanceTertiary.fields = Array.isArray(currentValueDenary.columns) ? currentValueDenary.columns : [], currentValueAuxiliary = new Set(componentInstanceTertiary.fields.map(function (entryItemTertiary) {
+              return componentInstanceTertiary.fields = Array.isArray(currentValueDenary.columns) ? currentValueDenary.columns : [], currentValueAuxiliary = new Set(componentInstanceTertiary.fields.map(function(this: any, entryItemTertiary?: any) {
                 return entryItemTertiary.name;
-              })), currentValueAlternate = (componentInstanceTertiary.externalControlsValue.externalColumns || []).filter(function (entryItemQuaternary) {
-                var findValue = componentInstanceTertiary.fields.find(function (entryItemQuinary) {
+              })), currentValueAlternate = (componentInstanceTertiary.externalControlsValue.externalColumns || []).filter(function(this: any, entryItemQuaternary?: any) {
+                var findValue = componentInstanceTertiary.fields.find(function(this: any, entryItemQuinary?: any) {
                   return entryItemQuinary.name === entryItemQuaternary;
                 });
                 return currentValueAuxiliary.has(entryItemQuaternary) && findValue && !findValue.filterOnly;
-              }), currentValueBackup = currentValueAlternate.length ? currentValueAlternate : componentInstanceTertiary.outputFields.map(function (entryItemSenary) {
+              }), currentValueBackup = currentValueAlternate.length ? currentValueAlternate : componentInstanceTertiary.outputFields.map(function(this: any, entryItemSenary?: any) {
                 return entryItemSenary.name;
-              }), currentValueCached = componentInstanceTertiary.fields.find(function (entryItemSeptenary) {
+              }), currentValueCached = componentInstanceTertiary.fields.find(function(this: any, entryItemSeptenary?: any) {
                 return "datetime" === String(entryItemSeptenary.type).toLowerCase() || /time|date/i.test(entryItemSeptenary.name);
-              }), currentValueCandidate = componentInstanceTertiary.fields.find(function (entryItemOctonary) {
+              }), currentValueCandidate = componentInstanceTertiary.fields.find(function(this: any, entryItemOctonary?: any) {
                 return /device|equipment|asset|machine/i.test(entryItemOctonary.name);
-              }), currentValueCaptured = componentInstanceTertiary.fields.find(function (entryItemNonary) {
+              }), currentValueCaptured = componentInstanceTertiary.fields.find(function(this: any, entryItemNonary?: any) {
                 return entryItemNonary.filterOnly;
-              }) || componentInstanceTertiary.fields.find(function (entryItemDenary) {
+              }) || componentInstanceTertiary.fields.find(function(this: any, entryItemDenary?: any) {
                 return /point|tag|data/i.test(entryItemDenary.name);
               }), currentValueCombined = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalTimeColumn) ? componentInstanceTertiary.externalControlsValue.externalTimeColumn : currentValueCached ? currentValueCached.name : "", currentValueCompact = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDeviceColumn) ? componentInstanceTertiary.externalControlsValue.externalDeviceColumn : currentValueCandidate ? currentValueCandidate.name : "", currentValueComputed = currentValueAuxiliary.has(componentInstanceTertiary.externalControlsValue.externalDataColumn) ? componentInstanceTertiary.externalControlsValue.externalDataColumn : currentValueCaptured ? currentValueCaptured.name : "", componentInstanceTertiary.emitValue({
                 externalColumns: currentValueBackup,
@@ -378,12 +380,12 @@ export default {
         }, resolveValueTertiary, null, [[3, 28, 31, 34]]);
       }))();
     },
-    changeColumns: function (inputValue) {
+    changeColumns: function(this: any, inputValue?: any) {
       this.emitValue({
         externalColumns: inputValue || []
       });
     },
-    changeMapping: function (resultValue, selectedValue) {
+    changeMapping: function(this: any, resultValue?: any, selectedValue?: any) {
       var computedValue = objectSpread({}, resultValue, selectedValue || "");
       "externalDeviceColumn" === resultValue && (computedValue.deviceUuids = []);
       "externalDataColumn" === resultValue && (computedValue.dataUuids = []);
@@ -393,12 +395,12 @@ export default {
         dataColumn: "externalDataColumn" === resultValue ? selectedValue : this.externalControlsValue.externalDataColumn
       });
     },
-    loadFilterValues: function (cellValue) {
+    loadFilterValues: function(this: any, cellValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var currentValueContextual = arguments,
         componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueCurrent, currentValueDerived, currentValueDetailed, currentValueEffective, currentValueExpanded, currentValueExtended, currentValueFallback, currentValueFiltered, currentValueGrouped, currentValueHandled;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary(this: any) {
+        var currentValueCurrent: any, currentValueDerived: any, currentValueDetailed: any, currentValueEffective: any, currentValueExpanded: any, currentValueExtended: any, currentValueFallback: any, currentValueFiltered: any, currentValueGrouped: any, currentValueHandled: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
           for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
             case 0:
               if (currentValueDerived = (currentValueCurrent = currentValueContextual.length > 1 && void 0 !== currentValueContextual[1] ? currentValueContextual[1] : {}).table || componentInstanceQuaternary.externalControlsValue.externalTable, currentValueDetailed = void 0 !== currentValueCurrent.deviceColumn ? currentValueCurrent.deviceColumn : componentInstanceQuaternary.externalControlsValue.externalDeviceColumn, currentValueEffective = void 0 !== currentValueCurrent.dataColumn ? currentValueCurrent.dataColumn : componentInstanceQuaternary.externalControlsValue.externalDataColumn, currentValueDerived) {
@@ -415,7 +417,7 @@ export default {
             case 13:
               currentValueExpanded = iteratorStateTertiary.sent;
               currentValueExtended = currentValueExpanded && currentValueExpanded.data;
-              cellValue === componentInstanceQuaternary.requestGeneration && currentValueDetailed === componentInstanceQuaternary.externalControlsValue.externalDeviceColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueExtended && Number(currentValueExtended.code) === 0 && (currentValueFallback = Array.isArray(componentInstanceQuaternary.externalControlsValue.deviceUuids) ? componentInstanceQuaternary.externalControlsValue.deviceUuids : [], componentInstanceQuaternary.deviceValues = Array.from(new Set([].concat(toConsumableArray(currentValueFallback), toConsumableArray(Array.isArray(currentValueExtended.values) ? currentValueExtended.values : [])))));
+              cellValue === componentInstanceQuaternary.requestGeneration && currentValueDetailed === componentInstanceQuaternary.externalControlsValue.externalDeviceColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueExtended && Number(currentValueExtended.code) === 0 && (currentValueFallback = Array.isArray(componentInstanceQuaternary.externalControlsValue.deviceUuids) ? componentInstanceQuaternary.externalControlsValue.deviceUuids : [], componentInstanceQuaternary.deviceValues = Array.from(new Set(([] as any[]).concat(toConsumableArray(currentValueFallback), toConsumableArray(Array.isArray(currentValueExtended.values) ? currentValueExtended.values : [])))));
               iteratorStateTertiary.next = 21;
               break;
             case 18:
@@ -433,7 +435,7 @@ export default {
             case 29:
               currentValueFiltered = iteratorStateTertiary.sent;
               currentValueGrouped = currentValueFiltered && currentValueFiltered.data;
-              cellValue === componentInstanceQuaternary.requestGeneration && currentValueEffective === componentInstanceQuaternary.externalControlsValue.externalDataColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueGrouped && Number(currentValueGrouped.code) === 0 && (currentValueHandled = Array.isArray(componentInstanceQuaternary.externalControlsValue.dataUuids) ? componentInstanceQuaternary.externalControlsValue.dataUuids : [], componentInstanceQuaternary.dataValues = Array.from(new Set([].concat(toConsumableArray(currentValueHandled), toConsumableArray(Array.isArray(currentValueGrouped.values) ? currentValueGrouped.values : [])))));
+              cellValue === componentInstanceQuaternary.requestGeneration && currentValueEffective === componentInstanceQuaternary.externalControlsValue.externalDataColumn && currentValueDerived === componentInstanceQuaternary.externalControlsValue.externalTable && currentValueGrouped && Number(currentValueGrouped.code) === 0 && (currentValueHandled = Array.isArray(componentInstanceQuaternary.externalControlsValue.dataUuids) ? componentInstanceQuaternary.externalControlsValue.dataUuids : [], componentInstanceQuaternary.dataValues = Array.from(new Set(([] as any[]).concat(toConsumableArray(currentValueHandled), toConsumableArray(Array.isArray(currentValueGrouped.values) ? currentValueGrouped.values : [])))));
               iteratorStateTertiary.next = 37;
               break;
             case 34:
@@ -449,14 +451,14 @@ export default {
         }, resolveValueQuaternary, null, [[10, 18, 21, 24], [26, 34, 37, 40]]);
       }))();
     },
-    changeValues: function (rowValue, payloadValue) {
+    changeValues: function(this: any, rowValue?: any, payloadValue?: any) {
       this.emitValue(objectSpread({}, rowValue, payloadValue || []));
     },
-    resetSQLState: function () {
+    resetSQLState: function(this: any) {
       this.sqlState = "";
       this.sqlMessage = "";
     },
-    changeMode: function (event) {
+    changeMode: function(this: any, event?: any) {
       var computedValueSecondary = "sql" === event.target.value;
       if (computedValueSecondary !== this.sqlMode) {
         this.requestGeneration += 1;
@@ -481,17 +483,17 @@ export default {
         }), this.fields = [], this.deviceValues = [], this.dataValues = [], this.tables = [], this.activeTable = "", this.resetSQLState(), this.loadTables());
       }
     },
-    changeSQL: function (eventInfo) {
+    changeSQL: function(this: any, eventInfo?: any) {
       this.emitValue({
         externalSql: eventInfo.target.value
       });
       this.resetSQLState();
     },
-    runSQLPreview: function () {
+    runSQLPreview: function(this: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueIncoming, currentValueIndexed, currentValueJoined, currentValueKeyed, currentValueLinked, currentValueLocal;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any) {
+        var currentValueIncoming: any, currentValueIndexed: any, currentValueJoined: any, currentValueKeyed: any, currentValueLinked: any, currentValueLocal: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuaternary?: any) {
           for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
               if (currentValueIncoming = String(componentInstanceQuinary.externalControlsValue.externalSql || "").trim()) {
@@ -514,7 +516,7 @@ export default {
               throw new Error(currentValueJoined && currentValueJoined.error ? currentValueJoined.error : componentInstanceQuinary.$t("customReport.externalSqlExecuteFailed"));
             case 12:
               currentValueKeyed = Array.isArray(currentValueJoined.columns) ? currentValueJoined.columns : [];
-              currentValueLinked = currentValueKeyed.map(function (entryItemAuxiliary) {
+              currentValueLinked = currentValueKeyed.map(function(this: any, entryItemAuxiliary?: any) {
                 return {
                   name: entryItemAuxiliary.name,
                   label: entryItemAuxiliary.label || entryItemAuxiliary.name,
@@ -548,7 +550,8 @@ export default {
       }))();
     }
   }
-};</script>
+});
+</script>
 <style>
 /* 反编译自原项目编译样式 chunk-113db975.css */
 .report-query-controls {

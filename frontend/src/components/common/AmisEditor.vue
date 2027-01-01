@@ -3,17 +3,19 @@
 </div>
 </template>
 
-<script>import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+export default defineLooseComponent({
   name: "AmisEditor",
   components: {},
-  data: function () {
+  data: function(this: any) {
     return {
       preview: true,
       schema: {}
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.schema = {
       type: "page",
       title: this.$t("amisEditor.cssSupport"),
@@ -150,4 +152,5 @@ export default {
       id: "u:b02ec829e806"
     };
   }
-};</script>
+});
+</script>

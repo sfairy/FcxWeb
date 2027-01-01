@@ -111,7 +111,10 @@
                       </a-card>
 </template>
 
-<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
@@ -122,21 +125,20 @@ import * as dateTime from "@/utils/modules/DateTime";
 import * as dateRangeUtils from "@/utils/modules/DateRangeUtils";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 import * as popupContainerModule from "@/mixins/PopupContainer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   mixins: [popupContainerModule.popupContainerMixin],
   name: "DataHistoryQueryReport",
   components: {},
   props: {
     tablePagination: {
       type: Object,
-      default: function () {
+      default: function(this: any) {
         return {
           pageSize: 15,
           showSizeChanger: true,
-          showTotal: function (itemValue) {
+          showTotal: function(this: any, itemValue?: any) {
             return "".concat(itemValue);
           }
         };
@@ -149,7 +151,7 @@ export default {
     }
   },
   computed: {
-    tableScroll: function () {
+    tableScroll: function(this: any) {
       var selectedValue = this.fitHeight > 0 ? this.fitScrollY : 0;
       return extendsHelper(extendsHelper({
         x: "max-content"
@@ -159,14 +161,14 @@ export default {
         scrollToFirstRowOnChange: true
       });
     },
-    getWindowColMd: function () {
+    getWindowColMd: function(this: any) {
       return "Diy" === this.SelectDateType ? 10 : 8;
     },
-    getWindowInputWidth: function () {
+    getWindowInputWidth: function(this: any) {
       return window.innerWidth < 992 ? "100%" : "Diy" === this.SelectDateType ? "180px" : "100%";
     }
   },
-  data: function () {
+  data: function(this: any) {
     return {
       moment: computedValue.a,
       dataWindows: 30,
@@ -187,7 +189,7 @@ export default {
       json_fields_cn: {
         "记录时间": {
           field: "MainTime",
-          callback: function (currentValue) {
+          callback: function(this: any, currentValue?: any) {
             return dateFormat.formatDateTimeValue(currentValue, "yyyy-MM-dd hh:mm:ss");
           }
         }
@@ -195,7 +197,7 @@ export default {
       json_fields_en: {
         "Record Time": {
           field: "MainTime",
-          callback: function (entryValue) {
+          callback: function(this: any, entryValue?: any) {
             return dateFormat.formatDateTimeValue(entryValue, "yyyy-MM-dd hh:mm:ss");
           }
         }
@@ -226,7 +228,7 @@ export default {
         dataIndex: "MainTime",
         fixed: "left",
         align: "center",
-        customCell: function () {
+        customCell: function(this: any) {
           return {
             style: {
               whiteSpace: "nowrap",
@@ -248,58 +250,58 @@ export default {
   authorize: {
     deleteRecord: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     var componentInstance = this;
-    this.pagination.showTotal = function (dataValue) {
+    this.pagination.showTotal = function(this: any, dataValue?: any) {
       return "".concat(componentInstance.$t("reporting.AlarmHistory.Total"), " ").concat(dataValue, " ").concat(componentInstance.$t("reporting.AlarmHistory.Records"));
     };
     this.json_fields = "CN" === this.$i18n.locale ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
     this.exportName = "".concat(this.$t("reporting.AlarmHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
-    this.fitHeight > 0 && (this.$nextTick(function () {
+    this.fitHeight > 0 && (this.$nextTick(function(this: any) {
       return componentInstance.updateFitScrollY();
-    }), "undefined" != typeof ResizeObserver && (this._fitResizeObserver = new ResizeObserver(function () {
+    }), "undefined" != typeof ResizeObserver && (this._fitResizeObserver = new ResizeObserver(function(this: any) {
       return componentInstance.updateFitScrollY();
     }), this.$el && this._fitResizeObserver.observe(this.$el)), window.addEventListener("resize", this.updateFitScrollY));
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && this.getMonitorTree();
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (optionValue) {
+    formatDate: function(this: any, optionValue?: any) {
       return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.getMonitorTree();
     this.columns = toConsumableArray(this.baseColumns);
   },
-  updated: function () {
+  updated: function(this: any) {
     this.fitHeight > 0 && this.updateFitScrollY();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this._fitResizeObserver && (this._fitResizeObserver.disconnect(), this._fitResizeObserver = null);
     window.removeEventListener("resize", this.updateFitScrollY);
   },
   watch: {
-    fitHeight: function () {
+    fitHeight: function(this: any) {
       var componentInstanceSecondary = this;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         return componentInstanceSecondary.updateFitScrollY();
       });
     },
-    "$i18n.locale": function (inputValue) {
+    "$i18n.locale": function(this: any, inputValue?: any) {
       this.json_fields = "CN" === inputValue ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
       this.syncExportFields();
     }
   },
   methods: {
     formatChartTime: dateTime.formatDateTime,
-    updateFitScrollY: function () {
+    updateFitScrollY: function(this: any) {
       var componentInstanceTertiary = this;
       if (this.fitHeight > 0 && this.$el && !this._fitUpdating) {
         this._fitUpdating = true;
-        this.$nextTick(function () {
+        this.$nextTick(function(this: any) {
           componentInstanceTertiary._fitUpdating = false;
         });
         var $elValue = this.$el,
@@ -320,24 +322,24 @@ export default {
         selectedValueQuinary !== this.fitScrollY && (this.fitScrollY = selectedValueQuinary);
       }
     },
-    getPopupContainer: function (resultValue) {
+    getPopupContainer: function(this: any, resultValue?: any) {
       return this.getUnscaledPopupContainer(resultValue);
     },
-    chargeDateType: function (event) {
+    chargeDateType: function(this: any, event?: any) {
       var fieldValue = event.target.value;
       "Day" === fieldValue ? this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD") : "Weekly" === fieldValue ? this.SelectDateRange = dateRangeUtils.getWeekDateRange() : "Month" === fieldValue ? this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM") : (this.DiyDateValue = dateRangeUtils.getDayDateRange(), this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue));
     },
-    SelectTreeDevice: function (cellValue, rowValue, payloadValue) {
+    SelectTreeDevice: function(this: any, cellValue?: any, rowValue?: any, payloadValue?: any) {
       this.GetDeviceModelDataList();
     },
-    handleSearch: function (fieldValueSecondary) {
+    handleSearch: function(this: any, fieldValueSecondary?: any) {
       var componentInstanceQuaternary = this;
       this.valueData = fieldValueSecondary;
-      fieldValueSecondary ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (entryItem) {
+      fieldValueSecondary ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function(this: any, entryItem?: any) {
         entryItem.name.indexOf(fieldValueSecondary) >= 0 && componentInstanceQuaternary.frontDataZ.push(entryItem);
       }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
     },
-    handlePopupScroll: function (eventInfo) {
+    handlePopupScroll: function(this: any, eventInfo?: any) {
       var targetValue = eventInfo.target,
         computedValueSecondary = targetValue.scrollHeight - targetValue.scrollTop,
         clientHeightValue = targetValue.clientHeight;
@@ -350,10 +352,10 @@ export default {
         }
       }
     },
-    handleExport: function () {
+    handleExport: function(this: any) {
       var componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstanceQuinary.isLoadExecl = true, componentInstanceQuinary.loadExecl = componentInstanceQuinary.$message.loading(componentInstanceQuinary.$t("reporting.AlarmHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstanceQuinary.dataSource, componentInstanceQuinary.json_fields, componentInstanceQuinary.exportName.replace(".xls", ""));
@@ -366,68 +368,68 @@ export default {
         }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+    filterOption: function(this: any, toLowerCaseValue?: any, componentOptionsValue?: any) {
       return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    GetDeviceModelDataList: function (fieldValueTertiary) {
+    GetDeviceModelDataList: function(this: any, fieldValueTertiary?: any) {
       var componentInstanceSenary = this;
       this.AlarmDataTree = [];
       componentInstanceSenary.dataZ = [];
       componentInstanceSenary.frontDataZ = [];
-      var selectDeviceRecord = {
+      var selectDeviceRecord: Record<string, any> = {
         SelectDevice: this.SelectDevice,
         getType: 2
       };
-      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response) {
-        response.data.code === 0 && (response.data.list.forEach(function (entryItemSecondary) {
-          entryItemSecondary.DataList && entryItemSecondary.DataList.length && entryItemSecondary.DataList.forEach(function (entryItemTertiary) {
+      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function(this: any, response?: any) {
+        response.data.code === 0 && (response.data.list.forEach(function(this: any, entryItemSecondary?: any) {
+          entryItemSecondary.DataList && entryItemSecondary.DataList.length && entryItemSecondary.DataList.forEach(function(this: any, entryItemTertiary?: any) {
             componentInstanceSenary.dataZ.push(entryItemTertiary);
             componentInstanceSenary.AlarmDataTree.push(entryItemTertiary);
           });
         }), componentInstanceSenary.frontDataZ = componentInstanceSenary.dataZ.slice(0, 100));
       });
     },
-    onDateChange: function (fieldValueQuaternary, fieldValueQuinary) {
+    onDateChange: function(this: any, fieldValueQuaternary?: any, fieldValueQuinary?: any) {
       this.SelectDateRange = fieldValueQuinary;
     },
-    onCustomDateChange: function (fieldValueSenary) {
+    onCustomDateChange: function(this: any, fieldValueSenary?: any) {
       this.DiyDateValue = Array.isArray(fieldValueSenary) ? fieldValueSenary : [];
       this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
     },
-    onWeeklyDateChange: function (fieldValueSeptenary, fieldValueOctonary) {
+    onWeeklyDateChange: function(this: any, fieldValueSeptenary?: any, fieldValueOctonary?: any) {
       this.SelectDateRange = fieldValueSeptenary ? dateRangeUtils.getWeekDateRange(fieldValueSeptenary) : [];
     },
-    getMonitorTree: function () {
+    getMonitorTree: function(this: any) {
       var componentInstanceSeptenary = this;
       this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function (responseSecondary) {
+      monitorApi.monitorTree().then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code === 0 && (componentInstanceSeptenary.deviceTreeData = responseSecondary.data.list);
       });
     },
-    handleApiData: function (lengthValue) {
+    handleApiData: function(this: any, lengthValue?: any) {
       if (!lengthValue || !lengthValue.length) return {
         tableData: [],
         deviceNames: [],
         dataNames: []
       };
-      var normalizedList = Array.from(new Set(lengthValue.flatMap(function (itemsValue) {
-          return itemsValue.Items.map(function (entryItemQuaternary) {
+      var normalizedList = Array.from(new Set(lengthValue.flatMap(function(this: any, itemsValue?: any) {
+          return itemsValue.Items.map(function(this: any, entryItemQuaternary?: any) {
             return entryItemQuaternary.DeviceName;
           });
         }))),
-        sortValue = Array.from(new Set(lengthValue.flatMap(function (itemsValueSecondary) {
-          return itemsValueSecondary.Items.map(function (entryItemQuinary) {
+        sortValue = Array.from(new Set(lengthValue.flatMap(function(this: any, itemsValueSecondary?: any) {
+          return itemsValueSecondary.Items.map(function(this: any, entryItemQuinary?: any) {
             return entryItemQuinary.DataName;
           });
         }))).sort(),
-        derivedList = lengthValue.map(function (entryItemSenary, itemIndex) {
-          var entityRecord = {
+        derivedList = lengthValue.map(function(this: any, entryItemSenary?: any, itemIndex?: any) {
+          var entityRecord: Record<string, any> = {
             key: "row_".concat(itemIndex, "_").concat(entryItemSenary.MainTime),
             MainTime: entryItemSenary.MainTime
           };
-          return normalizedList.forEach(function (entryItemSeptenary) {
-            sortValue.forEach(function (entryItemOctonary) {
-              var findValue = entryItemSenary.Items.find(function (entryItemNonary) {
+          return normalizedList.forEach(function(this: any, entryItemSeptenary?: any) {
+            sortValue.forEach(function(this: any, entryItemOctonary?: any) {
+              var findValue = entryItemSenary.Items.find(function(this: any, entryItemNonary?: any) {
                 return entryItemNonary.DeviceName === entryItemSeptenary && entryItemNonary.DataName === entryItemOctonary;
               });
               entityRecord["".concat(entryItemSeptenary, "_").concat(entryItemOctonary)] = findValue ? findValue.DataValue : "-";
@@ -440,9 +442,9 @@ export default {
         dataNames: sortValue
       };
     },
-    generateDynamicColumns: function (lengthValueSecondary, lengthValueTertiary) {
-      return lengthValueSecondary.length && lengthValueTertiary.length ? lengthValueSecondary.flatMap(function (fieldValueNonary) {
-        return lengthValueTertiary.map(function (entryItemDenary) {
+    generateDynamicColumns: function(this: any, lengthValueSecondary?: any, lengthValueTertiary?: any) {
+      return lengthValueSecondary.length && lengthValueTertiary.length ? lengthValueSecondary.flatMap(function(this: any, fieldValueNonary?: any) {
+        return lengthValueTertiary.map(function(this: any, entryItemDenary?: any) {
           return {
             width: "".concat(88 / (lengthValueSecondary.length * lengthValueTertiary.length), "%"),
             dataIndex: "".concat(fieldValueNonary, "_").concat(entryItemDenary),
@@ -452,20 +454,20 @@ export default {
             tooltip: true,
             sortable: true,
             align: "center",
-            sortMethod: function (fieldValueDenary, fieldValueAuxiliary) {
+            sortMethod: function(this: any, fieldValueDenary?: any, fieldValueAuxiliary?: any) {
               return ("-" === fieldValueDenary ? 0 : Number(fieldValueDenary)) - ("-" === fieldValueAuxiliary ? 0 : Number(fieldValueAuxiliary));
             }
           };
         });
       }) : [];
     },
-    syncExportFields: function () {
+    syncExportFields: function(this: any) {
       var componentInstanceOctonary = this;
       if (this.cacheDeviceNames.length && this.cacheDataNames.length) {
         var computedValueTertiary = "CN" === this.$i18n.locale;
         this.json_fields = computedValueTertiary ? extendsHelper({}, this.json_fields_cn) : extendsHelper({}, this.json_fields_en);
-        this.cacheDeviceNames.forEach(function (entryItemAuxiliary) {
-          componentInstanceOctonary.cacheDataNames.forEach(function (entryItemAlternate) {
+        this.cacheDeviceNames.forEach(function(this: any, entryItemAuxiliary?: any) {
+          componentInstanceOctonary.cacheDataNames.forEach(function(this: any, entryItemAlternate?: any) {
             var derivedListSecondary = "".concat(entryItemAuxiliary, "_").concat(entryItemAlternate),
               derivedListTertiary = "".concat(entryItemAuxiliary, "(").concat(entryItemAlternate, ")");
             componentInstanceOctonary.json_fields[derivedListTertiary] = derivedListSecondary;
@@ -473,18 +475,18 @@ export default {
         });
       }
     },
-    QueryHistoryDataList: function () {
+    QueryHistoryDataList: function(this: any) {
       var componentInstanceNonary = this;
       componentInstanceNonary.dataSource = [];
       componentInstanceNonary.columns = toConsumableArray(componentInstanceNonary.baseColumns);
-      var deviceListRecord = {
+      var deviceListRecord: Record<string, any> = {
         deviceList: this.SelectDevice,
         dataList: this.SelectAlarmData,
         dateType: this.SelectDateType,
         dateRange: "Diy" === this.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue) : this.SelectDateRange,
         dataWindows: parseInt(this.dataWindows)
       };
-      "" === deviceListRecord.dateRange || Array.isArray(deviceListRecord.dateRange) && !deviceListRecord.dateRange[0] ? this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError")) : (this.messageShowLoad = true, dataHistoryApi.getDataHistoryReport(deviceListRecord).then(function (responseTertiary) {
+      "" === deviceListRecord.dateRange || Array.isArray(deviceListRecord.dateRange) && !deviceListRecord.dateRange[0] ? this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError")) : (this.messageShowLoad = true, dataHistoryApi.getDataHistoryReport(deviceListRecord).then(function(this: any, responseTertiary?: any) {
         if (responseTertiary.data.code === 0) {
           componentInstanceNonary.rawApiData = responseTertiary.data.list;
           var handleApiDataValue = componentInstanceNonary.handleApiData(componentInstanceNonary.rawApiData),
@@ -495,20 +497,19 @@ export default {
           componentInstanceNonary.cacheDataNames = dataNamesValue;
           componentInstanceNonary.dataSource = tableDataValue;
           var generateDynamicColumnsValue = componentInstanceNonary.generateDynamicColumns(deviceNamesValue, dataNamesValue);
-          componentInstanceNonary.columns = [].concat(toConsumableArray(componentInstanceNonary.baseColumns), toConsumableArray(generateDynamicColumnsValue));
+          componentInstanceNonary.columns = ([] as any[]).concat(toConsumableArray(componentInstanceNonary.baseColumns), toConsumableArray(generateDynamicColumnsValue));
           componentInstanceNonary.syncExportFields();
           componentInstanceNonary.pagination.total = componentInstanceNonary.dataSource.length;
           componentInstanceNonary.exportName = "".concat(componentInstanceNonary.$t("reporting.DataHistory.exportName"), "_").concat(dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
         } else componentInstanceNonary.$message.error(responseTertiary.data.msg || componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
         componentInstanceNonary.messageShowLoad = false;
-      }).catch(function (fieldValueAlternate) {
+      }).catch(function(this: any, fieldValueAlternate?: any) {
         componentInstanceNonary.messageShowLoad = false;
         componentInstanceNonary.$message.error(componentInstanceNonary.$t("reporting.AlarmHistory.QueryFail"));
       }));
     }
   }
-};</script>
-<style>
-.week-mode{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll{-ms-overflow-style:none;position:relative}.beauty-scroll::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu,.ant-select-dropdown-menu,.ant-select-tree{-ms-overflow-style:none}.ant-cascader-menu::-webkit-scrollbar,.ant-select-dropdown-menu::-webkit-scrollbar,.ant-select-tree::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu::-webkit-scrollbar-thumb,.ant-select-dropdown-menu::-webkit-scrollbar-thumb,.ant-select-tree::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu::-webkit-scrollbar-track,.ant-select-dropdown-menu::-webkit-scrollbar-track,.ant-select-tree::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu::-webkit-scrollbar-button,.ant-select-dropdown-menu::-webkit-scrollbar-button,.ant-select-tree::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled{cursor:not-allowed;color:rgba(0,0,0,.25)}.disabled,#nprogress{pointer-events:none}#nprogress .bar{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner .4s linear infinite;animation:nprogress-spinner .4s linear infinite}.nprogress-custom-parent{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar,.nprogress-custom-parent #nprogress .spinner{position:absolute}@-webkit-keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.ant-table-container{height:100%}.ant-table-header{position:sticky!important;top:0!important;z-index:1;background:#fff}.ant-pagination{margin:16px 0!important}.ai-analysis-result{padding:16px;line-height:1.8;font-size:14px}.ai-analysis-result h2{font-size:16px;color:#1f2937;margin:16px 0 8px;font-weight:600}.ai-analysis-result h3{font-size:15px;color:#374151;margin:12px 0 6px;font-weight:600}.ai-analysis-result li{margin:4px 0 4px 20px}.ai-analysis-result br{margin-bottom:4px}.plus-icon-enter-active{-webkit-transition:opacity .5s;transition:opacity .5s}.plus-icon-enter{opacity:0}.plus-icon-leave-active{-webkit-transition:opacity .5s;transition:opacity .5s}.plus-icon-leave-to{opacity:0}.plus-icon-enter-to{opacity:1}.code-box-actions{padding-top:12px;text-align:center;opacity:.7;-webkit-transition:opacity .3s;transition:opacity .3s}.code-box-meta .demo-description>h4,.code-box-meta>h4{position:absolute;top:-14px;padding:1px 8px;margin-left:16px;color:#777;border-radius:2px 2px 0 0;background:#fff;font-size:14px;width:auto}.code-box{border:1px solid #ebedf0;border-radius:2px;display:inline-block;width:100%;position:relative;margin:0 0 16px;-webkit-transition:all .2s;transition:all .2s}.search{margin-bottom:54px}.fold{width:calc(100% - 216px);display:inline-block}.operator{margin-bottom:18px}@media screen and (max-width:900px){.fold{width:100%}}.ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}.ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}.ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}.report-date-type-group .ant-radio-button-wrapper-checked,.report-date-type-group .ant-radio-button-wrapper-checked:active,.report-date-type-group .ant-radio-button-wrapper-checked:focus,.report-date-type-group .ant-radio-button-wrapper-checked:hover{color:#ffffff!important;background:#13c2c2!important;border-color:#13c2c2!important;-webkit-box-shadow:none!important;box-shadow:none!important}.report-date-type-group .ant-radio-button-wrapper:hover{color:#13c2c2!important;border-color:#13c2c2!important}.report-date-type-group .ant-radio-button-wrapper-checked:not(:first-child):before,.report-date-type-group .ant-radio-button-wrapper:hover:before{background:#13c2c2!important}.data-history-date-picker-dropdown .ant-calendar,.data-history-date-picker-dropdown .ant-calendar-date-panel,.data-history-date-picker-dropdown .ant-calendar-footer,.data-history-date-picker-dropdown .ant-calendar-input-wrap,.data-history-date-picker-dropdown .ant-calendar-panel,.data-history-date-picker-dropdown .ant-calendar-time-picker,.data-history-date-picker-dropdown .ant-calendar-time-picker-inner,.data-history-date-picker-dropdown .ant-calendar-time-picker-select{color:var(--foreColor,#1f2937);background:var(--backColor,#fff);border-color:var(--SearchBorderColor,#d9d9d9)}.data-history-date-picker-dropdown .ant-calendar-column-header,.data-history-date-picker-dropdown .ant-calendar-column-header-inner,.data-history-date-picker-dropdown .ant-calendar-header,.data-history-date-picker-dropdown .ant-calendar-header a,.data-history-date-picker-dropdown .ant-calendar-month-select,.data-history-date-picker-dropdown .ant-calendar-next-century-btn,.data-history-date-picker-dropdown .ant-calendar-next-month-btn,.data-history-date-picker-dropdown .ant-calendar-next-year-btn,.data-history-date-picker-dropdown .ant-calendar-prev-century-btn,.data-history-date-picker-dropdown .ant-calendar-prev-month-btn,.data-history-date-picker-dropdown .ant-calendar-prev-year-btn,.data-history-date-picker-dropdown .ant-calendar-title,.data-history-date-picker-dropdown .ant-calendar-year-select{color:var(--SearchColor,#1f2937)!important;background:var(--backColor,#fff)!important;border-color:var(--SearchBorderColor,#d9d9d9)!important}.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-in-range-cell:before{background:var(--hoverColor,#dbeafe)!important}.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-in-range-cell:not(.ant-calendar-selected-start-date):not(.ant-calendar-selected-end-date) .ant-calendar-date,.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-in-range-cell:not(.ant-calendar-selected-start-date):not(.ant-calendar-selected-end-date)>div{color:var(--selectedTextColor,#1f4fc9)!important;background:transparent!important}.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-selected-end-date .ant-calendar-date,.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-selected-end-date .ant-calendar-date:hover,.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-selected-start-date .ant-calendar-date,.data-history-date-picker-dropdown .ant-calendar-range .ant-calendar-selected-start-date .ant-calendar-date:hover{color:var(--actionButtonColor,#ffffff)!important;background:var(--actionButtonBackColor,#2f6fed)!important;border-color:var(--actionButtonBorderColor,#2f6fed)!important;font-weight:600}
-</style>
+});
+</script>
+<style src="@/styles/views/reporting/DataHistoryReport.css"></style>
 

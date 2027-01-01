@@ -14,14 +14,26 @@ ORIG = os.path.join(ROOT, "原项目")
 # Semantic archive names for orphaned original chunk CSS files retained under
 # frontend/src/styles/pages (content-based naming, no build hashes).
 CSS_ARCHIVE_SEMANTIC_NAMES = {
-    "chunk-029ab3e5.780a38dd.css": "flow-render-base.css",
-    "chunk-227a247f.1094665f.css": "digital-twin-scene-editor.css",
-    "chunk-31279d4a.6c557046.css": "gb28181-device-detail-base.css",
-    "chunk-3f39f833.2ce48de0.css": "preview-toolbar-base.css",
-    "chunk-4673553b.0bd80ce7.css": "share-preview-base.css",
-    "chunk-589c9238.27176a25.css": "scene-template-ai-editor.css",
-    "chunk-6ba85786.592aa0fd.css": "shared-page-base.css",
-    "theme-colors-afe1d8e0.css": "theme-colors.css",
+    "theme-colors-d425859e.css": "theme-colors.css",
+    "chunk-08843db5.5ca4bceb.css": "shared-page-base.css",
+    "chunk-15063817.f9fdcf5a.css": "real-time-alarm-base.css",
+    "chunk-2db0cdaa.803ed350.css": "flow-render-base.css",
+    "chunk-3de48e02.f4add70d.css": "preview-toolbar-base.css",
+    "chunk-415675f2.cf1b6497.css": "scene-template-ai-editor.css",
+    "chunk-45eff2f4.b4f3de6e.css": "opcua-model-base.css",
+    "chunk-5b3be599.a5983148.css": "virtual-device-data-base.css",
+    "chunk-5ec96e96.a5983148.css": "restful-data-base.css",
+    "chunk-6b2ec940.cf866157.css": "ops-dashboard-base.css",
+    "chunk-6f18a6cb.b4f3de6e.css": "siemens-s7-model-base.css",
+    "chunk-720ab0e8.93997e28.css": "gb28181-device-detail-base.css",
+    "chunk-7ba2c7b0.a0aba7a5.css": "reporting-database-base.css",
+    "chunk-9688f356.b4f3de6e.css": "iec104-model-base.css",
+    "chunk-9ba6678a.defa7cb9.css": "share-preview-base.css",
+    "chunk-a077461a.b4f3de6e.css": "dlt645-model-add-base.css",
+    "chunk-c0ed6dd0.16d8f316.css": "digital-twin-scene-editor.css",
+    "chunk-ecd906dc.b4f3de6e.css": "modbus-register-base.css",
+    "chunk-f30b4c2c.25f6ae69.css": "custom-report-dialog.css",
+    "chunk-f5ca547c.08681977.css": "modbus-data-template-base.css",
 }
 
 
@@ -871,6 +883,7 @@ def build_style_rule_map():
     orig_css = os.path.join(ORIG, "static/css")
     # Collect every <style> block from every SFC with its chunk provenance comment.
     style_blocks = []
+    marker_re = re.compile(r"/\*\s*@style-block\s*:\s*\d+\s*\*/")
     for root, dirs, files in os.walk(os.path.join(ROOT, "frontend/src")):
         for fn in files:
             if not fn.endswith(".vue"):
@@ -888,6 +901,31 @@ def build_style_rule_map():
                     "file": rel, "chunkId": cid,
                     "norm": norm_css(re.sub(r"/\*.*?\*/", "", body, flags=re.S)),
                 })
+    # Collect separated view/page CSS files. Multi-block view stylesheets delimit
+    # each original style block with `/* @style-block: N */` markers.
+    for sub in ("frontend/src/styles/views", "frontend/src/styles/pages"):
+        base_dir = os.path.join(ROOT, sub)
+        if not os.path.isdir(base_dir):
+            continue
+        for root, dirs, files in os.walk(base_dir):
+            for fn in sorted(files):
+                if not fn.endswith(".css"):
+                    continue
+                p = os.path.join(root, fn)
+                rel = os.path.relpath(p, ROOT)
+                raw = open(p, encoding="utf-8", errors="ignore").read()
+                segments = marker_re.split(raw) if marker_re.search(raw) else [raw]
+                for body in segments:
+                    if not body.strip():
+                        continue
+                    cid = None
+                    cm = re.search(r"chunk-([0-9a-f]+)\.css", body)
+                    if cm:
+                        cid = "chunk-" + cm.group(1)
+                    style_blocks.append({
+                        "file": rel, "chunkId": cid,
+                        "norm": norm_css(body),
+                    })
     blocks_by_chunk = defaultdict(list)
     for b in style_blocks:
         if b["chunkId"]:
@@ -931,7 +969,7 @@ def build_style_rule_map():
                 norm_equal = norm_css(open(dst, encoding="utf-8").read()) == onorm
             out_entries.append({
                 "source": src_rel, "target": target,
-                "status": "inline-source-extracted" if norm_equal and target.endswith(".vue") else (
+                "status": "matched" if norm_equal and target.endswith((".vue", ".css")) else (
                     "chunk-source-archived" if norm_equal else "mapped-diff"),
             })
         else:

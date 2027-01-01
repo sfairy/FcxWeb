@@ -10,7 +10,43 @@ const univerSubpathResolver = {
     const target = resolver.ensureHook("resolve")
     resolver.getHook("described-resolve").tapAsync("UniverSubpathResolver", (request, resolveContext, callback) => {
       const req = request && request.request
-      if (!req || req.indexOf("@univerjs/") !== 0) return callback()
+      if (!req) return callback()
+      const explicit = {
+        "@univerjs/icons-svg": "node_modules/@univerjs/icons-svg/dist/canvas.js",
+        "@wendellhu/redi/react-bindings": "node_modules/@wendellhu/redi/dist/esm/react-bindings/index.js"
+      }
+      if (explicit[req]) {
+        const explicitFile = path.resolve(__dirname, explicit[req])
+        if (fs.existsSync(explicitFile)) {
+          return resolver.doResolve(
+            target,
+            Object.assign({}, request, { request: explicitFile }),
+            "exports subpath " + req,
+            resolveContext,
+            callback
+          )
+        }
+      }
+      if (req.indexOf("@radix-ui/utils/") === 0) {
+        const radixSub = req.slice("@radix-ui/utils/".length)
+        const radixDir = path.resolve(__dirname, "node_modules", "@radix-ui", "utils", "dist")
+        const radixCandidates = radixSub === "is-development"
+          ? [path.join(radixDir, "conditional", "is-development.false.js")]
+          : [path.join(radixDir, radixSub + ".js"), path.join(radixDir, radixSub, "index.js")]
+        for (let i = 0; i < radixCandidates.length; i++) {
+          if (fs.existsSync(radixCandidates[i])) {
+            return resolver.doResolve(
+              target,
+              Object.assign({}, request, { request: radixCandidates[i] }),
+              "radix utils subpath " + req,
+              resolveContext,
+              callback
+            )
+          }
+        }
+        return callback()
+      }
+      if (req.indexOf("@univerjs/") !== 0) return callback()
       const parts = req.split("/")
       if (parts.length < 3) return callback()
       const pkgDir = path.resolve(__dirname, "node_modules", parts[0], parts[1])
@@ -39,7 +75,7 @@ const univerSubpathResolver = {
 module.exports = {
   pages: {
     index: {
-      entry: "src/Main.js"
+      entry: "src/Main.ts"
     }
   },
   publicPath: "/",
@@ -48,17 +84,17 @@ module.exports = {
   lintOnSave: false,
   productionSourceMap: false,
   transpileDependencies: [
-    "node_modules/@univerjs/",
-    "node_modules/@radix-ui/",
-    "node_modules/@floating-ui/",
-    "node_modules/@wendellhu/",
-    "node_modules/class-variance-authority/",
-    "node_modules/lodash-es/",
-    "node_modules/rxjs/",
-    "node_modules/decimal.js/",
-    "node_modules/franc-min/",
-    "node_modules/kdbush/",
-    "node_modules/ot-json1/"
+    "@univerjs/",
+    "@radix-ui/",
+    "@floating-ui/",
+    "@wendellhu/",
+    "class-variance-authority/",
+    "lodash-es/",
+    "rxjs/",
+    "decimal.js/",
+    "franc-min/",
+    "kdbush/",
+    "ot-json1/"
   ],
   devServer: {
     port: 8080,
@@ -70,7 +106,10 @@ module.exports = {
   },
   configureWebpack: {
     resolve: {
-      alias: { "@": path.resolve(__dirname, "src") },
+      alias: {
+        "@": path.resolve(__dirname, "src"),
+        "react-dom/client": path.resolve(__dirname, "src/utils/modules/ReactDomClientShim.ts")
+      },
       plugins: [univerSubpathResolver]
     }
   }

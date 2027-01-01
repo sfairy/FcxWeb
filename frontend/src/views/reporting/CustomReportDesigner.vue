@@ -781,10 +781,12 @@
                                                                                                                                                                                                                                                           </div>
 </template>
 
-<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as module_447a from "@/utils/modules/UniverReportEditor";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import ReportQueryControlsComponent from "@/components/report/ReportQueryControls.vue";
 import CustomReportExternalControlsComponent from "@/components/report/CustomReportExternalControls.vue";
@@ -792,16 +794,11 @@ import CustomReportDataSourceManagerComponent from "@/components/report/CustomRe
 import IndexComponent from "@/views/reporting/Reporting.vue";
 import moment from "moment";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
 import * as historyDataSeries from "@/utils/modules/HistoryDataSeries";
-import * as reportExcelExporter from "@/utils/modules/ReportExcelExporter";
 import * as reportTemplateWorkbook from "@/utils/modules/ReportTemplateWorkbook";
 import * as reportBindingUtils from "@/utils/modules/ReportBindingUtils";
-import * as bindingExpressionResolver from "@/utils/modules/BindingExpressionResolver";
-import * as aiApi from "@/api/services/AiApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-var handleAction = function () {
+const computedValue: any = moment;
+var handleAction = function(this: any) {
     return {
       range: "last24h",
       periodType: "day",
@@ -828,7 +825,7 @@ var handleAction = function () {
       limit: 200
     };
   },
-  itemList = [{
+  itemList: any[] = [{
     group: "统计聚合",
     items: [{
       name: "SUM",
@@ -1109,7 +1106,12 @@ var handleAction = function () {
       desc: "空值"
     }]
   }];
-export default {
+import * as reportparametersMod from "@/features/reporting/shared/ReportParameters";
+import * as reportaiplanMod from "@/features/reporting/designer/ReportAiPlan";
+import * as reportfieldsMod from "@/features/reporting/designer/ReportFields";
+import * as reportpanelayoutMod from "@/features/reporting/designer/ReportPaneLayout";
+import * as reportpersistenceMod from "@/features/reporting/designer/ReportPersistence";
+export default defineLooseComponent({
   name: "CustomReportDesigner",
   components: {
     ReportQueryControls: ReportQueryControlsComponent,
@@ -1117,7 +1119,7 @@ export default {
     CustomReportDataSourceManager: CustomReportDataSourceManagerComponent,
     CustomReportRuntimePanel: IndexComponent
   },
-  data: function () {
+  data: function(this: any) {
     return {
       report: {},
       schema: {},
@@ -1220,13 +1222,13 @@ export default {
     };
   },
   computed: {
-    detailRowNumber: function () {
+    detailRowNumber: function(this: any) {
       return (Number(this.schema && this.schema.bindings && this.schema.bindings.detailRow) || 2) + 1;
     },
-    aiContextText: function () {
+    aiContextText: function(this: any) {
       var selectedValue = Array.isArray(this.fields) ? this.fields : [];
       if (!selectedValue.length) return this.$t("customReport.designerAiContextEmpty");
-      var joinedText = selectedValue.slice(0, 6).map(function (entryItem) {
+      var joinedText = selectedValue.slice(0, 6).map(function(this: any, entryItem?: any) {
           return entryItem.label || entryItem.name;
         }).join("、"),
         selectedValueSecondary = selectedValue.length > 6 ? this.$t("customReport.designerAiContextMore", {
@@ -1237,7 +1239,7 @@ export default {
         fields: joinedText + selectedValueSecondary
       });
     },
-    aiPlanCellCount: function () {
+    aiPlanCellCount: function(this: any) {
       if (!this.aiPlan) return 0;
       if (Array.isArray(this.aiPlan.cells)) return this.aiPlan.cells.length;
       if ("rows" === this.aiPlan.layout) return (this.aiPlan.columns || []).length;
@@ -1248,37 +1250,37 @@ export default {
       }
       return 0;
     },
-    aiPlanLayoutText: function () {
+    aiPlanLayoutText: function(this: any) {
       var selectedValueTertiary = this.aiPlan && this.aiPlan.layout;
       if (!selectedValueTertiary) return "";
       var normalizedText = String(this.$i18n && this.$i18n.locale || "CN").toUpperCase(),
         computedValueSecondary = normalizedText.indexOf("CN") === 0,
         selectedValueQuaternary = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
-      return {
+      return ({
         rows: selectedValueQuaternary ? "時間縱向明細" : computedValueSecondary ? "时间纵向明细" : "Row detail",
         matrix: selectedValueQuaternary ? "橫向時間矩陣" : computedValueSecondary ? "横向时间矩阵" : "Time matrix",
         panel: selectedValueQuaternary ? "單值看板" : computedValueSecondary ? "单值看板" : "Value panel"
-      }[selectedValueTertiary] || selectedValueTertiary;
+      } as Record<string, any>)[selectedValueTertiary] || selectedValueTertiary;
     },
-    aiPlanChartCount: function () {
+    aiPlanChartCount: function(this: any) {
       return this.aiPlan && Array.isArray(this.aiPlan.charts) ? this.aiPlan.charts.length : 0;
     },
-    aiPlanRuleCount: function () {
+    aiPlanRuleCount: function(this: any) {
       return this.aiPlan && Array.isArray(this.aiPlan.conditionalRules) ? this.aiPlan.conditionalRules.length : 0;
     },
-    aiPlanParamCount: function () {
+    aiPlanParamCount: function(this: any) {
       return this.aiPlan && Array.isArray(this.aiPlan.parameters) ? this.aiPlan.parameters.length : 0;
     },
-    aiPlanJson: function () {
+    aiPlanJson: function(this: any) {
       if (!this.aiPlan) return "";
       try {
         return JSON.stringify(this.aiPlan, null, 2);
-      } catch (localValue) {
+      } catch (localValue: any) {
         return "";
       }
     },
-    formulaCatalogGroups: function () {
-      var itemRecord = {
+    formulaCatalogGroups: function(this: any) {
+      var itemRecord: Record<string, any> = {
         "统计聚合": this.$t("customReport.designerFormulaGroupStat"),
         "逻辑判断": this.$t("customReport.formulaGroupLogic"),
         "文本处理": this.$t("customReport.formulaGroupText"),
@@ -1288,24 +1290,24 @@ export default {
         "点位取值": this.$t("customReport.formulaGroupTagValue"),
         "其他": this.$t("customReport.formulaGroupOther")
       };
-      return itemList.map(function (entryItemSecondary) {
+      return itemList.map(function(this: any, entryItemSecondary?: any) {
         return extendsHelper(extendsHelper({}, entryItemSecondary), {}, {
           group: itemRecord[entryItemSecondary.group] || entryItemSecondary.group
         });
       });
     },
-    catalogTextMap: function () {
-      var resultRecord = {};
-      return itemList.forEach(function (entryItemTertiary) {
-        return entryItemTertiary.items.forEach(function (entryItemQuaternary) {
+    catalogTextMap: function(this: any) {
+      var resultRecord: any = {};
+      return itemList.forEach(function(this: any, entryItemTertiary?: any) {
+        return entryItemTertiary.items.forEach(function(this: any, entryItemQuaternary?: any) {
           resultRecord[entryItemQuaternary.syntax] = "".concat(entryItemQuaternary.name, " ").concat(entryItemQuaternary.desc, " ").concat(entryItemQuaternary.syntax).toLowerCase();
         });
       }), resultRecord;
     },
-    selectedFormulaDoc: function () {
+    selectedFormulaDoc: function(this: any) {
       for (var componentInstance = this, numericValue = 0, currentValueSecondary = itemList; numericValue < currentValueSecondary.length; numericValue++) {
         var numericValueValue = currentValueSecondary[numericValue],
-          findValue = numericValueValue.items.find(function (entryItemQuinary) {
+          findValue = numericValueValue.items.find(function(this: any, entryItemQuinary?: any) {
             return entryItemQuinary.syntax === componentInstance.formulaDraft;
           });
         if (findValue) return extendsHelper(extendsHelper({}, findValue), {}, {
@@ -1315,32 +1317,32 @@ export default {
       }
       return null;
     },
-    selectedFormulaSyntax: function () {
+    selectedFormulaSyntax: function(this: any) {
       return this.selectedFormulaDoc ? this.adaptFormulaRows(this.selectedFormulaDoc.syntax) : "";
     },
-    filteredFields: function () {
+    filteredFields: function(this: any) {
       var normalizedTextSecondary = this.fieldSearch.trim().toLowerCase();
-      return normalizedTextSecondary ? this.fields.filter(function (entryItemSenary) {
+      return normalizedTextSecondary ? this.fields.filter(function(this: any, entryItemSenary?: any) {
         return "".concat(entryItemSenary.label || "", " ").concat(entryItemSenary.name || "").toLowerCase().includes(normalizedTextSecondary);
       }) : this.fields;
     },
-    numericFields: function () {
-      return this.fields.filter(function (entryItemSeptenary) {
+    numericFields: function(this: any) {
+      return this.fields.filter(function(this: any, entryItemSeptenary?: any) {
         return ["number", "numeric", "integer", "float"].includes(String(entryItemSeptenary.type).toLowerCase());
       });
     },
-    datasetLabel: function () {
+    datasetLabel: function(this: any) {
       var componentInstanceSecondary = this,
-        findValueSecondary = this.datasets.find(function (entryItemOctonary) {
+        findValueSecondary = this.datasets.find(function(this: any, entryItemOctonary?: any) {
           return entryItemOctonary.name === componentInstanceSecondary.dataset;
         });
       return findValueSecondary ? findValueSecondary.label || findValueSecondary.name : this.dataset;
     },
-    isExternalDataset: function () {
+    isExternalDataset: function(this: any) {
       return String(this.dataset || "").startsWith("external:");
     },
-    periodLabel: function () {
-      var shiftRecord = {
+    periodLabel: function(this: any) {
+      var shiftRecord: Record<string, any> = {
         shift: this.$t("customReport.periodShift"),
         day: this.$t("customReport.periodDay"),
         week: this.$t("customReport.periodWeek"),
@@ -1351,7 +1353,7 @@ export default {
       };
       return "realtime" === this.dataset ? this.$t("customReport.periodRealtime") : shiftRecord[this.datasetOptions.periodType] || this.$t("customReport.periodLast24h");
     },
-    versionColumns: function () {
+    versionColumns: function(this: any) {
       return [{
         title: this.$t("customReport.versionLabel"),
         dataIndex: "version",
@@ -1377,7 +1379,7 @@ export default {
         width: 130
       }];
     },
-    designerPaneStyle: function () {
+    designerPaneStyle: function(this: any) {
       return {
         "--report-left-pane": this.leftPanelCollapsed ? "0px" : "".concat(this.leftPanelWidth, "px"),
         "--report-right-pane": this.rightPanelCollapsed ? "0px" : "".concat(this.rightPanelWidth, "px")
@@ -1385,22 +1387,22 @@ export default {
     }
   },
   watch: {
-    "$route.params.uuid": function () {
+    "$route.params.uuid": function(this: any) {
       this.initializeDesigner();
     },
-    "runtimeOptions.autoRefresh": function () {
+    "runtimeOptions.autoRefresh": function(this: any) {
       this.scheduleRefresh();
     },
-    "runtimeOptions.refreshSeconds": function () {
+    "runtimeOptions.refreshSeconds": function(this: any) {
       this.scheduleRefresh();
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.restorePanelLayout();
     this.chartDraft.title = this.$t("customReport.designerChartDefault");
     this.initializeDesigner();
   },
-  beforeDestroy: function () {
+  beforeDestroy: function(this: any) {
     this.initializeGeneration += 1;
     this.previewQueryGeneration += 1;
     this.fieldsGeneration += 1;
@@ -1409,17 +1411,11 @@ export default {
     this.editor && (this.editor.destroy(), this.editor = null);
   },
   methods: {
-    restorePanelLayout: function () {
-      try {
-        var parsedData = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
-        Number.isFinite(parsedData.leftPanelWidth) && (this.leftPanelWidth = Math.min(Math.max(parsedData.leftPanelWidth, 176), 420));
-        Number.isFinite(parsedData.rightPanelWidth) && (this.rightPanelWidth = Math.min(Math.max(parsedData.rightPanelWidth, 260), 500));
-        this.leftPanelCollapsed = Boolean(parsedData.leftPanelCollapsed);
-        this.rightPanelCollapsed = Boolean(parsedData.rightPanelCollapsed);
-      } catch (currentValueTertiary) {}
+    restorePanelLayout: function(this: any) {
+      return reportpanelayoutMod.restorePanelLayout.apply(this, arguments as any);
     },
-    translateFormulaGroup: function (itemValue) {
-      return {
+    translateFormulaGroup: function(this: any, itemValue?: any) {
+      return ({
         "统计聚合": this.$t("customReport.designerFormulaGroupStat"),
         "逻辑判断": this.$t("customReport.formulaGroupLogic"),
         "文本处理": this.$t("customReport.formulaGroupText"),
@@ -1428,10 +1424,10 @@ export default {
         "查找引用": this.$t("customReport.formulaGroupLookup"),
         "点位取值": this.$t("customReport.formulaGroupTagValue"),
         "其他": this.$t("customReport.formulaGroupOther")
-      }[itemValue] || itemValue;
+      } as Record<string, any>)[itemValue] || itemValue;
     },
-    translateFormulaDesc: function (currentValue, fieldValue) {
-      var value3Value = {
+    translateFormulaDesc: function(this: any, currentValue?: any, fieldValue?: any) {
+      var value3Value = ({
         SUM: {
           CN: "区间内数值求和",
           US: "Sum of values in range",
@@ -1752,49 +1748,30 @@ export default {
           US: "Null value",
           HK: "空值"
         }
-      }[currentValue];
+      } as Record<string, any>)[currentValue];
       return value3Value && (value3Value[this.$i18n && this.$i18n.locale ? this.$i18n.locale : "CN"] || value3Value.CN) || fieldValue;
     },
-    savePanelLayout: function () {
-      try {
-        window.localStorage.setItem("customReportDesignerPanels", JSON.stringify({
-          leftPanelWidth: this.leftPanelWidth,
-          rightPanelWidth: this.rightPanelWidth,
-          leftPanelCollapsed: this.leftPanelCollapsed,
-          rightPanelCollapsed: this.rightPanelCollapsed
-        }));
-      } catch (currentValueQuaternary) {}
+    savePanelLayout: function(this: any) {
+      return reportpanelayoutMod.savePanelLayout.apply(this, arguments as any);
     },
-    refreshEditorLayout: function () {
-      this.$nextTick(function () {
-        window.requestAnimationFrame(function () {
-          return window.dispatchEvent(new Event("resize"));
-        });
-      });
+    refreshEditorLayout: function(this: any) {
+      return reportpanelayoutMod.refreshEditorLayout.apply(this, arguments as any);
     },
-    togglePanel: function (entryValue) {
-      "left" === entryValue ? this.leftPanelCollapsed = !this.leftPanelCollapsed : this.rightPanelCollapsed = !this.rightPanelCollapsed;
-      this.savePanelLayout();
-      this.refreshEditorLayout();
+    togglePanel: function(this: any, entryValue?: any) {
+      return reportpanelayoutMod.togglePanel.apply(this, arguments as any);
     },
-    startPanelResize: function (dataValue, event) {
-      event.button === 0 && this.$refs.designerBody && (event.preventDefault(), this.resizingPanel = dataValue, document.body.classList.add("report-panel-resizing"), document.addEventListener("mousemove", this.resizePanel), document.addEventListener("mouseup", this.stopPanelResize));
+    startPanelResize: function(this: any, dataValue?: any, event?: any) {
+      return reportpanelayoutMod.startPanelResize.apply(this, arguments as any);
     },
-    resizePanel: function (eventInfo) {
-      var designerBodyValue = this.$refs.designerBody;
-      if (designerBodyValue && this.resizingPanel) {
-        var widthValue = designerBodyValue.getBoundingClientRect().width,
-          combinedText = 360 + ("left" === this.resizingPanel ? this.rightPanelCollapsed ? 0 : this.rightPanelWidth : this.leftPanelCollapsed ? 0 : this.leftPanelWidth);
-        "left" === this.resizingPanel ? this.leftPanelWidth = Math.min(Math.max(eventInfo.clientX - designerBodyValue.getBoundingClientRect().left, 176), Math.min(420, widthValue - combinedText)) : this.rightPanelWidth = Math.min(Math.max(designerBodyValue.getBoundingClientRect().right - eventInfo.clientX, 260), Math.min(500, widthValue - combinedText));
-        this.refreshEditorLayout();
-      }
+    resizePanel: function(this: any, eventInfo?: any) {
+      return reportpanelayoutMod.resizePanel.apply(this, arguments as any);
     },
-    stopPanelResize: function () {
-      this.resizingPanel && (this.resizingPanel = "", document.body.classList.remove("report-panel-resizing"), document.removeEventListener("mousemove", this.resizePanel), document.removeEventListener("mouseup", this.stopPanelResize), this.savePanelLayout(), this.refreshEditorLayout());
+    stopPanelResize: function(this: any) {
+      return reportpanelayoutMod.stopPanelResize.apply(this, arguments as any);
     },
-    handleDesignerMenu: function (recordItemSecondary) {
+    handleDesignerMenu: function(this: any, recordItemSecondary?: any) {
       var componentInstanceTertiary = this,
-        requestRecord = {
+        requestRecord: Record<string, any> = {
           back: this.backToList,
           properties: this.openReportProperties,
           save: this.save,
@@ -1805,26 +1782,26 @@ export default {
           jsonExport: this.exportSchemaJson,
           image: this.openImageImport,
           chart: this.openChartProperties,
-          query: function () {
+          query: function(this: any) {
             componentInstanceTertiary.showDataSourcePanel = true;
           },
           preview: this.preview,
           publish: this.publish,
-          sources: function () {
+          sources: function(this: any) {
             return componentInstanceTertiary.$refs.dataSourceManager.open();
           },
           versions: this.openVersions,
-          runtime: function () {
+          runtime: function(this: any) {
             return componentInstanceTertiary.$refs.runtimePanel.open(componentInstanceTertiary.report.uuid, componentInstanceTertiary.report.name);
           }
         };
       requestRecord[recordItemSecondary.key] && requestRecord[recordItemSecondary.key]();
     },
-    initializeDesigner: function () {
+    initializeDesigner: function(this: any) {
       var componentInstanceQuaternary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var currentValueQuinary;
-        return regeneratorRuntime.a().wrap(function (prevValue) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(this: any) {
+        var currentValueQuinary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return currentValueQuinary = ++componentInstanceQuaternary.initializeGeneration, prevValue.prev = 1, componentInstanceQuaternary.clearRefreshTimer(), componentInstanceQuaternary.editor && componentInstanceQuaternary.editor.destroy(), componentInstanceQuaternary.editor = null, componentInstanceQuaternary.editorReady = false, componentInstanceQuaternary.invalidatePreview(), prevValue.next = 9, componentInstanceQuaternary.load(currentValueQuinary);
@@ -1881,12 +1858,12 @@ export default {
         }, resolveValue, null, [[1, 34]]);
       }))();
     },
-    load: function () {
+    load: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var currentValueSenary = arguments,
         componentInstanceQuinary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
-        var currentValueSeptenary, currentValueOctonary, currentValueNonary, currentValueDenary;
-        return regeneratorRuntime.a().wrap(function (iteratorState) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary(this: any) {
+        var currentValueSeptenary: any, currentValueOctonary: any, currentValueNonary: any, currentValueDenary: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
           for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
               return currentValueSeptenary = currentValueSenary.length > 0 && void 0 !== currentValueSenary[0] ? currentValueSenary[0] : componentInstanceQuinary.initializeGeneration, iteratorState.next = 3, customReportApi.customReportTemplateSecondary(componentInstanceQuinary.$route.params.uuid);
@@ -1924,7 +1901,7 @@ export default {
                 refreshSeconds: 10
               }, componentInstanceQuinary.schema.runtime || {});
               componentInstanceQuinary.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(componentInstanceQuinary.runtimeOptions.refreshSeconds) || 10, 1), 3600);
-              componentInstanceQuinary.images = Array.isArray(componentInstanceQuinary.schema.images) ? componentInstanceQuinary.schema.images.map(function (entryItemNonary) {
+              componentInstanceQuinary.images = Array.isArray(componentInstanceQuinary.schema.images) ? componentInstanceQuinary.schema.images.map(function(this: any, entryItemNonary?: any) {
                 return extendsHelper({}, entryItemNonary);
               }) : [];
               componentInstanceQuinary.printOptions = extendsHelper(extendsHelper({}, {
@@ -1936,7 +1913,7 @@ export default {
                 footerText: ""
               }), componentInstanceQuinary.schema.print || {});
               componentInstanceQuinary.printOptions.rowsPerPage = Number(componentInstanceQuinary.printOptions.rowsPerPage) || 0;
-              componentInstanceQuinary.charts = Array.isArray(componentInstanceQuinary.schema.charts) ? componentInstanceQuinary.schema.charts.map(function (entryItemDenary) {
+              componentInstanceQuinary.charts = Array.isArray(componentInstanceQuinary.schema.charts) ? componentInstanceQuinary.schema.charts.map(function(this: any, entryItemDenary?: any) {
                 return extendsHelper({}, entryItemDenary);
               }) : [];
               componentInstanceQuinary.selectedChartId = "";
@@ -1963,156 +1940,81 @@ export default {
         }, resolveValueSecondary, null, [[10, 14]]);
       }))();
     },
-    normaliseParameters: function (filterValue) {
-      return Array.isArray(filterValue) ? filterValue.filter(function (entryItemAuxiliary) {
-        return entryItemAuxiliary && entryItemAuxiliary.name;
-      }).map(function (entryItemAlternate, itemIndex) {
-        return {
-          name: String(entryItemAlternate.name),
-          label: entryItemAlternate.label || entryItemAlternate.name,
-          type: entryItemAlternate.type || "text",
-          required: Boolean(entryItemAlternate.required),
-          defaultValue: void 0 !== entryItemAlternate.defaultValue ? entryItemAlternate.defaultValue : void 0 !== entryItemAlternate.default ? entryItemAlternate.default : "",
-          optionsText: Array.isArray(entryItemAlternate.options) ? entryItemAlternate.options.join(",") : "",
-          _key: "".concat(entryItemAlternate.name, "-").concat(itemIndex, "-").concat(Date.now())
-        };
-      }) : [];
+    normaliseParameters: function(this: any, filterValue?: any) {
+      return reportparametersMod.normaliseParameters.apply(this, arguments as any);
     },
-    serialiseParameters: function () {
-      var valueSet = new Set();
-      return this.parameters.map(function (entryItemBackup) {
-        var normalizedTextTertiary = String(entryItemBackup.name || "").trim();
-        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedTextTertiary)) throw new Error("参数名无效：".concat(normalizedTextTertiary || "空名称"));
-        if (valueSet.has(normalizedTextTertiary)) throw new Error("参数名重复：".concat(normalizedTextTertiary));
-        valueSet.add(normalizedTextTertiary);
-        var entityRecord = {
-          name: normalizedTextTertiary,
-          label: String(entryItemBackup.label || normalizedTextTertiary).trim(),
-          type: entryItemBackup.type || "text",
-          required: Boolean(entryItemBackup.required),
-          defaultValue: entryItemBackup.defaultValue
-        };
-        return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(entryItemBackup.optionsText || "").split(/[，,\n]/).map(function (entryItemCached) {
-          return entryItemCached.trim();
-        }).filter(Boolean)), entityRecord;
-      });
+    serialiseParameters: function(this: any) {
+      return reportparametersMod.serialiseParameters.apply(this, arguments as any);
     },
-    normaliseConditionRules: function (optionValue) {
-      return (Array.isArray(optionValue) ? optionValue : []).map(function (entryItemCandidate, itemIndexSecondary) {
-        return {
-          field: String(entryItemCandidate.field || ""),
-          operator: entryItemCandidate.operator || "eq",
-          value: void 0 === entryItemCandidate.value || null === entryItemCandidate.value ? "" : String(entryItemCandidate.value),
-          style: {
-            color: entryItemCandidate.style && entryItemCandidate.style.color || "#cf1322",
-            background: entryItemCandidate.style && entryItemCandidate.style.background || "#fff1f0",
-            bold: Boolean(entryItemCandidate.style && entryItemCandidate.style.bold),
-            italic: Boolean(entryItemCandidate.style && entryItemCandidate.style.italic)
-          },
-          hideRow: Boolean(entryItemCandidate.hideRow),
-          stopIfTrue: Boolean(entryItemCandidate.stopIfTrue),
-          _key: entryItemCandidate._key || "condition-".concat(itemIndexSecondary, "-").concat(Date.now())
-        };
-      });
+    normaliseConditionRules: function(this: any, optionValue?: any) {
+      return reportparametersMod.normaliseConditionRules.apply(this, arguments as any);
     },
-    serialiseConditionRules: function () {
-      return this.conditionRules.map(function (entryItemCaptured, itemIndexTertiary) {
-        if (!entryItemCaptured.field) throw new Error("第 ".concat(itemIndexTertiary + 1, " 条条件格式请选择字段"));
-        return {
-          field: entryItemCaptured.field,
-          operator: entryItemCaptured.operator || "eq",
-          value: entryItemCaptured.value,
-          style: extendsHelper({}, entryItemCaptured.style),
-          hideRow: Boolean(entryItemCaptured.hideRow),
-          stopIfTrue: Boolean(entryItemCaptured.stopIfTrue)
-        };
-      });
+    serialiseConditionRules: function(this: any) {
+      return reportparametersMod.serialiseConditionRules.apply(this, arguments as any);
     },
-    addConditionRule: function () {
-      this.conditionRules.push({
-        field: this.fields[0] ? this.fields[0].name : "",
-        operator: "eq",
-        value: "",
-        style: {
-          color: "#cf1322",
-          background: "#fff1f0",
-          bold: false,
-          italic: false
-        },
-        hideRow: false,
-        stopIfTrue: false,
-        _key: "condition-".concat(Date.now(), "-").concat(this.conditionRules.length)
-      });
+    addConditionRule: function(this: any) {
+      return reportparametersMod.addConditionRule.apply(this, arguments as any);
     },
-    removeConditionRule: function (inputValue) {
-      this.conditionRules.splice(inputValue, 1);
+    removeConditionRule: function(this: any, inputValue?: any) {
+      return reportparametersMod.removeConditionRule.apply(this, arguments as any);
     },
-    addParameter: function () {
-      var combinedTextSecondary = this.parameters.length + 1;
-      this.parameters.push({
-        name: "parameter".concat(combinedTextSecondary),
-        label: "参数".concat(combinedTextSecondary),
-        type: "text",
-        required: false,
-        defaultValue: "",
-        optionsText: "",
-        _key: "parameter-".concat(Date.now(), "-").concat(combinedTextSecondary)
-      });
+    addParameter: function(this: any) {
+      return reportparametersMod.addParameter.apply(this, arguments as any);
     },
-    removeParameter: function (resultValue) {
-      this.parameters.splice(resultValue, 1);
+    removeParameter: function(this: any, resultValue?: any) {
+      return reportparametersMod.removeParameter.apply(this, arguments as any);
     },
-    openAiPrompt: function () {
+    openAiPrompt: function(this: any) {
       this.aiError = "";
       this.aiApplied = "";
       this.aiPendingImages = [];
       this.aiPromptVisible = true;
     },
-    onAiPromptEnter: function (eventPayload) {
+    onAiPromptEnter: function(this: any, eventPayload?: any) {
       eventPayload && eventPayload.shiftKey || (eventPayload && eventPayload.preventDefault(), this.generateAiReport());
     },
-    onAiPaste: function (eventData) {
+    onAiPaste: function(this: any, eventData?: any) {
       var componentInstanceSenary = this,
         clipboardDataValue = eventData.clipboardData,
         selectedValueQuinary = clipboardDataValue && clipboardDataValue.items;
       if (selectedValueQuinary && selectedValueQuinary.length) {
-        for (var itemListSecondary = [], numericValueSecondary = 0; numericValueSecondary < selectedValueQuinary.length; numericValueSecondary++) {
+        for (var itemListSecondary: any[] = [], numericValueSecondary = 0; numericValueSecondary < selectedValueQuinary.length; numericValueSecondary++) {
           var numericValue2Value = selectedValueQuinary[numericValueSecondary];
           if ("file" === numericValue2Value.kind && String(numericValue2Value.type || "").indexOf("image/") === 0) {
             var getAsFileValue = numericValue2Value.getAsFile();
             getAsFileValue && itemListSecondary.push(getAsFileValue);
           }
         }
-        itemListSecondary.length && (eventData.preventDefault(), itemListSecondary.forEach(function (entryItemCombined) {
+        itemListSecondary.length && (eventData.preventDefault(), itemListSecondary.forEach(function(this: any, entryItemCombined?: any) {
           return componentInstanceSenary.addAiImageFile(entryItemCombined);
         }));
       }
     },
-    aiPickImage: function () {
+    aiPickImage: function(this: any) {
       this.aiPendingImages.length >= this.maxImages ? this.$message.warning("最多附带 " + this.maxImages + " 张图片") : this.$refs.aiImageInput && this.$refs.aiImageInput.click();
     },
-    onAiImagePicked: function (eventObject) {
+    onAiImagePicked: function(this: any, eventObject?: any) {
       var componentInstanceSeptenary = this;
-      (eventObject && eventObject.target && eventObject.target.files ? Array.from(eventObject.target.files) : []).forEach(function (entryItemCompact) {
+      (eventObject && eventObject.target && eventObject.target.files ? Array.from(eventObject.target.files) : []).forEach(function(this: any, entryItemCompact?: any) {
         return componentInstanceSeptenary.addAiImageFile(entryItemCompact);
       });
       eventObject && eventObject.target && (eventObject.target.value = "");
     },
-    addAiImageFile: function (recordData) {
+    addAiImageFile: function(this: any, recordData?: any) {
       var componentInstanceOctonary = this;
       if (recordData) {
         if (this.aiPendingImages.length >= this.maxImages) this.$message.warning("最多附带 " + this.maxImages + " 张图片");else {
           if (-1 !== ["image/png", "image/jpeg", "image/gif", "image/webp"].indexOf(recordData.type)) {
             if (recordData.size > this.maxImageBytes) this.$message.warning("单张图片不能超过 4MB，请压缩后重试");else {
               var fileReaderInstance = new FileReader();
-              fileReaderInstance.onload = function () {
+              fileReaderInstance.onload = function(this: any) {
                 componentInstanceOctonary.aiPendingImages.length >= componentInstanceOctonary.maxImages ? componentInstanceOctonary.$message.warning("最多附带 " + componentInstanceOctonary.maxImages + " 张图片") : componentInstanceOctonary.aiPendingImages.push({
                   id: "ai-img-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
                   name: recordData.name || "image",
                   dataUrl: fileReaderInstance.result
                 });
               };
-              fileReaderInstance.onerror = function () {
+              fileReaderInstance.onerror = function(this: any) {
                 return componentInstanceOctonary.$message.error("图片读取失败，请重试");
               };
               fileReaderInstance.readAsDataURL(recordData);
@@ -2121,348 +2023,31 @@ export default {
         }
       }
     },
-    removeAiImage: function (cellValue) {
-      this.aiPendingImages = this.aiPendingImages.filter(function (entryItemComputed) {
+    removeAiImage: function(this: any, cellValue?: any) {
+      this.aiPendingImages = this.aiPendingImages.filter(function(this: any, entryItemComputed?: any) {
         return entryItemComputed.id !== cellValue;
       });
     },
-    buildAiContext: function () {
-      var derivedList = (this.fields || []).map(function (entryItemContextual) {
-          return {
-            name: entryItemContextual.name,
-            label: entryItemContextual.label || entryItemContextual.name,
-            type: entryItemContextual.type || ""
-          };
-        }),
-        derivedListSecondary = (this.parameters || []).map(function (entryItemCurrent) {
-          return entryItemCurrent.name;
-        }).filter(Boolean),
-        itemListTertiary = ["数据集：".concat(this.dataset || "history"), "明细起始行：第 ".concat(this.detailRowNumber, " 行"), "字段数量：".concat(derivedList.length), "已有参数：".concat(derivedListSecondary.length ? derivedListSecondary.join("、") : "无"), "已有图表：".concat((this.charts || []).length, " 个"), "已有条件格式：".concat((this.conditionRules || []).length, " 条")];
-      return {
-        reportName: this.report && this.report.name ? this.report.name : "",
-        detailStartRow: this.detailRowNumber,
-        fields: derivedList,
-        currentSummary: itemListTertiary.join("；")
-      };
+    buildAiContext: function(this: any) {
+      return reportaiplanMod.buildAiContext.apply(this, arguments as any);
     },
-    generateAiReport: function () {
-      var componentInstanceNonary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
-        var currentValueAuxiliary, currentValueAlternate, currentValueBackup, currentValueCached, currentValueCandidate, currentValueCaptured;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
-          for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
-            case 0:
-              if (currentValueAuxiliary = (componentInstanceNonary.aiPrompt || "").trim(), componentInstanceNonary.aiError = "", componentInstanceNonary.aiApplied = "", currentValueAuxiliary) {
-                iteratorStateSecondary.next = 6;
-                break;
-              }
-              return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiEmptyPrompt"), iteratorStateSecondary.abrupt("return");
-            case 6:
-              return componentInstanceNonary.aiLoading = true, componentInstanceNonary.aiPlan = null, currentValueAlternate = componentInstanceNonary.aiPendingImages.map(function (entryItemDerived) {
-                return entryItemDerived.dataUrl;
-              }), iteratorStateSecondary.prev = 9, iteratorStateSecondary.next = 12, aiApi.aiReportGenerate({
-                prompt: currentValueAuxiliary,
-                context: componentInstanceNonary.buildAiContext(),
-                images: currentValueAlternate
-              });
-            case 12:
-              if (currentValueBackup = iteratorStateSecondary.sent, !(currentValueCached = currentValueBackup && currentValueBackup.data ? currentValueBackup.data : currentValueBackup) || void 0 === currentValueCached.code || Number(currentValueCached.code) === 0) {
-                iteratorStateSecondary.next = 17;
-                break;
-              }
-              return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (currentValueCached.msg || ""), iteratorStateSecondary.abrupt("return");
-            case 17:
-              if (currentValueCandidate = currentValueCached && "string" == typeof currentValueCached.result ? currentValueCached.result : JSON.stringify(currentValueCached && currentValueCached.result || {}), currentValueCaptured = componentInstanceNonary.parseAiPlan(currentValueCandidate)) {
-                iteratorStateSecondary.next = 22;
-                break;
-              }
-              return componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiParseFail"), iteratorStateSecondary.abrupt("return");
-            case 22:
-              componentInstanceNonary.aiPlan = currentValueCaptured;
-              componentInstanceNonary.aiPendingImages = [];
-              iteratorStateSecondary.next = 29;
-              break;
-            case 26:
-              iteratorStateSecondary.prev = 26;
-              iteratorStateSecondary.t0 = iteratorStateSecondary.catch(9);
-              componentInstanceNonary.aiError = componentInstanceNonary.$t("customReport.designerAiFail") + (iteratorStateSecondary.t0 && iteratorStateSecondary.t0.message ? iteratorStateSecondary.t0.message : iteratorStateSecondary.t0);
-            case 29:
-              return iteratorStateSecondary.prev = 29, componentInstanceNonary.aiLoading = false, iteratorStateSecondary.finish(29);
-            case 32:
-            case "end":
-              return iteratorStateSecondary.stop();
-          }
-        }, resolveValueTertiary, null, [[9, 26, 29, 32]]);
-      }))();
+    generateAiReport: function(this: any) {
+      return reportaiplanMod.generateAiReport.apply(this, arguments as any);
     },
-    parseAiPlan: function (rowValue) {
-      if (!rowValue) return null;
-      var normalizedTextQuaternary = String(rowValue).trim(),
-        matchValue = normalizedTextQuaternary.match(/```(?:json)?\s*([\s\S]*?)```/i);
-      matchValue && (normalizedTextQuaternary = matchValue[1].trim());
-      var indexOfValue = normalizedTextQuaternary.indexOf("{"),
-        lastIndexOfValue = normalizedTextQuaternary.lastIndexOf("}");
-      if (-1 === indexOfValue || lastIndexOfValue <= indexOfValue) return null;
-      try {
-        var parsedDataSecondary = JSON.parse(normalizedTextQuaternary.substring(indexOfValue, lastIndexOfValue + 1));
-        return parsedDataSecondary && "object" === typeofValue(parsedDataSecondary) ? parsedDataSecondary : null;
-      } catch (currentValueCombined) {
-        return null;
-      }
+    parseAiPlan: function(this: any, rowValue?: any) {
+      return reportaiplanMod.parseAiPlan.apply(this, arguments as any);
     },
-    applyAiReport: function () {
-      var componentInstanceDenary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
-        var currentValueCompact, currentValueComputed, currentValueContextual, currentValueCurrent, currentValueDerived, currentValueDetailed, currentValueEffective, currentValueExpanded, currentValueExtended, currentValueFallback, currentValueFiltered, currentValueGrouped, currentValueHandled, currentValueIncoming, currentValueIndexed, currentValueJoined, currentValueKeyed, currentValueLinked, currentValueLocal, currentValueMapped, currentValueMerged, currentValueNested, currentValueNormalized, currentValueOrdered, currentValueOutgoing, currentValuePending, currentValuePreferred, currentValuePrepared, currentValuePrimary, currentValueQueued, currentValueReceived, currentValueResolved, currentValueSelected, currentValueShared, currentValueSource;
-        return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
-          for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
-            case 0:
-              if (currentValueCompact = componentInstanceDenary.aiPlan) {
-                iteratorStateTertiary.next = 3;
-                break;
-              }
-              return iteratorStateTertiary.abrupt("return");
-            case 3:
-              if (currentValueCompact.layout || !Array.isArray(currentValueCompact.cells)) {
-                iteratorStateTertiary.next = 8;
-                break;
-              }
-              if (!currentValueCompact.cells.some(function (entryItemDetailed) {
-                if (!entryItemDetailed || "string" != typeof entryItemDetailed.value) return false;
-                var numericValueTertiary = Number((String(entryItemDetailed.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
-                return numericValueTertiary > 0 && numericValueTertiary <= 2 && /^\{\{[\s\S]+\}\}$/.test(entryItemDetailed.value.trim());
-              })) {
-                iteratorStateTertiary.next = 8;
-                break;
-              }
-              return componentInstanceDenary.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", iteratorStateTertiary.abrupt("return");
-            case 8:
-              if ("matrix" === currentValueCompact.layout && Array.isArray(componentInstanceDenary.previewRows) && componentInstanceDenary.previewRows.length && (currentValueComputed = Array.isArray(componentInstanceDenary.fields) ? componentInstanceDenary.fields : [], currentValueContextual = (currentValueComputed.find(function (entryItemEffective) {
-                return /time|date/i.test(String(entryItemEffective.type || "")) || /time/i.test(String(entryItemEffective.name || ""));
-              }) || {}).name || "recordTime", currentValueCurrent = currentValueCompact.bucketPattern || {}, (currentValueDerived = bindingExpressionResolver.buildBindingHourBuckets(componentInstanceDenary.previewRows, {
-                hourField: currentValueContextual,
-                keyPrefix: currentValueCurrent.keyPrefix || "h",
-                labelPrefix: currentValueCurrent.labelPrefix || "",
-                labelSuffix: void 0 === currentValueCurrent.labelSuffix ? "h" : currentValueCurrent.labelSuffix,
-                width: currentValueCurrent.width
-              })) && (currentValueDetailed = Number(currentValueCurrent.from), currentValueEffective = Number(currentValueCurrent.to), currentValueExpanded = Number.isFinite(currentValueDetailed) && Number.isFinite(currentValueEffective), currentValueExtended = currentValueDerived.from, currentValueFallback = currentValueDerived.to, currentValueExpanded && (currentValueExtended = Math.min(currentValueDetailed, currentValueExtended), currentValueFallback = Math.max(currentValueEffective, currentValueFallback)), currentValueCompact.bucketPattern = {
-                from: currentValueExtended,
-                to: currentValueFallback,
-                keyPrefix: currentValueCurrent.keyPrefix || "h",
-                labelPrefix: currentValueCurrent.labelPrefix || "",
-                labelSuffix: void 0 === currentValueCurrent.labelSuffix ? "h" : currentValueCurrent.labelSuffix,
-                width: currentValueCurrent.width
-              }, delete currentValueCompact.buckets)), !Array.isArray(componentInstanceDenary.fields) || !componentInstanceDenary.fields.length) {
-                iteratorStateTertiary.next = 20;
-                break;
-              }
-              if (currentValueFiltered = new Set(componentInstanceDenary.fields.map(function (entryItemExpanded) {
-                return entryItemExpanded.name;
-              })), currentValueGrouped = [], !Array.isArray(currentValueCompact.columns)) {
-                iteratorStateTertiary.next = 17;
-                break;
-              }
-              if (currentValueCompact.columns = currentValueCompact.columns.filter(function (entryItemExtended) {
-                return !(entryItemExtended && entryItemExtended.key && !currentValueFiltered.has(String(entryItemExtended.key))) || (currentValueGrouped.push(String(entryItemExtended.key)), false);
-              }), currentValueCompact.columns.length) {
-                iteratorStateTertiary.next = 17;
-                break;
-              }
-              return componentInstanceDenary.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(currentValueGrouped)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), iteratorStateTertiary.abrupt("return");
-            case 17:
-              Array.isArray(currentValueCompact.rowFields) && (currentValueCompact.rowFields = currentValueCompact.rowFields.filter(function (entryItemFallback) {
-                return !(entryItemFallback && entryItemFallback.key && !currentValueFiltered.has(String(entryItemFallback.key))) || (currentValueGrouped.push(String(entryItemFallback.key)), false);
-              }));
-              Array.isArray(currentValueCompact.cards) && (currentValueCompact.cards = currentValueCompact.cards.filter(function (entryItemFiltered) {
-                return !(entryItemFiltered && entryItemFiltered.key && !currentValueFiltered.has(String(entryItemFiltered.key)) && !entryItemFiltered.formula) || (currentValueGrouped.push(String(entryItemFiltered.key)), false);
-              }));
-              currentValueGrouped.length && (currentValueHandled = Array.from(new Set(currentValueGrouped)), componentInstanceDenary.aiError = "已剔除不存在的字段：".concat(currentValueHandled.join("、"), "（这些列不会出现在报表中）"));
-            case 20:
-              if (!componentInstanceDenary.editor || "number" == typeof componentInstanceDenary.editor.layoutVersion || "function" != typeof componentInstanceDenary.mountEditor) {
-                iteratorStateTertiary.next = 33;
-                break;
-              }
-              try {
-                "function" == typeof componentInstanceDenary.editor.destroy && componentInstanceDenary.editor.destroy();
-              } catch (currentValueStaged) {}
-              return componentInstanceDenary.editor = null, componentInstanceDenary.editorReady = false, (currentValueIncoming = componentInstanceDenary.$refs && componentInstanceDenary.$refs.univerContainer) && (currentValueIncoming.innerHTML = ""), iteratorStateTertiary.prev = 26, iteratorStateTertiary.next = 29, componentInstanceDenary.mountEditor();
-            case 29:
-              iteratorStateTertiary.next = 33;
-              break;
-            case 31:
-              iteratorStateTertiary.prev = 31;
-              iteratorStateTertiary.t0 = iteratorStateTertiary.catch(26);
-            case 33:
-              if (componentInstanceDenary.editor && "function" == typeof componentInstanceDenary.editor.applyAICells) {
-                iteratorStateTertiary.next = 36;
-                break;
-              }
-              return componentInstanceDenary.aiError = componentInstanceDenary.$t("customReport.designerAiNoEditor"), iteratorStateTertiary.abrupt("return");
-            case 36:
-              if (currentValueIndexed = 0, iteratorStateTertiary.prev = 37, !currentValueCompact.layout) {
-                iteratorStateTertiary.next = 47;
-                break;
-              }
-              if ("function" == typeof componentInstanceDenary.editor.applyLayout) {
-                iteratorStateTertiary.next = 42;
-                break;
-              }
-              return componentInstanceDenary.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", iteratorStateTertiary.abrupt("return");
-            case 42:
-              currentValueJoined = componentInstanceDenary.editor.applyLayout(currentValueCompact);
-              (currentValueIndexed = currentValueJoined && currentValueJoined.cells ? currentValueJoined.cells : 0) ? currentValueJoined && currentValueJoined.error : (currentValueKeyed = currentValueJoined && currentValueJoined.error ? "（".concat(currentValueJoined.error, "）") : "", componentInstanceDenary.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + currentValueKeyed);
-              iteratorStateTertiary.next = 48;
-              break;
-            case 47:
-              "function" == typeof componentInstanceDenary.editor.applyAICells && (currentValueLinked = componentInstanceDenary.editor.applyAICells(currentValueCompact), currentValueIndexed = currentValueLinked && currentValueLinked.cells ? currentValueLinked.cells : 0);
-            case 48:
-              iteratorStateTertiary.next = 55;
-              break;
-            case 50:
-              iteratorStateTertiary.prev = 50;
-              iteratorStateTertiary.t1 = iteratorStateTertiary.catch(37);
-              currentValueLocal = iteratorStateTertiary.t1 && iteratorStateTertiary.t1.message ? iteratorStateTertiary.t1.message : String(iteratorStateTertiary.t1);
-              componentInstanceDenary.aiError = "AI 结构已生成，但写入表格时出错：".concat(currentValueLocal, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
-              currentValueIndexed = 0;
-            case 55:
-              currentValueCompact.reportName && !String(componentInstanceDenary.report.name || "").trim() && (componentInstanceDenary.report.name = currentValueCompact.reportName);
-              currentValueCompact.description && !String(componentInstanceDenary.report.description || "").trim() && (componentInstanceDenary.report.description = currentValueCompact.description);
-              currentValueMapped = 0;
-              Array.isArray(currentValueCompact.parameters) && currentValueCompact.parameters.forEach(function (entryItemGrouped) {
-                if (entryItemGrouped && entryItemGrouped.name) {
-                  var normalizedTextQuinary = String(entryItemGrouped.name).trim();
-                  /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedTextQuinary) && ((componentInstanceDenary.parameters || []).some(function (entryItemHandled) {
-                    return entryItemHandled.name === normalizedTextQuinary;
-                  }) || (componentInstanceDenary.parameters.push({
-                    name: normalizedTextQuinary,
-                    label: entryItemGrouped.label || normalizedTextQuinary,
-                    type: entryItemGrouped.type || "text",
-                    required: true === entryItemGrouped.required,
-                    defaultValue: void 0 !== entryItemGrouped.defaultValue && null !== entryItemGrouped.defaultValue ? String(entryItemGrouped.defaultValue) : "",
-                    optionsText: Array.isArray(entryItemGrouped.options) ? entryItemGrouped.options.join("\n") : "",
-                    _key: "parameter-ai-".concat(Date.now(), "-").concat(currentValueMapped)
-                  }), currentValueMapped++));
-                }
-              });
-              currentValueMerged = 0;
-              Array.isArray(currentValueCompact.conditionalRules) && currentValueCompact.conditionalRules.forEach(function (entryItemIncoming) {
-                if (entryItemIncoming && entryItemIncoming.field) {
-                  var selectedValueSenary = entryItemIncoming.style && "object" === typeofValue(entryItemIncoming.style) ? entryItemIncoming.style : {};
-                  componentInstanceDenary.conditionRules.push({
-                    field: String(entryItemIncoming.field),
-                    operator: entryItemIncoming.operator || "eq",
-                    value: void 0 === entryItemIncoming.value || null === entryItemIncoming.value ? "" : String(entryItemIncoming.value),
-                    style: {
-                      color: selectedValueSenary.color || "#cf1322",
-                      background: selectedValueSenary.background || "#fff1f0",
-                      bold: Boolean(selectedValueSenary.bold),
-                      italic: Boolean(selectedValueSenary.italic)
-                    },
-                    hideRow: Boolean(entryItemIncoming.hideRow),
-                    stopIfTrue: Boolean(entryItemIncoming.stopIfTrue),
-                    _key: "condition-ai-".concat(Date.now(), "-").concat(currentValueMerged)
-                  });
-                  currentValueMerged++;
-                }
-              });
-              currentValueNested = 0;
-              Array.isArray(currentValueCompact.charts) && "function" == typeof componentInstanceDenary.editor.insertChart && (currentValueCompact.charts.forEach(function (entryItemIndexed) {
-                if (entryItemIndexed && "object" === typeofValue(entryItemIndexed)) try {
-                  componentInstanceDenary.editor.insertChart({
-                    type: entryItemIndexed.type || "line",
-                    title: entryItemIndexed.title || "",
-                    categoryField: entryItemIndexed.categoryField || "recordTime",
-                    valueFields: Array.isArray(entryItemIndexed.valueFields) ? entryItemIndexed.valueFields : []
-                  });
-                  currentValueNested++;
-                } catch (currentValueTarget) {}
-              }), currentValueNested && "function" == typeof componentInstanceDenary.editor.getCharts && (componentInstanceDenary.charts = componentInstanceDenary.editor.getCharts()));
-              currentValueNormalized = false;
-              currentValueCompact.datasetOptions && "object" === typeofValue(currentValueCompact.datasetOptions) && (currentValueOrdered = ["day", "week", "month", "quarter", "year", "shift", "custom"], currentValueOutgoing = ["none", "device", "data", "hour", "day"], currentValuePending = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], currentValuePreferred = new Set((componentInstanceDenary.numericFields || []).map(function (entryItemJoined) {
-                return entryItemJoined.name;
-              })), currentValuePrepared = {}, currentValueCompact.datasetOptions.periodType && -1 !== currentValueOrdered.indexOf(currentValueCompact.datasetOptions.periodType) && (currentValuePrepared.periodType = currentValueCompact.datasetOptions.periodType, currentValueNormalized = true), void 0 !== currentValueCompact.datasetOptions.periodOffset && null !== currentValueCompact.datasetOptions.periodOffset && (currentValuePrimary = Number(currentValueCompact.datasetOptions.periodOffset), Number.isFinite(currentValuePrimary) && (currentValuePrepared.periodOffset = currentValuePrimary, currentValueNormalized = true)), currentValueCompact.datasetOptions.groupBy && -1 !== currentValueOutgoing.indexOf(currentValueCompact.datasetOptions.groupBy) && (currentValuePrepared.groupBy = currentValueCompact.datasetOptions.groupBy, currentValueNormalized = true), currentValueCompact.datasetOptions.aggregate && -1 !== currentValuePending.indexOf(currentValueCompact.datasetOptions.aggregate) && (currentValuePrepared.aggregate = currentValueCompact.datasetOptions.aggregate, currentValueNormalized = true), currentValueCompact.datasetOptions.aggregateField && "string" == typeof currentValueCompact.datasetOptions.aggregateField && currentValuePreferred.has(currentValueCompact.datasetOptions.aggregateField) && (currentValuePrepared.aggregateField = currentValueCompact.datasetOptions.aggregateField, currentValueNormalized = true), void 0 !== currentValueCompact.datasetOptions.limit && null !== currentValueCompact.datasetOptions.limit && (currentValueQueued = Number(currentValueCompact.datasetOptions.limit), Number.isFinite(currentValueQueued) && currentValueQueued >= 1 && currentValueQueued <= 1000 && (currentValuePrepared.limit = currentValueQueued, currentValueNormalized = true)), void 0 !== currentValueCompact.datasetOptions.sampleIntervalSeconds && null !== currentValueCompact.datasetOptions.sampleIntervalSeconds && (currentValueReceived = Number(currentValueCompact.datasetOptions.sampleIntervalSeconds), Number.isFinite(currentValueReceived) && currentValueReceived >= 0 && currentValueReceived <= 86400 && (currentValuePrepared.sampleIntervalSeconds = currentValueReceived, currentValueNormalized = true)), Object.keys(currentValuePrepared).length && (componentInstanceDenary.datasetOptions = Object.assign({}, componentInstanceDenary.datasetOptions, currentValuePrepared)));
-              currentValueCompact.printOptions && "object" === typeofValue(currentValueCompact.printOptions) && (currentValueResolved = ["A2", "A3", "A4", "A5", "A6", "Letter"], currentValueSelected = ["portrait", "landscape"], currentValueShared = {}, currentValueCompact.printOptions.paperSize && -1 !== currentValueResolved.indexOf(currentValueCompact.printOptions.paperSize) && (currentValueShared.paperSize = currentValueCompact.printOptions.paperSize), currentValueCompact.printOptions.orientation && -1 !== currentValueSelected.indexOf(currentValueCompact.printOptions.orientation) && (currentValueShared.orientation = currentValueCompact.printOptions.orientation), "boolean" == typeof currentValueCompact.printOptions.repeatHeader && (currentValueShared.repeatHeader = currentValueCompact.printOptions.repeatHeader), void 0 !== currentValueCompact.printOptions.rowsPerPage && null !== currentValueCompact.printOptions.rowsPerPage && (currentValueSource = Number(currentValueCompact.printOptions.rowsPerPage), Number.isFinite(currentValueSource) && currentValueSource >= 0 && currentValueSource <= 10000 && (currentValueShared.rowsPerPage = currentValueSource)), "string" == typeof currentValueCompact.printOptions.headerText && (currentValueShared.headerText = currentValueCompact.printOptions.headerText), "string" == typeof currentValueCompact.printOptions.footerText && (currentValueShared.footerText = currentValueCompact.printOptions.footerText), Object.keys(currentValueShared).length && (componentInstanceDenary.printOptions = Object.assign({}, componentInstanceDenary.printOptions, currentValueShared)));
-              currentValueNormalized && "function" == typeof componentInstanceDenary.loadPreviewRows && componentInstanceDenary.$nextTick(function () {
-                try {
-                  componentInstanceDenary.loadPreviewRows();
-                } catch (currentValueTemporary) {}
-              });
-              componentInstanceDenary.aiApplied = componentInstanceDenary.$t("customReport.designerAiApplied", {
-                cells: currentValueIndexed,
-                charts: currentValueNested,
-                params: currentValueMapped,
-                rules: currentValueMerged
-              });
-              componentInstanceDenary.$message.success(componentInstanceDenary.aiApplied);
-            case 69:
-            case "end":
-              return iteratorStateTertiary.stop();
-          }
-        }, resolveValueQuaternary, null, [[26, 31], [37, 50]]);
-      }))();
+    applyAiReport: function(this: any) {
+      return reportaiplanMod.applyAiReport.apply(this, arguments as any);
     },
-    loadFields: function () {
-      var componentInstanceAuxiliary = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
-        var currentValueUpdated, currentValueValidated, currentValueWorking, currentValueSecondaryEntry, currentValueSecondaryRecord, currentValueSecondaryValue, currentValueSecondaryResult;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
-          for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
-            case 0:
-              return currentValueUpdated = ++componentInstanceAuxiliary.fieldsGeneration, componentInstanceAuxiliary.fieldsLoading = true, iteratorStateQuaternary.prev = 2, iteratorStateQuaternary.next = 5, customReportApi.customReportDatasetFields(componentInstanceAuxiliary.dataset, {
-                table: componentInstanceAuxiliary.datasetOptions.externalTable
-              });
-            case 5:
-              if (currentValueValidated = iteratorStateQuaternary.sent, currentValueUpdated === componentInstanceAuxiliary.fieldsGeneration) {
-                iteratorStateQuaternary.next = 8;
-                break;
-              }
-              return iteratorStateQuaternary.abrupt("return");
-            case 8:
-              if (currentValueValidated.data && Number(currentValueValidated.data.code) === 0) {
-                iteratorStateQuaternary.next = 10;
-                break;
-              }
-              throw new Error("字段读取失败");
-            case 10:
-              currentValueWorking = currentValueValidated.data && Array.isArray(currentValueValidated.data.fields) ? currentValueValidated.data.fields : [];
-              componentInstanceAuxiliary.fields = currentValueWorking.filter(function (entryItemKeyed) {
-                return !["deviceUuid", "modelDataUuid"].includes(String(entryItemKeyed.name));
-              });
-              !componentInstanceAuxiliary.fields.length && componentInstanceAuxiliary.schema && Array.isArray(componentInstanceAuxiliary.schema.datasetFields) && componentInstanceAuxiliary.schema.datasetFields.length && (componentInstanceAuxiliary.fields = componentInstanceAuxiliary.schema.datasetFields);
-            case 13:
-              return iteratorStateQuaternary.prev = 13, currentValueUpdated === componentInstanceAuxiliary.fieldsGeneration && (componentInstanceAuxiliary.fieldsLoading = false), iteratorStateQuaternary.finish(13);
-            case 16:
-              componentInstanceAuxiliary.fields.some(function (entryItemLinked) {
-                return entryItemLinked.name === componentInstanceAuxiliary.chartDraft.categoryField;
-              }) || (currentValueSecondaryEntry = componentInstanceAuxiliary.fields.find(function (entryItemLocal) {
-                return /time|date/i.test(entryItemLocal.name);
-              }), componentInstanceAuxiliary.chartDraft.categoryField = currentValueSecondaryEntry ? currentValueSecondaryEntry.name : componentInstanceAuxiliary.fields[0] && componentInstanceAuxiliary.fields[0].name || "");
-              componentInstanceAuxiliary.numericFields.some(function (entryItemMapped) {
-                return entryItemMapped.name === componentInstanceAuxiliary.datasetOptions.aggregateField;
-              }) || (componentInstanceAuxiliary.datasetOptions.aggregateField = componentInstanceAuxiliary.numericFields[0] ? componentInstanceAuxiliary.numericFields[0].name : "");
-              currentValueSecondaryRecord = new Set(componentInstanceAuxiliary.fields.map(function (entryItemMerged) {
-                return entryItemMerged.name;
-              }));
-              (currentValueSecondaryValue = (componentInstanceAuxiliary.chartDraft.valueFields || []).filter(function (entryItemNested) {
-                return currentValueSecondaryRecord.has(entryItemNested);
-              })).length ? componentInstanceAuxiliary.chartDraft.valueFields = currentValueSecondaryValue : (currentValueSecondaryResult = componentInstanceAuxiliary.fields.filter(function (entryItemNormalized) {
-                return "number" === entryItemNormalized.type || "numeric" === entryItemNormalized.type;
-              }).map(function (entryItemOrdered) {
-                return entryItemOrdered.name;
-              }), componentInstanceAuxiliary.chartDraft.valueFields = currentValueSecondaryResult.length ? currentValueSecondaryResult.slice(0, 2) : componentInstanceAuxiliary.fields[0] ? [componentInstanceAuxiliary.fields[0].name] : []);
-              componentInstanceAuxiliary.pruneConditionRules();
-            case 22:
-            case "end":
-              return iteratorStateQuaternary.stop();
-          }
-        }, resolveValueQuinary, null, [[2,, 13, 16]]);
-      }))();
+    loadFields: function(this: any) {
+      return reportfieldsMod.loadFields.apply(this, arguments as any);
     },
-    loadDatasets: function () {
+    loadDatasets: function(this: any) {
       var componentInstanceAlternate = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary() {
-        var currentValueSecondaryItem, currentValueSecondaryCandidate;
-        return regeneratorRuntime.a().wrap(function (iteratorStateQuinary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any) {
+        var currentValueSecondaryItem: any, currentValueSecondaryCandidate: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateQuinary?: any) {
           for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
             case 0:
               return componentInstanceAlternate.datasetsLoading = true, iteratorStateQuinary.prev = 1, iteratorStateQuinary.next = 4, customReportApi.customReportDatasets();
@@ -2497,11 +2082,11 @@ export default {
         }, resolveValueSenary, null, [[1, 9, 12, 15]]);
       }))();
     },
-    loadGroups: function () {
+    loadGroups: function(this: any) {
       var componentInstanceBackup = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary() {
-        var currentValueSecondaryContext, currentValueSecondaryReference;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSenary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any) {
+        var currentValueSecondaryContext: any, currentValueSecondaryReference: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSenary?: any) {
           for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
             case 0:
               return iteratorStateSenary.prev = 0, iteratorStateSenary.next = 3, customReportApi.customReportGroups();
@@ -2522,11 +2107,11 @@ export default {
         }, resolveValueSeptenary, null, [[0, 8]]);
       }))();
     },
-    loadSchemes: function () {
+    loadSchemes: function(this: any) {
       var componentInstanceCached = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary() {
-        var currentValueSecondarySummary, currentValueSecondaryDetail;
-        return regeneratorRuntime.a().wrap(function (iteratorStateSeptenary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any) {
+        var currentValueSecondarySummary: any, currentValueSecondaryDetail: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSeptenary?: any) {
           for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
             case 0:
               if (componentInstanceCached.report.uuid) {
@@ -2555,14 +2140,14 @@ export default {
         }, resolveValueOctonary, null, [[3, 11, 14, 17]]);
       }))();
     },
-    applyScheme: function (payloadValue) {
+    applyScheme: function(this: any, payloadValue?: any) {
       var componentInstanceCandidate = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary() {
-        var currentValueSecondaryPayload, currentValueSecondaryResponse, currentValueSecondaryRequest, currentValueSecondaryOption;
-        return regeneratorRuntime.a().wrap(function (iteratorStateOctonary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary(this: any) {
+        var currentValueSecondaryPayload: any, currentValueSecondaryResponse: any, currentValueSecondaryRequest: any, currentValueSecondaryOption: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateOctonary?: any) {
           for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
             case 0:
-              if (currentValueSecondaryPayload = componentInstanceCandidate.schemes.find(function (entryItemOutgoing) {
+              if (currentValueSecondaryPayload = componentInstanceCandidate.schemes.find(function(this: any, entryItemOutgoing?: any) {
                 return entryItemOutgoing.uuid === payloadValue;
               })) {
                 iteratorStateOctonary.next = 3;
@@ -2586,15 +2171,15 @@ export default {
         }, resolveValueNonary);
       }))();
     },
-    openSchemeSave: function () {
+    openSchemeSave: function(this: any) {
       this.schemeName = "";
       this.schemeSaveVisible = true;
     },
-    saveScheme: function () {
+    saveScheme: function(this: any) {
       var componentInstanceCaptured = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDenary() {
-        var currentValueSecondaryState, currentValueSecondarySnapshot;
-        return regeneratorRuntime.a().wrap(function (iteratorStateNonary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDenary(this: any) {
+        var currentValueSecondaryState: any, currentValueSecondarySnapshot: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateNonary?: any) {
           for (;;) switch (iteratorStateNonary.prev = iteratorStateNonary.next) {
             case 0:
               if (componentInstanceCaptured.schemeName) {
@@ -2611,7 +2196,7 @@ export default {
                   dataset: componentInstanceCaptured.dataset
                 }),
                 parameters: componentInstanceCaptured.parameters,
-                parameterValues: Object.keys(componentInstanceCaptured.schemeParameterValues || {}).length ? extendsHelper({}, componentInstanceCaptured.schemeParameterValues) : componentInstanceCaptured.parameters.reduce(function (accumulator, currentItem) {
+                parameterValues: Object.keys(componentInstanceCaptured.schemeParameterValues || {}).length ? extendsHelper({}, componentInstanceCaptured.schemeParameterValues) : componentInstanceCaptured.parameters.reduce(function(this: any, accumulator?: any, currentItem?: any) {
                   return accumulator[currentItem.name] = currentItem.defaultValue, accumulator;
                 }, {})
               });
@@ -2641,14 +2226,14 @@ export default {
         }, resolveValueDenary, null, [[4, 18, 21, 24]]);
       }))();
     },
-    removeScheme: function () {
+    removeScheme: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var componentInstanceCombined = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAuxiliary() {
-        var currentValueSecondaryHandle;
-        return regeneratorRuntime.a().wrap(function (iteratorStateDenary) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAuxiliary(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+        var currentValueSecondaryHandle: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateDenary?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
           for (;;) switch (iteratorStateDenary.prev = iteratorStateDenary.next) {
             case 0:
-              if (currentValueSecondaryHandle = componentInstanceCombined.schemes.find(function (entryItemPending) {
+              if (currentValueSecondaryHandle = componentInstanceCombined.schemes.find(function(this: any, entryItemPending?: any) {
                 return entryItemPending.uuid === componentInstanceCombined.selectedSchemeUuid;
               })) {
                 iteratorStateDenary.next = 3;
@@ -2659,10 +2244,10 @@ export default {
               componentInstanceCombined.$confirm({
                 title: "删除方案“".concat(currentValueSecondaryHandle.name, "”？"),
                 content: "删除后不可恢复",
-                onOk: function () {
-                  var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAlternate() {
-                    var currentValueSecondaryBuffer, currentValueSecondaryList;
-                    return regeneratorRuntime.a().wrap(function (iteratorStateAuxiliary) {
+                onOk: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+                  var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueAlternate(this: any) {
+                    var currentValueSecondaryBuffer: any, currentValueSecondaryList: any;
+                    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateAuxiliary?: any) {
                       for (;;) switch (iteratorStateAuxiliary.prev = iteratorStateAuxiliary.next) {
                         case 0:
                           return iteratorStateAuxiliary.prev = 0, iteratorStateAuxiliary.next = 3, customReportApi.customReportSchemeDelete(currentValueSecondaryHandle.uuid, componentInstanceCombined.report.uuid);
@@ -2685,8 +2270,8 @@ export default {
                       }
                     }, resolveValueAlternate, null, [[0, 12]]);
                   }));
-                  return function () {
-                    return resolvedValue.apply(this, arguments);
+                  return function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+                    return resolvedValue.apply(this, arguments as any);
                   };
                 }()
               });
@@ -2697,16 +2282,16 @@ export default {
         }, resolveValueAuxiliary);
       }))();
     },
-    onDataSourcesChanged: function () {
+    onDataSourcesChanged: function(this: any) {
       var componentInstanceCompact = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueBackup() {
-        var currentValueSecondaryMap;
-        return regeneratorRuntime.a().wrap(function (iteratorStateAlternate) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueBackup(this: any) {
+        var currentValueSecondaryMap: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateAlternate?: any) {
           for (;;) switch (iteratorStateAlternate.prev = iteratorStateAlternate.next) {
             case 0:
               return currentValueSecondaryMap = componentInstanceCompact.dataset, iteratorStateAlternate.next = 3, componentInstanceCompact.loadDatasets();
             case 3:
-              if (componentInstanceCompact.datasets.some(function (entryItemPreferred) {
+              if (componentInstanceCompact.datasets.some(function(this: any, entryItemPreferred?: any) {
                 return entryItemPreferred.name === currentValueSecondaryMap;
               })) {
                 iteratorStateAlternate.next = 10;
@@ -2739,41 +2324,18 @@ export default {
         }, resolveValueBackup);
       }))();
     },
-    pruneConditionRules: function () {
-      if (this.conditionRules.length && this.fields.length) {
-        var valueSetSecondary = new Set(this.fields.map(function (entryItemPrepared) {
-            return entryItemPrepared.name;
-          })),
-          itemListQuaternary = [];
-        this.conditionRules = this.conditionRules.filter(function (entryItemPrimary) {
-          return !(entryItemPrimary.field && !valueSetSecondary.has(entryItemPrimary.field)) || (itemListQuaternary.push(entryItemPrimary.field), false);
-        });
-        itemListQuaternary.length && this.$message.warning(this.$t("customReport.designerConditionFieldRemoved", {
-          fields: toConsumableArray(new Set(itemListQuaternary)).join("、")
-        }));
-      }
+    pruneConditionRules: function(this: any) {
+      return reportparametersMod.pruneConditionRules.apply(this, arguments as any);
     },
-    applyExternalFields: function (fieldValueSecondary) {
-      var componentInstanceComputed = this;
-      if (this.fields = Array.isArray(fieldValueSecondary) ? fieldValueSecondary : [], this.editor && "function" == typeof this.editor.setFields && this.editor.setFields(this.fields), !this.fields.some(function (entryItemQueued) {
-        return entryItemQueued.name === componentInstanceComputed.chartDraft.categoryField;
-      })) {
-        var findValueTertiary = this.fields.find(function (entryItemReceived) {
-          return /time|date/i.test(entryItemReceived.name);
-        });
-        this.chartDraft.categoryField = findValueTertiary ? findValueTertiary.name : this.fields[0] && this.fields[0].name || "";
-      }
-      this.numericFields.some(function (entryItemResolved) {
-        return entryItemResolved.name === componentInstanceComputed.datasetOptions.aggregateField;
-      }) || (this.datasetOptions.aggregateField = this.numericFields[0] ? this.numericFields[0].name : "");
-      this.pruneConditionRules();
+    applyExternalFields: function(this: any, fieldValueSecondary?: any) {
+      return reportfieldsMod.applyExternalFields.apply(this, arguments as any);
     },
-    mountEditor: function () {
+    mountEditor: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var currentValueSecondaryGroup = arguments,
         componentInstanceContextual = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCached() {
-        var currentValueSecondaryNode, currentValueSecondaryField, currentValueSecondaryFlag;
-        return regeneratorRuntime.a().wrap(function (iteratorStateBackup) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCached(this: any) {
+        var currentValueSecondaryNode: any, currentValueSecondaryField: any, currentValueSecondaryFlag: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateBackup?: any) {
           for (;;) switch (iteratorStateBackup.prev = iteratorStateBackup.next) {
             case 0:
               return currentValueSecondaryNode = currentValueSecondaryGroup.length > 0 && void 0 !== currentValueSecondaryGroup[0] ? currentValueSecondaryGroup[0] : componentInstanceContextual.initializeGeneration, iteratorStateBackup.next = 3, Promise.resolve(module_447a);
@@ -2789,16 +2351,16 @@ export default {
                 title: componentInstanceContextual.report.name,
                 previewRows: componentInstanceContextual.previewRows,
                 overlayContainer: componentInstanceContextual.$refs.chartOverlayContainer,
-                onChartSelect: function (fieldValueTertiary) {
+                onChartSelect: function(this: any, fieldValueTertiary?: any) {
                   return componentInstanceContextual.selectChart(fieldValueTertiary);
                 },
-                onChartsChange: function (fieldValueQuaternary) {
+                onChartsChange: function(this: any, fieldValueQuaternary?: any) {
                   componentInstanceContextual.charts = fieldValueQuaternary;
                 },
-                onImagesChange: function (fieldValueQuinary) {
+                onImagesChange: function(this: any, fieldValueQuinary?: any) {
                   componentInstanceContextual.images = fieldValueQuinary;
                 },
-                onWarn: function (fieldValueSenary) {
+                onWarn: function(this: any, fieldValueSenary?: any) {
                   return componentInstanceContextual.$message.warning(String(fieldValueSenary || "").replace(/^\[Univer\] /, ""), 3);
                 }
               });
@@ -2810,87 +2372,16 @@ export default {
         }, resolveValueCached);
       }))();
     },
-    changeDataset: function () {
-      var componentInstanceCurrent = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCandidate() {
-        return regeneratorRuntime.a().wrap(function (iteratorStateCached) {
-          for (;;) switch (iteratorStateCached.prev = iteratorStateCached.next) {
-            case 0:
-              return componentInstanceCurrent.invalidatePreview(), componentInstanceCurrent.fieldSearch = "", componentInstanceCurrent.selectedSchemeUuid = void 0, componentInstanceCurrent.schemeParameterValues = {}, componentInstanceCurrent.datasetOptions.dataUuids = [], componentInstanceCurrent.isExternalDataset || (componentInstanceCurrent.datasetOptions.externalTable = "", componentInstanceCurrent.datasetOptions.externalColumns = [], componentInstanceCurrent.datasetOptions.externalTimeColumn = "", componentInstanceCurrent.datasetOptions.externalDeviceColumn = "", componentInstanceCurrent.datasetOptions.externalDataColumn = "", componentInstanceCurrent.datasetOptions.externalSql = "", componentInstanceCurrent.datasetOptions.externalSqlMode = false), iteratorStateCached.next = 8, componentInstanceCurrent.loadFields();
-            case 8:
-              return componentInstanceCurrent.editor && "function" == typeof componentInstanceCurrent.editor.setFields && componentInstanceCurrent.editor.setFields(componentInstanceCurrent.fields), iteratorStateCached.next = 11, componentInstanceCurrent.loadPreviewRows();
-            case 11:
-              componentInstanceCurrent.scheduleRefresh();
-            case 12:
-            case "end":
-              return iteratorStateCached.stop();
-          }
-        }, resolveValueCandidate);
-      }))();
+    changeDataset: function(this: any) {
+      return reportfieldsMod.changeDataset.apply(this, arguments as any);
     },
-    loadPreviewRows: function () {
-      var componentInstanceDerived = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCaptured() {
-        var currentValueSecondaryMessage, currentValueSecondaryTask, currentValueSecondaryStep, currentValueSecondaryFrame, currentValueSecondaryTab;
-        return regeneratorRuntime.a().wrap(function (iteratorStateCandidate) {
-          for (;;) switch (iteratorStateCandidate.prev = iteratorStateCandidate.next) {
-            case 0:
-              if (currentValueSecondaryMessage = ++componentInstanceDerived.previewQueryGeneration, componentInstanceDerived.previewLoading = true, componentInstanceDerived.previewError = "", iteratorStateCandidate.prev = 3, currentValueSecondaryTask = chartRangeOptions.createChartRangeSelection(componentInstanceDerived.datasetOptions, componentInstanceDerived.serialiseParameters(), componentInstanceDerived.schemeParameterValues), !componentInstanceDerived.isExternalDataset || currentValueSecondaryTask.externalTable || currentValueSecondaryTask.externalSql) {
-                iteratorStateCandidate.next = 7;
-                break;
-              }
-              throw new Error("请先选择外部数据表或输入 SQL 查询");
-            case 7:
-              return iteratorStateCandidate.next = 9, customReportApi.customReportDatasetPreview(chartRangeOptions.buildChartRangeParams(componentInstanceDerived.dataset, extendsHelper(extendsHelper({}, currentValueSecondaryTask), {}, {
-                limit: currentValueSecondaryTask.limit
-              }), {
-                range: currentValueSecondaryTask.range
-              }));
-            case 9:
-              if (currentValueSecondaryStep = iteratorStateCandidate.sent, currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
-                iteratorStateCandidate.next = 12;
-                break;
-              }
-              return iteratorStateCandidate.abrupt("return", false);
-            case 12:
-              if ((currentValueSecondaryFrame = currentValueSecondaryStep && currentValueSecondaryStep.data) && Number(currentValueSecondaryFrame.code) === 0) {
-                iteratorStateCandidate.next = 16;
-                break;
-              }
-              throw currentValueSecondaryTab = currentValueSecondaryFrame && void 0 !== currentValueSecondaryFrame.code ? "（错误码 ".concat(currentValueSecondaryFrame.code, "）") : "", new Error(currentValueSecondaryFrame && (currentValueSecondaryFrame.error || currentValueSecondaryFrame.msg) || "数据预览失败".concat(currentValueSecondaryTab));
-            case 16:
-              if (componentInstanceDerived.rawPreviewRows = Array.isArray(currentValueSecondaryFrame.rows) ? currentValueSecondaryFrame.rows.map(function (entryItemSelected, itemIndexQuaternary) {
-                return extendsHelper(extendsHelper({}, entryItemSelected), {}, {
-                  _row: itemIndexQuaternary
-                });
-              }) : [], componentInstanceDerived.previewComplete = false !== currentValueSecondaryFrame.complete && !currentValueSecondaryFrame.truncated, componentInstanceDerived.previewAggregated = Boolean(currentValueSecondaryFrame.aggregated), componentInstanceDerived.previewSourceRows = Number(currentValueSecondaryFrame.sourceRows) || componentInstanceDerived.rawPreviewRows.length, !currentValueSecondaryTask.aggregate || "none" === currentValueSecondaryTask.aggregate || componentInstanceDerived.previewAggregated) {
-                iteratorStateCandidate.next = 22;
-                break;
-              }
-              throw new Error("统计服务未返回完整统计结果，请更新服务端后重试");
-            case 22:
-              return componentInstanceDerived.previewRows = componentInstanceDerived.rawPreviewRows, componentInstanceDerived.editor && componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows(componentInstanceDerived.previewRows), iteratorStateCandidate.abrupt("return", true);
-            case 27:
-              if (iteratorStateCandidate.prev = 27, iteratorStateCandidate.t0 = iteratorStateCandidate.catch(3), currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration) {
-                iteratorStateCandidate.next = 31;
-                break;
-              }
-              return iteratorStateCandidate.abrupt("return", false);
-            case 31:
-              return componentInstanceDerived.rawPreviewRows = [], componentInstanceDerived.previewRows = [], componentInstanceDerived.editor && "function" == typeof componentInstanceDerived.editor.updatePreviewRows && componentInstanceDerived.editor.updatePreviewRows([]), componentInstanceDerived.previewError = iteratorStateCandidate.t0.message || "数据预览失败", iteratorStateCandidate.abrupt("return", false);
-            case 36:
-              return iteratorStateCandidate.prev = 36, currentValueSecondaryMessage === componentInstanceDerived.previewQueryGeneration && (componentInstanceDerived.previewLoading = false), iteratorStateCandidate.finish(36);
-            case 39:
-            case "end":
-              return iteratorStateCandidate.stop();
-          }
-        }, resolveValueCaptured, null, [[3, 27, 36, 39]]);
-      }))();
+    loadPreviewRows: function(this: any) {
+      return reportfieldsMod.loadPreviewRows.apply(this, arguments as any);
     },
-    runDatasetQuery: function () {
+    runDatasetQuery: function(this: any) {
       var componentInstanceDetailed = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCombined() {
-        return regeneratorRuntime.a().wrap(function (iteratorStateCaptured) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCombined(this: any) {
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateCaptured?: any) {
           for (;;) switch (iteratorStateCaptured.prev = iteratorStateCaptured.next) {
             case 0:
               return iteratorStateCaptured.next = 2, componentInstanceDetailed.loadPreviewRows();
@@ -2907,13 +2398,13 @@ export default {
         }, resolveValueCombined);
       }))();
     },
-    updatePreviewTransform: function () {
+    updatePreviewTransform: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var selectedValueSeptenary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.datasetOptions;
       if (!this.previewAggregated && this.previewComplete) {
-        var reduceValue = this.parameters.reduce(function (accumulatorSecondary, currentItemSecondary) {
+        var reduceValue = this.parameters.reduce(function(this: any, accumulatorSecondary?: any, currentItemSecondary?: any) {
           return void 0 !== currentItemSecondary.defaultValue && "" !== currentItemSecondary.defaultValue && (accumulatorSecondary[currentItemSecondary.name] = currentItemSecondary.defaultValue), accumulatorSecondary;
         }, extendsHelper({}, this.schemeParameterValues));
-        this.previewRows = historyDataSeries.buildHistoryDataSeries(this.rawPreviewRows, selectedValueSeptenary).map(function (entryItemShared) {
+        this.previewRows = historyDataSeries.buildHistoryDataSeries(this.rawPreviewRows, selectedValueSeptenary).map(function(this: any, entryItemShared?: any) {
           return extendsHelper(extendsHelper({}, entryItemShared), {}, {
             param: reduceValue,
             parameters: reduceValue
@@ -2922,7 +2413,7 @@ export default {
         this.editor && "function" == typeof this.editor.updatePreviewRows && this.editor.updatePreviewRows(this.previewRows);
       }
     },
-    invalidatePreview: function () {
+    invalidatePreview: function(this: any) {
       this.previewQueryGeneration += 1;
       this.previewLoading = false;
       this.rawPreviewRows = [];
@@ -2933,63 +2424,63 @@ export default {
       this.previewError = "";
       this.editor && this.editor.updatePreviewRows && this.editor.updatePreviewRows([]);
     },
-    insertField: function (fieldValueSeptenary) {
+    insertField: function(this: any, fieldValueSeptenary?: any) {
       this.editor && this.editor.insertField(fieldValueSeptenary);
     },
-    insertFormula: function () {
+    insertFormula: function(this: any) {
       this.editor && "function" == typeof this.editor.insertFormula && this.editor.insertFormula(this.adaptFormulaRows(this.formulaDraft));
     },
-    adaptFormulaRows: function (fieldValueOctonary) {
+    adaptFormulaRows: function(this: any, fieldValueOctonary?: any) {
       var detailRowNumberValue = this.detailRowNumber;
-      return String(fieldValueOctonary || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem, leftItemSecondary) {
+      return String(fieldValueOctonary || "").replace(/\b([A-Z]{1,3})3\b/g, function(this: any, leftItem?: any, leftItemSecondary?: any) {
         return "".concat(leftItemSecondary).concat(detailRowNumberValue);
       });
     },
-    filterCatalogOption: function (fieldValueNonary, componentOptionsValue) {
+    filterCatalogOption: function(this: any, fieldValueNonary?: any, componentOptionsValue?: any) {
       var selectedValueOctonary = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
       return (this.catalogTextMap[selectedValueOctonary] || "").includes(String(fieldValueNonary || "").trim().toLowerCase());
     },
-    freezeRows: function () {
+    freezeRows: function(this: any) {
       this.editor && this.editor.freezeRows && this.editor.freezeRows() || this.$message.info(this.$t("customReport.designerSelectFreezeRow"));
     },
-    freezeColumns: function () {
+    freezeColumns: function(this: any) {
       this.editor && this.editor.freezeColumns && this.editor.freezeColumns() || this.$message.info(this.$t("customReport.designerSelectFreezeCol"));
     },
-    cancelFreeze: function () {
+    cancelFreeze: function(this: any) {
       this.editor && this.editor.cancelFreeze && this.editor.cancelFreeze();
     },
-    insertChart: function () {
+    insertChart: function(this: any) {
       if (this.editor) try {
         var booleanValue = Boolean(this.selectedChartId),
           selectedValueNonary = this.selectedChartId ? this.editor.updateChart(this.selectedChartId, extendsHelper({}, this.chartDraft)) : this.editor.insertChart(extendsHelper({}, this.chartDraft));
         selectedValueNonary ? (this.charts = this.editor.getCharts(), this.selectedChartId = selectedValueNonary.id, this.chartDraft = extendsHelper(extendsHelper(extendsHelper({}, this.chartDraft), selectedValueNonary), {}, {
           valueFields: selectedValueNonary.valueFields.slice()
         }), this.$message.success(booleanValue ? this.$t("customReport.designerChartUpdated") : this.$t("customReport.designerChartInserted"))) : this.$message.warning(this.$t("customReport.designerSelectArea"));
-      } catch (currentValueTertiaryEntry) {
+      } catch (currentValueTertiaryEntry: any) {
         this.$message.error(this.$t("customReport.designerChartInsertFailed"));
       }
     },
-    openChartProperties: function () {
+    openChartProperties: function(this: any) {
       var componentInstanceEffective = this;
       this.propertyTab = "charts";
-      window.innerWidth <= 1180 && this.$nextTick(function () {
+      window.innerWidth <= 1180 && this.$nextTick(function(this: any) {
         componentInstanceEffective.$refs.properties && componentInstanceEffective.$refs.properties.scrollIntoView({
           behavior: "smooth",
           block: "nearest"
         });
       });
     },
-    openReportProperties: function () {
+    openReportProperties: function(this: any) {
       var componentInstanceExpanded = this;
       this.propertyTab = "report";
-      window.innerWidth <= 1180 && this.$nextTick(function () {
+      window.innerWidth <= 1180 && this.$nextTick(function(this: any) {
         componentInstanceExpanded.$refs.properties && componentInstanceExpanded.$refs.properties.scrollIntoView({
           behavior: "smooth",
           block: "nearest"
         });
       });
     },
-    selectChart: function (recordItem) {
+    selectChart: function(this: any, recordItem?: any) {
       recordItem ? (this.propertyTab = "charts", this.selectedChartId = recordItem.id, this.chartDraft = extendsHelper(extendsHelper({}, this.chartDraft), {}, {
         type: recordItem.type || "line",
         title: recordItem.title || "",
@@ -2998,10 +2489,10 @@ export default {
         showLabels: Boolean(recordItem.showLabels)
       })) : this.clearChartSelection();
     },
-    selectChartFromPanel: function (recordInfo) {
+    selectChartFromPanel: function(this: any, recordInfo?: any) {
       recordInfo ? (this.selectChart(recordInfo), this.editor && "function" == typeof this.editor.selectChart && this.editor.selectChart(recordInfo.id)) : this.clearChartSelection();
     },
-    clearChartSelection: function () {
+    clearChartSelection: function(this: any) {
       this.selectedChartId = "";
       this.chartDraft = {
         type: "line",
@@ -3011,511 +2502,85 @@ export default {
         showLabels: false
       };
     },
-    save: function () {
-      var componentInstanceExtended = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCompact() {
-        var currentValueTertiaryRecord, currentValueTertiaryValue, currentValueTertiaryResult, currentValueTertiaryItem, currentValueTertiaryCandidate, currentValueTertiaryContext, currentValueTertiaryReference, currentValueTertiarySummary;
-        return regeneratorRuntime.a().wrap(function (iteratorStateCombined) {
-          for (;;) switch (iteratorStateCombined.prev = iteratorStateCombined.next) {
-            case 0:
-              if (componentInstanceExtended.editor && !componentInstanceExtended.saving) {
-                iteratorStateCombined.next = 2;
-                break;
-              }
-              return iteratorStateCombined.abrupt("return", false);
-            case 2:
-              if (componentInstanceExtended.saving = true, iteratorStateCombined.prev = 3, String(componentInstanceExtended.report.name || "").trim()) {
-                iteratorStateCombined.next = 6;
-                break;
-              }
-              throw new Error("请输入报表名称");
-            case 6:
-              return currentValueTertiaryRecord = componentInstanceExtended.serialiseParameters(), currentValueTertiaryValue = componentInstanceExtended.serialiseConditionRules(), iteratorStateCombined.next = 10, componentInstanceExtended.editor.save({
-                title: componentInstanceExtended.report.name,
-                dataset: componentInstanceExtended.dataset,
-                datasetOptions: componentInstanceExtended.datasetOptions,
-                parameters: currentValueTertiaryRecord,
-                print: componentInstanceExtended.printOptions,
-                runtime: componentInstanceExtended.runtimeOptions
-              });
-            case 10:
-              if (currentValueTertiaryResult = iteratorStateCombined.sent, currentValueTertiaryItem = new Set(componentInstanceExtended.fields.map(function (entryItemSource) {
-                return entryItemSource.name;
-              })), !(currentValueTertiaryCandidate = (currentValueTertiaryResult.bindings && currentValueTertiaryResult.bindings.fields || []).map(function (entryItemStaged) {
-                return entryItemStaged.field || entryItemStaged.name || entryItemStaged.key;
-              }).filter(function (entryItemTarget) {
-                return entryItemTarget && !currentValueTertiaryItem.has(entryItemTarget);
-              })).length) {
-                iteratorStateCombined.next = 15;
-                break;
-              }
-              throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(currentValueTertiaryCandidate)).join("、")));
-            case 15:
-              if (!(currentValueTertiaryContext = currentValueTertiaryValue.map(function (entryItemTemporary) {
-                return entryItemTemporary.field;
-              }).filter(function (entryItemUpdated) {
-                return !currentValueTertiaryItem.has(entryItemUpdated);
-              })).length) {
-                iteratorStateCombined.next = 18;
-                break;
-              }
-              throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(currentValueTertiaryContext)).join("、")));
-            case 18:
-              if (!(currentValueTertiaryReference = (currentValueTertiaryResult.charts || []).map(function (entryItemValidated) {
-                var derivedListTertiary = [entryItemValidated.categoryField].concat(toConsumableArray(Array.isArray(entryItemValidated.valueFields) ? entryItemValidated.valueFields : [])).filter(function (entryItemWorking) {
-                  return entryItemWorking;
-                }).filter(function (entryItemSecondaryEntry) {
-                  return !currentValueTertiaryItem.has(entryItemSecondaryEntry);
-                });
-                return derivedListTertiary.length ? "“".concat(entryItemValidated.title || entryItemValidated.type || "未命名图表", "”缺少：").concat(Array.from(new Set(derivedListTertiary)).join("、")) : "";
-              }).filter(Boolean)).length) {
-                iteratorStateCombined.next = 21;
-                break;
-              }
-              throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(currentValueTertiaryReference.join("；")));
-            case 21:
-              return iteratorStateCombined.next = 23, customReportApi.customReportTemplateTertiary(componentInstanceExtended.report.uuid, {
-                name: componentInstanceExtended.report.name,
-                description: componentInstanceExtended.report.description,
-                groupUuid: componentInstanceExtended.report.groupUuid || "",
-                status: componentInstanceExtended.report.status || "draft",
-                schema: extendsHelper(extendsHelper({}, currentValueTertiaryResult), {}, {
-                  parameters: currentValueTertiaryRecord,
-                  conditionalRules: currentValueTertiaryValue,
-                  datasetFields: componentInstanceExtended.fields,
-                  datasetOptions: extendsHelper(extendsHelper({}, componentInstanceExtended.datasetOptions), {}, {
-                    limit: Number(componentInstanceExtended.datasetOptions.limit) || 200
-                  }),
-                  runtime: extendsHelper({}, componentInstanceExtended.runtimeOptions),
-                  images: componentInstanceExtended.images,
-                  print: extendsHelper({}, componentInstanceExtended.printOptions)
-                })
-              });
-            case 23:
-              if ((currentValueTertiarySummary = iteratorStateCombined.sent).data && Number(currentValueTertiarySummary.data.code) === 0) {
-                iteratorStateCombined.next = 26;
-                break;
-              }
-              throw new Error(currentValueTertiarySummary.data && (currentValueTertiarySummary.data.error || currentValueTertiarySummary.data.msg) || "保存失败");
-            case 26:
-              return currentValueTertiarySummary.data && currentValueTertiarySummary.data.data && (componentInstanceExtended.report = extendsHelper(extendsHelper({}, componentInstanceExtended.report), currentValueTertiarySummary.data.data)), componentInstanceExtended.schema = extendsHelper(extendsHelper({}, currentValueTertiaryResult), {}, {
-                parameters: currentValueTertiaryRecord,
-                conditionalRules: currentValueTertiaryValue,
-                datasetFields: componentInstanceExtended.fields,
-                datasetOptions: extendsHelper(extendsHelper({}, componentInstanceExtended.datasetOptions), {}, {
-                  limit: Number(componentInstanceExtended.datasetOptions.limit) || 200
-                }),
-                runtime: extendsHelper({}, componentInstanceExtended.runtimeOptions),
-                images: componentInstanceExtended.images,
-                print: extendsHelper({}, componentInstanceExtended.printOptions)
-              }), componentInstanceExtended.$message.success(componentInstanceExtended.$t("customReport.designerSaveSuccess")), iteratorStateCombined.abrupt("return", true);
-            case 32:
-              return iteratorStateCombined.prev = 32, iteratorStateCombined.t0 = iteratorStateCombined.catch(3), componentInstanceExtended.$message.error(iteratorStateCombined.t0.message || componentInstanceExtended.$t("customReport.designerSaveFailed")), iteratorStateCombined.abrupt("return", false);
-            case 36:
-              return iteratorStateCombined.prev = 36, componentInstanceExtended.saving = false, iteratorStateCombined.finish(36);
-            case 39:
-            case "end":
-              return iteratorStateCombined.stop();
-          }
-        }, resolveValueCompact, null, [[3, 32, 36, 39]]);
-      }))();
+    save: function(this: any) {
+      return reportpersistenceMod.save.apply(this, arguments as any);
     },
-    publish: function () {
-      var componentInstanceFallback = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueComputed() {
-        var currentValueTertiaryDetail, currentValueTertiaryPayload;
-        return regeneratorRuntime.a().wrap(function (iteratorStateCompact) {
-          for (;;) switch (iteratorStateCompact.prev = iteratorStateCompact.next) {
-            case 0:
-              if (componentInstanceFallback.editor && !componentInstanceFallback.saving && !componentInstanceFallback.publishing) {
-                iteratorStateCompact.next = 2;
-                break;
-              }
-              return iteratorStateCompact.abrupt("return", false);
-            case 2:
-              return iteratorStateCompact.next = 4, componentInstanceFallback.save();
-            case 4:
-              if (iteratorStateCompact.sent) {
-                iteratorStateCompact.next = 7;
-                break;
-              }
-              return iteratorStateCompact.abrupt("return", false);
-            case 7:
-              return componentInstanceFallback.publishing = true, iteratorStateCompact.prev = 8, iteratorStateCompact.next = 11, customReportApi.customReportTemplateQuaternary(componentInstanceFallback.report.uuid);
-            case 11:
-              if ((currentValueTertiaryDetail = iteratorStateCompact.sent).data && Number(currentValueTertiaryDetail.data.code) === 0) {
-                iteratorStateCompact.next = 14;
-                break;
-              }
-              throw new Error(currentValueTertiaryDetail.data && (currentValueTertiaryDetail.data.error || currentValueTertiaryDetail.data.msg) || "发布失败");
-            case 14:
-              return (currentValueTertiaryPayload = currentValueTertiaryDetail.data && currentValueTertiaryDetail.data.data) && (componentInstanceFallback.report = extendsHelper(extendsHelper({}, componentInstanceFallback.report), currentValueTertiaryPayload)), componentInstanceFallback.$message.success(componentInstanceFallback.$t("customReport.designerPublishSuccess")), iteratorStateCompact.abrupt("return", true);
-            case 20:
-              return iteratorStateCompact.prev = 20, iteratorStateCompact.t0 = iteratorStateCompact.catch(8), componentInstanceFallback.$message.error(iteratorStateCompact.t0.message || componentInstanceFallback.$t("customReport.designerPublishFailed")), iteratorStateCompact.abrupt("return", false);
-            case 24:
-              return iteratorStateCompact.prev = 24, componentInstanceFallback.publishing = false, iteratorStateCompact.finish(24);
-            case 27:
-            case "end":
-              return iteratorStateCompact.stop();
-          }
-        }, resolveValueComputed, null, [[8, 20, 24, 27]]);
-      }))();
+    publish: function(this: any) {
+      return reportpersistenceMod.publish.apply(this, arguments as any);
     },
-    openVersions: function () {
-      var componentInstanceFiltered = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueContextual() {
-        var currentValueTertiaryResponse, currentValueTertiaryRequest;
-        return regeneratorRuntime.a().wrap(function (iteratorStateComputed) {
-          for (;;) switch (iteratorStateComputed.prev = iteratorStateComputed.next) {
-            case 0:
-              return componentInstanceFiltered.versionsVisible = true, componentInstanceFiltered.versionsLoading = true, iteratorStateComputed.prev = 2, iteratorStateComputed.next = 5, customReportApi.customReportTemplateQuinary(componentInstanceFiltered.report.uuid);
-            case 5:
-              if (currentValueTertiaryResponse = iteratorStateComputed.sent, (currentValueTertiaryRequest = currentValueTertiaryResponse && currentValueTertiaryResponse.data) && Number(currentValueTertiaryRequest.code) === 0) {
-                iteratorStateComputed.next = 9;
-                break;
-              }
-              throw new Error("版本列表加载失败");
-            case 9:
-              componentInstanceFiltered.versions = Array.isArray(currentValueTertiaryRequest.list) ? currentValueTertiaryRequest.list : [];
-              iteratorStateComputed.next = 15;
-              break;
-            case 12:
-              iteratorStateComputed.prev = 12;
-              iteratorStateComputed.t0 = iteratorStateComputed.catch(2);
-              componentInstanceFiltered.$message.error(iteratorStateComputed.t0.message || componentInstanceFiltered.$t("customReport.designerVersionLoadFailed"));
-            case 15:
-              return iteratorStateComputed.prev = 15, componentInstanceFiltered.versionsLoading = false, iteratorStateComputed.finish(15);
-            case 18:
-            case "end":
-              return iteratorStateComputed.stop();
-          }
-        }, resolveValueContextual, null, [[2, 12, 15, 18]]);
-      }))();
+    openVersions: function(this: any) {
+      return reportpersistenceMod.openVersions.apply(this, arguments as any);
     },
-    restoreVersion: function (recordEntry) {
-      var componentInstanceGrouped = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueCurrent() {
-        var currentValueTertiaryOption, currentValueTertiaryState, currentValueTertiarySnapshot, currentValueTertiaryHandle;
-        return regeneratorRuntime.a().wrap(function (iteratorStateContextual) {
-          for (;;) switch (iteratorStateContextual.prev = iteratorStateContextual.next) {
-            case 0:
-              return iteratorStateContextual.prev = 0, iteratorStateContextual.next = 3, customReportApi.customReportTemplateSenary(componentInstanceGrouped.report.uuid, recordEntry.uuid);
-            case 3:
-              if (currentValueTertiaryOption = iteratorStateContextual.sent, (currentValueTertiaryState = currentValueTertiaryOption && currentValueTertiaryOption.data) && Number(currentValueTertiaryState.code) === 0 && currentValueTertiaryState.data) {
-                iteratorStateContextual.next = 7;
-                break;
-              }
-              throw new Error("版本读取失败");
-            case 7:
-              return currentValueTertiarySnapshot = "string" == typeof currentValueTertiaryState.data.schema ? JSON.parse(currentValueTertiaryState.data.schema) : currentValueTertiaryState.data.schema, reportTemplateWorkbook.normalizeReportTemplate(currentValueTertiarySnapshot), reportTemplateWorkbook.validateReportTemplate(currentValueTertiarySnapshot), iteratorStateContextual.next = 12, customReportApi.customReportTemplateTertiary(componentInstanceGrouped.report.uuid, {
-                name: componentInstanceGrouped.report.name,
-                description: componentInstanceGrouped.report.description,
-                schema: currentValueTertiarySnapshot
-              });
-            case 12:
-              if ((currentValueTertiaryHandle = iteratorStateContextual.sent).data && Number(currentValueTertiaryHandle.data.code) === 0) {
-                iteratorStateContextual.next = 15;
-                break;
-              }
-              throw new Error("版本恢复失败");
-            case 15:
-              return componentInstanceGrouped.report = extendsHelper(extendsHelper({}, componentInstanceGrouped.report), currentValueTertiaryHandle.data.data), componentInstanceGrouped.schema = currentValueTertiarySnapshot, componentInstanceGrouped.parameters = componentInstanceGrouped.normaliseParameters(componentInstanceGrouped.schema.parameters), componentInstanceGrouped.conditionRules = componentInstanceGrouped.normaliseConditionRules(componentInstanceGrouped.schema.conditionalRules), componentInstanceGrouped.editor && componentInstanceGrouped.editor.destroy(), componentInstanceGrouped.editor = null, componentInstanceGrouped.editorReady = false, componentInstanceGrouped.dataset = componentInstanceGrouped.schema.dataset || "history", componentInstanceGrouped.clearRefreshTimer(), componentInstanceGrouped.invalidatePreview(), componentInstanceGrouped.schemeParameterValues = {}, componentInstanceGrouped.selectedSchemeUuid = void 0, componentInstanceGrouped.datasetOptions = extendsHelper(extendsHelper({}, handleAction()), componentInstanceGrouped.schema.datasetOptions || {}), componentInstanceGrouped.datasetOptions.deviceUuids = componentInstanceGrouped.datasetOptions.deviceUuids || componentInstanceGrouped.datasetOptions.deviceUuidsText || [], componentInstanceGrouped.datasetOptions.dataUuids = componentInstanceGrouped.datasetOptions.dataUuids || componentInstanceGrouped.datasetOptions.dataUuidsText || [], delete componentInstanceGrouped.datasetOptions.deviceUuidsText, delete componentInstanceGrouped.datasetOptions.dataUuidsText, componentInstanceGrouped.printOptions = extendsHelper(extendsHelper({}, {
-                paperSize: "A4",
-                orientation: "landscape",
-                repeatHeader: true,
-                rowsPerPage: 0,
-                headerText: "",
-                footerText: ""
-              }), componentInstanceGrouped.schema.print || {}), componentInstanceGrouped.printOptions.rowsPerPage = Number(componentInstanceGrouped.printOptions.rowsPerPage) || 0, componentInstanceGrouped.runtimeOptions = extendsHelper({
-                autoRefresh: false,
-                refreshSeconds: 10
-              }, componentInstanceGrouped.schema.runtime || {}), componentInstanceGrouped.images = Array.isArray(componentInstanceGrouped.schema.images) ? componentInstanceGrouped.schema.images.map(function (entryItemSecondaryRecord) {
-                return extendsHelper({}, entryItemSecondaryRecord);
-              }) : [], componentInstanceGrouped.charts = Array.isArray(componentInstanceGrouped.schema.charts) ? componentInstanceGrouped.schema.charts : [], iteratorStateContextual.next = 39, componentInstanceGrouped.loadFields();
-            case 39:
-              return iteratorStateContextual.next = 41, componentInstanceGrouped.loadPreviewRows();
-            case 41:
-              return iteratorStateContextual.next = 43, componentInstanceGrouped.$nextTick();
-            case 43:
-              return iteratorStateContextual.next = 45, componentInstanceGrouped.mountEditor();
-            case 45:
-              componentInstanceGrouped.scheduleRefresh();
-              componentInstanceGrouped.versionsVisible = false;
-              componentInstanceGrouped.$message.success(componentInstanceGrouped.$t("customReport.designerVersionRestored"));
-              iteratorStateContextual.next = 53;
-              break;
-            case 50:
-              iteratorStateContextual.prev = 50;
-              iteratorStateContextual.t0 = iteratorStateContextual.catch(0);
-              componentInstanceGrouped.$message.error(iteratorStateContextual.t0.message || componentInstanceGrouped.$t("customReport.designerVersionRestoreFailed"));
-            case 53:
-            case "end":
-              return iteratorStateContextual.stop();
-          }
-        }, resolveValueCurrent, null, [[0, 50]]);
-      }))();
+    restoreVersion: function(this: any, recordEntry?: any) {
+      return reportpersistenceMod.restoreVersion.apply(this, arguments as any);
     },
-    formatDate: function (fieldValueDenary) {
+    formatDate: function(this: any, fieldValueDenary?: any) {
       return fieldValueDenary ? new Date(fieldValueDenary).toLocaleString() : "-";
     },
-    backToList: function () {
+    backToList: function(this: any) {
       this.$router.push("/CustomReport");
     },
-    copyTemplate: function () {
-      var componentInstanceHandled = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDerived() {
-        var currentValueTertiaryBuffer, currentValueTertiaryList;
-        return regeneratorRuntime.a().wrap(function (iteratorStateCurrent) {
-          for (;;) switch (iteratorStateCurrent.prev = iteratorStateCurrent.next) {
-            case 0:
-              return iteratorStateCurrent.next = 2, componentInstanceHandled.save();
-            case 2:
-              if (iteratorStateCurrent.sent) {
-                iteratorStateCurrent.next = 4;
-                break;
-              }
-              return iteratorStateCurrent.abrupt("return");
-            case 4:
-              return iteratorStateCurrent.prev = 4, iteratorStateCurrent.next = 7, customReportApi.customReportTemplate({
-                name: "".concat(componentInstanceHandled.report.name || "报表", " - 副本"),
-                description: componentInstanceHandled.report.description || "",
-                schema: componentInstanceHandled.schema
-              });
-            case 7:
-              if (currentValueTertiaryBuffer = iteratorStateCurrent.sent, (currentValueTertiaryList = currentValueTertiaryBuffer && currentValueTertiaryBuffer.data) && Number(currentValueTertiaryList.code) === 0 && currentValueTertiaryList.data && currentValueTertiaryList.data.uuid) {
-                iteratorStateCurrent.next = 11;
-                break;
-              }
-              throw new Error(currentValueTertiaryList && currentValueTertiaryList.msg || "模板复制失败");
-            case 11:
-              componentInstanceHandled.$router.push("/CustomReportDesigner/".concat(currentValueTertiaryList.data.uuid));
-              iteratorStateCurrent.next = 17;
-              break;
-            case 14:
-              iteratorStateCurrent.prev = 14;
-              iteratorStateCurrent.t0 = iteratorStateCurrent.catch(4);
-              componentInstanceHandled.$message.error(iteratorStateCurrent.t0.message || componentInstanceHandled.$t("customReport.designerCopyFailed"));
-            case 17:
-            case "end":
-              return iteratorStateCurrent.stop();
-          }
-        }, resolveValueDerived, null, [[4, 14]]);
-      }))();
+    copyTemplate: function(this: any) {
+      return reportpersistenceMod.copyTemplate.apply(this, arguments as any);
     },
-    openImport: function () {
+    openImport: function(this: any) {
       this.$refs.importInput && this.$refs.importInput.click();
     },
-    importTemplate: function (eventTarget) {
-      var componentInstanceIncoming = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueDetailed() {
-        var currentValueTertiaryMap, currentValueTertiaryGroup, currentValueTertiaryNode, currentValueTertiaryField, currentValueTertiaryFlag;
-        return regeneratorRuntime.a().wrap(function (iteratorStateDerived) {
-          for (;;) switch (iteratorStateDerived.prev = iteratorStateDerived.next) {
-            case 0:
-              if (currentValueTertiaryMap = eventTarget.target, currentValueTertiaryGroup = currentValueTertiaryMap.files && currentValueTertiaryMap.files[0]) {
-                iteratorStateDerived.next = 4;
-                break;
-              }
-              return iteratorStateDerived.abrupt("return");
-            case 4:
-              return iteratorStateDerived.prev = 4, componentInstanceIncoming.clearRefreshTimer(), componentInstanceIncoming.invalidatePreview(), iteratorStateDerived.next = 9, Promise.resolve(module_569c);
-            case 9:
-              return currentValueTertiaryNode = iteratorStateDerived.sent, currentValueTertiaryField = currentValueTertiaryNode.importExcelTemplate, iteratorStateDerived.next = 13, currentValueTertiaryField(currentValueTertiaryGroup, componentInstanceIncoming.report.name);
-            case 13:
-              return currentValueTertiaryFlag = iteratorStateDerived.sent, componentInstanceIncoming.dataset = componentInstanceIncoming.dataset || currentValueTertiaryFlag.dataset, componentInstanceIncoming.schema = extendsHelper(extendsHelper({}, currentValueTertiaryFlag), {}, {
-                dataset: componentInstanceIncoming.dataset,
-                parameters: currentValueTertiaryFlag.parameters || componentInstanceIncoming.schema.parameters || [],
-                conditionalRules: currentValueTertiaryFlag.conditionalRules || componentInstanceIncoming.schema.conditionalRules || [],
-                datasetOptions: extendsHelper(extendsHelper({}, currentValueTertiaryFlag.datasetOptions), componentInstanceIncoming.datasetOptions),
-                runtime: extendsHelper({}, componentInstanceIncoming.runtimeOptions),
-                print: extendsHelper({}, componentInstanceIncoming.printOptions)
-              }), componentInstanceIncoming.images = Array.isArray(currentValueTertiaryFlag.images) ? currentValueTertiaryFlag.images.map(function (entryItemSecondaryValue) {
-                return extendsHelper({}, entryItemSecondaryValue);
-              }) : [], componentInstanceIncoming.parameters = componentInstanceIncoming.normaliseParameters(componentInstanceIncoming.schema.parameters), componentInstanceIncoming.conditionRules = componentInstanceIncoming.normaliseConditionRules(componentInstanceIncoming.schema.conditionalRules), componentInstanceIncoming.datasetOptions = extendsHelper(extendsHelper({}, componentInstanceIncoming.datasetOptions), componentInstanceIncoming.schema.datasetOptions), componentInstanceIncoming.datasetOptions.deviceUuids = componentInstanceIncoming.datasetOptions.deviceUuids || [], componentInstanceIncoming.datasetOptions.dataUuids = componentInstanceIncoming.datasetOptions.dataUuids || [], componentInstanceIncoming.editor && componentInstanceIncoming.editor.destroy(), componentInstanceIncoming.editor = null, componentInstanceIncoming.editorReady = false, iteratorStateDerived.next = 27, componentInstanceIncoming.loadFields();
-            case 27:
-              return iteratorStateDerived.next = 29, componentInstanceIncoming.loadPreviewRows();
-            case 29:
-              return iteratorStateDerived.next = 31, componentInstanceIncoming.$nextTick();
-            case 31:
-              return iteratorStateDerived.next = 33, componentInstanceIncoming.mountEditor();
-            case 33:
-              componentInstanceIncoming.$message.success(componentInstanceIncoming.$t("customReport.designerExcelImported"));
-              iteratorStateDerived.next = 39;
-              break;
-            case 36:
-              iteratorStateDerived.prev = 36;
-              iteratorStateDerived.t0 = iteratorStateDerived.catch(4);
-              componentInstanceIncoming.$message.error(iteratorStateDerived.t0.message || componentInstanceIncoming.$t("customReport.designerExcelImportFailed"));
-            case 39:
-              return iteratorStateDerived.prev = 39, currentValueTertiaryMap.value = "", componentInstanceIncoming.scheduleRefresh(), iteratorStateDerived.finish(39);
-            case 43:
-            case "end":
-              return iteratorStateDerived.stop();
-          }
-        }, resolveValueDetailed, null, [[4, 36, 39, 43]]);
-      }))();
+    importTemplate: function(this: any, eventTarget?: any) {
+      return reportpersistenceMod.importTemplate.apply(this, arguments as any);
     },
-    exportTemplate: function () {
-      var componentInstanceIndexed = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueEffective() {
-        return regeneratorRuntime.a().wrap(function (iteratorStateDetailed) {
-          for (;;) switch (iteratorStateDetailed.prev = iteratorStateDetailed.next) {
-            case 0:
-              return iteratorStateDetailed.next = 2, componentInstanceIndexed.save();
-            case 2:
-              if (iteratorStateDetailed.sent) {
-                iteratorStateDetailed.next = 4;
-                break;
-              }
-              return iteratorStateDetailed.abrupt("return");
-            case 4:
-              return iteratorStateDetailed.prev = 4, iteratorStateDetailed.next = 7, reportExcelExporter.exportReportWorkbook(componentInstanceIndexed.report.name || "报表模板", componentInstanceIndexed.schema, []);
-            case 7:
-              componentInstanceIndexed.$message.success(componentInstanceIndexed.$t("customReport.designerExported"));
-              iteratorStateDetailed.next = 13;
-              break;
-            case 10:
-              iteratorStateDetailed.prev = 10;
-              iteratorStateDetailed.t0 = iteratorStateDetailed.catch(4);
-              componentInstanceIndexed.$message.error(iteratorStateDetailed.t0.message || componentInstanceIndexed.$t("customReport.designerExportFailed"));
-            case 13:
-            case "end":
-              return iteratorStateDetailed.stop();
-          }
-        }, resolveValueEffective, null, [[4, 10]]);
-      }))();
+    exportTemplate: function(this: any) {
+      return reportpersistenceMod.exportTemplate.apply(this, arguments as any);
     },
-    openJsonImport: function () {
+    openJsonImport: function(this: any) {
       this.$refs.jsonInput && this.$refs.jsonInput.click();
     },
-    exportSchemaJson: function () {
-      var componentInstanceJoined = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueExpanded() {
-        var currentValueTertiaryMessage, currentValueTertiaryTask, currentValueTertiaryStep, currentValueTertiaryFrame;
-        return regeneratorRuntime.a().wrap(function (iteratorStateEffective) {
-          for (;;) switch (iteratorStateEffective.prev = iteratorStateEffective.next) {
-            case 0:
-              return iteratorStateEffective.next = 2, componentInstanceJoined.save();
-            case 2:
-              if (iteratorStateEffective.sent) {
-                iteratorStateEffective.next = 4;
-                break;
-              }
-              return iteratorStateEffective.abrupt("return");
-            case 4:
-              currentValueTertiaryMessage = JSON.stringify(componentInstanceJoined.schema || {}, null, 2);
-              currentValueTertiaryTask = new Blob([currentValueTertiaryMessage], {
-                type: "application/json;charset=utf-8"
-              });
-              currentValueTertiaryStep = window.URL.createObjectURL(currentValueTertiaryTask);
-              (currentValueTertiaryFrame = document.createElement("a")).href = currentValueTertiaryStep;
-              currentValueTertiaryFrame.download = "".concat((componentInstanceJoined.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".json");
-              document.body.appendChild(currentValueTertiaryFrame);
-              currentValueTertiaryFrame.click();
-              document.body.removeChild(currentValueTertiaryFrame);
-              window.setTimeout(function () {
-                return window.URL.revokeObjectURL(currentValueTertiaryStep);
-              }, 0);
-            case 14:
-            case "end":
-              return iteratorStateEffective.stop();
-          }
-        }, resolveValueExpanded);
-      }))();
+    exportSchemaJson: function(this: any) {
+      return reportpersistenceMod.exportSchemaJson.apply(this, arguments as any);
     },
-    importSchemaJson: function (nodeEvent) {
-      var componentInstanceKeyed = this,
-        targetValue = nodeEvent.target,
-        selectedValueDenary = targetValue.files && targetValue.files[0];
-      if (selectedValueDenary) {
-        if (selectedValueDenary.size > 8388608) return targetValue.value = "", void this.$message.error(this.$t("customReport.designerExcelSizeLimit"));
-        var fileReaderInstanceSecondary = new FileReader();
-        fileReaderInstanceSecondary.onload = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueExtended() {
-          var currentValueTertiaryTab;
-          return regeneratorRuntime.a().wrap(function (iteratorStateExpanded) {
-            for (;;) switch (iteratorStateExpanded.prev = iteratorStateExpanded.next) {
-              case 0:
-                return iteratorStateExpanded.prev = 0, currentValueTertiaryTab = JSON.parse(String(fileReaderInstanceSecondary.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(currentValueTertiaryTab), reportTemplateWorkbook.validateReportTemplate(currentValueTertiaryTab), componentInstanceKeyed.clearRefreshTimer(), componentInstanceKeyed.invalidatePreview(), componentInstanceKeyed.schema = currentValueTertiaryTab, componentInstanceKeyed.schemeParameterValues = {}, componentInstanceKeyed.selectedSchemeUuid = void 0, componentInstanceKeyed.parameters = componentInstanceKeyed.normaliseParameters(currentValueTertiaryTab.parameters), componentInstanceKeyed.conditionRules = componentInstanceKeyed.normaliseConditionRules(currentValueTertiaryTab.conditionalRules), componentInstanceKeyed.dataset = currentValueTertiaryTab.dataset || componentInstanceKeyed.dataset, componentInstanceKeyed.datasetOptions = extendsHelper(extendsHelper({}, handleAction()), currentValueTertiaryTab.datasetOptions || {}), componentInstanceKeyed.runtimeOptions = extendsHelper({
-                  autoRefresh: false,
-                  refreshSeconds: 10
-                }, currentValueTertiaryTab.runtime || {}), componentInstanceKeyed.printOptions = extendsHelper(extendsHelper({}, {
-                  paperSize: "A4",
-                  orientation: "landscape",
-                  repeatHeader: true,
-                  rowsPerPage: 0,
-                  headerText: "",
-                  footerText: ""
-                }), currentValueTertiaryTab.print || {}), componentInstanceKeyed.images = Array.isArray(currentValueTertiaryTab.images) ? currentValueTertiaryTab.images : [], componentInstanceKeyed.charts = Array.isArray(currentValueTertiaryTab.charts) ? currentValueTertiaryTab.charts : [], componentInstanceKeyed.editor && componentInstanceKeyed.editor.destroy(), componentInstanceKeyed.editor = null, componentInstanceKeyed.editorReady = false, iteratorStateExpanded.next = 22, componentInstanceKeyed.loadFields();
-              case 22:
-                return iteratorStateExpanded.next = 24, componentInstanceKeyed.loadPreviewRows();
-              case 24:
-                return iteratorStateExpanded.next = 26, componentInstanceKeyed.$nextTick();
-              case 26:
-                return iteratorStateExpanded.next = 28, componentInstanceKeyed.mountEditor();
-              case 28:
-                componentInstanceKeyed.scheduleRefresh();
-                componentInstanceKeyed.$message.success(componentInstanceKeyed.$t("customReport.designerJsonImported"));
-                iteratorStateExpanded.next = 35;
-                break;
-              case 32:
-                iteratorStateExpanded.prev = 32;
-                iteratorStateExpanded.t0 = iteratorStateExpanded.catch(0);
-                componentInstanceKeyed.$message.error(iteratorStateExpanded.t0.message || componentInstanceKeyed.$t("customReport.designerJsonImportFailed"));
-              case 35:
-                return iteratorStateExpanded.prev = 35, targetValue.value = "", iteratorStateExpanded.finish(35);
-              case 38:
-              case "end":
-                return iteratorStateExpanded.stop();
-            }
-          }, resolveValueExtended, null, [[0, 32, 35, 38]]);
-        }));
-        fileReaderInstanceSecondary.onerror = function () {
-          targetValue.value = "";
-          componentInstanceKeyed.$message.error(componentInstanceKeyed.$t("customReport.designerJsonReadFailed"));
-        };
-        fileReaderInstanceSecondary.readAsText(selectedValueDenary, "utf-8");
-      }
+    importSchemaJson: function(this: any, nodeEvent?: any) {
+      return reportpersistenceMod.importSchemaJson.apply(this, arguments as any);
     },
-    openImageImport: function () {
+    openImageImport: function(this: any) {
       this.$refs.imageInput && this.$refs.imageInput.click();
     },
-    insertImageFile: function (eventSecondary) {
+    insertImageFile: function(this: any, eventSecondary?: any) {
       var componentInstanceLinked = this,
         targetValueSecondary = eventSecondary.target,
         selectedValueAuxiliary = targetValueSecondary.files && targetValueSecondary.files[0];
       if (selectedValueAuxiliary) {
-        if (this.images.reduce(function (accumulatorTertiary, currentItemTertiary) {
+        if (this.images.reduce(function(this: any, accumulatorTertiary?: any, currentItemTertiary?: any) {
           return accumulatorTertiary + 0.75 * String(currentItemTertiary.dataUrl || "").length;
         }, 0) + selectedValueAuxiliary.size > 5242880) return this.$message.warning(this.$t("customReport.designerImageSizeLimit")), void (targetValueSecondary.value = "");
         var fileReaderInstanceTertiary = new FileReader();
-        fileReaderInstanceTertiary.onload = function () {
+        fileReaderInstanceTertiary.onload = function(this: any) {
           componentInstanceLinked.editor && componentInstanceLinked.editor.insertImage && (componentInstanceLinked.editor.insertImage(fileReaderInstanceTertiary.result, selectedValueAuxiliary.name), componentInstanceLinked.$message.success(componentInstanceLinked.$t("customReport.designerImageInserted")));
           targetValueSecondary.value = "";
         };
-        fileReaderInstanceTertiary.onerror = function () {
+        fileReaderInstanceTertiary.onerror = function(this: any) {
           componentInstanceLinked.$message.error(componentInstanceLinked.$t("customReport.designerImageReadFailed"));
           targetValueSecondary.value = "";
         };
         fileReaderInstanceTertiary.readAsDataURL(selectedValueAuxiliary);
       }
     },
-    scheduleRefresh: function () {
+    scheduleRefresh: function(this: any) {
       var componentInstanceLocal = this;
       if (this.clearRefreshTimer(), this.runtimeOptions.autoRefresh) {
         var minValue = Math.min(Math.max(Number(this.runtimeOptions.refreshSeconds) || 10, 1), 3600);
-        this.refreshTimer = window.setInterval(function () {
+        this.refreshTimer = window.setInterval(function(this: any) {
           componentInstanceLocal.previewLoading || componentInstanceLocal.loadPreviewRows();
         }, 1000 * minValue);
       }
     },
-    clearRefreshTimer: function () {
+    clearRefreshTimer: function(this: any) {
       this.refreshTimer && (window.clearInterval(this.refreshTimer), this.refreshTimer = null);
     },
-    preview: function () {
+    preview: function(this: any) {
       var componentInstanceMapped = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueFallback() {
-        var currentValueQuaternaryEntry, currentValueQuaternaryRecord;
-        return regeneratorRuntime.a().wrap(function (iteratorStateExtended) {
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueFallback(this: any) {
+        var currentValueQuaternaryEntry: any, currentValueQuaternaryRecord: any;
+        return regeneratorRuntime.a().wrap(function(this: any, iteratorStateExtended?: any) {
           for (;;) switch (iteratorStateExtended.prev = iteratorStateExtended.next) {
             case 0:
               return iteratorStateExtended.next = 2, componentInstanceMapped.save();
@@ -3531,8 +2596,7 @@ export default {
       }))();
     }
   }
-};</script>
-<style>
-.report-workbench[data-v-008d4866]{--cr-border:#dfe7e9;--cr-panel:#fff;--cr-text:#2b3b44;--cr-muted:#7d8c93;--cr-accent:#0f8a80;display:-webkit-box;display:-ms-flexbox;display:flex;width:100%;min-width:0;height:100vh;min-height:0;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;overflow:hidden;color:var(--cr-text);background:#eef2f3}.designer-topbar[data-v-008d4866]{min-height:52px;-ms-flex:0 0 52px;flex:0 0 52px;-ms-flex-align:center;gap:14px;padding:8px 16px;background:var(--cr-panel);border-bottom:1px solid var(--cr-border);-webkit-box-shadow:0 1px 3px rgba(24,46,55,.05);box-shadow:0 1px 3px rgba(24,46,55,.05)}.designer-topbar[data-v-008d4866],.designer-brand[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-flex:0;-webkit-box-align:center;align-items:center}.designer-brand[data-v-008d4866]{min-width:0;-ms-flex:0 1 300px;flex:0 1 300px;-ms-flex-align:center;gap:10px}.designer-back[data-v-008d4866]{width:32px;height:32px;padding:0;border-radius:6px;color:#5a6a72}.designer-back[data-v-008d4866]:hover{color:var(--cr-accent);border-color:#9bd4ce;background:#eef8f6}.designer-title[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-width:0;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;line-height:1.3}.designer-title-name[data-v-008d4866]{overflow:hidden;color:#21343c;font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.designer-title-meta[data-v-008d4866]{margin-top:1px;overflow:hidden;color:var(--cr-muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}.designer-menus[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;height:34px;min-width:0;-webkit-box-flex:0;-ms-flex:0 1 auto;flex:0 1 auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;gap:2px;margin:0 auto;padding:0 6px;border:1px solid #e8edef;border-radius:6px;background:#f8fbfb}.designer-menus[data-v-008d4866] .ant-btn{height:30px;padding:0 11px;border-radius:5px;color:#3d5058;font-size:13px;line-height:30px}.designer-menus[data-v-008d4866] .ant-btn:focus,.designer-menus[data-v-008d4866] .ant-btn:hover{color:var(--cr-accent);background:#eef8f6}.designer-menus[data-v-008d4866] .anticon-down{margin-left:5px;color:#8b9aa1;font-size:9px}.designer-quick-actions[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.designer-quick-actions[data-v-008d4866] .ant-btn{height:32px;padding:0 14px;border-radius:5px;font-size:13px}.designer-quick-actions[data-v-008d4866] .ant-btn-primary{-webkit-box-shadow:0 2px 6px rgba(15,138,128,.2);box-shadow:0 2px 6px rgba(15,138,128,.2)}.designer-body[data-v-008d4866]{position:relative;display:grid;width:100%;min-width:0;min-height:0;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;grid-template-columns:var(--report-left-pane) 6px minmax(0,1fr) 6px var(--report-right-pane);overflow:hidden}.report-explorer[data-v-008d4866],.report-properties[data-v-008d4866]{min-width:0;overflow:auto;background:#fff;-webkit-box-sizing:border-box;box-sizing:border-box}.report-explorer[data-v-008d4866]{grid-column:1;border-right:1px solid #dbe3e0}.report-properties[data-v-008d4866]{width:auto;grid-column:5;border-left:1px solid #dbe3e0}.side-heading[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:42px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;padding:0 8px 0 14px;border-bottom:1px solid #edf1f2;color:#35474f;font-size:12px;font-weight:700;letter-spacing:.2px}.side-heading[data-v-008d4866] .ant-btn{width:24px;height:24px;padding:0;color:#6f7f86;line-height:22px}.side-heading[data-v-008d4866] .ant-btn:hover{color:#087f78;background:#edf7f5}.parameter-editor[data-v-008d4866]{padding:0 12px 12px}.parameter-editor-toolbar[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;margin-bottom:8px;color:#748089;font-size:11px}.parameter-editor-list[data-v-008d4866]{display:grid;gap:8px}.parameter-editor-item[data-v-008d4866]{padding:8px;border:1px solid #e1e7e5;background:#fff}.parameter-editor-row[data-v-008d4866]{display:grid;grid-template-columns:minmax(0,1fr) 96px 28px;gap:5px;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.parameter-editor-row:not(.parameter-editor-row-secondary)>.ant-input[data-v-008d4866]:first-child{grid-column:1/-1}.parameter-editor-row-secondary[data-v-008d4866]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;margin-top:6px}.parameter-editor-row[data-v-008d4866] .ant-input,.parameter-editor-row[data-v-008d4866] .ant-select{min-width:0}.condition-editor-item[data-v-008d4866]{padding:8px;border:1px solid #e1e7e5;background:#fff}.condition-editor-row[data-v-008d4866]{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px}.condition-editor-value[data-v-008d4866]{margin-top:6px}.condition-editor-style[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;margin-top:7px;color:#59666f;font-size:11px}.condition-editor-style label[data-v-008d4866]{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:3px;cursor:pointer}.condition-editor-style input[type=color][data-v-008d4866]{width:22px;height:22px;padding:1px;border:1px solid #d7dfdf;background:#fff;cursor:pointer}.scheme-controls[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.scheme-label[data-v-008d4866]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#7a8991;font-size:12px;white-space:nowrap}.scheme-controls>.ant-select[data-v-008d4866]{width:180px}.scheme-controls[data-v-008d4866] .ant-btn,.scheme-controls[data-v-008d4866] .ant-select-selection--single{height:32px;line-height:30px}.explorer-dataset[data-v-008d4866]{min-height:42px;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:6px;padding:0 8px 0 14px;border-bottom:1px solid #edf1f2;color:#35474f;background:#f8fbfa;font-size:12px;font-weight:600}.explorer-dataset[data-v-008d4866],.explorer-dataset-name[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;overflow:hidden}.explorer-dataset-name[data-v-008d4866]{min-width:0;gap:7px;text-overflow:ellipsis;white-space:nowrap}.explorer-dataset .anticon[data-v-008d4866]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#178b83}.explorer-dataset[data-v-008d4866] .ant-btn{width:24px;height:24px;padding:0;color:#6f7f86;line-height:22px}.panel-resizer[data-v-008d4866]{position:relative;z-index:10;width:6px;cursor:col-resize;background:transparent}.panel-resizer[data-v-008d4866]:after{position:absolute;top:0;bottom:0;left:2px;width:1px;content:"";background:transparent;-webkit-transition:background .12s ease;transition:background .12s ease}.panel-resizer[data-v-008d4866]:hover:after,.report-panel-resizing .panel-resizer[data-v-008d4866]:after{background:#16a39a}.panel-resizer-left[data-v-008d4866]{grid-column:2}.panel-resizer-right[data-v-008d4866]{grid-column:4}.collapsed-panel-toggle[data-v-008d4866]{z-index:12;-ms-flex-item-align:start;align-self:start;width:22px;height:46px;margin-top:10px;padding:0;border:1px solid #d7e1e2;border-radius:0 5px 5px 0;color:#5c6d74;background:#fff;-webkit-box-shadow:1px 2px 5px rgba(32,57,62,.08);box-shadow:1px 2px 5px rgba(32,57,62,.08);cursor:pointer}.collapsed-panel-toggle[data-v-008d4866]:hover{color:var(--cr-accent);border-color:#83c8c1;background:#f1faf8}.collapsed-panel-toggle-left[data-v-008d4866]{grid-column:1;justify-self:start}.collapsed-panel-toggle-right[data-v-008d4866]{grid-column:5;justify-self:end;border-radius:5px 0 0 5px}.explorer-tabs[data-v-008d4866] .ant-tabs-bar{margin:0 12px 8px}.explorer-tabs[data-v-008d4866] .ant-tabs-tab{padding:9px 10px;font-size:12px}.explorer-object[data-v-008d4866]{margin-top:0}.field-search[data-v-008d4866]{display:block;width:calc(100% - 24px);margin:0 12px 8px}.field-search[data-v-008d4866] .ant-input{height:30px;border-radius:4px}.field-heading small[data-v-008d4866]{margin-left:2px;color:#8b979b;font-size:11px;font-weight:400}.field-heading[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.field-heading .ant-btn[data-v-008d4866]{padding:0 5px}.resource-field[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;padding:5px 14px;color:#4a5963;cursor:pointer;-webkit-transition:background .12s ease,color .12s ease;transition:background .12s ease,color .12s ease}.resource-field[data-v-008d4866]:hover{color:#167b76;background:#eef7f6}.resource-field span[data-v-008d4866]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-field[data-v-008d4866] .anticon{color:#41a39c}.formula-tools[data-v-008d4866]{display:grid;gap:8px;padding:12px}.formula-doc[data-v-008d4866]{display:grid;gap:6px;padding:10px;border:1px solid #e8eef0;border-radius:6px;background:#fbfcfd}.formula-doc-name[data-v-008d4866]{margin:0;color:#35474f;font-size:13px;font-weight:600}.formula-doc-group[data-v-008d4866]{margin-left:8px;color:#8a99a1;font-size:11px;font-weight:400}.formula-doc-syntax[data-v-008d4866]{-ms-flex-item-align:start;align-self:flex-start;padding:4px 6px;border-radius:3px;background:#eef4f6;color:#17a197;font-size:11px;word-break:break-all}.formula-doc-desc[data-v-008d4866]{margin:0;color:#5d6d76;font-size:12px;line-height:1.6}.formula-doc-note[data-v-008d4866]{margin:0;color:#b07a2a;font-size:11px;line-height:1.6}.designer-center[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-width:0;min-height:0;grid-column:3;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;overflow:hidden}.source-panel[data-v-008d4866]{display:grid;width:100%;min-width:0;gap:14px;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box;background:transparent}.source-head[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:40px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:14px;padding:0 14px 12px;border-bottom:1px solid #e9eef1}.source-head-main[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-width:0;-webkit-box-align:baseline;-ms-flex-align:baseline;align-items:baseline;gap:10px}.source-head-title[data-v-008d4866]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#23363f;font-size:13px;font-weight:600}.source-context[data-v-008d4866]{min-width:0;overflow:hidden;color:#7a8991;font-size:12px;text-overflow:ellipsis;white-space:nowrap}.source-section[data-v-008d4866]{padding:14px;border:1px solid #e8eef0;border-radius:6px;background:#fbfcfd}.source-section-head[data-v-008d4866]{min-height:32px;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:14px}.source-section-head[data-v-008d4866],.source-section-title[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-bottom:12px}.source-section-title[data-v-008d4866]{gap:7px;color:#35474f;font-size:12px;font-weight:600}.source-section-title[data-v-008d4866]:before{width:3px;height:12px;border-radius:2px;background:#17a197;content:""}.source-section-head .source-section-title[data-v-008d4866]{margin-bottom:0}.dataset-select[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-width:0;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.dataset-select label[data-v-008d4866]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;margin:0;color:#5b6a73;font-size:12px;line-height:32px}.dataset-select[data-v-008d4866] .ant-select{width:180px;height:32px!important}.dataset-select[data-v-008d4866] .ant-select-selection{height:32px;min-height:32px;max-height:32px;-webkit-box-sizing:border-box;box-sizing:border-box}.dataset-select[data-v-008d4866] .ant-select-selection--single{height:32px;line-height:30px}.dataset-select[data-v-008d4866] .ant-select-selection__rendered{line-height:30px}.summary-controls[data-v-008d4866]{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.summary-control[data-v-008d4866]{display:grid;min-width:0;grid-template-rows:18px 32px;-ms-flex-line-pack:start;align-content:start}.summary-control label[data-v-008d4866]{display:block;height:18px;margin:0 0 2px;color:#5b6a73;font-size:12px;line-height:18px}.summary-controls[data-v-008d4866] .ant-select{display:block;width:100%;height:32px!important}.summary-controls[data-v-008d4866] .ant-select-selection{height:32px;min-height:32px;max-height:32px;-webkit-box-sizing:border-box;box-sizing:border-box}.summary-controls[data-v-008d4866] .ant-select-selection--single{height:32px;line-height:30px}.summary-controls[data-v-008d4866] .ant-select-selection__rendered{line-height:30px}.preview-count[data-v-008d4866]{color:#697982;font-size:12px;white-space:nowrap}.source-modal-footer[data-v-008d4866]{min-height:52px;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 14px 0;border-top:1px solid #e6ecef}.source-modal-footer[data-v-008d4866],.source-modal-actions[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.source-modal-actions[data-v-008d4866]{gap:8px}.source-modal-actions[data-v-008d4866] .ant-btn{height:32px;padding:0 18px;border-radius:4px}.editor-panel[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;min-width:0;min-height:0;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;overflow:hidden;background:#e8edf0}.editor-caption[data-v-008d4866]{height:34px;-webkit-box-flex:0;-ms-flex:0 0 34px;flex:0 0 34px;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;padding:0 12px;color:#46545d;background:#f9fbfb;border-bottom:1px solid #dde5e7;font-size:12px;font-weight:600}.editor-caption[data-v-008d4866],.editor-caption-title[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.editor-caption-title[data-v-008d4866]{gap:7px}.sheet-tools[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:4px}.sheet-tools[data-v-008d4866] .ant-btn{width:28px;height:26px;padding:0;border-radius:4px;color:#59676d;line-height:24px}.sheet-tools[data-v-008d4866] .ant-btn:hover{color:#147d77}.editor-surface[data-v-008d4866]{position:relative;min-height:0;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;overflow:hidden}.editor-stage[data-v-008d4866]{position:absolute;inset:0;overflow:hidden}.univer-container[data-v-008d4866]{position:absolute;z-index:1;inset:0;width:100%;height:100%}.chart-overlay-host[data-v-008d4866]{position:absolute;z-index:30;inset:0;pointer-events:none}.editor-loading[data-v-008d4866]{position:absolute;z-index:40;top:50%;left:50%;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;color:#6f7c84;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}.chart-tools[data-v-008d4866]{padding:0 12px 16px}.chart-tools-controls[data-v-008d4866]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.chart-tools-controls>.ant-input[data-v-008d4866],.chart-tools-controls>.ant-select[data-v-008d4866]{width:100%;min-width:0}.chart-tools-controls>.ant-btn[data-v-008d4866],.chart-tools-controls>.ant-checkbox-wrapper[data-v-008d4866]{grid-column:1/-1}.chart-list[data-v-008d4866]{display:grid;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid #e4e9e7}.chart-list[data-v-008d4866] .ant-btn{width:100%;overflow:hidden;text-align:left;text-overflow:ellipsis}.property-form[data-v-008d4866]{padding:0 12px 14px}.property-form[data-v-008d4866] .ant-form-item{margin-bottom:12px}.property-form[data-v-008d4866] .ant-form-item-label{padding:0 0 3px;line-height:18px}.property-form[data-v-008d4866] .ant-form-item-label label{color:#5b6a73;font-size:11px}.property-form[data-v-008d4866] .ant-input-number,.property-form[data-v-008d4866] .ant-select{width:100%}.property-form[data-v-008d4866] .ant-input,.property-form[data-v-008d4866] .ant-input-number,.property-form[data-v-008d4866] .ant-select-selection{height:28px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.property-form[data-v-008d4866] .ant-select-selection--single,.property-form[data-v-008d4866] .ant-select-selection__rendered{line-height:26px}.property-form[data-v-008d4866] .ant-input-number-input{height:26px}.property-form textarea.ant-input[data-v-008d4866]{height:auto;padding:4px 8px;line-height:18px}.property-form[data-v-008d4866] .ant-radio-button-wrapper{height:28px;line-height:26px}.property-form[data-v-008d4866] .ant-switch+.ant-input-number{width:96px;margin-left:8px}.property-form[data-v-008d4866] .ant-radio-group{display:-webkit-box;display:-ms-flexbox;display:flex}.property-form[data-v-008d4866] .ant-radio-button-wrapper{-webkit-box-flex:1;-ms-flex:1;flex:1;text-align:center}.runtime-refresh-control[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.runtime-refresh-control[data-v-008d4866] .ant-input-number{width:92px}.property-suffix[data-v-008d4866]{margin-left:5px;color:#748089;font-size:11px}.report-properties[data-v-008d4866] .ant-tabs-bar{margin:0 12px 10px}.report-properties[data-v-008d4866] .ant-tabs-nav{max-width:100%}.report-properties[data-v-008d4866] .ant-tabs-tab{padding:9px 7px;font-size:12px;white-space:nowrap}.report-properties[data-v-008d4866] .ant-input-number,.report-properties[data-v-008d4866] .ant-input:not(textarea),.report-properties[data-v-008d4866] .ant-select-selection{height:28px;-webkit-box-sizing:border-box;box-sizing:border-box;border-radius:4px}.report-properties[data-v-008d4866] textarea.ant-input{height:auto}.report-properties[data-v-008d4866] .ant-select-selection--single,.report-properties[data-v-008d4866] .ant-select-selection__rendered{line-height:26px}.report-properties[data-v-008d4866] .ant-select-selection--multiple{height:28px;overflow:hidden;padding:1px 24px 1px 4px}.report-properties[data-v-008d4866] .ant-select-selection--multiple .ant-select-selection__rendered{height:24px;line-height:24px}.report-properties[data-v-008d4866] .ant-select-selection--multiple .ant-select-selection__choice{height:22px;margin-top:1px;line-height:20px}.report-properties[data-v-008d4866] .ant-input-number-input{height:26px}.report-properties[data-v-008d4866] .ant-btn:not(.ant-btn-link){height:28px;padding:0 11px;border-radius:4px;font-size:12px;line-height:26px}.hidden-file-input[data-v-008d4866]{display:none}.ai-prompt-tip[data-v-008d4866]{margin-bottom:10px}.ai-pending-images[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-top:8px}.ai-pending-image[data-v-008d4866]{position:relative;width:56px;height:56px;border-radius:6px;overflow:hidden;border:1px solid #e3e9ec;background:#f6f8f9}.ai-pending-image img[data-v-008d4866]{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;display:block}.ai-pending-image-remove[data-v-008d4866]{position:absolute;top:-6px;right:-6px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:50%;padding:2px;cursor:pointer}.ai-context-row[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;gap:8px;margin-top:8px;font-size:12px;line-height:1.6}.ai-context-label[data-v-008d4866]{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#5f6b7a}.ai-context-value[data-v-008d4866]{color:#8c98a8}.ai-actions[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;margin-top:12px}.ai-applied[data-v-008d4866]{font-size:12px;color:#389e0d}.ai-error[data-v-008d4866]{margin-top:12px}.ai-divider[data-v-008d4866]{margin:16px 0 12px;font-size:13px}.ai-plan-summary[data-v-008d4866]{-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;-ms-flex-wrap:wrap;flex-wrap:wrap}.ai-plan-summary[data-v-008d4866],.ai-plan-title[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:baseline;-ms-flex-align:baseline;align-items:baseline}.ai-plan-title[data-v-008d4866]{gap:8px}.ai-plan-desc[data-v-008d4866]{font-size:12px;color:#8c98a8}.ai-plan-layout[data-v-008d4866]{font-size:11px;line-height:1.7;padding:0 6px;border:1px solid #b5d4f4;border-radius:3px;color:#185fa5;white-space:nowrap}.ai-plan-stats[data-v-008d4866]{font-size:12px;color:#5f6b7a}.ai-plan-json[data-v-008d4866]{margin:10px 0 0;padding:10px 12px;max-height:260px;overflow:auto;background:#f6f8fa;border:1px solid #e3e8ee;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all}.ai-plan-notes[data-v-008d4866]{margin-top:8px;font-size:12px;color:#5f6b7a}.ai-apply-button[data-v-008d4866]{margin-top:12px}.ai-apply-hint[data-v-008d4866]{margin:6px 0 0;font-size:12px;color:#8c98a8}@media (max-width:1280px){.designer-brand[data-v-008d4866]{-ms-flex-preferred-size:220px;flex-basis:220px}.designer-quick-actions[data-v-008d4866] .ant-btn{padding:0 10px}}@media (max-width:1180px){.designer-topbar[data-v-008d4866]{gap:8px}.designer-brand[data-v-008d4866]{-ms-flex-preferred-size:190px;flex-basis:190px}.designer-menus[data-v-008d4866]{-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start;overflow-x:auto}.designer-body[data-v-008d4866]{grid-template-columns:var(--report-left-pane) minmax(0,1fr);grid-template-rows:minmax(560px,1fr) auto;overflow:auto}.report-explorer[data-v-008d4866]{grid-column:1;grid-row:1}.designer-center[data-v-008d4866]{grid-column:2;grid-row:1}.report-properties[data-v-008d4866]{width:auto;grid-column:1/-1;grid-row:2;border-top:1px solid #d8dee4;border-left:0}.panel-resizer[data-v-008d4866]{display:none}.collapsed-panel-toggle[data-v-008d4866]{position:absolute;display:block;top:0}.collapsed-panel-toggle-left[data-v-008d4866]{left:0}.collapsed-panel-toggle-right[data-v-008d4866]{right:0}}@media (max-width:900px){.designer-title[data-v-008d4866]{display:none}.designer-brand[data-v-008d4866]{-ms-flex-preferred-size:auto;flex-basis:auto}.designer-quick-actions[data-v-008d4866] .ant-btn span{display:none}.designer-quick-actions[data-v-008d4866] .ant-btn{width:32px;padding:0}}@media (max-width:760px){.report-workbench[data-v-008d4866]{height:auto;min-height:0;overflow:visible}.designer-topbar[data-v-008d4866]{padding:8px}.designer-menus[data-v-008d4866]{width:100%;-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start;overflow-x:auto}.designer-body[data-v-008d4866]{display:-webkit-box;display:-ms-flexbox;display:flex;height:auto;min-height:0;-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;overflow:visible}.report-explorer[data-v-008d4866]{max-height:240px;border-right:0;border-bottom:1px solid #d8dee4}.designer-center[data-v-008d4866]{min-height:0}.source-head[data-v-008d4866],.source-section-head[data-v-008d4866]{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-section-head[data-v-008d4866]{gap:8px}.dataset-select[data-v-008d4866]{width:100%}.dataset-select[data-v-008d4866] .ant-select{width:auto;-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto}.source-modal-footer[data-v-008d4866]{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-modal-actions[data-v-008d4866]{width:100%;-webkit-box-pack:end;-ms-flex-pack:end;justify-content:flex-end}.summary-controls[data-v-008d4866]{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.editor-panel[data-v-008d4866]{min-height:520px}.editor-surface[data-v-008d4866]{min-height:480px}.chart-tools-controls[data-v-008d4866]{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.summary-controls[data-v-008d4866]{grid-template-columns:1fr}.preview-count[data-v-008d4866]{white-space:normal}}
-</style>
+});
+</script>
+<style src="@/styles/views/reporting/CustomReportDesigner.css"></style>
 

@@ -116,13 +116,15 @@
                               </a-card>
 </template>
 
-<script>import * as snmpApi from "@/api/services/SnmpApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as snmpApi from "@/api/services/SnmpApi";
 import * as opcuaApi from "@/api/services/OpcuaApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
+export default defineLooseComponent({
   name: "OPCUAModelDetail",
-  data: function () {
+  data: function(this: any) {
     return {
       error: "",
       COMList: [],
@@ -138,24 +140,24 @@ export default {
       form: this.$form.createForm(this)
     };
   },
-  activated: function () {},
-  mounted: function () {
+  activated: function(this: any) {},
+  mounted: function(this: any) {
     this.getConfigurationModel();
     this.getSingleModelDetail();
   },
   computed: {
-    desc: function () {
+    desc: function(this: any) {
       return this.$t("pageDesc");
     }
   },
   methods: {
-    getConfigurationModel: function () {
+    getConfigurationModel: function(this: any) {
       this.configurationModel = [];
       var componentInstance = this;
       displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (response) {
-        var resultRecord = {};
+      }).then(function(this: any, response?: any) {
+        var resultRecord: any = {};
         if (null != response.data.list) {
           for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
             resultRecord.name = response.data.list[numericValue].name;
@@ -167,17 +169,17 @@ export default {
         }
       });
     },
-    GetDisplayPage: function (itemValue) {
-      var muidRecord = {
+    GetDisplayPage: function(this: any, itemValue?: any) {
+      var muidRecord: Record<string, any> = {
           muid: itemValue
         },
         componentInstanceSecondary = this;
-      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary) {
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function(this: any, responseSecondary?: any) {
         if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
           var layerValue = responseSecondary.data.layer;
           if (!Array.isArray(layerValue)) layerValue = [];
           if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
-            var resultRecordSecondary = {};
+            var resultRecordSecondary: any = {};
             resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
             resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
             resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
@@ -187,13 +189,13 @@ export default {
         }
       });
     },
-    getSingleModelDetail: function () {
+    getSingleModelDetail: function(this: any) {
       var componentInstanceTertiary = this,
-        uuidRecord = {
+        uuidRecord: Record<string, any> = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      snmpApi.snmpmodelget(uuidRecord).then(function (responseTertiary) {
+      snmpApi.snmpmodelget(uuidRecord).then(function(this: any, responseTertiary?: any) {
         componentInstanceTertiary.GetDisplayPage(responseTertiary.data.data.configUid);
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.modbusConnectType = responseTertiary.data.data.modbusConnectType;
@@ -209,7 +211,7 @@ export default {
           Authentication: String(responseTertiary.data.data.OPCUAAuthModes == null ? "" : responseTertiary.data.data.OPCUAAuthModes)
         });
         componentInstanceTertiary.Authentication = responseTertiary.data.data.OPCUAAuthModes;
-        setTimeout(function () {
+        setTimeout(function(this: any) {
           responseTertiary.data.data.OPCUAAuthModes == 2 ? componentInstanceTertiary.form.setFieldsValue({
             AuthenticationUser: responseTertiary.data.data.OPCUAConnectUserName,
             AuthenticationPassword: responseTertiary.data.data.OPCUAConnectPassword
@@ -220,14 +222,14 @@ export default {
         }, 500);
       });
     },
-    onSubmit: function (event) {
+    onSubmit: function(this: any, event?: any) {
       var componentInstanceQuaternary = this;
       event.preventDefault();
       var componentInstanceQuinary = this;
-      this.form.validateFields(function (currentValue) {
+      this.form.validateFields(function(this: any, currentValue?: any) {
         if (!currentValue) {
           componentInstanceQuaternary.messageShowLoad = true;
-          var uuidRecordSecondary = {
+          var uuidRecordSecondary: Record<string, any> = {
             uuid: componentInstanceQuaternary.$route.params.uid,
             data: {
               name: componentInstanceQuaternary.form.getFieldValue("name"),
@@ -243,36 +245,35 @@ export default {
             }
           };
           uuidRecordSecondary.data.OPCUAAuthModes == 2 ? (uuidRecordSecondary.data.OPCUAConnectUserName = componentInstanceQuaternary.form.getFieldValue("AuthenticationUser"), uuidRecordSecondary.data.OPCUAConnectPassword = componentInstanceQuaternary.form.getFieldValue("AuthenticationPassword")) : uuidRecordSecondary.data.OPCUAAuthModes == 3 && (uuidRecordSecondary.data.OPCUACertificatePath = componentInstanceQuaternary.form.getFieldValue("CertificatePath"), uuidRecordSecondary.data.OPCUAPrivateKeyPath = componentInstanceQuaternary.form.getFieldValue("CertificatePrivateKey"));
-          opcuaApi.opcuaModelEdit(uuidRecordSecondary).then(function (responseQuaternary) {
+          opcuaApi.opcuaModelEdit(uuidRecordSecondary).then(function(this: any, responseQuaternary?: any) {
             componentInstanceQuinary.messageShowLoad = false;
             responseQuaternary.data.code == 200 ? componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("dataModel.editSuccess"), 3) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("dataModel.editFailed"), 3);
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceQuinary.messageShowLoad = false;
             componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    onBlackCLK: function () {
+    onBlackCLK: function(this: any) {
       this.$router.push("/DeviceModel/OPCUAModel");
     },
-    handleSelectChange: function (fieldValue) {
+    handleSelectChange: function(this: any, fieldValue?: any) {
       this.modbusConnectType = fieldValue;
     },
-    handleConnectionSelectChange: function (entryValue) {
+    handleConnectionSelectChange: function(this: any, entryValue?: any) {
       this.OPCUAConnectType = entryValue;
     },
-    handleSecurityModesChange: function (dataValue) {
+    handleSecurityModesChange: function(this: any, dataValue?: any) {
       this.SecurityModes = dataValue;
     },
-    handleSecurityPolicyChange: function (optionValue) {
+    handleSecurityPolicyChange: function(this: any, optionValue?: any) {
       this.SecurityPolicy = optionValue;
     },
-    handleAuthenticationChange: function (inputValue) {
+    handleAuthenticationChange: function(this: any, inputValue?: any) {
       this.Authentication = inputValue;
     }
   }
-};</script>
-<style>
-.week-mode[data-v-24d983df]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-24d983df]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-24d983df]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-24d983df]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-24d983df]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-24d983df],.ant-select-dropdown-menu[data-v-24d983df],.ant-select-tree[data-v-24d983df]{-ms-overflow-style:none}.ant-cascader-menu[data-v-24d983df]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-24d983df]::-webkit-scrollbar,.ant-select-tree[data-v-24d983df]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-24d983df]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-24d983df]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-24d983df]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-24d983df]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-24d983df]::-webkit-scrollbar-track,.ant-select-tree[data-v-24d983df]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-24d983df]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-24d983df]::-webkit-scrollbar-button,.ant-select-tree[data-v-24d983df]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-24d983df]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-24d983df]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-24d983df]{pointer-events:none}#nprogress .bar[data-v-24d983df]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-24d983df]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-24d983df]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-24d983df]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-24d983df .4s linear infinite;animation:nprogress-spinner-24d983df .4s linear infinite}.nprogress-custom-parent[data-v-24d983df]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-24d983df],.nprogress-custom-parent #nprogress .spinner[data-v-24d983df]{position:absolute}@-webkit-keyframes nprogress-spinner-24d983df{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-24d983df{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.search[data-v-24d983df]{margin-bottom:54px}.fold[data-v-24d983df]{width:calc(100% - 216px);display:inline-block}.operator[data-v-24d983df]{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-24d983df]{width:100%}}.editable-row-operations a[data-v-24d983df]{margin-right:8px}.ant-table-tbody>tr>td[data-v-24d983df]{padding:1px 1px;overflow-wrap:break-word}.ant-form-item[data-v-24d983df]{margin-bottom:5px}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/OpcuaDetail.css"></style>

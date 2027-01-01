@@ -14,8 +14,11 @@
   </div>
 </template>
 
-<script>// 视频播放器：按地址自动选择 Jessibuca(wasm WS/FLV/WebRTC)、flv.js 或 hls.js。
-export default {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+// 视频播放器：按地址自动选择 Jessibuca(wasm WS/FLV/WebRTC)、flv.js 或 hls.js。
+export default defineLooseComponent({
   name: "VideoPlayer",
   props: {
     src: {
@@ -70,7 +73,7 @@ export default {
       if (this.player) {
         try {
           this.player.destroy && this.player.destroy();
-        } catch (caughtError) {/* ignore */}
+        } catch (caughtError: any) {/* ignore */}
         this.player = null;
       }
     },
@@ -96,7 +99,7 @@ export default {
       const video = this.$refs.video;
       if (!video) return;
       if (mode === "flv") {
-        import("flv.js").then(loadedModule => {
+        import("flv.js").then((loadedModule?: any) => {
           if (loadedModule.default && loadedModule.default.isSupported()) {
             this.player = loadedModule.default.createPlayer({
               type: "flv",
@@ -109,7 +112,7 @@ export default {
           }
         });
       } else if (mode === "hls") {
-        import("hls.js").then(loadedModuleSecondary => {
+        import("hls.js").then((loadedModuleSecondary?: any) => {
           const Hls = loadedModuleSecondary.default;
           if (Hls && Hls.isSupported()) {
             this.player = new Hls();
@@ -126,7 +129,8 @@ export default {
       }
     }
   }
-};</script>
+});
+</script>
 <style scoped>
 .video-player { width: 100%; background: #000; border-radius: 2px; overflow: hidden; }
 .video-player__holder,

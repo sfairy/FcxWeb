@@ -71,17 +71,19 @@
           </a-spin>
 </template>
 
-<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as systemApi from "@/api/services/SystemApi";
 import md5 from "js-md5";
 import * as vuexHelpers from "vuex";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = md5;
-export default {
+const computedValue: any = md5;
+export default defineLooseComponent({
   name: "UserAdd",
-  data: function () {
+  data: function(this: any) {
     return {
       RoleList: [],
       EditForm: this.$form.createForm(this),
@@ -102,30 +104,30 @@ export default {
       }
     };
   },
-  created: function () {
+  created: function(this: any) {
     this.SystemRolesList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this.SystemRolesList();
   },
   computed: extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "systemName"])),
   methods: {
-    SystemRolesList: function () {
+    SystemRolesList: function(this: any) {
       var componentInstance = this;
       componentInstance.RoleList = [];
       this.messageShowLoad = true;
-      systemApi.systemRolesList().then(function (response) {
+      systemApi.systemRolesList().then(function(this: any, response?: any) {
         response.data.code == 0 && (componentInstance.RoleList = response.data.list);
-      }).finally(function (itemValue) {
+      }).finally(function(this: any) {
         componentInstance.messageShowLoad = false;
       });
     },
-    AddUser: function () {
+    AddUser: function(this: any) {
       var componentInstanceSecondary = this,
         componentInstanceTertiary = this;
-      this.EditForm.validateFields(function (currentValue) {
+      this.EditForm.validateFields(function(this: any, currentValue?: any) {
         if (!currentValue) {
-          var usernameRecord = {
+          var usernameRecord: Record<string, any> = {
             Username: componentInstanceSecondary.EditForm.getFieldValue("UserName"),
             password: computedValue.a(componentInstanceSecondary.EditForm.getFieldValue("NewPassword")),
             name: componentInstanceSecondary.EditForm.getFieldValue("name"),
@@ -136,40 +138,39 @@ export default {
             role: componentInstanceSecondary.EditForm.getFieldValue("Role")
           };
           componentInstanceTertiary.messageShowLoad = true;
-          userAuthApi.systemUserAdd(usernameRecord).then(function (responseSecondary) {
+          userAuthApi.systemUserAdd(usernameRecord).then(function(this: any, responseSecondary?: any) {
             responseSecondary.data.code == 200 ? (componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("account.settings.UserAdd.AddSuccess")), componentInstanceTertiary.$router.push("/Setting/UserManager")) : responseSecondary.data.code == 1009 ? componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddUserExist")) : componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
-          }).catch(function (entryValue) {
+          }).catch(function(this: any, entryValue?: any) {
             componentInstanceTertiary.messageShowLoad = false;
             componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("account.settings.UserAdd.AddFailed"));
-          }).finally(function (dataValue) {
+          }).finally(function(this: any) {
             componentInstanceTertiary.messageShowLoad = false;
           });
         }
       });
     },
-    handleConfirmBlur: function (event) {
+    handleConfirmBlur: function(this: any, event?: any) {
       var fieldValue = event.target.value;
       this.confirmDirty = this.confirmDirty || !!fieldValue;
     },
-    compareToFirstPassword: function (optionValue, inputValue, resultValue) {
+    compareToFirstPassword: function(this: any, optionValue?: any, inputValue?: any, resultValue?: any) {
       var editFormValue = this.EditForm;
       inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(this.$t("account.settings.security.PasswordNotSame")) : resultValue();
     },
-    validateToNextPassword: function (selectedValue, cellValue, rowValue) {
+    validateToNextPassword: function(this: any, selectedValue?: any, cellValue?: any, rowValue?: any) {
       var editFormValueSecondary = this.EditForm;
       cellValue && this.confirmDirty && editFormValueSecondary.validateFields(["ConfirmPassword"], {
         force: true
       });
       rowValue();
     },
-    validatePasswordComplexityRule: function (payloadValue, fieldValueSecondary, fieldValueTertiary) {
+    validatePasswordComplexityRule: function(this: any, payloadValue?: any, fieldValueSecondary?: any, fieldValueTertiary?: any) {
       fieldValueSecondary && !passwordPolicy.isValidStrongPassword(fieldValueSecondary) ? fieldValueTertiary(this.$t("account.settings.security.password-complexity")) : fieldValueTertiary();
     },
-    Back: function () {
+    Back: function(this: any) {
       this.$router.push("/Setting/UserManager");
     }
   }
-};</script>
-<style>
-.week-mode[data-v-3a898f04]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-3a898f04]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-3a898f04]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-3a898f04]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-3a898f04]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-3a898f04],.ant-select-dropdown-menu[data-v-3a898f04],.ant-select-tree[data-v-3a898f04]{-ms-overflow-style:none}.ant-cascader-menu[data-v-3a898f04]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-3a898f04]::-webkit-scrollbar,.ant-select-tree[data-v-3a898f04]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-3a898f04]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-3a898f04]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-3a898f04]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-3a898f04]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-3a898f04]::-webkit-scrollbar-track,.ant-select-tree[data-v-3a898f04]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-3a898f04]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-3a898f04]::-webkit-scrollbar-button,.ant-select-tree[data-v-3a898f04]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-3a898f04]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-3a898f04]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-3a898f04]{pointer-events:none}#nprogress .bar[data-v-3a898f04]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-3a898f04]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-3a898f04]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-3a898f04]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-3a898f04 .4s linear infinite;animation:nprogress-spinner-3a898f04 .4s linear infinite}.nprogress-custom-parent[data-v-3a898f04]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-3a898f04],.nprogress-custom-parent #nprogress .spinner[data-v-3a898f04]{position:absolute}@-webkit-keyframes nprogress-spinner-3a898f04{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-3a898f04{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.ant-form-item[data-v-3a898f04]{margin-bottom:2px}.avatar-upload-wrapper[data-v-3a898f04]{height:200px;width:100%}.ant-upload-preview[data-v-3a898f04]{position:relative;margin:0 auto;width:100%;max-width:180px;border-radius:50%;-webkit-box-shadow:0 0 4px #ccc;box-shadow:0 0 4px #ccc}.ant-upload-preview .upload-icon[data-v-3a898f04]{position:absolute;top:0;right:10px;font-size:1.4rem;padding:.5rem;background:rgba(222,221,221,.7);border-radius:50%;border:1px solid rgba(0,0,0,.2)}.ant-upload-preview .mask[data-v-3a898f04]{opacity:0;position:absolute;background:rgba(0,0,0,.4);cursor:pointer;-webkit-transition:opacity .4s;transition:opacity .4s}.ant-upload-preview .mask[data-v-3a898f04]:hover{opacity:1}.ant-upload-preview .mask i[data-v-3a898f04]{font-size:2rem;position:absolute;top:50%;left:50%;margin-left:-1rem;margin-top:-1rem;color:#d6d6d6}.ant-upload-preview .mask[data-v-3a898f04],.ant-upload-preview img[data-v-3a898f04]{width:100%;max-width:180px;height:100%;border-radius:50%;overflow:hidden}
-</style>
+});
+</script>
+<style src="@/styles/views/system/UserManager.css"></style>

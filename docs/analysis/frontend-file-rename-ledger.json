@@ -1,5 +1,5 @@
 {
-  "convention": "PascalCase files under frontend/src; directories unchanged",
+  "convention": "PascalCase files under frontend/src; directories unchanged; semantic kebab-case CSS base names under styles/pages and PascalCase view stylesheets under styles/views matching SFC names (no chunk/build hashes)",
   "entries": [
     {
       "oldPath": "api/index.js",
@@ -345,6 +345,126 @@
       "oldPath": "store/modules/user.js",
       "newPath": "store/modules/User.js",
       "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "styles/pages/chunk-147af5d8.css",
+      "newPath": "styles/pages/cjt188-model-add-form.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/Cjt188ModelAdd.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-15063817.css",
+      "newPath": "styles/pages/real-time-alarm-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-2d9e4e94.css",
+      "newPath": "styles/pages/sl651-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/Sl651Model.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-45eff2f4.css",
+      "newPath": "styles/pages/opcua-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-4a15451e.css",
+      "newPath": "styles/pages/hj212-model-add-form.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/Hj212Add.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-5649a8d4.css",
+      "newPath": "styles/pages/snmp-add-base.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/SnmpAdd.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-5b3be599.css",
+      "newPath": "styles/pages/virtual-device-data-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-5ec96e96.css",
+      "newPath": "styles/pages/restful-data-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-66e92962.css",
+      "newPath": "styles/pages/iec61850-model-add-form.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/Iec61850Add.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-6b2ec940.css",
+      "newPath": "styles/pages/ops-dashboard-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-6f18a6cb.css",
+      "newPath": "styles/pages/siemens-s7-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-7ba2c7b0.css",
+      "newPath": "styles/pages/reporting-database-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-7eb3b37b.css",
+      "newPath": "styles/pages/ethernet-ip-model-add-base.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/EthernetIpModelAdd.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-9688f356.css",
+      "newPath": "styles/pages/iec104-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-a077461a.css",
+      "newPath": "styles/pages/dlt645-model-add-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-aee4c028.css",
+      "newPath": "styles/pages/comli-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/ComliModel.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-d1f5f36c.css",
+      "newPath": "styles/pages/fins-model-base.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/FinsModelAdd.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-ea9124b2.css",
+      "newPath": "styles/pages/bacnet-model-add-form.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/BacnetAdd.vue"
+    },
+    {
+      "oldPath": "styles/pages/chunk-ecd906dc.css",
+      "newPath": "styles/pages/modbus-register-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-f30b4c2c.css",
+      "newPath": "styles/pages/custom-report-dialog.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-f5ca547c.css",
+      "newPath": "styles/pages/modbus-data-template-base.css",
+      "reason": "semantic CSS filename (chunk hash removed) + Prettier multi-line format"
+    },
+    {
+      "oldPath": "styles/pages/chunk-fbabfecc.css",
+      "newPath": "styles/pages/mqtt-model-add-form.css",
+      "reason": "semantic CSS filename (chunk hash removed), Prettier multi-line format, then consolidated as inline <style> in owning SFC (standalone file removed)",
+      "inlinedInto": "frontend/src/views/protocol/MqttAdd.vue"
     },
     {
       "oldPath": "utils/modules/alarmCardAggregator.js",
@@ -1280,6 +1400,651 @@
       "oldPath": "views/video/videoScreen.vue",
       "newPath": "views/video/VideoScreen.vue",
       "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/CustomReportDesigner.vue",
+      "newPath": "views/reporting/CustomReportDesigner.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/CustomReportPreview.vue",
+      "newPath": "views/reporting/CustomReportPreview.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/DataHistory.vue",
+      "newPath": "views/reporting/DataHistory.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/DataHistoryReport.vue",
+      "newPath": "views/reporting/DataHistoryReport.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/Database.vue",
+      "newPath": "views/reporting/Database.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/DiyReportTemplate.vue",
+      "newPath": "views/reporting/DiyReportTemplate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/ReportTemplateContent.vue",
+      "newPath": "views/reporting/ReportTemplateContent.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/reporting/SqlReportTemplate.vue",
+      "newPath": "views/reporting/SqlReportTemplate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/video/VideoAlarms.vue",
+      "newPath": "views/video/VideoAlarms.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/video/VideoAnalysis.vue",
+      "newPath": "views/video/VideoAnalysis.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/video/VideoList.vue",
+      "newPath": "views/video/VideoList.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/video/VideoScreen.vue",
+      "newPath": "views/video/VideoScreen.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/auth/AccessToken.vue",
+      "newPath": "views/auth/AccessToken.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/auth/AuthPage.vue",
+      "newPath": "views/auth/AuthPage.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/auth/Login.vue",
+      "newPath": "views/auth/Login.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/auth/LoginPhone.vue",
+      "newPath": "views/auth/LoginPhone.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/auth/SystemAuth.vue",
+      "newPath": "views/auth/SystemAuth.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/BacnetAdd.vue",
+      "newPath": "views/protocol/BacnetAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/BacnetDetail.vue",
+      "newPath": "views/protocol/BacnetDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/BacnetModel.vue",
+      "newPath": "views/protocol/BacnetModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/BacnetNodeid.vue",
+      "newPath": "views/protocol/BacnetNodeid.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Cjt188Model.vue",
+      "newPath": "views/protocol/Cjt188Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Cjt188ModelAdd.vue",
+      "newPath": "views/protocol/Cjt188ModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Cjt188ModelData.vue",
+      "newPath": "views/protocol/Cjt188ModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Cjt188ModelDetail.vue",
+      "newPath": "views/protocol/Cjt188ModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ComliModel.vue",
+      "newPath": "views/protocol/ComliModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ComliModelAdd.vue",
+      "newPath": "views/protocol/ComliModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ComliModelData.vue",
+      "newPath": "views/protocol/ComliModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ComliModelDetail.vue",
+      "newPath": "views/protocol/ComliModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/DataInterface.vue",
+      "newPath": "views/protocol/DataInterface.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Dlt645Model.vue",
+      "newPath": "views/protocol/Dlt645Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Dlt645ModelAdd.vue",
+      "newPath": "views/protocol/Dlt645ModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Dlt645ModelData.vue",
+      "newPath": "views/protocol/Dlt645ModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Dlt645ModelDetail.vue",
+      "newPath": "views/protocol/Dlt645ModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/EthernetIpModel.vue",
+      "newPath": "views/protocol/EthernetIpModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/EthernetIpModelAdd.vue",
+      "newPath": "views/protocol/EthernetIpModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/EthernetIpModelData.vue",
+      "newPath": "views/protocol/EthernetIpModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/EthernetIpModelDetail.vue",
+      "newPath": "views/protocol/EthernetIpModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/FinsModel.vue",
+      "newPath": "views/protocol/FinsModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/FinsModelAdd.vue",
+      "newPath": "views/protocol/FinsModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/FinsModelData.vue",
+      "newPath": "views/protocol/FinsModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/FinsModelDetail.vue",
+      "newPath": "views/protocol/FinsModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Gb28181Server.vue",
+      "newPath": "views/protocol/Gb28181Server.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Hj212Add.vue",
+      "newPath": "views/protocol/Hj212Add.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Hj212Detail.vue",
+      "newPath": "views/protocol/Hj212Detail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Hj212Model.vue",
+      "newPath": "views/protocol/Hj212Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Hj212Nodeid.vue",
+      "newPath": "views/protocol/Hj212Nodeid.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec104Model.vue",
+      "newPath": "views/protocol/Iec104Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec104ModelAdd.vue",
+      "newPath": "views/protocol/Iec104ModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec104ModelDetail.vue",
+      "newPath": "views/protocol/Iec104ModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec61850Add.vue",
+      "newPath": "views/protocol/Iec61850Add.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec61850Detail.vue",
+      "newPath": "views/protocol/Iec61850Detail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec61850Model.vue",
+      "newPath": "views/protocol/Iec61850Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Iec61850Nodeid.vue",
+      "newPath": "views/protocol/Iec61850Nodeid.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/IsmNetwork.vue",
+      "newPath": "views/protocol/IsmNetwork.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ModbusAdd.vue",
+      "newPath": "views/protocol/ModbusAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ModbusDetail.vue",
+      "newPath": "views/protocol/ModbusDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/ModbusModel.vue",
+      "newPath": "views/protocol/ModbusModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/MqttAdd.vue",
+      "newPath": "views/protocol/MqttAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/MqttDetail.vue",
+      "newPath": "views/protocol/MqttDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/MqttModel.vue",
+      "newPath": "views/protocol/MqttModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/MqttNodeid.vue",
+      "newPath": "views/protocol/MqttNodeid.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/OpcuaAdd.vue",
+      "newPath": "views/protocol/OpcuaAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/OpcuaDetail.vue",
+      "newPath": "views/protocol/OpcuaDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/OpcuaModel.vue",
+      "newPath": "views/protocol/OpcuaModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/OpcuaNodeid.vue",
+      "newPath": "views/protocol/OpcuaNodeid.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/S7DataList.vue",
+      "newPath": "views/protocol/S7DataList.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SiemensS7Model.vue",
+      "newPath": "views/protocol/SiemensS7Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SimS7Add.vue",
+      "newPath": "views/protocol/SimS7Add.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SimS7Detail.vue",
+      "newPath": "views/protocol/SimS7Detail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Sl651Model.vue",
+      "newPath": "views/protocol/Sl651Model.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Sl651ModelAdd.vue",
+      "newPath": "views/protocol/Sl651ModelAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Sl651ModelData.vue",
+      "newPath": "views/protocol/Sl651ModelData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/Sl651ModelDetail.vue",
+      "newPath": "views/protocol/Sl651ModelDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SnmpAdd.vue",
+      "newPath": "views/protocol/SnmpAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SnmpDetail.vue",
+      "newPath": "views/protocol/SnmpDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/protocol/SnmpModel.vue",
+      "newPath": "views/protocol/SnmpModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/AboutSystem.vue",
+      "newPath": "views/system/AboutSystem.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/Account.vue",
+      "newPath": "views/system/Account.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/Help.vue",
+      "newPath": "views/system/Help.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/MenuManager.vue",
+      "newPath": "views/system/MenuManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/Project.vue",
+      "newPath": "views/system/Project.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/RoleManager.vue",
+      "newPath": "views/system/RoleManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/SystemData.vue",
+      "newPath": "views/system/SystemData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/SystemNetwork.vue",
+      "newPath": "views/system/SystemNetwork.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/SystemParams.vue",
+      "newPath": "views/system/SystemParams.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/UserAdd.vue",
+      "newPath": "views/system/UserAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/system/UserManager.vue",
+      "newPath": "views/system/UserManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ai/AiConfig.vue",
+      "newPath": "views/ai/AiConfig.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ai/AiGenerate.vue",
+      "newPath": "views/ai/AiGenerate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/AlarmHistory.vue",
+      "newPath": "views/ops/AlarmHistory.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/AlarmStrategy.vue",
+      "newPath": "views/ops/AlarmStrategy.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/AlarmTipsSetting.vue",
+      "newPath": "views/ops/AlarmTipsSetting.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Dashboard.vue",
+      "newPath": "views/ops/Dashboard.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Error403.vue",
+      "newPath": "views/ops/Error403.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Error404.vue",
+      "newPath": "views/ops/Error404.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Error500.vue",
+      "newPath": "views/ops/Error500.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/FlowHelp.vue",
+      "newPath": "views/ops/FlowHelp.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/FlowManager.vue",
+      "newPath": "views/ops/FlowManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/HistoryManager.vue",
+      "newPath": "views/ops/HistoryManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/IsmScripts.vue",
+      "newPath": "views/ops/IsmScripts.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Maintenance.vue",
+      "newPath": "views/ops/Maintenance.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/ModelTrigger.vue",
+      "newPath": "views/ops/ModelTrigger.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/OperationJournal.vue",
+      "newPath": "views/ops/OperationJournal.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/PluginManager.vue",
+      "newPath": "views/ops/PluginManager.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/RealTimeAlarm.vue",
+      "newPath": "views/ops/RealTimeAlarm.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/Redundancy.vue",
+      "newPath": "views/ops/Redundancy.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/RuntimeJournal.vue",
+      "newPath": "views/ops/RuntimeJournal.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/ops/TaskPlan.vue",
+      "newPath": "views/ops/TaskPlan.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/AmisEditor.vue",
+      "newPath": "views/device/AmisEditor.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DataRecipe.vue",
+      "newPath": "views/device/DataRecipe.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DataTemplate.vue",
+      "newPath": "views/device/DataTemplate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DeviceCustomData.vue",
+      "newPath": "views/device/DeviceCustomData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DeviceLibraryConfig.vue",
+      "newPath": "views/device/DeviceLibraryConfig.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DigitalTwin.vue",
+      "newPath": "views/device/DigitalTwin.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/DisplayModelList.vue",
+      "newPath": "views/device/DisplayModelList.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/Gb28181Device.vue",
+      "newPath": "views/device/Gb28181Device.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/Iec104DataTemplate.vue",
+      "newPath": "views/device/Iec104DataTemplate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/Iec104TemplateData.vue",
+      "newPath": "views/device/Iec104TemplateData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/ModbusDataTemplate.vue",
+      "newPath": "views/device/ModbusDataTemplate.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/ModbusRegister.vue",
+      "newPath": "views/device/ModbusRegister.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/ModbusTemplateData.vue",
+      "newPath": "views/device/ModbusTemplateData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/RestfulData.vue",
+      "newPath": "views/device/RestfulData.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/RestfulModel.vue",
+      "newPath": "views/device/RestfulModel.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/StaticDataAdd.vue",
+      "newPath": "views/device/StaticDataAdd.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/StaticDataDetail.vue",
+      "newPath": "views/device/StaticDataDetail.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/UserDisplayModelList.vue",
+      "newPath": "views/device/UserDisplayModelList.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/VirtualDevice.vue",
+      "newPath": "views/device/VirtualDevice.css",
+      "reason": "inline view style separated to external CSS"
+    },
+    {
+      "oldPath": "views/device/VirtualDeviceData.vue",
+      "newPath": "views/device/VirtualDeviceData.css",
+      "reason": "inline view style separated to external CSS"
     }
   ]
 }

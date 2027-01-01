@@ -358,17 +358,19 @@
                                                                                     </a-card>
 </template>
 
-<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as maintenanceApi from "@/api/services/MaintenanceApi";
 import moment from "moment";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-const computedValue = moment;
-export default {
+const computedValue: any = moment;
+export default defineLooseComponent({
   name: "MaintenancePage",
-  data: function () {
+  data: function(this: any) {
     return {
       loading: false,
       saving: false,
@@ -433,7 +435,7 @@ export default {
     };
   },
   computed: {
-    mode: function () {
+    mode: function(this: any) {
       var selectedValue = this.$route.path || "";
       if (selectedValue.endsWith("/MaintenancePlan")) return "plan";
       if (selectedValue.endsWith("/MaintenanceRepair")) return "repair";
@@ -443,70 +445,70 @@ export default {
       var selectedValueSecondary = this.$route.name || "";
       return "维保计划" === selectedValueSecondary ? "plan" : "维保报修" === selectedValueSecondary ? "repair" : "工单管理" === selectedValueSecondary ? "workOrder" : "我的工单" === selectedValueSecondary ? "myWorkOrder" : "archive";
     },
-    title: function () {
+    title: function(this: any) {
       return this.translateMaintenanceText(this.$t("maintenance.titles.".concat(this.mode)));
     },
-    createText: function () {
+    createText: function(this: any) {
       return "plan" === this.mode ? this.$t("maintenance.plan.create") : "repair" === this.mode ? this.$t("maintenance.submitRepair") : this.$t("maintenance.create");
     },
-    isManager: function () {
-      return (this.$store.getters["account/roles"] || []).some(function (entryItem) {
+    isManager: function(this: any) {
+      return (this.$store.getters["account/roles"] || []).some(function(this: any, entryItem?: any) {
         return "Admin" === entryItem || "Operator" === entryItem || "Admin" === entryItem.id || "Operator" === entryItem.id;
       });
     },
-    canCreate: function () {
+    canCreate: function(this: any) {
       return "repair" === this.mode || this.isManager && ["plan", "archive"].includes(this.mode);
     },
-    canEdit: function () {
+    canEdit: function(this: any) {
       return "myWorkOrder" === this.mode || this.isManager && ["plan", "workOrder", "archive"].includes(this.mode);
     },
-    canDelete: function () {
+    canDelete: function(this: any) {
       return this.isManager && ["plan", "repair", "workOrder", "archive"].includes(this.mode);
     },
-    canCreateOrder: function () {
+    canCreateOrder: function(this: any) {
       return this.isManager;
     },
-    needsDevice: function () {
+    needsDevice: function(this: any) {
       return ["plan", "repair", "archive"].includes(this.mode);
     },
-    needsTitle: function () {
+    needsTitle: function(this: any) {
       return ["plan", "repair"].includes(this.mode);
     },
-    needsDescription: function () {
+    needsDescription: function(this: any) {
       return ["repair", "myWorkOrder"].includes(this.mode);
     },
-    needsRemark: function () {
+    needsRemark: function(this: any) {
       return ["plan", "workOrder", "myWorkOrder", "archive"].includes(this.mode);
     },
-    showStatusField: function () {
+    showStatusField: function(this: any) {
       return ["plan", "workOrder", "myWorkOrder", "archive"].includes(this.mode);
     },
-    statusOptions: function () {
+    statusOptions: function(this: any) {
       var componentInstance = this;
-      return {
+      return ({
         plan: [["active", "maintenance.status.active"], ["paused", "maintenance.status.paused"]],
         repair: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["closed", "maintenance.status.closed"]],
         workOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
         myWorkOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
         archive: [["active", "maintenance.status.active"], ["disabled", "maintenance.status.disabled"], ["scrapped", "maintenance.status.scrapped"]]
-      }[this.mode].map(function (entryItemSecondary) {
+      } as Record<string, any>)[this.mode].map(function(this: any, entryItemSecondary?: any) {
         return {
           value: entryItemSecondary[0],
           label: componentInstance.$t(entryItemSecondary[1])
         };
       });
     },
-    maintenanceUnits: function () {
+    maintenanceUnits: function(this: any) {
       var componentInstanceSecondary = this;
-      return ["day", "week", "month", "year"].map(function (entryItemTertiary) {
+      return ["day", "week", "month", "year"].map(function(this: any, entryItemTertiary?: any) {
         return {
           value: entryItemTertiary,
           label: componentInstanceSecondary.$t("maintenance.units.".concat(entryItemTertiary))
         };
       });
     },
-    summaryItems: function () {
-      var selectedValueTertiary = "US" === String(this.$i18n && this.$i18n.locale || "").toUpperCase() ? {
+    summaryItems: function(this: any) {
+      var selectedValueTertiary: Record<string, any> = "US" === String(this.$i18n && this.$i18n.locale || "").toUpperCase() ? {
         active_plans: "Active Plans",
         pending_repairs: "Pending Repairs",
         open_orders: "Open Work Orders",
@@ -517,23 +519,23 @@ export default {
         open_orders: "未完成工单",
         overdue_plans: "逾期计划"
       };
-      return Object.keys(selectedValueTertiary).map(function (entryItemQuaternary) {
+      return Object.keys(selectedValueTertiary).map(function(this: any, entryItemQuaternary?: any) {
         return {
           key: entryItemQuaternary,
           label: selectedValueTertiary[entryItemQuaternary]
         };
       });
     },
-    deviceMap: function () {
-      var resultRecord = {};
-      this.devices.forEach(function (entryItemQuinary) {
+    deviceMap: function(this: any) {
+      var resultRecord: any = {};
+      this.devices.forEach(function(this: any, entryItemQuinary?: any) {
         entryItemQuinary.uuid && (resultRecord[entryItemQuinary.uuid] = {
           uuid: entryItemQuinary.uuid,
           name: entryItemQuinary.name
         });
       });
-      var handleAction = function (itemValue) {
-        (itemValue || []).forEach(function (entryItemSenary) {
+      var handleAction = function(this: any, itemValue?: any) {
+        (itemValue || []).forEach(function(this: any, entryItemSenary?: any) {
           entryItemSenary.value && entryItemSenary.value.type === 1 && entryItemSenary.key && (resultRecord[entryItemSenary.key] = {
             uuid: entryItemSenary.key,
             name: entryItemSenary.text
@@ -543,7 +545,7 @@ export default {
       };
       return handleAction(this.deviceTree), resultRecord;
     },
-    actionColumn: function () {
+    actionColumn: function(this: any) {
       return {
         title: this.$t("maintenance.fields.actions"),
         key: "actions",
@@ -552,8 +554,8 @@ export default {
         }
       };
     },
-    columns: function () {
-      var itemList = [{
+    columns: function(this: any) {
+      var itemList: any[] = [{
         title: this.$t("maintenance.fields.device"),
         dataIndex: "device_name",
         key: "device_name"
@@ -605,7 +607,7 @@ export default {
         scopedSlots: {
           customRender: "status"
         }
-      }, this.actionColumn] : "repair" === this.mode ? [].concat(itemList, [{
+      }, this.actionColumn] : "repair" === this.mode ? ([] as any[]).concat(itemList, [{
         title: this.$t("maintenance.fields.reporter"),
         dataIndex: "reporter_name",
         key: "reporter_name"
@@ -616,7 +618,7 @@ export default {
         scopedSlots: {
           customRender: "priority"
         }
-      }, this.actionColumn]) : "workOrder" === this.mode || "myWorkOrder" === this.mode ? [].concat(itemList, [{
+      }, this.actionColumn]) : "workOrder" === this.mode || "myWorkOrder" === this.mode ? ([] as any[]).concat(itemList, [{
         title: this.$t("maintenance.fields.nextDate"),
         dataIndex: "scheduled_date",
         key: "scheduled_date"
@@ -664,13 +666,13 @@ export default {
       }, this.actionColumn];
     }
   },
-  created: function () {
+  created: function(this: any) {
     this.loadOptions();
     this.load();
     this.loadStats();
   },
   watch: {
-    "$route.path": function () {
+    "$route.path": function(this: any) {
       this.status = void 0;
       this.form = {
         uuid: "",
@@ -717,18 +719,18 @@ export default {
       this.load();
       this.loadStats();
     },
-    "$route.query": function () {
+    "$route.query": function(this: any) {
       this.applyAlarmPrefill();
     }
   },
   methods: {
-    loadOptions: function () {
+    loadOptions: function(this: any) {
       var componentInstanceTertiary = this;
-      Promise.all([maintenanceApi.actiona.options(), monitorApi.monitorTree().catch(function () {
+      Promise.all([maintenanceApi.actiona.options(), monitorApi.monitorTree().catch(function(this: any) {
         return {
           data: {}
         };
-      })]).then(function (currentValue) {
+      })]).then(function(this: any, currentValue?: any) {
         var computedValueSecondary = slicedToArray(currentValue, 2),
           memberValue = computedValueSecondary[0],
           memberValueSecondary = computedValueSecondary[1],
@@ -746,7 +748,7 @@ export default {
         }
       });
     },
-    applyAlarmPrefill: function () {
+    applyAlarmPrefill: function(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
       var selectedValueOctonary = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
       if ("repair" === this.mode) {
         var selectedValueNonary = this.$route.query || {},
@@ -820,7 +822,7 @@ export default {
         }
       }
     },
-    clearAlarmPrefillQuery: function (fieldValue) {
+    clearAlarmPrefillQuery: function(this: any, fieldValue?: any) {
       var computedValueTertiary = extendsHelper({}, fieldValue);
       delete computedValueTertiary.alarm_id;
       delete computedValueTertiary.device_uuid;
@@ -831,10 +833,10 @@ export default {
         query: computedValueTertiary
       });
     },
-    load: function () {
+    load: function(this: any) {
       var componentInstanceQuaternary = this;
       this.loading = true;
-      var keywordRecord = {
+      var keywordRecord: Record<string, any> = {
         keyword: this.keyword,
         status: this.status || ""
       };
@@ -844,22 +846,22 @@ export default {
       "repair" === this.mode && (archiveListValue = maintenanceApi.actiona.repairList);
       "workOrder" === this.mode && (archiveListValue = maintenanceApi.actiona.workOrderList);
       "myWorkOrder" === this.mode && (archiveListValue = maintenanceApi.actiona.myWorkOrderList);
-      archiveListValue(keywordRecord).then(function (response) {
+      archiveListValue(keywordRecord).then(function(this: any, response?: any) {
         var selectedValueAlternate = response.data || {};
         componentInstanceQuaternary.dataList = selectedValueAlternate.list || selectedValueAlternate.data || [];
-      }).finally(function () {
+      }).finally(function(this: any) {
         componentInstanceQuaternary.loading = false;
       });
     },
-    loadStats: function () {
+    loadStats: function(this: any) {
       var componentInstanceQuinary = this;
-      maintenanceApi.actiona.stats().then(function (responseSecondary) {
+      maintenanceApi.actiona.stats().then(function(this: any, responseSecondary?: any) {
         var selectedValueBackup = responseSecondary.data || {},
           selectedValueCached = selectedValueBackup.data && !Array.isArray(selectedValueBackup.data) ? selectedValueBackup.data : selectedValueBackup;
         componentInstanceQuinary.stats = extendsHelper(extendsHelper({}, componentInstanceQuinary.stats), selectedValueCached || {});
-      }).catch(function () {});
+      }).catch(function(this: any) {});
     },
-    openCreate: function () {
+    openCreate: function(this: any) {
       if (this.editing = false, this.form = {
         uuid: "",
         device_uuid: "",
@@ -905,7 +907,7 @@ export default {
       "plan" === this.mode && (this.form.start_date = computedValue.a().format("YYYY-MM-DD"), this.form.next_date = this.form.start_date);
       this.visible = true;
     },
-    openEdit: function (imagesValue) {
+    openEdit: function(this: any, imagesValue?: any) {
       this.editing = true;
       this.form = extendsHelper(extendsHelper({}, {
         uuid: "",
@@ -949,19 +951,19 @@ export default {
       "plan" === this.mode ? (this.form.target_type = imagesValue.target_type || "device_list", this.form.target_uuid = imagesValue.target_uuid || imagesValue.archive_uuid || imagesValue.device_uuid || "", this.form.target_name = imagesValue.target_name || imagesValue.device_name || "", this.form.device_uuids = this.parseList(imagesValue.device_uuids), "device_list" === this.form.target_type && this.form.device_uuids.length === 0 && this.form.target_uuid && (this.form.device_uuids = [this.form.target_uuid]), this.form.device_names = this.parseList(imagesValue.device_names), "device_list" === this.form.target_type && this.form.device_names.length === 0 && this.form.target_name && (this.form.device_names = [this.form.target_name]), this.planTreeKeys = this.form.device_uuids.slice(), "device_archive" === this.form.target_type && (this.planTreeKeys = []), this.form.start_date = imagesValue.start_date || imagesValue.next_date || "", this.form.warranty_value = Number(imagesValue.warranty_value || 0), this.form.cycle_value = Number(imagesValue.cycle_value || 1), this.form.dispatch_advance_value = Number(imagesValue.dispatch_advance_value || 1)) : "repair" === this.mode && (this.form.target_type = imagesValue.target_type || "device_list", this.form.target_uuid = imagesValue.target_uuid || imagesValue.archive_uuid || imagesValue.device_uuid || "", this.form.target_name = imagesValue.target_name || imagesValue.device_name || "", this.form.device_uuids = this.parseList(imagesValue.device_uuids), this.form.device_uuids.length === 0 && this.form.device_uuid && (this.form.device_uuids = [this.form.device_uuid]), this.repairTreeKeys = "device_list" === this.form.target_type ? this.form.device_uuids.slice() : []);
       this.visible = true;
     },
-    syncDevice: function (entryValue) {
-      var findValue = this.devices.find(function (entryItemSeptenary) {
+    syncDevice: function(this: any, entryValue?: any) {
+      var findValue = this.devices.find(function(this: any, entryItemSeptenary?: any) {
         return entryItemSeptenary.uuid === entryValue;
       });
       this.form.device_name = findValue ? findValue.name : "";
     },
-    syncAssignee: function (dataValue) {
-      var findValueSecondary = this.users.find(function (entryItemOctonary) {
+    syncAssignee: function(this: any, dataValue?: any) {
+      var findValueSecondary = this.users.find(function(this: any, entryItemOctonary?: any) {
         return entryItemOctonary.uuid === dataValue;
       });
       this.form.assignee_name = findValueSecondary ? findValueSecondary.name || findValueSecondary.username : "";
     },
-    onPlanTargetTypeChange: function () {
+    onPlanTargetTypeChange: function(this: any) {
       this.form.target_uuid = "";
       this.form.target_name = "";
       this.form.device_uuids = [];
@@ -972,9 +974,9 @@ export default {
       this.form.archive_uuid = "";
       this.form.archive_name = "";
     },
-    syncPlanTarget: function (optionValue) {
+    syncPlanTarget: function(this: any, optionValue?: any) {
       if ("device_archive" === this.form.target_type) {
-        var findValueTertiary = this.archives.find(function (entryItemNonary) {
+        var findValueTertiary = this.archives.find(function(this: any, entryItemNonary?: any) {
           return entryItemNonary.uuid === optionValue;
         });
         this.form.archive_uuid = findValueTertiary ? findValueTertiary.uuid : "";
@@ -983,7 +985,7 @@ export default {
         this.form.device_uuid = findValueTertiary ? findValueTertiary.device_uuid : "";
         this.form.device_name = findValueTertiary ? findValueTertiary.device_name : "";
       } else {
-        var findValueQuaternary = this.devices.find(function (entryItemDenary) {
+        var findValueQuaternary = this.devices.find(function(this: any, entryItemDenary?: any) {
           return entryItemDenary.uuid === optionValue;
         });
         this.form.device_uuid = findValueQuaternary ? findValueQuaternary.uuid : "";
@@ -993,12 +995,12 @@ export default {
         this.form.archive_name = "";
       }
     },
-    syncPlanTargets: function (inputValue) {
+    syncPlanTargets: function(this: any, inputValue?: any) {
       var componentInstanceSenary = this,
         getSelectedDeviceUuidsValue = this.getSelectedDeviceUuids(inputValue),
-        derivedListSecondary = getSelectedDeviceUuidsValue.map(function (entryItemAuxiliary) {
+        derivedListSecondary = getSelectedDeviceUuidsValue.map(function(this: any, entryItemAuxiliary?: any) {
           return componentInstanceSenary.deviceMap[entryItemAuxiliary];
-        }).filter(Boolean).map(function (entryItemAlternate) {
+        }).filter(Boolean).map(function(this: any, entryItemAlternate?: any) {
           return entryItemAlternate.name;
         });
       this.form.device_uuids = getSelectedDeviceUuidsValue;
@@ -1008,7 +1010,7 @@ export default {
       this.form.device_uuid = getSelectedDeviceUuidsValue[0] || "";
       this.form.device_name = derivedListSecondary[0] || "";
     },
-    onRepairTargetTypeChange: function () {
+    onRepairTargetTypeChange: function(this: any) {
       this.form.target_uuid = "";
       this.form.target_name = "";
       this.form.archive_uuid = "";
@@ -1019,12 +1021,12 @@ export default {
       this.form.device_names = [];
       this.repairTreeKeys = [];
     },
-    syncRepairTargets: function (resultValue) {
+    syncRepairTargets: function(this: any, resultValue?: any) {
       var componentInstanceSeptenary = this,
         getSelectedDeviceUuidsValueSecondary = this.getSelectedDeviceUuids(resultValue),
-        derivedListTertiary = getSelectedDeviceUuidsValueSecondary.map(function (entryItemBackup) {
+        derivedListTertiary = getSelectedDeviceUuidsValueSecondary.map(function(this: any, entryItemBackup?: any) {
           return componentInstanceSeptenary.deviceMap[entryItemBackup];
-        }).filter(Boolean).map(function (entryItemCached) {
+        }).filter(Boolean).map(function(this: any, entryItemCached?: any) {
           return entryItemCached.name;
         });
       this.form.device_uuids = getSelectedDeviceUuidsValueSecondary;
@@ -1036,8 +1038,8 @@ export default {
       this.form.archive_uuid = "";
       this.form.archive_name = "";
     },
-    syncRepairArchive: function (cellValue) {
-      var findValueQuinary = this.archives.find(function (entryItemCandidate) {
+    syncRepairArchive: function(this: any, cellValue?: any) {
+      var findValueQuinary = this.archives.find(function(this: any, entryItemCandidate?: any) {
         return entryItemCandidate.uuid === cellValue;
       });
       this.form.archive_uuid = findValueQuinary ? findValueQuinary.uuid : "";
@@ -1050,85 +1052,85 @@ export default {
       this.form.device_names = findValueQuinary && findValueQuinary.device_name ? [findValueQuinary.device_name] : [];
       this.repairTreeKeys = [];
     },
-    parseImages: function (rowValue) {
+    parseImages: function(this: any, rowValue?: any) {
       if (Array.isArray(rowValue)) return rowValue;
       if (!rowValue) return [];
       try {
         var parsedData = JSON.parse(rowValue);
         return Array.isArray(parsedData) ? parsedData : [];
-      } catch (localValue) {
+      } catch (localValue: any) {
         return [];
       }
     },
-    beforeRepairUpload: function (recordItemSecondary) {
+    beforeRepairUpload: function(this: any, recordItemSecondary?: any) {
       var componentInstanceOctonary = this,
         normalizedText = String(recordItemSecondary.type || "").toLowerCase(),
-        popValue = String(recordItemSecondary.name || "").toLowerCase().split(".").pop();
+        popValue: any = String(recordItemSecondary.name || "").toLowerCase().split(".").pop();
       if (!["image/jpeg", "image/png"].includes(normalizedText) && !["jpg", "jpeg", "png"].includes(popValue)) return this.$message.error(this.$t("maintenance.repair.invalidImageType")), false;
       if (recordItemSecondary.size > 5242880) return this.$message.error(this.$t("maintenance.repair.invalidImageSize")), false;
       if (this.form.images.length >= 5) return this.$message.warning(this.$t("maintenance.repair.maxImages")), false;
       var fileReaderInstance = new FileReader();
-      return fileReaderInstance.onload = function (event) {
+      return fileReaderInstance.onload = function(this: any, event?: any) {
         componentInstanceOctonary.form.images.length < 5 && componentInstanceOctonary.form.images.push({
           name: recordItemSecondary.name,
           url: event.target.result
         });
-      }, fileReaderInstance.onerror = function () {
+      }, fileReaderInstance.onerror = function(this: any) {
         return componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("maintenance.repair.imageReadFailed"));
       }, fileReaderInstance.readAsDataURL(recordItemSecondary), false;
     },
-    removeRepairImage: function (payloadValue) {
+    removeRepairImage: function(this: any, payloadValue?: any) {
       this.form.images.splice(payloadValue, 1);
     },
-    decorateDeviceTree: function (fieldValueSecondary) {
+    decorateDeviceTree: function(this: any, fieldValueSecondary?: any) {
       var componentInstanceNonary = this;
-      return (fieldValueSecondary || []).map(function (entryItemCaptured) {
+      return (fieldValueSecondary || []).map(function(this: any, entryItemCaptured?: any) {
         return extendsHelper(extendsHelper({}, entryItemCaptured), {}, {
           children: componentInstanceNonary.decorateDeviceTree(entryItemCaptured.children)
         });
       });
     },
-    getSelectedDeviceUuids: function (fieldValueTertiary) {
+    getSelectedDeviceUuids: function(this: any, fieldValueTertiary?: any) {
       var valueSet = new Set(Array.isArray(fieldValueTertiary) ? fieldValueTertiary : []),
-        itemListSecondary = [],
-        resultRecordSecondary = {},
-        handleActionSecondary = function (fieldValueQuaternary) {
-          (fieldValueQuaternary || []).forEach(function (entryItemCombined) {
+        itemListSecondary: any[] = [],
+        resultRecordSecondary: Record<string, any> = {},
+        handleActionSecondary = function(this: any, fieldValueQuaternary?: any) {
+          (fieldValueQuaternary || []).forEach(function(this: any, entryItemCombined?: any) {
             (entryItemCombined.value || {}).type === 1 && entryItemCombined.key && !resultRecordSecondary[entryItemCombined.key] && (resultRecordSecondary[entryItemCombined.key] = true, itemListSecondary.push(entryItemCombined.key));
             handleActionSecondary(entryItemCombined.children);
           });
         },
-        handleActionTertiary = function (fieldValueQuinary) {
-          (fieldValueQuinary || []).forEach(function (entryItemCompact) {
+        handleActionTertiary = function(this: any, fieldValueQuinary?: any) {
+          (fieldValueQuinary || []).forEach(function(this: any, entryItemCompact?: any) {
             valueSet.has(entryItemCompact.key) && (entryItemCompact.value && entryItemCompact.value.type === 1 ? resultRecordSecondary[entryItemCompact.key] || (resultRecordSecondary[entryItemCompact.key] = true, itemListSecondary.push(entryItemCompact.key)) : handleActionSecondary(entryItemCompact.children));
             handleActionTertiary(entryItemCompact.children);
           });
         };
       return handleActionTertiary(this.deviceTree), itemListSecondary;
     },
-    parseList: function (fieldValueSenary) {
+    parseList: function(this: any, fieldValueSenary?: any) {
       if (Array.isArray(fieldValueSenary)) return fieldValueSenary;
       if (!fieldValueSenary) return [];
       try {
         var parsedDataSecondary = JSON.parse(fieldValueSenary);
         return Array.isArray(parsedDataSecondary) ? parsedDataSecondary : [fieldValueSenary];
-      } catch (currentValueSecondary) {
-        return String(fieldValueSenary).split(",").map(function (entryItemComputed) {
+      } catch (currentValueSecondary: any) {
+        return String(fieldValueSenary).split(",").map(function(this: any, entryItemComputed?: any) {
           return entryItemComputed.trim();
         }).filter(Boolean);
       }
     },
-    datePickerValue: function (fieldValueSeptenary) {
+    datePickerValue: function(this: any, fieldValueSeptenary?: any) {
       return fieldValueSeptenary ? computedValue.a(fieldValueSeptenary, "YYYY-MM-DD") : null;
     },
-    onDateChange: function (fieldValueOctonary, formatValue) {
+    onDateChange: function(this: any, fieldValueOctonary?: any, formatValue?: any) {
       this.form[fieldValueOctonary] = formatValue ? formatValue.format("YYYY-MM-DD") : "";
       "start_date" !== fieldValueOctonary || this.form.next_date || (this.form.next_date = this.form.start_date);
     },
-    save: function () {
+    save: function(this: any) {
       var componentInstanceDenary = this;
       if (("plan" !== this.mode || this.validatePlan()) && ("repair" !== this.mode || this.validateRepair())) {
-        var currentValueTertiary;
+        var currentValueTertiary: any;
         this.saving = true;
         "plan" === this.mode && (currentValueTertiary = this.editing ? maintenanceApi.actiona.planEdit : maintenanceApi.actiona.planAdd);
         "repair" === this.mode && (currentValueTertiary = maintenanceApi.actiona.repairAdd);
@@ -1139,27 +1141,27 @@ export default {
         var computedValueQuaternary = extendsHelper({}, this.form);
         "plan" === this.mode && (computedValueQuaternary.device_uuids = JSON.stringify(this.form.device_uuids || []), computedValueQuaternary.device_names = JSON.stringify(this.form.device_names || []));
         "repair" === this.mode && (computedValueQuaternary.alarm_id = this.form.alarm_id ? Number(this.form.alarm_id) : 0, computedValueQuaternary.device_uuids = JSON.stringify(this.form.device_uuids || []), computedValueQuaternary.device_names = JSON.stringify(this.form.device_names || []), computedValueQuaternary.images = JSON.stringify(this.form.images || []));
-        currentValueTertiary(computedValueQuaternary).then(function () {
+        currentValueTertiary(computedValueQuaternary).then(function(this: any) {
           componentInstanceDenary.$message.success(componentInstanceDenary.$t("maintenance.saveSuccess"));
           componentInstanceDenary.visible = false;
           componentInstanceDenary.load();
           componentInstanceDenary.loadStats();
-        }).catch(function () {
+        }).catch(function(this: any) {
           componentInstanceDenary.$message.error(componentInstanceDenary.$t("maintenance.saveFailed"));
-        }).finally(function () {
+        }).finally(function(this: any) {
           componentInstanceDenary.saving = false;
         });
       }
     },
-    validatePlan: function () {
+    validatePlan: function(this: any) {
       var selectedValueCaptured = "device_list" === this.form.target_type ? this.form.device_uuids && this.form.device_uuids.length > 0 : this.form.target_uuid;
       return this.form.title && selectedValueCaptured && this.form.start_date ? !(!this.form.cycle_value || this.form.cycle_value < 1) || (this.$message.warning(this.$t("maintenance.plan.invalidCycle")), false) : (this.$message.warning(this.$t("maintenance.plan.requiredFields")), false);
     },
-    validateRepair: function () {
+    validateRepair: function(this: any) {
       return !!(("device_archive" === this.form.target_type ? Boolean(this.form.target_uuid) : Boolean(this.form.device_uuids && this.form.device_uuids.length)) && String(this.form.title || "").trim() && String(this.form.description || "").trim() && String(this.form.reporter_name || "").trim()) || (this.$message.warning(this.$t("maintenance.repair.requiredFields")), false);
     },
-    remove: function (recordData) {
-      var currentValueQuaternary,
+    remove: function(this: any, recordData?: any) {
+      var currentValueQuaternary: any,
         componentInstanceAuxiliary = this;
       "plan" === this.mode && (currentValueQuaternary = maintenanceApi.actiona.planDelete);
       "repair" === this.mode && (currentValueQuaternary = maintenanceApi.actiona.repairDelete);
@@ -1167,58 +1169,58 @@ export default {
       "archive" === this.mode && (currentValueQuaternary = maintenanceApi.actiona.archiveDelete);
       currentValueQuaternary({
         uuid: recordData.uuid
-      }).then(function (responseTertiary) {
+      }).then(function(this: any, responseTertiary?: any) {
         var selectedValueCombined = responseTertiary && responseTertiary.data ? Number(responseTertiary.data.code) : -1;
         if (![0, 200].includes(selectedValueCombined)) throw new Error("maintenance delete failed");
         componentInstanceAuxiliary.$message.success(componentInstanceAuxiliary.$t("maintenance.deleteSuccess"));
         componentInstanceAuxiliary.load();
         componentInstanceAuxiliary.loadStats();
-      }).catch(function () {
+      }).catch(function(this: any) {
         componentInstanceAuxiliary.$message.error(componentInstanceAuxiliary.$t("maintenance.deleteFailed"));
       });
     },
-    canDeleteRecord: function (workOrderUuidValue) {
+    canDeleteRecord: function(this: any, workOrderUuidValue?: any) {
       return !!this.canDelete && ("repair" !== this.mode || !workOrderUuidValue.work_order_uuid);
     },
-    createOrder: function (recordItem) {
+    createOrder: function(this: any, recordItem?: any) {
       var componentInstanceAlternate = this;
       this.$confirm({
         title: this.$t("maintenance.createOrder"),
         content: this.$t("maintenance.confirmCreateOrder"),
-        onOk: function () {
+        onOk: function(this: any) {
           return maintenanceApi.actiona.repairCreateOrder({
             uuid: recordItem.uuid
-          }).then(function () {
+          }).then(function(this: any) {
             componentInstanceAlternate.$message.success(componentInstanceAlternate.$t("maintenance.orderCreated"));
             componentInstanceAlternate.load();
             componentInstanceAlternate.loadStats();
-          }).catch(function () {
+          }).catch(function(this: any) {
             componentInstanceAlternate.$message.error(componentInstanceAlternate.$t("maintenance.createOrderFailed"));
           });
         }
       });
     },
-    alarmSummary: function (alarmsValue) {
+    alarmSummary: function(this: any, alarmsValue?: any) {
       var componentInstanceBackup = this;
-      return (Array.isArray(alarmsValue && alarmsValue.alarms) ? alarmsValue.alarms : alarmsValue && alarmsValue.alarms ? [alarmsValue.alarms] : []).map(function (entryItemContextual) {
+      return (Array.isArray(alarmsValue && alarmsValue.alarms) ? alarmsValue.alarms : alarmsValue && alarmsValue.alarms ? [alarmsValue.alarms] : []).map(function(this: any, entryItemContextual?: any) {
         return entryItemContextual && "object" === typeofValue(entryItemContextual) ? componentInstanceBackup.translateMaintenanceText(entryItemContextual.alarm_name || entryItemContextual.alarm_message || entryItemContextual.name || entryItemContextual.message || entryItemContextual.title) : componentInstanceBackup.translateMaintenanceText(entryItemContextual);
       }).filter(Boolean).join(", ");
     },
-    dispatcherLabel: function (fieldValueNonary) {
+    dispatcherLabel: function(this: any, fieldValueNonary?: any) {
       return fieldValueNonary ? "system" === fieldValueNonary ? this.$t("maintenance.dispatcher.system") : fieldValueNonary : "-";
     },
-    translateMaintenanceText: function (fieldValueDenary) {
+    translateMaintenanceText: function(this: any, fieldValueDenary?: any) {
       var extractMaintenanceTextValue = this.extractMaintenanceText(fieldValueDenary);
       return extractMaintenanceTextValue ? this.$te(extractMaintenanceTextValue) && this.extractMaintenanceText(this.$t(extractMaintenanceTextValue)) || extractMaintenanceTextValue : "";
     },
-    extractMaintenanceText: function (mapValue) {
+    extractMaintenanceText: function(this: any, mapValue?: any) {
       var componentInstanceCached = this;
       if (null == mapValue) return "";
       if ("string" == typeof mapValue || "number" == typeof mapValue || "boolean" == typeof mapValue) return String(mapValue);
-      if (Array.isArray(mapValue)) return mapValue.map(function (entryItemCurrent) {
+      if (Array.isArray(mapValue)) return mapValue.map(function(this: any, entryItemCurrent?: any) {
         return componentInstanceCached.extractMaintenanceText(entryItemCurrent);
       }).filter(Boolean).join(", ");
-      if ("object" === typeofValue(mapValue)) for (var numericValue = 0, itemListTertiary = [this.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < itemListTertiary.length; numericValue++) {
+      if ("object" === typeofValue(mapValue)) for (var numericValue = 0, itemListTertiary: any[] = [this.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < itemListTertiary.length; numericValue++) {
         var numericValueValue = itemListTertiary[numericValue];
         if (Object.prototype.hasOwnProperty.call(mapValue, numericValueValue)) {
           var extractMaintenanceTextValueSecondary = this.extractMaintenanceText(mapValue[numericValueValue]);
@@ -1227,23 +1229,23 @@ export default {
       }
       return "";
     },
-    statusLabel: function (fieldValueAuxiliary) {
-      var findValueSenary = this.statusOptions.find(function (entryItemDerived) {
+    statusLabel: function(this: any, fieldValueAuxiliary?: any) {
+      var findValueSenary = this.statusOptions.find(function(this: any, entryItemDerived?: any) {
         return entryItemDerived.value === fieldValueAuxiliary;
       });
       return findValueSenary ? findValueSenary.label : fieldValueAuxiliary;
     },
-    cycleLabel: function (fieldValueAlternate) {
+    cycleLabel: function(this: any, fieldValueAlternate?: any) {
       return this.$t("maintenance.cycle.".concat(fieldValueAlternate));
     },
-    planCycleLabel: function (cycleValueValue) {
+    planCycleLabel: function(this: any, cycleValueValue?: any) {
       if (!cycleValueValue) return "";
       var selectedValueCompact = cycleValueValue.cycle_value || 0,
         selectedValueComputed = cycleValueValue.cycle_unit || "day";
       return "".concat(selectedValueCompact, " ").concat(this.$t("maintenance.units.".concat(selectedValueComputed)));
     },
-    statusColor: function (fieldValueBackup) {
-      return {
+    statusColor: function(this: any, fieldValueBackup?: any) {
+      return ({
         active: "green",
         assigned: "blue",
         in_progress: "orange",
@@ -1252,20 +1254,19 @@ export default {
         pending: "gold",
         disabled: "grey",
         scrapped: "red"
-      }[fieldValueBackup] || "blue";
+      } as Record<string, any>)[fieldValueBackup] || "blue";
     },
-    priorityLabel: function (fieldValueCached) {
+    priorityLabel: function(this: any, fieldValueCached?: any) {
       return this.$t("maintenance.priority.".concat(fieldValueCached));
     },
-    priorityColor: function (fieldValueCandidate) {
-      return {
+    priorityColor: function(this: any, fieldValueCandidate?: any) {
+      return ({
         low: "green",
         medium: "orange",
         high: "red"
-      }[fieldValueCandidate] || "blue";
+      } as Record<string, any>)[fieldValueCandidate] || "blue";
     }
   }
-};</script>
-<style>
-.maintenance-toolbar[data-v-7dca67dc]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;margin-bottom:16px}.maintenance-summary[data-v-7dca67dc]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.maintenance-summary-item[data-v-7dca67dc]{padding:12px 16px;border:1px solid #e8e8e8;border-radius:4px;background:#fff}.maintenance-summary-label[data-v-7dca67dc]{color:#8c8c8c;font-size:12px}.maintenance-summary-value[data-v-7dca67dc]{margin-top:4px;color:#262626;font-size:24px;font-weight:600;line-height:30px}.maintenance-summary-value.is-pending_repairs[data-v-7dca67dc]{color:#d48806}.maintenance-summary-value.is-open_orders[data-v-7dca67dc]{color:#1890ff}.maintenance-summary-value.is-overdue_plans[data-v-7dca67dc]{color:#cf1322}.maintenance-unit-control[data-v-7dca67dc]{display:-webkit-box;display:-ms-flexbox;display:flex;gap:8px}.maintenance-unit-control .ant-input-number[data-v-7dca67dc]{-webkit-box-flex:1;-ms-flex:1;flex:1}.maintenance-unit-control .ant-select[data-v-7dca67dc]{width:108px}.maintenance-drawer-footer[data-v-7dca67dc]{position:absolute;right:0;bottom:0;width:100%;padding:10px 24px;text-align:right;background:#fff;border-top:1px solid #e8e8e8}.maintenance-drawer-footer .ant-btn+.ant-btn[data-v-7dca67dc]{margin-left:8px}.repair-description-counter[data-v-7dca67dc]{color:#8c8c8c;font-size:12px;line-height:20px;text-align:right}.repair-upload-list[data-v-7dca67dc]{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;gap:8px}.repair-image-item[data-v-7dca67dc],.repair-upload-entry[data-v-7dca67dc]{position:relative;width:96px;height:96px;border:1px dashed #d9d9d9;border-radius:2px;background:#fafafa}.repair-upload-entry[data-v-7dca67dc]{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;color:#8c8c8c;font-size:28px}.repair-image-item[data-v-7dca67dc]{overflow:hidden}.repair-image-item img[data-v-7dca67dc]{width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.repair-image-remove[data-v-7dca67dc]{position:absolute;top:2px;right:2px;padding:0;color:#fff;line-height:20px;text-shadow:0 1px 3px rgba(0,0,0,.5)}.repair-upload-tip[data-v-7dca67dc]{margin-top:8px;color:#8c8c8c;font-size:12px;line-height:20px}.danger-link[data-v-7dca67dc]{color:#f5222d}
-</style>
+});
+</script>
+<style src="@/styles/views/ops/Maintenance.css"></style>

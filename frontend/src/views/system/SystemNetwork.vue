@@ -75,10 +75,12 @@
           </a-spin>
 </template>
 
-<script>import * as systemApi from "@/api/services/SystemApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-export default {
-  data: function () {
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as systemApi from "@/api/services/SystemApi";
+export default defineLooseComponent({
+  data: function(this: any) {
     return {
       mode: "inline",
       columns: [{
@@ -125,14 +127,14 @@ export default {
     handleAdd: "add",
     DelList: "delete"
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.GetSystemNetwork();
   },
   methods: {
-    validateIP: function (fieldValueSecondary) {
+    validateIP: function(this: any, fieldValueSecondary?: any) {
       return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValueSecondary);
     },
-    SaveNetwork: function () {
+    SaveNetwork: function(this: any) {
       var componentInstance = this;
       componentInstance.messageShowLoad = true;
       var flagValue = true;
@@ -143,35 +145,35 @@ export default {
         title: componentInstance.$t("NetWork.SystemNetwork.IPError"),
         content: componentInstance.$t("NetWork.SystemNetwork.IPErrorContent")
       }), void (componentInstance.messageShowLoad = false);
-      systemApi.saveSystemNetworkInfo(componentInstance.NetList).then(function (response) {
+      systemApi.saveSystemNetworkInfo(componentInstance.NetList).then(function(this: any, response?: any) {
         response.data.code == 0 ? (componentInstance.$message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess")), componentInstance.$confirm({
           title: componentInstance.$t("NetWork.SystemNetwork.RebootTips"),
           content: componentInstance.$t("NetWork.SystemNetwork.RebootContent"),
           okText: componentInstance.$t("NetWork.SystemNetwork.Reboot"),
           cancelText: componentInstance.$t("NetWork.SystemNetwork.RebootCancel"),
-          onOk: function () {
+          onOk: function(this: any) {
             componentInstance.RebootSystemFunc();
           },
-          onCancel: function () {},
+          onCancel: function(this: any) {},
           class: "test"
         })) : -4 == response.data.code ? componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveARMFailed")) : componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
-      }).catch(function (itemValue) {
+      }).catch(function(this: any, itemValue?: any) {
         componentInstance.messageShowLoad = false;
         componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
-      }).finally(function (currentValue) {
+      }).finally(function(this: any) {
         componentInstance.messageShowLoad = false;
       });
     },
-    DelList: function (fieldValue) {
+    DelList: function(this: any, fieldValue?: any) {
       this.IPList.splice(fieldValue, 1);
     },
-    handleAdd: function () {
+    handleAdd: function(this: any) {
       this.IPList.push({
         IP: "192.168.1.2",
         Mask: "255.255.255.0"
       });
     },
-    onOpenChange: function (entryValue, dataValue) {
+    onOpenChange: function(this: any, entryValue?: any, dataValue?: any) {
       this.openKeys = entryValue;
       var value22Value = this.NetList[dataValue];
       this.selectIndex != dataValue && (this.NetList[this.selectIndex].MacAddress = this.NetForm.getFieldValue("NetMAC"), this.NetList[this.selectIndex].GateWay = this.NetForm.getFieldValue("GateWay"), this.NetList[this.selectIndex].IPv4 = this.IPList);
@@ -183,11 +185,11 @@ export default {
       });
       this.selectIndex = dataValue;
     },
-    GetSystemNetwork: function () {
+    GetSystemNetwork: function(this: any) {
       var componentInstanceSecondary = this;
       componentInstanceSecondary.messageShowLoad = true;
       componentInstanceSecondary.NetList = [];
-      systemApi.getSystemNetworkInfo().then(function (responseSecondary) {
+      systemApi.getSystemNetworkInfo().then(function(this: any, responseSecondary?: any) {
         if (responseSecondary.data.code == 0) {
           for (var numericValueTertiary = 0; numericValueTertiary < responseSecondary.data.list.length; numericValueTertiary++) {
             var numericValue3Value = responseSecondary.data.list[numericValueTertiary];
@@ -198,28 +200,27 @@ export default {
           componentInstanceSecondary.onOpenChange(componentInstanceSecondary.NetList[0].Name, 0);
           componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetSuccess"));
         } else componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetFailed"));
-      }).catch(function (optionValue) {
+      }).catch(function(this: any, optionValue?: any) {
         componentInstanceSecondary.messageShowLoad = false;
         componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("NetWork.SystemNetwork.GetFailed"));
-      }).finally(function (inputValue) {
+      }).finally(function(this: any) {
         componentInstanceSecondary.messageShowLoad = false;
       });
     },
-    RebootSystemFunc: function () {
+    RebootSystemFunc: function(this: any) {
       var componentInstanceTertiary = this;
       componentInstanceTertiary.messageShowLoad = true;
-      systemApi.rebootSystem().then(function (responseTertiary) {
+      systemApi.rebootSystem().then(function(this: any, responseTertiary?: any) {
         responseTertiary.data.code == 0 || -5 == responseTertiary.data.code ? componentInstanceTertiary.$message.success(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootSuccess")) : componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("NetWork.SystemNetwork.RebootFailed"));
-      }).catch(function (resultValue) {
+      }).catch(function(this: any, resultValue?: any) {
         componentInstanceTertiary.messageShowLoad = false;
         componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("NetWork.SystemNetwork.GetFailed"));
-      }).finally(function (selectedValue) {
+      }).finally(function(this: any) {
         componentInstanceTertiary.messageShowLoad = false;
       });
     }
   },
   watch: {}
-};</script>
-<style>
-.week-mode[data-v-0d9bfbe6]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-0d9bfbe6]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-0d9bfbe6]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-0d9bfbe6]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-0d9bfbe6]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-0d9bfbe6],.ant-select-dropdown-menu[data-v-0d9bfbe6],.ant-select-tree[data-v-0d9bfbe6]{-ms-overflow-style:none}.ant-cascader-menu[data-v-0d9bfbe6]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-0d9bfbe6]::-webkit-scrollbar,.ant-select-tree[data-v-0d9bfbe6]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-0d9bfbe6]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-0d9bfbe6]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-0d9bfbe6]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-0d9bfbe6]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-0d9bfbe6]::-webkit-scrollbar-track,.ant-select-tree[data-v-0d9bfbe6]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-0d9bfbe6]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-0d9bfbe6]::-webkit-scrollbar-button,.ant-select-tree[data-v-0d9bfbe6]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-0d9bfbe6]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-0d9bfbe6]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-0d9bfbe6]{pointer-events:none}#nprogress .bar[data-v-0d9bfbe6]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-0d9bfbe6]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-0d9bfbe6]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-0d9bfbe6]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-0d9bfbe6 .4s linear infinite;animation:nprogress-spinner-0d9bfbe6 .4s linear infinite}.nprogress-custom-parent[data-v-0d9bfbe6]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-0d9bfbe6],.nprogress-custom-parent #nprogress .spinner[data-v-0d9bfbe6]{position:absolute}@-webkit-keyframes nprogress-spinner-0d9bfbe6{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-0d9bfbe6{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}.editable-add-btn[data-v-0d9bfbe6]{margin-bottom:5px}.page-header-index-wide[data-v-0d9bfbe6]{padding:20px}.account-settings-info-main[data-v-0d9bfbe6]{width:100%;display:-webkit-box;display:-ms-flexbox;display:flex;height:100%;overflow:auto}.account-settings-info-main.mobile[data-v-0d9bfbe6]{display:block}.account-settings-info-main.mobile .account-settings-info-left[data-v-0d9bfbe6]{border-right:unset;border-bottom:1px solid #e8e8e8;width:100%;height:50px;overflow-x:auto;overflow-y:scroll}.account-settings-info-main.mobile .account-settings-info-right[data-v-0d9bfbe6]{padding:20px 40px}.account-settings-info-main .account-settings-info-left[data-v-0d9bfbe6]{border-right:1px solid #e8e8e8;width:224px}.account-settings-info-main .account-settings-info-right[data-v-0d9bfbe6]{-webkit-box-flex:1;-ms-flex:1 1;flex:1 1;padding:8px 40px}.account-settings-info-main .account-settings-info-right .account-settings-info-title[data-v-0d9bfbe6]{color:rgba(0,0,0,.85);font-size:20px;font-weight:500;line-height:28px;margin-bottom:12px}.account-settings-info-main .account-settings-info-right .account-settings-info-view[data-v-0d9bfbe6]{padding-top:12px}
-</style>
+});
+</script>
+<style src="@/styles/views/system/SystemNetwork.css"></style>

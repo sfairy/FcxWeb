@@ -415,20 +415,21 @@
                                                           </a-card>
 </template>
 
-<script>import * as modbusApi from "@/api/services/ModbusApi";
+<script lang="ts">import { defineLooseComponent } from "@/utils/ComponentFactory";
+
+// any-boundary: restored decompiled component script
+import * as modbusApi from "@/api/services/ModbusApi";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as dateFormat from "@/utils/modules/DateFormat";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/Request";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
-import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
-function resolveValue(itemValue) {
-  return aResult.apply(this, arguments);
+function resolveValue(this: any, itemValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResult.apply(this, arguments as any);
 }
-function aResult() {
-  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(currentValue) {
-    return regeneratorRuntime.a().wrap(function (prevValue) {
+var aResult: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary(this: any, currentValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, prevValue?: any) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
           return prevValue.abrupt("return", request.request(routes.ADDINTERFACEDATA, request.httpMethods.POST, currentValue));
@@ -437,14 +438,12 @@ function aResult() {
           return prevValue.stop();
       }
     }, resolveValueQuinary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueSecondary(this: any, fieldValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultSecondary.apply(this, arguments as any);
 }
-function resolveValueSecondary(fieldValue) {
-  return aResultSecondary.apply(this, arguments);
-}
-function aResultSecondary() {
-  return (aResultSecondary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(entryValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorState) {
+var aResultSecondary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary(this: any, entryValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorState?: any) {
       for (;;) switch (iteratorState.prev = iteratorState.next) {
         case 0:
           return iteratorState.abrupt("return", request.request(routes.DELINTERFACEDATA, request.httpMethods.POST, entryValue));
@@ -453,14 +452,12 @@ function aResultSecondary() {
           return iteratorState.stop();
       }
     }, resolveValueSenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueTertiary(this: any, dataValue?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultTertiary.apply(this, arguments as any);
 }
-function resolveValueTertiary(dataValue) {
-  return aResultTertiary.apply(this, arguments);
-}
-function aResultTertiary() {
-  return (aResultTertiary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(optionValue) {
-    return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+var aResultTertiary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary(this: any, optionValue?: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateSecondary?: any) {
       for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
         case 0:
           return iteratorStateSecondary.abrupt("return", request.request(routes.EDITINTERFACEDATA, request.httpMethods.POST, optionValue));
@@ -469,14 +466,12 @@ function aResultTertiary() {
           return iteratorStateSecondary.stop();
       }
     }, resolveValueSeptenary);
-  }))).apply(this, arguments);
+  }));
+function resolveValueQuaternary(this: any, _extraArg1?: any, _extraArg2?: any, _extraArg3?: any, _extraArg4?: any, _extraArg5?: any, _extraArg6?: any, _extraArg7?: any, _extraArg8?: any) {
+  return aResultQuaternary.apply(this, arguments as any);
 }
-function resolveValueQuaternary() {
-  return aResultQuaternary.apply(this, arguments);
-}
-function aResultQuaternary() {
-  return (aResultQuaternary = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary() {
-    return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+var aResultQuaternary: any = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary(this: any) {
+    return regeneratorRuntime.a().wrap(function(this: any, iteratorStateTertiary?: any) {
       for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
         case 0:
           return iteratorStateTertiary.abrupt("return", request.request(routes.INTERFACEDATALIST, request.httpMethods.POST));
@@ -485,11 +480,10 @@ function aResultQuaternary() {
           return iteratorStateTertiary.stop();
       }
     }, resolveValueOctonary);
-  }))).apply(this, arguments);
-}
-export default {
+  }));
+export default defineLooseComponent({
   name: "DataInterface",
-  data: function () {
+  data: function(this: any) {
     return {
       COMList: [],
       InterfaceType: 1,
@@ -617,24 +611,24 @@ export default {
     deleteRecord: "delete"
   },
   filters: {
-    formatDate: function (inputValue) {
+    formatDate: function(this: any, inputValue?: any) {
       return dateFormat.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
-  mounted: function () {
+  mounted: function(this: any) {
     this.GetTempleteList();
     this.GetInterfaceList();
   },
-  activated: function () {
+  activated: function(this: any) {
     this._hasBeenActivated && (this.GetTempleteList(), this.GetInterfaceList());
     this._hasBeenActivated = true;
   },
-  created: function () {},
+  created: function(this: any) {},
   methods: {
-    getCommList: function () {
+    getCommList: function(this: any) {
       var componentInstance = this;
       componentInstance.messageShowLoad = true;
-      this.$nextTick(function () {
+      this.$nextTick(function(this: any) {
         componentInstance.PlanForm.setFieldsValue({
           SerialPort: componentInstance.COMList[0],
           SerialPortBaud: "9600",
@@ -644,7 +638,7 @@ export default {
           SerialPortFlow: "None"
         });
       });
-      modbusApi.comlist().then(function (response) {
+      modbusApi.comlist().then(function(this: any, response?: any) {
         componentInstance.COMList = response.data;
         componentInstance.PlanForm.setFieldsValue({
           SerialPort: componentInstance.COMList[0],
@@ -657,64 +651,64 @@ export default {
         componentInstance.messageShowLoad = false;
       });
     },
-    onChangeStatus: function (resultValue, interfaceStatusValue) {
+    onChangeStatus: function(this: any, resultValue?: any, interfaceStatusValue?: any) {
       var componentInstanceSecondary = this;
       interfaceStatusValue.InterfaceStatus = resultValue ? 1 : 0;
       resolveValueTertiary({
         uuid: interfaceStatusValue.InterfaceUuid,
         data: interfaceStatusValue
-      }).then(function (responseSecondary) {
+      }).then(function(this: any, responseSecondary?: any) {
         responseSecondary.data.code == 200 ? (componentInstanceSecondary.GetInterfaceList(), componentInstanceSecondary.$message.success(componentInstanceSecondary.$t("dataModel.static.EditSuccess"), 3)) : componentInstanceSecondary.$message.error(componentInstanceSecondary.$t("dataModel.static.EditFailed"), 3);
       });
     },
-    addHeader: function () {
+    addHeader: function(this: any) {
       this.HeaderList.push({
         HeaderName: "",
         HeaderValue: "",
         HeaderDes: ""
       });
     },
-    DelHeader: function (selectedValue) {
+    DelHeader: function(this: any, selectedValue?: any) {
       this.HeaderList.splice(selectedValue, 1);
     },
-    addCookie: function () {
+    addCookie: function(this: any) {
       this.CookieList.push({
         CookieName: "",
         CookieValue: "",
         CookieDes: ""
       });
     },
-    DelCookie: function (cellValue) {
+    DelCookie: function(this: any, cellValue?: any) {
       this.CookieList.splice(cellValue, 1);
     },
-    GetTempleteList: function () {
+    GetTempleteList: function(this: any) {
       var componentInstanceTertiary = this;
       this.DataTempleteList = [];
-      dataTemplateApi.getSystemDataTemplete().then(function (responseTertiary) {
+      dataTemplateApi.getSystemDataTemplete().then(function(this: any, responseTertiary?: any) {
         responseTertiary.data.code == 200 ? componentInstanceTertiary.DataTempleteList = responseTertiary.data.list : responseTertiary.data.code == 2001 ? componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("displayModel.ModelExist"), 3) : responseTertiary.data.code == 2003 && componentInstanceTertiary.$message.error(componentInstanceTertiary.$t("displayModel.AddModelFailed"), 3);
       });
     },
-    changeInterfaceType: function (rowValue) {
+    changeInterfaceType: function(this: any, rowValue?: any) {
       this.InterfaceType = rowValue;
       this.InterfaceType == 6 && this.getCommList();
     },
-    onClose: function () {
+    onClose: function(this: any) {
       this.addVisible = false;
     },
-    GetInterfaceList: function () {
+    GetInterfaceList: function(this: any) {
       var componentInstanceQuaternary = this;
       this.dataSource = [];
-      resolveValueQuaternary().then(function (responseQuaternary) {
+      resolveValueQuaternary().then(function(this: any, responseQuaternary?: any) {
         componentInstanceQuaternary.refIconLoading = false;
         responseQuaternary.data.code == 200 ? (componentInstanceQuaternary.dataSource = responseQuaternary.data.list, componentInstanceQuaternary.addVisible = false) : responseQuaternary.data.code == 2001 ? componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("displayModel.ModelExist"), 3) : responseQuaternary.data.code == 2003 && componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("displayModel.AddModelFailed"), 3);
       });
     },
-    AddScript: function () {
+    AddScript: function(this: any) {
       var componentInstanceQuinary = this;
-      this.PlanForm.validateFields(function (payloadValue) {
+      this.PlanForm.validateFields(function(this: any, payloadValue?: any) {
         if (!payloadValue) {
           var getFieldValueValue = componentInstanceQuinary.PlanForm.getFieldValue("InterfaceDataTemplete"),
-            interfaceNameRecord = {
+            interfaceNameRecord: Record<string, any> = {
               InterfaceName: componentInstanceQuinary.PlanForm.getFieldValue("InterfaceName"),
               InterfaceType: componentInstanceQuinary.InterfaceType,
               InterfaceStatus: 1,
@@ -764,18 +758,18 @@ export default {
               }
             }
           }
-          resolveValue(interfaceNameRecord).then(function (responseQuinary) {
+          resolveValue(interfaceNameRecord).then(function(this: any, responseQuinary?: any) {
             responseQuinary.data.code == 2002 ? (componentInstanceQuinary.GetInterfaceList(), componentInstanceQuinary.addVisible = false, componentInstanceQuinary.$message.success(componentInstanceQuinary.$t("ISMDataTemplete.AddSuccess"), 3)) : componentInstanceQuinary.$message.error(componentInstanceQuinary.$t("ISMDataTemplete.AddFailed"), 3);
           });
         }
       });
     },
-    EditScript: function () {
+    EditScript: function(this: any) {
       var componentInstanceSenary = this;
-      this.PlanForm.validateFields(function (fieldValueSecondary) {
+      this.PlanForm.validateFields(function(this: any, fieldValueSecondary?: any) {
         if (!fieldValueSecondary) {
           var getFieldValueValueSecondary = componentInstanceSenary.PlanForm.getFieldValue("InterfaceDataTemplete"),
-            uuidRecord = {
+            uuidRecord: Record<string, any> = {
               uuid: componentInstanceSenary.EditUUid,
               data: {
                 InterfaceName: componentInstanceSenary.PlanForm.getFieldValue("InterfaceName"),
@@ -817,13 +811,13 @@ export default {
             SerialPortStopBit: componentInstanceSenary.PlanForm.getFieldValue("SerialPortStopBit"),
             SerialPortFlow: componentInstanceSenary.PlanForm.getFieldValue("SerialPortFlow")
           }));
-          resolveValueTertiary(uuidRecord).then(function (responseSenary) {
+          resolveValueTertiary(uuidRecord).then(function(this: any, responseSenary?: any) {
             responseSenary.data.code == 200 ? (componentInstanceSenary.GetInterfaceList(), componentInstanceSenary.addVisible = false, componentInstanceSenary.$message.success(componentInstanceSenary.$t("ISMDataTemplete.EditSuccess"), 3)) : componentInstanceSenary.$message.error(componentInstanceSenary.$t("ISMDataTemplete.EditFailed"), 3);
           });
         }
       });
     },
-    GoToEdit: function (interfaceTypeValue) {
+    GoToEdit: function(this: any, interfaceTypeValue?: any) {
       var componentInstanceSeptenary = this;
       componentInstanceSeptenary.isCharge = false;
       this.isEdit = true;
@@ -831,7 +825,7 @@ export default {
       componentInstanceSeptenary.InterfaceType = interfaceTypeValue.InterfaceType;
       componentInstanceSeptenary.EditUUid = interfaceTypeValue.InterfaceUuid;
       componentInstanceSeptenary.InterfaceStatus = interfaceTypeValue.InterfaceStatus;
-      setTimeout(function () {
+      setTimeout(function(this: any) {
         componentInstanceSeptenary.isCharge = true;
         var derivedList = interfaceTypeValue.InterfaceDataUuid.split(",");
         if (componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -844,7 +838,7 @@ export default {
             InterfaceAPIUrl: parsedData.url,
             InterfaceDataType: parsedData.type
           });
-        } catch (localValue) {
+        } catch (localValue: any) {
           componentInstanceSeptenary.PlanForm.setFieldsValue({
             InterfaceAPIUrl: "",
             InterfaceDataType: ""
@@ -860,7 +854,7 @@ export default {
             });
             componentInstanceSeptenary.HeaderList = parsedDataSecondary.header;
             componentInstanceSeptenary.CookieList = parsedDataSecondary.cookie;
-          } catch (currentValueSecondary) {
+          } catch (currentValueSecondary: any) {
             componentInstanceSeptenary.HeaderList = [];
             componentInstanceSeptenary.CookieList = [];
             componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -881,7 +875,7 @@ export default {
                 InterfaceAPIPushInterval: parsedDataTertiary.interval,
                 InterfaceMqttSub: parsedDataTertiary.subject
               });
-            } catch (currentValueTertiary) {
+            } catch (currentValueTertiary: any) {
               componentInstanceSeptenary.HeaderList = [];
               componentInstanceSeptenary.CookieList = [];
               componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -900,14 +894,14 @@ export default {
                   InterfaceIEC104Addr: parsedDataQuaternary.addr.toString(),
                   InterfaceIEC104Port: parsedDataQuaternary.port.toString()
                 });
-              } catch (currentValueQuaternary) {} else {
+              } catch (currentValueQuaternary: any) {} else {
                 if (componentInstanceSeptenary.InterfaceType == 5) try {
                   var parsedDataQuinary = JSON.parse(interfaceTypeValue.InterfaceContent);
                   componentInstanceSeptenary.PlanForm.setFieldsValue({
                     InterfaceModbusTcpAddr: parsedDataQuinary.addr.toString(),
                     InterfaceModbusTcpPort: parsedDataQuinary.port.toString()
                   });
-                } catch (currentValueQuinary) {} else {
+                } catch (currentValueQuinary: any) {} else {
                   if (componentInstanceSeptenary.InterfaceType == 6) try {
                     var parsedDataSenary = JSON.parse(interfaceTypeValue.InterfaceContent);
                     componentInstanceSeptenary.PlanForm.setFieldsValue({
@@ -919,7 +913,7 @@ export default {
                       SerialPortStopBit: parsedDataSenary.SerialPortStopBit,
                       SerialPortFlow: parsedDataSenary.SerialPortFlow
                     });
-                  } catch (currentValueSenary) {}
+                  } catch (currentValueSenary: any) {}
                 }
               }
             }
@@ -927,21 +921,20 @@ export default {
         }
       }, 200);
     },
-    refresh: function () {
+    refresh: function(this: any) {
       this.refIconLoading = true;
       this.GetInterfaceList();
     },
-    deleteRecord: function (fieldValueTertiary, fieldValueQuaternary) {
+    deleteRecord: function(this: any, fieldValueTertiary?: any, fieldValueQuaternary?: any) {
       var componentInstanceOctonary = this;
       resolveValueSecondary({
         InterfaceUuid: fieldValueTertiary,
         InterfaceType: fieldValueQuaternary
-      }).then(function (responseSeptenary) {
+      }).then(function(this: any, responseSeptenary?: any) {
         responseSeptenary.data.code == 200 ? (componentInstanceOctonary.GetInterfaceList(), componentInstanceOctonary.addVisible = false, componentInstanceOctonary.$message.success(componentInstanceOctonary.$t("ISMDataTemplete.DelSuccess"), 3)) : componentInstanceOctonary.$message.error(componentInstanceOctonary.$t("ISMDataTemplete.DelFailed"), 3);
       });
     }
   }
-};</script>
-<style>
-.week-mode[data-v-40171340]{overflow:hidden;-webkit-filter:invert(80%);filter:invert(80%)}.beauty-scroll[data-v-40171340]{-ms-overflow-style:none;position:relative}.beauty-scroll[data-v-40171340]::-webkit-scrollbar{width:3px;height:1px}.beauty-scroll[data-v-40171340]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.beauty-scroll[data-v-40171340]::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 1px rgba(0,0,0,0);border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-40171340],.ant-select-dropdown-menu[data-v-40171340],.ant-select-tree[data-v-40171340]{-ms-overflow-style:none}.ant-cascader-menu[data-v-40171340]::-webkit-scrollbar,.ant-select-dropdown-menu[data-v-40171340]::-webkit-scrollbar,.ant-select-tree[data-v-40171340]::-webkit-scrollbar{width:3px;height:1px}.ant-cascader-menu[data-v-40171340]::-webkit-scrollbar-thumb,.ant-select-dropdown-menu[data-v-40171340]::-webkit-scrollbar-thumb,.ant-select-tree[data-v-40171340]::-webkit-scrollbar-thumb{border-radius:3px;background:#13c2c2}.ant-cascader-menu[data-v-40171340]::-webkit-scrollbar-track,.ant-select-dropdown-menu[data-v-40171340]::-webkit-scrollbar-track,.ant-select-tree[data-v-40171340]::-webkit-scrollbar-track{border-radius:3px;background:#87e8de}.ant-cascader-menu[data-v-40171340]::-webkit-scrollbar-button,.ant-select-dropdown-menu[data-v-40171340]::-webkit-scrollbar-button,.ant-select-tree[data-v-40171340]::-webkit-scrollbar-button{display:none;width:0;height:0}.split-right[data-v-40171340]:not(:last-child){border-right:1px solid rgba(98,98,98,.2)}.disabled[data-v-40171340]{cursor:not-allowed;color:rgba(0,0,0,.25);pointer-events:none}#nprogress[data-v-40171340]{pointer-events:none}#nprogress .bar[data-v-40171340]{background:#13c2c2;position:fixed;z-index:1031;top:0;left:0;width:100%;height:2px}#nprogress .peg[data-v-40171340]{display:block;position:absolute;right:0;width:100px;height:100%;-webkit-box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;box-shadow:0 0 10px #13c2c2,0 0 5px #13c2c2;opacity:1;-webkit-transform:rotate(3deg) translateY(-4px);transform:rotate(3deg) translateY(-4px)}#nprogress .spinner[data-v-40171340]{display:block;position:fixed;z-index:1031;top:15px;right:15px}#nprogress .spinner-icon[data-v-40171340]{width:18px;height:18px;-webkit-box-sizing:border-box;box-sizing:border-box;border:2px solid transparent;border-top-color:#13c2c2;border-left-color:#13c2c2;border-radius:50%;-webkit-animation:nprogress-spinner-40171340 .4s linear infinite;animation:nprogress-spinner-40171340 .4s linear infinite}.nprogress-custom-parent[data-v-40171340]{overflow:hidden;position:relative}.nprogress-custom-parent #nprogress .bar[data-v-40171340],.nprogress-custom-parent #nprogress .spinner[data-v-40171340]{position:absolute}@-webkit-keyframes nprogress-spinner-40171340{0%{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(1turn)}}@keyframes nprogress-spinner-40171340{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}[data-v-40171340] .search{margin-bottom:54px}[data-v-40171340] .ant-form-item,[data-v-40171340] .ant-row .ant-form-item{margin-bottom:1px}[data-v-40171340] .fold{width:calc(100% - 216px);display:inline-block}[data-v-40171340] .operator{margin-bottom:18px}@media screen and (max-width:900px){.fold[data-v-40171340]{width:100%}}[data-v-40171340] .ant-form-item{margin-bottom:10px}[data-v-40171340] .ant-table-thead>tr>th{padding:10px 10px;overflow-wrap:break-word}[data-v-40171340] .ant-table-tbody>tr>td{padding:7px 5px;overflow-wrap:break-word}[data-v-40171340] .ant-table-thead>tr>th{color:#909399;font-weight:500;text-align:left;-webkit-transition:background .3s ease;transition:background .3s ease}
-</style>
+});
+</script>
+<style src="@/styles/views/protocol/DataInterface.css"></style>
