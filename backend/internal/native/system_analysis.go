@@ -104,12 +104,12 @@ func CollectSystemAnalysis() map[string]interface{} {
 	}
 	if vm, err := mem.VirtualMemory(); err == nil && vm != nil {
 		memInfo = map[string]interface{}{
-			"available": vm.Available,
-			"free":      vm.Free,
-			"total":     vm.Total,
-			"used":      vm.Used,
+			"available":   vm.Available,
+			"free":        vm.Free,
+			"total":       vm.Total,
+			"used":        vm.Used,
 			"usedPercent": vm.UsedPercent,
-			"goUsed":    memStats.Alloc,
+			"goUsed":      memStats.Alloc,
 		}
 	}
 
