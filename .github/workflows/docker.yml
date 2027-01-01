@@ -1,0 +1,189 @@
+name: Docker
+
+# 本工作流只负责「构建并推送镜像」，参考 HomeOS-3D 的发布流水线：
+#   meta → checks（复用 checks.yml 门禁与前端产物）→ build（按目标/架构构建并推送）→ merge（合并 manifest list）
+# 目标镜像：
+#   ghcr.io/<namespace>/fcxweb       （Dockerfile target: app）
+#   ghcr.io/<namespace>/fcxweb-store （Dockerfile target: store）
+on:
+  # 只允许手动触发：发版前先经由 checks.yml 全量门禁。
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  # 发布路径不得取消：各目标先推单架构镜像（<tag>-amd64），再由 merge job 合成 manifest list。
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
+env:
+  REGISTRY: ghcr.io
+
+# runner 与 action 版本都显式钉住，不跟随浮动标签；升级时需同步核对 action.yml 的运行时与 inputs。
+jobs:
+  # 只算一次版本与镜像名，后续 build / merge 全部复用。
+  meta:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      image: ${{ steps.meta.outputs.image }}
+      tag: ${{ steps.meta.outputs.tag }}
+      release: ${{ steps.meta.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # 版本号唯一来源：仓库根 package.json 的 version。发布标签只有两个：该版本号（如 2.0.0）与 latest，
+      # 且只在默认分支推送，避免分支构建覆盖发布指针；非默认分支退化为 sha-<short>。
+      - id: meta
+        run: |
+          version="$(sed -n 's/^  "version":[[:space:]]*"\([^"]*\)".*/\1/p' package.json | head -n 1)"
+          if [ -z "$version" ]; then
+            echo "::error::package.json 里没有 version，无法确定镜像 tag"
+            exit 1
+          fi
+          namespace="${{ vars.IMAGE_NAMESPACE }}"
+          if [ -z "$namespace" ]; then
+            namespace='${{ github.repository_owner }}'
+          fi
+          namespace="$(echo "$namespace" | tr '[:upper:]' '[:lower:]')"
+          base="${REGISTRY}/${namespace}/fcxweb"
+          if [ "${{ github.ref_name }}" = "${{ github.event.repository.default_branch }}" ]; then
+            tag="$version"
+            release=true
+          else
+            tag="sha-${GITHUB_SHA::7}"
+            release=false
+          fi
+          {
+            echo "version=${version}"
+            echo "image=${base}"
+            echo "tag=${tag}"
+            echo "release=${release}"
+          } >> "$GITHUB_OUTPUT"
+
+  # 全部门禁统一定义在 checks.yml（static / build / lint-infra）。
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  # 当前仅原生 ubuntu-24.04（linux/amd64）：go-libiec61850 静态库与 vendorBin 原生资产均为 x86-64；
+  # 如后续补齐 arm64 原生依赖，只需在 matrix 增加 arm64 runner 项（merge job 自动合并双架构 manifest）。
+  build:
+    needs: [meta, checks]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: app
+            project: FcxWeb
+            suffix: ""
+            platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-24.04
+            frontend_artifact: frontend-app
+            frontend_path: dist/FcxWeb/frontend
+            binary: fcxwebserver
+          - target: store
+            project: FcxWeb-Store
+            suffix: "-store"
+            platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-24.04
+            frontend_artifact: frontend-store
+            frontend_path: dist/FcxWeb-Store/frontend
+            binary: fcxwebstoreserver
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # 前端产物由 checks.build 在宿主机工作区构建，这里只取回自己项目的那一份，落到根 dist/ 对应路径。
+      - name: Download prebuilt frontend dist
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ matrix.frontend_artifact }}
+          path: ${{ matrix.frontend_path }}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      # 后端由 Dockerfile backend-export 阶段在容器内编译并导出到根 dist；
+      # 与下面的 build-push-action 共用 gha 缓存 scope，避免 backend-build 阶段被重复编译。
+      - name: Export backend to workspace dist
+        run: |
+          set -euo pipefail
+          dest="dist/${{ matrix.project }}/backend/linux-amd64"
+          rm -rf "$dest"
+          docker buildx build \
+            --file Dockerfile \
+            --target backend-export \
+            --build-arg "PROJECT=${{ matrix.project }}" \
+            --output "type=local,dest=${dest}" \
+            --cache-from "type=gha,scope=${{ matrix.target }}-${{ matrix.arch }}" \
+            --cache-to "type=gha,mode=max,scope=${{ matrix.target }}-${{ matrix.arch }}" \
+            .
+          test -x "${dest}/${{ matrix.binary }}"
+
+      # 前端静态资源完整性清单：与 scripts/build.sh --docker 同口径，以最终前端根（含 static / assets）生成。
+      - name: Generate frontend integrity manifest (FcxWeb)
+        if: matrix.project == 'FcxWeb'
+        run: python3 scripts/gen_integrity.py dist/FcxWeb/frontend dist/FcxWeb/backend/linux-amd64/conf/integrity.json
+
+      - name: Login to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Build and push ${{ matrix.target }} / ${{ matrix.arch }}
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: ./Dockerfile
+          target: ${{ matrix.target }}
+          platforms: ${{ matrix.platform }}
+          push: true
+          tags: ${{ needs.meta.outputs.image }}${{ matrix.suffix }}:${{ needs.meta.outputs.tag }}-${{ matrix.arch }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.meta.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.target }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}-${{ matrix.arch }}
+          provenance: true
+
+  # 把 <tag>-amd64（后续如增加 arm64 则为 -amd64 + -arm64）合成为 manifest list：
+  # docker pull 时按宿主架构自动选择，并在默认分支发布时附加 latest 标签。
+  merge:
+    needs: [meta, build]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suffix: ""
+          - suffix: "-store"
+    steps:
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Create manifest list
+        run: |
+          set -euo pipefail
+          name="${{ needs.meta.outputs.image }}${{ matrix.suffix }}"
+          tag="${{ needs.meta.outputs.tag }}"
+          args=(-t "${name}:${tag}")
+          if [ "${{ needs.meta.outputs.release }}" = "true" ]; then
+            args+=(-t "${name}:latest")
+          fi
+          docker buildx imagetools create "${args[@]}" \
+            "${name}:${tag}-amd64"
+
+      - name: Inspect image
+        run: docker buildx imagetools inspect "${{ needs.meta.outputs.image }}${{ matrix.suffix }}:${{ needs.meta.outputs.tag }}"

@@ -1,0 +1,179 @@
+name: Checks
+
+# 门禁入口（不构建镜像、不推 GHCR）。
+# 触发：push 到默认分支、PR、被 docker.yml 通过 workflow_call 复用、手动触发。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+# 同组并发只保留最新一次：连续手动触发时取消上一轮，避免排队。
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # 静态门禁：类型检查 + 后端 gofmt/build/vet/单测。不产出构建产物，失败时能最快给出红灯。
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Cache bun install cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Cache Go modules and build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: go-${{ runner.os }}-${{ hashFiles('FcxWeb/backend/go.sum', 'FcxWeb-Store/backend/go.sum', 'packages/license/go.mod') }}
+          restore-keys: go-${{ runner.os }}-
+
+      - name: Install JS deps
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck (FcxWeb / FcxWeb-Store)
+        run: bun run type-check
+
+      - name: Backend gofmt
+        run: |
+          set -euo pipefail
+          for dir in FcxWeb/backend FcxWeb-Store/backend packages/license; do
+            unformatted="$(cd "$dir" && gofmt -l .)"
+            if [ -n "$unformatted" ]; then
+              echo "::error::[$dir] 存在未 gofmt 的文件："
+              echo "$unformatted"
+              exit 1
+            fi
+          done
+
+      # go-libiec61850 的 linux64 静态库非 PIC，Go 外部链接默认注入 -Wl,-z,nocopyreloc，
+      # 需要用包装器剥离该参数（与 Dockerfile、scripts/verify_linux_cgo.sh 保持一致）。
+      - name: Install gcc wrapper for go-libiec61850
+        run: |
+          cat > /tmp/gcc-nocopyreloc <<'EOF'
+          #!/bin/bash
+          args=()
+          for arg in "$@"; do
+            if [ "$arg" != "-Wl,-z,nocopyreloc" ]; then args+=("$arg"); fi
+          done
+          exec /usr/bin/gcc "${args[@]}"
+          EOF
+          chmod +x /tmp/gcc-nocopyreloc
+
+      - name: Backend build/vet (FcxWeb, CGO_ENABLED=1)
+        env:
+          CGO_ENABLED: "1"
+          CC: /tmp/gcc-nocopyreloc
+        run: |
+          cd FcxWeb/backend
+          go build ./...
+          go vet ./...
+
+      - name: Backend vets and unit tests (FcxWeb-Store / packages/license)
+        env:
+          CGO_ENABLED: "1"
+        run: |
+          set -euo pipefail
+          (cd packages/license && go test ./...)
+          (cd FcxWeb-Store/backend && go build ./... && go vet ./... && go test ./...)
+
+  # 前端产物构建：上传两个前端 dist，供 docker.yml 装配运行镜像时取回。
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Cache bun install cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Install JS deps
+        run: bun install --frozen-lockfile
+
+      - name: Build frontend
+        run: bun run build:frontend
+
+      # 两个制品总是上传：本工作流只有 workflow_call（docker.yml 发版取用）与手动 dispatch 两个入口，两者都需要这份产物。
+      - name: Upload app frontend dist
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: frontend-app
+          path: dist/FcxWeb/frontend
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Upload store frontend dist
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: frontend-store
+          path: dist/FcxWeb-Store/frontend
+          retention-days: 1
+          if-no-files-found: error
+
+  # 基础设施配置的静态校验：shell 脚本 / GitHub Actions 工作流 / docker compose。
+  lint-infra:
+    runs-on: ubuntu-24.04
+    env:
+      SHELLCHECK_VERSION: v0.12.0
+      ACTIONLINT_VERSION: 1.7.12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install shellcheck and actionlint
+        env:
+          # tarball 的 sha256：下载源被劫持 / 镜像被替换时，版本号仍然对得上，只有内容哈希能发现。升级版本时同步更新这两行。
+          SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          curl -sSL -o /tmp/shellcheck.tar.xz \
+            "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          echo "${SHELLCHECK_SHA256}  /tmp/shellcheck.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/shellcheck.tar.xz -C /tmp
+          sudo install -m 0755 "/tmp/shellcheck-${SHELLCHECK_VERSION}/shellcheck" /usr/local/bin/shellcheck
+          shellcheck --version | head -n 3
+
+          curl -sSL -o /tmp/actionlint.tar.gz \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  /tmp/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          sudo install -m 0755 /tmp/actionlint /usr/local/bin/actionlint
+          actionlint --version
+
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Lint workflows
+        run: actionlint
+
+      - name: Validate compose files
+        run: |
+          docker compose -f docker-compose.yml config >/dev/null
+          docker compose -f docker-compose.app.yml config >/dev/null

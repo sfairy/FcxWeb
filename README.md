@@ -33,8 +33,8 @@ FcxWeb/
 │   ├── frontend/                # Vue 3 + TS + Vite 8 + Pinia + Ant Design Vue 4
 │   └── backend/                 # Go + Beego v2 + GORM/SQLite（module fcxweb/store）
 ├── packages/license/            # 共享授权协议包（SM4-CBC / AES-128-ECB / 机器码 / 状态判定）
-├── scripts/                     # build.sh / docker-publish.sh / verify.sh / gen_integrity.py 等
-├── .github/workflows/           # docker-publish.yml：推送 v* 标签或手动触发 ghcr.io 镜像构建发布
+├── scripts/                     # build.sh / verify.sh / gen_integrity.py / 原生资产同步等
+├── .github/workflows/           # checks.yml（门禁）与 docker.yml（手动构建推送 GHCR）
 ├── docs/                        # architecture.md / migration.md / license.md
 ├── dist/                        # 统一构建产物（FcxWeb 与 FcxWeb-Store）
 ├── Dockerfile                   # 多目标：frontend-build / backend-build / backend-export / app / store
@@ -147,22 +147,20 @@ docker compose -f docker-compose.app.yml up -d
 - `FCXWEB_LICENSE_SERVER_URL` 默认指向已部署商店 `http://auth.ismctl.cn:5566`，可通过环境变量覆盖为新域名。
 - 建议只读挂载宿主 machine-id/DMI 以稳定机器码：默认 `${FCXWEB_MACHINE_ID_PATH:-/etc/machine-id}:/host/etc/machine-id:ro`、`${FCXWEB_DMI_PATH:-/sys/class/dmi/id}:/host/sys/class/dmi/id:ro`；macOS / Docker Desktop 可通过 `FCXWEB_MACHINE_ID` 固定机器标识，或依赖数据卷内持久化的 `data/auth/machine-id`。
 
-### 3. GitHub Docker 镜像（ghcr.io）
+### 3. GitHub Actions 自动构建并发布镜像（ghcr.io）
 
-```bash
-# 本地构建并推送（缺少 linux-amd64 dist 时会自动执行 ./scripts/build.sh --docker）
-export CR_PAT=ghp_xxx                       # 需要 write:packages 权限
-./scripts/docker-publish.sh --tag v1.0.0 --login
+参考 HomeOS-3D 的 GitHub Actions 流水线，仓库内置两条工作流：
 
-# 仅构建指定目标 / 仅本地构建不推送 / 只打印命令
-./scripts/docker-publish.sh --target app --tag v1.0.0 --login
-./scripts/docker-publish.sh --no-push --tag dev
-./scripts/docker-publish.sh --dry-run --tag v1.0.0
-```
+| 工作流 | 触发 | 内容 |
+| --- | --- | --- |
+| `.github/workflows/checks.yml` | push 到 `main`、PR、`workflow_call`、手动 | `static`（type-check + gofmt/build/vet/单测）/ `build`（构建两个前端并上传 `frontend-app`、`frontend-store` 制品）/ `lint-infra`（shellcheck + actionlint + compose 校验） |
+| `.github/workflows/docker.yml` | 手动 `workflow_dispatch` | `meta` 计算版本与镜像名 → `checks` 复用门禁与前端制品 → `build` 导出后端到根 `dist/` 并以 buildx 构建推送 → `merge` 合并 manifest list |
 
-- 默认推送两个镜像：`ghcr.io/<owner>/fcxweb:<tag>`（Dockerfile `target=app`）与 `ghcr.io/<owner>/fcxweb-store:<tag>`（`target=store`），并同时附加 `latest` 标签；`owner` 默认取 `origin` 远程的 GitHub 用户/组织（可传 `--owner` 或 `GHCR_OWNER` 覆盖）。
-- 登录令牌可用 `GHCR_TOKEN` / `GITHUB_TOKEN` / `CR_PAT`；也可先手动 `docker login ghcr.io` 后省略 `--login`。
-- GitHub Actions 工作流 `.github/workflows/docker-publish.yml` 会在推送 `v*` 标签或手动触发时自动执行同一脚本并推送镜像。
+- 版本号唯一来源是根 `package.json` 的 `version`：默认分支构建推送 `:<version>` + `:latest`，非默认分支退化为 `:sha-<short>`，仅在默认分支追加 `latest`。
+- 发布镜像：`ghcr.io/<namespace>/fcxweb:<tag>`（`target=app`）与 `ghcr.io/<namespace>/fcxweb-store:<tag>`（`target=store`）；`namespace` 默认取 `vars.IMAGE_NAMESPACE` 或仓库 owner（小写）。
+- 认证默认使用 `secrets.GHCR_TOKEN`，未配置时回退 `secrets.GITHUB_TOKEN`（需要 `packages: write` 权限）；手动触发方式：GitHub 仓库 **Actions → Docker → Run workflow**。
+- 后端由 Dockerfile `backend-export` 阶段在容器内编译导出（`gha` 构建缓存与运行镜像阶段共享）；前端由 `checks.build` 上传制品后在 build job 下载到 `dist/<Project>/frontend`；`FcxWeb` 额外生成 `conf/integrity.json`。
+- 当前仅构建 `linux/amd64`（`go-libiec61850` 静态库与 `vendorBin` 原生资产为 x86-64）；后续补齐 arm64 依赖后只需在 `docker.yml` 的 matrix 增加 arm64 项，merge job 会自动合并多架构 manifest。
 - 使用远程镜像部署时通过 compose 环境变量替换本地构建镜像：
 
 ```bash
@@ -193,7 +191,6 @@ bun run type-check                              # 两个前端 TypeScript 检查
 | 脚本 | 用途 |
 | --- | --- |
 | `scripts/build.sh` | 统一构建入口：两个前端 + 两个后端装配到根 `dist/` |
-| `scripts/docker-publish.sh` | 构建并推送 `ghcr.io` 镜像（`app` / `store`） |
 | `scripts/verify.sh` | 全量验收与端到端授权冒烟 |
 | `scripts/gen_integrity.py` | 生成完整性清单 `conf/integrity.json` |
 | `scripts/sync_native_assets.sh` | 从本地只读 `原项目/` 同步 `vendorBin` / `yolomodels` |
