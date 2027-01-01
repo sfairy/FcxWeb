@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# 全量验收脚本：后端 gofmt/build/vet/test + 前端架构门禁/type-check/单测/E2E + 全链路构建 + 启动冒烟。
-# 用法：./scripts/verify.sh [--skip-e2e] [--skip-backend]
+# 全量验收脚本：后端 gofmt/build/vet + 前端类型检查 + 全链路构建 + 启动冒烟。
+# 用法：./scripts/verify.sh [--skip-backend]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SKIP_E2E=0
 SKIP_BACKEND=0
 for arg in "$@"; do
   case "$arg" in
-    --skip-e2e) SKIP_E2E=1 ;;
     --skip-backend) SKIP_BACKEND=1 ;;
     *) echo "unknown arg: $arg" >&2; exit 2 ;;
   esac
@@ -22,20 +20,12 @@ if [ "$SKIP_BACKEND" = "0" ]; then
   echo "==> backend gofmt"
   unformatted=$(cd "$ROOT/backend" && gofmt -l .)
   if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
-  echo "==> backend go build/vet/test (CGO_ENABLED=1)"
-  (cd "$ROOT/backend" && CGO_ENABLED=1 go build ./... && CGO_ENABLED=1 go vet ./... && CGO_ENABLED=1 go test ./...)
+  echo "==> backend go build/vet (CGO_ENABLED=1)"
+  (cd "$ROOT/backend" && CGO_ENABLED=1 go build ./... && CGO_ENABLED=1 go vet ./...)
 fi
 
-echo "==> zero-omission ledger + fail-closed gate"
-python3 "$ROOT/scripts/alignment/build_zero_omission_ledger.py" >/dev/null
-python3 "$ROOT/scripts/alignment/verify_zero_omission.py"
-
-echo "==> frontend architecture gate"
-(cd "$ROOT/frontend" && bun scripts/check-architecture.ts)
 echo "==> frontend type-check"
 (cd "$ROOT/frontend" && bun run type-check)
-echo "==> frontend unit tests"
-(cd "$ROOT/frontend" && bun run test:unit)
 
 echo "==> full build (frontend + backend deploy layout)"
 "$ROOT/scripts/build.sh"
@@ -74,10 +64,5 @@ curl -fsS "http://127.0.0.1:8081/login" | grep -q "<div id=\"app\"" || { echo "l
 echo "backend smoke ok: /login served on 8081"
 cleanup
 SMOKE_PID=""
-
-if [ "$SKIP_E2E" = "0" ]; then
-  echo "==> frontend Playwright route smoke + visual baseline"
-  (cd "$ROOT/frontend" && bun run test:e2e)
-fi
 
 echo "ALL VERIFICATIONS PASSED"

@@ -18,8 +18,9 @@ func GetAllVideoList(projectUuid string) ([]*models.ProjectVideoList, error) {
 
 // GetProjectVideoList 按主键查询视频通道
 func GetProjectVideoList(recordID uint) (*models.ProjectVideoList, error) {
-	result, err := models.FindProjectVideoListByID(recordID)
-	return result, err
+	var projectVideoList models.ProjectVideoList
+	err := ensureDB().Where("id = ?", recordID).First(&projectVideoList).Error
+	return &projectVideoList, err
 }
 
 // VideoAdd 新增视频通道
@@ -35,4 +36,14 @@ func VideoDel(recordID uint) error {
 // VideoUpdate 更新视频通道
 func VideoUpdate(projectVideoList *models.ProjectVideoList) error {
 	return ensureDB().Save(projectVideoList).Error
+}
+
+// VideoAlarmRecordAdd 新增视频分析告警记录。
+func VideoAlarmRecordAdd(record *models.VideoAlarmRecords) error {
+	return ensureDB().Create(record).Error
+}
+
+// Gb28181AlarmEventAdd 新增国标告警事件记录。
+func Gb28181AlarmEventAdd(event *models.Gb28181AlarmEvent) error {
+	return ensureDB().Create(event).Error
 }

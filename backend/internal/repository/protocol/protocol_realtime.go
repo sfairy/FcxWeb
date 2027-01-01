@@ -8,7 +8,7 @@ import (
 
 // BACnetModelAdd 新增 BACnet 数据模型点位
 func BACnetModelAdd(bacnetDevicesDataModel *models.BacnetDevicesDataModel) error {
-	if err := models.BacnetNormalize(bacnetDevicesDataModel); err != nil {
+	if err := BacnetNormalize(bacnetDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(bacnetDevicesDataModel).Error
@@ -16,7 +16,7 @@ func BACnetModelAdd(bacnetDevicesDataModel *models.BacnetDevicesDataModel) error
 
 // BACnetModelDel 删除 BACnet 点位
 func BACnetModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.BacnetDevicesDataModel](recordID)
+	result := ProtoRowDel[models.BacnetDevicesDataModel](recordID)
 	return result
 }
 
@@ -37,7 +37,7 @@ func BACnetModelList(page, size int, muid string) ([]*models.BacnetDevicesDataMo
 
 // BACnetModelUpdate 更新 BACnet 数据模型点位
 func BACnetModelUpdate(bacnetDevicesDataModel *models.BacnetDevicesDataModel) error {
-	if err := models.BacnetNormalize(bacnetDevicesDataModel); err != nil {
+	if err := BacnetNormalize(bacnetDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(bacnetDevicesDataModel).Error
@@ -45,7 +45,7 @@ func BACnetModelUpdate(bacnetDevicesDataModel *models.BacnetDevicesDataModel) er
 
 // CJT188NodeAdd 新增 CJT188 点表节点（同一设备下 DI 去重）
 func CJT188NodeAdd(cjt188DevicesDataModel *models.Cjt188DevicesDataModel) error {
-	if err := models.Cjt188Normalize(cjt188DevicesDataModel); err != nil {
+	if err := Cjt188Normalize(cjt188DevicesDataModel); err != nil {
 		return err
 	}
 	var count int64
@@ -62,13 +62,13 @@ func CJT188NodeAdd(cjt188DevicesDataModel *models.Cjt188DevicesDataModel) error 
 
 // CJT188NodeDel 删除 CJT188 点表节点
 func CJT188NodeDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.Cjt188DevicesDataModel](recordID)
+	result := ProtoRowDel[models.Cjt188DevicesDataModel](recordID)
 	return result
 }
 
 // CJT188NodeEdit 更新 CJT188 点表节点
 func CJT188NodeEdit(cjt188DevicesDataModel *models.Cjt188DevicesDataModel) error {
-	if err := models.Cjt188Normalize(cjt188DevicesDataModel); err != nil {
+	if err := Cjt188Normalize(cjt188DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(cjt188DevicesDataModel).Error
@@ -91,7 +91,7 @@ func CJT188NodeList(page, size int, muid string) ([]*models.Cjt188DevicesDataMod
 
 // DLT645NodeAdd 新增 DLT645 点表节点（同一设备下 DI 去重）
 func DLT645NodeAdd(dlt645DevicesDataModel *models.Dlt645DevicesDataModel) error {
-	if err := models.Dlt645Normalize(dlt645DevicesDataModel); err != nil {
+	if err := Dlt645Normalize(dlt645DevicesDataModel); err != nil {
 		return err
 	}
 	var count int64
@@ -108,13 +108,13 @@ func DLT645NodeAdd(dlt645DevicesDataModel *models.Dlt645DevicesDataModel) error 
 
 // DLT645NodeDel 删除 DLT645 点表节点
 func DLT645NodeDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.Dlt645DevicesDataModel](recordID)
+	result := ProtoRowDel[models.Dlt645DevicesDataModel](recordID)
 	return result
 }
 
 // DLT645NodeEdit 更新 DLT645 点表节点
 func DLT645NodeEdit(dlt645DevicesDataModel *models.Dlt645DevicesDataModel) error {
-	if err := models.Dlt645Normalize(dlt645DevicesDataModel); err != nil {
+	if err := Dlt645Normalize(dlt645DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(dlt645DevicesDataModel).Error
@@ -137,7 +137,7 @@ func DLT645NodeList(page, size int, muid string) ([]*models.Dlt645DevicesDataMod
 
 // HJ212ModelAdd 新增 HJ212 数据模型点位
 func HJ212ModelAdd(hj212DevicesDataModel *models.Hj212DevicesDataModel) error {
-	if err := models.Hj212Normalize(hj212DevicesDataModel); err != nil {
+	if err := Hj212Normalize(hj212DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(hj212DevicesDataModel).Error
@@ -145,19 +145,19 @@ func HJ212ModelAdd(hj212DevicesDataModel *models.Hj212DevicesDataModel) error {
 
 // HJ212ModelDel 删除 HJ212 点位
 func HJ212ModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.Hj212DevicesDataModel](recordID)
+	result := ProtoRowDel[models.Hj212DevicesDataModel](recordID)
 	return result
 }
 
 // HJ212ModelList 分页查询 HJ212 点位
 func HJ212ModelList(page, size int, muid string) ([]*models.Hj212DevicesDataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.Hj212DevicesDataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.Hj212DevicesDataModel](page, size, muid, "")
 	return items, total, err
 }
 
 // HJ212ModelUpdate 更新 HJ212 数据模型点位
 func HJ212ModelUpdate(hj212DevicesDataModel *models.Hj212DevicesDataModel) error {
-	if err := models.Hj212Normalize(hj212DevicesDataModel); err != nil {
+	if err := Hj212Normalize(hj212DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(hj212DevicesDataModel).Error
@@ -165,7 +165,7 @@ func HJ212ModelUpdate(hj212DevicesDataModel *models.Hj212DevicesDataModel) error
 
 // IEC104NodeAdd 新增 IEC104 点表节点
 func IEC104NodeAdd(iec104DevicesDataModel *models.Iec104DevicesDataModel) error {
-	if err := models.Iec104Normalize(iec104DevicesDataModel); err != nil {
+	if err := Iec104Normalize(iec104DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(iec104DevicesDataModel).Error
@@ -173,13 +173,13 @@ func IEC104NodeAdd(iec104DevicesDataModel *models.Iec104DevicesDataModel) error 
 
 // IEC104NodeDel 删除 IEC104 点表节点（级联清理实时数据）
 func IEC104NodeDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.Iec104DevicesDataModel](recordID)
+	result := ProtoRowDel[models.Iec104DevicesDataModel](recordID)
 	return result
 }
 
 // IEC104NodeEdit 更新 IEC104 点表节点
 func IEC104NodeEdit(iec104DevicesDataModel *models.Iec104DevicesDataModel) error {
-	if err := models.Iec104Normalize(iec104DevicesDataModel); err != nil {
+	if err := Iec104Normalize(iec104DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(iec104DevicesDataModel).Error
@@ -187,7 +187,7 @@ func IEC104NodeEdit(iec104DevicesDataModel *models.Iec104DevicesDataModel) error
 
 // IEC104NodeList 分页查询 IEC104 点表节点（按公共地址排序）
 func IEC104NodeList(page, size int, muid string) ([]*models.Iec104DevicesDataModel, int64, error) {
-	nodeList, total, err := models.ProtoMuidList[models.Iec104DevicesDataModel](page, size, muid, "")
+	nodeList, total, err := ProtoMuidList[models.Iec104DevicesDataModel](page, size, muid, "")
 	if err != nil {
 		return nil, 0, err
 	}
@@ -196,7 +196,7 @@ func IEC104NodeList(page, size int, muid string) ([]*models.Iec104DevicesDataMod
 
 // IEC61850ModelAdd 新增 IEC61850 数据模型点位
 func IEC61850ModelAdd(iec61850DevicesDataModel *models.Iec61850DevicesDataModel) error {
-	if err := models.Iec61850Normalize(iec61850DevicesDataModel); err != nil {
+	if err := Iec61850Normalize(iec61850DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(iec61850DevicesDataModel).Error
@@ -204,7 +204,7 @@ func IEC61850ModelAdd(iec61850DevicesDataModel *models.Iec61850DevicesDataModel)
 
 // IEC61850ModelDel 删除 IEC61850 点位（级联清理实时数据）
 func IEC61850ModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.Iec61850DevicesDataModel](recordID)
+	result := ProtoRowDel[models.Iec61850DevicesDataModel](recordID)
 	return result
 }
 
@@ -228,20 +228,20 @@ func IEC61850ModelList(page, size int, muid, keyword string) ([]*models.Iec61850
 
 // IEC61850ModelUpdate 更新 IEC61850 数据模型点位
 func IEC61850ModelUpdate(iec61850DevicesDataModel *models.Iec61850DevicesDataModel) error {
-	if err := models.Iec61850Normalize(iec61850DevicesDataModel); err != nil {
+	if err := Iec61850Normalize(iec61850DevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(iec61850DevicesDataModel).Error
 }
 
 func ModbusRegisterList(page, size int, filters map[string]interface{}) ([]*models.ModbusDevicesRegisterGroup, int64, error) {
-	items, total, err := models.ProtoRowsList[models.ModbusDevicesRegisterGroup](page, size, filters)
+	items, total, err := ProtoRowsList[models.ModbusDevicesRegisterGroup](page, size, filters)
 	return items, total, err
 }
 
 // MqttModelAdd 新增 MQTT 数据模型点位
 func MqttModelAdd(mqttDevicesDataModel *models.MqttDevicesDataModel) error {
-	if err := models.MqttNormalize(mqttDevicesDataModel); err != nil {
+	if err := MqttNormalize(mqttDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(mqttDevicesDataModel).Error
@@ -249,19 +249,19 @@ func MqttModelAdd(mqttDevicesDataModel *models.MqttDevicesDataModel) error {
 
 // MqttModelDel 删除 MQTT 点位
 func MqttModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.MqttDevicesDataModel](recordID)
+	result := ProtoRowDel[models.MqttDevicesDataModel](recordID)
 	return result
 }
 
 // MqttModelList 分页查询 MQTT 点位
 func MqttModelList(page, size int, muid string) ([]*models.MqttDevicesDataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.MqttDevicesDataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.MqttDevicesDataModel](page, size, muid, "")
 	return items, total, err
 }
 
 // MqttModelUpdate 更新 MQTT 数据模型点位
 func MqttModelUpdate(mqttDevicesDataModel *models.MqttDevicesDataModel) error {
-	if err := models.MqttNormalize(mqttDevicesDataModel); err != nil {
+	if err := MqttNormalize(mqttDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(mqttDevicesDataModel).Error

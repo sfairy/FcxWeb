@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"fcxweb/backend/internal/models"
+	videorepo "fcxweb/backend/internal/repository/video"
 )
 
 // 录像分片索引记录格式：
@@ -548,7 +549,7 @@ func (videoCtl *VideoCtl) runtimeEvent(level int, message, imagePath string) err
 		AlarmMessage:  message,
 		ImagePath:     imagePath,
 	}
-	return rec.Create()
+	return videorepo.VideoAlarmRecordAdd(rec)
 }
 
 // drainEvents 消费事件通道，逐条写库

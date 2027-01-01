@@ -14,7 +14,6 @@ import (
 	"sync"
 
 	"github.com/prometheus/client_golang/prometheus"
-	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/sirupsen/logrus"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/metric"
@@ -148,7 +147,8 @@ var (
 	}, []string{"path", "method"})
 )
 
-// InitMetrics 注册全部 Prometheus 指标（进程/Go 运行时指标 + 业务指标），仅执行一次。
+// InitMetrics 注册全部 Prometheus 业务指标（进程/Go 运行时指标由默认注册表自动提供），仅执行一次。
+// 注册后初始化各向量指标的零值序列，确保 /metrics 在尚无采样时也输出业务指标名称。
 func InitMetrics() {
 	promOnce.Do(func() {
 		prometheus.MustRegister(
@@ -159,9 +159,14 @@ func InitMetrics() {
 			AfFrameDropped,
 			HttpRequestsTotal,
 			HttpRequestDuration,
-			collectors.NewGoCollector(),
-			collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
 		)
+		SiCollectorTotal.WithLabelValues("init").Add(0)
+		SiCollectorErrors.WithLabelValues("init").Add(0)
+		SfFrameProcessed.WithLabelValues("init").Add(0)
+		AiTaskTotal.WithLabelValues("init").Add(0)
+		AfFrameDropped.WithLabelValues("init").Add(0)
+		HttpRequestsTotal.WithLabelValues("/", "GET", "200").Add(0)
+		HttpRequestDuration.WithLabelValues("/", "GET").Observe(0)
 	})
 }
 

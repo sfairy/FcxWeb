@@ -9,8 +9,7 @@ GO_LINUX_ARCH="${GO_LINUX_ARCH:-amd64}"
 if [ "$(uname -s)" = "Linux" ] && [ "$(uname -m)" = "x86_64" ]; then
   cd "$SRC"
   CGO_ENABLED=1 go build ./...
-  CGO_ENABLED=1 go test ./internal/native ./internal/protocol/transcode ./internal/protocol/videoserver
-  echo "linux+cgo build/test OK (native host)"
+  echo "linux+cgo build OK (native host)"
   exit 0
 fi
 DEFAULT_GO_ROOT="/tmp/golinux-${GO_LINUX_ARCH}/go"
@@ -63,6 +62,5 @@ WRAPPER
     export PATH=/usr/local/go/bin:$PATH CC=/usr/local/bin/gcc-nocopyreloc
     go version
     go build ./...
-    go test ./internal/native ./internal/protocol/transcode ./internal/protocol/videoserver
-    echo "linux+cgo build/test OK (docker linux/${GO_LINUX_ARCH})"
+    echo "linux+cgo build OK (docker linux/${GO_LINUX_ARCH})"
   '

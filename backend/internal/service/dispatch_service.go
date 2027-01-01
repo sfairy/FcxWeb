@@ -5,6 +5,7 @@
 package service
 
 import (
+	_ "embed"
 	"fmt"
 	"strconv"
 	"strings"
@@ -105,4 +106,12 @@ func BuildMonitorTree(queryRows []map[string]interface{}) []map[string]interface
 		return []map[string]interface{}{}
 	}
 	return tree
+}
+
+//go:embed flow_components_catalog.json
+var flowComponentsCatalog []byte
+
+// FlowComponentsCatalog returns the full flow component catalog aligned with the demo baseline.
+func FlowComponentsCatalog() []byte {
+	return flowComponentsCatalog
 }

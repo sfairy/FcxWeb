@@ -12,6 +12,7 @@ import (
 
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
+	videorepo "fcxweb/backend/internal/repository/video"
 )
 
 // NormalizeEngine 归一化推理引擎名称。
@@ -447,7 +448,7 @@ func reportAnalysisAlarm(cfg AnalysisConfig, detection Detection, imagePath stri
 		AlarmMessage:  detection.ClassName + " " + itoa(int(detection.Score*100)) + "%",
 		ImagePath:     imagePath,
 	}
-	if err := rec.Create(); err != nil {
+	if err := videorepo.VideoAlarmRecordAdd(rec); err != nil {
 		return err
 	}
 	ev := &models.Gb28181AlarmEvent{
@@ -461,7 +462,7 @@ func reportAnalysisAlarm(cfg AnalysisConfig, detection Detection, imagePath stri
 		HappenTime:       time.Now(),
 		ProjectUuid:      cfg.ProjectUUID,
 	}
-	return ev.Create()
+	return videorepo.Gb28181AlarmEventAdd(ev)
 }
 
 // alarmLevelFor 按置信度映射告警级别 1~3

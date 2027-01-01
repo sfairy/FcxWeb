@@ -12,13 +12,13 @@ func ModbusModelAdd(modbusDevicesDataModel *models.ModbusDevicesDataModel) error
 	if modbusDevicesDataModel == nil {
 		return errors.New("Modbus: 点位为空")
 	}
-	if err := models.ProtoPointNormalize(models.CfgModbus, modbusDevicesDataModel); err != nil {
+	if err := ProtoPointNormalize(CfgModbus, modbusDevicesDataModel); err != nil {
 		return err
 	}
 	if modbusDevicesDataModel.RegisterAddress < 0 || modbusDevicesDataModel.RegisterAddress > 65535 {
 		return fmt.Errorf("Modbus: 寄存器地址越界 %d", modbusDevicesDataModel.RegisterAddress)
 	}
-	_, _, err := models.ModbusRegisterSpan(modbusDevicesDataModel.RegisterAddress, "1")
+	_, _, err := ModbusRegisterSpan(modbusDevicesDataModel.RegisterAddress, "1")
 	if err != nil {
 		return err
 	}
@@ -27,19 +27,19 @@ func ModbusModelAdd(modbusDevicesDataModel *models.ModbusDevicesDataModel) error
 
 // ModbusModelDel 按主键删除 Modbus 数据点位（级联清理实时数据）
 func ModbusModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.ModbusDevicesDataModel](recordID)
+	result := ProtoRowDel[models.ModbusDevicesDataModel](recordID)
 	return result
 }
 
 // ModBusModelList 分页查询 Modbus 数据点位（兼容大小写历史命名）
 func ModBusModelList(page, size int, muid, keyword string) ([]*models.ModbusDevicesDataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.ModbusDevicesDataModel](page, size, muid, keyword)
+	items, total, err := ProtoMuidList[models.ModbusDevicesDataModel](page, size, muid, keyword)
 	return items, total, err
 }
 
 // ModbusModelUpdate 更新 Modbus 数据点位
 func ModbusModelUpdate(modbusDevicesDataModel *models.ModbusDevicesDataModel) error {
-	result := models.ProtoRowEdit(modbusDevicesDataModel.ID, modbusDevicesDataModel, models.CfgModbus)
+	result := ProtoRowEdit(modbusDevicesDataModel.ID, modbusDevicesDataModel, CfgModbus)
 	return result
 }
 
@@ -54,15 +54,15 @@ func ModbusRegisterAdd(modbusDevicesRegisterGroup *models.ModbusDevicesRegisterG
 	if modbusDevicesRegisterGroup.RegisterStart < 0 || modbusDevicesRegisterGroup.RegisterStart > 65535 {
 		return fmt.Errorf("Modbus: 寄存器起始地址越界 %d", modbusDevicesRegisterGroup.RegisterStart)
 	}
-	_, end, err := models.ModbusRegisterSpan(modbusDevicesRegisterGroup.RegisterStart, modbusDevicesRegisterGroup.RegisterCount)
+	_, end, err := ModbusRegisterSpan(modbusDevicesRegisterGroup.RegisterStart, modbusDevicesRegisterGroup.RegisterCount)
 	if err != nil {
 		return err
 	}
 	if end > 65535 {
 		return fmt.Errorf("Modbus: 寄存器组末尾地址越界 %d", end)
 	}
-	models.ProtoEnsureUUID(modbusDevicesRegisterGroup)
-	models.ProtoTrimName(modbusDevicesRegisterGroup)
+	ProtoEnsureUUID(modbusDevicesRegisterGroup)
+	ProtoTrimName(modbusDevicesRegisterGroup)
 	return ensureDB().Create(modbusDevicesRegisterGroup).Error
 }
 

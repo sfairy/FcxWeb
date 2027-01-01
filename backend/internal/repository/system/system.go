@@ -4,6 +4,7 @@ package system
 import (
 	"errors"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/utils/passwordutil"
 )
 
 // CheckPassword 按用户名查询用户并校验口令（成功返回用户，供登录链路复用）
@@ -13,7 +14,7 @@ func CheckPassword(username, password string) (*models.User, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !models.ComparePasswords(user.Password, password) {
+	if !passwordutil.ComparePasswords(user.Password, password) {
 		return nil, errors.New("密码错误")
 	}
 	return &user, nil

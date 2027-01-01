@@ -26,7 +26,13 @@ func CustomDataList(page, size int, projectUuid string) ([]*models.CustomData, i
 	if projectUuid != "" {
 		filters["project_uuid"] = projectUuid
 	}
-	return models.ListCustomData(page, size, filters)
+	var customDataList []*models.CustomData
+	var total int64
+	tx := applyFilters(ensureDB().Model(&models.CustomData{}), filters)
+	if err := listPage(tx, page, size, &customDataList, &total); err != nil {
+		return nil, 0, err
+	}
+	return customDataList, total, nil
 }
 
 // ListSystemDataModel 分页查询 SystemDataModel 列表，filters 为可选条件，total 为满足条件的总条数
@@ -70,7 +76,13 @@ func StaticDataList(page, size int, projectUuid string) ([]*models.StaticData, i
 	if projectUuid != "" {
 		filters["project_uuid"] = projectUuid
 	}
-	return models.ListStaticData(page, size, filters)
+	var staticDataList []*models.StaticData
+	var total int64
+	tx := applyFilters(ensureDB().Model(&models.StaticData{}), filters)
+	if err := listPage(tx, page, size, &staticDataList, &total); err != nil {
+		return nil, 0, err
+	}
+	return staticDataList, total, nil
 }
 
 // GetSystemDataList 分页查询系统数据模型列表

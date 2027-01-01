@@ -16,34 +16,37 @@ var columnCache = map[string]map[string]string{}
 var columnCacheMu sync.Mutex
 
 // TableColumns 返回 SQLite 表的列映射（lower(列名) -> 原列名），带进程级缓存。
+// 数据库查询在锁外执行，避免慢查询阻塞其它表结构读取。
 func TableColumns(table string) map[string]string {
 	columnCacheMu.Lock()
-	defer columnCacheMu.Unlock()
 	if cols, ok := columnCache[table]; ok {
+		columnCacheMu.Unlock()
 		return cols
 	}
+	columnCacheMu.Unlock()
 	cols := map[string]string{}
 	db := models.EnsureDB()
-	if db == nil {
-		columnCache[table] = cols
-		return cols
-	}
-	columnsRows, err := db.Raw("PRAGMA table_info(`" + table + "`)").Rows()
-	if err != nil {
-		columnCache[table] = cols
-		return cols
-	}
-	defer columnsRows.Close()
-	for columnsRows.Next() {
-		var cid int
-		var columnsName, ctype string
-		var notnull, pk int
-		var dflt interface{}
-		if err := columnsRows.Scan(&cid, &columnsName, &ctype, &notnull, &dflt, &pk); err == nil {
-			cols[strings.ToLower(columnsName)] = columnsName
+	if db != nil {
+		if columnsRows, err := db.Raw("PRAGMA table_info(`" + table + "`)").Rows(); err == nil {
+			for columnsRows.Next() {
+				var cid int
+				var columnsName, ctype string
+				var notnull, pk int
+				var dflt interface{}
+				if err := columnsRows.Scan(&cid, &columnsName, &ctype, &notnull, &dflt, &pk); err == nil {
+					cols[strings.ToLower(columnsName)] = columnsName
+				}
+			}
+			_ = columnsRows.Close()
 		}
 	}
+	columnCacheMu.Lock()
+	if cached, ok := columnCache[table]; ok {
+		columnCacheMu.Unlock()
+		return cached
+	}
 	columnCache[table] = cols
+	columnCacheMu.Unlock()
 	return cols
 }
 

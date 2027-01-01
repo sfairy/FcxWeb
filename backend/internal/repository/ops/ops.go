@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/utils/passwordutil"
 	"fcxweb/backend/internal/utils/randutil"
 	"fmt"
 )
@@ -32,11 +33,11 @@ func ScryptPw(password string) (string, error) {
 	if _, err := rand.Read(salt); err != nil {
 		return "", err
 	}
-	pwKey, err := models.ScryptRaw([]byte(password), salt, models.ScryptN, models.ScryptR, models.ScryptP, models.ScryptKeyBytes)
+	pwKey, err := passwordutil.ScryptRaw([]byte(password), salt, passwordutil.ScryptN, passwordutil.ScryptR, passwordutil.ScryptP, passwordutil.ScryptKeyBytes)
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("%s%d%d%d$%s$%s", models.ScryptPrefix, models.ScryptN, models.ScryptR, models.ScryptP,
+	return fmt.Sprintf("%s%d%d%d$%s$%s", passwordutil.ScryptPrefix, passwordutil.ScryptN, passwordutil.ScryptR, passwordutil.ScryptP,
 		hex.EncodeToString(salt), hex.EncodeToString(pwKey)), nil
 }
 

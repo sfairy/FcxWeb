@@ -20,6 +20,7 @@ import (
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/protocol/common"
 	"fcxweb/backend/internal/protocol/videoserver"
+	historyrepo "fcxweb/backend/internal/repository/history"
 )
 
 // ---- 实时数据读写 ----
@@ -96,7 +97,7 @@ func GetRemoteDbData(nodeID string, from, to time.Time) ([]models.DeviceRealData
 	if from.After(to) {
 		from, to = to, from
 	}
-	dbRows, err := models.QueryScriptRemoteHistory(source, dbKey, from, to)
+	dbRows, err := historyrepo.QueryScriptRemoteHistory(source, dbKey, from, to)
 	if err != nil {
 		return nil, err
 	}
@@ -401,7 +402,7 @@ func getDeviceData(lookupKey string, from, to time.Time) ([]models.DeviceRealDat
 	if from.After(to) {
 		from, to = to, from
 	}
-	deviceRows, err := models.QueryScriptHistory(lookupKey, from, to)
+	deviceRows, err := historyrepo.QueryScriptHistory(lookupKey, from, to)
 	if err != nil {
 		return nil, err
 	}
@@ -409,7 +410,7 @@ func getDeviceData(lookupKey string, from, to time.Time) ([]models.DeviceRealDat
 }
 
 // historyRowsToRealData 将历史查询行映射为脚本兼容的 DeviceRealData 列表。
-func historyRowsToRealData(lookupKey string, queryRows []models.HistoryRow) []models.DeviceRealData {
+func historyRowsToRealData(lookupKey string, queryRows []historyrepo.HistoryRow) []models.DeviceRealData {
 	out := make([]models.DeviceRealData, 0, len(queryRows))
 	for _, realValue := range queryRows {
 		rec := models.DeviceRealData{

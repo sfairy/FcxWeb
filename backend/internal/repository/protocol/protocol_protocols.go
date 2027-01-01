@@ -20,11 +20,11 @@ func ImportFinsModelData(muid string, finsDevicesDataModelList []*models.FinsDev
 		if modelValue == nil {
 			return errors.New("Fins: 导入点表含空点位")
 		}
-		if err := models.NormalizeAndValidateFinsModel(modelValue); err != nil {
+		if err := NormalizeAndValidateFinsModel(modelValue); err != nil {
 			return err
 		}
 		modelValue.Muid = muid
-		models.ProtoEnsureUUID(modelValue)
+		ProtoEnsureUUID(modelValue)
 	}
 	var old []string
 	return ensureDB().Transaction(func(tx *gorm.DB) error {
@@ -52,7 +52,7 @@ func ImportFinsModelData(muid string, finsDevicesDataModelList []*models.FinsDev
 
 // OpcuaModelAdd 新增 OPC UA 数据模型点位
 func OpcuaModelAdd(opcuaDevicesDataModel *models.OpcuaDevicesDataModel) error {
-	if err := models.OpcuaNormalize(opcuaDevicesDataModel); err != nil {
+	if err := OpcuaNormalize(opcuaDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(opcuaDevicesDataModel).Error
@@ -60,19 +60,19 @@ func OpcuaModelAdd(opcuaDevicesDataModel *models.OpcuaDevicesDataModel) error {
 
 // OpcuaModelDel 删除 OPC UA 点位
 func OpcuaModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.OpcuaDevicesDataModel](recordID)
+	result := ProtoRowDel[models.OpcuaDevicesDataModel](recordID)
 	return result
 }
 
 // OpcuaModelList 分页查询 OPC UA 点位
 func OpcuaModelList(page, size int, muid string) ([]*models.OpcuaDevicesDataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.OpcuaDevicesDataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.OpcuaDevicesDataModel](page, size, muid, "")
 	return items, total, err
 }
 
 // OpcuaModelUpdate 更新 OPC UA 数据模型点位
 func OpcuaModelUpdate(opcuaDevicesDataModel *models.OpcuaDevicesDataModel) error {
-	if err := models.OpcuaNormalize(opcuaDevicesDataModel); err != nil {
+	if err := OpcuaNormalize(opcuaDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(opcuaDevicesDataModel).Error
@@ -80,7 +80,7 @@ func OpcuaModelUpdate(opcuaDevicesDataModel *models.OpcuaDevicesDataModel) error
 
 // SimS7ModelAdd 新增 SimS7 数据模型点位
 func SimS7ModelAdd(simS7DataModel *models.SimS7DataModel) error {
-	if err := models.SimS7Normalize(simS7DataModel); err != nil {
+	if err := SimS7Normalize(simS7DataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(simS7DataModel).Error
@@ -92,7 +92,7 @@ func SimS7ModelDataAdd(simS7DataModelList []*models.SimS7DataModel) error {
 		return errors.New("SimS7: 数据模型无点位")
 	}
 	for _, modelValue := range simS7DataModelList {
-		if err := models.SimS7Normalize(modelValue); err != nil {
+		if err := SimS7Normalize(modelValue); err != nil {
 			return err
 		}
 		var count int64
@@ -111,34 +111,34 @@ func SimS7ModelDataAdd(simS7DataModelList []*models.SimS7DataModel) error {
 
 // SimS7ModelDataDel 删除 SimS7 点位
 func SimS7ModelDataDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.SimS7DataModel](recordID)
+	result := ProtoRowDel[models.SimS7DataModel](recordID)
 	return result
 }
 
 // SimS7ModelDataEdit 更新 SimS7 点位
 func SimS7ModelDataEdit(recordID interface{}, simS7DataModel *models.SimS7DataModel) error {
-	if err := models.SimS7Normalize(simS7DataModel); err != nil {
+	if err := SimS7Normalize(simS7DataModel); err != nil {
 		return err
 	}
-	err := models.ProtoRowEdit(recordID, simS7DataModel, models.CfgSimS7)
+	err := ProtoRowEdit(recordID, simS7DataModel, CfgSimS7)
 	return err
 }
 
 // SimS7ModelDataList 按设备模型 uuid 分页查询 SimS7 点位
 func SimS7ModelDataList(page, size int, muid string) ([]*models.SimS7DataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.SimS7DataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.SimS7DataModel](page, size, muid, "")
 	return items, total, err
 }
 
 // SimS7ModelList 分页查询 SimS7 点位
 func SimS7ModelList(page, size int, muid string) ([]*models.SimS7DataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.SimS7DataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.SimS7DataModel](page, size, muid, "")
 	return items, total, err
 }
 
 // SimS7ModelUpdate 更新 SimS7 数据模型点位
 func SimS7ModelUpdate(simS7DataModel *models.SimS7DataModel) error {
-	if err := models.SimS7Normalize(simS7DataModel); err != nil {
+	if err := SimS7Normalize(simS7DataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(simS7DataModel).Error
@@ -146,7 +146,7 @@ func SimS7ModelUpdate(simS7DataModel *models.SimS7DataModel) error {
 
 // SnmpModelAdd 新增 SNMP 数据模型点位
 func SnmpModelAdd(snmpDevicesDataModel *models.SnmpDevicesDataModel) error {
-	if err := models.SnmpNormalize(snmpDevicesDataModel); err != nil {
+	if err := SnmpNormalize(snmpDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Create(snmpDevicesDataModel).Error
@@ -154,14 +154,15 @@ func SnmpModelAdd(snmpDevicesDataModel *models.SnmpDevicesDataModel) error {
 
 // SnmpModelDel 删除 SNMP 点位
 func SnmpModelDel(recordID interface{}) error {
-	result := models.ProtoRowDel[models.SnmpDevicesDataModel](recordID)
+	result := ProtoRowDel[models.SnmpDevicesDataModel](recordID)
 	return result
 }
 
 // SnmpModelGet 按主键查询 SNMP 点位
 func SnmpModelGet(recordID interface{}) (*models.SnmpDevicesDataModel, error) {
-	result, err := models.FindSnmpDevicesDataModelByID(recordID)
-	return result, err
+	var snmpDevicesDataModel models.SnmpDevicesDataModel
+	err := ensureDB().Where("id = ?", recordID).First(&snmpDevicesDataModel).Error
+	return &snmpDevicesDataModel, err
 }
 
 // SnmpModelHistoryMibsGet 查询历史（devices_history_data_list 侧）引用过的 MIB 名称
@@ -170,13 +171,13 @@ func SnmpModelHistoryMibsGet(muid string) ([]string, error) {
 	err := ensureDB().Model(&models.SnmpDevicesDataModel{}).
 		Where("muid = ? AND oid_type <> ''", muid).
 		Distinct().Pluck("oid_type", &names).Error
-	models.SortStrings(names)
+	SortStrings(names)
 	return names, err
 }
 
 // SnmpModelList 分页查询 SNMP 点位
 func SnmpModelList(page, size int, muid string) ([]*models.SnmpDevicesDataModel, int64, error) {
-	items, total, err := models.ProtoMuidList[models.SnmpDevicesDataModel](page, size, muid, "")
+	items, total, err := ProtoMuidList[models.SnmpDevicesDataModel](page, size, muid, "")
 	return items, total, err
 }
 
@@ -187,7 +188,7 @@ func SnmpModelMibSave(snmpDevicesDataModelList []*models.SnmpDevicesDataModel) e
 	}
 	muid, mib := "", ""
 	for _, mibValue := range snmpDevicesDataModelList {
-		if err := models.SnmpNormalize(mibValue); err != nil {
+		if err := SnmpNormalize(mibValue); err != nil {
 			return err
 		}
 		if mibValue.OidType == "" {
@@ -241,7 +242,7 @@ func SnmpModelMibsDel(muid, mibName string) error {
 
 // SnmpModelUpdate 更新 SNMP 数据模型点位
 func SnmpModelUpdate(snmpDevicesDataModel *models.SnmpDevicesDataModel) error {
-	if err := models.SnmpNormalize(snmpDevicesDataModel); err != nil {
+	if err := SnmpNormalize(snmpDevicesDataModel); err != nil {
 		return err
 	}
 	return ensureDB().Save(snmpDevicesDataModel).Error

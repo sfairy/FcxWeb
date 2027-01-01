@@ -35,5 +35,11 @@ func GetConnectOutList(page, size int, projectUuid string) ([]*models.OutConnect
 	if projectUuid != "" {
 		filters["project_uuid"] = projectUuid
 	}
-	return models.ListOutConnectList(page, size, filters)
+	var outConnectListList []*models.OutConnectList
+	var total int64
+	tx := applyFilters(ensureDB().Model(&models.OutConnectList{}), filters)
+	if err := listPage(tx, page, size, &outConnectListList, &total); err != nil {
+		return nil, 0, err
+	}
+	return outConnectListList, total, nil
 }
