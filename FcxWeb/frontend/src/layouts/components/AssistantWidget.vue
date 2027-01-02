@@ -1,54 +1,99 @@
 <template>
-  <div class="fcxweb-assistant">
-    <transition name="fcxweb-assistant-pop">
-      <div v-show="open" class="fcxweb-assistant__panel">
-        <div class="fcxweb-assistant__header">
-          <span class="fcxweb-assistant__title">智能助手</span>
-          <a-button type="text" size="small" @click="open = false">
-            <AppIcon name="close" />
-          </a-button>
-        </div>
-        <div class="fcxweb-assistant__body">
-          <div class="fcxweb-assistant__suggestions">
-            <button
-              v-for="question in suggestions"
-              :key="question"
-              type="button"
-              class="fcxweb-assistant__suggestion"
-              @click="draft = question"
-            >
-              {{ question }}
+  <div class="ai-help-assistant-host">
+    <div class="ai-help-assistant">
+      <div v-show="open" class="assistant-panel" :style="{ width: panelWidth + 'px', height: panelHeight + 'px' }">
+        <div class="resize-handle handle-top"></div>
+        <div class="resize-handle handle-left"></div>
+        <div class="resize-handle handle-corner"></div>
+        <header class="panel-header">
+          <span class="fab-icon header-logo" style="width: 30px; height: 30px">
+            <AppIcon name="robot" />
+          </span>
+          <div class="header-meta">
+            <span class="header-title">智能帮助</span>
+            <span class="header-sub"><i class="sub-dot"></i> AI 助手 · 平台知识库</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" title="清空对话" class="icon-btn" @click="clearMessages">
+              <AppIcon name="delete" />
+            </button>
+            <button type="button" title="收起智能帮助" class="icon-btn" @click="open = false">
+              <AppIcon name="close" />
             </button>
           </div>
-          <textarea class="u-display-none" />
-          <div v-for="(item, index) in messages" :key="index" class="fcxweb-assistant__message" :class="item.role">
-            {{ item.content }}
+        </header>
+        <div class="ai-help-chat">
+          <div ref="listRef" class="msg-list">
+            <div v-if="messages.length <= 1 && !messages[0]?.user" class="welcome">
+              <span class="fab-icon welcome-logo" style="width: 56px; height: 56px">
+                <AppIcon name="robot" />
+              </span>
+              <p class="welcome-title">你好，我是智能助手</p>
+              <p class="welcome-desc">
+                可以帮你解答平台功能的位置、配置步骤和常见问题排查，也能查询、分析并导出设备数据。
+              </p>
+              <div class="quick-block">
+                <span class="quick-label">试试这样问</span>
+                <button
+                  v-for="question in suggestions"
+                  :key="question"
+                  type="button"
+                  class="quick-item"
+                  @click="sendQuestion(question)"
+                >
+                  <span class="quick-text">{{ question }}</span>
+                  <AppIcon class="quick-arrow" name="right" />
+                </button>
+              </div>
+              <p class="welcome-hint">
+                <AppIcon name="picture" />
+                <span>也可以直接粘贴界面截图，问我这个页面怎么配置</span>
+              </p>
+            </div>
+            <div v-else>
+              <div
+                v-for="(item, index) in messages"
+                :key="index"
+                class="msg-row"
+                :class="item.role"
+              >
+                <div class="msg-avatar"><AppIcon :name="item.role === 'user' ? 'user' : 'robot'" /></div>
+                <div class="msg-bubble">
+                  <div class="msg-text">{{ item.content }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="input-area">
+            <div class="composer">
+              <textarea
+                v-model="draft"
+                class="composer-input ant-input"
+                placeholder="输入问题，Enter 发送，可直接粘贴截图"
+                @keydown="onKeydown"
+              />
+              <div class="composer-bar">
+                <span class="composer-tip">Shift + Enter 换行</span>
+                <button type="button" :disabled="!draft.trim()" class="composer-send" @click="send">
+                  <span>发送</span>
+                  <AppIcon name="arrow-right" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="fcxweb-assistant__input">
-          <a-textarea
-            v-model:value="draft"
-            placeholder="输入问题，Enter 发送，可直接粘贴截图"
-            :auto-size="{ minRows: 1, maxRows: 3 }"
-            @pressEnter="send"
-          />
-          <input class="u-display-none" type="file" accept="image/*" />
-          <a-button type="primary" size="small" @click="send"><span>发送</span></a-button>
-        </div>
       </div>
-    </transition>
-
-    <div class="fcxweb-assistant__bubble">
-      <span class="fcxweb-assistant__tip">你好，我是智能助手</span>
-      <div class="fcxweb-assistant__trigger" @click="open = !open">
-        <AppIcon name="robot" />
+      <div title="智能帮助" class="assistant-fab" :class="{ 'is-open': open }" @click="open = !open">
+        <span class="fab-icon" style="width: 48px; height: 48px">
+          <AppIcon name="robot" />
+        </span>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { nextTick, ref } from "vue";
 import AppIcon from "@/components/base/AppIcon.vue";
 
 defineOptions({ name: "AssistantWidget" });
@@ -56,10 +101,14 @@ defineOptions({ name: "AssistantWidget" });
 interface ChatMessage {
   role: "assistant" | "user";
   content: string;
+  user?: boolean;
 }
 
 const open = ref(false);
 const draft = ref("");
+const panelWidth = ref(400);
+const panelHeight = ref(507);
+const listRef = ref<HTMLElement | null>(null);
 const suggestions = [
   "怎么新增一台 Modbus 设备？",
   "报表设计器怎么用 SQL 查询？",
@@ -70,127 +119,33 @@ const messages = ref<ChatMessage[]>([
   { role: "assistant", content: "你好，我是智能助手" }
 ]);
 
+function clearMessages() {
+  messages.value = [{ role: "assistant", content: "你好，我是智能助手" }];
+}
+
+function sendQuestion(question: string) {
+  draft.value = question;
+  send();
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    send();
+  }
+}
+
+async function scrollBottom() {
+  await nextTick();
+  if (listRef.value) listRef.value.scrollTop = listRef.value.scrollHeight;
+}
+
 function send() {
   const text = draft.value.trim();
   if (!text) return;
-  messages.value.push({ role: "user", content: text });
+  messages.value.push({ role: "user", content: text, user: true });
   messages.value.push({ role: "assistant", content: "已收到您的问题，正在为您处理。" });
   draft.value = "";
+  scrollBottom();
 }
 </script>
-
-<style lang="scss">
-.fcxweb-assistant {
-  position: fixed;
-  right: 24px;
-  bottom: 56px;
-  z-index: 999;
-
-  &__bubble {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  &__tip {
-    background: #fff;
-    border-radius: 16px;
-    padding: 6px 12px;
-    font-size: 12px;
-    color: #333;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    white-space: nowrap;
-  }
-
-  &__trigger {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #1890ff;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    cursor: pointer;
-    box-shadow: 0 2px 10px rgba(24, 144, 255, 0.45);
-  }
-
-  &__panel {
-    position: absolute;
-    right: 0;
-    bottom: 56px;
-    width: 320px;
-    height: 420px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #1890ff;
-    color: #fff;
-  }
-
-  &__title {
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  &__body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-    background: #f5f7fa;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  &__message {
-    max-width: 85%;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    line-height: 1.5;
-    word-break: break-word;
-
-    &.assistant {
-      background: #fff;
-      color: #333;
-      align-self: flex-start;
-    }
-
-    &.user {
-      background: #1890ff;
-      color: #fff;
-      align-self: flex-end;
-    }
-  }
-
-  &__input {
-    display: flex;
-    gap: 6px;
-    padding: 8px;
-    border-top: 1px solid #f0f0f0;
-    background: #fff;
-  }
-}
-
-.fcxweb-assistant-pop-enter-active,
-.fcxweb-assistant-pop-leave-active {
-  transition: opacity 0.2s, transform 0.2s;
-}
-.fcxweb-assistant-pop-enter-from,
-.fcxweb-assistant-pop-leave-to {
-  opacity: 0;
-  transform: translateY(8px);
-}
-</style>

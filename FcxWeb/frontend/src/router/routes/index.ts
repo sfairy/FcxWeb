@@ -27,7 +27,7 @@ export const routes: RouteRecordRaw[] = [
   {
     path: "/",
     component: BasicLayout,
-    redirect: "/dashboard",
+    redirect: "/project",
     children: [
       ...opsChildren,
       ...deviceChildren,

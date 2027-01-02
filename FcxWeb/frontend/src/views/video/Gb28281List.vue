@@ -151,12 +151,4 @@ onMounted(loadVideoList);
 onUnmounted(closePlayer);
 </script>
 
-<style>
-.gb28281-list-page .ant-card-body {
-  min-height: 360px;
-}
-.gb28281-player {
-  min-height: 420px;
-  background: #000;
-}
-</style>
+<style src="@/styles/views/video/Gb28281List.css"></style>

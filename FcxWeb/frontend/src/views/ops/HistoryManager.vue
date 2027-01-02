@@ -170,103 +170,102 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const messageShowLoad = __ref(undefined);
-const DbType = __ref(undefined);
-const OnceWriteHistoryCounts = __ref(undefined);
-const PartitionType = __ref(undefined);
-const td = __ref(undefined);
-const ChickHouse = __ref(undefined);
-const Influxdb = __ref(undefined);
-const pg = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const messageShowLoad = ref(undefined);
+const DbType = ref(undefined);
+const OnceWriteHistoryCounts = ref(undefined);
+const PartitionType = ref(undefined);
+const td = ref(undefined);
+const ChickHouse = ref(undefined);
+const Influxdb = ref(undefined);
+const pg = ref(undefined);
 function chargeDb(fieldValue) {
-  __state.DbType = fieldValue;
+  state.DbType = fieldValue;
 }
 function GetDbConfig() {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   systemApi.getSystemHistoryConfig({}).then(function (response?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    componentInstance.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
-    componentInstance.DbType = response.data.result.HistoryRecordDbType;
-    componentInstance.PartitionType = response.data.result.PartitionType;
-    componentInstance.td.TDengineHost = response.data.result.TDengineHost;
-    componentInstance.td.TDenginePassWord = response.data.result.TDenginePassWord;
-    componentInstance.td.TDengineUserName = response.data.result.TDengineUserName;
-    componentInstance.td.TDenginePort = response.data.result.TDenginePort;
-    componentInstance.ChickHouse.ChickHousePort = response.data.result.ChickHousePort;
-    componentInstance.ChickHouse.ChickHouseHost = response.data.result.ChickHouseHost;
-    componentInstance.ChickHouse.ChickHouseUserName = response.data.result.ChickHouseUserName;
-    componentInstance.ChickHouse.ChickHousePassWord = response.data.result.ChickHousePassWord;
-    componentInstance.ChickHouse.ChickHouseDataBase = response.data.result.ChickHouseDataBase;
-    componentInstance.ChickHouse.ChickHouseConnectTimeout = response.data.result.ChickHouseConnectTimeout;
-    componentInstance.ChickHouse.ChickHouseReadTimeout = response.data.result.ChickHouseReadTimeout;
-    componentInstance.Influxdb.InfluxdbUrl = response.data.result.InfluxdbUrl;
-    componentInstance.Influxdb.InfluxdbVersion = response.data.result.InfluxdbVersion || "2";
-    componentInstance.Influxdb.InfluxdbToken = response.data.result.InfluxdbToken;
-    componentInstance.Influxdb.InfluxdbOrg = response.data.result.InfluxdbOrg;
-    componentInstance.Influxdb.InfluxdbBucket = response.data.result.InfluxdbBucket;
-    componentInstance.pg.PGHost = response.data.result.PGHost;
-    componentInstance.pg.PGPort = response.data.result.PGPort;
-    componentInstance.pg.PGDbName = response.data.result.PGDbName;
-    componentInstance.pg.PGUser = response.data.result.PGUser;
-    componentInstance.pg.PGPassWord = response.data.result.PGPassWord;
+    state.messageShowLoad = false;
+    state.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
+    state.DbType = response.data.result.HistoryRecordDbType;
+    state.PartitionType = response.data.result.PartitionType;
+    state.td.TDengineHost = response.data.result.TDengineHost;
+    state.td.TDenginePassWord = response.data.result.TDenginePassWord;
+    state.td.TDengineUserName = response.data.result.TDengineUserName;
+    state.td.TDenginePort = response.data.result.TDenginePort;
+    state.ChickHouse.ChickHousePort = response.data.result.ChickHousePort;
+    state.ChickHouse.ChickHouseHost = response.data.result.ChickHouseHost;
+    state.ChickHouse.ChickHouseUserName = response.data.result.ChickHouseUserName;
+    state.ChickHouse.ChickHousePassWord = response.data.result.ChickHousePassWord;
+    state.ChickHouse.ChickHouseDataBase = response.data.result.ChickHouseDataBase;
+    state.ChickHouse.ChickHouseConnectTimeout = response.data.result.ChickHouseConnectTimeout;
+    state.ChickHouse.ChickHouseReadTimeout = response.data.result.ChickHouseReadTimeout;
+    state.Influxdb.InfluxdbUrl = response.data.result.InfluxdbUrl;
+    state.Influxdb.InfluxdbVersion = response.data.result.InfluxdbVersion || "2";
+    state.Influxdb.InfluxdbToken = response.data.result.InfluxdbToken;
+    state.Influxdb.InfluxdbOrg = response.data.result.InfluxdbOrg;
+    state.Influxdb.InfluxdbBucket = response.data.result.InfluxdbBucket;
+    state.pg.PGHost = response.data.result.PGHost;
+    state.pg.PGPort = response.data.result.PGPort;
+    state.pg.PGDbName = response.data.result.PGDbName;
+    state.pg.PGUser = response.data.result.PGUser;
+    state.pg.PGPassWord = response.data.result.PGPassWord;
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function SetDbConfig() {
-  var componentInstance = __state,
-    historyRecordDbTypeRecord: Record<string, DynamicValue> = {
-      HistoryRecordDbType: componentInstance.DbType,
-      PartitionType: componentInstance.PartitionType,
-      OnceWriteHistoryCounts: componentInstance.OnceWriteHistoryCounts,
-      TDengineHost: componentInstance.td.TDengineHost,
-      TDenginePassWord: componentInstance.td.TDenginePassWord,
-      TDenginePort: componentInstance.td.TDenginePort,
-      TDengineUserName: componentInstance.td.TDengineUserName,
-      ChickHousePort: componentInstance.ChickHouse.ChickHousePort,
-      ChickHouseHost: componentInstance.ChickHouse.ChickHouseHost,
-      ChickHouseUserName: componentInstance.ChickHouse.ChickHouseUserName,
-      ChickHousePassWord: componentInstance.ChickHouse.ChickHousePassWord,
-      ChickHouseDataBase: componentInstance.ChickHouse.ChickHouseDataBase,
-      ChickHouseConnectTimeout: componentInstance.ChickHouse.ChickHouseConnectTimeout,
-      ChickHouseReadTimeout: componentInstance.ChickHouse.ChickHouseReadTimeout,
-      InfluxdbUrl: componentInstance.Influxdb.InfluxdbUrl,
-      InfluxdbVersion: componentInstance.Influxdb.InfluxdbVersion,
-      InfluxdbToken: componentInstance.Influxdb.InfluxdbToken,
-      InfluxdbOrg: componentInstance.Influxdb.InfluxdbOrg,
-      InfluxdbBucket: componentInstance.Influxdb.InfluxdbBucket,
-      PGHost: componentInstance.pg.PGHost,
-      PGPort: componentInstance.pg.PGPort,
-      PGDbName: componentInstance.pg.PGDbName,
-      PGUser: componentInstance.pg.PGUser,
-      PGPassWord: componentInstance.pg.PGPassWord
+    var historyRecordDbTypeRecord: Record<string, DynamicValue> = {
+      HistoryRecordDbType: state.DbType,
+      PartitionType: state.PartitionType,
+      OnceWriteHistoryCounts: state.OnceWriteHistoryCounts,
+      TDengineHost: state.td.TDengineHost,
+      TDenginePassWord: state.td.TDenginePassWord,
+      TDenginePort: state.td.TDenginePort,
+      TDengineUserName: state.td.TDengineUserName,
+      ChickHousePort: state.ChickHouse.ChickHousePort,
+      ChickHouseHost: state.ChickHouse.ChickHouseHost,
+      ChickHouseUserName: state.ChickHouse.ChickHouseUserName,
+      ChickHousePassWord: state.ChickHouse.ChickHousePassWord,
+      ChickHouseDataBase: state.ChickHouse.ChickHouseDataBase,
+      ChickHouseConnectTimeout: state.ChickHouse.ChickHouseConnectTimeout,
+      ChickHouseReadTimeout: state.ChickHouse.ChickHouseReadTimeout,
+      InfluxdbUrl: state.Influxdb.InfluxdbUrl,
+      InfluxdbVersion: state.Influxdb.InfluxdbVersion,
+      InfluxdbToken: state.Influxdb.InfluxdbToken,
+      InfluxdbOrg: state.Influxdb.InfluxdbOrg,
+      InfluxdbBucket: state.Influxdb.InfluxdbBucket,
+      PGHost: state.pg.PGHost,
+      PGPort: state.pg.PGPort,
+      PGDbName: state.pg.PGDbName,
+      PGUser: state.pg.PGUser,
+      PGPassWord: state.pg.PGPassWord
     };
-  __state.Configuring = true;
+  state.Configuring = true;
   systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (response) {
-    response.data.code == 0 ? __message.success(componentInstance.$t("DbBack.ConfigureSuccess")) : -3 == response.data.code ? __message.error(componentInstance.$t("DbBack.DbConnectError")) : __message.error(componentInstance.$t("DbBack.ConfigureFailed"));
+    isSuccessCode(response.data.code) ? message.success(state.$t("DbBack.ConfigureSuccess")) : -3 == response.data.code ? message.error(state.$t("DbBack.DbConnectError")) : message.error(state.$t("DbBack.ConfigureFailed"));
   }).finally(function () {
-    componentInstance.Configuring = false;
+    state.Configuring = false;
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get DbType() {return DbType.value;},
@@ -288,8 +287,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GetDbConfig: GetDbConfig,
   SetDbConfig: SetDbConfig
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 DbType.value = "1";
@@ -324,8 +323,8 @@ pg.value = {
   PGUser: "",
   PGPassWord: ""
 };
-__onMounted(function () {
-  __state.GetDbConfig();
+onMounted(function () {
+  state.GetDbConfig();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/HistoryManager.css"></style>

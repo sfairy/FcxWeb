@@ -24,9 +24,9 @@ export function initialiseParameters(this: DynamicValue) {
   this.parameters = resultRecord;
 }
 export function parameterizedQuery(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return Object.keys(this.parameters || {}).reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
-    var currentItemValue: DynamicValue = componentInstance.parameters[currentItem];
+  const ctx: DynamicValue = this;
+return Object.keys(this.parameters || {}).reduce(function (this: DynamicValue, accumulator?: DynamicValue, currentItem?: DynamicValue) {
+    var currentItemValue: DynamicValue = ctx.parameters[currentItem];
     return null == currentItemValue || "" === currentItemValue ? accumulator : mergeRecords(mergeRecords({}, accumulator), {}, copyProperties({}, currentItem, currentItemValue));
   }, mergeRecords({}, this.query));
 }
@@ -44,26 +44,26 @@ export function cancelQueryDialog(this: DynamicValue) {
   this.showQueryModal = false;
 }
 export function applyQueryDialog(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return fieldValue = componentInstance.queryDialogSnapshot, loopCursor.next = 3, componentInstance.loadData();
+          return fieldValue = ctx.queryDialogSnapshot, loopCursor.next = 3, ctx.loadData();
         case 3:
           if (loopCursor.t0 = loopCursor.sent, !loopCursor.t0) {
             loopCursor.next = 6;
             break;
           }
-          loopCursor.t0 = componentInstance.queryDialogSnapshot === fieldValue;
+          loopCursor.t0 = ctx.queryDialogSnapshot === fieldValue;
         case 6:
           if (!loopCursor.t0) {
             loopCursor.next = 9;
             break;
           }
-          componentInstance.queryDialogSnapshot = null;
-          componentInstance.showQueryModal = false;
+          ctx.queryDialogSnapshot = null;
+          ctx.showQueryModal = false;
         case 9:
         case "end":
           return loopCursor.stop();

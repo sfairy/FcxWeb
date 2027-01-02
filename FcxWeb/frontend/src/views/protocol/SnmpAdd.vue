@@ -128,38 +128,38 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "BasicForm" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const error = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const configurationModel = __ref(undefined);
-const displayPageList = __ref(undefined);
-const version = __ref(undefined);
-const securityLevel = __ref(undefined);
-const fieldValue = __ref(undefined);
-const desc = __computed(function () {
-  return __state.$t("pageDesc");
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const error = ref(undefined);
+const messageShowLoad = ref(undefined);
+const configurationModel = ref(undefined);
+const displayPageList = ref(undefined);
+const version = ref(undefined);
+const securityLevel = ref(undefined);
+const fieldValue = ref(undefined);
+const desc = computed(function () {
+  return state.$t("pageDesc");
 });
 function getConfigurationModel() {
-  __state.configurationModel = [];
-  var componentInstance = __state;
+  state.configurationModel = [];
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response?: DynamicValue) {
@@ -169,7 +169,7 @@ function getConfigurationModel() {
         resultRecord.name = response.data.list[numericValue].name;
         resultRecord.description = response.data.list[numericValue].description;
         resultRecord.uuid = response.data.list[numericValue].displayUid;
-        componentInstance.configurationModel.push(resultRecord);
+        state.configurationModel.push(resultRecord);
         resultRecord = {};
       }
     }
@@ -178,10 +178,9 @@ function getConfigurationModel() {
 function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
-    },
-    componentInstance = __state;
+    };
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
-    if (componentInstance.displayPageList = [], response.data.code == 0) {
+    if (state.displayPageList = [], isSuccessCode(response.data.code)) {
       var layerValue = response.data.layer;
       if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
         var resultRecord = {};
@@ -189,53 +188,52 @@ function GetDisplayPage(itemValue) {
         resultRecord.value = layerValue[numericValue].PageId;
         resultRecord.pageType = layerValue[numericValue].PageType;
         resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-        componentInstance.displayPageList.push(resultRecord);
+        state.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function onSubmit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (fieldValue) {
+  state.form.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.messageShowLoad = true;
+      state.messageShowLoad = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstance.form.getFieldValue("name"),
-        dec: componentInstance.form.getFieldValue("dec"),
-        configUid: componentInstance.form.getFieldValue("configurationModel"),
-        PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
+        name: state.form.getFieldValue("name"),
+        dec: state.form.getFieldValue("dec"),
+        configUid: state.form.getFieldValue("configurationModel"),
+        PageUUID: state.form.getFieldValue("configurationPageUUID"),
         type: 1,
-        port: parseInt(componentInstance.form.getFieldValue("port")),
-        version: parseInt(componentInstance.form.getFieldValue("version")),
-        writecomm: componentInstance.form.getFieldValue("writecomm"),
-        readcomm: componentInstance.form.getFieldValue("readcomm"),
-        gatherNumber: parseInt(componentInstance.form.getFieldValue("gatherNumber")),
-        snmpUserName: componentInstance.form.getFieldValue("snmpUserName"),
-        snmpSecurityLevel: parseInt(componentInstance.form.getFieldValue("snmpSecurityLevel")),
-        snmpAuthAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpAuthAlgorithm")),
-        snmpUserPassword: componentInstance.form.getFieldValue("snmpUserPassword"),
-        snmpPrivacyAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpPrivacyAlgorithm")),
-        snmpPrivacyPassword: componentInstance.form.getFieldValue("snmpPrivacyPassword")
+        port: parseInt(state.form.getFieldValue("port")),
+        version: parseInt(state.form.getFieldValue("version")),
+        writecomm: state.form.getFieldValue("writecomm"),
+        readcomm: state.form.getFieldValue("readcomm"),
+        gatherNumber: parseInt(state.form.getFieldValue("gatherNumber")),
+        snmpUserName: state.form.getFieldValue("snmpUserName"),
+        snmpSecurityLevel: parseInt(state.form.getFieldValue("snmpSecurityLevel")),
+        snmpAuthAlgorithm: parseInt(state.form.getFieldValue("snmpAuthAlgorithm")),
+        snmpUserPassword: state.form.getFieldValue("snmpUserPassword"),
+        snmpPrivacyAlgorithm: parseInt(state.form.getFieldValue("snmpPrivacyAlgorithm")),
+        snmpPrivacyPassword: state.form.getFieldValue("snmpPrivacyPassword")
       };
-      snmpApi.snmpmodeladd(entityRecord).then(componentInstance.afterLogin);
+      snmpApi.snmpmodeladd(entityRecord).then(state.afterLogin);
     }
   });
 }
 function onBlackCLK() {
-  __state.$router.push("/DeviceModel/SnmpModel");
+  state.$router.push("/DeviceModel/SnmpModel");
 }
 function afterLogin(response) {
-  __state.messageShowLoad = false;
-  response.data.code == 2002 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SnmpModel")) : response.data.code == 2001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  state.messageShowLoad = false;
+  response.data.code == 2002 ? (message.success(state.$t("dataModel.modelAddSuccess"), 3), state.$router.push("/DeviceModel/SnmpModel")) : response.data.code == 2001 ? message.error(state.$t("dataModel.modelNameRepeat"), 3) : message.error(state.$t("dataModel.modelAddFailed"), 3);
 }
 function handleSelectChange(fieldValue) {
-  __state.version = parseInt(fieldValue);
+  state.version = parseInt(fieldValue);
 }
 function securityLevelSelectChange(entryValue) {
-  __state.securityLevel = parseInt(entryValue);
+  state.securityLevel = parseInt(entryValue);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -260,8 +258,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   handleSelectChange: handleSelectChange,
   securityLevelSelectChange: securityLevelSelectChange
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 messageShowLoad.value = false;
@@ -270,8 +268,8 @@ displayPageList.value = [];
 version.value = 1;
 securityLevel.value = 1;
 fieldValue.value = 1;
-__onMounted(function () {
-  __state.getConfigurationModel();
+onMounted(function () {
+  state.getConfigurationModel();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/SnmpAdd.css"></style>

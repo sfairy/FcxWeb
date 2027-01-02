@@ -158,14 +158,15 @@
                                                             {{ $t('readData.Reset') }}</a-button>
                                                           </div>
                                                         </template>
-                                                        <template #filterIcon="slotScope">
-                                                          <AppIcon :class="{'is-active-color':slotScope}" name="search">
+                                                        <template #filterIcon="filtered">
+                                                          <AppIcon :class="{'is-active-color':filtered}" name="search">
                                                           </AppIcon>
                                                         </template>
-                                                        <template #customRender="slotScope, slotData, slotPosition, slotMeta">
-                                                          <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                                                        <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;customRender&quot;) || column.key === &quot;customRender&quot; || column.dataIndex === &quot;customRender&quot; || column.slotName === &quot;customRender&quot;">
+                                                          <template v-if="searchText&amp;&amp;searchedColumn===column.dataIndex">
                                                             <span>
-                                                              <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                                                              <template v-for="(item, index) in text.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                                                                 <template v-if="item.toLowerCase()===searchText.toLowerCase()">
                                                                   <mark class="highlight" :key="index">
                                                                     {{ item }}</mark>
@@ -176,18 +177,20 @@
                                                                 </span>
                                                               </template>
                                                               <template v-else>
-                                                                {{ slotScope }}</template>
-                                                              </template>
-                                                              <template #action="slotScope, slotData">
+                                                                {{ text }}</template>
+                                                                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                                                 <div class="editable-row-operations">
                                                                   <span>
-                                                                    <a @click="edit(slotData)">
+                                                                    <a @click="edit(record)">
                                                                       <AppIcon name="edit">
                                                                       </AppIcon>
                                                                       {{ $t('dataModel.edit') }}</a>
                                                                     </span>
                                                                   </div>
-                                                                </template>
+                                                                          </template>
+                                                        </template>
+                                                              
                                                               </a-table>
                                                               <a-drawer :title="$t('dataModel.EditDataModel')" :width="720" :open="editVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
                                                                 <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
@@ -376,13 +379,13 @@
 
 <script setup lang="ts">
 import { useProtocolSnmpDetailLogic } from "@/features/protocol/snmp/SnmpDetailLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as snmpApi from "@/api/services/SnmpApi";
@@ -392,7 +395,7 @@ import * as displayModelApi from "@/api/services/DisplayModelApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "SnmpModelImport" });
 const __emitDecl = defineEmits([]);
-const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, __form_ref_EditForm, form, EditForm, pagination, DataRecordType, configurationModel, displayPageList, searchText, searchInput, searchedColumn, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, editVisible, error, editingKey, importUrl, importXML, defaultTabKey, messageShowLoad, version, columns, dataSource, selectedRows, value, desc, refreshRouteData, beforeUpload, getConfigurationModel, GetDisplayPage, handleSearch, handleReset, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, onClose, getAllMibs, handleChange, selectChange, edit, save, saveMibData, mibImport, mibImportxml, getSingleModelDetail, onSubmit, afterLogin, onBlackCLK, handleSelectChange, deleteRecord, alarmCharge, recordCharge, backToList, chargeDataRecordType, __refsList, __refs, __i18nProxy, __state} = useProtocolSnmpDetailLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, __form_ref_EditForm, form, EditForm, pagination, DataRecordType, configurationModel, displayPageList, searchText, searchInput, searchedColumn, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, editVisible, error, editingKey, importUrl, importXML, defaultTabKey, messageShowLoad, version, columns, dataSource, selectedRows, value, desc, refreshRouteData, beforeUpload, getConfigurationModel, GetDisplayPage, handleSearch, handleReset, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, onClose, getAllMibs, handleChange, selectChange, edit, save, saveMibData, mibImport, mibImportxml, getSingleModelDetail, onSubmit, afterLogin, onBlackCLK, handleSelectChange, deleteRecord, alarmCharge, recordCharge, backToList, chargeDataRecordType, refsList, refs, __i18nProxy, state} = useProtocolSnmpDetailLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/protocol/SnmpDetail.css"></style>

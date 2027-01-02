@@ -12,13 +12,4 @@ defineProps<{
 }>();
 </script>
 
-<style>
-.icon-font {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.125em;
-  fill: currentColor;
-  overflow: hidden;
-}
-</style>
+<style src="@/styles/components/iconfont.css"></style>

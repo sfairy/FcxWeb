@@ -6,15 +6,16 @@ import * as flowApi from "@/api/services/FlowApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import * as scriptApi from "@/api/services/ScriptApi";
 import * as monitorApi from "@/api/services/MonitorApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
+import { isSuccessCode } from "@/utils/response";
 export function loadDevices(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
+          return ctx.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
         case 4:
           fieldValue = prevValue.sent;
           fieldValue2 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue;
@@ -31,16 +32,16 @@ export function loadDevices(this: DynamicValue) {
               }
             });
           })(fieldValue3);
-          componentInstance.devices = fieldValue4;
-          componentInstance.devicesLoaded = true;
+          ctx.devices = fieldValue4;
+          ctx.devicesLoaded = true;
           prevValue.next = 17;
           break;
         case 14:
           prevValue.prev = 14;
           prevValue.t0 = prevValue.catch(1);
-          __message.error("读取设备清单失败：" + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0));
+          message.error("读取设备清单失败：" + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0));
         case 17:
-          return prevValue.prev = 17, componentInstance.devicesLoading = false, prevValue.finish(17);
+          return prevValue.prev = 17, ctx.devicesLoading = false, prevValue.finish(17);
         case 20:
         case "end":
           return prevValue.stop();
@@ -49,19 +50,19 @@ export function loadDevices(this: DynamicValue) {
   }))();
 }
 export function loadDataPoints(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.pointOptions = [], componentInstance.selectedPoints = [], componentInstance.selectedDevices.length) {
+          if (ctx.pointOptions = [], ctx.selectedPoints = [], ctx.selectedDevices.length) {
             loopCursor.next = 4;
             break;
           }
           return loopCursor.abrupt("return");
         case 4:
-          componentInstance.pointsLoading = true;
+          ctx.pointsLoading = true;
           loopCursor.prev = 5;
           fieldValue = [];
           fieldValue2 = getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
@@ -69,7 +70,7 @@ export function loadDataPoints(this: DynamicValue) {
             return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
               for (;;) switch (loopCursor.prev = loopCursor.next) {
                 case 0:
-                  return fieldValue = componentInstance.selectedDevices[fieldValue3], fieldValue2 = (componentInstance.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
+                  return fieldValue = ctx.selectedDevices[fieldValue3], fieldValue2 = (ctx.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
                     return entryItem.value === fieldValue;
                   })[0] || {}).label || "", loopCursor.next = 4, monitorApi.getDeviceModelDataList({
                     SelectDevice: [fieldValue],
@@ -101,7 +102,7 @@ export function loadDataPoints(this: DynamicValue) {
           });
           fieldValue3 = 0;
         case 9:
-          if (!(fieldValue3 < componentInstance.selectedDevices.length)) {
+          if (!(fieldValue3 < ctx.selectedDevices.length)) {
             loopCursor.next = 14;
             break;
           }
@@ -111,16 +112,16 @@ export function loadDataPoints(this: DynamicValue) {
           loopCursor.next = 9;
           break;
         case 14:
-          componentInstance.pointOptions = fieldValue;
-          fieldValue.length || __message.warning("所选设备没有开启「记录」的数据点，无法做历史分析");
+          ctx.pointOptions = fieldValue;
+          fieldValue.length || message.warning("所选设备没有开启「记录」的数据点，无法做历史分析");
           loopCursor.next = 21;
           break;
         case 18:
           loopCursor.prev = 18;
           loopCursor.t1 = loopCursor.catch(5);
-          __message.error("读取数据点失败：" + (loopCursor.t1 && loopCursor.t1.message ? loopCursor.t1.message : loopCursor.t1));
+          message.error("读取数据点失败：" + (loopCursor.t1 && loopCursor.t1.message ? loopCursor.t1.message : loopCursor.t1));
         case 21:
-          return loopCursor.prev = 21, componentInstance.pointsLoading = false, loopCursor.finish(21);
+          return loopCursor.prev = 21, ctx.pointsLoading = false, loopCursor.finish(21);
         case 24:
         case "end":
           return loopCursor.stop();
@@ -136,7 +137,7 @@ export function fetchDataSources(this: DynamicValue) {
         case 0:
           return loopCursor.prev = 0, loopCursor.next = 3, aiApi.aiScriptDataSources();
         case 3:
-          if (fieldValue = loopCursor.sent, !(fieldValue2 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue) || fieldValue2.code !== 0 || !Array.isArray(fieldValue2.result)) {
+          if (fieldValue = loopCursor.sent, !(fieldValue2 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue) || !isSuccessCode(fieldValue2.code) || !Array.isArray(fieldValue2.result)) {
             loopCursor.next = 7;
             break;
           }
@@ -157,8 +158,8 @@ export function fetchDataSources(this: DynamicValue) {
   }))();
 }
 export function fetchFlowContext(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
@@ -166,7 +167,7 @@ export function fetchFlowContext(this: DynamicValue) {
           return fieldValue = {
             components: [],
             dataSources: []
-          }, loopCursor.next = 3, Promise.allSettled([flowApi.flowComponents(), componentInstance.fetchDataSources()]);
+          }, loopCursor.next = 3, Promise.allSettled([flowApi.flowComponents(), ctx.fetchDataSources()]);
         case 3:
           return "fulfilled" === (fieldValue2 = loopCursor.sent)[0].status && (fieldValue3 = fieldValue2[0].value, fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3, fieldValue5 = fieldValue4 && Array.isArray(fieldValue4.data) ? fieldValue4.data : [], fieldValue.components = fieldValue5.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             var entityRecord: DynamicValue = {
@@ -180,7 +181,7 @@ export function fetchFlowContext(this: DynamicValue) {
               notInput: Boolean(entryItem.notInput),
               notOutput: Boolean(entryItem.notOutput),
               fields: (entryItem.fields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
-                return componentInstance.flowPromptField(entryItem);
+                return ctx.flowPromptField(entryItem);
               }),
               routerForm: entryItem.routerForm || entryItem.router || null
             };
@@ -194,30 +195,30 @@ export function fetchFlowContext(this: DynamicValue) {
   }))();
 }
 export function generate(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.errorMsg = "", componentInstance.prompt.trim()) {
+          if (ctx.errorMsg = "", ctx.prompt.trim()) {
             loopCursor.next = 4;
             break;
           }
-          return __message.warning("请输入需求描述"), loopCursor.abrupt("return");
+          return message.warning("请输入需求描述"), loopCursor.abrupt("return");
         case 4:
-          if (!componentInstance.loading) {
+          if (!ctx.loading) {
             loopCursor.next = 6;
             break;
           }
           return loopCursor.abrupt("return");
         case 6:
-          if (componentInstance.loading = true, componentInstance.rawResult = "", componentInstance.parsedScene = null, componentInstance.parsedFlow = null, componentInstance.flowWarnings = [], componentInstance.clampedCount = 0, componentInstance.droppedCount = 0, loopCursor.prev = 13, "2d" !== componentInstance.kind) {
+          if (ctx.loading = true, ctx.rawResult = "", ctx.parsedScene = null, ctx.parsedFlow = null, ctx.flowWarnings = [], ctx.clampedCount = 0, ctx.droppedCount = 0, loopCursor.prev = 13, "2d" !== ctx.kind) {
             loopCursor.next = 20;
             break;
           }
           return loopCursor.next = 17, aiApi.ai2dGenerate({
-            prompt: componentInstance.prompt,
+            prompt: ctx.prompt,
             canvas: {
               width: 1920,
               height: 1080
@@ -233,12 +234,12 @@ export function generate(this: DynamicValue) {
           loopCursor.next = 43;
           break;
         case 20:
-          if ("3d" !== componentInstance.kind) {
+          if ("3d" !== ctx.kind) {
             loopCursor.next = 26;
             break;
           }
           return loopCursor.next = 23, aiApi.ai3dGenerate({
-            prompt: componentInstance.prompt,
+            prompt: ctx.prompt,
             canvas: {
               width: 1920,
               height: 1080
@@ -251,11 +252,11 @@ export function generate(this: DynamicValue) {
           loopCursor.next = 43;
           break;
         case 26:
-          if ("flow" !== componentInstance.kind) {
+          if ("flow" !== ctx.kind) {
             loopCursor.next = 37;
             break;
           }
-          return loopCursor.next = 29, componentInstance.fetchFlowContext();
+          return loopCursor.next = 29, ctx.fetchFlowContext();
         case 29:
           if ((fieldValue2 = loopCursor.sent).components.length) {
             loopCursor.next = 32;
@@ -264,7 +265,7 @@ export function generate(this: DynamicValue) {
           throw new Error("加载流程组件清单失败，请刷新页面后重试");
         case 32:
           return loopCursor.next = 34, aiApi.aiFlowGenerate({
-            prompt: componentInstance.prompt,
+            prompt: ctx.prompt,
             flowContext: fieldValue2
           });
         case 34:
@@ -272,25 +273,25 @@ export function generate(this: DynamicValue) {
           loopCursor.next = 43;
           break;
         case 37:
-          return loopCursor.next = 39, componentInstance.fetchDataSources();
+          return loopCursor.next = 39, ctx.fetchDataSources();
         case 39:
           return fieldValue3 = loopCursor.sent, loopCursor.next = 42, aiApi.aiScriptGenerate({
-            prompt: componentInstance.prompt,
+            prompt: ctx.prompt,
             scriptType: "custom",
             dataSources: fieldValue3
           });
         case 42:
           fieldValue = loopCursor.sent;
         case 43:
-          (fieldValue4 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue).code && fieldValue4.code !== 0 ? componentInstance.errorMsg = fieldValue4.msg || "生成失败" : (componentInstance.rawResult = "string" == typeof fieldValue4.result ? fieldValue4.result : JSON.stringify(fieldValue4.result, null, 2), "flow" === componentInstance.kind ? componentInstance.applyParsedFlow() : componentInstance.applyParsedScene());
+          (fieldValue4 = fieldValue && fieldValue.data ? fieldValue.data : fieldValue).code && !isSuccessCode(fieldValue4.code) ? ctx.errorMsg = fieldValue4.msg || "生成失败" : (ctx.rawResult = "string" == typeof fieldValue4.result ? fieldValue4.result : JSON.stringify(fieldValue4.result, null, 2), "flow" === ctx.kind ? ctx.applyParsedFlow() : ctx.applyParsedScene());
           loopCursor.next = 50;
           break;
         case 47:
           loopCursor.prev = 47;
           loopCursor.t0 = loopCursor.catch(13);
-          componentInstance.errorMsg = "调用生成服务失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
+          ctx.errorMsg = "调用生成服务失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
         case 50:
-          return loopCursor.prev = 50, componentInstance.loading = false, loopCursor.finish(50);
+          return loopCursor.prev = 50, ctx.loading = false, loopCursor.finish(50);
         case 53:
         case "end":
           return loopCursor.stop();
@@ -299,8 +300,8 @@ export function generate(this: DynamicValue) {
   }))();
 }
 export function fetchDefaultPageId(this: DynamicValue, fieldValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
@@ -313,11 +314,11 @@ export function fetchDefaultPageId(this: DynamicValue, fieldValue?: DynamicValue
             loopCursor.next = 9;
             break;
           }
-          return __message.error("读取页面失败：模型尚未初始化页面"), loopCursor.abrupt("return", "");
+          return message.error("读取页面失败：模型尚未初始化页面"), loopCursor.abrupt("return", "");
         case 9:
           return loopCursor.abrupt("return", fieldValue3);
         case 12:
-          return loopCursor.prev = 12, loopCursor.t0 = loopCursor.catch(0), __message.error("读取页面失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0)), loopCursor.abrupt("return", "");
+          return loopCursor.prev = 12, loopCursor.t0 = loopCursor.catch(0), message.error("读取页面失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0)), loopCursor.abrupt("return", "");
         case 16:
         case "end":
           return loopCursor.stop();
@@ -326,30 +327,30 @@ export function fetchDefaultPageId(this: DynamicValue, fieldValue?: DynamicValue
   }))();
 }
 export function saveScript(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.rawResult.trim()) {
+          if (ctx.rawResult.trim()) {
             loopCursor.next = 3;
             break;
           }
-          return __message.error("没有可保存的脚本内容"), loopCursor.abrupt("return");
+          return message.error("没有可保存的脚本内容"), loopCursor.abrupt("return");
         case 3:
           return loopCursor.prev = 3, loopCursor.next = 6, scriptApi.addScript({
-            ScriptName: componentInstance.prompt.slice(0, 30),
-            ScriptContent: componentInstance.rawResult,
+            ScriptName: ctx.prompt.slice(0, 30),
+            ScriptContent: ctx.rawResult,
             ScriptType: 0
           });
         case 6:
-          __message.success("脚本已保存到脚本库");
+          message.success("脚本已保存到脚本库");
           loopCursor.next = 12;
           break;
         case 9:
           loopCursor.prev = 9;
           loopCursor.t0 = loopCursor.catch(3);
-          __message.error("保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0));
+          message.error("保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0));
         case 12:
         case "end":
           return loopCursor.stop();

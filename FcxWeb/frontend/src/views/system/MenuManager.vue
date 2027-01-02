@@ -73,19 +73,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import * as projectApi from "@/api/services/ProjectApi";
 import * as request from "@/api/services/ViewApi";
 import cookie from "js-cookie";
 import * as menuStorage from "@/utils/modules/MenuStorage";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "MenuManager" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -138,30 +139,29 @@ var cNRecord: Record<string, DynamicValue> = {
     clearOk: "Config cleared"
   }
 };
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const ui = __ref(undefined);
-const projectUuid = __ref(undefined);
-const projectName = __ref(undefined);
-const loading = __ref(undefined);
-const saving = __ref(undefined);
-const configured = __ref(undefined);
-const treeData = __ref(undefined);
-const checkedKeys = __ref(undefined);
-const halfKeys = __ref(undefined);
-const catalogNodes = __ref(undefined);
-const dirty = __ref(undefined);
-const totalNodes = __computed(function () {
-  return __state.catalogNodes;
+const __vuex = createPiniaCompat();
+const ui = ref(undefined);
+const projectUuid = ref(undefined);
+const projectName = ref(undefined);
+const loading = ref(undefined);
+const saving = ref(undefined);
+const configured = ref(undefined);
+const treeData = ref(undefined);
+const checkedKeys = ref(undefined);
+const halfKeys = ref(undefined);
+const catalogNodes = ref(undefined);
+const dirty = ref(undefined);
+const totalNodes = computed(function () {
+  return state.catalogNodes;
 });
 function initCurrentProject() {
-  var componentInstance = __state,
-    selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
+    var selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
     endpointMap = computedValue.get("ProjectName") || "";
-  componentInstance.projectUuid = selectedValue;
-  componentInstance.projectName = endpointMap;
+  state.projectUuid = selectedValue;
+  state.projectName = endpointMap;
   projectApi.getProjectList().then(function (response?: DynamicValue) {
     var derivedList = (response.data && response.data.list ? response.data.list : []).map(function (entryItem?: DynamicValue) {
       var selectedValue = entryItem.ProjectInfo || {};
@@ -172,14 +172,14 @@ function initCurrentProject() {
     }).filter(function (entryItem) {
       return !!entryItem.uuid;
     });
-    componentInstance.projectUuid || derivedList.length !== 1 || (componentInstance.projectUuid = derivedList[0].uuid, componentInstance.projectName = derivedList[0].name);
+    state.projectUuid || derivedList.length !== 1 || (state.projectUuid = derivedList[0].uuid, state.projectName = derivedList[0].name);
     var findValue = derivedList.find(function (entryItem) {
-      return entryItem.uuid === componentInstance.projectUuid;
+      return entryItem.uuid === state.projectUuid;
     });
-    findValue && findValue.name && (componentInstance.projectName = findValue.name);
-    componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
+    findValue && findValue.name && (state.projectName = findValue.name);
+    state.projectUuid && state.loadConfig(state.projectUuid);
   }).catch(function () {
-    componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
+    state.projectUuid && state.loadConfig(state.projectUuid);
   }).finally(function () {
     selectedValue && request.setAuthToken({
       token: selectedValue
@@ -187,34 +187,32 @@ function initCurrentProject() {
   });
 }
 function reload() {
-  __state.initCurrentProject();
+  state.initCurrentProject();
 }
 function loadConfig(fieldValue) {
-  var componentInstance = __state;
-  componentInstance.loading = true;
+  state.loading = true;
   systemApi.projectMenuGet({
     ProjectUuid: fieldValue
   }).then(function (response) {
     var selectedValue = response.data || {};
-    if (selectedValue.code == 0 || selectedValue.code == 200) {
-      componentInstance.configured = !!selectedValue.configured;
+    if (isSuccessCode(selectedValue.code) || isSuccessCode(selectedValue.code)) {
+      state.configured = !!selectedValue.configured;
       var selectedValue2 = Array.isArray(selectedValue.catalog) ? selectedValue.catalog : [],
-        buildTreeValue = componentInstance.buildTree(selectedValue2, "");
-      componentInstance.treeData = buildTreeValue.nodes;
-      componentInstance.catalogNodes = buildTreeValue.count;
-      componentInstance.configured && Array.isArray(selectedValue.menus) ? componentInstance.checkedKeys = selectedValue.menus.slice() : componentInstance.checkedKeys = componentInstance.collectLeaves(buildTreeValue.nodes, []);
-      componentInstance.halfKeys = [];
-      componentInstance.dirty = false;
-    } else __message.error(componentInstance.ui.loadFail);
+        buildTreeValue = state.buildTree(selectedValue2, "");
+      state.treeData = buildTreeValue.nodes;
+      state.catalogNodes = buildTreeValue.count;
+      state.configured && Array.isArray(selectedValue.menus) ? state.checkedKeys = selectedValue.menus.slice() : state.checkedKeys = state.collectLeaves(buildTreeValue.nodes, []);
+      state.halfKeys = [];
+      state.dirty = false;
+    } else message.error(state.ui.loadFail);
   }).catch(function () {
-    __message.error(componentInstance.ui.loadFail);
+    message.error(state.ui.loadFail);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function buildTree(itemValue, fieldValue) {
-  var componentInstance = __state,
-    numericValue = 0,
+    var numericValue = 0,
     handleAction = function (fieldValue?: DynamicValue, entryValue?: DynamicValue) {
       return (fieldValue || []).map(function (entryItem) {
         var selectedValue = entryItem.router || "",
@@ -222,7 +220,7 @@ function buildTree(itemValue, fieldValue) {
           computedValue = handleAction(entryItem.children, selectedValue2);
         return numericValue += selectedValue2 ? 1 : 0, {
           key: selectedValue2,
-          title: selectedValue2 ? componentInstance.menuLabel(selectedValue2, selectedValue) : selectedValue,
+          title: selectedValue2 ? state.menuLabel(selectedValue2, selectedValue) : selectedValue,
           children: computedValue.length ? computedValue : void 0
         };
       });
@@ -238,66 +236,63 @@ function menuLabel(dataValue, optionValue) {
   var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
     textPayload = "";
   try {
-    textPayload = __state.$t(loadMenuStorageValue);
+    textPayload = state.$t(loadMenuStorageValue);
   } catch (fieldValue) {
     textPayload = "";
   }
   return textPayload && textPayload !== loadMenuStorageValue ? textPayload : optionValue;
 }
 function onCheck(inputValue, halfCheckedKeysValue) {
-  __state.checkedKeys = inputValue || [];
-  __state.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
-  __state.dirty = true;
+  state.checkedKeys = inputValue || [];
+  state.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
+  state.dirty = true;
 }
 function collectLeaves(resultValue, pushValue) {
-  var componentInstance = __state;
   return (resultValue || []).forEach(function (entryItem) {
-    entryItem.children && entryItem.children.length ? componentInstance.collectLeaves(entryItem.children, pushValue) : entryItem.key && pushValue.push(entryItem.key);
+    entryItem.children && entryItem.children.length ? state.collectLeaves(entryItem.children, pushValue) : entryItem.key && pushValue.push(entryItem.key);
   }), pushValue;
 }
 function selectAll() {
-  __state.checkedKeys = __state.collectLeaves(__state.treeData, []);
-  __state.halfKeys = [];
-  __state.dirty = true;
+  state.checkedKeys = state.collectLeaves(state.treeData, []);
+  state.halfKeys = [];
+  state.dirty = true;
 }
 function unselectAll() {
-  __state.checkedKeys = [];
-  __state.halfKeys = [];
-  __state.dirty = true;
+  state.checkedKeys = [];
+  state.halfKeys = [];
+  state.dirty = true;
 }
 function clearAll() {
-  var componentInstance = __state;
-  componentInstance.projectUuid && (componentInstance.saving = true, systemApi.projectMenuSave({
-    ProjectUuid: componentInstance.projectUuid,
+  state.projectUuid && (state.saving = true, systemApi.projectMenuSave({
+    ProjectUuid: state.projectUuid,
     Menus: []
   }).then(function (response) {
-    !response.data || response.data.code != 0 && response.data.code != 200 ? __message.error(componentInstance.ui.saveFail) : (__message.success(componentInstance.ui.clearOk), componentInstance.loadConfig(componentInstance.projectUuid));
+    !response.data || !isSuccessCode(response.data.code) && !isSuccessCode(response.data.code) ? message.error(state.ui.saveFail) : (message.success(state.ui.clearOk), state.loadConfig(state.projectUuid));
   }).catch(function () {
-    __message.error(componentInstance.ui.saveFail);
+    message.error(state.ui.saveFail);
   }).finally(function () {
-    componentInstance.saving = false;
+    state.saving = false;
   }));
 }
 function save() {
-  var componentInstance = __state;
-  if (componentInstance.projectUuid) {
-    componentInstance.saving = true;
-    var derivedList = componentInstance.checkedKeys.concat(componentInstance.halfKeys).filter(function (entryItem, itemIndex?: DynamicValue, itemIndex2?) {
+  if (state.projectUuid) {
+    state.saving = true;
+    var derivedList = state.checkedKeys.concat(state.halfKeys).filter(function (entryItem, itemIndex?: DynamicValue, itemIndex2?) {
       return !!entryItem && itemIndex2.indexOf(entryItem) === itemIndex;
     });
     systemApi.projectMenuSave({
-      ProjectUuid: componentInstance.projectUuid,
+      ProjectUuid: state.projectUuid,
       Menus: derivedList
     }).then(function (response) {
-      !response.data || response.data.code != 0 && response.data.code != 200 ? __message.error(componentInstance.ui.saveFail) : (__message.success(componentInstance.ui.saveOk), componentInstance.dirty = false, componentInstance.configured = true);
+      !response.data || !isSuccessCode(response.data.code) && !isSuccessCode(response.data.code) ? message.error(state.ui.saveFail) : (message.success(state.ui.saveOk), state.dirty = false, state.configured = true);
     }).catch(function () {
-      __message.error(componentInstance.ui.saveFail);
+      message.error(state.ui.saveFail);
     }).finally(function () {
-      componentInstance.saving = false;
+      state.saving = false;
     });
   }
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get ui() {return ui.value;},
   set ui(v: DynamicValue) {ui.value = v;},
   get projectUuid() {return projectUuid.value;},
@@ -333,8 +328,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   clearAll: clearAll,
   save: save
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 ui.value = cNRecord.CN;
 projectUuid.value = "";
@@ -348,9 +343,9 @@ halfKeys.value = [];
 catalogNodes.value = 0;
 dirty.value = false;
 (() => {
-  var normalizedText = (__state.$store.state.setting.lang || "CN").toUpperCase();
-  __state.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
-  __state.initCurrentProject();
+  var normalizedText = (state.$store.state.setting.lang || "CN").toUpperCase();
+  state.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
+  state.initCurrentProject();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/system/MenuManager.css"></style>

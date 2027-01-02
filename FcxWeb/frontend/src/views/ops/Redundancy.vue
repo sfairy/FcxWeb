@@ -104,23 +104,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "RedundancySettings" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue() {
-  return aResult.apply(__state, arguments as DynamicValue);
+  return aResult.apply(state, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -134,7 +135,7 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
   }, resolveValue);
 }));
 function resolveValue2() {
-  return aResult2.apply(__state, arguments as DynamicValue);
+  return aResult2.apply(state, arguments as DynamicValue);
 }
 var aResult2 = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -148,7 +149,7 @@ var aResult2 = runTask(getTaskRuntime().mark(function resolveValue() {
   }, resolveValue);
 }));
 function resolveValue3(fieldValue) {
-  return aResult3.apply(__state, arguments as DynamicValue);
+  return aResult3.apply(state, arguments as DynamicValue);
 }
 var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -165,47 +166,45 @@ var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: D
     }
   }, resolveValue);
 }));
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __ref_form = __ref(null);
-const loading = __ref(undefined);
-const saving = __ref(undefined);
-const switching = __ref(undefined);
-const refreshTimer = __ref(undefined);
-const form = __ref(undefined);
-const status = __ref(undefined);
-const formLayout = __ref(undefined);
-const rules = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __ref_form = ref(null);
+const loading = ref(undefined);
+const saving = ref(undefined);
+const switching = ref(undefined);
+const refreshTimer = ref(undefined);
+const form = ref(undefined);
+const status = ref(undefined);
+const formLayout = ref(undefined);
+const rules = ref(undefined);
 function startRefresh() {
-  var componentInstance = __state;
-  null === __state.refreshTimer && (__state.loadStatus(), __state.refreshTimer = window.setInterval(function () {
-    return componentInstance.loadStatus(false);
+  null === state.refreshTimer && (state.loadStatus(), state.refreshTimer = window.setInterval(function () {
+    return state.loadStatus(false);
   }, 3000));
 }
 function stopRefresh() {
-  null !== __state.refreshTimer && (window.clearInterval(__state.refreshTimer), __state.refreshTimer = null);
+  null !== state.refreshTimer && (window.clearInterval(state.refreshTimer), state.refreshTimer = null);
 }
 function loadStatus() {
-  var localValue = arguments,
-    componentInstance = __state;
+  var localValue = arguments;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !componentInstance.loading) {
+          if (fieldValue = !(localValue.length > 0 && void 0 !== localValue[0]) || localValue[0], !state.loading) {
             loopCursor.next = 3;
             break;
           }
           return loopCursor.abrupt("return");
         case 3:
-          return componentInstance.loading = fieldValue, loopCursor.prev = 4, loopCursor.next = 7, resolveValue();
+          return state.loading = fieldValue, loopCursor.prev = 4, loopCursor.next = 7, resolveValue();
         case 7:
           fieldValue2 = loopCursor.sent;
-          componentInstance.status = fieldValue2.data || {};
-          componentInstance.status.config && fieldValue && (componentInstance.form = Object.assign({
+          state.status = fieldValue2.data || {};
+          state.status.config && fieldValue && (state.form = Object.assign({
             enabled: true,
             mode: "primary",
             level: "cold",
@@ -218,7 +217,7 @@ function loadStatus() {
             heartbeat_timeout_ms: 3000,
             heartbeat_failure_limit: 3,
             http_connection_timeout_ms: 10000
-          }, componentInstance.status.config, {
+          }, state.status.config, {
             enabled: true
           }));
           loopCursor.next = 15;
@@ -226,9 +225,9 @@ function loadStatus() {
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(4);
-          fieldValue && __message.error(componentInstance.$t("redundancy.loadFailed"));
+          fieldValue && message.error(state.$t("redundancy.loadFailed"));
         case 15:
-          return loopCursor.prev = 15, componentInstance.loading = false, loopCursor.finish(15);
+          return loopCursor.prev = 15, state.loading = false, loopCursor.finish(15);
         case 18:
         case "end":
           return loopCursor.stop();
@@ -237,8 +236,7 @@ function loadStatus() {
   }))();
 }
 function saveConfig() {
-  var componentInstance = __state;
-  __state.$refs.form.validate(function () {
+  state.$refs.form.validate(function () {
     var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(resultValue?: DynamicValue) {
       var fieldValue;
       return getTaskRuntime().wrap(function (loopCursor) {
@@ -250,23 +248,23 @@ function saveConfig() {
             }
             return loopCursor.abrupt("return");
           case 2:
-            return componentInstance.saving = true, loopCursor.prev = 3, loopCursor.next = 6, resolveValue3(componentInstance.form);
+            return state.saving = true, loopCursor.prev = 3, loopCursor.next = 6, resolveValue3(state.form);
           case 6:
-            if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 0) {
+            if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
               loopCursor.next = 9;
               break;
             }
             throw new Error("save failed");
           case 9:
-            __message.success(componentInstance.$t("redundancy.saveSuccess"));
+            message.success(state.$t("redundancy.saveSuccess"));
             loopCursor.next = 15;
             break;
           case 12:
             loopCursor.prev = 12;
             loopCursor.t0 = loopCursor.catch(3);
-            __message.error(componentInstance.$t("redundancy.saveFailed"));
+            message.error(state.$t("redundancy.saveFailed"));
           case 15:
-            return loopCursor.prev = 15, componentInstance.saving = false, loopCursor.finish(15);
+            return loopCursor.prev = 15, state.saving = false, loopCursor.finish(15);
           case 18:
           case "end":
             return loopCursor.stop();
@@ -274,35 +272,34 @@ function saveConfig() {
       }, resolveValue, null, [[3, 12, 15, 18]]);
     }));
     return function (selectedValue?: DynamicValue) {
-      return resolvedValue.apply(__state, arguments as DynamicValue);
+      return resolvedValue.apply(state, arguments as DynamicValue);
     };
   }());
 }
 function switchRole() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstance.switching = true, loopCursor.prev = 1, loopCursor.next = 4, resolveValue2();
+          return state.switching = true, loopCursor.prev = 1, loopCursor.next = 4, resolveValue2();
         case 4:
-          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 0) {
+          if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
             loopCursor.next = 7;
             break;
           }
           throw new Error("switch failed");
         case 7:
-          return loopCursor.next = 9, componentInstance.loadStatus(false);
+          return loopCursor.next = 9, state.loadStatus(false);
         case 9:
           loopCursor.next = 14;
           break;
         case 11:
           loopCursor.prev = 11;
           loopCursor.t0 = loopCursor.catch(1);
-          __message.error(componentInstance.$t("redundancy.switchoverFailed"));
+          message.error(state.$t("redundancy.switchoverFailed"));
         case 14:
-          return loopCursor.prev = 14, componentInstance.switching = false, loopCursor.finish(14);
+          return loopCursor.prev = 14, state.switching = false, loopCursor.finish(14);
         case 17:
         case "end":
           return loopCursor.stop();
@@ -313,7 +310,7 @@ function switchRole() {
 function statusClass(cellValue) {
   return "Running" === cellValue || "Connected" === cellValue ? "status-ok" : "status-muted";
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get saving() {return saving.value;},
@@ -337,8 +334,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   switchRole: switchRole,
   statusClass: statusClass
 };
-const __refsList: Record<string, DynamicValue> = { "form": __ref_form };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "form": __ref_form };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 saving.value = false;
@@ -391,12 +388,12 @@ function handleAction(_rule: DynamicValue, value: DynamicValue, callback: (error
 rules.value = {
   mode: [{
     required: true,
-    message: __state.$t("redundancy.modeRequired"),
+    message: state.$t("redundancy.modeRequired"),
     trigger: "change"
   }],
   primary_address: [{
     required: true,
-    message: __state.$t("redundancy.addressRequired"),
+    message: state.$t("redundancy.addressRequired"),
     trigger: "blur"
   }],
   primary_port: [{
@@ -428,21 +425,21 @@ rules.value = {
     trigger: "change"
   }]
 };
-__onActivated(function () {
-  __state.startRefresh();
+onActivated(function () {
+  state.startRefresh();
 });
-__onBeforeUnmount(function () {
-  __state.stopRefresh();
+onBeforeUnmount(function () {
+  state.stopRefresh();
 });
-__onDeactivated(function () {
-  __state.stopRefresh();
+onDeactivated(function () {
+  state.stopRefresh();
 });
-__onBeforeRouteLeave(function (dataValue, optionValue, inputValue) {
-  __state.stopRefresh();
+onBeforeRouteLeave(function (dataValue, optionValue, inputValue) {
+  state.stopRefresh();
   inputValue();
 });
 (() => {
-  __state.startRefresh();
+  state.startRefresh();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/Redundancy.css"></style>

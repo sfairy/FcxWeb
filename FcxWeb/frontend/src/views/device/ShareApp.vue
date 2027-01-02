@@ -24,7 +24,7 @@ async function resolveShareApp() {
   try {
     const response = (await displayModelApi.getDisplayModelLayerDataByToken({ muid: uid, token, pageType: 0 })) as DynamicRecord;
     const code = Number((response?.data as DynamicRecord)?.code ?? 0);
-    if (code !== 0 && code !== -5) {
+    if (!isSuccessCode(code) && code !== -5) {
       const text = translate("displayConfig.Properties.NoToken");
       tokenError.value = text;
       document.title = text;
@@ -49,15 +49,4 @@ onMounted(resolveShareApp);
 watch(() => [route.params.uid, route.params.token], resolveShareApp);
 </script>
 
-<style scoped>
-.share-app-page {
-  min-height: 100vh;
-  background: #fff;
-}
-
-.share-app-error {
-  padding: 24px;
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.65);
-}
-</style>
+<style src="@/styles/views/device/ShareApp.css"></style>

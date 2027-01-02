@@ -94,6 +94,7 @@ import * as request from "@/api/services/ViewApi";
 import * as routes from "@/constants/Routes";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 
 defineOptions({ name: "AccountSettings" });
 
@@ -170,7 +171,7 @@ function handleConfirmBlur(event: DynamicValue) {
 function loadUserInfo() {
   loading.value = true;
   userAuthApi.getUserInfo().then((response: DynamicValue) => {
-    if (response?.data?.code == 200) {
+    if (isSuccessCode(response?.data?.code)) {
       const info = response.data.info || {};
       option.img = info.avatar || "";
       avatarPreview.value = info.avatar || "";
@@ -200,7 +201,7 @@ function saveBasicInfo() {
     email: basicForm.email
   };
   userAuthApi.setUserInfo(payload).then((response: DynamicValue) => {
-    if (response?.data?.code == 200) {
+    if (isSuccessCode(response?.data?.code)) {
       if (response.data.token && response.data.expireAt) {
         request.setAuthToken({ token: response.data.token, expireAt: response.data.expireAt });
       }
@@ -221,7 +222,7 @@ function savePassword() {
       newPassword: String(securityForm.NewPassword || "")
     };
     userAuthApi.setUserPassword(payload).then((response: DynamicValue) => {
-      if (response?.data?.code == 200) {
+      if (isSuccessCode(response?.data?.code)) {
         message.success(t("account.settings.security.PasswordUpdateSuccess"));
         request.clearAuthTokens(request.authModes.BEARER);
         account.clear();

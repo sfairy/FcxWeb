@@ -12,20 +12,23 @@
           <a-alert class="runtime-mail-hint" type="info" show-icon="" :message="$t('customReport.runtimeMailHint')">
           </a-alert>
           <a-table size="small" row-key="uuid" :columns="eventColumns" :data-source="events" :loading="eventsLoading" :pagination="{pageSize:6}">
-            <template #enabled="slotScope, slotData">
-              <a-switch :checked="slotScope" size="small" :disabled="eventTogglingUuid===slotData.uuid" @change="toggleEvent(slotData)">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;enabled&quot;) || column.key === &quot;enabled&quot; || column.dataIndex === &quot;enabled&quot; || column.slotName === &quot;enabled&quot;">
+              <a-switch :checked="text" size="small" :disabled="eventTogglingUuid===record.uuid" @change="toggleEvent(record)">
               </a-switch>
-            </template>
-            <template #actions="slotScope, slotData">
+                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;actions&quot;) || column.key === &quot;actions&quot; || column.dataIndex === &quot;actions&quot; || column.slotName === &quot;actions&quot;">
               <span class="u-display-inlinenegflex-gap-8px-align-items-center">
-                <a-button type="link" icon="edit" @click="editEvent(slotData)">
+                <a-button type="link" icon="edit" @click="editEvent(record)">
                   {{ $t('customReport.edit') }}</a-button>
-                  <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="removeEvent(slotData)">
+                  <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="removeEvent(record)">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t('customReport.delete') }}</a-button>
                     </a-popconfirm>
                   </span>
-                </template>
+                          </template>
+            </template>
+            
               </a-table>
             </a-tab-pane>
             <a-tab-pane :tab="$t('customReport.runtimeTabRuns')" key="runs">
@@ -49,32 +52,37 @@
                         </div>
                       </div>
                       <a-table size="small" row-key="uuid" :columns="runColumns" :data-source="runs" :loading="runsLoading" :pagination="runsPagination" @change="changeRunsPage">
-                        <template #status="slotScope">
-                          <a-tag :color="runColor(slotScope)">
-                            {{ runText(slotScope) }}</a-tag>
-                          </template>
-                          <template #output="slotScope, slotData">
-                            <template v-if="slotData.outputPath">
-                              <a @click="download(slotData)">
+                        <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;status&quot;) || column.key === &quot;status&quot; || column.dataIndex === &quot;status&quot; || column.slotName === &quot;status&quot;">
+                          <a-tag :color="runColor(text)">
+                            {{ runText(text) }}</a-tag>
+                                    </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;output&quot;) || column.key === &quot;output&quot; || column.dataIndex === &quot;output&quot; || column.slotName === &quot;output&quot;">
+                            <template v-if="record.outputPath">
+                              <a @click="download(record)">
                                 {{ $t('customReport.runtimeDownload') }}</a>
                               </template>
                               <template v-else>
                                 <span>
                                   -</span>
                                 </template>
-                              </template>
-                              <template #error="slotScope">
-                                <a-tooltip :title="slotScope?String(slotScope):''">
+                                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;error&quot;) || column.key === &quot;error&quot; || column.dataIndex === &quot;error&quot; || column.slotName === &quot;error&quot;">
+                                <a-tooltip :title="text?String(text):''">
                                   <span class="run-error">
-                                    {{ slotScope?friendlyError(slotScope,'-'):'-' }}</span>
+                                    {{ text?friendlyError(text,'-'):'-' }}</span>
                                   </a-tooltip>
-                                </template>
-                                <template #actions="slotScope, slotData">
-                                  <template v-if="'failed'===slotData.status">
-                                    <a-button type="link" icon="reload" @click="retry(slotData)">
+                                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;actions&quot;) || column.key === &quot;actions&quot; || column.dataIndex === &quot;actions&quot; || column.slotName === &quot;actions&quot;">
+                                  <template v-if="'failed'===record.status">
+                                    <a-button type="link" icon="reload" @click="retry(record)">
                                       {{ $t('customReport.runtimeRetry') }}</a-button>
                                     </template>
-                                  </template>
+                                            </template>
+                        </template>
+                          
+                              
+                                
                                 </a-table>
                               </a-tab-pane>
                               <a-tab-pane :tab="$t('customReport.runtimeTabRetention')" key="retention">
@@ -434,13 +442,13 @@
 
 <script setup lang="ts">
 import { useReportingReportTemplateContentLogic } from "@/features/reporting/runtime/ReportTemplateContentLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { typeOfValue } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -450,7 +458,7 @@ import * as reportscheduleMod from "@/features/reporting/runtime/ReportSchedule"
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CustomReportRuntimePanel" });
 const __emitDecl = defineEmits([]);
-const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, visible, activeTab, templateUuid, templateName, events, runs, retention, eventsLoading, runsLoading, retentionSaving, eventVisible, eventSaving, editingEvent, executing, runFormat, runParametersText, runParameterVisible, runParameterDefinitions, runParameterValues, supportedFormats, requestGeneration, fillTargetPath, eventPeriodOffset, eventTogglingUuid, jsonHelpVisible, jsonHelpTarget, runsPagination, archiveDirs, archiveParent, archiveDirsLoading, scheduleMode, scheduleTime, scheduleWeekdays, scheduleMonthDay, eventFormats, eventDraft, weekdayOptions, eventColumns, runColumns, jsonHelpExampleText, timeZoneOptions, open, loadRunParameters, loadEvents, loadRuns, loadRetention, loadArchiveDirs, changeArchivePath, changeRunsPage, openEvent, editEvent, parseSchedule, scheduleLabel, buildSchedule, saveEvent, toggleEvent, removeEvent, retry, download, execute, saveRetention, runColor, runText, friendlyError, openJsonHelp, parameterTypeText, parameterOptionsText, parameterDefault, parameterExampleValue, __refsList, __refs, __i18nProxy, __state} = useReportingReportTemplateContentLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, visible, activeTab, templateUuid, templateName, events, runs, retention, eventsLoading, runsLoading, retentionSaving, eventVisible, eventSaving, editingEvent, executing, runFormat, runParametersText, runParameterVisible, runParameterDefinitions, runParameterValues, supportedFormats, requestGeneration, fillTargetPath, eventPeriodOffset, eventTogglingUuid, jsonHelpVisible, jsonHelpTarget, runsPagination, archiveDirs, archiveParent, archiveDirsLoading, scheduleMode, scheduleTime, scheduleWeekdays, scheduleMonthDay, eventFormats, eventDraft, weekdayOptions, eventColumns, runColumns, jsonHelpExampleText, timeZoneOptions, open, loadRunParameters, loadEvents, loadRuns, loadRetention, loadArchiveDirs, changeArchivePath, changeRunsPage, openEvent, editEvent, parseSchedule, scheduleLabel, buildSchedule, saveEvent, toggleEvent, removeEvent, retry, download, execute, saveRetention, runColor, runText, friendlyError, openJsonHelp, parameterTypeText, parameterOptionsText, parameterDefault, parameterExampleValue, refsList, refs, __i18nProxy, state} = useReportingReportTemplateContentLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/reporting/ReportTemplateContent.css"></style>

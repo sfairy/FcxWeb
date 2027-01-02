@@ -44,54 +44,62 @@
                     </template>
                   </div>
                   <a-table :loading="loading" :columns="columns" :data-source="dataList" :row-key="function(value){return value.uuid;}" :pagination="{pageSize:10}" size="middle">
-                    <template #status="slotScope">
-                      <a-tag :color="statusColor(slotScope)">
-                        {{ statusLabel(slotScope) }}</a-tag>
-                      </template>
-                      <template #priority="slotScope">
-                        <a-tag :color="priorityColor(slotScope)">
-                          {{ priorityLabel(slotScope) }}</a-tag>
-                        </template>
-                        <template #maintenanceTitle="slotScope">
-                          {{ translateMaintenanceText(slotScope) }}</template>
-                          <template #planCycle="slotScope, slotData">
-                            {{ planCycleLabel(slotData) }}</template>
-                            <template #alarms="slotScope, slotData">
-                              <template v-if="slotData.alarm_count">
-                                <a-tooltip :title="alarmSummary(slotData)">
+                    <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;status&quot;) || column.key === &quot;status&quot; || column.dataIndex === &quot;status&quot; || column.slotName === &quot;status&quot;">
+                      <a-tag :color="statusColor(text)">
+                        {{ statusLabel(text) }}</a-tag>
+                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;priority&quot;) || column.key === &quot;priority&quot; || column.dataIndex === &quot;priority&quot; || column.slotName === &quot;priority&quot;">
+                        <a-tag :color="priorityColor(text)">
+                          {{ priorityLabel(text) }}</a-tag>
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;maintenanceTitle&quot;) || column.key === &quot;maintenanceTitle&quot; || column.dataIndex === &quot;maintenanceTitle&quot; || column.slotName === &quot;maintenanceTitle&quot;">
+                          {{ translateMaintenanceText(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;planCycle&quot;) || column.key === &quot;planCycle&quot; || column.dataIndex === &quot;planCycle&quot; || column.slotName === &quot;planCycle&quot;">
+                            {{ planCycleLabel(record) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;alarms&quot;) || column.key === &quot;alarms&quot; || column.dataIndex === &quot;alarms&quot; || column.slotName === &quot;alarms&quot;">
+                              <template v-if="record.alarm_count">
+                                <a-tooltip :title="alarmSummary(record)">
                                   <span class="maintenance-alarm-count">
-                                    {{ slotData.alarm_count }}</span>
+                                    {{ record.alarm_count }}</span>
                                   </a-tooltip>
                                 </template>
                                 <template v-else>
                                   <span>
                                     -</span>
                                   </template>
-                                </template>
-                                <template #dispatcher="slotScope">
-                                  {{ dispatcherLabel(slotScope) }}</template>
-                                  <template #actions="slotScope">
+                                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;dispatcher&quot;) || column.key === &quot;dispatcher&quot; || column.dataIndex === &quot;dispatcher&quot; || column.slotName === &quot;dispatcher&quot;">
+                                  {{ dispatcherLabel(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;actions&quot;) || column.key === &quot;actions&quot; || column.dataIndex === &quot;actions&quot; || column.slotName === &quot;actions&quot;">
                                     <template v-if="canEdit">
-                                      <a-button type="link" size="small" @click="openEdit(slotScope)">
+                                      <a-button type="link" size="small" @click="openEdit(text)">
                                         {{ $t('maintenance.edit') }}</a-button>
                                       </template>
-                                      <template v-if="'repair'===mode&amp;&amp;canCreateOrder&amp;&amp;!slotScope.work_order_uuid">
-                                        <a-button type="link" size="small" @click="createOrder(slotScope)">
+                                      <template v-if="'repair'===mode&amp;&amp;canCreateOrder&amp;&amp;!text.work_order_uuid">
+                                        <a-button type="link" size="small" @click="createOrder(text)">
                                           {{ $t('maintenance.createOrder') }}</a-button>
                                         </template>
                                         <template v-else>
-                                          <template v-if="'repair'===mode&amp;&amp;slotScope.work_order_uuid">
+                                          <template v-if="'repair'===mode&amp;&amp;text.work_order_uuid">
                                             <span class="maintenance-order-created">
                                               {{ $t('maintenance.orderCreated') }}</span>
                                             </template>
                                           </template>
-                                          <template v-if="canDeleteRecord(slotScope)">
-                                            <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="remove(slotScope)">
+                                          <template v-if="canDeleteRecord(text)">
+                                            <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="remove(text)">
                                               <a-button class="danger-link" type="link" size="small">
                                                 {{ $t('maintenance.delete') }}</a-button>
                                               </a-popconfirm>
                                             </template>
-                                          </template>
+                                                    </template>
+                    </template>
+                      
+                        
+                          
+                            
+                                
+                                  
                                         </a-table>
                                         <template v-if="'plan'===mode">
                                           <a-drawer :title="editing?$t('maintenance.edit'):$t('maintenance.plan.create')" :open="visible" width="560" :mask-closable="false" @close="(event) => { visible=false; }">
@@ -110,7 +118,7 @@
                                                   </a-form-item>
                                                   <template v-if="'device_list'===form.target_type">
                                                     <a-form-item :label="$t('maintenance.plan.deviceName')" required="">
-                                                      <a-tree-select class="u-width-100pct" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.plan.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" popup-class-name="tree-dropdown-scroll-400" tree-default-expand-all="" tree-node-filter-prop="title" v-model:value="planTreeKeys" @change="syncPlanTargets">
+                                                      <a-tree-select class="u-width-100pct" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.plan.selectDevice')" :tree-data="deviceTree" :field-names="{value:'key',title:'text',children:'children'}" popup-class-name="tree-dropdown-scroll-400" tree-default-expand-all="" tree-node-filter-prop="title" v-model:value="planTreeKeys" @change="syncPlanTargets">
                                                       </a-tree-select>
                                                     </a-form-item>
                                                   </template>
@@ -203,7 +211,7 @@
                                                                         </a-form-item>
                                                                         <template v-if="'device_list'===form.target_type">
                                                                           <a-form-item :label="$t('maintenance.repair.deviceName')" required="">
-                                                                            <a-tree-select class="u-width-100pct" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.repair.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" popup-class-name="tree-dropdown-scroll-400" tree-default-expand-all="" tree-node-filter-prop="title" v-model:value="repairTreeKeys" @change="syncRepairTargets">
+                                                                            <a-tree-select class="u-width-100pct" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.repair.selectDevice')" :tree-data="deviceTree" :field-names="{value:'key',title:'text',children:'children'}" popup-class-name="tree-dropdown-scroll-400" tree-default-expand-all="" tree-node-filter-prop="title" v-model:value="repairTreeKeys" @change="syncRepairTargets">
                                                                             </a-tree-select>
                                                                           </a-form-item>
                                                                         </template>
@@ -362,13 +370,13 @@
 
 <script setup lang="ts">
 import { useOpsMaintenanceLogic } from "@/features/ops/maintenance/MaintenanceLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { typeOfValue } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import { toPair } from "@/utils/common/collection";
@@ -376,10 +384,10 @@ import * as monitorApi from "@/api/services/MonitorApi";
 import * as maintenanceApi from "@/api/services/MaintenanceApi";
 import { dayjs } from "@/utils/date";
 import type { DynamicValue } from "@/types/dynamic";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
 defineOptions({ name: "MaintenancePage" });
 const __emitDecl = defineEmits([]);
-const {__getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, loading, saving, visible, editing, keyword, status, dataList, devices, deviceTree, archives, organization, users, planTargetType, planTreeKeys, repairTreeKeys, alarmPrefillKey, form, stats, mode, title, createText, isManager, canCreate, canEdit, canDelete, canCreateOrder, needsDevice, needsTitle, needsDescription, needsRemark, showStatusField, statusOptions, maintenanceUnits, summaryItems, deviceMap, actionColumn, columns, loadOptions, applyAlarmPrefill, clearAlarmPrefillQuery, load, loadStats, openCreate, openEdit, syncDevice, syncAssignee, onPlanTargetTypeChange, syncPlanTarget, syncPlanTargets, onRepairTargetTypeChange, syncRepairTargets, syncRepairArchive, parseImages, beforeRepairUpload, removeRepairImage, decorateDeviceTree, getSelectedDeviceUuids, parseList, datePickerValue, onDateChange, save, validatePlan, validateRepair, remove, canDeleteRecord, createOrder, alarmSummary, dispatcherLabel, translateMaintenanceText, extractMaintenanceText, statusLabel, cycleLabel, planCycleLabel, statusColor, priorityLabel, priorityColor, __refsList, __refs, __i18nProxy, __state} = useOpsMaintenanceLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, loading, saving, visible, editing, keyword, status, dataList, devices, deviceTree, archives, organization, users, planTargetType, planTreeKeys, repairTreeKeys, alarmPrefillKey, form, stats, mode, title, createText, isManager, canCreate, canEdit, canDelete, canCreateOrder, needsDevice, needsTitle, needsDescription, needsRemark, showStatusField, statusOptions, maintenanceUnits, summaryItems, deviceMap, actionColumn, columns, loadOptions, applyAlarmPrefill, clearAlarmPrefillQuery, load, loadStats, openCreate, openEdit, syncDevice, syncAssignee, onPlanTargetTypeChange, syncPlanTarget, syncPlanTargets, onRepairTargetTypeChange, syncRepairTargets, syncRepairArchive, parseImages, beforeRepairUpload, removeRepairImage, decorateDeviceTree, getSelectedDeviceUuids, parseList, datePickerValue, onDateChange, save, validatePlan, validateRepair, remove, canDeleteRecord, createOrder, alarmSummary, dispatcherLabel, translateMaintenanceText, extractMaintenanceText, statusLabel, cycleLabel, planCycleLabel, statusColor, priorityLabel, priorityColor, refsList, refs, __i18nProxy, state} = useOpsMaintenanceLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/ops/Maintenance.css"></style>

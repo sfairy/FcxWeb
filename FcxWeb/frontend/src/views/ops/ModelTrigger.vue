@@ -2,7 +2,7 @@
 
 <a-card class="view-model-trigger">
   <a-spin class="u-z-index-9999-margin-right-neg300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
-    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :open="visible" root-class-name="drawer-body-bottom-80" :after-visible-change="afterVisibleChange" @close="onClose">
+    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :open="visible" root-class-name="drawer-body-bottom-80" @after-open-change="afterVisibleChange" @close="onClose">
       <a-form ref="__form_ref_form" :model="form.model"  layout="vertical">
         <a-row :gutter="16">
           <a-col :span="24">
@@ -217,42 +217,43 @@
                                                     <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                       <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
                                                         <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                                                          <template #TriggerType="slotScope">
+                                                          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;TriggerType&quot;) || column.key === &quot;TriggerType&quot; || column.dataIndex === &quot;TriggerType&quot; || column.slotName === &quot;TriggerType&quot;">
                                                             <div>
-                                                              <template v-if="1==slotScope">
+                                                              <template v-if="1==text">
                                                                 <span>
                                                                   {{ $t('alarm.trigger.TriggerLinkType') }}</span>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="2==slotScope">
+                                                                  <template v-if="2==text">
                                                                     <span>
                                                                       {{ $t('alarm.trigger.TriggerAlarmType') }}</span>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="3==slotScope">
+                                                                      <template v-if="3==text">
                                                                         <span>
                                                                           {{ $t('alarm.trigger.TriggerLinkAndAlarmType') }}</span>
                                                                         </template>
                                                                       </template>
                                                                     </template>
                                                                   </div>
-                                                                </template>
-                                                                <template #UpdatedAt="slotScope">
+                                                                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;UpdatedAt&quot;) || column.key === &quot;UpdatedAt&quot; || column.dataIndex === &quot;UpdatedAt&quot; || column.slotName === &quot;UpdatedAt&quot;">
                                                                   <div>
                                                                     <span>
-                                                                      {{formatDate(slotScope)}}</span>
+                                                                      {{formatDate(text)}}</span>
                                                                     </div>
-                                                                  </template>
-                                                                  <template #action="slotScope, slotData">
+                                                                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                                                     <div>
-                                                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="gotoEditTrigger(slotData)">
+                                                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="gotoEditTrigger(record)">
                                                                         <AppIcon name="edit">
                                                                         </AppIcon>
                                                                         <span class="u-margin-left-2px">
                                                                           {{ $t('alarm.trigger.Detail') }}</span>
                                                                         </a>
                                                                         |
-                                                                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData)">
+                                                                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record)">
                                                                           <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                           </AppIcon></template>
                                                                           <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -261,7 +262,10 @@
                                                                             {{ $t('dataModel.delete') }}</a>
                                                                           </a-popconfirm>
                                                                         </div>
-                                                                      </template>
+                                                                                </template>
+                                                          </template>
+                                                                
+                                                                  
                                                                     </a-table>
                                                                   </a-spin>
                                                                 </div>
@@ -270,99 +274,97 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as alarmApi from "@/api/services/AlarmApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "trigger" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const pagination = __ref(undefined);
-const editTriggerID = __ref(undefined);
-const dataModelList = __ref(undefined);
-const dataLinkModelList = __ref(undefined);
-const ShowRegisterLoading = __ref(undefined);
-const supportDeviceList = __ref(undefined);
-const supportLinkDeviceList = __ref(undefined);
-const supportDeviceModelList = __ref(undefined);
-const supportLinkDeviceModelList = __ref(undefined);
-const visible = __ref(undefined);
-const isEdit = __ref(undefined);
-const DeviceType = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const TriggerAlarmSwitchStatus = __ref(undefined);
-const TriggerLinkageSwitchStatus = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const conditionExpress = __ref(undefined);
-const selectedRows = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const pagination = ref(undefined);
+const editTriggerID = ref(undefined);
+const dataModelList = ref(undefined);
+const dataLinkModelList = ref(undefined);
+const ShowRegisterLoading = ref(undefined);
+const supportDeviceList = ref(undefined);
+const supportLinkDeviceList = ref(undefined);
+const supportDeviceModelList = ref(undefined);
+const supportLinkDeviceModelList = ref(undefined);
+const visible = ref(undefined);
+const isEdit = ref(undefined);
+const DeviceType = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const TriggerAlarmSwitchStatus = ref(undefined);
+const TriggerLinkageSwitchStatus = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const conditionExpress = ref(undefined);
+const selectedRows = ref(undefined);
 function onTriggerAlarmSwitchChange(itemValue) {
-  __state.TriggerAlarmSwitchStatus = itemValue;
+  state.TriggerAlarmSwitchStatus = itemValue;
 }
 function onTriggerLinkageSwitch(fieldValue) {
-  __state.TriggerLinkageSwitchStatus = fieldValue;
+  state.TriggerLinkageSwitchStatus = fieldValue;
 }
 function getDeviceDataModel(fieldValue, entryValue) {
   var muidRecord: Record<string, DynamicValue> = {
     muid: entryValue,
-    type: __state.DeviceType
+    type: state.DeviceType
   };
-  fieldValue == 1 ? __state.dataModelList = [] : __state.dataLinkModelList = [];
-  var componentInstance = __state;
-  return __state.messageShowLoad = true, snmpApi.snmpmodelgetmibsForDevice(muidRecord).then(function (response?: DynamicValue) {
-    if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
+  fieldValue == 1 ? state.dataModelList = [] : state.dataLinkModelList = [];
+  return state.messageShowLoad = true, snmpApi.snmpmodelgetmibsForDevice(muidRecord).then(function (response?: DynamicValue) {
+    if (state.messageShowLoad = false, response.data.mibs.length > 0) {
       for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
         resultRecord.id = numericValue.toString();
         resultRecord.name = response.data.mibs[numericValue].name;
         resultRecord.uuid = response.data.mibs[numericValue].uuid;
-        fieldValue == 1 ? componentInstance.dataModelList.push(resultRecord) : componentInstance.dataLinkModelList.push(resultRecord);
+        fieldValue == 1 ? state.dataModelList.push(resultRecord) : state.dataLinkModelList.push(resultRecord);
         resultRecord = {};
       }
     }
   });
 }
 function changeDeviceType(dataValue) {
-  return __state.DeviceType = dataValue, __state.dataModelList = [], __state.supportDeviceModelList = [], __state.isEdit != 1 && __state.form.setFieldsValue({
+  return state.DeviceType = dataValue, state.dataModelList = [], state.supportDeviceModelList = [], state.isEdit != 1 && state.form.setFieldsValue({
     DeviceModel: "",
     DeviceModelData: ""
-  }), __state.getModelList(1);
+  }), state.getModelList(1);
 }
 function changeDeviceModel(optionValue) {
-  return __state.dataModelList = [], __state.isEdit != 1 && __state.form.setFieldsValue({
+  return state.dataModelList = [], state.isEdit != 1 && state.form.setFieldsValue({
     DeviceModelData: ""
-  }), __state.getDeviceDataModel(1, optionValue);
+  }), state.getDeviceDataModel(1, optionValue);
 }
 function changeCondition(inputValue) {
-  __state.conditionExpress = inputValue;
+  state.conditionExpress = inputValue;
 }
 function getSupportDevice() {
-  var componentInstance = __state;
   monitorApi.supportDevice().then(function (response) {
-    componentInstance.supportDeviceList = response.data.list;
-    componentInstance.supportLinkDeviceList = response.data.list;
+    state.supportDeviceList = response.data.list;
+    state.supportLinkDeviceList = response.data.list;
   });
 }
 function getModelList(resultValue) {
-  var componentInstance = __state;
-  resultValue == 1 ? __state.supportDeviceModelList = [] : (resultValue == 2 || (__state.supportDeviceModelList = []), __state.supportLinkDeviceModelList = []);
+  resultValue == 1 ? state.supportDeviceModelList = [] : (resultValue == 2 || (state.supportDeviceModelList = []), state.supportLinkDeviceModelList = []);
   var entityRecord: Record<string, DynamicValue> = {
-    type: __state.DeviceType
+    type: state.DeviceType
   };
   return snmpApi.snmpmodellist(entityRecord).then(function (response) {
     var resultRecord = {};
@@ -370,7 +372,7 @@ function getModelList(resultValue) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         resultRecord.uuid = response.data.list[numericValue].uuid;
         resultRecord.modelName = response.data.list[numericValue].name;
-        resultValue == 1 ? componentInstance.supportDeviceModelList.push(resultRecord) : (resultValue == 2 || componentInstance.supportDeviceModelList.push(resultRecord), componentInstance.supportLinkDeviceModelList.push(resultRecord));
+        resultValue == 1 ? state.supportDeviceModelList.push(resultRecord) : (resultValue == 2 || state.supportDeviceModelList.push(resultRecord), state.supportLinkDeviceModelList.push(resultRecord));
         resultRecord = {};
       }
     }
@@ -383,20 +385,19 @@ function deleteRecord(iDValue) {
   var iDRecord: Record<string, DynamicValue> = {
       ID: parseInt(iDValue.ID),
       name: iDValue.TriggerName
-    },
-    componentInstance = __state;
+    };
   alarmApi.alarmTriggerDel(iDRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
+    isSuccessCode(response.data.code) ? (state.dataSource = state.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.ID !== iDValue.ID;
-    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+    }), state.selectedRows = state.selectedRows.filter(function (entryItem) {
       return entryItem.ID !== iDValue.ID;
-    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
+    })) : response.data.code == 2004 && message.error(state.$t("dataModel.modelBand"));
   }).catch(function () {
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function ShowAddTrigger() {
-  __state.form.setFieldsValue({
+  state.form.setFieldsValue({
     TriggerAddName: "",
     DeviceType: "",
     DeviceModel: "",
@@ -408,96 +409,92 @@ function ShowAddTrigger() {
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: false
   });
-  __state.TriggerAlarmSwitchStatus = false;
-  __state.TriggerLinkageSwitchStatus = false;
-  __state.visible = true;
-  __state.isEdit = false;
+  state.TriggerAlarmSwitchStatus = false;
+  state.TriggerLinkageSwitchStatus = false;
+  state.visible = true;
+  state.isEdit = false;
 }
 function AddTriggerBtn() {
-  var componentInstance = __state;
-  __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (selectedValue?: DynamicValue) {
+  state.TriggerAlarmSwitchStatus != 0 || state.TriggerLinkageSwitchStatus != 0 ? state.form.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
       var triggerNameRecord: Record<string, DynamicValue> = {
-        TriggerName: componentInstance.form.getFieldValue("TriggerAddName"),
-        TriggerDeviceModelUuid: componentInstance.form.getFieldValue("DeviceModel"),
-        TriggerModelDataUuid: componentInstance.form.getFieldValue("DeviceModelData"),
-        TriggerCondition: componentInstance.form.getFieldValue("TriggerCondition"),
-        TriggerDeviceType: parseInt(componentInstance.form.getFieldValue("DeviceType")),
-        TriggerXValue: componentInstance.form.getFieldValue("XValue"),
-        TriggerKeepTime: parseInt(componentInstance.form.getFieldValue("TriggerKeepTime"))
+        TriggerName: state.form.getFieldValue("TriggerAddName"),
+        TriggerDeviceModelUuid: state.form.getFieldValue("DeviceModel"),
+        TriggerModelDataUuid: state.form.getFieldValue("DeviceModelData"),
+        TriggerCondition: state.form.getFieldValue("TriggerCondition"),
+        TriggerDeviceType: parseInt(state.form.getFieldValue("DeviceType")),
+        TriggerXValue: state.form.getFieldValue("XValue"),
+        TriggerKeepTime: parseInt(state.form.getFieldValue("TriggerKeepTime"))
       };
-      if ("&&" != triggerNameRecord.TriggerCondition && "||" != triggerNameRecord.TriggerCondition || (triggerNameRecord.TriggerYValue = componentInstance.form.getFieldValue("YValue")), componentInstance.TriggerAlarmSwitchStatus && (triggerNameRecord.TriggerAlarmShowText = componentInstance.form.getFieldValue("TriggerAlarmShowText"), triggerNameRecord.TriggerAlarmHideText = componentInstance.form.getFieldValue("TriggerAlarmHideText"), triggerNameRecord.TriggerAlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel"))), componentInstance.TriggerLinkageSwitchStatus && (triggerNameRecord.TriggerLinkDeviceType = parseInt(componentInstance.form.getFieldValue("DeviceType")), triggerNameRecord.TriggerLinkdeviceModelUuid = componentInstance.form.getFieldValue("DeviceModel"), triggerNameRecord.TriggerLinkModelDataUuid = componentInstance.form.getFieldValue("DeviceLinkModelData"), triggerNameRecord.TriggerLinkageAlarmValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmValue"), triggerNameRecord.TriggerLinkageAlarmClearValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmClearValue")), componentInstance.TriggerAlarmSwitchStatus == 1 && componentInstance.TriggerLinkageSwitchStatus == 1) triggerNameRecord.TriggerType = 3;else {
-        if (componentInstance.TriggerLinkageSwitchStatus) triggerNameRecord.TriggerType = 1;else {
-          if (!componentInstance.TriggerAlarmSwitchStatus) return void __message.error(componentInstance.$t("alarm.trigger.TriggerParamsError"), 3);
+      if ("&&" != triggerNameRecord.TriggerCondition && "||" != triggerNameRecord.TriggerCondition || (triggerNameRecord.TriggerYValue = state.form.getFieldValue("YValue")), state.TriggerAlarmSwitchStatus && (triggerNameRecord.TriggerAlarmShowText = state.form.getFieldValue("TriggerAlarmShowText"), triggerNameRecord.TriggerAlarmHideText = state.form.getFieldValue("TriggerAlarmHideText"), triggerNameRecord.TriggerAlarmLevel = parseInt(state.form.getFieldValue("AlarmLevel"))), state.TriggerLinkageSwitchStatus && (triggerNameRecord.TriggerLinkDeviceType = parseInt(state.form.getFieldValue("DeviceType")), triggerNameRecord.TriggerLinkdeviceModelUuid = state.form.getFieldValue("DeviceModel"), triggerNameRecord.TriggerLinkModelDataUuid = state.form.getFieldValue("DeviceLinkModelData"), triggerNameRecord.TriggerLinkageAlarmValue = state.form.getFieldValue("TriggerLinkageAlarmValue"), triggerNameRecord.TriggerLinkageAlarmClearValue = state.form.getFieldValue("TriggerLinkageAlarmClearValue")), state.TriggerAlarmSwitchStatus == 1 && state.TriggerLinkageSwitchStatus == 1) triggerNameRecord.TriggerType = 3;else {
+        if (state.TriggerLinkageSwitchStatus) triggerNameRecord.TriggerType = 1;else {
+          if (!state.TriggerAlarmSwitchStatus) return void message.error(state.$t("alarm.trigger.TriggerParamsError"), 3);
           triggerNameRecord.TriggerType = 2;
         }
       }
-      var localValue = componentInstance;
+      var localValue = state;
       alarmApi.alarmTriggerAdd(triggerNameRecord).then(function (response) {
-        response.data.code == 0 ? (localValue.GetTriggerList(), localValue.visible = false, __message.success(localValue.$t("alarm.trigger.AddSuccess"), 3)) : response.data.code == 3001 ? __message.error(localValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3004 ? __message.error(localValue.$t("alarm.trigger.BangDing"), 3) : __message.error(localValue.$t("alarm.trigger.AddFailed"), 3);
+        isSuccessCode(response.data.code) ? (localValue.GetTriggerList(), localValue.visible = false, message.success(localValue.$t("alarm.trigger.AddSuccess"), 3)) : response.data.code == 3001 ? message.error(localValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3004 ? message.error(localValue.$t("alarm.trigger.BangDing"), 3) : message.error(localValue.$t("alarm.trigger.AddFailed"), 3);
       }).catch(function () {
-        __message.error(localValue.$t("loginPage.serverError"), 3);
+        message.error(localValue.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : message.error(state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function EditTriggerBtn() {
-  var componentInstance = __state;
-  __state.TriggerAlarmSwitchStatus != 0 || __state.TriggerLinkageSwitchStatus != 0 ? __state.form.validateFields(function (cellValue?: DynamicValue) {
+  state.TriggerAlarmSwitchStatus != 0 || state.TriggerLinkageSwitchStatus != 0 ? state.form.validateFields(function (cellValue?: DynamicValue) {
     if (!cellValue) {
       var iDRecord = {
-        ID: parseInt(componentInstance.editTriggerID),
-        TriggerName: componentInstance.form.getFieldValue("TriggerAddName"),
-        TriggerDeviceModelUuid: componentInstance.form.getFieldValue("DeviceModel"),
-        TriggerModelDataUuid: componentInstance.form.getFieldValue("DeviceModelData"),
-        TriggerCondition: componentInstance.form.getFieldValue("TriggerCondition"),
-        TriggerDeviceType: parseInt(componentInstance.form.getFieldValue("DeviceType")),
-        TriggerXValue: componentInstance.form.getFieldValue("XValue"),
-        TriggerKeepTime: parseInt(componentInstance.form.getFieldValue("TriggerKeepTime"))
+        ID: parseInt(state.editTriggerID),
+        TriggerName: state.form.getFieldValue("TriggerAddName"),
+        TriggerDeviceModelUuid: state.form.getFieldValue("DeviceModel"),
+        TriggerModelDataUuid: state.form.getFieldValue("DeviceModelData"),
+        TriggerCondition: state.form.getFieldValue("TriggerCondition"),
+        TriggerDeviceType: parseInt(state.form.getFieldValue("DeviceType")),
+        TriggerXValue: state.form.getFieldValue("XValue"),
+        TriggerKeepTime: parseInt(state.form.getFieldValue("TriggerKeepTime"))
       };
-      "&&" != iDRecord.TriggerCondition && "||" != iDRecord.TriggerCondition || (iDRecord.TriggerYValue = componentInstance.form.getFieldValue("YValue"));
-      componentInstance.TriggerAlarmSwitchStatus && (iDRecord.TriggerAlarmShowText = componentInstance.form.getFieldValue("TriggerAlarmShowText"), iDRecord.TriggerAlarmHideText = componentInstance.form.getFieldValue("TriggerAlarmHideText"), iDRecord.TriggerAlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel")));
-      componentInstance.TriggerLinkageSwitchStatus && (iDRecord.TriggerLinkDeviceType = parseInt(componentInstance.form.getFieldValue("DeviceType")), iDRecord.TriggerLinkdeviceModelUuid = componentInstance.form.getFieldValue("DeviceModel"), iDRecord.TriggerLinkModelDataUuid = componentInstance.form.getFieldValue("DeviceLinkModelData"), iDRecord.TriggerLinkageAlarmValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecord.TriggerLinkageAlarmClearValue = componentInstance.form.getFieldValue("TriggerLinkageAlarmClearValue"));
-      componentInstance.TriggerAlarmSwitchStatus == 1 && componentInstance.TriggerLinkageSwitchStatus == 1 ? iDRecord.TriggerType = 3 : componentInstance.TriggerLinkageSwitchStatus ? iDRecord.TriggerType = 1 : componentInstance.TriggerAlarmSwitchStatus && (iDRecord.TriggerType = 2);
-      var fieldValue = componentInstance;
+      "&&" != iDRecord.TriggerCondition && "||" != iDRecord.TriggerCondition || (iDRecord.TriggerYValue = state.form.getFieldValue("YValue"));
+      state.TriggerAlarmSwitchStatus && (iDRecord.TriggerAlarmShowText = state.form.getFieldValue("TriggerAlarmShowText"), iDRecord.TriggerAlarmHideText = state.form.getFieldValue("TriggerAlarmHideText"), iDRecord.TriggerAlarmLevel = parseInt(state.form.getFieldValue("AlarmLevel")));
+      state.TriggerLinkageSwitchStatus && (iDRecord.TriggerLinkDeviceType = parseInt(state.form.getFieldValue("DeviceType")), iDRecord.TriggerLinkdeviceModelUuid = state.form.getFieldValue("DeviceModel"), iDRecord.TriggerLinkModelDataUuid = state.form.getFieldValue("DeviceLinkModelData"), iDRecord.TriggerLinkageAlarmValue = state.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecord.TriggerLinkageAlarmClearValue = state.form.getFieldValue("TriggerLinkageAlarmClearValue"));
+      state.TriggerAlarmSwitchStatus == 1 && state.TriggerLinkageSwitchStatus == 1 ? iDRecord.TriggerType = 3 : state.TriggerLinkageSwitchStatus ? iDRecord.TriggerType = 1 : state.TriggerAlarmSwitchStatus && (iDRecord.TriggerType = 2);
+      var fieldValue = state;
       alarmApi.alarmTriggerEdit(iDRecord).then(function (response) {
-        response.data.code == 0 ? (fieldValue.GetTriggerList(), fieldValue.visible = false, __message.success(fieldValue.$t("alarm.trigger.EditSuccess"), 3)) : response.data.code == 3001 ? __message.error(fieldValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3002 ? __message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3) : response.data.code == 3004 ? __message.error(fieldValue.$t("alarm.trigger.BangDing"), 3) : __message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3);
+        isSuccessCode(response.data.code) ? (fieldValue.GetTriggerList(), fieldValue.visible = false, message.success(fieldValue.$t("alarm.trigger.EditSuccess"), 3)) : response.data.code == 3001 ? message.error(fieldValue.$t("alarm.trigger.NameExist"), 3) : response.data.code == 3002 ? message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3) : response.data.code == 3004 ? message.error(fieldValue.$t("alarm.trigger.BangDing"), 3) : message.error(fieldValue.$t("alarm.trigger.AddFailed"), 3);
       }).catch(function () {
-        __message.error(fieldValue.$t("loginPage.serverError"), 3);
+        message.error(fieldValue.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __message.error(__state.$t("alarm.trigger.TriggerParamsError"), 3);
+  }) : message.error(state.$t("alarm.trigger.TriggerParamsError"), 3);
 }
 function GetTriggerList() {
-  var componentInstance = __state;
-  __state.dataSource = [];
-  __state.messageShowLoad = true;
+  state.dataSource = [];
+  state.messageShowLoad = true;
   alarmApi.getAlarmTriggerList().then(function (response) {
-    componentInstance.messageShowLoad = false;
-    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
+    state.messageShowLoad = false;
+    isSuccessCode(response.data.code) && (state.dataSource = response.data.list);
   }).catch(function () {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function gotoEditTrigger(iDValue) {
-  var componentInstance = __state;
-  __state.isEdit = true;
-  __state.editTriggerID = iDValue.ID;
-  __state.ShowRegisterLoading = true;
-  iDValue.TriggerType == 3 ? (__state.TriggerAlarmSwitchStatus = true, __state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 1 ? (__state.TriggerAlarmSwitchStatus = false, __state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 2 && (__state.TriggerLinkageSwitchStatus = false, __state.TriggerAlarmSwitchStatus = true);
-  __state.conditionExpress = iDValue.TriggerCondition;
-  __state.visible = true;
-  __state.changeDeviceType(iDValue.TriggerDeviceType).then(function () {
-    return componentInstance.changeDeviceModel(iDValue.TriggerDeviceModelUuid);
+  state.isEdit = true;
+  state.editTriggerID = iDValue.ID;
+  state.ShowRegisterLoading = true;
+  iDValue.TriggerType == 3 ? (state.TriggerAlarmSwitchStatus = true, state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 1 ? (state.TriggerAlarmSwitchStatus = false, state.TriggerLinkageSwitchStatus = true) : iDValue.TriggerType == 2 && (state.TriggerLinkageSwitchStatus = false, state.TriggerAlarmSwitchStatus = true);
+  state.conditionExpress = iDValue.TriggerCondition;
+  state.visible = true;
+  state.changeDeviceType(iDValue.TriggerDeviceType).then(function () {
+    return state.changeDeviceModel(iDValue.TriggerDeviceModelUuid);
   }).then(function () {
-    componentInstance.applyEditFormValues(iDValue);
+    state.applyEditFormValues(iDValue);
   }).catch(function () {
-    componentInstance.applyEditFormValues(iDValue);
+    state.applyEditFormValues(iDValue);
   });
 }
 function applyEditFormValues(triggerNameValue) {
-  __state.form.setFieldsValue({
+  state.form.setFieldsValue({
     TriggerAddName: triggerNameValue.TriggerName,
     DeviceType: triggerNameValue.TriggerDeviceType,
     DeviceModel: triggerNameValue.TriggerDeviceModelUuid,
@@ -506,10 +503,10 @@ function applyEditFormValues(triggerNameValue) {
     XValue: triggerNameValue.TriggerXValue,
     TriggerKeepTime: triggerNameValue.TriggerKeepTime.toString()
   });
-  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || __state.form.setFieldsValue({
+  "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || state.form.setFieldsValue({
     YValue: triggerNameValue.TriggerYValue
   });
-  triggerNameValue.TriggerType == 3 ? __state.form.setFieldsValue({
+  triggerNameValue.TriggerType == 3 ? state.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: true,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
@@ -518,31 +515,31 @@ function applyEditFormValues(triggerNameValue) {
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 1 ? __state.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 1 ? state.form.setFieldsValue({
     TriggerAlarmSwitch: false,
     TriggerLinkageSwitch: true,
     DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
     TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
     TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
-  }) : triggerNameValue.TriggerType == 2 && __state.form.setFieldsValue({
+  }) : triggerNameValue.TriggerType == 2 && state.form.setFieldsValue({
     TriggerAlarmSwitch: true,
     TriggerLinkageSwitch: false,
     TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
     TriggerAlarmHideText: triggerNameValue.TriggerAlarmHideText,
     AlarmLevel: triggerNameValue.TriggerAlarmLevel.toString()
   });
-  __state.ShowRegisterLoading = false;
+  state.ShowRegisterLoading = false;
 }
 function afterVisibleChange(rowValue) {
-  rowValue || (__state.edit = false);
+  rowValue || (state.edit = false);
 }
 function onClose() {
-  __state.visible = false;
+  state.visible = false;
 }
 function formatDate(fieldValue) {
   return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get editTriggerID() {return editTriggerID.value;},
@@ -606,8 +603,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   onClose: onClose,
   formatDate: formatDate
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
@@ -673,17 +670,17 @@ dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "TriggerAlarmSwitch": false, "TriggerLinkageSwitch": false });
-__onMounted(function () {
-  __state.getSupportDevice();
+onMounted(function () {
+  state.getSupportDevice();
 });
-__onActivated(function () {
-  __state._hasBeenActivated && __state.getSupportDevice();
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && state.getSupportDevice();
+  state._hasBeenActivated = true;
 });
 (() => {
-  __state.dataSource = [];
-  __state.getModelList(0);
-  __state.GetTriggerList();
+  state.dataSource = [];
+  state.getModelList(0);
+  state.GetTriggerList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/ModelTrigger.css"></style>

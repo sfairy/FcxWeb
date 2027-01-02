@@ -1,5 +1,5 @@
 import type { DynamicValue } from "@/types/dynamic";
-import { nextTick as __nextTick } from "vue";
+import { nextTick } from "vue";
 export function restorePanelLayout(this: DynamicValue) {
   try {
     var parsedData: DynamicValue = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
@@ -20,7 +20,7 @@ export function savePanelLayout(this: DynamicValue) {
   } catch (fieldValue) {}
 }
 export function refreshEditorLayout(this: DynamicValue) {
-  __nextTick(function (this: DynamicValue) {
+  nextTick(function (this: DynamicValue) {
     window.requestAnimationFrame(function (this: DynamicValue) {
       return window.dispatchEvent(new Event("resize"));
     });

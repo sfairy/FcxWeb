@@ -1,0 +1,1095 @@
+{
+  "generatedAt": "2027-01-02T02:48:09.687Z",
+  "source": "http://demo.ismctl.cn:8081/#/ (admin, project zjwTest selected)",
+  "pages": [
+    {
+      "p": "/",
+      "h": "#/project",
+      "t": "项目",
+      "ph": "",
+      "rows": 0,
+      "cards": 15,
+      "txt": "我的项目 创建项目导入项目 zjwTest 智能制造设备监控界面 设备总数 14 应用总数 4 设备离线总数 14 创建时间:2026-09-11 10:07:31 创建人:超级管"
+    },
+    {
+      "p": "/dashboard",
+      "h": "#/dashboard",
+      "t": "资源统计",
+      "ph": "首页/资源统计",
+      "rows": 0,
+      "cards": 0,
+      "txt": "资源统计 平台运行状态与主机资源占用实时监控 更新时间 10:47:09 实时刷新 · 3 秒 平台概览 VM-20-3-opencloudos 应用数量 4个 设备数量 14个 离线设备数量 14个 当前告警数量 5个 数据点数 40个 视频数量 2个 主机资源 openclo"
+    },
+    {
+      "p": "/DataWarehouse",
+      "h": "#/DataWarehouse",
+      "t": "数据仓库",
+      "ph": "首页/数据仓库",
+      "rows": 0,
+      "cards": 1,
+      "txt": "资源统计 平台运行状态与主机资源占用实时监控 更新时间 10:47:09 实时刷新 · 3 秒 平台概览 VM-20-3-opencloudos 应用数量 4个 设备数量 14个 离线设备数量 14个 当前告警数量 5个 数据点数 40个 视频数量 2个 主机资源 openclo"
+    },
+    {
+      "p": "/DeviceLibraryConfig",
+      "h": "#/DeviceLibraryConfig",
+      "t": "设备管理",
+      "ph": "首页/设备管理",
+      "rows": 0,
+      "cards": 2,
+      "txt": "RootZone RootZone 创建区域 创建设备 批量删除 序号 名称 节点类型 设备类型 状态 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel",
+      "h": "#/DeviceModel",
+      "t": "数据模型",
+      "ph": "首页/数据模型",
+      "rows": 0,
+      "cards": 1,
+      "txt": "RootZone 创建区域 创建设备 批量删除 序号 名称 节点类型 设备类型 状态 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/SnmpModel",
+      "h": "#/DeviceModel/SnmpModel",
+      "t": "SNMP设备",
+      "ph": "首页/数据模型/SNMP设备",
+      "rows": 1,
+      "cards": 1,
+      "txt": "新建 刷新 序号 模型名称 模型描述 协议版本 操作 1 1222 1 V1 编辑 | MIB库管理 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/SnmpAdd",
+      "h": "#/DeviceModel/SnmpAdd",
+      "t": "添加SNMP数据模型",
+      "ph": "首页/数据模型/添加SNMP数据模型",
+      "rows": 1,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 协议版本 操作 1 1222 1 V1 编辑 | MIB库管理 | 删除 1 15 模型名称 模型描述 组态模型 组态展示页面 端口 采集数量 协议版本 写公共体 读公共体 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/ModbusModel",
+      "h": "#/DeviceModel/ModbusModel",
+      "t": "Modbus设备",
+      "ph": "首页/数据模型/Modbus设备",
+      "rows": 3,
+      "cards": 2,
+      "txt": "模型名称 模型描述 组态模型 组态展示页面 端口 采集数量 协议版本 写公共体 读公共体 提 交返 回 新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 3 sssd dddd TCPClient TCP/IP 编辑 | 寄存器 | 删除 6 test001 1 Ser"
+    },
+    {
+      "p": "/DeviceModel/ModbusAdd",
+      "h": "#/DeviceModel/ModbusAdd",
+      "t": "添加modbus数据模型",
+      "ph": "首页/数据模型/添加modbus数据模型",
+      "rows": 3,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 3 sssd dddd TCPClient TCP/IP 编辑 | 寄存器 | 删除 6 test001 1 Serial RTU 编辑 | 寄存器 | 删除 24 11 11 Serial RTU 编辑 | 寄存器 |"
+    },
+    {
+      "p": "/DeviceModel/DLT645Model",
+      "h": "#/DeviceModel/DLT645Model",
+      "t": "DLT645设备",
+      "ph": "首页/数据模型/DLT645设备",
+      "rows": 1,
+      "cards": 2,
+      "txt": "模型名称 模型描述 组态模型 组态展示页面 连接方式 串口 超时时间(毫秒) 数据格式 大端 模式 RTU 串口 /dev/ttyS0 串口波特率 9600 数据位 8 校验位 None 停止位 1 流控 None 提 交返 回 新建 刷新 序号 模型名称 模型描述 连接方式 模"
+    },
+    {
+      "p": "/DeviceModel/DLT645ModelAdd",
+      "h": "#/DeviceModel/DLT645ModelAdd",
+      "t": "添加DLT645数据模型",
+      "ph": "首页/数据模型/添加DLT645数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 连接方式 串口 超时时间(毫秒) 数据格式 大端 串口 /dev/"
+    },
+    {
+      "p": "/DeviceModel/CJT188Model",
+      "h": "#/DeviceModel/CJT188Model",
+      "t": "CJT188仪表",
+      "ph": "首页/数据模型/CJT188仪表",
+      "rows": 1,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 33 1 2 Serial 编辑 | 数据点表 | 删除 1 15 新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/CJT188ModelAdd",
+      "h": "#/DeviceModel/CJT188ModelAdd",
+      "t": "添加CJT188数据模型",
+      "ph": "首页/数据模型/添加CJT188数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 连接方式 串口 超时时间(毫秒) 数据格式 大端 串口 /dev/"
+    },
+    {
+      "p": "/DeviceModel/OPCUAModel",
+      "h": "#/DeviceModel/OPCUAModel",
+      "t": "OPCUA设备",
+      "ph": "首页/数据模型/OPCUA设备",
+      "rows": 1,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 模式 操作 暂无数据 新建 刷新 序号 模型名称 模型描述 连接方式 身份验证 操作 2 opcuatest 嗡嗡嗡 TCP 匿名 编辑 | 数据列表 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/OpcuaAdd",
+      "h": "#/DeviceModel/OpcuaAdd",
+      "t": "添加OPCUA数据模型",
+      "ph": "首页/数据模型/添加OPCUA数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 身份验证 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 采集数量 连接方式 TCP 安全策略 None 消息安全模式 "
+    },
+    {
+      "p": "/DeviceModel/MqttModel",
+      "h": "#/DeviceModel/MqttModel",
+      "t": "MQTT设备",
+      "ph": "首页/数据模型/MQTT设备",
+      "rows": 2,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 连接方式 身份验证 操作 2 opcuatest 嗡嗡嗡 TCP 匿名 编辑 | 数据列表 | 删除 1 15 新建 刷新 序号 模型名称 模型描述 操作 30 空压机 空压机 编辑 | 数据列表 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/MqttAdd",
+      "h": "#/DeviceModel/MqttAdd",
+      "t": "添加MQTT数据模型",
+      "ph": "首页/数据模型/添加MQTT数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/SiemensS7Model",
+      "h": "#/DeviceModel/SiemensS7Model",
+      "t": "西门子S7设备",
+      "ph": "首页/数据模型/西门子S7设备",
+      "rows": 3,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 30 空压机 空压机 编辑 | 数据列表 | 删除 1 15 新建 刷新 序号 模型名称 模型描述 操作 1 堆垛机01 堆垛机01 编辑 | 数据列表 | 删除 2 罐装药剂S71200_DB 罐装药剂生产线S7-1500，液位、温度"
+    },
+    {
+      "p": "/DeviceModel/SimS7Add",
+      "h": "#/DeviceModel/SimS7Add",
+      "t": "添加S7模型",
+      "ph": "首页/数据模型/添加S7模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 数据格式 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/FinsModel",
+      "h": "#/DeviceModel/FinsModel",
+      "t": "欧姆龙FINS设备",
+      "ph": "首页/数据模型/欧姆龙FINS设备",
+      "rows": 3,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 1 堆垛机01 堆垛机01 编辑 | 数据列表 | 删除 2 罐装药剂S71200_DB 罐装药剂生产线S7-1500，液位、温度、泵状态采集 编辑 | 数据列表 | 删除 1 15 FINS 数据模型 新增 FINS 模型 刷新 名称"
+    },
+    {
+      "p": "/DeviceModel/FinsModelAdd",
+      "h": "#/DeviceModel/FinsModelAdd",
+      "t": "添加FINS模型",
+      "ph": "首页/数据模型/添加FINS模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "FINS 数据模型 新增 FINS 模型 刷新 名称 描述 操作 暂无数据 新增 FINS 模型 模型名称 模型描述 保 存取 消"
+    },
+    {
+      "p": "/DeviceModel/EthernetIPModel",
+      "h": "#/DeviceModel/EthernetIPModel",
+      "t": "EtherNet/IP设备",
+      "ph": "首页/数据模型/EtherNet/IP设备",
+      "rows": 2,
+      "cards": 2,
+      "txt": "FINS 数据模型 新增 FINS 模型 刷新 名称 描述 操作 1 2 编辑点位删除 1 15 EtherNet/IP 数据模型 新增 EtherNet/IP 模型 刷新 名称 描述 操作 123 123 编辑 点位 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/EthernetIPModelAdd",
+      "h": "#/DeviceModel/EthernetIPModelAdd",
+      "t": "添加EtherNet/IP模型",
+      "ph": "首页/数据模型/添加EtherNet/IP模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "EtherNet/IP 数据模型 新增 EtherNet/IP 模型 刷新 名称 描述 操作 暂无数据 新增 EtherNet/IP 模型 名称 描述 保 存取 消"
+    },
+    {
+      "p": "/DeviceModel/COMLIModel",
+      "h": "#/DeviceModel/COMLIModel",
+      "t": "ABB COMLI设备",
+      "ph": "首页/数据模型/ABB COMLI设备",
+      "rows": 1,
+      "cards": 2,
+      "txt": "EtherNet/IP 数据模型 新增 EtherNet/IP 模型 刷新 名称 描述 操作 123 123 编辑 点位 删除 1 15 COMLI数据模型 新增COMLI模型 刷新 名称 描述 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/COMLIModelAdd",
+      "h": "#/DeviceModel/COMLIModelAdd",
+      "t": "新增COMLI模型",
+      "ph": "首页/数据模型/新增COMLI模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "COMLI数据模型 新增COMLI模型 刷新 名称 描述 操作 暂无数据 新增COMLI模型 名称 描述 保 存取 消"
+    },
+    {
+      "p": "/DeviceModel/IEC104Model",
+      "h": "#/DeviceModel/IEC104Model",
+      "t": "IEC104设备",
+      "ph": "首页/数据模型/IEC104设备",
+      "rows": 0,
+      "cards": 2,
+      "txt": "COMLI数据模型 新增COMLI模型 刷新 名称 描述 操作 暂无数据 新建 刷新 序号 模型名称 模型描述 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/IEC104ModelAdd",
+      "h": "#/DeviceModel/IEC104ModelAdd",
+      "t": "添加IEC104数据模型",
+      "ph": "首页/数据模型/添加IEC104数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/IEC61850Model",
+      "h": "#/DeviceModel/IEC61850Model",
+      "t": "IEC61850设备",
+      "ph": "首页/数据模型/IEC61850设备",
+      "rows": 2,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 新建 刷新 序号 模型名称 模型描述 操作 15 test test 编辑 | 数据列表 | 删除 22 1 1 编辑 | 数据列表 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/IEC61850Add",
+      "h": "#/DeviceModel/IEC61850Add",
+      "t": "添加IEC61850数据模型",
+      "ph": "首页/数据模型/添加IEC61850数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/BACnetModel",
+      "h": "#/DeviceModel/BACnetModel",
+      "t": "BACnet设备",
+      "ph": "首页/数据模型/BACnet设备",
+      "rows": 2,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 15 test test 编辑 | 数据列表 | 删除 22 1 1 编辑 | 数据列表 | 删除 1 15 新建 刷新 序号 模型名称 模型描述 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/BACnetAdd",
+      "h": "#/DeviceModel/BACnetAdd",
+      "t": "添加BACnet数据模型",
+      "ph": "首页/数据模型/添加BACnet数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/RestFulModel",
+      "h": "#/DeviceModel/RestFulModel",
+      "t": "RESTFul设备",
+      "ph": "首页/数据模型/RESTFul设备",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 添加 刷新 序号 模型名称 模型描述 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/HJ212Model",
+      "h": "#/DeviceModel/HJ212Model",
+      "t": "环保HJ212-2017",
+      "ph": "首页/数据模型/环保HJ212-2017",
+      "rows": 0,
+      "cards": 2,
+      "txt": "添加 刷新 序号 模型名称 模型描述 操作 暂无数据 新建 刷新 序号 模型名称 模型描述 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/HJ212Add",
+      "h": "#/DeviceModel/HJ212Add",
+      "t": "添加环保数据模型",
+      "ph": "首页/数据模型/添加环保数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/VirtualDevice",
+      "h": "#/DeviceModel/VirtualDevice",
+      "t": "虚拟设备",
+      "ph": "首页/数据模型/虚拟设备",
+      "rows": 1,
+      "cards": 2,
+      "txt": "新建 刷新 序号 模型名称 模型描述 操作 暂无数据 添加 刷新 序号 模型名称 模型描述 操作 1 admin 1 编辑 | 数据列表 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/DeviceCustomData",
+      "h": "#/DeviceModel/DeviceCustomData",
+      "t": "自定义数据",
+      "ph": "首页/数据模型/自定义数据",
+      "rows": 1,
+      "cards": 2,
+      "txt": "添加 刷新 序号 模型名称 模型描述 操作 1 admin 1 编辑 | 数据列表 | 删除 1 15 新建 刷新 序号 数据名称 设备模型 数据类型 单位 默认值 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/SystemData",
+      "h": "#/DeviceModel/SystemData",
+      "t": "系统变量",
+      "ph": "首页/数据模型/系统变量",
+      "rows": 1,
+      "cards": 2,
+      "txt": "新建 刷新 序号 数据名称 设备模型 数据类型 单位 默认值 操作 暂无数据 新建 刷新 序号 数据名称 设备模型 数据类型 单位 默认值 操作 1 x 公用数据 整数型 11 编辑 | 删除 1 15"
+    },
+    {
+      "p": "/DeviceModel/StaticDataAdd",
+      "h": "#/DeviceModel/StaticDataAdd",
+      "t": "添加静态数据模型",
+      "ph": "首页/数据模型/添加静态数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 序号 数据名称 设备模型 数据类型 单位 默认值 操作 暂无数据 数据名称 数据类型 整数型 设备模型 公用数据 默认值 单位 描述 0/100 提 交返 回"
+    },
+    {
+      "p": "/Application",
+      "h": "#/Application",
+      "t": "应用管理",
+      "ph": "首页/应用管理",
+      "rows": 1,
+      "cards": 3,
+      "txt": "新建 刷新 序号 数据名称 设备模型 数据类型 单位 默认值 操作 1 x 公用数据 整数型 11 编辑 | 删除 1 15 应用列表 创建应用 上传缩略图 test aa 设计 运行 更多"
+    },
+    {
+      "p": "/DigitalTwin",
+      "h": "#/DigitalTwin",
+      "t": "数字孪生",
+      "ph": "首页/数字孪生",
+      "rows": 0,
+      "cards": 6,
+      "txt": "应用列表 创建应用 上传缩略图 test aa 设计 运行 更多 数字孪生列表 创建数字孪生 上传缩略图 堆垛机01 堆垛机01 设计 运行 更多 上传缩略图 test test 设计 运行 更多 上传缩略图 生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面 设计 运"
+    },
+    {
+      "p": "/AIGenerate",
+      "h": "#/AIGenerate",
+      "t": "智创中心",
+      "ph": "首页/智创中心",
+      "rows": 0,
+      "cards": 4,
+      "txt": "数字孪生列表 创建数字孪生 上传缩略图 堆垛机01 堆垛机01 设计 运行 更多 上传缩略图 test test 设计 运行 更多 上传缩略图 生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面 设计 运行 更多 智创中心 用自然语言描述需求，AI 生成可直接使用的 2"
+    },
+    {
+      "p": "/VideoManager",
+      "h": "#/VideoManager",
+      "t": "视频管理",
+      "ph": "首页/视频管理",
+      "rows": 0,
+      "cards": 0,
+      "txt": "智创中心 用自然语言描述需求，AI 生成可直接使用的 2D 画面、3D 场景、脚本、流程编排与数据分析 支持 2D / 3D / 脚本 / 流程编排 / 数据分析 生成配置 步骤 1 / 2 2D 画面 3D 场景 脚本 流程编排 数据分析 需求描述 0 / 500 试试这些 生"
+    },
+    {
+      "p": "/VideoManager/videoScreen",
+      "h": "#/VideoManager/videoScreen",
+      "t": "分屏展示",
+      "ph": "首页/视频管理/分屏展示",
+      "rows": 0,
+      "cards": 3,
+      "txt": "单屏 四分屏 九分屏 十六分屏 全屏 视频已离线 选择通道"
+    },
+    {
+      "p": "/VideoManager/videoList",
+      "h": "#/VideoManager/videoList",
+      "t": "视频列表",
+      "ph": "首页/视频管理/视频列表",
+      "rows": 2,
+      "cards": 4,
+      "txt": "单屏 四分屏 九分屏 十六分屏 全屏 视频已离线 选择通道 添加 刷新 名称 地址 端口 用户名 密码 状态 通道检测模型 操作 1 22 100 admin 99999999 离线 car 编辑 删除 屏蔽 2 22 100 admin 123456 离线 car 编辑 删除 "
+    },
+    {
+      "p": "/VideoManager/videoAnalysis",
+      "h": "#/VideoManager/videoAnalysis",
+      "t": "检测模型",
+      "ph": "首页/视频管理/检测模型",
+      "rows": 3,
+      "cards": 2,
+      "txt": "添加 刷新 名称 地址 端口 用户名 密码 状态 通道检测模型 操作 1 22 100 admin 99999999 离线 car 编辑 删除 屏蔽 2 22 100 admin 123456 离线 car 编辑 删除 屏蔽 1 15 检测模型 1 刷新 选择 ONNX 文件 模"
+    },
+    {
+      "p": "/VideoManager/videoAlarms",
+      "h": "#/VideoManager/videoAlarms",
+      "t": "视频告警",
+      "ph": "首页/视频管理/视频告警",
+      "rows": 1,
+      "cards": 2,
+      "txt": "检测模型 1 刷新 选择 ONNX 文件 模型名称 输出格式 类别数 类别名称 检测阈值 告警推送 状态 设置 car yolov8 8 auto, bus, car, lcv, motorcycle, multiaxle, tractor, truck 推送告警 已启用 保存 "
+    },
+    {
+      "p": "/VideoManager/GB28281List",
+      "h": "#/VideoManager/GB28281List",
+      "t": "国标视频",
+      "ph": "首页/视频管理/国标视频",
+      "rows": 0,
+      "cards": 2,
+      "txt": "选择视频设备 ~ 查询 重置 视频设备 告警名称 告警信息 等级 发生时间 告警图片 暂无数据 刷 新 序号 名称 制造商 型号 注册时间 更新时间 操作 暂无数据"
+    },
+    {
+      "p": "/Real-timeAlarm",
+      "h": "#/Real-timeAlarm",
+      "t": "实时告警",
+      "ph": "首页/实时告警",
+      "rows": 5,
+      "cards": 2,
+      "txt": "刷 新 序号 名称 制造商 型号 注册时间 更新时间 操作 暂无数据 选择设备 选择设备 选择数据 查 询 导 出 设备名称 告警名称 告警显示信息 发生时间 等级 关联工单 操作 2 设备状态 设备已经离线 2026-12-29 16:29:01 紧急 - 清除 | 屏蔽添加报"
+    },
+    {
+      "p": "/AlarmStrategy",
+      "h": "#/AlarmStrategy",
+      "t": "告警策略",
+      "ph": "首页/告警策略",
+      "rows": 5,
+      "cards": 1,
+      "txt": "选择设备 选择设备 选择数据 查 询 导 出 设备名称 告警名称 告警显示信息 发生时间 等级 关联工单 操作 2 设备状态 设备已经离线 2026-12-29 16:29:01 紧急 - 清除 | 屏蔽添加报修 1 设备状态 设备已经离线 2026-12-29 16:29:01"
+    },
+    {
+      "p": "/AlarmStrategy/ModelTrigger",
+      "h": "#/AlarmStrategy/ModelTrigger",
+      "t": "模型触发器",
+      "ph": "首页/告警策略/模型触发器",
+      "rows": 0,
+      "cards": 1,
+      "txt": "新建 刷新 触发器名称 触发器类型 触发条件 更新时间 操作 暂无数据"
+    },
+    {
+      "p": "/AlarmStrategy/AlarmRestoreMask",
+      "h": "#/AlarmStrategy/AlarmRestoreMask",
+      "t": "告警恢复",
+      "ph": "首页/告警策略/告警恢复",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 触发器名称 触发器类型 触发条件 更新时间 操作 暂无数据 选择设备 选择设备 选择数据 查 询 设备名称 告警名称 屏蔽时间 等级 操作 暂无数据"
+    },
+    {
+      "p": "/TaskPlan",
+      "h": "#/TaskPlan",
+      "t": "任务计划",
+      "ph": "首页/任务计划",
+      "rows": 0,
+      "cards": 2,
+      "txt": "选择设备 选择设备 选择数据 查 询 设备名称 告警名称 屏蔽时间 等级 操作 暂无数据 新建 刷新 任务名称 计划时间 任务内容 任务状态 最近执行时间 执行次数 操作 暂无数据"
+    },
+    {
+      "p": "/FlowManager",
+      "h": "#/FlowManager",
+      "t": "流程编排",
+      "ph": "首页/流程编排",
+      "rows": 1,
+      "cards": 1,
+      "txt": "新建 刷新 任务名称 计划时间 任务内容 任务状态 最近执行时间 执行次数 操作 暂无数据 新建 刷新 流程名称 描述 版本 状态 更新时间 操作 1 0 未发布 2026-12-25 16:52:37 编辑 设计 删除"
+    },
+    {
+      "p": "/FcxWebScripts",
+      "h": "#/FcxWebScripts",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/DataPush",
+      "h": "#/DataPush",
+      "t": "数据接口",
+      "ph": "首页/数据接口",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/DataPush/DataTemplete",
+      "h": "#/DataPush/DataTemplete",
+      "t": "数据模版",
+      "ph": "首页/数据接口/数据模版",
+      "rows": 0,
+      "cards": 1,
+      "txt": "新建 刷新 模版名称 数据内容 操作 暂无数据"
+    },
+    {
+      "p": "/DataPush/IEC104DataTemplete",
+      "h": "#/DataPush/IEC104DataTemplete",
+      "t": "IEC104数据模版",
+      "ph": "首页/数据接口/IEC104数据模版",
+      "rows": 2,
+      "cards": 2,
+      "txt": "新建 刷新 模版名称 数据内容 操作 暂无数据 新建 刷新 模版名称 模版描述 操作 1 1 编辑 | 数据点表 | 删除 2 1 编辑 | 数据点表 | 删除 1 15"
+    },
+    {
+      "p": "/DataPush/ModbusDataTemplete",
+      "h": "#/DataPush/ModbusDataTemplete",
+      "t": "Modbus 数据模版",
+      "ph": "首页/数据接口/Modbus 数据模版",
+      "rows": 2,
+      "cards": 2,
+      "txt": "新建 刷新 模版名称 模版描述 操作 1 1 编辑 | 数据点表 | 删除 2 1 编辑 | 数据点表 | 删除 1 15 新建 刷新 模版名称 模版描述 操作 暂无数据"
+    },
+    {
+      "p": "/DataPush/DataInterface",
+      "h": "#/DataPush/DataInterface",
+      "t": "接口管理",
+      "ph": "首页/数据接口/接口管理",
+      "rows": 0,
+      "cards": 2,
+      "txt": "新建 刷新 模版名称 模版描述 操作 暂无数据 新建 刷新 接口名称 接口类型 接口状态 操作 暂无数据"
+    },
+    {
+      "p": "/Reporting",
+      "h": "#/Reporting",
+      "t": "数据报表",
+      "ph": "首页/数据报表",
+      "rows": 0,
+      "cards": 1,
+      "txt": "新建 刷新 接口名称 接口类型 接口状态 操作 暂无数据"
+    },
+    {
+      "p": "/Reporting/AlarmHistory",
+      "h": "#/Reporting/AlarmHistory",
+      "t": "告警报表",
+      "ph": "首页/数据报表/告警报表",
+      "rows": 0,
+      "cards": 1,
+      "txt": "选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 查 询 导 出 设备名称 告警名称 告警显示信息 发生时间 消除时间 等级 保持时间(S) 关联工单 暂无数据"
+    },
+    {
+      "p": "/Reporting/DataHistory",
+      "h": "#/Reporting/DataHistory",
+      "t": "历史数据",
+      "ph": "首页/数据报表/历史数据",
+      "rows": 0,
+      "cards": 2,
+      "txt": "选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 查 询 导 出 设备名称 告警名称 告警显示信息 发生时间 消除时间 等级 保持时间(S) 关联工单 暂无数据 选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 查 询 导 出 "
+    },
+    {
+      "p": "/Reporting/DataHistoryReport",
+      "h": "#/Reporting/DataHistoryReport",
+      "t": "历史报表",
+      "ph": "首页/数据报表/历史报表",
+      "rows": 0,
+      "cards": 2,
+      "txt": "选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 查 询 导 出 设备名称 数据名称 数据值 数据单位 记录时间 暂无数据 选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 时间窗口(秒) 查 询 导 出 暂无数据"
+    },
+    {
+      "p": "/Reporting/SqlReportTemplate",
+      "h": "#/Reporting/SqlReportTemplate",
+      "t": "SQL报表",
+      "ph": "首页/数据报表/SQL报表",
+      "rows": 0,
+      "cards": 2,
+      "txt": "选择设备 选择设备 选择数据 日期类型 日报 周报 月报 自定义 选择日期 时间窗口(秒) 查 询 导 出 暂无数据 添 加刷 新 报表名称 报表描述 操作 暂无数据"
+    },
+    {
+      "p": "/Reporting/DiyReport",
+      "h": "#/Reporting/DiyReport",
+      "t": "自定义报表",
+      "ph": "首页/数据报表/自定义报表",
+      "rows": 0,
+      "cards": 3,
+      "txt": "添 加刷 新 报表名称 报表描述 操作 暂无数据 选择设备 选择设备 时间间隔 一天 日期类型 日报 周报 月报 自定义 选择日期 查 询 加载模板 渲染中··· A1 添加行(在底部添加) 回到顶部 Sheet1 Sheet2 Sheet3 100%"
+    },
+    {
+      "p": "/Reporting/DiyReportTemplete",
+      "h": "#/Reporting/DiyReportTemplete",
+      "t": "报表模板",
+      "ph": "首页/数据报表/报表模板",
+      "rows": 0,
+      "cards": 3,
+      "txt": "选择设备 选择设备 时间间隔 一天 日期类型 日报 周报 月报 自定义 选择日期 查 询 加载模板 添 加刷 新 模板名称 模板描述 操作 暂无数据"
+    },
+    {
+      "p": "/CustomReport",
+      "h": "#/CustomReport",
+      "t": "报表设计器",
+      "ph": "首页/报表设计器",
+      "rows": 1,
+      "cards": 1,
+      "txt": "添 加刷 新 模板名称 模板描述 操作 暂无数据 自定义报表 设计、发布并运行项目报表 分组 数据源 新建报表 全部分组 共 1 条记录 1 1 个报表 已发布 0 草稿 1 报表名称 描述 状态 版本 更新时间 操作 111 草稿 6 2026/9/23 18:26:39 设计"
+    },
+    {
+      "p": "/Maintenance",
+      "h": "#/Maintenance",
+      "t": "维保管理",
+      "ph": "首页/维保管理",
+      "rows": 1,
+      "cards": 0,
+      "txt": "自定义报表 设计、发布并运行项目报表 分组 数据源 新建报表 全部分组 共 1 条记录 1 1 个报表 已发布 0 草稿 1 报表名称 描述 状态 版本 更新时间 操作 111 草稿 6 2026/9/23 18:26:39 设计预览删除 1 12 条/页"
+    },
+    {
+      "p": "/Maintenance/MaintenancePlan",
+      "h": "#/Maintenance/MaintenancePlan",
+      "t": "维保计划",
+      "ph": "首页/维保管理/维保计划",
+      "rows": 1,
+      "cards": 1,
+      "txt": "维保计划 zjwTest 所有类型 状态 新增计划 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 所属组织 计划名称 维保对象 维保周期 开始维保时间 状态 操作 zjwTest 11 testDevice001_copy_1 1 天 2026-09-23"
+    },
+    {
+      "p": "/Maintenance/MaintenanceRepair",
+      "h": "#/Maintenance/MaintenanceRepair",
+      "t": "维保报修",
+      "ph": "首页/维保管理/维保报修",
+      "rows": 2,
+      "cards": 2,
+      "txt": "维保报修 状态 提交报修 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 标题 状态 报修人 优先级 操作 testDevice001_copy_1 111 待处理 超级管理员 中 工单已生成 1 维保报修 状态 提交报修 刷新 启用计划 1 待处理报"
+    },
+    {
+      "p": "/Maintenance/MaintenanceWorkOrder",
+      "h": "#/Maintenance/MaintenanceWorkOrder",
+      "t": "工单管理",
+      "ph": "首页/维保管理/工单管理",
+      "rows": 20,
+      "cards": 2,
+      "txt": "工单管理 状态 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 标题 状态 下次日期 派遣人 处理人 关联告警 操作 testDevice001_copy_1 11 待处理 2027-01-03 系统自动派单 - 编辑删除 testDevice001_"
+    },
+    {
+      "p": "/Maintenance/MaintenanceMyWorkOrder",
+      "h": "#/Maintenance/MaintenanceMyWorkOrder",
+      "t": "我的工单",
+      "ph": "首页/维保管理/我的工单",
+      "rows": 0,
+      "cards": 2,
+      "txt": "我的工单 状态 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 标题 状态 下次日期 派遣人 处理人 关联告警 操作 暂无数据 我的工单 状态 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 标题 状态 下次日期 派遣人 处"
+    },
+    {
+      "p": "/Maintenance/MaintenanceDeviceArchive",
+      "h": "#/Maintenance/MaintenanceDeviceArchive",
+      "t": "设备档案",
+      "ph": "首页/维保管理/设备档案",
+      "rows": 2,
+      "cards": 2,
+      "txt": "设备档案 状态 新增 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 厂商 型号 序列号 状态 操作 testDevice001_copy_1 ISM ISM-01 001 启用 编辑删除 1 设备档案 状态 新增 刷新 启用计划 1 待处理报修 0 "
+    },
+    {
+      "p": "/Network",
+      "h": "#/Network",
+      "t": "网络中心",
+      "ph": "首页/网络中心",
+      "rows": 1,
+      "cards": 1,
+      "txt": "设备档案 状态 新增 刷新 启用计划 1 待处理报修 0 未完成工单 104 逾期计划 0 设备 厂商 型号 序列号 状态 操作 testDevice001_copy_1 ISM ISM-01 001 启用 编辑删除 1"
+    },
+    {
+      "p": "/Network/SystemNetwork",
+      "h": "#/Network/SystemNetwork",
+      "t": "网络",
+      "ph": "首页/网络中心/网络",
+      "rows": 1,
+      "cards": 1,
+      "txt": "eth0 br-5793f9827acd 接口名称 MAC地址 网关 IP地址 添 加 IP Mask operation 删除 保 存"
+    },
+    {
+      "p": "/Network/FcxWebNetwork",
+      "h": "#/Network/FcxWebNetwork",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Network/Redundancy",
+      "h": "#/Network/Redundancy",
+      "t": "冗余",
+      "ph": "首页/网络中心/冗余",
+      "rows": 0,
+      "cards": 0,
+      "txt": "刷新 保存 模式 模式 主服务器 故障转移时间(ms) 连接等待时间(ms) 主节点配置 恢复方式 自动 切 换 冗余状态 当前节点状态:Running 冗余节点状态:Disconnected"
+    },
+    {
+      "p": "/DataBase",
+      "h": "#/DataBase",
+      "t": "数据库",
+      "ph": "首页/数据库",
+      "rows": 0,
+      "cards": 0,
+      "txt": "刷新 保存 模式 模式 主服务器 故障转移时间(ms) 连接等待时间(ms) 主节点配置 恢复方式 自动 切 换 冗余状态 当前节点状态:Running 冗余节点状态:Disconnected"
+    },
+    {
+      "p": "/DataBase/DbManager",
+      "h": "#/DataBase/DbManager",
+      "t": "实时数据库",
+      "ph": "首页/数据库/实时数据库",
+      "rows": 0,
+      "cards": 1,
+      "txt": "数据库配置备份还原 加载中...... 数据库类型 Mysql 数据库服务器 数据库端口 数据库名 数据库用户名 数据库密码 确 定"
+    },
+    {
+      "p": "/DataBase/HistoryManager",
+      "h": "#/DataBase/HistoryManager",
+      "t": "历史数据库",
+      "ph": "首页/数据库/历史数据库",
+      "rows": 0,
+      "cards": 2,
+      "txt": "数据库配置备份还原 加载中...... 数据库类型 Mysql 数据库服务器 数据库端口 数据库名 数据库用户名 数据库密码 确 定 数据库配置分区 数据库类型 TDengine 数据库服务器 数据库端口 数据库用户名 数据库密码 确 定"
+    },
+    {
+      "p": "/Setting",
+      "h": "#/Setting",
+      "t": "设置中心",
+      "ph": "首页/设置中心",
+      "rows": 0,
+      "cards": 1,
+      "txt": "数据库配置分区 数据库类型 TDengine 数据库服务器 数据库端口 数据库用户名 数据库密码 确 定"
+    },
+    {
+      "p": "/Setting/Account",
+      "h": "#/Setting/Account",
+      "t": "个人设置",
+      "ph": "首页/设置中心/个人设置",
+      "rows": 0,
+      "cards": 1,
+      "txt": "基本设置 密码修改 设备安全 用户名 真实姓名 职位 联系电话 邮箱 个人简介 更新基本信息"
+    },
+    {
+      "p": "/Setting/UserAdd",
+      "h": "#/Setting/UserAdd",
+      "t": "用户添加",
+      "ph": "首页/设置中心/用户添加",
+      "rows": 0,
+      "cards": 2,
+      "txt": "基本设置 密码修改 设备安全 用户名 真实姓名 职位 联系电话 邮箱 个人简介 更新基本信息 用户名 角色 新密码 确认新密码 真实姓名 职位 联系电话 邮箱 个人简介 新 增返 回"
+    },
+    {
+      "p": "/Setting/UserManager",
+      "h": "#/Setting/UserManager",
+      "t": "用户管理",
+      "ph": "首页/设置中心/用户管理",
+      "rows": 0,
+      "cards": 2,
+      "txt": "用户名 角色 新密码 确认新密码 真实姓名 职位 联系电话 邮箱 个人简介 新 增返 回 新建 刷新 序号 用户名 真实姓名 职位 联系电话 邮箱 角色 设备绑定 操作 暂无数据"
+    },
+    {
+      "p": "/Setting/RoleManager",
+      "h": "#/Setting/RoleManager",
+      "t": "角色管理",
+      "ph": "首页/设置中心/角色管理",
+      "rows": 3,
+      "cards": 2,
+      "txt": "新建 刷新 序号 用户名 真实姓名 职位 联系电话 邮箱 角色 设备绑定 操作 暂无数据 新增角色 刷新 角色标识 角色名称 角色描述 操作 Operator 操作员 菜单权限设备"
+    },
+    {
+      "p": "/Setting/AlarmTipsSetting",
+      "h": "#/Setting/AlarmTipsSetting",
+      "t": "告警通知",
+      "ph": "首页/设置中心/告警通知",
+      "rows": 3,
+      "cards": 2,
+      "txt": "新增角色 刷新 角色标识 角色名称 角色描述 操作 Operator 操作员 菜单权限设备权限编辑删除 User 普通用户 菜单权限设备权限编辑删除 访客 访客 只能部分内容查看 "
+    },
+    {
+      "p": "/Setting/SystemParams",
+      "h": "#/Setting/SystemParams",
+      "t": "系统参数",
+      "ph": "首页/设置中心/系统参数",
+      "rows": 0,
+      "cards": 2,
+      "txt": " 语音播报 邮件 短信 钉钉 微信 告警弹窗 语音通知 脚本 语音播报 使能 播报速度 0.1 1 2.01 保 存 时间配置 系统 MQTT客户端 Modbus DTU采集端口 IEC104 页面跳转 OPC UA服务器 时区 Asia/Shanghai 设备时间 校时方式 NTP校时 NTP服务器 NTP端口 设置"
+    },
+    {
+      "p": "/Setting/AIConfig",
+      "h": "#/Setting/AIConfig",
+      "t": "AI服务配置",
+      "ph": "首页/设置中心/AI服务配置",
+      "rows": 0,
+      "cards": 2,
+      "txt": " 时间配置 系统 MQTT客户端 Modbus DTU采集端口 IEC104 页面跳转 OPC UA服务器 时区 Asia/Shanghai 设备时间 校时方式 NTP校时 NTP服务器 NTP端口 设置时间 同步本机 保存并同步测试NTP服务 AI 服务配置 配置大模型服务后，「智创中心」才能生成 2D/3D 画面与"
+    },
+    {
+      "p": "/Setting/AccessToken",
+      "h": "#/Setting/AccessToken",
+      "t": "API令牌",
+      "ph": "首页/设置中心/API令牌",
+      "rows": 2,
+      "cards": 2,
+      "txt": "AI 服务配置 配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。 基础配置 启用 AI 服务 开 超时（秒） 提示词预算 超时 10 ~ 600 秒，超出范围保持原值。 提示词预算：0 = 不限制；8K 模型 4000 ~ 5000，16K 模型 8"
+    },
+    {
+      "p": "/Journal",
+      "h": "#/Journal",
+      "t": "系统日志",
+      "ph": "首页/系统日志",
+      "rows": 2,
+      "cards": 1,
+      "txt": "新建 刷新 序号 AccessToken 创建日期 操作 2 s8g2d8k1ipz0qzp9ln90guibtzuk5jah 2026-10-15 09:11:09 删除 3 2rw3i2ygh56nvh2tedsrwphkc666exlf 2026-12-22 23:11:02 删除 1 15"
+    },
+    {
+      "p": "/Journal/RuntimeJournal",
+      "h": "#/Journal/RuntimeJournal",
+      "t": "运行日志",
+      "ph": "首页/系统日志/运行日志",
+      "rows": 0,
+      "cards": 0,
+      "txt": "发生时间 ~ 级别 全部级别 模块 全部模块 状态 全部状态 设备 选择设备 关键词 共 0 条 未恢复 0 错误 0 写入设置 自动刷新 下载 查询 最近发生 级别 模块 事件 设备 / 地址 次数 状态 操作 暂无数据"
+    },
+    {
+      "p": "/Journal/OperationJournal",
+      "h": "#/Journal/OperationJournal",
+      "t": "操作日志",
+      "ph": "首页/系统日志/操作日志",
+      "rows": 0,
+      "cards": 1,
+      "txt": "发生时间 ~ 级别 全部级别 模块 全部模块 状态 全部状态 设备 选择设备 关键词 共 0 条 未恢复 0 错误 0 写入设置 自动刷新 下载 查询 最近发生 级别 模块 事件 设备 / 地址 次数 状态 操作 暂无数据 日期类型 日报 周报 月报 自定义 选择日期 查 询 导 出 内容 时间 等级 操作者 客服端信"
+    },
+    {
+      "p": "/Help",
+      "h": "#/Help",
+      "t": "帮助",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Help/AboutSystem",
+      "h": "#/Help/AboutSystem",
+      "t": "关于",
+      "ph": "首页/帮助/关于",
+      "rows": 0,
+      "cards": 2,
+      "txt": "关于 ISM 组态监控软件 当前版本:V3.01.RC08 (正式版本) 发布日期:2026/11/02 20:33 (x64) 最新版本。 检查新版本本地升级"
+    },
+    {
+      "p": "/Help/SystemAuth",
+      "h": "#/Help/SystemAuth",
+      "t": "系统授权",
+      "ph": "首页/帮助/系统授权",
+      "rows": 0,
+      "cards": 4,
+      "txt": "关于 ISM 组态监控软件 当前版本:V3.01.RC08 (正式版本) 发布日期:2026/11/02 20:33 (x64) 最新版本。 检查新版本本地升级 关于 ISM 组态监控软件 上传授权文件"
+    },
+    {
+      "p": "/FlowDesignerHelp",
+      "h": "#/FlowDesignerHelp",
+      "t": "流程组件帮助",
+      "ph": "",
+      "rows": 10,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Project",
+      "h": "#/Project",
+      "t": "项目",
+      "ph": "",
+      "rows": 0,
+      "cards": 15,
+      "txt": "我的项目 创建项目导入项目 zjwTest 智能制造设备监控界面 设备总数 14 应用总数 4 设备离线总数 14 创建时间:2026-09-11 10:07:31 创建人:超级管理员 高效机房 冷站 设备总数 0 应用总数 6 设备离线总数 0 创建时间:2026-10-08 11:18:42 创建人:超级管理员 t"
+    },
+    {
+      "p": "/FlowHelp",
+      "h": "#/FlowHelp",
+      "t": "流程组件帮助",
+      "ph": "首页/流程组件帮助",
+      "rows": 10,
+      "cards": 0,
+      "txt": "返回设计器 流程组件帮助 动作 AI 图像生成文本生成克隆 Git 仓库提交 Git 更改创建 Git 标签读取 Git 日志推送 Git 仓库PowerShell 脚本延时执行命"
+    },
+    {
+      "p": "/ScriptCompare",
+      "h": "#/ScriptCompare",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/DeviceModel/SL651Model",
+      "h": "#/DeviceModel/SL651Model",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/DeviceModel/SL651ModelAdd",
+      "h": "#/DeviceModel/SL651ModelAdd",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/VideoManager/GB28181Server",
+      "h": "#/VideoManager/GB28181Server",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/VideoManager/GB28181Device",
+      "h": "#/VideoManager/GB28181Device",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/DataRecipe",
+      "h": "#/DataRecipe",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Setting/MenuManager",
+      "h": "#/Setting/MenuManager",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Setting/PluginManager",
+      "h": "#/Setting/PluginManager",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Download",
+      "h": "#/Download",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/MaintenanceDeviceArchive",
+      "h": "#/MaintenanceDeviceArchive",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/MaintenanceMyWorkOrder",
+      "h": "#/MaintenanceMyWorkOrder",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/MaintenancePlan",
+      "h": "#/MaintenancePlan",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/MaintenanceRepair",
+      "h": "#/MaintenanceRepair",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/MaintenanceWorkOrder",
+      "h": "#/MaintenanceWorkOrder",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Publish",
+      "h": "#/Publish",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/PublishedVersion",
+      "h": "#/PublishedVersion",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Retry",
+      "h": "#/Retry",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Run",
+      "h": "#/Run",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/Versions",
+      "h": "#/Versions",
+      "t": "404",
+      "ph": "",
+      "rows": 0,
+      "cards": 0,
+      "txt": ""
+    },
+    {
+      "p": "/project",
+      "h": "#/project",
+      "t": "项目",
+      "ph": "",
+      "rows": 0,
+      "cards": 15,
+      "txt": "我的项目 创建项目导入项目 zjwTest 智能制造设备监控界面 设备总数 14 应用总数 4 设备离线总数 14 创建时间:2026-09-11 10:07:31 创建人:超级管"
+    },
+    {
+      "p": "/DeviceModel/ModbusRegister/3",
+      "h": "#/DeviceModel/ModbusRegister/3",
+      "t": "Modbus寄存器配置",
+      "ph": "首页/数据模型",
+      "rows": 0,
+      "cards": 1,
+      "txt": "添加寄存器组 返回 组名 功能码 寄存器开始地址 寄存器数量 操作 暂无数据"
+    },
+    {
+      "p": "/DeviceModel/ModbusDetail/3",
+      "h": "#/DeviceModel/ModbusDetail/3",
+      "t": "Modbus模型详情",
+      "ph": "首页/数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "添加寄存器组 返回 组名 功能码 寄存器开始地址 寄存器数量 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 连接方式 超时时间(毫秒) 数据格式 提 交返 回"
+    },
+    {
+      "p": "/DeviceModel/SnmpDetail/1/V1",
+      "h": "#/DeviceModel/SnmpDetail/1/V1",
+      "t": "SNMP数据模型详情",
+      "ph": "首页/数据模型",
+      "rows": 0,
+      "cards": 2,
+      "txt": "添加寄存器组 返回 组名 功能码 寄存器开始地址 寄存器数量 操作 暂无数据 模型名称 模型描述 组态模型 组态展示页面 连接方式 超时时间(毫秒) 数据格式 提 交返 回"
+    }
+  ]
+}

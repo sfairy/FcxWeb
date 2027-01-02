@@ -6,7 +6,7 @@
           <template v-if="!systemLogo">{{ (systemName || 'F').slice(0, 1) }}</template>
         </a-avatar>
         <div class="auth-header-info">
-          <h2>{{ systemName || "FcxWeb 组态监控软件" }}</h2>
+          <h2>{{ systemName || "ISM 组态监控软件" }}</h2>
           <p>{{ statusText }}</p>
         </div>
         <a-tag :color="licensed ? (expired ? 'orange' : 'green') : 'red'">
@@ -95,7 +95,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { message as __message } from "@/utils/feedback";
+import { message } from "@/utils/feedback";
 import * as LicenseApi from "@/api/services/LicenseApi";
 import * as routes from "@/constants/Routes";
 import { useSettingStore } from "@/stores/setting";
@@ -113,7 +113,7 @@ const storeUrl: string = LicenseApi.AUTH_STORE_URL;
 const systemName = computed<string>(() => {
   const info: DynamicValue = licenseInfo.value;
   if (info && info.IsOEM && info.SystemName) return String(info.SystemName);
-  return String(settingStore.systemName || "FcxWeb 组态监控软件");
+  return String(settingStore.systemName || "ISM 组态监控软件");
 });
 
 const systemLogo = computed<string>(() => {
@@ -213,11 +213,11 @@ function loadLicenseInfo(): Promise<void> {
 
 function beforeUpload(file: File): boolean {
   if (!/\.lic$/i.test(file.name || "")) {
-    __message.error("仅支持上传 .lic 授权文件");
+    message.error("仅支持上传 .lic 授权文件");
     return false;
   }
   uploading.value = true;
-  __message.loading({ content: "正在校验并上传 OEM 授权文件...", duration: 0 });
+  message.loading({ content: "正在校验并上传 OEM 授权文件...", duration: 0 });
   return true;
 }
 
@@ -225,25 +225,25 @@ function handleUploadChange(event: DynamicValue): void {
   const status: string = String(event?.file?.status || "");
   if (status === "uploading") return;
   uploading.value = false;
-  __message.destroy();
+  message.destroy();
   if (status !== "done") {
-    if (status === "error") __message.error("授权文件上传失败，请检查文件或服务状态");
+    if (status === "error") message.error("授权文件上传失败，请检查文件或服务状态");
     return;
   }
   const response: DynamicValue = event?.file?.response;
   const code: number = Number(response?.Code ?? response?.code ?? -1);
-  if (code === 0) {
+  if (isSuccessCode(code)) {
     LicenseApi.invalidateLicenseCache();
-    __message.success("OEM 授权文件上传成功，品牌配置已生效");
+    message.success("OEM 授权文件上传成功，品牌配置已生效");
     loadLicenseInfo();
   } else if (code === -2) {
-    __message.error("授权文件格式或解密校验失败");
+    message.error("授权文件格式或解密校验失败");
   } else if (code === -3) {
-    __message.error("授权文件内容不完整");
+    message.error("授权文件内容不完整");
   } else if (code === -4) {
-    __message.error("授权文件保存失败");
+    message.error("授权文件保存失败");
   } else {
-    __message.error(String(response?.msg || response?.Message || "授权文件校验失败"));
+    message.error(String(response?.msg || response?.Message || "授权文件校验失败"));
   }
 }
 
@@ -252,86 +252,4 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
-.view-system-auth {
-  padding: 16px;
-}
-
-.auth-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.auth-header-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.auth-header-info h2 {
-  margin: 0 0 4px;
-  font-size: 20px;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.auth-header-info p {
-  margin: 0;
-  color: #6b7280;
-  font-size: 13px;
-}
-
-.auth-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.auth-item {
-  display: flex;
-  gap: 12px;
-  padding: 12px 14px;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 6px;
-}
-
-.auth-label {
-  flex: 0 0 96px;
-  color: #6b7280;
-  font-size: 13px;
-}
-
-.auth-value {
-  flex: 1;
-  min-width: 0;
-  color: #1f2937;
-  font-size: 13px;
-  word-break: break-all;
-}
-
-.auth-value.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  letter-spacing: 0.5px;
-}
-
-.upload-tip {
-  margin: 0 0 12px;
-  color: #6b7280;
-}
-
-.upload-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.store-link {
-  color: #1677ff;
-  margin-left: auto;
-}
-</style>
+<style src="@/styles/views/auth/SystemAuth.css"></style>

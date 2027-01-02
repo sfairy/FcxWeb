@@ -10,34 +10,35 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="InterfaceName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #InterfaceType="slotScope">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;InterfaceType&quot;) || column.key === &quot;InterfaceType&quot; || column.dataIndex === &quot;InterfaceType&quot; || column.slotName === &quot;InterfaceType&quot;">
               <div>
-                <template v-if="1==slotScope">
+                <template v-if="1==text">
                   <span>
                     {{ $t('FcxWebDataInterface.InterfaceUrl') }}</span>
                   </template>
                   <template v-else>
-                    <template v-if="2==slotScope">
+                    <template v-if="2==text">
                       <span>
                         {{ $t('FcxWebDataInterface.InterfaceUrlPush') }}</span>
                       </template>
                       <template v-else>
-                        <template v-if="3==slotScope">
+                        <template v-if="3==text">
                           <span>
                             {{ $t('FcxWebDataInterface.InterfaceMqttPush') }}</span>
                           </template>
                           <template v-else>
-                            <template v-if="4==slotScope">
+                            <template v-if="4==text">
                               <span>
                                 {{ $t('FcxWebDataInterface.InterfaceIEC104') }}</span>
                               </template>
                               <template v-else>
-                                <template v-if="5==slotScope">
+                                <template v-if="5==text">
                                   <span>
                                     {{ $t('FcxWebDataInterface.InterfaceModbusTcp') }}</span>
                                   </template>
                                   <template v-else>
-                                    <template v-if="6==slotScope">
+                                    <template v-if="6==text">
                                       <span>
                                         {{ $t('FcxWebDataInterface.InterfaceModbusRTU') }}</span>
                                       </template>
@@ -47,25 +48,25 @@
                               </template>
                             </template>
                           </div>
-                        </template>
-                        <template #InterfaceStatus="slotScope, slotData">
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;InterfaceStatus&quot;) || column.key === &quot;InterfaceStatus&quot; || column.dataIndex === &quot;InterfaceStatus&quot; || column.slotName === &quot;InterfaceStatus&quot;">
                           <div>
-                            <a-switch :checked="0!=slotScope" @change="(event) => { return onChangeStatus(event,slotData); }">
+                            <a-switch :checked="0!=text" @change="(event) => { return onChangeStatus(event,record); }">
                               <template #checkedChildren><AppIcon name="check" >
                               </AppIcon></template>
                               <template #unCheckedChildren><AppIcon name="close" >
                               </AppIcon></template>
                             </a-switch>
                           </div>
-                        </template>
-                        <template #action="slotScope, slotData">
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                           <div>
-                            <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
+                            <a class="u-color-13c2c2" @click="GoToEdit(record)">
                               <AppIcon name="edit">
                               </AppIcon>
                               {{ $t('dataModel.modelDetail') }}</a>
                               |
-                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.InterfaceUuid,slotData.InterfaceType)">
+                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.InterfaceUuid,record.InterfaceType)">
                                 <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                 </AppIcon></template>
                                 <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -74,7 +75,10 @@
                                   {{ $t('dataModel.delete') }}</a>
                                 </a-popconfirm>
                               </div>
-                            </template>
+                                      </template>
+            </template>
+                        
+                        
                           </a-table>
                         </a-spin>
                         <a-drawer :title="isEdit?$t('FcxWebDataInterface.editData'):$t('FcxWebDataInterface.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
@@ -407,13 +411,13 @@
 
 <script setup lang="ts">
 import { useProtocolDataInterfaceLogic } from "@/features/protocol/datainterface/DataInterfaceLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as modbusApi from "@/api/services/ModbusApi";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -424,7 +428,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
 defineOptions({ name: "DataInterface" });
 const __emitDecl = defineEmits([]);
-const {__getPath, resolveValue, aResult, resolveValue2: resolveValue2, aResult2: aResult2, resolveValue3: resolveValue3, aResult3: aResult3, resolveValue4: resolveValue4, aResult4: aResult4, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, __refsList, __refs, __i18nProxy, __state} = useProtocolDataInterfaceLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, resolveValue, aResult, resolveValue2: resolveValue2, aResult2: aResult2, resolveValue3: resolveValue3, aResult3: aResult3, resolveValue4: resolveValue4, aResult4: aResult4, __route, __router, __t, __te, __locale, __vuex, __form_ref_PlanForm, __form_ref_editForm, PlanForm, editForm, COMList, InterfaceType, InterfaceStatus, DataTempleteList, BaudList, SerialDataBitList, SerialStopBitList, SerialFlowList, SerialVerifyList, InterfaceApiServer, supportTypeList, supportDataTypeList, supportMethods, pagination, HeaderList, CookieList, ScriptType, isCharge, CodeContent, isEdit, messageShowLoad, advanced, refIconLoading, columns, dataSource, addVisible, error, editUuid, editVisible, textAreValue, componentContext, fieldValue, getCommList, onChangeStatus, addHeader, DelHeader, addCookie, DelCookie, GetTempleteList, changeInterfaceType, onClose, GetInterfaceList, AddScript, EditScript, GoToEdit, refresh, deleteRecord, formatDate, refsList, refs, __i18nProxy, state} = useProtocolDataInterfaceLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/protocol/DataInterface.css"></style>

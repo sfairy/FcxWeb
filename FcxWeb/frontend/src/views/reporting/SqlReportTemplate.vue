@@ -10,23 +10,24 @@
       <div class="u-margin-top-5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #Status="slotScope">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Status&quot;) || column.key === &quot;Status&quot; || column.dataIndex === &quot;Status&quot; || column.slotName === &quot;Status&quot;">
               <span>
-                <template v-if="1==slotScope">
+                <template v-if="1==text">
                   <div class="u-color-74f808">
                     {{ $t('configComponent.video.VideoOnline') }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotScope">
+                    <template v-if="0==text">
                       <div class="u-color-ea1111">
                         {{ $t('configComponent.video.VideoOffline') }}</div>
                       </template>
                     </template>
                   </span>
-                </template>
-                <template #Opt="slotScope, slotData">
+                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                   <div>
-                    <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
+                    <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="goToEdit(record)">
                       <AppIcon name="edit">
                       </AppIcon>
                       <span class="u-margin-left-2px">
@@ -34,7 +35,7 @@
                       </a-button>
                       <a-divider type="vertical">
                       </a-divider>
-                      <a-upload name="file" :multiple="false" :action="upFileUrl+'/'+slotData.Uuid" :showUploadList="false" @change="localUpgradeCharge">
+                      <a-upload name="file" :multiple="false" :action="upFileUrl+'/'+record.Uuid" :showUploadList="false" @change="localUpgradeCharge">
                         <a-button type="link">
                           <icon-font type="icon-SQLjiaoben">
                           </icon-font>
@@ -42,7 +43,7 @@
                         </a-upload>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" @click="goToEditSql(slotData)">
+                        <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" @click="goToEditSql(record)">
                           <AppIcon name="export">
                           </AppIcon>
                           <span class="u-margin-left-2px">
@@ -50,7 +51,7 @@
                           </a-button>
                           <a-divider type="vertical">
                           </a-divider>
-                          <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" @click="ExportReport(slotData)">
+                          <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" @click="ExportReport(record)">
                             <AppIcon name="export">
                             </AppIcon>
                             <span class="u-margin-left-2px">
@@ -58,7 +59,7 @@
                             </a-button>
                             <a-divider type="vertical">
                             </a-divider>
-                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelSQLTemplateAction(slotData.Uuid)">
+                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelSQLTemplateAction(record.Uuid)">
                               <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                               </AppIcon></template>
                               <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -67,7 +68,9 @@
                                 {{ $t('configComponent.video.DelVideo') }}</a>
                               </a-popconfirm>
                             </div>
-                          </template>
+                                    </template>
+            </template>
+                
                         </a-table>
                       </div>
                       <a-modal :title="$t('configComponent.video.AddVideo')" v-model:open="addVisible" @ok="SQLAddTemplateAction">
@@ -107,71 +110,71 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as sqlReportApi from "@/api/services/SqlReportApi";
 import * as routes from "@/constants/Routes";
 import CommonEditorComponent from "@/components/common/CommonEditor.vue";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "SQLDataHistoryTemplete" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const Mtextarea = TextareaWithCountComponent;
 const codeEditor = CommonEditorComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_AddForm = __ref(null);
-const __form_ref_EditForm = __ref(null);
-const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
-const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
-const messageShowLoad = __ref(undefined);
-const pagination = __ref(undefined);
-const isFullscreen = __ref(undefined);
-const codePopUpValue = __ref(undefined);
-const sqlVisible = __ref(undefined);
-const textAreValue = __ref(undefined);
-const editVisible = __ref(undefined);
-const addVisible = __ref(undefined);
-const SelectAlarmData = __ref(undefined);
-const SelectPeriod = __ref(undefined);
-const IsExport = __ref(undefined);
-const upFileUrl = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const SelectDevice = __ref(undefined);
-const deviceTreeData = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_AddForm = ref(null);
+const __form_ref_EditForm = ref(null);
+const AddForm = createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const messageShowLoad = ref(undefined);
+const pagination = ref(undefined);
+const isFullscreen = ref(undefined);
+const codePopUpValue = ref(undefined);
+const sqlVisible = ref(undefined);
+const textAreValue = ref(undefined);
+const editVisible = ref(undefined);
+const addVisible = ref(undefined);
+const SelectAlarmData = ref(undefined);
+const SelectPeriod = ref(undefined);
+const IsExport = ref(undefined);
+const upFileUrl = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const SelectDevice = ref(undefined);
+const deviceTreeData = ref(undefined);
 function changeCodeTextarea(itemValue) {
-  __state.codePopUpValue = itemValue;
+  state.codePopUpValue = itemValue;
 }
 function localUpgradeCharge(fileValue) {
-  if (__state.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
-    responseValue.Code == 0 ? __message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.importSuccess")) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
+    responseValue.Code == 0 ? message.success("".concat(fileValue.file.name, " ") + state.$t("dataModel.importSuccess")) : -2 == responseValue.Code ? message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.FormatError")) : message.error("".concat(fileValue.file.name, " ") + state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else fileValue.file.status;
-  __state.messageShowLoad = false;
+  state.messageShowLoad = false;
 }
 function ExportReport(uuidValue) {
-  var componentInstance = __state,
-    uuidRecord: Record<string, DynamicValue> = {
+    var uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
-  __message.loading({
-    content: componentInstance.$t("diyReportTemplete.ExportLoading"),
+  message.loading({
+    content: state.$t("diyReportTemplete.ExportLoading"),
     duration: 0
   });
-  componentInstance.IsExport = true;
+  state.IsExport = true;
   sqlReportApi.exportSQLTemplate(uuidRecord).then(function (response?: DynamicValue) {
-    if (response.data.code == 0) {
-      __message.destroy();
+    if (isSuccessCode(response.data.code)) {
+      message.destroy();
       var createElementValue = document.createElement("a");
       createElementValue.href = response.data.path;
       createElementValue.setAttribute("download", uuidValue.Name + ".zip");
@@ -182,101 +185,93 @@ function ExportReport(uuidValue) {
         document.body.removeChild(createElementValue);
       }, 66);
     } else {
-      componentInstance.IsExport = false;
-      __message.destroy();
-      __message.error(componentInstance.$t("diyReportTemplete.HandExportFailed"));
+      state.IsExport = false;
+      message.destroy();
+      message.error(state.$t("diyReportTemplete.HandExportFailed"));
     }
   }).finally(function () {
-    componentInstance.IsExport = false;
+    state.IsExport = false;
   });
 }
 function SQLAddTemplateAction() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstance.AddForm.getFieldValue("Name"),
-        Describe: componentInstance.textAreValue
+        Name: state.AddForm.getFieldValue("Name"),
+        Describe: state.textAreValue
       };
       sqlReportApi.addSQLReportTemplete(nameRecord).then(function (response) {
-        response.data.code == 0 ? (componentInstance2.GetSQLReportTemplates(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
+        isSuccessCode(response.data.code) ? (state.GetSQLReportTemplates(), state.addVisible = false) : message.success(state.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function EditSQLTemplateAction() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.EditForm.validateFields(function (entryValue?: DynamicValue) {
+  state.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecord = {
-        uuid: componentInstance2.editUuid,
+        uuid: state.editUuid,
         data: {
-          Name: componentInstance.EditForm.getFieldValue("Name"),
-          Describe: componentInstance.textAreValue
+          Name: state.EditForm.getFieldValue("Name"),
+          Describe: state.textAreValue
         }
       };
       sqlReportApi.editSQLReportTemplete(uuidRecord).then(function (response) {
-        response.data.code == 0 ? (componentInstance2.GetSQLReportTemplates(), __message.success(componentInstance2.$t("alarm.trigger.EditSuccess")), componentInstance2.editVisible = false) : __message.success(componentInstance2.$t("VideoManager.EditFailed"));
+        isSuccessCode(response.data.code) ? (state.GetSQLReportTemplates(), message.success(state.$t("alarm.trigger.EditSuccess")), state.editVisible = false) : message.success(state.$t("VideoManager.EditFailed"));
       });
     }
   });
 }
 function goToEdit(uuidValue) {
-  __state.editUuid = uuidValue.Uuid;
-  __state.textAreValue = uuidValue.Describe;
-  var componentInstance = __state;
-  __state.editVisible = true;
-  __message.loading(__state.$t("monitor.loading"), 0.5);
+  state.editUuid = uuidValue.Uuid;
+  state.textAreValue = uuidValue.Describe;
+  state.editVisible = true;
+  message.loading(state.$t("monitor.loading"), 0.5);
   setTimeout(function () {
-    componentInstance.EditForm.setFieldsValue({
+    state.EditForm.setFieldsValue({
       Name: uuidValue.Name,
       Describe: uuidValue.Describe
     });
   }, 200);
 }
 function goToEditSql(uuidValue) {
-  __state.editUuid = uuidValue.Uuid;
-  __state.codePopUpValue = uuidValue.SqlScript;
-  __state.sqlVisible = true;
+  state.editUuid = uuidValue.Uuid;
+  state.codePopUpValue = uuidValue.SqlScript;
+  state.sqlVisible = true;
 }
 function DelSQLTemplateAction(dataValue) {
-  var componentInstance = __state,
-    uuidRecord = {
+    var uuidRecord = {
       Uuid: dataValue
     };
   sqlReportApi.delSQLReportTemplete(uuidRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.GetSQLReportTemplates(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess")), componentInstance.addVisible = false) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
+    isSuccessCode(response.data.code) ? (state.GetSQLReportTemplates(), message.success(state.$t("component.systemImageModel.delImageSuccess")), state.addVisible = false) : message.error(state.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function GetSQLReportTemplates() {
-  var componentInstance = __state;
-  componentInstance.loading = true;
-  __state.dataSource = [];
+  state.loading = true;
+  state.dataSource = [];
   sqlReportApi.getSQLReportTemplete().then(function (response) {
-    componentInstance.loading = false;
-    response.data.code == 0 && (null == response.data.list ? componentInstance.dataSource = [] : componentInstance.dataSource = response.data.list);
+    state.loading = false;
+    isSuccessCode(response.data.code) && (null == response.data.list ? state.dataSource = [] : state.dataSource = response.data.list);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function EditSQLTemplateQuery() {
-  var componentInstance = __state,
-    uuidRecord = {
-      uuid: componentInstance.editUuid,
+    var uuidRecord = {
+      uuid: state.editUuid,
       data: {
-        SqlScript: __state.codePopUpValue
+        SqlScript: state.codePopUpValue
       }
     };
   sqlReportApi.editSQLReportTemplete(uuidRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.GetSQLReportTemplates(), __message.success(componentInstance.$t("alarm.trigger.EditSuccess")), componentInstance.sqlVisible = false) : __message.success(componentInstance.$t("VideoManager.EditFailed"));
+    isSuccessCode(response.data.code) ? (state.GetSQLReportTemplates(), message.success(state.$t("alarm.trigger.EditSuccess")), state.sqlVisible = false) : message.success(state.$t("VideoManager.EditFailed"));
   });
 }
 function formatDate(fieldValue) {
   return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get pagination() {return pagination.value;},
@@ -323,8 +318,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   EditSQLTemplateQuery: EditSQLTemplateQuery,
   formatDate: formatDate
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 pagination.value = {
@@ -368,14 +363,14 @@ columns.value = [{
 dataSource.value = [];
 SelectDevice.value = [];
 deviceTreeData.value = [];
-__onMounted(function () {
-  __state.GetSQLReportTemplates();
+onMounted(function () {
+  state.GetSQLReportTemplates();
 });
-__onActivated(function () {
+onActivated(function () {
 
 });
 (() => {
 
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/reporting/SqlReportTemplate.css"></style>

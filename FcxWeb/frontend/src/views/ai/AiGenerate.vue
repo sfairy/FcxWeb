@@ -380,13 +380,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, shallowRef as __shallowRef, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, shallowRef as __shallowRef, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { typeOfValue } from "@/utils/common/collection";
 import { toPair } from "@/utils/common/collection";
 import * as echarts from "echarts";
@@ -446,33 +446,32 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
       series: {
         deep: true,
         handler: function () {
-          __state.render();
+          state.render();
         }
       }
     },
     mounted: function () {
-      __state.$refs.chartEl && (__state.chart = echarts.init(__state.$refs.chartEl), __state.render(), window.addEventListener("resize", __state.onResize));
+      state.$refs.chartEl && (state.chart = echarts.init(state.$refs.chartEl), state.render(), window.addEventListener("resize", state.onResize));
     },
     beforeUnmount: function () {
-      __state.disposeChart();
+      state.disposeChart();
     },
     methods: {
       onResize: function () {
-        __state.chart && __state.chart.resize();
+        state.chart && state.chart.resize();
       },
       disposeChart: function () {
-        window.removeEventListener("resize", __state.onResize);
-        __state.chart && (__state.chart.dispose(), __state.chart = null);
+        window.removeEventListener("resize", state.onResize);
+        state.chart && (state.chart.dispose(), state.chart = null);
       },
       render: function () {
-        var componentInstance = __state;
-        if (__state.chart) {
-          var derivedList = (__state.series || []).filter(function (entryItem) {
+        if (state.chart) {
+          var derivedList = (state.series || []).filter(function (entryItem) {
             return entryItem && entryItem.data && entryItem.data.length;
           });
           if (derivedList.length) {
             var computedValue = derivedList.length > 1;
-            __state.chart.setOption({
+            state.chart.setOption({
               color: itemList,
               grid: {
                 left: 8,
@@ -500,7 +499,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                 formatter: function (lengthValue?: DynamicValue) {
                   return lengthValue && lengthValue.length ? (localValue = lengthValue[0].value[0], fieldValue = new Date(localValue), handleAction(fieldValue.getMonth() + 1) + "-" + handleAction(fieldValue.getDate()) + " " + handleAction(fieldValue.getHours()) + ":" + handleAction(fieldValue.getMinutes())) + "<br/>" + lengthValue.map(function (entryItem) {
                     var selectedValue = Array.isArray(entryItem.value) ? entryItem.value[1] : entryItem.value;
-                    return entryItem.marker + entryItem.seriesName + "：<b>" + componentInstance.formatNumber(selectedValue) + (componentInstance.unit || "") + "</b>";
+                    return entryItem.marker + entryItem.seriesName + "：<b>" + state.formatNumber(selectedValue) + (state.unit || "") + "</b>";
                   }).join("<br/>") : "";
                   var localValue: DynamicValue, fieldValue;
                 }
@@ -582,7 +581,7 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
                 };
               })
             }, true);
-          } else __state.chart.clear();
+          } else state.chart.clear();
         }
       },
       formatNumber: function (resultValue?: DynamicValue) {
@@ -592,100 +591,98 @@ var itemList: DynamicValue[] = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78
     }
   },
   componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
-    return __state._self._c("div", {
+    return state._self._c("div", {
       ref: "chartEl",
       staticClass: "analysis-trend-chart"
     });
   }, [], false, null, "622a219a", null).exports;
 const AnalysisTrendChart = componentOptions2;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __ref_importFileElem = __ref(null);
-const __ref_chartEl = __ref(null);
-const kind = __ref(undefined);
-const prompt = __ref(undefined);
-const loading = __ref(undefined);
-const rawResult = __ref(undefined);
-const parsedScene = __ref(undefined);
-const parsedFlow = __ref(undefined);
-const flowWarnings = __ref(undefined);
-const applyingFlow = __ref(undefined);
-const errorMsg = __ref(undefined);
-const clampedCount = __ref(undefined);
-const droppedCount = __ref(undefined);
-const kindOptions = __ref(undefined);
-const devices = __ref(undefined);
-const devicesLoading = __ref(undefined);
-const devicesLoaded = __ref(undefined);
-const selectedDevices = __ref(undefined);
-const pointOptions = __ref(undefined);
-const selectedPoints = __ref(undefined);
-const pointsLoading = __ref(undefined);
-const rangeKey = __ref(undefined);
-const rangeOptions = __ref(undefined);
-const analysisLoading = __ref(undefined);
-const analysisError = __ref(undefined);
-const analysisResult = __ref(undefined);
-const isAnalysis = __computed(function () {
-  return "analysis" === __state.kind;
+const __vuex = createPiniaCompat();
+const __ref_importFileElem = ref(null);
+const __ref_chartEl = ref(null);
+const kind = ref(undefined);
+const prompt = ref(undefined);
+const loading = ref(undefined);
+const rawResult = ref(undefined);
+const parsedScene = ref(undefined);
+const parsedFlow = ref(undefined);
+const flowWarnings = ref(undefined);
+const applyingFlow = ref(undefined);
+const errorMsg = ref(undefined);
+const clampedCount = ref(undefined);
+const droppedCount = ref(undefined);
+const kindOptions = ref(undefined);
+const devices = ref(undefined);
+const devicesLoading = ref(undefined);
+const devicesLoaded = ref(undefined);
+const selectedDevices = ref(undefined);
+const pointOptions = ref(undefined);
+const selectedPoints = ref(undefined);
+const pointsLoading = ref(undefined);
+const rangeKey = ref(undefined);
+const rangeOptions = ref(undefined);
+const analysisLoading = ref(undefined);
+const analysisError = ref(undefined);
+const analysisResult = ref(undefined);
+const isAnalysis = computed(function () {
+  return "analysis" === state.kind;
 });
-const primaryActionText = __computed(function () {
-  return __state.isAnalysis ? __state.analysisLoading ? "分析中" : "开始分析" : __state.loading ? "生成中" : "生成";
+const primaryActionText = computed(function () {
+  return state.isAnalysis ? state.analysisLoading ? "分析中" : "开始分析" : state.loading ? "生成中" : "生成";
 });
-const rangeText = __computed(function () {
-  var componentInstance = __state,
-    memberValue = __state.rangeOptions.filter(function (entryItem) {
-      return entryItem.key === componentInstance.rangeKey;
+const rangeText = computed(function () {
+    var memberValue = state.rangeOptions.filter(function (entryItem) {
+      return entryItem.key === state.rangeKey;
     })[0];
   return memberValue ? memberValue.text : "";
 });
-const placeholder = __computed(function () {
-  return "2d" === __state.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === __state.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === __state.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === __state.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
+const placeholder = computed(function () {
+  return "2d" === state.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === state.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === state.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === state.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
 });
-const kindLabel = __computed(function () {
-  return "3d" === __state.kind ? "3D 场景" : "script" === __state.kind ? "脚本" : "flow" === __state.kind ? "流程编排" : "analysis" === __state.kind ? "数据分析" : "2D 画面";
+const kindLabel = computed(function () {
+  return "3d" === state.kind ? "3D 场景" : "script" === state.kind ? "脚本" : "flow" === state.kind ? "流程编排" : "analysis" === state.kind ? "数据分析" : "2D 画面";
 });
-const charCount = __computed(function () {
-  return __state.prompt ? __state.prompt.length : 0;
+const charCount = computed(function () {
+  return state.prompt ? state.prompt.length : 0;
 });
-const examples = __computed(function () {
-  return "analysis" === __state.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === __state.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === __state.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === __state.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
+const examples = computed(function () {
+  return "analysis" === state.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === state.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === state.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === state.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
 });
-const resultMeta = __computed(function () {
-  if (!__state.displayResult) return "";
-  var selectedValue = __state.parsedScene && __state.parsedScene.components && __state.parsedScene.components.cells;
-  if ("2d" === __state.kind && Array.isArray(selectedValue)) return selectedValue.length + " 个组件";
-  if ("flow" === __state.kind && __state.parsedFlow) {
-    var selectedValue2 = __state.parsedFlow.metadata || {};
+const resultMeta = computed(function () {
+  if (!state.displayResult) return "";
+  var selectedValue = state.parsedScene && state.parsedScene.components && state.parsedScene.components.cells;
+  if ("2d" === state.kind && Array.isArray(selectedValue)) return selectedValue.length + " 个组件";
+  if ("flow" === state.kind && state.parsedFlow) {
+    var selectedValue2 = state.parsedFlow.metadata || {};
     return (selectedValue2.nodes || []).length + (selectedValue2.endpoints || []).length + " 个节点 · " + (selectedValue2.connections || []).length + " 条连线";
   }
-  return __state.displayResult.length + " 字符";
+  return state.displayResult.length + " 字符";
 });
-const displayResult = __computed(function () {
-  return "2d" === __state.kind && __state.parsedScene ? JSON.stringify(__state.parsedScene, null, 2) : "flow" === __state.kind && __state.parsedFlow ? JSON.stringify(__state.parsedFlow, null, 2) : __state.rawResult;
+const displayResult = computed(function () {
+  return "2d" === state.kind && state.parsedScene ? JSON.stringify(state.parsedScene, null, 2) : "flow" === state.kind && state.parsedFlow ? JSON.stringify(state.parsedFlow, null, 2) : state.rawResult;
 });
-const canExport2D = __computed(function () {
-  return "2d" === __state.kind && __state.parsedScene && Array.isArray(__state.parsedScene.components.cells) && __state.parsedScene.components.cells.length > 0;
+const canExport2D = computed(function () {
+  return "2d" === state.kind && state.parsedScene && Array.isArray(state.parsedScene.components.cells) && state.parsedScene.components.cells.length > 0;
 });
-const flowSummaryMessage = __computed(function () {
-  if (!__state.parsedFlow) return "";
-  var selectedValue = __state.parsedFlow.metadata || {};
+const flowSummaryMessage = computed(function () {
+  if (!state.parsedFlow) return "";
+  var selectedValue = state.parsedFlow.metadata || {};
   return "已识别 " + (Array.isArray(selectedValue.nodes) ? selectedValue.nodes.length : 0) + " 个处理节点、" + (Array.isArray(selectedValue.endpoints) ? selectedValue.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(selectedValue.connections) ? selectedValue.connections.length : 0) + " 条连线";
 });
 function onPrimaryAction() {
-  __state.isAnalysis ? __state.runAnalysis() : __state.generate();
+  state.isAnalysis ? state.runAnalysis() : state.generate();
 }
 function useExample(fieldValue) {
-  __state.prompt = fieldValue;
+  state.prompt = fieldValue;
 }
 function copyResult() {
-  var componentInstance = __state,
-    displayResultValue = __state.displayResult;
+    var displayResultValue = state.displayResult;
   if (displayResultValue) {
     var handleAction = function () {
-        return __message.success("已复制到剪贴板");
+        return message.success("已复制到剪贴板");
       },
       handleAction2 = function () {
         var createElementValue = document.createElement("textarea");
@@ -698,7 +695,7 @@ function copyResult() {
           document.execCommand("copy");
           handleAction();
         } catch (fieldValue) {
-          __message.error("复制失败，请手动选择内容复制");
+          message.error("复制失败，请手动选择内容复制");
         }
         document.body.removeChild(createElementValue);
       };
@@ -706,100 +703,100 @@ function copyResult() {
   }
 }
 function loadDevices() {
-  return airequestMod.loadDevices.apply(__state, arguments as DynamicValue);
+  return airequestMod.loadDevices.apply(state, arguments as DynamicValue);
 }
 function onDevicesChange(fieldValue) {
-  __state.selectedDevices = Array.isArray(fieldValue) ? fieldValue : [];
-  __state.loadDataPoints();
+  state.selectedDevices = Array.isArray(fieldValue) ? fieldValue : [];
+  state.loadDataPoints();
 }
 function onPointsChange(fieldValue) {
-  __state.selectedPoints = Array.isArray(fieldValue) ? fieldValue : [];
+  state.selectedPoints = Array.isArray(fieldValue) ? fieldValue : [];
 }
 function loadDataPoints() {
-  return airequestMod.loadDataPoints.apply(__state, arguments as DynamicValue);
+  return airequestMod.loadDataPoints.apply(state, arguments as DynamicValue);
 }
 function detectRange(fieldValue) {
-  return aianalysisMod.detectRange.apply(__state, arguments as DynamicValue);
+  return aianalysisMod.detectRange.apply(state, arguments as DynamicValue);
 }
 function autoMatchPoints(indexOfValue) {
-  return aianalysisMod.autoMatchPoints.apply(__state, arguments as DynamicValue);
+  return aianalysisMod.autoMatchPoints.apply(state, arguments as DynamicValue);
 }
 function rerunAnalysis() {
-  return aianalysisMod.rerunAnalysis.apply(__state, arguments as DynamicValue);
+  return aianalysisMod.rerunAnalysis.apply(state, arguments as DynamicValue);
 }
 function runAnalysis() {
-  return aianalysisMod.runAnalysis.apply(__state, arguments as DynamicValue);
+  return aianalysisMod.runAnalysis.apply(state, arguments as DynamicValue);
 }
 function buildAnalysis(forEachValue, forEachValue2, textPayload) {
-  return aianalysisMod.buildAnalysis.apply(__state, arguments as DynamicValue);
+  return aianalysisMod.buildAnalysis.apply(state, arguments as DynamicValue);
 }
 function fetchDataSources() {
-  return airequestMod.fetchDataSources.apply(__state, arguments as DynamicValue);
+  return airequestMod.fetchDataSources.apply(state, arguments as DynamicValue);
 }
 function fetchFlowContext() {
-  return airequestMod.fetchFlowContext.apply(__state, arguments as DynamicValue);
+  return airequestMod.fetchFlowContext.apply(state, arguments as DynamicValue);
 }
 function flowPromptField(componentValue) {
-  return aiflowplanMod.flowPromptField.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.flowPromptField.apply(state, arguments as DynamicValue);
 }
 function generate() {
-  return airequestMod.generate.apply(__state, arguments as DynamicValue);
+  return airequestMod.generate.apply(state, arguments as DynamicValue);
 }
 function parseJsonResult(fieldValue) {
-  return aiflowplanMod.parseJsonResult.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.parseJsonResult.apply(state, arguments as DynamicValue);
 }
 function applyParsedFlow() {
-  return aiflowplanMod.applyParsedFlow.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.applyParsedFlow.apply(state, arguments as DynamicValue);
 }
 function validateFlowDsl(fieldValue) {
-  return aiflowplanMod.validateFlowDsl.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.validateFlowDsl.apply(state, arguments as DynamicValue);
 }
 function isFlowPlaceholder(someValue) {
-  return aiflowplanMod.isFlowPlaceholder.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.isFlowPlaceholder.apply(state, arguments as DynamicValue);
 }
 function applyFlow() {
-  return aiflowplanMod.applyFlow.apply(__state, arguments as DynamicValue);
+  return aiflowplanMod.applyFlow.apply(state, arguments as DynamicValue);
 }
 function parseScene(fieldValue) {
-  return aisceneplanMod.parseScene.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.parseScene.apply(state, arguments as DynamicValue);
 }
 function validate2DScene(layerValue) {
-  return aisceneplanMod.validate2DScene.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.validate2DScene.apply(state, arguments as DynamicValue);
 }
 function applyParsedScene() {
-  return aisceneplanMod.applyParsedScene.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.applyParsedScene.apply(state, arguments as DynamicValue);
 }
 function apply2D() {
-  return aisceneplanMod.apply2D.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.apply2D.apply(state, arguments as DynamicValue);
 }
 function createAndOpen2D(layerValue) {
-  return aisceneplanMod.createAndOpen2D.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.createAndOpen2D.apply(state, arguments as DynamicValue);
 }
 function export2DJson() {
-  return aisceneplanMod.export2DJson.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.export2DJson.apply(state, arguments as DynamicValue);
 }
 function choiceImportFile() {
-  return aisceneplanMod.choiceImportFile.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.choiceImportFile.apply(state, arguments as DynamicValue);
 }
 function import2DJson(event) {
-  return aisceneplanMod.import2DJson.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.import2DJson.apply(state, arguments as DynamicValue);
 }
 function fetchDefaultPageId(fieldValue) {
-  return airequestMod.fetchDefaultPageId.apply(__state, arguments as DynamicValue);
+  return airequestMod.fetchDefaultPageId.apply(state, arguments as DynamicValue);
 }
 function apply3D() {
-  return aisceneplanMod.apply3D.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.apply3D.apply(state, arguments as DynamicValue);
 }
 function validate3DScene(sceneValue) {
-  return aisceneplanMod.validate3DScene.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.validate3DScene.apply(state, arguments as DynamicValue);
 }
 function goWorkbench() {
-  return aisceneplanMod.goWorkbench.apply(__state, arguments as DynamicValue);
+  return aisceneplanMod.goWorkbench.apply(state, arguments as DynamicValue);
 }
 function saveScript() {
-  return airequestMod.saveScript.apply(__state, arguments as DynamicValue);
+  return airequestMod.saveScript.apply(state, arguments as DynamicValue);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get kind() {return kind.value;},
   set kind(v: DynamicValue) {kind.value = v;},
   get prompt() {return prompt.value;},
@@ -894,8 +891,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   goWorkbench: goWorkbench,
   saveScript: saveScript
 };
-const __refsList: Record<string, DynamicValue> = { "importFileElem": __ref_importFileElem, "chartEl": __ref_chartEl };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "importFileElem": __ref_importFileElem, "chartEl": __ref_chartEl };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 kind.value = "2d";
 prompt.value = "";
@@ -960,13 +957,13 @@ rangeOptions.value = [{
 analysisLoading.value = false;
 analysisError.value = "";
 analysisResult.value = null;
-__watch(() => __state["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  "analysis" !== newValue || __state.devicesLoaded || __state.loadDevices();
-  __state.rawResult = "";
-  __state.parsedScene = null;
-  __state.parsedFlow = null;
-  __state.flowWarnings = [];
-  __state.errorMsg = "";
+watch(() => state["kind"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  "analysis" !== newValue || state.devicesLoaded || state.loadDevices();
+  state.rawResult = "";
+  state.parsedScene = null;
+  state.parsedFlow = null;
+  state.flowWarnings = [];
+  state.errorMsg = "";
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ai/AiGenerate.css"></style>

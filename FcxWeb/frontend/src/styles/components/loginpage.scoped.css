@@ -1,0 +1,294 @@
+/* 授权激活页布局：与登录页保持一致的品牌卡片风格，修复旧版浮动布局在小屏下的错位与裁切。 */
+.view-auth-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: var(--bgImage);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.auth-shell {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 24px;
+  box-sizing: border-box;
+}
+.auth-card {
+  display: flex;
+  width: min(1100px, 100%);
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(14, 25, 80, 0.18);
+}
+.auth-visual {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2cc4bb;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  background-image: inherit;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(22px) saturate(1.05);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+.auth-visual-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.auth-panel {
+  flex: 0 0 420px;
+  width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 40px;
+  box-sizing: border-box;
+  background: #fff;
+}
+.auth-panel-body {
+  width: 100%;
+}
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.auth-title {
+  margin: 0 0 18px;
+  text-align: center;
+  color: #13c2c2;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 6px;
+}
+.auth-form {
+  text-align: left;
+}
+.auth-form :deep(.ant-form-item) {
+  margin-bottom: 14px;
+}
+.auth-form :deep(.ant-form-item-label) {
+  padding: 0 0 6px;
+  text-align: left;
+}
+.auth-form :deep(.ant-form-item-label > label) {
+  height: auto;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+}
+.auth-alert {
+  margin-bottom: 16px;
+}
+.auth-form :deep(.ant-input-affix-wrapper) {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px !important;
+  border-color: #d9dde3;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: none;
+}
+.auth-form :deep(.ant-input-affix-wrapper .ant-input) {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.auth-form :deep(.ant-input-affix-wrapper:hover),
+.auth-form :deep(.ant-input-affix-wrapper:focus),
+.auth-form :deep(.ant-input-affix-wrapper-focused) {
+  border-color: #13c2c2 !important;
+  box-shadow: 0 0 0 2px rgba(19, 194, 194, 0.15) !important;
+}
+.auth-form :deep(.ant-input-affix-wrapper .ant-input-prefix) {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 10px 0 0;
+  color: #13c2c2;
+  line-height: 1;
+}
+.auth-prefix-icon {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  line-height: 1;
+  color: #13c2c2;
+}
+.auth-form :deep(.auth-input--readonly) {
+  background: #f7f9fb;
+  border-color: #e6eaef;
+}
+.auth-form :deep(.auth-input--readonly .ant-input) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #1f2937;
+  cursor: default;
+}
+.auth-form :deep(textarea.auth-textarea) {
+  width: 100%;
+  min-height: 112px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  border-color: #d9dde3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #fff;
+}
+.auth-form :deep(textarea.auth-textarea:hover),
+.auth-form :deep(textarea.auth-textarea:focus) {
+  border-color: #13c2c2 !important;
+  box-shadow: 0 0 0 2px rgba(19, 194, 194, 0.15) !important;
+}
+.auth-form :deep(textarea.auth-textarea::placeholder) {
+  color: #b8c0cc;
+  font-family: inherit;
+}
+.auth-submit-item {
+  margin-bottom: 0 !important;
+}
+.auth-form :deep(.ant-btn-primary.auth-submit) {
+  width: 100%;
+  height: 46px;
+  line-height: 46px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #1cc9c9 0%, #10a8a8 100%) !important;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  box-shadow: 0 6px 14px rgba(19, 194, 194, 0.22);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+.auth-form :deep(.ant-btn-primary.auth-submit:hover),
+.auth-form :deep(.ant-btn-primary.auth-submit:focus) {
+  background: linear-gradient(135deg, #17bcbc 0%, #0d9b9b 100%) !important;
+  box-shadow: 0 8px 18px rgba(19, 194, 194, 0.28);
+}
+.auth-form :deep(.ant-btn-primary.auth-submit:active) {
+  background: linear-gradient(135deg, #12b0b0 0%, #0b8e8e 100%) !important;
+  box-shadow: 0 3px 8px rgba(19, 194, 194, 0.22);
+  transform: translateY(1px);
+}
+.auth-form :deep(.ant-btn-primary.auth-submit:disabled),
+.auth-form :deep(.ant-btn-primary.auth-submit.ant-btn-loading) {
+  background: #8ee0e0 !important;
+  box-shadow: none;
+  transform: none;
+  color: #fff;
+}
+.auth-store-link {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.auth-store-link a {
+  color: #13c2c2;
+  text-decoration: none;
+}
+.auth-store-link a:hover {
+  color: #0fb0b0;
+  text-decoration: underline;
+}
+.auth-waves {
+  flex: 0 0 auto;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+}
+.auth-waves :deep(.waves) {
+  display: block;
+  width: 100%;
+  height: 90px;
+  min-height: 60px;
+  max-height: 110px;
+  margin: 0;
+  overflow: hidden;
+}
+@media screen and (max-width: 1120px) {
+  .auth-panel {
+    flex: 0 0 380px;
+    width: 380px;
+    padding: 32px 26px;
+  }
+}
+@media screen and (max-width: 900px) {
+  .auth-card {
+    width: min(460px, 100%);
+    min-height: 0;
+  }
+  .auth-visual {
+    display: none;
+  }
+  .auth-panel {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 40px 32px;
+  }
+}
+@media screen and (max-width: 520px) {
+  .auth-shell {
+    padding: 24px 14px 12px;
+  }
+  .auth-panel {
+    padding: 30px 22px;
+  }
+  .auth-title {
+    margin-bottom: 20px;
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+  .auth-waves :deep(.waves) {
+    height: 56px;
+    min-height: 40px;
+  }
+}

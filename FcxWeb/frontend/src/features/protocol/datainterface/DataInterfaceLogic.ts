@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/protocol/DataInterface.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as modbusApi from "@/api/services/ModbusApi";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -16,11 +16,12 @@ import * as dataTemplateApi from "@/api/services/DataTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 
 export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
   function resolveValue(itemValue?: Value) {
-    return aResult.apply(__state, arguments as Value);
+    return aResult.apply(state, arguments as Value);
   }
   var aResult: Value = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
     return getTaskRuntime().wrap(function (prevValue?: Value) {
@@ -34,7 +35,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     }, resolveValue);
   }));
   function resolveValue2(fieldValue?: Value) {
-    return aResult2.apply(__state, arguments as Value);
+    return aResult2.apply(state, arguments as Value);
   }
   var aResult2: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(entryValue?: Value) {
     return getTaskRuntime().wrap(function (loopCursor?: Value) {
@@ -48,7 +49,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     }, resolveValue);
   }));
   function resolveValue3(dataValue?: Value) {
-    return aResult3.apply(__state, arguments as Value);
+    return aResult3.apply(state, arguments as Value);
   }
   var aResult3: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(optionValue?: Value) {
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -62,7 +63,7 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     }, resolveValue);
   }));
   function resolveValue4() {
-    return aResult4.apply(__state, arguments as Value);
+    return aResult4.apply(state, arguments as Value);
   }
   var aResult4: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue() {
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -75,52 +76,51 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
       }
     }, resolveValue);
   }));
-  const __route: DynamicValue = __useRoute();
-  const __router: DynamicValue = __useRouter();
+  const __route: DynamicValue = useRoute();
+  const __router: DynamicValue = useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex: DynamicValue = __createPiniaCompat();
-  const __form_ref_PlanForm: DynamicValue = __ref(null);
-  const __form_ref_editForm: DynamicValue = __ref(null);
-  const PlanForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, Value>;
-  const editForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, Value>;
-  const COMList: DynamicValue = __ref<Value>(undefined);
-  const InterfaceType: DynamicValue = __ref<Value>(undefined);
-  const InterfaceStatus: DynamicValue = __ref<Value>(undefined);
-  const DataTempleteList: DynamicValue = __ref<Value>(undefined);
-  const BaudList: DynamicValue = __ref<Value>(undefined);
-  const SerialDataBitList: DynamicValue = __ref<Value>(undefined);
-  const SerialStopBitList: DynamicValue = __ref<Value>(undefined);
-  const SerialFlowList: DynamicValue = __ref<Value>(undefined);
-  const SerialVerifyList: DynamicValue = __ref<Value>(undefined);
-  const InterfaceApiServer: DynamicValue = __ref<Value>(undefined);
-  const supportTypeList: DynamicValue = __ref<Value>(undefined);
-  const supportDataTypeList: DynamicValue = __ref<Value>(undefined);
-  const supportMethods: DynamicValue = __ref<Value>(undefined);
-  const pagination: DynamicValue = __ref<Value>(undefined);
-  const HeaderList: DynamicValue = __ref<Value>(undefined);
-  const CookieList: DynamicValue = __ref<Value>(undefined);
-  const ScriptType: DynamicValue = __ref<Value>(undefined);
-  const isCharge: DynamicValue = __ref<Value>(undefined);
-  const CodeContent: DynamicValue = __ref<Value>(undefined);
-  const isEdit: DynamicValue = __ref<Value>(undefined);
-  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
-  const advanced: DynamicValue = __ref<Value>(undefined);
-  const refIconLoading: DynamicValue = __ref<Value>(undefined);
-  const columns: DynamicValue = __ref<Value>(undefined);
-  const dataSource: DynamicValue = __ref<Value>(undefined);
-  const addVisible: DynamicValue = __ref<Value>(undefined);
-  const error: DynamicValue = __ref<Value>(undefined);
-  const editUuid: DynamicValue = __ref<Value>(undefined);
-  const editVisible: DynamicValue = __ref<Value>(undefined);
-  const textAreValue: DynamicValue = __ref<Value>(undefined);
-  const componentContext: DynamicValue = __ref<Value>(undefined);
-  const fieldValue: DynamicValue = __ref<Value>(undefined);
+  const __vuex: DynamicValue = createPiniaCompat();
+  const __form_ref_PlanForm: DynamicValue = ref(null);
+  const __form_ref_editForm: DynamicValue = ref(null);
+  const PlanForm: DynamicValue = createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, Value>;
+  const editForm: DynamicValue = createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, Value>;
+  const COMList: DynamicValue = ref<Value>(undefined);
+  const InterfaceType: DynamicValue = ref<Value>(undefined);
+  const InterfaceStatus: DynamicValue = ref<Value>(undefined);
+  const DataTempleteList: DynamicValue = ref<Value>(undefined);
+  const BaudList: DynamicValue = ref<Value>(undefined);
+  const SerialDataBitList: DynamicValue = ref<Value>(undefined);
+  const SerialStopBitList: DynamicValue = ref<Value>(undefined);
+  const SerialFlowList: DynamicValue = ref<Value>(undefined);
+  const SerialVerifyList: DynamicValue = ref<Value>(undefined);
+  const InterfaceApiServer: DynamicValue = ref<Value>(undefined);
+  const supportTypeList: DynamicValue = ref<Value>(undefined);
+  const supportDataTypeList: DynamicValue = ref<Value>(undefined);
+  const supportMethods: DynamicValue = ref<Value>(undefined);
+  const pagination: DynamicValue = ref<Value>(undefined);
+  const HeaderList: DynamicValue = ref<Value>(undefined);
+  const CookieList: DynamicValue = ref<Value>(undefined);
+  const ScriptType: DynamicValue = ref<Value>(undefined);
+  const isCharge: DynamicValue = ref<Value>(undefined);
+  const CodeContent: DynamicValue = ref<Value>(undefined);
+  const isEdit: DynamicValue = ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = ref<Value>(undefined);
+  const advanced: DynamicValue = ref<Value>(undefined);
+  const refIconLoading: DynamicValue = ref<Value>(undefined);
+  const columns: DynamicValue = ref<Value>(undefined);
+  const dataSource: DynamicValue = ref<Value>(undefined);
+  const addVisible: DynamicValue = ref<Value>(undefined);
+  const error: DynamicValue = ref<Value>(undefined);
+  const editUuid: DynamicValue = ref<Value>(undefined);
+  const editVisible: DynamicValue = ref<Value>(undefined);
+  const textAreValue: DynamicValue = ref<Value>(undefined);
+  const componentContext: DynamicValue = ref<Value>(undefined);
+  const fieldValue: DynamicValue = ref<Value>(undefined);
   function getCommList() {
-    var componentInstance: DynamicValue = __state;
-    componentInstance.messageShowLoad = true;
-    __nextTick(function () {
-      componentInstance.PlanForm.setFieldsValue({
-        SerialPort: componentInstance.COMList[0],
+    state.messageShowLoad = true;
+    nextTick(function () {
+      state.PlanForm.setFieldsValue({
+        SerialPort: state.COMList[0],
         SerialPortBaud: "9600",
         SerialPortDataBit: "8",
         SerialPortVerifyBit: "None",
@@ -129,119 +129,115 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
       });
     });
     modbusApi.comlist().then(function (response?: Value) {
-      componentInstance.COMList = response.data;
-      componentInstance.PlanForm.setFieldsValue({
-        SerialPort: componentInstance.COMList[0],
+      state.COMList = response.data;
+      state.PlanForm.setFieldsValue({
+        SerialPort: state.COMList[0],
         SerialPortBaud: "9600",
         SerialPortDataBit: "8",
         SerialPortVerifyBit: "None",
         SerialPortStopBit: "1",
         SerialPortFlow: "None"
       });
-      componentInstance.messageShowLoad = false;
+      state.messageShowLoad = false;
     });
   }
   function onChangeStatus(resultValue: Value, interfaceStatusValue: Value) {
-    var componentInstance: DynamicValue = __state;
     interfaceStatusValue.InterfaceStatus = resultValue ? 1 : 0;
     resolveValue3({
       uuid: interfaceStatusValue.InterfaceUuid,
       data: interfaceStatusValue
     }).then(function (response?: DynamicValue) {
-      response.data.code == 200 ? (componentInstance.GetInterfaceList(), __message.success(componentInstance.$t("dataModel.static.EditSuccess"), 3)) : __message.error(componentInstance.$t("dataModel.static.EditFailed"), 3);
+      isSuccessCode(response.data.code) ? (state.GetInterfaceList(), message.success(state.$t("dataModel.static.EditSuccess"), 3)) : message.error(state.$t("dataModel.static.EditFailed"), 3);
     });
   }
   function addHeader() {
-    __state.HeaderList.push({
+    state.HeaderList.push({
       HeaderName: "",
       HeaderValue: "",
       HeaderDes: ""
     });
   }
   function DelHeader(selectedValue: Value) {
-    __state.HeaderList.splice(selectedValue, 1);
+    state.HeaderList.splice(selectedValue, 1);
   }
   function addCookie() {
-    __state.CookieList.push({
+    state.CookieList.push({
       CookieName: "",
       CookieValue: "",
       CookieDes: ""
     });
   }
   function DelCookie(cellValue: Value) {
-    __state.CookieList.splice(cellValue, 1);
+    state.CookieList.splice(cellValue, 1);
   }
   function GetTempleteList() {
-    var componentInstance: DynamicValue = __state;
-    __state.DataTempleteList = [];
+    state.DataTempleteList = [];
     dataTemplateApi.getSystemDataTemplete().then(function (response?: DynamicValue) {
-      response.data.code == 200 ? componentInstance.DataTempleteList = response.data.list : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
+      isSuccessCode(response.data.code) ? state.DataTempleteList = response.data.list : response.data.code == 2001 ? message.error(state.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && message.error(state.$t("displayModel.AddModelFailed"), 3);
     });
   }
   function changeInterfaceType(rowValue: Value) {
-    __state.InterfaceType = rowValue;
-    __state.InterfaceType == 6 && __state.getCommList();
+    state.InterfaceType = rowValue;
+    state.InterfaceType == 6 && state.getCommList();
   }
   function onClose() {
-    __state.addVisible = false;
+    state.addVisible = false;
   }
   function GetInterfaceList() {
-    var componentInstance: DynamicValue = __state;
-    __state.dataSource = [];
+    state.dataSource = [];
     resolveValue4().then(function (response?: DynamicValue) {
-      componentInstance.refIconLoading = false;
-      response.data.code == 200 ? (componentInstance.dataSource = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
+      state.refIconLoading = false;
+      isSuccessCode(response.data.code) ? (state.dataSource = response.data.list, state.addVisible = false) : response.data.code == 2001 ? message.error(state.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && message.error(state.$t("displayModel.AddModelFailed"), 3);
     });
   }
   function AddScript() {
-    var componentInstance: DynamicValue = __state;
-    __state.PlanForm.validateFields(function (payloadValue?: Value) {
+    state.PlanForm.validateFields(function (payloadValue?: Value) {
       if (!payloadValue) {
-        var getFieldValueValue: DynamicValue = componentInstance.PlanForm.getFieldValue("InterfaceDataTemplete"),
+        var getFieldValueValue: DynamicValue = state.PlanForm.getFieldValue("InterfaceDataTemplete"),
           interfaceNameRecord: Record<string, Value> = {
-            InterfaceName: componentInstance.PlanForm.getFieldValue("InterfaceName"),
-            InterfaceType: componentInstance.InterfaceType,
+            InterfaceName: state.PlanForm.getFieldValue("InterfaceName"),
+            InterfaceType: state.InterfaceType,
             InterfaceStatus: 1,
             InterfaceDataUuid: getFieldValueValue.join(",")
           };
-        if (componentInstance.InterfaceType == 1) interfaceNameRecord.InterfaceContent = JSON.stringify({
-          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIUrl"),
-          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType")
+        if (state.InterfaceType == 1) interfaceNameRecord.InterfaceContent = JSON.stringify({
+          url: state.PlanForm.getFieldValue("InterfaceAPIUrl"),
+          type: state.PlanForm.getFieldValue("InterfaceDataType")
         });else {
-          if (componentInstance.InterfaceType == 2) interfaceNameRecord.InterfaceContent = JSON.stringify({
-            url: componentInstance.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
-            type: componentInstance.PlanForm.getFieldValue("InterfaceDataType"),
-            method: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
-            interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-            header: componentInstance.HeaderList,
-            cookie: componentInstance.CookieList
+          if (state.InterfaceType == 2) interfaceNameRecord.InterfaceContent = JSON.stringify({
+            url: state.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
+            type: state.PlanForm.getFieldValue("InterfaceDataType"),
+            method: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
+            interval: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+            header: state.HeaderList,
+            cookie: state.CookieList
           });else {
-            if (componentInstance.InterfaceType == 3) interfaceNameRecord.InterfaceContent = JSON.stringify({
-              host: componentInstance.PlanForm.getFieldValue("InterfaceMqttUrl"),
-              port: componentInstance.PlanForm.getFieldValue("InterfaceMqttPort"),
-              id: componentInstance.PlanForm.getFieldValue("InterfaceMqttID"),
-              user: componentInstance.PlanForm.getFieldValue("InterfaceMqttUser"),
-              password: componentInstance.PlanForm.getFieldValue("InterfaceMqttPw"),
-              interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-              subject: componentInstance.PlanForm.getFieldValue("InterfaceMqttSub")
+            if (state.InterfaceType == 3) interfaceNameRecord.InterfaceContent = JSON.stringify({
+              host: state.PlanForm.getFieldValue("InterfaceMqttUrl"),
+              port: state.PlanForm.getFieldValue("InterfaceMqttPort"),
+              id: state.PlanForm.getFieldValue("InterfaceMqttID"),
+              user: state.PlanForm.getFieldValue("InterfaceMqttUser"),
+              password: state.PlanForm.getFieldValue("InterfaceMqttPw"),
+              interval: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+              subject: state.PlanForm.getFieldValue("InterfaceMqttSub")
             });else {
-              if (componentInstance.InterfaceType == 4) interfaceNameRecord.InterfaceContent = JSON.stringify({
-                addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Addr")),
-                port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Port"))
+              if (state.InterfaceType == 4) interfaceNameRecord.InterfaceContent = JSON.stringify({
+                addr: parseInt(state.PlanForm.getFieldValue("InterfaceIEC104Addr")),
+                port: parseInt(state.PlanForm.getFieldValue("InterfaceIEC104Port"))
               });else {
-                if (componentInstance.InterfaceType == 5) interfaceNameRecord.InterfaceContent = JSON.stringify({
-                  addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-                  port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
+                if (state.InterfaceType == 5) interfaceNameRecord.InterfaceContent = JSON.stringify({
+                  addr: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+                  port: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
                 });else {
-                  if (componentInstance.InterfaceType != 6) return;
+                  if (state.InterfaceType != 6) return;
                   interfaceNameRecord.InterfaceContent = JSON.stringify({
-                    addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-                    SerialPort: componentInstance.PlanForm.getFieldValue("SerialPort"),
-                    SerialPortBaud: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortBaud")),
-                    SerialPortDataBit: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortDataBit")),
-                    SerialPortVerifyBit: componentInstance.PlanForm.getFieldValue("SerialPortVerifyBit"),
-                    SerialPortStopBit: componentInstance.PlanForm.getFieldValue("SerialPortStopBit"),
-                    SerialPortFlow: componentInstance.PlanForm.getFieldValue("SerialPortFlow")
+                    addr: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+                    SerialPort: state.PlanForm.getFieldValue("SerialPort"),
+                    SerialPortBaud: parseInt(state.PlanForm.getFieldValue("SerialPortBaud")),
+                    SerialPortDataBit: parseInt(state.PlanForm.getFieldValue("SerialPortDataBit")),
+                    SerialPortVerifyBit: state.PlanForm.getFieldValue("SerialPortVerifyBit"),
+                    SerialPortStopBit: state.PlanForm.getFieldValue("SerialPortStopBit"),
+                    SerialPortFlow: state.PlanForm.getFieldValue("SerialPortFlow")
                   });
                 }
               }
@@ -249,114 +245,112 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
           }
         }
         resolveValue(interfaceNameRecord).then(function (response?: DynamicValue) {
-          response.data.code == 2002 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.AddSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.AddFailed"), 3);
+          response.data.code == 2002 ? (state.GetInterfaceList(), state.addVisible = false, message.success(state.$t("FcxWebDataTemplete.AddSuccess"), 3)) : message.error(state.$t("FcxWebDataTemplete.AddFailed"), 3);
         });
       }
     });
   }
   function EditScript() {
-    var componentInstance: DynamicValue = __state;
-    __state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
+    state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        var getFieldValueValue: DynamicValue = componentInstance.PlanForm.getFieldValue("InterfaceDataTemplete"),
+        var getFieldValueValue: DynamicValue = state.PlanForm.getFieldValue("InterfaceDataTemplete"),
           uuidRecord: Record<string, Value> = {
-            uuid: componentInstance.EditUUid,
+            uuid: state.EditUUid,
             data: {
-              InterfaceName: componentInstance.PlanForm.getFieldValue("InterfaceName"),
-              InterfaceType: componentInstance.InterfaceType,
-              InterfaceStatus: componentInstance.InterfaceStatus,
+              InterfaceName: state.PlanForm.getFieldValue("InterfaceName"),
+              InterfaceType: state.InterfaceType,
+              InterfaceStatus: state.InterfaceStatus,
               InterfaceDataUuid: getFieldValueValue.join(",")
             }
           };
-        componentInstance.InterfaceType == 1 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIUrl"),
-          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType")
-        }) : componentInstance.InterfaceType == 2 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          url: componentInstance.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
-          type: componentInstance.PlanForm.getFieldValue("InterfaceDataType"),
-          method: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
-          interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-          header: componentInstance.HeaderList,
-          cookie: componentInstance.CookieList
-        }) : componentInstance.InterfaceType == 3 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          host: componentInstance.PlanForm.getFieldValue("InterfaceMqttUrl"),
-          port: componentInstance.PlanForm.getFieldValue("InterfaceMqttPort"),
-          id: componentInstance.PlanForm.getFieldValue("InterfaceMqttID"),
-          user: componentInstance.PlanForm.getFieldValue("InterfaceMqttUser"),
-          password: componentInstance.PlanForm.getFieldValue("InterfaceMqttPw"),
-          interval: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
-          subject: componentInstance.PlanForm.getFieldValue("InterfaceMqttSub")
-        }) : componentInstance.InterfaceType == 4 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Addr")),
-          port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceIEC104Port"))
-        }) : componentInstance.InterfaceType == 5 ? uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-          port: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
-        }) : componentInstance.InterfaceType == 6 && (componentInstance.getCommList(), uuidRecord.data.InterfaceContent = JSON.stringify({
-          addr: parseInt(componentInstance.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
-          SerialPort: componentInstance.PlanForm.getFieldValue("SerialPort"),
-          SerialPortBaud: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortBaud")),
-          SerialPortDataBit: parseInt(componentInstance.PlanForm.getFieldValue("SerialPortDataBit")),
-          SerialPortVerifyBit: componentInstance.PlanForm.getFieldValue("SerialPortVerifyBit"),
-          SerialPortStopBit: componentInstance.PlanForm.getFieldValue("SerialPortStopBit"),
-          SerialPortFlow: componentInstance.PlanForm.getFieldValue("SerialPortFlow")
+        state.InterfaceType == 1 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          url: state.PlanForm.getFieldValue("InterfaceAPIUrl"),
+          type: state.PlanForm.getFieldValue("InterfaceDataType")
+        }) : state.InterfaceType == 2 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          url: state.PlanForm.getFieldValue("InterfaceAPIPushUrl"),
+          type: state.PlanForm.getFieldValue("InterfaceDataType"),
+          method: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushMethod")),
+          interval: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+          header: state.HeaderList,
+          cookie: state.CookieList
+        }) : state.InterfaceType == 3 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          host: state.PlanForm.getFieldValue("InterfaceMqttUrl"),
+          port: state.PlanForm.getFieldValue("InterfaceMqttPort"),
+          id: state.PlanForm.getFieldValue("InterfaceMqttID"),
+          user: state.PlanForm.getFieldValue("InterfaceMqttUser"),
+          password: state.PlanForm.getFieldValue("InterfaceMqttPw"),
+          interval: parseInt(state.PlanForm.getFieldValue("InterfaceAPIPushInterval")),
+          subject: state.PlanForm.getFieldValue("InterfaceMqttSub")
+        }) : state.InterfaceType == 4 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(state.PlanForm.getFieldValue("InterfaceIEC104Addr")),
+          port: parseInt(state.PlanForm.getFieldValue("InterfaceIEC104Port"))
+        }) : state.InterfaceType == 5 ? uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+          port: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpPort"))
+        }) : state.InterfaceType == 6 && (state.getCommList(), uuidRecord.data.InterfaceContent = JSON.stringify({
+          addr: parseInt(state.PlanForm.getFieldValue("InterfaceModbusTcpAddr")),
+          SerialPort: state.PlanForm.getFieldValue("SerialPort"),
+          SerialPortBaud: parseInt(state.PlanForm.getFieldValue("SerialPortBaud")),
+          SerialPortDataBit: parseInt(state.PlanForm.getFieldValue("SerialPortDataBit")),
+          SerialPortVerifyBit: state.PlanForm.getFieldValue("SerialPortVerifyBit"),
+          SerialPortStopBit: state.PlanForm.getFieldValue("SerialPortStopBit"),
+          SerialPortFlow: state.PlanForm.getFieldValue("SerialPortFlow")
         }));
         resolveValue3(uuidRecord).then(function (response?: DynamicValue) {
-          response.data.code == 200 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.EditSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.EditFailed"), 3);
+          isSuccessCode(response.data.code) ? (state.GetInterfaceList(), state.addVisible = false, message.success(state.$t("FcxWebDataTemplete.EditSuccess"), 3)) : message.error(state.$t("FcxWebDataTemplete.EditFailed"), 3);
         });
       }
     });
   }
   function GoToEdit(interfaceTypeValue: Value) {
-    var componentInstance: DynamicValue = __state;
-    componentInstance.isCharge = false;
-    __state.isEdit = true;
-    __state.addVisible = true;
-    componentInstance.InterfaceType = interfaceTypeValue.InterfaceType;
-    componentInstance.EditUUid = interfaceTypeValue.InterfaceUuid;
-    componentInstance.InterfaceStatus = interfaceTypeValue.InterfaceStatus;
+    state.isCharge = false;
+    state.isEdit = true;
+    state.addVisible = true;
+    state.InterfaceType = interfaceTypeValue.InterfaceType;
+    state.EditUUid = interfaceTypeValue.InterfaceUuid;
+    state.InterfaceStatus = interfaceTypeValue.InterfaceStatus;
     setTimeout(function () {
-      componentInstance.isCharge = true;
+      state.isCharge = true;
       var derivedList: DynamicValue = interfaceTypeValue.InterfaceDataUuid.split(",");
-      if (componentInstance.PlanForm.setFieldsValue({
+      if (state.PlanForm.setFieldsValue({
         InterfaceName: interfaceTypeValue.InterfaceName,
-        InterfaceType: componentInstance.InterfaceType,
+        InterfaceType: state.InterfaceType,
         InterfaceDataTemplete: derivedList
-      }), componentInstance.InterfaceType == 1) try {
+      }), state.InterfaceType == 1) try {
         var parsedData: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-        componentInstance.PlanForm.setFieldsValue({
+        state.PlanForm.setFieldsValue({
           InterfaceAPIUrl: parsedData.url,
           InterfaceDataType: parsedData.type
         });
       } catch (localValue: Value) {
-        componentInstance.PlanForm.setFieldsValue({
+        state.PlanForm.setFieldsValue({
           InterfaceAPIUrl: "",
           InterfaceDataType: ""
         });
       } else {
-        if (componentInstance.InterfaceType == 2) try {
+        if (state.InterfaceType == 2) try {
           var parsedData2: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-          componentInstance.PlanForm.setFieldsValue({
+          state.PlanForm.setFieldsValue({
             InterfaceAPIPushUrl: parsedData2.url,
             InterfaceDataType: parsedData2.type,
             InterfaceAPIPushMethod: parsedData2.method,
             InterfaceAPIPushInterval: parsedData2.interval
           });
-          componentInstance.HeaderList = parsedData2.header;
-          componentInstance.CookieList = parsedData2.cookie;
+          state.HeaderList = parsedData2.header;
+          state.CookieList = parsedData2.cookie;
         } catch (fieldValue) {
-          componentInstance.HeaderList = [];
-          componentInstance.CookieList = [];
-          componentInstance.PlanForm.setFieldsValue({
+          state.HeaderList = [];
+          state.CookieList = [];
+          state.PlanForm.setFieldsValue({
             InterfaceAPIUrl: "",
             InterfaceDataType: "",
             InterfaceAPIPushMethod: "",
             InterfaceAPIPushInterval: 0
           });
         } else {
-          if (componentInstance.InterfaceType == 3) try {
+          if (state.InterfaceType == 3) try {
             var parsedData3: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-            componentInstance.PlanForm.setFieldsValue({
+            state.PlanForm.setFieldsValue({
               InterfaceMqttUrl: parsedData3.host,
               InterfaceMqttPort: parsedData3.port,
               InterfaceMqttID: parsedData3.id,
@@ -366,9 +360,9 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
               InterfaceMqttSub: parsedData3.subject
             });
           } catch (fieldValue) {
-            componentInstance.HeaderList = [];
-            componentInstance.CookieList = [];
-            componentInstance.PlanForm.setFieldsValue({
+            state.HeaderList = [];
+            state.CookieList = [];
+            state.PlanForm.setFieldsValue({
               InterfaceMqttUrl: "",
               InterfaceMqttPort: "",
               InterfaceMqttID: "",
@@ -378,23 +372,23 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
               InterfaceMqttSub: ""
             });
           } else {
-            if (componentInstance.InterfaceType == 4) try {
+            if (state.InterfaceType == 4) try {
               var parsedData4: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-              componentInstance.PlanForm.setFieldsValue({
+              state.PlanForm.setFieldsValue({
                 InterfaceIEC104Addr: parsedData4.addr.toString(),
                 InterfaceIEC104Port: parsedData4.port.toString()
               });
             } catch (fieldValue) {} else {
-              if (componentInstance.InterfaceType == 5) try {
+              if (state.InterfaceType == 5) try {
                 var parsedData5: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-                componentInstance.PlanForm.setFieldsValue({
+                state.PlanForm.setFieldsValue({
                   InterfaceModbusTcpAddr: parsedData5.addr.toString(),
                   InterfaceModbusTcpPort: parsedData5.port.toString()
                 });
               } catch (fieldValue) {} else {
-                if (componentInstance.InterfaceType == 6) try {
+                if (state.InterfaceType == 6) try {
                   var parsedData6: DynamicValue = JSON.parse(interfaceTypeValue.InterfaceContent);
-                  componentInstance.PlanForm.setFieldsValue({
+                  state.PlanForm.setFieldsValue({
                     InterfaceModbusTcpAddr: parsedData6.addr.toString(),
                     SerialPort: parsedData6.SerialPort,
                     SerialPortBaud: parsedData6.SerialPortBaud.toString(),
@@ -412,22 +406,21 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     }, 200);
   }
   function refresh() {
-    __state.refIconLoading = true;
-    __state.GetInterfaceList();
+    state.refIconLoading = true;
+    state.GetInterfaceList();
   }
   function deleteRecord(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
-    var componentInstance: DynamicValue = __state;
     resolveValue2({
       InterfaceUuid: fieldValue,
       InterfaceType: fieldValue2
     }).then(function (response?: DynamicValue) {
-      response.data.code == 200 ? (componentInstance.GetInterfaceList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.DelSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.DelFailed"), 3);
+      isSuccessCode(response.data.code) ? (state.GetInterfaceList(), state.addVisible = false, message.success(state.$t("FcxWebDataTemplete.DelSuccess"), 3)) : message.error(state.$t("FcxWebDataTemplete.DelFailed"), 3);
     });
   }
   function formatDate(inputValue: Value) {
     return dateUtils.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
   }
-  const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+  const state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
     get COMList() {return COMList.value;},
     set COMList(v: Value) {COMList.value = v;},
     get InterfaceType() {return InterfaceType.value;},
@@ -511,8 +504,8 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     deleteRecord: deleteRecord,
     formatDate: formatDate
   };
-  const __refsList: Record<string, Value> = {};
-  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const refsList: Record<string, Value> = {};
+  const refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   COMList.value = [];
   InterfaceType.value = 1;
@@ -625,15 +618,15 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
   editUuid.value = "";
   editVisible.value = false;
   textAreValue.value = "";
-  componentContext.value = __state;
+  componentContext.value = state;
   fieldValue.value = 1;
-  __onMounted(function () {
-    __state.GetTempleteList();
-    __state.GetInterfaceList();
+  onMounted(function () {
+    state.GetTempleteList();
+    state.GetInterfaceList();
   });
-  __onActivated(function () {
-    __state._hasBeenActivated && (__state.GetTempleteList(), __state.GetInterfaceList());
-    __state._hasBeenActivated = true;
+  onActivated(function () {
+    state._hasBeenActivated && (state.GetTempleteList(), state.GetInterfaceList());
+    state._hasBeenActivated = true;
   });
   (() => {
 
@@ -707,9 +700,9 @@ export function useProtocolDataInterfaceLogic(__emitDecl?: Value) {
     refresh,
     deleteRecord,
     formatDate,
-    __refsList,
-    __refs,
+    refsList,
+    refs,
     __i18nProxy,
-    __state,
+    state,
   };
 }

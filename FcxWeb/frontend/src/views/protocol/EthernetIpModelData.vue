@@ -10,20 +10,24 @@
           {{ $t('ethernetip.back') }}</a-button>
         </a-space>
         <a-table rowKey="uuid" :loading="loading" :data-source="tableRows" :columns="columns" :pagination="pagination">
-          <template #type="slotScope">
-            {{ typeLabel(slotScope) }}</template>
-            <template #auth="slotScope">
-              {{ authName(slotScope) }}</template>
-              <template #action="slotScope, slotData">
-                <a v-auth:role="'edit'" @click="openEdit(slotData)">
+          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;type&quot;) || column.key === &quot;type&quot; || column.dataIndex === &quot;type&quot; || column.slotName === &quot;type&quot;">
+            {{ typeLabel(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;auth&quot;) || column.key === &quot;auth&quot; || column.dataIndex === &quot;auth&quot; || column.slotName === &quot;auth&quot;">
+              {{ authName(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
+                <a v-auth:role="'edit'" @click="openEdit(record)">
                   {{ $t('ethernetip.edit') }}</a>
                   <a-divider type="vertical">
                   </a-divider>
-                  <a-popconfirm :title="$t('ethernetip.confirmPointDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
-                    <a>
+                  <a-popconfirm :title="$t('ethernetip.confirmPointDelete')" @confirm="remove(record.uuid)">
+                    <a v-auth:role="'delete'">
                       {{ $t('ethernetip.delete') }}</a>
                     </a-popconfirm>
-                  </template>
+                            </template>
+          </template>
+            
+              
                 </a-table>
                 <a-drawer :open="visible" :title="editing?$t('ethernetip.editPoint'):$t('ethernetip.addPoint')" :width="720" root-class-name="drawer-body-bottom-80" @close="close">
                   <a-form layout="vertical">
@@ -186,13 +190,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -200,6 +204,7 @@ import { mergeRecords } from "@/utils/common/collection";
 import * as ethernetIpApi from "@/api/services/EthernetIpApi";
 import type { DynamicValue } from "@/types/dynamic";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "EthernetIPModelData" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -218,45 +223,45 @@ var entityRecord: Record<string, DynamicValue> = {
   RecordDataCharge: "",
   Description: ""
 };
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const tableRows = __ref(undefined);
-const loading = __ref(undefined);
-const submitting = __ref(undefined);
-const visible = __ref(undefined);
-const editing = __ref(undefined);
-const alarmStatus = __ref(undefined);
-const recordStatus = __ref(undefined);
-const errors = __ref(undefined);
-const pagination = __ref(undefined);
-const types = __ref(undefined);
-const numericTypes = __ref(undefined);
-const typeLabels = __ref(undefined);
-const columns = __computed(function () {
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const tableRows = ref(undefined);
+const loading = ref(undefined);
+const submitting = ref(undefined);
+const visible = ref(undefined);
+const editing = ref(undefined);
+const alarmStatus = ref(undefined);
+const recordStatus = ref(undefined);
+const errors = ref(undefined);
+const pagination = ref(undefined);
+const types = ref(undefined);
+const numericTypes = ref(undefined);
+const typeLabels = ref(undefined);
+const columns = computed(function () {
   return [{
-    title: __state.$t("ethernetip.name"),
+    title: state.$t("ethernetip.name"),
     dataIndex: "name"
   }, {
-    title: __state.$t("ethernetip.tagName"),
+    title: state.$t("ethernetip.tagName"),
     dataIndex: "tagName"
   }, {
-    title: __state.$t("ethernetip.dataType"),
+    title: state.$t("ethernetip.dataType"),
     dataIndex: "type",
     scopedSlots: {
       customRender: "type"
     }
   }, {
-    title: __state.$t("ethernetip.auth"),
+    title: state.$t("ethernetip.auth"),
     dataIndex: "auth",
     scopedSlots: {
       customRender: "auth"
     }
   }, {
-    title: __state.$t("ethernetip.action"),
+    title: state.$t("ethernetip.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -270,42 +275,41 @@ function integerOrDefault(trimValue, itemValue) {
   return Number.isInteger(numericValue) ? numericValue : itemValue;
 }
 function typeLabel(fieldValue) {
-  return __state.typeLabels[fieldValue] || fieldValue;
+  return state.typeLabels[fieldValue] || fieldValue;
 }
 function authName(fieldValue) {
-  return __state.$t(({
+  return state.$t(({
     ReadOnly: "ethernetip.readOnly",
     ReadWrite: "ethernetip.readWrite",
     WriteOnly: "ethernetip.writeOnly"
   } as Record<string, DynamicValue>)[fieldValue] || fieldValue);
 }
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, ethernetIpApi.getEthernetIPDataList({
-            muid: componentInstance.$route.params.uid
+          return state.loading = true, prevValue.prev = 1, prevValue.next = 4, ethernetIpApi.getEthernetIPDataList({
+            muid: state.$route.params.uid
           });
         case 4:
-          if ((localValue = prevValue.sent).data && localValue.data.code === 0 && Array.isArray(localValue.data.list)) {
+          if ((localValue = prevValue.sent).data && isSuccessCode(localValue.data.code) && Array.isArray(localValue.data.list)) {
             prevValue.next = 9;
             break;
           }
-          return componentInstance.tableRows = [], __message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("ethernetip.loadFailed")), prevValue.abrupt("return");
+          return state.tableRows = [], message.error(localValue.data && localValue.data.msg ? localValue.data.msg : state.$t("ethernetip.loadFailed")), prevValue.abrupt("return");
         case 9:
-          componentInstance.tableRows = localValue.data.list;
+          state.tableRows = localValue.data.list;
           prevValue.next = 16;
           break;
         case 12:
           prevValue.prev = 12;
           prevValue.t0 = prevValue.catch(1);
-          componentInstance.tableRows = [];
-          __message.error(componentInstance.$t("ethernetip.loadFailed"));
+          state.tableRows = [];
+          message.error(state.$t("ethernetip.loadFailed"));
         case 16:
-          return prevValue.prev = 16, componentInstance.loading = false, prevValue.finish(16);
+          return prevValue.prev = 16, state.loading = false, prevValue.finish(16);
         case 19:
         case "end":
           return prevValue.stop();
@@ -314,126 +318,124 @@ function load() {
   }))();
 }
 function openNew() {
-  __state.open();
+  state.open();
 }
 function openEdit(fieldValue) {
-  __state.open(fieldValue);
+  state.open(fieldValue);
 }
 function open(alarmValue) {
-  __state.editing = Boolean(alarmValue);
-  __state.errors = {};
-  __state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  __state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  state.editing = Boolean(alarmValue);
+  state.errors = {};
+  state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
   var selectedValue = alarmValue || {};
-  __state.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
+  state.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
     name: String(selectedValue.name || ""),
     tagName: String(selectedValue.tagName || ""),
     type: String(selectedValue.type || entityRecord.type).toUpperCase(),
     auth: String(selectedValue.auth || entityRecord.auth),
     unit: String(selectedValue.unit || ""),
     conversionExpression: String(selectedValue.conversionExpression || ""),
-    alarmLevel: __state.integerOrDefault(selectedValue.alarmLevel, 0),
+    alarmLevel: state.integerOrDefault(selectedValue.alarmLevel, 0),
     AlarmMessage: String(selectedValue.AlarmMessage || ""),
     AlarmClearMessage: String(selectedValue.AlarmClearMessage || ""),
-    RecordType: __state.integerOrDefault(selectedValue.RecordType, 0),
-    recordInterval: __state.integerOrDefault(selectedValue.recordInterval, 0),
+    RecordType: state.integerOrDefault(selectedValue.RecordType, 0),
+    recordInterval: state.integerOrDefault(selectedValue.recordInterval, 0),
     RecordDataCharge: String(selectedValue.RecordDataCharge || ""),
     Description: String(selectedValue.Description || "")
   });
-  __state.visible = true;
+  state.visible = true;
 }
 function changeDataType(entryValue) {
-  __state.numericTypes.includes(entryValue) || (__setProperty(__state.form, "conversionExpression", ""), __deleteProperty(__state.errors, "conversionExpression"));
+  state.numericTypes.includes(entryValue) || (__setProperty(state.form, "conversionExpression", ""), __deleteProperty(state.errors, "conversionExpression"));
 }
 function close() {
-  __state.submitting || (__state.visible = false);
+  state.submitting || (state.visible = false);
 }
 function requiredNumber(trimValue) {
   return null == trimValue || "string" == typeof trimValue && "" === trimValue.trim() ? NaN : Number(trimValue);
 }
 function validatePoint(recordData) {
-  var componentInstance = __state,
-    resultRecord: Record<string, DynamicValue> = {};
-  if (recordData.name || (resultRecord.name = __state.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = __state.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem?: DynamicValue) {
-    toArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = componentInstance.$t("fins.invalidPoint"));
-  }), __state.types.includes(recordData.type) || (resultRecord.type = __state.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = __state.$t("fins.invalidPoint")), "BIT" === recordData.type) {
+    var resultRecord: Record<string, DynamicValue> = {};
+  if (recordData.name || (resultRecord.name = state.$t("ethernetip.required")), recordData.tagName || (resultRecord.tagName = state.$t("ethernetip.required")), ["name", "tagName", "unit", "conversionExpression", "AlarmMessage", "AlarmClearMessage", "RecordDataCharge", "Description"].forEach(function (entryItem?: DynamicValue) {
+    toArray(String(recordData[entryItem] || "")).length > 250 && (resultRecord[entryItem] = state.$t("fins.invalidPoint"));
+  }), state.types.includes(recordData.type) || (resultRecord.type = state.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordData.auth) || (resultRecord.auth = state.$t("fins.invalidPoint")), "BIT" === recordData.type) {
     var matchValue = String(recordData.tagName || "").match(/\.(\d+)$/);
-    (!matchValue || Number(matchValue[1]) > 31) && (resultRecord.tagName = __state.$t("fins.invalidPoint"));
+    (!matchValue || Number(matchValue[1]) > 31) && (resultRecord.tagName = state.$t("fins.invalidPoint"));
   }
   var normalizedText = String(recordData.conversionExpression || "").trim();
   if (normalizedText) {
     var matchValue2 = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
       endpointMap = matchValue2 ? Number(matchValue2[2]) : NaN;
-    (!__state.numericTypes.includes(recordData.type) || !matchValue2 || !Number.isFinite(endpointMap) || "/" === matchValue2[1] && endpointMap === 0 || "*" === matchValue2[1] && endpointMap === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = __state.$t("fins.invalidConversion"));
+    (!state.numericTypes.includes(recordData.type) || !matchValue2 || !Number.isFinite(endpointMap) || "/" === matchValue2[1] && endpointMap === 0 || "*" === matchValue2[1] && endpointMap === 0 && "ReadOnly" !== recordData.auth) && (resultRecord.conversionExpression = state.$t("fins.invalidConversion"));
   }
-  if (__state.alarmStatus && ((!Number.isInteger(recordData.alarmLevel) || recordData.alarmLevel < 0 || recordData.alarmLevel > 4) && (resultRecord.alarmLevel = __state.$t("fins.invalidPoint")), String(recordData.AlarmMessage || "").trim() || (resultRecord.AlarmMessage = __state.$t("ethernetip.required"))), __state.recordStatus && ((!Number.isInteger(recordData.RecordType) || recordData.RecordType < 0 || recordData.RecordType > 3) && (resultRecord.RecordType = __state.$t("fins.invalidPoint")), (!Number.isInteger(recordData.recordInterval) || recordData.recordInterval < 0 || recordData.RecordType === 1 && recordData.recordInterval < 1) && (resultRecord.recordInterval = __state.$t("fins.invalidPoint")), [0, 3].includes(recordData.RecordType))) {
+  if (state.alarmStatus && ((!Number.isInteger(recordData.alarmLevel) || recordData.alarmLevel < 0 || recordData.alarmLevel > 4) && (resultRecord.alarmLevel = state.$t("fins.invalidPoint")), String(recordData.AlarmMessage || "").trim() || (resultRecord.AlarmMessage = state.$t("ethernetip.required"))), state.recordStatus && ((!Number.isInteger(recordData.RecordType) || recordData.RecordType < 0 || recordData.RecordType > 3) && (resultRecord.RecordType = state.$t("fins.invalidPoint")), (!Number.isInteger(recordData.recordInterval) || recordData.recordInterval < 0 || recordData.RecordType === 1 && recordData.recordInterval < 1) && (resultRecord.recordInterval = state.$t("fins.invalidPoint")), [0, 3].includes(recordData.RecordType))) {
     var numericValue = Number(recordData.RecordDataCharge);
-    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValue) || numericValue < 0) && (resultRecord.RecordDataCharge = __state.$t("fins.invalidPoint"));
+    ("" === String(recordData.RecordDataCharge).trim() || !Number.isFinite(numericValue) || numericValue < 0) && (resultRecord.RecordDataCharge = state.$t("fins.invalidPoint"));
   }
-  return __state.errors = resultRecord, Object.keys(resultRecord).length === 0;
+  return state.errors = resultRecord, Object.keys(resultRecord).length === 0;
 }
 function buildPayload() {
-  var selectedValue = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
+  var selectedValue = state.recordStatus ? state.requiredNumber(state.form.RecordType) : 0;
   return {
-    name: String(__state.form.name || "").trim(),
-    tagName: String(__state.form.tagName || "").trim(),
-    muid: __state.$route.params.uid,
-    type: String(__state.form.type || "").toUpperCase(),
-    auth: __state.form.auth,
-    unit: String(__state.form.unit || "").trim(),
-    conversionExpression: __state.numericTypes.includes(__state.form.type) ? String(__state.form.conversionExpression || "").trim() : "",
-    alarm: __state.alarmStatus ? 1 : 0,
-    alarmLevel: __state.alarmStatus ? __state.requiredNumber(__state.form.alarmLevel) : 0,
-    AlarmMessage: __state.alarmStatus ? String(__state.form.AlarmMessage || "") : "",
-    AlarmClearMessage: __state.alarmStatus ? String(__state.form.AlarmClearMessage || "") : "",
-    record: __state.recordStatus ? 1 : 0,
+    name: String(state.form.name || "").trim(),
+    tagName: String(state.form.tagName || "").trim(),
+    muid: state.$route.params.uid,
+    type: String(state.form.type || "").toUpperCase(),
+    auth: state.form.auth,
+    unit: String(state.form.unit || "").trim(),
+    conversionExpression: state.numericTypes.includes(state.form.type) ? String(state.form.conversionExpression || "").trim() : "",
+    alarm: state.alarmStatus ? 1 : 0,
+    alarmLevel: state.alarmStatus ? state.requiredNumber(state.form.alarmLevel) : 0,
+    AlarmMessage: state.alarmStatus ? String(state.form.AlarmMessage || "") : "",
+    AlarmClearMessage: state.alarmStatus ? String(state.form.AlarmClearMessage || "") : "",
+    record: state.recordStatus ? 1 : 0,
     RecordType: selectedValue,
-    recordInterval: __state.recordStatus && selectedValue === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
-    RecordDataCharge: __state.recordStatus && [0, 3].includes(selectedValue) ? String(__state.form.RecordDataCharge || "") : "",
-    Description: String(__state.form.Description || "")
+    recordInterval: state.recordStatus && selectedValue === 1 ? state.requiredNumber(state.form.recordInterval) : 0,
+    RecordDataCharge: state.recordStatus && [0, 3].includes(selectedValue) ? String(state.form.RecordDataCharge || "") : "",
+    Description: String(state.form.Description || "")
   };
 }
 function save() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!componentInstance.submitting) {
+          if (!state.submitting) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          if (fieldValue = componentInstance.buildPayload(), componentInstance.validatePoint(fieldValue)) {
+          if (fieldValue = state.buildPayload(), state.validatePoint(fieldValue)) {
             loopCursor.next = 6;
             break;
           }
-          return __message.error(componentInstance.$t("fins.invalidPoint")), loopCursor.abrupt("return");
+          return message.error(state.$t("fins.invalidPoint")), loopCursor.abrupt("return");
         case 6:
-          return componentInstance.submitting = true, loopCursor.prev = 7, fieldValue2 = componentInstance.editing ? ethernetIpApi.editEthernetIPData({
-            muid: componentInstance.$route.params.uid,
-            uuid: componentInstance.form.uuid,
+          return state.submitting = true, loopCursor.prev = 7, fieldValue2 = state.editing ? ethernetIpApi.editEthernetIPData({
+            muid: state.$route.params.uid,
+            uuid: state.form.uuid,
             data: fieldValue
           }) : ethernetIpApi.addEthernetIPData(fieldValue), loopCursor.next = 11, fieldValue2;
         case 11:
-          if (fieldValue3 = loopCursor.sent, fieldValue4 = componentInstance.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
+          if (fieldValue3 = loopCursor.sent, fieldValue4 = state.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
             loopCursor.next = 16;
             break;
           }
-          return __message.error(fieldValue3.data && fieldValue3.data.msg ? fieldValue3.data.msg : componentInstance.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue3.data && fieldValue3.data.msg ? fieldValue3.data.msg : state.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
         case 16:
-          return componentInstance.visible = false, __message.success(componentInstance.$t("ethernetip.saveSuccess")), loopCursor.next = 20, componentInstance.load();
+          return state.visible = false, message.success(state.$t("ethernetip.saveSuccess")), loopCursor.next = 20, state.load();
         case 20:
           loopCursor.next = 25;
           break;
         case 22:
           loopCursor.prev = 22;
           loopCursor.t0 = loopCursor.catch(7);
-          __message.error(componentInstance.$t("ethernetip.saveFailed"));
+          message.error(state.$t("ethernetip.saveFailed"));
         case 25:
-          return loopCursor.prev = 25, componentInstance.submitting = false, loopCursor.finish(25);
+          return loopCursor.prev = 25, state.submitting = false, loopCursor.finish(25);
         case 28:
         case "end":
           return loopCursor.stop();
@@ -442,7 +444,6 @@ function save() {
   }))();
 }
 function remove(dataValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -452,20 +453,20 @@ function remove(dataValue) {
             uuid: dataValue
           });
         case 3:
-          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+          if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
             loopCursor.next = 7;
             break;
           }
-          return __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("ethernetip.deleteFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : state.$t("ethernetip.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstance.$t("ethernetip.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
+          return message.success(state.$t("ethernetip.deleteSuccess")), loopCursor.next = 10, state.load();
         case 10:
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(componentInstance.$t("ethernetip.deleteFailed"));
+          message.error(state.$t("ethernetip.deleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();
@@ -474,20 +475,20 @@ function remove(dataValue) {
   }))();
 }
 function back() {
-  __state.$router.push("/DeviceModel/EthernetIPModel");
+  state.$router.push("/DeviceModel/EthernetIPModel");
 }
 function alarmCharge(optionValue) {
-  __state.alarmStatus = Number(optionValue) === 1 ? 1 : 0;
-  __deleteProperty(__state.errors, "alarmLevel");
-  __deleteProperty(__state.errors, "AlarmMessage");
+  state.alarmStatus = Number(optionValue) === 1 ? 1 : 0;
+  __deleteProperty(state.errors, "alarmLevel");
+  __deleteProperty(state.errors, "AlarmMessage");
 }
 function recordCharge(inputValue) {
-  __state.recordStatus = Number(inputValue) === 1 ? 1 : 0;
-  __deleteProperty(__state.errors, "RecordType");
-  __deleteProperty(__state.errors, "recordInterval");
-  __deleteProperty(__state.errors, "RecordDataCharge");
+  state.recordStatus = Number(inputValue) === 1 ? 1 : 0;
+  __deleteProperty(state.errors, "RecordType");
+  __deleteProperty(state.errors, "recordInterval");
+  __deleteProperty(state.errors, "RecordDataCharge");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -532,8 +533,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   alarmCharge: alarmCharge,
   recordCharge: recordCharge
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
@@ -563,7 +564,7 @@ typeLabels.value = {
   BIT: "BIT (Tag.Bit)"
 };
 (() => {
-  __state.load();
+  state.load();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/EthernetIpModelData.css"></style>

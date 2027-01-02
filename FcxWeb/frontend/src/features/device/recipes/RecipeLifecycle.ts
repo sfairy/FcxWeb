@@ -2,33 +2,34 @@ import type { DynamicValue } from "@/types/dynamic";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as dataRecipeApi from "@/api/services/DataRecipeApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
+import { isSuccessCode } from "@/utils/response";
 export function loadRecipes(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var localValue: DynamicValue, fieldValue: DynamicValue, fieldValue2: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, dataRecipeApi.dataRecipeList();
+          return ctx.loading = true, prevValue.prev = 1, prevValue.next = 4, dataRecipeApi.dataRecipeList();
         case 4:
-          if (localValue = prevValue.sent, (fieldValue = localValue && localValue.data ? localValue.data : localValue) && (fieldValue.code === 0 || fieldValue.code === 200)) {
+          if (localValue = prevValue.sent, (fieldValue = localValue && localValue.data ? localValue.data : localValue) && (isSuccessCode(fieldValue.code) || isSuccessCode(fieldValue.code))) {
             prevValue.next = 8;
             break;
           }
-          throw new Error(fieldValue && fieldValue.msg || componentInstance.$t("recipe.listFailed"));
+          throw new Error(fieldValue && fieldValue.msg || ctx.$t("recipe.listFailed"));
         case 8:
           fieldValue2 = Array.isArray(fieldValue.data) ? fieldValue.data : Array.isArray(fieldValue.list) ? fieldValue.list : [];
-          componentInstance.recipes = fieldValue2.map(componentInstance.normalizeRecipe);
+          ctx.recipes = fieldValue2.map(ctx.normalizeRecipe);
           prevValue.next = 16;
           break;
         case 12:
           prevValue.prev = 12;
           prevValue.t0 = prevValue.catch(1);
-          componentInstance.recipes = [];
-          __message.error(prevValue.t0.message || componentInstance.$t("recipe.listFailed"));
+          ctx.recipes = [];
+          message.error(prevValue.t0.message || ctx.$t("recipe.listFailed"));
         case 16:
-          return prevValue.prev = 16, componentInstance.loading = false, prevValue.finish(16);
+          return prevValue.prev = 16, ctx.loading = false, prevValue.finish(16);
         case 19:
         case "end":
           return prevValue.stop();
@@ -69,28 +70,28 @@ export function closeEditor(this: DynamicValue) {
   this.saving || (this.editorVisible = false);
 }
 export function saveRecipe(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
           loopCursor.prev = 0;
-          componentInstance.validateDraft();
+          ctx.validateDraft();
           loopCursor.next = 8;
           break;
         case 4:
-          return loopCursor.prev = 4, loopCursor.t0 = loopCursor.catch(0), __message.error(loopCursor.t0.message), loopCursor.abrupt("return");
+          return loopCursor.prev = 4, loopCursor.t0 = loopCursor.catch(0), message.error(loopCursor.t0.message), loopCursor.abrupt("return");
         case 8:
           if (fieldValue = {
-            name: componentInstance.draft.name.trim(),
-            recipeNo: String(componentInstance.draft.recipeNo || "").trim(),
-            description: componentInstance.draft.description,
-            version: String(componentInstance.draft.version || "").trim(),
-            stopOnError: componentInstance.draft.stopOnError,
-            requireApproval: !!componentInstance.draft.requireApproval,
-            batchNo: componentInstance.draft.batchNo || "",
-            items: componentInstance.draft.items.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+            name: ctx.draft.name.trim(),
+            recipeNo: String(ctx.draft.recipeNo || "").trim(),
+            description: ctx.draft.description,
+            version: String(ctx.draft.version || "").trim(),
+            stopOnError: ctx.draft.stopOnError,
+            requireApproval: !!ctx.draft.requireApproval,
+            batchNo: ctx.draft.batchNo || "",
+            items: ctx.draft.items.map(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
               return {
                 parameterName: entryItem.parameterName || entryItem.dataName,
                 deviceName: entryItem.deviceName,
@@ -110,11 +111,11 @@ export function saveRecipe(this: DynamicValue) {
                 order: itemIndex + 1
               };
             })
-          }, componentInstance.saving = true, loopCursor.prev = 10, !componentInstance.editing) {
+          }, ctx.saving = true, loopCursor.prev = 10, !ctx.editing) {
             loopCursor.next = 17;
             break;
           }
-          return loopCursor.next = 14, dataRecipeApi.dataRecipeSave(componentInstance.editingUuid, fieldValue);
+          return loopCursor.next = 14, dataRecipeApi.dataRecipeSave(ctx.editingUuid, fieldValue);
         case 14:
           loopCursor.t1 = loopCursor.sent;
           loopCursor.next = 20;
@@ -124,16 +125,16 @@ export function saveRecipe(this: DynamicValue) {
         case 19:
           loopCursor.t1 = loopCursor.sent;
         case 20:
-          return fieldValue2 = loopCursor.t1, fieldValue3 = componentInstance.ensureSuccess(fieldValue2), __message.success(fieldValue3 && fieldValue3.msg || componentInstance.$t("recipe.saved")), componentInstance.editorVisible = false, loopCursor.next = 26, componentInstance.loadRecipes();
+          return fieldValue2 = loopCursor.t1, fieldValue3 = ctx.ensureSuccess(fieldValue2), message.success(fieldValue3 && fieldValue3.msg || ctx.$t("recipe.saved")), ctx.editorVisible = false, loopCursor.next = 26, ctx.loadRecipes();
         case 26:
           loopCursor.next = 31;
           break;
         case 28:
           loopCursor.prev = 28;
           loopCursor.t2 = loopCursor.catch(10);
-          __message.error(loopCursor.t2.message || componentInstance.$t("recipe.saveFailed"));
+          message.error(loopCursor.t2.message || ctx.$t("recipe.saveFailed"));
         case 31:
-          return loopCursor.prev = 31, componentInstance.saving = false, loopCursor.finish(31);
+          return loopCursor.prev = 31, ctx.saving = false, loopCursor.finish(31);
         case 34:
         case "end":
           return loopCursor.stop();
@@ -142,8 +143,8 @@ export function saveRecipe(this: DynamicValue) {
   }))();
 }
 export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
@@ -152,18 +153,18 @@ export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
             loopCursor.next = 4;
             break;
           }
-          return __message.warning(componentInstance.$t("recipe.publishSameVersion")), loopCursor.abrupt("return");
+          return message.warning(ctx.$t("recipe.publishSameVersion")), loopCursor.abrupt("return");
         case 4:
-          return loopCursor.prev = 4, loopCursor.t0 = componentInstance, loopCursor.next = 8, dataRecipeApi.dataRecipePublish(recordEntry.uuid);
+          return loopCursor.prev = 4, loopCursor.t0 = ctx, loopCursor.next = 8, dataRecipeApi.dataRecipePublish(recordEntry.uuid);
         case 8:
-          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), __message.success(componentInstance.$t("recipe.publishSuccess")), loopCursor.next = 13, componentInstance.loadRecipes();
+          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), message.success(ctx.$t("recipe.publishSuccess")), loopCursor.next = 13, ctx.loadRecipes();
         case 13:
           loopCursor.next = 18;
           break;
         case 15:
           loopCursor.prev = 15;
           loopCursor.t2 = loopCursor.catch(4);
-          __message.error(loopCursor.t2.message || componentInstance.$t("recipe.publishFailed"));
+          message.error(loopCursor.t2.message || ctx.$t("recipe.publishFailed"));
         case 18:
         case "end":
           return loopCursor.stop();
@@ -172,33 +173,33 @@ export function publish(this: DynamicValue, recordEntry?: DynamicValue) {
   }))();
 }
 export function confirmRemove(this: DynamicValue, fieldValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  __confirm({
+  const ctx: DynamicValue = this;
+confirm({
     title: this.$t("recipe.confirmDelete"),
     okType: "danger",
     okText: this.$t("recipe.delete"),
     cancelText: this.$t("recipe.close"),
     onOk: function (this: DynamicValue) {
-      return componentInstance.remove(fieldValue);
+      return ctx.remove(fieldValue);
     }
   });
 }
 export function remove(this: DynamicValue, recordItem?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return loopCursor.prev = 0, loopCursor.t0 = componentInstance, loopCursor.next = 4, dataRecipeApi.dataRecipeDelete(recordItem.uuid);
+          return loopCursor.prev = 0, loopCursor.t0 = ctx, loopCursor.next = 4, dataRecipeApi.dataRecipeDelete(recordItem.uuid);
         case 4:
-          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), __message.success(componentInstance.$t("recipe.deleted")), loopCursor.next = 9, componentInstance.loadRecipes();
+          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), message.success(ctx.$t("recipe.deleted")), loopCursor.next = 9, ctx.loadRecipes();
         case 9:
           loopCursor.next = 14;
           break;
         case 11:
           loopCursor.prev = 11;
           loopCursor.t2 = loopCursor.catch(0);
-          __message.error(loopCursor.t2.message || componentInstance.$t("recipe.deleteFailed"));
+          message.error(loopCursor.t2.message || ctx.$t("recipe.deleteFailed"));
         case 14:
         case "end":
           return loopCursor.stop();
@@ -207,27 +208,27 @@ export function remove(this: DynamicValue, recordItem?: DynamicValue) {
   }))();
 }
 export function rollback(this: DynamicValue, selectedRecord?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.currentVersionRecipe) {
+          if (ctx.currentVersionRecipe) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          return loopCursor.prev = 2, loopCursor.t0 = componentInstance, loopCursor.next = 6, dataRecipeApi.dataRecipeRollback(componentInstance.currentVersionRecipe.uuid, selectedRecord.uuid);
+          return loopCursor.prev = 2, loopCursor.t0 = ctx, loopCursor.next = 6, dataRecipeApi.dataRecipeRollback(ctx.currentVersionRecipe.uuid, selectedRecord.uuid);
         case 6:
-          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), __message.success(componentInstance.$t("recipe.rollback") + " " + componentInstance.$t("recipe.publishSuccess")), componentInstance.versionVisible = false, loopCursor.next = 12, componentInstance.loadRecipes();
+          return loopCursor.t1 = loopCursor.sent, loopCursor.t0.ensureSuccess.call(loopCursor.t0, loopCursor.t1), message.success(ctx.$t("recipe.rollback") + " " + ctx.$t("recipe.publishSuccess")), ctx.versionVisible = false, loopCursor.next = 12, ctx.loadRecipes();
         case 12:
           loopCursor.next = 17;
           break;
         case 14:
           loopCursor.prev = 14;
           loopCursor.t2 = loopCursor.catch(2);
-          __message.error(loopCursor.t2.message || componentInstance.$t("recipe.operationFailed"));
+          message.error(loopCursor.t2.message || ctx.$t("recipe.operationFailed"));
         case 17:
         case "end":
           return loopCursor.stop();

@@ -4,6 +4,7 @@ import { useI18nLocale } from "@/composables/useI18nLocale";
 import { message } from "@/utils/feedback";
 import * as finsApi from "@/api/services/FinsApi";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
+import { isSuccessCode } from "@/utils/response";
 
 export interface FinsPointRecord {
   uuid?: string;
@@ -270,7 +271,7 @@ export function useFinsModelDataPage() {
     try {
       const response: DynamicValue = await finsApi.getFinsDataList({ muid: uid.value });
       const data: DynamicValue = responseData(response);
-      if (data.code === 0 && Array.isArray(data.list)) {
+      if (isSuccessCode(data.code) && Array.isArray(data.list)) {
         tableRows.value = data.list as FinsPointRecord[];
       } else {
         tableRows.value = [];
@@ -328,7 +329,7 @@ export function useFinsModelDataPage() {
       })
       .then((response: { data?: Record<string, unknown> }) => {
         const data: DynamicValue = response?.data || {};
-        if (data.code === 0) {
+        if (isSuccessCode(data.code)) {
           options.onSuccess?.(data, file);
           message.success(t("fins.importSuccess", { count: data.count || 0 }));
           load();
@@ -596,7 +597,7 @@ export function useFinsModelDataPage() {
     try {
       const response: DynamicValue = await finsApi.delFinsData({ uuid });
       const data: DynamicValue = responseData(response);
-      if (data.code === 200) {
+      if (isSuccessCode(data.code)) {
         message.success(t("fins.deleteSuccess"));
         await load();
       } else {

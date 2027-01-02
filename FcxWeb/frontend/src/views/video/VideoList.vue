@@ -12,19 +12,20 @@
         <div class="video-table-wrap">
           <a-table class="video-table" rowKey="Name" :pagination="pagination" :columns="columns" :data-source="videoList">
             <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-              <template #Name="slotScope, slotData">
+              <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Name&quot;) || column.key === &quot;Name&quot; || column.dataIndex === &quot;Name&quot; || column.slotName === &quot;Name&quot;">
                 <span>
                   <span>
-                    {{ slotData.Name }}</span>
-                    <template v-if="slotData.isLocalCamera">
+                    {{ record.Name }}</span>
+                    <template v-if="record.isLocalCamera">
                       <a-tag class="u-margin-left-4px" color="blue">
                         {{ $t('configComponent.video.LocalCameraTag') }}</a-tag>
                       </template>
                     </span>
-                  </template>
-                  <template #Status="slotScope">
+                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Status&quot;) || column.key === &quot;Status&quot; || column.dataIndex === &quot;Status&quot; || column.slotName === &quot;Status&quot;">
                     <span>
-                      <template v-if="1==slotScope">
+                      <template v-if="1==text">
                         <a-tag color="green">
                           {{ $t('configComponent.video.VideoOnline') }}</a-tag>
                         </template>
@@ -33,15 +34,15 @@
                             {{ $t('configComponent.video.VideoOffline') }}</a-tag>
                           </template>
                         </span>
-                      </template>
-                      <template #GBCode="slotScope, slotData">
+                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;GBCode&quot;) || column.key === &quot;GBCode&quot; || column.dataIndex === &quot;GBCode&quot; || column.slotName === &quot;GBCode&quot;">
                         <span>
-                          <template v-if="slotData.GBCode">
+                          <template v-if="record.GBCode">
                             <span>
-                              {{ slotData.GBCode }}</span>
-                              <template v-if="1===slotData.GBEnable">
+                              {{ record.GBCode }}</span>
+                              <template v-if="1===record.GBEnable">
                                 <a-tag class="u-margin-left-4px" color="blue">
-                                  {{ slotData.GBCodec||'h264' }}</a-tag>
+                                  {{ record.GBCodec||'h264' }}</a-tag>
                                 </template>
                               </template>
                               <template v-else>
@@ -49,13 +50,13 @@
                                   -</span>
                                 </template>
                               </span>
-                            </template>
-                            <template #Models="slotScope, slotData">
+                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Models&quot;) || column.key === &quot;Models&quot; || column.dataIndex === &quot;Models&quot; || column.slotName === &quot;Models&quot;">
                               <div class="channel-model-cell">
-                                <template v-if="slotData.AnalysisModels&amp;&amp;slotData.AnalysisModels.length">
+                                <template v-if="record.AnalysisModels&amp;&amp;record.AnalysisModels.length">
                                   <div class="model-display">
                                     <div class="model-display-list">
-                                      <template :key="item" v-for="item in slotData.AnalysisModels">
+                                      <template :key="item" v-for="item in record.AnalysisModels">
                                         <a-tag color="cyan" >
                                           {{ item }}</a-tag>
                                         </template>
@@ -67,13 +68,13 @@
                                       {{ $t('VideoAI.emptySelection') }}</span>
                                     </template>
                                   </div>
-                                </template>
-                                <template #Opt="slotScope, slotData">
+                                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                                   <div class="video-actions">
-                                    <a-button type="link" size="small" icon="edit" @click="goToEdit(slotData)">
+                                    <a-button type="link" size="small" icon="edit" @click="goToEdit(record)">
                                       {{ $t('monitor.nodeEdit') }}</a-button>
-                                      <template v-if="slotData.IsRecord">
-                                        <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="setVideoRecord(slotData,2)">
+                                      <template v-if="record.IsRecord">
+                                        <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="setVideoRecord(record,2)">
                                           <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                           </AppIcon></template>
                                           <a-button class="warning-action" type="link" size="small" icon="pause">
@@ -81,27 +82,32 @@
                                           </a-popconfirm>
                                         </template>
                                         <template v-else>
-                                          <a-button class="success-action" type="link" size="small" icon="video-camera" @click="setVideoRecord(slotData,1)">
+                                          <a-button class="success-action" type="link" size="small" icon="video-camera" @click="setVideoRecord(record,1)">
                                             {{ $t('configComponent.video.StartRecord') }}</a-button>
                                           </template>
-                                          <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="delVideo(slotData.uuid)">
+                                          <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="delVideo(record.uuid)">
                                             <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                             </AppIcon></template>
                                             <a-button class="danger-action" type="link" size="small" icon="delete">
                                               {{ $t('configComponent.video.DelVideo') }}</a-button>
                                             </a-popconfirm>
-                                            <template v-if="!(slotData.isUsed)">
-                                              <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="StopOrStartVideo(1,slotData.uuid)">
+                                            <template v-if="!(record.isUsed)">
+                                              <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="StopOrStartVideo(1,record.uuid)">
                                                 <a-button class="warning-action" type="link" size="small" icon="stop">
                                                   {{ $t('monitor.NotUse') }}</a-button>
                                                 </a-popconfirm>
                                               </template>
-                                              <template v-if="slotData.isUsed">
-                                                <a-button class="success-action" type="link" size="small" icon="play-circle" @click="StopOrStartVideo(0,slotData.uuid)">
+                                              <template v-if="record.isUsed">
+                                                <a-button class="success-action" type="link" size="small" icon="play-circle" @click="StopOrStartVideo(0,record.uuid)">
                                                   {{ $t('monitor.HadUse') }}</a-button>
                                                 </template>
                                               </div>
-                                            </template>
+                                                      </template>
+              </template>
+                  
+                      
+                            
+                                
                                           </a-table>
                                         </div>
                                         <a-modal :title="$t('configComponent.video.AddVideo')" v-model:open="addVisible" @ok="AddVideoAction">
@@ -246,18 +252,21 @@
                                                                   </div>
                                                                   <a-table class="local-camera-table" rowKey="id" size="small" :pagination="false" :columns="localCameraColumns" :data-source="localCameraList" :loading="loadingLocalCameras" :customRow="selectLocalCameraRow" :rowClassName="localCameraRowClassName">
                                                                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.scopedSlots?.title || column.slotName) }}</span></template>
-                                                                      <template #deviceName="slotScope, slotData">
-                                                                        <span class="local-camera-path" :title="slotData.name||slotData.id">
-                                                                          <template v-if="selectedLocalDevice&amp;&amp;selectedLocalDevice.id===slotData.id">
+                                                                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;deviceName&quot;) || column.key === &quot;deviceName&quot; || column.dataIndex === &quot;deviceName&quot; || column.slotName === &quot;deviceName&quot;">
+                                                                        <span class="local-camera-path" :title="record.name||record.id">
+                                                                          <template v-if="selectedLocalDevice&amp;&amp;selectedLocalDevice.id===record.id">
                                                                             <AppIcon class="local-camera-check" name="check-circle" theme="filled">
                                                                             </AppIcon>
                                                                           </template>
-                                                                          {{ slotData.name||slotData.id }}</span>
-                                                                        </template>
-                                                                        <template #devicePath="slotScope, slotData">
-                                                                          <span class="local-camera-path" :title="slotData.path||slotData.id">
-                                                                            {{ slotData.label||slotData.path||slotData.id }}</span>
-                                                                          </template>
+                                                                          {{ record.name||record.id }}</span>
+                                                                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;devicePath&quot;) || column.key === &quot;devicePath&quot; || column.dataIndex === &quot;devicePath&quot; || column.slotName === &quot;devicePath&quot;">
+                                                                          <span class="local-camera-path" :title="record.path||record.id">
+                                                                            {{ record.label||record.path||record.id }}</span>
+                                                                                    </template>
+                                                                      </template>
+                                                                        
                                                                         </a-table>
                                                                         <template v-if="!(loadingLocalCameras||0!==localCameraList.length)">
                                                                           <a-empty :description="$t('configComponent.video.LocalCameraNoDevices')">
@@ -315,13 +324,13 @@
 
 <script setup lang="ts">
 import { useVideoVideoListLogic } from "@/features/video/list/VideoListLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
@@ -332,7 +341,7 @@ import type { DynamicValue } from "@/types/dynamic";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
 defineOptions({ name: "VideoManager" });
 const __emitDecl = defineEmits(["onSelectVideo"]);
-const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_AddForm, __form_ref_EditForm, __form_ref_localCameraForm, AddForm, EditForm, localCameraForm, editVisible, radioValue, visible, addVisible, messageShowLoad, videoList, analysisModelList, loadingAnalysisModels, savingEditVideo, editAnalysisModels, editUuid, IsRecord, localCameraVisible, loadingLocalCameras, addingLocalCamera, localCameraList, selectedLocalDevice, localCameraNameEdited, localRecordEnabled, localResolutionOptions, localCameraColumns, columns, pagination, videoServer, enabledAnalysisModels, validateEditIp, validateEditPort, onGBEnableChange, genGBCode, loadAnalysisModels, applyDefaultChannelModels, updateChannelModelSelection, saveChannelModels, goToEdit, editVideoAction, AddVideoAction, getSystemVideoList, showModal, selectVideo, delVideo, StopOrStartVideo, handleCancel, openLocalCameraModal, loadLocalCameras, selectLocalDevice, onLocalCameraNameChange, selectLocalCameraRow, localCameraRowClassName, addLocalCameraAction, setVideoRecord, __refsList, __refs, __i18nProxy, __state} = useVideoVideoListLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, __route, __router, __t, __te, __locale, __vuex, __form_ref_AddForm, __form_ref_EditForm, __form_ref_localCameraForm, AddForm, EditForm, localCameraForm, editVisible, radioValue, visible, addVisible, messageShowLoad, videoList, analysisModelList, loadingAnalysisModels, savingEditVideo, editAnalysisModels, editUuid, IsRecord, localCameraVisible, loadingLocalCameras, addingLocalCamera, localCameraList, selectedLocalDevice, localCameraNameEdited, localRecordEnabled, localResolutionOptions, localCameraColumns, columns, pagination, videoServer, enabledAnalysisModels, validateEditIp, validateEditPort, onGBEnableChange, genGBCode, loadAnalysisModels, applyDefaultChannelModels, updateChannelModelSelection, saveChannelModels, goToEdit, editVideoAction, AddVideoAction, getSystemVideoList, showModal, selectVideo, delVideo, StopOrStartVideo, handleCancel, openLocalCameraModal, loadLocalCameras, selectLocalDevice, onLocalCameraNameChange, selectLocalCameraRow, localCameraRowClassName, addLocalCameraAction, setVideoRecord, refsList, refs, __i18nProxy, state} = useVideoVideoListLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/video/VideoList.css"></style>

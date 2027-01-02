@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2027-01-02T05:06:28.158Z",
+  "summary": {
+    "images": {
+      "legacyFiles": 36,
+      "currentFiles": 2432,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "img": {
+      "legacyFiles": 1136,
+      "currentFiles": 1136,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "ISM": {
+      "legacyFiles": 2663,
+      "currentFiles": 2663,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "ism3d": {
+      "legacyFiles": 3,
+      "currentFiles": 3,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "license": {
+      "legacyFiles": 12,
+      "currentFiles": 12,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "amis": {
+      "legacyFiles": 798,
+      "currentFiles": 798,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "fonts": {
+      "legacyFiles": 24,
+      "currentFiles": 24,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "jessibuca": {
+      "legacyFiles": 3,
+      "currentFiles": 3,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "luckysheet": {
+      "legacyFiles": 47,
+      "currentFiles": 47,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "player": {
+      "legacyFiles": 3,
+      "currentFiles": 3,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "company": {
+      "legacyFiles": 1,
+      "currentFiles": 1,
+      "missingByLegacyPath": 0,
+      "hashRecoverable": 0,
+      "missingSamples": []
+    },
+    "reportTemplete": {
+      "legacyFiles": 0,
+      "currentFiles": 0,
+      "missingByLegacyPath": 0,
+      "skipped": false
+    },
+    "HistoryData": {
+      "legacyFiles": 0,
+      "currentFiles": 0,
+      "missingByLegacyPath": 0,
+      "skipped": false
+    },
+    "css": {
+      "legacyFiles": 148,
+      "currentFiles": 0,
+      "missingByLegacyPath": 148,
+      "skipped": false
+    },
+    "js": {
+      "legacyFiles": 160,
+      "currentFiles": 3,
+      "missingByLegacyPath": 158,
+      "skipped": true
+    },
+    "RecordVideo": {
+      "legacyFiles": 0,
+      "currentFiles": 0,
+      "missingByLegacyPath": 0,
+      "skipped": false
+    }
+  },
+  "byHash": {},
+  "details": {
+    "images": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "img": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "ISM": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "ism3d": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "license": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "amis": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "fonts": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "jessibuca": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "luckysheet": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "player": {
+      "missing": [],
+      "hashMatches": []
+    },
+    "company": {
+      "missing": [],
+      "hashMatches": []
+    }
+  }
+}

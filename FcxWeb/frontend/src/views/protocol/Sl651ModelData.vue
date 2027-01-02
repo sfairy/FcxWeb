@@ -10,19 +10,22 @@
           {{ $t('sl651.back') }}</a-button>
         </a-space>
         <a-table rowKey="uuid" :loading="loading" :data-source="tableRows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
-          <template #identifier="slotScope, slotData">
-            {{ slotData.identifier }} ({{ numberText(slotData.dataBytes) }},{{ numberText(slotData.decimals) }})
-          </template>
-          <template #action="slotScope, slotData">
-            <a v-auth:role="'edit'" @click="open(slotData)">
+          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;identifier&quot;) || column.key === &quot;identifier&quot; || column.dataIndex === &quot;identifier&quot; || column.slotName === &quot;identifier&quot;">
+            {{ record.identifier }} ({{ numberText(record.dataBytes) }},{{ numberText(record.decimals) }})
+                    </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
+            <a v-auth:role="'edit'" @click="open(record)">
               {{ $t('sl651.edit') }}</a>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t('sl651.confirmPointDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
-                <a>
+              <a-popconfirm :title="$t('sl651.confirmPointDelete')" @confirm="remove(record.uuid)">
+                <a v-auth:role="'delete'">
                   {{ $t('sl651.delete') }}</a>
                 </a-popconfirm>
-              </template>
+                        </template>
+          </template>
+          
             </a-table>
             <a-drawer :open="visible" :title="editing?$t('sl651.editPoint'):$t('sl651.addPoint')" :width="drawerWidth" root-class-name="drawer-body-bottom-72" @close="close">
               <a-form layout="vertical">
@@ -117,18 +120,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as sl651Api from "@/api/services/Sl651Api";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "SL651Data" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -148,35 +152,35 @@ var entityRecord: Record<string, DynamicValue> = {
   RecordDataCharge: "",
   Description: ""
 };
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const tableRows = __ref(undefined);
-const loading = __ref(undefined);
-const submitting = __ref(undefined);
-const visible = __ref(undefined);
-const editing = __ref(undefined);
-const alarmStatus = __ref(undefined);
-const recordStatus = __ref(undefined);
-const drawerWidth = __ref(undefined);
-const columns = __computed(function () {
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const tableRows = ref(undefined);
+const loading = ref(undefined);
+const submitting = ref(undefined);
+const visible = ref(undefined);
+const editing = ref(undefined);
+const alarmStatus = ref(undefined);
+const recordStatus = ref(undefined);
+const drawerWidth = ref(undefined);
+const columns = computed(function () {
   return [{
-    title: __state.$t("sl651.name"),
+    title: state.$t("sl651.name"),
     dataIndex: "name"
   }, {
-    title: __state.$t("sl651.identifier"),
+    title: state.$t("sl651.identifier"),
     key: "identifier",
     scopedSlots: {
       customRender: "identifier"
     }
   }, {
-    title: __state.$t("sl651.unit"),
+    title: state.$t("sl651.unit"),
     dataIndex: "unit"
   }, {
-    title: __state.$t("sl651.action"),
+    title: state.$t("sl651.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -188,31 +192,30 @@ function numberText(fieldValue) {
   return null == fieldValue ? "-" : String(fieldValue);
 }
 function resize() {
-  __state.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
+  state.drawerWidth = Math.min(640, Math.max(320, window.innerWidth));
 }
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651DataList({
-            muid: componentInstance.$route.params.uid
+          return state.loading = true, prevValue.prev = 1, prevValue.next = 4, sl651Api.getSL651DataList({
+            muid: state.$route.params.uid
           });
         case 4:
           localValue = prevValue.sent;
-          componentInstance.tableRows = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list) ? localValue.data.list : [];
-          localValue.data && localValue.data.code === 0 || __message.error(localValue.data && localValue.data.msg || componentInstance.$t("sl651.loadFailed"));
+          state.tableRows = localValue.data && isSuccessCode(localValue.data.code) && Array.isArray(localValue.data.list) ? localValue.data.list : [];
+          localValue.data && isSuccessCode(localValue.data.code) || message.error(localValue.data && localValue.data.msg || state.$t("sl651.loadFailed"));
           prevValue.next = 13;
           break;
         case 9:
           prevValue.prev = 9;
           prevValue.t0 = prevValue.catch(1);
-          componentInstance.tableRows = [];
-          __message.error(componentInstance.$t("sl651.loadFailed"));
+          state.tableRows = [];
+          message.error(state.$t("sl651.loadFailed"));
         case 13:
-          return prevValue.prev = 13, componentInstance.loading = false, prevValue.finish(13);
+          return prevValue.prev = 13, state.loading = false, prevValue.finish(13);
         case 16:
         case "end":
           return prevValue.stop();
@@ -221,37 +224,36 @@ function load() {
   }))();
 }
 function open(alarmValue) {
-  __state.editing = Boolean(alarmValue);
-  __state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  __state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
-  __state.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
-  __state.form.identifier = String(__state.form.identifier || "").toUpperCase();
-  __state.visible = true;
+  state.editing = Boolean(alarmValue);
+  state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  state.form = mergeRecords(mergeRecords({}, entityRecord), alarmValue || {});
+  state.form.identifier = String(state.form.identifier || "").toUpperCase();
+  state.visible = true;
 }
 function close() {
-  __state.visible = false;
+  state.visible = false;
 }
 function save() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if ((fieldValue = componentInstance.form).name && /^[0-9A-Fa-f]{2}$/.test(fieldValue.identifier)) {
+          if ((fieldValue = state.form).name && /^[0-9A-Fa-f]{2}$/.test(fieldValue.identifier)) {
             loopCursor.next = 4;
             break;
           }
-          return __message.error(componentInstance.$t("sl651.invalidPoint")), loopCursor.abrupt("return");
+          return message.error(state.$t("sl651.invalidPoint")), loopCursor.abrupt("return");
         case 4:
-          if (componentInstance.submitting = true, loopCursor.prev = 5, fieldValue2 = mergeRecords(mergeRecords({}, fieldValue), {}, {
-            muid: componentInstance.$route.params.uid,
-            alarm: componentInstance.alarmStatus,
-            record: componentInstance.recordStatus,
+          if (state.submitting = true, loopCursor.prev = 5, fieldValue2 = mergeRecords(mergeRecords({}, fieldValue), {}, {
+            muid: state.$route.params.uid,
+            alarm: state.alarmStatus,
+            record: state.recordStatus,
             identifier: fieldValue.identifier.toUpperCase(),
             dataBytes: Number(fieldValue.dataBytes),
             decimals: Number(fieldValue.decimals)
-          }), !componentInstance.editing) {
+          }), !state.editing) {
             loopCursor.next = 13;
             break;
           }
@@ -273,18 +275,18 @@ function save() {
             loopCursor.next = 21;
             break;
           }
-          return __message.error(fieldValue3.data && fieldValue3.data.msg || componentInstance.$t("sl651.saveFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue3.data && fieldValue3.data.msg || state.$t("sl651.saveFailed")), loopCursor.abrupt("return");
         case 21:
-          return __message.success(componentInstance.$t("sl651.saveSuccess")), componentInstance.close(), loopCursor.next = 25, componentInstance.load();
+          return message.success(state.$t("sl651.saveSuccess")), state.close(), loopCursor.next = 25, state.load();
         case 25:
           loopCursor.next = 30;
           break;
         case 27:
           loopCursor.prev = 27;
           loopCursor.t1 = loopCursor.catch(5);
-          __message.error(componentInstance.$t("sl651.saveFailed"));
+          message.error(state.$t("sl651.saveFailed"));
         case 30:
-          return loopCursor.prev = 30, componentInstance.submitting = false, loopCursor.finish(30);
+          return loopCursor.prev = 30, state.submitting = false, loopCursor.finish(30);
         case 33:
         case "end":
           return loopCursor.stop();
@@ -293,7 +295,6 @@ function save() {
   }))();
 }
 function remove(itemValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -303,20 +304,20 @@ function remove(itemValue) {
             uuid: itemValue
           });
         case 3:
-          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+          if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
             loopCursor.next = 7;
             break;
           }
-          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue.data && fieldValue.data.msg || state.$t("sl651.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstance.$t("sl651.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
+          return message.success(state.$t("sl651.deleteSuccess")), loopCursor.next = 10, state.load();
         case 10:
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(componentInstance.$t("sl651.deleteFailed"));
+          message.error(state.$t("sl651.deleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();
@@ -325,9 +326,9 @@ function remove(itemValue) {
   }))();
 }
 function back() {
-  __state.$router.push("/DeviceModel/SL651Model");
+  state.$router.push("/DeviceModel/SL651Model");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -355,8 +356,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   remove: remove,
   back: back
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
@@ -366,13 +367,13 @@ editing.value = false;
 alarmStatus.value = 0;
 recordStatus.value = 0;
 drawerWidth.value = 640;
-__onBeforeUnmount(function () {
-  window.removeEventListener("resize", __state.resize);
+onBeforeUnmount(function () {
+  window.removeEventListener("resize", state.resize);
 });
 (() => {
-  __state.resize();
-  window.addEventListener("resize", __state.resize);
-  __state.load();
+  state.resize();
+  window.addEventListener("resize", state.resize);
+  state.load();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/Sl651ModelData.css"></style>

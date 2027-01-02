@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/protocol/SnmpDetail.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as snmpApi from "@/api/services/SnmpApi";
@@ -14,58 +14,58 @@ import * as routes from "@/constants/Routes";
 import * as uuidGenerator from "@/utils/modules/UuidGenerator";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 type Value = ReturnType<typeof JSON.parse>;
 
 export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
   var itemList: Value[] = [];
-  const __route: DynamicValue = __useRoute();
-  const __router: DynamicValue = __useRouter();
+  const __route: DynamicValue = useRoute();
+  const __router: DynamicValue = useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex: DynamicValue = __createPiniaCompat();
-  const __form_ref_form: DynamicValue = __ref(null);
-  const __form_ref_EditForm: DynamicValue = __ref(null);
-  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const EditForm: DynamicValue = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
-  const pagination: DynamicValue = __ref<Value>(undefined);
-  const DataRecordType: DynamicValue = __ref<Value>(undefined);
-  const configurationModel: DynamicValue = __ref<Value>(undefined);
-  const displayPageList: DynamicValue = __ref<Value>(undefined);
-  const searchText: DynamicValue = __ref<Value>(undefined);
-  const searchInput: DynamicValue = __ref<Value>(undefined);
-  const searchedColumn: DynamicValue = __ref<Value>(undefined);
-  const alarmStatus: DynamicValue = __ref<Value>(undefined);
-  const recordStatus: DynamicValue = __ref<Value>(undefined);
-  const selectDataTableUuid: DynamicValue = __ref<Value>(undefined);
-  const rowSelection: DynamicValue = __ref<Value>(undefined);
-  const editVisible: DynamicValue = __ref<Value>(undefined);
-  const error: DynamicValue = __ref<Value>(undefined);
-  const editingKey: DynamicValue = __ref<Value>(undefined);
-  const importUrl: DynamicValue = __ref<Value>(undefined);
-  const importXML: DynamicValue = __ref<Value>(undefined);
-  const defaultTabKey: DynamicValue = __ref<Value>(undefined);
-  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
-  const version: DynamicValue = __ref<Value>(undefined);
-  const columns: DynamicValue = __ref<Value>(undefined);
-  const dataSource: DynamicValue = __ref<Value>(undefined);
-  const selectedRows: DynamicValue = __ref<Value>(undefined);
-  const value: DynamicValue = __ref<Value>(undefined);
-  const desc: DynamicValue = __computed(function () {
-    return __state.$t("pageDesc");
+  const __vuex: DynamicValue = createPiniaCompat();
+  const __form_ref_form: DynamicValue = ref(null);
+  const __form_ref_EditForm: DynamicValue = ref(null);
+  const form: DynamicValue = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const EditForm: DynamicValue = createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, Value>;
+  const pagination: DynamicValue = ref<Value>(undefined);
+  const DataRecordType: DynamicValue = ref<Value>(undefined);
+  const configurationModel: DynamicValue = ref<Value>(undefined);
+  const displayPageList: DynamicValue = ref<Value>(undefined);
+  const searchText: DynamicValue = ref<Value>(undefined);
+  const searchInput: DynamicValue = ref<Value>(undefined);
+  const searchedColumn: DynamicValue = ref<Value>(undefined);
+  const alarmStatus: DynamicValue = ref<Value>(undefined);
+  const recordStatus: DynamicValue = ref<Value>(undefined);
+  const selectDataTableUuid: DynamicValue = ref<Value>(undefined);
+  const rowSelection: DynamicValue = ref<Value>(undefined);
+  const editVisible: DynamicValue = ref<Value>(undefined);
+  const error: DynamicValue = ref<Value>(undefined);
+  const editingKey: DynamicValue = ref<Value>(undefined);
+  const importUrl: DynamicValue = ref<Value>(undefined);
+  const importXML: DynamicValue = ref<Value>(undefined);
+  const defaultTabKey: DynamicValue = ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = ref<Value>(undefined);
+  const version: DynamicValue = ref<Value>(undefined);
+  const columns: DynamicValue = ref<Value>(undefined);
+  const dataSource: DynamicValue = ref<Value>(undefined);
+  const selectedRows: DynamicValue = ref<Value>(undefined);
+  const value: DynamicValue = ref<Value>(undefined);
+  const desc: DynamicValue = computed(function () {
+    return state.$t("pageDesc");
   });
   function refreshRouteData() {
-    __state.defaultTabKey = __state.$route.params.tab;
-    __state.defaultTabKey == 1 ? __state.getSingleModelDetail() : __state.getAllMibs();
+    state.defaultTabKey = state.$route.params.tab;
+    state.defaultTabKey == 1 ? state.getSingleModelDetail() : state.getAllMibs();
   }
   function beforeUpload() {
-    __message.loading({
-      content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+    message.loading({
+      content: state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
       duration: 0
     });
   }
   function getConfigurationModel() {
-    __state.configurationModel = [];
-    var componentInstance: DynamicValue = __state;
+    state.configurationModel = [];
     displayModelApi.displayModelList({
       DisplayType: 1
     }).then(function (response?: Value) {
@@ -76,7 +76,7 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
           resultRecord.name = listValue[numericValue].name;
           resultRecord.description = listValue[numericValue].description;
           resultRecord.uuid = listValue[numericValue].displayUid;
-          componentInstance.configurationModel.push(resultRecord);
+          state.configurationModel.push(resultRecord);
           resultRecord = {};
         }
       }
@@ -85,10 +85,9 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   function GetDisplayPage(fieldValue?: DynamicValue) {
     var muidRecord: Record<string, Value> = {
         muid: fieldValue
-      },
-      componentInstance: DynamicValue = __state;
+      };
     displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response?: DynamicValue) {
-      if (componentInstance.displayPageList = [], response.data.code == 0) {
+      if (state.displayPageList = [], isSuccessCode(response.data.code)) {
         var layerValue: DynamicValue = response && response.data && Array.isArray(response.data.layer) ? response.data.layer : [];
         if (layerValue.length > 0) for (var numericValue: DynamicValue = 0; numericValue < layerValue.length; numericValue++) {
           var resultRecord: DynamicValue = {};
@@ -96,103 +95,106 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
           resultRecord.value = layerValue[numericValue].PageId;
           resultRecord.pageType = layerValue[numericValue].PageType;
           resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-          componentInstance.displayPageList.push(resultRecord);
+          state.displayPageList.push(resultRecord);
         }
       }
     });
   }
   function handleSearch(fieldValue: Value, entryValue: Value, dataValue: Value) {
     entryValue();
-    __state.searchText = fieldValue[0];
-    __state.searchedColumn = dataValue;
+    state.searchText = fieldValue[0];
+    state.searchedColumn = dataValue;
   }
   function handleReset(optionValue: Value) {
     optionValue();
-    __state.searchText = "";
+    state.searchText = "";
   }
   function findDataTableSelectIndex(inputValue: Value) {
-    for (var numericValue: DynamicValue = 0; numericValue < __state.selectDataTableUuid.length; numericValue++) if (__state.selectDataTableUuid[numericValue] == inputValue) return numericValue;
+    for (var numericValue: DynamicValue = 0; numericValue < state.selectDataTableUuid.length; numericValue++) if (state.selectDataTableUuid[numericValue] == inputValue) return numericValue;
     return -1;
   }
   function onDataTableSelect(recordData: Value, resultValue: Value, selectedValue: Value) {
-    if (resultValue) __state.selectDataTableUuid.push(recordData.uuid);else {
-      var findDataTableSelectIndexValue: DynamicValue = __state.findDataTableSelectIndex(recordData.uuid);
-      -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
+    if (resultValue) state.selectDataTableUuid.push(recordData.uuid);else {
+      var findDataTableSelectIndexValue: DynamicValue = state.findDataTableSelectIndex(recordData.uuid);
+      -1 != findDataTableSelectIndexValue && state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
   function onDataTableSelectAll(cellValue: Value, lengthValue: Value, lengthValue2?: DynamicValue) {
     if (cellValue) for (var numericValue: DynamicValue = 0; numericValue < lengthValue.length; numericValue++) {
-      -1 == __state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && __state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
+      -1 == state.findDataTableSelectIndex(lengthValue[numericValue].uuid) && state.selectDataTableUuid.push(lengthValue[numericValue].uuid);
     } else for (var numericValue2: DynamicValue = 0; numericValue2 < lengthValue2.length; numericValue2++) {
-      var findDataTableSelectIndexValue: DynamicValue = __state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
-      -1 != findDataTableSelectIndexValue && __state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
+      var findDataTableSelectIndexValue: DynamicValue = state.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+      -1 != findDataTableSelectIndexValue && state.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
     }
   }
   function onClose() {
-    __state.editVisible = false;
-    __state.messageShowLoad = false;
+    state.editVisible = false;
+    state.messageShowLoad = false;
   }
   function getAllMibs() {
     var muidRecord: DynamicValue = {
-      muid: __state.$route.params.uid,
+      muid: state.$route.params.uid,
       type: 1
     };
-    __state.dataSource = [];
-    var componentInstance: DynamicValue = __state;
-    __state.messageShowLoad = true;
+    state.dataSource = [];
+    state.messageShowLoad = true;
     snmpApi.snmpmodelgetmibs(muidRecord).then(function (response?: DynamicValue) {
-      if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
-        for (var resultRecord: DynamicValue = {}, numericValue: DynamicValue = 0; numericValue < response.data.mibs.length; numericValue++) {
+      state.messageShowLoad = false;
+      var mibsList: DynamicValue = response && response.data && Array.isArray(response.data.mibs) ? response.data.mibs : [];
+      if (mibsList.length > 0) {
+        for (var resultRecord: DynamicValue = {}, numericValue: DynamicValue = 0; numericValue < mibsList.length; numericValue++) {
+          var mibItem: DynamicValue = mibsList[numericValue] || {};
           resultRecord.key = numericValue.toString();
-          resultRecord.oidName = response.data.mibs[numericValue].name;
-          resultRecord.oidPath = response.data.mibs[numericValue].oid;
-          resultRecord.oidType = response.data.mibs[numericValue].type;
-          resultRecord.oidAuth = response.data.mibs[numericValue].auth;
-          resultRecord.uuid = response.data.mibs[numericValue].uuid;
-          resultRecord.dataUnit = response.data.mibs[numericValue].unit;
-          resultRecord.alarm = parseInt(response.data.mibs[numericValue].alarm);
-          resultRecord.alarmLevel = response.data.mibs[numericValue].alarmLevel;
-          resultRecord.AlarmMessage = response.data.mibs[numericValue].AlarmMessage;
-          resultRecord.AlarmClearMessage = response.data.mibs[numericValue].AlarmClearMessage;
-          resultRecord.conversionExpression = response.data.mibs[numericValue].conversionExpression;
-          resultRecord.record = parseInt(response.data.mibs[numericValue].record);
-          resultRecord.RecordType = parseInt(response.data.mibs[numericValue].RecordType);
-          resultRecord.RecordDataCharge = response.data.mibs[numericValue].RecordDataCharge.toString();
-          resultRecord.recordInterval = parseInt(response.data.mibs[numericValue].recordInterval.toString());
-          componentInstance.dataSource.push(resultRecord);
+          resultRecord.oidName = mibItem.name;
+          resultRecord.oidPath = mibItem.oid;
+          resultRecord.oidType = mibItem.type;
+          resultRecord.oidAuth = mibItem.auth;
+          resultRecord.uuid = mibItem.uuid;
+          resultRecord.dataUnit = mibItem.unit;
+          resultRecord.alarm = parseInt(mibItem.alarm);
+          resultRecord.alarmLevel = mibItem.alarmLevel;
+          resultRecord.AlarmMessage = mibItem.AlarmMessage;
+          resultRecord.AlarmClearMessage = mibItem.AlarmClearMessage;
+          resultRecord.conversionExpression = mibItem.conversionExpression;
+          resultRecord.record = parseInt(mibItem.record);
+          resultRecord.RecordType = parseInt(mibItem.RecordType);
+          resultRecord.RecordDataCharge = mibItem.RecordDataCharge != null ? mibItem.RecordDataCharge.toString() : "";
+          resultRecord.recordInterval = parseInt(mibItem.recordInterval != null ? mibItem.recordInterval.toString() : "0");
+          state.dataSource.push(resultRecord);
           resultRecord = {};
         }
-        componentInstance.cacheData = componentInstance.dataSource.map(function (entryItem?: DynamicValue) {
+        state.cacheData = state.dataSource.map(function (entryItem?: DynamicValue) {
           return mergeRecords({}, entryItem);
         });
       }
+    }).catch(function () {
+      state.messageShowLoad = false;
     });
   }
   function handleChange(rowValue: Value, payloadValue: Value, fieldValue?: DynamicValue) {
-    var computedValue: Value[] = toArray<Value>(__state.dataSource),
+    var computedValue: Value[] = toArray<Value>(state.dataSource),
       memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
         return payloadValue === entryItem.key;
       })[0];
-    memberValue && (memberValue[fieldValue] = rowValue, __state.dataSource = computedValue);
+    memberValue && (memberValue[fieldValue] = rowValue, state.dataSource = computedValue);
   }
   function selectChange(fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue) {
-    var computedValue: DynamicValue = toArray<Value>(__state.dataSource),
+    var computedValue: DynamicValue = toArray<Value>(state.dataSource),
       memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
         return fieldValue2 === entryItem.key;
       })[0];
-    memberValue && (memberValue[fieldValue3] = fieldValue, __state.dataSource = computedValue);
+    memberValue && (memberValue[fieldValue3] = fieldValue, state.dataSource = computedValue);
   }
   function edit(recordItem: Value) {
-    var componentInstance: DynamicValue = __state;
-    __state.messageShowLoad = true;
-    __state.editingKey = recordItem.uuid;
-    __state.alarmStatus = parseInt(recordItem.alarm);
-    __state.recordStatus = parseInt(recordItem.record);
-    __state.ShowRegisterLoading = true;
-    __state.DataRecordType = recordItem.RecordType ? recordItem.RecordType : 0;
+    state.messageShowLoad = true;
+    state.editingKey = recordItem.uuid;
+    state.alarmStatus = parseInt(recordItem.alarm);
+    state.recordStatus = parseInt(recordItem.record);
+    state.ShowRegisterLoading = true;
+    state.DataRecordType = recordItem.RecordType ? recordItem.RecordType : 0;
     recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
     setTimeout(function () {
-      componentInstance.EditForm.setFieldsValue({
+      state.EditForm.setFieldsValue({
         name: recordItem.oidName,
         oid: recordItem.oidPath,
         dataType: recordItem.oidType,
@@ -200,63 +202,62 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
         dataUnit: recordItem.dataUnit,
         ConversionExpression: recordItem.conversionExpression
       });
-      recordItem.alarm == 1 ? componentInstance.EditForm.setFieldsValue({
+      recordItem.alarm == 1 ? state.EditForm.setFieldsValue({
         dataAlarm: recordItem.alarm.toString(),
         AlarmLevel: void 0 !== recordItem.alarmLevel ? recordItem.alarmLevel.toString() : "",
         dataRecord: void 0 !== recordItem.record ? recordItem.record.toString() : "0",
         AlarmMessage: void 0 !== recordItem.AlarmMessage ? recordItem.AlarmMessage : "",
         AlarmClearMessage: void 0 !== recordItem.AlarmClearMessage ? recordItem.AlarmClearMessage : ""
-      }) : recordItem.record == 1 ? componentInstance.EditForm.setFieldsValue({
+      }) : recordItem.record == 1 ? state.EditForm.setFieldsValue({
         dataAlarm: void 0 !== recordItem.alarm ? recordItem.alarm.toString() : "0",
         dataRecord: recordItem.record.toString(),
         dataRecordType: void 0 !== recordItem.RecordType ? recordItem.RecordType.toString() : "",
         dataRecordChargeValue: void 0 !== recordItem.RecordDataCharge ? recordItem.RecordDataCharge.toString() : "",
         dataRecordTime: void 0 !== recordItem.recordInterval ? recordItem.recordInterval.toString() : ""
-      }) : componentInstance.EditForm.setFieldsValue({
+      }) : state.EditForm.setFieldsValue({
         dataRecord: recordItem.record ? recordItem.record.toString() : "0",
         dataAlarm: recordItem.alarm ? recordItem.alarm.toString() : "0"
       });
-      componentInstance.messageShowLoad = false;
-      componentInstance.ShowRegisterLoading = false;
+      state.messageShowLoad = false;
+      state.ShowRegisterLoading = false;
     }, 500);
-    __state.editVisible = true;
+    state.editVisible = true;
   }
   function save() {
-    var componentInstance: DynamicValue = __state;
-    __state.EditForm.validateFields(function (fieldValue?: DynamicValue) {
+    state.EditForm.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        componentInstance.messageShowLoad = true;
+        state.messageShowLoad = true;
         var muidRecord: DynamicValue = {
-            muid: componentInstance.$route.params.uid,
-            uuid: componentInstance.editingKey,
+            muid: state.$route.params.uid,
+            uuid: state.editingKey,
             editData: {
-              name: componentInstance.EditForm.getFieldValue("name"),
-              oid: componentInstance.EditForm.getFieldValue("oid"),
-              auth: componentInstance.EditForm.getFieldValue("dataAuth"),
-              type: componentInstance.EditForm.getFieldValue("dataType"),
-              unit: componentInstance.EditForm.getFieldValue("dataUnit"),
-              alarm: parseInt(componentInstance.EditForm.getFieldValue("dataAlarm")),
-              alarmLevel: parseInt(componentInstance.EditForm.getFieldValue("AlarmLevel")),
-              AlarmMessage: componentInstance.EditForm.getFieldValue("AlarmMessage"),
-              AlarmClearMessage: componentInstance.EditForm.getFieldValue("AlarmClearMessage"),
-              conversionExpression: componentInstance.EditForm.getFieldValue("ConversionExpression"),
-              record: componentInstance.EditForm.getFieldValue("dataRecord") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecord")) : 0,
-              RecordType: componentInstance.EditForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecordType")) : 0,
-              recordInterval: componentInstance.EditForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.EditForm.getFieldValue("dataRecordTime")) : 0,
-              RecordDataCharge: componentInstance.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance.EditForm.getFieldValue("dataRecordChargeValue").toString() : ""
+              name: state.EditForm.getFieldValue("name"),
+              oid: state.EditForm.getFieldValue("oid"),
+              auth: state.EditForm.getFieldValue("dataAuth"),
+              type: state.EditForm.getFieldValue("dataType"),
+              unit: state.EditForm.getFieldValue("dataUnit"),
+              alarm: parseInt(state.EditForm.getFieldValue("dataAlarm")),
+              alarmLevel: parseInt(state.EditForm.getFieldValue("AlarmLevel")),
+              AlarmMessage: state.EditForm.getFieldValue("AlarmMessage"),
+              AlarmClearMessage: state.EditForm.getFieldValue("AlarmClearMessage"),
+              conversionExpression: state.EditForm.getFieldValue("ConversionExpression"),
+              record: state.EditForm.getFieldValue("dataRecord") ? parseInt(state.EditForm.getFieldValue("dataRecord")) : 0,
+              RecordType: state.EditForm.getFieldValue("dataRecordType") ? parseInt(state.EditForm.getFieldValue("dataRecordType")) : 0,
+              recordInterval: state.EditForm.getFieldValue("dataRecordTime") ? parseInt(state.EditForm.getFieldValue("dataRecordTime")) : 0,
+              RecordDataCharge: state.EditForm.getFieldValue("dataRecordChargeValue") ? state.EditForm.getFieldValue("dataRecordChargeValue").toString() : ""
             }
           },
-          localValue: DynamicValue = componentInstance;
+          localValue: DynamicValue = state;
         snmpApi.modelDataEdit(muidRecord).then(function (response?: DynamicValue) {
-          if (response.data.code == 0) {
+          if (isSuccessCode(response.data.code)) {
             var computedValue: DynamicValue = toArray<Value>(localValue.dataSource),
               memberValue: DynamicValue = computedValue.filter(function (entryItem?: DynamicValue) {
                 return localValue.editingKey === entryItem.uuid;
               })[0];
             memberValue && (memberValue.oidName = localValue.EditForm.getFieldValue("name"), memberValue.oidPath = localValue.EditForm.getFieldValue("oid"), memberValue.oidAuth = localValue.EditForm.getFieldValue("dataAuth"), memberValue.oidType = localValue.EditForm.getFieldValue("dataType"), memberValue.dataUnit = localValue.EditForm.getFieldValue("dataUnit"), memberValue.alarm = parseInt(localValue.EditForm.getFieldValue("dataAlarm")), memberValue.conversionExpression = localValue.EditForm.getFieldValue("ConversionExpression"), memberValue.alarmLevel = parseInt(localValue.EditForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = localValue.EditForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = localValue.EditForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(localValue.EditForm.getFieldValue("dataRecord")), memberValue.recordInterval = parseInt(localValue.EditForm.getFieldValue("dataRecordTime")), memberValue.RecordType = parseInt(localValue.EditForm.getFieldValue("dataRecordType")), memberValue.RecordDataCharge = localValue.EditForm.getFieldValue("dataRecordChargeValue") ? localValue.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue.dataSource = computedValue);
-            __message.success(localValue.$t("dataModel.saveSuccess"));
+            message.success(localValue.$t("dataModel.saveSuccess"));
             localValue.editVisible = false;
-          } else __message.error(localValue.$t("dataModel.saveFailed"));
+          } else message.error(localValue.$t("dataModel.saveFailed"));
           localValue.messageShowLoad = false;
         }).finally(function () {
           localValue.messageShowLoad = false;
@@ -266,60 +267,59 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   }
   function saveMibData() {
     var secondaryUuidList: Value[] = [];
-    __state.messageShowLoad = true;
-    for (var numericValue: DynamicValue = 0; numericValue < __state.dataSource.length; numericValue++) {
+    state.messageShowLoad = true;
+    for (var numericValue: DynamicValue = 0; numericValue < state.dataSource.length; numericValue++) {
       var resultRecord: DynamicValue = {};
-      resultRecord.muid = __state.$route.params.uid;
-      resultRecord.name = __state.dataSource[numericValue].oidName;
-      resultRecord.oid = __state.dataSource[numericValue].oidPath;
-      "" == __state.dataSource[numericValue].uuid || void 0 === __state.dataSource[numericValue].uuid ? resultRecord.uuid = (uuidGenerator.generateUuid as Value).v1() : resultRecord.uuid = __state.dataSource[numericValue].uuid;
-      resultRecord.auth = __state.dataSource[numericValue].oidAuth;
-      resultRecord.type = __state.dataSource[numericValue].oidType;
-      resultRecord.conversionExpression = void 0 !== __state.dataSource[numericValue].conversionExpression ? __state.dataSource[numericValue].conversionExpression : "";
-      resultRecord.alarmLevel = void 0 !== __state.dataSource[numericValue].alarmLevel ? __state.dataSource[numericValue].alarmLevel : 0;
-      resultRecord.AlarmClearMessage = void 0 !== __state.dataSource[numericValue].AlarmClearMessage ? __state.dataSource[numericValue].AlarmClearMessage : "";
-      resultRecord.AlarmMessage = void 0 !== __state.dataSource[numericValue].AlarmMessage ? __state.dataSource[numericValue].AlarmMessage : "";
-      resultRecord.alarm = void 0 !== __state.dataSource[numericValue].alarm ? parseInt(__state.dataSource[numericValue].alarm) : 0;
-      resultRecord.record = void 0 !== __state.dataSource[numericValue].record ? parseInt(__state.dataSource[numericValue].record) : 0;
-      resultRecord.recordInterval = void 0 !== __state.dataSource[numericValue].recordInterval ? parseInt(__state.dataSource[numericValue].recordInterval) : 0;
-      resultRecord.RecordType = void 0 !== __state.dataSource[numericValue].RecordType ? __state.dataSource[numericValue].RecordType : 0;
-      resultRecord.RecordDataCharge = void 0 !== __state.dataSource[numericValue].RecordDataCharge ? __state.dataSource[numericValue].RecordDataCharge : "";
+      resultRecord.muid = state.$route.params.uid;
+      resultRecord.name = state.dataSource[numericValue].oidName;
+      resultRecord.oid = state.dataSource[numericValue].oidPath;
+      "" == state.dataSource[numericValue].uuid || void 0 === state.dataSource[numericValue].uuid ? resultRecord.uuid = (uuidGenerator.generateUuid as Value).v1() : resultRecord.uuid = state.dataSource[numericValue].uuid;
+      resultRecord.auth = state.dataSource[numericValue].oidAuth;
+      resultRecord.type = state.dataSource[numericValue].oidType;
+      resultRecord.conversionExpression = void 0 !== state.dataSource[numericValue].conversionExpression ? state.dataSource[numericValue].conversionExpression : "";
+      resultRecord.alarmLevel = void 0 !== state.dataSource[numericValue].alarmLevel ? state.dataSource[numericValue].alarmLevel : 0;
+      resultRecord.AlarmClearMessage = void 0 !== state.dataSource[numericValue].AlarmClearMessage ? state.dataSource[numericValue].AlarmClearMessage : "";
+      resultRecord.AlarmMessage = void 0 !== state.dataSource[numericValue].AlarmMessage ? state.dataSource[numericValue].AlarmMessage : "";
+      resultRecord.alarm = void 0 !== state.dataSource[numericValue].alarm ? parseInt(state.dataSource[numericValue].alarm) : 0;
+      resultRecord.record = void 0 !== state.dataSource[numericValue].record ? parseInt(state.dataSource[numericValue].record) : 0;
+      resultRecord.recordInterval = void 0 !== state.dataSource[numericValue].recordInterval ? parseInt(state.dataSource[numericValue].recordInterval) : 0;
+      resultRecord.RecordType = void 0 !== state.dataSource[numericValue].RecordType ? state.dataSource[numericValue].RecordType : 0;
+      resultRecord.RecordDataCharge = void 0 !== state.dataSource[numericValue].RecordDataCharge ? state.dataSource[numericValue].RecordDataCharge : "";
       secondaryUuidList.push(resultRecord);
       resultRecord = {};
     }
-    var componentInstance: DynamicValue = __state;
     snmpApi.snmpmodelsavemib(secondaryUuidList).then(function (response?: DynamicValue) {
-      response.data.code == 0 ? (__message.success(componentInstance.$t("dataModel.saveSuccess")), componentInstance.getAllMibs()) : __message.error(componentInstance.$t("dataModel.saveFailed"));
-      componentInstance.messageShowLoad = false;
+      isSuccessCode(response.data.code) ? (message.success(state.$t("dataModel.saveSuccess")), state.getAllMibs()) : message.error(state.$t("dataModel.saveFailed"));
+      state.messageShowLoad = false;
     }).catch(function () {
-      componentInstance.messageShowLoad = false;
-      __message.error(componentInstance.$t("loginPage.serverError"), 3);
+      state.messageShowLoad = false;
+      message.error(state.$t("loginPage.serverError"), 3);
     });
   }
   function mibImport(fileValue: Value) {
-    if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
+    if (state.dataSource = [], state.messageShowLoad = true, "done" === fileValue.file.status) {
       var responseValue: DynamicValue = fileValue.file.response;
-      if (__message.destroy(), responseValue.Code == 0) {
+      if (message.destroy(), responseValue.Code == 0) {
         var resultRecord: DynamicValue = {};
         if (null != responseValue.Nodes) {
-          __message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseSuccess"));
-          for (var numericValue: DynamicValue = 0; numericValue < responseValue.Nodes.length; numericValue++) "Unknown" != responseValue.Nodes[numericValue].Access && null != responseValue.Nodes[numericValue].Oid && (resultRecord.key = numericValue.toString(), resultRecord.oidName = responseValue.Nodes[numericValue].Name, resultRecord.oidPath = responseValue.Nodes[numericValue].Oid.join(".") + ".0", null == responseValue.Nodes[numericValue].Type ? resultRecord.oidType = responseValue.Nodes[numericValue].Decl : resultRecord.oidType = responseValue.Nodes[numericValue].Type.BaseType, resultRecord.oidAuth = responseValue.Nodes[numericValue].Access, resultRecord.uuid = "", resultRecord.dataAlarm = 0, resultRecord.dataRecord = 0, resultRecord.dataRecordTime = 0, __state.dataSource.push(resultRecord), resultRecord = {});
-          __state.cacheData = __state.dataSource.map(function (entryItem?: DynamicValue) {
+          message.success("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseSuccess"));
+          for (var numericValue: DynamicValue = 0; numericValue < responseValue.Nodes.length; numericValue++) "Unknown" != responseValue.Nodes[numericValue].Access && null != responseValue.Nodes[numericValue].Oid && (resultRecord.key = numericValue.toString(), resultRecord.oidName = responseValue.Nodes[numericValue].Name, resultRecord.oidPath = responseValue.Nodes[numericValue].Oid.join(".") + ".0", null == responseValue.Nodes[numericValue].Type ? resultRecord.oidType = responseValue.Nodes[numericValue].Decl : resultRecord.oidType = responseValue.Nodes[numericValue].Type.BaseType, resultRecord.oidAuth = responseValue.Nodes[numericValue].Access, resultRecord.uuid = "", resultRecord.dataAlarm = 0, resultRecord.dataRecord = 0, resultRecord.dataRecordTime = 0, state.dataSource.push(resultRecord), resultRecord = {});
+          state.cacheData = state.dataSource.map(function (entryItem?: DynamicValue) {
             return mergeRecords({}, entryItem);
           });
-        } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
-      } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
+        } else message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseFailed"));
+      } else message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseFailed"));
     }
-    __state.messageShowLoad = false;
+    state.messageShowLoad = false;
   }
   function mibImportxml(fileValue?: DynamicValue) {
-    if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
+    if (state.dataSource = [], state.messageShowLoad = true, "done" === fileValue.file.status) {
       var responseValue: DynamicValue = fileValue.file.response;
-      if (__message.destroy(), responseValue.Code == 0) {
+      if (message.destroy(), responseValue.Code == 0) {
         var resultRecord: DynamicValue = {};
         try {
           if (null != responseValue.Nodes && null != responseValue.Nodes.Instances) {
-            __message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseSuccess"));
+            message.success("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseSuccess"));
             for (var numericValue: DynamicValue = 0; numericValue < responseValue.Nodes.Instances.Instance.length; numericValue++) {
               resultRecord.key = numericValue.toString();
               resultRecord.oidName = responseValue.Nodes.Instances.Instance[numericValue].Name;
@@ -331,39 +331,38 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
               resultRecord.dataAlarm = 0;
               resultRecord.dataRecord = 0;
               resultRecord.dataRecordTime = 0;
-              __state.dataSource.push(resultRecord);
+              state.dataSource.push(resultRecord);
               resultRecord = {};
             }
-            __state.cacheData = __state.dataSource.map(function (entryItem?: DynamicValue) {
+            state.cacheData = state.dataSource.map(function (entryItem?: DynamicValue) {
               return mergeRecords({}, entryItem);
             });
-          } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
+          } else message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseFailed"));
         } catch (fieldValue) {
-          __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
+          message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseFailed"));
         }
-      } else __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.parseFailed"));
+      } else message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.parseFailed"));
     }
-    __state.messageShowLoad = false;
+    state.messageShowLoad = false;
   }
   function getSingleModelDetail() {
-    var componentInstance: DynamicValue = __state,
-      uuidRecord: Record<string, Value> = {
-        uuid: __state.$route.params.uid
+      var uuidRecord: Record<string, Value> = {
+        uuid: state.$route.params.uid
       };
-    __state.messageShowLoad = true;
+    state.messageShowLoad = true;
     snmpApi.snmpmodelget(uuidRecord).then(function (response?: DynamicValue) {
       var detailValue: DynamicValue = response && response.data ? response.data.data : undefined;
       if (!detailValue) {
-        __nextTick(function () {
-          componentInstance.messageShowLoad = false;
+        nextTick(function () {
+          state.messageShowLoad = false;
         });
         return;
       }
-      componentInstance.version = detailValue.version;
-      componentInstance.GetDisplayPage(detailValue.configUid);
-      __nextTick(function () {
-        componentInstance.messageShowLoad = false;
-        componentInstance.form.setFieldsValue({
+      state.version = detailValue.version;
+      state.GetDisplayPage(detailValue.configUid);
+      nextTick(function () {
+        state.messageShowLoad = false;
+        state.form.setFieldsValue({
           name: detailValue.name,
           dec: detailValue.dec,
           configurationModel: detailValue.configUid,
@@ -372,10 +371,10 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
           version: String(detailValue.version ?? ""),
           gatherNumber: String(detailValue.gatherNumber ?? "")
         });
-        componentInstance.version != 3 ? componentInstance.form.setFieldsValue({
+        state.version != 3 ? state.form.setFieldsValue({
           writecomm: detailValue.writecomm,
           readcomm: detailValue.readcomm
-        }) : componentInstance.form.setFieldsValue({
+        }) : state.form.setFieldsValue({
           snmpUserName: detailValue.snmpUserName,
           snmpSecurityLevel: String(detailValue.snmpSecurityLevel ?? ""),
           snmpAuthAlgorithm: String(detailValue.snmpAuthAlgorithm ?? ""),
@@ -387,99 +386,96 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     });
   }
   function onSubmit(event: Value) {
-    var componentInstance: DynamicValue = __state;
     event.preventDefault();
-    __state.form.validateFields(function (fieldValue?: DynamicValue) {
+    state.form.validateFields(function (fieldValue?: DynamicValue) {
       if (!fieldValue) {
-        componentInstance.logging = true;
-        componentInstance.messageShowLoad = true;
+        state.logging = true;
+        state.messageShowLoad = true;
         var uuidRecord: DynamicValue = {
-          uuid: componentInstance.$route.params.uid,
+          uuid: state.$route.params.uid,
           data: {
-            name: componentInstance.form.getFieldValue("name"),
-            dec: componentInstance.form.getFieldValue("dec"),
-            configUid: componentInstance.form.getFieldValue("configurationModel"),
-            PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
-            port: parseInt(componentInstance.form.getFieldValue("port")),
-            version: parseInt(componentInstance.form.getFieldValue("version")),
-            writecomm: componentInstance.form.getFieldValue("writecomm"),
-            readcomm: componentInstance.form.getFieldValue("readcomm"),
-            gatherNumber: parseInt(componentInstance.form.getFieldValue("gatherNumber")),
-            snmpUserName: componentInstance.form.getFieldValue("snmpUserName"),
-            snmpSecurityLevel: parseInt(componentInstance.form.getFieldValue("snmpSecurityLevel")),
-            snmpAuthAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpAuthAlgorithm")),
-            snmpUserPassword: componentInstance.form.getFieldValue("snmpUserPassword"),
-            snmpPrivacyAlgorithm: parseInt(componentInstance.form.getFieldValue("snmpPrivacyAlgorithm")),
-            snmpPrivacyPassword: componentInstance.form.getFieldValue("snmpPrivacyPassword")
+            name: state.form.getFieldValue("name"),
+            dec: state.form.getFieldValue("dec"),
+            configUid: state.form.getFieldValue("configurationModel"),
+            PageUUID: state.form.getFieldValue("configurationPageUUID"),
+            port: parseInt(state.form.getFieldValue("port")),
+            version: parseInt(state.form.getFieldValue("version")),
+            writecomm: state.form.getFieldValue("writecomm"),
+            readcomm: state.form.getFieldValue("readcomm"),
+            gatherNumber: parseInt(state.form.getFieldValue("gatherNumber")),
+            snmpUserName: state.form.getFieldValue("snmpUserName"),
+            snmpSecurityLevel: parseInt(state.form.getFieldValue("snmpSecurityLevel")),
+            snmpAuthAlgorithm: parseInt(state.form.getFieldValue("snmpAuthAlgorithm")),
+            snmpUserPassword: state.form.getFieldValue("snmpUserPassword"),
+            snmpPrivacyAlgorithm: parseInt(state.form.getFieldValue("snmpPrivacyAlgorithm")),
+            snmpPrivacyPassword: state.form.getFieldValue("snmpPrivacyPassword")
           }
         };
-        snmpApi.snmpmodeledit(uuidRecord).then(componentInstance.afterLogin);
+        snmpApi.snmpmodeledit(uuidRecord).then(state.afterLogin);
       }
     });
   }
   function afterLogin(response?: DynamicValue) {
-    __state.logging = false;
-    response.data.code == 200 ? __message.success(__state.$t("dataModel.editSuccess"), 3) : __message.error(__state.$t("dataModel.editFailed"), 3);
-    __state.messageShowLoad = false;
+    state.logging = false;
+    isSuccessCode(response.data.code) ? message.success(state.$t("dataModel.editSuccess"), 3) : message.error(state.$t("dataModel.editFailed"), 3);
+    state.messageShowLoad = false;
   }
   function onBlackCLK() {
-    __state.$router.push("/DeviceModel/SnmpModel");
+    state.$router.push("/DeviceModel/SnmpModel");
   }
   function handleSelectChange(fieldValue?: DynamicValue) {
-    __state.version = parseInt(fieldValue);
+    state.version = parseInt(fieldValue);
   }
   function deleteRecord() {
-    var componentInstance: DynamicValue = __state;
-    __confirm({
-      content: componentInstance.$t("dataModel.deleteConfirm"),
-      okText: componentInstance.$t("displayModel.ConfirmOk"),
+    confirm({
+      content: state.$t("dataModel.deleteConfirm"),
+      okText: state.$t("displayModel.ConfirmOk"),
       onOk: function () {
-        if (componentInstance.selectDataTableUuid.length != 0) {
-          componentInstance.messageShowLoad = true;
+        if (state.selectDataTableUuid.length != 0) {
+          state.messageShowLoad = true;
           var muidRecord: DynamicValue = {
-            muid: componentInstance.$route.params.uid,
-            uuid: componentInstance.selectDataTableUuid
+            muid: state.$route.params.uid,
+            uuid: state.selectDataTableUuid
           };
           snmpApi.snmpmodeldeletemibs(muidRecord).then(function (response?: DynamicValue) {
-            if (response.data.code == 0) {
-              __message.success(componentInstance.$t("dataModel.deleteSuccess"));
+            if (isSuccessCode(response.data.code)) {
+              message.success(state.$t("dataModel.deleteSuccess"));
               for (var handleAction: DynamicValue = function (fieldValue?: DynamicValue) {
-                  componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
-                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
+                  state.dataSource = state.dataSource.filter(function (entryItem?: DynamicValue) {
+                    return entryItem.uuid !== state.selectDataTableUuid[fieldValue];
                   });
-                  componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem?: DynamicValue) {
-                    return entryItem.uuid !== componentInstance.selectDataTableUuid[fieldValue];
+                  state.selectedRows = state.selectedRows.filter(function (entryItem?: DynamicValue) {
+                    return entryItem.uuid !== state.selectDataTableUuid[fieldValue];
                   });
-                }, numericValue: DynamicValue = 0; numericValue < componentInstance.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
-              componentInstance.selectDataTableUuid = [];
-            } else __message.error(componentInstance.$t("dataModel.deleteFailed"));
-            componentInstance.messageShowLoad = false;
+                }, numericValue: DynamicValue = 0; numericValue < state.selectDataTableUuid.length; numericValue++) handleAction(numericValue);
+              state.selectDataTableUuid = [];
+            } else message.error(state.$t("dataModel.deleteFailed"));
+            state.messageShowLoad = false;
           });
         }
       },
-      cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
+      cancelText: state.$t("displayModel.ConfirmCancel"),
       onCancel: function () {}
     });
   }
   function alarmCharge(fieldValue?: DynamicValue) {
-    __state.alarmStatus = parseInt(fieldValue);
-    var componentInstance: DynamicValue = __state;
-    __nextTick(function () {
-      componentInstance.EditForm.setFieldsValue({
+    state.alarmStatus = parseInt(fieldValue);
+    nextTick(function () {
+      state.EditForm.setFieldsValue({
         AlarmLevel: "0"
       });
     });
   }
   function recordCharge(fieldValue?: DynamicValue) {
-    __state.recordStatus = parseInt(fieldValue);
+    state.recordStatus = parseInt(fieldValue);
   }
   function backToList() {
-    __state.$router.push("/DeviceModel/SnmpModel");
+    state.$router.push("/DeviceModel/SnmpModel");
   }
   function chargeDataRecordType(fieldValue?: DynamicValue) {
-    __state.DataRecordType = parseInt(fieldValue);
+    state.DataRecordType = parseInt(fieldValue);
   }
-  const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+  const state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
     get pagination() {return pagination.value;},
     set pagination(v: Value) {pagination.value = v;},
     get DataRecordType() {return DataRecordType.value;},
@@ -558,10 +554,10 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     backToList: backToList,
     chargeDataRecordType: chargeDataRecordType
   };
-  const __refsList: Record<string, Value> = {};
-  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const refsList: Record<string, Value> = {};
+  const refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
-  __state.cacheData = itemList.map(function (entryItem?: Value) {
+  state.cacheData = itemList.map(function (entryItem?: Value) {
     return mergeRecords({}, entryItem);
   });
   pagination.value = {
@@ -578,8 +574,8 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   recordStatus.value = 0;
   selectDataTableUuid.value = [];
   rowSelection.value = {
-    onSelect: __state.onDataTableSelect,
-    onSelectAll: __state.onDataTableSelectAll
+    onSelect: state.onDataTableSelect,
+    onSelectAll: state.onDataTableSelectAll
   };
   editVisible.value = false;
   error.value = "";
@@ -590,12 +586,12 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   messageShowLoad.value = false;
   version.value = 1;
   columns.value = [{
-    slotName: __state.$t("dataModel.oidName"),
+    slotName: state.$t("dataModel.oidName"),
     scopedSlots: {
       filterDropdown: "filterDropdown",
       filterIcon: "filterIcon",
       customRender: "oidName",
-      title: __state.$t("dataModel.oidName")
+      title: state.$t("dataModel.oidName")
     },
     width: "20%",
     dataIndex: "oidName",
@@ -604,43 +600,43 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     },
     onFilterDropdownVisibleChange: function (itemValue?: Value) {
       itemValue && setTimeout(function () {
-        __state.searchInput.focus();
+        state.searchInput.focus();
       }, 0);
     }
   }, {
-    slotName: __state.$t("dataModel.oidPath"),
+    slotName: state.$t("dataModel.oidPath"),
     scopedSlots: {
       customRender: "oidPath",
-      title: __state.$t("dataModel.oidPath")
+      title: state.$t("dataModel.oidPath")
     },
     width: "25%",
     dataIndex: "oidPath"
   }, {
-    slotName: __state.$t("dataModel.oidType"),
+    slotName: state.$t("dataModel.oidType"),
     scopedSlots: {
       customRender: "oidType",
-      title: __state.$t("dataModel.oidType")
+      title: state.$t("dataModel.oidType")
     },
     width: "10%",
     dataIndex: "oidType"
   }, {
-    slotName: __state.$t("dataModel.oidAuth"),
+    slotName: state.$t("dataModel.oidAuth"),
     scopedSlots: {
       customRender: "oidAuth",
-      title: __state.$t("dataModel.oidAuth")
+      title: state.$t("dataModel.oidAuth")
     },
     width: "10%",
     dataIndex: "oidAuth"
   }, {
-    slotName: __state.$t("dataModel.DataUnit"),
+    slotName: state.$t("dataModel.DataUnit"),
     scopedSlots: {
       customRender: "dataUnit",
-      title: __state.$t("dataModel.DataUnit")
+      title: state.$t("dataModel.DataUnit")
     },
     width: "10%",
     dataIndex: "dataUnit"
   }, {
-    title: __state.$t("dataModel.modelTableOpt"),
+    title: state.$t("dataModel.modelTableOpt"),
     width: "15%",
     scopedSlots: {
       customRender: "action"
@@ -650,13 +646,13 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
   selectedRows.value = [];
   value.value = 1;
   (EditForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "dataRecordType": '0' });
-  __onMounted(function () {
-    __state.getConfigurationModel();
-    __state.refreshRouteData();
+  onMounted(function () {
+    state.getConfigurationModel();
+    state.refreshRouteData();
   });
-  __onActivated(function () {
-    __state._hasBeenActivated && __state.refreshRouteData();
-    __state._hasBeenActivated = true;
+  onActivated(function () {
+    state._hasBeenActivated && state.refreshRouteData();
+    state._hasBeenActivated = true;
   });
 
   return {
@@ -724,9 +720,9 @@ export function useProtocolSnmpDetailLogic(__emitDecl?: Value) {
     recordCharge,
     backToList,
     chargeDataRecordType,
-    __refsList,
-    __refs,
+    refsList,
+    refs,
     __i18nProxy,
-    __state,
+    state,
   };
 }

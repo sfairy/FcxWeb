@@ -20,14 +20,15 @@
                     {{ $t('readData.Reset') }}</a-button>
                   </div>
                 </template>
-                <template #filterIcon="slotScope">
-                  <AppIcon :class="{'is-active-color':slotScope}" name="search">
+                <template #filterIcon="filtered">
+                  <AppIcon :class="{'is-active-color':filtered}" name="search">
                   </AppIcon>
                 </template>
-                <template #Name="slotScope, slotData, slotPosition, slotMeta">
-                  <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Name&quot;) || column.key === &quot;Name&quot; || column.dataIndex === &quot;Name&quot; || column.slotName === &quot;Name&quot;">
+                  <template v-if="searchText&amp;&amp;searchedColumn===column.dataIndex">
                     <span>
-                      <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                      <template v-for="(item, index) in text.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                         <template v-if="item.toLowerCase()===searchText.toLowerCase()">
                           <mark class="highlight" :key="index">
                             {{ $t(item) }}</mark>
@@ -38,36 +39,36 @@
                         </span>
                       </template>
                       <template v-else>
-                        {{ $t(slotScope) }}</template>
-                      </template>
-                      <template #DataType="slotScope">
+                        {{ $t(text) }}</template>
+                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;DataType&quot;) || column.key === &quot;DataType&quot; || column.dataIndex === &quot;DataType&quot; || column.slotName === &quot;DataType&quot;">
                         <div>
                           <template v-for="(item, index) in DataTypeList">
-                            <template v-if="item.value===slotScope">
+                            <template v-if="item.value===text">
                               <span class="highlight" :key="index">
                                 {{ item.name }}</span>
                               </template>
                             </template>
                           </div>
-                        </template>
-                        <template #DataDeviceType="slotScope">
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;DataDeviceType&quot;) || column.key === &quot;DataDeviceType&quot; || column.dataIndex === &quot;DataDeviceType&quot; || column.slotName === &quot;DataDeviceType&quot;">
                           <div>
                             <template v-for="(item, index) in supportDeviceList">
-                              <template v-if="item.type==slotScope">
+                              <template v-if="item.type==text">
                                 <span class="highlight" :key="index">
                                   {{ $t(item.name) }}</span>
                                 </template>
                               </template>
                             </div>
-                          </template>
-                          <template #action="slotScope, slotData">
+                                    </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                             <div>
-                              <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
+                              <a class="u-color-13c2c2" @click="GoToEdit(record)">
                                 <AppIcon name="edit">
                                 </AppIcon>
                                 {{ $t('dataModel.modelDetail') }}</a>
                                 |
-                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.key)">
                                   <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                   </AppIcon></template>
                                   <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -76,7 +77,11 @@
                                     {{ $t('dataModel.delete') }}</a>
                                   </a-popconfirm>
                                 </div>
-                              </template>
+                                        </template>
+                </template>
+                      
+                        
+                          
                             </a-table>
                           </a-spin>
                           <a-modal :title="$t('configComponent.video.AddVideo')" v-drag-modal v-model:open="addVisible" @ok="addCustomData">
@@ -358,104 +363,103 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as customDataApi from "@/api/services/CustomDataApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "CustomDataModel" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const Mtextarea = TextareaWithCountComponent;
 const deviceDataModel = DeviceDataModelComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const __form_ref_editForm = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const editForm = __createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
-const __ref_deviceDataModel = __ref(null);
-const pagination = __ref(undefined);
-const DataRecordType = __ref(undefined);
-const DataFromInfo = __ref(undefined);
-const searchText = __ref(undefined);
-const searchInput = __ref(undefined);
-const searchedColumn = __ref(undefined);
-const alarmStatus = __ref(undefined);
-const recordStatus = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const DataTypeList = __ref(undefined);
-const supportDeviceList = __ref(undefined);
-const dataSource = __ref(undefined);
-const selectedRows = __ref(undefined);
-const addVisible = __ref(undefined);
-const error = __ref(undefined);
-const editUuid = __ref(undefined);
-const editVisible = __ref(undefined);
-const textAreValue = __ref(undefined);
-const fieldValue = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const __form_ref_editForm = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const editForm = createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
+const __ref_deviceDataModel = ref(null);
+const pagination = ref(undefined);
+const DataRecordType = ref(undefined);
+const DataFromInfo = ref(undefined);
+const searchText = ref(undefined);
+const searchInput = ref(undefined);
+const searchedColumn = ref(undefined);
+const alarmStatus = ref(undefined);
+const recordStatus = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const DataTypeList = ref(undefined);
+const supportDeviceList = ref(undefined);
+const dataSource = ref(undefined);
+const selectedRows = ref(undefined);
+const addVisible = ref(undefined);
+const error = ref(undefined);
+const editUuid = ref(undefined);
+const editVisible = ref(undefined);
+const textAreValue = ref(undefined);
+const fieldValue = ref(undefined);
 function isSpec(fieldValue) {
   return /[~!@#$%^&*<>|'-]/gi.test(fieldValue);
 }
 function isValidateTxtNonSpec(fieldValue, charAtValue, entryValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValue2 = charAtValue.charAt(0);
-    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? entryValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : entryValue();
+    state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? entryValue(new Error(state.$t("status.noSpecialCharOrSpace"))) : entryValue();
   } else entryValue();
 }
 function handleSearch(dataValue, optionValue, inputValue) {
   optionValue();
-  __state.searchText = dataValue[0];
-  __state.searchedColumn = inputValue;
+  state.searchText = dataValue[0];
+  state.searchedColumn = inputValue;
 }
 function handleReset(resultValue) {
   resultValue();
-  __state.searchText = "";
+  state.searchText = "";
 }
 function chargeDataRecordType(selectedValue) {
-  __state.DataRecordType = parseInt(selectedValue);
+  state.DataRecordType = parseInt(selectedValue);
 }
 function alarmCharge(cellValue) {
-  __state.alarmStatus = parseInt(cellValue);
+  state.alarmStatus = parseInt(cellValue);
 }
 function recordCharge(rowValue) {
-  __state.recordStatus = parseInt(rowValue);
+  state.recordStatus = parseInt(rowValue);
 }
 function getSupportDevice() {
-  var componentInstance = __state;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
-    componentInstance.supportDeviceList = response.data.list;
-    componentInstance.supportDeviceList.push({
+    state.supportDeviceList = response.data.list;
+    state.supportDeviceList.push({
       name: "dataModel.static.DataDevicePublic",
       type: "158"
     });
   });
 }
 function refresh() {
-  __state.refIconLoading = true;
-  __state.getModelList();
+  state.refIconLoading = true;
+  state.getModelList();
 }
 function getModelList() {
-  __state.dataSource = [];
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.dataSource = [];
+  state.messageShowLoad = true;
   customDataApi.getCustomDataList({
     DisplayType: 1
   }).then(function (response) {
     var resultRecord: DynamicValue = {};
-    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+    if (state.refIconLoading = false, state.messageShowLoad = false, null != response.data.list) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         resultRecord.key = response.data.list[numericValue].uuid;
         resultRecord.no = response.data.list[numericValue].ID;
@@ -466,7 +470,7 @@ function getModelList() {
         resultRecord.DataDefaultValue = response.data.list[numericValue].DataDefaultValue;
         resultRecord.DataDescription = response.data.list[numericValue].DataDescription;
         resultRecord.tag = response.data.list[numericValue];
-        componentInstance.dataSource.push(resultRecord);
+        state.dataSource.push(resultRecord);
         resultRecord = {};
       }
     }
@@ -475,87 +479,82 @@ function getModelList() {
 function deleteRecord(payloadValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: payloadValue
-    },
-    componentInstance = __state;
+    };
   customDataApi.delCustomData(uuidRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
+    isSuccessCode(response.data.code) ? (state.dataSource = state.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== payloadValue;
-    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+    }), state.selectedRows = state.selectedRows.filter(function (entryItem) {
       return entryItem.key !== payloadValue;
-    })) : __message.error(componentInstance.$t("dataModel.modelBand"));
+    })) : message.error(state.$t("dataModel.modelBand"));
   });
 }
 function addCustomData(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (fieldValue) {
+  state.form.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.logging = true;
+      state.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstance.form.getFieldValue("name"),
-        DataType: parseInt(componentInstance.form.getFieldValue("DataType")),
-        DataDefaultValue: componentInstance.form.getFieldValue("DataDefaultValue"),
-        unit: componentInstance.form.getFieldValue("DataUnit"),
-        DataFromName: componentInstance.form.getFieldValue("DataFrom"),
-        conversionExpression: componentInstance.form.getFieldValue("ConversionExpression"),
-        DataDescription: componentInstance.form.getFieldValue("description"),
-        DeviceSN: componentInstance.DataFromInfo.DeviceSN,
-        IsDevice: componentInstance.DataFromInfo.IsDevice ? 1 : 0,
-        DataUuid: componentInstance.DataFromInfo.DataUuid,
-        DeviceType: componentInstance.DataFromInfo.DeviceType,
-        SelectDataModelUUid: componentInstance.DataFromInfo.selectDataModelUUid
+        Name: state.form.getFieldValue("name"),
+        DataType: parseInt(state.form.getFieldValue("DataType")),
+        DataDefaultValue: state.form.getFieldValue("DataDefaultValue"),
+        unit: state.form.getFieldValue("DataUnit"),
+        DataFromName: state.form.getFieldValue("DataFrom"),
+        conversionExpression: state.form.getFieldValue("ConversionExpression"),
+        DataDescription: state.form.getFieldValue("description"),
+        DeviceSN: state.DataFromInfo.DeviceSN,
+        IsDevice: state.DataFromInfo.IsDevice ? 1 : 0,
+        DataUuid: state.DataFromInfo.DataUuid,
+        DeviceType: state.DataFromInfo.DeviceType,
+        SelectDataModelUUid: state.DataFromInfo.selectDataModelUUid
       };
-      componentInstance.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(componentInstance.form.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(componentInstance.form.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = componentInstance.form.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = componentInstance.form.getFieldValue("AlarmClearMessage")) : componentInstance.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.DataRecord = parseInt(componentInstance.form.getFieldValue("dataRecord")), nameRecord.recordInterval = componentInstance.form.getFieldValue("dataRecordTime") ? parseInt(componentInstance.form.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = componentInstance.form.getFieldValue("dataRecordType") ? parseInt(componentInstance.form.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = componentInstance.form.getFieldValue("dataRecordChargeValue") ? componentInstance.form.getFieldValue("dataRecordChargeValue") : "0") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
-      customDataApi.addCustomData(nameRecord).then(componentInstance.addResponse);
+      state.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(state.form.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(state.form.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = state.form.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = state.form.getFieldValue("AlarmClearMessage")) : state.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.DataRecord = parseInt(state.form.getFieldValue("dataRecord")), nameRecord.recordInterval = state.form.getFieldValue("dataRecordTime") ? parseInt(state.form.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = state.form.getFieldValue("dataRecordType") ? parseInt(state.form.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = state.form.getFieldValue("dataRecordChargeValue") ? state.form.getFieldValue("dataRecordChargeValue") : "0") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
+      customDataApi.addCustomData(nameRecord).then(state.addResponse);
     }
   });
 }
 function onEditSubmit(eventInfo) {
-  var componentInstance = __state;
   eventInfo.preventDefault();
-  var componentInstance2 = __state;
-  __state.editForm.validateFields(function (fieldValue) {
+  state.editForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.logging = true;
+      state.logging = true;
       var nameRecord = {
-        Name: componentInstance.editForm.getFieldValue("name"),
-        DataType: parseInt(componentInstance.editForm.getFieldValue("DataType")),
-        DataDefaultValue: componentInstance.editForm.getFieldValue("DataDefaultValue"),
-        unit: componentInstance.editForm.getFieldValue("DataUnit"),
-        DataFromName: componentInstance.editForm.getFieldValue("DataFrom"),
-        conversionExpression: componentInstance.editForm.getFieldValue("ConversionExpression"),
-        DataDescription: componentInstance.editForm.getFieldValue("description")
+        Name: state.editForm.getFieldValue("name"),
+        DataType: parseInt(state.editForm.getFieldValue("DataType")),
+        DataDefaultValue: state.editForm.getFieldValue("DataDefaultValue"),
+        unit: state.editForm.getFieldValue("DataUnit"),
+        DataFromName: state.editForm.getFieldValue("DataFrom"),
+        conversionExpression: state.editForm.getFieldValue("ConversionExpression"),
+        DataDescription: state.editForm.getFieldValue("description")
       };
-      componentInstance.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(componentInstance.editForm.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(componentInstance.editForm.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = componentInstance.editForm.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = componentInstance.editForm.getFieldValue("AlarmClearMessage")) : componentInstance.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.dataRecord = parseInt(componentInstance.editForm.getFieldValue("dataRecord")), nameRecord.recordInterval = componentInstance.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.editForm.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = componentInstance.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.editForm.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = componentInstance.editForm.getFieldValue("dataRecordChargeValue") ? componentInstance.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
+      state.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(state.editForm.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(state.editForm.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = state.editForm.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = state.editForm.getFieldValue("AlarmClearMessage")) : state.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.dataRecord = parseInt(state.editForm.getFieldValue("dataRecord")), nameRecord.recordInterval = state.editForm.getFieldValue("dataRecordTime") ? parseInt(state.editForm.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = state.editForm.getFieldValue("dataRecordType") ? parseInt(state.editForm.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = state.editForm.getFieldValue("dataRecordChargeValue") ? state.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
       var uuidRecord = {
-        uuid: componentInstance2.editUuid,
+        uuid: state.editUuid,
         Data: nameRecord
       };
       customDataApi.editCustomData(uuidRecord).then(function (response) {
-        componentInstance2.logging = false;
-        response.data.code == 0 ? (__message.success(componentInstance2.$t("dataModel.static.EditSuccess"), 2), componentInstance2.getModelList(), componentInstance2.editVisible = false) : response.data.code == 3001 ? __message.error(componentInstance2.$t("dataModel.modelNameRepeat"), 2) : __message.error(componentInstance2.$t("dataModel.static.EditFailed"), 2);
+        state.logging = false;
+        isSuccessCode(response.data.code) ? (message.success(state.$t("dataModel.static.EditSuccess"), 2), state.getModelList(), state.editVisible = false) : response.data.code == 3001 ? message.error(state.$t("dataModel.modelNameRepeat"), 2) : message.error(state.$t("dataModel.static.EditFailed"), 2);
       });
     }
   });
 }
 function addResponse(response) {
-  __state.logging = false;
-  response.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.getModelList(), __state.addVisible = false) : response.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  state.logging = false;
+  isSuccessCode(response.data.code) ? (message.success(state.$t("dataModel.modelAddSuccess"), 3), state.getModelList(), state.addVisible = false) : response.data.code == 3001 ? message.error(state.$t("dataModel.modelNameRepeat"), 3) : message.error(state.$t("dataModel.modelAddFailed"), 3);
 }
 function handleMenuClick(recordData) {
-  "delete" === recordData.key && __state.remove();
+  "delete" === recordData.key && state.remove();
 }
 function GoToEdit(recordItem) {
-  __state.editVisible = true;
-  __state.editUuid = recordItem.key;
-  var componentInstance = __state;
-  __message.loading(__state.$t("monitor.loading"), 0.2);
-  __state.alarmStatus = recordItem.tag.dataAlarm;
-  __state.recordStatus = recordItem.tag.dataRecord;
-  __state.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
+  state.editVisible = true;
+  state.editUuid = recordItem.key;
+  message.loading(state.$t("monitor.loading"), 0.2);
+  state.alarmStatus = recordItem.tag.dataAlarm;
+  state.recordStatus = recordItem.tag.dataRecord;
+  state.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
   setTimeout(function () {
-    componentInstance.textAreValue = recordItem.DataDescription;
-    componentInstance.editForm.setFieldsValue({
+    state.textAreValue = recordItem.DataDescription;
+    state.editForm.setFieldsValue({
       name: recordItem.Name,
       DataFrom: recordItem.tag.DataFromName,
       DataType: recordItem.DataType.toString(),
@@ -570,38 +569,38 @@ function GoToEdit(recordItem) {
       dataRecordTime: recordItem.tag.recordInterval,
       description: recordItem.tag.DataDescription
     });
-    recordItem.tag.dataAlarm == 1 ? componentInstance.editForm.setFieldsValue({
+    recordItem.tag.dataAlarm == 1 ? state.editForm.setFieldsValue({
       dataAlarm: recordItem.tag.dataAlarm.toString(),
       AlarmLevel: recordItem.tag.AlarmLevel.toString(),
       dataRecord: recordItem.tag.dataRecord.toString(),
       AlarmMessage: recordItem.tag.AlarmMessage,
       AlarmClearMessage: recordItem.tag.AlarmClearMessage
-    }) : recordItem.tag.dataRecord == 1 ? componentInstance.editForm.setFieldsValue({
+    }) : recordItem.tag.dataRecord == 1 ? state.editForm.setFieldsValue({
       dataAlarm: recordItem.tag.dataAlarm.toString(),
       dataRecord: recordItem.tag.dataRecord.toString(),
       dataRecordType: recordItem.tag.RecordType.toString(),
       dataRecordChargeValue: recordItem.tag.RecordDataCharge.toString(),
       dataRecordTime: recordItem.tag.recordInterval.toString()
-    }) : componentInstance.editForm.setFieldsValue({
+    }) : state.editForm.setFieldsValue({
       dataRecord: recordItem.tag.dataRecord.toString(),
       dataAlarm: recordItem.tag.dataAlarm.toString()
     });
   }, 500);
 }
 function onSelectData(recordInfo) {
-  __state.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
-  __state.DataFromInfo.IsDevice = recordInfo.IsDevice;
-  __state.DataFromInfo.DataUuid = recordInfo.uuid;
-  __state.DataFromInfo.DeviceType = recordInfo.DeviceType;
-  __state.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
-  -1 != recordInfo.DeviceType ? __state.form.setFieldsValue({
+  state.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
+  state.DataFromInfo.IsDevice = recordInfo.IsDevice;
+  state.DataFromInfo.DataUuid = recordInfo.uuid;
+  state.DataFromInfo.DeviceType = recordInfo.DeviceType;
+  state.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
+  -1 != recordInfo.DeviceType ? state.form.setFieldsValue({
     DataFrom: recordInfo.name
-  }) : __message.error(__state.$t("dataModel.CustomData.DataErrorTips"), 3);
+  }) : message.error(state.$t("dataModel.CustomData.DataErrorTips"), 3);
 }
 function ShowDeviceDataModel(fieldValue, fieldValue2) {
-  __state.$refs.deviceDataModel.showDataModal();
+  state.$refs.deviceDataModel.showDataModal();
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get DataRecordType() {return DataRecordType.value;},
@@ -667,8 +666,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   onSelectData: onSelectData,
   ShowDeviceDataModel: ShowDeviceDataModel
 };
-const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
@@ -678,7 +677,7 @@ DataRecordType.value = 0;
 DataFromInfo.value = {
   DeviceSN: "",
   IsDevice: false,
-  name: __state.$t("dataModel.custom.powerOnOff"),
+  name: state.$t("dataModel.custom.powerOnOff"),
   uuid: ""
 };
 searchText.value = "";
@@ -710,9 +709,9 @@ columns.value = [{
   onFilter: function (toLowerCaseValue?: DynamicValue, recordItem?) {
     return recordItem.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
   },
-  onFilterDropdownVisibleChange: function (itemValue?: DynamicValue) {
+  onFilterDropdownOpenChange: function (itemValue?: DynamicValue) {
     itemValue && setTimeout(function () {
-      __state.searchInput.focus();
+      state.searchInput.focus();
     }, 0);
   }
 }, {
@@ -756,16 +755,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: __state.$t("dataModel.static.DataTypeBool"),
+  name: state.$t("dataModel.static.DataTypeBool"),
   value: 2
 }, {
-  name: __state.$t("dataModel.static.DataTypeBit"),
+  name: state.$t("dataModel.static.DataTypeBit"),
   value: 3
 }, {
-  name: __state.$t("dataModel.static.DataTypeInt"),
+  name: state.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: __state.$t("dataModel.static.DataTypeDouble"),
+  name: state.$t("dataModel.static.DataTypeDouble"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -779,17 +778,17 @@ textAreValue.value = "";
 fieldValue.value = 1;
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "dataRecordType": '0' });
 (editForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "dataRecordType": '0' });
-__onMounted(function () {
+onMounted(function () {
 
 });
-__onActivated(function () {
-  __state._hasBeenActivated && (__state.dataSource = [], __state.getModelList());
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && (state.dataSource = [], state.getModelList());
+  state._hasBeenActivated = true;
 });
 (() => {
-  __state.getSupportDevice();
-  __state.dataSource = [];
-  __state.getModelList();
+  state.getSupportDevice();
+  state.dataSource = [];
+  state.getModelList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/DeviceCustomData.css"></style>

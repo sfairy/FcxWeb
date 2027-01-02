@@ -42,44 +42,44 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import * as bacnetApi from "@/api/services/BacnetApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "BacnetModelAdd" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const error = __ref(undefined);
-const COMList = __ref(undefined);
-const CertificatePrivateKey = __ref(undefined);
-const CertificatePath = __ref(undefined);
-const OPCUAConnectType = __ref(undefined);
-const SecurityModes = __ref(undefined);
-const SecurityPolicy = __ref(undefined);
-const Authentication = __ref(undefined);
-const configurationModel = __ref(undefined);
-const displayPageList = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const version = __ref(undefined);
-const fieldValue = __ref(undefined);
-const desc = __computed(function () {
-  return __state.$t("pageDesc");
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const error = ref(undefined);
+const COMList = ref(undefined);
+const CertificatePrivateKey = ref(undefined);
+const CertificatePath = ref(undefined);
+const OPCUAConnectType = ref(undefined);
+const SecurityModes = ref(undefined);
+const SecurityPolicy = ref(undefined);
+const Authentication = ref(undefined);
+const configurationModel = ref(undefined);
+const displayPageList = ref(undefined);
+const messageShowLoad = ref(undefined);
+const version = ref(undefined);
+const fieldValue = ref(undefined);
+const desc = computed(function () {
+  return state.$t("pageDesc");
 });
 function getConfigurationModel() {
-  __state.configurationModel = [];
-  var componentInstance = __state;
+  state.configurationModel = [];
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response?: DynamicValue) {
@@ -89,7 +89,7 @@ function getConfigurationModel() {
         resultRecord.name = response.data.list[numericValue].name;
         resultRecord.description = response.data.list[numericValue].description;
         resultRecord.uuid = response.data.list[numericValue].displayUid;
-        componentInstance.configurationModel.push(resultRecord);
+        state.configurationModel.push(resultRecord);
         resultRecord = {};
       }
     }
@@ -98,10 +98,9 @@ function getConfigurationModel() {
 function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
-    },
-    componentInstance = __state;
+    };
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
-    if (componentInstance.displayPageList = [], response.data.code == 0) {
+    if (state.displayPageList = [], isSuccessCode(response.data.code)) {
       var layerValue = response.data.layer;
       if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
         var resultRecord = {};
@@ -109,39 +108,37 @@ function GetDisplayPage(itemValue) {
         resultRecord.value = layerValue[numericValue].PageId;
         resultRecord.pageType = layerValue[numericValue].PageType;
         resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-        componentInstance.displayPageList.push(resultRecord);
+        state.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function onSubmit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  var componentInstance2 = __state;
-  __state.form.validateFields(function (fieldValue) {
+  state.form.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.messageShowLoad = true;
+      state.messageShowLoad = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstance.form.getFieldValue("name"),
-        dec: componentInstance.form.getFieldValue("dec"),
-        configUid: componentInstance.form.getFieldValue("configurationModel"),
-        PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
+        name: state.form.getFieldValue("name"),
+        dec: state.form.getFieldValue("dec"),
+        configUid: state.form.getFieldValue("configurationModel"),
+        PageUUID: state.form.getFieldValue("configurationPageUUID"),
         type: 500
       };
       bacnetApi.bacnetModelAdd(entityRecord).then(function (response) {
-        componentInstance2.messageShowLoad = false;
-        response.data.code == 2002 && (__message.success(componentInstance2.$t("dataModel.modelAddSuccess"), 3), componentInstance2.$router.push("/DeviceModel/BACnetModel"));
+        state.messageShowLoad = false;
+        response.data.code == 2002 && (message.success(state.$t("dataModel.modelAddSuccess"), 3), state.$router.push("/DeviceModel/BACnetModel"));
       }).catch(function () {
-        componentInstance2.messageShowLoad = false;
-        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
+        state.messageShowLoad = false;
+        message.error(state.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
 function onBlackCLK() {
-  __state.$router.push("/DeviceModel/BACnetModel");
+  state.$router.push("/DeviceModel/BACnetModel");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get COMList() {return COMList.value;},
@@ -175,8 +172,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   onSubmit: onSubmit,
   onBlackCLK: onBlackCLK
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 COMList.value = [];
@@ -191,10 +188,10 @@ displayPageList.value = [];
 messageShowLoad.value = false;
 version.value = 1;
 fieldValue.value = 1;
-__onMounted(function () {
-  __state.getConfigurationModel();
-  __nextTick(function () {
-    __state.form.setFieldsValue({
+onMounted(function () {
+  state.getConfigurationModel();
+  nextTick(function () {
+    state.form.setFieldsValue({
       gatherNumber: "30",
       opcuaConnectType: "1",
       SecurityPolicy: "1",
@@ -203,5 +200,5 @@ __onMounted(function () {
     });
   });
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/BacnetAdd.css"></style>

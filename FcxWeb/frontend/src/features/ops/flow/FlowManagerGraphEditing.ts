@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/ops/FlowManager.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { createIterator } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -24,100 +24,100 @@ import * as flowdevicepointpickerMod from "@/features/ops/flow/FlowDevicePointPi
 import * as flowgraphMod from "@/features/ops/flow/FlowGraph";
 import * as flowdslMod from "@/features/ops/flow/FlowDsl";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
+import { isSuccessCode } from "@/utils/response";
 
 export 
 type Value = ReturnType<typeof JSON.parse>;
 
 export function clearGraphSelection(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.clearGraphSelection.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.clearGraphSelection.apply(ctx, arguments as Value);
   
 }
 
 export function getGraphSelectedCell(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.getGraphSelectedCell.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.getGraphSelectedCell.apply(ctx, arguments as Value);
   
 }
 
 export function handleFlowKeydown(this: Value, event?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.handleFlowKeydown.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.handleFlowKeydown.apply(ctx, arguments as Value);
   
 }
 
 export function initGraph(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.initGraph.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.initGraph.apply(ctx, arguments as Value);
   
 }
 
 export function resizeGraph(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.resizeGraph.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.resizeGraph.apply(ctx, arguments as Value);
   
 }
 
 export function ports(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.ports.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.ports.apply(ctx, arguments as Value);
   
 }
 
 export function addCondition(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.addCondition.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.addCondition.apply(ctx, arguments as Value);
   
 }
 
 export function addInput(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.addInput.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.addInput.apply(ctx, arguments as Value);
   
 }
 
 export function addOutput(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.addOutput.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.addOutput.apply(ctx, arguments as Value);
   
 }
 
 export function loadDemo(this: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext,
-      handleAction: Value = function () {
-        componentInstance.graph.clearCells();
-        var addConditionValue: Value = componentInstance.addCondition(180, 180),
-          selectedValueResponse: Value = componentInstance.components.find(function (entryItem?: Value) {
+  const ctx: Value = this;
+      var handleAction: Value = function () {
+        ctx.graph.clearCells();
+        var addConditionValue: Value = ctx.addCondition(180, 180),
+          selectedValueResponse: Value = ctx.components.find(function (entryItem?: Value) {
             return "metadataTransform" === entryItem.type;
           }) || {},
-          selectedValueRequest: Value = componentInstance.components.find(function (entryItem?: Value) {
+          selectedValueRequest: Value = ctx.components.find(function (entryItem?: Value) {
             return "end" === entryItem.type;
           }) || {},
-          addNodeValue: Value = componentInstance.addNode("metadataTransform", componentInstance.componentLabel(selectedValueResponse) || "metadataTransform", {
+          addNodeValue: Value = ctx.addNode("metadataTransform", ctx.componentLabel(selectedValueResponse) || "metadataTransform", {
             mapping: {
               alarm: "\"temperature_high\""
             },
             isNew: false
           }, 450, 120, null, selectedValueResponse),
-          addNodeValue2: Value = componentInstance.addNode("end", componentInstance.$t("FlowManager.demoAlarmEnd"), {}, 720, 120, null, selectedValueRequest),
-          addNodeValue3: Value = componentInstance.addNode("end", componentInstance.$t("FlowManager.demoNormalEnd"), {}, 450, 300, null, selectedValueRequest);
-        componentInstance.addDemoEdge(addConditionValue, addNodeValue, "True");
-        componentInstance.addDemoEdge(addConditionValue, addNodeValue3, "False");
-        componentInstance.addDemoEdge(addNodeValue, addNodeValue2, "Success");
+          addNodeValue2: Value = ctx.addNode("end", ctx.$t("FlowManager.demoAlarmEnd"), {}, 720, 120, null, selectedValueRequest),
+          addNodeValue3: Value = ctx.addNode("end", ctx.$t("FlowManager.demoNormalEnd"), {}, 450, 300, null, selectedValueRequest);
+        ctx.addDemoEdge(addConditionValue, addNodeValue, "True");
+        ctx.addDemoEdge(addConditionValue, addNodeValue3, "False");
+        ctx.addDemoEdge(addNodeValue, addNodeValue2, "Success");
       };
-    if (!__viewContext.graph.getCells().length) return handleAction();
-    __confirm({
-      title: __viewContext.$t("FlowManager.demoConfirm"),
+    if (!ctx.graph.getCells().length) return handleAction();
+    confirm({
+      title: ctx.$t("FlowManager.demoConfirm"),
       onOk: handleAction
     });
   
 }
 
 export function addDemoEdge(this: Value, recordItem?: Value, recordItem2?: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    var addEdgeValue: Value = __viewContext.graph.addEdge({
+  const ctx: Value = this;
+    var addEdgeValue: Value = ctx.graph.addEdge({
       source: {
         cell: recordItem.id,
         port: "out"
@@ -138,64 +138,61 @@ export function addDemoEdge(this: Value, recordItem?: Value, recordItem2?: Value
         }
       }
     });
-    return __viewContext.updateEdgeLabel(addEdgeValue, fieldValue), addEdgeValue;
+    return ctx.updateEdgeLabel(addEdgeValue, fieldValue), addEdgeValue;
   
 }
 
 export function addCatalogNode(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext,
-      resultRecord: Value = {};
+  const ctx: Value = this;
+      var resultRecord: Value = {};
     return (recordItem.fields || []).forEach(function (entryItem?: Value) {
-      componentInstance.hasOfficialDefault(entryItem.defaultValue) && (resultRecord[entryItem.name] = componentInstance.cloneFieldValue(entryItem.defaultValue));
-    }), __viewContext.addNode(recordItem.type, __viewContext.componentLabel(recordItem), resultRecord, 220 + 80 * Math.random(), 160 + 100 * Math.random(), null, recordItem);
+      ctx.hasOfficialDefault(entryItem.defaultValue) && (resultRecord[entryItem.name] = ctx.cloneFieldValue(entryItem.defaultValue));
+    }), ctx.addNode(recordItem.type, ctx.componentLabel(recordItem), resultRecord, 220 + 80 * Math.random(), 160 + 100 * Math.random(), null, recordItem);
   
 }
 
 export function startComponentDrag(this: Value, recordItem?: Value, event?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (recordItem.unsafe) return event.preventDefault();
-    __viewContext.draggingComponent = recordItem;
+    ctx.draggingComponent = recordItem;
     event.dataTransfer.effectAllowed = "copy";
     event.dataTransfer.setData("text/plain", recordItem.type);
   
 }
 
 export function dropComponent(this: Value, event?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext,
-      getDataValue: Value = event.dataTransfer.getData("text/plain"),
-      selectedValueOption: Value = __viewContext.draggingComponent || __viewContext.components.find(function (entryItem?: Value) {
+  const ctx: Value = this;
+      var getDataValue: Value = event.dataTransfer.getData("text/plain"),
+      selectedValueOption: Value = ctx.draggingComponent || ctx.components.find(function (entryItem?: Value) {
         return entryItem.type === getDataValue;
       });
-    if (__viewContext.draggingComponent = null, selectedValueOption && !selectedValueOption.unsafe && __viewContext.graph) {
-      var clientToLocalValue: Value = __viewContext.graph.clientToLocal(event.clientX, event.clientY),
+    if (ctx.draggingComponent = null, selectedValueOption && !selectedValueOption.unsafe && ctx.graph) {
+      var clientToLocalValue: Value = ctx.graph.clientToLocal(event.clientX, event.clientY),
         resultRecord: Value = {};
       (selectedValueOption.fields || []).forEach(function (entryItemEntry?: Value) {
-        componentInstance.hasOfficialDefault(entryItemEntry.defaultValue) && (resultRecord[entryItemEntry.name] = componentInstance.cloneFieldValue(entryItemEntry.defaultValue));
+        ctx.hasOfficialDefault(entryItemEntry.defaultValue) && (resultRecord[entryItemEntry.name] = ctx.cloneFieldValue(entryItemEntry.defaultValue));
       });
-      __viewContext.addNode(selectedValueOption.type, __viewContext.componentLabel(selectedValueOption), resultRecord, clientToLocalValue.x - 85, clientToLocalValue.y - 27, null, selectedValueOption);
+      ctx.addNode(selectedValueOption.type, ctx.componentLabel(selectedValueOption), resultRecord, clientToLocalValue.x - 85, clientToLocalValue.y - 27, null, selectedValueOption);
     }
   
 }
 
 export function addNode(this: Value, fieldValue?: Value, fieldValue2?: Value, fieldValue3?: Value, fieldValue4?: Value, fieldValue5?: Value, fieldValue6?: Value, relationTypesValue?: Value, fieldValue7?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.addNode.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.addNode.apply(ctx, arguments as Value);
   
 }
 
 export function selectNode(this: Value, getDataValue?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    __viewContext.selectedNode = getDataValue;
-    __viewContext.selectedEdge = null;
+  const ctx: Value = this;
+ctx.selectedNode = getDataValue;
+    ctx.selectedEdge = null;
     var getDataValue2: Value = getDataValue.getData(),
       computedValue: Value = mergeRecords({}, getDataValue2.configuration || {});
     (getDataValue2.fields || []).forEach(function (entryItemValue?: Value) {
-      !Object.prototype.hasOwnProperty.call(computedValue, entryItemValue.name) && componentInstance.hasOfficialDefault(entryItemValue.defaultValue) && (computedValue[entryItemValue.name] = componentInstance.cloneFieldValue(entryItemValue.defaultValue));
+      !Object.prototype.hasOwnProperty.call(computedValue, entryItemValue.name) && ctx.hasOfficialDefault(entryItemValue.defaultValue) && (computedValue[entryItemValue.name] = ctx.cloneFieldValue(entryItemValue.defaultValue));
     });
-    __viewContext.nodeForm = {
+    ctx.nodeForm = {
       type: getDataValue2.type,
       name: getDataValue2.name,
       configuration: computedValue,
@@ -212,62 +209,61 @@ export function selectNode(this: Value, getDataValue?: Value) {
       routers: JSON.parse(JSON.stringify(getDataValue2.routers || [])),
       additionalInfo: JSON.parse(JSON.stringify(getDataValue2.additionalInfo || {}))
     };
-    __viewContext.syncProviderModelOptions(computedValue.provider);
+    ctx.syncProviderModelOptions(computedValue.provider);
     JSON.stringify(computedValue) !== JSON.stringify(getDataValue2.configuration || {}) && getDataValue.setData(mergeRecords(mergeRecords({}, getDataValue2), {}, {
       configuration: computedValue
     }));
-    __viewContext.propertiesVisible = true;
-    __nextTick(function () {
-      return componentInstance.updateNodeActionPosition();
+    ctx.propertiesVisible = true;
+    nextTick(function () {
+      return ctx.updateNodeActionPosition();
     });
   
 }
 
 export function updateNodeActionPosition(this: Value) {
-  const __viewContext: Value = this;
-    if (__viewContext.graph && __viewContext.selectedNode && __viewContext.$refs.designer) {
-      var localToClientValue: Value = __viewContext.graph.localToClient(__viewContext.selectedNode.getBBox()),
-        getBoundingClientRectValue: Value = __viewContext.$refs.designer.getBoundingClientRect(),
+  const ctx: Value = this;
+    if (ctx.graph && ctx.selectedNode && ctx.$refs.designer) {
+      var localToClientValue: Value = ctx.graph.localToClient(ctx.selectedNode.getBBox()),
+        getBoundingClientRectValue: Value = ctx.$refs.designer.getBoundingClientRect(),
         computedValue: Value = localToClientValue.y - getBoundingClientRectValue.top >= 52;
-      __viewContext.nodeActionStyle = {
+      ctx.nodeActionStyle = {
         "--node-action-visibility": "visible",
         "--node-action-left": "".concat(localToClientValue.x - getBoundingClientRectValue.left + localToClientValue.width / 2, "px"),
         "--node-action-top": "".concat(computedValue ? localToClientValue.y - getBoundingClientRectValue.top - 8 : localToClientValue.y - getBoundingClientRectValue.top + localToClientValue.height + 8, "px"),
         "--node-action-transform": computedValue ? "translate(-50%, -100%)" : "translate(-50%, 0)"
       };
-    } else __viewContext.nodeActionStyle = {
+    } else ctx.nodeActionStyle = {
       "--node-action-visibility": "hidden"
     };
   
 }
 
 export function editSelectedNode(this: Value) {
-  const __viewContext: Value = this;
-    __viewContext.selectedNode && (__viewContext.propertiesVisible = true, __viewContext.selectNode(__viewContext.selectedNode), __viewContext.resizeGraph());
+  const ctx: Value = this;
+    ctx.selectedNode && (ctx.propertiesVisible = true, ctx.selectNode(ctx.selectedNode), ctx.resizeGraph());
   
 }
 
 export function runSelectedNode(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstance.current && componentInstance.selectedNode && !componentInstance.selectedNodeIsEndpoint && !componentInstance.nodeExecuting) {
+            if (ctx.current && ctx.selectedNode && !ctx.selectedNodeIsEndpoint && !ctx.nodeExecuting) {
               loopCursor.next = 2;
               break;
             }
             return loopCursor.abrupt("return");
           case 2:
-            if (componentInstance.validateRequiredFields()) {
+            if (ctx.validateRequiredFields()) {
               loopCursor.next = 4;
               break;
             }
             return loopCursor.abrupt("return");
           case 4:
-            return componentInstance.nodeExecuting = true, componentInstance.nodeExecutionMode = fieldValue ? "only" : "from", loopCursor.prev = 6, loopCursor.next = 9, componentInstance.realtimeDebugRequest("node");
+            return ctx.nodeExecuting = true, ctx.nodeExecutionMode = fieldValue ? "only" : "from", loopCursor.prev = 6, loopCursor.next = 9, ctx.realtimeDebugRequest("node");
           case 9:
             if (fieldValue = loopCursor.sent) {
               loopCursor.next = 12;
@@ -276,20 +272,20 @@ export function runSelectedNode(this: Value, fieldValue?: Value) {
             return loopCursor.abrupt("return");
           case 12:
             return fieldValue2 = mergeRecords(mergeRecords({}, fieldValue), {}, {
-              startNodeId: componentInstance.selectedNode.id,
+              startNodeId: ctx.selectedNode.id,
               onlyNode: fieldValue
-            }), loopCursor.next = 15, flowApi.flowTrigger(componentInstance.current.FlowUuid || "", fieldValue2, componentInstance.buildDSL());
+            }), loopCursor.next = 15, flowApi.flowTrigger(ctx.current.FlowUuid || "", fieldValue2, ctx.buildDSL());
           case 15:
-            (fieldValue3 = loopCursor.sent).data.code === 0 ? __message.success(componentInstance.$t(fieldValue ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : __message.error(fieldValue3.data.msg || componentInstance.$t("FlowManager.nodeRunFailed"));
+            isSuccessCode((fieldValue3 = loopCursor.sent).data.code) ? message.success(ctx.$t(fieldValue ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : message.error(fieldValue3.data.msg || ctx.$t("FlowManager.nodeRunFailed"));
             loopCursor.next = 23;
             break;
           case 19:
             loopCursor.prev = 19;
             loopCursor.t0 = loopCursor.catch(6);
             fieldValue4 = loopCursor.t0.response && loopCursor.t0.response.data;
-            __message.error(fieldValue4 && fieldValue4.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.nodeRunFailed"));
+            message.error(fieldValue4 && fieldValue4.msg || loopCursor.t0.message || ctx.$t("FlowManager.nodeRunFailed"));
           case 23:
-            return loopCursor.prev = 23, componentInstance.nodeExecuting = false, componentInstance.nodeExecutionMode = "", loopCursor.finish(23);
+            return loopCursor.prev = 23, ctx.nodeExecuting = false, ctx.nodeExecutionMode = "", loopCursor.finish(23);
           case 27:
           case "end":
             return loopCursor.stop();
@@ -300,9 +296,9 @@ export function runSelectedNode(this: Value, fieldValue?: Value) {
 }
 
 export function applyNodeForm(this: Value) {
-  const __viewContext: Value = this;
-    if (__viewContext.selectedNode) {
-      var nodeFormValue: Value = __viewContext.nodeForm,
+  const ctx: Value = this;
+    if (ctx.selectedNode) {
+      var nodeFormValue: Value = ctx.nodeForm,
         typeValue: Value = nodeFormValue.type,
         nameValue: Value = nodeFormValue.name,
         configurationValue: Value = nodeFormValue.configuration,
@@ -317,10 +313,10 @@ export function applyNodeForm(this: Value) {
         relationTypeDynamicsValue: Value = nodeFormValue.relationTypeDynamics,
         relationTypeAllowCreateValue: Value = nodeFormValue.relationTypeAllowCreate,
         relationTypeLabelsValue: Value = nodeFormValue.relationTypeLabels,
-        getDataValue: Value = __viewContext.selectedNode.getData(),
-        resolveNodeRelationTypesValue: Value = __viewContext.resolveNodeRelationTypes(typeValue, configurationValue, __viewContext.nodeForm.relationTypes || getDataValue.relationTypes, relationTypeDynamicsValue);
-      __viewContext.nodeForm.relationTypes = resolveNodeRelationTypesValue;
-      __viewContext.selectedNode.setData(mergeRecords(mergeRecords({}, getDataValue), {}, {
+        getDataValue: Value = ctx.selectedNode.getData(),
+        resolveNodeRelationTypesValue: Value = ctx.resolveNodeRelationTypes(typeValue, configurationValue, ctx.nodeForm.relationTypes || getDataValue.relationTypes, relationTypeDynamicsValue);
+      ctx.nodeForm.relationTypes = resolveNodeRelationTypesValue;
+      ctx.selectedNode.setData(mergeRecords(mergeRecords({}, getDataValue), {}, {
         type: typeValue,
         name: nameValue,
         configuration: configurationValue,
@@ -337,13 +333,13 @@ export function applyNodeForm(this: Value) {
         relationTypeAllowCreate: relationTypeAllowCreateValue,
         relationTypeLabels: relationTypeLabelsValue
       }));
-      __viewContext.selectedNode.attr("label/text", nameValue);
+      ctx.selectedNode.attr("label/text", nameValue);
     }
   
 }
 
 export function resolveNodeRelationTypes(this: Value, fieldValue?: Value, casesValue?: Value, fieldValue2?: Value, fieldValue3?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var derivedList: Value = (Array.isArray(fieldValue2) ? fieldValue2 : []).map(function (entryItemResult?: Value) {
       return "object" === typeOfValue(entryItemResult) ? entryItemResult.value : entryItemResult;
     }).filter(Boolean);
@@ -356,100 +352,100 @@ export function resolveNodeRelationTypes(this: Value, fieldValue?: Value, casesV
 }
 
 export function isMultiDataPointType(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/historyData", "fcxweb/historyAlarm", "fcxweb/staleDetector", "fcxweb/historyStats"].includes(fieldValue);
   
 }
 
 export function dataPointName(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return fieldValue && __viewContext.$te && __viewContext.$te(fieldValue) ? __viewContext.$t(fieldValue) : fieldValue || "";
+  const ctx: Value = this;
+    return fieldValue && ctx.$te && ctx.$te(fieldValue) ? ctx.$t(fieldValue) : fieldValue || "";
   
 }
 
 export function normalizeDataPointConfiguration(this: Value, fieldValue?: Value, fieldValue2?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var computedValue: Value = mergeRecords({}, fieldValue2 || {});
-    if (!__viewContext.isMultiDataPointType(fieldValue)) return computedValue;
+    if (!ctx.isMultiDataPointType(fieldValue)) return computedValue;
     var selectedValueState: Value = Array.isArray(computedValue.dataUuids) ? computedValue.dataUuids : computedValue.dataUuid ? [computedValue.dataUuid] : [];
     return computedValue.dataUuids = toArray(new Set(selectedValueState.filter(Boolean))), delete computedValue.dataUuid, computedValue;
   
 }
 
 export function openDevicePointSelector(this: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.openDevicePointSelector.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.openDevicePointSelector.apply(ctx, arguments as Value);
   
 }
 
 export function loadOutputDeviceTree(this: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.loadOutputDeviceTree.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.loadOutputDeviceTree.apply(ctx, arguments as Value);
   
 }
 
 export function prepareOutputDeviceTree(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.prepareOutputDeviceTree.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.prepareOutputDeviceTree.apply(ctx, arguments as Value);
   
 }
 
 export function findOutputDevice(this: Value, fieldValue?: Value, fieldValue2?: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.findOutputDevice.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.findOutputDevice.apply(ctx, arguments as Value);
   
 }
 
 export function selectOutputDevice(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.selectOutputDevice.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.selectOutputDevice.apply(ctx, arguments as Value);
   
 }
 
 export function loadOutputDataPoints(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.loadOutputDataPoints.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.loadOutputDataPoints.apply(ctx, arguments as Value);
   
 }
 
 export function selectOutputPoint(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.selectOutputPoint.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.selectOutputPoint.apply(ctx, arguments as Value);
   
 }
 
 export function confirmDevicePoint(this: Value) {
-  const __viewContext: Value = this;
-    return flowdevicepointpickerMod.confirmDevicePoint.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdevicepointpickerMod.confirmDevicePoint.apply(ctx, arguments as Value);
   
 }
 
 export function updateEdgeLabel(this: Value, getSourceCellIdValue: Value, fieldValueTask?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.updateEdgeLabel.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.updateEdgeLabel.apply(ctx, arguments as Value);
   
 }
 
 export function ensureEndpointEdgeRouter(this: Value, getSourceCellIdValue?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.ensureEndpointEdgeRouter.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.ensureEndpointEdgeRouter.apply(ctx, arguments as Value);
   
 }
 
 export function endpointPathTargets(this: Value, fieldValueFrame?: Value, fieldValueTab?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.endpointPathTargets.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.endpointPathTargets.apply(ctx, arguments as Value);
   
 }
 
 export function setEdgeRelation(this: Value, fieldValueEntry?: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.setEdgeRelation.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.setEdgeRelation.apply(ctx, arguments as Value);
   
 }
 
 export function deleteSelectedEdge(this: Value) {
-  const __viewContext: Value = this;
-    return flowgraphMod.deleteSelectedEdge.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowgraphMod.deleteSelectedEdge.apply(ctx, arguments as Value);
   
 }

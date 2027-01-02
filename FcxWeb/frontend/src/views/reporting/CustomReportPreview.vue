@@ -281,13 +281,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
@@ -305,77 +305,76 @@ const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
 const ReportQueryControls = ReportQueryControlsComponent;
 const CustomReportExternalControls = CustomReportExternalControlsComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __ref_univerPreviewContainer = __ref(null);
-const __ref_univerPreviewOverlay = __ref(null);
-const report = __ref(undefined);
-const schema = __ref(undefined);
-const fieldCatalog = __ref(undefined);
-const rawRows = __ref(undefined);
-const tableRows = __ref(undefined);
-const dataset = __ref(undefined);
-const loading = __ref(undefined);
-const exporting = __ref(undefined);
-const runtimeEditing = __ref(undefined);
-const savingLayout = __ref(undefined);
-const refreshTimer = __ref(undefined);
-const univerPreviewEditor = __ref(undefined);
-const univerReady = __ref(undefined);
-const previewGeneration = __ref(undefined);
-const reportLoaded = __ref(undefined);
-const reportLoadingPromise = __ref(undefined);
-const reportLoadGeneration = __ref(undefined);
-const dataGeneration = __ref(undefined);
-const viewActive = __ref(undefined);
-const loadedReportKey = __ref(undefined);
-const dataLoaded = __ref(undefined);
-const queryError = __ref(undefined);
-const queryTruncated = __ref(undefined);
-const sourceRows = __ref(undefined);
-const resultSignature = __ref(undefined);
-const runtimeWorkbook = __ref(undefined);
-const runtimeLayoutSnapshot = __ref(undefined);
-const runtimeLayoutBaseline = __ref(undefined);
-const showQueryModal = __ref(undefined);
-const queryDialogSnapshot = __ref(undefined);
-const query = __ref(undefined);
-const parameters = __ref(undefined);
-const queryDirty = __computed(function() {
-return __state.dataLoaded && __state.resultSignature !== JSON.stringify([__state.query, __state.parameters]);
+const __vuex = createPiniaCompat();
+const __ref_univerPreviewContainer = ref(null);
+const __ref_univerPreviewOverlay = ref(null);
+const report = ref(undefined);
+const schema = ref(undefined);
+const fieldCatalog = ref(undefined);
+const rawRows = ref(undefined);
+const tableRows = ref(undefined);
+const dataset = ref(undefined);
+const loading = ref(undefined);
+const exporting = ref(undefined);
+const runtimeEditing = ref(undefined);
+const savingLayout = ref(undefined);
+const refreshTimer = ref(undefined);
+const univerPreviewEditor = ref(undefined);
+const univerReady = ref(undefined);
+const previewGeneration = ref(undefined);
+const reportLoaded = ref(undefined);
+const reportLoadingPromise = ref(undefined);
+const reportLoadGeneration = ref(undefined);
+const dataGeneration = ref(undefined);
+const viewActive = ref(undefined);
+const loadedReportKey = ref(undefined);
+const dataLoaded = ref(undefined);
+const queryError = ref(undefined);
+const queryTruncated = ref(undefined);
+const sourceRows = ref(undefined);
+const resultSignature = ref(undefined);
+const runtimeWorkbook = ref(undefined);
+const runtimeLayoutSnapshot = ref(undefined);
+const runtimeLayoutBaseline = ref(undefined);
+const showQueryModal = ref(undefined);
+const queryDialogSnapshot = ref(undefined);
+const query = ref(undefined);
+const parameters = ref(undefined);
+const queryDirty = computed(function() {
+return state.dataLoaded && state.resultSignature !== JSON.stringify([state.query, state.parameters]);
 });
-const canOutput = __computed(function() {
-return __state.dataLoaded && !__state.loading && !__state.queryError && !__state.queryDirty && !__state.exporting;
+const canOutput = computed(function() {
+return state.dataLoaded && !state.loading && !state.queryError && !state.queryDirty && !state.exporting;
 });
-const queryStatus = __computed(function() {
-if (__state.loading) return __state.$t("customReport.previewQuerying");
-if (__state.queryError) return __state.$t("customReport.previewQueryFailed");
-if (!__state.dataLoaded) return __state.$t("customReport.previewNotQueried");
-var selectedValue = __state.queryTruncated ? __state.$t("customReport.previewLoadedPartial") : __state.$t("customReport.previewLoadedComplete"),
-  derivedList = "".concat(selectedValue, "：").concat(__state.tableRows.length, " ").concat(__state.$t("customReport.previewRows"));
-return __state.sourceRows > __state.tableRows.length && (derivedList += "，".concat(__state.$t("customReport.previewFromSource"), " ").concat(__state.sourceRows, " ").concat(__state.$t("customReport.previewRecords"))), derivedList;
+const queryStatus = computed(function() {
+if (state.loading) return state.$t("customReport.previewQuerying");
+if (state.queryError) return state.$t("customReport.previewQueryFailed");
+if (!state.dataLoaded) return state.$t("customReport.previewNotQueried");
+var selectedValue = state.queryTruncated ? state.$t("customReport.previewLoadedPartial") : state.$t("customReport.previewLoadedComplete"),
+  derivedList = "".concat(selectedValue, "：").concat(state.tableRows.length, " ").concat(state.$t("customReport.previewRows"));
+return state.sourceRows > state.tableRows.length && (derivedList += "，".concat(state.$t("customReport.previewFromSource"), " ").concat(state.sourceRows, " ").concat(state.$t("customReport.previewRecords"))), derivedList;
 });
-const numericFields = __computed(function() {
-return __state.fields.filter(function (entryItem) {
+const numericFields = computed(function() {
+return state.fields.filter(function (entryItem) {
   return ["number", "numeric", "integer", "float"].includes(String(entryItem.type).toLowerCase());
 });
 });
-const parameterDefinitions = __computed(function() {
-var componentInstance = __state,
-  selectedValue = __state.schema.parameters || __state.schema.parameterDefinitions || [];
+const parameterDefinitions = computed(function() {
+  var selectedValue = state.schema.parameters || state.schema.parameterDefinitions || [];
 return Array.isArray(selectedValue) ? selectedValue.filter(function (entryItem) {
   return entryItem && entryItem.name;
 }).map(function (entryItem) {
   return mergeRecords(mergeRecords({}, entryItem), {}, {
-    options: componentInstance.normaliseParameterOptions(entryItem.options)
+    options: state.normaliseParameterOptions(entryItem.options)
   });
 }) : selectedValue && "object" === typeOfValue(selectedValue) ? Object.keys(selectedValue).map(function (entryItem) {
   var item9Value = selectedValue[entryItem];
   return item9Value && "object" === typeOfValue(item9Value) && !Array.isArray(item9Value) ? mergeRecords(mergeRecords({}, item9Value), {}, {
     name: entryItem,
-    options: componentInstance.normaliseParameterOptions(item9Value.options)
+    options: state.normaliseParameterOptions(item9Value.options)
   }) : {
     name: entryItem,
     label: entryItem,
@@ -384,57 +383,57 @@ return Array.isArray(selectedValue) ? selectedValue.filter(function (entryItem) 
   };
 }) : [];
 });
-const fields = __computed(function() {
-return Array.isArray(__state.schema.datasetFields) ? __state.schema.datasetFields : __state.fieldCatalog.length ? __state.fieldCatalog : __state.schema.bindings && __state.schema.bindings.fields || [];
+const fields = computed(function() {
+return Array.isArray(state.schema.datasetFields) ? state.schema.datasetFields : state.fieldCatalog.length ? state.fieldCatalog : state.schema.bindings && state.schema.bindings.fields || [];
 });
-const isBandSchema = __computed(function() {
-return Number(__state.schema.version) >= 2 && !(!__state.schema.bands || !__state.schema.bands.detail);
+const isBandSchema = computed(function() {
+return Number(state.schema.version) >= 2 && !(!state.schema.bands || !state.schema.bands.detail);
 });
-const isUniverSchema = __computed(function() {
-return "univer" === __state.schema.editor && !!__state.schema.workbook;
+const isUniverSchema = computed(function() {
+return "univer" === state.schema.editor && !!state.schema.workbook;
 });
-const publishedMode = __computed(function() {
-return "published" === __state.$route.query.mode;
+const publishedMode = computed(function() {
+return "published" === state.$route.query.mode;
 });
-const layoutDirty = __computed(function() {
-if (!__state.runtimeLayoutSnapshot || !__state.runtimeLayoutBaseline) return false;
+const layoutDirty = computed(function() {
+if (!state.runtimeLayoutSnapshot || !state.runtimeLayoutBaseline) return false;
 try {
-  return JSON.stringify(__state.runtimeLayoutSnapshot) !== __state.runtimeLayoutBaseline;
+  return JSON.stringify(state.runtimeLayoutSnapshot) !== state.runtimeLayoutBaseline;
 } catch (fieldValue) {
   return true;
 }
 });
-const isExternalDataset = __computed(function() {
-return String(__state.dataset || "").startsWith("external:");
+const isExternalDataset = computed(function() {
+return String(state.dataset || "").startsWith("external:");
 });
-const header = __computed(function() {
+const header = computed(function() {
 return mergeRecords(mergeRecords({}, {
   title: "",
   subtitle: ""
-}), __state.schema.bands && __state.schema.bands.pageHeader || {});
+}), state.schema.bands && state.schema.bands.pageHeader || {});
 });
-const footer = __computed(function() {
+const footer = computed(function() {
 return mergeRecords(mergeRecords({}, {
   text: ""
-}), __state.schema.bands && __state.schema.bands.pageFooter || {});
+}), state.schema.bands && state.schema.bands.pageFooter || {});
 });
-const detailColumns = __computed(function() {
-return __state.isBandSchema && ((__state.schema.bands || {}).detail || {}).columns || [];
+const detailColumns = computed(function() {
+return state.isBandSchema && ((state.schema.bands || {}).detail || {}).columns || [];
 });
-const staticCells = __computed(function() {
-return (__state.schema.cells || []).filter(function (entryItem) {
+const staticCells = computed(function() {
+return (state.schema.cells || []).filter(function (entryItem) {
   return "field" !== entryItem.type;
 });
 });
-const sheetStyle = __computed(function() {
-var selectedValue = __state.schema.page || {};
+const sheetStyle = computed(function() {
+var selectedValue = state.schema.page || {};
 return {
   "--report-grid-cols": "repeat(".concat(selectedValue.columns || 12, ", ").concat(selectedValue.colWidth || 120, "px)"),
   "--report-grid-rows": "repeat(".concat(selectedValue.rows || 22, ", ").concat(selectedValue.rowHeight || 28, "px)")
 };
 });
-const legacyColumns = __computed(function() {
-return (__state.schema.cells || []).filter(function (entryItem) {
+const legacyColumns = computed(function() {
+return (state.schema.cells || []).filter(function (entryItem) {
   return "field" === entryItem.type && entryItem.field;
 }).sort(function (leftItem?: DynamicValue, leftItem2?) {
   return leftItem.col - leftItem2.col;
@@ -446,54 +445,53 @@ return (__state.schema.cells || []).filter(function (entryItem) {
   };
 });
 });
-const univerPreview = __computed(function() {
-return __state.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(__state.runtimeSchema(), __state.tableRows) : {
+const univerPreview = computed(function() {
+return state.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(state.runtimeSchema(), state.tableRows) : {
   rows: [],
   columnCount: 0
 };
 });
-const exportMatrix = __computed(function() {
-var componentInstance = __state;
-return __state.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(__state.runtimeSchema(), __state.tableRows) : __state.isBandSchema ? [[__state.header.title || __state.report.name || ""], __state.detailColumns.map(function (entryItem) {
+const exportMatrix = computed(function() {
+return state.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(state.runtimeSchema(), state.tableRows) : state.isBandSchema ? [[state.header.title || state.report.name || ""], state.detailColumns.map(function (entryItem) {
   return entryItem.label || entryItem.field;
-})].concat(toArray(__state.tableRows.map(function (entryItem) {
-  return componentInstance.detailColumns.map(function (entryItem) {
+})].concat(toArray(state.tableRows.map(function (entryItem) {
+  return state.detailColumns.map(function (entryItem) {
     return entryItem[entryItem.field];
   });
-}))) : [[__state.report.name || ""], __state.legacyColumns.map(function (entryItem) {
+}))) : [[state.report.name || ""], state.legacyColumns.map(function (entryItem) {
   return entryItem.title;
-})].concat(toArray(__state.tableRows.map(function (entryItem) {
-  return componentInstance.legacyColumns.map(function (entryItem) {
+})].concat(toArray(state.tableRows.map(function (entryItem) {
+  return state.legacyColumns.map(function (entryItem) {
     return entryItem[entryItem.dataIndex];
   });
 })));
 });
 function loadReport() {
-return reportRuntimeQuery.loadReport.apply(__state, arguments as DynamicValue);
+return reportRuntimeQuery.loadReport.apply(state, arguments as DynamicValue);
 }
 function normaliseParameterOptions(mapValue) {
-return reportqueryMod.normaliseParameterOptions.apply(__state, arguments as DynamicValue);
+return reportqueryMod.normaliseParameterOptions.apply(state, arguments as DynamicValue);
 }
 function initialiseParameters() {
-return reportqueryMod.initialiseParameters.apply(__state, arguments as DynamicValue);
+return reportqueryMod.initialiseParameters.apply(state, arguments as DynamicValue);
 }
 function parameterizedQuery() {
-return reportqueryMod.parameterizedQuery.apply(__state, arguments as DynamicValue);
+return reportqueryMod.parameterizedQuery.apply(state, arguments as DynamicValue);
 }
 function openQueryDialog() {
-return reportqueryMod.openQueryDialog.apply(__state, arguments as DynamicValue);
+return reportqueryMod.openQueryDialog.apply(state, arguments as DynamicValue);
 }
 function cancelQueryDialog() {
-return reportqueryMod.cancelQueryDialog.apply(__state, arguments as DynamicValue);
+return reportqueryMod.cancelQueryDialog.apply(state, arguments as DynamicValue);
 }
 function applyQueryDialog() {
-return reportqueryMod.applyQueryDialog.apply(__state, arguments as DynamicValue);
+return reportqueryMod.applyQueryDialog.apply(state, arguments as DynamicValue);
 }
 function destroyUniverPreview() {
-return reportRuntimePreview.destroyUniverPreview.apply(__state, arguments as DynamicValue);
+return reportRuntimePreview.destroyUniverPreview.apply(state, arguments as DynamicValue);
 }
 function mountUniverPreview() {
-return reportRuntimePreview.mountUniverPreview.apply(__state, arguments as DynamicValue);
+return reportRuntimePreview.mountUniverPreview.apply(state, arguments as DynamicValue);
 }
 function cellStyle(colValue) {
 return {
@@ -507,22 +505,21 @@ return {
 };
 }
 function renderCell(recordItem) {
-return "formula" === recordItem.type ? __state.evaluate(recordItem.expression) : recordItem.text || "";
+return "formula" === recordItem.type ? state.evaluate(recordItem.expression) : recordItem.text || "";
 }
 function evaluate(fieldValue) {
-var componentInstance = __state;
-return fieldValue ? formulaParser.evaluateFormulaExpression(fieldValue, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(__state.tableRows, Number(__state.schema.bindings && __state.schema.bindings.detailRow) || 2, {
-  identityFields: [(__state.schema.datasetOptions || {}).externalDataColumn]
+return fieldValue ? formulaParser.evaluateFormulaExpression(fieldValue, mergeRecords(mergeRecords({}, formulaParser.createFieldDisplayResolver(state.tableRows, Number(state.schema.bindings && state.schema.bindings.detailRow) || 2, {
+  identityFields: [(state.schema.datasetOptions || {}).externalDataColumn]
 })), {}, {
   getName: function (fieldValue) {
     var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(fieldValue || ""));
     if (execValue) {
-      var findValue = Object.keys(componentInstance.parameters || {}).find(function (entryItem) {
+      var findValue = Object.keys(state.parameters || {}).find(function (entryItem) {
         return entryItem.toLowerCase() === ((execValue as RegExpExecArray)[1] || "").toLowerCase();
       });
-      return void 0 === findValue ? "#NAME?" : componentInstance.parameters[findValue];
+      return void 0 === findValue ? "#NAME?" : state.parameters[findValue];
     }
-    return componentInstance.tableRows.map(function (entryItem) {
+    return state.tableRows.map(function (entryItem) {
       return entryItem[fieldValue];
     }).filter(function (entryItem) {
       return null != entryItem && "" !== entryItem;
@@ -534,53 +531,53 @@ function formatValue(toLocaleStringValue) {
 return null == toLocaleStringValue || "" === toLocaleStringValue ? "-" : "object" === typeOfValue(toLocaleStringValue) ? toLocaleStringValue instanceof Date ? toLocaleStringValue.toLocaleString() : JSON.stringify(toLocaleStringValue) : String(toLocaleStringValue);
 }
 function toggleRuntimeEditing() {
-return reportRuntimePreview.toggleRuntimeEditing.apply(__state, arguments as DynamicValue);
+return reportRuntimePreview.toggleRuntimeEditing.apply(state, arguments as DynamicValue);
 }
 function captureRuntimeLayout() {
-return reportRuntimePreview.captureRuntimeLayout.apply(__state, arguments as DynamicValue);
+return reportRuntimePreview.captureRuntimeLayout.apply(state, arguments as DynamicValue);
 }
 function saveRuntimeLayout() {
-return reportRuntimePreview.saveRuntimeLayout.apply(__state, arguments as DynamicValue);
+return reportRuntimePreview.saveRuntimeLayout.apply(state, arguments as DynamicValue);
 }
 function handleExportMenu(recordData) {
-return reportexportMod.handleExportMenu.apply(__state, arguments as DynamicValue);
+return reportexportMod.handleExportMenu.apply(state, arguments as DynamicValue);
 }
 function runtimeSchema() {
-if (!__state.isUniverSchema) return mergeRecords(mergeRecords({}, __state.schema), {}, {
-  parameterValues: mergeRecords({}, __state.parameters)
+if (!state.isUniverSchema) return mergeRecords(mergeRecords({}, state.schema), {}, {
+  parameterValues: mergeRecords({}, state.parameters)
 });
-var selectedValue = __state.univerPreviewEditor && "function" == typeof __state.univerPreviewEditor.getWorkbook ? __state.univerPreviewEditor.getWorkbook() : null,
-  selectedValue2 = selectedValue && "function" == typeof selectedValue.save ? selectedValue.save() : __state.runtimeWorkbook;
-return selectedValue2 ? mergeRecords(mergeRecords({}, __state.schema), {}, {
-  parameterValues: mergeRecords({}, __state.parameters),
+var selectedValue = state.univerPreviewEditor && "function" == typeof state.univerPreviewEditor.getWorkbook ? state.univerPreviewEditor.getWorkbook() : null,
+  selectedValue2 = selectedValue && "function" == typeof selectedValue.save ? selectedValue.save() : state.runtimeWorkbook;
+return selectedValue2 ? mergeRecords(mergeRecords({}, state.schema), {}, {
+  parameterValues: mergeRecords({}, state.parameters),
   workbook: selectedValue2,
   previewExpanded: true
-}) : mergeRecords(mergeRecords({}, __state.schema), {}, {
-  parameterValues: mergeRecords({}, __state.parameters)
+}) : mergeRecords(mergeRecords({}, state.schema), {}, {
+  parameterValues: mergeRecords({}, state.parameters)
 });
 }
 function loadData() {
-return reportRuntimeQuery.loadData.apply(__state, arguments as DynamicValue);
+return reportRuntimeQuery.loadData.apply(state, arguments as DynamicValue);
 }
 function scheduleRefresh() {
-return reportRuntimeQuery.scheduleRefresh.apply(__state, arguments as DynamicValue);
+return reportRuntimeQuery.scheduleRefresh.apply(state, arguments as DynamicValue);
 }
 function clearRefreshTimer() {
-return reportRuntimeQuery.clearRefreshTimer.apply(__state, arguments as DynamicValue);
+return reportRuntimeQuery.clearRefreshTimer.apply(state, arguments as DynamicValue);
 }
 function downloadText(fieldValue, fieldValue2, fieldValue3) {
-return reportexportMod.downloadText.apply(__state, arguments as DynamicValue);
+return reportexportMod.downloadText.apply(state, arguments as DynamicValue);
 }
 function exportMatrixForText() {
-return reportexportMod.exportMatrixForText.apply(__state, arguments as DynamicValue);
+return reportexportMod.exportMatrixForText.apply(state, arguments as DynamicValue);
 }
 function exportReport() {
-return reportexportMod.exportReport.apply(__state, arguments as DynamicValue);
+return reportexportMod.exportReport.apply(state, arguments as DynamicValue);
 }
 function printReport() {
-return reportexportMod.printReport.apply(__state, arguments as DynamicValue);
+return reportexportMod.printReport.apply(state, arguments as DynamicValue);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get report() { return report.value; },
   set report(v: DynamicValue) { report.value = v; },
   get schema() { return schema.value; },
@@ -690,8 +687,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   exportReport: exportReport,
   printReport: printReport,
 };
-const __refsList: Record<string, DynamicValue> = { "univerPreviewContainer": __ref_univerPreviewContainer, "univerPreviewOverlay": __ref_univerPreviewOverlay };
-const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
+const refsList: Record<string, DynamicValue> = { "univerPreviewContainer": __ref_univerPreviewContainer, "univerPreviewOverlay": __ref_univerPreviewOverlay };
+const refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && refsList[key]) { refsList[key].value = value; return true; } return false; } });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 report.value = ({});
 schema.value = ({});
@@ -734,24 +731,24 @@ query.value = ({
   sampleIntervalSeconds: 0
 });
 parameters.value = ({});
-__watch(() => __getPath(__state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-__state.loadReport();
+watch(() => __getPath(state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+state.loadReport();
 });
-__watch(() => __getPath(__state, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-__state.loadReport();
+watch(() => __getPath(state, "$route.query.mode"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+state.loadReport();
 });
-__onMounted(function() {
-__state.loadReport();
+onMounted(function() {
+state.loadReport();
 });
-__onActivated(function() {
-__state.reportLoaded && __state.loadReport();
+onActivated(function() {
+state.reportLoaded && state.loadReport();
 });
-__onBeforeUnmount(function() {
-__state.reportLoadGeneration += 1;
-__state.dataGeneration += 1;
-__state.clearRefreshTimer();
-__state.destroyUniverPreview();
+onBeforeUnmount(function() {
+state.reportLoadGeneration += 1;
+state.dataGeneration += 1;
+state.clearRefreshTimer();
+state.destroyUniverPreview();
 });
-defineExpose(__state);
+defineExpose(state);
 </script>
 <style src="@/styles/views/reporting/CustomReportPreview.css"></style>

@@ -5,7 +5,7 @@ import { runTask } from "@/utils/common/task-runtime";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
 export function openEvent(this: DynamicValue) {
   this.editingEvent = false;
   this.eventFormats = ["xlsx"];
@@ -31,8 +31,8 @@ export function openEvent(this: DynamicValue) {
   this.eventVisible = true;
 }
 export function editEvent(this: DynamicValue, timeZoneValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  this.editingEvent = true;
+  const ctx: DynamicValue = this;
+this.editingEvent = true;
   this.eventDraft = mergeRecords(mergeRecords({}, timeZoneValue), {}, {
     timeZone: timeZoneValue.timeZone || "Asia/Shanghai",
     templateUuid: this.templateUuid
@@ -40,7 +40,7 @@ export function editEvent(this: DynamicValue, timeZoneValue?: DynamicValue) {
   try {
     var parsedData: DynamicValue = JSON.parse(timeZoneValue.outputFormats || "[]");
     this.eventFormats = Array.isArray(parsedData) ? parsedData.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
-      return componentInstance.supportedFormats.includes(entryItem);
+      return ctx.supportedFormats.includes(entryItem);
     }) : ["xlsx"];
   } catch (fieldValue) {
     this.eventFormats = ["xlsx"];
@@ -122,15 +122,15 @@ export function scheduleLabel(this: DynamicValue) {
   }) : selectedValue.cronExpression || this.$t("customReport.runtimeScheduleLabelNone");
 }
 export function buildSchedule(this: DynamicValue) {
-  if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), true) : (__message.warning(this.$t("customReport.runtimeIntervalInvalid")), false);
-  if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (__message.warning(this.$t("customReport.runtimeCronInvalid")), false);
+  if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), true) : (message.warning(this.$t("customReport.runtimeIntervalInvalid")), false);
+  if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (message.warning(this.$t("customReport.runtimeCronInvalid")), false);
   var execValue: DynamicValue = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
-  if (!execValue || Number(execValue[1]) > 23 || Number(execValue[2]) > 59) return __message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
+  if (!execValue || Number(execValue[1]) > 23 || Number(execValue[2]) > 59) return message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
   var padStartValue: DynamicValue = String(Number(execValue[2])).padStart(2, "0"),
     padStartValue2: DynamicValue = String(Number(execValue[1])).padStart(2, "0");
   if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " * * *"), true;
   if ("weekly" === this.scheduleMode) {
-    if (!this.scheduleWeekdays.length) return __message.warning(this.$t("customReport.runtimeWeekdayRequired")), false;
+    if (!this.scheduleWeekdays.length) return message.warning(this.$t("customReport.runtimeWeekdayRequired")), false;
     var joinedText: DynamicValue = toArray(new Set(this.scheduleWeekdays)).sort(function (this: DynamicValue, leftItem?: DynamicValue, leftItem2?: DynamicValue) {
       return leftItem - leftItem2;
     }).map(function (this: DynamicValue, entryItem?: DynamicValue) {
@@ -145,15 +145,15 @@ export function buildSchedule(this: DynamicValue) {
   return true;
 }
 export function loadEvents(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return fieldValue = componentInstance.requestGeneration, componentInstance.eventsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportEvents(componentInstance.templateUuid);
+          return fieldValue = ctx.requestGeneration, ctx.eventsLoading = true, loopCursor.prev = 2, loopCursor.next = 5, customReportApi.customReportEvents(ctx.templateUuid);
         case 5:
-          if (fieldValue2 = loopCursor.sent, fieldValue === componentInstance.requestGeneration) {
+          if (fieldValue2 = loopCursor.sent, fieldValue === ctx.requestGeneration) {
             loopCursor.next = 8;
             break;
           }
@@ -163,17 +163,17 @@ export function loadEvents(this: DynamicValue) {
             loopCursor.next = 11;
             break;
           }
-          throw new Error(fieldValue3 && fieldValue3.error || componentInstance.$t("customReport.runtimeEventsLoadFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error || ctx.$t("customReport.runtimeEventsLoadFailed"));
         case 11:
-          componentInstance.events = Array.isArray(fieldValue3.list) ? fieldValue3.list : [];
+          ctx.events = Array.isArray(fieldValue3.list) ? fieldValue3.list : [];
           loopCursor.next = 17;
           break;
         case 14:
           loopCursor.prev = 14;
           loopCursor.t0 = loopCursor.catch(2);
-          fieldValue === componentInstance.requestGeneration && __message.error(loopCursor.t0.message || componentInstance.$t("customReport.runtimeEventsLoadFailed"));
+          fieldValue === ctx.requestGeneration && message.error(loopCursor.t0.message || ctx.$t("customReport.runtimeEventsLoadFailed"));
         case 17:
-          return loopCursor.prev = 17, fieldValue === componentInstance.requestGeneration && (componentInstance.eventsLoading = false), loopCursor.finish(17);
+          return loopCursor.prev = 17, fieldValue === ctx.requestGeneration && (ctx.eventsLoading = false), loopCursor.finish(17);
         case 20:
         case "end":
           return loopCursor.stop();
@@ -182,49 +182,49 @@ export function loadEvents(this: DynamicValue) {
   }))();
 }
 export function saveEvent(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!componentInstance.eventSaving) {
+          if (!ctx.eventSaving) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          if (componentInstance.eventDraft.name) {
+          if (ctx.eventDraft.name) {
             loopCursor.next = 5;
             break;
           }
-          return __message.warning(componentInstance.$t("customReport.runtimeEventNameRequired")), loopCursor.abrupt("return");
+          return message.warning(ctx.$t("customReport.runtimeEventNameRequired")), loopCursor.abrupt("return");
         case 5:
-          if (componentInstance.buildSchedule()) {
+          if (ctx.buildSchedule()) {
             loopCursor.next = 7;
             break;
           }
           return loopCursor.abrupt("return");
         case 7:
-          if (componentInstance.eventFormats.length) {
+          if (ctx.eventFormats.length) {
             loopCursor.next = 10;
             break;
           }
-          return __message.warning(componentInstance.$t("customReport.runtimeOutputFormatRequired")), loopCursor.abrupt("return");
+          return message.warning(ctx.$t("customReport.runtimeOutputFormatRequired")), loopCursor.abrupt("return");
         case 10:
-          if ("fill" !== componentInstance.eventDraft.eventType || componentInstance.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(componentInstance.fillTargetPath)) {
+          if ("fill" !== ctx.eventDraft.eventType || ctx.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(ctx.fillTargetPath)) {
             loopCursor.next = 13;
             break;
           }
-          return __message.warning(componentInstance.$t("customReport.runtimeFillPathInvalid")), loopCursor.abrupt("return");
+          return message.warning(ctx.$t("customReport.runtimeFillPathInvalid")), loopCursor.abrupt("return");
         case 13:
-          if (!("fill" === componentInstance.eventDraft.eventType && componentInstance.eventFormats.length > 1)) {
+          if (!("fill" === ctx.eventDraft.eventType && ctx.eventFormats.length > 1)) {
             loopCursor.next = 16;
             break;
           }
-          return __message.warning(componentInstance.$t("customReport.runtimeFillMultiFormat")), loopCursor.abrupt("return");
+          return message.warning(ctx.$t("customReport.runtimeFillMultiFormat")), loopCursor.abrupt("return");
         case 16:
-          if (loopCursor.prev = 16, (fieldValue = componentInstance.eventDraft.config ? JSON.parse(componentInstance.eventDraft.config) : {}) && "object" === typeOfValue(fieldValue) && !Array.isArray(fieldValue)) {
+          if (loopCursor.prev = 16, (fieldValue = ctx.eventDraft.config ? JSON.parse(ctx.eventDraft.config) : {}) && "object" === typeOfValue(fieldValue) && !Array.isArray(fieldValue)) {
             loopCursor.next = 20;
             break;
           }
@@ -239,22 +239,22 @@ export function saveEvent(this: DynamicValue) {
           loopCursor.next = 28;
           break;
         case 24:
-          return loopCursor.prev = 24, loopCursor.t0 = loopCursor.catch(16), __message.warning(componentInstance.$t("customReport.runtimeParamInvalid")), loopCursor.abrupt("return");
+          return loopCursor.prev = 24, loopCursor.t0 = loopCursor.catch(16), message.warning(ctx.$t("customReport.runtimeParamInvalid")), loopCursor.abrupt("return");
         case 28:
           if (fieldValue.parameters ? fieldValue.parameters = mergeRecords(mergeRecords({}, fieldValue.parameters), {}, {
-            periodOffset: componentInstance.eventPeriodOffset
-          }) : fieldValue.periodOffset = componentInstance.eventPeriodOffset, "fill" === componentInstance.eventDraft.eventType && (fieldValue.fill = mergeRecords(mergeRecords({}, fieldValue.fill || {}), {}, {
-            targetPath: componentInstance.fillTargetPath
-          })), componentInstance.eventSaving = true, loopCursor.prev = 31, fieldValue2 = mergeRecords(mergeRecords({}, componentInstance.eventDraft), {}, {
+            periodOffset: ctx.eventPeriodOffset
+          }) : fieldValue.periodOffset = ctx.eventPeriodOffset, "fill" === ctx.eventDraft.eventType && (fieldValue.fill = mergeRecords(mergeRecords({}, fieldValue.fill || {}), {}, {
+            targetPath: ctx.fillTargetPath
+          })), ctx.eventSaving = true, loopCursor.prev = 31, fieldValue2 = mergeRecords(mergeRecords({}, ctx.eventDraft), {}, {
             config: JSON.stringify(fieldValue),
-            templateUuid: componentInstance.templateUuid,
-            intervalSeconds: Number(componentInstance.eventDraft.intervalSeconds) || 0,
-            outputFormats: JSON.stringify(componentInstance.eventFormats)
-          }), !componentInstance.editingEvent) {
+            templateUuid: ctx.templateUuid,
+            intervalSeconds: Number(ctx.eventDraft.intervalSeconds) || 0,
+            outputFormats: JSON.stringify(ctx.eventFormats)
+          }), !ctx.editingEvent) {
             loopCursor.next = 39;
             break;
           }
-          return loopCursor.next = 36, customReportApi.updateCustomReportEvent(componentInstance.eventDraft.uuid, fieldValue2);
+          return loopCursor.next = 36, customReportApi.updateCustomReportEvent(ctx.eventDraft.uuid, fieldValue2);
         case 36:
           loopCursor.t1 = loopCursor.sent;
           loopCursor.next = 42;
@@ -268,19 +268,19 @@ export function saveEvent(this: DynamicValue) {
             loopCursor.next = 46;
             break;
           }
-          throw new Error(fieldValue4 && fieldValue4.error || componentInstance.$t("customReport.runtimeEventSaveFailed"));
+          throw new Error(fieldValue4 && fieldValue4.error || ctx.$t("customReport.runtimeEventSaveFailed"));
         case 46:
-          return componentInstance.eventVisible = false, loopCursor.next = 49, componentInstance.loadEvents();
+          return ctx.eventVisible = false, loopCursor.next = 49, ctx.loadEvents();
         case 49:
-          componentInstance.$emit("changed");
+          ctx.$emit("changed");
           loopCursor.next = 55;
           break;
         case 52:
           loopCursor.prev = 52;
           loopCursor.t2 = loopCursor.catch(31);
-          __message.error(loopCursor.t2.message || componentInstance.$t("customReport.runtimeEventSaveFailed"));
+          message.error(loopCursor.t2.message || ctx.$t("customReport.runtimeEventSaveFailed"));
         case 55:
-          return loopCursor.prev = 55, componentInstance.eventSaving = false, loopCursor.finish(55);
+          return loopCursor.prev = 55, ctx.eventSaving = false, loopCursor.finish(55);
         case 58:
         case "end":
           return loopCursor.stop();
@@ -289,41 +289,41 @@ export function saveEvent(this: DynamicValue) {
   }))();
 }
 export function toggleEvent(this: DynamicValue, recordItem?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (recordItem && !componentInstance.eventTogglingUuid) {
+          if (recordItem && !ctx.eventTogglingUuid) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          return componentInstance.eventTogglingUuid = recordItem.uuid, loopCursor.prev = 3, fieldValue = mergeRecords(mergeRecords({}, recordItem), {}, {
+          return ctx.eventTogglingUuid = recordItem.uuid, loopCursor.prev = 3, fieldValue = mergeRecords(mergeRecords({}, recordItem), {}, {
             enabled: !recordItem.enabled,
-            templateUuid: componentInstance.templateUuid
+            templateUuid: ctx.templateUuid
           }), loopCursor.next = 7, customReportApi.updateCustomReportEvent(recordItem.uuid, fieldValue);
         case 7:
           if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
             loopCursor.next = 11;
             break;
           }
-          throw new Error(fieldValue3 && fieldValue3.error || componentInstance.$t("customReport.runtimeToggleFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error || ctx.$t("customReport.runtimeToggleFailed"));
         case 11:
-          return loopCursor.next = 13, componentInstance.loadEvents();
+          return loopCursor.next = 13, ctx.loadEvents();
         case 13:
-          componentInstance.$emit("changed");
-          __message.success(fieldValue.enabled ? componentInstance.$t("customReport.runtimeEventEnabled") : componentInstance.$t("customReport.runtimeEventDisabled"));
+          ctx.$emit("changed");
+          message.success(fieldValue.enabled ? ctx.$t("customReport.runtimeEventEnabled") : ctx.$t("customReport.runtimeEventDisabled"));
           loopCursor.next = 20;
           break;
         case 17:
           loopCursor.prev = 17;
           loopCursor.t0 = loopCursor.catch(3);
-          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.runtimeToggleFailed"));
+          message.error(loopCursor.t0.message || ctx.$t("customReport.runtimeToggleFailed"));
         case 20:
-          return loopCursor.prev = 20, componentInstance.eventTogglingUuid = "", loopCursor.finish(20);
+          return loopCursor.prev = 20, ctx.eventTogglingUuid = "", loopCursor.finish(20);
         case 23:
         case "end":
           return loopCursor.stop();
@@ -332,8 +332,8 @@ export function toggleEvent(this: DynamicValue, recordItem?: DynamicValue) {
   }))();
 }
 export function removeEvent(this: DynamicValue, recordData?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
@@ -344,17 +344,17 @@ export function removeEvent(this: DynamicValue, recordData?: DynamicValue) {
             loopCursor.next = 7;
             break;
           }
-          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : componentInstance.$t("customReport.runtimeEventDeleteFailed"));
+          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : ctx.$t("customReport.runtimeEventDeleteFailed"));
         case 7:
-          return loopCursor.next = 9, componentInstance.loadEvents();
+          return loopCursor.next = 9, ctx.loadEvents();
         case 9:
-          componentInstance.$emit("changed");
+          ctx.$emit("changed");
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.runtimeEventDeleteFailed"));
+          message.error(loopCursor.t0.message || ctx.$t("customReport.runtimeEventDeleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();

@@ -434,7 +434,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   onDeactivated(() => stopAutoRefresh());
   onBeforeUnmount(() => destroyCharts());
 
-  const __state: Value = {
+  const state: Value = {
     OptLoading: computed(() => OptLoading.value),
     SystemInfo,
     IsLicense,
@@ -465,6 +465,6 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
     cpuCharts,
     memCharts,
     viewDisk,
-    __state
+    state
   };
 }

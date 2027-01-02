@@ -60,45 +60,54 @@
                                         </template>
                                         <a-table class="model-table" row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}">
                                           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                                            <template #inputShape="slotScope">
-                                              {{ formatShape(slotScope) }}</template>
-                                              <template #engine="slotScope, slotData">
-                                                {{ formatEngine(slotData) }}</template>
-                                                <template #outputShape="slotScope">
-                                                  {{ formatShape(slotScope) }}</template>
-                                                  <template #classNames="slotScope">
-                                                    <a-tooltip :title="(slotScope||[]).join(', ')||'-'">
+                                            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;inputShape&quot;) || column.key === &quot;inputShape&quot; || column.dataIndex === &quot;inputShape&quot; || column.slotName === &quot;inputShape&quot;">
+                                              {{ formatShape(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;engine&quot;) || column.key === &quot;engine&quot; || column.dataIndex === &quot;engine&quot; || column.slotName === &quot;engine&quot;">
+                                                {{ formatEngine(record) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;outputShape&quot;) || column.key === &quot;outputShape&quot; || column.dataIndex === &quot;outputShape&quot; || column.slotName === &quot;outputShape&quot;">
+                                                  {{ formatShape(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;classNames&quot;) || column.key === &quot;classNames&quot; || column.dataIndex === &quot;classNames&quot; || column.slotName === &quot;classNames&quot;">
+                                                    <a-tooltip :title="(text||[]).join(', ')||'-'">
                                                       <span class="model-class-names">
-                                                        {{ (slotScope||[]).join(', ')||'-' }}</span>
+                                                        {{ (text||[]).join(', ')||'-' }}</span>
                                                       </a-tooltip>
-                                                    </template>
-                                                    <template #confidence="slotScope, slotData">
-                                                      <a-input-number class="confidence-input" :value="slotScope" :min="0.01" :max="0.99" :step="0.05" :precision="2" :disabled="slotData.savingSettings" @change="(event) => { return setModelConfidence(slotData,event); }">
+                                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;confidence&quot;) || column.key === &quot;confidence&quot; || column.dataIndex === &quot;confidence&quot; || column.slotName === &quot;confidence&quot;">
+                                                      <a-input-number class="confidence-input" :value="text" :min="0.01" :max="0.99" :step="0.05" :precision="2" :disabled="record.savingSettings" @change="(event) => { return setModelConfidence(record,event); }">
                                                       </a-input-number>
-                                                    </template>
-                                                    <template #allowAlerts="slotScope, slotData">
-                                                      <a-switch :checked="slotScope" :disabled="slotData.savingSettings" @change="(event) => { return setModelAllowAlerts(slotData,event); }">
+                                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;allowAlerts&quot;) || column.key === &quot;allowAlerts&quot; || column.dataIndex === &quot;allowAlerts&quot; || column.slotName === &quot;allowAlerts&quot;">
+                                                      <a-switch :checked="text" :disabled="record.savingSettings" @change="(event) => { return setModelAllowAlerts(record,event); }">
                                                       </a-switch>
                                                       <span class="model-status">
-                                                        {{ $t(slotScope?'VideoAI.pushAlarm':'VideoAI.noPushAlarm') }}
+                                                        {{ $t(text?'VideoAI.pushAlarm':'VideoAI.noPushAlarm') }}
                                                       </span>
-                                                    </template>
-                                                    <template #enabled="slotScope, slotData">
-                                                      <a-switch :checked="slotScope" :loading="slotData.toggling" @change="(event) => { return toggleAIModel(slotData,event); }">
+                                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;enabled&quot;) || column.key === &quot;enabled&quot; || column.dataIndex === &quot;enabled&quot; || column.slotName === &quot;enabled&quot;">
+                                                      <a-switch :checked="text" :loading="record.toggling" @change="(event) => { return toggleAIModel(record,event); }">
                                                       </a-switch>
                                                       <span class="model-status">
-                                                        {{ $t(slotScope?'VideoAI.enabled':'VideoAI.disabled') }}</span>
-                                                      </template>
-                                                      <template #settings="slotScope, slotData">
+                                                        {{ $t(text?'VideoAI.enabled':'VideoAI.disabled') }}</span>
+                                                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;settings&quot;) || column.key === &quot;settings&quot; || column.dataIndex === &quot;settings&quot; || column.slotName === &quot;settings&quot;">
                                                         <div class="model-actions">
-                                                          <a-button type="primary" size="small" icon="save" :loading="slotData.savingSettings" @click="saveAIModelSettings(slotData)">
+                                                          <a-button type="primary" size="small" icon="save" :loading="record.savingSettings" @click="saveAIModelSettings(record)">
                                                             {{ $t('VideoAI.saveSettings') }}</a-button>
-                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="deleteAIModel(slotData)">
-                                                              <a-button type="danger" size="small" icon="delete" :loading="slotData.deleting" :disabled="slotData.deleting||slotData.savingSettings" v-auth:role="'delete'">
+                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="deleteAIModel(record)">
+                                                              <a-button type="danger" size="small" icon="delete" :loading="record.deleting" :disabled="record.deleting||record.savingSettings" v-auth:role="'delete'">
                                                                 {{ $t('VideoAI.delete') }}</a-button>
                                                               </a-popconfirm>
                                                             </div>
-                                                          </template>
+                                                                    </template>
+                                            </template>
+                                              
+                                                
+                                                  
+                                                    
+                                                    
+                                                    
+                                                      
                                                         </a-table>
                                                         <a-modal :open="rknnModalVisible" :title="$t('VideoAI.rknnRawTitle')" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
                                                           <p class="rknn-file-name">
@@ -123,61 +132,61 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as videoApi from "@/api/services/VideoApi";
 import type { DynamicValue } from "@/types/dynamic";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "VideoAnalysis" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const aiModelList = __ref(undefined);
-const uploadOutputFormat = __ref(undefined);
-const uploadingModel = __ref(undefined);
-const loadingModels = __ref(undefined);
-const lastAnalyzedModel = __ref(undefined);
-const rknnModalVisible = __ref(undefined);
-const rknnPendingFile = __ref(undefined);
-const rknnForm = __ref(undefined);
-const modelColumns = __ref(undefined);
-const uploadedModels = __computed(function () {
-  return __state.aiModelList.filter(function (entryItem?: DynamicValue) {
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const aiModelList = ref(undefined);
+const uploadOutputFormat = ref(undefined);
+const uploadingModel = ref(undefined);
+const loadingModels = ref(undefined);
+const lastAnalyzedModel = ref(undefined);
+const rknnModalVisible = ref(undefined);
+const rknnPendingFile = ref(undefined);
+const rknnForm = ref(undefined);
+const modelColumns = ref(undefined);
+const uploadedModels = computed(function () {
+  return state.aiModelList.filter(function (entryItem?: DynamicValue) {
     return entryItem.uploaded;
   });
 });
 function loadAIModels() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
+          return state.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
         case 4:
-          (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (entryItem) {
-            return componentInstance.prepareModel(entryItem);
-          }) : __message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          (localValue = prevValue.sent).data && isSuccessCode(localValue.data.code) ? state.aiModelList = (localValue.data.list || []).map(function (entryItem) {
+            return state.prepareModel(entryItem);
+          }) : message.error(localValue.data && localValue.data.msg ? localValue.data.msg : state.$t("VideoAI.operationFailed"));
           prevValue.next = 11;
           break;
         case 8:
           prevValue.prev = 8;
           prevValue.t0 = prevValue.catch(1);
-          __message.error(componentInstance.$t("VideoAI.operationFailed"));
+          message.error(state.$t("VideoAI.operationFailed"));
         case 11:
-          return prevValue.prev = 11, componentInstance.loadingModels = false, prevValue.finish(11);
+          return prevValue.prev = 11, state.loadingModels = false, prevValue.finish(11);
         case 14:
         case "end":
           return prevValue.stop();
@@ -186,11 +195,11 @@ function loadAIModels() {
   }))();
 }
 function selectModelFile(recordItem) {
-  return recordItem && /\.(onnx|zip|rknn)$/i.test(recordItem.name) ? /\.rknn$/i.test(recordItem.name) ? (__state.rknnPendingFile = recordItem, __state.rknnForm = {
+  return recordItem && /\.(onnx|zip|rknn)$/i.test(recordItem.name) ? /\.rknn$/i.test(recordItem.name) ? (state.rknnPendingFile = recordItem, state.rknnForm = {
     name: recordItem.name.replace(/\.rknn$/i, ""),
     classNames: "",
     chip: ""
-  }, __state.rknnModalVisible = true, false) : (__state.uploadAIModel(recordItem), false) : (__message.error(__state.$t("VideoAI.unsupportedFormat")), false);
+  }, state.rknnModalVisible = true, false) : (state.uploadAIModel(recordItem), false) : (message.error(state.$t("VideoAI.unsupportedFormat")), false);
 }
 function splitClassNames(fieldValue) {
   return String(fieldValue || "").split(/[\n,，、;；]+/).map(function (entryItem) {
@@ -200,57 +209,56 @@ function splitClassNames(fieldValue) {
   });
 }
 function confirmRKNNUpload() {
-  if (__state.rknnPendingFile && !__state.uploadingModel) {
-    var splitClassNamesValue = __state.splitClassNames(__state.rknnForm.classNames);
+  if (state.rknnPendingFile && !state.uploadingModel) {
+    var splitClassNamesValue = state.splitClassNames(state.rknnForm.classNames);
     if (splitClassNamesValue.length) {
       var output_formatRecord: Record<string, DynamicValue> = {
         output_format: "yolov8",
         class_names: JSON.stringify(splitClassNamesValue),
-        chip: String(__state.rknnForm.chip || "").trim(),
-        name: String(__state.rknnForm.name || "").trim()
+        chip: String(state.rknnForm.chip || "").trim(),
+        name: String(state.rknnForm.name || "").trim()
       };
-      __state.uploadAIModel(__state.rknnPendingFile, output_formatRecord);
-    } else __message.error(__state.$t("VideoAI.rknnClassNamesRequired"));
+      state.uploadAIModel(state.rknnPendingFile, output_formatRecord);
+    } else message.error(state.$t("VideoAI.rknnClassNamesRequired"));
   }
 }
 function cancelRKNNUpload() {
-  __state.rknnModalVisible = false;
-  __state.rknnPendingFile = null;
+  state.rknnModalVisible = false;
+  state.rknnPendingFile = null;
 }
 function uploadAIModel(itemValue, recordData) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (itemValue && !componentInstance.uploadingModel) {
+          if (itemValue && !state.uploadingModel) {
             loopCursor.next = 2;
             break;
           }
           return loopCursor.abrupt("return");
         case 2:
-          return (fieldValue = new FormData()).append("file", itemValue), fieldValue.append("output_format", recordData ? recordData.output_format : componentInstance.uploadOutputFormat), recordData && (recordData.class_names && fieldValue.append("class_names", recordData.class_names), recordData.chip && fieldValue.append("chip", recordData.chip), recordData.name && fieldValue.append("name", recordData.name)), componentInstance.uploadingModel = true, loopCursor.prev = 7, loopCursor.next = 10, videoApi.videoAnalysisModelUpload(fieldValue);
+          return (fieldValue = new FormData()).append("file", itemValue), fieldValue.append("output_format", recordData ? recordData.output_format : state.uploadOutputFormat), recordData && (recordData.class_names && fieldValue.append("class_names", recordData.class_names), recordData.chip && fieldValue.append("chip", recordData.chip), recordData.name && fieldValue.append("name", recordData.name)), state.uploadingModel = true, loopCursor.prev = 7, loopCursor.next = 10, videoApi.videoAnalysisModelUpload(fieldValue);
         case 10:
-          if (!(fieldValue2 = loopCursor.sent).data || fieldValue2.data.code !== 0) {
+          if (!(fieldValue2 = loopCursor.sent).data || !isSuccessCode(fieldValue2.data.code)) {
             loopCursor.next = 20;
             break;
           }
-          return componentInstance.lastAnalyzedModel = fieldValue2.data.model || null, componentInstance.rknnModalVisible = false, componentInstance.rknnPendingFile = null, __message.success(componentInstance.$t("VideoAI.uploadSuccess")), loopCursor.next = 18, componentInstance.loadAIModels();
+          return state.lastAnalyzedModel = fieldValue2.data.model || null, state.rknnModalVisible = false, state.rknnPendingFile = null, message.success(state.$t("VideoAI.uploadSuccess")), loopCursor.next = 18, state.loadAIModels();
         case 18:
           loopCursor.next = 21;
           break;
         case 20:
-          __message.error(fieldValue2.data && fieldValue2.data.msg ? fieldValue2.data.msg : componentInstance.$t("VideoAI.uploadFailed"));
+          message.error(fieldValue2.data && fieldValue2.data.msg ? fieldValue2.data.msg : state.$t("VideoAI.uploadFailed"));
         case 21:
           loopCursor.next = 26;
           break;
         case 23:
           loopCursor.prev = 23;
           loopCursor.t0 = loopCursor.catch(7);
-          __message.error(componentInstance.$t("VideoAI.uploadFailed"));
+          message.error(state.$t("VideoAI.uploadFailed"));
         case 26:
-          return loopCursor.prev = 26, componentInstance.uploadingModel = false, loopCursor.finish(26);
+          return loopCursor.prev = 26, state.uploadingModel = false, loopCursor.finish(26);
         case 29:
         case "end":
           return loopCursor.stop();
@@ -264,7 +272,6 @@ function formatEngine(engineValue) {
   return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
 }
 function toggleAIModel(recordItem, fieldValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -275,13 +282,13 @@ function toggleAIModel(recordItem, fieldValue) {
             enabled: fieldValue
           });
         case 4:
-          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (recordItem.enabled = fieldValue, __message.success(componentInstance.$t(fieldValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          (fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code) ? (recordItem.enabled = fieldValue, message.success(state.$t(fieldValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : state.$t("VideoAI.operationFailed"));
           loopCursor.next = 11;
           break;
         case 8:
           loopCursor.prev = 8;
           loopCursor.t0 = loopCursor.catch(1);
-          __message.error(componentInstance.$t("VideoAI.operationFailed"));
+          message.error(state.$t("VideoAI.operationFailed"));
         case 11:
           return loopCursor.prev = 11, __setProperty(recordItem, "toggling", false), loopCursor.finish(11);
         case 14:
@@ -312,13 +319,12 @@ function modelSettingsChanged(confidenceValue) {
   return Number(confidenceValue.confidence) !== Number(confidenceValue.savedConfidence) || confidenceValue.allowAlerts !== confidenceValue.savedAllowAlerts;
 }
 function saveAIModelSettings(recordInfo) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
+          if (state.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
             loopCursor.next = 2;
             break;
           }
@@ -330,13 +336,13 @@ function saveAIModelSettings(recordInfo) {
             allowAlerts: recordInfo.allowAlerts
           });
         case 6:
-          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (fieldValue2 = fieldValue.data.model || recordInfo, __setProperty(recordInfo, "confidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "allowAlerts", Boolean(fieldValue2.allowAlerts)), __setProperty(recordInfo, "savedConfidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "savedAllowAlerts", Boolean(fieldValue2.allowAlerts)), __message.success(componentInstance.$t("VideoAI.settingsSaved"))) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+          (fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code) ? (fieldValue2 = fieldValue.data.model || recordInfo, __setProperty(recordInfo, "confidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "allowAlerts", Boolean(fieldValue2.allowAlerts)), __setProperty(recordInfo, "savedConfidence", Number(fieldValue2.confidence)), __setProperty(recordInfo, "savedAllowAlerts", Boolean(fieldValue2.allowAlerts)), message.success(state.$t("VideoAI.settingsSaved"))) : message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : state.$t("VideoAI.operationFailed"));
           loopCursor.next = 13;
           break;
         case 10:
           loopCursor.prev = 10;
           loopCursor.t0 = loopCursor.catch(3);
-          __message.error(componentInstance.$t("VideoAI.operationFailed"));
+          message.error(state.$t("VideoAI.operationFailed"));
         case 13:
           return loopCursor.prev = 13, __setProperty(recordInfo, "savingSettings", false), loopCursor.finish(13);
         case 16:
@@ -347,7 +353,6 @@ function saveAIModelSettings(recordInfo) {
   }))();
 }
 function deleteAIModel(recordEntry) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -363,15 +368,15 @@ function deleteAIModel(recordEntry) {
             name: recordEntry.name
           });
         case 6:
-          (fieldValue = loopCursor.sent).data && fieldValue.data.code === 0 ? (componentInstance.aiModelList = componentInstance.aiModelList.filter(function (entryItem) {
+          (fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code) ? (state.aiModelList = state.aiModelList.filter(function (entryItem) {
             return entryItem.name !== recordEntry.name;
-          }), componentInstance.lastAnalyzedModel && componentInstance.lastAnalyzedModel.name === recordEntry.name && (componentInstance.lastAnalyzedModel = null), __message.success(componentInstance.$t("VideoAI.deleteSuccess"))) : fieldValue.data && "model_in_use" === fieldValue.data.msg ? __message.warning(componentInstance.$t("VideoAI.modelInUse")) : __message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : componentInstance.$t("VideoAI.deleteFailed"));
+          }), state.lastAnalyzedModel && state.lastAnalyzedModel.name === recordEntry.name && (state.lastAnalyzedModel = null), message.success(state.$t("VideoAI.deleteSuccess"))) : fieldValue.data && "model_in_use" === fieldValue.data.msg ? message.warning(state.$t("VideoAI.modelInUse")) : message.error(fieldValue.data && fieldValue.data.msg ? fieldValue.data.msg : state.$t("VideoAI.deleteFailed"));
           loopCursor.next = 13;
           break;
         case 10:
           loopCursor.prev = 10;
           loopCursor.t0 = loopCursor.catch(3);
-          __message.error(componentInstance.$t("VideoAI.deleteFailed"));
+          message.error(state.$t("VideoAI.deleteFailed"));
         case 13:
           return loopCursor.prev = 13, __setProperty(recordEntry, "deleting", false), loopCursor.finish(13);
         case 16:
@@ -390,7 +395,7 @@ function hasMetadata(inputValue) {
 function formatMetadata(resultValue) {
   return JSON.stringify(resultValue, null, 2);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get aiModelList() {return aiModelList.value;},
   set aiModelList(v: DynamicValue) {aiModelList.value = v;},
   get uploadOutputFormat() {return uploadOutputFormat.value;},
@@ -429,8 +434,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   hasMetadata: hasMetadata,
   formatMetadata: formatMetadata
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 aiModelList.value = [];
 uploadOutputFormat.value = "";
@@ -505,12 +510,12 @@ modelColumns.value = [{
     customRender: "settings"
   }
 }];
-__onActivated(function () {
-  __state._justCreated ? __state._justCreated = false : __state.loadAIModels();
+onActivated(function () {
+  state._justCreated ? state._justCreated = false : state.loadAIModels();
 });
 (() => {
-  __state.loadAIModels();
-  __state._justCreated = true;
+  state.loadAIModels();
+  state._justCreated = true;
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/video/VideoAnalysis.css"></style>

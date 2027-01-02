@@ -5,13 +5,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ThreeViewer" });
 const __propsDecl = defineProps({
@@ -26,18 +26,18 @@ const __propsDecl = defineProps({
 });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __ref_holder = __ref(null);
-const height = __computed(() => __propsDecl["height"]);
-const modelUrl = __computed(() => __propsDecl["modelUrl"]);
-const disposed = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __ref_holder = ref(null);
+const height = computed(() => __propsDecl["height"]);
+const modelUrl = computed(() => __propsDecl["modelUrl"]);
+const disposed = ref(undefined);
 const init = async function () {
   const THREE: DynamicValue = await import("three");
-  const holder = __state.$refs.holder;
-  if (!holder || __state.disposed) return;
+  const holder = state.$refs.holder;
+  if (!holder || state.disposed) return;
   const width = holder.clientWidth || 800;
   const height = holder.clientHeight || 540;
   const scene = new THREE.Scene();
@@ -51,7 +51,7 @@ const init = async function () {
   renderer.setSize(width, height);
   renderer.setPixelRatio(window.devicePixelRatio || 1);
   holder.appendChild(renderer.domElement);
-  __state.renderer = renderer;
+  state.renderer = renderer;
   const light = new THREE.AmbientLight(0xffffff, 0.7);
   scene.add(light);
   const dir = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -66,33 +66,31 @@ const init = async function () {
   cube.position.y = 1;
   scene.add(cube);
   const animate = () => {
-    if (__state.disposed) return;
+    if (state.disposed) return;
     cube.rotation.y += 0.01;
     renderer.render(scene, camera);
-    __state.raf = window.requestAnimationFrame(animate);
+    state.raf = window.requestAnimationFrame(animate);
   };
   animate();
 };
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get height() { return height.value; },
   get modelUrl() { return modelUrl.value; },
   get disposed() { return disposed.value; },
   set disposed(v: DynamicValue) { disposed.value = v; },
   init: init,
 };
-const __refsList: Record<string, DynamicValue> = { "holder": __ref_holder };
-const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
+const refsList: Record<string, DynamicValue> = { "holder": __ref_holder };
+const refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && refsList[key]) { refsList[key].value = value; return true; } return false; } });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 disposed.value = (false);
-__onMounted(function() {
-__state.init();
+onMounted(function() {
+state.init();
 });
-__onBeforeUnmount(function() {
-__state.disposed = true;
-if (__state.renderer) __state.renderer.dispose();
+onBeforeUnmount(function() {
+state.disposed = true;
+if (state.renderer) state.renderer.dispose();
 });
-defineExpose(__state);
+defineExpose(state);
 </script>
-<style>
-.three-viewer { width: 100%; height: var(--panel-height); background: #0b1a2b; border-radius: 2px; overflow: hidden; }
-</style>
+<style src="@/styles/components/threeviewer.css"></style>

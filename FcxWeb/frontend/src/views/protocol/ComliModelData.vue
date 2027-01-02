@@ -10,20 +10,24 @@
           {{ $t('comli.back') }}</a-button>
         </a-space>
         <a-table rowKey="uuid" :loading="loading" :data-source="tableRows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
-          <template #address="slotScope, slotData">
-            {{ addressText(slotData) }}</template>
-            <template #auth="slotScope">
-              {{ authText(slotScope) }}</template>
-              <template #action="slotScope, slotData">
-                <a v-auth:role="'edit'" @click="open(slotData)">
+          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;address&quot;) || column.key === &quot;address&quot; || column.dataIndex === &quot;address&quot; || column.slotName === &quot;address&quot;">
+            {{ addressText(record) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;auth&quot;) || column.key === &quot;auth&quot; || column.dataIndex === &quot;auth&quot; || column.slotName === &quot;auth&quot;">
+              {{ authText(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
+                <a v-auth:role="'edit'" @click="open(record)">
                   {{ $t('comli.edit') }}</a>
                   <a-divider type="vertical">
                   </a-divider>
-                  <a-popconfirm :title="$t('comli.confirmPointDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
-                    <a>
+                  <a-popconfirm :title="$t('comli.confirmPointDelete')" @confirm="remove(record.uuid)">
+                    <a v-auth:role="'delete'">
                       {{ $t('comli.delete') }}</a>
                     </a-popconfirm>
-                  </template>
+                            </template>
+          </template>
+            
+              
                 </a-table>
                 <a-drawer :open="visible" :title="editing?$t('comli.editPoint'):$t('comli.addPoint')" :width="drawerWidth" root-class-name="drawer-body-bottom-72" @close="close">
                   <a-form layout="vertical">
@@ -248,19 +252,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as comliApi from "@/api/services/ComliApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "COMLIModelData" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -285,50 +290,50 @@ var entityRecord: Record<string, DynamicValue> = {
   RecordDataCharge: "",
   Description: ""
 };
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const tableRows = __ref(undefined);
-const loading = __ref(undefined);
-const submitting = __ref(undefined);
-const visible = __ref(undefined);
-const editing = __ref(undefined);
-const alarmStatus = __ref(undefined);
-const recordStatus = __ref(undefined);
-const drawerWidth = __ref(undefined);
-const availableTypes = __computed(function () {
-  return __state.form.area === 0 ? ["BIT"] : ["INT16", "UINT16", "INT32", "UINT32", "INT64", "UINT64", "FLOAT", "DOUBLE", "BIT", "STRING"];
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const tableRows = ref(undefined);
+const loading = ref(undefined);
+const submitting = ref(undefined);
+const visible = ref(undefined);
+const editing = ref(undefined);
+const alarmStatus = ref(undefined);
+const recordStatus = ref(undefined);
+const drawerWidth = ref(undefined);
+const availableTypes = computed(function () {
+  return state.form.area === 0 ? ["BIT"] : ["INT16", "UINT16", "INT32", "UINT32", "INT64", "UINT64", "FLOAT", "DOUBLE", "BIT", "STRING"];
 });
-const numericType = __computed(function () {
-  return !["BIT", "STRING"].includes(__state.form.type);
+const numericType = computed(function () {
+  return !["BIT", "STRING"].includes(state.form.type);
 });
-const endianOptions = __computed(function () {
-  return ["INT32", "UINT32", "FLOAT"].includes(__state.form.type) ? ["LL", "LB", "BB", "BL"] : ["L", "B"];
+const endianOptions = computed(function () {
+  return ["INT32", "UINT32", "FLOAT"].includes(state.form.type) ? ["LL", "LB", "BB", "BL"] : ["L", "B"];
 });
-const columns = __computed(function () {
+const columns = computed(function () {
   return [{
-    title: __state.$t("comli.name"),
+    title: state.$t("comli.name"),
     dataIndex: "name"
   }, {
-    title: __state.$t("comli.address"),
+    title: state.$t("comli.address"),
     key: "address",
     scopedSlots: {
       customRender: "address"
     }
   }, {
-    title: __state.$t("comli.dataType"),
+    title: state.$t("comli.dataType"),
     dataIndex: "type"
   }, {
-    title: __state.$t("comli.auth"),
+    title: state.$t("comli.auth"),
     dataIndex: "auth",
     scopedSlots: {
       customRender: "auth"
     }
   }, {
-    title: __state.$t("comli.action"),
+    title: state.$t("comli.action"),
     key: "action",
     width: 130,
     scopedSlots: {
@@ -345,31 +350,30 @@ function requiredNumber(trimValue) {
   return null == trimValue || "string" == typeof trimValue && "" === trimValue.trim() ? NaN : Number(trimValue);
 }
 function resize() {
-  __state.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
+  state.drawerWidth = Math.min(720, Math.max(320, window.innerWidth));
 }
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIDataList({
-            muid: componentInstance.$route.params.uid
+          return state.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIDataList({
+            muid: state.$route.params.uid
           });
         case 4:
           localValue = prevValue.sent;
-          componentInstance.tableRows = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list) ? localValue.data.list : [];
-          localValue.data && localValue.data.code === 0 || __message.error(localValue.data && localValue.data.msg || componentInstance.$t("comli.loadFailed"));
+          state.tableRows = localValue.data && isSuccessCode(localValue.data.code) && Array.isArray(localValue.data.list) ? localValue.data.list : [];
+          localValue.data && isSuccessCode(localValue.data.code) || message.error(localValue.data && localValue.data.msg || state.$t("comli.loadFailed"));
           prevValue.next = 13;
           break;
         case 9:
           prevValue.prev = 9;
           prevValue.t0 = prevValue.catch(1);
-          componentInstance.tableRows = [];
-          __message.error(componentInstance.$t("comli.loadFailed"));
+          state.tableRows = [];
+          message.error(state.$t("comli.loadFailed"));
         case 13:
-          return prevValue.prev = 13, componentInstance.loading = false, prevValue.finish(13);
+          return prevValue.prev = 13, state.loading = false, prevValue.finish(13);
         case 16:
         case "end":
           return prevValue.stop();
@@ -379,47 +383,47 @@ function load() {
 }
 function open(alarmValue) {
   var selectedValue = alarmValue || {};
-  __state.editing = Boolean(alarmValue);
-  __state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
-  __state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
-  __state.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
-    station: __state.integerOrDefault(selectedValue.station, entityRecord.station),
-    area: __state.integerOrDefault(selectedValue.area, entityRecord.area),
-    address: __state.integerOrDefault(selectedValue.address, entityRecord.address),
-    bit: __state.integerOrDefault(selectedValue.bit, entityRecord.bit),
+  state.editing = Boolean(alarmValue);
+  state.alarmStatus = alarmValue && Number(alarmValue.alarm) === 1 ? 1 : 0;
+  state.recordStatus = alarmValue && Number(alarmValue.record) === 1 ? 1 : 0;
+  state.form = mergeRecords(mergeRecords(mergeRecords({}, entityRecord), selectedValue), {}, {
+    station: state.integerOrDefault(selectedValue.station, entityRecord.station),
+    area: state.integerOrDefault(selectedValue.area, entityRecord.area),
+    address: state.integerOrDefault(selectedValue.address, entityRecord.address),
+    bit: state.integerOrDefault(selectedValue.bit, entityRecord.bit),
     type: String(selectedValue.type || entityRecord.type).toUpperCase(),
     endian: String(selectedValue.endian || ""),
-    stringLength: __state.integerOrDefault(selectedValue.stringLength, entityRecord.stringLength),
+    stringLength: state.integerOrDefault(selectedValue.stringLength, entityRecord.stringLength),
     stringMode: String(selectedValue.stringMode || entityRecord.stringMode).toUpperCase(),
     auth: String(selectedValue.auth || entityRecord.auth),
     unit: String(selectedValue.unit || ""),
     conversionExpression: String(selectedValue.conversionExpression || ""),
-    alarmLevel: __state.integerOrDefault(selectedValue.alarmLevel, 0),
+    alarmLevel: state.integerOrDefault(selectedValue.alarmLevel, 0),
     AlarmMessage: String(selectedValue.AlarmMessage || ""),
     AlarmClearMessage: String(selectedValue.AlarmClearMessage || ""),
-    RecordType: __state.integerOrDefault(selectedValue.RecordType, 0),
-    recordInterval: __state.integerOrDefault(selectedValue.recordInterval, 0),
+    RecordType: state.integerOrDefault(selectedValue.RecordType, 0),
+    recordInterval: state.integerOrDefault(selectedValue.recordInterval, 0),
     RecordDataCharge: String(selectedValue.RecordDataCharge || ""),
     Description: String(selectedValue.Description || "")
   });
-  __state.form.area === 0 && (__state.form.type = "BIT");
-  __state.form.area === 1 && "BIT" === __state.form.type && (__state.form.auth = "ReadOnly");
-  __state.visible = true;
+  state.form.area === 0 && (state.form.type = "BIT");
+  state.form.area === 1 && "BIT" === state.form.type && (state.form.auth = "ReadOnly");
+  state.visible = true;
 }
 function close() {
-  __state.submitting || (__state.visible = false);
+  state.submitting || (state.visible = false);
 }
 function back() {
-  __state.$router.push("/DeviceModel/COMLIModel");
+  state.$router.push("/DeviceModel/COMLIModel");
 }
 function areaChanged(fieldValue) {
-  fieldValue === 0 ? (__state.form.type = "BIT", __state.form.bit = 0, __state.form.endian = "", __state.form.conversionExpression = "") : __state.availableTypes.includes(__state.form.type) ? "BIT" === __state.form.type && (__state.form.auth = "ReadOnly") : (__state.form.type = "INT16", __state.form.endian = "L");
+  fieldValue === 0 ? (state.form.type = "BIT", state.form.bit = 0, state.form.endian = "", state.form.conversionExpression = "") : state.availableTypes.includes(state.form.type) ? "BIT" === state.form.type && (state.form.auth = "ReadOnly") : (state.form.type = "INT16", state.form.endian = "L");
 }
 function typeChanged(fieldValue) {
-  "BIT" === fieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.area === 1 && (__state.form.auth = "ReadOnly")) : "STRING" === fieldValue ? (__state.form.endian = "", __state.form.conversionExpression = "", __state.form.stringMode = __state.form.stringMode || "L") : __state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(fieldValue) ? "LL" : "L";
+  "BIT" === fieldValue ? (state.form.endian = "", state.form.conversionExpression = "", state.form.area === 1 && (state.form.auth = "ReadOnly")) : "STRING" === fieldValue ? (state.form.endian = "", state.form.conversionExpression = "", state.form.stringMode = state.form.stringMode || "L") : state.form.endian = ["INT32", "UINT32", "FLOAT"].includes(fieldValue) ? "LL" : "L";
 }
 function authText(fieldValue) {
-  return __state.$t(({
+  return state.$t(({
     ReadOnly: "comli.readOnly",
     ReadWrite: "comli.readWrite",
     WriteOnly: "comli.writeOnly"
@@ -430,30 +434,30 @@ function addressText(recordData) {
   return recordData.area === 1 && "BIT" === recordData.type && (derivedList += ".".concat(recordData.bit)), recordData.endian && (derivedList += "#".concat(recordData.endian)), "STRING" === recordData.type && (derivedList += ".".concat(recordData.stringLength).concat(recordData.stringMode)), derivedList;
 }
 function payload() {
-  var endpointMap = __state.recordStatus ? __state.requiredNumber(__state.form.RecordType) : 0;
+  var endpointMap = state.recordStatus ? state.requiredNumber(state.form.RecordType) : 0;
   return {
-    name: String(__state.form.name || "").trim(),
-    station: Number(__state.form.station),
-    area: Number(__state.form.area),
-    address: Number(__state.form.address),
-    bit: Number(__state.form.bit || 0),
-    type: __state.form.type,
-    endian: __state.numericType ? __state.form.endian : "",
-    stringLength: "STRING" === __state.form.type ? Number(__state.form.stringLength) : 0,
-    stringMode: "STRING" === __state.form.type ? __state.form.stringMode : "",
-    auth: __state.form.area === 1 && "BIT" === __state.form.type ? "ReadOnly" : __state.form.auth,
-    muid: __state.$route.params.uid,
-    unit: String(__state.form.unit || "").trim(),
-    conversionExpression: __state.numericType ? String(__state.form.conversionExpression || "").trim() : "",
-    alarm: __state.alarmStatus ? 1 : 0,
-    alarmLevel: __state.alarmStatus ? __state.requiredNumber(__state.form.alarmLevel) : 0,
-    AlarmMessage: __state.alarmStatus ? String(__state.form.AlarmMessage || "").trim() : "",
-    AlarmClearMessage: __state.alarmStatus ? String(__state.form.AlarmClearMessage || "").trim() : "",
-    record: __state.recordStatus ? 1 : 0,
+    name: String(state.form.name || "").trim(),
+    station: Number(state.form.station),
+    area: Number(state.form.area),
+    address: Number(state.form.address),
+    bit: Number(state.form.bit || 0),
+    type: state.form.type,
+    endian: state.numericType ? state.form.endian : "",
+    stringLength: "STRING" === state.form.type ? Number(state.form.stringLength) : 0,
+    stringMode: "STRING" === state.form.type ? state.form.stringMode : "",
+    auth: state.form.area === 1 && "BIT" === state.form.type ? "ReadOnly" : state.form.auth,
+    muid: state.$route.params.uid,
+    unit: String(state.form.unit || "").trim(),
+    conversionExpression: state.numericType ? String(state.form.conversionExpression || "").trim() : "",
+    alarm: state.alarmStatus ? 1 : 0,
+    alarmLevel: state.alarmStatus ? state.requiredNumber(state.form.alarmLevel) : 0,
+    AlarmMessage: state.alarmStatus ? String(state.form.AlarmMessage || "").trim() : "",
+    AlarmClearMessage: state.alarmStatus ? String(state.form.AlarmClearMessage || "").trim() : "",
+    record: state.recordStatus ? 1 : 0,
     RecordType: endpointMap,
-    recordInterval: __state.recordStatus && endpointMap === 1 ? __state.requiredNumber(__state.form.recordInterval) : 0,
-    RecordDataCharge: __state.recordStatus && [0, 3].includes(endpointMap) ? String(__state.form.RecordDataCharge || "").trim() : "",
-    Description: String(__state.form.Description || "").trim()
+    recordInterval: state.recordStatus && endpointMap === 1 ? state.requiredNumber(state.form.recordInterval) : 0,
+    RecordDataCharge: state.recordStatus && [0, 3].includes(endpointMap) ? String(state.form.RecordDataCharge || "").trim() : "",
+    Description: String(state.form.Description || "").trim()
   };
 }
 function valid(recordItem) {
@@ -462,15 +466,15 @@ function valid(recordItem) {
   })) return false;
   if (!recordItem.name || !Number.isInteger(recordItem.station) || recordItem.station < 1 || recordItem.station > 247) return false;
   if (![0, 1].includes(recordItem.area) || !Number.isInteger(recordItem.address) || recordItem.address < 0 || recordItem.address > (recordItem.area === 0 ? 16383 : 3071)) return false;
-  if (!__state.availableTypes.includes(recordItem.type) || !["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordItem.auth)) return false;
+  if (!state.availableTypes.includes(recordItem.type) || !["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordItem.auth)) return false;
   if (recordItem.area === 1 && "BIT" === recordItem.type && (!Number.isInteger(recordItem.bit) || recordItem.bit < 0 || recordItem.bit > 15 || "ReadOnly" !== recordItem.auth)) return false;
-  if (__state.numericType && !__state.endianOptions.includes(recordItem.endian)) return false;
+  if (state.numericType && !state.endianOptions.includes(recordItem.endian)) return false;
   if ("STRING" === recordItem.type && (!Number.isInteger(recordItem.stringLength) || recordItem.stringLength < 1 || recordItem.stringLength > 250 || !["H", "L", "D", "E"].includes(recordItem.stringMode))) return false;
   var normalizedText = String(recordItem.conversionExpression || "").trim();
   if (normalizedText) {
     var matchValue = normalizedText.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
       selectedValue = matchValue ? Number(matchValue[2]) : NaN;
-    if (!__state.numericType || !matchValue || !Number.isFinite(selectedValue) || "/" === matchValue[1] && selectedValue === 0 || "*" === matchValue[1] && selectedValue === 0 && "ReadOnly" !== recordItem.auth) return false;
+    if (!state.numericType || !matchValue || !Number.isFinite(selectedValue) || "/" === matchValue[1] && selectedValue === 0 || "*" === matchValue[1] && selectedValue === 0 && "ReadOnly" !== recordItem.auth) return false;
   }
   if (recordItem.alarm === 1 && (!Number.isInteger(recordItem.alarmLevel) || recordItem.alarmLevel < 0 || recordItem.alarmLevel > 4 || !recordItem.AlarmMessage)) return false;
   if (recordItem.record === 1) {
@@ -481,40 +485,39 @@ function valid(recordItem) {
   return true;
 }
 function save() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = componentInstance.payload(), componentInstance.valid(fieldValue)) {
+          if (fieldValue = state.payload(), state.valid(fieldValue)) {
             loopCursor.next = 4;
             break;
           }
-          return __message.error(componentInstance.$t("comli.invalidPoint")), loopCursor.abrupt("return");
+          return message.error(state.$t("comli.invalidPoint")), loopCursor.abrupt("return");
         case 4:
-          return componentInstance.submitting = true, loopCursor.prev = 5, fieldValue2 = componentInstance.editing ? comliApi.editCOMLIData({
-            muid: componentInstance.$route.params.uid,
-            uuid: componentInstance.form.uuid,
+          return state.submitting = true, loopCursor.prev = 5, fieldValue2 = state.editing ? comliApi.editCOMLIData({
+            muid: state.$route.params.uid,
+            uuid: state.form.uuid,
             data: fieldValue
           }) : comliApi.addCOMLIData(fieldValue), loopCursor.next = 9, fieldValue2;
         case 9:
-          if (fieldValue3 = loopCursor.sent, fieldValue4 = componentInstance.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
+          if (fieldValue3 = loopCursor.sent, fieldValue4 = state.editing ? 200 : 2002, fieldValue3.data && fieldValue3.data.code === fieldValue4) {
             loopCursor.next = 14;
             break;
           }
-          return __message.error(fieldValue3.data && fieldValue3.data.msg || componentInstance.$t("comli.saveFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue3.data && fieldValue3.data.msg || state.$t("comli.saveFailed")), loopCursor.abrupt("return");
         case 14:
-          return componentInstance.visible = false, __message.success(componentInstance.$t("comli.saveSuccess")), loopCursor.next = 18, componentInstance.load();
+          return state.visible = false, message.success(state.$t("comli.saveSuccess")), loopCursor.next = 18, state.load();
         case 18:
           loopCursor.next = 23;
           break;
         case 20:
           loopCursor.prev = 20;
           loopCursor.t0 = loopCursor.catch(5);
-          __message.error(componentInstance.$t("comli.saveFailed"));
+          message.error(state.$t("comli.saveFailed"));
         case 23:
-          return loopCursor.prev = 23, componentInstance.submitting = false, loopCursor.finish(23);
+          return loopCursor.prev = 23, state.submitting = false, loopCursor.finish(23);
         case 26:
         case "end":
           return loopCursor.stop();
@@ -523,7 +526,6 @@ function save() {
   }))();
 }
 function remove(entryValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -533,20 +535,20 @@ function remove(entryValue) {
             uuid: entryValue
           });
         case 3:
-          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+          if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
             loopCursor.next = 7;
             break;
           }
-          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("comli.deleteFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue.data && fieldValue.data.msg || state.$t("comli.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstance.$t("comli.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
+          return message.success(state.$t("comli.deleteSuccess")), loopCursor.next = 10, state.load();
         case 10:
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(componentInstance.$t("comli.deleteFailed"));
+          message.error(state.$t("comli.deleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();
@@ -554,7 +556,7 @@ function remove(entryValue) {
     }, resolveValue, null, [[0, 12]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -592,8 +594,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   save: save,
   remove: remove
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
@@ -603,13 +605,13 @@ editing.value = false;
 alarmStatus.value = 0;
 recordStatus.value = 0;
 drawerWidth.value = 720;
-__onBeforeUnmount(function () {
-  window.removeEventListener("resize", __state.resize);
+onBeforeUnmount(function () {
+  window.removeEventListener("resize", state.resize);
 });
 (() => {
-  __state.resize();
-  window.addEventListener("resize", __state.resize);
-  __state.load();
+  state.resize();
+  window.addEventListener("resize", state.resize);
+  state.load();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/ComliModelData.css"></style>

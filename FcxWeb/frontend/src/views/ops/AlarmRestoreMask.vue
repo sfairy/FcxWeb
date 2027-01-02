@@ -12,7 +12,7 @@
                 allow-clear
                 popup-class-name="tree-dropdown-scroll-400"
                 :tree-data="deviceTreeData"
-                :replace-fields="{ value: 'key', title: 'text' }"
+                :field-names="{ value: 'key', title: 'text' }"
                 :placeholder="$t('reporting.AlarmHistory.DeviceList')"
                 tree-default-expand-all
                 v-model:value="SelectDevice"
@@ -54,24 +54,25 @@
         <template #headerCell="{ column }">
           <span>{{ column.title || $t(column.slotName) }}</span>
         </template>
-        <template #UpdatedAt="slotScope">
-          <span>{{ formatDate(slotScope) }}</span>
-        </template>
-        <template #name="slotScope">
-          <span>{{ $t(slotScope) }}</span>
-        </template>
-        <template #AlarmLevel="slotScope">
+        <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;UpdatedAt&quot;) || column.key === &quot;UpdatedAt&quot; || column.dataIndex === &quot;UpdatedAt&quot; || column.slotName === &quot;UpdatedAt&quot;">
+          <span>{{ formatDate(text) }}</span>
+                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;name&quot;) || column.key === &quot;name&quot; || column.dataIndex === &quot;name&quot; || column.slotName === &quot;name&quot;">
+          <span>{{ $t(text) }}</span>
+                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;AlarmLevel&quot;) || column.key === &quot;AlarmLevel&quot; || column.dataIndex === &quot;AlarmLevel&quot; || column.slotName === &quot;AlarmLevel&quot;">
           <span>
-            <a-tag class="u-background-color-0099ff-1" v-if="0 == slotScope">{{ $t('dataModel.alarm.Tips') }}</a-tag>
-            <a-tag class="u-background-color-0099ff-1" v-if="1 == slotScope">{{ $t('dataModel.alarm.Minor') }}</a-tag>
-            <a-tag class="u-background-color-yellow" v-if="2 == slotScope">{{ $t('dataModel.alarm.Importance') }}</a-tag>
-            <a-tag class="u-background-color-orange" v-if="3 == slotScope">{{ $t('dataModel.alarm.Urgency') }}</a-tag>
-            <a-tag class="u-background-color-red" v-if="4 == slotScope">{{ $t('dataModel.alarm.Deadly') }}</a-tag>
+            <a-tag class="u-background-color-0099ff-1" v-if="0 == text">{{ $t('dataModel.alarm.Tips') }}</a-tag>
+            <a-tag class="u-background-color-0099ff-1" v-if="1 == text">{{ $t('dataModel.alarm.Minor') }}</a-tag>
+            <a-tag class="u-background-color-yellow" v-if="2 == text">{{ $t('dataModel.alarm.Importance') }}</a-tag>
+            <a-tag class="u-background-color-orange" v-if="3 == text">{{ $t('dataModel.alarm.Urgency') }}</a-tag>
+            <a-tag class="u-background-color-red" v-if="4 == text">{{ $t('dataModel.alarm.Deadly') }}</a-tag>
           </span>
-        </template>
-        <template #action="slotScope, slotData">
+                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
           <div>
-            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="ShieldAlarm(slotData, 0)">
+            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="ShieldAlarm(record, 0)">
               <template #icon><AppIcon class="u-color-red" name="question-circle-o" /></template>
               <a>
                 <AppIcon name="alert" />
@@ -79,7 +80,11 @@
               </a>
             </a-popconfirm>
           </div>
+                  </template>
         </template>
+        
+        
+        
       </a-table>
     </a-spin>
   </a-card>
@@ -93,6 +98,7 @@ import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as monitorApi from "@/api/services/MonitorApi";
 import * as alarmApi from "@/api/services/AlarmApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 
 defineOptions({ name: "AlarmRestoreMask" });
 
@@ -121,7 +127,7 @@ function formatDate(value: DynamicValue) {
 function getMonitorTree() {
   deviceTreeData.value = [];
   monitorApi.monitorTree().then((response: DynamicValue) => {
-    if (response.data.code == 0) deviceTreeData.value = response.data.list || [];
+    if (isSuccessCode(response.data.code)) deviceTreeData.value = response.data.list || [];
   });
 }
 
@@ -137,7 +143,7 @@ function GetDeviceModelDataList() {
   dataZ.value = [];
   frontDataZ.value = [];
   monitorApi.getDeviceModelDataList({ SelectDevice: SelectDevice.value, getType: 1 }).then((response: DynamicValue) => {
-    if (response.data.code == 0) {
+    if (isSuccessCode(response.data.code)) {
       const list = response.data.list || [];
       for (const device of list) {
         if (Array.isArray(device.DataList)) dataZ.value.push(...device.DataList);
@@ -156,7 +162,7 @@ function QueryAlarmList() {
   messageShowLoad.value = true;
   alarmApi.alarmShieldList({ deviceList: SelectDevice.value, dataList: SelectAlarmData.value })
     .then((response: DynamicValue) => {
-      if (response.data.code == 0) dataSource.value = response.data.list || [];
+      if (isSuccessCode(response.data.code)) dataSource.value = response.data.list || [];
       messageShowLoad.value = false;
     })
     .catch(() => {
@@ -170,7 +176,7 @@ function ShieldAlarm(record: DynamicValue, shield: number) {
   messageShowLoad.value = true;
   alarmApi.alarmOpt({ type: 2, update: { duid: record.duid, uuid: record.uuid, AlarmShield: shield } })
     .then((response: DynamicValue) => {
-      if (response.data.code == 0) QueryAlarmList();
+      if (isSuccessCode(response.data.code)) QueryAlarmList();
       messageShowLoad.value = false;
     })
     .catch(() => {

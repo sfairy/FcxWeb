@@ -24,9 +24,9 @@ interface TableColumn extends ProtocolColumnConfig {
   title: string;
   slotName: string;
   scopedSlots?: Record<string, string>;
-  slots?: Record<string, string>;
+  customFilterDropdown?: boolean;
   onFilter?: (value: string, record: ProtocolRecord) => boolean;
-  onFilterDropdownVisibleChange?: (visible: boolean) => void;
+  onFilterDropdownOpenChange?: (open: boolean) => void;
 }
 
 export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
@@ -64,17 +64,15 @@ export function useProtocolNodeIdPage(config: LegacyProtocolConfig) {
         ...column,
         title,
         slotName: title,
-        slots: column.filterable
-          ? { filterDropdown: "filterDropdown", filterIcon: "filterIcon" }
-          : undefined
+        customFilterDropdown: column.filterable ? true : undefined
       };
       if (column.filterable) {
         built.onFilter = (value: string, record: ProtocolRecord) =>
           String(record.name ?? "")
             .toLowerCase()
             .includes(String(value).toLowerCase());
-        built.onFilterDropdownVisibleChange = (visible: boolean) => {
-          if (visible) {
+        built.onFilterDropdownOpenChange = (open: boolean) => {
+          if (open) {
             setTimeout(() => searchInput.value?.focus?.(), 0);
           }
         };

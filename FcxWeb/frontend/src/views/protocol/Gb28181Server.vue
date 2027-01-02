@@ -309,77 +309,75 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "GB28181ServerConfig" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const messageShowLoad = __ref(undefined);
-const labelCol = __ref(undefined);
-const wrapperCol = __ref(undefined);
-const allowIpsText = __ref(undefined);
-const gb28181Server = __ref(undefined);
-const gbServerStatus = __ref(undefined);
-const gbServerStatusTimer = __ref(undefined);
-const gbHealthLoading = __ref(undefined);
-const gbVisibilityHandler = __ref(undefined);
-const health = __computed(function () {
-  return __state.gbServerStatus && __state.gbServerStatus.health || {};
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const messageShowLoad = ref(undefined);
+const labelCol = ref(undefined);
+const wrapperCol = ref(undefined);
+const allowIpsText = ref(undefined);
+const gb28181Server = ref(undefined);
+const gbServerStatus = ref(undefined);
+const gbServerStatusTimer = ref(undefined);
+const gbHealthLoading = ref(undefined);
+const gbVisibilityHandler = ref(undefined);
+const health = computed(function () {
+  return state.gbServerStatus && state.gbServerStatus.health || {};
 });
-const cascadeState = __computed(function () {
-  var cascadeValue = __state.health.cascade;
+const cascadeState = computed(function () {
+  var cascadeValue = state.health.cascade;
   if (!cascadeValue) return "-";
   var selectedValue = void 0 !== cascadeValue.enabled ? cascadeValue.enabled : cascadeValue.Enabled,
     endpointMap = void 0 !== cascadeValue.registered ? cascadeValue.registered : cascadeValue.Registered;
   return selectedValue ? endpointMap ? "OK" : "Registering" : "Disabled";
 });
 function loadGB28181ServerStatus(fieldValue) {
-  var componentInstance = __state;
-  __state.gbHealthLoading || !fieldValue && "undefined" != typeof document && document.hidden || (__state.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
+  state.gbHealthLoading || !fieldValue && "undefined" != typeof document && document.hidden || (state.gbHealthLoading = true, systemApi.getGb28181ServerHealth().then(function (response?: DynamicValue) {
     var selectedValue = response && void 0 !== response.data ? response.data : response;
-    if (selectedValue && selectedValue.code === 0 && selectedValue.result) {
+    if (selectedValue && isSuccessCode(selectedValue.code) && selectedValue.result) {
       var resultValue = selectedValue.result;
-      componentInstance.gbServerStatus = {
+      state.gbServerStatus = {
         running: !!resultValue.running,
-        lastError: componentInstance.gbServerStatus.lastError,
+        lastError: state.gbServerStatus.lastError,
         onlineDevices: resultValue.onlineDevices || 0,
         health: resultValue
       };
-      resultValue.running ? componentInstance.gbServerStatus.lastError = "" : componentInstance.loadGB28181LastError();
+      resultValue.running ? state.gbServerStatus.lastError = "" : state.loadGB28181LastError();
     }
   }).catch(function () {}).then(function () {
-    componentInstance.gbHealthLoading = false;
+    state.gbHealthLoading = false;
   }));
 }
 function loadGB28181LastError() {
-  var componentInstance = __state;
   systemApi.getGb28181ServerStatus({
     channelLimit: 1
   }).then(function (response) {
     var selectedValue = response && void 0 !== response.data ? response.data : response;
-    selectedValue && selectedValue.code === 0 && selectedValue.result && (componentInstance.gbServerStatus.lastError = selectedValue.result.lastError || "");
+    selectedValue && isSuccessCode(selectedValue.code) && selectedValue.result && (state.gbServerStatus.lastError = selectedValue.result.lastError || "");
   }).catch(function () {});
 }
 function GetSystemGB28181Server() {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   systemApi.getGb28181ServerData().then(function (response) {
-    if (componentInstance.messageShowLoad = false, response && response.data && response.data.code === 0 && response.data.result) {
+    if (state.messageShowLoad = false, response && response.data && isSuccessCode(response.data.code) && response.data.result) {
       var resultValue = response.data.result,
-        gb28181ServerValue = componentInstance.gb28181Server;
+        gb28181ServerValue = state.gb28181Server;
       gb28181ServerValue.enable = true === resultValue.enable;
       gb28181ServerValue.sipIp = resultValue.sipIp || "0.0.0.0";
       gb28181ServerValue.sipPort = resultValue.sipPort || 5060;
@@ -399,7 +397,7 @@ function GetSystemGB28181Server() {
       gb28181ServerValue.sipTransport = resultValue.sipTransport || "both";
       gb28181ServerValue.sipVersion = resultValue.sipVersion || "auto";
       gb28181ServerValue.replayGuard = false !== resultValue.replayGuard;
-      componentInstance.allowIpsText = Array.isArray(resultValue.allowIps) ? resultValue.allowIps.join(", ") : "";
+      state.allowIpsText = Array.isArray(resultValue.allowIps) ? resultValue.allowIps.join(", ") : "";
       gb28181ServerValue.mediaTransport = resultValue.mediaTransport || "AUTO";
       gb28181ServerValue.audioEnable = false !== resultValue.audioEnable;
       gb28181ServerValue.gopCache = false !== resultValue.gopCache;
@@ -430,21 +428,20 @@ function GetSystemGB28181Server() {
         password: selectedValue.password || "",
         catalogCycle: selectedValue.catalogCycle || 60
       };
-    } else response && response.data && response.data.result && __message.error(String(response.data.result), 5);
+    } else response && response.data && response.data.result && message.error(String(response.data.result), 5);
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function SaveSystemGB28181Server() {
-  var componentInstance = __state,
-    gb28181ServerValue2 = componentInstance.gb28181Server,
+    var gb28181ServerValue2 = state.gb28181Server,
     cascadeValue = gb28181ServerValue2.cascade;
   if (cascadeValue.enable) {
     var handleAction = function (fieldValue2, fieldValue?: DynamicValue) {
       return new RegExp("^\\d{" + fieldValue + "}$").test(fieldValue2 || "");
     };
-    if (!(handleAction(cascadeValue.parentId, 20) && handleAction(cascadeValue.serverId, 20) && handleAction(cascadeValue.realm, 10) && cascadeValue.parentIp)) return void __message.error(componentInstance.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
+    if (!(handleAction(cascadeValue.parentId, 20) && handleAction(cascadeValue.serverId, 20) && handleAction(cascadeValue.realm, 10) && cascadeValue.parentIp)) return void message.error(state.$t("SystemParams.GB28181Server.CascadeInvalid"), 5);
   }
   var enableRecord: Record<string, DynamicValue> = {
     enable: gb28181ServerValue2.enable,
@@ -466,7 +463,7 @@ function SaveSystemGB28181Server() {
     sipTransport: gb28181ServerValue2.sipTransport,
     sipVersion: gb28181ServerValue2.sipVersion,
     replayGuard: gb28181ServerValue2.replayGuard,
-    allowIps: (componentInstance.allowIpsText || "").split(/[,，\s]+/).filter(Boolean),
+    allowIps: (state.allowIpsText || "").split(/[,，\s]+/).filter(Boolean),
     mediaTransport: gb28181ServerValue2.mediaTransport,
     audioEnable: gb28181ServerValue2.audioEnable,
     gopCache: gb28181ServerValue2.gopCache,
@@ -497,21 +494,21 @@ function SaveSystemGB28181Server() {
       catalogCycle: parseInt(cascadeValue.catalogCycle)
     }
   };
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   systemApi.saveGb28181ServerData(enableRecord).then(function (response) {
-    if (componentInstance.messageShowLoad = false, response && response.data && response.data.code === 0) {
-      __message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
-      componentInstance.loadGB28181ServerStatus();
+    if (state.messageShowLoad = false, response && response.data && isSuccessCode(response.data.code)) {
+      message.success(state.$t("NetWork.SystemNetwork.SaveSuccess"), 3);
+      state.loadGB28181ServerStatus();
     } else {
       var selectedValue = response && response.data && response.data.result ? response.data.result : "";
-      __message.error(selectedValue || componentInstance.$t("NetWork.SystemNetwork.SaveFailed"), 5);
+      message.error(selectedValue || state.$t("NetWork.SystemNetwork.SaveFailed"), 5);
     }
   }).catch(function (entryValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get labelCol() {return labelCol.value;},
@@ -538,8 +535,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GetSystemGB28181Server: GetSystemGB28181Server,
   SaveSystemGB28181Server: SaveSystemGB28181Server
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 labelCol.value = {
@@ -608,21 +605,20 @@ gbServerStatus.value = {
 gbServerStatusTimer.value = null;
 gbHealthLoading.value = false;
 gbVisibilityHandler.value = null;
-__onBeforeUnmount(function () {
-  __state.gbServerStatusTimer && (clearInterval(__state.gbServerStatusTimer), __state.gbServerStatusTimer = null);
-  __state.gbVisibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", __state.gbVisibilityHandler), __state.gbVisibilityHandler = null);
+onBeforeUnmount(function () {
+  state.gbServerStatusTimer && (clearInterval(state.gbServerStatusTimer), state.gbServerStatusTimer = null);
+  state.gbVisibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", state.gbVisibilityHandler), state.gbVisibilityHandler = null);
 });
 (() => {
-  var componentInstance = __state;
-  __state.GetSystemGB28181Server();
-  __state.loadGB28181ServerStatus(true);
-  __state.gbServerStatusTimer = setInterval(function () {
-    return componentInstance.loadGB28181ServerStatus();
+  state.GetSystemGB28181Server();
+  state.loadGB28181ServerStatus(true);
+  state.gbServerStatusTimer = setInterval(function () {
+    return state.loadGB28181ServerStatus();
   }, 15000);
-  __state.gbVisibilityHandler = function () {
-    "undefined" == typeof document || document.hidden || componentInstance.loadGB28181ServerStatus(true);
+  state.gbVisibilityHandler = function () {
+    "undefined" == typeof document || document.hidden || state.loadGB28181ServerStatus(true);
   };
-  "undefined" != typeof document && document.addEventListener("visibilitychange", __state.gbVisibilityHandler);
+  "undefined" != typeof document && document.addEventListener("visibilitychange", state.gbVisibilityHandler);
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/Gb28181Server.css"></style>

@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import type { FlowDslDocument } from "./FlowTypes";
 import { mergeRecords } from "@/utils/common/collection";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
 export function buildDSL(this: DynamicValue): string {
   var getNodesValue: DynamicValue = this.graph.getNodes(),
     selectedValueList: DynamicValue = this.current.FlowUuid || "draft-".concat(Date.now()),
@@ -123,14 +123,14 @@ export function buildDSL(this: DynamicValue): string {
   }, null, 2);
 }
 export function loadDSL(this: DynamicValue, fieldValue?: DynamicValue): void {
-  var componentInstance: DynamicValue = this;
-  if (this.clearDebugPlayback(), this.graph.clearCells(), fieldValue) try {
+  const ctx: DynamicValue = this;
+if (this.clearDebugPlayback(), this.graph.clearCells(), fieldValue) try {
     var parsedData: FlowDslDocument = JSON.parse(fieldValue);
     (parsedData.metadata.nodes || []).forEach(function (this: DynamicValue, entryItemFrame?: DynamicValue, itemIndex?: DynamicValue) {
-      return componentInstance.addNode(entryItemFrame.type, entryItemFrame.name, entryItemFrame.configuration || {}, null != entryItemFrame.x ? entryItemFrame.x : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutX ? entryItemFrame.additionalInfo.layoutX : 180 + 220 * itemIndex, null != entryItemFrame.y ? entryItemFrame.y : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutY ? entryItemFrame.additionalInfo.layoutY : 180, entryItemFrame.id, null, entryItemFrame.additionalInfo);
+      return ctx.addNode(entryItemFrame.type, entryItemFrame.name, entryItemFrame.configuration || {}, null != entryItemFrame.x ? entryItemFrame.x : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutX ? entryItemFrame.additionalInfo.layoutX : 180 + 220 * itemIndex, null != entryItemFrame.y ? entryItemFrame.y : entryItemFrame.additionalInfo && null != entryItemFrame.additionalInfo.layoutY ? entryItemFrame.additionalInfo.layoutY : 180, entryItemFrame.id, null, entryItemFrame.additionalInfo);
     });
     (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemTab?: DynamicValue, itemIndex?: DynamicValue) {
-      return componentInstance.addNode(entryItemTab.type, entryItemTab.name, entryItemTab.configuration || {}, null != entryItemTab.x ? entryItemTab.x : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutX ? entryItemTab.additionalInfo.layoutX : 80, null != entryItemTab.y ? entryItemTab.y : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutY ? entryItemTab.additionalInfo.layoutY : 120 + 90 * itemIndex, entryItemTab.id, mergeRecords(mergeRecords({}, componentInstance.components.find(function (this: DynamicValue, entryItemEntry?: DynamicValue) {
+      return ctx.addNode(entryItemTab.type, entryItemTab.name, entryItemTab.configuration || {}, null != entryItemTab.x ? entryItemTab.x : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutX ? entryItemTab.additionalInfo.layoutX : 80, null != entryItemTab.y ? entryItemTab.y : entryItemTab.additionalInfo && null != entryItemTab.additionalInfo.layoutY ? entryItemTab.additionalInfo.layoutY : 120 + 90 * itemIndex, entryItemTab.id, mergeRecords(mergeRecords({}, ctx.components.find(function (this: DynamicValue, entryItemEntry?: DynamicValue) {
         return entryItemEntry.type === entryItemTab.type;
       }) || {}), {}, {
         componentKind: "ec",
@@ -139,7 +139,7 @@ export function loadDSL(this: DynamicValue, fieldValue?: DynamicValue): void {
     });
     (parsedData.metadata.connections || []).forEach(function (this: DynamicValue, entryItemRecord?: DynamicValue) {
       var selectedValueFlag: DynamicValue = entryItemRecord.type || "Success",
-        addEdgeValue: DynamicValue = componentInstance.graph.addEdge({
+        addEdgeValue: DynamicValue = ctx.graph.addEdge({
           source: {
             cell: entryItemRecord.fromId,
             port: "out"
@@ -163,14 +163,14 @@ export function loadDSL(this: DynamicValue, fieldValue?: DynamicValue): void {
             }
           }
         });
-      componentInstance.updateEdgeLabel(addEdgeValue, selectedValueFlag);
+      ctx.updateEdgeLabel(addEdgeValue, selectedValueFlag);
     });
     (parsedData.metadata.endpoints || []).forEach(function (this: DynamicValue, entryItemValue?: DynamicValue) {
       return (entryItemValue.routers || []).forEach(function (this: DynamicValue, entryItemResult?: DynamicValue) {
         var selectedValueMessage: DynamicValue = entryItemResult.to && (entryItemResult.to.path || entryItemResult.to.to) || "",
           matchValue: DynamicValue = selectedValueMessage.match(/^node:(.+)$/),
           selectedValueTask: DynamicValue = matchValue ? matchValue[1] : selectedValueMessage.includes(":") ? selectedValueMessage.split(":").pop() : "";
-        selectedValueTask && componentInstance.graph.getCellById(selectedValueTask) && componentInstance.graph.addEdge({
+        selectedValueTask && ctx.graph.getCellById(selectedValueTask) && ctx.graph.addEdge({
           source: {
             cell: entryItemValue.id,
             port: "out"
@@ -186,7 +186,7 @@ export function loadDSL(this: DynamicValue, fieldValue?: DynamicValue): void {
           labels: [{
             attrs: {
               label: {
-                text: componentInstance.endpointRouterLabel(entryItemResult, entryItemValue.type),
+                text: ctx.endpointRouterLabel(entryItemResult, entryItemValue.type),
                 fill: "#0759a5"
               },
               body: {
@@ -212,6 +212,6 @@ export function loadDSL(this: DynamicValue, fieldValue?: DynamicValue): void {
       });
     });
   } catch (fieldValueRecord) {
-    __message.error(this.$t("FlowManager.parseFailed"));
+    message.error(this.$t("FlowManager.parseFailed"));
   }
 }

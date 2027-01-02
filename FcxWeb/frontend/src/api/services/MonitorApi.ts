@@ -2,15 +2,40 @@
 import type { DynamicValue } from "@/types/dynamic";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification as __notification } from "@/utils/feedback";
 function authSnapshot() {
   return [request.getAuthToken(), request.getAuthToken(request.authModes.AUTH1), request.getAuthToken(request.authModes.AUTH3)].join("\0");
 }
 function isHttpOk(responseResult?: DynamicValue) {
   return Number.isInteger(responseResult && responseResult.status) && responseResult.status >= 200 && responseResult.status < 300;
 }
+function toLegacyTreeNodes(nodes: DynamicValue[]): DynamicValue[] {
+  return nodes.map((node: DynamicValue) => {
+    if (!node || typeof node !== "object") return node;
+    const raw = node as Record<string, unknown>;
+    const mapped: Record<string, unknown> = {
+      ...raw,
+      key: raw.key ?? raw.uuid ?? raw._id ?? raw.id,
+      text: raw.text ?? raw.name ?? ""
+    };
+    if (Array.isArray(raw.children)) mapped.children = toLegacyTreeNodes(raw.children as DynamicValue[]);
+    return mapped;
+  });
+}
+function normalizeMonitorTree(responseResult?: DynamicValue) {
+  const data = responseResult?.data;
+  if (!data || typeof data !== "object") return responseResult;
+  const list = Array.isArray(data.list) ? data.list : Array.isArray(data.data) ? data.data : undefined;
+  if (!list) return responseResult;
+  const mapped = toLegacyTreeNodes(list);
+  if (Array.isArray(data.data)) data.data = mapped;
+  data.list = mapped;
+  data.items = mapped;
+  data.rows = mapped;
+  return responseResult;
+}
 function monitorTree() {
-  return request.request(ROUTES.MONITORTREE, request.httpMethods.POST);
+  return request.request(ROUTES.MONITORTREE, request.httpMethods.POST).then(normalizeMonitorTree);
 }
 export { monitorTree };
 function monitorAdd(payloadData?: DynamicValue) {

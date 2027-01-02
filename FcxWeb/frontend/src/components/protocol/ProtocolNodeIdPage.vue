@@ -60,7 +60,7 @@
           <template #headerCell="{ column }">
             <span>{{ column.title || $t(column.slotName) }}</span>
           </template>
-          <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
+          <template #customFilterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
             <div class="protocol-filter-dropdown">
               <a-input
                 class="protocol-filter-input"
@@ -84,7 +84,7 @@
               </a-button>
             </div>
           </template>
-          <template #filterIcon="{ filtered }">
+          <template #customFilterIcon="{ filtered }">
             <AppIcon :class="filtered ? 'protocol-filter-icon-active' : ''" name="search"></AppIcon>
           </template>
           <template #bodyCell="{ column, text, record }">

@@ -15,7 +15,7 @@
                 </a-switch>
               </a-form-item>
               <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.WEBSpeech.Speed')" :tooltip="$t('AlarmTips.WEBSpeech.SpeedTips')">
-                <a-slider :marks="marks" :tooltip-visible="true" :min="0.1" :max="2.01" :step="0.1" v-model:value="WEBSpeechSpeed">
+                <a-slider :marks="marks" :tooltip-open="true" :min="0.1" :max="2.01" :step="0.1" v-model:value="WEBSpeechSpeed">
                 </a-slider>
               </a-form-item>
               <a-form-item class="u-margin-left-100px" :label-col="{span:3}" :wrapper-col="{span:7}">
@@ -171,8 +171,8 @@
                                                                                 <a-form-item>
                                                                                   <a-button class="u-margin-left-10px" type="primary" icon="arrow-right" @click="TestDingTalk(index)">
                                                                                     {{ $t('AlarmTips.Test') }}</a-button>
-                                                                                    <a-popconfirm :title="$t('AlarmTips.dingTalk.DeleteTips')" v-auth:role="'delete'" @confirm="DelDingTalk(index)">
-                                                                                      <a-button class="u-margin-left-10px" type="danger" icon="close">
+                                                                                    <a-popconfirm :title="$t('AlarmTips.dingTalk.DeleteTips')" @confirm="DelDingTalk(index)">
+                                                                                      <a-button v-auth:role="'delete'" class="u-margin-left-10px" type="danger" icon="close">
                                                                                         {{ $t('AlarmTips.dingTalk.Delete') }}</a-button>
                                                                                       </a-popconfirm>
                                                                                     </a-form-item>
@@ -357,13 +357,13 @@
 
 <script setup lang="ts">
 import { useOpsAlarmTipsSettingLogic } from "@/features/ops/alarms/AlarmTipsSettingLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
@@ -372,7 +372,7 @@ import * as scriptApi from "@/api/services/ScriptApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "AlarmTips" });
 const __emitDecl = defineEmits([]);
-const {__getPath, resolveValue, aResult, resolveValue2: resolveValue2, aResult2: aResult2, resolveValue3: resolveValue3, aResult3: aResult3, __route, __router, __t, __te, __locale, __vuex, __form_ref_SpeechFrom, __form_ref_EmailForm, __form_ref_PhoneForm, __form_ref_form, __form_ref_weChatForm, __form_ref_AlarmWindowsFrom, __form_ref_VoiceForm, __form_ref_ScriptForm, SpeechFrom, EmailForm, PhoneForm, form, weChatForm, AlarmWindowsFrom, VoiceForm, ScriptForm, labelCol, WEBSpeechEnable, AlarmWindowsEnable, AlarmWindowsAutoClose, WEBSpeechSpeed, tabKey, messageShowLoad, EmailParams, DingTalkList, ScriptNoticeList, ScriptSendOnAlarm, ScriptSendOnClear, scriptList, showWindowsAlarmItems, showAlarmItems, showAlarmVoiceItems, showScriptAlarmItems, marks, wrapperCol, DelDingTalk, AddDingTalk, GetScriptList, GetAlarmNotice, UpdateAlarmNotice, TestEmail, TestWeChat, TestSms, TestDingTalk, saveSpeech, saveAlarmWindows, callback, TestVoice, __refsList, __refs, __i18nProxy, __state} = useOpsAlarmTipsSettingLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, resolveValue, aResult, resolveValue2: resolveValue2, aResult2: aResult2, resolveValue3: resolveValue3, aResult3: aResult3, __route, __router, __t, __te, __locale, __vuex, __form_ref_SpeechFrom, __form_ref_EmailForm, __form_ref_PhoneForm, __form_ref_form, __form_ref_weChatForm, __form_ref_AlarmWindowsFrom, __form_ref_VoiceForm, __form_ref_ScriptForm, SpeechFrom, EmailForm, PhoneForm, form, weChatForm, AlarmWindowsFrom, VoiceForm, ScriptForm, labelCol, WEBSpeechEnable, AlarmWindowsEnable, AlarmWindowsAutoClose, WEBSpeechSpeed, tabKey, messageShowLoad, EmailParams, DingTalkList, ScriptNoticeList, ScriptSendOnAlarm, ScriptSendOnClear, scriptList, showWindowsAlarmItems, showAlarmItems, showAlarmVoiceItems, showScriptAlarmItems, marks, wrapperCol, DelDingTalk, AddDingTalk, GetScriptList, GetAlarmNotice, UpdateAlarmNotice, TestEmail, TestWeChat, TestSms, TestDingTalk, saveSpeech, saveAlarmWindows, callback, TestVoice, refsList, refs, __i18nProxy, state} = useOpsAlarmTipsSettingLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/ops/AlarmTipsSetting.css"></style>

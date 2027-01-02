@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { userLogin, getUserInfo, userLogout } from "@/api/User";
 import type { DynamicRecord } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 
 /**
  * 用户会话 store：严格安全模式下不在 localStorage 中保存 token 或用户凭据，
@@ -27,7 +28,7 @@ export const useUserStore: DynamicValue = defineStore("user", {
       };
       const response: DynamicValue = (await userLogin(body)) as DynamicRecord;
       const data: DynamicValue = (response && (response.data || response)) as DynamicRecord;
-      if (!data || data.code !== 1000) {
+      if (!data || !isSuccessCode(data.code)) {
         throw new Error((response && response.msg) || "登录失败");
       }
       this.setToken("cookie-session");

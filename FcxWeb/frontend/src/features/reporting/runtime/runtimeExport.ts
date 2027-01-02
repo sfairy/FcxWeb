@@ -1,5 +1,5 @@
 import * as customReportApi from "@/api/services/CustomReportApi";
-import { message as __message } from "@/utils/feedback";
+import { message } from "@/utils/feedback";
 import type { RuntimeContext } from "./runtimeContext";
 
 export async function download(this: RuntimeContext, recordInfo?: RuntimeContext): Promise<void> {
@@ -19,6 +19,6 @@ export async function download(this: RuntimeContext, recordInfo?: RuntimeContext
     document.body.removeChild(anchor);
     window.setTimeout(() => window.URL.revokeObjectURL(url), 0);
   } catch {
-    __message.error(component.$t("customReport.runtimeRunDownloadFailed"));
+    message.error(component.$t("customReport.runtimeRunDownloadFailed"));
   }
 }

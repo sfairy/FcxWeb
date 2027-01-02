@@ -1,7 +1,7 @@
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
-import { message as __message } from "@/utils/feedback";
-import { nextTick as __nextTick } from "vue";
+import { message } from "@/utils/feedback";
+import { nextTick } from "vue";
 import { type RuntimeContext, runtimeErrorMessage } from "./runtimeContext";
 
 export function destroyUniverPreview(this: RuntimeContext): void {
@@ -16,7 +16,7 @@ export function destroyUniverPreview(this: RuntimeContext): void {
 export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
   const component: DynamicValue = this;
   if (!component.isUniverSchema) return;
-  await __nextTick();
+  await nextTick();
   if (!component.$refs.univerPreviewContainer) return;
   const previewGeneration: DynamicValue = component.previewGeneration + 1;
   component.previewGeneration = previewGeneration;
@@ -47,7 +47,7 @@ export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
         overlayContainer: component.$refs.univerPreviewOverlay,
         editable: component.runtimeEditing,
         onWarn(warningValue?: RuntimeContext) {
-          return __message.warning(String(warningValue || "").replace(/^\[Univer\] /, ""), 3);
+          return message.warning(String(warningValue || "").replace(/^\[Univer\] /, ""), 3);
         }
       }
     );
@@ -58,7 +58,7 @@ export async function mountUniverPreview(this: RuntimeContext): Promise<void> {
     component.univerPreviewEditor = candidate;
     component.univerReady = true;
   } catch {
-    __message.error(component.$t("customReport.previewPreviewLoadFailed"));
+    message.error(component.$t("customReport.previewPreviewLoadFailed"));
   }
 }
 
@@ -148,9 +148,9 @@ export async function saveRuntimeLayout(this: RuntimeContext): Promise<void> {
     component.runtimeLayoutSnapshot = null;
     component.runtimeLayoutBaseline = "";
     await component.mountUniverPreview();
-    __message.success(component.$t("customReport.previewLayoutSavedAsDraft"));
+    message.success(component.$t("customReport.previewLayoutSavedAsDraft"));
   } catch (error) {
-    __message.error(
+    message.error(
       runtimeErrorMessage(error, component.$t("customReport.previewLayoutSaveFailed"))
     );
   } finally {

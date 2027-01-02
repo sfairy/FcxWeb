@@ -10,55 +10,56 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="key" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #no="slotScope, slotData, slotPosition">
-              {{ slotPosition+1 }}</template>
-              <template #OPCUAConnectType="slotScope">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;no&quot;) || column.key === &quot;no&quot; || column.dataIndex === &quot;no&quot; || column.slotName === &quot;no&quot;">
+              {{ index+1 }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;OPCUAConnectType&quot;) || column.key === &quot;OPCUAConnectType&quot; || column.dataIndex === &quot;OPCUAConnectType&quot; || column.slotName === &quot;OPCUAConnectType&quot;">
                 <div>
-                  <template v-if="1==slotScope">
+                  <template v-if="1==text">
                     <span>
                       {{ $t('dataModel.opcuaModel.connectionTcp') }}</span>
                     </template>
                     <template v-else>
-                      <template v-if="2==slotScope">
+                      <template v-if="2==text">
                         <span>
                           {{ $t('dataModel.opcuaModel.connectionHttps') }}</span>
                         </template>
                       </template>
                     </div>
-                  </template>
-                  <template #OPCUAAuthModes="slotScope">
+                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;OPCUAAuthModes&quot;) || column.key === &quot;OPCUAAuthModes&quot; || column.dataIndex === &quot;OPCUAAuthModes&quot; || column.slotName === &quot;OPCUAAuthModes&quot;">
                     <div>
-                      <template v-if="1==slotScope">
+                      <template v-if="1==text">
                         <span>
                           {{ $t('dataModel.opcuaModel.AuthenticationAnonymous') }}</span>
                         </template>
                         <template v-else>
-                          <template v-if="2==slotScope">
+                          <template v-if="2==text">
                             <span>
                               {{ $t('dataModel.opcuaModel.AuthenticationUserPassword') }}</span>
                             </template>
                             <template v-else>
-                              <template v-if="3==slotScope">
+                              <template v-if="3==text">
                                 <span>
                                   {{ $t('dataModel.opcuaModel.AuthenticationCertificate') }}</span>
                                 </template>
                               </template>
                             </template>
                           </div>
-                        </template>
-                        <template #action="slotScope, slotData">
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                           <div>
-                            <router-link class="u-color-13c2c2" to="" @click="GoToEdit(slotData)">
+                            <router-link class="u-color-13c2c2" to="" @click="GoToEdit(record)">
                               <AppIcon name="edit">
                               </AppIcon>
                               {{ $t('dataModel.modelDetail') }}</router-link>
                               |
-                              <router-link class="u-color-darkorange" :to="'/DeviceModel/VirtualDeviceData/'.concat(slotData.key)">
+                              <router-link class="u-color-darkorange" :to="'/DeviceModel/VirtualDeviceData/'.concat(record.key)">
                                 <AppIcon name="unordered-list">
                                 </AppIcon>
                                 {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
                                 |
-                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.key)">
                                   <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                   </AppIcon></template>
                                   <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -67,7 +68,11 @@
                                     {{ $t('dataModel.delete') }}</a>
                                   </a-popconfirm>
                                 </div>
-                              </template>
+                                        </template>
+            </template>
+              
+                  
+                        
                             </a-table>
                           </a-spin>
                           <a-modal :title="IsEdit?$t('dataModel.RESTFulData.EditModel'):$t('dataModel.RESTFulData.AddModel')" v-model:open="AddVisible" @ok="onAddSubmit">
@@ -105,47 +110,48 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import * as virtualDeviceApi from "@/api/services/VirtualDeviceApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "VirtualDeviceModel" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const Mtextarea = TextareaWithCountComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_RESTFulForm = __ref(null);
-const RESTFulForm = __createLegacyForm({ formRef: __form_ref_RESTFulForm }) as unknown as Record<string, DynamicValue>;
-const pagination = __ref(undefined);
-const AddVisible = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const configurationModel = __ref(undefined);
-const displayPageList = __ref(undefined);
-const IsEdit = __ref(undefined);
-const EditUuid = __ref(undefined);
-const selectedRows = __ref(undefined);
-const textAreValue = __ref(undefined);
-const error = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_RESTFulForm = ref(null);
+const RESTFulForm = createLegacyForm({ formRef: __form_ref_RESTFulForm }) as unknown as Record<string, DynamicValue>;
+const pagination = ref(undefined);
+const AddVisible = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const configurationModel = ref(undefined);
+const displayPageList = ref(undefined);
+const IsEdit = ref(undefined);
+const EditUuid = ref(undefined);
+const selectedRows = ref(undefined);
+const textAreValue = ref(undefined);
+const error = ref(undefined);
 function addModel() {
-  __state.AddVisible = true;
-  __state.IsEdit = false;
-  __state.EditUuid = "";
-  __state.textAreValue = "";
-  __state.RESTFulForm.setFieldsValue({
+  state.AddVisible = true;
+  state.IsEdit = false;
+  state.EditUuid = "";
+  state.textAreValue = "";
+  state.RESTFulForm.setFieldsValue({
     name: "",
     description: "",
     configurationModel: "",
@@ -153,14 +159,13 @@ function addModel() {
   });
 }
 function GoToEdit(recordItem) {
-  var componentInstance = __state;
-  componentInstance.AddVisible = true;
-  "" != recordItem.configUid && __state.GetDisplayPage(recordItem.configUid);
+  state.AddVisible = true;
+  "" != recordItem.configUid && state.GetDisplayPage(recordItem.configUid);
   setTimeout(function () {
-    componentInstance.IsEdit = true;
-    componentInstance.EditUuid = recordItem.key;
-    componentInstance.textAreValue = recordItem.modelDec;
-    componentInstance.RESTFulForm.setFieldsValue({
+    state.IsEdit = true;
+    state.EditUuid = recordItem.key;
+    state.textAreValue = recordItem.modelDec;
+    state.RESTFulForm.setFieldsValue({
       name: recordItem.modelName,
       description: recordItem.modelDec,
       configurationModel: recordItem.configUid,
@@ -171,10 +176,9 @@ function GoToEdit(recordItem) {
 function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
-    },
-    componentInstance = __state;
+    };
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response?: DynamicValue) {
-    if (componentInstance.displayPageList = [], response.data.code == 0) {
+    if (state.displayPageList = [], isSuccessCode(response.data.code)) {
       var layerValue = response.data.layer;
       if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
         var resultRecord: DynamicValue = {};
@@ -182,14 +186,13 @@ function GetDisplayPage(itemValue) {
         resultRecord.value = layerValue[numericValue].PageId;
         resultRecord.pageType = layerValue[numericValue].PageType;
         resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-        componentInstance.displayPageList.push(resultRecord);
+        state.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function getConfigurationModel() {
-  __state.configurationModel = [];
-  var componentInstance = __state;
+  state.configurationModel = [];
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response) {
@@ -199,74 +202,71 @@ function getConfigurationModel() {
         resultRecord.name = response.data.list[numericValue].name;
         resultRecord.description = response.data.list[numericValue].description;
         resultRecord.uuid = response.data.list[numericValue].displayUid;
-        componentInstance.configurationModel.push(resultRecord);
+        state.configurationModel.push(resultRecord);
         resultRecord = {};
       }
     }
   });
 }
 function onAddSubmit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  var componentInstance2 = __state;
-  __state.IsEdit ? __state.RESTFulForm.validateFields(function (fieldValue) {
+  state.IsEdit ? state.RESTFulForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.messageShowLoad = true;
+      state.messageShowLoad = true;
       var uuidRecord: Record<string, DynamicValue> = {
-        uuid: componentInstance2.EditUuid,
+        uuid: state.EditUuid,
         data: {
-          name: componentInstance.RESTFulForm.getFieldValue("name"),
-          dec: componentInstance.RESTFulForm.getFieldValue("description"),
-          configUid: componentInstance.RESTFulForm.getFieldValue("configurationModel"),
-          PageUUID: componentInstance.RESTFulForm.getFieldValue("configurationPageUUID"),
+          name: state.RESTFulForm.getFieldValue("name"),
+          dec: state.RESTFulForm.getFieldValue("description"),
+          configUid: state.RESTFulForm.getFieldValue("configurationModel"),
+          PageUUID: state.RESTFulForm.getFieldValue("configurationPageUUID"),
           type: 480
         }
       };
       virtualDeviceApi.editVirtualDeviceModel(uuidRecord).then(function (response) {
-        componentInstance2.messageShowLoad = false;
-        response.data.code == 200 ? __message.success(componentInstance2.$t("dataModel.editSuccess"), 3) : __message.error(componentInstance2.$t("dataModel.editFailed"), 3);
-        componentInstance2.getModelList();
-        componentInstance2.AddVisible = false;
+        state.messageShowLoad = false;
+        isSuccessCode(response.data.code) ? message.success(state.$t("dataModel.editSuccess"), 3) : message.error(state.$t("dataModel.editFailed"), 3);
+        state.getModelList();
+        state.AddVisible = false;
       }).catch(function () {
-        componentInstance2.messageShowLoad = false;
-        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
+        state.messageShowLoad = false;
+        message.error(state.$t("loginPage.serverError"), 3);
       });
     }
-  }) : __state.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
+  }) : state.RESTFulForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
-      componentInstance.logging = true;
+      state.logging = true;
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstance.RESTFulForm.getFieldValue("name"),
-        dec: componentInstance.RESTFulForm.getFieldValue("description"),
-        configUid: componentInstance.RESTFulForm.getFieldValue("configurationModel"),
-        PageUUID: componentInstance.RESTFulForm.getFieldValue("configurationPageUUID"),
+        name: state.RESTFulForm.getFieldValue("name"),
+        dec: state.RESTFulForm.getFieldValue("description"),
+        configUid: state.RESTFulForm.getFieldValue("configurationModel"),
+        PageUUID: state.RESTFulForm.getFieldValue("configurationPageUUID"),
         type: 480
       };
       virtualDeviceApi.addVirtualDeviceModel(entityRecord).then(function (response) {
-        componentInstance2.messageShowLoad = false;
-        response.data.code == 2002 && __message.success(componentInstance2.$t("dataModel.modelAddSuccess"), 3);
-        componentInstance2.AddVisible = false;
-        componentInstance2.getModelList();
+        state.messageShowLoad = false;
+        response.data.code == 2002 && message.success(state.$t("dataModel.modelAddSuccess"), 3);
+        state.AddVisible = false;
+        state.getModelList();
       }).catch(function () {
-        componentInstance2.messageShowLoad = false;
-        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
+        state.messageShowLoad = false;
+        message.error(state.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
 function refresh() {
-  __state.refIconLoading = true;
-  __state.getModelList();
+  state.refIconLoading = true;
+  state.getModelList();
 }
 function getModelList() {
-  __state.dataSource = [];
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.dataSource = [];
+  state.messageShowLoad = true;
   virtualDeviceApi.getVirtualDeviceModelList({
     type: 480
   }).then(function (response) {
     var resultRecord = {};
-    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+    if (state.refIconLoading = false, state.messageShowLoad = false, null != response.data.list) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         resultRecord.key = response.data.list[numericValue].uuid;
         resultRecord.no = numericValue + 1;
@@ -274,29 +274,28 @@ function getModelList() {
         resultRecord.modelDec = response.data.list[numericValue].dec;
         resultRecord.configUid = response.data.list[numericValue].configUid;
         resultRecord.PageUUID = response.data.list[numericValue].PageUUID;
-        componentInstance.dataSource.push(resultRecord);
+        state.dataSource.push(resultRecord);
         resultRecord = {};
       }
     }
   }).catch(function () {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function deleteRecord(entryValue) {
   var uuidRecord = {
       uuid: entryValue
-    },
-    componentInstance = __state;
+    };
   virtualDeviceApi.delVirtualDeviceModel(uuidRecord).then(function (response) {
-    response.data.code == 200 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
+    isSuccessCode(response.data.code) ? (state.dataSource = state.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== entryValue;
-    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+    }), state.selectedRows = state.selectedRows.filter(function (entryItem) {
       return entryItem.key !== entryValue;
-    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
+    })) : response.data.code == 2004 && message.error(state.$t("dataModel.modelBand"));
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get AddVisible() {return AddVisible.value;},
@@ -335,8 +334,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   getModelList: getModelList,
   deleteRecord: deleteRecord
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
@@ -385,17 +384,17 @@ EditUuid.value = "";
 selectedRows.value = [];
 textAreValue.value = "";
 error.value = "";
-__onMounted(function () {
+onMounted(function () {
 
 });
-__onActivated(function () {
-  __state._hasBeenActivated && (__state.dataSource = [], __state.getModelList());
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && (state.dataSource = [], state.getModelList());
+  state._hasBeenActivated = true;
 });
 (() => {
-  __state.getConfigurationModel();
-  __state.dataSource = [];
-  __state.getModelList();
+  state.getConfigurationModel();
+  state.dataSource = [];
+  state.getModelList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/VirtualDevice.css"></style>

@@ -28,30 +28,33 @@
                     <div>
                       <a-table rowKey="Name" :pagination="isMobile?paginationPhone:pagination" :columns="isMobile?columnsPhone:columns" :data-source="videoList">
                         <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                          <template #Status="slotScope">
+                          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Status&quot;) || column.key === &quot;Status&quot; || column.dataIndex === &quot;Status&quot; || column.slotName === &quot;Status&quot;">
                             <span>
-                              <template v-if="1==slotScope">
+                              <template v-if="1==text">
                                 <div class="u-color-74f808">
                                   {{ $t('configComponent.video.VideoOnline') }}</div>
                                 </template>
                                 <template v-else>
-                                  <template v-if="0==slotScope">
+                                  <template v-if="0==text">
                                     <div class="u-color-ea1111">
                                       {{ $t('configComponent.video.VideoOffline') }}</div>
                                     </template>
                                   </template>
                                 </span>
-                              </template>
-                              <template #Opt="slotScope, slotData">
+                                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                                 <div>
-                                  <a class="u-cursor-pointer-color-13c2c2" type="link" @click="selectVideo(1,slotData.key,slotData.Name)">
+                                  <a class="u-cursor-pointer-color-13c2c2" type="link" @click="selectVideo(1,record.key,record.Name)">
                                     <AppIcon name="check">
                                     </AppIcon>
                                     <span class="u-margin-left-2px">
                                       {{ $t('configComponent.video.SelectVideo') }}</span>
                                     </a>
                                   </div>
-                                </template>
+                                          </template>
+                          </template>
+                              
                               </a-table>
                             </div>
                           </div>
@@ -71,29 +74,36 @@
                               <div>
                                 <a-table rowKey="TableVideoIndex" :pagination="gbPagination" :columns="isMobile?GBColumnsPhone:GBColumns" :data-source="GBVideoList" :loading="messageShowLoad" @change="onGBTableChange">
                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                                      <template #gbIndex="slotScope">
-                                        {{ slotScope }}</template>
-                                        <template #gbName="slotScope, slotData">
-                                          {{ slotData.Name||slotData.DeviceID }}</template>
-                                          <template #gbCode="slotScope, slotData">
-                                            {{ slotData.DeviceID }}</template>
-                                            <template #gbDevice="slotScope, slotData">
-                                              {{ slotData.DeviceName||slotData.ParentID }}</template>
-                                              <template #gbStatus="slotScope, slotData">
-                                                <span :class="slotData.Online ? 'status-online' : 'status-offline'">
-                                                  {{ slotData.Online?$t('configComponent.video.VideoOnline'):$t('configComponent.video.VideoOffline') }}
+                                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;gbIndex&quot;) || column.key === &quot;gbIndex&quot; || column.dataIndex === &quot;gbIndex&quot; || column.slotName === &quot;gbIndex&quot;">
+                                        {{ text }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;gbName&quot;) || column.key === &quot;gbName&quot; || column.dataIndex === &quot;gbName&quot; || column.slotName === &quot;gbName&quot;">
+                                          {{ record.Name||record.DeviceID }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;gbCode&quot;) || column.key === &quot;gbCode&quot; || column.dataIndex === &quot;gbCode&quot; || column.slotName === &quot;gbCode&quot;">
+                                            {{ record.DeviceID }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;gbDevice&quot;) || column.key === &quot;gbDevice&quot; || column.dataIndex === &quot;gbDevice&quot; || column.slotName === &quot;gbDevice&quot;">
+                                              {{ record.DeviceName||record.ParentID }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;gbStatus&quot;) || column.key === &quot;gbStatus&quot; || column.dataIndex === &quot;gbStatus&quot; || column.slotName === &quot;gbStatus&quot;">
+                                                <span :class="record.Online ? 'status-online' : 'status-offline'">
+                                                  {{ record.Online?$t('configComponent.video.VideoOnline'):$t('configComponent.video.VideoOffline') }}
                                                 </span>
-                                              </template>
-                                              <template #Opt="slotScope, slotData">
+                                                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                                                 <div>
-                                                  <a class="u-cursor-pointer-color-13c2c2" type="link" @click="selectVideo(3,slotData.LiveSubSP,slotData.Name)">
+                                                  <a class="u-cursor-pointer-color-13c2c2" type="link" @click="selectVideo(3,record.LiveSubSP,record.Name)">
                                                     <AppIcon name="check">
                                                     </AppIcon>
                                                     <span class="u-margin-left-2px">
                                                       {{ $t('configComponent.video.SelectVideo') }}</span>
                                                     </a>
                                                   </div>
-                                                </template>
+                                                          </template>
+                                      </template>
+                                        
+                                          
+                                            
+                                              
+                                              
                                               </a-table>
                                             </div>
                                           </div>
@@ -140,13 +150,13 @@
                                                     <div>
                                                       <div>
                                                         <a-list size="small" :pagination="pagination" :data-source="LocalVideoList">
-                                                          <template #renderItem="slotScope, slotData">
-                                                            <a-list-item :key="slotData">
-                                                              <template #actions><a  @click="selectVideo(4,slotScope.imgurl,slotScope.imgurl)">
+                                                          <template #renderItem="{ item, index }">
+                                                            <a-list-item :key="index">
+                                                              <template #actions><a  @click="selectVideo(4,item.imgurl,item.imgurl)">
                                                                 {{ $t('component.systemImageModel.selectImage') }}</a></template>
                                                                 <a-list-item-meta>
                                                                   <template #title><span >
-                                                                    {{ slotScope.name }}</span></template>
+                                                                    {{ item.name }}</span></template>
                                                                   </a-list-item-meta>
                                                                 </a-list-item>
                                                               </template>
@@ -163,13 +173,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as videoApi from "@/api/services/VideoApi";
 import * as systemApi from "@/api/services/SystemApi";
 import { dayjs } from "@/utils/date";
@@ -177,61 +187,61 @@ import * as systemImageApi from "@/api/services/SystemImageApi";
 import * as routes from "@/constants/Routes";
 import * as webrtcStreamUtils from "@/utils/modules/WebrtcStreamUtils";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "SystemVideoModel" });
 const __propsDecl = defineProps({
   networkVideo: {
     type: Object,
-    required: true
+    default: () => ({ name: "", url: "" })
   }
 });
 const __emitDecl = defineEmits(["onSelectVideo"]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue = dayjs;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const __form_ref_AddForm = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
-const networkVideo = __computed(() => __propsDecl["networkVideo"]);
-const videoServer = __ref(undefined);
-const isMobile = __ref(undefined);
-const radioValue = __ref(undefined);
-const GBVideoList = __ref(undefined);
-const GB28181Server = __ref(undefined);
-const gbKeyword = __ref(undefined);
-const gbPage = __ref(undefined);
-const gbPageSize = __ref(undefined);
-const gbTotal = __ref(undefined);
-const gbPaged = __ref(undefined);
-const visible = __ref(undefined);
-const addVisible = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const VideoServer = __ref(undefined);
-const uploadUrl = __ref(undefined);
-const uploading = __ref(undefined);
-const uploadPercent = __ref(undefined);
-const uploadStatus = __ref(undefined);
-const uploadFileName = __ref(undefined);
-const uploadProgressTimer = __ref(undefined);
-const videoList = __ref(undefined);
-const GBColumns = __ref(undefined);
-const columns = __ref(undefined);
-const columnsPhone = __ref(undefined);
-const GBColumnsPhone = __ref(undefined);
-const pagination = __ref(undefined);
-const LocalVideoList = __ref(undefined);
-const paginationPhone = __ref(undefined);
-const gbPagination = __computed(function () {
-  var componentInstance = __state;
-  return __state.isMobile ? __state.paginationPhone : Object.assign({}, __state.pagination, {
-    current: __state.gbPage,
-    pageSize: __state.gbPageSize,
-    total: __state.gbTotal,
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const __form_ref_AddForm = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const AddForm = createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
+const networkVideo = computed(() => __propsDecl["networkVideo"]);
+const videoServer = ref(undefined);
+const isMobile = ref(undefined);
+const radioValue = ref(undefined);
+const GBVideoList = ref(undefined);
+const GB28181Server = ref(undefined);
+const gbKeyword = ref(undefined);
+const gbPage = ref(undefined);
+const gbPageSize = ref(undefined);
+const gbTotal = ref(undefined);
+const gbPaged = ref(undefined);
+const visible = ref(undefined);
+const addVisible = ref(undefined);
+const messageShowLoad = ref(undefined);
+const VideoServer = ref(undefined);
+const uploadUrl = ref(undefined);
+const uploading = ref(undefined);
+const uploadPercent = ref(undefined);
+const uploadStatus = ref(undefined);
+const uploadFileName = ref(undefined);
+const uploadProgressTimer = ref(undefined);
+const videoList = ref(undefined);
+const GBColumns = ref(undefined);
+const columns = ref(undefined);
+const columnsPhone = ref(undefined);
+const GBColumnsPhone = ref(undefined);
+const pagination = ref(undefined);
+const LocalVideoList = ref(undefined);
+const paginationPhone = ref(undefined);
+const gbPagination = computed(function () {
+  return state.isMobile ? state.paginationPhone : Object.assign({}, state.pagination, {
+    current: state.gbPage,
+    pageSize: state.gbPageSize,
+    total: state.gbTotal,
     showTotal: function (itemValue?: DynamicValue) {
-      return "".concat(componentInstance.$t("SystemParams.GB28181Server.TotalChannels"), ": ").concat(itemValue);
+      return "".concat(state.$t("SystemParams.GB28181Server.TotalChannels"), ": ").concat(itemValue);
     }
   });
 });
@@ -250,31 +260,28 @@ function formatDateTime(fieldValue) {
   return getFullYearValue + "-" + combinedText + "-" + getDateValue + " " + getHoursValue + ":" + getMinutesValue + ":" + (getSecondsValue = getSecondsValue < 10 ? "0" + getSecondsValue : getSecondsValue);
 }
 function onChangeGroup(event) {
-  event.target.value == 1 ? __state.getSystemVideoList() : event.target.value == 3 ? (__state.gbPage = 1, __state.getGB28281VideoList()) : event.target.value == 4 && __state.getSystemLocalVideoList();
+  event.target.value == 1 ? state.getSystemVideoList() : event.target.value == 3 ? (state.gbPage = 1, state.getGB28281VideoList()) : event.target.value == 4 && state.getSystemLocalVideoList();
 }
 function AddVideoAction() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var entityRecord: Record<string, DynamicValue> = {
-        name: componentInstance.AddForm.getFieldValue("name"),
-        ip: componentInstance.AddForm.getFieldValue("ip"),
-        port: parseInt(componentInstance.AddForm.getFieldValue("port")),
-        user: componentInstance.AddForm.getFieldValue("user"),
-        password: componentInstance.AddForm.getFieldValue("password"),
-        url: componentInstance.AddForm.getFieldValue("RtspUrl")
+        name: state.AddForm.getFieldValue("name"),
+        ip: state.AddForm.getFieldValue("ip"),
+        port: parseInt(state.AddForm.getFieldValue("port")),
+        user: state.AddForm.getFieldValue("user"),
+        password: state.AddForm.getFieldValue("password"),
+        url: state.AddForm.getFieldValue("RtspUrl")
       };
       videoApi.addVideo(entityRecord).then(function (response?: DynamicValue) {
-        response.data.code == 0 ? (componentInstance2.getSystemVideoList(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
+        isSuccessCode(response.data.code) ? (state.getSystemVideoList(), state.addVisible = false) : message.success(state.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function getSystemVideoList() {
-  var componentInstance = __state;
-  componentInstance.videoList = [];
-  componentInstance.messageShowLoad = true;
+  state.videoList = [];
+  state.messageShowLoad = true;
   videoApi.getVideoList().then(function (response) {
     if (null != response.data.list) {
       for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < response.data.list.length; numericValue++) {
@@ -286,37 +293,36 @@ function getSystemVideoList() {
         resultRecord.user = response.data.list[numericValue].User;
         resultRecord.status = response.data.list[numericValue].Status;
         resultRecord.uuid = response.data.list[numericValue].Uuid;
-        componentInstance.videoList.push(resultRecord);
+        state.videoList.push(resultRecord);
         resultRecord = {};
       }
     }
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function onGBSearch() {
-  __state.gbPage = 1;
-  __state.getGB28281VideoList();
+  state.gbPage = 1;
+  state.getGB28281VideoList();
 }
 function onGBTableChange(pagination) {
-  __state.gbPage = pagination && pagination.current ? pagination.current : 1;
-  __state.gbPageSize = pagination && pagination.pageSize ? pagination.pageSize : __state.gbPageSize;
-  __state.getGB28281VideoList();
+  state.gbPage = pagination && pagination.current ? pagination.current : 1;
+  state.gbPageSize = pagination && pagination.pageSize ? pagination.pageSize : state.gbPageSize;
+  state.getGB28281VideoList();
 }
 function getGB28281VideoList() {
-  var componentInstance = __state;
-  componentInstance.messageShowLoad = true;
-  componentInstance.GBVideoList = [];
-  var normalizedText = String(componentInstance.gbKeyword || "").trim(),
-    computedValue = (componentInstance.gbPage - 1) * componentInstance.gbPageSize;
+  state.messageShowLoad = true;
+  state.GBVideoList = [];
+  var normalizedText = String(state.gbKeyword || "").trim(),
+    computedValue = (state.gbPage - 1) * state.gbPageSize;
   systemApi.getGb28181ServerStatus({
     channelKeyword: normalizedText,
     channelOffset: computedValue,
-    channelLimit: componentInstance.gbPageSize
+    channelLimit: state.gbPageSize
   }).then(function (response) {
     var selectedValue = response && void 0 !== response.data ? response.data : response,
       endpointMap = selectedValue && selectedValue.result;
-    if (selectedValue && selectedValue.code === 0 && endpointMap && Array.isArray(endpointMap.channels)) {
-      componentInstance.GB28181Server = "/gb28181";
+    if (selectedValue && isSuccessCode(selectedValue.code) && endpointMap && Array.isArray(endpointMap.channels)) {
+      state.GB28181Server = "/gb28181";
       var resultRecord = {},
         resultRecord2 = {};
       (endpointMap.devices || []).forEach(function (entryItem?: DynamicValue) {
@@ -324,8 +330,8 @@ function getGB28281VideoList() {
         resultRecord2[entryItem.deviceId] = entryItem.name || entryItem.deviceId;
       });
       var channelsValue = endpointMap.channels;
-      componentInstance.gbTotal = endpointMap.channelPaged ? endpointMap.totalChannels || 0 : channelsValue.length;
-      componentInstance.gbPaged = !!endpointMap.channelPaged;
+      state.gbTotal = endpointMap.channelPaged ? endpointMap.totalChannels || 0 : channelsValue.length;
+      state.gbPaged = !!endpointMap.channelPaged;
       var itemList: DynamicValue[] = [];
       return channelsValue.forEach(function (entryItem, itemIndex?: DynamicValue) {
         var selectedValue = entryItem.parentId || entryItem.deviceId;
@@ -340,18 +346,17 @@ function getGB28281VideoList() {
           Online: void 0 === resultRecord[selectedValue] || resultRecord[selectedValue],
           LiveSubSP: selectedValue + "/" + entryItem.deviceId
         });
-      }), componentInstance.GBVideoList = itemList, void (componentInstance.messageShowLoad = false);
+      }), state.GBVideoList = itemList, void (state.messageShowLoad = false);
     }
-    componentInstance.getGB28281LegacyVideoList();
+    state.getGB28281LegacyVideoList();
   }).catch(function () {
-    componentInstance.getGB28281LegacyVideoList();
+    state.getGB28281LegacyVideoList();
   });
 }
 function getGB28281LegacyVideoList() {
-  var componentInstance = __state;
   videoApi.getGB28181VideoList().then(function (response) {
     var selectedValue = response && void 0 !== response.data ? response.data : response;
-    componentInstance.GB28181Server = selectedValue && selectedValue.GB28181Server || "/gb28181";
+    state.GB28181Server = selectedValue && selectedValue.GB28181Server || "/gb28181";
     var secondaryUuidList: DynamicValue[] = [];
     try {
       secondaryUuidList = "string" == typeof selectedValue.data ? JSON.parse(selectedValue.data) : selectedValue.data || [];
@@ -376,83 +381,80 @@ function getGB28281LegacyVideoList() {
         LiveSubSP: numericValue3Value.ID + "/" + numericValue4Value.DeviceID
       });
     }
-    var normalizedText = String(componentInstance.gbKeyword || "").trim().toLowerCase(),
+    var normalizedText = String(state.gbKeyword || "").trim().toLowerCase(),
       selectedValue3 = normalizedText ? aiProviders.filter(function (entryItem) {
         return -1 !== String(entryItem.Name).toLowerCase().indexOf(normalizedText) || -1 !== String(entryItem.DeviceID).toLowerCase().indexOf(normalizedText) || -1 !== String(entryItem.ParentID).toLowerCase().indexOf(normalizedText);
       }) : aiProviders;
-    componentInstance.gbTotal = selectedValue3.length;
-    componentInstance.gbPaged = false;
-    var computedValue = (componentInstance.gbPage - 1) * componentInstance.gbPageSize;
-    componentInstance.GBVideoList = selectedValue3.slice(computedValue, computedValue + componentInstance.gbPageSize);
-    componentInstance.messageShowLoad = false;
+    state.gbTotal = selectedValue3.length;
+    state.gbPaged = false;
+    var computedValue = (state.gbPage - 1) * state.gbPageSize;
+    state.GBVideoList = selectedValue3.slice(computedValue, computedValue + state.gbPageSize);
+    state.messageShowLoad = false;
   }).catch(function () {
-    componentInstance.GBVideoList = [];
-    componentInstance.gbTotal = 0;
-    componentInstance.messageShowLoad = false;
+    state.GBVideoList = [];
+    state.gbTotal = 0;
+    state.messageShowLoad = false;
   });
 }
 function getSystemLocalVideoList() {
-  var componentInstance = __state;
-  componentInstance.LocalVideoList = [];
+  state.LocalVideoList = [];
   systemImageApi.systemImageList().then(function (response) {
     if (null != response.data.list) {
-      componentInstance.imageList = [];
-      componentInstance.model3DList = [];
+      state.imageList = [];
+      state.model3DList = [];
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         var resultRecord = {};
         resultRecord.imgurl = response.data.list[numericValue].path;
         resultRecord.name = response.data.list[numericValue].name;
-        resultRecord.startAt = componentInstance.formatDateTime(response.data.list[numericValue].UpdatedAt);
-        response.data.list[numericValue].type == 4 && componentInstance.LocalVideoList.push(resultRecord);
+        resultRecord.startAt = state.formatDateTime(response.data.list[numericValue].UpdatedAt);
+        response.data.list[numericValue].type == 4 && state.LocalVideoList.push(resultRecord);
         resultRecord = {};
       }
     }
   });
 }
 function showModal() {
-  __state.visible = true;
-  __state.radioValue === 3 && __state.getGB28281VideoList();
+  state.visible = true;
+  state.radioValue === 3 && state.getGB28281VideoList();
 }
 function selectVideo(entryValue, dataValue, optionValue) {
   var textPayload = "";
-  textPayload = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(__state.GB28181Server, dataValue) : dataValue;
-  __state.$emit("onSelectVideo", {
+  textPayload = entryValue == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(state.videoServer || location.host, dataValue) : entryValue == 3 ? webrtcStreamUtils.buildGb28181HdlFlvUrl(state.GB28181Server, dataValue) : dataValue;
+  state.$emit("onSelectVideo", {
     type: entryValue,
     key: dataValue,
     url: textPayload,
     name: optionValue,
     uuid: entryValue == 1 ? dataValue : ""
   });
-  __state.visible = false;
+  state.visible = false;
 }
 function delVideo(inputValue) {
-  var componentInstance = __state,
-    uuidRecord: Record<string, DynamicValue> = {
+    var uuidRecord: Record<string, DynamicValue> = {
       uuid: inputValue
     };
   videoApi.delVideo(uuidRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.getSystemVideoList(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess"))) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
+    isSuccessCode(response.data.code) ? (state.getSystemVideoList(), message.success(state.$t("component.systemImageModel.delImageSuccess"))) : message.error(state.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function handleCancel() {
-  __state.visible = false;
+  state.visible = false;
 }
 function resetUploadProgress() {
-  var componentInstance = __state;
-  __state.uploadProgressTimer && clearTimeout(__state.uploadProgressTimer);
-  __state.uploadProgressTimer = setTimeout(function () {
-    componentInstance.uploading = false;
-    componentInstance.uploadPercent = 0;
-    componentInstance.uploadStatus = "active";
-    componentInstance.uploadFileName = "";
-    componentInstance.uploadProgressTimer = null;
+  state.uploadProgressTimer && clearTimeout(state.uploadProgressTimer);
+  state.uploadProgressTimer = setTimeout(function () {
+    state.uploading = false;
+    state.uploadPercent = 0;
+    state.uploadStatus = "active";
+    state.uploadFileName = "";
+    state.uploadProgressTimer = null;
   }, 800);
 }
 function updateUploadProgress(recordItem) {
-  __state.uploadProgressTimer && (clearTimeout(__state.uploadProgressTimer), __state.uploadProgressTimer = null);
-  __state.uploadFileName = recordItem && recordItem.name ? recordItem.name : "";
-  __state.uploadPercent = Math.min(99, Math.floor(recordItem && recordItem.percent || 0));
-  __state.uploadStatus = "active";
+  state.uploadProgressTimer && (clearTimeout(state.uploadProgressTimer), state.uploadProgressTimer = null);
+  state.uploadFileName = recordItem && recordItem.name ? recordItem.name : "";
+  state.uploadPercent = Math.min(99, Math.floor(recordItem && recordItem.percent || 0));
+  state.uploadStatus = "active";
 }
 function hasUploadingFile(fileListValue) {
   return !(!fileListValue.fileList || !fileListValue.fileList.some(function (entryItem) {
@@ -460,11 +462,11 @@ function hasUploadingFile(fileListValue) {
   }));
 }
 function afterUpload(fileValue) {
-  if ("uploading" === fileValue.file.status) return __state.uploading = true, void __state.updateUploadProgress(fileValue.file);
-  var hasUploadingFileValue = __state.hasUploadingFile(fileValue);
-  (__state.uploading = hasUploadingFileValue, "done" === fileValue.file.status) ? (__state.uploadPercent = 100, fileValue.file.response.Code == 2002 ? (__state.uploadStatus = "success", __state.getSystemLocalVideoList(), __message.success(__state.$t("component.systemImageModel.uploadSuccess"))) : (__state.uploadStatus = "exception", __message.error(__state.$t("component.systemImageModel.uploadFailed"))), hasUploadingFileValue ? __state.uploadStatus = "active" : __state.resetUploadProgress()) : "error" === fileValue.file.status && (__state.uploadStatus = "exception", __message.error(__state.$t("component.systemImageModel.uploadFailed")), hasUploadingFileValue ? __state.uploadStatus = "active" : __state.resetUploadProgress());
+  if ("uploading" === fileValue.file.status) return state.uploading = true, void state.updateUploadProgress(fileValue.file);
+  var hasUploadingFileValue = state.hasUploadingFile(fileValue);
+  (state.uploading = hasUploadingFileValue, "done" === fileValue.file.status) ? (state.uploadPercent = 100, fileValue.file.response.Code == 2002 ? (state.uploadStatus = "success", state.getSystemLocalVideoList(), message.success(state.$t("component.systemImageModel.uploadSuccess"))) : (state.uploadStatus = "exception", message.error(state.$t("component.systemImageModel.uploadFailed"))), hasUploadingFileValue ? state.uploadStatus = "active" : state.resetUploadProgress()) : "error" === fileValue.file.status && (state.uploadStatus = "exception", message.error(state.$t("component.systemImageModel.uploadFailed")), hasUploadingFileValue ? state.uploadStatus = "active" : state.resetUploadProgress());
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get networkVideo() {return networkVideo.value;},
   get videoServer() {return videoServer.value;},
   set videoServer(v: DynamicValue) {videoServer.value = v;},
@@ -543,8 +545,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   hasUploadingFile: hasUploadingFile,
   afterUpload: afterUpload
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 videoServer.value = location.host;
 isMobile.value = false;
@@ -688,15 +690,14 @@ paginationPhone.value = {
   pageSize: 5,
   showSizeChanger: true
 };
-__onMounted(function () {
-  __state.getSystemVideoList();
+onMounted(function () {
+  state.getSystemVideoList();
 });
 (() => {
-  var componentInstance = __state;
-  __state.$EventBus.$on("cell-vuex", function (pStoreValue?: DynamicValue) {
-    componentInstance.videoServer = pStoreValue.PStore.state.setting.videoServer;
-    componentInstance.isMobile = pStoreValue.PStore.state.setting.isMobile;
+  state.$EventBus.$on("cell-vuex", function (pStoreValue?: DynamicValue) {
+    state.videoServer = pStoreValue.PStore.state.setting.videoServer;
+    state.isMobile = pStoreValue.PStore.state.setting.isMobile;
   });
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/Gb28181Device.css"></style>

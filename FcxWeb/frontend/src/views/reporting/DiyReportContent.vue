@@ -37,6 +37,7 @@ import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
 import { ensureLuckysheetAssets } from "@/utils/appLibraries";
+import { isSuccessCode } from "@/utils/response";
 
 defineOptions({ name: "DiyReportContent" });
 
@@ -119,7 +120,7 @@ function saveReportTemplete() {
   const payload = { Uuid: route.params.uuid, sheetData: files };
   isMaskShow.value = true;
   reportTemplateApi.saveReportTemplete(payload).then((response: DynamicValue) => {
-    if (response.data.code == 0) message.success(t("diyReportTemplete.SaveSuccess"), 3);
+    if (isSuccessCode(response.data.code)) message.success(t("diyReportTemplete.SaveSuccess"), 3);
     isMaskShow.value = false;
   }).catch(() => {
     isMaskShow.value = false;

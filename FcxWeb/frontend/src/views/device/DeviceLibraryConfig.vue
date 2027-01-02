@@ -66,6 +66,8 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { message } from "@/utils/feedback";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import { monitorTree, supportDeviceList } from "@/api/services/DeviceLibraryApi";
+import * as request from "@/api/client";
+import * as ROUTES from "@/constants/Routes";
 import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
 
 defineOptions({ name: "DeviceLibraryConfig" });
@@ -165,18 +167,86 @@ function openDeviceModal(): void {
   deviceVisible.value = true;
 }
 
-function addZone(): void {
-  zoneVisible.value = false;
-  message.info(t("monitor.ZoneDes", "区域描述"));
+function rootUuid(): string {
+  const first = treeData.value[0] as DynamicRecord | undefined;
+  return String(first?.uuid || first?.id || first?.key || "0");
 }
 
-function addDevice(): void {
-  deviceVisible.value = false;
-  message.info(t("monitor.newDevice", "创建设备"));
+function responseOk(response: DynamicRecord): boolean {
+  const code = response?.code ?? (response?.data as DynamicRecord | undefined)?.code;
+  return code === undefined || isSuccessCode(code);
 }
 
-function removeSelected(): void {
-  selectedRowKeys.value = [];
+async function addZone(): Promise<void> {
+  if (!zoneForm.name.trim()) {
+    message.warning(t("monitor.ZoneName", "区域名称不能为空"));
+    return;
+  }
+  try {
+    const response = (await request.request(ROUTES.MONITORADD, request.httpMethods.POST, {
+      uuid: "",
+      name: zoneForm.name.trim(),
+      description: zoneForm.description.trim(),
+      node_type: "zone",
+      type: "zone",
+      parent_uuid: selectedKeys.value[0] || rootUuid()
+    })) as DynamicRecord;
+    if (!responseOk(response)) {
+      message.error(String(response?.msg || response?.message || t("common.operationFailed", "操作失败")));
+      return;
+    }
+    zoneVisible.value = false;
+    message.success(t("common.operationSuccess", "操作成功"));
+    await load();
+  } catch (error) {
+    message.error(error instanceof Error ? error.message : t("common.operationFailed", "操作失败"));
+  }
+}
+
+async function addDevice(): Promise<void> {
+  if (!deviceForm.name.trim()) {
+    message.warning(t("monitor.nodeName", "设备名称不能为空"));
+    return;
+  }
+  try {
+    const response = (await request.request(ROUTES.MONITORADD, request.httpMethods.POST, {
+      uuid: "",
+      name: deviceForm.name.trim(),
+      flag: deviceForm.flag.trim(),
+      device_type: deviceForm.deviceType,
+      node_type: "device",
+      type: "device",
+      parent_uuid: selectedKeys.value[0] || rootUuid()
+    })) as DynamicRecord;
+    if (!responseOk(response)) {
+      message.error(String(response?.msg || response?.message || t("common.operationFailed", "操作失败")));
+      return;
+    }
+    deviceVisible.value = false;
+    message.success(t("common.operationSuccess", "操作成功"));
+    await load();
+  } catch (error) {
+    message.error(error instanceof Error ? error.message : t("common.operationFailed", "操作失败"));
+  }
+}
+
+async function removeSelected(): Promise<void> {
+  if (!selectedRowKeys.value.length) return;
+  try {
+    const response = (await request.request(ROUTES.MONITORDELALL, request.httpMethods.POST, {
+      uuids: [...selectedRowKeys.value],
+      uuid: selectedRowKeys.value.join(",")
+    })) as DynamicRecord;
+    if (!responseOk(response)) {
+      message.error(String(response?.msg || response?.message || t("common.operationFailed", "操作失败")));
+      return;
+    }
+    selectedRowKeys.value = [];
+    message.success(t("common.operationSuccess", "操作成功"));
+    await load();
+  } catch (error) {
+    message.error(error instanceof Error ? error.message : t("common.operationFailed", "操作失败"));
+  }
 }
 
 onMounted(() => {
@@ -185,28 +255,4 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
-.device-library-config-page {
-  display: flex;
-  gap: 12px;
-  min-height: 560px;
-}
-
-.TreeBox {
-  width: 240px;
-  flex: 0 0 240px;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid #f0f0f0;
-  border-radius: 2px;
-}
-
-.device-library-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.device-library-content .operator {
-  margin-bottom: 12px;
-}
-</style>
+<style src="@/styles/views/device/DeviceLibraryConfig.css"></style>

@@ -68,34 +68,38 @@
                 <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                   <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="Time">
                     <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                      <template #Content="slotScope">
+                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Content&quot;) || column.key === &quot;Content&quot; || column.dataIndex === &quot;Content&quot; || column.slotName === &quot;Content&quot;">
                         <span>
-                          {{ContentSplit(slotScope, componentContext)}}</span>
-                        </template>
-                        <template #Time="slotScope">
+                          {{ContentSplit(text, componentContext)}}</span>
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Time&quot;) || column.key === &quot;Time&quot; || column.dataIndex === &quot;Time&quot; || column.slotName === &quot;Time&quot;">
                           <span>
-                            {{formatDate(slotScope)}}</span>
-                          </template>
-                          <template #JournalLevel="slotScope">
+                            {{formatDate(text)}}</span>
+                                    </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;JournalLevel&quot;) || column.key === &quot;JournalLevel&quot; || column.dataIndex === &quot;JournalLevel&quot; || column.slotName === &quot;JournalLevel&quot;">
                             <span>
-                              <template v-if="1001==slotScope">
+                              <template v-if="1001==text">
                                 <span class="u-color-44aaff">
                                   {{ $t('journal.JournalLevelInfo') }}</span>
                                 </template>
                                 <template v-else>
-                                  <template v-if="1003==slotScope">
+                                  <template v-if="1003==text">
                                     <span class="u-color-ed1329">
                                       {{ $t('journal.JournalLevelError') }}</span>
                                     </template>
                                     <template v-else>
-                                      <template v-if="1002==slotScope">
+                                      <template v-if="1002==text">
                                         <span class="u-color-yellow">
                                           {{ $t('journal.JournalLevelWarning') }}</span>
                                         </template>
                                       </template>
                                     </template>
                                   </span>
-                                </template>
+                                          </template>
+                      </template>
+                        
+                          
                               </a-table>
                             </a-spin>
                           </a-card>
@@ -103,21 +107,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as runtimeLogApi from "@/api/services/RuntimeLogApi";
 import { dayjs } from "@/utils/date";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "OperationLogger" });
 const __propsDecl = defineProps({
   ShowPageCount: {
@@ -132,52 +137,51 @@ const __propsDecl = defineProps({
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue = dayjs;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const ShowPageCount = __computed(() => __propsDecl["ShowPageCount"]);
-const themeName = __computed(() => __propsDecl["themeName"]);
-const __data_moment = __ref(undefined);
-const pagination = __ref(undefined);
-const loadExecl = __ref(undefined);
-const isLoadExecl = __ref(undefined);
-const exportName = __ref(undefined);
-const json_fields_cn = __ref(undefined);
-const json_fields_en = __ref(undefined);
-const json_fields = __ref(undefined);
-const json_meta = __ref(undefined);
-const SelectDateType = __ref(undefined);
-const SelectDevice = __ref(undefined);
-const SelectDateRange = __ref(undefined);
-const DiyDateValue = __ref(undefined);
-const SelectAlarmData = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const componentContext = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const conditionExpress = __ref(undefined);
-const selectedRows = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const ShowPageCount = computed(() => __propsDecl["ShowPageCount"]);
+const themeName = computed(() => __propsDecl["themeName"]);
+const __data_moment = ref(undefined);
+const pagination = ref(undefined);
+const loadExecl = ref(undefined);
+const isLoadExecl = ref(undefined);
+const exportName = ref(undefined);
+const json_fields_cn = ref(undefined);
+const json_fields_en = ref(undefined);
+const json_fields = ref(undefined);
+const json_meta = ref(undefined);
+const SelectDateType = ref(undefined);
+const SelectDevice = ref(undefined);
+const SelectDateRange = ref(undefined);
+const DiyDateValue = ref(undefined);
+const SelectAlarmData = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const componentContext = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const conditionExpress = ref(undefined);
+const selectedRows = ref(undefined);
 function getCalendarContainer(closestValue) {
   return closestValue.closest(".operation-log-component") || document.body;
 }
 function chargeDateType(event) {
   var fieldValue = event.target.value;
-  __state.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
+  state.SelectDateRange = "Day" == fieldValue ? computedValue().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue().format("YYYY-MM") : [computedValue().add(-1, "day"), computedValue()];
 }
 function handleExport() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.isLoadExecl = true, componentInstance.loadExecl = __message.loading(componentInstance.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance.dataSource, componentInstance.json_fields, componentInstance.exportName.replace(".xls", ""));
+          return state.isLoadExecl = true, state.loadExecl = message.loading(state.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(state.dataSource, state.json_fields, state.exportName.replace(".xls", ""));
         case 5:
-          return prevValue.prev = 5, __message.destroy(componentInstance.loadExecl), componentInstance.isLoadExecl = false, prevValue.finish(5);
+          return prevValue.prev = 5, message.destroy(state.loadExecl), state.isLoadExecl = false, prevValue.finish(5);
         case 9:
         case "end":
           return prevValue.stop();
@@ -189,26 +193,25 @@ function filterOption(toLowerCaseValue, componentOptionsValue) {
   return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
 }
 function onDateChange(rowValue, payloadValue) {
-  __state.SelectDateRange = payloadValue;
+  state.SelectDateRange = payloadValue;
 }
 function onCustomDateChange(fieldValue) {
-  __state.DiyDateValue = Array.isArray(fieldValue) ? fieldValue : [];
-  __state.SelectDateRange = dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue);
+  state.DiyDateValue = Array.isArray(fieldValue) ? fieldValue : [];
+  state.SelectDateRange = dateUtils.formatDateRangeWithTimezone(state.DiyDateValue);
 }
 function onWeeklyDateChange(fieldValue, fieldValue2) {
-  __state.SelectDateRange = fieldValue ? dateUtils.getWeekDateRange(fieldValue) : [];
+  state.SelectDateRange = fieldValue ? dateUtils.getWeekDateRange(fieldValue) : [];
 }
 function QueryJournal() {
-  var componentInstance = __state;
-  componentInstance.dataSource = [];
+  state.dataSource = [];
   var dateTypeRecord: Record<string, DynamicValue> = {
-    dateType: __state.SelectDateType,
-    dateRange: "Diy" === __state.SelectDateType ? dateUtils.formatDateRangeWithTimezone(__state.DiyDateValue) : __state.SelectDateRange
+    dateType: state.SelectDateType,
+    dateRange: "Diy" === state.SelectDateType ? dateUtils.formatDateRangeWithTimezone(state.DiyDateValue) : state.SelectDateRange
   };
-  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (__state.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
-    response.data.code == 0 && (componentInstance.dataSource = response.data.list);
-    componentInstance.messageShowLoad = false;
-  })) : __message.error(__state.$t("reporting.AlarmHistory.SelectDateError"));
+  "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (state.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response?: DynamicValue) {
+    isSuccessCode(response.data.code) && (state.dataSource = response.data.list);
+    state.messageShowLoad = false;
+  })) : message.error(state.$t("reporting.AlarmHistory.SelectDateError"));
 }
 function formatDate(cellValue) {
   return dateUtils.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
@@ -217,7 +220,7 @@ function ContentSplit(splitValue, $tValue) {
   for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? $tValue.$t(derivedList[numericValue]) : derivedList[numericValue];
   return textPayload;
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get ShowPageCount() {return ShowPageCount.value;},
   get themeName() {return themeName.value;},
   get dayjs() {return __data_moment.value;},
@@ -276,8 +279,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   formatDate: formatDate,
   ContentSplit: ContentSplit
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 __data_moment.value = computedValue;
 pagination.value = {
@@ -291,7 +294,7 @@ json_fields_cn.value = {
   "内容": {
     field: "Content",
     callback: function (splitValue?: DynamicValue) {
-      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? __state.$t(derivedList[numericValue]) : derivedList[numericValue];
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? state.$t(derivedList[numericValue]) : derivedList[numericValue];
       return textPayload;
     }
   },
@@ -306,24 +309,24 @@ json_fields_cn.value = {
     callback: function (fieldValue) {
       switch (fieldValue) {
         case "1001":
-          return __state.$t("journal.JournalLevelInfo");
+          return state.$t("journal.JournalLevelInfo");
         case "1002":
-          return __state.$t("journal.JournalLevelError");
+          return state.$t("journal.JournalLevelError");
         case "1003":
-          return __state.$t("journal.JournalLevelWarning");
+          return state.$t("journal.JournalLevelWarning");
       }
     }
   },
   "操作者": {
     field: "Operator",
     callback: function (entryValue?: DynamicValue) {
-      return __state.$t(entryValue);
+      return state.$t(entryValue);
     }
   },
   "请求信息": {
     field: "ClientInfo",
     callback: function (dataValue?: DynamicValue) {
-      return __state.$t(dataValue);
+      return state.$t(dataValue);
     }
   }
 };
@@ -331,7 +334,7 @@ json_fields_en.value = {
   Content: {
     field: "Content",
     callback: function (splitValue) {
-      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? __state.$t(derivedList[numericValue]) : derivedList[numericValue];
+      for (var derivedList = splitValue.split("&"), textPayload = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textPayload += numericValue % 2 == 0 ? state.$t(derivedList[numericValue]) : derivedList[numericValue];
       return textPayload;
     }
   },
@@ -346,24 +349,24 @@ json_fields_en.value = {
     callback: function (inputValue?: DynamicValue) {
       switch (inputValue) {
         case "1001":
-          return __state.$t("journal.JournalLevelInfo");
+          return state.$t("journal.JournalLevelInfo");
         case "1002":
-          return __state.$t("journal.JournalLevelError");
+          return state.$t("journal.JournalLevelError");
         case "1003":
-          return __state.$t("journal.JournalLevelWarning");
+          return state.$t("journal.JournalLevelWarning");
       }
     }
   },
   Operator: {
     field: "Operator",
     callback: function (resultValue?: DynamicValue) {
-      return __state.$t(resultValue);
+      return state.$t(resultValue);
     }
   },
   RequestInfo: {
     field: "ClientInfo",
     callback: function (selectedValue?: DynamicValue) {
-      return __state.$t(selectedValue);
+      return state.$t(selectedValue);
     }
   }
 };
@@ -425,16 +428,16 @@ columns.value = [{
 dataSource.value = [];
 conditionExpress.value = "";
 selectedRows.value = [];
-__onMounted(function () {
-  "CN" == __getLocale() ? __state.json_fields = __state.json_fields_cn : __state.json_fields = __state.json_fields_en;
-  __state.pagination.pageSize = __state.ShowPageCount;
-  __state.exportName = __state.$t("journal.title") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+onMounted(function () {
+  "CN" == getLocale() ? state.json_fields = state.json_fields_cn : state.json_fields = state.json_fields_en;
+  state.pagination.pageSize = state.ShowPageCount;
+  state.exportName = state.$t("journal.title") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
 });
-__onActivated(function () {
+onActivated(function () {
 
 });
 (() => {
 
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/OperationJournal.css"></style>

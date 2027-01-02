@@ -1,0 +1,7 @@
+.gb28281-list-page .ant-card-body {
+  min-height: 360px;
+}
+.gb28281-player {
+  min-height: 420px;
+  background: #000;
+}

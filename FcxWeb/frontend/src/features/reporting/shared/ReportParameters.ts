@@ -1,7 +1,7 @@
 import type { DynamicValue } from "@/types/dynamic";
 import { toArray } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
 export function normaliseParameters(this: DynamicValue, filterValue?: DynamicValue) {
   return Array.isArray(filterValue) ? filterValue.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
     return entryItem && entryItem.name;
@@ -110,7 +110,7 @@ export function pruneConditionRules(this: DynamicValue) {
     this.conditionRules = this.conditionRules.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
       return !(entryItem.field && !valueSet.has(entryItem.field)) || (aiEmbeddingProviders.push(entryItem.field), false);
     });
-    aiEmbeddingProviders.length && __message.warning(this.$t("customReport.designerConditionFieldRemoved", {
+    aiEmbeddingProviders.length && message.warning(this.$t("customReport.designerConditionFieldRemoved", {
       fields: toArray(new Set(aiEmbeddingProviders)).join("、")
     }));
   }

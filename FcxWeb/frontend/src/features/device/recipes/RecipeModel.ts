@@ -52,26 +52,26 @@ export function normalizeItem(this: DynamicValue, fieldValue?: DynamicValue, fie
   });
 }
 export function validateDraft(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if (!this.draft.name.trim()) throw new Error(this.$t("recipe.enterName"));
+  const ctx: DynamicValue = this;
+if (!this.draft.name.trim()) throw new Error(this.$t("recipe.enterName"));
   if (!String(this.draft.version || "").trim()) throw new Error(this.$t("recipe.enterVersion"));
   if (!this.draft.items.length) throw new Error(this.$t("recipe.addParameterFirst"));
   this.draft.items.forEach(function (this: DynamicValue, entryItem?: DynamicValue, itemIndex?: DynamicValue) {
-    if (!entryItem.deviceKey || !entryItem.pointKey) throw new Error(componentInstance.$t("recipe.missingBinding", {
+    if (!entryItem.deviceKey || !entryItem.pointKey) throw new Error(ctx.$t("recipe.missingBinding", {
       index: itemIndex + 1
     }));
-    if ("" === entryItem.value || null === entryItem.value || void 0 === entryItem.value) throw new Error(componentInstance.$t("recipe.missingSetpoint", {
+    if ("" === entryItem.value || null === entryItem.value || void 0 === entryItem.value) throw new Error(ctx.$t("recipe.missingSetpoint", {
       name: entryItem.parameterName || entryItem.dataName
     }));
-    if ("" !== entryItem.minimumValue && Number(entryItem.value) < Number(entryItem.minimumValue)) throw new Error(componentInstance.$t("recipe.belowMinimum", {
+    if ("" !== entryItem.minimumValue && Number(entryItem.value) < Number(entryItem.minimumValue)) throw new Error(ctx.$t("recipe.belowMinimum", {
       name: entryItem.parameterName
     }));
-    if ("" !== entryItem.maximumValue && Number(entryItem.value) > Number(entryItem.maximumValue)) throw new Error(componentInstance.$t("recipe.aboveMaximum", {
+    if ("" !== entryItem.maximumValue && Number(entryItem.value) > Number(entryItem.maximumValue)) throw new Error(ctx.$t("recipe.aboveMaximum", {
       name: entryItem.parameterName
     }));
-    if (Number(entryItem.tolerance || 0) < 0) throw new Error(componentInstance.$t("recipe.invalidTolerance"));
-    if (Number(entryItem.verifyDelayMs || 0) < 0 || Number(entryItem.verifyDelayMs || 0) > 5000) throw new Error(componentInstance.$t("recipe.invalidVerifyDelay"));
-    if (Number(entryItem.timeoutMs || 0) < 0 || Number(entryItem.timeoutMs || 0) > 30000) throw new Error(componentInstance.$t("recipe.invalidTimeout"));
-    if (Number(entryItem.retryCount || 0) < 0 || Number(entryItem.retryCount || 0) > 5) throw new Error(componentInstance.$t("recipe.invalidRetry"));
+    if (Number(entryItem.tolerance || 0) < 0) throw new Error(ctx.$t("recipe.invalidTolerance"));
+    if (Number(entryItem.verifyDelayMs || 0) < 0 || Number(entryItem.verifyDelayMs || 0) > 5000) throw new Error(ctx.$t("recipe.invalidVerifyDelay"));
+    if (Number(entryItem.timeoutMs || 0) < 0 || Number(entryItem.timeoutMs || 0) > 30000) throw new Error(ctx.$t("recipe.invalidTimeout"));
+    if (Number(entryItem.retryCount || 0) < 0 || Number(entryItem.retryCount || 0) > 5) throw new Error(ctx.$t("recipe.invalidRetry"));
   });
 }

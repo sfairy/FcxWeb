@@ -33,13 +33,13 @@ export const useSettingStore: DynamicValue = defineStore("setting", {
     ],
     theme: {
       mode: "light",
-      color: "#1890ff",
-      navbar: "dark",
-      sidebar: "dark"
+      color: "#13c2c2",
+      navbar: "light",
+      sidebar: "light"
     } as SettingTheme,
     isMobile: false,
     layout: "side",
-    systemName: "FcxWeb 组态监控软件",
+    systemName: "ISM 组态监控软件",
     lang: readSavedLang(),
     pageWidth: "Fluid",
     skeletonLoading: false,
@@ -55,7 +55,7 @@ export const useSettingStore: DynamicValue = defineStore("setting", {
     versionDate: "2026/11/02 20:33",
     versionBete: "",
     footerLinks: [] as DynamicValue[],
-    copyright: "版本:V3.01.RC08 Operated by 阜阳宏连科技有限公司 Copyright2021 All rights reserved",
+    copyright: "2021  All rights reserved",
     fixedHeader: true,
     fixedSideBar: true,
     fixedTabs: false,

@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/ops/FlowManager.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { createIterator } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -24,55 +24,55 @@ import * as flowdevicepointpickerMod from "@/features/ops/flow/FlowDevicePointPi
 import * as flowgraphMod from "@/features/ops/flow/FlowGraph";
 import * as flowdslMod from "@/features/ops/flow/FlowDsl";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
+import { isSuccessCode } from "@/utils/response";
 
 export 
 type Value = ReturnType<typeof JSON.parse>;
 
 export function buildDSL(this: Value) {
-  const __viewContext: Value = this;
-    return flowdslMod.buildDSL.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdslMod.buildDSL.apply(ctx, arguments as Value);
   
 }
 
 export function loadDSL(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    return flowdslMod.loadDSL.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return flowdslMod.loadDSL.apply(ctx, arguments as Value);
   
 }
 
 export function saveCurrent(this: Value) {
-  const __viewContext: Value = this;
-    var fieldValueValue: Value = arguments,
-      componentInstance: Value = __viewContext;
+  const ctx: Value = this;
+    var fieldValueValue: Value = arguments;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValueResult: Value, fieldValueItem: Value, fieldValue: Value, fieldValueContext: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (fieldValueResult = fieldValueValue.length > 0 && void 0 !== fieldValueValue[0] ? fieldValueValue[0] : {}, componentInstance.current) {
+            if (fieldValueResult = fieldValueValue.length > 0 && void 0 !== fieldValueValue[0] ? fieldValueValue[0] : {}, ctx.current) {
               loopCursor.next = 3;
               break;
             }
-            return loopCursor.abrupt("return", componentInstance.newFlow());
+            return loopCursor.abrupt("return", ctx.newFlow());
           case 3:
-            return fieldValueItem = false !== fieldValueResult.notifyDraft, componentInstance.saving = true, loopCursor.prev = 5, loopCursor.next = 8, flowApi.flowSave(mergeRecords(mergeRecords({}, componentInstance.current), {}, {
-              DraftJSON: componentInstance.buildDSL()
+            return fieldValueItem = false !== fieldValueResult.notifyDraft, ctx.saving = true, loopCursor.prev = 5, loopCursor.next = 8, flowApi.flowSave(mergeRecords(mergeRecords({}, ctx.current), {}, {
+              DraftJSON: ctx.buildDSL()
             }));
           case 8:
-            if ((fieldValue = loopCursor.sent).data.code !== 0) {
+            if (!isSuccessCode((fieldValue = loopCursor.sent).data.code)) {
               loopCursor.next = 15;
               break;
             }
-            return componentInstance.current = fieldValue.data.data, fieldValueItem && __message.success(componentInstance.$t("FlowManager.saveDraftSuccess")), loopCursor.next = 14, componentInstance.refresh();
+            return ctx.current = fieldValue.data.data, fieldValueItem && message.success(ctx.$t("FlowManager.saveDraftSuccess")), loopCursor.next = 14, ctx.refresh();
           case 14:
             return loopCursor.abrupt("return", true);
           case 15:
-            return __message.error(fieldValue.data.msg || componentInstance.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
+            return message.error(fieldValue.data.msg || ctx.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
           case 19:
-            return loopCursor.prev = 19, loopCursor.t0 = loopCursor.catch(5), fieldValueContext = loopCursor.t0.response && loopCursor.t0.response.data, __message.error(fieldValueContext && fieldValueContext.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
+            return loopCursor.prev = 19, loopCursor.t0 = loopCursor.catch(5), fieldValueContext = loopCursor.t0.response && loopCursor.t0.response.data, message.error(fieldValueContext && fieldValueContext.msg || loopCursor.t0.message || ctx.$t("FlowManager.requestFailed")), loopCursor.abrupt("return", false);
           case 24:
-            return loopCursor.prev = 24, componentInstance.saving = false, loopCursor.finish(24);
+            return loopCursor.prev = 24, ctx.saving = false, loopCursor.finish(24);
           case 27:
           case "end":
             return loopCursor.stop();
@@ -83,29 +83,28 @@ export function saveCurrent(this: Value) {
 }
 
 export function validateCurrent(this: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValueReference: Value, fieldValueSummary: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstance.validateRequiredFields()) {
+            if (ctx.validateRequiredFields()) {
               loopCursor.next = 2;
               break;
             }
             return loopCursor.abrupt("return");
           case 2:
-            return loopCursor.prev = 2, loopCursor.next = 5, flowApi.flowValidate(componentInstance.current.FlowUuid, componentInstance.buildDSL());
+            return loopCursor.prev = 2, loopCursor.next = 5, flowApi.flowValidate(ctx.current.FlowUuid, ctx.buildDSL());
           case 5:
-            (fieldValueReference = loopCursor.sent).data.code === 0 ? __message.success(componentInstance.$t("FlowManager.validateSuccess")) : __message.error(fieldValueReference.data.msg || componentInstance.$t("FlowManager.requestFailed"));
+            isSuccessCode((fieldValueReference = loopCursor.sent).data.code) ? message.success(ctx.$t("FlowManager.validateSuccess")) : message.error(fieldValueReference.data.msg || ctx.$t("FlowManager.requestFailed"));
             loopCursor.next = 13;
             break;
           case 9:
             loopCursor.prev = 9;
             loopCursor.t0 = loopCursor.catch(2);
             fieldValueSummary = loopCursor.t0.response && loopCursor.t0.response.data;
-            __message.error(fieldValueSummary && fieldValueSummary.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed"));
+            message.error(fieldValueSummary && fieldValueSummary.msg || loopCursor.t0.message || ctx.$t("FlowManager.requestFailed"));
           case 13:
           case "end":
             return loopCursor.stop();
@@ -116,20 +115,19 @@ export function validateCurrent(this: Value) {
 }
 
 export function publishCurrent(this: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValueDetail: Value, fieldValuePayload: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            if (componentInstance.validateRequiredFields()) {
+            if (ctx.validateRequiredFields()) {
               loopCursor.next = 2;
               break;
             }
             return loopCursor.abrupt("return");
           case 2:
-            return loopCursor.next = 4, componentInstance.saveCurrent({
+            return loopCursor.next = 4, ctx.saveCurrent({
               notifyDraft: false
             });
           case 4:
@@ -139,16 +137,16 @@ export function publishCurrent(this: Value) {
             }
             return loopCursor.abrupt("return");
           case 6:
-            return loopCursor.prev = 6, loopCursor.next = 9, flowApi.flowPublish(componentInstance.current.FlowUuid);
+            return loopCursor.prev = 6, loopCursor.next = 9, flowApi.flowPublish(ctx.current.FlowUuid);
           case 9:
-            (fieldValueDetail = loopCursor.sent).data.code === 0 ? (componentInstance.current = fieldValueDetail.data.data, __message.success(componentInstance.$t("FlowManager.publishSuccess")), componentInstance.refresh()) : __message.error(fieldValueDetail.data.msg || componentInstance.$t("FlowManager.requestFailed"));
+            isSuccessCode((fieldValueDetail = loopCursor.sent).data.code) ? (ctx.current = fieldValueDetail.data.data, message.success(ctx.$t("FlowManager.publishSuccess")), ctx.refresh()) : message.error(fieldValueDetail.data.msg || ctx.$t("FlowManager.requestFailed"));
             loopCursor.next = 17;
             break;
           case 13:
             loopCursor.prev = 13;
             loopCursor.t0 = loopCursor.catch(6);
             fieldValuePayload = loopCursor.t0.response && loopCursor.t0.response.data;
-            __message.error(fieldValuePayload && fieldValuePayload.msg || loopCursor.t0.message || componentInstance.$t("FlowManager.requestFailed"));
+            message.error(fieldValuePayload && fieldValuePayload.msg || loopCursor.t0.message || ctx.$t("FlowManager.requestFailed"));
           case 17:
           case "end":
             return loopCursor.stop();
@@ -159,15 +157,14 @@ export function publishCurrent(this: Value) {
 }
 
 export function stopCurrent(this: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return loopCursor.next = 2, flowApi.flowDisable(componentInstance.current.FlowUuid);
+            return loopCursor.next = 2, flowApi.flowDisable(ctx.current.FlowUuid);
           case 2:
-            loopCursor.sent.data.code === 0 && (componentInstance.current.Status = 0, __message.success(componentInstance.$t("FlowManager.disableSuccess")), componentInstance.refresh());
+            isSuccessCode(loopCursor.sent.data.code) && (ctx.current.Status = 0, message.success(ctx.$t("FlowManager.disableSuccess")), ctx.refresh());
           case 4:
           case "end":
             return loopCursor.stop();
@@ -178,15 +175,15 @@ export function stopCurrent(this: Value) {
 }
 
 export function stopFlow(this: Value, flowUuidValue?: Value) {
-  const __viewContext: Value = this;
-    var componentInstanceSource: Value = __viewContext;
+  const ctx: Value = this;
+    var flowContext: Value = ctx;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowDisable(flowUuidValue.FlowUuid);
           case 2:
-            loopCursor.sent.data.code === 0 && (flowUuidValue.Status = 0, __message.success(componentInstanceSource.$t("FlowManager.disableSuccess")), componentInstanceSource.refresh());
+            isSuccessCode(loopCursor.sent.data.code) && (flowUuidValue.Status = 0, message.success(flowContext.$t("FlowManager.disableSuccess")), flowContext.refresh());
           case 4:
           case "end":
             return loopCursor.stop();
@@ -197,15 +194,14 @@ export function stopFlow(this: Value, flowUuidValue?: Value) {
 }
 
 export function removeFlow(this: Value, flowUuidValue?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
             return loopCursor.next = 2, flowApi.flowDelete(flowUuidValue.FlowUuid);
           case 2:
-            loopCursor.sent.data.code === 0 && (componentInstance.current && componentInstance.current.FlowUuid === flowUuidValue.FlowUuid && (componentInstance.current = null, componentInstance.graph.clearCells()), componentInstance.refresh());
+            isSuccessCode(loopCursor.sent.data.code) && (ctx.current && ctx.current.FlowUuid === flowUuidValue.FlowUuid && (ctx.current = null, ctx.graph.clearCells()), ctx.refresh());
           case 4:
           case "end":
             return loopCursor.stop();

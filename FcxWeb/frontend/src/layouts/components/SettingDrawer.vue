@@ -1,6 +1,6 @@
 <template>
   <a-drawer
-    class="fcxweb-setting-drawer"
+    class="setting-drawer"
     title="系统设置"
     placement="right"
     :width="320"
@@ -8,13 +8,13 @@
     :force-render="true"
     @close="$emit('update:open', false)"
   >
-    <div class="fcxweb-setting-block">
+    <div class="setting-block">
       <h3>整体风格设置</h3>
-      <div class="fcxweb-setting-colors">
+      <div class="setting-colors">
         <span
           v-for="color in themeColors"
           :key="color"
-          class="fcxweb-setting-color"
+          class="setting-color"
           :class="{ active: theme.color === color }"
           :style="{ '--swatch-color': color }"
           @click="$emit('update:theme', { color })"
@@ -22,9 +22,9 @@
       </div>
     </div>
 
-    <div class="fcxweb-setting-block">
+    <div class="setting-block">
       <h3>其他设置</h3>
-      <div class="fcxweb-setting-row">
+      <div class="setting-row">
         <span>色弱模式</span>
         <a-switch
           :checked="theme.colorWeak"
@@ -34,9 +34,9 @@
       </div>
     </div>
 
-    <div class="fcxweb-setting-block">
+    <div class="setting-block">
       <h3>页面切换动画</h3>
-      <div class="fcxweb-setting-row">
+      <div class="setting-row">
         <span>禁用动画</span>
         <a-switch
           :checked="animation === 'disabled'"
@@ -44,7 +44,7 @@
           @change="(checked: boolean | string | number) => $emit('update:animation', checked ? 'disabled' : 'fade')"
         />
       </div>
-      <div class="fcxweb-setting-row">
+      <div class="setting-row">
         <span>动画效果</span>
         <a-select class="u-width-130px" :value="animation" size="small" @change="(value: string) => $emit('update:animation', value)">
           <a-select-option value="fade">渐隐渐现</a-select-option>
@@ -53,7 +53,7 @@
           <a-select-option value="zoom">缩放</a-select-option>
         </a-select>
       </div>
-      <div class="fcxweb-setting-row">
+      <div class="setting-row">
         <span>动画方向</span>
         <a-select class="u-width-130px" :value="direction" size="small" @change="(value: string) => $emit('update:direction', value)">
           <a-select-option value="ltr">从左到右</a-select-option>
@@ -62,7 +62,7 @@
       </div>
     </div>
 
-    <div class="fcxweb-setting-actions">
+    <div class="setting-actions">
       <a-button type="primary" block @click="$emit('save')">保存配置</a-button>
       <a-button block @click="$emit('reset')">重置配置</a-button>
     </div>
@@ -94,8 +94,8 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
 </script>
 
 <style lang="scss">
-.fcxweb-setting-drawer {
-  .fcxweb-setting-block {
+.setting-drawer {
+  .setting-block {
     margin-bottom: 24px;
 
     h3 {
@@ -106,12 +106,12 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
     }
   }
 
-  .fcxweb-setting-colors {
+  .setting-colors {
     display: flex;
     gap: 8px;
   }
 
-  .fcxweb-setting-color {
+  .setting-color {
     width: 20px;
     height: 20px;
     background: var(--swatch-color);
@@ -131,7 +131,7 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
     }
   }
 
-  .fcxweb-setting-row {
+  .setting-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -139,7 +139,7 @@ const themeColors = ["#1890ff", "#f5222d", "#52c41a", "#fa8c16", "#722ed1", "#13
     font-size: 14px;
   }
 
-  .fcxweb-setting-actions {
+  .setting-actions {
     display: flex;
     flex-direction: column;
     gap: 8px;

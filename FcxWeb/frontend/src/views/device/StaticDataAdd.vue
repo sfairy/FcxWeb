@@ -48,71 +48,70 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as monitorApi from "@/api/services/MonitorApi";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as staticDataApi from "@/api/services/StaticDataApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "StaticModelAdd" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const Mtextarea = TextareaWithCountComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const error = __ref(undefined);
-const version = __ref(undefined);
-const textAreValue = __ref(undefined);
-const supportDeviceList = __ref(undefined);
-const securityLevel = __ref(undefined);
-const DataTypeList = __ref(undefined);
-const desc = __computed(function () {
-  return __state.$t("pageDesc");
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const error = ref(undefined);
+const version = ref(undefined);
+const textAreValue = ref(undefined);
+const supportDeviceList = ref(undefined);
+const securityLevel = ref(undefined);
+const DataTypeList = ref(undefined);
+const desc = computed(function () {
+  return state.$t("pageDesc");
 });
 function getSupportDevice() {
-  var componentInstance = __state;
   monitorApi.supportDevice().then(function (response?: DynamicValue) {
-    for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
-    if (!componentInstance.supportDeviceList.some((it: DynamicValue) => String(it.type) === "158")) {
-      componentInstance.supportDeviceList.push({ name: "dataModel.static.DataDevicePublic", type: "158" });
+    for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && state.supportDeviceList.push(response.data.list[numericValue]);
+    if (!state.supportDeviceList.some((it: DynamicValue) => String(it.type) === "158")) {
+      state.supportDeviceList.push({ name: "dataModel.static.DataDevicePublic", type: "158" });
     }
   });
 }
 function onSubmit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  __state.form.validateFields(function (itemValue?: DynamicValue) {
+  state.form.validateFields(function (itemValue?: DynamicValue) {
     if (!itemValue) {
-      componentInstance.logging = true;
+      state.logging = true;
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstance.form.getFieldValue("name"),
-        DataDeviceType: parseInt(componentInstance.form.getFieldValue("DataDeviceType")),
-        DataType: parseInt(componentInstance.form.getFieldValue("DataType")),
-        DataDefaultValue: componentInstance.form.getFieldValue("DataDefaultValue"),
-        DataUnit: componentInstance.form.getFieldValue("DataUnit"),
-        DataDescription: componentInstance.form.getFieldValue("description")
+        Name: state.form.getFieldValue("name"),
+        DataDeviceType: parseInt(state.form.getFieldValue("DataDeviceType")),
+        DataType: parseInt(state.form.getFieldValue("DataType")),
+        DataDefaultValue: state.form.getFieldValue("DataDefaultValue"),
+        DataUnit: state.form.getFieldValue("DataUnit"),
+        DataDescription: state.form.getFieldValue("description")
       };
-      staticDataApi.addStaticData(nameRecord).then(componentInstance.addResponse);
+      staticDataApi.addStaticData(nameRecord).then(state.addResponse);
     }
   });
 }
 function onBlackCLK() {
-  __state.$router.push("/DeviceModel/SystemData");
+  state.$router.push("/DeviceModel/SystemData");
 }
 function addResponse(response) {
-  __state.logging = false;
-  response.data.code == 0 ? (__message.success(__state.$t("dataModel.modelAddSuccess"), 3), __state.$router.push("/DeviceModel/SystemData")) : response.data.code == 3001 ? __message.error(__state.$t("dataModel.modelNameRepeat"), 3) : __message.error(__state.$t("dataModel.modelAddFailed"), 3);
+  state.logging = false;
+  isSuccessCode(response.data.code) ? (message.success(state.$t("dataModel.modelAddSuccess"), 3), state.$router.push("/DeviceModel/SystemData")) : response.data.code == 3001 ? message.error(state.$t("dataModel.modelNameRepeat"), 3) : message.error(state.$t("dataModel.modelAddFailed"), 3);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get version() {return version.value;},
@@ -132,8 +131,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   onBlackCLK: onBlackCLK,
   addResponse: addResponse
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 version.value = 1;
@@ -142,21 +141,21 @@ supportDeviceList.value = [{ name: "dataModel.static.DataDevicePublic", type: "1
 securityLevel.value = 1;
 DataTypeList.value = [];
 (form as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "DataType": '1', "DataDeviceType": '158' });
-__onMounted(function () {
-  __state.DataTypeList = [{
-    name: __state.$t("dataModel.static.DataTypeInt"),
+onMounted(function () {
+  state.DataTypeList = [{
+    name: state.$t("dataModel.static.DataTypeInt"),
     value: 1
   }, {
-    name: __state.$t("dataModel.static.DataTypeString"),
+    name: state.$t("dataModel.static.DataTypeString"),
     value: 2
   }, {
-    name: __state.$t("dataModel.static.DataTypeDouble"),
+    name: state.$t("dataModel.static.DataTypeDouble"),
     value: 3
   }, {
-    name: __state.$t("dataModel.static.DataTypeJson"),
+    name: state.$t("dataModel.static.DataTypeJson"),
     value: 4
   }];
-  __state.getSupportDevice();
+  state.getSupportDevice();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/StaticDataAdd.css"></style>

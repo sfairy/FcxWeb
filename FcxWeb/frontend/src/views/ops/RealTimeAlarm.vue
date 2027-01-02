@@ -10,7 +10,7 @@
             allow-clear
             popup-class-name="tree-dropdown-scroll-360"
             :tree-data="deviceTreeData"
-            :replace-fields="{ value: 'key', title: 'text' }"
+            :field-names="{ value: 'key', title: 'text' }"
             placeholder="选择设备"
             tree-default-expand-all
             v-model:value="SelectDevice"
@@ -73,7 +73,7 @@ import { useOpsRealTimeAlarmLogic } from "@/features/ops/alarms/RealTimeAlarmLog
 
 defineOptions({ name: "RealTimeAlarm" });
 const __emitDecl = defineEmits([]);
-const { alarmText, formatTime, levelInfo, handleExport, QueryAlarmList, GetDeviceModelDataList, handlePopupScroll, handleSearch, onFilterChange, selectAlarm, ShieldAlarm, SelectDevice, SelectAlarmData, deviceTreeData, frontDataZ, messageShowLoad, isLoadExecl, filteredAlarms, __state } = useOpsRealTimeAlarmLogic(__emitDecl);
+const { alarmText, formatTime, levelInfo, handleExport, QueryAlarmList, GetDeviceModelDataList, handlePopupScroll, handleSearch, onFilterChange, selectAlarm, ShieldAlarm, SelectDevice, SelectAlarmData, deviceTreeData, frontDataZ, messageShowLoad, isLoadExecl, filteredAlarms, state } = useOpsRealTimeAlarmLogic(__emitDecl);
 
 const alarmColumns = [
   { title: "设备名称", key: "device", dataIndex: "DeviceName" },
@@ -84,7 +84,7 @@ const alarmColumns = [
   { title: "关联工单", key: "order", dataIndex: "WorkOrderNo" },
   { title: "操作", key: "action" }
 ];
-defineExpose(__state);
+defineExpose(state);
 </script>
 
 <style src="@/styles/views/ops/RealTimeAlarm.css"></style>

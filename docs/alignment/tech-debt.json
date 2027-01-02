@@ -1,0 +1,3206 @@
+{
+  "generatedAt": "2027-01-02T05:09:15.168Z",
+  "exemptions": {
+    "DynamicValue": "迁移期动态数据别名（src/types/dynamic.ts）。历史反编译业务逻辑与 API 响应层仍保留该别名；结构性合成壳（__state/__refs/componentInstance/slotScope）已全仓归零，页面业务逻辑不在此次类型收窄范围内。",
+    "SharedView": "路由包装/共享视图（见 route-matrix.json wrapperRoutes），为原项目同名路由的等价复用，保留并列出。"
+  },
+  "summary": {
+    "scannedFiles": 245,
+    "dirtyFiles": 205,
+    "totals": {
+      "state": 0,
+      "refs": 0,
+      "componentInstance": 0,
+      "DynamicValue": 6650,
+      "DynamicRecord": 39,
+      "slotScope": 0,
+      "SharedView": 28,
+      "mockData": 0
+    },
+    "inlineStyleWithoutCss": []
+  },
+  "files": [
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/CustomReportPreview.vue",
+      "lineCount": 755,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 66,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DiyReport.vue",
+      "lineCount": 284,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 15,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/Reporting.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DiyReportTemplate.vue",
+      "lineCount": 413,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 31,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DataHistoryReport.vue",
+      "lineCount": 633,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 62,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/ReportTemplateContent.vue",
+      "lineCount": 465,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/CustomReportDesigner.vue",
+      "lineCount": 824,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/SqlReportTemplate.vue",
+      "lineCount": 377,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 32,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/Database.vue",
+      "lineCount": 487,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 46,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DiyReportContent.vue",
+      "lineCount": 153,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 5,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DataHistory.vue",
+      "lineCount": 633,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 58,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/CustomReport.vue",
+      "lineCount": 359,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 12,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/reporting/DataWarehouse.vue",
+      "lineCount": 58,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 5,
+        "DynamicRecord": 4,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/Gb28281List.vue",
+      "lineCount": 155,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 4,
+        "DynamicRecord": 7,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/VideoAlarms.vue",
+      "lineCount": 265,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 23,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/VideoAnalysis.vue",
+      "lineCount": 522,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 24,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/VideoScreen.vue",
+      "lineCount": 323,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 37,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/VideoList.vue",
+      "lineCount": 348,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/video/VideoManager.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/auth/Login.vue",
+      "lineCount": 315,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 31,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/auth/LoginPhone.vue",
+      "lineCount": 222,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 28,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/auth/SystemAuth.vue",
+      "lineCount": 256,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 15,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/auth/AccessToken.vue",
+      "lineCount": 168,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 17,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Hj212Detail.vue",
+      "lineCount": 232,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/MqttDetail.vue",
+      "lineCount": 247,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 28,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Cjt188Model.vue",
+      "lineCount": 203,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ComliModelDetail.vue",
+      "lineCount": 165,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/FcxWebNetwork.vue",
+      "lineCount": 704,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 49,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/FinsModel.vue",
+      "lineCount": 175,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 15,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ComliModelData.vue",
+      "lineCount": 618,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 24,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/BacnetAdd.vue",
+      "lineCount": 205,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ModbusModel.vue",
+      "lineCount": 203,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Hj212Add.vue",
+      "lineCount": 205,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Dlt645Model.vue",
+      "lineCount": 203,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/MqttAdd.vue",
+      "lineCount": 205,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Sl651ModelData.vue",
+      "lineCount": 380,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 22,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/DataInterface.vue",
+      "lineCount": 435,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec61850Detail.vue",
+      "lineCount": 241,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 25,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ModbusDetail.vue",
+      "lineCount": 383,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/FinsModelDetail.vue",
+      "lineCount": 168,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SnmpModel.vue",
+      "lineCount": 255,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Sl651ModelDetail.vue",
+      "lineCount": 180,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Sl651ModelAdd.vue",
+      "lineCount": 122,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 17,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/EthernetIpModelAdd.vue",
+      "lineCount": 112,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 18,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/S7DataList.vue",
+      "lineCount": 562,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Hj212Model.vue",
+      "lineCount": 187,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/BacnetModel.vue",
+      "lineCount": 187,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Dlt645ModelDetail.vue",
+      "lineCount": 345,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/BacnetDetail.vue",
+      "lineCount": 229,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 26,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Sl651Model.vue",
+      "lineCount": 150,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 14,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec104ModelAdd.vue",
+      "lineCount": 209,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ModbusAdd.vue",
+      "lineCount": 366,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Dlt645ModelAdd.vue",
+      "lineCount": 328,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/EthernetIpModelData.vue",
+      "lineCount": 571,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/OpcuaModel.vue",
+      "lineCount": 239,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec61850Add.vue",
+      "lineCount": 205,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SnmpAdd.vue",
+      "lineCount": 276,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 21,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec61850Model.vue",
+      "lineCount": 187,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SiemensS7Model.vue",
+      "lineCount": 190,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec104Model.vue",
+      "lineCount": 185,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec104ModelDetail.vue",
+      "lineCount": 236,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/MqttNodeid.vue",
+      "lineCount": 846,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 52,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/OpcuaAdd.vue",
+      "lineCount": 304,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SimS7Add.vue",
+      "lineCount": 185,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 21,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Cjt188ModelDetail.vue",
+      "lineCount": 345,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/EthernetIpModel.vue",
+      "lineCount": 175,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 15,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ComliModelAdd.vue",
+      "lineCount": 108,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 17,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/OpcuaDetail.vue",
+      "lineCount": 339,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 25,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/ComliModel.vue",
+      "lineCount": 150,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 14,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SnmpDetail.vue",
+      "lineCount": 402,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/MqttModel.vue",
+      "lineCount": 187,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/EthernetIpModelDetail.vue",
+      "lineCount": 168,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/FinsModelAdd.vue",
+      "lineCount": 112,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 18,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Gb28181Server.vue",
+      "lineCount": 625,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 24,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Cjt188ModelAdd.vue",
+      "lineCount": 328,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Iec104ModelData.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/SimS7Detail.vue",
+      "lineCount": 224,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 18,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/protocol/Network.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/Application.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/UserManager.vue",
+      "lineCount": 364,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 22,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/RoleManager.vue",
+      "lineCount": 883,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 49,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/Account.vue",
+      "lineCount": 281,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/AboutSystem.vue",
+      "lineCount": 293,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/MenuManager.vue",
+      "lineCount": 352,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/SystemParams.vue",
+      "lineCount": 530,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/UserAdd.vue",
+      "lineCount": 207,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 17,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/Project.vue",
+      "lineCount": 620,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 38,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/Help.vue",
+      "lineCount": 54,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 11,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/Setting.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/SystemNetwork.vue",
+      "lineCount": 279,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 23,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/system/SystemData.vue",
+      "lineCount": 734,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 42,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ai/AiGenerate.vue",
+      "lineCount": 970,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 75,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ai/AiConfig.vue",
+      "lineCount": 375,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/AlarmTipsSetting.vue",
+      "lineCount": 379,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/Redundancy.vue",
+      "lineCount": 446,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/Maintenance.vue",
+      "lineCount": 394,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/AlarmRestoreMask.vue",
+      "lineCount": 194,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 14,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/MaintenanceMyWorkOrder.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/RuntimeJournal.vue",
+      "lineCount": 895,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 51,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/MaintenancePlan.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/PluginManager.vue",
+      "lineCount": 494,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 37,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/AlarmHistory.vue",
+      "lineCount": 783,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 65,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/Journal.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/FlowManager.vue",
+      "lineCount": 781,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/OperationJournal.vue",
+      "lineCount": 444,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 43,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/ModelTrigger.vue",
+      "lineCount": 687,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 40,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/HistoryManager.vue",
+      "lineCount": 331,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 21,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/MaintenanceWorkOrder.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/MaintenanceDeviceArchive.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/AlarmStrategy.vue",
+      "lineCount": 358,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 36,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/MaintenanceRepair.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/TaskPlan.vue",
+      "lineCount": 880,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 59,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/ops/FcxWebScripts.vue",
+      "lineCount": 444,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 39,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/VirtualDevice.vue",
+      "lineCount": 401,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 31,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/StaticDataAdd.vue",
+      "lineCount": 162,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/ModbusDataTemplate.vue",
+      "lineCount": 290,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 33,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/ModbusTemplateData.vue",
+      "lineCount": 677,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 58,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/RestfulModel.vue",
+      "lineCount": 401,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 31,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DataTemplate.vue",
+      "lineCount": 308,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 34,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DeviceLibraryConfig.vue",
+      "lineCount": 259,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 8,
+        "DynamicRecord": 20,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/RestfulData.vue",
+      "lineCount": 673,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 37,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Gb28181Device.vue",
+      "lineCount": 704,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 56,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DeviceModel.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/ModbusRegister.vue",
+      "lineCount": 464,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DataPush.vue",
+      "lineCount": 12,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 0,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 2,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/UserDisplayModelList.vue",
+      "lineCount": 131,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 22,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Display3DEditor.vue",
+      "lineCount": 1908,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 2,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/VirtualDeviceData.vue",
+      "lineCount": 882,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 53,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DeviceCustomData.vue",
+      "lineCount": 795,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 40,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DigitalTwin.vue",
+      "lineCount": 426,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 34,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DataRecipe.vue",
+      "lineCount": 481,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/DisplayModelList.vue",
+      "lineCount": 577,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 43,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/StaticDataDetail.vue",
+      "lineCount": 173,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Iec104TemplateData.vue",
+      "lineCount": 757,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 57,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/Iec104DataTemplate.vue",
+      "lineCount": 290,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 33,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/views/device/ShareApp.vue",
+      "lineCount": 53,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 3,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/runtimeRunner.ts",
+      "lineCount": 92,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 8,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/runtimeExport.ts",
+      "lineCount": 25,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 7,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/runtimeContext.ts",
+      "lineCount": 14,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 1,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/ReportSchedule.ts",
+      "lineCount": 364,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 76,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/runtimeQuery.ts",
+      "lineCount": 231,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 15,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/ReportTemplateContentLogic.ts",
+      "lineCount": 801,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 91,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/runtime/preview.ts",
+      "lineCount": 160,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 16,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/shared/ReportParameters.ts",
+      "lineCount": 117,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 39,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/shared/ReportExport.ts",
+      "lineCount": 415,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 249,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/shared/ReportQuery.ts",
+      "lineCount": 73,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/designer/ReportPaneLayout.ts",
+      "lineCount": 48,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 18,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/designer/ReportFields.ts",
+      "lineCount": 155,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 57,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/designer/CustomReportDesignerLogic.ts",
+      "lineCount": 1376,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 143,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/designer/ReportAiPlan.ts",
+      "lineCount": 283,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 95,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/reporting/designer/ReportPersistence.ts",
+      "lineCount": 494,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 105,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/video/list/VideoListLogic.ts",
+      "lineCount": 728,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 98,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/snmp/SnmpDetailLogic.ts",
+      "lineCount": 729,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 105,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/fins/FinsModelDataLogic.ts",
+      "lineCount": 673,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 57,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/datainterface/DataInterfaceLogic.ts",
+      "lineCount": 709,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 73,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/legacyPresets.ts",
+      "lineCount": 312,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 11,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/s7/S7DataListLogic.ts",
+      "lineCount": 689,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 71,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/iec61850.ts",
+      "lineCount": 164,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 6,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/dlt645.ts",
+      "lineCount": 122,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 8,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/bacnet.ts",
+      "lineCount": 177,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 5,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/hj212.ts",
+      "lineCount": 124,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 4,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/opcua.ts",
+      "lineCount": 113,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 3,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/protocol/configs/cjt188.ts",
+      "lineCount": 132,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 10,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/system/params/SystemParamsLogic.ts",
+      "lineCount": 624,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 66,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ai/generate/AiFlowPlan.ts",
+      "lineCount": 188,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 64,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ai/generate/AiAnalysis.ts",
+      "lineCount": 257,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 96,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ai/generate/AiRequest.ts",
+      "lineCount": 360,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 82,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ai/generate/AiScenePlan.ts",
+      "lineCount": 360,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 119,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/alarms/AlarmTipsSettingLogic.ts",
+      "lineCount": 611,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 95,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/alarms/RealTimeAlarmLogic.ts",
+      "lineCount": 797,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 114,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/dashboard/DashboardLogic.ts",
+      "lineCount": 471,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 39,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/maintenance/MaintenanceLogic.ts",
+      "lineCount": 1112,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 145,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/flow/FlowDevicePointPicker.ts",
+      "lineCount": 210,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 67,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/flow/FlowDebugPlayback.ts",
+      "lineCount": 167,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 80,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/flow/FlowManagerLogic.ts",
+      "lineCount": 1548,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 286,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/flow/FlowGraph.ts",
+      "lineCount": 379,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 116,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/ops/flow/FlowDsl.ts",
+      "lineCount": 217,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 74,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/recipes/RecipeApprovals.ts",
+      "lineCount": 129,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 26,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/recipes/RecipeModel.ts",
+      "lineCount": 77,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 16,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/recipes/RecipeSchedules.ts",
+      "lineCount": 147,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 31,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/recipes/DataRecipeLogic.ts",
+      "lineCount": 1066,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 106,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/recipes/RecipeLifecycle.ts",
+      "lineCount": 238,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 47,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/features/device/modbus/ModbusRegisterLogic.ts",
+      "lineCount": 817,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 103,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/video/EasyPlayer.ts",
+      "lineCount": 217,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 9,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/LuckysheetPanel.vue",
+      "lineCount": 106,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 10,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/ThreeViewer.vue",
+      "lineCount": 97,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 11,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/ProjectHeader.vue",
+      "lineCount": 219,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 8,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/LoginPage.vue",
+      "lineCount": 308,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 27,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/ProjectLayout.vue",
+      "lineCount": 31,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 3,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/AmisEditor.vue",
+      "lineCount": 189,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 11,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/VueHoverMask.vue",
+      "lineCount": 40,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 9,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/ExceptionPage.vue",
+      "lineCount": 76,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 11,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/Exp500.vue",
+      "lineCount": 41,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 9,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/CommonEditor.vue",
+      "lineCount": 173,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 20,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/CommonLayout.vue",
+      "lineCount": 43,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 9,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/common/FlowHelp.vue",
+      "lineCount": 756,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 23,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/MenuTree.vue",
+      "lineCount": 45,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 4,
+        "DynamicRecord": 5,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/VideoPlayer.vue",
+      "lineCount": 205,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 13,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/report/ReportQueryControls.vue",
+      "lineCount": 473,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 29,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/report/CustomReportExternalControls.vue",
+      "lineCount": 613,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 33,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/report/CustomReportDataSourceManager.vue",
+      "lineCount": 554,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 26,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/device/DeviceDataModel.vue",
+      "lineCount": 508,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 44,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/ChartPanel.vue",
+      "lineCount": 158,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 10,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/base/AButtonCompat.ts",
+      "lineCount": 27,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 2,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0
+      }
+    },
+    {
+      "file": "FcxWeb/frontend/src/components/flow/FlowFieldEditor.vue",
+      "lineCount": 310,
+      "counts": {
+        "state": 0,
+        "refs": 0,
+        "componentInstance": 0,
+        "DynamicValue": 33,
+        "DynamicRecord": 0,
+        "slotScope": 0,
+        "SharedView": 0,
+        "mockData": 0,
+        "inlineStyle": 0,
+        "missingStyleFile": 0
+      }
+    }
+  ]
+}

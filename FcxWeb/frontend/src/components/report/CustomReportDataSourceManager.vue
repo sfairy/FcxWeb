@@ -13,25 +13,30 @@
             <a-empty :description="$t('customReport.dataSourceEmpty')">
             </a-empty>
           </template>
-          <template #driver="slotScope">
-            {{ driverLabel(slotScope) }}</template>
-            <template #endpoint="slotScope, slotData">
+          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;driver&quot;) || column.key === &quot;driver&quot; || column.dataIndex === &quot;driver&quot; || column.slotName === &quot;driver&quot;">
+            {{ driverLabel(text) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;endpoint&quot;) || column.key === &quot;endpoint&quot; || column.dataIndex === &quot;endpoint&quot; || column.slotName === &quot;endpoint&quot;">
               <span>
-                {{ endpoint(slotData) }}</span>
-              </template>
-              <template #enabled="slotScope">
-                <a-tag :color="slotScope?'green':'default'">
-                  {{ slotScope?$t('customReport.dataSourceEnabled'):$t('customReport.dataSourceDisabled') }}
+                {{ endpoint(record) }}</span>
+                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;enabled&quot;) || column.key === &quot;enabled&quot; || column.dataIndex === &quot;enabled&quot; || column.slotName === &quot;enabled&quot;">
+                <a-tag :color="text?'green':'default'">
+                  {{ text?$t('customReport.dataSourceEnabled'):$t('customReport.dataSourceDisabled') }}
                 </a-tag>
-              </template>
-              <template #actions="slotScope, slotData">
-                <a-button type="link" icon="edit" @click="openEdit(slotData)">
+                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;actions&quot;) || column.key === &quot;actions&quot; || column.dataIndex === &quot;actions&quot; || column.slotName === &quot;actions&quot;">
+                <a-button type="link" icon="edit" @click="openEdit(record)">
                   {{ $t('customReport.edit') }}</a-button>
-                  <a-popconfirm :title="$t('customReport.dataSourceDeleteConfirm',{name:slotData.name})" @confirm="remove(slotData)">
+                  <a-popconfirm :title="$t('customReport.dataSourceDeleteConfirm',{name:record.name})" @confirm="remove(record)">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t('customReport.delete') }}</a-button>
                     </a-popconfirm>
-                  </template>
+                            </template>
+          </template>
+            
+              
+              
                 </a-table>
               </a-modal>
               <a-modal :title="editingUuid?$t('customReport.dataSourceEdit'):$t('customReport.dataSourceNew')" :confirm-loading="saving" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model:open="formVisible" @ok="save" @cancel="resetDraft">
@@ -141,13 +146,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -156,30 +161,30 @@ import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CustomReportDataSourceManager" });
 const __emitDecl = defineEmits(["changed"]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const visible = __ref(undefined);
-const formVisible = __ref(undefined);
-const loading = __ref(undefined);
-const saving = __ref(undefined);
-const testing = __ref(undefined);
-const sources = __ref(undefined);
-const drivers = __ref(undefined);
-const draft = __ref(undefined);
-const editingUuid = __ref(undefined);
-const testState = __ref(undefined);
-const testMessage = __ref(undefined);
-const columns = __computed(function () {
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const visible = ref(undefined);
+const formVisible = ref(undefined);
+const loading = ref(undefined);
+const saving = ref(undefined);
+const testing = ref(undefined);
+const sources = ref(undefined);
+const drivers = ref(undefined);
+const draft = ref(undefined);
+const editingUuid = ref(undefined);
+const testState = ref(undefined);
+const testMessage = ref(undefined);
+const columns = computed(function () {
   return [{
-    title: __state.$t("customReport.dataSourceName"),
+    title: state.$t("customReport.dataSourceName"),
     dataIndex: "name",
     key: "name"
   }, {
-    title: __state.$t("customReport.dataSourceType"),
+    title: state.$t("customReport.dataSourceType"),
     dataIndex: "driver",
     key: "driver",
     scopedSlots: {
@@ -187,13 +192,13 @@ const columns = __computed(function () {
     },
     width: 120
   }, {
-    title: __state.$t("customReport.dataSourceEndpoint"),
+    title: state.$t("customReport.dataSourceEndpoint"),
     key: "endpoint",
     scopedSlots: {
       customRender: "endpoint"
     }
   }, {
-    title: __state.$t("customReport.dataSourceStatus"),
+    title: state.$t("customReport.dataSourceStatus"),
     dataIndex: "enabled",
     key: "enabled",
     scopedSlots: {
@@ -201,7 +206,7 @@ const columns = __computed(function () {
     },
     width: 90
   }, {
-    title: __state.$t("customReport.operation"),
+    title: state.$t("customReport.operation"),
     key: "actions",
     scopedSlots: {
       customRender: "actions"
@@ -210,12 +215,11 @@ const columns = __computed(function () {
   }];
 });
 function open() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.visible = true, prevValue.next = 3, componentInstance.load();
+          return state.visible = true, prevValue.next = 3, state.load();
         case 3:
         case "end":
           return prevValue.stop();
@@ -224,34 +228,33 @@ function open() {
   }))();
 }
 function close() {
-  __state.visible = false;
-  __state.formVisible = false;
+  state.visible = false;
+  state.formVisible = false;
 }
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstance.loading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDataSources();
+          return state.loading = true, loopCursor.prev = 1, loopCursor.next = 4, customReportApi.customReportDataSources();
         case 4:
           if (localValue = loopCursor.sent, (fieldValue = localValue && localValue.data) && Number(fieldValue.code) === 0) {
             loopCursor.next = 8;
             break;
           }
-          throw new Error(fieldValue && fieldValue.error ? fieldValue.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(fieldValue && fieldValue.error ? fieldValue.error : state.$t("customReport.operationFailed"));
         case 8:
-          componentInstance.sources = Array.isArray(fieldValue.sources) ? fieldValue.sources : [];
-          componentInstance.drivers = Array.isArray(fieldValue.drivers) ? fieldValue.drivers : [];
+          state.sources = Array.isArray(fieldValue.sources) ? fieldValue.sources : [];
+          state.drivers = Array.isArray(fieldValue.drivers) ? fieldValue.drivers : [];
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(1);
-          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed"));
+          message.error(loopCursor.t0.message || state.$t("customReport.operationFailed"));
         case 15:
-          return loopCursor.prev = 15, componentInstance.loading = false, loopCursor.finish(15);
+          return loopCursor.prev = 15, state.loading = false, loopCursor.finish(15);
         case 18:
         case "end":
           return loopCursor.stop();
@@ -260,8 +263,8 @@ function load() {
   }))();
 }
 function openCreate() {
-  __state.editingUuid = "";
-  __state.draft = {
+  state.editingUuid = "";
+  state.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -274,12 +277,12 @@ function openCreate() {
     filePath: "",
     enabled: true
   };
-  __state.resetTest();
-  __state.formVisible = true;
+  state.resetTest();
+  state.formVisible = true;
 }
 function openEdit(recordItem) {
-  __state.editingUuid = recordItem.uuid;
-  __state.draft = mergeRecords(mergeRecords(mergeRecords({}, {
+  state.editingUuid = recordItem.uuid;
+  state.draft = mergeRecords(mergeRecords(mergeRecords({}, {
     name: "",
     driver: "mysql",
     version: "2",
@@ -294,19 +297,19 @@ function openEdit(recordItem) {
   }), recordItem), {}, {
     password: ""
   });
-  __state.resetTest();
-  __state.formVisible = true;
+  state.resetTest();
+  state.formVisible = true;
 }
 function changeDriver() {
-  __state.resetTest();
+  state.resetTest();
 }
 function resetTest() {
-  __state.testState = "";
-  __state.testMessage = "";
+  state.testState = "";
+  state.testMessage = "";
 }
 function resetDraft() {
-  __state.formVisible = false;
-  __state.draft = {
+  state.formVisible = false;
+  state.draft = {
     name: "",
     driver: "mysql",
     version: "2",
@@ -319,12 +322,12 @@ function resetDraft() {
     filePath: "",
     enabled: true
   };
-  __state.editingUuid = "";
-  __state.resetTest();
+  state.editingUuid = "";
+  state.resetTest();
 }
 function payload() {
-  return mergeRecords(mergeRecords({}, __state.draft), {}, {
-    uuid: __state.editingUuid
+  return mergeRecords(mergeRecords({}, state.draft), {}, {
+    uuid: state.editingUuid
   });
 }
 function defaultPort(itemValue, fieldValue) {
@@ -337,50 +340,49 @@ function defaultPort(itemValue, fieldValue) {
   } as Record<string, DynamicValue>)[itemValue] || "";
 }
 function validate() {
-  if (!__state.draft.name) return __state.$t("customReport.dataSourceNameRequired");
-  if ("sqlite" === __state.draft.driver) {
-    if (!__state.draft.filePath) return __state.$t("customReport.dataSourceFilePathRequired");
+  if (!state.draft.name) return state.$t("customReport.dataSourceNameRequired");
+  if ("sqlite" === state.draft.driver) {
+    if (!state.draft.filePath) return state.$t("customReport.dataSourceFilePathRequired");
   } else {
-    if ("influxdb" === __state.draft.driver) {
-      if (!__state.draft.host || !__state.draft.database || "3" !== __state.draft.version && !__state.draft.schema || !__state.draft.password && !__state.editingUuid) return __state.$t("customReport.dataSourceInfluxRequired");
+    if ("influxdb" === state.draft.driver) {
+      if (!state.draft.host || !state.draft.database || "3" !== state.draft.version && !state.draft.schema || !state.draft.password && !state.editingUuid) return state.$t("customReport.dataSourceInfluxRequired");
     } else {
-      if (!__state.draft.host || !__state.draft.database) return __state.$t("customReport.dataSourceHostDbRequired");
+      if (!state.draft.host || !state.draft.database) return state.$t("customReport.dataSourceHostDbRequired");
     }
   }
   return "";
 }
 function testConnection() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!(fieldValue = componentInstance.validate())) {
+          if (!(fieldValue = state.validate())) {
             loopCursor.next = 4;
             break;
           }
-          return __message.warning(fieldValue), loopCursor.abrupt("return");
+          return message.warning(fieldValue), loopCursor.abrupt("return");
         case 4:
-          return componentInstance.testing = true, componentInstance.resetTest(), loopCursor.prev = 6, loopCursor.next = 9, customReportApi.customReportDataSourceTest(componentInstance.payload());
+          return state.testing = true, state.resetTest(), loopCursor.prev = 6, loopCursor.next = 9, customReportApi.customReportDataSourceTest(state.payload());
         case 9:
           if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
             loopCursor.next = 13;
             break;
           }
-          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : componentInstance.$t("customReport.dataSourceTestFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : state.$t("customReport.dataSourceTestFailed"));
         case 13:
-          componentInstance.testState = "success";
-          componentInstance.testMessage = componentInstance.$t("customReport.dataSourceTestSuccess");
+          state.testState = "success";
+          state.testMessage = state.$t("customReport.dataSourceTestSuccess");
           loopCursor.next = 21;
           break;
         case 17:
           loopCursor.prev = 17;
           loopCursor.t0 = loopCursor.catch(6);
-          componentInstance.testState = "error";
-          componentInstance.testMessage = loopCursor.t0.message || componentInstance.$t("customReport.dataSourceTestFailed");
+          state.testState = "error";
+          state.testMessage = loopCursor.t0.message || state.$t("customReport.dataSourceTestFailed");
         case 21:
-          return loopCursor.prev = 21, componentInstance.testing = false, loopCursor.finish(21);
+          return loopCursor.prev = 21, state.testing = false, loopCursor.finish(21);
         case 24:
         case "end":
           return loopCursor.stop();
@@ -389,23 +391,22 @@ function testConnection() {
   }))();
 }
 function save() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (!(fieldValue = componentInstance.validate())) {
+          if (!(fieldValue = state.validate())) {
             loopCursor.next = 4;
             break;
           }
-          return __message.warning(fieldValue), loopCursor.abrupt("return");
+          return message.warning(fieldValue), loopCursor.abrupt("return");
         case 4:
-          if (componentInstance.saving = true, loopCursor.prev = 5, fieldValue2 = componentInstance.payload(), !componentInstance.editingUuid) {
+          if (state.saving = true, loopCursor.prev = 5, fieldValue2 = state.payload(), !state.editingUuid) {
             loopCursor.next = 13;
             break;
           }
-          return loopCursor.next = 10, customReportApi.updateCustomReportDataSource(componentInstance.editingUuid, fieldValue2);
+          return loopCursor.next = 10, customReportApi.updateCustomReportDataSource(state.editingUuid, fieldValue2);
         case 10:
           loopCursor.t0 = loopCursor.sent;
           loopCursor.next = 16;
@@ -419,19 +420,19 @@ function save() {
             loopCursor.next = 20;
             break;
           }
-          throw new Error(fieldValue4 && fieldValue4.error ? fieldValue4.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(fieldValue4 && fieldValue4.error ? fieldValue4.error : state.$t("customReport.operationFailed"));
         case 20:
-          return __message.success(componentInstance.$t("customReport.dataSourceSaved")), componentInstance.resetDraft(), loopCursor.next = 24, componentInstance.load();
+          return message.success(state.$t("customReport.dataSourceSaved")), state.resetDraft(), loopCursor.next = 24, state.load();
         case 24:
-          componentInstance.$emit("changed");
+          state.$emit("changed");
           loopCursor.next = 30;
           break;
         case 27:
           loopCursor.prev = 27;
           loopCursor.t1 = loopCursor.catch(5);
-          __message.error(loopCursor.t1.message || componentInstance.$t("customReport.operationFailed"));
+          message.error(loopCursor.t1.message || state.$t("customReport.operationFailed"));
         case 30:
-          return loopCursor.prev = 30, componentInstance.saving = false, loopCursor.finish(30);
+          return loopCursor.prev = 30, state.saving = false, loopCursor.finish(30);
         case 33:
         case "end":
           return loopCursor.stop();
@@ -440,7 +441,6 @@ function save() {
   }))();
 }
 function remove(recordData) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (loopCursor) {
@@ -452,17 +452,17 @@ function remove(recordData) {
             loopCursor.next = 7;
             break;
           }
-          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : state.$t("customReport.operationFailed"));
         case 7:
-          return __message.success(componentInstance.$t("customReport.dataSourceDeleted")), loopCursor.next = 10, componentInstance.load();
+          return message.success(state.$t("customReport.dataSourceDeleted")), loopCursor.next = 10, state.load();
         case 10:
-          componentInstance.$emit("changed");
+          state.$emit("changed");
           loopCursor.next = 16;
           break;
         case 13:
           loopCursor.prev = 13;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed"));
+          message.error(loopCursor.t0.message || state.$t("customReport.operationFailed"));
         case 16:
         case "end":
           return loopCursor.stop();
@@ -471,7 +471,7 @@ function remove(recordData) {
   }))();
 }
 function driverLabel(fieldValue) {
-  var findValue = __state.drivers.find(function (entryItem?: DynamicValue) {
+  var findValue = state.drivers.find(function (entryItem?: DynamicValue) {
     return entryItem.value === fieldValue;
   });
   return findValue ? findValue.label : fieldValue;
@@ -481,7 +481,7 @@ function endpoint(driverValue) {
   var derivedList = "".concat(driverValue.host || "-").concat(driverValue.port ? ":".concat(driverValue.port) : "");
   return "influxdb" === driverValue.driver ? "".concat(derivedList, " / ").concat(driverValue.schema || "-", " / ").concat(driverValue.database || "-") : "".concat(derivedList, " / ").concat(driverValue.database || "-");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get visible() {return visible.value;},
   set visible(v: DynamicValue) {visible.value = v;},
   get formVisible() {return formVisible.value;},
@@ -523,8 +523,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   driverLabel: driverLabel,
   endpoint: endpoint
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 visible.value = false;
 formVisible.value = false;
@@ -549,7 +549,5 @@ draft.value = {
 editingUuid.value = "";
 testState.value = "";
 testMessage.value = "";
-defineExpose(__state);</script>
-<style>
-.source-manager-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-bottom:14px;color:#68737d;font-size:12px}.source-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.source-form-grid-3{grid-template-columns:1fr .65fr 1fr}.source-form .ant-form-item{margin-bottom:12px}.source-form .ant-checkbox-wrapper{margin-top:2px;color:#5b6a73;font-size:12px}.source-form-footer{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:40px;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e9eef1}.source-form-footer>span{font-size:12px}.test-success{color:#2f855a}.test-error{color:#c53030}@media (max-width:640px){.source-manager-toolbar{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.source-form-grid-3,.source-form-grid{grid-template-columns:1fr;gap:0}}.panel-toolbar{display:-webkit-box;display:-ms-flexbox;display:flex;min-height:32px;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:8px;margin-bottom:12px;color:#748089;font-size:12px}.runtime-mail-hint{margin-bottom:10px}.runtime-mail-hint .ant-alert-message{font-size:12px}.panel-actions{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px}.panel-actions .ant-input{max-width:100%}.run-parameter-form{max-height:min(60vh,540px);overflow-y:auto}.run-parameter-form .ant-form-item{margin-bottom:12px}.retention-form{padding-top:6px}.retention-row{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:16px;margin-bottom:16px}.retention-row:last-child{margin-bottom:0}.retention-row .ant-checkbox-wrapper{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;margin:0;color:#5b6a73;font-size:12px}.retention-row .ant-btn{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto}.retention-field{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;-webkit-box-flex:1;-ms-flex:1 1 0px;flex:1 1 0;min-width:0}.retention-label{-webkit-box-flex:0;-ms-flex:0 0 6em;flex:0 0 6em;color:rgba(0,0,0,.85);font-size:14px;white-space:nowrap}.retention-day-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.retention-unit{-webkit-box-flex:0;-ms-flex:0 0 auto;flex:0 0 auto;color:#5b6a73;font-size:12px}.retention-archive-input{-webkit-box-flex:1;-ms-flex:1 1 auto;flex:1 1 auto;min-width:0}.run-error{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cf1322;vertical-align:middle}@media (max-width:640px){.retention-row{-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:8px}.retention-field{width:100%}}
-</style>
+defineExpose(state);</script>
+<style src="@/styles/components/customreportdatasourcemanager.css"></style>

@@ -34,26 +34,30 @@
                         {{ $t('NetWork.SystemNetwork.Add') }}</a-button>
                         <a-table :columns="columns" :data-source="IPList" :pagination="false" :row-key="getIPRowKey" bordered="">
                           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                            <template #IP="slotScope, slotData">
-                              <a-input class="u-margin-neg5px-0" v-model:value="slotData.IP">
+                            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;IP&quot;) || column.key === &quot;IP&quot; || column.dataIndex === &quot;IP&quot; || column.slotName === &quot;IP&quot;">
+                              <a-input class="u-margin-neg5px-0" v-model:value="record.IP">
                               </a-input>
-                            </template>
-                            <template #Mask="slotScope, slotData">
+                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Mask&quot;) || column.key === &quot;Mask&quot; || column.dataIndex === &quot;Mask&quot; || column.slotName === &quot;Mask&quot;">
                               <div>
-                                <a-input class="u-margin-neg5px-0" v-model:value="slotData.Mask">
+                                <a-input class="u-margin-neg5px-0" v-model:value="record.Mask">
                                 </a-input>
                               </div>
-                            </template>
-                            <template #operation="slotScope, slotData, slotPosition">
+                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;operation&quot;) || column.key === &quot;operation&quot; || column.dataIndex === &quot;operation&quot; || column.slotName === &quot;operation&quot;">
                               <div class="editable-row-operations">
                                 <span>
-                                  <a-popconfirm :title="$t('NetWork.SystemNetwork.SureDel')" v-auth:role="'delete'" @confirm="DelList(slotPosition)">
-                                    <a>
+                                  <a-popconfirm :title="$t('NetWork.SystemNetwork.SureDel')" @confirm="DelList(index)">
+                                    <a v-auth:role="'delete'">
                                       {{ $t('NetWork.SystemNetwork.Del') }}</a>
                                     </a-popconfirm>
                                   </span>
                                 </div>
-                              </template>
+                                        </template>
+                            </template>
+                            
+                            
                             </a-table>
                           </a-form-item>
                           <a-form-item>
@@ -73,32 +77,33 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_NetForm = __ref(null);
-const NetForm = __createLegacyForm({ formRef: __form_ref_NetForm }) as unknown as Record<string, DynamicValue>;
-const mode = __ref(undefined);
-const columns = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const page = __ref(undefined);
-const NetList = __ref(undefined);
-const openKeys = __ref(undefined);
-const isMobile = __ref(undefined);
-const selectIndex = __ref(undefined);
-const IPList = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_NetForm = ref(null);
+const NetForm = createLegacyForm({ formRef: __form_ref_NetForm }) as unknown as Record<string, DynamicValue>;
+const mode = ref(undefined);
+const columns = ref(undefined);
+const messageShowLoad = ref(undefined);
+const page = ref(undefined);
+const NetList = ref(undefined);
+const openKeys = ref(undefined);
+const isMobile = ref(undefined);
+const selectIndex = ref(undefined);
+const IPList = ref(undefined);
 var ipRowKeySeq = 0;
 function ensureIPRowKey(record) {
   if (record && typeof record === "object" && !record.__rowKey) {
@@ -115,37 +120,36 @@ function validateIP(fieldValue) {
   return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValue);
 }
 function SaveNetwork() {
-  var componentInstance = __state;
-  componentInstance.messageShowLoad = true;
+  state.messageShowLoad = true;
   var flagValue = true;
-  __state.NetList[__state.selectIndex].MacAddress = __state.NetForm.getFieldValue("NetMAC");
-  __state.NetList[__state.selectIndex].GateWay = __state.NetForm.getFieldValue("GateWay");
-  for (var numericValue = 0; numericValue < componentInstance.NetList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < componentInstance.NetList[numericValue].IPv4.length; numericValue2++) componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].IP) && componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].Mask) || (flagValue = false);
-  if (!flagValue) return __state.$error({
-    title: componentInstance.$t("NetWork.SystemNetwork.IPError"),
-    content: componentInstance.$t("NetWork.SystemNetwork.IPErrorContent")
-  }), void (componentInstance.messageShowLoad = false);
-  systemApi.saveSystemNetworkInfo(componentInstance.NetList).then(function (response?: DynamicValue) {
-    response.data.code == 0 ? (__message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess")), __confirm({
-      title: componentInstance.$t("NetWork.SystemNetwork.RebootTips"),
-      content: componentInstance.$t("NetWork.SystemNetwork.RebootContent"),
-      okText: componentInstance.$t("NetWork.SystemNetwork.Reboot"),
-      cancelText: componentInstance.$t("NetWork.SystemNetwork.RebootCancel"),
+  state.NetList[state.selectIndex].MacAddress = state.NetForm.getFieldValue("NetMAC");
+  state.NetList[state.selectIndex].GateWay = state.NetForm.getFieldValue("GateWay");
+  for (var numericValue = 0; numericValue < state.NetList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < state.NetList[numericValue].IPv4.length; numericValue2++) state.validateIP(state.NetList[numericValue].IPv4[numericValue2].IP) && state.validateIP(state.NetList[numericValue].IPv4[numericValue2].Mask) || (flagValue = false);
+  if (!flagValue) return state.$error({
+    title: state.$t("NetWork.SystemNetwork.IPError"),
+    content: state.$t("NetWork.SystemNetwork.IPErrorContent")
+  }), void (state.messageShowLoad = false);
+  systemApi.saveSystemNetworkInfo(state.NetList).then(function (response?: DynamicValue) {
+    isSuccessCode(response.data.code) ? (message.success(state.$t("NetWork.SystemNetwork.SaveSuccess")), confirm({
+      title: state.$t("NetWork.SystemNetwork.RebootTips"),
+      content: state.$t("NetWork.SystemNetwork.RebootContent"),
+      okText: state.$t("NetWork.SystemNetwork.Reboot"),
+      cancelText: state.$t("NetWork.SystemNetwork.RebootCancel"),
       onOk: function () {
-        componentInstance.RebootSystemFunc();
+        state.RebootSystemFunc();
       },
       onCancel: function () {},
       class: "test"
-    })) : -4 == response.data.code ? __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveARMFailed")) : __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
+    })) : -4 == response.data.code ? message.error(state.$t("NetWork.SystemNetwork.SaveARMFailed")) : message.error(state.$t("NetWork.SystemNetwork.SaveFailed"));
   }).catch(function (itemValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
+    state.messageShowLoad = false;
+    message.error(state.$t("NetWork.SystemNetwork.SaveFailed"));
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function DelList(fieldValue) {
-  __state.IPList.splice(fieldValue, 1);
+  state.IPList.splice(fieldValue, 1);
 }
 function handleAdd() {
   var newRow = {
@@ -153,56 +157,54 @@ function handleAdd() {
     Mask: "255.255.255.0"
   };
   ensureIPRowKey(newRow);
-  __state.IPList.push(newRow);
+  state.IPList.push(newRow);
 }
 function onOpenChange(entryValue, dataValue) {
-  __state.openKeys = entryValue;
-  var value22Value = __state.NetList[dataValue];
-  __state.selectIndex != dataValue && (__state.NetList[__state.selectIndex].MacAddress = __state.NetForm.getFieldValue("NetMAC"), __state.NetList[__state.selectIndex].GateWay = __state.NetForm.getFieldValue("GateWay"), __state.NetList[__state.selectIndex].IPv4 = __state.IPList);
-  __state.IPList = __state.NetList[dataValue].IPv4;
-  __state.NetForm.setFieldsValue({
+  state.openKeys = entryValue;
+  var value22Value = state.NetList[dataValue];
+  state.selectIndex != dataValue && (state.NetList[state.selectIndex].MacAddress = state.NetForm.getFieldValue("NetMAC"), state.NetList[state.selectIndex].GateWay = state.NetForm.getFieldValue("GateWay"), state.NetList[state.selectIndex].IPv4 = state.IPList);
+  state.IPList = state.NetList[dataValue].IPv4;
+  state.NetForm.setFieldsValue({
     NetName: value22Value.Name,
     NetMAC: value22Value.MacAddress,
     GateWay: value22Value.GateWay
   });
-  __state.selectIndex = dataValue;
+  state.selectIndex = dataValue;
 }
 function GetSystemNetwork() {
-  var componentInstance = __state;
-  componentInstance.messageShowLoad = true;
-  componentInstance.NetList = [];
+  state.messageShowLoad = true;
+  state.NetList = [];
   systemApi.getSystemNetworkInfo().then(function (response) {
-    if (response.data.code == 0) {
+    if (isSuccessCode(response.data.code)) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         var numericValue3Value = response.data.list[numericValue];
         null == numericValue3Value.IPv4 && (numericValue3Value.IPv4 = []);
         null == numericValue3Value.IPv6 && (numericValue3Value.IPv6 = []);
         for (var ipIndex = 0; ipIndex < numericValue3Value.IPv4.length; ipIndex++) ensureIPRowKey(numericValue3Value.IPv4[ipIndex]);
-        componentInstance.NetList.push(numericValue3Value);
+        state.NetList.push(numericValue3Value);
       }
-      componentInstance.onOpenChange(componentInstance.NetList[0].Name, 0);
-      __message.success(componentInstance.$t("NetWork.SystemNetwork.GetSuccess"));
-    } else __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
+      state.onOpenChange(state.NetList[0].Name, 0);
+      message.success(state.$t("NetWork.SystemNetwork.GetSuccess"));
+    } else message.error(state.$t("NetWork.SystemNetwork.GetFailed"));
   }).catch(function (optionValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
+    state.messageShowLoad = false;
+    message.error(state.$t("NetWork.SystemNetwork.GetFailed"));
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function RebootSystemFunc() {
-  var componentInstance = __state;
-  componentInstance.messageShowLoad = true;
+  state.messageShowLoad = true;
   systemApi.rebootSystem().then(function (response) {
-    response.data.code == 0 || -5 == response.data.code ? __message.success(componentInstance.$t("NetWork.SystemNetwork.RebootSuccess")) : __message.error(componentInstance.$t("NetWork.SystemNetwork.RebootFailed"));
+    isSuccessCode(response.data.code) || -5 == response.data.code ? message.success(state.$t("NetWork.SystemNetwork.RebootSuccess")) : message.error(state.$t("NetWork.SystemNetwork.RebootFailed"));
   }).catch(function (resultValue?: DynamicValue) {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("NetWork.SystemNetwork.GetFailed"));
+    state.messageShowLoad = false;
+    message.error(state.$t("NetWork.SystemNetwork.GetFailed"));
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get mode() {return mode.value;},
   set mode(v: DynamicValue) {mode.value = v;},
   get columns() {return columns.value;},
@@ -230,8 +232,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GetSystemNetwork: GetSystemNetwork,
   RebootSystemFunc: RebootSystemFunc
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 mode.value = "inline";
 columns.value = [{
@@ -269,8 +271,8 @@ openKeys.value = "basic";
 isMobile.value = false;
 selectIndex.value = 0;
 IPList.value = [];
-__onMounted(function () {
-  __state.GetSystemNetwork();
+onMounted(function () {
+  state.GetSystemNetwork();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/system/SystemNetwork.css"></style>

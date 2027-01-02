@@ -82,9 +82,10 @@
                           <a-spin :tip="$t('DbBack.Restoring')" :spinning="messageShowLoad">
                             <a-table rowKey="FileName" :pagination="pagination" :columns="columns" :data-source="BackupList">
                               <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                                <template #Opt="slotScope, slotData">
+                                <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                                   <div>
-                                    <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbRestore(slotData.FilePath)">
+                                    <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbRestore(record.FilePath)">
                                       <AppIcon name="reload">
                                       </AppIcon>
                                       <span class="u-margin-left-2px">
@@ -92,14 +93,15 @@
                                       </a>
                                       <a-divider type="vertical">
                                       </a-divider>
-                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbDown(slotData.FilePath)">
+                                      <a class="u-cursor-pointer-color-13c2c2" type="link" @click="DbDown(record.FilePath)">
                                         <AppIcon name="download">
                                         </AppIcon>
                                         <span class="u-margin-left-2px">
                                           {{ $t('DbBack.download') }}</span>
                                         </a>
                                       </div>
-                                    </template>
+                                              </template>
+                                </template>
                                   </a-table>
                                 </a-spin>
                               </a-tab-pane>
@@ -111,22 +113,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue(fieldValue) {
-  return aResult.apply(__state, arguments as DynamicValue);
+  return aResult.apply(state, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -142,7 +145,7 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
   }, resolveValue);
 }));
 function resolveValue2(fieldValue) {
-  return aResult2.apply(__state, arguments as DynamicValue);
+  return aResult2.apply(state, arguments as DynamicValue);
 }
 var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -158,7 +161,7 @@ var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: 
   }, resolveValue);
 }));
 function resolveValue3(entryValue?: DynamicValue) {
-  return aResult3.apply(__state, arguments as DynamicValue);
+  return aResult3.apply(state, arguments as DynamicValue);
 }
 var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -174,7 +177,7 @@ var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: D
   }, resolveValue);
 }));
 function resolveValue4(optionValue?: DynamicValue) {
-  return aResult4.apply(__state, arguments as DynamicValue);
+  return aResult4.apply(state, arguments as DynamicValue);
 }
 var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -190,7 +193,7 @@ var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: 
   }, resolveValue);
 }));
 function resolveValue5(resultValue?: DynamicValue) {
-  return aResult5.apply(__state, arguments as DynamicValue);
+  return aResult5.apply(state, arguments as DynamicValue);
 }
 var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(selectedValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -206,7 +209,7 @@ var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(selectedValue
   }, resolveValue);
 }));
 function resolveValue6(cellValue?: DynamicValue) {
-  return aResult6.apply(__state, arguments as DynamicValue);
+  return aResult6.apply(state, arguments as DynamicValue);
 }
 var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(rowValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -222,7 +225,7 @@ var aResult6 = runTask(getTaskRuntime().mark(function resolveValue(rowValue?: Dy
   }, resolveValue);
 }));
 function resolveValue7(payloadValue?: DynamicValue) {
-  return aResult7.apply(__state, arguments as DynamicValue);
+  return aResult7.apply(state, arguments as DynamicValue);
 }
 var aResult7 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -237,165 +240,157 @@ var aResult7 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
     }
   }, resolveValue);
 }));
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const checkAll = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const indeterminate = __ref(undefined);
-const SystemTables = __ref(undefined);
-const DbType = __ref(undefined);
-const DbConfig = __ref(undefined);
-const localUpgradeUrl = __ref(undefined);
-const GetTables = __ref(undefined);
-const Configuring = __ref(undefined);
-const BackupList = __ref(undefined);
-const pagination = __ref(undefined);
-const columns = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const checkAll = ref(undefined);
+const messageShowLoad = ref(undefined);
+const indeterminate = ref(undefined);
+const SystemTables = ref(undefined);
+const DbType = ref(undefined);
+const DbConfig = ref(undefined);
+const localUpgradeUrl = ref(undefined);
+const GetTables = ref(undefined);
+const Configuring = ref(undefined);
+const BackupList = ref(undefined);
+const pagination = ref(undefined);
+const columns = ref(undefined);
 function chargeDb(fieldValue) {
-  __state.DbType = fieldValue;
+  state.DbType = fieldValue;
 }
 function onCheckAllChange(event) {
-  Object.assign(__state, {
-    GetTables: event.target.checked ? __state.SystemTables : [],
+  Object.assign(state, {
+    GetTables: event.target.checked ? state.SystemTables : [],
     indeterminate: false,
     checkAll: event.target.checked
   });
 }
 function onChange(lengthValue) {
-  __state.indeterminate = !!lengthValue.length && lengthValue.length < __state.SystemTables.length;
-  __state.checkAll = lengthValue.length === __state.SystemTables.length;
+  state.indeterminate = !!lengthValue.length && lengthValue.length < state.SystemTables.length;
+  state.checkAll = lengthValue.length === state.SystemTables.length;
 }
 function BackUp() {
-  var componentInstance = __state;
-  if (__state.GetTables.length != 0) {
+  if (state.GetTables.length != 0) {
     var tablesRecord: Record<string, DynamicValue> = {
-      tables: __state.GetTables
+      tables: state.GetTables
     };
-    __state.messageShowLoad = true;
+    state.messageShowLoad = true;
     resolveValue(tablesRecord).then(function (response?: DynamicValue) {
-      response.data.code == 0 ? __message.success(componentInstance.$t("DbBack.BackupsSuccess")) : __message.error(componentInstance.$t("DbBack.BackupsFailed"));
+      isSuccessCode(response.data.code) ? message.success(state.$t("DbBack.BackupsSuccess")) : message.error(state.$t("DbBack.BackupsFailed"));
     }).finally(function () {
-      componentInstance.messageShowLoad = false;
+      state.messageShowLoad = false;
     });
-  } else __message.error(componentInstance.$t("DbBack.BackupsTips"));
+  } else message.error(state.$t("DbBack.BackupsTips"));
 }
 function GetDbConfig() {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   resolveValue6({}).then(function (response) {
-    response.data.code == 0 && (componentInstance.DbConfig = response.data.config, componentInstance.DbType = componentInstance.DbConfig.DbType, componentInstance.form.setFieldsValue({
-      DbType: componentInstance.DbConfig.DbType.toString()
-    }), componentInstance.DbType == 0 || componentInstance.DbType == 3 ? setTimeout(function () {
-      componentInstance.form.setFieldsValue({
-        DbUserName: componentInstance.DbConfig.Mysqluser.toString(),
-        DbPassword: componentInstance.DbConfig.Mysqlpwd.toString(),
-        DbServer: componentInstance.DbConfig.Mysqlhost.toString(),
-        DbServerPort: componentInstance.DbConfig.Mysqlport.toString(),
-        DbName: componentInstance.DbConfig.Mysqldbname.toString()
+    isSuccessCode(response.data.code) && (state.DbConfig = response.data.config, state.DbType = state.DbConfig.DbType, state.form.setFieldsValue({
+      DbType: state.DbConfig.DbType.toString()
+    }), state.DbType == 0 || state.DbType == 3 ? setTimeout(function () {
+      state.form.setFieldsValue({
+        DbUserName: state.DbConfig.Mysqluser.toString(),
+        DbPassword: state.DbConfig.Mysqlpwd.toString(),
+        DbServer: state.DbConfig.Mysqlhost.toString(),
+        DbServerPort: state.DbConfig.Mysqlport.toString(),
+        DbName: state.DbConfig.Mysqldbname.toString()
       });
-      componentInstance.messageShowLoad = false;
-    }, 1000) : componentInstance.messageShowLoad = false);
+      state.messageShowLoad = false;
+    }, 1000) : state.messageShowLoad = false);
   }).catch(function (fieldValue) {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function SetDbConfig() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.form.validateFields(function (fieldValue) {
+  state.form.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var dbTypeRecord: Record<string, DynamicValue> = {
-        DbType: parseInt(componentInstance.form.getFieldValue("DbType"))
+        DbType: parseInt(state.form.getFieldValue("DbType"))
       };
-      dbTypeRecord.DbType != 0 && dbTypeRecord.DbType != 3 || (dbTypeRecord.Mysqluser = componentInstance.form.getFieldValue("DbUserName"), dbTypeRecord.Mysqlpwd = componentInstance.form.getFieldValue("DbPassword"), dbTypeRecord.Mysqlhost = componentInstance.form.getFieldValue("DbServer"), dbTypeRecord.Mysqlport = componentInstance.form.getFieldValue("DbServerPort"), dbTypeRecord.Mysqldbname = componentInstance.form.getFieldValue("DbName"));
-      componentInstance.Configuring = true;
+      dbTypeRecord.DbType != 0 && dbTypeRecord.DbType != 3 || (dbTypeRecord.Mysqluser = state.form.getFieldValue("DbUserName"), dbTypeRecord.Mysqlpwd = state.form.getFieldValue("DbPassword"), dbTypeRecord.Mysqlhost = state.form.getFieldValue("DbServer"), dbTypeRecord.Mysqlport = state.form.getFieldValue("DbServerPort"), dbTypeRecord.Mysqldbname = state.form.getFieldValue("DbName"));
+      state.Configuring = true;
       resolveValue7(dbTypeRecord).then(function (response) {
-        response.data.code == 0 ? (__message.success(componentInstance2.$t("DbBack.ConfigureSuccess")), componentInstance2.$router.push("/login")) : -3 == response.data.code ? __message.error(componentInstance2.$t("DbBack.DbConnectError")) : __message.error(componentInstance2.$t("DbBack.ConfigureFailed"));
+        isSuccessCode(response.data.code) ? (message.success(state.$t("DbBack.ConfigureSuccess")), state.$router.push("/login")) : -3 == response.data.code ? message.error(state.$t("DbBack.DbConnectError")) : message.error(state.$t("DbBack.ConfigureFailed"));
       }).finally(function () {
-        componentInstance2.Configuring = false;
+        state.Configuring = false;
       });
     }
   });
 }
 function callback(fieldValue) {
-  "2" == fieldValue ? __state.GetBackUpList() : "1" == fieldValue ? __state.GetTablesList() : "3" == fieldValue && __state.GetDbConfig();
+  "2" == fieldValue ? state.GetBackUpList() : "1" == fieldValue ? state.GetTablesList() : "3" == fieldValue && state.GetDbConfig();
 }
 function GetTablesList() {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
-  componentInstance.SystemTables = [];
+  state.messageShowLoad = true;
+  state.SystemTables = [];
   resolveValue2().then(function (response) {
     if (null == response.data.code) {
-      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) "" != response.data.list[numericValue] && componentInstance.SystemTables.push(response.data.list[numericValue]);
-      componentInstance.GetTables = componentInstance.SystemTables;
-      componentInstance.checkAll = true;
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) "" != response.data.list[numericValue] && state.SystemTables.push(response.data.list[numericValue]);
+      state.GetTables = state.SystemTables;
+      state.checkAll = true;
     }
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function GetBackUpList() {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
-  componentInstance.BackupList = [];
+  state.messageShowLoad = true;
+  state.BackupList = [];
   resolveValue3().then(function (response) {
-    response.data.code == 0 && (componentInstance.BackupList = response.data.list);
+    isSuccessCode(response.data.code) && (state.BackupList = response.data.list);
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function DbRestore(fieldValue) {
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   resolveValue4({
     DbFilePath: fieldValue
   }).then(function (response) {
-    response.data.code == 0 ? (__message.success(componentInstance.$t("DbBack.RestoreSuccess")), componentInstance.$router.push("/login")) : __message.error(componentInstance.$t("DbBack.RestoreFailed"));
+    isSuccessCode(response.data.code) ? (message.success(state.$t("DbBack.RestoreSuccess")), state.$router.push("/login")) : message.error(state.$t("DbBack.RestoreFailed"));
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function beforeUpload() {
-  __message.loading({
-    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+  message.loading({
+    content: state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     duration: 0
   });
 }
 function localUpgradeCharge(fileValue) {
-  __state.dataSource = [];
-  if (__state.messageShowLoad = true, "done" === fileValue.file.status) {
+  state.dataSource = [];
+  if (state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
-    __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.AuthUploadLoading")), __state.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
+    message.destroy();
+    responseValue.Code == 0 ? (message.success("".concat(fileValue.file.name, " ") + state.$t("SystemUpgrade.AuthUploadLoading")), state.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? message.error("".concat(fileValue.file.name, " ") + state.$t("SystemUpgrade.UpgradeFileError")) : message.error("".concat(fileValue.file.name, " ") + state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else {
-    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (__message.loading(__state.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+    if ("uploading" === fileValue.file.status) {} else "error" === fileValue.file.status && (message.loading(state.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
       location.reload();
     }, 10000));
   }
-  __state.messageShowLoad = false;
+  state.messageShowLoad = false;
 }
 function DbDown(fieldValue) {
-  var componentInstance = __state;
   resolveValue5({
     DbFilePath: fieldValue
   }).then(function (response) {
-    if (response.data.code == 0) {
+    if (isSuccessCode(response.data.code)) {
       var createElementValue = document.createElement("a");
       createElementValue.href = response.data.path;
       createElementValue.target = "_blank";
       document.body.appendChild(createElementValue);
       createElementValue.click();
       document.body.removeChild(createElementValue);
-    } else __message.error(componentInstance.$t("DbBack.RestoreFailed"));
+    } else message.error(state.$t("DbBack.RestoreFailed"));
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get checkAll() {return checkAll.value;},
   set checkAll(v: DynamicValue) {checkAll.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -435,8 +430,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   localUpgradeCharge: localUpgradeCharge,
   DbDown: DbDown
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 checkAll.value = true;
 messageShowLoad.value = false;
@@ -484,8 +479,8 @@ columns.value = [{
     title: "configComponent.video.TableVideoOpt"
   }
 }];
-__onMounted(function () {
-  __state.GetDbConfig();
+onMounted(function () {
+  state.GetDbConfig();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/reporting/Database.css"></style>

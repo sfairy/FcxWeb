@@ -10,42 +10,43 @@
       <div class="u-margin-top-5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #Status="slotScope">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Status&quot;) || column.key === &quot;Status&quot; || column.dataIndex === &quot;Status&quot; || column.slotName === &quot;Status&quot;">
               <span>
-                <template v-if="1==slotScope">
+                <template v-if="1==text">
                   <div class="u-color-74f808">
                     {{ $t('configComponent.video.VideoOnline') }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotScope">
+                    <template v-if="0==text">
                       <div class="u-color-ea1111">
                         {{ $t('configComponent.video.VideoOffline') }}</div>
                       </template>
                     </template>
                   </span>
-                </template>
-                <template #Opt="slotScope, slotData">
+                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;Opt&quot;) || column.key === &quot;Opt&quot; || column.dataIndex === &quot;Opt&quot; || column.slotName === &quot;Opt&quot;">
                   <div>
-                    <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
+                    <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="goToEdit(record)">
                       <AppIcon name="edit">
                       </AppIcon>
                       <span class="u-margin-left-2px">
                         {{ $t('monitor.nodeEdit') }}</span>
                       </a-button>
                       |
-                      <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="HandExport(slotData)">
+                      <a-button class="u-margin-right-2px-padding-0-cursor-pointer-color-13c2c2" type="link" :disabled="IsExport" @click="HandExport(record)">
                         <AppIcon name="export">
                         </AppIcon>
                         <span class="u-margin-left-2px">
                           {{ $t('diyReportTemplete.HandExport') }}</span>
                         </a-button>
                         |
-                        <router-link class="u-color-darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)">
+                        <router-link class="u-color-darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(record.Uuid)">
                           <AppIcon name="file-excel">
                           </AppIcon>
                           {{ $t('diyReportTemplete.TempleteContent') }}</router-link>
                           |
-                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelTemplateAction(slotData.Uuid)">
+                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelTemplateAction(record.Uuid)">
                             <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                             </AppIcon></template>
                             <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -54,7 +55,9 @@
                               {{ $t('configComponent.video.DelVideo') }}</a>
                             </a-popconfirm>
                           </div>
-                        </template>
+                                  </template>
+            </template>
+                
                       </a-table>
                     </div>
                     <a-modal :title="$t('configComponent.video.AddVideo')" v-model:open="addVisible" @ok="AddTemplateAction">
@@ -64,7 +67,7 @@
                           </a-input>
                         </a-form-item>
                         <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                          <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
+                          <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :field-names="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                           </a-tree-select>
                         </a-form-item>
                         <a-form-item :label="$t('diyReport.TimeGe')">
@@ -96,7 +99,7 @@
                               </a-input>
                             </a-form-item>
                             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                              <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
+                              <a-tree-select class="u-width-100pct" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" popup-class-name="tree-dropdown-scroll-400" :tree-data="deviceTreeData" :field-names="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model:value="SelectDevice">
                               </a-tree-select>
                             </a-form-item>
                             <a-form-item :label="$t('diyReport.TimeGe')">
@@ -126,64 +129,63 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import * as monitorApi from "@/api/services/MonitorApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "diyDataHistoryTemplete" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const Mtextarea = TextareaWithCountComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_AddForm = __ref(null);
-const __form_ref_EditForm = __ref(null);
-const AddForm = __createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
-const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
-const messageShowLoad = __ref(undefined);
-const pagination = __ref(undefined);
-const textAreValue = __ref(undefined);
-const editVisible = __ref(undefined);
-const addVisible = __ref(undefined);
-const SelectAlarmData = __ref(undefined);
-const SelectPeriod = __ref(undefined);
-const IsExport = __ref(undefined);
-const TimeGeList = __ref(undefined);
-const Period = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const SelectDevice = __ref(undefined);
-const deviceTreeData = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_AddForm = ref(null);
+const __form_ref_EditForm = ref(null);
+const AddForm = createLegacyForm({ formRef: __form_ref_AddForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const messageShowLoad = ref(undefined);
+const pagination = ref(undefined);
+const textAreValue = ref(undefined);
+const editVisible = ref(undefined);
+const addVisible = ref(undefined);
+const SelectAlarmData = ref(undefined);
+const SelectPeriod = ref(undefined);
+const IsExport = ref(undefined);
+const TimeGeList = ref(undefined);
+const Period = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const SelectDevice = ref(undefined);
+const deviceTreeData = ref(undefined);
 function getMonitorTree() {
-  var componentInstance = __state;
-  __state.deviceTreeData = [];
+  state.deviceTreeData = [];
   monitorApi.monitorTree().then(function (response?: DynamicValue) {
-    response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
+    isSuccessCode(response.data.code) && (state.deviceTreeData = response.data.list);
   });
 }
 function HandExport(uuidValue) {
-  var componentInstance = __state,
-    uuidRecord: Record<string, DynamicValue> = {
+    var uuidRecord: Record<string, DynamicValue> = {
       uuid: uuidValue.Uuid
     };
-  __message.loading({
-    content: componentInstance.$t("diyReportTemplete.ExportLoading"),
+  message.loading({
+    content: state.$t("diyReportTemplete.ExportLoading"),
     duration: 0
   });
-  componentInstance.IsExport = true;
+  state.IsExport = true;
   reportTemplateApi.handExport(uuidRecord).then(function (response) {
-    if (response.data.code == 0) {
-      __message.destroy();
+    if (isSuccessCode(response.data.code)) {
+      message.destroy();
       var createElementValue = document.createElement("a");
       createElementValue.href = response.data.path;
       createElementValue.setAttribute("download", uuidValue.Name + ".zip");
@@ -194,97 +196,90 @@ function HandExport(uuidValue) {
         document.body.removeChild(createElementValue);
       }, 66);
     } else {
-      componentInstance.IsExport = false;
-      __message.destroy();
-      __message.error(componentInstance.$t("diyReportTemplete.HandExportFailed"));
+      state.IsExport = false;
+      message.destroy();
+      message.error(state.$t("diyReportTemplete.HandExportFailed"));
     }
   }).finally(function () {
-    componentInstance.IsExport = false;
+    state.IsExport = false;
   });
 }
 function AddTemplateAction() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
+  state.AddForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var nameRecord: Record<string, DynamicValue> = {
-        Name: componentInstance.AddForm.getFieldValue("Name"),
-        DeviceUuids: JSON.stringify(componentInstance.SelectDevice),
-        TimeGe: componentInstance.SelectAlarmData,
-        Period: componentInstance.SelectPeriod,
-        Describe: componentInstance.textAreValue
+        Name: state.AddForm.getFieldValue("Name"),
+        DeviceUuids: JSON.stringify(state.SelectDevice),
+        TimeGe: state.SelectAlarmData,
+        Period: state.SelectPeriod,
+        Describe: state.textAreValue
       };
       reportTemplateApi.addReportTemplete(nameRecord).then(function (response) {
-        response.data.code == 0 ? (componentInstance2.GetReportTempletes(), componentInstance2.addVisible = false) : __message.success(componentInstance2.$t("alarm.trigger.AddFailed"));
+        isSuccessCode(response.data.code) ? (state.GetReportTempletes(), state.addVisible = false) : message.success(state.$t("alarm.trigger.AddFailed"));
       });
     }
   });
 }
 function EditTempleteAction() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.EditForm.validateFields(function (entryValue?: DynamicValue) {
+  state.EditForm.validateFields(function (entryValue?: DynamicValue) {
     if (!entryValue) {
       var uuidRecord = {
-        uuid: componentInstance2.editUuid,
+        uuid: state.editUuid,
         data: {
-          Name: componentInstance.EditForm.getFieldValue("Name"),
-          DeviceUuids: JSON.stringify(componentInstance.SelectDevice),
-          TimeGe: componentInstance.SelectAlarmData,
-          Period: componentInstance.SelectPeriod,
-          Describe: componentInstance.textAreValue
+          Name: state.EditForm.getFieldValue("Name"),
+          DeviceUuids: JSON.stringify(state.SelectDevice),
+          TimeGe: state.SelectAlarmData,
+          Period: state.SelectPeriod,
+          Describe: state.textAreValue
         }
       };
       reportTemplateApi.editReportTemplete(uuidRecord).then(function (response) {
-        response.data.code == 0 ? (componentInstance2.GetReportTempletes(), __message.success(componentInstance2.$t("alarm.trigger.EditSuccess")), componentInstance2.editVisible = false) : __message.success(componentInstance2.$t("VideoManager.EditFailed"));
+        isSuccessCode(response.data.code) ? (state.GetReportTempletes(), message.success(state.$t("alarm.trigger.EditSuccess")), state.editVisible = false) : message.success(state.$t("VideoManager.EditFailed"));
       });
     }
   });
 }
 function goToEdit(uuidValue) {
-  __state.editUuid = uuidValue.Uuid;
-  __state.textAreValue = uuidValue.Describe;
-  uuidValue.TimeGe == 0 ? __state.SelectAlarmData = 7 : __state.SelectAlarmData = uuidValue.TimeGe;
-  uuidValue.Period == 0 ? __state.SelectPeriod = 3 : __state.SelectPeriod = uuidValue.Period;
+  state.editUuid = uuidValue.Uuid;
+  state.textAreValue = uuidValue.Describe;
+  uuidValue.TimeGe == 0 ? state.SelectAlarmData = 7 : state.SelectAlarmData = uuidValue.TimeGe;
+  uuidValue.Period == 0 ? state.SelectPeriod = 3 : state.SelectPeriod = uuidValue.Period;
   try {
-    __state.SelectDevice = JSON.parse(uuidValue.DeviceUuids);
+    state.SelectDevice = JSON.parse(uuidValue.DeviceUuids);
   } catch (localValue: DynamicValue) {
-    __state.SelectDevice = [];
+    state.SelectDevice = [];
   }
-  var componentInstance = __state;
-  __state.editVisible = true;
-  __message.loading(__state.$t("monitor.loading"), 0.5);
+  state.editVisible = true;
+  message.loading(state.$t("monitor.loading"), 0.5);
   setTimeout(function () {
-    componentInstance.EditForm.setFieldsValue({
+    state.EditForm.setFieldsValue({
       Name: uuidValue.Name,
       Describe: uuidValue.Describe
     });
   }, 200);
 }
 function DelTemplateAction(dataValue) {
-  var componentInstance = __state,
-    uuidRecord = {
+    var uuidRecord = {
       Uuid: dataValue
     };
   reportTemplateApi.delReportTemplete(uuidRecord).then(function (response) {
-    response.data.code == 0 ? (componentInstance.GetReportTempletes(), __message.success(componentInstance.$t("component.systemImageModel.delImageSuccess")), componentInstance.addVisible = false) : __message.error(componentInstance.$t("component.systemImageModel.delImageFailed"));
+    isSuccessCode(response.data.code) ? (state.GetReportTempletes(), message.success(state.$t("component.systemImageModel.delImageSuccess")), state.addVisible = false) : message.error(state.$t("component.systemImageModel.delImageFailed"));
   });
 }
 function GetReportTempletes() {
-  var componentInstance = __state;
-  componentInstance.loading = true;
-  __state.dataSource = [];
+  state.loading = true;
+  state.dataSource = [];
   reportTemplateApi.getReportTemplete().then(function (response) {
-    componentInstance.loading = false;
-    response.data.code == 0 && (null == response.data.list ? componentInstance.dataSource = [] : componentInstance.dataSource = response.data.list);
+    state.loading = false;
+    isSuccessCode(response.data.code) && (null == response.data.list ? state.dataSource = [] : state.dataSource = response.data.list);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function formatDate(itemValue) {
   return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get messageShowLoad() {return messageShowLoad.value;},
   set messageShowLoad(v: DynamicValue) {messageShowLoad.value = v;},
   get pagination() {return pagination.value;},
@@ -324,8 +319,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GetReportTempletes: GetReportTempletes,
   formatDate: formatDate
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 messageShowLoad.value = false;
 pagination.value = {
@@ -403,15 +398,15 @@ columns.value = [{
 dataSource.value = [];
 SelectDevice.value = [];
 deviceTreeData.value = [];
-__onMounted(function () {
-  __state.getMonitorTree();
-  __state.GetReportTempletes();
+onMounted(function () {
+  state.getMonitorTree();
+  state.GetReportTempletes();
 });
-__onActivated(function () {
+onActivated(function () {
 
 });
 (() => {
 
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/reporting/DiyReportTemplate.css"></style>

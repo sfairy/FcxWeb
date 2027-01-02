@@ -3,10 +3,11 @@ import { typeOfValue } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as flowApi from "@/api/services/FlowApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
+import { isSuccessCode } from "@/utils/response";
 export function flowPromptField(this: DynamicValue, componentValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this,
-    resultRecord: DynamicValue = {};
+  const ctx: DynamicValue = this;
+    var resultRecord: DynamicValue = {};
   if (["name", "type", "label", "labelCn", "desc", "descCn", "required", "defaultValue", "rules", "ref", "hide", "multiple", "unique", "caseType", "widget", "group", "dependsOn", "strategy", "providerType", "validate", "placeholder", "rows", "tableColumn", "refCanvasEndpoints", "showWhenRef"].forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
     componentValue && void 0 !== componentValue[entryItem] && null !== componentValue[entryItem] && (resultRecord[entryItem] = componentValue[entryItem]);
   }), componentValue && componentValue.component) {
@@ -17,7 +18,7 @@ export function flowPromptField(this: DynamicValue, componentValue?: DynamicValu
     });
   }
   return componentValue && Array.isArray(componentValue.fields) && (resultRecord.fields = componentValue.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
-    return componentInstance.flowPromptField(entryItem);
+    return ctx.flowPromptField(entryItem);
   })), resultRecord;
 }
 export function parseJsonResult(this: DynamicValue, fieldValue?: DynamicValue) {
@@ -45,8 +46,8 @@ export function applyParsedFlow(this: DynamicValue) {
   validateFlowDslValue.error && (this.parsedFlow = null);
 }
 export function validateFlowDsl(this: DynamicValue, fieldValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this,
-    itemList: DynamicValue = [],
+  const ctx: DynamicValue = this;
+    var itemList: DynamicValue = [],
     selectedValue: DynamicValue = fieldValue && "object" === typeOfValue(fieldValue) ? JSON.parse(JSON.stringify(fieldValue)) : null;
   if (!selectedValue || !selectedValue.ruleChain || !selectedValue.metadata) return {
     flow: null,
@@ -103,7 +104,7 @@ export function validateFlowDsl(this: DynamicValue, fieldValue?: DynamicValue) {
       null == numericValue10Value.additionalInfo.layoutY && (numericValue10Value.additionalInfo.layoutY = 140 + 120 * Math.floor(numericValue / 6));
       var selectedValue: DynamicValue = numericValue10Value.configuration || {};
       ["deviceUuid", "dataUuid", "dataUuids"].some(function (this: DynamicValue, entryItem?: DynamicValue) {
-        return componentInstance.isFlowPlaceholder(selectedValue[entryItem]);
+        return ctx.isFlowPlaceholder(selectedValue[entryItem]);
       }) && itemList.push(numericValue10Value.name + " 含待替换设备或点位 UUID");
     }, numericValue: DynamicValue = 0; numericValue < derivedList.length; numericValue += 1) if (fieldValue2 = handleAction()) return fieldValue2.v;
   for (var numericValue2: DynamicValue = 0; numericValue2 < metadataValue.connections.length; numericValue2 += 1) {
@@ -134,50 +135,50 @@ export function validateFlowDsl(this: DynamicValue, fieldValue?: DynamicValue) {
   };
 }
 export function isFlowPlaceholder(this: DynamicValue, someValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return Array.isArray(someValue) ? someValue.some(function (this: DynamicValue, entryItem?: DynamicValue) {
-    return componentInstance.isFlowPlaceholder(entryItem);
+  const ctx: DynamicValue = this;
+return Array.isArray(someValue) ? someValue.some(function (this: DynamicValue, entryItem?: DynamicValue) {
+    return ctx.isFlowPlaceholder(entryItem);
   }) : "string" == typeof someValue && (!someValue.trim() || /<[^>]+>|待替换|请替换|uuid/i.test(someValue));
 }
 export function applyFlow(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.parsedFlow) {
+          if (ctx.parsedFlow) {
             loopCursor.next = 3;
             break;
           }
-          return __message.error("没有可保存的有效流程"), loopCursor.abrupt("return");
+          return message.error("没有可保存的有效流程"), loopCursor.abrupt("return");
         case 3:
-          return componentInstance.applyingFlow = true, loopCursor.prev = 4, fieldValue = componentInstance.parsedFlow.metadata || {}, fieldValue2 = (fieldValue.nodes || []).length + (fieldValue.endpoints || []).length, loopCursor.next = 9, flowApi.flowSave({
+          return ctx.applyingFlow = true, loopCursor.prev = 4, fieldValue = ctx.parsedFlow.metadata || {}, fieldValue2 = (fieldValue.nodes || []).length + (fieldValue.endpoints || []).length, loopCursor.next = 9, flowApi.flowSave({
             FlowUuid: "",
-            Name: componentInstance.parsedFlow.ruleChain.name || componentInstance.prompt.slice(0, 30) || "AI 流程",
+            Name: ctx.parsedFlow.ruleChain.name || ctx.prompt.slice(0, 30) || "AI 流程",
             Description: "AI 生成流程：" + fieldValue2 + " 个节点，" + (fieldValue.connections || []).length + " 条连线",
             Status: 0,
             Version: 0,
-            DraftJSON: JSON.stringify(componentInstance.parsedFlow)
+            DraftJSON: JSON.stringify(ctx.parsedFlow)
           });
         case 9:
-          if (fieldValue3 = loopCursor.sent, fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3, fieldValue5 = fieldValue4 && fieldValue4.data ? fieldValue4.data : fieldValue4, (fieldValue6 = fieldValue5 && (fieldValue5.FlowUuid || fieldValue5.flowUuid || fieldValue5.uuid)) && (!fieldValue4 || void 0 === fieldValue4.code || fieldValue4.code === 0)) {
+          if (fieldValue3 = loopCursor.sent, fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3, fieldValue5 = fieldValue4 && fieldValue4.data ? fieldValue4.data : fieldValue4, (fieldValue6 = fieldValue5 && (fieldValue5.FlowUuid || fieldValue5.flowUuid || fieldValue5.uuid)) && (!fieldValue4 || void 0 === fieldValue4.code || isSuccessCode(fieldValue4.code))) {
             loopCursor.next = 15;
             break;
           }
           throw new Error(fieldValue4 && (fieldValue4.msg || fieldValue4.message) || "保存流程草稿失败");
         case 15:
-          __message.success("流程草稿已保存，正在打开设计器");
-          componentInstance.$router.push("/FlowDesigner/" + fieldValue6);
+          message.success("流程草稿已保存，正在打开设计器");
+          ctx.$router.push("/FlowDesigner/" + fieldValue6);
           loopCursor.next = 23;
           break;
         case 19:
           loopCursor.prev = 19;
           loopCursor.t0 = loopCursor.catch(4);
           fieldValue7 = loopCursor.t0 && loopCursor.t0.response && loopCursor.t0.response.data;
-          __message.error(fieldValue7 && (fieldValue7.msg || fieldValue7.message) || loopCursor.t0.message || "保存流程草稿失败");
+          message.error(fieldValue7 && (fieldValue7.msg || fieldValue7.message) || loopCursor.t0.message || "保存流程草稿失败");
         case 23:
-          return loopCursor.prev = 23, componentInstance.applyingFlow = false, loopCursor.finish(23);
+          return loopCursor.prev = 23, ctx.applyingFlow = false, loopCursor.finish(23);
         case 26:
         case "end":
           return loopCursor.stop();

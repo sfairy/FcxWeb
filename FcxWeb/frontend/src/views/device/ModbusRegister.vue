@@ -48,14 +48,15 @@
                               {{ $t('readData.Reset') }}</a-button>
                             </div>
                           </template>
-                          <template #filterIcon="slotScope">
-                            <AppIcon :class="{'is-active-color':slotScope}" name="search">
+                          <template #filterIcon="filtered">
+                            <AppIcon :class="{'is-active-color':filtered}" name="search">
                             </AppIcon>
                           </template>
-                          <template #oidName="slotScope, slotData, slotPosition, slotMeta">
-                            <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                          <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;oidName&quot;) || column.key === &quot;oidName&quot; || column.dataIndex === &quot;oidName&quot; || column.slotName === &quot;oidName&quot;">
+                            <template v-if="searchText&amp;&amp;searchedColumn===column.dataIndex">
                               <span>
-                                <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                                <template v-for="(item, index) in text.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                                   <template v-if="item.toLowerCase()===searchText.toLowerCase()">
                                     <mark class="highlight" :key="index">
                                       {{ $t(item) }}</mark>
@@ -66,18 +67,20 @@
                                   </span>
                                 </template>
                                 <template v-else>
-                                  {{ $t(slotScope) }}</template>
-                                </template>
-                                <template #action="slotScope, slotData">
+                                  {{ $t(text) }}</template>
+                                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                   <div class="editable-row-operations">
                                     <span>
-                                      <a @click="edit(slotData)">
+                                      <a @click="edit(record)">
                                         <AppIcon name="edit">
                                         </AppIcon>
                                         {{ $t('dataModel.edit') }}</a>
                                       </span>
                                     </div>
-                                  </template>
+                                            </template>
+                          </template>
+                                
                                 </a-table>
                               </a-spin>
                               <div>
@@ -328,38 +331,39 @@
                                                                                                               <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
                                                                                                                 <a-table class="ant-table-tbody" :pagination="pagination" row-key="uuid" :columns="registerGroupColumns" :data-source="registerGroupDataSource">
                                                                                                                   <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-                                                                                                                    <template #function="slotScope">
-                                                                                                                      <template v-if="1==slotScope">
+                                                                                                                    <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;function&quot;) || column.key === &quot;function&quot; || column.dataIndex === &quot;function&quot; || column.slotName === &quot;function&quot;">
+                                                                                                                      <template v-if="1==text">
                                                                                                                         <span>
-                                                                                                                          0{{ slotScope }} {{ $t('dataModel.modbusModel.FunctionReadCoils') }}
+                                                                                                                          0{{ text }} {{ $t('dataModel.modbusModel.FunctionReadCoils') }}
                                                                                                                         </span>
                                                                                                                       </template>
                                                                                                                       <template v-else>
-                                                                                                                        <template v-if="2==slotScope">
+                                                                                                                        <template v-if="2==text">
                                                                                                                           <span>
-                                                                                                                            0{{ slotScope }} {{ $t('dataModel.modbusModel.FunctionReadDisCrete') }}
+                                                                                                                            0{{ text }} {{ $t('dataModel.modbusModel.FunctionReadDisCrete') }}
                                                                                                                           </span>
                                                                                                                         </template>
                                                                                                                         <template v-else>
-                                                                                                                          <template v-if="3==slotScope">
+                                                                                                                          <template v-if="3==text">
                                                                                                                             <span>
-                                                                                                                              0{{ slotScope }} {{ $t('dataModel.modbusModel.FunctionReadHoldingRegisters') }}
+                                                                                                                              0{{ text }} {{ $t('dataModel.modbusModel.FunctionReadHoldingRegisters') }}
                                                                                                                             </span>
                                                                                                                           </template>
                                                                                                                           <template v-else>
-                                                                                                                            <template v-if="4==slotScope">
+                                                                                                                            <template v-if="4==text">
                                                                                                                               <span>
-                                                                                                                                0{{ slotScope }} {{ $t('dataModel.modbusModel.FunctionReadInputRegisters') }}
+                                                                                                                                0{{ text }} {{ $t('dataModel.modbusModel.FunctionReadInputRegisters') }}
                                                                                                                               </span>
                                                                                                                             </template>
                                                                                                                           </template>
                                                                                                                         </template>
                                                                                                                       </template>
-                                                                                                                    </template>
-                                                                                                                    <template #action="slotScope, slotData">
+                                                                                                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                                                                                                       <div class="editable-row-operations">
                                                                                                                         <span>
-                                                                                                                          <a @click="editRegisterConfig(slotData)">
+                                                                                                                          <a @click="editRegisterConfig(record)">
                                                                                                                             <AppIcon name="edit">
                                                                                                                             </AppIcon>
                                                                                                                             {{ $t('dataModel.modbusModel.edit') }}</a>
@@ -367,14 +371,14 @@
                                                                                                                           <a-divider type="vertical">
                                                                                                                           </a-divider>
                                                                                                                           <span>
-                                                                                                                            <a @click="registerConfig(slotData.uuid)">
+                                                                                                                            <a @click="registerConfig(record.uuid)">
                                                                                                                               <AppIcon name="caret-right">
                                                                                                                               </AppIcon>
                                                                                                                               {{ $t('dataModel.modbusModel.RegisterGroupConfig') }}</a>
                                                                                                                             </span>
                                                                                                                             <a-divider type="vertical">
                                                                                                                             </a-divider>
-                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRegisterGroupRecord(slotData.uuid)">
+                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRegisterGroupRecord(record.uuid)">
                                                                                                                               <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                                                                               </AppIcon></template>
                                                                                                                               <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -383,7 +387,9 @@
                                                                                                                                 {{ $t('dataModel.delete') }}</a>
                                                                                                                               </a-popconfirm>
                                                                                                                             </div>
-                                                                                                                          </template>
+                                                                                                                                    </template>
+                                                                                                                    </template>
+                                                                                                                    
                                                                                                                         </a-table>
                                                                                                                       </a-spin>
                                                                                                                     </a-card>
@@ -434,13 +440,13 @@
 
 <script setup lang="ts">
 import { useDeviceModbusRegisterLogic } from "@/features/device/modbus/ModbusRegisterLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -451,7 +457,7 @@ import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "ModbusModelRegister" });
 const __emitDecl = defineEmits([]);
-const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_EditForm, __form_ref_RegisterForm, EditForm, RegisterForm, isEditRegisterTrue, isEditTrue, pagination, localUpgradeUrl, DataRecordType, dataRecordExactlyInterval, registerGroupListTable, error, ShowRegisterLoading, alarmStatus, recordStatus, searchText, searchInput, searchedColumn, selectDataTableUuid, rowSelection, registerUUID, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, json_fields_cn, json_meta, exportName, columns, registerGroupColumns, dataSource, dataType, registerGroupDataSource, selectedRows, handleExport, isSpec, isValidateTxtNonSpec, handleSearch, handleReset, localUpgradeCharge, onCellChange, changeDataType, onClose, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, addRegister, edit, save, addRegisterGroup, registerGroupList, deleteRegisterGroupRecord, registerConfig, editRegisterConfig, registerAddressList, deleteRecord, onBlackCLK, alarmCharge, recordCharge, chargeDataRecordType, __refsList, __refs, __i18nProxy, __state} = useDeviceModbusRegisterLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_EditForm, __form_ref_RegisterForm, EditForm, RegisterForm, isEditRegisterTrue, isEditTrue, pagination, localUpgradeUrl, DataRecordType, dataRecordExactlyInterval, registerGroupListTable, error, ShowRegisterLoading, alarmStatus, recordStatus, searchText, searchInput, searchedColumn, selectDataTableUuid, rowSelection, registerUUID, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, json_fields_cn, json_meta, exportName, columns, registerGroupColumns, dataSource, dataType, registerGroupDataSource, selectedRows, handleExport, isSpec, isValidateTxtNonSpec, handleSearch, handleReset, localUpgradeCharge, onCellChange, changeDataType, onClose, findDataTableSelectIndex, onDataTableSelect, onDataTableSelectAll, addRegister, edit, save, addRegisterGroup, registerGroupList, deleteRegisterGroupRecord, registerConfig, editRegisterConfig, registerAddressList, deleteRecord, onBlackCLK, alarmCharge, recordCharge, chargeDataRecordType, refsList, refs, __i18nProxy, state} = useDeviceModbusRegisterLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/device/ModbusRegister.css"></style>

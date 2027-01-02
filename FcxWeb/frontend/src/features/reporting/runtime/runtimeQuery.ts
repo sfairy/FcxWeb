@@ -2,7 +2,7 @@ import * as historyDataSeries from "@/utils/modules/HistoryDataSeries";
 import { mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
-import { message as __message } from "@/utils/feedback";
+import { message } from "@/utils/feedback";
 import { type RuntimeContext, runtimeErrorMessage } from "./runtimeContext";
 
 export async function loadReport(this: RuntimeContext): Promise<void> {
@@ -92,7 +92,7 @@ export async function loadReport(this: RuntimeContext): Promise<void> {
   try {
     await loadingPromise;
   } catch {
-    __message.error(component.$t("customReport.previewLoadFailed"));
+    message.error(component.$t("customReport.previewLoadFailed"));
   } finally {
     if (component.reportLoadingPromise === loadingPromise) {
       component.reportLoadingPromise = null;
@@ -115,7 +115,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
           component.parameters[definition.name].length === 0))
   );
   if (missingParameter) {
-    __message.warning(
+    message.warning(
       component.$t("customReport.previewPleaseFill", {
         name: missingParameter.label || missingParameter.name
       })
@@ -127,7 +127,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
     !effectiveQuery.externalTable &&
     !effectiveQuery.externalSql
   ) {
-    __message.warning(component.$t("customReport.previewSelectExternalTable"));
+    message.warning(component.$t("customReport.previewSelectExternalTable"));
     return false;
   }
   if (
@@ -135,7 +135,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
     effectiveQuery.periodType === "custom" &&
     !(effectiveQuery.startTime && effectiveQuery.endTime)
   ) {
-    __message.warning(component.$t("customReport.previewSelectTimeRange"));
+    message.warning(component.$t("customReport.previewSelectTimeRange"));
     return false;
   }
   if (
@@ -143,7 +143,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
     effectiveQuery.aggregate &&
     effectiveQuery.aggregate !== "none"
   ) {
-    __message.warning(component.$t("customReport.previewSampleAndAggExclusive"));
+    message.warning(component.$t("customReport.previewSampleAndAggExclusive"));
     return false;
   }
   component.loading = true;
@@ -201,7 +201,7 @@ export async function loadData(this: RuntimeContext): Promise<boolean | undefine
       component.$t("customReport.previewDataQueryFailed")
     );
     if (component.isUniverSchema) component.destroyUniverPreview();
-    __message.error(runtimeErrorMessage(error, component.$t("customReport.previewDataLoadFailed")));
+    message.error(runtimeErrorMessage(error, component.$t("customReport.previewDataLoadFailed")));
     return false;
   } finally {
     if (generation === component.dataGeneration) component.loading = false;

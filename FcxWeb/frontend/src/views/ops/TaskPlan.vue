@@ -10,50 +10,51 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="TaskName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #CronExpression="slotScope, slotData">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;CronExpression&quot;) || column.key === &quot;CronExpression&quot; || column.dataIndex === &quot;CronExpression&quot; || column.slotName === &quot;CronExpression&quot;">
               <div>
-                <template v-if="1==slotData.TaskType">
+                <template v-if="1==record.TaskType">
                   <div>
-                    {{ slotScope }}</div>
+                    {{ text }}</div>
                   </template>
                   <template v-else>
                     <div>
-                      {{TaskPlanFilters(slotScope, componentContext)}}</div>
+                      {{TaskPlanFilters(text, componentContext)}}</div>
                     </template>
                   </div>
-                </template>
-                <template #ExecPrvTime="slotScope">
+                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;ExecPrvTime&quot;) || column.key === &quot;ExecPrvTime&quot; || column.dataIndex === &quot;ExecPrvTime&quot; || column.slotName === &quot;ExecPrvTime&quot;">
                   <div>
-                    {{formatDate(slotScope)}}</div>
-                  </template>
-                  <template #TaskStatus="slotScope, slotData">
+                    {{formatDate(text)}}</div>
+                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;TaskStatus&quot;) || column.key === &quot;TaskStatus&quot; || column.dataIndex === &quot;TaskStatus&quot; || column.slotName === &quot;TaskStatus&quot;">
                     <div>
-                      <a-switch :checked="0!=slotScope" @change="(event) => { return onChangeStatus(event,slotData); }">
+                      <a-switch :checked="0!=text" @change="(event) => { return onChangeStatus(event,record); }">
                         <template #checkedChildren><AppIcon name="check" >
                         </AppIcon></template>
                         <template #unCheckedChildren><AppIcon name="close" >
                         </AppIcon></template>
                       </a-switch>
                     </div>
-                  </template>
-                  <template #TaskContent="slotScope">
+                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;TaskContent&quot;) || column.key === &quot;TaskContent&quot; || column.dataIndex === &quot;TaskContent&quot; || column.slotName === &quot;TaskContent&quot;">
                     <div>
                       <template v-for="(item, index) in supportTaskList">
-                        <template v-if="item.value==slotScope">
+                        <template v-if="item.value==text">
                           <span class="highlight" :key="index">
                             {{ $t(item.name) }}</span>
                           </template>
                         </template>
                       </div>
-                    </template>
-                    <template #action="slotScope, slotData">
+                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                       <div>
-                        <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
+                        <a class="u-color-13c2c2" @click="GoToEdit(record)">
                           <AppIcon name="edit">
                           </AppIcon>
                           {{ $t('dataModel.modelDetail') }}</a>
                           |
-                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.TaskUuid)">
+                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.TaskUuid)">
                             <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                             </AppIcon></template>
                             <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -62,7 +63,12 @@
                               {{ $t('dataModel.delete') }}</a>
                             </a-popconfirm>
                           </div>
-                        </template>
+                                  </template>
+            </template>
+                
+                  
+                  
+                    
                       </a-table>
                     </a-spin>
                     <a-drawer :title="isEdit?$t('TaskPlan.TaskEdit'):$t('TaskPlan.AddTaskTitle')" :width="720" :zIndex="900" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
@@ -246,13 +252,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import DeviceDataModelComponent from "@/components/device/DeviceDataModel.vue";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -264,12 +270,13 @@ import * as scriptApi from "@/api/services/ScriptApi";
 import * as sqlReportApi from "@/api/services/SqlReportApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "TaskPlan" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const computedValue = dayjs;
 function resolveValue(itemValue?: DynamicValue) {
-  return aResult.apply(__state, arguments as DynamicValue);
+  return aResult.apply(state, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue) {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -283,7 +290,7 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
   }, resolveValue);
 }));
 function resolveValue2(fieldValue?: DynamicValue) {
-  return aResult2.apply(__state, arguments as DynamicValue);
+  return aResult2.apply(state, arguments as DynamicValue);
 }
 var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(entryValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -297,7 +304,7 @@ var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(entryValue?: 
   }, resolveValue);
 }));
 function resolveValue3(dataValue?: DynamicValue) {
-  return aResult3.apply(__state, arguments as DynamicValue);
+  return aResult3.apply(state, arguments as DynamicValue);
 }
 var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(optionValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -311,7 +318,7 @@ var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(optionValue?:
   }, resolveValue);
 }));
 function resolveValue4() {
-  return aResult4.apply(__state, arguments as DynamicValue);
+  return aResult4.apply(state, arguments as DynamicValue);
 }
 var aResult4 = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -325,75 +332,73 @@ var aResult4 = runTask(getTaskRuntime().mark(function resolveValue() {
   }, resolveValue);
 }));
 const deviceDataModel = DeviceDataModelComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_PlanForm = __ref(null);
-const __form_ref_editForm = __ref(null);
-const PlanForm = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
-const editForm = __createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
-const __ref_deviceDataModel = __ref(null);
-const SqlTemplateSource = __ref(undefined);
-const scriptListSave = __ref(undefined);
-const pagination = __ref(undefined);
-const SelectDeviceIndex = __ref(undefined);
-const TaskContent = __ref(undefined);
-const isEdit = __ref(undefined);
-const TaskExecPlan = __ref(undefined);
-const TaskTime = __ref(undefined);
-const reportTemplete = __ref(undefined);
-const SQLReportTemplate = __ref(undefined);
-const TaskExecPlanList = __ref(undefined);
-const DataRecordType = __ref(undefined);
-const SetDeviceList = __ref(undefined);
-const supportTaskList = __ref(undefined);
-const alarmStatus = __ref(undefined);
-const recordStatus = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const DataTypeList = __ref(undefined);
-const supportDeviceList = __ref(undefined);
-const dataSource = __ref(undefined);
-const reportTempleteList = __ref(undefined);
-const scriptList = __ref(undefined);
-const selectedRows = __ref(undefined);
-const addVisible = __ref(undefined);
-const error = __ref(undefined);
-const editUuid = __ref(undefined);
-const editVisible = __ref(undefined);
-const textAreValue = __ref(undefined);
-const componentContext = __ref(undefined);
-const fieldValue = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_PlanForm = ref(null);
+const __form_ref_editForm = ref(null);
+const PlanForm = createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
+const editForm = createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
+const __ref_deviceDataModel = ref(null);
+const SqlTemplateSource = ref(undefined);
+const scriptListSave = ref(undefined);
+const pagination = ref(undefined);
+const SelectDeviceIndex = ref(undefined);
+const TaskContent = ref(undefined);
+const isEdit = ref(undefined);
+const TaskExecPlan = ref(undefined);
+const TaskTime = ref(undefined);
+const reportTemplete = ref(undefined);
+const SQLReportTemplate = ref(undefined);
+const TaskExecPlanList = ref(undefined);
+const DataRecordType = ref(undefined);
+const SetDeviceList = ref(undefined);
+const supportTaskList = ref(undefined);
+const alarmStatus = ref(undefined);
+const recordStatus = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const DataTypeList = ref(undefined);
+const supportDeviceList = ref(undefined);
+const dataSource = ref(undefined);
+const reportTempleteList = ref(undefined);
+const scriptList = ref(undefined);
+const selectedRows = ref(undefined);
+const addVisible = ref(undefined);
+const error = ref(undefined);
+const editUuid = ref(undefined);
+const editVisible = ref(undefined);
+const textAreValue = ref(undefined);
+const componentContext = ref(undefined);
+const fieldValue = ref(undefined);
 function GetScriptList() {
-  var componentInstance = __state;
-  __state.scriptList = [];
+  state.scriptList = [];
   scriptApi.getScriptList().then(function (response?: DynamicValue) {
-    componentInstance.refIconLoading = false;
-    response.data.code == 200 ? (componentInstance.scriptList = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
+    state.refIconLoading = false;
+    isSuccessCode(response.data.code) ? (state.scriptList = response.data.list, state.addVisible = false) : response.data.code == 2001 ? message.error(state.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && message.error(state.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function GetReportTempletes() {
-  var componentInstance = __state;
-  componentInstance.loading = true;
-  __state.reportTempleteList = [];
+  state.loading = true;
+  state.reportTempleteList = [];
   reportTemplateApi.getReportTemplete().then(function (response) {
-    componentInstance.loading = false;
-    response.data.code == 0 && (null == response.data.list ? componentInstance.reportTempleteList = [] : componentInstance.reportTempleteList = response.data.list);
+    state.loading = false;
+    isSuccessCode(response.data.code) && (null == response.data.list ? state.reportTempleteList = [] : state.reportTempleteList = response.data.list);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function onClose() {
-  __state.addVisible = false;
+  state.addVisible = false;
 }
 function DelDeviceList(cellValue) {
-  __state.SetDeviceList.splice(cellValue, 1);
+  state.SetDeviceList.splice(cellValue, 1);
 }
 function AddDeviceList() {
-  __state.SetDeviceList.push({
+  state.SetDeviceList.push({
     deviceSN: "",
     dataName: "",
     DataSN: "",
@@ -401,202 +406,195 @@ function AddDeviceList() {
   });
 }
 function refresh() {
-  __state.refIconLoading = true;
-  __state.getTaskList();
+  state.refIconLoading = true;
+  state.getTaskList();
 }
 function ChargeTaskContent(rowValue) {
-  __state.TaskContent = rowValue;
+  state.TaskContent = rowValue;
 }
 function onChangeStatus(payloadValue, statusValue) {
-  var componentInstance = __state;
   statusValue.Status = payloadValue ? 1 : 0;
   resolveValue3({
     uuid: statusValue.TaskUuid,
     data: statusValue
   }).then(function (response) {
-    response.data.code == 200 ? (componentInstance.getTaskList(), __message.success(componentInstance.$t("dataModel.static.EditSuccess"), 3)) : __message.error(componentInstance.$t("dataModel.static.EditFailed"), 3);
+    isSuccessCode(response.data.code) ? (state.getTaskList(), message.success(state.$t("dataModel.static.EditSuccess"), 3)) : message.error(state.$t("dataModel.static.EditFailed"), 3);
   });
 }
 function GoToEdit(statusValue) {
-  var componentInstance = __state;
-  if (__state.isEdit = true, __state.addVisible = true, __state.taskStatus = statusValue.Status, componentInstance.EditUUid = statusValue.TaskUuid, componentInstance.TaskExecPlan = [], componentInstance.SetDeviceList = [], "" == statusValue.SetDeviceList) componentInstance.SetDeviceList = [];else try {
-    componentInstance.SetDeviceList = JSON.parse(statusValue.SetDeviceList);
+  if (state.isEdit = true, state.addVisible = true, state.taskStatus = statusValue.Status, state.EditUUid = statusValue.TaskUuid, state.TaskExecPlan = [], state.SetDeviceList = [], "" == statusValue.SetDeviceList) state.SetDeviceList = [];else try {
+    state.SetDeviceList = JSON.parse(statusValue.SetDeviceList);
   } catch (fieldValue) {
-    componentInstance.SetDeviceList = [];
+    state.SetDeviceList = [];
   }
   var textPayload = "";
   if (statusValue.TaskType == 1) {
-    componentInstance.TaskExecPlan.push(7);
+    state.TaskExecPlan.push(7);
     textPayload = statusValue.CronExpression;
   } else {
     var derivedList = (statusValue.CronExpression || "").trim().split(/\s+/);
     if (derivedList.length >= 6) {
       for (var derivedList2 = derivedList[5].split(","), numericValue = 0; numericValue < derivedList2.length; numericValue++) {
         var numericValue2 = parseInt(derivedList2[numericValue]);
-        !isNaN(numericValue2) && numericValue2 >= 0 && numericValue2 <= 6 && componentInstance.TaskExecPlan.push(numericValue2);
+        !isNaN(numericValue2) && numericValue2 >= 0 && numericValue2 <= 6 && state.TaskExecPlan.push(numericValue2);
       }
       textPayload = computedValue(derivedList[2] + ":" + derivedList[1] + ":" + derivedList[0], "HH:mm:ss");
     }
   }
-  if (componentInstance.TaskContent = statusValue.TaskContent, componentInstance.TaskContent == 5) try {
-    componentInstance.reportTemplete = JSON.parse(statusValue.ReportTempleteList);
+  if (state.TaskContent = statusValue.TaskContent, state.TaskContent == 5) try {
+    state.reportTemplete = JSON.parse(statusValue.ReportTempleteList);
   } catch (fieldValue) {
-    componentInstance.reportTemplete = [];
+    state.reportTemplete = [];
   } else {
-    if (componentInstance.TaskContent == 6) try {
-      componentInstance.scriptListSave = JSON.parse(statusValue.ScriptList);
+    if (state.TaskContent == 6) try {
+      state.scriptListSave = JSON.parse(statusValue.ScriptList);
     } catch (fieldValue) {
-      componentInstance.scriptListSave = [];
+      state.scriptListSave = [];
     } else {
-      if (componentInstance.TaskContent == 9) try {
-        componentInstance.SQLReportTemplate = JSON.parse(statusValue.SQLReportTempleteList);
+      if (state.TaskContent == 9) try {
+        state.SQLReportTemplate = JSON.parse(statusValue.SQLReportTempleteList);
       } catch (fieldValue) {
-        componentInstance.SQLReportTemplate = [];
+        state.SQLReportTemplate = [];
       }
     }
   }
   setTimeout(function () {
-    componentInstance.PlanForm.setFieldsValue({
+    state.PlanForm.setFieldsValue({
       TaskName: statusValue.TaskName,
       TaskTime: textPayload,
       TaskContent: statusValue.TaskContent,
       Description: statusValue.Description
     });
-    componentInstance.TaskContent != 3 && componentInstance.TaskContent != 4 || componentInstance.PlanForm.setFieldsValue({
+    state.TaskContent != 3 && state.TaskContent != 4 || state.PlanForm.setFieldsValue({
       HistoryKeepDay: statusValue.KeepHistoryDay.toString()
     });
-    componentInstance.TaskContent == 7 && componentInstance.PlanForm.setFieldsValue({
+    state.TaskContent == 7 && state.PlanForm.setFieldsValue({
       CheckVideoSize: statusValue.MaxDirSize.toString(),
       KeepVideoDays: statusValue.MinFileAge.toString()
     });
   }, 200);
 }
 function EditTaskPlan() {
-  var componentInstance = __state;
-  __state.PlanForm.validateFields(function (fieldValue) {
+  state.PlanForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-        uuid: componentInstance.EditUUid,
+        uuid: state.EditUUid,
         data: {
-          TaskName: componentInstance.PlanForm.getFieldValue("TaskName"),
-          TaskContent: componentInstance.PlanForm.getFieldValue("TaskContent"),
-          Description: componentInstance.PlanForm.getFieldValue("Description"),
-          Status: componentInstance.taskStatus
+          TaskName: state.PlanForm.getFieldValue("TaskName"),
+          TaskContent: state.PlanForm.getFieldValue("TaskContent"),
+          Description: state.PlanForm.getFieldValue("Description"),
+          Status: state.taskStatus
         }
       };
-      if (componentInstance.TaskExecPlan.includes(7)) {
-        uuidRecord.data.CronExpression = componentInstance.PlanForm.getFieldValue("TaskTime");
+      if (state.TaskExecPlan.includes(7)) {
+        uuidRecord.data.CronExpression = state.PlanForm.getFieldValue("TaskTime");
         uuidRecord.data.TaskType = 1;
       } else {
-        var formattedText = computedValue(componentInstance.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+        var formattedText = computedValue(state.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
         if ((formattedText = formattedText.split(":")).length != 3) return;
         var combinedText = formattedText[2] + " " + formattedText[1] + " " + formattedText[0] + " * *";
-        componentInstance.TaskExecPlan.length == 0 ? combinedText += " ?" : combinedText = combinedText + " " + componentInstance.TaskExecPlan.join(",");
+        state.TaskExecPlan.length == 0 ? combinedText += " ?" : combinedText = combinedText + " " + state.TaskExecPlan.join(",");
         uuidRecord.data.CronExpression = combinedText;
         uuidRecord.data.TaskType = 2;
       }
-      if (componentInstance.TaskContent == 2 && componentInstance.SetDeviceList.length == 0) return void __message.error(componentInstance.$t("TaskPlan.SetValueEmpty"), 3);
-      if (uuidRecord.data.SetDeviceList = JSON.stringify(componentInstance.SetDeviceList), (componentInstance.TaskContent == 3 || componentInstance.TaskContent == 4) && (uuidRecord.data.KeepHistoryDay = parseInt(componentInstance.PlanForm.getFieldValue("HistoryKeepDay")), uuidRecord.data.KeepHistoryDay <= 0)) return void __message.error(componentInstance.$t("TaskPlan.KeepDayError"), 3);
-      if (componentInstance.TaskContent == 5) {
-        if (componentInstance.reportTemplete.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ReportTempleteEmpty"), 3);
-        uuidRecord.data.ReportTempleteList = JSON.stringify(componentInstance.reportTemplete);
+      if (state.TaskContent == 2 && state.SetDeviceList.length == 0) return void message.error(state.$t("TaskPlan.SetValueEmpty"), 3);
+      if (uuidRecord.data.SetDeviceList = JSON.stringify(state.SetDeviceList), (state.TaskContent == 3 || state.TaskContent == 4) && (uuidRecord.data.KeepHistoryDay = parseInt(state.PlanForm.getFieldValue("HistoryKeepDay")), uuidRecord.data.KeepHistoryDay <= 0)) return void message.error(state.$t("TaskPlan.KeepDayError"), 3);
+      if (state.TaskContent == 5) {
+        if (state.reportTemplete.length <= 0) return void message.error(state.$t("TaskPlan.ReportTempleteEmpty"), 3);
+        uuidRecord.data.ReportTempleteList = JSON.stringify(state.reportTemplete);
       }
-      if (componentInstance.TaskContent == 6) {
-        if (componentInstance.scriptListSave.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ReportTempleteEmpty"), 3);
-        uuidRecord.data.ScriptList = JSON.stringify(componentInstance.scriptListSave);
+      if (state.TaskContent == 6) {
+        if (state.scriptListSave.length <= 0) return void message.error(state.$t("TaskPlan.ReportTempleteEmpty"), 3);
+        uuidRecord.data.ScriptList = JSON.stringify(state.scriptListSave);
       }
-      if (componentInstance.TaskContent == 7 && (uuidRecord.data.MaxDirSize = parseInt(componentInstance.PlanForm.getFieldValue("CheckVideoSize")), uuidRecord.data.MinFileAge = parseInt(componentInstance.PlanForm.getFieldValue("KeepVideoDays"))), componentInstance.TaskContent == 9) {
-        if (componentInstance.SQLReportTemplate.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ReportTempleteEmpty"), 3);
-        uuidRecord.data.SQLReportTempleteList = JSON.stringify(componentInstance.SQLReportTemplate);
+      if (state.TaskContent == 7 && (uuidRecord.data.MaxDirSize = parseInt(state.PlanForm.getFieldValue("CheckVideoSize")), uuidRecord.data.MinFileAge = parseInt(state.PlanForm.getFieldValue("KeepVideoDays"))), state.TaskContent == 9) {
+        if (state.SQLReportTemplate.length <= 0) return void message.error(state.$t("TaskPlan.ReportTempleteEmpty"), 3);
+        uuidRecord.data.SQLReportTempleteList = JSON.stringify(state.SQLReportTemplate);
       }
       resolveValue3(uuidRecord).then(function (response) {
-        response.data.code == 200 ? (componentInstance.getTaskList(), componentInstance.addVisible = false, componentInstance.isEdit = false, __message.success(componentInstance.$t("dataModel.static.EditSuccess"), 3)) : __message.error(componentInstance.$t("dataModel.static.EditFailed"), 3);
+        isSuccessCode(response.data.code) ? (state.getTaskList(), state.addVisible = false, state.isEdit = false, message.success(state.$t("dataModel.static.EditSuccess"), 3)) : message.error(state.$t("dataModel.static.EditFailed"), 3);
       });
     }
   });
 }
 function getTaskList() {
-  var componentInstance = __state;
   resolveValue4().then(function (response) {
-    componentInstance.refIconLoading = false;
-    response.data.code == 200 ? componentInstance.dataSource = response.data.list : response.data.code == 2004 ? __message.error(componentInstance.$t("displayModel.modelHavedBind"), 3) : __message.error(componentInstance.$t("displayModel.DelModelFailed"), 3);
+    state.refIconLoading = false;
+    isSuccessCode(response.data.code) ? state.dataSource = response.data.list : response.data.code == 2004 ? message.error(state.$t("displayModel.modelHavedBind"), 3) : message.error(state.$t("displayModel.DelModelFailed"), 3);
   });
 }
 function AddTaskPlan() {
-  var componentInstance = __state;
-  __state.isEdit = false;
-  __state.PlanForm.validateFields(function (fieldValue) {
+  state.isEdit = false;
+  state.PlanForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var taskNameRecord: Record<string, DynamicValue> = {
-        TaskName: componentInstance.PlanForm.getFieldValue("TaskName"),
-        TaskContent: componentInstance.PlanForm.getFieldValue("TaskContent"),
-        Description: componentInstance.PlanForm.getFieldValue("Description")
+        TaskName: state.PlanForm.getFieldValue("TaskName"),
+        TaskContent: state.PlanForm.getFieldValue("TaskContent"),
+        Description: state.PlanForm.getFieldValue("Description")
       };
-      if (componentInstance.TaskExecPlan.includes(7)) {
-        taskNameRecord.CronExpression = componentInstance.PlanForm.getFieldValue("TaskTime");
+      if (state.TaskExecPlan.includes(7)) {
+        taskNameRecord.CronExpression = state.PlanForm.getFieldValue("TaskTime");
         taskNameRecord.TaskType = 1;
       } else {
-        var formattedText = computedValue(componentInstance.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+        var formattedText = computedValue(state.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
         if ((formattedText = formattedText.split(":")).length != 3) return;
         var combinedText = formattedText[2] + " " + formattedText[1] + " " + formattedText[0] + " * *";
-        componentInstance.TaskExecPlan.length == 0 ? combinedText += " ?" : combinedText = combinedText + " " + componentInstance.TaskExecPlan.join(",");
+        state.TaskExecPlan.length == 0 ? combinedText += " ?" : combinedText = combinedText + " " + state.TaskExecPlan.join(",");
         taskNameRecord.CronExpression = combinedText;
         taskNameRecord.TaskType = 2;
       }
-      if (componentInstance.TaskContent == 2 && componentInstance.SetDeviceList.length == 0) return void __message.error(componentInstance.$t("TaskPlan.SetValueEmpty"), 3);
-      if (taskNameRecord.SetDeviceList = JSON.stringify(componentInstance.SetDeviceList), componentInstance.TaskContent == 3 || componentInstance.TaskContent == 4) {
-        if (taskNameRecord.KeepHistoryDay = parseInt(componentInstance.PlanForm.getFieldValue("HistoryKeepDay")), taskNameRecord.KeepHistoryDay <= 0) return void __message.error(componentInstance.$t("TaskPlan.KeepDayError"), 3);
+      if (state.TaskContent == 2 && state.SetDeviceList.length == 0) return void message.error(state.$t("TaskPlan.SetValueEmpty"), 3);
+      if (taskNameRecord.SetDeviceList = JSON.stringify(state.SetDeviceList), state.TaskContent == 3 || state.TaskContent == 4) {
+        if (taskNameRecord.KeepHistoryDay = parseInt(state.PlanForm.getFieldValue("HistoryKeepDay")), taskNameRecord.KeepHistoryDay <= 0) return void message.error(state.$t("TaskPlan.KeepDayError"), 3);
       } else {
-        if (componentInstance.TaskContent == 5) {
-          if (componentInstance.reportTemplete.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ReportTempleteEmpty"), 3);
-          taskNameRecord.ReportTempleteList = JSON.stringify(componentInstance.reportTemplete);
+        if (state.TaskContent == 5) {
+          if (state.reportTemplete.length <= 0) return void message.error(state.$t("TaskPlan.ReportTempleteEmpty"), 3);
+          taskNameRecord.ReportTempleteList = JSON.stringify(state.reportTemplete);
         } else {
-          if (componentInstance.TaskContent == 6) {
-            if (componentInstance.scriptListSave.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ScriptEmpty"), 3);
-            taskNameRecord.ScriptList = JSON.stringify(componentInstance.scriptListSave);
+          if (state.TaskContent == 6) {
+            if (state.scriptListSave.length <= 0) return void message.error(state.$t("TaskPlan.ScriptEmpty"), 3);
+            taskNameRecord.ScriptList = JSON.stringify(state.scriptListSave);
           } else {
-            if (componentInstance.TaskContent == 7) {
-              taskNameRecord.MaxDirSize = parseInt(componentInstance.PlanForm.getFieldValue("CheckVideoSize"));
-              taskNameRecord.MinFileAge = parseInt(componentInstance.PlanForm.getFieldValue("KeepVideoDays"));
+            if (state.TaskContent == 7) {
+              taskNameRecord.MaxDirSize = parseInt(state.PlanForm.getFieldValue("CheckVideoSize"));
+              taskNameRecord.MinFileAge = parseInt(state.PlanForm.getFieldValue("KeepVideoDays"));
             } else {
-              if (componentInstance.TaskContent == 9) {
-                if (componentInstance.SQLReportTemplate.length <= 0) return void __message.error(componentInstance.$t("TaskPlan.ReportTempleteEmpty"), 3);
-                taskNameRecord.SQLReportTempleteList = JSON.stringify(componentInstance.SQLReportTemplate);
+              if (state.TaskContent == 9) {
+                if (state.SQLReportTemplate.length <= 0) return void message.error(state.$t("TaskPlan.ReportTempleteEmpty"), 3);
+                taskNameRecord.SQLReportTempleteList = JSON.stringify(state.SQLReportTemplate);
               }
             }
           }
         }
       }
       resolveValue(taskNameRecord).then(function (response) {
-        response.data.code == 2002 ? (componentInstance.getTaskList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("displayModel.AddModelSuccess"), 3)) : response.data.code == 2001 ? __message.error(componentInstance.$t("TaskPlan.AddExist"), 3) : -3 == response.data.code ? __message.error(componentInstance.$t("TaskPlan.AddExFailed"), 3) : __message.error(componentInstance.$t("TaskPlan.AddFailed"), 3);
+        response.data.code == 2002 ? (state.getTaskList(), state.addVisible = false, message.success(state.$t("displayModel.AddModelSuccess"), 3)) : response.data.code == 2001 ? message.error(state.$t("TaskPlan.AddExist"), 3) : -3 == response.data.code ? message.error(state.$t("TaskPlan.AddExFailed"), 3) : message.error(state.$t("TaskPlan.AddFailed"), 3);
       });
     }
   });
 }
 function ShowDeviceDataModel(fieldValue, fieldValue2) {
-  __state.$refs.deviceDataModel.showDataModal();
+  state.$refs.deviceDataModel.showDataModal();
 }
 function deleteRecord(fieldValue) {
-  var componentInstance = __state;
   resolveValue2({
     TaskUuid: fieldValue
   }).then(function (response) {
-    componentInstance.refIconLoading = false;
-    response.data.code == 200 ? (componentInstance.getTaskList(), __message.success(componentInstance.$t("displayModel.DelModelSuccess"), 3)) : __message.error(componentInstance.$t("displayModel.DelModelFailed"), 3);
+    state.refIconLoading = false;
+    isSuccessCode(response.data.code) ? (state.getTaskList(), message.success(state.$t("displayModel.DelModelSuccess"), 3)) : message.error(state.$t("displayModel.DelModelFailed"), 3);
   });
 }
 function onSelectData(recordItem) {
-  -1 == recordItem.DeviceType ? (__state.SetDeviceList[__state.SelectDeviceIndex].Value = "", __state.SetDeviceList[__state.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, __state.SetDeviceList[__state.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, __state.SetDeviceList[__state.SelectDeviceIndex].DataSN = recordItem.uuid) : __message.error(__state.$t("TaskPlan.SelectError"), 3);
+  -1 == recordItem.DeviceType ? (state.SetDeviceList[state.SelectDeviceIndex].Value = "", state.SetDeviceList[state.SelectDeviceIndex].deviceSN = recordItem.DeviceSN, state.SetDeviceList[state.SelectDeviceIndex].dataName = recordItem.DeviceName + "\\" + recordItem.name, state.SetDeviceList[state.SelectDeviceIndex].DataSN = recordItem.uuid) : message.error(state.$t("TaskPlan.SelectError"), 3);
 }
 function GetSQLReportTemplates() {
-  var componentInstance = __state;
-  componentInstance.loading = true;
-  __state.SqlTemplateSource = [];
+  state.loading = true;
+  state.SqlTemplateSource = [];
   sqlReportApi.getSQLReportTemplete().then(function (response) {
-    componentInstance.loading = false;
-    response.data.code == 0 && (null == response.data.list ? componentInstance.SqlTemplateSource = [] : componentInstance.SqlTemplateSource = response.data.list);
+    state.loading = false;
+    isSuccessCode(response.data.code) && (null == response.data.list ? state.SqlTemplateSource = [] : state.SqlTemplateSource = response.data.list);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function formatDate(inputValue) {
@@ -613,7 +611,7 @@ function TaskPlanFilters(resultValue, taskExecPlanListValue) {
   }
   return textPayload;
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get SqlTemplateSource() {return SqlTemplateSource.value;},
   set SqlTemplateSource(v: DynamicValue) {SqlTemplateSource.value = v;},
   get scriptListSave() {return scriptListSave.value;},
@@ -701,8 +699,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   formatDate: formatDate,
   TaskPlanFilters: TaskPlanFilters
 };
-const __refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "deviceDataModel": __ref_deviceDataModel };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 SqlTemplateSource.value = [];
 scriptListSave.value = [];
@@ -839,16 +837,16 @@ columns.value = [{
   }
 }];
 DataTypeList.value = [{
-  name: __state.$t("dataModel.static.DataTypeBool"),
+  name: state.$t("dataModel.static.DataTypeBool"),
   value: 2
 }, {
-  name: __state.$t("dataModel.static.DataTypeBit"),
+  name: state.$t("dataModel.static.DataTypeBit"),
   value: 3
 }, {
-  name: __state.$t("dataModel.static.DataTypeInt"),
+  name: state.$t("dataModel.static.DataTypeInt"),
   value: 1
 }, {
-  name: __state.$t("dataModel.static.DataTypeDouble"),
+  name: state.$t("dataModel.static.DataTypeDouble"),
   value: 4
 }];
 supportDeviceList.value = [];
@@ -863,19 +861,19 @@ editVisible.value = false;
 textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
-__onMounted(function () {
-  __state.GetReportTempletes();
-  __state.GetSQLReportTemplates();
-  __state.dataSource = [];
-  __state.getTaskList();
-  __state.GetScriptList();
+onMounted(function () {
+  state.GetReportTempletes();
+  state.GetSQLReportTemplates();
+  state.dataSource = [];
+  state.getTaskList();
+  state.GetScriptList();
 });
-__onActivated(function () {
-  __state._hasBeenActivated && (__state.dataSource = [], __state.getTaskList(), __state.GetScriptList());
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && (state.dataSource = [], state.getTaskList(), state.GetScriptList());
+  state._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/TaskPlan.css"></style>

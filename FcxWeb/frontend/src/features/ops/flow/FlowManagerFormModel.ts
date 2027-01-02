@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/ops/FlowManager.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { createIterator } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -24,18 +24,18 @@ import * as flowdevicepointpickerMod from "@/features/ops/flow/FlowDevicePointPi
 import * as flowgraphMod from "@/features/ops/flow/FlowGraph";
 import * as flowdslMod from "@/features/ops/flow/FlowDsl";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
 
 export 
 type Value = ReturnType<typeof JSON.parse>;
 
 export function componentLabel(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    var getEndpointLabelValue: Value = endpointLabels.getEndpointLabel(__getLocale(), recordItem.type);
+  const ctx: Value = this;
+    var getEndpointLabelValue: Value = endpointLabels.getEndpointLabel(getLocale(), recordItem.type);
     if (getEndpointLabelValue) return getEndpointLabelValue;
-    if (recordItem.labelCn) return endpointI18nMessages.localizeEndpointText(__getLocale(), recordItem.labelCn, recordItem.label);
+    if (recordItem.labelCn) return endpointI18nMessages.localizeEndpointText(getLocale(), recordItem.labelCn, recordItem.label);
     var derivedList: Value = "FlowManager.components.".concat(recordItem.type),
-      $tValue: Value = __viewContext.$t(derivedList);
+      $tValue: Value = ctx.$t(derivedList);
     if ($tValue !== derivedList) return $tValue;
     var aiMcpClientRecord: Record<string, Value> = {
       "ai/mcpClient": "MCP Client",
@@ -60,7 +60,7 @@ export function componentLabel(this: Value, recordItem?: Value) {
 }
 
 export function componentCategory(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if ("ec" === recordItem.componentKind) return "endpoint";
     var normalizedText: Value = String(recordItem.type || "").toLowerCase(),
       normalizedText2: Value = String(recordItem.category || "").toLowerCase(),
@@ -70,20 +70,20 @@ export function componentCategory(this: Value, recordItem?: Value) {
 }
 
 export function componentSourceLabel(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return recordItem.type || recordItem.sourceCategory || "";
   
 }
 
 export function componentIcon(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var normalizedText: Value = String(recordItem.type || "").toLowerCase();
-    return normalizedText.indexOf("ci/") === 0 ? "code" : normalizedText.indexOf("modbus") >= 0 || normalizedText.indexOf("opcua") >= 0 ? "deployment-unit" : normalizedText.indexOf("serial") >= 0 ? "usb" : __viewContext.categoryIcon(__viewContext.componentCategory(recordItem));
+    return normalizedText.indexOf("ci/") === 0 ? "code" : normalizedText.indexOf("modbus") >= 0 || normalizedText.indexOf("opcua") >= 0 ? "deployment-unit" : normalizedText.indexOf("serial") >= 0 ? "usb" : ctx.categoryIcon(ctx.componentCategory(recordItem));
   
 }
 
 export function fieldIsRequired(this: Value, requiredValue: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return Boolean(requiredValue && (requiredValue.required || (requiredValue.rules || []).some(function (entryItemItem?: Value) {
       return entryItemItem && entryItemItem.required;
     })));
@@ -91,7 +91,7 @@ export function fieldIsRequired(this: Value, requiredValue: Value) {
 }
 
 export function fieldRulesValid(this: Value, rulesValue: Value, fieldValueSource: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return (rulesValue.rules || []).every(function (entryItem?: Value) {
       if (!entryItem || entryItem.required) return true;
       if ("number" === entryItem.type) return Number.isFinite(Number(fieldValueSource));
@@ -107,7 +107,7 @@ export function fieldRulesValid(this: Value, rulesValue: Value, fieldValueSource
 }
 
 export function validJson(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (fieldValue && "object" === typeOfValue(fieldValue)) return true;
     try {
       return JSON.parse(String(fieldValue)), true;
@@ -118,7 +118,7 @@ export function validJson(this: Value, fieldValue?: Value) {
 }
 
 export function fieldValidationIssue(this: Value, fieldValueTarget: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var fieldValueOption: Value,
       selectedValueStep: Value = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : fieldValueTarget,
       selectedValueFrame: Value = fieldValue && "object" === typeOfValue(fieldValue) ? fieldValue : {},
@@ -126,14 +126,14 @@ export function fieldValidationIssue(this: Value, fieldValueTarget: Value, field
     try {
       for (computedValue.s(); !(fieldValueOption = computedValue.n()).done;) {
         var fieldValue2: Value = fieldValueOption.value;
-        if (fieldValue2 && !fieldValue2.hide && __viewContext.isFieldVisibleForConfiguration(fieldValue2, selectedValueFrame, selectedValueStep)) {
+        if (fieldValue2 && !fieldValue2.hide && ctx.isFieldVisibleForConfiguration(fieldValue2, selectedValueFrame, selectedValueStep)) {
           var memberValue: Value = selectedValueFrame[fieldValue2.name],
             selectedValueTab: Value = null == memberValue || "" === memberValue || Array.isArray(memberValue) && !memberValue.length;
-          if (__viewContext.fieldIsRequired(fieldValue2) && selectedValueTab) return {
+          if (ctx.fieldIsRequired(fieldValue2) && selectedValueTab) return {
             kind: "required",
             field: fieldValue2
           };
-          if (!selectedValueTab && !__viewContext.fieldRulesValid(fieldValue2, memberValue)) return {
+          if (!selectedValueTab && !ctx.fieldRulesValid(fieldValue2, memberValue)) return {
             kind: "invalid",
             field: fieldValue2
           };
@@ -141,7 +141,7 @@ export function fieldValidationIssue(this: Value, fieldValueTarget: Value, field
             var selectedValueEntry: Value = fieldValue2.component && fieldValue2.component.type,
               selectedValueRecord: Value = Array.isArray(fieldValue2.fields) ? fieldValue2.fields : [];
             if (selectedValueRecord.length && memberValue && "object" === typeOfValue(memberValue) && !Array.isArray(memberValue)) {
-              var fieldValidationIssueValue: Value = __viewContext.fieldValidationIssue(selectedValueRecord, memberValue, selectedValueStep);
+              var fieldValidationIssueValue: Value = ctx.fieldValidationIssue(selectedValueRecord, memberValue, selectedValueStep);
               if (fieldValidationIssueValue) return fieldValidationIssueValue;
             }
             var selectedValueValue: Value = "switchNode" === selectedValueEntry ? [{
@@ -161,7 +161,7 @@ export function fieldValidationIssue(this: Value, fieldValueTarget: Value, field
               try {
                 for (computedValue2.s(); !(fieldValueState = computedValue2.n()).done;) {
                   var fieldValue3: Value = fieldValueState.value,
-                    fieldValidationIssueValue2: Value = __viewContext.fieldValidationIssue(selectedValueValue, fieldValue3 || {}, selectedValueStep);
+                    fieldValidationIssueValue2: Value = ctx.fieldValidationIssue(selectedValueValue, fieldValue3 || {}, selectedValueStep);
                   if (fieldValidationIssueValue2) return fieldValidationIssueValue2;
                 }
               } catch (fieldValue) {
@@ -183,8 +183,8 @@ export function fieldValidationIssue(this: Value, fieldValueTarget: Value, field
 }
 
 export function toolValidationIssue(this: Value, fieldsValue?: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    var componentInstanceTarget: Value = __viewContext,
+  const ctx: Value = this;
+    var formContext: Value = ctx,
       findValue: Value = (fieldsValue.fields || []).find(function (entryItemContext?: Value) {
         return entryItemContext && entryItemContext.component && ["tools", "subAgents"].includes(entryItemContext.component.type);
       }),
@@ -222,7 +222,7 @@ export function toolValidationIssue(this: Value, fieldsValue?: Value, fieldValue
             var findValue: Value = (fieldsValue.toolOptions || []).find(function (entryItemReference?: Value) {
                 return String(entryItemReference.type || entryItemReference.name || "") === String(fieldValueEntry.name);
               }),
-              selectedValueItem: Value = findValue && componentInstanceTarget.fieldValidationIssue(findValue.fields || [], fieldValueEntry.config || {}, findValue.fields || []);
+              selectedValueItem: Value = findValue && formContext.fieldValidationIssue(findValue.fields || [], fieldValueEntry.config || {}, findValue.fields || []);
             if (selectedValueItem) return {
               v: selectedValueItem
             };
@@ -239,14 +239,14 @@ export function toolValidationIssue(this: Value, fieldsValue?: Value, fieldValue
 }
 
 export function isFieldVisible(this: Value, fieldValueRecord?: Value) {
-  const __viewContext: Value = this;
-    return __viewContext.isFieldVisibleForConfiguration(fieldValueRecord, __viewContext.nodeForm.configuration || {});
+  const ctx: Value = this;
+    return ctx.isFieldVisibleForConfiguration(fieldValueRecord, ctx.nodeForm.configuration || {});
   
 }
 
 export function isFieldVisibleForConfiguration(this: Value, showWhenRefValue: Value, fieldValueValue?: Value) {
-  const __viewContext: Value = this;
-    var findValue: Value = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : __viewContext.nodeForm.fields || []) || []).find(function (entryItemSummary?: Value) {
+  const ctx: Value = this;
+    var findValue: Value = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ctx.nodeForm.fields || []) || []).find(function (entryItemSummary?: Value) {
         return entryItemSummary && "primary" === entryItemSummary.ref;
       }),
       selectedValue: Value = findValue && (fieldValueValue || {})[findValue.name],
@@ -261,54 +261,53 @@ export function isFieldVisibleForConfiguration(this: Value, showWhenRefValue: Va
 }
 
 export function isPrimaryRefField(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    return Boolean(recordItem && __viewContext.nodePrimaryRefField && recordItem.name === __viewContext.nodePrimaryRefField.name);
+  const ctx: Value = this;
+    return Boolean(recordItem && ctx.nodePrimaryRefField && recordItem.name === ctx.nodePrimaryRefField.name);
   
 }
 
 export function fieldText(this: Value, recordItem?: Value, fieldValueResult?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var selectedValueReference: Value = "label" === fieldValueResult ? recordItem.labelCn : recordItem.descCn;
     if (selectedValueReference) {
-      var selectedValueSummary: Value = ("label" === fieldValueResult ? recordItem.label : recordItem.desc) || endpointI18nMessages.localizeEndpointMessage("US", __viewContext.nodeForm.type, recordItem, fieldValueResult);
-      return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueReference, selectedValueSummary);
+      var selectedValueSummary: Value = ("label" === fieldValueResult ? recordItem.label : recordItem.desc) || endpointI18nMessages.localizeEndpointMessage("US", ctx.nodeForm.type, recordItem, fieldValueResult);
+      return endpointI18nMessages.localizeEndpointText(getLocale(), selectedValueReference, selectedValueSummary);
     }
-    var localizeEndpointMessageValue: Value = endpointI18nMessages.localizeEndpointMessage(__getLocale(), __viewContext.nodeForm.type, recordItem, fieldValueResult);
+    var localizeEndpointMessageValue: Value = endpointI18nMessages.localizeEndpointMessage(getLocale(), ctx.nodeForm.type, recordItem, fieldValueResult);
     if (localizeEndpointMessageValue) return localizeEndpointMessageValue;
-    var derivedList: Value = "FlowManager.componentFields.".concat(String(__viewContext.nodeForm.type || "").replace(/\//g, "_"), ".").concat(recordItem.name, ".").concat(fieldValueResult),
-      $tValue: Value = __viewContext.$t(derivedList);
+    var derivedList: Value = "FlowManager.componentFields.".concat(String(ctx.nodeForm.type || "").replace(/\//g, "_"), ".").concat(recordItem.name, ".").concat(fieldValueResult),
+      $tValue: Value = ctx.$t(derivedList);
     if ($tValue !== derivedList) return $tValue;
     var selectedValueDetail: Value = "label" === fieldValueResult ? recordItem.label || recordItem.name : recordItem.desc || "",
       normalizedText: Value = String(selectedValueDetail).replace(/<[^>]+>/g, "").trim();
-    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", normalizedText, normalizedText) : normalizedText;
+    return "HK" === getLocale() ? endpointI18nMessages.localizeEndpointText("HK", normalizedText, normalizedText) : normalizedText;
   
 }
 
 export function fieldNodeOptions(this: Value, refCanvasEndpointsValue: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext,
-      flowNodeOptionsValue: Value = __viewContext.flowNodeOptions,
+  const ctx: Value = this;
+      var flowNodeOptionsValue: Value = ctx.flowNodeOptions,
       derivedList: Value = flowNodeOptionsValue.filter(function (entryItemDetail?: Value) {
-        var selectedValueResponse: Value = componentInstance.graph && componentInstance.graph.getCellById(entryItemDetail.value);
+        var selectedValueResponse: Value = ctx.graph && ctx.graph.getCellById(entryItemDetail.value);
         return selectedValueResponse && "ec" === (selectedValueResponse.getData() || {}).componentKind;
       }),
       selectedValuePayload: Value = refCanvasEndpointsValue && refCanvasEndpointsValue.refCanvasEndpoints;
     if (refCanvasEndpointsValue && "primary" === refCanvasEndpointsValue.ref) {
       if (Array.isArray(refCanvasEndpointsValue.component && refCanvasEndpointsValue.component.options) && refCanvasEndpointsValue.component.options.length) return refCanvasEndpointsValue.component.options;
-      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !__viewContext.graph) return [];
+      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !ctx.graph) return [];
     } else {
-      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !__viewContext.graph) return flowNodeOptionsValue;
+      if (!Array.isArray(selectedValuePayload) || !selectedValuePayload.length || !ctx.graph) return flowNodeOptionsValue;
     }
     var valueSet: Value = new Set(selectedValuePayload);
     return derivedList.filter(function (entryItemPayload?: Value) {
-      var getCellByIdValue: Value = componentInstance.graph.getCellById(entryItemPayload.value);
+      var getCellByIdValue: Value = ctx.graph.getCellById(entryItemPayload.value);
       return getCellByIdValue && valueSet.has((getCellByIdValue.getData() || {}).type);
     });
   
 }
 
 export function fieldOptionText(this: Value, recordItem?: Value, recordItem2?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var selectedValueRequest: Value = recordItem && null != recordItem.value ? String(recordItem.value) : "",
       selectedValueOption: Value = recordItem && null != recordItem.label ? String(recordItem.label) : selectedValueRequest,
       modeRecord: Record<string, Value> = {
@@ -323,8 +322,8 @@ export function fieldOptionText(this: Value, recordItem?: Value, recordItem2?: V
         }
       },
       selectedValueState: Value = recordItem2 && modeRecord[recordItem2.name] && modeRecord[recordItem2.name][selectedValueRequest];
-    if (selectedValueState) return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueState[0], selectedValueState[1]);
-    if ("US" === __getLocale() && /[\u3400-\u9fff]/.test(selectedValueOption)) {
+    if (selectedValueState) return endpointI18nMessages.localizeEndpointText(getLocale(), selectedValueState[0], selectedValueState[1]);
+    if ("US" === getLocale() && /[\u3400-\u9fff]/.test(selectedValueOption)) {
       var modeRecord2: Value = {
         mode: {
           0: "Synchronous (ignore result)",
@@ -370,20 +369,20 @@ export function fieldOptionText(this: Value, recordItem?: Value, recordItem2?: V
         PATCH: "PATCH"
       } as Record<string, Value>)[selectedValueRequest] || selectedValueRequest || selectedValueOption;
     }
-    return "HK" === __getLocale() ? endpointI18nMessages.localizeEndpointText("HK", selectedValueOption, selectedValueOption) : selectedValueOption;
+    return "HK" === getLocale() ? endpointI18nMessages.localizeEndpointText("HK", selectedValueOption, selectedValueOption) : selectedValueOption;
   
 }
 
 export function relationText(this: Value, fieldValueItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var selectedValue: Value = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
-      selectedValueHandle: Value = selectedValue ? __viewContext.graph && __viewContext.graph.getCellById(selectedValue) : __viewContext.selectedEdge && __viewContext.graph && __viewContext.graph.getCellById(__viewContext.selectedEdge.getSourceCellId()),
+      selectedValueHandle: Value = selectedValue ? ctx.graph && ctx.graph.getCellById(selectedValue) : ctx.selectedEdge && ctx.graph && ctx.graph.getCellById(ctx.selectedEdge.getSourceCellId()),
       selectedValueBuffer: Value = selectedValueHandle && (selectedValueHandle.getData() || {});
     if (selectedValueBuffer && "ec" === selectedValueBuffer.componentKind) {
       var findValue: Value = (selectedValueBuffer.routers || []).find(function (entryItemResponse?: Value) {
         return entryItemResponse && entryItemResponse.id === fieldValueItem;
       });
-      return __viewContext.endpointRouterLabel(findValue, selectedValueBuffer.type);
+      return ctx.endpointRouterLabel(findValue, selectedValueBuffer.type);
     }
     var selectedValueList: Value = selectedValueBuffer && selectedValueBuffer.relationTypeLabels,
       selectedValueMap: Value = selectedValueList && selectedValueList[fieldValueItem] ? selectedValueList[fieldValueItem] : ({
@@ -414,55 +413,55 @@ export function relationText(this: Value, fieldValueItem?: Value) {
         window_event: "窗口事件",
         stream_event: "流事件"
       } as Record<string, Value>)[fieldValueItem] || fieldValueItem;
-    return endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueMap, fieldValueItem);
+    return endpointI18nMessages.localizeEndpointText(getLocale(), selectedValueMap, fieldValueItem);
   
 }
 
 export function setNodeField(this: Value, fieldValue?: Value, fieldValueContext?: Value) {
-  const __viewContext: Value = this;
-    if (__setProperty(__viewContext.nodeForm.configuration, fieldValue, fieldValueContext), "provider" === fieldValue && fieldValueContext && "custom" !== fieldValueContext) {
-      var findValue: Value = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemRequest?: Value) {
+  const ctx: Value = this;
+    if (__setProperty(ctx.nodeForm.configuration, fieldValue, fieldValueContext), "provider" === fieldValue && fieldValueContext && "custom" !== fieldValueContext) {
+      var findValue: Value = (("ai/localIntent" === ctx.nodeForm.type ? ctx.nodeForm.aiEmbeddingProviders : ctx.nodeForm.aiProviders) || []).find(function (entryItemRequest?: Value) {
         return entryItemRequest.id === fieldValueContext;
       });
       if (findValue) {
-        findValue.url && __setProperty(__viewContext.nodeForm.configuration, "url", findValue.url);
+        findValue.url && __setProperty(ctx.nodeForm.configuration, "url", findValue.url);
         var derivedList: Value = (Array.isArray(findValue.models) ? findValue.models : []).map(function (entryItemOption?: Value) {
           return entryItemOption && null != entryItemOption.value ? entryItemOption.value : entryItemOption;
         }).filter(Boolean);
-        findValue.defaultModel ? __setProperty(__viewContext.nodeForm.configuration, "model", findValue.defaultModel) : derivedList.includes(__viewContext.nodeForm.configuration.model) || __setProperty(__viewContext.nodeForm.configuration, "model", derivedList[0] || "");
+        findValue.defaultModel ? __setProperty(ctx.nodeForm.configuration, "model", findValue.defaultModel) : derivedList.includes(ctx.nodeForm.configuration.model) || __setProperty(ctx.nodeForm.configuration, "model", derivedList[0] || "");
       }
     }
-    "provider" === fieldValue && __viewContext.syncProviderModelOptions(fieldValueContext);
-    __viewContext.applyNodeForm();
+    "provider" === fieldValue && ctx.syncProviderModelOptions(fieldValueContext);
+    ctx.applyNodeForm();
   
 }
 
 export function setNodeRefMode(this: Value, fieldValueReference?: Value) {
-  const __viewContext: Value = this;
-    var nodePrimaryRefFieldValue: Value = __viewContext.nodePrimaryRefField;
-    nodePrimaryRefFieldValue && "custom" === fieldValueReference && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValue.name, ""), __viewContext.applyNodeForm());
+  const ctx: Value = this;
+    var nodePrimaryRefFieldValue: Value = ctx.nodePrimaryRefField;
+    nodePrimaryRefFieldValue && "custom" === fieldValueReference && (__setProperty(ctx.nodeForm.configuration, nodePrimaryRefFieldValue.name, ""), ctx.applyNodeForm());
   
 }
 
 export function setSharedRef(this: Value, fieldValueSummary?: Value) {
-  const __viewContext: Value = this;
-    var nodePrimaryRefFieldValue: Value = __viewContext.nodePrimaryRefField;
-    nodePrimaryRefFieldValue && (__setProperty(__viewContext.nodeForm.configuration, nodePrimaryRefFieldValue.name, fieldValueSummary ? "ref://".concat(fieldValueSummary) : ""), __viewContext.applyNodeForm());
+  const ctx: Value = this;
+    var nodePrimaryRefFieldValue: Value = ctx.nodePrimaryRefField;
+    nodePrimaryRefFieldValue && (__setProperty(ctx.nodeForm.configuration, nodePrimaryRefFieldValue.name, fieldValueSummary ? "ref://".concat(fieldValueSummary) : ""), ctx.applyNodeForm());
   
 }
 
 export function syncProviderModelOptions(this: Value, fieldValueDetail?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (fieldValueDetail && "custom" !== fieldValueDetail) {
-      var findValue: Value = (("ai/localIntent" === __viewContext.nodeForm.type ? __viewContext.nodeForm.aiEmbeddingProviders : __viewContext.nodeForm.aiProviders) || []).find(function (entryItemState?: Value) {
+      var findValue: Value = (("ai/localIntent" === ctx.nodeForm.type ? ctx.nodeForm.aiEmbeddingProviders : ctx.nodeForm.aiProviders) || []).find(function (entryItemState?: Value) {
           return entryItemState.id === fieldValueDetail;
         }),
-        findIndexValue: Value = (__viewContext.nodeForm.fields || []).findIndex(function (entryItem?: Value) {
+        findIndexValue: Value = (ctx.nodeForm.fields || []).findIndex(function (entryItem?: Value) {
           return "model" === entryItem.name;
         });
       if (findValue && !(findIndexValue < 0)) {
-        var findIndexValue2Value: Value = __viewContext.nodeForm.fields[findIndexValue];
-        __setProperty(__viewContext.nodeForm.fields, findIndexValue, mergeRecords(mergeRecords({}, findIndexValue2Value), {}, {
+        var findIndexValue2Value: Value = ctx.nodeForm.fields[findIndexValue];
+        __setProperty(ctx.nodeForm.fields, findIndexValue, mergeRecords(mergeRecords({}, findIndexValue2Value), {}, {
           component: mergeRecords(mergeRecords({}, findIndexValue2Value.component || {}), {}, {
             type: "select",
             options: findValue.models || []
@@ -474,10 +473,10 @@ export function syncProviderModelOptions(this: Value, fieldValueDetail?: Value) 
 }
 
 export function setEndpointRouterField(this: Value, fieldValuePayload?: Value, fieldValueResponse?: Value) {
-  const __viewContext: Value = this;
-    var selectedValueGroup: Value = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
+  const ctx: Value = this;
+    var selectedValueGroup: Value = Array.isArray(ctx.nodeForm.routers) ? JSON.parse(JSON.stringify(ctx.nodeForm.routers)) : [],
       selectedValueNode: Value = selectedValueGroup[0] || {
-        id: "".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-router"),
+        id: "".concat(ctx.selectedNode && ctx.selectedNode.id, "-router"),
         params: [],
         from: {
           path: "",
@@ -495,16 +494,16 @@ export function setEndpointRouterField(this: Value, fieldValuePayload?: Value, f
       processors: []
     }, selectedValueNode.from.path = fieldValueResponse) : selectedValueNode[fieldValuePayload] = fieldValueResponse;
     selectedValueGroup[0] = selectedValueNode;
-    __setProperty(__viewContext.nodeForm, "routers", selectedValueGroup);
-    __viewContext.applyNodeForm();
+    __setProperty(ctx.nodeForm, "routers", selectedValueGroup);
+    ctx.applyNodeForm();
   
 }
 
 export function setEndpointRouteProperty(this: Value, fieldValueRequest?: Value, fieldValueOption?: Value) {
-  const __viewContext: Value = this;
-    var selectedValueField: Value = Array.isArray(__viewContext.nodeForm.routers) ? JSON.parse(JSON.stringify(__viewContext.nodeForm.routers)) : [],
+  const ctx: Value = this;
+    var selectedValueField: Value = Array.isArray(ctx.nodeForm.routers) ? JSON.parse(JSON.stringify(ctx.nodeForm.routers)) : [],
       selectedValueFlag: Value = selectedValueField[0] || {
-        id: "".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-router"),
+        id: "".concat(ctx.selectedNode && ctx.selectedNode.id, "-router"),
         params: [],
         from: {
           path: "",
@@ -532,32 +531,32 @@ export function setEndpointRouteProperty(this: Value, fieldValueRequest?: Value,
     selectedValueFlag.to.configuration = selectedValueFlag.to.configuration || {};
     "method" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "fromProcessors" === fieldValueRequest ? selectedValueFlag.from.processors = Array.isArray(fieldValueOption) ? fieldValueOption : [] : "toProcessors" === fieldValueRequest ? selectedValueFlag.to.processors = Array.isArray(fieldValueOption) ? fieldValueOption : [] : "wait" === fieldValueRequest ? selectedValueFlag.to.wait = Boolean(fieldValueOption) : "scheduleMessage" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "scheduleType" === fieldValueRequest ? selectedValueFlag.params[1] = fieldValueOption : "mcpDescription" === fieldValueRequest ? selectedValueFlag.params[0] = fieldValueOption : "mcpInputSchema" === fieldValueRequest && (selectedValueFlag.params[1] = fieldValueOption);
     selectedValueField[0] = selectedValueFlag;
-    __setProperty(__viewContext.nodeForm, "routers", selectedValueField);
-    __viewContext.applyNodeForm();
+    __setProperty(ctx.nodeForm, "routers", selectedValueField);
+    ctx.applyNodeForm();
   
 }
 
 export function endpointProcessorOptions(this: Value, fieldValueState?: Value) {
-  const __viewContext: Value = this;
-    var selectedValueMessage: Value = __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.options && __viewContext.nodeForm.routerForm.options[fieldValueState];
+  const ctx: Value = this;
+    var selectedValueMessage: Value = ctx.nodeForm.routerForm && ctx.nodeForm.routerForm.options && ctx.nodeForm.routerForm.options[fieldValueState];
     return Array.isArray(selectedValueMessage) ? selectedValueMessage : [];
   
 }
 
 export function endpointRouterShowProcessors(this: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
-    if (!__viewContext.nodeForm.routerForm) return false;
-    var selectedValueTask: Value = __viewContext.nodeForm.routerForm["from" === fieldValue ? "from" : "to"] && __viewContext.nodeForm.routerForm["from" === fieldValue ? "from" : "to"].processors;
+  const ctx: Value = this;
+    if (!ctx.nodeForm.routerForm) return false;
+    var selectedValueTask: Value = ctx.nodeForm.routerForm["from" === fieldValue ? "from" : "to"] && ctx.nodeForm.routerForm["from" === fieldValue ? "from" : "to"].processors;
     return !selectedValueTask || true !== selectedValueTask.hide;
   
 }
 
 export function blankEndpointRouter(this: Value) {
-  const __viewContext: Value = this;
-    var typeValue: Value = __viewContext.nodeForm.type,
+  const ctx: Value = this;
+    var typeValue: Value = ctx.nodeForm.type,
       selectedValueStep: Value = "endpoint/http" === typeValue ? ["POST"] : "endpoint/schedule" === typeValue ? ["", ""] : [],
       requestRecord: Record<string, Value> = {
-        id: "router-".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-").concat(Date.now()),
+        id: "router-".concat(ctx.selectedNode && ctx.selectedNode.id, "-").concat(Date.now()),
         params: selectedValueStep,
         from: {
           path: "",
@@ -573,63 +572,62 @@ export function blankEndpointRouter(this: Value) {
           wait: false
         }
       };
-    return __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.hide && (requestRecord.from.path = "*"), requestRecord;
+    return ctx.nodeForm.routerForm && ctx.nodeForm.routerForm.hide && (requestRecord.from.path = "*"), requestRecord;
   
 }
 
 export function addEndpointRouter(this: Value) {
-  const __viewContext: Value = this;
-    __viewContext.endpointRouterForm = __viewContext.blankEndpointRouter();
-    __viewContext.endpointRouterEditing = false;
-    __viewContext.endpointRouterIndex = -1;
-    __viewContext.endpointRouterVisible = true;
+  const ctx: Value = this;
+    ctx.endpointRouterForm = ctx.blankEndpointRouter();
+    ctx.endpointRouterEditing = false;
+    ctx.endpointRouterIndex = -1;
+    ctx.endpointRouterVisible = true;
   
 }
 
 export function editEndpointRouter(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    if (__viewContext.endpointRouterForm = JSON.parse(JSON.stringify(recordItem || __viewContext.blankEndpointRouter())), __viewContext.endpointRouterForm.params = Array.isArray(__viewContext.endpointRouterForm.params) ? __viewContext.endpointRouterForm.params : [], "endpoint/mcpServer" === __viewContext.nodeForm.type) {
-      var selectedValueFrame: Value = __viewContext.endpointRouterForm.from || {},
+  const ctx: Value = this;
+    if (ctx.endpointRouterForm = JSON.parse(JSON.stringify(recordItem || ctx.blankEndpointRouter())), ctx.endpointRouterForm.params = Array.isArray(ctx.endpointRouterForm.params) ? ctx.endpointRouterForm.params : [], "endpoint/mcpServer" === ctx.nodeForm.type) {
+      var selectedValueFrame: Value = ctx.endpointRouterForm.from || {},
         selectedValueTab: Value = selectedValueFrame.configuration || {};
-      __viewContext.endpointRouterForm.params = [__viewContext.endpointRouterForm.params[0] || selectedValueFrame.desc || selectedValueTab.description || "", __viewContext.endpointRouterForm.params[1] || selectedValueFrame.inputSchema || ""];
+      ctx.endpointRouterForm.params = [ctx.endpointRouterForm.params[0] || selectedValueFrame.desc || selectedValueTab.description || "", ctx.endpointRouterForm.params[1] || selectedValueFrame.inputSchema || ""];
       delete selectedValueFrame.desc;
       delete selectedValueFrame.inputSchema;
-      __viewContext.endpointRouterForm.from = selectedValueFrame;
+      ctx.endpointRouterForm.from = selectedValueFrame;
     }
-    __viewContext.endpointRouterForm.from = mergeRecords(mergeRecords({}, __viewContext.endpointRouterForm.from || {}), {}, {
-      processors: Array.isArray(__viewContext.endpointRouterForm.from && __viewContext.endpointRouterForm.from.processors) ? __viewContext.endpointRouterForm.from.processors : []
+    ctx.endpointRouterForm.from = mergeRecords(mergeRecords({}, ctx.endpointRouterForm.from || {}), {}, {
+      processors: Array.isArray(ctx.endpointRouterForm.from && ctx.endpointRouterForm.from.processors) ? ctx.endpointRouterForm.from.processors : []
     });
-    __viewContext.endpointRouterForm.to = mergeRecords(mergeRecords({}, __viewContext.endpointRouterForm.to || {}), {}, {
-      processors: Array.isArray(__viewContext.endpointRouterForm.to && __viewContext.endpointRouterForm.to.processors) ? __viewContext.endpointRouterForm.to.processors : []
+    ctx.endpointRouterForm.to = mergeRecords(mergeRecords({}, ctx.endpointRouterForm.to || {}), {}, {
+      processors: Array.isArray(ctx.endpointRouterForm.to && ctx.endpointRouterForm.to.processors) ? ctx.endpointRouterForm.to.processors : []
     });
-    __viewContext.endpointRouterIndex = (__viewContext.nodeForm.routers || []).findIndex(function (entryItemHandle?: Value) {
+    ctx.endpointRouterIndex = (ctx.nodeForm.routers || []).findIndex(function (entryItemHandle?: Value) {
       return entryItemHandle && entryItemHandle.id === recordItem.id;
     });
-    __viewContext.endpointRouterEditing = true;
-    __viewContext.endpointRouterVisible = true;
+    ctx.endpointRouterEditing = true;
+    ctx.endpointRouterVisible = true;
   
 }
 
 export function removeEndpointRouter(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    recordItem && __viewContext.selectedNode && __viewContext.graph && __viewContext.graph.getEdges().filter(function (entryItemBuffer?: Value) {
-      return entryItemBuffer.getSourceCellId() === componentInstance.selectedNode.id && (entryItemBuffer.getData() || {}).routerId === recordItem.id;
+  const ctx: Value = this;
+recordItem && ctx.selectedNode && ctx.graph && ctx.graph.getEdges().filter(function (entryItemBuffer?: Value) {
+      return entryItemBuffer.getSourceCellId() === ctx.selectedNode.id && (entryItemBuffer.getData() || {}).routerId === recordItem.id;
     }).forEach(function (entryItemList?: Value) {
-      return componentInstance.graph.removeEdge(entryItemList);
+      return ctx.graph.removeEdge(entryItemList);
     });
-    var derivedList: Value = (__viewContext.nodeForm.routers || []).filter(function (entryItemMap?: Value) {
+    var derivedList: Value = (ctx.nodeForm.routers || []).filter(function (entryItemMap?: Value) {
       return !recordItem || entryItemMap.id !== recordItem.id;
     });
-    __setProperty(__viewContext.nodeForm, "routers", derivedList);
-    __viewContext.applyNodeForm();
-    __viewContext.endpointRouterIndex >= derivedList.length && (__viewContext.endpointRouterIndex = -1);
+    __setProperty(ctx.nodeForm, "routers", derivedList);
+    ctx.applyNodeForm();
+    ctx.endpointRouterIndex >= derivedList.length && (ctx.endpointRouterIndex = -1);
   
 }
 
 export function saveEndpointRouter(this: Value) {
-  const __viewContext: Value = this;
-    var parsedData: Value = JSON.parse(JSON.stringify(__viewContext.endpointRouterForm || __viewContext.blankEndpointRouter()));
+  const ctx: Value = this;
+    var parsedData: Value = JSON.parse(JSON.stringify(ctx.endpointRouterForm || ctx.blankEndpointRouter()));
     if (parsedData.from = parsedData.from || {
       path: "",
       configuration: {},
@@ -638,35 +636,34 @@ export function saveEndpointRouter(this: Value) {
       path: "",
       configuration: {},
       processors: []
-    }, parsedData.params = Array.isArray(parsedData.params) ? parsedData.params : [], delete parsedData.from.desc, delete parsedData.from.inputSchema, parsedData.id || (parsedData.id = "router-".concat(__viewContext.selectedNode && __viewContext.selectedNode.id, "-").concat(Date.now())), !(parsedData.from.path || __viewContext.nodeForm.routerForm && __viewContext.nodeForm.routerForm.hide)) return __message.error(__viewContext.$t("FlowManager.requiredField", {
-      node: __viewContext.nodeForm.name,
-      field: __viewContext.endpointRoutePathLabel
+    }, parsedData.params = Array.isArray(parsedData.params) ? parsedData.params : [], delete parsedData.from.desc, delete parsedData.from.inputSchema, parsedData.id || (parsedData.id = "router-".concat(ctx.selectedNode && ctx.selectedNode.id, "-").concat(Date.now())), !(parsedData.from.path || ctx.nodeForm.routerForm && ctx.nodeForm.routerForm.hide)) return message.error(ctx.$t("FlowManager.requiredField", {
+      node: ctx.nodeForm.name,
+      field: ctx.endpointRoutePathLabel
     }));
-    if (["endpoint/schedule", "endpoint/mcpServer"].includes(__viewContext.nodeForm.type) && parsedData.params.length < 2 && (parsedData.params = ([] as Value[]).concat(toArray(parsedData.params), toArray(Array(2 - parsedData.params.length).fill("")))), "endpoint/mcpServer" === __viewContext.nodeForm.type && !String(parsedData.params[0] || "").trim()) return __message.error(__viewContext.$t("FlowManager.requiredField", {
-      node: __viewContext.nodeForm.name,
-      field: __viewContext.$t("FlowManager.endpointMcpDescription")
+    if (["endpoint/schedule", "endpoint/mcpServer"].includes(ctx.nodeForm.type) && parsedData.params.length < 2 && (parsedData.params = ([] as Value[]).concat(toArray(parsedData.params), toArray(Array(2 - parsedData.params.length).fill("")))), "endpoint/mcpServer" === ctx.nodeForm.type && !String(parsedData.params[0] || "").trim()) return message.error(ctx.$t("FlowManager.requiredField", {
+      node: ctx.nodeForm.name,
+      field: ctx.$t("FlowManager.endpointMcpDescription")
     }));
-    "endpoint/http" !== __viewContext.nodeForm.type || parsedData.params.length || (parsedData.params = ["POST"]);
-    var derivedList: Value = (__viewContext.nodeForm.routers || []).map(function (entryItemGroup?: Value) {
+    "endpoint/http" !== ctx.nodeForm.type || parsedData.params.length || (parsedData.params = ["POST"]);
+    var derivedList: Value = (ctx.nodeForm.routers || []).map(function (entryItemGroup?: Value) {
       return JSON.parse(JSON.stringify(entryItemGroup));
     });
-    if (__viewContext.endpointRouterEditing && __viewContext.endpointRouterIndex >= 0 ? derivedList.splice(__viewContext.endpointRouterIndex, 1, parsedData) : derivedList.push(parsedData), "endpoint/mcpServer" === __viewContext.nodeForm.type) {
+    if (ctx.endpointRouterEditing && ctx.endpointRouterIndex >= 0 ? derivedList.splice(ctx.endpointRouterIndex, 1, parsedData) : derivedList.push(parsedData), "endpoint/mcpServer" === ctx.nodeForm.type) {
       var derivedList2: Value = derivedList.map(function (entryItemNode?: Value) {
         return entryItemNode && entryItemNode.from && entryItemNode.from.path;
       }).filter(Boolean);
-      if (new Set(derivedList2).size !== derivedList2.length) return __message.error(__viewContext.$t("FlowManager.duplicateRoute"));
+      if (new Set(derivedList2).size !== derivedList2.length) return message.error(ctx.$t("FlowManager.duplicateRoute"));
     }
-    __setProperty(__viewContext.nodeForm, "routers", derivedList);
-    __viewContext.applyNodeForm();
-    __viewContext.endpointRouterVisible = false;
+    __setProperty(ctx.nodeForm, "routers", derivedList);
+    ctx.applyNodeForm();
+    ctx.endpointRouterVisible = false;
   
 }
 
 export function validateRequiredFields(this: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var fieldValueNode: Value,
-      componentInstance: Value = __viewContext,
-      selectedValueEntry: Value = __viewContext.graph ? __viewContext.graph.getNodes() : [],
+      selectedValueEntry: Value = ctx.graph ? ctx.graph.getNodes() : [],
       computedValue: Value = createIterator(selectedValueEntry);
     try {
       var fieldValueField: Value,
@@ -674,12 +671,12 @@ export function validateRequiredFields(this: Value) {
           var fieldValueHandle: Value = fieldValueNode.value,
             selectedValueRecord: Value = fieldValueHandle.getData() || {},
             selectedValueValue: Value = selectedValueRecord.configuration || {},
-            isMultiDataPointTypeValue: Value = componentInstance.isMultiDataPointType(selectedValueRecord.type),
+            isMultiDataPointTypeValue: Value = ctx.isMultiDataPointType(selectedValueRecord.type),
             computedValue: Value = "fcxweb/deviceStatusInput" === selectedValueRecord.type;
-          if ((isMultiDataPointTypeValue || ["fcxweb/deviceOutput", "fcxweb/writeAndConfirm", "fcxweb/derivedDataOutput", "fcxweb/alarmAction"].includes(selectedValueRecord.type)) && (!selectedValueValue.deviceUuid || (isMultiDataPointTypeValue ? !(Array.isArray(selectedValueValue.dataUuids) && selectedValueValue.dataUuids.length) : !selectedValueValue.dataUuid)) || computedValue && !selectedValueValue.deviceUuid) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t(computedValue ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
+          if ((isMultiDataPointTypeValue || ["fcxweb/deviceOutput", "fcxweb/writeAndConfirm", "fcxweb/derivedDataOutput", "fcxweb/alarmAction"].includes(selectedValueRecord.type)) && (!selectedValueValue.deviceUuid || (isMultiDataPointTypeValue ? !(Array.isArray(selectedValueValue.dataUuids) && selectedValueValue.dataUuids.length) : !selectedValueValue.dataUuid)) || computedValue && !selectedValueValue.deviceUuid) return ctx.selectNode(fieldValueHandle), message.error(ctx.$t(computedValue ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
             node: selectedValueRecord.name || selectedValueRecord.type
-          })), __nextTick(function () {
-            return componentInstance.openDevicePointSelector();
+          })), nextTick(function () {
+            return ctx.openDevicePointSelector();
           }), {
             v: false
           };
@@ -696,21 +693,21 @@ export function validateRequiredFields(this: Value) {
               };
             if (selectedValueResult.some(function (entryItemField?: Value) {
               var selectedValueDetail: Value = entryItemField && entryItemField.from && entryItemField.from.path;
-              return selectedValueItem && componentInstance.fieldIsRequired(selectedValueItem) && !selectedValueDetail ? (selectedValueReference = selectedValueItem, true) : !paramsValue || !componentInstance.fieldIsRequired(paramsValue) || "endpoint/schedule" !== selectedValueRecord.type || Array.isArray(entryItemField && entryItemField.params) && entryItemField.params[0] ? !(!selectedValue || !componentInstance.fieldIsRequired(selectedValue) || "endpoint/mcpServer" !== selectedValueRecord.type || entryItemField && String(Array.isArray(entryItemField.params) && entryItemField.params[0] || entryItemField.from && entryItemField.from.desc || "").trim()) && (selectedValueReference = mergeRecords(mergeRecords({}, selectedValue), {}, {
+              return selectedValueItem && ctx.fieldIsRequired(selectedValueItem) && !selectedValueDetail ? (selectedValueReference = selectedValueItem, true) : !paramsValue || !ctx.fieldIsRequired(paramsValue) || "endpoint/schedule" !== selectedValueRecord.type || Array.isArray(entryItemField && entryItemField.params) && entryItemField.params[0] ? !(!selectedValue || !ctx.fieldIsRequired(selectedValue) || "endpoint/mcpServer" !== selectedValueRecord.type || entryItemField && String(Array.isArray(entryItemField.params) && entryItemField.params[0] || entryItemField.from && entryItemField.from.desc || "").trim()) && (selectedValueReference = mergeRecords(mergeRecords({}, selectedValue), {}, {
                 name: "desc"
               }), true) : (selectedValueReference = paramsValue, true);
-            }), selectedValueReference) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.requiredField", {
+            }), selectedValueReference) return ctx.selectNode(fieldValueHandle), message.error(ctx.$t("FlowManager.requiredField", {
               node: selectedValueRecord.name || selectedValueRecord.type,
-              field: componentInstance.fieldText(selectedValueReference, "label")
+              field: ctx.fieldText(selectedValueReference, "label")
             })), {
               v: false
             };
             if ("endpoint/mcpServer" === selectedValueRecord.type && selectedValueContext) {
               if (selectedValueResult.find(function (entryItemFlag?: Value) {
-                return entryItemFlag && (Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema) && !componentInstance.validJson(Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema);
-              })) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.invalidField", {
+                return entryItemFlag && (Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema) && !ctx.validJson(Array.isArray(entryItemFlag.params) && entryItemFlag.params[1] || entryItemFlag.from && entryItemFlag.from.inputSchema);
+              })) return ctx.selectNode(fieldValueHandle), message.error(ctx.$t("FlowManager.invalidField", {
                 node: selectedValueRecord.name || selectedValueRecord.type,
-                field: componentInstance.fieldText(mergeRecords(mergeRecords({}, selectedValueContext), {}, {
+                field: ctx.fieldText(mergeRecords(mergeRecords({}, selectedValueContext), {}, {
                   name: "inputSchema"
                 }), "label")
               })), {
@@ -721,20 +718,20 @@ export function validateRequiredFields(this: Value) {
               var derivedList: Value = selectedValueResult.map(function (entryItemMessage?: Value) {
                 return entryItemMessage && entryItemMessage.from && entryItemMessage.from.path;
               }).filter(Boolean);
-              if (new Set(derivedList).size !== derivedList.length) return componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.duplicateRoute")), {
+              if (new Set(derivedList).size !== derivedList.length) return ctx.selectNode(fieldValueHandle), message.error(ctx.$t("FlowManager.duplicateRoute")), {
                 v: false
               };
             }
           }
-          var selectedValueSummary: Value = componentInstance.fieldValidationIssue(selectedValueRecord.fields || [], selectedValueValue) || componentInstance.toolValidationIssue(selectedValueRecord, selectedValueValue);
-          return selectedValueSummary && "required" === selectedValueSummary.kind ? (componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.requiredField", {
+          var selectedValueSummary: Value = ctx.fieldValidationIssue(selectedValueRecord.fields || [], selectedValueValue) || ctx.toolValidationIssue(selectedValueRecord, selectedValueValue);
+          return selectedValueSummary && "required" === selectedValueSummary.kind ? (ctx.selectNode(fieldValueHandle), message.error(ctx.$t("FlowManager.requiredField", {
             node: selectedValueRecord.name || selectedValueRecord.type,
-            field: componentInstance.fieldText(selectedValueSummary.field, "label")
+            field: ctx.fieldText(selectedValueSummary.field, "label")
           })), {
             v: false
-          }) : selectedValueSummary && "invalid" === selectedValueSummary.kind ? (componentInstance.selectNode(fieldValueHandle), __message.error(componentInstance.$t("FlowManager.invalidField", {
+          }) : selectedValueSummary && "invalid" === selectedValueSummary.kind ? (ctx.selectNode(fieldValueHandle), message.error(ctx.$t("FlowManager.invalidField", {
             node: selectedValueRecord.name || selectedValueRecord.type,
-            field: componentInstance.fieldText(selectedValueSummary.field, "label")
+            field: ctx.fieldText(selectedValueSummary.field, "label")
           })), {
             v: false
           }) : void 0;
@@ -750,15 +747,15 @@ export function validateRequiredFields(this: Value) {
 }
 
 export function categoryLabel(this: Value, fieldValueBuffer?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var derivedList: Value = "FlowManager.categories.".concat(fieldValueBuffer),
-      $tValue: Value = __viewContext.$t(derivedList);
+      $tValue: Value = ctx.$t(derivedList);
     return $tValue === derivedList ? fieldValueBuffer : $tValue;
   
 }
 
 export function categoryIcon(this: Value, fieldValueList?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return ({
       endpoint: "import",
       filter: "filter",
@@ -780,13 +777,13 @@ export function categoryIcon(this: Value, fieldValueList?: Value) {
 }
 
 export function categoryClass(this: Value, fieldValueMap?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return "category-".concat(String(fieldValueMap || "other").replace(/[^a-z0-9_-]/gi, "-"));
   
 }
 
 export function nodeColor(this: Value, fieldValueGroup?: Value, fieldValueNode?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return ["fcxweb/deviceInput", "fcxweb/realtimeAlarm", "fcxweb/deviceStatusInput", "fcxweb/staleDetector"].includes(fieldValueNode) ? {
       fill: "#eef8f7",
       stroke: "#0f9d8c"
@@ -836,19 +833,19 @@ export function nodeColor(this: Value, fieldValueGroup?: Value, fieldValueNode?:
 }
 
 export function defaultFieldValue(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    return "bool" !== recordItem.type && (__viewContext.isNumberField(recordItem) ? 0 : __viewContext.isComplexField(recordItem) ? recordItem.type && recordItem.type.startsWith("map") ? {} : [] : "");
+  const ctx: Value = this;
+    return "bool" !== recordItem.type && (ctx.isNumberField(recordItem) ? 0 : ctx.isComplexField(recordItem) ? recordItem.type && recordItem.type.startsWith("map") ? {} : [] : "");
   
 }
 
 export function hasOfficialDefault(this: Value, fieldValueField?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return Boolean(fieldValueField) || fieldValueField === 0;
   
 }
 
 export function cloneFieldValue(this: Value, fieldValueFlag?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (null == fieldValueFlag) return fieldValueFlag;
     if ("object" !== typeOfValue(fieldValueFlag)) return fieldValueFlag;
     try {
@@ -860,26 +857,26 @@ export function cloneFieldValue(this: Value, fieldValueFlag?: Value) {
 }
 
 export function isNumberField(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return /^(u?int|float)/.test(recordItem.type || "");
   
 }
 
 export function isComplexField(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return /^(\[|map|struct)/.test(recordItem.type || "") || recordItem.fields && recordItem.fields.length;
   
 }
 
 export function isCodeField(this: Value, componentValue: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return componentValue.component && "codeEditor" === componentValue.component.type;
   
 }
 
 export function complexFieldValue(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    var memberValue: Value = __viewContext.nodeForm.configuration[recordItem.name];
+  const ctx: Value = this;
+    var memberValue: Value = ctx.nodeForm.configuration[recordItem.name];
     try {
       return JSON.stringify(memberValue, null, 2);
     } catch (fieldValueTask) {
@@ -889,10 +886,10 @@ export function complexFieldValue(this: Value, recordItem?: Value) {
 }
 
 export function setComplexField(this: Value, recordItem?: Value, fieldValueMessage?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     try {
-      __setProperty(__viewContext.nodeForm.configuration, recordItem.name, JSON.parse(fieldValueMessage));
-      __viewContext.applyNodeForm();
+      __setProperty(ctx.nodeForm.configuration, recordItem.name, JSON.parse(fieldValueMessage));
+      ctx.applyNodeForm();
     } catch (fieldValueStep) {
       return;
     }
@@ -900,7 +897,7 @@ export function setComplexField(this: Value, recordItem?: Value, fieldValueMessa
 }
 
 export function endpointRouterLabel(this: Value, recordItem?: Value, fieldValueStep?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (!recordItem) return "";
     if ("endpoint/mcpServer" === fieldValueStep) return recordItem.from && recordItem.from.path || recordItem.id || "";
     var selectedValue: Value = Array.isArray(recordItem.params) ? recordItem.params.join(" ") : "",
@@ -910,7 +907,7 @@ export function endpointRouterLabel(this: Value, recordItem?: Value, fieldValueS
 }
 
 export function formatDateTime(this: Value, fieldValueRecord?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     if (!fieldValueRecord) return "-";
     var dateValue: Value = new Date(fieldValueRecord);
     if (Number.isNaN(dateValue.getTime())) return String(fieldValueRecord);

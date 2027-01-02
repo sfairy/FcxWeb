@@ -1,7 +1,7 @@
 <template>
   <span class="menu-tree">
     <template v-for="node in visibleNodes" :key="node.key || node.path">
-      <a-sub-menu v-if="node.children && node.children.length" :key="node.key || node.path">
+      <a-sub-menu v-if="node.children && node.children.length" :key="node.path || node.key">
         <template #title>
           <AppIcon v-if="node.icon" :name="node.icon" />
           <span>{{ node.title }}</span>

@@ -4,8 +4,8 @@ import { runTask } from "@/utils/common/task-runtime";
 import { typeOfValue } from "@/utils/common/collection";
 import * as bindingExpressionResolver from "@/utils/modules/BindingExpressionResolver";
 import * as aiApi from "@/api/services/AiApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { nextTick as __nextTick } from "vue";
+import { message, confirm, notification } from "@/utils/feedback";
+import { nextTick } from "vue";
 export function buildAiContext(this: DynamicValue) {
   var derivedList: DynamicValue = (this.fields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
       return {
@@ -26,23 +26,23 @@ export function buildAiContext(this: DynamicValue) {
   };
 }
 export function generateAiReport(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = (componentInstance.aiPrompt || "").trim(), componentInstance.aiError = "", componentInstance.aiApplied = "", fieldValue) {
+          if (fieldValue = (ctx.aiPrompt || "").trim(), ctx.aiError = "", ctx.aiApplied = "", fieldValue) {
             loopCursor.next = 6;
             break;
           }
-          return componentInstance.aiError = componentInstance.$t("customReport.designerAiEmptyPrompt"), loopCursor.abrupt("return");
+          return ctx.aiError = ctx.$t("customReport.designerAiEmptyPrompt"), loopCursor.abrupt("return");
         case 6:
-          return componentInstance.aiLoading = true, componentInstance.aiPlan = null, fieldValue2 = componentInstance.aiPendingImages.map(function (this: DynamicValue, entryItem?: DynamicValue) {
+          return ctx.aiLoading = true, ctx.aiPlan = null, fieldValue2 = ctx.aiPendingImages.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.dataUrl;
           }), loopCursor.prev = 9, loopCursor.next = 12, aiApi.aiReportGenerate({
             prompt: fieldValue,
-            context: componentInstance.buildAiContext(),
+            context: ctx.buildAiContext(),
             images: fieldValue2
           });
         case 12:
@@ -50,24 +50,24 @@ export function generateAiReport(this: DynamicValue) {
             loopCursor.next = 17;
             break;
           }
-          return componentInstance.aiError = componentInstance.$t("customReport.designerAiFail") + (fieldValue4.msg || ""), loopCursor.abrupt("return");
+          return ctx.aiError = ctx.$t("customReport.designerAiFail") + (fieldValue4.msg || ""), loopCursor.abrupt("return");
         case 17:
-          if (fieldValue5 = fieldValue4 && "string" == typeof fieldValue4.result ? fieldValue4.result : JSON.stringify(fieldValue4 && fieldValue4.result || {}), fieldValue6 = componentInstance.parseAiPlan(fieldValue5)) {
+          if (fieldValue5 = fieldValue4 && "string" == typeof fieldValue4.result ? fieldValue4.result : JSON.stringify(fieldValue4 && fieldValue4.result || {}), fieldValue6 = ctx.parseAiPlan(fieldValue5)) {
             loopCursor.next = 22;
             break;
           }
-          return componentInstance.aiError = componentInstance.$t("customReport.designerAiParseFail"), loopCursor.abrupt("return");
+          return ctx.aiError = ctx.$t("customReport.designerAiParseFail"), loopCursor.abrupt("return");
         case 22:
-          componentInstance.aiPlan = fieldValue6;
-          componentInstance.aiPendingImages = [];
+          ctx.aiPlan = fieldValue6;
+          ctx.aiPendingImages = [];
           loopCursor.next = 29;
           break;
         case 26:
           loopCursor.prev = 26;
           loopCursor.t0 = loopCursor.catch(9);
-          componentInstance.aiError = componentInstance.$t("customReport.designerAiFail") + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
+          ctx.aiError = ctx.$t("customReport.designerAiFail") + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
         case 29:
-          return loopCursor.prev = 29, componentInstance.aiLoading = false, loopCursor.finish(29);
+          return loopCursor.prev = 29, ctx.aiLoading = false, loopCursor.finish(29);
         case 32:
         case "end":
           return loopCursor.stop();
@@ -91,13 +91,13 @@ export function parseAiPlan(this: DynamicValue, rowValue?: DynamicValue) {
   }
 }
 export function applyAiReport(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue, fieldValue10: DynamicValue, fieldValue11: DynamicValue, fieldValue12: DynamicValue, fieldValue13: DynamicValue, fieldValue14: DynamicValue, fieldValue15: DynamicValue, fieldValue16: DynamicValue, fieldValue17: DynamicValue, fieldValue18: DynamicValue, fieldValue19: DynamicValue, fieldValue20: DynamicValue, fieldValue21: DynamicValue, fieldValue22: DynamicValue, fieldValue23: DynamicValue, fieldValue24: DynamicValue, fieldValue25: DynamicValue, fieldValue26: DynamicValue, fieldValue27: DynamicValue, fieldValue28: DynamicValue, fieldValue29: DynamicValue, fieldValue30: DynamicValue, fieldValue31: DynamicValue, fieldValue32: DynamicValue, fieldValue33: DynamicValue, fieldValue34: DynamicValue, fieldValueSource: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = componentInstance.aiPlan) {
+          if (fieldValue = ctx.aiPlan) {
             loopCursor.next = 3;
             break;
           }
@@ -115,11 +115,11 @@ export function applyAiReport(this: DynamicValue) {
             loopCursor.next = 8;
             break;
           }
-          return componentInstance.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", loopCursor.abrupt("return");
+          return ctx.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", loopCursor.abrupt("return");
         case 8:
-          if ("matrix" === fieldValue.layout && Array.isArray(componentInstance.previewRows) && componentInstance.previewRows.length && (fieldValue2 = Array.isArray(componentInstance.fields) ? componentInstance.fields : [], fieldValue3 = (fieldValue2.find(function (this: DynamicValue, entryItem?: DynamicValue) {
+          if ("matrix" === fieldValue.layout && Array.isArray(ctx.previewRows) && ctx.previewRows.length && (fieldValue2 = Array.isArray(ctx.fields) ? ctx.fields : [], fieldValue3 = (fieldValue2.find(function (this: DynamicValue, entryItem?: DynamicValue) {
             return /time|date/i.test(String(entryItem.type || "")) || /time/i.test(String(entryItem.name || ""));
-          }) || {}).name || "recordTime", fieldValue4 = fieldValue.bucketPattern || {}, (fieldValue5 = bindingExpressionResolver.buildBindingHourBuckets(componentInstance.previewRows, {
+          }) || {}).name || "recordTime", fieldValue4 = fieldValue.bucketPattern || {}, (fieldValue5 = bindingExpressionResolver.buildBindingHourBuckets(ctx.previewRows, {
             hourField: fieldValue3,
             keyPrefix: fieldValue4.keyPrefix || "h",
             labelPrefix: fieldValue4.labelPrefix || "",
@@ -132,11 +132,11 @@ export function applyAiReport(this: DynamicValue) {
             labelPrefix: fieldValue4.labelPrefix || "",
             labelSuffix: void 0 === fieldValue4.labelSuffix ? "h" : fieldValue4.labelSuffix,
             width: fieldValue4.width
-          }, delete fieldValue.buckets)), !Array.isArray(componentInstance.fields) || !componentInstance.fields.length) {
+          }, delete fieldValue.buckets)), !Array.isArray(ctx.fields) || !ctx.fields.length) {
             loopCursor.next = 20;
             break;
           }
-          if (fieldValue11 = new Set(componentInstance.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
+          if (fieldValue11 = new Set(ctx.fields.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
           })), fieldValue12 = [], !Array.isArray(fieldValue.columns)) {
             loopCursor.next = 17;
@@ -148,7 +148,7 @@ export function applyAiReport(this: DynamicValue) {
             loopCursor.next = 17;
             break;
           }
-          return componentInstance.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(fieldValue12)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), loopCursor.abrupt("return");
+          return ctx.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(fieldValue12)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), loopCursor.abrupt("return");
         case 17:
           Array.isArray(fieldValue.rowFields) && (fieldValue.rowFields = fieldValue.rowFields.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !(entryItem && entryItem.key && !fieldValue11.has(String(entryItem.key))) || (fieldValue12.push(String(entryItem.key)), false);
@@ -156,16 +156,16 @@ export function applyAiReport(this: DynamicValue) {
           Array.isArray(fieldValue.cards) && (fieldValue.cards = fieldValue.cards.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
             return !(entryItem && entryItem.key && !fieldValue11.has(String(entryItem.key)) && !entryItem.formula) || (fieldValue12.push(String(entryItem.key)), false);
           }));
-          fieldValue12.length && (fieldValue13 = Array.from(new Set(fieldValue12)), componentInstance.aiError = "已剔除不存在的字段：".concat(fieldValue13.join("、"), "（这些列不会出现在报表中）"));
+          fieldValue12.length && (fieldValue13 = Array.from(new Set(fieldValue12)), ctx.aiError = "已剔除不存在的字段：".concat(fieldValue13.join("、"), "（这些列不会出现在报表中）"));
         case 20:
-          if (!componentInstance.editor || "number" == typeof componentInstance.editor.layoutVersion || "function" != typeof componentInstance.mountEditor) {
+          if (!ctx.editor || "number" == typeof ctx.editor.layoutVersion || "function" != typeof ctx.mountEditor) {
             loopCursor.next = 33;
             break;
           }
           try {
-            "function" == typeof componentInstance.editor.destroy && componentInstance.editor.destroy();
+            "function" == typeof ctx.editor.destroy && ctx.editor.destroy();
           } catch (fieldValue) {}
-          return componentInstance.editor = null, componentInstance.editorReady = false, (fieldValue14 = componentInstance.$refs && componentInstance.$refs.univerContainer) && (fieldValue14.innerHTML = ""), loopCursor.prev = 26, loopCursor.next = 29, componentInstance.mountEditor();
+          return ctx.editor = null, ctx.editorReady = false, (fieldValue14 = ctx.$refs && ctx.$refs.univerContainer) && (fieldValue14.innerHTML = ""), loopCursor.prev = 26, loopCursor.next = 29, ctx.mountEditor();
         case 29:
           loopCursor.next = 33;
           break;
@@ -173,28 +173,28 @@ export function applyAiReport(this: DynamicValue) {
           loopCursor.prev = 31;
           loopCursor.t0 = loopCursor.catch(26);
         case 33:
-          if (componentInstance.editor && "function" == typeof componentInstance.editor.applyAICells) {
+          if (ctx.editor && "function" == typeof ctx.editor.applyAICells) {
             loopCursor.next = 36;
             break;
           }
-          return componentInstance.aiError = componentInstance.$t("customReport.designerAiNoEditor"), loopCursor.abrupt("return");
+          return ctx.aiError = ctx.$t("customReport.designerAiNoEditor"), loopCursor.abrupt("return");
         case 36:
           if (fieldValue15 = 0, loopCursor.prev = 37, !fieldValue.layout) {
             loopCursor.next = 47;
             break;
           }
-          if ("function" == typeof componentInstance.editor.applyLayout) {
+          if ("function" == typeof ctx.editor.applyLayout) {
             loopCursor.next = 42;
             break;
           }
-          return componentInstance.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", loopCursor.abrupt("return");
+          return ctx.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", loopCursor.abrupt("return");
         case 42:
-          fieldValue16 = componentInstance.editor.applyLayout(fieldValue);
-          (fieldValue15 = fieldValue16 && fieldValue16.cells ? fieldValue16.cells : 0) ? fieldValue16 && fieldValue16.error : (fieldValue17 = fieldValue16 && fieldValue16.error ? "（".concat(fieldValue16.error, "）") : "", componentInstance.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + fieldValue17);
+          fieldValue16 = ctx.editor.applyLayout(fieldValue);
+          (fieldValue15 = fieldValue16 && fieldValue16.cells ? fieldValue16.cells : 0) ? fieldValue16 && fieldValue16.error : (fieldValue17 = fieldValue16 && fieldValue16.error ? "（".concat(fieldValue16.error, "）") : "", ctx.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + fieldValue17);
           loopCursor.next = 48;
           break;
         case 47:
-          "function" == typeof componentInstance.editor.applyAICells && (fieldValue18 = componentInstance.editor.applyAICells(fieldValue), fieldValue15 = fieldValue18 && fieldValue18.cells ? fieldValue18.cells : 0);
+          "function" == typeof ctx.editor.applyAICells && (fieldValue18 = ctx.editor.applyAICells(fieldValue), fieldValue15 = fieldValue18 && fieldValue18.cells ? fieldValue18.cells : 0);
         case 48:
           loopCursor.next = 55;
           break;
@@ -202,18 +202,18 @@ export function applyAiReport(this: DynamicValue) {
           loopCursor.prev = 50;
           loopCursor.t1 = loopCursor.catch(37);
           fieldValue19 = loopCursor.t1 && loopCursor.t1.message ? loopCursor.t1.message : String(loopCursor.t1);
-          componentInstance.aiError = "AI 结构已生成，但写入表格时出错：".concat(fieldValue19, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
+          ctx.aiError = "AI 结构已生成，但写入表格时出错：".concat(fieldValue19, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
           fieldValue15 = 0;
         case 55:
-          fieldValue.reportName && !String(componentInstance.report.name || "").trim() && (componentInstance.report.name = fieldValue.reportName);
-          fieldValue.description && !String(componentInstance.report.description || "").trim() && (componentInstance.report.description = fieldValue.description);
+          fieldValue.reportName && !String(ctx.report.name || "").trim() && (ctx.report.name = fieldValue.reportName);
+          fieldValue.description && !String(ctx.report.description || "").trim() && (ctx.report.description = fieldValue.description);
           fieldValue20 = 0;
           Array.isArray(fieldValue.parameters) && fieldValue.parameters.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && entryItem.name) {
               var normalizedText: DynamicValue = String(entryItem.name).trim();
-              /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText) && ((componentInstance.parameters || []).some(function (this: DynamicValue, entryItem?: DynamicValue) {
+              /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText) && ((ctx.parameters || []).some(function (this: DynamicValue, entryItem?: DynamicValue) {
                 return entryItem.name === normalizedText;
-              }) || (componentInstance.parameters.push({
+              }) || (ctx.parameters.push({
                 name: normalizedText,
                 label: entryItem.label || normalizedText,
                 type: entryItem.type || "text",
@@ -228,7 +228,7 @@ export function applyAiReport(this: DynamicValue) {
           Array.isArray(fieldValue.conditionalRules) && fieldValue.conditionalRules.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && entryItem.field) {
               var selectedValue: DynamicValue = entryItem.style && "object" === typeOfValue(entryItem.style) ? entryItem.style : {};
-              componentInstance.conditionRules.push({
+              ctx.conditionRules.push({
                 field: String(entryItem.field),
                 operator: entryItem.operator || "eq",
                 value: void 0 === entryItem.value || null === entryItem.value ? "" : String(entryItem.value),
@@ -246,9 +246,9 @@ export function applyAiReport(this: DynamicValue) {
             }
           });
           fieldValue22 = 0;
-          Array.isArray(fieldValue.charts) && "function" == typeof componentInstance.editor.insertChart && (fieldValue.charts.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+          Array.isArray(fieldValue.charts) && "function" == typeof ctx.editor.insertChart && (fieldValue.charts.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
             if (entryItem && "object" === typeOfValue(entryItem)) try {
-              componentInstance.editor.insertChart({
+              ctx.editor.insertChart({
                 type: entryItem.type || "line",
                 title: entryItem.title || "",
                 categoryField: entryItem.categoryField || "recordTime",
@@ -256,24 +256,24 @@ export function applyAiReport(this: DynamicValue) {
               });
               fieldValue22++;
             } catch (fieldValueTarget) {}
-          }), fieldValue22 && "function" == typeof componentInstance.editor.getCharts && (componentInstance.charts = componentInstance.editor.getCharts()));
+          }), fieldValue22 && "function" == typeof ctx.editor.getCharts && (ctx.charts = ctx.editor.getCharts()));
           fieldValue23 = false;
-          fieldValue.datasetOptions && "object" === typeOfValue(fieldValue.datasetOptions) && (fieldValue24 = ["day", "week", "month", "quarter", "year", "shift", "custom"], fieldValue25 = ["none", "device", "data", "hour", "day"], fieldValue26 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], fieldValue27 = new Set((componentInstance.numericFields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
+          fieldValue.datasetOptions && "object" === typeOfValue(fieldValue.datasetOptions) && (fieldValue24 = ["day", "week", "month", "quarter", "year", "shift", "custom"], fieldValue25 = ["none", "device", "data", "hour", "day"], fieldValue26 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], fieldValue27 = new Set((ctx.numericFields || []).map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return entryItem.name;
-          })), fieldValue28 = {}, fieldValue.datasetOptions.periodType && -1 !== fieldValue24.indexOf(fieldValue.datasetOptions.periodType) && (fieldValue28.periodType = fieldValue.datasetOptions.periodType, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.periodOffset && null !== fieldValue.datasetOptions.periodOffset && (fieldValue29 = Number(fieldValue.datasetOptions.periodOffset), Number.isFinite(fieldValue29) && (fieldValue28.periodOffset = fieldValue29, fieldValue23 = true)), fieldValue.datasetOptions.groupBy && -1 !== fieldValue25.indexOf(fieldValue.datasetOptions.groupBy) && (fieldValue28.groupBy = fieldValue.datasetOptions.groupBy, fieldValue23 = true), fieldValue.datasetOptions.aggregate && -1 !== fieldValue26.indexOf(fieldValue.datasetOptions.aggregate) && (fieldValue28.aggregate = fieldValue.datasetOptions.aggregate, fieldValue23 = true), fieldValue.datasetOptions.aggregateField && "string" == typeof fieldValue.datasetOptions.aggregateField && fieldValue27.has(fieldValue.datasetOptions.aggregateField) && (fieldValue28.aggregateField = fieldValue.datasetOptions.aggregateField, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.limit && null !== fieldValue.datasetOptions.limit && (fieldValue30 = Number(fieldValue.datasetOptions.limit), Number.isFinite(fieldValue30) && fieldValue30 >= 1 && fieldValue30 <= 1000 && (fieldValue28.limit = fieldValue30, fieldValue23 = true)), void 0 !== fieldValue.datasetOptions.sampleIntervalSeconds && null !== fieldValue.datasetOptions.sampleIntervalSeconds && (fieldValue31 = Number(fieldValue.datasetOptions.sampleIntervalSeconds), Number.isFinite(fieldValue31) && fieldValue31 >= 0 && fieldValue31 <= 86400 && (fieldValue28.sampleIntervalSeconds = fieldValue31, fieldValue23 = true)), Object.keys(fieldValue28).length && (componentInstance.datasetOptions = Object.assign({}, componentInstance.datasetOptions, fieldValue28)));
-          fieldValue.printOptions && "object" === typeOfValue(fieldValue.printOptions) && (fieldValue32 = ["A2", "A3", "A4", "A5", "A6", "Letter"], fieldValue33 = ["portrait", "landscape"], fieldValue34 = {}, fieldValue.printOptions.paperSize && -1 !== fieldValue32.indexOf(fieldValue.printOptions.paperSize) && (fieldValue34.paperSize = fieldValue.printOptions.paperSize), fieldValue.printOptions.orientation && -1 !== fieldValue33.indexOf(fieldValue.printOptions.orientation) && (fieldValue34.orientation = fieldValue.printOptions.orientation), "boolean" == typeof fieldValue.printOptions.repeatHeader && (fieldValue34.repeatHeader = fieldValue.printOptions.repeatHeader), void 0 !== fieldValue.printOptions.rowsPerPage && null !== fieldValue.printOptions.rowsPerPage && (fieldValueSource = Number(fieldValue.printOptions.rowsPerPage), Number.isFinite(fieldValueSource) && fieldValueSource >= 0 && fieldValueSource <= 10000 && (fieldValue34.rowsPerPage = fieldValueSource)), "string" == typeof fieldValue.printOptions.headerText && (fieldValue34.headerText = fieldValue.printOptions.headerText), "string" == typeof fieldValue.printOptions.footerText && (fieldValue34.footerText = fieldValue.printOptions.footerText), Object.keys(fieldValue34).length && (componentInstance.printOptions = Object.assign({}, componentInstance.printOptions, fieldValue34)));
-          fieldValue23 && "function" == typeof componentInstance.loadPreviewRows && __nextTick(function (this: DynamicValue) {
+          })), fieldValue28 = {}, fieldValue.datasetOptions.periodType && -1 !== fieldValue24.indexOf(fieldValue.datasetOptions.periodType) && (fieldValue28.periodType = fieldValue.datasetOptions.periodType, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.periodOffset && null !== fieldValue.datasetOptions.periodOffset && (fieldValue29 = Number(fieldValue.datasetOptions.periodOffset), Number.isFinite(fieldValue29) && (fieldValue28.periodOffset = fieldValue29, fieldValue23 = true)), fieldValue.datasetOptions.groupBy && -1 !== fieldValue25.indexOf(fieldValue.datasetOptions.groupBy) && (fieldValue28.groupBy = fieldValue.datasetOptions.groupBy, fieldValue23 = true), fieldValue.datasetOptions.aggregate && -1 !== fieldValue26.indexOf(fieldValue.datasetOptions.aggregate) && (fieldValue28.aggregate = fieldValue.datasetOptions.aggregate, fieldValue23 = true), fieldValue.datasetOptions.aggregateField && "string" == typeof fieldValue.datasetOptions.aggregateField && fieldValue27.has(fieldValue.datasetOptions.aggregateField) && (fieldValue28.aggregateField = fieldValue.datasetOptions.aggregateField, fieldValue23 = true), void 0 !== fieldValue.datasetOptions.limit && null !== fieldValue.datasetOptions.limit && (fieldValue30 = Number(fieldValue.datasetOptions.limit), Number.isFinite(fieldValue30) && fieldValue30 >= 1 && fieldValue30 <= 1000 && (fieldValue28.limit = fieldValue30, fieldValue23 = true)), void 0 !== fieldValue.datasetOptions.sampleIntervalSeconds && null !== fieldValue.datasetOptions.sampleIntervalSeconds && (fieldValue31 = Number(fieldValue.datasetOptions.sampleIntervalSeconds), Number.isFinite(fieldValue31) && fieldValue31 >= 0 && fieldValue31 <= 86400 && (fieldValue28.sampleIntervalSeconds = fieldValue31, fieldValue23 = true)), Object.keys(fieldValue28).length && (ctx.datasetOptions = Object.assign({}, ctx.datasetOptions, fieldValue28)));
+          fieldValue.printOptions && "object" === typeOfValue(fieldValue.printOptions) && (fieldValue32 = ["A2", "A3", "A4", "A5", "A6", "Letter"], fieldValue33 = ["portrait", "landscape"], fieldValue34 = {}, fieldValue.printOptions.paperSize && -1 !== fieldValue32.indexOf(fieldValue.printOptions.paperSize) && (fieldValue34.paperSize = fieldValue.printOptions.paperSize), fieldValue.printOptions.orientation && -1 !== fieldValue33.indexOf(fieldValue.printOptions.orientation) && (fieldValue34.orientation = fieldValue.printOptions.orientation), "boolean" == typeof fieldValue.printOptions.repeatHeader && (fieldValue34.repeatHeader = fieldValue.printOptions.repeatHeader), void 0 !== fieldValue.printOptions.rowsPerPage && null !== fieldValue.printOptions.rowsPerPage && (fieldValueSource = Number(fieldValue.printOptions.rowsPerPage), Number.isFinite(fieldValueSource) && fieldValueSource >= 0 && fieldValueSource <= 10000 && (fieldValue34.rowsPerPage = fieldValueSource)), "string" == typeof fieldValue.printOptions.headerText && (fieldValue34.headerText = fieldValue.printOptions.headerText), "string" == typeof fieldValue.printOptions.footerText && (fieldValue34.footerText = fieldValue.printOptions.footerText), Object.keys(fieldValue34).length && (ctx.printOptions = Object.assign({}, ctx.printOptions, fieldValue34)));
+          fieldValue23 && "function" == typeof ctx.loadPreviewRows && nextTick(function (this: DynamicValue) {
             try {
-              componentInstance.loadPreviewRows();
+              ctx.loadPreviewRows();
             } catch (fieldValue) {}
           });
-          componentInstance.aiApplied = componentInstance.$t("customReport.designerAiApplied", {
+          ctx.aiApplied = ctx.$t("customReport.designerAiApplied", {
             cells: fieldValue15,
             charts: fieldValue22,
             params: fieldValue20,
             rules: fieldValue21
           });
-          __message.success(componentInstance.aiApplied);
+          message.success(ctx.aiApplied);
         case 69:
         case "end":
           return loopCursor.stop();

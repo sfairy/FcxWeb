@@ -30,48 +30,48 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as ethernetIpApi from "@/api/services/EthernetIpApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "EthernetIPModelDetail" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const current = __ref(undefined);
-const loading = __ref(undefined);
-const submitting = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const current = ref(undefined);
+const loading = ref(undefined);
+const submitting = ref(undefined);
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, fieldValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, componentInstance.current = null, prevValue.prev = 2, prevValue.next = 5, ethernetIpApi.getEthernetIPModelList({
-            uuid: componentInstance.$route.params.uid
+          return state.loading = true, state.current = null, prevValue.prev = 2, prevValue.next = 5, ethernetIpApi.getEthernetIPModelList({
+            uuid: state.$route.params.uid
           });
         case 5:
           localValue = prevValue.sent;
-          fieldValue = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list);
-          componentInstance.current = fieldValue ? localValue.data.list[0] : null;
-          fieldValue || __message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("ethernetip.loadFailed"));
-          componentInstance.current && __nextTick(function () {
-            return componentInstance.form.setFieldsValue({
-              name: componentInstance.current.name,
-              dec: componentInstance.current.dec
+          fieldValue = localValue.data && isSuccessCode(localValue.data.code) && Array.isArray(localValue.data.list);
+          state.current = fieldValue ? localValue.data.list[0] : null;
+          fieldValue || message.error(localValue.data && localValue.data.msg ? localValue.data.msg : state.$t("ethernetip.loadFailed"));
+          state.current && nextTick(function () {
+            return state.form.setFieldsValue({
+              name: state.current.name,
+              dec: state.current.dec
             });
           });
           prevValue.next = 16;
@@ -79,10 +79,10 @@ function load() {
         case 12:
           prevValue.prev = 12;
           prevValue.t0 = prevValue.catch(2);
-          componentInstance.current = null;
-          __message.error(componentInstance.$t("ethernetip.loadFailed"));
+          state.current = null;
+          message.error(state.$t("ethernetip.loadFailed"));
         case 16:
-          return prevValue.prev = 16, componentInstance.loading = false, prevValue.finish(16);
+          return prevValue.prev = 16, state.loading = false, prevValue.finish(16);
         case 19:
         case "end":
           return prevValue.stop();
@@ -91,9 +91,8 @@ function load() {
   }))();
 }
 function submit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  !__state.submitting && __state.current && __state.form.validateFields(function () {
+  !state.submitting && state.current && state.form.validateFields(function () {
     var resolvedValue = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue, recordItem?: DynamicValue) {
       var fieldValue2;
       return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -105,30 +104,30 @@ function submit(event) {
             }
             return loopCursor.abrupt("return");
           case 2:
-            return componentInstance.submitting = true, loopCursor.prev = 3, loopCursor.next = 6, ethernetIpApi.editEthernetIPModel({
-              uuid: componentInstance.$route.params.uid,
+            return state.submitting = true, loopCursor.prev = 3, loopCursor.next = 6, ethernetIpApi.editEthernetIPModel({
+              uuid: state.$route.params.uid,
               data: {
                 name: recordItem.name.trim(),
                 dec: recordItem.dec.trim()
               }
             });
           case 6:
-            if ((fieldValue2 = loopCursor.sent).data && fieldValue2.data.code === 200) {
+            if ((fieldValue2 = loopCursor.sent).data && isSuccessCode(fieldValue2.data.code)) {
               loopCursor.next = 10;
               break;
             }
-            return __message.error(fieldValue2.data && fieldValue2.data.msg ? fieldValue2.data.msg : componentInstance.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
+            return message.error(fieldValue2.data && fieldValue2.data.msg ? fieldValue2.data.msg : state.$t("ethernetip.saveFailed")), loopCursor.abrupt("return");
           case 10:
-            __message.success(componentInstance.$t("ethernetip.saveSuccess"));
-            componentInstance.back();
+            message.success(state.$t("ethernetip.saveSuccess"));
+            state.back();
             loopCursor.next = 17;
             break;
           case 14:
             loopCursor.prev = 14;
             loopCursor.t0 = loopCursor.catch(3);
-            __message.error(componentInstance.$t("ethernetip.saveFailed"));
+            message.error(state.$t("ethernetip.saveFailed"));
           case 17:
-            return loopCursor.prev = 17, componentInstance.submitting = false, loopCursor.finish(17);
+            return loopCursor.prev = 17, state.submitting = false, loopCursor.finish(17);
           case 20:
           case "end":
             return loopCursor.stop();
@@ -136,14 +135,14 @@ function submit(event) {
       }, resolveValue, null, [[3, 14, 17, 20]]);
     }));
     return function (itemValue?: DynamicValue, fieldValue?) {
-      return resolvedValue.apply(__state, arguments as DynamicValue);
+      return resolvedValue.apply(state, arguments as DynamicValue);
     };
   }());
 }
 function back() {
-  __state.$router.push("/DeviceModel/EthernetIPModel");
+  state.$router.push("/DeviceModel/EthernetIPModel");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get current() {return current.value;},
   set current(v: DynamicValue) {current.value = v;},
   get loading() {return loading.value;},
@@ -155,14 +154,14 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   submit: submit,
   back: back
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 current.value = null;
 loading.value = false;
 submitting.value = false;
 (() => {
-  __state.load();
+  state.load();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/EthernetIpModelDetail.css"></style>

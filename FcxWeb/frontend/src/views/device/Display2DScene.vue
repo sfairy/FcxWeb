@@ -74,27 +74,4 @@ function onSceneClick(event: MouseEvent) {
 }
 </script>
 
-<style scoped>
-.d2-scene {
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  flex-shrink: 0;
-}
-
-.d2-scene-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.d2-scene-cell {
-  overflow: hidden;
-}
-
-.d2-scene-cell.interactive {
-  cursor: pointer;
-}
-</style>
+<style src="@/styles/views/device/Display2DScene.css"></style>

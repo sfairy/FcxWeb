@@ -10,13 +10,14 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #CreatedAt="slotScope">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;CreatedAt&quot;) || column.key === &quot;CreatedAt&quot; || column.dataIndex === &quot;CreatedAt&quot; || column.slotName === &quot;CreatedAt&quot;">
               <div>
-                {{formatDate(slotScope)}}</div>
-              </template>
-              <template #action="slotScope, slotData">
+                {{formatDate(text)}}</div>
+                        </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                 <div>
-                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="TokenDel(slotData)">
+                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="TokenDel(record)">
                     <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                     </AppIcon></template>
                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -25,7 +26,9 @@
                       {{ $t('dataModel.delete') }}</a>
                     </a-popconfirm>
                   </div>
-                </template>
+                          </template>
+            </template>
+              
               </a-table>
             </a-spin>
           </a-card>
@@ -33,70 +36,68 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "ApiToken" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const pagination = __ref(undefined);
-const TokenList = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const columns = __ref(undefined);
+const __vuex = createPiniaCompat();
+const pagination = ref(undefined);
+const TokenList = ref(undefined);
+const refIconLoading = ref(undefined);
+const messageShowLoad = ref(undefined);
+const columns = ref(undefined);
 function refresh() {
-__state.refIconLoading = true;
-__state.SystemTokenList();
+state.refIconLoading = true;
+state.SystemTokenList();
 }
 function SystemTokenList() {
-var componentInstance = __state;
-componentInstance.TokenList = [];
-__state.messageShowLoad = true;
+state.TokenList = [];
+state.messageShowLoad = true;
 userAuthApi.getAccessTokenList().then(function (response?: DynamicValue) {
-  response.data.code == 0 && (componentInstance.TokenList = response.data.list);
+  isSuccessCode(response.data.code) && (state.TokenList = response.data.list);
 }).finally(function () {
-  componentInstance.messageShowLoad = false;
-  componentInstance.refIconLoading = false;
+  state.messageShowLoad = false;
+  state.refIconLoading = false;
 });
 }
 function TokenAdd() {
-var componentInstance = __state;
-componentInstance.messageShowLoad = true;
+state.messageShowLoad = true;
 userAuthApi.createAccessToken({}).then(function (fieldValue) {
-  componentInstance.SystemTokenList();
+  state.SystemTokenList();
 }).finally(function () {
-  componentInstance.messageShowLoad = false;
-  componentInstance.refIconLoading = false;
+  state.messageShowLoad = false;
+  state.refIconLoading = false;
 });
 }
 function TokenDel(accessTokenValue) {
-var componentInstance = __state,
-  accesstokenRecord: Record<string, DynamicValue> = {
+  var accesstokenRecord: Record<string, DynamicValue> = {
     accesstoken: accessTokenValue.AccessToken
   };
-componentInstance.messageShowLoad = true;
+state.messageShowLoad = true;
 userAuthApi.delAccessToken(accesstokenRecord).then(function (entryValue?: DynamicValue) {
-  componentInstance.SystemTokenList();
+  state.SystemTokenList();
 }).finally(function () {
-  componentInstance.messageShowLoad = false;
-  componentInstance.refIconLoading = false;
+  state.messageShowLoad = false;
+  state.refIconLoading = false;
 });
 }
 function formatDate(fieldValue) {
 return dateUtils.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() { return pagination.value; },
   set pagination(v: DynamicValue) { pagination.value = v; },
   get TokenList() { return TokenList.value; },
@@ -113,8 +114,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   TokenDel: TokenDel,
   formatDate: formatDate,
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && refsList[key]) { refsList[key].value = value; return true; } return false; } });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = ({
   pageSize: 15,
@@ -154,13 +155,13 @@ columns.value = ([{
     title: "dataModel.modelTableOpt"
   }
 }]);
-__onActivated(function() {
-__state._hasBeenActivated && __state.SystemTokenList();
-__state._hasBeenActivated = true;
+onActivated(function() {
+state._hasBeenActivated && state.SystemTokenList();
+state._hasBeenActivated = true;
 });
 (() => {
-__state.SystemTokenList();
+state.SystemTokenList();
 })();
-defineExpose(__state);
+defineExpose(state);
 </script>
 <style src="@/styles/views/auth/AccessToken.css"></style>

@@ -8,7 +8,7 @@ import * as screenSizeUtils from "@/utils/modules/ScreenSizeUtils";
 import { typeOfValue } from "@/utils/common/collection";
 import { toPair } from "@/utils/common/collection";
 import * as sceneEnvironmentPresets from "@/utils/modules/SceneEnvironmentPresets";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
 var boxRecord: Record<string, DynamicValue> = {
   box: "box",
   sphere: "sphere",
@@ -140,18 +140,18 @@ export function applyParsedScene(this: DynamicValue) {
   } else this.parsedScene = null;
 }
 export function apply2D(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.parsedScene) {
+          if (ctx.parsedScene) {
             loopCursor.next = 3;
             break;
           }
-          return __message.error("生成结果不是有效的 2D 场景 JSON"), loopCursor.abrupt("return");
+          return message.error("生成结果不是有效的 2D 场景 JSON"), loopCursor.abrupt("return");
         case 3:
-          return loopCursor.next = 5, componentInstance.createAndOpen2D(componentInstance.parsedScene);
+          return loopCursor.next = 5, ctx.createAndOpen2D(ctx.parsedScene);
         case 5:
         case "end":
           return loopCursor.stop();
@@ -175,7 +175,7 @@ export function createAndOpen2D(this: DynamicValue, layerValue?: DynamicValue) {
             loopCursor.next = 9;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + fieldValue2.code + "）"), loopCursor.abrupt("return", false);
+          return message.error("创建组态失败：未返回模型ID（code=" + fieldValue2.code + "）"), loopCursor.abrupt("return", false);
         case 9:
           return loopCursor.next = 11, cachedComponentState.fetchDefaultPageId(fieldValueSource);
         case 11:
@@ -198,9 +198,9 @@ export function createAndOpen2D(this: DynamicValue, layerValue?: DynamicValue) {
             }
           });
         case 16:
-          return __message.success("已生成，正在打开编辑器"), cachedComponentState.$router.push("/DisPlayEditor/" + fieldValueSource), loopCursor.abrupt("return", true);
+          return message.success("已生成，正在打开编辑器"), cachedComponentState.$router.push("/DisPlayEditor/" + fieldValueSource), loopCursor.abrupt("return", true);
         case 21:
-          return loopCursor.prev = 21, loopCursor.t0 = loopCursor.catch(0), __message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0)), loopCursor.abrupt("return", false);
+          return loopCursor.prev = 21, loopCursor.t0 = loopCursor.catch(0), message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0)), loopCursor.abrupt("return", false);
         case 25:
         case "end":
           return loopCursor.stop();
@@ -227,15 +227,15 @@ export function export2DJson(this: DynamicValue) {
     document.body.appendChild(createElementValue);
     createElementValue.click();
     document.body.removeChild(createElementValue);
-    __message.success("已导出加密 JSON 文件（SM4 加密，可被 2D 编辑器导入）");
-  } else __message.error("暂无可导出的 2D 场景");
+    message.success("已导出加密 JSON 文件（SM4 加密，可被 2D 编辑器导入）");
+  } else message.error("暂无可导出的 2D 场景");
 }
 export function choiceImportFile(this: DynamicValue) {
   this.$refs.importFileElem.dispatchEvent(new MouseEvent("click"));
 }
 export function import2DJson(this: DynamicValue, event?: DynamicValue) {
-  var componentInstance: DynamicValue = this,
-    selectedValue: DynamicValue = event.target.files && event.target.files[0];
+  const ctx: DynamicValue = this;
+    var selectedValue: DynamicValue = event.target.files && event.target.files[0];
   if (selectedValue) {
     var fileReaderInstance: DynamicValue = new FileReader();
     fileReaderInstance.onload = function (this: DynamicValue, eventInfo?: DynamicValue) {
@@ -247,13 +247,13 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
             layer: parsedData.GraphElements || {},
             components: selectedValue
           });
-        componentInstance.kind = "2d";
-        componentInstance.parsedScene = normalizeSceneValue;
-        componentInstance.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
-        componentInstance.errorMsg = "";
-        __message.success("已解密并载入 2D 场景，可导出或新建组态");
+        ctx.kind = "2d";
+        ctx.parsedScene = normalizeSceneValue;
+        ctx.rawResult = JSON.stringify(normalizeSceneValue, null, 2);
+        ctx.errorMsg = "";
+        message.success("已解密并载入 2D 场景，可导出或新建组态");
       } catch (fieldValueTarget: any) {
-        __message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
+        message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
       }
     };
     fileReaderInstance.readAsText(selectedValue);
@@ -261,32 +261,32 @@ export function import2DJson(this: DynamicValue, event?: DynamicValue) {
   }
 }
 export function apply3D(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValueEntry: DynamicValue, fieldValueRecord: DynamicValue, fieldValueValue: DynamicValue, fieldValueResult: DynamicValue, fieldValueItem: DynamicValue, fieldValue2: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if ((fieldValue = componentInstance.parseScene(componentInstance.rawResult)) && fieldValue.scene) {
+          if ((fieldValue = ctx.parseScene(ctx.rawResult)) && fieldValue.scene) {
             loopCursor.next = 4;
             break;
           }
-          return __message.error("生成结果不是有效的 3D 场景 JSON"), loopCursor.abrupt("return");
+          return message.error("生成结果不是有效的 3D 场景 JSON"), loopCursor.abrupt("return");
         case 4:
-          if (!(fieldValueEntry = componentInstance.validate3DScene(fieldValue))) {
+          if (!(fieldValueEntry = ctx.validate3DScene(fieldValue))) {
             loopCursor.next = 8;
             break;
           }
-          return __message.error(fieldValueEntry), loopCursor.abrupt("return");
+          return message.error(fieldValueEntry), loopCursor.abrupt("return");
         case 8:
           if ((fieldValueRecord = resolveValue2(fieldValue)) && fieldValueRecord.objects.length) {
             loopCursor.next = 12;
             break;
           }
-          return __message.error("未解析到任何 3D 对象"), loopCursor.abrupt("return");
+          return message.error("未解析到任何 3D 对象"), loopCursor.abrupt("return");
         case 12:
           return loopCursor.prev = 12, loopCursor.next = 15, displayModelApi.displayModelAdd({
-            name: componentInstance.prompt.slice(0, 30),
+            name: ctx.prompt.slice(0, 30),
             DisplayType: 2
           });
         case 15:
@@ -294,9 +294,9 @@ export function apply3D(this: DynamicValue) {
             loopCursor.next = 21;
             break;
           }
-          return __message.error("创建组态失败：未返回模型ID（code=" + fieldValueResult.code + "）"), loopCursor.abrupt("return");
+          return message.error("创建组态失败：未返回模型ID（code=" + fieldValueResult.code + "）"), loopCursor.abrupt("return");
         case 21:
-          return loopCursor.next = 23, componentInstance.fetchDefaultPageId(fieldValueItem);
+          return loopCursor.next = 23, ctx.fetchDefaultPageId(fieldValueItem);
         case 23:
           if (fieldValue2 = loopCursor.sent) {
             loopCursor.next = 26;
@@ -315,14 +315,14 @@ export function apply3D(this: DynamicValue) {
             }
           });
         case 28:
-          __message.success("已生成，正在打开 3D 编辑器");
-          componentInstance.$router.push("/DisPlay3DEditor/" + fieldValueItem);
+          message.success("已生成，正在打开 3D 编辑器");
+          ctx.$router.push("/DisPlay3DEditor/" + fieldValueItem);
           loopCursor.next = 35;
           break;
         case 32:
           loopCursor.prev = 32;
           loopCursor.t0 = loopCursor.catch(12);
-          __message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0));
+          message.error("应用失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0));
         case 35:
         case "end":
           return loopCursor.stop();
@@ -356,5 +356,5 @@ export function goWorkbench(this: DynamicValue) {
       script: this.rawResult,
       prompt: this.prompt
     }
-  }) : __message.error("没有可运行的脚本内容");
+  }) : message.error("没有可运行的脚本内容");
 }

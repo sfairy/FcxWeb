@@ -116,45 +116,45 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as snmpApi from "@/api/services/SnmpApi";
 import * as modbusApi from "@/api/services/ModbusApi";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "ModbusModelImport" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const error = __ref(undefined);
-const COMList = __ref(undefined);
-const configurationModel = __ref(undefined);
-const displayPageList = __ref(undefined);
-const BaudList = __ref(undefined);
-const SerialDataBitList = __ref(undefined);
-const SerialStopBitList = __ref(undefined);
-const SerialFlowList = __ref(undefined);
-const ModbusSerialMode = __ref(undefined);
-const ModbusTCPMode = __ref(undefined);
-const SerialVerifyList = __ref(undefined);
-const modbusConnectType = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const desc = __computed(function () {
-  return __state.$t("pageDesc");
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const error = ref(undefined);
+const COMList = ref(undefined);
+const configurationModel = ref(undefined);
+const displayPageList = ref(undefined);
+const BaudList = ref(undefined);
+const SerialDataBitList = ref(undefined);
+const SerialStopBitList = ref(undefined);
+const SerialFlowList = ref(undefined);
+const ModbusSerialMode = ref(undefined);
+const ModbusTCPMode = ref(undefined);
+const SerialVerifyList = ref(undefined);
+const modbusConnectType = ref(undefined);
+const messageShowLoad = ref(undefined);
+const desc = computed(function () {
+  return state.$t("pageDesc");
 });
 function getConfigurationModel() {
-  __state.configurationModel = [];
-  var componentInstance = __state;
+  state.configurationModel = [];
   displayModelApi.displayModelList({
     DisplayType: 1
   }).then(function (response?: DynamicValue) {
@@ -164,7 +164,7 @@ function getConfigurationModel() {
         resultRecord.name = response.data.list[numericValue].name;
         resultRecord.description = response.data.list[numericValue].description;
         resultRecord.uuid = response.data.list[numericValue].displayUid;
-        componentInstance.configurationModel.push(resultRecord);
+        state.configurationModel.push(resultRecord);
         resultRecord = {};
       }
     }
@@ -173,10 +173,9 @@ function getConfigurationModel() {
 function GetDisplayPage(itemValue) {
   var muidRecord: Record<string, DynamicValue> = {
       muid: itemValue
-    },
-    componentInstance = __state;
+    };
   displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
-    if (componentInstance.displayPageList = [], response.data.code == 0) {
+    if (state.displayPageList = [], isSuccessCode(response.data.code)) {
       var layerValue = response.data.layer;
       if (!Array.isArray(layerValue)) layerValue = [];
       if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
@@ -185,30 +184,34 @@ function GetDisplayPage(itemValue) {
         resultRecord.value = layerValue[numericValue].PageId;
         resultRecord.pageType = layerValue[numericValue].PageType;
         resultRecord.pageModelUuid = layerValue[numericValue].modelId;
-        componentInstance.displayPageList.push(resultRecord);
+        state.displayPageList.push(resultRecord);
       }
     }
   });
 }
 function getCommList() {
-  var componentInstance = __state;
   modbusApi.comlist().then(function (response) {
-    componentInstance.COMList = response.data;
-    componentInstance.getSingleModelDetail();
+    state.COMList = response.data;
+    state.getSingleModelDetail();
   });
 }
 function getSingleModelDetail() {
-  var componentInstance = __state,
-    uuidRecord: Record<string, DynamicValue> = {
-      uuid: __state.$route.params.uid
+    var uuidRecord: Record<string, DynamicValue> = {
+      uuid: state.$route.params.uid
     };
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   snmpApi.snmpmodelget(uuidRecord).then(function (response) {
-    componentInstance.GetDisplayPage(response.data.data.configUid);
-    componentInstance.messageShowLoad = false;
-    componentInstance.modbusConnectType = response.data.data.CJT188ConnectType;
+    if (!response || !response.data || !isSuccessCode(response.data.code) || !response.data.data) {
+      state.messageShowLoad = false;
+      state.isCharge = false;
+      message.error(state.$t("loginPage.serverError"), 3);
+      return;
+    }
+    state.GetDisplayPage(response.data.data.configUid);
+    state.messageShowLoad = false;
+    state.modbusConnectType = response.data.data.CJT188ConnectType;
     setTimeout(function () {
-      componentInstance.form.setFieldsValue({
+      state.form.setFieldsValue({
         name: response.data.data.name,
         dec: response.data.data.dec,
         timeout: String(response.data.data.CJT188Timeout == null ? "" : response.data.data.CJT188Timeout),
@@ -217,7 +220,7 @@ function getSingleModelDetail() {
         configurationPageUUID: response.data.data.PageUUID,
         modbusConnectType: response.data.data.CJT188ConnectType
       });
-      "Serial" == componentInstance.modbusConnectType ? componentInstance.form.setFieldsValue({
+      "Serial" == state.modbusConnectType ? state.form.setFieldsValue({
         ModbusType: response.data.data.CJT188ConnectMode,
         SerialPort: response.data.data.CJT188ConnectCOMName,
         SerialPortBaud: String(response.data.data.CJT188SerialBaud == null ? "" : response.data.data.CJT188SerialBaud),
@@ -225,7 +228,7 @@ function getSingleModelDetail() {
         SerialPortVerifyBit: response.data.data.CJT188SerialParity,
         SerialPortStopBit: response.data.data.CJT188SerialStopBits,
         SerialPortFlow: response.data.data.CJT188SerialFlow
-      }) : componentInstance.form.setFieldsValue({
+      }) : state.form.setFieldsValue({
         IpAddress: response.data.data.CJT188TCPClientIpaddress,
         Port: String(response.data.data.port == null ? "" : response.data.data.port),
         ModbusType: response.data.data.CJT188ConnectMode
@@ -234,52 +237,50 @@ function getSingleModelDetail() {
   });
 }
 function onSubmit(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  var componentInstance2 = __state;
-  __state.form.validateFields(function (fieldValue) {
+  state.form.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.messageShowLoad = true;
+      state.messageShowLoad = true;
       var uuidRecord = {
-        uuid: componentInstance.$route.params.uid,
+        uuid: state.$route.params.uid,
         data: {
-          name: componentInstance.form.getFieldValue("name"),
-          dec: componentInstance.form.getFieldValue("dec"),
+          name: state.form.getFieldValue("name"),
+          dec: state.form.getFieldValue("dec"),
           type: 490,
           gatherNumber: 0,
-          port: parseInt(componentInstance.form.getFieldValue("Port")),
-          CJT188Timeout: parseInt(componentInstance.form.getFieldValue("timeout")),
-          CJT188DataFormat: componentInstance.form.getFieldValue("DataFormat"),
-          configUid: componentInstance.form.getFieldValue("configurationModel"),
-          PageUUID: componentInstance.form.getFieldValue("configurationPageUUID"),
-          CJT188TCPClientIpaddress: componentInstance.form.getFieldValue("IpAddress"),
-          CJT188ConnectType: componentInstance.form.getFieldValue("modbusConnectType"),
-          CJT188ConnectMode: componentInstance.form.getFieldValue("ModbusType"),
-          CJT188ConnectCOMName: componentInstance.form.getFieldValue("SerialPort"),
-          CJT188SerialBaud: parseInt(componentInstance.form.getFieldValue("SerialPortBaud")),
-          CJT188SerialBits: parseInt(componentInstance.form.getFieldValue("SerialPortDataBit")),
-          CJT188SerialParity: componentInstance.form.getFieldValue("SerialPortVerifyBit"),
-          CJT188SerialStopBits: componentInstance.form.getFieldValue("SerialPortStopBit"),
-          CJT188SerialFlow: componentInstance.form.getFieldValue("SerialPortFlow")
+          port: parseInt(state.form.getFieldValue("Port")),
+          CJT188Timeout: parseInt(state.form.getFieldValue("timeout")),
+          CJT188DataFormat: state.form.getFieldValue("DataFormat"),
+          configUid: state.form.getFieldValue("configurationModel"),
+          PageUUID: state.form.getFieldValue("configurationPageUUID"),
+          CJT188TCPClientIpaddress: state.form.getFieldValue("IpAddress"),
+          CJT188ConnectType: state.form.getFieldValue("modbusConnectType"),
+          CJT188ConnectMode: state.form.getFieldValue("ModbusType"),
+          CJT188ConnectCOMName: state.form.getFieldValue("SerialPort"),
+          CJT188SerialBaud: parseInt(state.form.getFieldValue("SerialPortBaud")),
+          CJT188SerialBits: parseInt(state.form.getFieldValue("SerialPortDataBit")),
+          CJT188SerialParity: state.form.getFieldValue("SerialPortVerifyBit"),
+          CJT188SerialStopBits: state.form.getFieldValue("SerialPortStopBit"),
+          CJT188SerialFlow: state.form.getFieldValue("SerialPortFlow")
         }
       };
       modbusApi.modbusModelEdit(uuidRecord).then(function (response) {
-        componentInstance2.messageShowLoad = false;
-        response.data.code == 200 ? __message.success(componentInstance2.$t("dataModel.editSuccess"), 3) : __message.error(componentInstance2.$t("dataModel.editFailed"), 3);
+        state.messageShowLoad = false;
+        isSuccessCode(response.data.code) ? message.success(state.$t("dataModel.editSuccess"), 3) : message.error(state.$t("dataModel.editFailed"), 3);
       }).catch(function () {
-        componentInstance2.messageShowLoad = false;
-        __message.error(componentInstance2.$t("loginPage.serverError"), 3);
+        state.messageShowLoad = false;
+        message.error(state.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
 function onBlackCLK() {
-  __state.$router.push("/DeviceModel/CJT188Model");
+  state.$router.push("/DeviceModel/CJT188Model");
 }
 function handleSelectChange(fieldValue) {
-  __state.modbusConnectType = fieldValue;
+  state.modbusConnectType = fieldValue;
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get error() {return error.value;},
   set error(v: DynamicValue) {error.value = v;},
   get COMList() {return COMList.value;},
@@ -316,8 +317,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   onBlackCLK: onBlackCLK,
   handleSelectChange: handleSelectChange
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 error.value = "";
 COMList.value = [];
@@ -332,12 +333,12 @@ ModbusTCPMode.value = ["RTU", "ASCII", "TCP/IP"];
 SerialVerifyList.value = ["None", "Even", "Odd"];
 modbusConnectType.value = "Serial";
 messageShowLoad.value = false;
-__onMounted(function () {
-  __state.getConfigurationModel();
-  __state.getCommList();
+onMounted(function () {
+  state.getConfigurationModel();
+  state.getCommList();
 });
-__onActivated(function () {
-  __state.getCommList();
+onActivated(function () {
+  state.getCommList();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/Cjt188ModelDetail.css"></style>

@@ -1,4 +1,81 @@
-/* 页面样式：frontend/src/views/auth/SystemAuth.vue（从 SFC 内联 \3c style> 分离） */
-.view-about-system .ant-form-item {
-  margin-bottom: 2px;
+.view-system-auth {
+  padding: 16px;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.auth-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-header-info h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.auth-header-info p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.auth-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.auth-label {
+  flex: 0 0 96px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.auth-value {
+  flex: 1;
+  min-width: 0;
+  color: #1f2937;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.auth-value.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.5px;
+}
+
+.upload-tip {
+  margin: 0 0 12px;
+  color: #6b7280;
+}
+
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-link {
+  color: #1677ff;
+  margin-left: auto;
 }

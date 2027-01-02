@@ -196,8 +196,42 @@ httpClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   return config;
 });
 
+/**
+ * 兼容旧页面与新版网关的分页响应结构：
+ * 新版网关常把列表放在 data: { list/items/rows } 中，旧页面直接读取 payload.list/total。
+ * 保留 data 原始结构，同时在顶层补齐同名字段，避免列表页出现空表或 records.forEach 错误。
+ */
+function normalizeResponsePayload(response?: DynamicValue): DynamicValue {
+  const payload = response && response.data;
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return response;
+  const data = payload.data;
+  if (Array.isArray(data)) {
+    if (payload.list === undefined) payload.list = data;
+    if (payload.items === undefined) payload.items = data;
+    if (payload.rows === undefined) payload.rows = data;
+  } else if (data && typeof data === "object") {
+    const nested = data as Record<string, unknown>;
+    const list = Array.isArray(nested.list)
+      ? nested.list
+      : Array.isArray(nested.items)
+        ? nested.items
+        : Array.isArray(nested.rows)
+          ? nested.rows
+          : undefined;
+    if (list) {
+      if (payload.list === undefined) payload.list = list;
+      if (payload.items === undefined) payload.items = list;
+      if (payload.rows === undefined) payload.rows = list;
+    }
+    if (payload.total === undefined && nested.total !== undefined) payload.total = nested.total;
+    if (payload.page === undefined && nested.page !== undefined) payload.page = nested.page;
+    if (payload.page_size === undefined && nested.page_size !== undefined) payload.page_size = nested.page_size;
+  }
+  return response;
+}
+
 httpClient.interceptors.response.use(
-  (response?: DynamicValue) => response,
+  (response?: DynamicValue) => normalizeResponsePayload(response),
   (error: AxiosError<{ msg?: string; message?: string; code?: number; isLicense?: boolean }>) => {
     const status: DynamicValue = error.response?.status;
     if (status === 401 || status === 403) {

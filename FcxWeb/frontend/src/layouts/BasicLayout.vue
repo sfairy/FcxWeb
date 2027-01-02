@@ -1,20 +1,21 @@
 <template>
-  <a-layout class="fcxweb-layout" :class="{ 'fcxweb-layout-collapsed': collapsed, 'fcxweb-color-weak': uiConfig.theme.colorWeak }">
-    <Sidebar v-model:open-keys="openKeys" :collapsed="collapsed" />
-    <a-layout class="fcxweb-main" :class="{ 'fcxweb-main--collapsed': collapsed }">
-      <HeaderBar
-        :collapsed="collapsed"
-        @toggle="collapsed = !collapsed"
-        @open-setting="settingOpen = true"
-      />
-      <a-layout-content class="fcxweb-content">
+  <a-layout class="admin-layout beauty-scroll" :class="{ 'is-mobile': setting.isMobile, 'week-mode': uiConfig.theme.colorWeak }">
+    <Sidebar :collapsed="collapsed" :open-keys="openKeys" @update:open-keys="(keys) => (openKeys = keys)" @toggle="toggleCollapse" />
+    <div class="virtual-side" :style="{ width: sideWidth }"></div>
+    <a-layout class="admin-layout-main beauty-scroll">
+      <HeaderBar :collapsed="collapsed" @toggle="toggleCollapse" @open-setting="settingOpen = true" />
+      <header v-if="setting.fixedHeader" class="ant-layout-header virtual-header multi-page"></header>
+      <PageHeader v-if="showPageHeader" />
+      <a-layout-content class="admin-layout-content" :style="contentStyle">
         <router-view v-slot="{ Component }">
           <transition :name="transitionName" mode="out-in">
-            <component :is="Component" :key="route.path" />
+            <component :is="Component" :key="route.fullPath" />
           </transition>
         </router-view>
-        <FooterBar />
       </a-layout-content>
+      <a-layout-footer class="admin-layout-footer">
+        <FooterBar />
+      </a-layout-footer>
     </a-layout>
     <SettingDrawer
       v-model:open="settingOpen"
@@ -28,33 +29,40 @@
       @reset="resetConfig"
     />
     <AssistantWidget />
+    <div v-if="setting.isMobile && !collapsed" class="mask open" @click="collapsed = true"></div>
   </a-layout>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import { useUserStore } from "@/stores/user";
 import { usePermissionStore } from "@/stores/permission";
-import { useRoute } from "vue-router";
+import { useSettingStore } from "@/stores/setting";
 import Sidebar from "@/layouts/components/Sidebar.vue";
 import HeaderBar from "@/layouts/components/HeaderBar.vue";
+import PageHeader from "@/layouts/components/PageHeader.vue";
 import SettingDrawer from "@/layouts/components/SettingDrawer.vue";
 import AssistantWidget from "@/layouts/components/AssistantWidget.vue";
 import FooterBar from "@/layouts/components/FooterBar.vue";
-import type { DynamicRecord } from "@/types/dynamic";
+import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
 
 defineOptions({ name: "BasicLayout" });
 
 const route = useRoute();
 const user = useUserStore();
 const permission = usePermissionStore();
+const setting = useSettingStore();
 const collapsed = ref(false);
 const openKeys = ref<string[]>([]);
 const settingOpen = ref(false);
 
+const SIDER_WIDTH = 256;
+const SIDER_COLLAPSED_WIDTH = 80;
+
 const CONFIG_KEY = "fcxweb-ui-config";
 const defaultConfig = (): { theme: DynamicRecord; animation: string; direction: string } => ({
-  theme: { color: "#1890ff", colorWeak: false },
+  theme: { color: "#13c2c2", colorWeak: false },
   animation: "fade",
   direction: "ltr"
 });
@@ -77,19 +85,40 @@ function loadConfig() {
 
 const uiConfig = reactive(loadConfig());
 
+const sideWidth = computed(() => `${collapsed.value ? SIDER_COLLAPSED_WIDTH : SIDER_WIDTH}px`);
+
 const transitionName = computed(() => {
-  if (uiConfig.animation === "disabled") return "none";
-  if (uiConfig.animation === "zoom") return "fcxweb-zoom";
+  if (!setting.animate) return "page-none";
+  if (uiConfig.animation === "disabled") return "page-none";
+  if (uiConfig.animation === "zoom") return "page-zoom";
   if (uiConfig.animation === "slide-left" || uiConfig.animation === "slide-right") {
-    return uiConfig.direction === "rtl" ? "fcxweb-slide-right" : "fcxweb-slide-left";
+    return uiConfig.direction === "rtl" ? "page-slide-right" : "page-slide-left";
   }
-  return "fcxweb-fade";
+  return "page-fade";
 });
+
+const showPageHeader = computed(() => {
+  const name = String((route.meta && route.meta.name) || "");
+  if (["404", "500", "403", "Exp500"].includes(name)) return false;
+  if (route.path === "/404" || route.path === "/403" || route.path === "/500") return false;
+  return Boolean(setting.showPageTitle);
+});
+
+const contentStyle = computed(() => {
+  const min = Number(setting.pageMinHeight || 0);
+  return min > 0 ? { minHeight: `${min}px` } : undefined;
+});
+
+function toggleCollapse() {
+  collapsed.value = !collapsed.value;
+}
 
 function applyConfig() {
   if (typeof document === "undefined") return;
-  document.documentElement.style.setProperty("--fcxweb-primary", String(uiConfig.theme.color || "#1890ff"));
-  document.documentElement.classList.toggle("fcxweb-color-weak", Boolean(uiConfig.theme.colorWeak));
+  const color = String(uiConfig.theme.color || "#13c2c2");
+  document.documentElement.style.setProperty("--fcxweb-primary", color);
+  document.documentElement.style.setProperty("--antd-wave-shadow-color", color);
+  document.documentElement.classList.toggle("week-mode", Boolean(uiConfig.theme.colorWeak));
 }
 
 function onUpdateTheme(patch: DynamicRecord) {
@@ -115,85 +144,128 @@ function resetConfig() {
   applyConfig();
 }
 
-watch(() => uiConfig.theme, applyConfig, { deep: true });
+function syncViewport() {
+  if (typeof window === "undefined") return;
+  const width = window.innerWidth || 1280;
+  setting.isMobile = width < 768;
+  if (!setting.isMobile) collapsed.value = false;
+}
+
+watch(
+  () => uiConfig.theme,
+  () => {
+    applyConfig();
+    setting.setTheme({ color: String(uiConfig.theme.color || "#13c2c2") });
+  },
+  { deep: true }
+);
+
+watch(
+  () => route.path,
+  () => {
+    if (setting.isMobile) collapsed.value = true;
+  }
+);
+
 onMounted(() => {
   applyConfig();
+  syncViewport();
+  window.addEventListener("resize", syncViewport);
   if (!permission.loaded) {
     permission.loadMenus(user.info && (user.info as Record<string, unknown>).Menu);
   }
 });
+
+onBeforeUnmount(() => {
+  if (typeof window !== "undefined") window.removeEventListener("resize", syncViewport);
+});
 </script>
 
 <style lang="scss">
-.fcxweb-layout {
+.admin-layout {
   min-height: 100vh;
   background: #f5f7fa;
 
-  .fcxweb-main {
-    margin-left: 256px;
-    padding-top: 50px;
+  .admin-layout-main {
     min-height: 100vh;
-    transition: margin-left 0.2s;
     background: #f5f7fa;
+    overflow-x: hidden;
   }
 
-  .fcxweb-main--collapsed {
-    margin-left: 80px;
+  .admin-layout-footer {
+    padding: 0;
+    background: transparent;
   }
 
-  .fcxweb-content {
-    margin: 59px 0 12px;
-    padding: 12px;
-    background: #fff;
-    border-radius: 2px;
-    overflow: auto;
-    min-height: calc(100vh - 109px);
+  .admin-layout-content {
+    padding: 14px 12px 0;
+    background: #f5f7fa;
+    flex: 1;
+  }
+
+  .virtual-side {
+    flex: 0 0 auto;
+    transition: width 0.2s;
+  }
+
+  .virtual-header {
+    opacity: 0;
   }
 }
 
-.fcxweb-color-weak {
-  filter: grayscale(0.8);
+.admin-layout .is-mobile {
+  .side-menu.fixed-side {
+    z-index: 1000;
+  }
 }
 
-.fcxweb-fade-enter-active,
-.fcxweb-fade-leave-active {
+.mask.open {
+  display: block;
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
   transition: opacity 0.2s;
 }
-.fcxweb-fade-enter-from,
-.fcxweb-fade-leave-to {
+.page-fade-enter-from,
+.page-fade-leave-to {
   opacity: 0;
 }
 
-.fcxweb-slide-left-enter-active,
-.fcxweb-slide-left-leave-active,
-.fcxweb-slide-right-enter-active,
-.fcxweb-slide-right-leave-active {
+.page-slide-left-enter-active,
+.page-slide-left-leave-active,
+.page-slide-right-enter-active,
+.page-slide-right-leave-active {
   transition: transform 0.2s ease, opacity 0.2s;
 }
-.fcxweb-slide-left-enter-from {
+.page-slide-left-enter-from {
   transform: translateX(16px);
   opacity: 0;
 }
-.fcxweb-slide-left-leave-to {
+.page-slide-left-leave-to {
   transform: translateX(-16px);
   opacity: 0;
 }
-.fcxweb-slide-right-enter-from {
+.page-slide-right-enter-from {
   transform: translateX(-16px);
   opacity: 0;
 }
-.fcxweb-slide-right-leave-to {
+.page-slide-right-leave-to {
   transform: translateX(16px);
   opacity: 0;
 }
 
-.fcxweb-zoom-enter-active,
-.fcxweb-zoom-leave-active {
+.page-zoom-enter-active,
+.page-zoom-leave-active {
   transition: transform 0.2s ease, opacity 0.2s;
 }
-.fcxweb-zoom-enter-from,
-.fcxweb-zoom-leave-to {
+.page-zoom-enter-from,
+.page-zoom-leave-to {
   transform: scale(0.98);
   opacity: 0;
+}
+.page-none-enter-active,
+.page-none-leave-active {
+  transition: none;
 }
 </style>

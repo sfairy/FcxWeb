@@ -208,10 +208,10 @@ const {
   cpuCharts,
   memCharts,
   viewDisk,
-  __state
+  state
 } = useOpsDashboardLogic(__emitDecl);
 
-defineExpose(__state);
+defineExpose(state);
 </script>
 
 <style src="@/styles/views/ops/Dashboard.css"></style>

@@ -4,8 +4,8 @@ export function debugRelationColor(this: DynamicValue, fieldValue?: DynamicValue
   return fieldValue2 || ["Failure", "False"].includes(fieldValue) ? "red" : ["Success", "True"].includes(fieldValue) ? "green" : "blue";
 }
 export function buildDebugPlaybackSteps(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if (!this.graph) return [];
+  const ctx: DynamicValue = this;
+if (!this.graph) return [];
   var itemList: DynamicValue = [];
   return this.debugTraceGroups.forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
     var selectedValueEntry: DynamicValue = entryItem.relation || "",
@@ -17,7 +17,7 @@ export function buildDebugPlaybackSteps(this: DynamicValue) {
     if (itemList.push(mergeRecords(mergeRecords({}, nodeIdRecord), {}, {
       type: "node"
     })), selectedValueEntry) {
-      var derivedList: DynamicValue = componentInstance.graph.getEdges().filter(function (this: DynamicValue, entryItem?: DynamicValue) {
+      var derivedList: DynamicValue = ctx.graph.getEdges().filter(function (this: DynamicValue, entryItem?: DynamicValue) {
         return entryItem.getSourceCellId() === entryItem.nodeId && ((entryItem.getData() || {}).relation || "Success") === selectedValueEntry;
       }).map(function (this: DynamicValue, entryItem?: DynamicValue) {
         return entryItem.id;
@@ -36,23 +36,23 @@ export function debugCellView(this: DynamicValue, fieldValue?: DynamicValue) {
   return this.graph && fieldValue && this.graph.findViewByCell ? this.graph.findViewByCell(fieldValue) : null;
 }
 export function clearDebugPlaybackClasses(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  this.graph && (this.graph.getNodes().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
-    var debugCellViewValue: DynamicValue = componentInstance.debugCellView(entryItem);
+  const ctx: DynamicValue = this;
+this.graph && (this.graph.getNodes().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+    var debugCellViewValue: DynamicValue = ctx.debugCellView(entryItem);
     debugCellViewValue && debugCellViewValue.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error", "flow-debug-playback-paused"]);
   }), this.graph.getEdges().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
-    var debugCellViewValue: DynamicValue = componentInstance.debugCellView(entryItem);
+    var debugCellViewValue: DynamicValue = ctx.debugCellView(entryItem);
     debugCellViewValue && debugCellViewValue.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
   }));
 }
 export function resetDebugPlaybackVisuals(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  this.graph && (this.clearDebugPlaybackClasses(), this.graph.getNodes().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
+  const ctx: DynamicValue = this;
+this.graph && (this.clearDebugPlaybackClasses(), this.graph.getNodes().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
     var selectedValueRecord: DynamicValue = entryItem.getData() || {},
-      selectedValueValue: DynamicValue = componentInstance.components.find(function (this: DynamicValue, entryItem?: DynamicValue) {
+      selectedValueValue: DynamicValue = ctx.components.find(function (this: DynamicValue, entryItem?: DynamicValue) {
         return entryItem.type === selectedValueRecord.type;
       }) || {},
-      nodeColorValue: DynamicValue = componentInstance.nodeColor(componentInstance.componentCategory(selectedValueValue), selectedValueRecord.type);
+      nodeColorValue: DynamicValue = ctx.nodeColor(ctx.componentCategory(selectedValueValue), selectedValueRecord.type);
     entryItem.attr("body/stroke", nodeColorValue.stroke);
     entryItem.attr("body/strokeWidth", 1);
   }), this.graph.getEdges().forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
@@ -74,18 +74,18 @@ export function startDebugPlayback(this: DynamicValue) {
   this.debugPlaybackSteps.length ? (this.debugPlaybackState = "playing", this.playNextDebugStep()) : this.debugPlaybackState = "idle";
 }
 export function playNextDebugStep(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if (this.stopDebugPlaybackTimer(), "playing" === this.debugPlaybackState) {
+  const ctx: DynamicValue = this;
+if (this.stopDebugPlaybackTimer(), "playing" === this.debugPlaybackState) {
     this.debugPlaybackIndex >= 0 && this.settleDebugPlaybackStep(this.debugPlaybackSteps[this.debugPlaybackIndex]);
     var combinedText: DynamicValue = this.debugPlaybackIndex + 1;
     combinedText >= this.debugPlaybackSteps.length ? this.debugPlaybackState = "completed" : (this.debugPlaybackIndex = combinedText, this.applyDebugPlaybackStep(this.debugPlaybackSteps[combinedText]), this.debugPlaybackTimer = window.setTimeout(function (this: DynamicValue) {
-      return componentInstance.playNextDebugStep();
+      return ctx.playNextDebugStep();
     }, 850));
   }
 }
 export function applyDebugPlaybackStep(this: DynamicValue, recordItem?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if (this.graph && recordItem) {
+  const ctx: DynamicValue = this;
+if (this.graph && recordItem) {
     var debugPlaybackColorValue: DynamicValue = this.debugPlaybackColor(recordItem),
       getCellByIdValue: DynamicValue = this.graph.getCellById(recordItem.nodeId);
     if (getCellByIdValue && getCellByIdValue.isNode && getCellByIdValue.isNode()) {
@@ -95,22 +95,22 @@ export function applyDebugPlaybackStep(this: DynamicValue, recordItem?: DynamicV
       debugCellViewValue && (debugCellViewValue.addClass("flow-debug-node-current"), "Pending" === recordItem.relation && debugCellViewValue.addClass("flow-debug-node-waiting"), (recordItem.error || "Failure" === recordItem.relation) && debugCellViewValue.addClass("flow-debug-node-error"));
     }
     "route" === recordItem.type && (this.debugPlaybackActiveEdges = recordItem.edgeIds || [], this.debugPlaybackActiveEdges.forEach(function (this: DynamicValue, entryItemSource?: DynamicValue) {
-      var getCellByIdValue: DynamicValue = componentInstance.graph.getCellById(entryItemSource);
+      var getCellByIdValue: DynamicValue = ctx.graph.getCellById(entryItemSource);
       if (getCellByIdValue && getCellByIdValue.isEdge && getCellByIdValue.isEdge()) {
         getCellByIdValue.attr("line/stroke", debugPlaybackColorValue);
         getCellByIdValue.attr("line/strokeWidth", 3);
         getCellByIdValue.attr("line/strokeDasharray", "9 7");
         getCellByIdValue.attr("line/targetMarker/fill", debugPlaybackColorValue);
         getCellByIdValue.attr("line/targetMarker/stroke", debugPlaybackColorValue);
-        var debugCellViewValue: DynamicValue = componentInstance.debugCellView(getCellByIdValue);
+        var debugCellViewValue: DynamicValue = ctx.debugCellView(getCellByIdValue);
         debugCellViewValue && debugCellViewValue.addClass("flow-debug-edge-current");
       }
     }));
   }
 }
 export function settleDebugPlaybackStep(this: DynamicValue, nodeIdValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if (this.graph && nodeIdValue) {
+  const ctx: DynamicValue = this;
+if (this.graph && nodeIdValue) {
     var debugPlaybackColorValue: DynamicValue = this.debugPlaybackColor(nodeIdValue),
       getCellByIdValue: DynamicValue = this.graph.getCellById(nodeIdValue.nodeId);
     if (getCellByIdValue && getCellByIdValue.isNode && getCellByIdValue.isNode()) {
@@ -120,12 +120,12 @@ export function settleDebugPlaybackStep(this: DynamicValue, nodeIdValue?: Dynami
       debugCellViewValue && debugCellViewValue.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error"]);
     }
     (nodeIdValue.edgeIds || []).forEach(function (this: DynamicValue, entryItem?: DynamicValue) {
-      var getCellByIdValue: DynamicValue = componentInstance.graph.getCellById(entryItem);
+      var getCellByIdValue: DynamicValue = ctx.graph.getCellById(entryItem);
       if (getCellByIdValue && getCellByIdValue.isEdge && getCellByIdValue.isEdge()) {
         getCellByIdValue.attr("line/stroke", debugPlaybackColorValue);
         getCellByIdValue.attr("line/strokeWidth", 3);
         getCellByIdValue.attr("line/strokeDasharray", "");
-        var debugCellViewValue: DynamicValue = componentInstance.debugCellView(getCellByIdValue);
+        var debugCellViewValue: DynamicValue = ctx.debugCellView(getCellByIdValue);
         debugCellViewValue && debugCellViewValue.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
       }
     });
@@ -133,26 +133,26 @@ export function settleDebugPlaybackStep(this: DynamicValue, nodeIdValue?: Dynami
   }
 }
 export function setDebugPlaybackPaused(this: DynamicValue, fieldValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this,
-    memberValue: DynamicValue = this.debugPlaybackSteps[this.debugPlaybackIndex];
+  const ctx: DynamicValue = this;
+    var memberValue: DynamicValue = this.debugPlaybackSteps[this.debugPlaybackIndex];
   if (memberValue && this.graph) {
     var getCellByIdValue: DynamicValue = this.graph.getCellById(memberValue.nodeId),
       selectedValueResult: DynamicValue = getCellByIdValue && this.debugCellView(getCellByIdValue);
     selectedValueResult && (fieldValue ? selectedValueResult.addClass("flow-debug-playback-paused") : selectedValueResult.removeClass("flow-debug-playback-paused"));
     this.debugPlaybackActiveEdges.forEach(function (this: DynamicValue, entryItemTarget?: DynamicValue) {
-      var getCellByIdValue: DynamicValue = componentInstance.graph.getCellById(entryItemTarget);
+      var getCellByIdValue: DynamicValue = ctx.graph.getCellById(entryItemTarget);
       if (getCellByIdValue) {
-        var debugCellViewValue: DynamicValue = componentInstance.debugCellView(getCellByIdValue);
+        var debugCellViewValue: DynamicValue = ctx.debugCellView(getCellByIdValue);
         debugCellViewValue && (fieldValue ? debugCellViewValue.addClass("flow-debug-playback-paused") : debugCellViewValue.removeClass("flow-debug-playback-paused"));
       }
     });
   }
 }
 export function toggleDebugPlayback(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  if ("playing" === this.debugPlaybackState) return this.debugPlaybackState = "paused", this.stopDebugPlaybackTimer(), void this.setDebugPlaybackPaused(true);
+  const ctx: DynamicValue = this;
+if ("playing" === this.debugPlaybackState) return this.debugPlaybackState = "paused", this.stopDebugPlaybackTimer(), void this.setDebugPlaybackPaused(true);
   "paused" === this.debugPlaybackState && (this.debugPlaybackState = "playing", this.setDebugPlaybackPaused(false), this.debugPlaybackTimer = window.setTimeout(function (this: DynamicValue) {
-    return componentInstance.playNextDebugStep();
+    return ctx.playNextDebugStep();
   }, 120));
 }
 export function replayDebugPlayback(this: DynamicValue) {

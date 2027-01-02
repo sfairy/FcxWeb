@@ -1,0 +1,2 @@
+.luckysheet-panel { width: 100%; position: relative; }
+.luckysheet-panel__sheet { position: relative; width: 100%; margin: 0 auto; height: var(--panel-height); }

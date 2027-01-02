@@ -21,13 +21,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
@@ -38,29 +38,28 @@ defineOptions({ name: "UserDisplayModelList" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
 const ProjectLayout = ProjectLayoutComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const editIndex = __ref(undefined);
-const isEditStatus = __ref(undefined);
-const loading = __ref(undefined);
-const uploadDisPlayUrl = __ref(undefined);
-const visible = __ref(undefined);
-const listIndex = __ref(undefined);
-const pagination = __ref(undefined);
-const modelList = __ref(undefined);
-const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
+const __vuex = createPiniaCompat();
+const editIndex = ref(undefined);
+const isEditStatus = ref(undefined);
+const loading = ref(undefined);
+const uploadDisPlayUrl = ref(undefined);
+const visible = ref(undefined);
+const listIndex = ref(undefined);
+const pagination = ref(undefined);
+const modelList = ref(undefined);
+const isMobile = computed(() => __vuex.state["setting"]["isMobile"]);
 function GoToRun(itemValue) {
-__state.$router.push("/AppRun/" + itemValue);
+state.$router.push("/AppRun/" + itemValue);
 }
 function getModelList() {
-__state.modelList = [];
-var componentInstance = __state,
-  uuidRecord: Record<string, DynamicValue> = {
-    uuid: __state.$route.params.uuid
+state.modelList = [];
+  var uuidRecord: Record<string, DynamicValue> = {
+    uuid: state.$route.params.uuid
   };
-__state.loading = true;
+state.loading = true;
 displayModelApi.getUserDisplayList(uuidRecord).then(function (response?: DynamicValue) {
   if (null != response.data.list) {
     if (response.data.list.length > 1) for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
@@ -69,16 +68,16 @@ displayModelApi.getUserDisplayList(uuidRecord).then(function (response?: Dynamic
       resultRecord.description = response.data.list[numericValue].description;
       resultRecord.uuid = response.data.list[numericValue].displayUid;
       "" == response.data.list[numericValue].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = response.data.list[numericValue].DisplayImage;
-      componentInstance.modelList.push(resultRecord);
+      state.modelList.push(resultRecord);
       resultRecord = {};
     } else response.data.list.length == 1 && (request.setAuthToken({
       token: response.data.list[0].project_uuid
-    }, request.authModes.AUTH1), componentInstance.$router.push("/AppRun/" + response.data.list[0].displayUid));
+    }, request.authModes.AUTH1), state.$router.push("/AppRun/" + response.data.list[0].displayUid));
   }
-  componentInstance.loading = false;
+  state.loading = false;
 });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get editIndex() { return editIndex.value; },
   set editIndex(v: DynamicValue) { editIndex.value = v; },
   get isEditStatus() { return isEditStatus.value; },
@@ -99,8 +98,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GoToRun: GoToRun,
   getModelList: getModelList,
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = __refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && __refsList[key]) { __refsList[key].value = value; return true; } return false; } });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) { if (typeof key !== "string") return undefined; const holder = refsList[key]; return holder ? holder.value : undefined; }, set(_target, key, value) { if (typeof key === "string" && refsList[key]) { refsList[key].value = value; return true; } return false; } });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 editIndex.value = (0);
 isEditStatus.value = (0);
@@ -114,18 +113,18 @@ pagination.value = ({
   pageSize: 4
 });
 modelList.value = ([]);
-__watch(() => __getPath(__state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
-newValue && (__state.modelList = [], __state.getModelList());
+watch(() => __getPath(state, "$route.params.uuid"), function(newValue: DynamicValue, oldValue: DynamicValue) {
+newValue && (state.modelList = [], state.getModelList());
 });
-__onMounted(function() {
+onMounted(function() {
 
 });
-__onActivated(function() {
+onActivated(function() {
 
 });
 (() => {
-__state.getModelList();
+state.getModelList();
 })();
-defineExpose(__state);
+defineExpose(state);
 </script>
 <style src="@/styles/views/device/UserDisplayModelList.css"></style>

@@ -31,13 +31,13 @@
                 <a-layout-content class="u-margin-0-0px">
                   <a-card class="u-padding-0px" id="viewCard">
                     <a-list :grid="gridShow" :data-source="videoPlayerList">
-                      <template #renderItem="slotScope, slotData">
+                      <template #renderItem="{ item, index }">
                         <a-list-item>
                           <a-card class="video-cell-card" :style="{ '--video-cell-height': videoStyle.height, '--video-cell-width': videoStyle.width }">
-                            <LivePlayer :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotScope.url" :video-title="slotScope.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="" :key="slotData+'-'+(slotScope.url||'empty')">
-                              <template v-if="slotScope.uuid&amp;&amp;slotScope.analysisWidth&amp;&amp;slotScope.analysisHeight">
-                                <svg class="detection-overlay" :viewBox="'0 0 '+slotScope.analysisWidth+' '+slotScope.analysisHeight" preserveAspectRatio="none" aria-hidden="true">
-                                  <template :key="item.modelName+'-'+item.classId+'-'+index" v-for="(item, index) in slotScope.detections">
+                            <LivePlayer :custom-buttons="$t('VideoManager.Intercom')" :video-url="item.url" :video-title="item.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="" :key="index+'-'+(item.url||'empty')">
+                              <template v-if="item.uuid&amp;&amp;item.analysisWidth&amp;&amp;item.analysisHeight">
+                                <svg class="detection-overlay" :viewBox="'0 0 '+item.analysisWidth+' '+item.analysisHeight" preserveAspectRatio="none" aria-hidden="true">
+                                  <template :key="item.modelName+'-'+item.classId+'-'+index" v-for="(item, index) in item.detections">
                                     <g >
                                       <rect class="detection-box" :x="item.x1" :y="item.y1" :width="Math.max(0,item.x2-item.x1)" :height="Math.max(0,item.y2-item.y1)">
                                       </rect>
@@ -50,7 +50,7 @@
                               </LivePlayer>
                               <div class="video-close u-display-none">
                                 {{ $t('VideoManager.Close') }}</div>
-                                <div class="video-close channel-selector" @click="showSystemVideoModel(slotData)">
+                                <div class="video-close channel-selector" @click="showSystemVideoModel(index)">
                                   {{ $t('VideoManager.SelectChannel') }}</div>
                                 </a-card>
                               </a-list-item>
@@ -66,13 +66,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { interopDefault } from "@/utils/Runtime";
 import { mergeRecords } from "@/utils/common/collection";
 import * as easyPlayer from "@/components/video/EasyPlayer";
@@ -87,71 +87,70 @@ const computedValue: DynamicValue = interopDefault(easyPlayer);
 // 兼容 ESM 命名导出与默认导出：interopDefault 在默认导出存在时会直接返回组件本身。
 const LivePlayer: DynamicValue = easyPlayer.EasyPlayer || computedValue?.EasyPlayer || computedValue || easyPlayer.LivePlayer;
 const systemVideoModel = IndexComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __ref_videoDiv = __ref(null);
-const __ref_systemVideoModel = __ref(null);
-const elementId = __ref(undefined);
-const fullScreen = __ref(undefined);
-const windowWidth = __ref(undefined);
-const windowHeight = __ref(undefined);
-const videoComponentData = __ref(undefined);
-const gridShow = __ref(undefined);
-const VideoTitle = __ref(undefined);
-const selectIndex = __ref(undefined);
-const videoStyle = __ref(undefined);
-const videoType = __ref(undefined);
-const video_url = __ref(undefined);
-const temp_video_url = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const width = __ref(undefined);
-const height = __ref(undefined);
-const videoPlayerList = __ref(undefined);
-const detectionTimers = __ref(undefined);
-const base = __ref(undefined);
-const videoServer = __computed(() => __vuex.state["setting"]["videoServer"]);
+const __vuex = createPiniaCompat();
+const __ref_videoDiv = ref(null);
+const __ref_systemVideoModel = ref(null);
+const elementId = ref(undefined);
+const fullScreen = ref(undefined);
+const windowWidth = ref(undefined);
+const windowHeight = ref(undefined);
+const videoComponentData = ref(undefined);
+const gridShow = ref(undefined);
+const VideoTitle = ref(undefined);
+const selectIndex = ref(undefined);
+const videoStyle = ref(undefined);
+const videoType = ref(undefined);
+const video_url = ref(undefined);
+const temp_video_url = ref(undefined);
+const messageShowLoad = ref(undefined);
+const width = ref(undefined);
+const height = ref(undefined);
+const videoPlayerList = ref(undefined);
+const detectionTimers = ref(undefined);
+const base = ref(undefined);
+const videoServer = computed(() => __vuex.state["setting"]["videoServer"]);
 function toggleScreen() {
-  __state.fullScreen ? __state.outFullScreen() : __state.inFullScreen();
+  state.fullScreen ? state.outFullScreen() : state.inFullScreen();
 }
 function inFullScreen() {
-  var videoDivValue = __state.$refs.videoDiv;
-  return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (__message.warn(__state.$t("VideoManager.BrowserFullScreenUnsupported")), false);
+  var videoDivValue = state.$refs.videoDiv;
+  return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (message.warn(state.$t("VideoManager.BrowserFullScreenUnsupported")), false);
 }
 function outFullScreen() {
   document.exitFullscreen ? document.exitFullscreen() : document.webkitCancelFullScreen ? document.webkitCancelFullScreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : (document as DynamicValue).msExitFullscreen && (document as DynamicValue).msExitFullscreen();
-  __state.$refs.videoDiv.classList.remove("beauty-scroll");
+  state.$refs.videoDiv.classList.remove("beauty-scroll");
 }
 function addListener() {
-  document.addEventListener("fullscreenchange", __state.fullScreenListener);
-  document.addEventListener("webkitfullscreenchange", __state.fullScreenListener);
-  document.addEventListener("mozfullscreenchange", __state.fullScreenListener);
-  document.addEventListener("msfullscreenchange", __state.fullScreenListener);
+  document.addEventListener("fullscreenchange", state.fullScreenListener);
+  document.addEventListener("webkitfullscreenchange", state.fullScreenListener);
+  document.addEventListener("mozfullscreenchange", state.fullScreenListener);
+  document.addEventListener("msfullscreenchange", state.fullScreenListener);
 }
 function removeListener() {
-  document.removeEventListener("fullscreenchange", __state.fullScreenListener);
-  document.removeEventListener("webkitfullscreenchange", __state.fullScreenListener);
-  document.removeEventListener("mozfullscreenchange", __state.fullScreenListener);
-  document.removeEventListener("msfullscreenchange", __state.fullScreenListener);
+  document.removeEventListener("fullscreenchange", state.fullScreenListener);
+  document.removeEventListener("webkitfullscreenchange", state.fullScreenListener);
+  document.removeEventListener("mozfullscreenchange", state.fullScreenListener);
+  document.removeEventListener("msfullscreenchange", state.fullScreenListener);
 }
 function fullScreenListener(event) {
-  event.target.id === __state.elementId && (__state.fullScreen = !__state.fullScreen);
+  event.target.id === state.elementId && (state.fullScreen = !state.fullScreen);
 }
 function showSystemVideoModel(fieldValue) {
-  __state.$refs.systemVideoModel.showModal();
-  __state.selectIndex = fieldValue;
+  state.$refs.systemVideoModel.showModal();
+  state.selectIndex = fieldValue;
 }
 function chargeVideoShow(eventInfo) {
-  "single" == eventInfo.target.value ? (__state.gridShow.column = 1, __state.videoStyle.height = __state.windowHeight / 1 + "px", __state.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (__state.gridShow.column = 2, __state.videoStyle.height = __state.windowHeight / 2 + "px", __state.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (__state.gridShow.column = 3, __state.getSystemVideoList(9), __state.videoStyle.height = __state.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (__state.gridShow.column = 4, __state.videoStyle.height = __state.windowHeight / 4 + "px", __state.getSystemVideoList(16));
+  "single" == eventInfo.target.value ? (state.gridShow.column = 1, state.videoStyle.height = state.windowHeight / 1 + "px", state.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (state.gridShow.column = 2, state.videoStyle.height = state.windowHeight / 2 + "px", state.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (state.gridShow.column = 3, state.getSystemVideoList(9), state.videoStyle.height = state.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (state.gridShow.column = 4, state.videoStyle.height = state.windowHeight / 4 + "px", state.getSystemVideoList(16));
 }
 function getSystemVideoList(entryValue) {
-  var componentInstance = __state;
-  Object.keys(componentInstance.detectionTimers).forEach(function (entryItem) {
-    return clearTimeout(componentInstance.detectionTimers[entryItem]);
+  Object.keys(state.detectionTimers).forEach(function (entryItem) {
+    return clearTimeout(state.detectionTimers[entryItem]);
   });
-  componentInstance.detectionTimers = {};
-  componentInstance.videoPlayerList = [];
+  state.detectionTimers = {};
+  state.videoPlayerList = [];
   for (var resultRecord: DynamicValue = {}, numericValue = 0; numericValue < entryValue; numericValue++) {
     resultRecord.url = "";
     resultRecord.Name = "";
@@ -160,31 +159,30 @@ function getSystemVideoList(entryValue) {
     resultRecord.detections = [];
     resultRecord.analysisWidth = 0;
     resultRecord.analysisHeight = 0;
-    componentInstance.videoPlayerList.push(resultRecord);
+    state.videoPlayerList.push(resultRecord);
     resultRecord = {};
   }
 }
 function onSelectVideo(requestConfig) {
-  var memberValue = __state.videoPlayerList[__state.selectIndex];
-  memberValue && (requestConfig.type == 1 ? (__setProperty(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(__state.videoServer, requestConfig.key)), __setProperty(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (__setProperty(memberValue, "url", requestConfig.url), __setProperty(memberValue, "uuid", "")) : requestConfig.type == 4 ? (__setProperty(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), __setProperty(memberValue, "uuid", "")) : (__setProperty(memberValue, "url", requestConfig.key), __setProperty(memberValue, "uuid", "")), __setProperty(memberValue, "Name", requestConfig.name), __setProperty(memberValue, "detections", []), __setProperty(memberValue, "analysisWidth", 0), __setProperty(memberValue, "analysisHeight", 0), __state.visible = false);
+  var memberValue = state.videoPlayerList[state.selectIndex];
+  memberValue && (requestConfig.type == 1 ? (__setProperty(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(state.videoServer, requestConfig.key)), __setProperty(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (__setProperty(memberValue, "url", requestConfig.url), __setProperty(memberValue, "uuid", "")) : requestConfig.type == 4 ? (__setProperty(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), __setProperty(memberValue, "uuid", "")) : (__setProperty(memberValue, "url", requestConfig.key), __setProperty(memberValue, "uuid", "")), __setProperty(memberValue, "Name", requestConfig.name), __setProperty(memberValue, "detections", []), __setProperty(memberValue, "analysisWidth", 0), __setProperty(memberValue, "analysisHeight", 0), state.visible = false);
 }
 function detectionLabel(classNameValue) {
   return (classNameValue.className || classNameValue.modelName || "object") + " " + Math.round(100 * (classNameValue.confidence || 0)) + "%";
 }
 function onVideoDetections(deviceUuidValue) {
-  var componentInstance = __state,
-    findValue = __state.videoPlayerList.find(function (entryItem) {
+    var findValue = state.videoPlayerList.find(function (entryItem) {
       return entryItem.uuid && entryItem.uuid === deviceUuidValue.DeviceUuid;
     });
-  findValue && (__state.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(__state.detectionTimers[deviceUuidValue.DeviceUuid]), __setProperty(findValue, "analysisWidth", deviceUuidValue.width || 0), __setProperty(findValue, "analysisHeight", deviceUuidValue.height || 0), __setProperty(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), __setProperty(__state.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
-    var findValue = componentInstance.videoPlayerList.find(function (entryItem) {
+  findValue && (state.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(state.detectionTimers[deviceUuidValue.DeviceUuid]), __setProperty(findValue, "analysisWidth", deviceUuidValue.width || 0), __setProperty(findValue, "analysisHeight", deviceUuidValue.height || 0), __setProperty(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), __setProperty(state.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
+    var findValue = state.videoPlayerList.find(function (entryItem) {
       return entryItem.uuid === deviceUuidValue.DeviceUuid;
     });
     findValue && __setProperty(findValue, "detections", []);
-    __deleteProperty(componentInstance.detectionTimers, deviceUuidValue.DeviceUuid);
+    __deleteProperty(state.detectionTimers, deviceUuidValue.DeviceUuid);
   }, 5000)));
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get elementId() {return elementId.value;},
   set elementId(v: DynamicValue) {elementId.value = v;},
   get fullScreen() {return fullScreen.value;},
@@ -235,8 +233,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   detectionLabel: detectionLabel,
   onVideoDetections: onVideoDetections
 };
-const __refsList: Record<string, DynamicValue> = { "videoDiv": __ref_videoDiv, "systemVideoModel": __ref_systemVideoModel };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "videoDiv": __ref_videoDiv, "systemVideoModel": __ref_systemVideoModel };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 elementId.value = "".concat(new Date().getTime(), "-").concat(Math.floor(10 * Math.random()));
 fullScreen.value = false;
@@ -292,35 +290,33 @@ base.value = {
     }
   }
 };
-__watch(() => __state["windowHeight"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.videoStyle.height = __state.windowHeight / __state.gridShow.column + "px";
+watch(() => state["windowHeight"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  state.videoStyle.height = state.windowHeight / state.gridShow.column + "px";
 });
-__watch(() => __state["windowWidth"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+watch(() => state["windowWidth"], function (newValue: DynamicValue, oldValue: DynamicValue) {
 
 });
-__onMounted(function () {
-  __state.getSystemVideoList(1);
-  __state.$EventBus.$on("VideoDetections", __state.onVideoDetections);
-  var componentInstance = __state;
+onMounted(function () {
+  state.getSystemVideoList(1);
+  state.$EventBus.$on("VideoDetections", state.onVideoDetections);
   window.onresize = function () {
-    return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, componentInstance.windowHeight = window.fullHeight, componentInstance.windowWidth = window.fullWidth, void (componentInstance.videoStyle.height = componentInstance.windowHeight + "px");
+    return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, state.windowHeight = window.fullHeight, state.windowWidth = window.fullWidth, void (state.videoStyle.height = state.windowHeight + "px");
   };
 });
-__onActivated(function () {
+onActivated(function () {
 
 });
-__onBeforeUnmount(function () {
-  var componentInstance = __state;
-  __state.removeListener();
-  __state.$EventBus.$off("VideoDetections", __state.onVideoDetections);
-  Object.keys(__state.detectionTimers).forEach(function (entryItem?: DynamicValue) {
-    return clearTimeout(componentInstance.detectionTimers[entryItem]);
+onBeforeUnmount(function () {
+  state.removeListener();
+  state.$EventBus.$off("VideoDetections", state.onVideoDetections);
+  Object.keys(state.detectionTimers).forEach(function (entryItem?: DynamicValue) {
+    return clearTimeout(state.detectionTimers[entryItem]);
   });
 });
-__provide("videoDiv", __state);
+provide("videoDiv", state);
 (() => {
-  __state.addListener();
-  __state.videoStyle.height = document.documentElement.clientHeight + "px";
+  state.addListener();
+  state.videoStyle.height = document.documentElement.clientHeight + "px";
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/video/VideoScreen.css"></style>

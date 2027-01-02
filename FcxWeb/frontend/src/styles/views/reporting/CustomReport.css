@@ -1,0 +1,87 @@
+.custom-report-page {
+  padding: 16px 20px;
+  background: #fff;
+}
+
+.report-list-toolbar {
+  margin-bottom: 16px;
+}
+
+.report-list-heading {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 24px;
+}
+
+.custom-report-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgb(31, 41, 51);
+}
+
+.report-list-subtitle {
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.report-list-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-list-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.report-search {
+  width: 220px;
+}
+
+.report-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.group-filter {
+  min-width: 140px;
+}
+
+.report-summary,
+.muted {
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.is-published {
+  background: #52c41a;
+}
+
+.status-dot.is-draft {
+  background: #d9d9d9;
+}
+
+.custom-report-name-link {
+  color: #13c2c2;
+}

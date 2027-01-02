@@ -485,10 +485,12 @@
                                                                                                                                                                                   </a-form-item>
                                                                                                                                                                                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:20}" :label="$t('SystemParams.GB28181.Status')">
                                                                                                                                                                                     <a-table class="u-margin-top-8px" :columns="gbStatusColumns" :data-source="gbStatusList" row-key="projectUuid" size="small" :pagination="false">
-                                                                                                                                                                                      <template #registered="slotScope">
-                                                                                                                                                                                        <a-tag :color="slotScope?'green':'red'">
-                                                                                                                                                                                          {{ slotScope?$t('SystemParams.GB28181.Online'):$t('SystemParams.GB28181.Offline') }}
+                                                                                                                                                                                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;registered&quot;) || column.key === &quot;registered&quot; || column.dataIndex === &quot;registered&quot; || column.slotName === &quot;registered&quot;">
+                                                                                                                                                                                        <a-tag :color="text?'green':'red'">
+                                                                                                                                                                                          {{ text?$t('SystemParams.GB28181.Online'):$t('SystemParams.GB28181.Offline') }}
                                                                                                                                                                                         </a-tag>
+                                                                                                                                                                                                </template>
                                                                                                                                                                                       </template>
                                                                                                                                                                                     </a-table>
                                                                                                                                                                                     <span class="u-color-999">
@@ -508,20 +510,20 @@
 
 <script setup lang="ts">
 import { useSystemSystemParamsLogic } from "@/features/system/params/SystemParamsLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as systemApi from "@/api/services/SystemApi";
 import { dayjs } from "@/utils/date";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
 defineOptions({ name: "SystemParams" });
 const __emitDecl = defineEmits([]);
-const {__getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __data_moment, jump, time, labelCol, tabKey, HTTPPort, HTTPS_Port, HTTPSEnable, DebugEnable, HttpsKey, HttpsCert, WSPort, messageShowLoad, IECCallTime, mqtt, modbus, gb28181, gbStatusList, gbStatusColumns, gbStatusTimer, opcua, wrapperCol, loadGB28181Status, SyncLocal, callback, GetSystemWeb, GetSystemMqtt, SaveSystemWeb, SaveSystemMqtt, GetSystemModbus, SaveSystemModbus, GetSystemIec104, saveJumpWindows, SaveSystemIec104, GetSystemOpcua, SaveSystemOpcua, GetSystemGB28181, SaveSystemGB28181, SaveSysTime, TestNtpServer, RebootSystemFunc, __refsList, __refs, __i18nProxy, __state} = useSystemSystemParamsLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, computedValue, __route, __router, __t, __te, __locale, __vuex, __form_ref_form, form, __data_moment, jump, time, labelCol, tabKey, HTTPPort, HTTPS_Port, HTTPSEnable, DebugEnable, HttpsKey, HttpsCert, WSPort, messageShowLoad, IECCallTime, mqtt, modbus, gb28181, gbStatusList, gbStatusColumns, gbStatusTimer, opcua, wrapperCol, loadGB28181Status, SyncLocal, callback, GetSystemWeb, GetSystemMqtt, SaveSystemWeb, SaveSystemMqtt, GetSystemModbus, SaveSystemModbus, GetSystemIec104, saveJumpWindows, SaveSystemIec104, GetSystemOpcua, SaveSystemOpcua, GetSystemGB28181, SaveSystemGB28181, SaveSysTime, TestNtpServer, RebootSystemFunc, refsList, refs, __i18nProxy, state} = useSystemSystemParamsLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/system/SystemParams.css"></style>

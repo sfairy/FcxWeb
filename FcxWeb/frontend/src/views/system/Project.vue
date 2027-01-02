@@ -172,13 +172,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref as __ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message as __message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
@@ -187,20 +187,21 @@ import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
 import * as projectApi from "@/api/services/ProjectApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "Project" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 var textPayload = "updatable";
 const ProjectLayout = ProjectLayoutComponent;
 const Mtextarea = TextareaWithCountComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
+const __vuex = createPiniaCompat();
 const __form_ref_AddModelForm = __ref(null);
 const __form_ref_form = __ref(null);
-const AddModelForm = __createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const AddModelForm = createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
 const __ref_projectImportInput = __ref(null);
 const loading = __ref(undefined);
 const importingProject = __ref(undefined);
@@ -222,8 +223,8 @@ const editProjectUUid = __ref(undefined);
 const Industry = __ref(undefined);
 const projectVisible = __ref(undefined);
 const projects = __ref(undefined);
-const SystemDynamicUrl = __computed(function () {
-  return __state.$store.state.setting.SystemDynamicUrl;
+const SystemDynamicUrl = computed(function () {
+  return state.$store.state.setting.SystemDynamicUrl;
 });
 function getI18nUserName(fieldValue) {
   var itemRecord: Record<string, DynamicValue> = {
@@ -232,55 +233,52 @@ function getI18nUserName(fieldValue) {
     "Super Administrator": "project.SuperAdmin",
     "Super Admin": "project.SuperAdmin"
   };
-  return itemRecord[fieldValue] ? __state.$t(itemRecord[fieldValue]) : fieldValue;
+  return itemRecord[fieldValue] ? state.$t(itemRecord[fieldValue]) : fieldValue;
 }
 function openAddProject() {
-  var componentInstance = __state;
-  __state.OptLoading = false;
-  __state.projectVisible = true;
-  __state.isEditStatus = 0;
-  __state.editProjectUUid = "";
-  __state.textAreValue = "";
-  __nextTick(function () {
-    componentInstance.AddModelForm.resetFields();
+  state.OptLoading = false;
+  state.projectVisible = true;
+  state.isEditStatus = 0;
+  state.editProjectUUid = "";
+  state.textAreValue = "";
+  nextTick(function () {
+    state.AddModelForm.resetFields();
   });
 }
 function selectImportProject() {
-  __state.$refs.projectImportInput && (__state.$refs.projectImportInput.value = "", __state.$refs.projectImportInput.click());
+  state.$refs.projectImportInput && (state.$refs.projectImportInput.value = "", state.$refs.projectImportInput.click());
 }
 function ImportProject(event) {
-  var componentInstance = __state,
-    selectedValue = event.target.files && event.target.files[0];
+    var selectedValue = event.target.files && event.target.files[0];
   if (selectedValue) {
     if (/\.proj$/i.test(selectedValue.name)) {
       var formData = new FormData();
       formData.append("file", selectedValue);
-      __state.importingProject = true;
+      state.importingProject = true;
       projectApi.importProject(formData).then(function (response?: DynamicValue) {
-        response.data && response.data.code === 0 ? (__message.success(componentInstance.$t("project.ImportProject") + " success", 3), componentInstance.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(componentInstance.$t("project.ImportProject") + " failed", 3);
+        response.data && isSuccessCode(response.data.code) ? (__message.success(state.$t("project.ImportProject") + " success", 3), state.GetProjectList()) : response.data && response.data.code === 4001 ? __message.warning("项目已存在，请不要重复导入", 3) : __message.error(state.$t("project.ImportProject") + " failed", 3);
       }).catch(function () {
-        __message.error(componentInstance.$t("project.ImportProject") + " failed", 3);
+        __message.error(state.$t("project.ImportProject") + " failed", 3);
       }).finally(function () {
-        componentInstance.importingProject = false;
+        state.importingProject = false;
       });
-    } else __message.error(__state.$t("project.ImportProject") + " failed");
+    } else __message.error(state.$t("project.ImportProject") + " failed");
   }
 }
 function GoProject(fieldValue) {
   request.setAuthToken({
     token: fieldValue
   }, request.authModes.AUTH1);
-  __state.$router.push("/dashboard");
+  state.$router.push("/dashboard");
 }
 function editProject(entryValue, recordItem) {
-  __state.OptLoading = false;
-  __state.projectVisible = true;
-  __state.isEditStatus = 1;
-  var componentInstance = __state;
-  __state.editProjectUUid = recordItem.uuid;
-  __nextTick(function () {
-    componentInstance.textAreValue = recordItem.description;
-    componentInstance.AddModelForm.setFieldsValue({
+  state.OptLoading = false;
+  state.projectVisible = true;
+  state.isEditStatus = 1;
+  state.editProjectUUid = recordItem.uuid;
+  nextTick(function () {
+    state.textAreValue = recordItem.description;
+    state.AddModelForm.setFieldsValue({
       ProjectName: recordItem.name,
       ProjectIndustry: recordItem.industry,
       description: recordItem.description
@@ -288,32 +286,31 @@ function editProject(entryValue, recordItem) {
   });
 }
 function openExportProject(dataValue, optionValue) {
-  __state.exportProjectItem = optionValue;
-  __state.exportOptions = {
+  state.exportProjectItem = optionValue;
+  state.exportOptions = {
     password: "",
     includeHistory: true,
     includeAlarms: true,
     includeJournals: true
   };
-  __state.exportVisible = true;
+  state.exportVisible = true;
 }
 function closeExportProject() {
-  __state.exportVisible = false;
-  __state.exportProjectItem = null;
+  state.exportVisible = false;
+  state.exportProjectItem = null;
 }
 function ExportProject() {
-  var exportProjectItemValue = __state.exportProjectItem;
+  var exportProjectItemValue = state.exportProjectItem;
   if (exportProjectItemValue) {
-    if (__state.exportOptions.password) {
-      var componentInstance = __state,
-        uuidRecord: Record<string, DynamicValue> = {
+    if (state.exportOptions.password) {
+        var uuidRecord: Record<string, DynamicValue> = {
           uuid: exportProjectItemValue.uuid,
-          password: String(__state.exportOptions.password || ""),
-          includeHistory: __state.exportOptions.includeHistory,
-          includeAlarms: __state.exportOptions.includeAlarms,
-          includeJournals: __state.exportOptions.includeJournals
+          password: String(state.exportOptions.password || ""),
+          includeHistory: state.exportOptions.includeHistory,
+          includeAlarms: state.exportOptions.includeAlarms,
+          includeJournals: state.exportOptions.includeJournals
         };
-      __state.exportingProject = true;
+      state.exportingProject = true;
       __message.loading({
         content: "Loading...",
         key: textPayload,
@@ -339,11 +336,11 @@ function ExportProject() {
                   fieldValue = {};
                 }
                 return -10 === fieldValue.code ? __message.error({
-                  content: componentInstance.$t("project.ExportPasswordError"),
+                  content: state.$t("project.ExportPasswordError"),
                   key: textPayload,
                   duration: 3
                 }) : __message.error({
-                  content: componentInstance.$t("project.ExportProject") + " failed",
+                  content: state.$t("project.ExportProject") + " failed",
                   key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
@@ -355,7 +352,7 @@ function ExportProject() {
                   break;
                 }
                 return __message.error({
-                  content: componentInstance.$t("project.ExportProject") + " failed",
+                  content: state.$t("project.ExportProject") + " failed",
                   key: textPayload,
                   duration: 3
                 }), prevValue.abrupt("return");
@@ -367,9 +364,9 @@ function ExportProject() {
                 fieldValue4.click();
                 document.body.removeChild(fieldValue4);
                 window.URL.revokeObjectURL(fieldValue3);
-                componentInstance.exportVisible = false;
+                state.exportVisible = false;
                 __message.success({
-                  content: componentInstance.$t("project.ExportProject") + " success",
+                  content: state.$t("project.ExportProject") + " success",
                   key: textPayload,
                   duration: 3
                 });
@@ -380,26 +377,25 @@ function ExportProject() {
           }, resolveValue);
         }));
         return function (inputValue?: DynamicValue) {
-          return resolvedValue.apply(__state, arguments as DynamicValue);
+          return resolvedValue.apply(state, arguments as DynamicValue);
         };
       }()).catch(function () {
         __message.error({
-          content: componentInstance.$t("project.ExportProject") + " failed",
+          content: state.$t("project.ExportProject") + " failed",
           key: textPayload,
           duration: 3
         });
       }).finally(function () {
-        componentInstance.exportingProject = false;
+        state.exportingProject = false;
       });
-    } else __message.warning(__state.$t("project.ExportPasswordRequired"), 3);
+    } else __message.warning(state.$t("project.ExportPasswordRequired"), 3);
   }
 }
 function delProject(resultValue, recordData) {
-  var componentInstance = __state;
-  __confirm({
+  confirm({
     title: recordData.name,
-    content: componentInstance.$t("project.DelProjectTips"),
-    okText: componentInstance.$t("displayModel.ConfirmOk"),
+    content: state.$t("project.DelProjectTips"),
+    okText: state.$t("displayModel.ConfirmOk"),
     onOk: function () {
       __message.loading({
         content: "Loading...",
@@ -410,24 +406,24 @@ function delProject(resultValue, recordData) {
         uuid: recordData.uuid
       };
       projectApi.deleteProject(uuidRecord).then(function (response) {
-        response.data.code == 200 ? (componentInstance.GetProjectList(), __message.success(componentInstance.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
+        isSuccessCode(response.data.code) ? (state.GetProjectList(), __message.success(state.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
           __message.destroy();
-        }, 300)) : (__message.error(componentInstance.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
+        }, 300)) : (__message.error(state.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
           __message.destroy();
         }, 300));
       });
     },
-    cancelText: componentInstance.$t("displayModel.ConfirmCancel"),
+    cancelText: state.$t("displayModel.ConfirmCancel"),
     onCancel: function () {}
   });
 }
 function doAddProject(cellValue) {
-  if (__state.OptLoading) return;
-  __state.isEditStatus == 0 ? __state.addProjectModel(cellValue) : __state.editProjectModel(cellValue);
+  if (state.OptLoading) return;
+  state.isEditStatus == 0 ? state.addProjectModel(cellValue) : state.editProjectModel(cellValue);
 }
 function closeProjectModal() {
-  if (__state.OptLoading) return;
-  __state.projectVisible = false;
+  if (state.OptLoading) return;
+  state.projectVisible = false;
 }
 function resolveApiErrorMessage(errorValue: DynamicValue, fallback: string) {
   var responseData: DynamicValue = errorValue && errorValue.response ? errorValue.response.data : null;
@@ -445,89 +441,84 @@ function projectSubmitFailed(messageText: string) {
   });
 }
 function editProjectModel(eventInfo) {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  if (componentInstance2.OptLoading) return;
+  if (state.OptLoading) return;
   eventInfo && eventInfo.preventDefault && eventInfo.preventDefault();
-  __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
+  state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (rowValue) return;
-    componentInstance2.OptLoading = true;
+    state.OptLoading = true;
     var uuidRecord = {
-      uuid: componentInstance2.editProjectUUid,
+      uuid: state.editProjectUUid,
       data: {
-        name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
-        industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
-        description: componentInstance.AddModelForm.getFieldValue("description")
+        name: state.AddModelForm.getFieldValue("ProjectName"),
+        industry: parseInt(state.AddModelForm.getFieldValue("ProjectIndustry")),
+        description: state.AddModelForm.getFieldValue("description")
       }
     };
     projectApi.editProject(uuidRecord).then(function (response) {
       var responseBody: DynamicValue = response && response.data ? response.data : {};
-      if (responseBody.code == 200 || responseBody.code == 0) {
-        componentInstance2.GetProjectList();
-        componentInstance2.projectVisible = false;
+      if (isSuccessCode(responseBody.code) || isSuccessCode(responseBody.code)) {
+        state.GetProjectList();
+        state.projectVisible = false;
         __message.success({
-          content: componentInstance2.$t("project.ProjectEditSuccess"),
+          content: state.$t("project.ProjectEditSuccess"),
           key: textPayload,
           duration: 3
         });
       } else {
-        projectSubmitFailed(responseBody.msg || componentInstance2.$t("project.ProjectEditFailed"));
+        projectSubmitFailed(responseBody.msg || state.$t("project.ProjectEditFailed"));
       }
     }).catch(function (errorValue) {
-      projectSubmitFailed(resolveApiErrorMessage(errorValue, componentInstance2.$t("project.ProjectEditFailed")));
+      projectSubmitFailed(resolveApiErrorMessage(errorValue, state.$t("project.ProjectEditFailed")));
     }).finally(function () {
-      componentInstance2.OptLoading = false;
+      state.OptLoading = false;
     });
   });
 }
 function addProjectModel(eventPayload) {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  if (componentInstance2.OptLoading) return;
+  if (state.OptLoading) return;
   eventPayload && eventPayload.preventDefault && eventPayload.preventDefault();
-  __state.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
+  state.AddModelForm.validateFields(function (payloadValue?: DynamicValue) {
     if (payloadValue) return;
-    componentInstance2.OptLoading = true;
+    state.OptLoading = true;
     var entityRecord: Record<string, DynamicValue> = {
-      name: componentInstance.AddModelForm.getFieldValue("ProjectName"),
-      industry: parseInt(componentInstance.AddModelForm.getFieldValue("ProjectIndustry")),
-      description: componentInstance.AddModelForm.getFieldValue("description")
+      name: state.AddModelForm.getFieldValue("ProjectName"),
+      industry: parseInt(state.AddModelForm.getFieldValue("ProjectIndustry")),
+      description: state.AddModelForm.getFieldValue("description")
     };
     projectApi.addProject(entityRecord).then(function (response) {
       var responseBody: DynamicValue = response && response.data ? response.data : {};
-      if (responseBody.code == 4002 || responseBody.code == 0) {
-        componentInstance2.GetProjectList();
-        componentInstance2.projectVisible = false;
+      if (responseBody.code == 4002 || isSuccessCode(responseBody.code)) {
+        state.GetProjectList();
+        state.projectVisible = false;
         __message.success({
-          content: componentInstance2.$t("project.ProjectAddSuccess"),
+          content: state.$t("project.ProjectAddSuccess"),
           key: textPayload,
           duration: 3
         });
       } else {
-        projectSubmitFailed(responseBody.msg || componentInstance2.$t("project.ProjectAddFailed"));
+        projectSubmitFailed(responseBody.msg || state.$t("project.ProjectAddFailed"));
       }
     }).catch(function (errorValue) {
-      projectSubmitFailed(resolveApiErrorMessage(errorValue, componentInstance2.$t("project.ProjectAddFailed")));
+      projectSubmitFailed(resolveApiErrorMessage(errorValue, state.$t("project.ProjectAddFailed")));
     }).finally(function () {
-      componentInstance2.OptLoading = false;
+      state.OptLoading = false;
     });
   });
 }
 function GetProjectList() {
-  var componentInstance = __state;
-  componentInstance.loading = true;
-  __state.projects = [];
+  state.loading = true;
+  state.projects = [];
   projectApi.getProjectList().then(function (response) {
-    componentInstance.loading = false;
-    response.data.code == 0 && (null == response.data.list ? componentInstance.projects = [] : componentInstance.projects = response.data.list);
+    state.loading = false;
+    isSuccessCode(response.data.code) && (null == response.data.list ? state.projects = [] : state.projects = response.data.list);
   }).finally(function () {
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
 function formatDate(itemValue) {
   return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get importingProject() {return importingProject.value;},
@@ -576,8 +567,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   GetProjectList: GetProjectList,
   formatDate: formatDate
 };
-const __refsList: Record<string, DynamicValue> = { "projectImportInput": __ref_projectImportInput };
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = { "projectImportInput": __ref_projectImportInput };
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 importingProject.value = false;
@@ -622,7 +613,7 @@ Industry.value = [{
 projectVisible.value = false;
 projects.value = [];
 (() => {
-  __state.GetProjectList();
+  state.GetProjectList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/system/Project.css"></style>

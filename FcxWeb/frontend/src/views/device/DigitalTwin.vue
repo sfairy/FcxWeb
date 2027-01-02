@@ -7,17 +7,17 @@
         {{ $t('displayModel3D.AddModel') }}</a-button>
       </a></template>
       <a-list :grid="{gutter:16,column:3}" :dataSource="modelList" :pagination="pagination">
-        <template #renderItem="slotScope, slotData">
+        <template #renderItem="{ item, index }">
           <a-list-item>
             <a-card class="digital-twin-card" id="display3dCard" hoverable="">
-              <a-card-meta :title="slotScope.name" :description="slotScope.description">
+              <a-card-meta :title="item.name" :description="item.description">
               </a-card-meta>
               <template #cover>
                 <vue-hover-mask>
-                  <img class="digital-twin-cover" :src="''==slotScope.DisplayImage?'/static/images/brand/app-cover-default.svg':slotScope.DisplayImage"/>
+                  <img class="digital-twin-cover" :src="''==item.DisplayImage?'/static/images/brand/app-cover-default.svg':item.DisplayImage"/>
                   <template #action>
-                    <div class="digital-twin-upload-mask" @click="updateImageIndex(slotData)">
-                      <a-upload :progress="{ type: 'line' }" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
+                    <div class="digital-twin-upload-mask" @click="updateImageIndex(index)">
+                      <a-upload :progress="{ type: 'line' }" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+item.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
                         <a-row>
                           <span class="digital-twin-upload-icon">
                             <AppIcon name="upload">
@@ -34,11 +34,11 @@
                   </vue-hover-mask>
                 </template>
                 <template #actions>
-                  <router-link class="digital-twin-action" :to="'/DisPlay3DEditor/'.concat(slotScope.uuid)" target="_blank" v-auth:role="'edit'">
+                  <router-link class="digital-twin-action" :to="'/DisPlay3DEditor/'.concat(item.uuid)" target="_blank" v-auth:role="'edit'">
                     <AppIcon name="form">
                     </AppIcon>
                     {{ $t('displayModel3D.ModelDesign') }}</router-link>
-                    <router-link class="digital-twin-action" :to="'/DisPlay3DRunApp/'.concat(slotScope.uuid)" target="_blank">
+                    <router-link class="digital-twin-action" :to="'/DisPlay3DRunApp/'.concat(item.uuid)" target="_blank">
                       <AppIcon name="play-circle">
                       </AppIcon>
                       {{ $t('displayModel3D.modelRun') }}</router-link>
@@ -51,25 +51,25 @@
                         <template #overlay>
                           <a-menu>
                             <a-menu-item>
-                              <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="ShowModelUser(slotScope.uuid)">
+                              <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="ShowModelUser(item.uuid)">
                                 <icon-font class="u-color-565c64-font-size-15px" type="icon-authority">
                                 </icon-font>
                                 {{ $t('displayModel3D.Auth') }}</a>
                               </a-menu-item>
                               <a-menu-item>
-                                <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="copyFn('/#/DisPlay3DRunApp/'.concat(slotScope.uuid))">
+                                <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="copyFn('/#/DisPlay3DRunApp/'.concat(item.uuid))">
                                   <AppIcon name="share-alt">
                                   </AppIcon>
                                   {{ $t('displayModel3D.ModelShare') }}</a>
                                 </a-menu-item>
                                 <a-menu-item>
-                                  <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="showEditModel(slotScope,slotData)">
+                                  <a class="u-color-565c64-font-size-13px" v-auth:role="'edit'" @click="showEditModel(item,index)">
                                     <AppIcon name="edit">
                                     </AppIcon>
                                     {{ $t('displayModel3D.ModelEdit') }}</a>
                                   </a-menu-item>
                                   <a-menu-item>
-                                    <a class="u-color-565c64-font-size-13px" v-auth:role="'delete'" @click="delModel(slotScope.uuid,slotData)">
+                                    <a class="u-color-565c64-font-size-13px" v-auth:role="'delete'" @click="delModel(item.uuid,index)">
                                       <AppIcon name="delete">
                                       </AppIcon>
                                       {{ $t('displayModel3D.ModelDelete') }}</a>
@@ -114,74 +114,73 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as displayModelApi from "@/api/services/DisplayModelApi";
 import VueHoverMaskComponent from "@/components/common/VueHoverMask.vue";
 import * as routes from "@/constants/Routes";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "FcxWeb3DAppList" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 const VueHoverMask = VueHoverMaskComponent;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_AddModelForm = __ref(null);
-const AddModelForm = __createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
-const editIndex = __ref(undefined);
-const isEditStatus = __ref(undefined);
-const UserList = __ref(undefined);
-const mockData = __ref(undefined);
-const targetKeys = __ref(undefined);
-const selectDisplayUuid = __ref(undefined);
-const showSearch = __ref(undefined);
-const addAuthVisible = __ref(undefined);
-const loading = __ref(undefined);
-const uploadDisPlayUrl = __ref(undefined);
-const visible = __ref(undefined);
-const listIndex = __ref(undefined);
-const pagination = __ref(undefined);
-const modelList = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_AddModelForm = ref(null);
+const AddModelForm = createLegacyForm({ formRef: __form_ref_AddModelForm }) as unknown as Record<string, DynamicValue>;
+const editIndex = ref(undefined);
+const isEditStatus = ref(undefined);
+const UserList = ref(undefined);
+const targetKeys = ref(undefined);
+const selectDisplayUuid = ref(undefined);
+const showSearch = ref(undefined);
+const addAuthVisible = ref(undefined);
+const loading = ref(undefined);
+const uploadDisPlayUrl = ref(undefined);
+const visible = ref(undefined);
+const listIndex = ref(undefined);
+const pagination = ref(undefined);
+const modelList = ref(undefined);
 function filterOption(fieldValue, descriptionValue) {
   return descriptionValue.description.indexOf(fieldValue) > -1;
 }
 function handleChange(itemValue, fieldValue, lengthValue) {
-  __state.targetKeys = [];
-  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValue2 = 0; numericValue2 < __state.UserList.length; numericValue2++) lengthValue[numericValue] == __state.UserList[numericValue2].key && itemList.push(__state.UserList[numericValue2]);
-  "right" == fieldValue ? __state.AddModelUser(itemList) : "left" == fieldValue && __state.DelModelUser(itemList);
-  __state.targetKeys = itemValue;
+  state.targetKeys = [];
+  for (var itemList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValue2 = 0; numericValue2 < state.UserList.length; numericValue2++) lengthValue[numericValue] == state.UserList[numericValue2].key && itemList.push(state.UserList[numericValue2]);
+  "right" == fieldValue ? state.AddModelUser(itemList) : "left" == fieldValue && state.DelModelUser(itemList);
+  state.targetKeys = itemValue;
 }
 function ShowModelUser(fieldValue) {
-  __state.targetKeys = [];
-  __state.selectDisplayUuid = fieldValue;
-  __state.addAuthVisible = true;
-  __state.GetDisplayModelUser();
+  state.targetKeys = [];
+  state.selectDisplayUuid = fieldValue;
+  state.addAuthVisible = true;
+  state.GetDisplayModelUser();
 }
 function handleSearch(entryValue, dataValue) {
 
 }
 function updateImageIndex(optionValue) {
-  __state.listIndex = optionValue;
+  state.listIndex = optionValue;
 }
 function beforeUpload() {
-  __message.loading({
-    content: __state.$t("configComponent.uploading"),
+  message.loading({
+    content: state.$t("configComponent.uploading"),
     duration: 0
   });
 }
 function SystemUserList() {
-  var componentInstance = __state;
-  componentInstance.UserList = [];
+  state.UserList = [];
   userAuthApi.systemDisplayUserList().then(function (response?: DynamicValue) {
-    if (response.data.code == 0) {
+    if (isSuccessCode(response.data.code)) {
       var localUserList = response.data.List || response.data.list || [];
       for (var numericValue = 0; numericValue < localUserList.length; numericValue++) {
         var entityRecord: Record<string, DynamicValue> = {
@@ -191,12 +190,12 @@ function SystemUserList() {
           Username: localUserList[numericValue].Username,
           chosen: 2 * Math.random() > 1
         };
-        componentInstance.UserList.push(entityRecord);
+        state.UserList.push(entityRecord);
       }
     }
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
-    componentInstance.refIconLoading = false;
+    state.messageShowLoad = false;
+    state.refIconLoading = false;
   });
 }
 function copyFn(inputValue) {
@@ -206,45 +205,43 @@ function copyFn(inputValue) {
   document.body.appendChild(createElementValue);
   createElementValue.select();
   try {
-    document.execCommand("copy") && (document.body.removeChild(createElementValue), __message.success(__state.$t("device.CopySuccess")));
+    document.execCommand("copy") && (document.body.removeChild(createElementValue), message.success(state.$t("device.CopySuccess")));
   } catch (localValue: DynamicValue) {
-    __message.error(__state.$t("device.CopyFailed"));
+    message.error(state.$t("device.CopyFailed"));
   }
 }
 function afterUpload(fileValue) {
   if ("done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
-    __message.destroy();
-    responseValue.Code == 200 ? (__state.modelList[__state.listIndex].DisplayImage = responseValue.Path, __message.success(__state.$t("component.systemImageModel.uploadSuccess"))) : __message.error(__state.$t("component.systemImageModel.uploadFailed"));
+    message.destroy();
+    responseValue.Code == 200 ? (state.modelList[state.listIndex].DisplayImage = responseValue.Path, message.success(state.$t("component.systemImageModel.uploadSuccess"))) : message.error(state.$t("component.systemImageModel.uploadFailed"));
   }
 }
 function doWhat(resultValue) {
-  __state.isEditStatus == 0 ? __state.addModel(resultValue) : __state.editModel();
+  state.isEditStatus == 0 ? state.addModel(resultValue) : state.editModel();
 }
 function addModel(event) {
-  var componentInstance = __state;
   event.preventDefault();
-  __state.AddModelForm.validateFields(function (selectedValue?: DynamicValue) {
+  state.AddModelForm.validateFields(function (selectedValue?: DynamicValue) {
     if (!selectedValue) {
       var entityRecord = {
-          name: componentInstance.AddModelForm.getFieldValue("name"),
-          description: componentInstance.AddModelForm.getFieldValue("description"),
+          name: state.AddModelForm.getFieldValue("name"),
+          description: state.AddModelForm.getFieldValue("description"),
           DisplayType: 2
         },
-        fieldValue = componentInstance;
+        fieldValue = state;
       displayModelApi.displayModelAdd(entityRecord).then(function (response) {
-        response.data.code == 4002 ? (fieldValue.getModelList(), fieldValue.visible = false, __message.success(fieldValue.$t("displayModel3D.AddModelSuccess"), 3)) : response.data.code == 4001 ? __message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 4003 ? __message.error(fieldValue.$t("displayModel3D.AddModelFailed"), 3) : response.data.code == 4005 && __message.error(fieldValue.$t("displayModel3D.AppOutCount"), 3);
+        response.data.code == 4002 ? (fieldValue.getModelList(), fieldValue.visible = false, message.success(fieldValue.$t("displayModel3D.AddModelSuccess"), 3)) : response.data.code == 4001 ? message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 4003 ? message.error(fieldValue.$t("displayModel3D.AddModelFailed"), 3) : response.data.code == 4005 && message.error(fieldValue.$t("displayModel3D.AppOutCount"), 3);
       });
     }
   });
 }
 function showEditModel(recordItem, cellValue) {
-  __state.visible = true;
-  __state.isEditStatus = 1;
-  __state.editIndex = cellValue;
-  var componentInstance = __state;
+  state.visible = true;
+  state.isEditStatus = 1;
+  state.editIndex = cellValue;
   setTimeout(function () {
-    componentInstance.AddModelForm.setFieldsValue({
+    state.AddModelForm.setFieldsValue({
       name: recordItem.name,
       uuid: recordItem.uuid,
       description: recordItem.description
@@ -252,91 +249,86 @@ function showEditModel(recordItem, cellValue) {
   }, 300);
 }
 function editModel() {
-  var componentInstance = __state;
-  __state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
+  state.AddModelForm.validateFields(function (rowValue?: DynamicValue) {
     if (!rowValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-          uuid: componentInstance.AddModelForm.getFieldValue("uuid"),
+          uuid: state.AddModelForm.getFieldValue("uuid"),
           updateData: {
-            name: componentInstance.AddModelForm.getFieldValue("name"),
-            description: componentInstance.AddModelForm.getFieldValue("description")
+            name: state.AddModelForm.getFieldValue("name"),
+            description: state.AddModelForm.getFieldValue("description")
           }
         },
-        fieldValue = componentInstance;
+        fieldValue = state;
       displayModelApi.displayModelEdit(uuidRecord).then(function (response) {
-        if (response.data.code == 200) {
+        if (isSuccessCode(response.data.code)) {
           fieldValue.visible = false;
           for (var numericValue = 0; numericValue < fieldValue.modelList.length; numericValue++) if (fieldValue.modelList[numericValue].uuid == uuidRecord.uuid) {
             fieldValue.modelList[numericValue].name = uuidRecord.updateData.name;
             fieldValue.modelList[numericValue].description = uuidRecord.updateData.description;
             break;
           }
-          __message.success(fieldValue.$t("displayModel3D.EditModelSuccess"), 3);
-        } else response.data.code == 4001 ? __message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 500 && __message.error(fieldValue.$t("displayModel3D.EditModelFailed"), 3);
+          message.success(fieldValue.$t("displayModel3D.EditModelSuccess"), 3);
+        } else response.data.code == 4001 ? message.error(fieldValue.$t("displayModel3D.ModelExist"), 3) : response.data.code == 500 && message.error(fieldValue.$t("displayModel3D.EditModelFailed"), 3);
       });
     }
   });
 }
 function DelModelUser(lengthValue) {
-  for (var componentInstance = __state, secondaryUuidList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) secondaryUuidList.push(lengthValue[numericValue].uuid);
+  for (var secondaryUuidList: DynamicValue[] = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) secondaryUuidList.push(lengthValue[numericValue].uuid);
   var displayuuidRecord: Record<string, DynamicValue> = {
-    displayuuid: __state.selectDisplayUuid,
+    displayuuid: state.selectDisplayUuid,
     users: secondaryUuidList
   };
   displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
-    componentInstance.messageShowLoad = false;
-    componentInstance.refIconLoading = false;
+    state.messageShowLoad = false;
+    state.refIconLoading = false;
   });
 }
 function AddModelUser(payloadValue) {
-  var componentInstance = __state,
-    displayuuidRecord = {
-      displayuuid: __state.selectDisplayUuid,
+    var displayuuidRecord = {
+      displayuuid: state.selectDisplayUuid,
       users: payloadValue
     };
   displayModelApi.modelAddUser(displayuuidRecord).finally(function () {
-    componentInstance.messageShowLoad = false;
-    componentInstance.refIconLoading = false;
+    state.messageShowLoad = false;
+    state.refIconLoading = false;
   });
 }
 function GetDisplayModelUser() {
-  var componentInstance = __state,
-    displayuuidRecord = {
-      displayuuid: __state.selectDisplayUuid
+    var displayuuidRecord = {
+      displayuuid: state.selectDisplayUuid
     };
   displayModelApi.getModelUsers(displayuuidRecord).then(function (response) {
-    if (response.data.code == 200) {
-      for (var numericValue = 0; numericValue < (response.data.List || []).length; numericValue++) for (var numericValue2 = 0; numericValue2 < componentInstance.UserList.length; numericValue2++) (response.data.List || [])[numericValue].suuid == componentInstance.UserList[numericValue2].uuid && componentInstance.targetKeys.push(componentInstance.UserList[numericValue2].key);
+    if (isSuccessCode(response.data.code)) {
+      for (var numericValue = 0; numericValue < (response.data.List || []).length; numericValue++) for (var numericValue2 = 0; numericValue2 < state.UserList.length; numericValue2++) (response.data.List || [])[numericValue].suuid == state.UserList[numericValue2].uuid && state.targetKeys.push(state.UserList[numericValue2].key);
     }
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
-    componentInstance.refIconLoading = false;
+    state.messageShowLoad = false;
+    state.refIconLoading = false;
   });
 }
 function delModel(fieldValue, fieldValue2) {
-  var componentInstance = __state;
-  __confirm({
-    title: componentInstance.$t("displayModel3D.DelModelConfirm"),
-    okText: componentInstance.$t("displayModel3D.ConfirmOk"),
+  confirm({
+    title: state.$t("displayModel3D.DelModelConfirm"),
+    okText: state.$t("displayModel3D.ConfirmOk"),
     onOk: function () {
       var displayUidRecord: Record<string, DynamicValue> = {
         displayUid: fieldValue
       };
       displayModelApi.displayModelDel(displayUidRecord).then(function (response) {
-        response.data.code == 200 ? (componentInstance.getModelList(), __message.success(componentInstance.$t("displayModel3D.DelModelSuccess"), 3)) : response.data.code == 2004 ? __message.error(componentInstance.$t("displayModel3D.modelHavedBind"), 3) : __message.error(componentInstance.$t("displayModel3D.DelModelFailed"), 3);
+        isSuccessCode(response.data.code) ? (state.getModelList(), message.success(state.$t("displayModel3D.DelModelSuccess"), 3)) : response.data.code == 2004 ? message.error(state.$t("displayModel3D.modelHavedBind"), 3) : message.error(state.$t("displayModel3D.DelModelFailed"), 3);
       });
     },
-    cancelText: componentInstance.$t("displayModel3D.ConfirmCancel"),
+    cancelText: state.$t("displayModel3D.ConfirmCancel"),
     onCancel: function () {}
   });
 }
 function handleCancel() {
-  __state.visible = false;
+  state.visible = false;
 }
 function getModelList() {
-  __state.modelList = [];
-  var componentInstance = __state;
-  __state.loading = true;
+  state.modelList = [];
+  state.loading = true;
   displayModelApi.displayModelList({
     DisplayType: 2
   }).then(function (response) {
@@ -346,21 +338,19 @@ function getModelList() {
       resultRecord.description = response.data.list[numericValue].description;
       resultRecord.uuid = response.data.list[numericValue].displayUid;
       "" == response.data.list[numericValue].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = response.data.list[numericValue].DisplayImage;
-      componentInstance.modelList.push(resultRecord);
+      state.modelList.push(resultRecord);
       resultRecord = {};
     }
-    componentInstance.loading = false;
+    state.loading = false;
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get editIndex() {return editIndex.value;},
   set editIndex(v: DynamicValue) {editIndex.value = v;},
   get isEditStatus() {return isEditStatus.value;},
   set isEditStatus(v: DynamicValue) {isEditStatus.value = v;},
   get UserList() {return UserList.value;},
   set UserList(v: DynamicValue) {UserList.value = v;},
-  get mockData() {return mockData.value;},
-  set mockData(v: DynamicValue) {mockData.value = v;},
   get targetKeys() {return targetKeys.value;},
   set targetKeys(v: DynamicValue) {targetKeys.value = v;},
   get selectDisplayUuid() {return selectDisplayUuid.value;},
@@ -402,13 +392,12 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   handleCancel: handleCancel,
   getModelList: getModelList
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 editIndex.value = 0;
 isEditStatus.value = 0;
 UserList.value = [];
-mockData.value = [];
 targetKeys.value = [];
 selectDisplayUuid.value = "";
 showSearch.value = true;
@@ -423,14 +412,14 @@ pagination.value = {
   pageSize: 3
 };
 modelList.value = [];
-__onActivated(function () {
-  __state._hasBeenActivated && (__state.modelList = [], __state.SystemUserList(), __state.getModelList());
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && (state.modelList = [], state.SystemUserList(), state.getModelList());
+  state._hasBeenActivated = true;
 });
 (() => {
-  __state.modelList = [];
-  __state.SystemUserList();
-  __state.getModelList();
+  state.modelList = [];
+  state.SystemUserList();
+  state.getModelList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/DigitalTwin.css"></style>

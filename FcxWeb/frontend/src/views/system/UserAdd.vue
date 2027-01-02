@@ -74,92 +74,90 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as systemApi from "@/api/services/SystemApi";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "UserAdd" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_EditForm = __ref(null);
-const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
-const RoleList = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const preview = __ref(undefined);
-const option = __ref(undefined);
-const isMobile = __computed(() => __vuex.state["setting"]["isMobile"]);
-const systemName = __computed(() => __vuex.state["setting"]["systemName"]);
+const __vuex = createPiniaCompat();
+const __form_ref_EditForm = ref(null);
+const EditForm = createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const RoleList = ref(undefined);
+const messageShowLoad = ref(undefined);
+const preview = ref(undefined);
+const option = ref(undefined);
+const isMobile = computed(() => __vuex.state["setting"]["isMobile"]);
+const systemName = computed(() => __vuex.state["setting"]["systemName"]);
 function SystemRolesList() {
-  var componentInstance = __state;
-  componentInstance.RoleList = [];
-  __state.messageShowLoad = true;
+  state.RoleList = [];
+  state.messageShowLoad = true;
   systemApi.systemRolesList().then(function (response?: DynamicValue) {
-    response.data.code == 0 && (componentInstance.RoleList = response.data.list);
+    isSuccessCode(response.data.code) && (state.RoleList = response.data.list);
   }).finally(function () {
-    componentInstance.messageShowLoad = false;
+    state.messageShowLoad = false;
   });
 }
 function AddUser() {
-  var componentInstance = __state,
-    componentInstance2 = __state;
-  __state.EditForm.validateFields(function (fieldValue) {
+  state.EditForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var usernameRecord: Record<string, DynamicValue> = {
-        Username: componentInstance.EditForm.getFieldValue("UserName"),
-        password: String(componentInstance.EditForm.getFieldValue("NewPassword") || ""),
-        name: componentInstance.EditForm.getFieldValue("name"),
-        phone: componentInstance.EditForm.getFieldValue("phone"),
-        email: componentInstance.EditForm.getFieldValue("email"),
-        job: componentInstance.EditForm.getFieldValue("job"),
-        profile: componentInstance.EditForm.getFieldValue("profile"),
-        role: componentInstance.EditForm.getFieldValue("Role")
+        Username: state.EditForm.getFieldValue("UserName"),
+        password: String(state.EditForm.getFieldValue("NewPassword") || ""),
+        name: state.EditForm.getFieldValue("name"),
+        phone: state.EditForm.getFieldValue("phone"),
+        email: state.EditForm.getFieldValue("email"),
+        job: state.EditForm.getFieldValue("job"),
+        profile: state.EditForm.getFieldValue("profile"),
+        role: state.EditForm.getFieldValue("Role")
       };
-      componentInstance2.messageShowLoad = true;
+      state.messageShowLoad = true;
       userAuthApi.systemUserAdd(usernameRecord).then(function (response) {
-        response.data.code == 200 ? (__message.success(componentInstance2.$t("account.settings.UserAdd.AddSuccess")), componentInstance2.$router.push("/Setting/UserManager")) : response.data.code == 1009 ? __message.error(componentInstance2.$t("account.settings.UserAdd.AddUserExist")) : __message.error(componentInstance2.$t("account.settings.UserAdd.AddFailed"));
+        isSuccessCode(response.data.code) ? (message.success(state.$t("account.settings.UserAdd.AddSuccess")), state.$router.push("/Setting/UserManager")) : response.data.code == 1009 ? message.error(state.$t("account.settings.UserAdd.AddUserExist")) : message.error(state.$t("account.settings.UserAdd.AddFailed"));
       }).catch(function (entryValue?: DynamicValue) {
-        componentInstance2.messageShowLoad = false;
-        __message.error(componentInstance2.$t("account.settings.UserAdd.AddFailed"));
+        state.messageShowLoad = false;
+        message.error(state.$t("account.settings.UserAdd.AddFailed"));
       }).finally(function () {
-        componentInstance2.messageShowLoad = false;
+        state.messageShowLoad = false;
       });
     }
   });
 }
 function handleConfirmBlur(event) {
   var fieldValue = event.target.value;
-  __state.confirmDirty = __state.confirmDirty || !!fieldValue;
+  state.confirmDirty = state.confirmDirty || !!fieldValue;
 }
 function compareToFirstPassword(optionValue, inputValue, resultValue) {
-  var editFormValue = __state.EditForm;
-  inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(__state.$t("account.settings.security.PasswordNotSame")) : resultValue();
+  var editFormValue = state.EditForm;
+  inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(state.$t("account.settings.security.PasswordNotSame")) : resultValue();
 }
 function validateToNextPassword(selectedValue, cellValue, rowValue) {
-  var editFormValue = __state.EditForm;
-  cellValue && __state.confirmDirty && editFormValue.validateFields(["ConfirmPassword"], {
+  var editFormValue = state.EditForm;
+  cellValue && state.confirmDirty && editFormValue.validateFields(["ConfirmPassword"], {
     force: true
   });
   rowValue();
 }
 function validatePasswordComplexityRule(payloadValue, fieldValue, fieldValue2) {
-  fieldValue && !passwordPolicy.isValidStrongPassword(fieldValue) ? fieldValue2(__state.$t("account.settings.security.password-complexity")) : fieldValue2();
+  fieldValue && !passwordPolicy.isValidStrongPassword(fieldValue) ? fieldValue2(state.$t("account.settings.security.password-complexity")) : fieldValue2();
 }
 function Back() {
-  __state.$router.push("/Setting/UserManager");
+  state.$router.push("/Setting/UserManager");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get RoleList() {return RoleList.value;},
   set RoleList(v: DynamicValue) {RoleList.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -179,8 +177,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   validatePasswordComplexityRule: validatePasswordComplexityRule,
   Back: Back
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 RoleList.value = [];
 messageShowLoad.value = false;
@@ -198,11 +196,11 @@ option.value = {
   fixed: true,
   fixedNumber: [1, 1]
 };
-__onActivated(function () {
-  __state.SystemRolesList();
+onActivated(function () {
+  state.SystemRolesList();
 });
 (() => {
-  __state.SystemRolesList();
+  state.SystemRolesList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/system/UserManager.css"></style>

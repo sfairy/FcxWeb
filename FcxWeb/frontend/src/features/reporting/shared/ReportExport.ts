@@ -22,7 +22,7 @@ import * as spreadsheetFormulaEngine from "@/utils/modules/SpreadsheetFormulaEng
 import * as reportExcelExporter from "@/utils/modules/ReportExcelExporter";
 import { mergeRecords } from "@/utils/common/collection";
 import { typeOfValue } from "@/utils/common/collection";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
 function numberResult(this: DynamicValue, rowHeaderValue?: DynamicValue, freeformValue?: DynamicValue, cellValue?: DynamicValue, rowValue?: DynamicValue, payloadValue?: DynamicValue, fieldValue?: DynamicValue, ...args: DynamicValue[]) {
   var selectedValue: DynamicValue = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
   if (!freeformValue || freeformValue.freeform) {
@@ -152,17 +152,17 @@ export function exportMatrixForText(this: DynamicValue) {
 }
 export function exportReport(this: DynamicValue) {
   var fieldValue: DynamicValue = arguments,
-    componentInstance: DynamicValue = this;
+    ctx: DynamicValue = this;
   return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : "xlsx", componentInstance.exporting = true, loopCursor.prev = 2, fieldValue2 = componentInstance.exportMatrixForText(), "json" !== fieldValue) {
+          if (fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : "xlsx", ctx.exporting = true, loopCursor.prev = 2, fieldValue2 = ctx.exportMatrixForText(), "json" !== fieldValue) {
             loopCursor.next = 8;
             break;
           }
-          return componentInstance.downloadText(JSON.stringify(fieldValue2, null, 2), "json", "application/json;charset=utf-8"), __message.success(componentInstance.$t("customReport.previewJsonExportSuccess")), loopCursor.abrupt("return");
+          return ctx.downloadText(JSON.stringify(fieldValue2, null, 2), "json", "application/json;charset=utf-8"), message.success(ctx.$t("customReport.previewJsonExportSuccess")), loopCursor.abrupt("return");
         case 8:
           if ("csv" !== fieldValue) {
             loopCursor.next = 13;
@@ -173,30 +173,30 @@ export function exportReport(this: DynamicValue) {
               var selectedValue: DynamicValue = null == entryItem ? "" : String(entryItem);
               return "\"".concat(selectedValue.replace(/"/g, "\"\""), "\"");
             }).join(",");
-          }).join("\n"), componentInstance.downloadText("﻿".concat(fieldValue3), "csv", "text/csv;charset=utf-8"), __message.success(componentInstance.$t("customReport.previewCsvExportSuccess")), loopCursor.abrupt("return");
+          }).join("\n"), ctx.downloadText("﻿".concat(fieldValue3), "csv", "text/csv;charset=utf-8"), message.success(ctx.$t("customReport.previewCsvExportSuccess")), loopCursor.abrupt("return");
         case 13:
           return loopCursor.next = 15, Promise.resolve(reportExcelExporter);
         case 15:
-          if (fieldValue4 = loopCursor.sent, !componentInstance.isUniverSchema) {
+          if (fieldValue4 = loopCursor.sent, !ctx.isUniverSchema) {
             loopCursor.next = 21;
             break;
           }
-          return loopCursor.next = 19, fieldValue4.exportReportWorkbook(componentInstance.report.name || "custom-report", componentInstance.runtimeSchema(), componentInstance.tableRows);
+          return loopCursor.next = 19, fieldValue4.exportReportWorkbook(ctx.report.name || "custom-report", ctx.runtimeSchema(), ctx.tableRows);
         case 19:
           loopCursor.next = 23;
           break;
         case 21:
-          return loopCursor.next = 23, fieldValue4.exportReportTable(componentInstance.report.name || "custom-report", componentInstance.exportMatrix);
+          return loopCursor.next = 23, fieldValue4.exportReportTable(ctx.report.name || "custom-report", ctx.exportMatrix);
         case 23:
-          __message.success(componentInstance.$t("customReport.previewExportSuccess"));
+          message.success(ctx.$t("customReport.previewExportSuccess"));
           loopCursor.next = 29;
           break;
         case 26:
           loopCursor.prev = 26;
           loopCursor.t0 = loopCursor.catch(2);
-          __message.error(componentInstance.$t("customReport.previewExportFailed"));
+          message.error(ctx.$t("customReport.previewExportFailed"));
         case 29:
-          return loopCursor.prev = 29, componentInstance.exporting = false, loopCursor.finish(29);
+          return loopCursor.prev = 29, ctx.exporting = false, loopCursor.finish(29);
         case 32:
         case "end":
           return loopCursor.stop();
@@ -411,5 +411,5 @@ export function printReport(this: DynamicValue) {
         openValue.closed || (openValue.focus(), openValue.print());
       }, 100);
     });
-  } else __message.warning(this.$t("customReport.previewPrintBlocked"));
+  } else message.warning(this.$t("customReport.previewPrintBlocked"));
 }

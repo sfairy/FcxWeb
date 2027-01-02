@@ -113,17 +113,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as aiApi from "@/api/services/AiApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "AIConfig" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
@@ -140,56 +141,55 @@ var enabledRecord: Record<string, DynamicValue> = {
   timeoutSeconds: 120,
   helpPromptBudget: 0
 };
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const loading = __ref(undefined);
-const saving = __ref(undefined);
-const errorMsg = __ref(undefined);
-const apiKeyConfigured = __ref(undefined);
-const modelLoading = __ref(undefined);
-const modelError = __ref(undefined);
-const modelOptions = __ref(undefined);
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const loading = ref(undefined);
+const saving = ref(undefined);
+const errorMsg = ref(undefined);
+const apiKeyConfigured = ref(undefined);
+const modelLoading = ref(undefined);
+const modelError = ref(undefined);
+const modelOptions = ref(undefined);
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, fieldValue, fieldValue2;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, componentInstance.errorMsg = "", prevValue.prev = 2, prevValue.next = 5, aiApi.getAiConfig({});
+          return state.loading = true, state.errorMsg = "", prevValue.prev = 2, prevValue.next = 5, aiApi.getAiConfig({});
         case 5:
-          if (localValue = prevValue.sent, !(fieldValue = localValue && localValue.data ? localValue.data : localValue).code || fieldValue.code === 0) {
+          if (localValue = prevValue.sent, !(fieldValue = localValue && localValue.data ? localValue.data : localValue).code || isSuccessCode(fieldValue.code)) {
             prevValue.next = 10;
             break;
           }
-          return componentInstance.errorMsg = fieldValue.msg || "读取配置失败", prevValue.abrupt("return");
+          return state.errorMsg = fieldValue.msg || "读取配置失败", prevValue.abrupt("return");
         case 10:
           fieldValue2 = fieldValue.result || {};
-          componentInstance.form.enabled = false !== fieldValue2.enabled;
-          componentInstance.form.apiKey = fieldValue2.apiKey || "";
-          componentInstance.form.baseUrl = fieldValue2.baseUrl || "";
-          componentInstance.form.model = fieldValue2.model || "";
-          componentInstance.form.mcpEnabled = true === fieldValue2.mcpEnabled;
-          componentInstance.form.mcpUrl = fieldValue2.mcpUrl || "";
-          componentInstance.form.mcpApiKey = fieldValue2.mcpApiKey || "";
-          componentInstance.form.mcpToolName = fieldValue2.mcpToolName || "";
-          componentInstance.form.mcpToolArgs = fieldValue2.mcpToolArgs || "{}";
-          componentInstance.form.timeoutSeconds = fieldValue2.timeoutSeconds || 120;
-          componentInstance.form.helpPromptBudget = fieldValue2.helpPromptBudget || 0;
-          componentInstance.apiKeyConfigured = true === fieldValue2.apiKeyConfigured;
-          componentInstance.modelOptions = componentInstance.builtinModelOptions(fieldValue2.model);
+          state.form.enabled = false !== fieldValue2.enabled;
+          state.form.apiKey = fieldValue2.apiKey || "";
+          state.form.baseUrl = fieldValue2.baseUrl || "";
+          state.form.model = fieldValue2.model || "";
+          state.form.mcpEnabled = true === fieldValue2.mcpEnabled;
+          state.form.mcpUrl = fieldValue2.mcpUrl || "";
+          state.form.mcpApiKey = fieldValue2.mcpApiKey || "";
+          state.form.mcpToolName = fieldValue2.mcpToolName || "";
+          state.form.mcpToolArgs = fieldValue2.mcpToolArgs || "{}";
+          state.form.timeoutSeconds = fieldValue2.timeoutSeconds || 120;
+          state.form.helpPromptBudget = fieldValue2.helpPromptBudget || 0;
+          state.apiKeyConfigured = true === fieldValue2.apiKeyConfigured;
+          state.modelOptions = state.builtinModelOptions(fieldValue2.model);
           prevValue.next = 29;
           break;
         case 26:
           prevValue.prev = 26;
           prevValue.t0 = prevValue.catch(2);
-          componentInstance.errorMsg = "读取配置失败：" + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0);
+          state.errorMsg = "读取配置失败：" + (prevValue.t0 && prevValue.t0.message ? prevValue.t0.message : prevValue.t0);
         case 29:
-          return prevValue.prev = 29, componentInstance.loading = false, prevValue.finish(29);
+          return prevValue.prev = 29, state.loading = false, prevValue.finish(29);
         case 32:
         case "end":
           return prevValue.stop();
@@ -198,58 +198,57 @@ function load() {
   }))();
 }
 function save() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.form.model) {
+          if (state.form.model) {
             loopCursor.next = 3;
             break;
           }
-          return componentInstance.errorMsg = "请先获取模型列表并选择模型", loopCursor.abrupt("return");
+          return state.errorMsg = "请先获取模型列表并选择模型", loopCursor.abrupt("return");
         case 3:
-          if ((fieldValue = Number(componentInstance.form.helpPromptBudget) || 0) === 0 || !(fieldValue < 2000 || fieldValue > 200000)) {
+          if ((fieldValue = Number(state.form.helpPromptBudget) || 0) === 0 || !(fieldValue < 2000 || fieldValue > 200000)) {
             loopCursor.next = 7;
             break;
           }
-          return componentInstance.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", loopCursor.abrupt("return");
+          return state.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", loopCursor.abrupt("return");
         case 7:
-          return componentInstance.saving = true, componentInstance.errorMsg = "", loopCursor.prev = 9, loopCursor.next = 12, aiApi.saveAiConfig({
-            enabled: componentInstance.form.enabled,
-            apiKey: componentInstance.form.apiKey,
-            baseUrl: componentInstance.form.baseUrl,
-            model: componentInstance.form.model,
-            mcpEnabled: componentInstance.form.mcpEnabled,
-            mcpUrl: componentInstance.form.mcpUrl,
-            mcpApiKey: componentInstance.form.mcpApiKey,
-            mcpToolName: componentInstance.form.mcpToolName,
-            mcpToolArgs: componentInstance.form.mcpToolArgs,
-            timeoutSeconds: componentInstance.form.timeoutSeconds,
+          return state.saving = true, state.errorMsg = "", loopCursor.prev = 9, loopCursor.next = 12, aiApi.saveAiConfig({
+            enabled: state.form.enabled,
+            apiKey: state.form.apiKey,
+            baseUrl: state.form.baseUrl,
+            model: state.form.model,
+            mcpEnabled: state.form.mcpEnabled,
+            mcpUrl: state.form.mcpUrl,
+            mcpApiKey: state.form.mcpApiKey,
+            mcpToolName: state.form.mcpToolName,
+            mcpToolArgs: state.form.mcpToolArgs,
+            timeoutSeconds: state.form.timeoutSeconds,
             helpPromptBudget: fieldValue
           });
         case 12:
-          if (fieldValue2 = loopCursor.sent, !(fieldValue3 = fieldValue2 && fieldValue2.data ? fieldValue2.data : fieldValue2).code || fieldValue3.code === 0) {
+          if (fieldValue2 = loopCursor.sent, !(fieldValue3 = fieldValue2 && fieldValue2.data ? fieldValue2.data : fieldValue2).code || isSuccessCode(fieldValue3.code)) {
             loopCursor.next = 18;
             break;
           }
-          componentInstance.errorMsg = fieldValue3.msg || "保存失败";
+          state.errorMsg = fieldValue3.msg || "保存失败";
           loopCursor.next = 23;
           break;
         case 18:
-          return __message.success("AI 配置已保存"), fieldValue4 = componentInstance.modelOptions.slice(), loopCursor.next = 22, componentInstance.load();
+          return message.success("AI 配置已保存"), fieldValue4 = state.modelOptions.slice(), loopCursor.next = 22, state.load();
         case 22:
-          componentInstance.modelOptions = fieldValue4;
+          state.modelOptions = fieldValue4;
         case 23:
           loopCursor.next = 28;
           break;
         case 25:
           loopCursor.prev = 25;
           loopCursor.t0 = loopCursor.catch(9);
-          componentInstance.errorMsg = "保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
+          state.errorMsg = "保存失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
         case 28:
-          return loopCursor.prev = 28, componentInstance.saving = false, loopCursor.finish(28);
+          return loopCursor.prev = 28, state.saving = false, loopCursor.finish(28);
         case 31:
         case "end":
           return loopCursor.stop();
@@ -258,25 +257,24 @@ function save() {
   }))();
 }
 function fetchModels() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return componentInstance.modelLoading = true, componentInstance.modelError = "", fieldValue = componentInstance.form.baseUrl, fieldValue2 = componentInstance.form.apiKey, loopCursor.prev = 4, loopCursor.next = 7, aiApi.getAiModels({
+          return state.modelLoading = true, state.modelError = "", fieldValue = state.form.baseUrl, fieldValue2 = state.form.apiKey, loopCursor.prev = 4, loopCursor.next = 7, aiApi.getAiModels({
             baseUrl: fieldValue,
             apiKey: fieldValue2,
-            timeoutSeconds: componentInstance.form.timeoutSeconds
+            timeoutSeconds: state.form.timeoutSeconds
           });
         case 7:
-          if (fieldValue3 = loopCursor.sent, fieldValue === componentInstance.form.baseUrl && fieldValue2 === componentInstance.form.apiKey) {
+          if (fieldValue3 = loopCursor.sent, fieldValue === state.form.baseUrl && fieldValue2 === state.form.apiKey) {
             loopCursor.next = 10;
             break;
           }
           throw new Error("接口地址或 API Key 已变化，请重新获取模型列表");
         case 10:
-          if (!(fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3).code || fieldValue4.code === 0) {
+          if (!(fieldValue4 = fieldValue3 && fieldValue3.data ? fieldValue3.data : fieldValue3).code || isSuccessCode(fieldValue4.code)) {
             loopCursor.next = 13;
             break;
           }
@@ -298,19 +296,19 @@ function fetchModels() {
               label: selectedValue === entryItem.id ? entryItem.id : selectedValue + " (" + entryItem.id + ")"
             };
           });
-          componentInstance.form.model && !fieldValue6.some(function (entryItem) {
-            return entryItem.id === componentInstance.form.model;
-          }) && (componentInstance.form.model = "", componentInstance.modelError = "当前配置的模型不在服务商清单中，请重新选择");
-          componentInstance.modelOptions = fieldValue6;
-          __message.success("已获取 " + fieldValue6.length + " 个模型");
+          state.form.model && !fieldValue6.some(function (entryItem) {
+            return entryItem.id === state.form.model;
+          }) && (state.form.model = "", state.modelError = "当前配置的模型不在服务商清单中，请重新选择");
+          state.modelOptions = fieldValue6;
+          message.success("已获取 " + fieldValue6.length + " 个模型");
           loopCursor.next = 25;
           break;
         case 22:
           loopCursor.prev = 22;
           loopCursor.t0 = loopCursor.catch(4);
-          componentInstance.modelError = loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : String(loopCursor.t0);
+          state.modelError = loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : String(loopCursor.t0);
         case 25:
-          return loopCursor.prev = 25, componentInstance.modelLoading = false, loopCursor.finish(25);
+          return loopCursor.prev = 25, state.modelLoading = false, loopCursor.finish(25);
         case 28:
         case "end":
           return loopCursor.stop();
@@ -319,7 +317,7 @@ function fetchModels() {
   }))();
 }
 function resetModelOptions() {
-  __state.saving || (__state.modelOptions = __state.builtinModelOptions(__state.form.model), __state.modelError = "");
+  state.saving || (state.modelOptions = state.builtinModelOptions(state.form.model), state.modelError = "");
 }
 function builtinModelOptions(fieldValue) {
   var itemList: DynamicValue[] = [];
@@ -331,7 +329,7 @@ function builtinModelOptions(fieldValue) {
     label: fieldValue + "（当前配置）"
   }), itemList;
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get saving() {return saving.value;},
@@ -353,8 +351,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   resetModelOptions: resetModelOptions,
   builtinModelOptions: builtinModelOptions
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 saving.value = false;
@@ -363,14 +361,14 @@ apiKeyConfigured.value = false;
 modelLoading.value = false;
 modelError.value = "";
 modelOptions.value = [];
-__watch(() => __getPath(__state, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+watch(() => __getPath(state, "form.baseUrl"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
-__watch(() => __getPath(__state, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+watch(() => __getPath(state, "form.apiKey"), function (newValue: DynamicValue, oldValue: DynamicValue) {
   return "resetModelOptions";
 });
-__onMounted(function () {
-  __state.load();
+onMounted(function () {
+  state.load();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ai/AiConfig.css"></style>

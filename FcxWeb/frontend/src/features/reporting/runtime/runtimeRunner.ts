@@ -1,7 +1,7 @@
 import { typeOfValue, mergeRecords } from "@/utils/common/collection";
 import * as customReportApi from "@/api/services/CustomReportApi";
 import * as chartRangeOptions from "@/utils/modules/ChartRangeOptions";
-import { message as __message } from "@/utils/feedback";
+import { message } from "@/utils/feedback";
 import { type RuntimeContext, runtimeErrorMessage } from "./runtimeContext";
 
 export async function retry(this: RuntimeContext, recordItem?: RuntimeContext): Promise<void> {
@@ -14,7 +14,7 @@ export async function retry(this: RuntimeContext, recordItem?: RuntimeContext): 
     }
     await component.loadRuns();
   } catch (error) {
-    __message.error(runtimeErrorMessage(error, component.$t("customReport.runtimeRunRetryFailed")));
+    message.error(runtimeErrorMessage(error, component.$t("customReport.runtimeRunRetryFailed")));
   }
 }
 
@@ -28,7 +28,7 @@ export async function execute(this: RuntimeContext): Promise<void> {
       if (!parsed || typeOfValue(parsed) !== "object" || Array.isArray(parsed)) throw new Error();
       parsedParameters = parsed;
     } catch {
-      __message.warning(component.$t("customReport.runtimeParamInvalid"));
+      message.warning(component.$t("customReport.runtimeParamInvalid"));
       return;
     }
   }
@@ -40,7 +40,7 @@ export async function execute(this: RuntimeContext): Promise<void> {
       mergeRecords(mergeRecords({}, component.runParameterValues), parsedParameters)
     );
   } catch (error) {
-    __message.warning(runtimeErrorMessage(error, component.$t("customReport.runtimeParamLoading")));
+    message.warning(runtimeErrorMessage(error, component.$t("customReport.runtimeParamLoading")));
     component.runParameterVisible = true;
     return;
   }
@@ -56,9 +56,9 @@ export async function execute(this: RuntimeContext): Promise<void> {
         component.friendlyError(result && result.error, component.$t("customReport.runtimeRunFailed"))
       );
     }
-    __message.success(component.$t("customReport.runtimeRunGenerateSuccess"));
+    message.success(component.$t("customReport.runtimeRunGenerateSuccess"));
   } catch (error) {
-    __message.error(
+    message.error(
       component.friendlyError(error, component.$t("customReport.runtimeRunGenerateFailed"))
     );
   } finally {
@@ -80,9 +80,9 @@ export async function saveRetention(this: RuntimeContext): Promise<void> {
         body && body.error ? body.error : component.$t("customReport.runtimeRetentionSaveFailed")
       );
     }
-    __message.success(component.$t("customReport.runtimeRetentionSaveSuccess"));
+    message.success(component.$t("customReport.runtimeRetentionSaveSuccess"));
   } catch (error) {
-    __message.error(
+    message.error(
       runtimeErrorMessage(error, component.$t("customReport.runtimeRetentionSaveFailed"))
     );
   } finally {

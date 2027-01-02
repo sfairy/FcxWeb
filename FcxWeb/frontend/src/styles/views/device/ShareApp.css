@@ -1,0 +1,10 @@
+.share-app-page {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.share-app-error {
+  padding: 24px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+}

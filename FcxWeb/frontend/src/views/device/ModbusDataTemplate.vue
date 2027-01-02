@@ -10,19 +10,20 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="TempleteName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #action="slotScope, slotData">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
               <div>
-                <a class="u-color-13c2c2" @click="GoToEdit(slotData)">
+                <a class="u-color-13c2c2" @click="GoToEdit(record)">
                   <AppIcon name="edit">
                   </AppIcon>
                   {{ $t('dataModel.modelDetail') }}</a>
                   |
-                  <router-link class="u-color-darkorange" :to="'/DataPush/ModbusTempleteData/'.concat(slotData.TempleteUuid)">
+                  <router-link class="u-color-darkorange" :to="'/DataPush/ModbusTempleteData/'.concat(record.TempleteUuid)">
                     <AppIcon name="import">
                     </AppIcon>
                     {{ $t('dataModel.DLT645Model.DataList') }}</router-link>
                     |
-                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.TempleteUuid)">
+                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.TempleteUuid)">
                       <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                       </AppIcon></template>
                       <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -31,7 +32,8 @@
                         {{ $t('dataModel.delete') }}</a>
                       </a-popconfirm>
                     </div>
-                  </template>
+                            </template>
+            </template>
                 </a-table>
               </a-spin>
               <a-drawer :title="isEdit?$t('FcxWebDataTemplete.editData'):$t('FcxWebDataTemplete.addData')" :width="800" :open="addVisible" root-class-name="drawer-body-bottom-80" @close="onClose">
@@ -71,27 +73,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref as __ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message as __message, confirm as __confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as dataTemplateApi from "@/api/services/DataTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "ModbusTcpDataTemplete" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
+const __vuex = createPiniaCompat();
 const __form_ref_PlanForm = __ref(null);
 const __form_ref_editForm = __ref(null);
-const PlanForm = __createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
-const editForm = __createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
+const PlanForm = createLegacyForm({ formRef: __form_ref_PlanForm }) as unknown as Record<string, DynamicValue>;
+const editForm = createLegacyForm({ formRef: __form_ref_editForm }) as unknown as Record<string, DynamicValue>;
 const pagination = __ref(undefined);
 const ScriptType = __ref(undefined);
 const isCharge = __ref(undefined);
@@ -110,82 +113,77 @@ const textAreValue = __ref(undefined);
 const componentContext = __ref(undefined);
 const fieldValue = __ref(undefined);
 function onClose() {
-  __state.addVisible = false;
+  state.addVisible = false;
 }
 function GetTempleteList() {
-  var componentInstance = __state;
-  __state.dataSource = [];
+  state.dataSource = [];
   dataTemplateApi.getSystemDataTemplete().then(function (response?: DynamicValue) {
-    if (componentInstance.refIconLoading = false, response.data.code == 200) {
-      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType == 5 && componentInstance.dataSource.push(response.data.list[numericValue]);
-      componentInstance.addVisible = false;
-    } else response.data.code == 2001 ? __message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
+    if (state.refIconLoading = false, isSuccessCode(response.data.code)) {
+      for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].TempleteType == 5 && state.dataSource.push(response.data.list[numericValue]);
+      state.addVisible = false;
+    } else response.data.code == 2001 ? __message.error(state.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && __message.error(state.$t("displayModel.AddModelFailed"), 3);
   });
 }
 function AddScript() {
-  var componentInstance = __state;
-  __state.PlanForm.validateFields(function (fieldValue) {
+  state.PlanForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var templeteNameRecord: Record<string, DynamicValue> = {
-        TempleteName: componentInstance.PlanForm.getFieldValue("TempleteName"),
-        TempleteDes: componentInstance.PlanForm.getFieldValue("TempleteDes"),
+        TempleteName: state.PlanForm.getFieldValue("TempleteName"),
+        TempleteDes: state.PlanForm.getFieldValue("TempleteDes"),
         TempleteType: 5
       };
       dataTemplateApi.addSystemDataTemplete(templeteNameRecord).then(function (response) {
-        response.data.code == 2002 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.AddSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.AddFailed"), 3);
+        response.data.code == 2002 ? (state.GetTempleteList(), state.addVisible = false, __message.success(state.$t("FcxWebDataTemplete.AddSuccess"), 3)) : __message.error(state.$t("FcxWebDataTemplete.AddFailed"), 3);
       });
     }
   });
 }
 function EditScript() {
-  var componentInstance = __state;
-  __state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
+  state.PlanForm.validateFields(function (fieldValue?: DynamicValue) {
     if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-        Uuid: componentInstance.EditUUid,
+        Uuid: state.EditUUid,
         data: {
-          TempleteName: componentInstance.PlanForm.getFieldValue("TempleteName"),
-          TempleteDes: componentInstance.PlanForm.getFieldValue("TempleteDes")
+          TempleteName: state.PlanForm.getFieldValue("TempleteName"),
+          TempleteDes: state.PlanForm.getFieldValue("TempleteDes")
         }
       };
       dataTemplateApi.editSystemDataTemplete(uuidRecord).then(function (response) {
-        response.data.code == 200 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.EditSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.EditFailed"), 3);
+        isSuccessCode(response.data.code) ? (state.GetTempleteList(), state.addVisible = false, __message.success(state.$t("FcxWebDataTemplete.EditSuccess"), 3)) : __message.error(state.$t("FcxWebDataTemplete.EditFailed"), 3);
       });
     }
   });
 }
 function GoToEdit(templeteUuidValue) {
-  var componentInstance = __state;
-  componentInstance.isCharge = false;
-  __state.isEdit = true;
-  __state.addVisible = true;
-  componentInstance.EditUUid = templeteUuidValue.TempleteUuid;
-  componentInstance.CodeContent = templeteUuidValue.TempleteContent;
+  state.isCharge = false;
+  state.isEdit = true;
+  state.addVisible = true;
+  state.EditUUid = templeteUuidValue.TempleteUuid;
+  state.CodeContent = templeteUuidValue.TempleteContent;
   setTimeout(function () {
-    componentInstance.isCharge = true;
-    componentInstance.PlanForm.setFieldsValue({
+    state.isCharge = true;
+    state.PlanForm.setFieldsValue({
       TempleteName: templeteUuidValue.TempleteName,
       TempleteDes: templeteUuidValue.TempleteDes
     });
   }, 200);
 }
 function refresh() {
-  __state.refIconLoading = true;
-  __state.GetTempleteList();
+  state.refIconLoading = true;
+  state.GetTempleteList();
 }
 function deleteRecord(entryValue) {
-  var componentInstance = __state,
-    templeteUuidRecord: Record<string, DynamicValue> = {
+    var templeteUuidRecord: Record<string, DynamicValue> = {
       TempleteUuid: entryValue
     };
   dataTemplateApi.delSystemDataTemplete(templeteUuidRecord).then(function (response) {
-    response.data.code == 200 ? (componentInstance.GetTempleteList(), componentInstance.addVisible = false, __message.success(componentInstance.$t("FcxWebDataTemplete.DelSuccess"), 3)) : __message.error(componentInstance.$t("FcxWebDataTemplete.DelFailed"), 3);
+    isSuccessCode(response.data.code) ? (state.GetTempleteList(), state.addVisible = false, __message.success(state.$t("FcxWebDataTemplete.DelSuccess"), 3)) : __message.error(state.$t("FcxWebDataTemplete.DelFailed"), 3);
   });
 }
 function formatDate(itemValue) {
   return dateUtils.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get ScriptType() {return ScriptType.value;},
@@ -231,8 +229,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   deleteRecord: deleteRecord,
   formatDate: formatDate
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
@@ -277,15 +275,15 @@ editVisible.value = false;
 textAreValue.value = "";
 componentContext.value = this;
 fieldValue.value = 1;
-__onMounted(function () {
-  __state.GetTempleteList();
+onMounted(function () {
+  state.GetTempleteList();
 });
-__onActivated(function () {
-  __state._hasBeenActivated && __state.GetTempleteList();
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && state.GetTempleteList();
+  state._hasBeenActivated = true;
 });
 (() => {
 
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/device/ModbusDataTemplate.css"></style>

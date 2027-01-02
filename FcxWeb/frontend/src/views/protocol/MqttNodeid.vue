@@ -35,14 +35,15 @@
                           {{ $t('readData.Reset') }}</a-button>
                         </div>
                       </template>
-                      <template #filterIcon="slotScope">
-                        <AppIcon :class="{'is-active-color':slotScope}" name="search">
+                      <template #filterIcon="filtered">
+                        <AppIcon :class="{'is-active-color':filtered}" name="search">
                         </AppIcon>
                       </template>
-                      <template #name="slotScope, slotData, slotPosition, slotMeta">
-                        <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;name&quot;) || column.key === &quot;name&quot; || column.dataIndex === &quot;name&quot; || column.slotName === &quot;name&quot;">
+                        <template v-if="searchText&amp;&amp;searchedColumn===column.dataIndex">
                           <span>
-                            <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                            <template v-for="(item, index) in text.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                               <template v-if="item.toLowerCase()===searchText.toLowerCase()">
                                 <mark class="highlight" :key="index">
                                   {{ $t(item) }}</mark>
@@ -53,30 +54,30 @@
                               </span>
                             </template>
                             <template v-else>
-                              {{ $t(slotScope) }}</template>
-                            </template>
-                            <template #NodeIDDataType="slotScope">
-                              <template v-if="1==slotScope">
+                              {{ $t(text) }}</template>
+                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;NodeIDDataType&quot;) || column.key === &quot;NodeIDDataType&quot; || column.dataIndex === &quot;NodeIDDataType&quot; || column.slotName === &quot;NodeIDDataType&quot;">
+                              <template v-if="1==text">
                                 <span>
                                   Boolean</span>
                                 </template>
                                 <template v-else>
-                                  <template v-if="2==slotScope">
+                                  <template v-if="2==text">
                                     <span>
                                       Int</span>
                                     </template>
                                     <template v-else>
-                                      <template v-if="3==slotScope">
+                                      <template v-if="3==text">
                                         <span>
                                           Float</span>
                                         </template>
                                         <template v-else>
-                                          <template v-if="4==slotScope">
+                                          <template v-if="4==text">
                                             <span>
                                               Double</span>
                                             </template>
                                             <template v-else>
-                                              <template v-if="5==slotScope">
+                                              <template v-if="5==text">
                                                 <span>
                                                   String</span>
                                                 </template>
@@ -84,34 +85,34 @@
                                             </template>
                                           </template>
                                         </template>
-                                      </template>
-                                      <template #auth="slotScope">
-                                        <template v-if="'ReadOnly'==slotScope">
+                                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;auth&quot;) || column.key === &quot;auth&quot; || column.dataIndex === &quot;auth&quot; || column.slotName === &quot;auth&quot;">
+                                        <template v-if="'ReadOnly'==text">
                                           <span>
                                             ReadOnly</span>
                                           </template>
                                           <template v-else>
-                                            <template v-if="'ReadWrite'==slotScope">
+                                            <template v-if="'ReadWrite'==text">
                                               <span>
                                                 ReadWrite</span>
                                               </template>
                                               <template v-else>
-                                                <template v-if="'WriteOnly'==slotScope">
+                                                <template v-if="'WriteOnly'==text">
                                                   <span>
                                                     WriteOnly</span>
                                                   </template>
                                                 </template>
                                               </template>
-                                            </template>
-                                            <template #action="slotScope, slotData">
+                                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                               <div class="editable-row-operations">
                                                 <span>
-                                                  <a @click="edit(slotData)">
+                                                  <a @click="edit(record)">
                                                     <AppIcon name="edit">
                                                     </AppIcon>
                                                     {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                                   </span>
-                                                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
+                                                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.uuid,record.muid)">
                                                     <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                     </AppIcon></template>
                                                     <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -120,7 +121,11 @@
                                                       {{ $t('dataModel.delete') }}</a>
                                                     </a-popconfirm>
                                                   </div>
-                                                </template>
+                                                          </template>
+                      </template>
+                            
+                                      
+                                            
                                               </a-table>
                                             </a-spin>
                                           </a-card>
@@ -311,13 +316,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref as __ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm as __confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -326,18 +331,19 @@ import * as mqttApi from "@/api/services/MqttApi";
 import * as routes from "@/constants/Routes";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "MQTTModelNodeID" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 var itemList: DynamicValue[] = [];
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
+const __vuex = createPiniaCompat();
 const __form_ref_RegisterForm = __ref(null);
 const __form_ref_EditForm = __ref(null);
-const RegisterForm = __createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
-const EditForm = __createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
+const RegisterForm = createLegacyForm({ formRef: __form_ref_RegisterForm }) as unknown as Record<string, DynamicValue>;
+const EditForm = createLegacyForm({ formRef: __form_ref_EditForm }) as unknown as Record<string, DynamicValue>;
 const isEdit = __ref(undefined);
 const pagination = __ref(undefined);
 const json_fields_cn = __ref(undefined);
@@ -366,16 +372,15 @@ const dataSource = __ref(undefined);
 const registerGroupDataSource = __ref(undefined);
 const selectedRows = __ref(undefined);
 function handleExport() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return localValue = componentInstance.registerGroupDataSource.map(function (entryItem?: DynamicValue) {
+          return localValue = state.registerGroupDataSource.map(function (entryItem?: DynamicValue) {
             var resultRecord: DynamicValue = {};
-            for (var fieldValue in componentInstance.json_fields_cn) {
-              var localValue2Value = componentInstance.json_fields_cn[fieldValue];
+            for (var fieldValue in state.json_fields_cn) {
+              var localValue2Value = state.json_fields_cn[fieldValue];
               if ("string" == typeof localValue2Value) resultRecord[fieldValue] = entryItem[localValue2Value];else {
                 if ("object" === typeOfValue(localValue2Value) && localValue2Value.field) {
                   var memberValue = entryItem[localValue2Value.field];
@@ -384,7 +389,7 @@ function handleExport() {
               }
             }
             return resultRecord;
-          }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance.json_fields_cn, componentInstance.exportName, "", false);
+          }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, state.json_fields_cn, state.exportName, "", false);
         case 3:
         case "end":
           return prevValue.stop();
@@ -393,8 +398,8 @@ function handleExport() {
   }))();
 }
 function beforeUpload() {
-  __message.loading({
-    content: __state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
+  message.loading({
+    content: state.$t("dataModel.opcuaModel.ImportNodeIDLoading"),
     loadingKey: "updatable",
     duration: 0
   });
@@ -405,44 +410,43 @@ function isSpec(optionValue) {
 function isValidateTxtNonSpec(inputValue, charAtValue, resultValue) {
   if (null != charAtValue && "" !== charAtValue) {
     var charAtValue2 = charAtValue.charAt(0);
-    __state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(__state.$t("status.noSpecialCharOrSpace"))) : resultValue();
+    state.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(state.$t("status.noSpecialCharOrSpace"))) : resultValue();
   } else resultValue();
 }
 function localUpgradeCharge(fileValue) {
-  if (__state.dataSource = [], __state.messageShowLoad = true, "done" === fileValue.file.status) {
+  if (state.dataSource = [], state.messageShowLoad = true, "done" === fileValue.file.status) {
     var responseValue = fileValue.file.response;
-    __message.destroy();
-    responseValue.Code == 0 ? (__message.success("".concat(fileValue.file.name, " ") + __state.$t("dataModel.importSuccess")), __state.NodeIdList()) : -2 == responseValue.Code ? __message.error("".concat(fileValue.file.name, " ") + __state.$t("dataModel.FormatError")) : __message.error("".concat(fileValue.file.name, " ") + __state.$t("SystemUpgrade.UpgradeFileSaveError"));
+    message.destroy();
+    responseValue.Code == 0 ? (message.success("".concat(fileValue.file.name, " ") + state.$t("dataModel.importSuccess")), state.NodeIdList()) : -2 == responseValue.Code ? message.error("".concat(fileValue.file.name, " ") + state.$t("dataModel.FormatError")) : message.error("".concat(fileValue.file.name, " ") + state.$t("SystemUpgrade.UpgradeFileSaveError"));
   } else fileValue.file.status;
-  __state.messageShowLoad = false;
+  state.messageShowLoad = false;
 }
 function handleSearch(selectedValue, cellValue, rowValue) {
   cellValue();
-  __state.searchText = selectedValue[0];
-  __state.searchedColumn = rowValue;
+  state.searchText = selectedValue[0];
+  state.searchedColumn = rowValue;
 }
 function handleReset(payloadValue) {
   payloadValue();
-  __state.searchText = "";
+  state.searchText = "";
 }
 function chargeDataRecordType(fieldValue) {
-  __state.DataRecordType = parseInt(fieldValue);
+  state.DataRecordType = parseInt(fieldValue);
 }
 function onClose() {
-  __state.RegisterVisible = false;
+  state.RegisterVisible = false;
 }
 function edit(recordItem) {
-  var componentInstance = __state;
-  __state.isEdit = true;
-  __state.RegisterVisible = true;
-  __state.editingKey = recordItem.uuid;
-  __state.alarmStatus = recordItem.alarm;
-  __state.recordStatus = recordItem.record;
-  __state.ShowRegisterLoading = true;
-  __state.DataRecordType = recordItem.RecordType;
+  state.isEdit = true;
+  state.RegisterVisible = true;
+  state.editingKey = recordItem.uuid;
+  state.alarmStatus = recordItem.alarm;
+  state.recordStatus = recordItem.record;
+  state.ShowRegisterLoading = true;
+  state.DataRecordType = recordItem.RecordType;
   recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
   setTimeout(function () {
-    componentInstance.RegisterForm.setFieldsValue({
+    state.RegisterForm.setFieldsValue({
       NodeIDName: recordItem.name,
       Identifier: recordItem.Identifier,
       NodeIDDataType: recordItem.type,
@@ -451,48 +455,47 @@ function edit(recordItem) {
       NodeIDDec: recordItem.Description,
       ConversionExpression: recordItem.conversionExpression
     });
-    recordItem.alarm == 1 ? componentInstance.RegisterForm.setFieldsValue({
+    recordItem.alarm == 1 ? state.RegisterForm.setFieldsValue({
       dataAlarm: recordItem.alarm.toString(),
       AlarmLevel: recordItem.alarmLevel.toString(),
       dataRecord: recordItem.record.toString(),
       AlarmMessage: recordItem.AlarmMessage,
       AlarmClearMessage: recordItem.AlarmClearMessage
-    }) : recordItem.record == 1 ? componentInstance.RegisterForm.setFieldsValue({
+    }) : recordItem.record == 1 ? state.RegisterForm.setFieldsValue({
       dataAlarm: recordItem.alarm.toString(),
       dataRecord: recordItem.record.toString(),
       dataRecordType: recordItem.RecordType.toString(),
       dataRecordChargeValue: recordItem.RecordDataCharge.toString(),
       dataRecordTime: recordItem.recordInterval.toString()
-    }) : componentInstance.RegisterForm.setFieldsValue({
+    }) : state.RegisterForm.setFieldsValue({
       dataRecord: recordItem.record.toString(),
       dataAlarm: recordItem.alarm.toString()
     });
-    componentInstance.ShowRegisterLoading = false;
+    state.ShowRegisterLoading = false;
   }, 500);
-  __state.editVisible = true;
+  state.editVisible = true;
 }
 function save() {
-  var componentInstance = __state;
-  __state.RegisterForm.validateFields(function (fieldValue) {
+  state.RegisterForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
       var uuidRecord: Record<string, DynamicValue> = {
-        uuid: componentInstance.editingKey,
-        muid: componentInstance.$route.params.uid,
+        uuid: state.editingKey,
+        muid: state.$route.params.uid,
         data: {
-          name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
-          Identifier: componentInstance.RegisterForm.getFieldValue("Identifier"),
-          auth: componentInstance.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-          type: componentInstance.RegisterForm.getFieldValue("NodeIDDataType"),
-          unit: componentInstance.RegisterForm.getFieldValue("dataUnit"),
-          conversionExpression: componentInstance.RegisterForm.getFieldValue("ConversionExpression"),
-          alarm: parseInt(componentInstance.RegisterForm.getFieldValue("dataAlarm")),
-          record: parseInt(componentInstance.RegisterForm.getFieldValue("dataRecord")),
-          Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
+          name: state.RegisterForm.getFieldValue("NodeIDName"),
+          Identifier: state.RegisterForm.getFieldValue("Identifier"),
+          auth: state.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+          type: state.RegisterForm.getFieldValue("NodeIDDataType"),
+          unit: state.RegisterForm.getFieldValue("dataUnit"),
+          conversionExpression: state.RegisterForm.getFieldValue("ConversionExpression"),
+          alarm: parseInt(state.RegisterForm.getFieldValue("dataAlarm")),
+          record: parseInt(state.RegisterForm.getFieldValue("dataRecord")),
+          Description: state.RegisterForm.getFieldValue("NodeIDDec")
         }
       };
-      uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstance.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstance.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstance.RegisterForm.getFieldValue("AlarmClearMessage"));
-      uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-      var fieldValue2 = componentInstance;
+      uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(state.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = state.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = state.RegisterForm.getFieldValue("AlarmClearMessage"));
+      uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(state.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(state.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(state.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = state.RegisterForm.getFieldValue("dataRecordChargeValue") ? state.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
+      var fieldValue2 = state;
       mqttApi.mqttModelNodeIDEdit(uuidRecord).then(function (response?: DynamicValue) {
         if (response.data.code == 2002) {
           var computedValue = toArray(fieldValue2.registerGroupDataSource),
@@ -500,91 +503,87 @@ function save() {
               return fieldValue2.editingKey === entryItem.uuid;
             })[0];
           memberValue && (memberValue.name = fieldValue2.RegisterForm.getFieldValue("NodeIDName"), memberValue.Identifier = fieldValue2.RegisterForm.getFieldValue("Identifier"), memberValue.auth = fieldValue2.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue.type = fieldValue2.RegisterForm.getFieldValue("NodeIDDataType"), memberValue.unit = fieldValue2.RegisterForm.getFieldValue("dataUnit"), memberValue.conversionExpression = fieldValue2.RegisterForm.getFieldValue("ConversionExpression"), memberValue.alarm = parseInt(fieldValue2.RegisterForm.getFieldValue("dataAlarm")), memberValue.alarmLevel = parseInt(fieldValue2.RegisterForm.getFieldValue("AlarmLevel")), memberValue.AlarmMessage = fieldValue2.RegisterForm.getFieldValue("AlarmMessage"), memberValue.AlarmClearMessage = fieldValue2.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue.record = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecord")), memberValue.RecordType = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordType")), memberValue.recordInterval = parseInt(fieldValue2.RegisterForm.getFieldValue("dataRecordTime")), memberValue.RecordDataCharge = fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue") ? fieldValue2.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", fieldValue2.registerGroupDataSource = computedValue);
-          __message.success(fieldValue2.$t("dataModel.saveSuccess"));
+          message.success(fieldValue2.$t("dataModel.saveSuccess"));
           fieldValue2.RegisterVisible = false;
-        } else __message.error(fieldValue2.$t("dataModel.saveFailed"));
+        } else message.error(fieldValue2.$t("dataModel.saveFailed"));
       });
     }
   });
 }
 function NodeIdList() {
-  __state.messageShowLoad = true;
+  state.messageShowLoad = true;
   var muidRecord: Record<string, DynamicValue> = {
-    muid: __state.$route.params.uid
+    muid: state.$route.params.uid
   };
-  __state.RegisterVisible = false;
-  var componentInstance = __state;
-  componentInstance.registerGroupDataSource = [];
+  state.RegisterVisible = false;
+  state.registerGroupDataSource = [];
   mqttApi.mqttModelNodeIDList(muidRecord).then(function (response) {
-    componentInstance.messageShowLoad = false;
-    response.data.code == 0 && (componentInstance.registerGroupDataSource = response.data.list);
+    state.messageShowLoad = false;
+    isSuccessCode(response.data.code) && (state.registerGroupDataSource = response.data.list);
   }).catch(function () {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function AddNodeId() {
-  var componentInstance = __state;
-  __state.RegisterForm.validateFields(function (fieldValue) {
+  state.RegisterForm.validateFields(function (fieldValue) {
     if (!fieldValue) {
-      componentInstance.messageShowLoad = true;
+      state.messageShowLoad = true;
       var muidRecord = {
-        muid: componentInstance.$route.params.uid,
+        muid: state.$route.params.uid,
         modeltype: 20,
-        name: componentInstance.RegisterForm.getFieldValue("NodeIDName"),
-        Identifier: componentInstance.RegisterForm.getFieldValue("Identifier"),
-        auth: componentInstance.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-        type: componentInstance.RegisterForm.getFieldValue("NodeIDDataType"),
-        unit: componentInstance.RegisterForm.getFieldValue("dataUnit"),
-        conversionExpression: componentInstance.RegisterForm.getFieldValue("ConversionExpression"),
-        alarm: parseInt(componentInstance.RegisterForm.getFieldValue("dataAlarm")),
-        alarmLevel: parseInt(componentInstance.RegisterForm.getFieldValue("AlarmLevel")),
-        AlarmMessage: componentInstance.RegisterForm.getFieldValue("AlarmMessage"),
-        AlarmClearMessage: componentInstance.RegisterForm.getFieldValue("AlarmClearMessage"),
-        record: parseInt(componentInstance.RegisterForm.getFieldValue("dataRecord")),
-        RecordType: componentInstance.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordType")) : 0,
-        recordInterval: componentInstance.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance.RegisterForm.getFieldValue("dataRecordTime")) : 0,
-        RecordDataCharge: componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
-        Description: componentInstance.RegisterForm.getFieldValue("NodeIDDec")
+        name: state.RegisterForm.getFieldValue("NodeIDName"),
+        Identifier: state.RegisterForm.getFieldValue("Identifier"),
+        auth: state.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+        type: state.RegisterForm.getFieldValue("NodeIDDataType"),
+        unit: state.RegisterForm.getFieldValue("dataUnit"),
+        conversionExpression: state.RegisterForm.getFieldValue("ConversionExpression"),
+        alarm: parseInt(state.RegisterForm.getFieldValue("dataAlarm")),
+        alarmLevel: parseInt(state.RegisterForm.getFieldValue("AlarmLevel")),
+        AlarmMessage: state.RegisterForm.getFieldValue("AlarmMessage"),
+        AlarmClearMessage: state.RegisterForm.getFieldValue("AlarmClearMessage"),
+        record: parseInt(state.RegisterForm.getFieldValue("dataRecord")),
+        RecordType: state.RegisterForm.getFieldValue("dataRecordType") ? parseInt(state.RegisterForm.getFieldValue("dataRecordType")) : 0,
+        recordInterval: state.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(state.RegisterForm.getFieldValue("dataRecordTime")) : 0,
+        RecordDataCharge: state.RegisterForm.getFieldValue("dataRecordChargeValue") ? state.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
+        Description: state.RegisterForm.getFieldValue("NodeIDDec")
       };
-      componentInstance.RegisterVisible = false;
-      var fieldValue2 = componentInstance;
+      state.RegisterVisible = false;
+      var fieldValue2 = state;
       mqttApi.mqttModelNodeIDAdd(muidRecord).then(function (response) {
         fieldValue2.messageShowLoad = false;
-        response.data.code == 2002 ? (fieldValue2.NodeIdList(), __message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? __message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : __message.error(fieldValue2.$t("dataModel.saveFailed"));
+        response.data.code == 2002 ? (fieldValue2.NodeIdList(), message.success(fieldValue2.$t("dataModel.saveSuccess"))) : response.data.code == 2001 ? message.error(fieldValue2.$t("dataModel.modbusModel.RegisterExist")) : message.error(fieldValue2.$t("dataModel.saveFailed"));
       }).catch(function () {
         fieldValue2.messageShowLoad = false;
-        __message.error(fieldValue2.$t("loginPage.serverError"), 3);
+        message.error(fieldValue2.$t("loginPage.serverError"), 3);
       });
     }
   });
 }
 function deleteRecord(fieldValue, fieldValue2) {
-  var componentInstance = __state,
-    uuidRecord = {
+    var uuidRecord = {
       uuid: fieldValue,
       muid: fieldValue2
     };
   mqttApi.mqttModelNodeIDDel(uuidRecord).then(function (response) {
-    response.data.code == 200 ? (__message.success(componentInstance.$t("dataModel.deleteSuccess")), componentInstance.NodeIdList()) : __message.error(componentInstance.$t("dataModel.deleteFailed"));
+    isSuccessCode(response.data.code) ? (message.success(state.$t("dataModel.deleteSuccess")), state.NodeIdList()) : message.error(state.$t("dataModel.deleteFailed"));
   });
 }
 function onBlackCLK() {
-  __state.$router.push("/DeviceModel/MqttModel");
+  state.$router.push("/DeviceModel/MqttModel");
 }
 function alarmCharge(fieldValue) {
-  __state.alarmStatus = parseInt(fieldValue);
-  var componentInstance = __state;
-  __nextTick(function () {
-    componentInstance.RegisterForm.setFieldsValue({
+  state.alarmStatus = parseInt(fieldValue);
+  nextTick(function () {
+    state.RegisterForm.setFieldsValue({
       AlarmLevel: "0"
     });
   });
 }
 function recordCharge(fieldValue) {
-  __state.recordStatus = parseInt(fieldValue);
+  state.recordStatus = parseInt(fieldValue);
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get isEdit() {return isEdit.value;},
   set isEdit(v: DynamicValue) {isEdit.value = v;},
   get pagination() {return pagination.value;},
@@ -659,8 +658,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   alarmCharge: alarmCharge,
   recordCharge: recordCharge
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 isEdit.value = false;
 pagination.value = {
@@ -755,9 +754,9 @@ json_meta.value = [[{
   " value ": " utf- 8 "
 }]];
 exportName.value = "Mqtt数据模板";
-localUpgradeUrl.value = routes.LOCALUPGATEDATAMODEL + "/" + __state.$route.params.uid;
+localUpgradeUrl.value = routes.LOCALUPGATEDATAMODEL + "/" + state.$route.params.uid;
 DataRecordType.value = 0;
-importUrl.value = routes.ImportNodeID + "/" + __state.$route.params.uid;
+importUrl.value = routes.ImportNodeID + "/" + state.$route.params.uid;
 registerGroupListTable.value = true;
 error.value = "";
 NodeIDAccessLevel.value = [];
@@ -769,60 +768,60 @@ searchText.value = "";
 searchInput.value = null;
 searchedColumn.value = "";
 rowSelection.value = {
-  onSelect: __state.onDataTableSelect,
-  onSelectAll: __state.onDataTableSelectAll
+  onSelect: state.onDataTableSelect,
+  onSelectAll: state.onDataTableSelectAll
 };
 RegisterVisible.value = false;
 editVisible.value = false;
 messageShowLoad.value = false;
 RegisterMessageShowLoad.value = false;
 registerGroupColumns.value = [{
-  slotName: __state.$t("dataModel.opcuaModel.NodeIDName"),
+  slotName: state.$t("dataModel.opcuaModel.NodeIDName"),
   scopedSlots: {
     filterDropdown: "filterDropdown",
     filterIcon: "filterIcon",
     customRender: "name",
-    title: __state.$t("dataModel.opcuaModel.NodeIDName")
+    title: state.$t("dataModel.opcuaModel.NodeIDName")
   },
   width: "15%",
   dataIndex: "name",
   onFilter: function (toLowerCaseValue?: DynamicValue, recordData?: DynamicValue) {
     return recordData.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
   },
-  onFilterDropdownVisibleChange: function (dataValue?: DynamicValue) {
+  onFilterDropdownOpenChange: function (dataValue?: DynamicValue) {
     dataValue && setTimeout(function () {
-      __state.searchInput.focus();
+      state.searchInput.focus();
     }, 0);
   }
 }, {
-  slotName: __state.$t("dataModel.opcuaModel.Identifier"),
+  slotName: state.$t("dataModel.opcuaModel.Identifier"),
   scopedSlots: {
     customRender: "Identifier",
-    title: __state.$t("dataModel.opcuaModel.Identifier")
+    title: state.$t("dataModel.opcuaModel.Identifier")
   },
   width: "15%",
   align: "left",
   dataIndex: "Identifier"
 }, {
-  slotName: __state.$t("dataModel.opcuaModel.NodeIDDataType"),
+  slotName: state.$t("dataModel.opcuaModel.NodeIDDataType"),
   scopedSlots: {
     customRender: "NodeIDDataType",
-    title: __state.$t("dataModel.opcuaModel.NodeIDDataType")
+    title: state.$t("dataModel.opcuaModel.NodeIDDataType")
   },
   width: "15%",
   align: "center",
   dataIndex: "type"
 }, {
-  slotName: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
+  slotName: state.$t("dataModel.opcuaModel.NodeIDAccessLevel"),
   scopedSlots: {
     customRender: "NodeIDAccessLevel",
-    title: __state.$t("dataModel.opcuaModel.NodeIDAccessLevel")
+    title: state.$t("dataModel.opcuaModel.NodeIDAccessLevel")
   },
   width: "15%",
   align: "center",
   dataIndex: "auth"
 }, {
-  title: __state.$t("dataModel.modelTableOpt"),
+  title: state.$t("dataModel.modelTableOpt"),
   width: "15%",
   scopedSlots: {
     customRender: "action"
@@ -832,15 +831,15 @@ dataSource.value = itemList;
 registerGroupDataSource.value = [];
 selectedRows.value = [];
 (RegisterForm as unknown as {setInitialValues(v: Record<string, unknown>): void;}).setInitialValues({ "dataRecordType": '0' });
-__onMounted(function () {
+onMounted(function () {
 
 });
-__onActivated(function () {
+onActivated(function () {
 
 });
 (() => {
-  __state.NodeIdList();
-  __state.registerGroupListTable = true;
+  state.NodeIdList();
+  state.registerGroupListTable = true;
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/MqttNodeid.css"></style>

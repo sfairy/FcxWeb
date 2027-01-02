@@ -8,55 +8,58 @@
         {{ $t('comli.refresh') }}</a-button>
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="tableRows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
-        <template #action="slotScope, slotData">
-          <router-link :to="'/DeviceModel/COMLIModelDetail/'.concat(slotData.uuid)" v-auth:role="'edit'">
+        <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
+          <router-link :to="'/DeviceModel/COMLIModelDetail/'.concat(record.uuid)" v-auth:role="'edit'">
             {{ $t('comli.edit') }}</router-link>
             <a-divider type="vertical">
             </a-divider>
-            <router-link :to="'/DeviceModel/COMLIModelData/'.concat(slotData.uuid)">
+            <router-link :to="'/DeviceModel/COMLIModelData/'.concat(record.uuid)">
               {{ $t('comli.points') }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t('comli.confirmModelDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
-                <a>
+              <a-popconfirm :title="$t('comli.confirmModelDelete')" @confirm="remove(record.uuid)">
+                <a v-auth:role="'delete'">
                   {{ $t('comli.delete') }}</a>
                 </a-popconfirm>
-              </template>
+                        </template>
+        </template>
             </a-table>
           </a-card>
 
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as comliApi from "@/api/services/ComliApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "COMLIModel" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const tableRows = __ref(undefined);
-const loading = __ref(undefined);
-const columns = __computed(function () {
+const __vuex = createPiniaCompat();
+const tableRows = ref(undefined);
+const loading = ref(undefined);
+const columns = computed(function () {
   return [{
-    title: __state.$t("comli.name"),
+    title: state.$t("comli.name"),
     dataIndex: "name"
   }, {
-    title: __state.$t("comli.description"),
+    title: state.$t("comli.description"),
     dataIndex: "dec"
   }, {
-    title: __state.$t("comli.action"),
+    title: state.$t("comli.action"),
     key: "action",
     width: 250,
     scopedSlots: {
@@ -65,26 +68,25 @@ const columns = __computed(function () {
   }];
 });
 function load() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIModelList({});
+          return state.loading = true, prevValue.prev = 1, prevValue.next = 4, comliApi.getCOMLIModelList({});
         case 4:
           localValue = prevValue.sent;
-          componentInstance.tableRows = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list) ? localValue.data.list : [];
-          localValue.data && localValue.data.code === 0 || __message.error(localValue.data && localValue.data.msg || componentInstance.$t("comli.loadFailed"));
+          state.tableRows = localValue.data && isSuccessCode(localValue.data.code) && Array.isArray(localValue.data.list) ? localValue.data.list : [];
+          localValue.data && isSuccessCode(localValue.data.code) || message.error(localValue.data && localValue.data.msg || state.$t("comli.loadFailed"));
           prevValue.next = 13;
           break;
         case 9:
           prevValue.prev = 9;
           prevValue.t0 = prevValue.catch(1);
-          componentInstance.tableRows = [];
-          __message.error(componentInstance.$t("comli.loadFailed"));
+          state.tableRows = [];
+          message.error(state.$t("comli.loadFailed"));
         case 13:
-          return prevValue.prev = 13, componentInstance.loading = false, prevValue.finish(13);
+          return prevValue.prev = 13, state.loading = false, prevValue.finish(13);
         case 16:
         case "end":
           return prevValue.stop();
@@ -93,7 +95,6 @@ function load() {
   }))();
 }
 function remove(fieldValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -103,20 +104,20 @@ function remove(fieldValue) {
             uuid: fieldValue
           });
         case 3:
-          if ((fieldValue = loopCursor.sent).data && fieldValue.data.code === 200) {
+          if ((fieldValue = loopCursor.sent).data && isSuccessCode(fieldValue.data.code)) {
             loopCursor.next = 7;
             break;
           }
-          return __message.error(fieldValue.data && fieldValue.data.msg || componentInstance.$t("comli.deleteFailed")), loopCursor.abrupt("return");
+          return message.error(fieldValue.data && fieldValue.data.msg || state.$t("comli.deleteFailed")), loopCursor.abrupt("return");
         case 7:
-          return __message.success(componentInstance.$t("comli.deleteSuccess")), loopCursor.next = 10, componentInstance.load();
+          return message.success(state.$t("comli.deleteSuccess")), loopCursor.next = 10, state.load();
         case 10:
           loopCursor.next = 15;
           break;
         case 12:
           loopCursor.prev = 12;
           loopCursor.t0 = loopCursor.catch(0);
-          __message.error(componentInstance.$t("comli.deleteFailed"));
+          message.error(state.$t("comli.deleteFailed"));
         case 15:
         case "end":
           return loopCursor.stop();
@@ -124,7 +125,7 @@ function remove(fieldValue) {
     }, resolveValue, null, [[0, 12]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get tableRows() {return tableRows.value;},
   set tableRows(v: DynamicValue) {tableRows.value = v;},
   get loading() {return loading.value;},
@@ -133,16 +134,16 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   load: load,
   remove: remove
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tableRows.value = [];
 loading.value = false;
-__onActivated(function () {
-  __state.load();
+onActivated(function () {
+  state.load();
 });
 (() => {
-  __state.load();
+  state.load();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/ComliModel.css"></style>

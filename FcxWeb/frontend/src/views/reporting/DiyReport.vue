@@ -12,7 +12,7 @@
                   allow-clear
                   popup-class-name="tree-dropdown-scroll-400"
                   :tree-data="deviceTreeData"
-                  :replace-fields="{ value: 'key', title: 'text' }"
+                  :field-names="{ value: 'key', title: 'text' }"
                   :placeholder="$t('reporting.AlarmHistory.DeviceList')"
                   tree-default-expand-all
                   v-model:value="SelectDevice"
@@ -102,6 +102,7 @@ import * as dataHistoryApi from "@/api/services/DataHistoryApi";
 import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
 import type { DynamicValue } from "@/types/dynamic";
 import { ensureLuckysheetAssets } from "@/utils/appLibraries";
+import { isSuccessCode } from "@/utils/response";
 
 defineOptions({ name: "DiyReport" });
 
@@ -191,7 +192,7 @@ function onCustomDateChange(value: DynamicValue) {
 function getMonitorTree() {
   deviceTreeData.value = [];
   monitorApi.monitorTree().then((response: DynamicValue) => {
-    if (response.data.code == 0) deviceTreeData.value = response.data.list || [];
+    if (isSuccessCode(response.data.code)) deviceTreeData.value = response.data.list || [];
   });
 }
 
@@ -200,7 +201,7 @@ function getReportTempleteList() {
   templateList.value = [];
   reportTemplateApi.getReportTemplete().then((response: DynamicValue) => {
     templateLoading.value = false;
-    if (response.data.code == 0) templateList.value = response.data.list || [];
+    if (isSuccessCode(response.data.code)) templateList.value = response.data.list || [];
   }).catch(() => {
     templateLoading.value = false;
   });
@@ -247,7 +248,7 @@ function QueryHistoryDataList() {
   }).then((response: DynamicValue) => {
     messageShowLoad.value = false;
     message.destroy();
-    if (response.data.code == 0 && response.data.path) {
+    if (isSuccessCode(response.data.code) && response.data.path) {
       const anchor = document.createElement("a");
       anchor.href = response.data.path;
       anchor.setAttribute("download", "export.xlsx");

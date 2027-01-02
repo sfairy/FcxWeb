@@ -10,21 +10,22 @@
       <a-spin class="u-padding-1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
-            <template #serial="slotScope, slotData, slotPosition">
-              {{ slotPosition+1 }}</template>
-              <template #action="slotScope, slotData">
+            <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;serial&quot;) || column.key === &quot;serial&quot; || column.dataIndex === &quot;serial&quot; || column.slotName === &quot;serial&quot;">
+              {{ index+1 }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                 <div>
-                  <router-link class="u-color-13c2c2" :to="'/DeviceModel/SimS7Detail/'.concat(slotData.key)">
+                  <router-link class="u-color-13c2c2" :to="'/DeviceModel/SimS7Detail/'.concat(record.key)">
                     <AppIcon name="edit">
                     </AppIcon>
                     {{ $t('dataModel.modelDetail') }}</router-link>
                     |
-                    <router-link class="u-color-darkorange" :to="'/DeviceModel/S7DataList/'.concat(slotData.key)">
+                    <router-link class="u-color-darkorange" :to="'/DeviceModel/S7DataList/'.concat(record.key)">
                       <AppIcon name="import">
                       </AppIcon>
                       {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
                       |
-                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.key)">
                         <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                         </AppIcon></template>
                         <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -33,7 +34,9 @@
                           {{ $t('dataModel.delete') }}</a>
                         </a-popconfirm>
                       </div>
-                    </template>
+                              </template>
+            </template>
+              
                   </a-table>
                 </a-spin>
               </a-card>
@@ -41,42 +44,42 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm as __confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as s7Api from "@/api/services/S7Api";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "SimS7ModelList" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const pagination = __ref(undefined);
-const messageShowLoad = __ref(undefined);
-const advanced = __ref(undefined);
-const refIconLoading = __ref(undefined);
-const columns = __ref(undefined);
-const dataSource = __ref(undefined);
-const selectedRows = __ref(undefined);
+const __vuex = createPiniaCompat();
+const pagination = ref(undefined);
+const messageShowLoad = ref(undefined);
+const advanced = ref(undefined);
+const refIconLoading = ref(undefined);
+const columns = ref(undefined);
+const dataSource = ref(undefined);
+const selectedRows = ref(undefined);
 function refresh() {
-  __state.refIconLoading = true;
-  __state.getModelList();
+  state.refIconLoading = true;
+  state.getModelList();
 }
 function getModelList() {
-  __state.dataSource = [];
-  var componentInstance = __state;
-  __state.messageShowLoad = true;
+  state.dataSource = [];
+  state.messageShowLoad = true;
   s7Api.getS7ModelList({
     type: 15
   }).then(function (response?: DynamicValue) {
     var resultRecord: DynamicValue = {};
-    if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+    if (state.refIconLoading = false, state.messageShowLoad = false, null != response.data.list) {
       for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
         resultRecord.key = response.data.list[numericValue].uuid;
         resultRecord.no = response.data.list[numericValue].ID;
@@ -84,32 +87,31 @@ function getModelList() {
         resultRecord.modelDec = response.data.list[numericValue].dec;
         resultRecord.modbusConnectType = response.data.list[numericValue].modbusConnectType;
         resultRecord.modbusConnectMode = response.data.list[numericValue].modbusConnectMode;
-        componentInstance.dataSource.push(resultRecord);
+        state.dataSource.push(resultRecord);
         resultRecord = {};
       }
     }
   }).catch(function () {
-    componentInstance.messageShowLoad = false;
-    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+    state.messageShowLoad = false;
+    message.error(state.$t("loginPage.serverError"), 3);
   });
 }
 function deleteRecord(fieldValue) {
   var uuidRecord: Record<string, DynamicValue> = {
       uuid: fieldValue
-    },
-    componentInstance = __state;
+    };
   s7Api.delS7Model(uuidRecord).then(function (response) {
-    response.data.code == 200 ? (componentInstance.dataSource = componentInstance.dataSource.filter(function (entryItem?: DynamicValue) {
+    isSuccessCode(response.data.code) ? (state.dataSource = state.dataSource.filter(function (entryItem?: DynamicValue) {
       return entryItem.key !== fieldValue;
-    }), componentInstance.selectedRows = componentInstance.selectedRows.filter(function (entryItem) {
+    }), state.selectedRows = state.selectedRows.filter(function (entryItem) {
       return entryItem.key !== fieldValue;
-    })) : response.data.code == 2004 && __message.error(componentInstance.$t("dataModel.modelBand"));
+    })) : response.data.code == 2004 && message.error(state.$t("dataModel.modelBand"));
   });
 }
 function S7ModelAdd() {
-  __state.$router.push("/DeviceModel/SimS7Add");
+  state.$router.push("/DeviceModel/SimS7Add");
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get pagination() {return pagination.value;},
   set pagination(v: DynamicValue) {pagination.value = v;},
   get messageShowLoad() {return messageShowLoad.value;},
@@ -129,8 +131,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   deleteRecord: deleteRecord,
   S7ModelAdd: S7ModelAdd
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 pagination.value = {
   pageSize: 15,
@@ -172,16 +174,16 @@ columns.value = [{
 }];
 dataSource.value = [];
 selectedRows.value = [];
-__onMounted(function () {
+onMounted(function () {
 
 });
-__onActivated(function () {
-  __state._hasBeenActivated && (__state.dataSource = [], __state.getModelList());
-  __state._hasBeenActivated = true;
+onActivated(function () {
+  state._hasBeenActivated && (state.dataSource = [], state.getModelList());
+  state._hasBeenActivated = true;
 });
 (() => {
-  __state.dataSource = [];
-  __state.getModelList();
+  state.dataSource = [];
+  state.getModelList();
 })();
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/protocol/SiemensS7Model.css"></style>

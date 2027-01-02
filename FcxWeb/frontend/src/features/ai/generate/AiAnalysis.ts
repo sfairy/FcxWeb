@@ -2,7 +2,8 @@ import type { DynamicValue } from "@/types/dynamic";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as dataHistoryApi from "@/api/services/DataHistoryApi";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
+import { message, confirm, notification } from "@/utils/feedback";
+import { isSuccessCode } from "@/utils/response";
 function pushResult(this: DynamicValue, lengthValue?: DynamicValue, fieldValue?: DynamicValue) {
   if (lengthValue.length <= fieldValue) return lengthValue;
   for (var ceilValue: DynamicValue = Math.ceil(lengthValue.length / fieldValue), secondaryUuidList: DynamicValue[] = [], numericValue: DynamicValue = 0; numericValue < lengthValue.length; numericValue += ceilValue) secondaryUuidList.push(lengthValue[numericValue]);
@@ -39,59 +40,59 @@ export function rerunAnalysis(this: DynamicValue) {
   this.runAnalysis();
 }
 export function runAnalysis(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
+  const ctx: DynamicValue = this;
+return runTask(getTaskRuntime().mark(function resolveValue(this: DynamicValue) {
     var fieldValue: DynamicValue, fieldValue2: DynamicValue, fieldValue3: DynamicValue, fieldValue4: DynamicValue, fieldValue5: DynamicValue, fieldValue6: DynamicValue, fieldValue7: DynamicValue, fieldValue8: DynamicValue, fieldValue9: DynamicValue;
     return getTaskRuntime().wrap(function (this: DynamicValue, loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.analysisError = "", !componentInstance.analysisLoading) {
+          if (ctx.analysisError = "", !ctx.analysisLoading) {
             loopCursor.next = 3;
             break;
           }
           return loopCursor.abrupt("return");
         case 3:
-          if ((fieldValue = componentInstance.detectRange(componentInstance.prompt)) && (componentInstance.rangeKey = fieldValue), componentInstance.selectedPoints.length || !componentInstance.prompt.trim()) {
+          if ((fieldValue = ctx.detectRange(ctx.prompt)) && (ctx.rangeKey = fieldValue), ctx.selectedPoints.length || !ctx.prompt.trim()) {
             loopCursor.next = 17;
             break;
           }
-          if (componentInstance.devicesLoaded) {
+          if (ctx.devicesLoaded) {
             loopCursor.next = 9;
             break;
           }
-          return loopCursor.next = 9, componentInstance.loadDevices();
+          return loopCursor.next = 9, ctx.loadDevices();
         case 9:
-          if (componentInstance.selectedDevices.length) {
+          if (ctx.selectedDevices.length) {
             loopCursor.next = 15;
             break;
           }
-          if (!(fieldValue2 = componentInstance.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
-            return componentInstance.prompt.indexOf(entryItem.label) > -1;
+          if (!(fieldValue2 = ctx.devices.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
+            return ctx.prompt.indexOf(entryItem.label) > -1;
           })[0])) {
             loopCursor.next = 15;
             break;
           }
-          return componentInstance.selectedDevices = [fieldValue2.value], loopCursor.next = 15, componentInstance.loadDataPoints();
+          return ctx.selectedDevices = [fieldValue2.value], loopCursor.next = 15, ctx.loadDataPoints();
         case 15:
-          (fieldValue3 = componentInstance.autoMatchPoints(componentInstance.prompt)).length && (componentInstance.selectedPoints = fieldValue3);
+          (fieldValue3 = ctx.autoMatchPoints(ctx.prompt)).length && (ctx.selectedPoints = fieldValue3);
         case 17:
-          if (componentInstance.selectedPoints.length) {
+          if (ctx.selectedPoints.length) {
             loopCursor.next = 20;
             break;
           }
-          return __message.warning("请先选择要分析的数据点"), loopCursor.abrupt("return");
+          return message.warning("请先选择要分析的数据点"), loopCursor.abrupt("return");
         case 20:
-          if ((fieldValue4 = componentInstance.pointOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
-            return componentInstance.selectedPoints.indexOf(entryItem.value) > -1;
+          if ((fieldValue4 = ctx.pointOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
+            return ctx.selectedPoints.indexOf(entryItem.value) > -1;
           })).length) {
             loopCursor.next = 24;
             break;
           }
-          return __message.warning("所选数据点已失效，请重新选择"), loopCursor.abrupt("return");
+          return message.warning("所选数据点已失效，请重新选择"), loopCursor.abrupt("return");
         case 24:
-          return fieldValue5 = componentInstance.rangeOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
-            return entryItem.key === componentInstance.rangeKey;
-          })[0] || componentInstance.rangeOptions[1], componentInstance.analysisLoading = true, loopCursor.prev = 26, fieldValue6 = fieldValue4.map(function (this: DynamicValue, entryItem?: DynamicValue) {
+          return fieldValue5 = ctx.rangeOptions.filter(function (this: DynamicValue, entryItem?: DynamicValue) {
+            return entryItem.key === ctx.rangeKey;
+          })[0] || ctx.rangeOptions[1], ctx.analysisLoading = true, loopCursor.prev = 26, fieldValue6 = fieldValue4.map(function (this: DynamicValue, entryItem?: DynamicValue) {
             return {
               DeviceUuid: entryItem.deviceUuid,
               ModelDataUuid: entryItem.modelDataUuid
@@ -102,24 +103,24 @@ export function runAnalysis(this: DynamicValue) {
             List: fieldValue6
           });
         case 30:
-          if (fieldValue7 = loopCursor.sent, !(fieldValue8 = fieldValue7 && fieldValue7.data ? fieldValue7.data : fieldValue7) || fieldValue8.code === 0) {
+          if (fieldValue7 = loopCursor.sent, !(fieldValue8 = fieldValue7 && fieldValue7.data ? fieldValue7.data : fieldValue7) || isSuccessCode(fieldValue8.code)) {
             loopCursor.next = 36;
             break;
           }
-          return componentInstance.analysisError = fieldValue8 && fieldValue8.msg || "读取历史数据失败", componentInstance.analysisResult = null, loopCursor.abrupt("return");
+          return ctx.analysisError = fieldValue8 && fieldValue8.msg || "读取历史数据失败", ctx.analysisResult = null, loopCursor.abrupt("return");
         case 36:
           fieldValue9 = fieldValue8 && Array.isArray(fieldValue8.data) ? fieldValue8.data : [];
-          componentInstance.analysisResult = componentInstance.buildAnalysis(fieldValue9, fieldValue4, fieldValue5);
-          componentInstance.analysisResult.series.length || (componentInstance.analysisError = "所选时间范围内没有历史数据：请确认数据点已开启「记录」，或换一个更长的时间范围");
+          ctx.analysisResult = ctx.buildAnalysis(fieldValue9, fieldValue4, fieldValue5);
+          ctx.analysisResult.series.length || (ctx.analysisError = "所选时间范围内没有历史数据：请确认数据点已开启「记录」，或换一个更长的时间范围");
           loopCursor.next = 45;
           break;
         case 41:
           loopCursor.prev = 41;
           loopCursor.t0 = loopCursor.catch(26);
-          componentInstance.analysisError = "读取历史数据失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
-          componentInstance.analysisResult = null;
+          ctx.analysisError = "读取历史数据失败：" + (loopCursor.t0 && loopCursor.t0.message ? loopCursor.t0.message : loopCursor.t0);
+          ctx.analysisResult = null;
         case 45:
-          return loopCursor.prev = 45, componentInstance.analysisLoading = false, loopCursor.finish(45);
+          return loopCursor.prev = 45, ctx.analysisLoading = false, loopCursor.finish(45);
         case 48:
         case "end":
           return loopCursor.stop();

@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/ops/RealTimeAlarm.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as monitorApi from "@/api/services/MonitorApi";
@@ -15,60 +15,61 @@ import { dayjs } from "@/utils/date";
 import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
 type Value = ReturnType<typeof JSON.parse>;
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
 import * as dateUtils from "@/utils/date";
+import { isSuccessCode } from "@/utils/response";
 
 export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   function __getPath(obj: Value, pathValue: string): Value {const parts: DynamicValue = pathValue.split(".");let cur: DynamicValue = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
   const computedValue: DynamicValue = dayjs;
-  const __route: DynamicValue = __useRoute();
-  const __router: DynamicValue = __useRouter();
+  const __route: DynamicValue = useRoute();
+  const __router: DynamicValue = useRouter();
   const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-  const __vuex: DynamicValue = __createPiniaCompat();
-  const __form_ref_form: DynamicValue = __ref(null);
-  const form: DynamicValue = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
-  const dataZ: DynamicValue = __ref<Value>(undefined);
-  const valueData: DynamicValue = __ref<Value>(undefined);
-  const treePageSize: DynamicValue = __ref<Value>(undefined);
-  const scrollPage: DynamicValue = __ref<Value>(undefined);
-  const frontDataZ: DynamicValue = __ref<Value>(undefined);
-  const pagination: DynamicValue = __ref<Value>(undefined);
-  const loadExecl: DynamicValue = __ref<Value>(undefined);
-  const isLoadExecl: DynamicValue = __ref<Value>(undefined);
-  const exportName: DynamicValue = __ref<Value>(undefined);
-  const json_fields_cn: DynamicValue = __ref<Value>(undefined);
-  const json_fields_en: DynamicValue = __ref<Value>(undefined);
-  const json_fields: DynamicValue = __ref<Value>(undefined);
-  const json_meta: DynamicValue = __ref<Value>(undefined);
-  const SelectDevice: DynamicValue = __ref<Value>(undefined);
-  const SelectAlarmData: DynamicValue = __ref<Value>(undefined);
-  const deviceTreeData: DynamicValue = __ref<Value>(undefined);
-  const AlarmDataTree: DynamicValue = __ref<Value>(undefined);
-  const messageShowLoad: DynamicValue = __ref<Value>(undefined);
-  const advanced: DynamicValue = __ref<Value>(undefined);
-  const refIconLoading: DynamicValue = __ref<Value>(undefined);
-  const dataSource: DynamicValue = __ref<Value>(undefined);
-  const conditionExpress: DynamicValue = __ref<Value>(undefined);
-  const selectedRows: DynamicValue = __ref<Value>(undefined);
-  const levelFilter: DynamicValue = __ref<Value>(undefined);
-  const statusFilter: DynamicValue = __ref<Value>(undefined);
-  const keyword: DynamicValue = __ref<Value>(undefined);
-  const page: DynamicValue = __ref<Value>(undefined);
-  const pageSize: DynamicValue = __ref<Value>(undefined);
-  const selectedAlarm: DynamicValue = __ref<Value>(undefined);
-  const selectedKey: DynamicValue = __ref<Value>(undefined);
-  const detailVisible: DynamicValue = __ref<Value>(undefined);
-  const nowTick: DynamicValue = __ref<Value>(undefined);
-  const canCreateMaintenanceOrder: DynamicValue = __computed(function () {
-    return (__state.$store.getters["account/roles"] || []).some(function (entryItem?: Value) {
+  const __vuex: DynamicValue = createPiniaCompat();
+  const __form_ref_form: DynamicValue = ref(null);
+  const form: DynamicValue = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, Value>;
+  const dataZ: DynamicValue = ref<Value>(undefined);
+  const valueData: DynamicValue = ref<Value>(undefined);
+  const treePageSize: DynamicValue = ref<Value>(undefined);
+  const scrollPage: DynamicValue = ref<Value>(undefined);
+  const frontDataZ: DynamicValue = ref<Value>(undefined);
+  const pagination: DynamicValue = ref<Value>(undefined);
+  const loadExecl: DynamicValue = ref<Value>(undefined);
+  const isLoadExecl: DynamicValue = ref<Value>(undefined);
+  const exportName: DynamicValue = ref<Value>(undefined);
+  const json_fields_cn: DynamicValue = ref<Value>(undefined);
+  const json_fields_en: DynamicValue = ref<Value>(undefined);
+  const json_fields: DynamicValue = ref<Value>(undefined);
+  const json_meta: DynamicValue = ref<Value>(undefined);
+  const SelectDevice: DynamicValue = ref<Value>(undefined);
+  const SelectAlarmData: DynamicValue = ref<Value>(undefined);
+  const deviceTreeData: DynamicValue = ref<Value>(undefined);
+  const AlarmDataTree: DynamicValue = ref<Value>(undefined);
+  const messageShowLoad: DynamicValue = ref<Value>(undefined);
+  const advanced: DynamicValue = ref<Value>(undefined);
+  const refIconLoading: DynamicValue = ref<Value>(undefined);
+  const dataSource: DynamicValue = ref<Value>(undefined);
+  const conditionExpress: DynamicValue = ref<Value>(undefined);
+  const selectedRows: DynamicValue = ref<Value>(undefined);
+  const levelFilter: DynamicValue = ref<Value>(undefined);
+  const statusFilter: DynamicValue = ref<Value>(undefined);
+  const keyword: DynamicValue = ref<Value>(undefined);
+  const page: DynamicValue = ref<Value>(undefined);
+  const pageSize: DynamicValue = ref<Value>(undefined);
+  const selectedAlarm: DynamicValue = ref<Value>(undefined);
+  const selectedKey: DynamicValue = ref<Value>(undefined);
+  const detailVisible: DynamicValue = ref<Value>(undefined);
+  const nowTick: DynamicValue = ref<Value>(undefined);
+  const canCreateMaintenanceOrder: DynamicValue = computed(function () {
+    return (state.$store.getters["account/roles"] || []).some(function (entryItem?: Value) {
       return "Admin" === entryItem || "Operator" === entryItem || "Admin" === entryItem.id || "Operator" === entryItem.id;
     });
   });
-  const zh: DynamicValue = __computed(function () {
-    return "CN" === __getLocale();
+  const zh: DynamicValue = computed(function () {
+    return "CN" === getLocale();
   });
-  const ui: DynamicValue = __computed(function () {
-    var zhValue: DynamicValue = __state.zh;
+  const ui: DynamicValue = computed(function () {
+    var zhValue: DynamicValue = state.zh;
     return {
       title: zhValue ? "实时告警工作台" : "Live Alarm Workbench",
       live: zhValue ? "实时接入中" : "Live",
@@ -139,39 +140,39 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       tipsFoot: zhValue ? "今日新增 6 条" : "6 new today"
     };
   });
-  const statCards: DynamicValue = __computed(function () {
-    var levelCountsValue: DynamicValue = __state.levelCounts;
-    return __state.zh, [{
+  const statCards: DynamicValue = computed(function () {
+    var levelCountsValue: DynamicValue = state.levelCounts;
+    return state.zh, [{
       lv: "4",
-      label: __state.ui.lvUrgency,
+      label: state.ui.lvUrgency,
       count: levelCountsValue[4] + levelCountsValue[3],
       color: "#ef4444",
       icon: "alert",
-      foot: "".concat(__state.ui.urgentFoot, " · <b style=\"color:#ef4444\">").concat(levelCountsValue[4] + levelCountsValue[3], " ").concat(__state.ui.unit, "</b>")
+      foot: "".concat(state.ui.urgentFoot, " · <b style=\"color:#ef4444\">").concat(levelCountsValue[4] + levelCountsValue[3], " ").concat(state.ui.unit, "</b>")
     }, {
       lv: "3",
-      label: __state.ui.lvImportant,
+      label: state.ui.lvImportant,
       count: levelCountsValue[2],
       color: "#f59e0b",
       icon: "alert",
-      foot: "".concat(__state.ui.importantFoot)
+      foot: "".concat(state.ui.importantFoot)
     }, {
       lv: "2",
-      label: __state.ui.lvMinor,
+      label: state.ui.lvMinor,
       count: levelCountsValue[1],
       color: "#13c2c2",
       icon: "info",
-      foot: "".concat(__state.ui.minorFoot)
+      foot: "".concat(state.ui.minorFoot)
     }, {
       lv: "1",
-      label: __state.ui.lvTips,
+      label: state.ui.lvTips,
       count: levelCountsValue[0],
       color: "#9aa7bb",
       icon: "info",
-      foot: "".concat(__state.ui.tipsFoot)
+      foot: "".concat(state.ui.tipsFoot)
     }];
   });
-  const levelCounts: DynamicValue = __computed(function () {
+  const levelCounts: DynamicValue = computed(function () {
     var resultRecord: Record<string, Value> = {
       0: 0,
       1: 0,
@@ -179,36 +180,35 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       3: 0,
       4: 0
     };
-    return __state.dataSource.forEach(function (entryItem?: DynamicValue) {
+    return state.dataSource.forEach(function (entryItem?: DynamicValue) {
       var numericValue: DynamicValue = Number(entryItem.AlarmLevel);
       numericValue in resultRecord && resultRecord[numericValue]++;
     }), resultRecord;
   });
-  const filteredAlarms: DynamicValue = __computed(function () {
-    var componentInstance: DynamicValue = __state,
-      normalizedText: DynamicValue = (__state.keyword || "").trim().toLowerCase();
-    return __state.dataSource.filter(function (entryItem?: DynamicValue) {
-      var levelGroupValue: DynamicValue = componentInstance.levelGroup(entryItem.AlarmLevel),
-        statusOfValue: DynamicValue = componentInstance.statusOf(entryItem);
-      if (componentInstance.levelFilter && levelGroupValue !== String(componentInstance.levelFilter)) return false;
-      if (componentInstance.statusFilter && statusOfValue !== String(componentInstance.statusFilter)) return false;
-      if (normalizedText && ((entryItem.DeviceName || "") + " " + componentInstance.alarmText(entryItem) + " " + componentInstance.fieldValueText(entryItem)).toLowerCase().indexOf(normalizedText) < 0) return false;
+  const filteredAlarms: DynamicValue = computed(function () {
+      var normalizedText: DynamicValue = (state.keyword || "").trim().toLowerCase();
+    return state.dataSource.filter(function (entryItem?: DynamicValue) {
+      var levelGroupValue: DynamicValue = state.levelGroup(entryItem.AlarmLevel),
+        statusOfValue: DynamicValue = state.statusOf(entryItem);
+      if (state.levelFilter && levelGroupValue !== String(state.levelFilter)) return false;
+      if (state.statusFilter && statusOfValue !== String(state.statusFilter)) return false;
+      if (normalizedText && ((entryItem.DeviceName || "") + " " + state.alarmText(entryItem) + " " + state.fieldValueText(entryItem)).toLowerCase().indexOf(normalizedText) < 0) return false;
       return true;
     });
   });
-  const pagedAlarms: DynamicValue = __computed(function () {
-    var computedValue: DynamicValue = (__state.page - 1) * __state.pageSize;
-    return __state.filteredAlarms.slice(computedValue, computedValue + __state.pageSize);
+  const pagedAlarms: DynamicValue = computed(function () {
+    var computedValue: DynamicValue = (state.page - 1) * state.pageSize;
+    return state.filteredAlarms.slice(computedValue, computedValue + state.pageSize);
   });
-  const rangeText: DynamicValue = __computed(function () {
-    var itemCount: DynamicValue = __state.filteredAlarms.length;
+  const rangeText: DynamicValue = computed(function () {
+    var itemCount: DynamicValue = state.filteredAlarms.length;
     if (!itemCount) return "0 - 0 / 0";
-    var combinedText: DynamicValue = (__state.page - 1) * __state.pageSize + 1,
-      minValue: DynamicValue = Math.min(__state.page * __state.pageSize, itemCount);
+    var combinedText: DynamicValue = (state.page - 1) * state.pageSize + 1,
+      minValue: DynamicValue = Math.min(state.page * state.pageSize, itemCount);
     return "".concat(combinedText, "-").concat(minValue, " / ").concat(itemCount);
   });
-  const updateTime: DynamicValue = __computed(function () {
-    return dateUtils.formatDateTimeValue(new Date(__state.nowTick), "hh:mm:ss");
+  const updateTime: DynamicValue = computed(function () {
+    return dateUtils.formatDateTimeValue(new Date(state.nowTick), "hh:mm:ss");
   });
   function levelGroup(cellValue: Value) {
     var numericValue: DynamicValue = Number(cellValue);
@@ -218,40 +218,40 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     var numericValue: DynamicValue = Number(rowValue);
     return numericValue >= 4 ? {
       cls: "l4",
-      text: __state.$t("dataModel.alarm.Deadly")
+      text: state.$t("dataModel.alarm.Deadly")
     } : numericValue === 3 ? {
       cls: "l4",
-      text: __state.$t("dataModel.alarm.Urgency")
+      text: state.$t("dataModel.alarm.Urgency")
     } : numericValue === 2 ? {
       cls: "l3",
-      text: __state.$t("dataModel.alarm.Importance")
+      text: state.$t("dataModel.alarm.Importance")
     } : numericValue === 1 ? {
       cls: "l2",
-      text: __state.$t("dataModel.alarm.Minor")
+      text: state.$t("dataModel.alarm.Minor")
     } : {
       cls: "l1",
-      text: __state.$t("dataModel.alarm.Tips")
+      text: state.$t("dataModel.alarm.Tips")
     };
   }
   function levelText(payloadValue: Value) {
-    return __state.levelInfo(payloadValue).text;
+    return state.levelInfo(payloadValue).text;
   }
   function tr(indexOfValue: Value) {
     if (!indexOfValue) return "";
     if ("string" == typeof indexOfValue && indexOfValue.indexOf(".") >= 0) {
-      var $tValue: DynamicValue = __state.$t(indexOfValue);
+      var $tValue: DynamicValue = state.$t(indexOfValue);
       if ($tValue && $tValue !== indexOfValue) return $tValue;
     }
     return indexOfValue;
   }
   function alarmText(alarmNameValue: Value) {
-    return __state.tr(alarmNameValue.AlarmName) || __state.tr(alarmNameValue.AlarmMessage) || "-";
+    return state.tr(alarmNameValue.AlarmName) || state.tr(alarmNameValue.AlarmMessage) || "-";
   }
   function ruleText(dataNameValue: Value) {
-    return __state.tr(dataNameValue.DataName) || __state.tr(dataNameValue.AlarmName) || "-";
+    return state.tr(dataNameValue.DataName) || state.tr(dataNameValue.AlarmName) || "-";
   }
   function fieldValue(fieldValueValue?: DynamicValue) {
-    return __state.tr(fieldValueValue.CurrentValue || fieldValueValue.Value || fieldValueValue.AlarmValue) || __state.tr(fieldValueValue.AlarmMessage) || "-";
+    return state.tr(fieldValueValue.CurrentValue || fieldValueValue.Value || fieldValueValue.AlarmValue) || state.tr(fieldValueValue.AlarmMessage) || "-";
   }
   function formatTime(fieldValue?: DynamicValue) {
     return fieldValue ? dateUtils.formatDateTimeValue(fieldValue, "hh:mm:ss") : "-";
@@ -260,21 +260,21 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     if (!fieldValue) return "-";
     var resolvedValue: DynamicValue = computedValue(fieldValue);
     if (!resolvedValue.isValid()) return "-";
-    var maxValue: DynamicValue = Math.max(0, Math.floor((__state.nowTick - resolvedValue.valueOf()) / 60000));
-    if (maxValue < 1) return __state.zh ? "刚刚" : "just now";
-    if (maxValue < 60) return __state.zh ? maxValue + " 分钟" : maxValue + " min";
+    var maxValue: DynamicValue = Math.max(0, Math.floor((state.nowTick - resolvedValue.valueOf()) / 60000));
+    if (maxValue < 1) return state.zh ? "刚刚" : "just now";
+    if (maxValue < 60) return state.zh ? maxValue + " 分钟" : maxValue + " min";
     var floorValue: DynamicValue = Math.floor(maxValue / 60),
       computedValue: DynamicValue = maxValue % 60;
-    return __state.zh ? floorValue + " 小时" + (computedValue ? " " + computedValue + " 分钟" : "") : floorValue + " h" + (computedValue ? " " + computedValue + " m" : "");
+    return state.zh ? floorValue + " 小时" + (computedValue ? " " + computedValue + " 分钟" : "") : floorValue + " h" + (computedValue ? " " + computedValue + " m" : "");
   }
   function timelineOf(happenTimeValue: Value) {
     if (!happenTimeValue) return [];
-    var uiValue: DynamicValue = __state.ui,
+    var uiValue: DynamicValue = state.ui,
       itemList: Value[] = [];
     return itemList.push({
       cls: "warn",
       title: uiValue.tlTrigger,
-      desc: __state.formatTime(happenTimeValue.HappenTime) + " · " + __state.alarmText(happenTimeValue)
+      desc: state.formatTime(happenTimeValue.HappenTime) + " · " + state.alarmText(happenTimeValue)
     }), happenTimeValue.work_order_uuid ? itemList.push({
       cls: "",
       title: uiValue.tlOrder,
@@ -283,14 +283,14 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
       cls: "",
       title: uiValue.tlNoOrder,
       desc: uiValue.tlNoOrderDesc
-    }), __state.isCleared(happenTimeValue) ? itemList.push({
+    }), state.isCleared(happenTimeValue) ? itemList.push({
       cls: "act",
       title: uiValue.tlRecovered,
-      desc: __state.formatTime(happenTimeValue.ClearTime)
+      desc: state.formatTime(happenTimeValue.ClearTime)
     }) : itemList.push({
       cls: "act",
       title: uiValue.tlWaiting,
-      desc: uiValue.tlCurrent + __state.durationOf(happenTimeValue.HappenTime)
+      desc: uiValue.tlCurrent + state.durationOf(happenTimeValue.HappenTime)
     }), itemList;
   }
   function isCleared(clearTimeValue: Value) {
@@ -299,47 +299,46 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     return !!resolvedValue.isValid() && resolvedValue.year() > 2007;
   }
   function statusOf(workOrderUuidValue: Value) {
-    return __state.isCleared(workOrderUuidValue) ? "done" : workOrderUuidValue.work_order_uuid ? "2" : "1";
+    return state.isCleared(workOrderUuidValue) ? "done" : workOrderUuidValue.work_order_uuid ? "2" : "1";
   }
   function statusText(fieldValue?: DynamicValue) {
-    var statusOfValue: DynamicValue = __state.statusOf(fieldValue);
-    return "done" === statusOfValue ? __state.ui.stRestored : "2" === statusOfValue ? __state.ui.stProcessing : __state.ui.stUnconfirmed;
+    var statusOfValue: DynamicValue = state.statusOf(fieldValue);
+    return "done" === statusOfValue ? state.ui.stRestored : "2" === statusOfValue ? state.ui.stProcessing : state.ui.stUnconfirmed;
   }
   function rowKey(deviceUuidValue: Value, fieldValue?: DynamicValue) {
     return (deviceUuidValue.DeviceUuid || "") + "_" + (deviceUuidValue.DataUuid || "") + "_" + fieldValue;
   }
   function selectAlarm(fieldValue?: DynamicValue, fieldValue2?: DynamicValue) {
-    __state.selectedAlarm = fieldValue;
-    __state.selectedKey = __state.rowKey(fieldValue, fieldValue2);
-    __state.detailVisible = true;
+    state.selectedAlarm = fieldValue;
+    state.selectedKey = state.rowKey(fieldValue, fieldValue2);
+    state.detailVisible = true;
   }
   function clickStat(fieldValue?: DynamicValue) {
-    __state.levelFilter = __state.levelFilter === fieldValue ? void 0 : fieldValue;
-    __state.page = 1;
+    state.levelFilter = state.levelFilter === fieldValue ? void 0 : fieldValue;
+    state.page = 1;
   }
   function onPageChange(fieldValue?: DynamicValue) {
-    __state.page = fieldValue;
+    state.page = fieldValue;
   }
   function onFilterChange() {
-    __state.page = 1;
+    state.page = 1;
   }
   function resetFilters() {
-    __state.SelectDevice = [];
-    __state.SelectAlarmData = [];
-    __state.levelFilter = void 0;
-    __state.statusFilter = void 0;
-    __state.keyword = "";
-    __state.page = 1;
-    __state.GetDeviceModelDataList();
-    __state.QueryAlarmList();
+    state.SelectDevice = [];
+    state.SelectAlarmData = [];
+    state.levelFilter = void 0;
+    state.statusFilter = void 0;
+    state.keyword = "";
+    state.page = 1;
+    state.GetDeviceModelDataList();
+    state.QueryAlarmList();
   }
   function quickClear(fieldValue?: DynamicValue, event?: Value) {
     event.stopPropagation();
-    __state.ClearAlarm(fieldValue);
+    state.ClearAlarm(fieldValue);
   }
   function ClearAlarm(deviceUuidValue?: DynamicValue) {
-    var componentInstance: DynamicValue = __state;
-    componentInstance.dataSource = [];
+    state.dataSource = [];
     var entityRecord: Record<string, Value> = {
       type: 1,
       update: {
@@ -347,18 +346,17 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
         uuid: deviceUuidValue.DataUuid
       }
     };
-    __state.messageShowLoad = true;
+    state.messageShowLoad = true;
     alarmApi.alarmOpt(entityRecord).then(function (response?: Value) {
-      response.data.code == 0 ? (componentInstance.QueryAlarmList(), __message.success(componentInstance.$t("alarm.current.ClearSuccess"), 3)) : __message.error(componentInstance.$t("alarm.current.ClearFailed"), 3);
-      componentInstance.messageShowLoad = false;
+      isSuccessCode(response.data.code) ? (state.QueryAlarmList(), message.success(state.$t("alarm.current.ClearSuccess"), 3)) : message.error(state.$t("alarm.current.ClearFailed"), 3);
+      state.messageShowLoad = false;
     }).catch(function () {
-      componentInstance.messageShowLoad = false;
-      __message.error(componentInstance.$t("loginPage.serverError"), 3);
+      state.messageShowLoad = false;
+      message.error(state.$t("loginPage.serverError"), 3);
     });
   }
   function ShieldAlarm(deviceUuidValue?: DynamicValue, fieldValue?: DynamicValue) {
-    var componentInstance: DynamicValue = __state,
-      entityRecord: DynamicValue = {
+      var entityRecord: DynamicValue = {
         type: 2,
         update: {
           duid: deviceUuidValue.DeviceUuid,
@@ -366,17 +364,17 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
           AlarmShield: fieldValue
         }
       };
-    __state.messageShowLoad = true;
+    state.messageShowLoad = true;
     alarmApi.alarmOpt(entityRecord).then(function (response?: DynamicValue) {
-      response.data.code == 0 ? (componentInstance.QueryAlarmList(), __message.success(componentInstance.$t("alarm.current.ShieldSuccess"), 3)) : __message.error(componentInstance.$t("alarm.current.ShieldFailed"), 3);
-      componentInstance.messageShowLoad = false;
+      isSuccessCode(response.data.code) ? (state.QueryAlarmList(), message.success(state.$t("alarm.current.ShieldSuccess"), 3)) : message.error(state.$t("alarm.current.ShieldFailed"), 3);
+      state.messageShowLoad = false;
     }).catch(function () {
-      componentInstance.messageShowLoad = false;
-      __message.error(componentInstance.$t("loginPage.serverError"), 3);
+      state.messageShowLoad = false;
+      message.error(state.$t("loginPage.serverError"), 3);
     });
   }
   function CreateMaintenanceRepair(iDValue: Value) {
-    __state.$router.push({
+    state.$router.push({
       path: "/Maintenance/MaintenanceRepair",
       query: {
         alarm_id: String(iDValue.ID || ""),
@@ -387,42 +385,40 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     });
   }
   function handleSearch(fieldValue?: DynamicValue) {
-    var componentInstance: DynamicValue = __state;
-    __state.valueData = fieldValue;
-    fieldValue ? (__state.frontDataZ = [], __state.scrollPage = 1, __state.dataZ.forEach(function (entryItem?: DynamicValue) {
-      entryItem.name.indexOf(fieldValue) >= 0 && componentInstance.frontDataZ.push(entryItem);
-    }), __state.allDataZ = __state.frontDataZ, __state.frontDataZ = __state.frontDataZ.slice(0, 100)) : __state.GetDeviceModelDataList();
+    state.valueData = fieldValue;
+    fieldValue ? (state.frontDataZ = [], state.scrollPage = 1, state.dataZ.forEach(function (entryItem?: DynamicValue) {
+      entryItem.name.indexOf(fieldValue) >= 0 && state.frontDataZ.push(entryItem);
+    }), state.allDataZ = state.frontDataZ, state.frontDataZ = state.frontDataZ.slice(0, 100)) : state.GetDeviceModelDataList();
   }
   function handlePopupScroll(eventInfo: Value) {
     var targetValue: DynamicValue = eventInfo.target,
       computedValue: DynamicValue = targetValue.scrollHeight - targetValue.scrollTop,
       clientHeightValue: DynamicValue = targetValue.clientHeight;
-    if (computedValue === 0 && clientHeightValue === 0) __state.scrollPage = 1;else {
+    if (computedValue === 0 && clientHeightValue === 0) state.scrollPage = 1;else {
       if (computedValue < clientHeightValue + 5) {
-        __state.scrollPage = __state.scrollPage + 1;
-        var scrollPageValue: DynamicValue = __state.scrollPage,
-          computedValue2: DynamicValue = __state.treePageSize * (scrollPageValue || 1),
+        state.scrollPage = state.scrollPage + 1;
+        var scrollPageValue: DynamicValue = state.scrollPage,
+          computedValue2: DynamicValue = state.treePageSize * (scrollPageValue || 1),
           secondaryUuidList: Value[] = [],
           textPayload: DynamicValue = "";
-        textPayload = __state.dataZ.length > computedValue2 ? computedValue2 : __state.dataZ.length;
-        __state.valueData ? __state.allDataZ.forEach(function (entryItem?: DynamicValue, itemIndex?: Value) {
+        textPayload = state.dataZ.length > computedValue2 ? computedValue2 : state.dataZ.length;
+        state.valueData ? state.allDataZ.forEach(function (entryItem?: DynamicValue, itemIndex?: Value) {
           itemIndex < textPayload && secondaryUuidList.push(entryItem);
-        }) : __state.dataZ.forEach(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
+        }) : state.dataZ.forEach(function (entryItem?: DynamicValue, itemIndex?: DynamicValue) {
           itemIndex < textPayload && secondaryUuidList.push(entryItem);
         });
-        __state.frontDataZ = secondaryUuidList;
+        state.frontDataZ = secondaryUuidList;
       }
     }
   }
   function handleExport() {
-    var componentInstance: DynamicValue = __state;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return componentInstance.isLoadExecl = true, componentInstance.loadExecl = __message.loading(componentInstance.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance.dataSource, componentInstance.json_fields, componentInstance.exportName.replace(".xls", ""));
+            return state.isLoadExecl = true, state.loadExecl = message.loading(state.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(state.dataSource, state.json_fields, state.exportName.replace(".xls", ""));
           case 5:
-            return prevValue.prev = 5, __message.destroy(componentInstance.loadExecl), componentInstance.isLoadExecl = false, prevValue.finish(5);
+            return prevValue.prev = 5, message.destroy(state.loadExecl), state.isLoadExecl = false, prevValue.finish(5);
           case 9:
           case "end":
             return prevValue.stop();
@@ -434,55 +430,52 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
   }
   function SelectTreeDevice(fieldValue?: DynamicValue, fieldValue2?: DynamicValue, fieldValue3?: DynamicValue) {
-    __state.GetDeviceModelDataList();
+    state.GetDeviceModelDataList();
   }
   function GetDeviceModelDataList() {
-    var componentInstance: DynamicValue = __state;
-    __state.AlarmDataTree = [];
-    componentInstance.dataZ = [];
-    componentInstance.frontDataZ = [];
+    state.AlarmDataTree = [];
+    state.dataZ = [];
+    state.frontDataZ = [];
     var selectDeviceRecord: Record<string, Value> = {
-      SelectDevice: __state.SelectDevice,
+      SelectDevice: state.SelectDevice,
       getType: 1
     };
     monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response?: DynamicValue) {
-      if (response.data.code == 0) {
+      if (isSuccessCode(response.data.code)) {
         for (var numericValue: DynamicValue = 0; numericValue < response.data.list.length; numericValue++) if (void 0 !== response.data.list[numericValue].DataList && null != response.data.list[numericValue].DataList) {
           for (var numericValue2: DynamicValue = 0; numericValue2 < response.data.list[numericValue].DataList.length; numericValue2++) {
-            componentInstance.dataZ.push(response.data.list[numericValue].DataList[numericValue2]);
-            componentInstance.AlarmDataTree.push(response.data.list[numericValue].DataList[numericValue2]);
+            state.dataZ.push(response.data.list[numericValue].DataList[numericValue2]);
+            state.AlarmDataTree.push(response.data.list[numericValue].DataList[numericValue2]);
           }
         }
-        componentInstance.frontDataZ = componentInstance.dataZ.slice(0, 100);
+        state.frontDataZ = state.dataZ.slice(0, 100);
       }
     });
   }
   function getMonitorTree() {
-    var componentInstance: DynamicValue = __state;
-    __state.deviceTreeData = [];
+    state.deviceTreeData = [];
     monitorApi.monitorTree().then(function (response?: DynamicValue) {
-      response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
+      isSuccessCode(response.data.code) && (state.deviceTreeData = response.data.list);
     });
   }
   function QueryAlarmList() {
-    var componentInstance: DynamicValue = __state,
-      deviceListRecord: Record<string, Value> = {
-        deviceList: __state.SelectDevice,
-        dataList: __state.SelectAlarmData
+      var deviceListRecord: Record<string, Value> = {
+        deviceList: state.SelectDevice,
+        dataList: state.SelectAlarmData
       };
-    __state.messageShowLoad = true;
+    state.messageShowLoad = true;
     alarmApi.getCurrentAlarmList(deviceListRecord).then(function (response?: DynamicValue) {
-      response.data.code == 0 && (componentInstance.dataSource = response.data.list || [], componentInstance.dataSource.length && !componentInstance.selectedAlarm && (componentInstance.selectedAlarm = componentInstance.dataSource[0], componentInstance.selectedKey = componentInstance.rowKey(componentInstance.dataSource[0], 0)), componentInstance.dataSource.length || (componentInstance.selectedAlarm = null));
-      componentInstance.messageShowLoad = false;
+      isSuccessCode(response.data.code) && (state.dataSource = response.data.list || [], state.dataSource.length && !state.selectedAlarm && (state.selectedAlarm = state.dataSource[0], state.selectedKey = state.rowKey(state.dataSource[0], 0)), state.dataSource.length || (state.selectedAlarm = null));
+      state.messageShowLoad = false;
     }).catch(function () {
-      componentInstance.messageShowLoad = false;
-      __message.error(componentInstance.$t("loginPage.serverError"), 3);
+      state.messageShowLoad = false;
+      message.error(state.$t("loginPage.serverError"), 3);
     });
   }
   function formatDate(selectedValue: Value) {
     return dateUtils.formatDateTimeValue(selectedValue, "yyyy-MM-dd hh:mm:ss");
   }
-  const __state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+  const state: Record<string, Value> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
     get dataZ() {return dataZ.value;},
     set dataZ(v: Value) {dataZ.value = v;},
     get valueData() {return valueData.value;},
@@ -590,8 +583,8 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     QueryAlarmList: QueryAlarmList,
     formatDate: formatDate
   };
-  const __refsList: Record<string, Value> = {};
-  const __refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = __refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+  const refsList: Record<string, Value> = {};
+  const refs: DynamicValue = new Proxy({}, { get(_target?: DynamicValue, key?: DynamicValue) {if (typeof key !== "string") return undefined;const holder: DynamicValue = refsList[key];return holder ? holder.value : undefined;}, set(_target?: DynamicValue, key?: DynamicValue, value?: DynamicValue) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: Value = { get locale() { return __locale.value; }, set locale(v: Value) { __locale.value = v; }, t: (...args: Value[]) => (__t as Value)(...args) };
   dataZ.value = [];
   valueData.value = "";
@@ -609,14 +602,14 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     "名称": {
       field: "AlarmName",
       callback: function (fieldValue?: DynamicValue) {
-        return __state.$t(fieldValue);
+        return state.$t(fieldValue);
       }
     },
     "设备": "DeviceName",
     "告警显示": {
       field: "AlarmMessage",
       callback: function (itemValue?: Value) {
-        return __state.$t(itemValue);
+        return state.$t(itemValue);
       }
     },
     "告警时间": {
@@ -628,7 +621,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     "告警等级": {
       field: "alarmLevel",
       callback: function (entryValue?: Value) {
-        return __state.levelText(entryValue);
+        return state.levelText(entryValue);
       }
     }
   };
@@ -636,14 +629,14 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     AlarmName: {
       field: "AlarmName",
       callback: function (dataValue?: Value) {
-        return __state.$t(dataValue);
+        return state.$t(dataValue);
       }
     },
     DeviceName: "DeviceName",
     AlarmMessage: {
       field: "AlarmMessage",
       callback: function (optionValue?: Value) {
-        return __state.$t(optionValue);
+        return state.$t(optionValue);
       }
     },
     HappenTime: {
@@ -655,7 +648,7 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     AlarmLevel: {
       field: "alarmLevel",
       callback: function (resultValue?: Value) {
-        return __state.levelText(resultValue);
+        return state.levelText(resultValue);
       }
     }
   };
@@ -683,30 +676,29 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
   selectedKey.value = "";
   detailVisible.value = false;
   nowTick.value = Date.now();
-  __watch(() => __getPath(__state, "$i18n"), function (newValue: Value, oldValue: Value) {
-    "CN" == __getLocale() ? __state.json_fields = __state.json_fields_cn : __state.json_fields = __state.json_fields_en;
-    __state.exportName = __state.$t("alarm.current.CurrentAlarmReport") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+  watch(() => __getPath(state, "$i18n"), function (newValue: Value, oldValue: Value) {
+    "CN" == getLocale() ? state.json_fields = state.json_fields_cn : state.json_fields = state.json_fields_en;
+    state.exportName = state.$t("alarm.current.CurrentAlarmReport") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
   });
-  __watch(() => __state["filteredAlarms"], function (newValue: Value, oldValue: Value) {
-    __state.page > Math.max(1, Math.ceil(__state.filteredAlarms.length / __state.pageSize)) && (__state.page = 1);
+  watch(() => state["filteredAlarms"], function (newValue: Value, oldValue: Value) {
+    state.page > Math.max(1, Math.ceil(state.filteredAlarms.length / state.pageSize)) && (state.page = 1);
   });
-  __onMounted(function () {
-    var componentInstance: DynamicValue = __state;
-    __state.getMonitorTree();
-    __state.GetDeviceModelDataList();
-    "CN" == __getLocale() ? __state.json_fields = __state.json_fields_cn : __state.json_fields = __state.json_fields_en;
-    __state.exportName = __state.$t("alarm.current.CurrentAlarmReport") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
-    __state.QueryAlarmList();
-    __state._tick = setInterval(function () {
-      componentInstance.nowTick = Date.now();
+  onMounted(function () {
+    state.getMonitorTree();
+    state.GetDeviceModelDataList();
+    "CN" == getLocale() ? state.json_fields = state.json_fields_cn : state.json_fields = state.json_fields_en;
+    state.exportName = state.$t("alarm.current.CurrentAlarmReport") + "." + dateUtils.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+    state.QueryAlarmList();
+    state._tick = setInterval(function () {
+      state.nowTick = Date.now();
     }, 1000);
   });
-  __onActivated(function () {
-    __state._hasBeenActivated && __state.getMonitorTree();
-    __state._hasBeenActivated = true;
+  onActivated(function () {
+    state._hasBeenActivated && state.getMonitorTree();
+    state._hasBeenActivated = true;
   });
-  __onBeforeUnmount(function () {
-    __state._tick && clearInterval(__state._tick);
+  onBeforeUnmount(function () {
+    state._tick && clearInterval(state._tick);
   });
   (() => {
 
@@ -796,9 +788,9 @@ export function useOpsRealTimeAlarmLogic(__emitDecl?: Value) {
     getMonitorTree,
     QueryAlarmList,
     formatDate,
-    __refsList,
-    __refs,
+    refsList,
+    refs,
     __i18nProxy,
-    __state,
+    state,
   };
 }

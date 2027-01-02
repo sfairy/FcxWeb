@@ -54,27 +54,4 @@ onMounted(async () => {
 });
 </script>
 
-<style scoped>
-.data-warehouse-page {
-  display: flex;
-  gap: 12px;
-  min-height: 560px;
-}
-
-.TreeBox {
-  width: 240px;
-  flex: 0 0 240px;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid #f0f0f0;
-  border-radius: 2px;
-}
-
-.data-warehouse-content {
-  flex: 1;
-  min-width: 0;
-  background: #fff;
-  border: 1px solid #f0f0f0;
-  border-radius: 2px;
-}
-</style>
+<style src="@/styles/views/reporting/DataWarehouse.css"></style>

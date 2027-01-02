@@ -15,8 +15,4 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
-.app-login-redirect {
-  min-height: 100vh;
-}
-</style>
+<style src="@/styles/views/auth/AppLogin.css"></style>

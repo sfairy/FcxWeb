@@ -4,11 +4,11 @@ import { toArray } from "@/utils/common/collection";
 import * as entryValue from "@antv/x6";
 import * as endpointI18nMessages from "@/utils/modules/EndpointI18nMessages";
 import { setProperty as __setProperty, deleteProperty as __deleteProperty } from "@/utils/common/collection";
-import { nextTick as __nextTick } from "vue";
-import { getLocale as __getLocale } from "@/locales";
+import { nextTick } from "vue";
+import { getLocale } from "@/locales";
 export function initGraph(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  this.graph = new entryValue.Graph({
+  const ctx: DynamicValue = this;
+this.graph = new entryValue.Graph({
     container: this.$refs.graph,
     background: {
       color: "#f4f6f8"
@@ -63,60 +63,60 @@ export function initGraph(this: DynamicValue) {
   }));
   this.graph.on("cell:selected", function (this: DynamicValue, cellValue?: DynamicValue) {
     var cellValue2: DynamicValue = cellValue.cell;
-    cellValue2 && cellValue2.isNode && cellValue2.isNode() ? componentInstance.selectNode(cellValue2) : cellValue2 && cellValue2.isEdge && cellValue2.isEdge() && (componentInstance.selectedNode = null, componentInstance.selectedEdge = cellValue2, componentInstance.propertiesVisible = true, __nextTick(function (this: DynamicValue) {
-      return componentInstance.updateNodeActionPosition();
+    cellValue2 && cellValue2.isNode && cellValue2.isNode() ? ctx.selectNode(cellValue2) : cellValue2 && cellValue2.isEdge && cellValue2.isEdge() && (ctx.selectedNode = null, ctx.selectedEdge = cellValue2, ctx.propertiesVisible = true, nextTick(function (this: DynamicValue) {
+      return ctx.updateNodeActionPosition();
     }));
   });
   this.graph.on("cell:unselected", function (this: DynamicValue, cellValue?: DynamicValue) {
     var cellValue2: DynamicValue = cellValue.cell,
-      selectedValue: DynamicValue = cellValue2 && componentInstance.selectedNode && cellValue2.id === componentInstance.selectedNode.id,
-      selectedValue2: DynamicValue = cellValue2 && componentInstance.selectedEdge && cellValue2.id === componentInstance.selectedEdge.id;
-    (selectedValue || selectedValue2) && componentInstance.clearGraphSelection(false);
+      selectedValue: DynamicValue = cellValue2 && ctx.selectedNode && cellValue2.id === ctx.selectedNode.id,
+      selectedValue2: DynamicValue = cellValue2 && ctx.selectedEdge && cellValue2.id === ctx.selectedEdge.id;
+    (selectedValue || selectedValue2) && ctx.clearGraphSelection(false);
   });
   this.graph.on("node:mousedown", function (this: DynamicValue, nodeValue?: DynamicValue) {
     var nodeValue2: DynamicValue = nodeValue.node;
-    componentInstance.graph.resetSelection && componentInstance.graph.resetSelection(nodeValue2);
-    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id || componentInstance.selectNode(nodeValue2);
+    ctx.graph.resetSelection && ctx.graph.resetSelection(nodeValue2);
+    ctx.selectedNode && ctx.selectedNode.id === nodeValue2.id || ctx.selectNode(nodeValue2);
   });
   this.graph.on("node:click", function (this: DynamicValue, nodeValue?: DynamicValue) {
     var nodeValue2: DynamicValue = nodeValue.node;
-    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id || componentInstance.selectNode(nodeValue2);
+    ctx.selectedNode && ctx.selectedNode.id === nodeValue2.id || ctx.selectNode(nodeValue2);
   });
   this.graph.on("edge:click", function (this: DynamicValue, edgeValue?: DynamicValue) {
     var edgeValue2: DynamicValue = edgeValue.edge;
-    componentInstance.selectedNode = null;
-    componentInstance.selectedEdge = edgeValue2;
-    componentInstance.propertiesVisible = true;
-    __nextTick(function (this: DynamicValue) {
-      return componentInstance.updateNodeActionPosition();
+    ctx.selectedNode = null;
+    ctx.selectedEdge = edgeValue2;
+    ctx.propertiesVisible = true;
+    nextTick(function (this: DynamicValue) {
+      return ctx.updateNodeActionPosition();
     });
   });
   this.graph.on("blank:click", function (this: DynamicValue) {
-    return componentInstance.clearGraphSelection();
+    return ctx.clearGraphSelection();
   });
   this.graph.on("node:moved", function (this: DynamicValue) {
-    return componentInstance.updateNodeActionPosition();
+    return ctx.updateNodeActionPosition();
   });
   this.graph.on("node:change:position", function (this: DynamicValue) {
-    return componentInstance.updateNodeActionPosition();
+    return ctx.updateNodeActionPosition();
   });
   this.graph.on("node:removed", function (this: DynamicValue, nodeValue?: DynamicValue) {
     var nodeValue2: DynamicValue = nodeValue.node;
-    componentInstance.selectedNode && componentInstance.selectedNode.id === nodeValue2.id && componentInstance.clearGraphSelection();
+    ctx.selectedNode && ctx.selectedNode.id === nodeValue2.id && ctx.clearGraphSelection();
   });
   this.graph.on("scale", function (this: DynamicValue) {
-    return componentInstance.updateNodeActionPosition();
+    return ctx.updateNodeActionPosition();
   });
   this.graph.on("translate", function (this: DynamicValue) {
-    return componentInstance.updateNodeActionPosition();
+    return ctx.updateNodeActionPosition();
   });
   this.graph.on("edge:connected", function (this: DynamicValue, edgeValue?: DynamicValue) {
     var edgeValue2: DynamicValue = edgeValue.edge,
-      getCellByIdValue: DynamicValue = componentInstance.graph.getCellById(edgeValue2.getSourceCellId()),
+      getCellByIdValue: DynamicValue = ctx.graph.getCellById(edgeValue2.getSourceCellId()),
       selectedValue: DynamicValue = getCellByIdValue && (getCellByIdValue.getData() || {});
-    if (selectedValue && "ec" === selectedValue.componentKind) componentInstance.ensureEndpointEdgeRouter(edgeValue2);else {
+    if (selectedValue && "ec" === selectedValue.componentKind) ctx.ensureEndpointEdgeRouter(edgeValue2);else {
       var selectedValue2: DynamicValue = selectedValue && selectedValue.relationTypes;
-      componentInstance.updateEdgeLabel(edgeValue2, selectedValue2 && selectedValue2.length ? selectedValue2[0] : "Success");
+      ctx.updateEdgeLabel(edgeValue2, selectedValue2 && selectedValue2.length ? selectedValue2[0] : "Success");
     }
   });
 }
@@ -143,9 +143,9 @@ export function handleFlowKeydown(this: DynamicValue, event?: DynamicValue) {
   }
 }
 export function resizeGraph(this: DynamicValue) {
-  var componentInstance: DynamicValue = this;
-  __nextTick(function (this: DynamicValue) {
-    componentInstance.graph && componentInstance.$refs.graph && (componentInstance.graph.resize(componentInstance.$refs.graph.clientWidth, componentInstance.$refs.graph.clientHeight), componentInstance.updateNodeActionPosition());
+  const ctx: DynamicValue = this;
+nextTick(function (this: DynamicValue) {
+    ctx.graph && ctx.$refs.graph && (ctx.graph.resize(ctx.$refs.graph.clientWidth, ctx.$refs.graph.clientHeight), ctx.updateNodeActionPosition());
   });
 }
 export function ports(this: DynamicValue) {
@@ -277,7 +277,7 @@ export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: Dynam
     selectedValueOption: DynamicValue = selectedValueResponse && "ec" === selectedValueResponse.componentKind && (selectedValueResponse.routers || []).find(function (this: DynamicValue, entryItemTask?: DynamicValue) {
       return entryItemTask && entryItemTask.id === fieldValueTask;
     }),
-    selectedValueState: DynamicValue = selectedValueOption ? this.endpointRouterLabel(selectedValueOption, selectedValueResponse.type) : endpointI18nMessages.localizeEndpointText(__getLocale(), selectedValueRequest[fieldValueTask] || ({
+    selectedValueState: DynamicValue = selectedValueOption ? this.endpointRouterLabel(selectedValueOption, selectedValueResponse.type) : endpointI18nMessages.localizeEndpointText(getLocale(), selectedValueRequest[fieldValueTask] || ({
       Success: "成功",
       Pending: "等待",
       Failure: "失败",
@@ -310,14 +310,14 @@ export function updateEdgeLabel(this: DynamicValue, getSourceCellIdValue?: Dynam
   }]);
 }
 export function ensureEndpointEdgeRouter(this: DynamicValue, getSourceCellIdValue?: DynamicValue) {
-  var componentInstance: DynamicValue = this,
-    selectedValueBuffer: DynamicValue = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId());
+  const ctx: DynamicValue = this;
+    var selectedValueBuffer: DynamicValue = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId());
   if (selectedValueBuffer) {
     var selectedValueList: DynamicValue = selectedValueBuffer.getData() || {},
       selectedValueMap: DynamicValue = Array.isArray(selectedValueList.routers) ? JSON.parse(JSON.stringify(selectedValueList.routers)) : [],
       getTargetCellIdValue: DynamicValue = getSourceCellIdValue.getTargetCellId(),
       findValue: DynamicValue = selectedValueMap.find(function (this: DynamicValue, entryItemStep?: DynamicValue) {
-        return entryItemStep && entryItemStep.to && componentInstance.endpointPathTargets(entryItemStep.to.path, getTargetCellIdValue);
+        return entryItemStep && entryItemStep.to && ctx.endpointPathTargets(entryItemStep.to.path, getTargetCellIdValue);
       });
     if (!findValue) {
       var valueSet: DynamicValue = new Set(this.graph.getEdges().filter(function (this: DynamicValue, entryItemFrame?: DynamicValue) {

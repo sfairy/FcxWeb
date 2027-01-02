@@ -1,12 +1,12 @@
 /* eslint-disable */
 // Extracted setup logic for frontend/src/views/reporting/CustomReportDesigner.vue
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import * as univerEditorModule from "@/utils/modules/UniverReportEditor";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -25,7 +25,7 @@ import * as reportaiplanMod from "@/features/reporting/designer/ReportAiPlan";
 import * as reportfieldsMod from "@/features/reporting/designer/ReportFields";
 import * as reportpanelayoutMod from "@/features/reporting/designer/ReportPaneLayout";
 import * as reportpersistenceMod from "@/features/reporting/designer/ReportPersistence";
-import { getLocale as __getLocale } from "@/locales";
+import { getLocale } from "@/locales";
 
 export 
 type Value = ReturnType<typeof JSON.parse>;
@@ -57,28 +57,28 @@ function handleAction(): Value {
 }
 
 export function restorePanelLayout(this: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.restorePanelLayout.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.restorePanelLayout.apply(ctx, arguments as Value);
   
 }
 
 export function translateFormulaGroup(this: Value, itemValue: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     return ({
-      "统计聚合": __viewContext.$t("customReport.designerFormulaGroupStat"),
-      "逻辑判断": __viewContext.$t("customReport.formulaGroupLogic"),
-      "文本处理": __viewContext.$t("customReport.formulaGroupText"),
-      "日期时间": __viewContext.$t("customReport.formulaGroupDateTime"),
-      "数学计算": __viewContext.$t("customReport.formulaGroupMath"),
-      "查找引用": __viewContext.$t("customReport.formulaGroupLookup"),
-      "点位取值": __viewContext.$t("customReport.formulaGroupTagValue"),
-      "其他": __viewContext.$t("customReport.formulaGroupOther")
+      "统计聚合": ctx.$t("customReport.designerFormulaGroupStat"),
+      "逻辑判断": ctx.$t("customReport.formulaGroupLogic"),
+      "文本处理": ctx.$t("customReport.formulaGroupText"),
+      "日期时间": ctx.$t("customReport.formulaGroupDateTime"),
+      "数学计算": ctx.$t("customReport.formulaGroupMath"),
+      "查找引用": ctx.$t("customReport.formulaGroupLookup"),
+      "点位取值": ctx.$t("customReport.formulaGroupTagValue"),
+      "其他": ctx.$t("customReport.formulaGroupOther")
     } as Record<string, Value>)[itemValue] || itemValue;
   
 }
 
 export function translateFormulaDesc(this: Value, fieldValue2?: Value, fieldValue?: Value) {
-  const __viewContext: Value = this;
+  const ctx: Value = this;
     var value3Value: Value = ({
       SUM: {
         CN: "区间内数值求和",
@@ -401,71 +401,70 @@ export function translateFormulaDesc(this: Value, fieldValue2?: Value, fieldValu
         HK: "空值"
       }
     } as Record<string, Value>)[fieldValue2];
-    return value3Value && (value3Value[__viewContext.$i18n && __getLocale() ? __getLocale() : "CN"] || value3Value.CN) || fieldValue;
+    return value3Value && (value3Value[ctx.$i18n && getLocale() ? getLocale() : "CN"] || value3Value.CN) || fieldValue;
   
 }
 
 export function savePanelLayout(this: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.savePanelLayout.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.savePanelLayout.apply(ctx, arguments as Value);
   
 }
 
 export function refreshEditorLayout(this: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.refreshEditorLayout.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.refreshEditorLayout.apply(ctx, arguments as Value);
   
 }
 
 export function togglePanel(this: Value, entryValue: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.togglePanel.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.togglePanel.apply(ctx, arguments as Value);
   
 }
 
 export function startPanelResize(this: Value, dataValue: Value, event: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.startPanelResize.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.startPanelResize.apply(ctx, arguments as Value);
   
 }
 
 export function resizePanel(this: Value, eventInfo: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.resizePanel.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.resizePanel.apply(ctx, arguments as Value);
   
 }
 
 export function stopPanelResize(this: Value) {
-  const __viewContext: Value = this;
-    return reportpanelayoutMod.stopPanelResize.apply(__viewContext, arguments as Value);
+  const ctx: Value = this;
+    return reportpanelayoutMod.stopPanelResize.apply(ctx, arguments as Value);
   
 }
 
 export function handleDesignerMenu(this: Value, recordItem?: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext,
-      requestRecord: Record<string, Value> = {
-        back: __viewContext.backToList,
-        properties: __viewContext.openReportProperties,
-        save: __viewContext.save,
-        copy: __viewContext.copyTemplate,
-        import: __viewContext.openImport,
-        export: __viewContext.exportTemplate,
-        jsonImport: __viewContext.openJsonImport,
-        jsonExport: __viewContext.exportSchemaJson,
-        image: __viewContext.openImageImport,
-        chart: __viewContext.openChartProperties,
+  const ctx: Value = this;
+      var requestRecord: Record<string, Value> = {
+        back: ctx.backToList,
+        properties: ctx.openReportProperties,
+        save: ctx.save,
+        copy: ctx.copyTemplate,
+        import: ctx.openImport,
+        export: ctx.exportTemplate,
+        jsonImport: ctx.openJsonImport,
+        jsonExport: ctx.exportSchemaJson,
+        image: ctx.openImageImport,
+        chart: ctx.openChartProperties,
         query: function () {
-          componentInstance.showDataSourcePanel = true;
+          ctx.showDataSourcePanel = true;
         },
-        preview: __viewContext.preview,
-        publish: __viewContext.publish,
+        preview: ctx.preview,
+        publish: ctx.publish,
         sources: function () {
-          return componentInstance.$refs.dataSourceManager.open();
+          return ctx.$refs.dataSourceManager.open();
         },
-        versions: __viewContext.openVersions,
+        versions: ctx.openVersions,
         runtime: function () {
-          return componentInstance.$refs.runtimePanel.open(componentInstance.report.uuid, componentInstance.report.name);
+          return ctx.$refs.runtimePanel.open(ctx.report.uuid, ctx.report.name);
         }
       };
     requestRecord[recordItem.key] && requestRecord[recordItem.key]();
@@ -473,60 +472,59 @@ export function handleDesignerMenu(this: Value, recordItem?: Value) {
 }
 
 export function initializeDesigner(this: Value) {
-  const __viewContext: Value = this;
-    var componentInstance: Value = __viewContext;
-    return runTask(getTaskRuntime().mark(function resolveValue() {
+  const ctx: Value = this;
+return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValue: Value;
       return getTaskRuntime().wrap(function (prevValue?: Value) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return fieldValue = ++componentInstance.initializeGeneration, prevValue.prev = 1, componentInstance.clearRefreshTimer(), componentInstance.editor && componentInstance.editor.destroy(), componentInstance.editor = null, componentInstance.editorReady = false, componentInstance.invalidatePreview(), prevValue.next = 9, componentInstance.load(fieldValue);
+            return fieldValue = ++ctx.initializeGeneration, prevValue.prev = 1, ctx.clearRefreshTimer(), ctx.editor && ctx.editor.destroy(), ctx.editor = null, ctx.editorReady = false, ctx.invalidatePreview(), prevValue.next = 9, ctx.load(fieldValue);
           case 9:
-            if (fieldValue === componentInstance.initializeGeneration) {
+            if (fieldValue === ctx.initializeGeneration) {
               prevValue.next = 11;
               break;
             }
             return prevValue.abrupt("return");
           case 11:
-            return prevValue.next = 13, componentInstance.loadDatasets();
+            return prevValue.next = 13, ctx.loadDatasets();
           case 13:
-            return prevValue.next = 15, componentInstance.loadGroups();
+            return prevValue.next = 15, ctx.loadGroups();
           case 15:
-            return prevValue.next = 17, componentInstance.loadSchemes();
+            return prevValue.next = 17, ctx.loadSchemes();
           case 17:
-            if (fieldValue === componentInstance.initializeGeneration) {
+            if (fieldValue === ctx.initializeGeneration) {
               prevValue.next = 19;
               break;
             }
             return prevValue.abrupt("return");
           case 19:
-            return prevValue.next = 21, componentInstance.loadFields();
+            return prevValue.next = 21, ctx.loadFields();
           case 21:
-            if (fieldValue === componentInstance.initializeGeneration) {
+            if (fieldValue === ctx.initializeGeneration) {
               prevValue.next = 23;
               break;
             }
             return prevValue.abrupt("return");
           case 23:
-            return prevValue.next = 25, componentInstance.loadPreviewRows();
+            return prevValue.next = 25, ctx.loadPreviewRows();
           case 25:
-            if (fieldValue === componentInstance.initializeGeneration) {
+            if (fieldValue === ctx.initializeGeneration) {
               prevValue.next = 27;
               break;
             }
             return prevValue.abrupt("return");
           case 27:
-            return prevValue.next = 29, __nextTick();
+            return prevValue.next = 29, nextTick();
           case 29:
-            return prevValue.next = 31, componentInstance.mountEditor(fieldValue);
+            return prevValue.next = 31, ctx.mountEditor(fieldValue);
           case 31:
-            fieldValue === componentInstance.initializeGeneration && componentInstance.scheduleRefresh();
+            fieldValue === ctx.initializeGeneration && ctx.scheduleRefresh();
             prevValue.next = 37;
             break;
           case 34:
             prevValue.prev = 34;
             prevValue.t0 = prevValue.catch(1);
-            fieldValue === componentInstance.initializeGeneration && __message.error(componentInstance.$t("customReport.designerLoadReportFailed"));
+            fieldValue === ctx.initializeGeneration && message.error(ctx.$t("customReport.designerLoadReportFailed"));
           case 37:
           case "end":
             return prevValue.stop();
@@ -537,17 +535,16 @@ export function initializeDesigner(this: Value) {
 }
 
 export function load(this: Value) {
-  const __viewContext: Value = this;
-    var fieldValue: Value = arguments,
-      componentInstance: Value = __viewContext;
+  const ctx: Value = this;
+    var fieldValue: Value = arguments;
     return runTask(getTaskRuntime().mark(function resolveValue() {
       var fieldValue: Value, fieldValue2: Value, fieldValue3: Value, fieldValue4: Value;
       return getTaskRuntime().wrap(function (loopCursor?: Value) {
         for (;;) switch (loopCursor.prev = loopCursor.next) {
           case 0:
-            return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : componentInstance.initializeGeneration, loopCursor.next = 3, customReportApi.getCustomReportTemplate(componentInstance.$route.params.uuid);
+            return fieldValue = fieldValue.length > 0 && void 0 !== fieldValue[0] ? fieldValue[0] : ctx.initializeGeneration, loopCursor.next = 3, customReportApi.getCustomReportTemplate(ctx.$route.params.uuid);
           case 3:
-            if (fieldValue2 = loopCursor.sent, fieldValue === componentInstance.initializeGeneration) {
+            if (fieldValue2 = loopCursor.sent, fieldValue === ctx.initializeGeneration) {
               loopCursor.next = 6;
               break;
             }
@@ -559,59 +556,59 @@ export function load(this: Value) {
             }
             throw new Error(fieldValue3 && (fieldValue3.error || fieldValue3.msg) || "报表不存在或无权访问");
           case 9:
-            componentInstance.report = fieldValue3.data;
+            ctx.report = fieldValue3.data;
             loopCursor.prev = 10;
-            componentInstance.schema = reportTemplateWorkbook.normalizeReportTemplate("string" == typeof componentInstance.report.schema ? JSON.parse(componentInstance.report.schema) : componentInstance.report.schema || {});
+            ctx.schema = reportTemplateWorkbook.normalizeReportTemplate("string" == typeof ctx.report.schema ? JSON.parse(ctx.report.schema) : ctx.report.schema || {});
             loopCursor.next = 17;
             break;
           case 14:
             throw loopCursor.prev = 14, loopCursor.t0 = loopCursor.catch(10), new Error("报表模板损坏，请从有效版本恢复");
           case 17:
-            componentInstance.dataset = componentInstance.schema.dataset || "history";
-            componentInstance.schemeParameterValues = {};
-            componentInstance.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), componentInstance.schema.datasetOptions || {});
-            componentInstance.datasetOptions.deviceUuids = componentInstance.datasetOptions.deviceUuids || componentInstance.datasetOptions.deviceUuidsText || [];
-            componentInstance.datasetOptions.dataUuids = componentInstance.datasetOptions.dataUuids || componentInstance.datasetOptions.dataUuidsText || [];
-            delete componentInstance.datasetOptions.deviceUuidsText;
-            delete componentInstance.datasetOptions.dataUuidsText;
-            componentInstance.datasetOptions.limit = Number(componentInstance.datasetOptions.limit) || 200;
-            componentInstance.runtimeOptions = mergeRecords({
+            ctx.dataset = ctx.schema.dataset || "history";
+            ctx.schemeParameterValues = {};
+            ctx.datasetOptions = mergeRecords(mergeRecords({}, handleAction()), ctx.schema.datasetOptions || {});
+            ctx.datasetOptions.deviceUuids = ctx.datasetOptions.deviceUuids || ctx.datasetOptions.deviceUuidsText || [];
+            ctx.datasetOptions.dataUuids = ctx.datasetOptions.dataUuids || ctx.datasetOptions.dataUuidsText || [];
+            delete ctx.datasetOptions.deviceUuidsText;
+            delete ctx.datasetOptions.dataUuidsText;
+            ctx.datasetOptions.limit = Number(ctx.datasetOptions.limit) || 200;
+            ctx.runtimeOptions = mergeRecords({
               autoRefresh: false,
               refreshSeconds: 10
-            }, componentInstance.schema.runtime || {});
-            componentInstance.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(componentInstance.runtimeOptions.refreshSeconds) || 10, 1), 3600);
-            componentInstance.images = Array.isArray(componentInstance.schema.images) ? componentInstance.schema.images.map(function (entryItem?: Value) {
+            }, ctx.schema.runtime || {});
+            ctx.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(ctx.runtimeOptions.refreshSeconds) || 10, 1), 3600);
+            ctx.images = Array.isArray(ctx.schema.images) ? ctx.schema.images.map(function (entryItem?: Value) {
               return mergeRecords({}, entryItem);
             }) : [];
-            componentInstance.printOptions = mergeRecords(mergeRecords({}, {
+            ctx.printOptions = mergeRecords(mergeRecords({}, {
               paperSize: "A4",
               orientation: "landscape",
               repeatHeader: true,
               rowsPerPage: 0,
               headerText: "",
               footerText: ""
-            }), componentInstance.schema.print || {});
-            componentInstance.printOptions.rowsPerPage = Number(componentInstance.printOptions.rowsPerPage) || 0;
-            componentInstance.charts = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts.map(function (entryItem?: Value) {
+            }), ctx.schema.print || {});
+            ctx.printOptions.rowsPerPage = Number(ctx.printOptions.rowsPerPage) || 0;
+            ctx.charts = Array.isArray(ctx.schema.charts) ? ctx.schema.charts.map(function (entryItem?: Value) {
               return mergeRecords({}, entryItem);
             }) : [];
-            componentInstance.selectedChartId = "";
-            componentInstance.chartDraft = {
+            ctx.selectedChartId = "";
+            ctx.chartDraft = {
               type: "line",
               title: "趋势图",
               categoryField: "recordTime",
               valueFields: [],
               showLabels: false
             };
-            (fieldValue4 = Array.isArray(componentInstance.schema.charts) ? componentInstance.schema.charts[0] : null) && (componentInstance.chartDraft = mergeRecords(mergeRecords({}, componentInstance.chartDraft), {}, {
-              type: fieldValue4.type || componentInstance.chartDraft.type,
-              title: fieldValue4.title || componentInstance.chartDraft.title,
-              categoryField: fieldValue4.categoryField || componentInstance.chartDraft.categoryField,
+            (fieldValue4 = Array.isArray(ctx.schema.charts) ? ctx.schema.charts[0] : null) && (ctx.chartDraft = mergeRecords(mergeRecords({}, ctx.chartDraft), {}, {
+              type: fieldValue4.type || ctx.chartDraft.type,
+              title: fieldValue4.title || ctx.chartDraft.title,
+              categoryField: fieldValue4.categoryField || ctx.chartDraft.categoryField,
               valueFields: Array.isArray(fieldValue4.valueFields) ? fieldValue4.valueFields.slice() : [],
               showLabels: Boolean(fieldValue4.showLabels)
-            }), componentInstance.selectedChartId = fieldValue4.id || "");
-            componentInstance.parameters = componentInstance.normaliseParameters(componentInstance.schema.parameters);
-            componentInstance.conditionRules = componentInstance.normaliseConditionRules(componentInstance.schema.conditionalRules);
+            }), ctx.selectedChartId = fieldValue4.id || "");
+            ctx.parameters = ctx.normaliseParameters(ctx.schema.parameters);
+            ctx.conditionRules = ctx.normaliseConditionRules(ctx.schema.conditionalRules);
           case 37:
           case "end":
             return loopCursor.stop();

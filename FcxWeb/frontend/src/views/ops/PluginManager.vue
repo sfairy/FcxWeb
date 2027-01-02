@@ -22,44 +22,51 @@
               </a-alert>
             </template>
             <a-table :columns="columns" :dataSource="dataList" rowKey="id" :pagination="false" :loading="loading" size="middle" :scroll="{x:1180}">
-              <template #status="slotScope, slotData">
-                <a-tag :color="statusColor(slotData)">
-                  {{ statusText(slotData) }}</a-tag>
-                </template>
-                <template #activeFile="slotScope, slotData">
-                  <span :title="slotData.activeFile">
-                    {{ baseName(slotData.activeFile) }}</span>
-                  </template>
-                  <template #versions="slotScope, slotData">
-                    <a-button type="link" size="small" @click="openVersions(slotData)">
-                      {{ (slotData.versions||[]).length }} 个版本</a-button>
-                    </template>
-                    <template #describe="slotScope, slotData">
-                      <span :title="slotData.describe">
-                        {{ slotData.describe||'-' }}</span>
-                      </template>
-                      <template #lastError="slotScope, slotData">
-                        <span class="u-color-f5222d" :title="slotData.lastError">
-                          {{ slotData.lastError||'-' }}</span>
-                        </template>
-                        <template #action="slotScope, slotData">
-                          <template v-if="slotData.enabled">
-                            <a-popconfirm title="确认停用该插件？停用后不再接收控制通知和周期调用。" okText="确认" cancelText="取消" @confirm="handleDisable(slotData)">
+              <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;status&quot;) || column.key === &quot;status&quot; || column.dataIndex === &quot;status&quot; || column.slotName === &quot;status&quot;">
+                <a-tag :color="statusColor(record)">
+                  {{ statusText(record) }}</a-tag>
+                          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;activeFile&quot;) || column.key === &quot;activeFile&quot; || column.dataIndex === &quot;activeFile&quot; || column.slotName === &quot;activeFile&quot;">
+                  <span :title="record.activeFile">
+                    {{ baseName(record.activeFile) }}</span>
+                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;versions&quot;) || column.key === &quot;versions&quot; || column.dataIndex === &quot;versions&quot; || column.slotName === &quot;versions&quot;">
+                    <a-button type="link" size="small" @click="openVersions(record)">
+                      {{ (record.versions||[]).length }} 个版本</a-button>
+                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;describe&quot;) || column.key === &quot;describe&quot; || column.dataIndex === &quot;describe&quot; || column.slotName === &quot;describe&quot;">
+                      <span :title="record.describe">
+                        {{ record.describe||'-' }}</span>
+                                </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;lastError&quot;) || column.key === &quot;lastError&quot; || column.dataIndex === &quot;lastError&quot; || column.slotName === &quot;lastError&quot;">
+                        <span class="u-color-f5222d" :title="record.lastError">
+                          {{ record.lastError||'-' }}</span>
+                                  </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
+                          <template v-if="record.enabled">
+                            <a-popconfirm title="确认停用该插件？停用后不再接收控制通知和周期调用。" okText="确认" cancelText="取消" @confirm="handleDisable(record)">
                               <a-button type="link" size="small">
                                 停用</a-button>
                               </a-popconfirm>
                             </template>
                             <template v-else>
-                              <a-button type="link" size="small" @click="handleEnable(slotData)">
+                              <a-button type="link" size="small" @click="handleEnable(record)">
                                 启用</a-button>
                               </template>
                               <a-divider type="vertical">
                               </a-divider>
-                              <a-popconfirm title="确认删除该插件？注册表记录将被移除（已加载模块常驻直到进程重启）。" okText="确认" cancelText="取消" @confirm="handleDelete(slotData)">
+                              <a-popconfirm title="确认删除该插件？注册表记录将被移除（已加载模块常驻直到进程重启）。" okText="确认" cancelText="取消" @confirm="handleDelete(record)">
                                 <a-button type="link" size="small">
                                   删除</a-button>
                                 </a-popconfirm>
-                              </template>
+                                        </template>
+              </template>
+                
+                  
+                    
+                      
+                        
                             </a-table>
                           </a-card>
                           <a-modal :open="uploadVisible" title="上传插件" :width="640" :confirmLoading="uploading" okText="上传" cancelText="取消" @cancel="(event) => { uploadVisible=false; }" @ok="submitUpload">
@@ -86,17 +93,21 @@
                             </a-modal>
                             <a-modal :open="versionVisible" title="插件版本" :width="780" :footer="null" @cancel="(event) => { versionVisible=false; }">
                               <a-table :columns="versionColumns" :dataSource="versionRows" rowKey="file" :pagination="false" size="small">
-                                <template #size="slotScope, slotData">
-                                  {{ formatSize(slotData.size) }}</template>
-                                  <template #active="slotScope, slotData">
-                                    <a-tag :color="slotData.file===activeVersionRecord.activeFile?'green':'default'">
-                                      {{ slotData.file===activeVersionRecord.activeFile?'当前活动':'历史' }}
+                                <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;size&quot;) || column.key === &quot;size&quot; || column.dataIndex === &quot;size&quot; || column.slotName === &quot;size&quot;">
+                                  {{ formatSize(record.size) }}          </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;active&quot;) || column.key === &quot;active&quot; || column.dataIndex === &quot;active&quot; || column.slotName === &quot;active&quot;">
+                                    <a-tag :color="record.file===activeVersionRecord.activeFile?'green':'default'">
+                                      {{ record.file===activeVersionRecord.activeFile?'当前活动':'历史' }}
                                     </a-tag>
-                                  </template>
-                                  <template #op="slotScope, slotData">
-                                    <a-button type="link" size="small" :disabled="slotData.file===activeVersionRecord.activeFile" @click="enableVersion(slotData)">
+                                            </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;op&quot;) || column.key === &quot;op&quot; || column.dataIndex === &quot;op&quot; || column.slotName === &quot;op&quot;">
+                                    <a-button type="link" size="small" :disabled="record.file===activeVersionRecord.activeFile" @click="enableVersion(record)">
                                       启用此版本</a-button>
-                                    </template>
+                                              </template>
+                                </template>
+                                  
+                                  
                                   </a-table>
                                 </a-modal>
                               </div>
@@ -104,23 +115,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
 import * as routes from "@/constants/Routes";
 import * as request from "@/api/services/ViewApi";
 import type { DynamicValue } from "@/types/dynamic";
+import { isSuccessCode } from "@/utils/response";
 defineOptions({ name: "PluginManager" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
 function resolveValue() {
-  return aResult.apply(__state, arguments as DynamicValue);
+  return aResult.apply(state, arguments as DynamicValue);
 }
 var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue() {
   return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
@@ -134,7 +146,7 @@ var aResult: DynamicValue = runTask(getTaskRuntime().mark(function resolveValue(
   }, resolveValue);
 }));
 function resolveValue2(fieldValue) {
-  return aResult2.apply(__state, arguments as DynamicValue);
+  return aResult2.apply(state, arguments as DynamicValue);
 }
 var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
@@ -153,7 +165,7 @@ var aResult2 = runTask(getTaskRuntime().mark(function resolveValue(itemValue?: D
   }, resolveValue);
 }));
 function resolveValue3(fieldValue) {
-  return aResult3.apply(__state, arguments as DynamicValue);
+  return aResult3.apply(state, arguments as DynamicValue);
 }
 var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -167,7 +179,7 @@ var aResult3 = runTask(getTaskRuntime().mark(function resolveValue(fieldValue?: 
   }, resolveValue);
 }));
 function resolveValue4(entryValue?: DynamicValue) {
-  return aResult4.apply(__state, arguments as DynamicValue);
+  return aResult4.apply(state, arguments as DynamicValue);
 }
 var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -181,7 +193,7 @@ var aResult4 = runTask(getTaskRuntime().mark(function resolveValue(dataValue?: D
   }, resolveValue);
 }));
 function resolveValue5(optionValue?: DynamicValue) {
-  return aResult5.apply(__state, arguments as DynamicValue);
+  return aResult5.apply(state, arguments as DynamicValue);
 }
 var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: DynamicValue) {
   return getTaskRuntime().wrap(function (loopCursor) {
@@ -195,36 +207,36 @@ var aResult5 = runTask(getTaskRuntime().mark(function resolveValue(inputValue?: 
   }, resolveValue);
 }));
 var literalValue = /^[A-Za-z0-9_-]{1,64}$/;
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const __form_ref_form = __ref(null);
-const form = __createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
-const loading = __ref(undefined);
-const dataList = __ref(undefined);
-const columns = __ref(undefined);
-const uploadVisible = __ref(undefined);
-const uploading = __ref(undefined);
-const uploadForm = __ref(undefined);
-const uploadFile = __ref(undefined);
-const versionVisible = __ref(undefined);
-const activeVersionRecord = __ref(undefined);
-const versionRows = __ref(undefined);
-const versionColumns = __ref(undefined);
-const uploadFileList = __computed(function () {
-  return __state.uploadFile ? [{
+const __vuex = createPiniaCompat();
+const __form_ref_form = ref(null);
+const form = createLegacyForm({ formRef: __form_ref_form }) as unknown as Record<string, DynamicValue>;
+const loading = ref(undefined);
+const dataList = ref(undefined);
+const columns = ref(undefined);
+const uploadVisible = ref(undefined);
+const uploading = ref(undefined);
+const uploadForm = ref(undefined);
+const uploadFile = ref(undefined);
+const versionVisible = ref(undefined);
+const activeVersionRecord = ref(undefined);
+const versionRows = ref(undefined);
+const versionColumns = ref(undefined);
+const uploadFileList = computed(function () {
+  return state.uploadFile ? [{
     uid: "-1",
-    name: __state.uploadFile.name,
+    name: state.uploadFile.name,
     status: "done"
   }] : [];
 });
 function ok(response, resultValue) {
   var selectedValue = response && response.data ? response.data : {};
-  return selectedValue.code !== 0 ? (__message.error(selectedValue.msg || "操作失败"), false) : (resultValue && __message.success(resultValue), true);
+  return !isSuccessCode(selectedValue.code) ? (message.error(selectedValue.msg || "操作失败"), false) : (resultValue && message.success(resultValue), true);
 }
 function fail(responseValue) {
-  __message.error(responseValue && responseValue.response && responseValue.response.data && responseValue.response.data.msg || "请求失败");
+  message.error(responseValue && responseValue.response && responseValue.response.data && responseValue.response.data.msg || "请求失败");
 }
 function baseName(cellValue) {
   if (!cellValue) return "-";
@@ -241,103 +253,97 @@ function formatSize(rowValue) {
   return rowValue || rowValue === 0 ? rowValue < 1024 ? rowValue + " B" : rowValue < 1048576 ? (rowValue / 1024).toFixed(1) + " KB" : (rowValue / 1024 / 1024).toFixed(1) + " MB" : "-";
 }
 function loadList() {
-  var componentInstance = __state;
-  return __state.loading = true, resolveValue().then(function (response) {
-    componentInstance.loading = false;
-    componentInstance.ok(response) && (componentInstance.dataList = response.data.data && response.data.data.list || []);
+  return state.loading = true, resolveValue().then(function (response) {
+    state.loading = false;
+    state.ok(response) && (state.dataList = response.data.data && response.data.data.list || []);
   }).catch(function (payloadValue?: DynamicValue) {
-    componentInstance.loading = false;
-    componentInstance.fail(payloadValue);
+    state.loading = false;
+    state.fail(payloadValue);
   });
 }
 function openUpload() {
-  __state.uploadForm = {
+  state.uploadForm = {
     id: "",
     name: ""
   };
-  __state.uploadFile = null;
-  __state.uploadVisible = true;
+  state.uploadFile = null;
+  state.uploadVisible = true;
 }
 function beforeUpload(recordItem) {
   var endpointMap = recordItem && (recordItem.name || recordItem.originFileObj && recordItem.originFileObj.name) || "",
     popValue: DynamicValue = String(endpointMap).replace(/\\/g, "/").split("/").pop(),
     selectedValue = popValue.includes(".") ? popValue.split(".").pop().toLowerCase() : "";
-  return "dll" !== selectedValue && "so" !== selectedValue && "zip" !== selectedValue ? (__message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (__message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (__state.uploadFile = recordItem.originFileObj || recordItem, false);
+  return "dll" !== selectedValue && "so" !== selectedValue && "zip" !== selectedValue ? (message.error("仅支持 .dll / .so 动态库或 .zip 完整包（当前：" + (popValue || "未知文件") + "）"), false) : recordItem.size === 0 || recordItem.size > 524288000 ? (message.error("文件大小非法（不能超过 500MB 且不能为空）"), false) : (state.uploadFile = recordItem.originFileObj || recordItem, false);
 }
 function removeUploadFile() {
-  return __state.uploadFile = null, true;
+  return state.uploadFile = null, true;
 }
 function submitUpload() {
-  var componentInstance = __state,
-    normalizedText = (__state.uploadForm.id || "").trim();
+    var normalizedText = (state.uploadForm.id || "").trim();
   if (literalValue.test(normalizedText)) {
-    if (__state.uploadFile) {
+    if (state.uploadFile) {
       var formData = new FormData();
       formData.append("id", normalizedText);
-      formData.append("name", (__state.uploadForm.name || "").trim());
-      formData.append("file", __state.uploadFile, __state.uploadFile.name);
-      __state.uploading = true;
+      formData.append("name", (state.uploadForm.name || "").trim());
+      formData.append("file", state.uploadFile, state.uploadFile.name);
+      state.uploading = true;
       resolveValue2(formData).then(function (response) {
-        if (componentInstance.uploading = false, componentInstance.ok(response)) {
+        if (state.uploading = false, state.ok(response)) {
           var selectedValue = (response.data.data || {}).hotLoaded ? "上传成功，已热加载新版本" : "上传成功（插件当前未启用）";
-          __message.success(selectedValue);
-          componentInstance.uploadVisible = false;
-          componentInstance.loadList();
+          message.success(selectedValue);
+          state.uploadVisible = false;
+          state.loadList();
         }
       }).catch(function (fieldValue) {
-        componentInstance.uploading = false;
-        componentInstance.fail(fieldValue);
+        state.uploading = false;
+        state.fail(fieldValue);
       });
-    } else __message.error("请选择动态库文件");
-  } else __message.error("插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）");
+    } else message.error("请选择动态库文件");
+  } else message.error("插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）");
 }
 function handleEnable(recordInfo) {
-  var componentInstance = __state;
   resolveValue3({
     id: recordInfo.id
   }).then(function (fieldValue) {
-    componentInstance.ok(fieldValue, "已启用") && componentInstance.loadList();
+    state.ok(fieldValue, "已启用") && state.loadList();
   }).catch(function (fieldValue) {
-    return componentInstance.fail(fieldValue);
+    return state.fail(fieldValue);
   });
 }
 function handleDisable(recordEntry) {
-  var componentInstance = __state;
   resolveValue4({
     id: recordEntry.id
   }).then(function (fieldValue) {
-    componentInstance.ok(fieldValue, "已停用") && componentInstance.loadList();
+    state.ok(fieldValue, "已停用") && state.loadList();
   }).catch(function (fieldValue) {
-    return componentInstance.fail(fieldValue);
+    return state.fail(fieldValue);
   });
 }
 function handleDelete(entityRecord) {
-  var componentInstance = __state;
   resolveValue5({
     id: entityRecord.id
   }).then(function (fieldValue) {
-    componentInstance.ok(fieldValue, "已删除") && componentInstance.loadList();
+    state.ok(fieldValue, "已删除") && state.loadList();
   }).catch(function (fieldValue) {
-    return componentInstance.fail(fieldValue);
+    return state.fail(fieldValue);
   });
 }
 function openVersions(versionsValue) {
-  __state.activeVersionRecord = versionsValue;
-  __state.versionRows = (versionsValue.versions || []).slice().reverse();
-  __state.versionVisible = true;
+  state.activeVersionRecord = versionsValue;
+  state.versionRows = (versionsValue.versions || []).slice().reverse();
+  state.versionVisible = true;
 }
 function enableVersion(fileValue) {
-  var componentInstance = __state;
   resolveValue3({
-    id: __state.activeVersionRecord.id,
+    id: state.activeVersionRecord.id,
     version: fileValue.file
   }).then(function (fieldValue) {
-    componentInstance.ok(fieldValue, "已切换到版本 " + componentInstance.baseName(fileValue.file)) && (componentInstance.versionVisible = false, componentInstance.loadList());
+    state.ok(fieldValue, "已切换到版本 " + state.baseName(fileValue.file)) && (state.versionVisible = false, state.loadList());
   }).catch(function (fieldValue) {
-    return componentInstance.fail(fieldValue);
+    return state.fail(fieldValue);
   });
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get loading() {return loading.value;},
   set loading(v: DynamicValue) {loading.value = v;},
   get dataList() {return dataList.value;},
@@ -379,8 +385,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   openVersions: openVersions,
   enableVersion: enableVersion
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 loading.value = false;
 dataList.value = [];
@@ -480,8 +486,8 @@ versionColumns.value = [{
   },
   width: 110
 }];
-__onMounted(function () {
-  __state.loadList();
+onMounted(function () {
+  state.loadList();
 });
-defineExpose(__state);</script>
+defineExpose(state);</script>
 <style src="@/styles/views/ops/PluginManager.css"></style>

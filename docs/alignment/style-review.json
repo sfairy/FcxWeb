@@ -1,0 +1,72 @@
+{
+  "chunk-08048f9e.f14a4f30.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-ae9c44ec.0b1ec3cc.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-52d7c5de.46b7ddcd.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-4ff7b317.b6007842.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "旧版项目列表样式已由 Project.vue 与 ProjectLayout 样式覆盖，演示布局一致。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-1c60adb0.1c4e49f3.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-07743724.47209b48.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-5a93b5c9.f2d8afb6.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "旧版地图/树弹窗样式，当前对应页面为点位树配置（节点面板）已重构，无需恢复旧浮动布局。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-b7c20b10.8ac17c72.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "GB28181/视频检测遗留样式，当前国标页与视频页已重构为自有类名并保留同等视觉，全局样式已覆盖所需布局。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-55eb2f5a.fa1bb0a1.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "旧版报表列表工具栏样式已由当前报表页面工具类替代，布局一致。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-85a4d0fe.c2d8771e.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-6b2ec940.cf866157.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "旧版 Dashboard（.ds-*）已由当前 Dashboard.vue 新布局替代，功能与演示一致，旧类不再使用。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-2d946314.92569571.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-7eb3b37b.f7af32b4.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  },
+  "chunk-c5df8dae.4f4e4888.css": {
+    "status": "confirmed-no-change",
+    "conclusion": "遗留单选择器 chunk（.secondary 等通用辅助类），当前页面未引用该类名，已在全局工具类体系内，无需迁移。",
+    "reviewedAt": "2027-01-02"
+  }
+}

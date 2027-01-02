@@ -35,14 +35,15 @@
                           {{ $t('readData.Reset') }}</a-button>
                         </div>
                       </template>
-                      <template #filterIcon="slotScope">
-                        <AppIcon :class="{'is-active-color':slotScope}" name="search">
+                      <template #filterIcon="filtered">
+                        <AppIcon :class="{'is-active-color':filtered}" name="search">
                         </AppIcon>
                       </template>
-                      <template #name="slotScope, slotData, slotPosition, slotMeta">
-                        <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                      <template #bodyCell="{ column, record, index, text }">
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;name&quot;) || column.key === &quot;name&quot; || column.dataIndex === &quot;name&quot; || column.slotName === &quot;name&quot;">
+                        <template v-if="searchText&amp;&amp;searchedColumn===column.dataIndex">
                           <span>
-                            <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                            <template v-for="(item, index) in text.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                               <template v-if="item.toLowerCase()===searchText.toLowerCase()">
                                 <mark class="highlight" :key="index">
                                   {{ $t(item) }}</mark>
@@ -53,143 +54,143 @@
                               </span>
                             </template>
                             <template v-else>
-                              {{ $t(slotScope) }}</template>
-                            </template>
-                            <template #DataFrom="slotScope">
-                              <template v-if="0==slotScope">
+                              {{ $t(text) }}</template>
+                                      </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;DataFrom&quot;) || column.key === &quot;DataFrom&quot; || column.dataIndex === &quot;DataFrom&quot; || column.slotName === &quot;DataFrom&quot;">
+                              <template v-if="0==text">
                                 <span>
                                   {{ $t('dataModel.SimS7Model.DB') }}</span>
                                 </template>
-                                <template v-if="1==slotScope">
+                                <template v-if="1==text">
                                   <span>
                                     {{ $t('dataModel.SimS7Model.InputArea') }}</span>
                                   </template>
-                                  <template v-if="2==slotScope">
+                                  <template v-if="2==text">
                                     <span>
                                       {{ $t('dataModel.SimS7Model.OutputArea') }}</span>
                                     </template>
-                                    <template v-if="3==slotScope">
+                                    <template v-if="3==text">
                                       <span>
                                         {{ $t('dataModel.SimS7Model.MemoryArea') }}</span>
                                       </template>
-                                    </template>
-                                    <template #NodeIDDataType="slotScope">
-                                      <template v-if="0==slotScope">
+                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;NodeIDDataType&quot;) || column.key === &quot;NodeIDDataType&quot; || column.dataIndex === &quot;NodeIDDataType&quot; || column.slotName === &quot;NodeIDDataType&quot;">
+                                      <template v-if="0==text">
                                         <span>
                                           Bool</span>
                                         </template>
                                         <template v-else>
-                                          <template v-if="1==slotScope">
+                                          <template v-if="1==text">
                                             <span>
                                               Byte</span>
                                             </template>
                                             <template v-else>
-                                              <template v-if="2==slotScope">
+                                              <template v-if="2==text">
                                                 <span>
                                                   SINT</span>
                                                 </template>
                                                 <template v-else>
-                                                  <template v-if="3==slotScope">
+                                                  <template v-if="3==text">
                                                     <span>
                                                       INT</span>
                                                     </template>
                                                     <template v-else>
-                                                      <template v-if="4==slotScope">
+                                                      <template v-if="4==text">
                                                         <span>
                                                           DINT</span>
                                                         </template>
                                                         <template v-else>
-                                                          <template v-if="5==slotScope">
+                                                          <template v-if="5==text">
                                                             <span>
                                                               USINT</span>
                                                             </template>
                                                             <template v-else>
-                                                              <template v-if="6==slotScope">
+                                                              <template v-if="6==text">
                                                                 <span>
                                                                   UINT</span>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="7==slotScope">
+                                                                  <template v-if="7==text">
                                                                     <span>
                                                                       UDINT</span>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="8==slotScope">
+                                                                      <template v-if="8==text">
                                                                         <span>
                                                                           LINT</span>
                                                                         </template>
                                                                         <template v-else>
-                                                                          <template v-if="9==slotScope">
+                                                                          <template v-if="9==text">
                                                                             <span>
                                                                               REAL</span>
                                                                             </template>
                                                                             <template v-else>
-                                                                              <template v-if="10==slotScope">
+                                                                              <template v-if="10==text">
                                                                                 <span>
                                                                                   LREAL</span>
                                                                                 </template>
                                                                                 <template v-else>
-                                                                                  <template v-if="11==slotScope">
+                                                                                  <template v-if="11==text">
                                                                                     <span>
                                                                                       TIME</span>
                                                                                     </template>
                                                                                     <template v-else>
-                                                                                      <template v-if="12==slotScope">
+                                                                                      <template v-if="12==text">
                                                                                         <span>
                                                                                           LTIME</span>
                                                                                         </template>
                                                                                         <template v-else>
-                                                                                          <template v-if="13==slotScope">
+                                                                                          <template v-if="13==text">
                                                                                             <span>
                                                                                               S5TIME</span>
                                                                                             </template>
                                                                                             <template v-else>
-                                                                                              <template v-if="14==slotScope">
+                                                                                              <template v-if="14==text">
                                                                                                 <span>
                                                                                                   DATE</span>
                                                                                                 </template>
                                                                                                 <template v-else>
-                                                                                                  <template v-if="15==slotScope">
+                                                                                                  <template v-if="15==text">
                                                                                                     <span>
                                                                                                       DATE_AND_TIME</span>
                                                                                                     </template>
                                                                                                     <template v-else>
-                                                                                                      <template v-if="16==slotScope">
+                                                                                                      <template v-if="16==text">
                                                                                                         <span>
                                                                                                           WSTRING</span>
                                                                                                         </template>
                                                                                                         <template v-else>
-                                                                                                          <template v-if="17==slotScope">
+                                                                                                          <template v-if="17==text">
                                                                                                             <span>
                                                                                                               String</span>
                                                                                                             </template>
                                                                                                             <template v-else>
-                                                                                                              <template v-if="18==slotScope">
+                                                                                                              <template v-if="18==text">
                                                                                                                 <span>
                                                                                                                   ULINT</span>
                                                                                                                 </template>
                                                                                                                 <template v-else>
-                                                                                                                  <template v-if="19==slotScope">
+                                                                                                                  <template v-if="19==text">
                                                                                                                     <span>
                                                                                                                       WORD</span>
                                                                                                                     </template>
                                                                                                                     <template v-else>
-                                                                                                                      <template v-if="20==slotScope">
+                                                                                                                      <template v-if="20==text">
                                                                                                                         <span>
                                                                                                                           DWORD</span>
                                                                                                                         </template>
                                                                                                                         <template v-else>
-                                                                                                                          <template v-if="21==slotScope">
+                                                                                                                          <template v-if="21==text">
                                                                                                                             <span>
                                                                                                                               LWORD</span>
                                                                                                                             </template>
                                                                                                                             <template v-else>
-                                                                                                                              <template v-if="22==slotScope">
+                                                                                                                              <template v-if="22==text">
                                                                                                                                 <span>
                                                                                                                                   CHAR</span>
                                                                                                                                 </template>
                                                                                                                                 <template v-else>
-                                                                                                                                  <template v-if="23==slotScope">
+                                                                                                                                  <template v-if="23==text">
                                                                                                                                     <span>
                                                                                                                                       WCHAR</span>
                                                                                                                                     </template>
@@ -216,34 +217,34 @@
                                                                                           </template>
                                                                                         </template>
                                                                                       </template>
-                                                                                    </template>
-                                                                                    <template #auth="slotScope">
-                                                                                      <template v-if="'ReadOnly'==slotScope">
+                                                                                              </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;auth&quot;) || column.key === &quot;auth&quot; || column.dataIndex === &quot;auth&quot; || column.slotName === &quot;auth&quot;">
+                                                                                      <template v-if="'ReadOnly'==text">
                                                                                         <span>
                                                                                           ReadOnly</span>
                                                                                         </template>
                                                                                         <template v-else>
-                                                                                          <template v-if="'ReadWrite'==slotScope">
+                                                                                          <template v-if="'ReadWrite'==text">
                                                                                             <span>
                                                                                               ReadWrite</span>
                                                                                             </template>
                                                                                             <template v-else>
-                                                                                              <template v-if="'WriteOnly'==slotScope">
+                                                                                              <template v-if="'WriteOnly'==text">
                                                                                                 <span>
                                                                                                   WriteOnly</span>
                                                                                                 </template>
                                                                                               </template>
                                                                                             </template>
-                                                                                          </template>
-                                                                                          <template #action="slotScope, slotData">
+                                                                                                    </template>
+          <template v-if="(column.scopedSlots && column.scopedSlots.customRender === &quot;action&quot;) || column.key === &quot;action&quot; || column.dataIndex === &quot;action&quot; || column.slotName === &quot;action&quot;">
                                                                                             <div class="editable-row-operations">
                                                                                               <span>
-                                                                                                <a @click="edit(slotData)">
+                                                                                                <a @click="edit(record)">
                                                                                                   <AppIcon name="edit">
                                                                                                   </AppIcon>
                                                                                                   {{ $t('dataModel.opcuaModel.NodeIDEdit') }}</a>
                                                                                                 </span>
-                                                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.uuid,slotData.muid)">
+                                                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(record.uuid,record.muid)">
                                                                                                   <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                                                                   </AppIcon></template>
                                                                                                   <AppIcon name="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -252,7 +253,12 @@
                                                                                                     {{ $t('dataModel.delete') }}</a>
                                                                                                   </a-popconfirm>
                                                                                                 </div>
-                                                                                              </template>
+                                                                                                        </template>
+                      </template>
+                            
+                                    
+                                                                                    
+                                                                                          
                                                                                             </a-table>
                                                                                           </a-spin>
                                                                                         </a-card>
@@ -532,13 +538,13 @@
 
 <script setup lang="ts">
 import { useProtocolS7DataListLogic } from "@/features/protocol/s7/S7DataListLogic";
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref as __ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm as __confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -549,7 +555,7 @@ import * as excelExportUtils from "@/utils/modules/ExcelExportUtils";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "SimS7DataList" });
 const __emitDecl = defineEmits([]);
-const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_RegisterForm, __form_ref_EditForm, RegisterForm, EditForm, isEdit, pagination, localUpgradeUrl, json_fields_cn, json_meta, exportName, DataFrom, DataRecordType, registerGroupListTable, error, NodeIDAccessLevel, ShowRegisterLoading, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, searchText, searchInput, searchedColumn, S7DataType, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, registerGroupColumns, dataSource, registerGroupDataSource, selectedRows, handleExport, beforeUpload, isSpec, isValidateTxtNonSpec, localUpgradeCharge, handleSearch, handleReset, DataFromCharge, DataTypeCharge, chargeDataRecordType, onClose, edit, save, NodeIdList, AddNodeId, deleteRecord, onBlackCLK, alarmCharge, recordCharge, __refsList, __refs, __i18nProxy, __state} = useProtocolS7DataListLogic(__emitDecl);
-defineExpose(__state);
+const {__getPath, itemList, __route, __router, __t, __te, __locale, __vuex, __form_ref_RegisterForm, __form_ref_EditForm, RegisterForm, EditForm, isEdit, pagination, localUpgradeUrl, json_fields_cn, json_meta, exportName, DataFrom, DataRecordType, registerGroupListTable, error, NodeIDAccessLevel, ShowRegisterLoading, alarmStatus, recordStatus, selectDataTableUuid, rowSelection, searchText, searchInput, searchedColumn, S7DataType, RegisterVisible, editVisible, messageShowLoad, RegisterMessageShowLoad, registerGroupColumns, dataSource, registerGroupDataSource, selectedRows, handleExport, beforeUpload, isSpec, isValidateTxtNonSpec, localUpgradeCharge, handleSearch, handleReset, DataFromCharge, DataTypeCharge, chargeDataRecordType, onClose, edit, save, NodeIdList, AddNodeId, deleteRecord, onBlackCLK, alarmCharge, recordCharge, refsList, refs, __i18nProxy, state} = useProtocolS7DataListLogic(__emitDecl);
+defineExpose(state);
 </script>
 <style src="@/styles/views/protocol/S7DataList.css"></style>

@@ -6,6 +6,6 @@
 import ProtocolNodeIdPage from "@/components/protocol/ProtocolNodeIdPage.vue";
 import { cjt188ModelDataConfig as config } from "@/features/protocol/configs/cjt188";
 
-defineOptions({ name: "DLT645ModelNodeID" });
+defineOptions({ name: "CJT188ModelNodeID" });
 </script>
 <style src="@/styles/views/protocol/Cjt188ModelData.css"></style>

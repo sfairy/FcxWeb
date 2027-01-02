@@ -126,13 +126,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref as __ref, computed as __computed, watch as __watch, provide as __provide, onMounted as __onMounted, onActivated as __onActivated, onBeforeUnmount as __onBeforeUnmount, onUnmounted as __onUnmounted, onUpdated as __onUpdated, onDeactivated as __onDeactivated, nextTick as __nextTick } from "vue";
-import { useRoute as __useRoute, useRouter as __useRouter, onBeforeRouteLeave as __onBeforeRouteLeave } from "vue-router";
+import { ref, computed, watch, provide, onMounted, onActivated, onBeforeUnmount, onUnmounted, onUpdated, onDeactivated, nextTick } from "vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
 import { useI18nLocale as __useI18nLocale } from "@/composables/useI18nLocale";
-import { createPiniaCompat as __createPiniaCompat } from "@/composables/usePiniaCompat";
-import { message as __message, confirm as __confirm, notification as __notification } from "@/utils/feedback";
-import { eventBus as __eventBus } from "@/utils/event-bus";
-import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
+import { createPiniaCompat } from "@/composables/usePiniaCompat";
+import { message, confirm, notification } from "@/utils/feedback";
+import { eventBus } from "@/utils/event-bus";
+import { createLegacyForm } from "@/composables/useForm";
 import { toArray } from "@/utils/common/collection";
 import { getTaskRuntime } from "@/utils/common/task-runtime";
 import { runTask } from "@/utils/common/task-runtime";
@@ -155,72 +155,71 @@ const __propsDecl = defineProps({
 });
 const __emitDecl = defineEmits(["fields", "input"]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const __route = __useRoute();
-const __router = __useRouter();
+const __route = useRoute();
+const __router = useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
-const __vuex = __createPiniaCompat();
-const dataset = __computed(() => __propsDecl["dataset"]);
-const externalControlsValue = __computed(() => __propsDecl["externalControlsValue"]);
-const tables = __ref(undefined);
-const fields = __ref(undefined);
-const deviceValues = __ref(undefined);
-const dataValues = __ref(undefined);
-const tablesLoading = __ref(undefined);
-const columnsLoading = __ref(undefined);
-const deviceValuesLoading = __ref(undefined);
-const dataValuesLoading = __ref(undefined);
-const requestGeneration = __ref(undefined);
-const activeTable = __ref(undefined);
-const sqlPreviewLoading = __ref(undefined);
-const sqlState = __ref(undefined);
-const sqlMessage = __ref(undefined);
-const isExternal = __computed(function () {
-  return String(__state.dataset || "").startsWith("external:");
+const __vuex = createPiniaCompat();
+const dataset = computed(() => __propsDecl["dataset"]);
+const externalControlsValue = computed(() => __propsDecl["externalControlsValue"]);
+const tables = ref(undefined);
+const fields = ref(undefined);
+const deviceValues = ref(undefined);
+const dataValues = ref(undefined);
+const tablesLoading = ref(undefined);
+const columnsLoading = ref(undefined);
+const deviceValuesLoading = ref(undefined);
+const dataValuesLoading = ref(undefined);
+const requestGeneration = ref(undefined);
+const activeTable = ref(undefined);
+const sqlPreviewLoading = ref(undefined);
+const sqlState = ref(undefined);
+const sqlMessage = ref(undefined);
+const isExternal = computed(function () {
+  return String(state.dataset || "").startsWith("external:");
 });
-const sourceUuid = __computed(function () {
-  return __state.isExternal ? __state.dataset.slice(9) : "";
+const sourceUuid = computed(function () {
+  return state.isExternal ? state.dataset.slice(9) : "";
 });
-const outputFields = __computed(function () {
-  return __state.fields.filter(function (entryItem?: DynamicValue) {
+const outputFields = computed(function () {
+  return state.fields.filter(function (entryItem?: DynamicValue) {
     return !entryItem.filterOnly;
   });
 });
-const sqlMode = __computed(function () {
-  return __state.isExternal && Boolean(__state.externalControlsValue.externalSqlMode);
+const sqlMode = computed(function () {
+  return state.isExternal && Boolean(state.externalControlsValue.externalSqlMode);
 });
 function emitValue(entryValue) {
-  __state.$emit("input", mergeRecords(mergeRecords({}, __state.externalControlsValue), entryValue));
+  state.$emit("input", mergeRecords(mergeRecords({}, state.externalControlsValue), entryValue));
 }
 function loadTables() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var localValue: DynamicValue, fieldValue, fieldValue2, fieldValue3, fieldValue4;
     return getTaskRuntime().wrap(function (prevValue?: DynamicValue) {
       for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          if (componentInstance.sourceUuid) {
+          if (state.sourceUuid) {
             prevValue.next = 2;
             break;
           }
           return prevValue.abrupt("return");
         case 2:
-          return localValue = ++componentInstance.requestGeneration, componentInstance.tablesLoading = true, prevValue.prev = 4, prevValue.next = 7, customReportApi.customReportDataSourceTables(componentInstance.sourceUuid);
+          return localValue = ++state.requestGeneration, state.tablesLoading = true, prevValue.prev = 4, prevValue.next = 7, customReportApi.customReportDataSourceTables(state.sourceUuid);
         case 7:
           if (fieldValue = prevValue.sent, (fieldValue2 = fieldValue && fieldValue.data) && Number(fieldValue2.code) === 0) {
             prevValue.next = 11;
             break;
           }
-          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(fieldValue2 && fieldValue2.error ? fieldValue2.error : state.$t("customReport.operationFailed"));
         case 11:
-          if (localValue === componentInstance.requestGeneration) {
+          if (localValue === state.requestGeneration) {
             prevValue.next = 13;
             break;
           }
           return prevValue.abrupt("return");
         case 13:
-          if (componentInstance.tables = Array.isArray(fieldValue2.tables) ? fieldValue2.tables : [], fieldValue3 = componentInstance.tables.find(function (entryItem) {
-            return entryItem.name === componentInstance.externalControlsValue.externalTable;
-          }), fieldValue4 = fieldValue3 ? fieldValue3.name : componentInstance.externalControlsValue.externalTable || componentInstance.tables[0] && componentInstance.tables[0].name || "", componentInstance.activeTable = fieldValue4, fieldValue4 !== componentInstance.externalControlsValue.externalTable && componentInstance.emitValue({
+          if (state.tables = Array.isArray(fieldValue2.tables) ? fieldValue2.tables : [], fieldValue3 = state.tables.find(function (entryItem) {
+            return entryItem.name === state.externalControlsValue.externalTable;
+          }), fieldValue4 = fieldValue3 ? fieldValue3.name : state.externalControlsValue.externalTable || state.tables[0] && state.tables[0].name || "", state.activeTable = fieldValue4, fieldValue4 !== state.externalControlsValue.externalTable && state.emitValue({
             externalTable: fieldValue4,
             externalColumns: [],
             externalDeviceColumn: "",
@@ -232,21 +231,21 @@ function loadTables() {
             prevValue.next = 23;
             break;
           }
-          return prevValue.next = 21, componentInstance.loadColumns(fieldValue4, localValue);
+          return prevValue.next = 21, state.loadColumns(fieldValue4, localValue);
         case 21:
           prevValue.next = 24;
           break;
         case 23:
-          componentInstance.$emit("fields", []);
+          state.$emit("fields", []);
         case 24:
           prevValue.next = 29;
           break;
         case 26:
           prevValue.prev = 26;
           prevValue.t0 = prevValue.catch(4);
-          localValue === componentInstance.requestGeneration && (componentInstance.tables = [], componentInstance.$emit("fields", []), __message.error(prevValue.t0.message || componentInstance.$t("customReport.operationFailed")));
+          localValue === state.requestGeneration && (state.tables = [], state.$emit("fields", []), message.error(prevValue.t0.message || state.$t("customReport.operationFailed")));
         case 29:
-          return prevValue.prev = 29, localValue === componentInstance.requestGeneration && (componentInstance.tablesLoading = false), prevValue.finish(29);
+          return prevValue.prev = 29, localValue === state.requestGeneration && (state.tablesLoading = false), prevValue.finish(29);
         case 32:
         case "end":
           return prevValue.stop();
@@ -255,13 +254,12 @@ function loadTables() {
   }))();
 }
 function changeTable(dataValue) {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue;
     return getTaskRuntime().wrap(function (loopCursor?: DynamicValue) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (componentInstance.activeTable = dataValue || "", componentInstance.emitValue({
+          if (state.activeTable = dataValue || "", state.emitValue({
             externalTable: dataValue || "",
             externalColumns: [],
             externalDeviceColumn: "",
@@ -269,16 +267,16 @@ function changeTable(dataValue) {
             externalTimeColumn: "",
             deviceUuids: [],
             dataUuids: []
-          }), componentInstance.fields = [], componentInstance.deviceValues = [], componentInstance.dataValues = [], fieldValue = ++componentInstance.requestGeneration, !dataValue) {
+          }), state.fields = [], state.deviceValues = [], state.dataValues = [], fieldValue = ++state.requestGeneration, !dataValue) {
             loopCursor.next = 11;
             break;
           }
-          return loopCursor.next = 9, componentInstance.loadColumns(dataValue, fieldValue);
+          return loopCursor.next = 9, state.loadColumns(dataValue, fieldValue);
         case 9:
           loopCursor.next = 12;
           break;
         case 11:
-          componentInstance.$emit("fields", []);
+          state.$emit("fields", []);
         case 12:
         case "end":
           return loopCursor.stop();
@@ -287,50 +285,49 @@ function changeTable(dataValue) {
   }))();
 }
 function loadColumns(optionValue) {
-  var fieldValue = arguments,
-    componentInstance = __state;
+  var fieldValue = arguments;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10, fieldValue11, fieldValue12;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          return fieldValue = fieldValue.length > 1 && void 0 !== fieldValue[1] ? fieldValue[1] : componentInstance.requestGeneration, componentInstance.activeTable = optionValue, componentInstance.columnsLoading = true, loopCursor.prev = 3, loopCursor.next = 6, customReportApi.customReportDataSourceColumns(componentInstance.sourceUuid, optionValue);
+          return fieldValue = fieldValue.length > 1 && void 0 !== fieldValue[1] ? fieldValue[1] : state.requestGeneration, state.activeTable = optionValue, state.columnsLoading = true, loopCursor.prev = 3, loopCursor.next = 6, customReportApi.customReportDataSourceColumns(state.sourceUuid, optionValue);
         case 6:
           if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
             loopCursor.next = 10;
             break;
           }
-          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : componentInstance.$t("customReport.operationFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : state.$t("customReport.operationFailed"));
         case 10:
-          if (fieldValue === componentInstance.requestGeneration) {
+          if (fieldValue === state.requestGeneration) {
             loopCursor.next = 12;
             break;
           }
           return loopCursor.abrupt("return");
         case 12:
-          return componentInstance.fields = Array.isArray(fieldValue3.columns) ? fieldValue3.columns : [], fieldValue4 = new Set(componentInstance.fields.map(function (entryItem) {
+          return state.fields = Array.isArray(fieldValue3.columns) ? fieldValue3.columns : [], fieldValue4 = new Set(state.fields.map(function (entryItem) {
             return entryItem.name;
-          })), fieldValue5 = (componentInstance.externalControlsValue.externalColumns || []).filter(function (entryItem) {
-            var findValue = componentInstance.fields.find(function (entryItem) {
+          })), fieldValue5 = (state.externalControlsValue.externalColumns || []).filter(function (entryItem) {
+            var findValue = state.fields.find(function (entryItem) {
               return entryItem.name === entryItem;
             });
             return fieldValue4.has(entryItem) && findValue && !findValue.filterOnly;
-          }), fieldValue6 = fieldValue5.length ? fieldValue5 : componentInstance.outputFields.map(function (entryItem) {
+          }), fieldValue6 = fieldValue5.length ? fieldValue5 : state.outputFields.map(function (entryItem) {
             return entryItem.name;
-          }), fieldValue7 = componentInstance.fields.find(function (entryItem) {
+          }), fieldValue7 = state.fields.find(function (entryItem) {
             return "datetime" === String(entryItem.type).toLowerCase() || /time|date/i.test(entryItem.name);
-          }), fieldValue8 = componentInstance.fields.find(function (entryItem) {
+          }), fieldValue8 = state.fields.find(function (entryItem) {
             return /device|equipment|asset|machine/i.test(entryItem.name);
-          }), fieldValue9 = componentInstance.fields.find(function (entryItem) {
+          }), fieldValue9 = state.fields.find(function (entryItem) {
             return entryItem.filterOnly;
-          }) || componentInstance.fields.find(function (entryItem) {
+          }) || state.fields.find(function (entryItem) {
             return /point|tag|data/i.test(entryItem.name);
-          }), fieldValue10 = fieldValue4.has(componentInstance.externalControlsValue.externalTimeColumn) ? componentInstance.externalControlsValue.externalTimeColumn : fieldValue7 ? fieldValue7.name : "", fieldValue11 = fieldValue4.has(componentInstance.externalControlsValue.externalDeviceColumn) ? componentInstance.externalControlsValue.externalDeviceColumn : fieldValue8 ? fieldValue8.name : "", fieldValue12 = fieldValue4.has(componentInstance.externalControlsValue.externalDataColumn) ? componentInstance.externalControlsValue.externalDataColumn : fieldValue9 ? fieldValue9.name : "", componentInstance.emitValue({
+          }), fieldValue10 = fieldValue4.has(state.externalControlsValue.externalTimeColumn) ? state.externalControlsValue.externalTimeColumn : fieldValue7 ? fieldValue7.name : "", fieldValue11 = fieldValue4.has(state.externalControlsValue.externalDeviceColumn) ? state.externalControlsValue.externalDeviceColumn : fieldValue8 ? fieldValue8.name : "", fieldValue12 = fieldValue4.has(state.externalControlsValue.externalDataColumn) ? state.externalControlsValue.externalDataColumn : fieldValue9 ? fieldValue9.name : "", state.emitValue({
             externalColumns: fieldValue6,
             externalTimeColumn: fieldValue10,
             externalDeviceColumn: fieldValue11,
             externalDataColumn: fieldValue12
-          }), componentInstance.$emit("fields", componentInstance.outputFields), loopCursor.next = 26, componentInstance.loadFilterValues(fieldValue, {
+          }), state.$emit("fields", state.outputFields), loopCursor.next = 26, state.loadFilterValues(fieldValue, {
             table: optionValue,
             deviceColumn: fieldValue11,
             dataColumn: fieldValue12
@@ -341,9 +338,9 @@ function loadColumns(optionValue) {
         case 28:
           loopCursor.prev = 28;
           loopCursor.t0 = loopCursor.catch(3);
-          fieldValue === componentInstance.requestGeneration && (componentInstance.fields = [], componentInstance.$emit("fields", []), __message.error(loopCursor.t0.message || componentInstance.$t("customReport.operationFailed")));
+          fieldValue === state.requestGeneration && (state.fields = [], state.$emit("fields", []), message.error(loopCursor.t0.message || state.$t("customReport.operationFailed")));
         case 31:
-          return loopCursor.prev = 31, fieldValue === componentInstance.requestGeneration && (componentInstance.columnsLoading = false), loopCursor.finish(31);
+          return loopCursor.prev = 31, fieldValue === state.requestGeneration && (state.columnsLoading = false), loopCursor.finish(31);
         case 34:
         case "end":
           return loopCursor.stop();
@@ -352,7 +349,7 @@ function loadColumns(optionValue) {
   }))();
 }
 function changeColumns(inputValue) {
-  __state.emitValue({
+  state.emitValue({
     externalColumns: inputValue || []
   });
 }
@@ -360,61 +357,60 @@ function changeMapping(resultValue, selectedValue) {
   var computedValue = copyProperties({}, resultValue, selectedValue || "");
   "externalDeviceColumn" === resultValue && (computedValue.deviceUuids = []);
   "externalDataColumn" === resultValue && (computedValue.dataUuids = []);
-  __state.emitValue(computedValue);
-  __state.loadFilterValues(__state.requestGeneration, {
-    deviceColumn: "externalDeviceColumn" === resultValue ? selectedValue : __state.externalControlsValue.externalDeviceColumn,
-    dataColumn: "externalDataColumn" === resultValue ? selectedValue : __state.externalControlsValue.externalDataColumn
+  state.emitValue(computedValue);
+  state.loadFilterValues(state.requestGeneration, {
+    deviceColumn: "externalDeviceColumn" === resultValue ? selectedValue : state.externalControlsValue.externalDeviceColumn,
+    dataColumn: "externalDataColumn" === resultValue ? selectedValue : state.externalControlsValue.externalDataColumn
   });
 }
 function loadFilterValues(cellValue) {
-  var fieldValue = arguments,
-    componentInstance = __state;
+  var fieldValue = arguments;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6, fieldValue7, fieldValue8, fieldValue9, fieldValue10;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue2 = (fieldValue = fieldValue.length > 1 && void 0 !== fieldValue[1] ? fieldValue[1] : {}).table || componentInstance.externalControlsValue.externalTable, fieldValue3 = void 0 !== fieldValue.deviceColumn ? fieldValue.deviceColumn : componentInstance.externalControlsValue.externalDeviceColumn, fieldValue4 = void 0 !== fieldValue.dataColumn ? fieldValue.dataColumn : componentInstance.externalControlsValue.externalDataColumn, fieldValue2) {
+          if (fieldValue2 = (fieldValue = fieldValue.length > 1 && void 0 !== fieldValue[1] ? fieldValue[1] : {}).table || state.externalControlsValue.externalTable, fieldValue3 = void 0 !== fieldValue.deviceColumn ? fieldValue.deviceColumn : state.externalControlsValue.externalDeviceColumn, fieldValue4 = void 0 !== fieldValue.dataColumn ? fieldValue.dataColumn : state.externalControlsValue.externalDataColumn, fieldValue2) {
             loopCursor.next = 6;
             break;
           }
           return loopCursor.abrupt("return");
         case 6:
-          if (fieldValue3 || (componentInstance.deviceValues = []), fieldValue4 || (componentInstance.dataValues = []), !fieldValue3) {
+          if (fieldValue3 || (state.deviceValues = []), fieldValue4 || (state.dataValues = []), !fieldValue3) {
             loopCursor.next = 24;
             break;
           }
-          return componentInstance.deviceValuesLoading = true, loopCursor.prev = 10, loopCursor.next = 13, customReportApi.customReportDataSourceValues(componentInstance.sourceUuid, fieldValue2, fieldValue3);
+          return state.deviceValuesLoading = true, loopCursor.prev = 10, loopCursor.next = 13, customReportApi.customReportDataSourceValues(state.sourceUuid, fieldValue2, fieldValue3);
         case 13:
           fieldValue5 = loopCursor.sent;
           fieldValue6 = fieldValue5 && fieldValue5.data;
-          cellValue === componentInstance.requestGeneration && fieldValue3 === componentInstance.externalControlsValue.externalDeviceColumn && fieldValue2 === componentInstance.externalControlsValue.externalTable && fieldValue6 && Number(fieldValue6.code) === 0 && (fieldValue7 = Array.isArray(componentInstance.externalControlsValue.deviceUuids) ? componentInstance.externalControlsValue.deviceUuids : [], componentInstance.deviceValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(fieldValue7), toArray(Array.isArray(fieldValue6.values) ? fieldValue6.values : [])))));
+          cellValue === state.requestGeneration && fieldValue3 === state.externalControlsValue.externalDeviceColumn && fieldValue2 === state.externalControlsValue.externalTable && fieldValue6 && Number(fieldValue6.code) === 0 && (fieldValue7 = Array.isArray(state.externalControlsValue.deviceUuids) ? state.externalControlsValue.deviceUuids : [], state.deviceValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(fieldValue7), toArray(Array.isArray(fieldValue6.values) ? fieldValue6.values : [])))));
           loopCursor.next = 21;
           break;
         case 18:
           loopCursor.prev = 18;
           loopCursor.t0 = loopCursor.catch(10);
-          cellValue === componentInstance.requestGeneration && (componentInstance.deviceValues = []);
+          cellValue === state.requestGeneration && (state.deviceValues = []);
         case 21:
-          return loopCursor.prev = 21, cellValue === componentInstance.requestGeneration && (componentInstance.deviceValuesLoading = false), loopCursor.finish(21);
+          return loopCursor.prev = 21, cellValue === state.requestGeneration && (state.deviceValuesLoading = false), loopCursor.finish(21);
         case 24:
           if (!fieldValue4) {
             loopCursor.next = 40;
             break;
           }
-          return componentInstance.dataValuesLoading = true, loopCursor.prev = 26, loopCursor.next = 29, customReportApi.customReportDataSourceValues(componentInstance.sourceUuid, fieldValue2, fieldValue4);
+          return state.dataValuesLoading = true, loopCursor.prev = 26, loopCursor.next = 29, customReportApi.customReportDataSourceValues(state.sourceUuid, fieldValue2, fieldValue4);
         case 29:
           fieldValue8 = loopCursor.sent;
           fieldValue9 = fieldValue8 && fieldValue8.data;
-          cellValue === componentInstance.requestGeneration && fieldValue4 === componentInstance.externalControlsValue.externalDataColumn && fieldValue2 === componentInstance.externalControlsValue.externalTable && fieldValue9 && Number(fieldValue9.code) === 0 && (fieldValue10 = Array.isArray(componentInstance.externalControlsValue.dataUuids) ? componentInstance.externalControlsValue.dataUuids : [], componentInstance.dataValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(fieldValue10), toArray(Array.isArray(fieldValue9.values) ? fieldValue9.values : [])))));
+          cellValue === state.requestGeneration && fieldValue4 === state.externalControlsValue.externalDataColumn && fieldValue2 === state.externalControlsValue.externalTable && fieldValue9 && Number(fieldValue9.code) === 0 && (fieldValue10 = Array.isArray(state.externalControlsValue.dataUuids) ? state.externalControlsValue.dataUuids : [], state.dataValues = Array.from(new Set(([] as DynamicValue[]).concat(toArray(fieldValue10), toArray(Array.isArray(fieldValue9.values) ? fieldValue9.values : [])))));
           loopCursor.next = 37;
           break;
         case 34:
           loopCursor.prev = 34;
           loopCursor.t1 = loopCursor.catch(26);
-          cellValue === componentInstance.requestGeneration && (componentInstance.dataValues = []);
+          cellValue === state.requestGeneration && (state.dataValues = []);
         case 37:
-          return loopCursor.prev = 37, cellValue === componentInstance.requestGeneration && (componentInstance.dataValuesLoading = false), loopCursor.finish(37);
+          return loopCursor.prev = 37, cellValue === state.requestGeneration && (state.dataValuesLoading = false), loopCursor.finish(37);
         case 40:
         case "end":
           return loopCursor.stop();
@@ -423,20 +419,20 @@ function loadFilterValues(cellValue) {
   }))();
 }
 function changeValues(rowValue, payloadValue) {
-  __state.emitValue(copyProperties({}, rowValue, payloadValue || []));
+  state.emitValue(copyProperties({}, rowValue, payloadValue || []));
 }
 function resetSQLState() {
-  __state.sqlState = "";
-  __state.sqlMessage = "";
+  state.sqlState = "";
+  state.sqlMessage = "";
 }
 function changeMode(event) {
   var computedValue = "sql" === event.target.value;
-  if (computedValue !== __state.sqlMode) {
-    __state.requestGeneration += 1;
-    __state.tablesLoading = false;
-    __state.columnsLoading = false;
-    var stringValue = String(__state.externalControlsValue.externalSql || "");
-    computedValue ? (__state.emitValue({
+  if (computedValue !== state.sqlMode) {
+    state.requestGeneration += 1;
+    state.tablesLoading = false;
+    state.columnsLoading = false;
+    var stringValue = String(state.externalControlsValue.externalSql || "");
+    computedValue ? (state.emitValue({
       externalSqlMode: true,
       externalSql: stringValue,
       externalTable: "",
@@ -446,45 +442,44 @@ function changeMode(event) {
       externalDataColumn: "",
       deviceUuids: [],
       dataUuids: []
-    }), __state.fields = [], __state.deviceValues = [], __state.dataValues = [], __state.tables = [], __state.activeTable = "", __state.resetSQLState(), __state.$emit("fields", [])) : (__state.emitValue({
+    }), state.fields = [], state.deviceValues = [], state.dataValues = [], state.tables = [], state.activeTable = "", state.resetSQLState(), state.$emit("fields", [])) : (state.emitValue({
       externalSqlMode: false,
       externalSql: stringValue,
       deviceUuids: [],
       dataUuids: []
-    }), __state.fields = [], __state.deviceValues = [], __state.dataValues = [], __state.tables = [], __state.activeTable = "", __state.resetSQLState(), __state.loadTables());
+    }), state.fields = [], state.deviceValues = [], state.dataValues = [], state.tables = [], state.activeTable = "", state.resetSQLState(), state.loadTables());
   }
 }
 function changeSQL(eventInfo) {
-  __state.emitValue({
+  state.emitValue({
     externalSql: eventInfo.target.value
   });
-  __state.resetSQLState();
+  state.resetSQLState();
 }
 function runSQLPreview() {
-  var componentInstance = __state;
   return runTask(getTaskRuntime().mark(function resolveValue() {
     var fieldValue, fieldValue2, fieldValue3, fieldValue4, fieldValue5, fieldValue6;
     return getTaskRuntime().wrap(function (loopCursor) {
       for (;;) switch (loopCursor.prev = loopCursor.next) {
         case 0:
-          if (fieldValue = String(componentInstance.externalControlsValue.externalSql || "").trim()) {
+          if (fieldValue = String(state.externalControlsValue.externalSql || "").trim()) {
             loopCursor.next = 4;
             break;
           }
-          return __message.warning(componentInstance.$t("customReport.externalSqlRequired")), loopCursor.abrupt("return");
+          return message.warning(state.$t("customReport.externalSqlRequired")), loopCursor.abrupt("return");
         case 4:
-          return componentInstance.sqlPreviewLoading = true, loopCursor.prev = 5, loopCursor.next = 8, customReportApi.customReportDataSourceSQLPreview({
-            uuid: componentInstance.sourceUuid,
+          return state.sqlPreviewLoading = true, loopCursor.prev = 5, loopCursor.next = 8, customReportApi.customReportDataSourceSQLPreview({
+            uuid: state.sourceUuid,
             sql: fieldValue,
-            deviceUuids: Array.isArray(componentInstance.externalControlsValue.deviceUuids) ? componentInstance.externalControlsValue.deviceUuids : [],
-            dataUuids: Array.isArray(componentInstance.externalControlsValue.dataUuids) ? componentInstance.externalControlsValue.dataUuids : []
+            deviceUuids: Array.isArray(state.externalControlsValue.deviceUuids) ? state.externalControlsValue.deviceUuids : [],
+            dataUuids: Array.isArray(state.externalControlsValue.dataUuids) ? state.externalControlsValue.dataUuids : []
           });
         case 8:
           if (fieldValue2 = loopCursor.sent, (fieldValue3 = fieldValue2 && fieldValue2.data) && Number(fieldValue3.code) === 0) {
             loopCursor.next = 12;
             break;
           }
-          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : componentInstance.$t("customReport.externalSqlExecuteFailed"));
+          throw new Error(fieldValue3 && fieldValue3.error ? fieldValue3.error : state.$t("customReport.externalSqlExecuteFailed"));
         case 12:
           fieldValue4 = Array.isArray(fieldValue3.columns) ? fieldValue3.columns : [];
           fieldValue5 = fieldValue4.map(function (entryItem) {
@@ -494,11 +489,11 @@ function runSQLPreview() {
               type: entryItem.type || "string"
             };
           });
-          componentInstance.fields = fieldValue5;
-          componentInstance.$emit("fields", fieldValue5);
-          componentInstance.sqlState = "success";
+          state.fields = fieldValue5;
+          state.$emit("fields", fieldValue5);
+          state.sqlState = "success";
           fieldValue6 = Array.isArray(fieldValue3.rows) ? fieldValue3.rows.length : 0;
-          componentInstance.sqlMessage = componentInstance.$t("customReport.externalSqlSuccess", {
+          state.sqlMessage = state.$t("customReport.externalSqlSuccess", {
             rowCount: fieldValue6,
             fieldCount: fieldValue5.length
           });
@@ -507,12 +502,12 @@ function runSQLPreview() {
         case 21:
           loopCursor.prev = 21;
           loopCursor.t0 = loopCursor.catch(5);
-          componentInstance.fields = [];
-          componentInstance.$emit("fields", []);
-          componentInstance.sqlState = "error";
-          componentInstance.sqlMessage = loopCursor.t0.message || componentInstance.$t("customReport.externalSqlExecuteFailed");
+          state.fields = [];
+          state.$emit("fields", []);
+          state.sqlState = "error";
+          state.sqlMessage = loopCursor.t0.message || state.$t("customReport.externalSqlExecuteFailed");
         case 27:
-          return loopCursor.prev = 27, componentInstance.sqlPreviewLoading = false, loopCursor.finish(27);
+          return loopCursor.prev = 27, state.sqlPreviewLoading = false, loopCursor.finish(27);
         case 30:
         case "end":
           return loopCursor.stop();
@@ -520,7 +515,7 @@ function runSQLPreview() {
     }, resolveValue, null, [[5, 21, 27, 30]]);
   }))();
 }
-const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
+const state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => createLegacyForm() }; }, 
   get dataset() {return dataset.value;},
   get externalControlsValue() {return externalControlsValue.value;},
   get tables() {return tables.value;},
@@ -566,8 +561,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   changeSQL: changeSQL,
   runSQLPreview: runSQLPreview
 };
-const __refsList: Record<string, DynamicValue> = {};
-const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = __refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && __refsList[key]) {__refsList[key].value = value;return true;}return false;} });
+const refsList: Record<string, DynamicValue> = {};
+const refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") return undefined;const holder = refsList[key];return holder ? holder.value : undefined;}, set(_target, key, value) {if (typeof key === "string" && refsList[key]) {refsList[key].value = value;return true;}return false;} });
   const __i18nProxy: DynamicValue = { get locale() { return __locale.value; }, set locale(v: DynamicValue) { __locale.value = v; }, t: (...args: DynamicValue[]) => (__t as DynamicValue)(...args) };
 tables.value = [];
 fields.value = [];
@@ -582,20 +577,20 @@ activeTable.value = "";
 sqlPreviewLoading.value = false;
 sqlState.value = "";
 sqlMessage.value = "";
-__watch(() => __getPath(__state, "externalControlsValue.externalTable"), function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.isExternal && !__state.sqlMode && newValue && newValue !== __state.activeTable && __state.loadColumns(newValue, ++__state.requestGeneration);
+watch(() => __getPath(state, "externalControlsValue.externalTable"), function (newValue: DynamicValue, oldValue: DynamicValue) {
+  state.isExternal && !state.sqlMode && newValue && newValue !== state.activeTable && state.loadColumns(newValue, ++state.requestGeneration);
 });
-__watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
-  __state.requestGeneration += 1;
-  __state.tables = [];
-  __state.fields = [];
-  __state.deviceValues = [];
-  __state.dataValues = [];
-  __state.activeTable = "";
-  __state.tablesLoading = false;
-  __state.columnsLoading = false;
-  __state.resetSQLState();
-  String(newValue || "").startsWith("external:") && String(oldValue || "").startsWith("external:") && newValue !== oldValue ? (__state.emitValue({
+watch(() => state["dataset"], function (newValue: DynamicValue, oldValue: DynamicValue) {
+  state.requestGeneration += 1;
+  state.tables = [];
+  state.fields = [];
+  state.deviceValues = [];
+  state.dataValues = [];
+  state.activeTable = "";
+  state.tablesLoading = false;
+  state.columnsLoading = false;
+  state.resetSQLState();
+  String(newValue || "").startsWith("external:") && String(oldValue || "").startsWith("external:") && newValue !== oldValue ? (state.emitValue({
     externalTable: "",
     externalColumns: [],
     externalTimeColumn: "",
@@ -603,321 +598,15 @@ __watch(() => __state["dataset"], function (newValue: DynamicValue, oldValue: Dy
     externalDataColumn: "",
     deviceUuids: [],
     dataUuids: [],
-    externalSql: __state.externalControlsValue.externalSql || "",
-    externalSqlMode: Boolean(__state.externalControlsValue.externalSqlMode)
-  }), __state.externalControlsValue.externalSqlMode ? __state.$emit("fields", []) : __nextTick(__state.loadTables)) : __state.isExternal && !__state.sqlMode && __state.loadTables();
+    externalSql: state.externalControlsValue.externalSql || "",
+    externalSqlMode: Boolean(state.externalControlsValue.externalSqlMode)
+  }), state.externalControlsValue.externalSqlMode ? state.$emit("fields", []) : nextTick(state.loadTables)) : state.isExternal && !state.sqlMode && state.loadTables();
 });
-__onMounted(function () {
-  __state.isExternal && !__state.sqlMode && __state.loadTables();
+onMounted(function () {
+  state.isExternal && !state.sqlMode && state.loadTables();
 });
-__onBeforeUnmount(function () {
-  __state.requestGeneration += 1;
+onBeforeUnmount(function () {
+  state.requestGeneration += 1;
 });
-defineExpose(__state);</script>
-<style>
-/* 反编译自原项目编译样式 chunk-113db975.css */
-.report-query-controls {
-  display: grid;
-  width: 100%;
-  max-width: 100%;
-  gap: 10px 12px;
-  -webkit-box-align: start;
-  -ms-flex-align: start;
-  align-items: start;
-  min-width: 0;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
-.report-query-controls.is-standard-dataset {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-.report-query-controls.is-other-dataset {
-  grid-template-columns: minmax(280px, 1fr) 112px;
-}
-.query-control {
-  display: grid;
-  min-width: 0;
-  grid-template-rows: 18px 32px;
-  -ms-flex-line-pack: start;
-  align-content: start;
-  align-self: start;
-}
-.query-control label {
-  display: block;
-  height: 18px;
-  margin: 0 0 2px;
-  overflow: hidden;
-  color: #5b6a73;
-  font-size: 12px;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.query-control .ant-calendar-picker,
-.query-control .ant-input-number,
-.query-control .ant-select,
-.query-control .ant-time-picker {
-  width: 100%;
-  min-width: 0;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  display: block;
-  height: 32px !important;
-  min-height: 32px;
-  max-height: 32px;
-  -ms-flex-item-align: start;
-  align-self: start;
-}
-.query-control .ant-select-selection {
-  height: 32px;
-  min-height: 32px;
-  max-height: 32px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border-radius: 4px;
-}
-.query-control .ant-select-selection--single {
-  height: 32px;
-  line-height: 30px;
-}
-.query-control .ant-select-selection--multiple {
-  height: 32px !important;
-  min-height: 32px;
-  max-height: 32px;
-  overflow: hidden;
-  padding: 1px 26px 1px 4px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
-.query-control .ant-select-selection__rendered {
-  line-height: 30px;
-}
-.query-control .ant-select-selection--multiple .ant-select-selection__rendered {
-  height: 28px;
-  max-height: 28px;
-  margin-right: 4px;
-  margin-left: 0;
-  overflow: hidden;
-  line-height: 28px;
-  white-space: nowrap;
-}
-.query-control .ant-select-selection--multiple .ant-select-selection__rendered > ul {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  height: 28px;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.query-control .ant-select-selection--multiple .ant-select-selection__rendered > ul > li {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 auto;
-  flex: 0 0 auto;
-}
-.query-control .ant-select-selection--multiple .ant-select-selection__choice {
-  height: 24px;
-  max-width: 180px;
-  margin: 2px 4px 0 0;
-  overflow: hidden;
-  line-height: 22px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.query-device .ant-select-selection--multiple .ant-select-selection__choice {
-  max-width: min(240px, calc(100% - 58px));
-}
-.query-control .ant-calendar-picker-input,
-.query-control .ant-time-picker-input {
-  height: 32px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  border-radius: 4px;
-}
-.query-control .ant-input-number-input {
-  height: 30px !important;
-  line-height: 30px;
-}
-.period-controls {
-  display: grid;
-  grid-template-columns: minmax(84px, 0.72fr) minmax(128px, 1.28fr) minmax(100px, 0.9fr);
-  gap: 8px;
-  min-width: 0;
-}
-.period-controls > * {
-  min-width: 0;
-}
-.query-device {
-  grid-column: span 4;
-}
-.query-data {
-  grid-column: span 8;
-}
-.query-range {
-  grid-column: span 8;
-  grid-template-rows: 18px auto;
-}
-.query-limit,
-.query-sampling {
-  grid-column: span 2;
-  width: auto;
-  max-width: none;
-}
-.query-limit .ant-input-number {
-  width: 100% !important;
-}
-@media (max-width: 1040px) {
-  .report-query-controls.is-other-dataset,
-  .report-query-controls.is-standard-dataset {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .query-data,
-  .query-device,
-  .query-limit,
-  .query-range,
-  .query-sampling {
-    grid-column: span 1;
-  }
-  .query-limit .ant-input-number {
-    width: 100% !important;
-  }
-  .period-controls {
-    grid-template-columns: minmax(78px, 0.7fr) minmax(120px, 1.3fr);
-  }
-}
-@media (max-width: 560px) {
-  .report-query-controls.is-other-dataset,
-  .report-query-controls.is-standard-dataset {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.external-controls {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-  padding: 12px 0 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px dashed #dde6e9;
-  border-radius: 0;
-}
-.external-mode-row {
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-}
-.external-mode-row,
-.sql-toolbar {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  gap: 12px;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
-.sql-hint {
-  color: #8a949c;
-  font-size: 12px;
-}
-.sql-success {
-  color: #2f855a;
-  font-size: 12px;
-}
-.sql-error {
-  color: #c53030;
-  font-size: 12px;
-}
-.external-control textarea.ant-input {
-  font-family: Consolas, Monaco, monospace;
-  font-size: 12px;
-}
-.external-control-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.8fr) minmax(240px, 1.7fr);
-  gap: 12px;
-  min-width: 0;
-}
-.mappings-row,
-.values-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.values-row {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.external-control {
-  min-width: 0;
-}
-.external-control label {
-  display: block;
-  height: 18px;
-  margin-bottom: 2px;
-  overflow: hidden;
-  color: #5b6a73;
-  font-size: 12px;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.external-control .ant-select {
-  width: 100%;
-}
-.external-control .ant-select-selection--single {
-  height: 32px;
-  line-height: 30px;
-}
-.external-control .ant-select-selection--multiple {
-  height: 32px !important;
-  min-height: 32px;
-  max-height: 32px;
-  overflow: hidden;
-  padding: 1px 24px 1px 4px;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
-.external-control .ant-select-selection__rendered {
-  line-height: 30px;
-}
-.external-control .ant-select-selection--multiple .ant-select-selection__rendered {
-  height: 30px;
-  max-height: 30px;
-  margin-right: 4px;
-  margin-left: 0;
-  overflow: hidden;
-  line-height: 30px;
-  white-space: nowrap;
-}
-.external-control .ant-select-selection--multiple .ant-select-selection__rendered > ul {
-  height: 30px;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.external-control .ant-select-selection__choice {
-  max-width: 112px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.external-control .ant-select-selection__choice__content {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.external-empty {
-  color: #8a949c;
-  font-size: 12px;
-}
-@media (max-width: 760px) {
-  .external-control-row,
-  .mappings-row,
-  .values-row {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+defineExpose(state);</script>
+<style src="@/styles/components/customreportexternalcontrols.css"></style>
