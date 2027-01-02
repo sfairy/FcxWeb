@@ -2,12 +2,9 @@
 package ops
 
 import (
-	"crypto/rand"
-	"encoding/hex"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/utils/passwordutil"
 	"fcxweb/backend/internal/utils/randutil"
-	"fmt"
 )
 
 // GetCurrentAlarmList 查询当前未解除的报警列表
@@ -26,19 +23,9 @@ func RandString(count int) string {
 	return randutil.RandString(count)
 }
 
-// ScryptPw 生成 scrypt 格式口令摘要：$scrypt$N$r$p$盐(hex)$派生密钥(hex)。
-// 盐由 crypto/rand 产生（16 字节），因此同一明文每次结果不同，校验必须走 ComparePasswords。
+// ScryptPw 生成真实 scrypt v2 PHC 格式口令摘要（随机盐）。
 func ScryptPw(password string) (string, error) {
-	salt := make([]byte, 16)
-	if _, err := rand.Read(salt); err != nil {
-		return "", err
-	}
-	pwKey, err := passwordutil.ScryptRaw([]byte(password), salt, passwordutil.ScryptN, passwordutil.ScryptR, passwordutil.ScryptP, passwordutil.ScryptKeyBytes)
-	if err != nil {
-		return "", err
-	}
-	return fmt.Sprintf("%s%d%d%d$%s$%s", passwordutil.ScryptPrefix, passwordutil.ScryptN, passwordutil.ScryptR, passwordutil.ScryptP,
-		hex.EncodeToString(salt), hex.EncodeToString(pwKey)), nil
+	return passwordutil.HashPassword(password)
 }
 
 // WriteJournalModel 写入一条系统日志

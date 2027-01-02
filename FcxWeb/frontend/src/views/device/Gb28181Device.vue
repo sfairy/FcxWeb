@@ -1,7 +1,7 @@
 <template>
 
 <div class="view-gb28181-device">
-  <a-modal :footer="null" :width="isMobile?'300px':'1000px'" :title="$t('configComponent.video.ModelTitle')" on-ok="handleOk" v-drag-modal v-model:open="visible">
+  <a-modal :footer="null" :width="isMobile?'300px':'1000px'" :title="$t('configComponent.video.ModelTitle')" v-drag-modal v-model:open="visible">
     <div class="u-padding-10px">
       <template v-if="!(isMobile)">
         <div>

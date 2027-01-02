@@ -82,6 +82,8 @@ import AppIcon from "@/components/base/AppIcon.vue";
 import { useUserStore } from "@/stores/user";
 import { useProjectStore } from "@/stores/project";
 import { useSettingStore } from "@/stores/setting";
+import { useAccountStore } from "@/stores/account";
+import { usePermissionStore } from "@/stores/permission";
 import uiRoutes from "@/config/UiRoutes.json";
 import menuTitlesJson from "@/config/MenuTitles.json";
 import type { DynamicRecord, DynamicValue } from "@/types/dynamic";
@@ -99,6 +101,8 @@ const router = useRouter();
 const user = useUserStore();
 const project = useProjectStore();
 const setting = useSettingStore();
+const account = useAccountStore();
+const permission = usePermissionStore();
 const { info } = storeToRefs(user);
 const { list: projects, uuid } = storeToRefs(project);
 
@@ -143,12 +147,16 @@ function onLangMenu(info: { key: string | number }) {
 function onUserMenu(info: { key: string | number }) {
   const key = String(info.key || "");
   if (key === "logout") {
-    user.logout();
-    router.push("/login");
+    Promise.resolve(user.logout()).finally(() => {
+      account.clear();
+      project.clear();
+      permission.setMenus([]);
+      router.replace("/login");
+    });
   } else if (key === "profile") {
-    router.push("/Account").catch(() => {});
+    router.push({ path: "/Setting/Account", query: { tab: "basic" } }).catch(() => {});
   } else if (key === "password") {
-    router.push("/Setting").catch(() => {});
+    router.push({ path: "/Setting/Account", query: { tab: "security" } }).catch(() => {});
   }
 }
 </script>

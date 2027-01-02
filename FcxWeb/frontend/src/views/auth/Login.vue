@@ -14,47 +14,51 @@
             <div class="mr_box">
               <div>
                 <div>
-                  <a-skeleton :loading="skeletonLoading" active="">
-                    <img class="u-width-128px-height-128px" :src="systemLogo" alt="logo"/>
-                  </a-skeleton>
+                  <div class="login-logo">
+                    <a-skeleton :loading="skeletonLoading" active="">
+                      <a-avatar :size="88" :src="systemLogo || undefined" :style="systemLogo ? 'background-color:transparent;border-radius:0;overflow:visible;font-size:36px' : 'background-color:#13c2c2;font-size:36px'">
+                        {{ (systemName || 'F').slice(0, 1) }}
+                      </a-avatar>
+                    </a-skeleton>
+                  </div>
                 </div>
-                <h2>
-                  {{ $t('loginPage.logonBtn') }}</h2>
+                <h2 :title="systemName">
+                  {{ systemName || $t('loginPage.logonBtn') }}</h2>
                 </div>
-                <a-form ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
+                <a-form class="login-form" ref="__form_ref_form" :model="form.model"  @submit="onSubmit">
                   <a-alert class="u-margin-bottom-24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                   </a-alert>
                   <a-form-item :name="'name'" :rules="[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]">
-                    <a-input v-model:value="form.model['name']" class="form-control" autocomplete="autocomplete" size="large" >
-                      <template #prefix><AppIcon class="u-position-absolute-top-neg5px-right-neg15px-color-13c2c2-font-size-20px" name="user" >
+                    <a-input v-model:value="form.model['name']" class="login-input" autocomplete="autocomplete" size="large" >
+                      <template #prefix><AppIcon class="login-input-icon" name="user" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item class="u-margin-bottom-5px" :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]">
-                    <a-input v-model:value="form.model['password']" class="form-control" size="large" autocomplete="autocomplete" type="password" >
-                      <template #prefix><AppIcon class="u-position-absolute-top-neg5px-right-neg15px-color-13c2c2-font-size-20px" name="lock" size="large" >
+                  <a-form-item :name="'password'" :rules="[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]">
+                    <a-input v-model:value="form.model['password']" class="login-input" size="large" autocomplete="autocomplete" type="password" >
+                      <template #prefix><AppIcon class="login-input-icon" name="lock" size="large" >
                       </AppIcon></template>
                     </a-input>
                   </a-form-item>
-                  <a-form-item class="u-margin-bottom-5px" :name="'autologin'">
-                    <a-checkbox class="u-float-left" v-model:checked="form.model['autologin']" >
+                  <a-form-item class="login-auto-item" :name="'autologin'">
+                    <a-checkbox v-model:checked="form.model['autologin']" >
                       {{ $t('loginPage.AutoLogin') }}</a-checkbox>
-                    </a-form-item>
-                    <a-form-item>
-                      <a-button class="login u-width-100pct-margin-top-2px" :loading="logging" size="large" htmlType="submit" type="primary">
-                        {{ $t('loginPage.logonBtn') }}</a-button>
-                      </a-form-item>
-                      <div>
-                        <a-breadcrumb>
-                          <template :key="item.key" v-for="item in langList">
-                            <a-breadcrumb-item >
-                              <a @click="setLang(item.key)">
-                                {{ item.name }}</a>
-                              </a-breadcrumb-item>
-                            </template>
-                          </a-breadcrumb>
-                        </div>
-                      </a-form>
+                  </a-form-item>
+                  <a-form-item class="login-submit-item">
+                    <a-button class="login" :loading="logging" size="large" htmlType="submit" type="primary">
+                      {{ $t('loginPage.logonBtn') }}</a-button>
+                  </a-form-item>
+                </a-form>
+                <div class="login-lang">
+                  <a-breadcrumb>
+                    <template :key="item.key" v-for="item in langList">
+                      <a-breadcrumb-item >
+                        <a @click="setLang(item.key)">
+                          {{ item.name }}</a>
+                        </a-breadcrumb-item>
+                    </template>
+                  </a-breadcrumb>
+                </div>
                     </div>
                   </div>
                 </div>
@@ -96,13 +100,11 @@ import { mergeRecords } from "@/utils/common/collection";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as request from "@/api/services/ViewApi";
 import * as menuStorage from "@/utils/modules/MenuStorage";
-import md5 from "js-md5";
-import * as systemApi from "@/api/services/SystemApi";
+import * as LicenseApi from "@/api/services/LicenseApi";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "Login" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = md5;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
@@ -119,14 +121,15 @@ const systemName = __computed(function () {
   return __state.$store.state.setting.systemName;
 });
 const systemLogo = __computed(function () {
-  return __state.$store.state.setting.SystemLogo;
+  return String(__state.$store.state.setting.SystemLogo || "");
 });
 const systemLoginBg = __computed(function () {
-  return __state.$store.state.setting.systemLoginBg;
+  return String(__state.$store.state.setting.systemLoginBg || "/static/images/brand/login-bg.png");
 });
 const styleVar = __computed(function () {
+  const systemBg = String(__state.$store.state.setting.systemBg || "");
   return {
-    "--bgImage": "url('".concat(__state.$store.state.setting.systemBg, "')")
+    "--bgImage": systemBg ? "url('".concat(systemBg, "')") : "linear-gradient(135deg, #e6f7ff 0%, #f0f2f5 100%)"
   };
 });
 function setLang(...args: DynamicValue[]) {return __vuex.dispatch("setting/setLang", ...args);}
@@ -143,23 +146,44 @@ function autoLogin(itemValue, fieldValue) {
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function onSubmit(event) {
-  var componentInstance = __state;
+async function validateLoginForm(): Promise<DynamicValue | null> {
+  try {
+    return await form.validateFields();
+  } catch (err) {
+    const errorFields = err && Array.isArray(err.errorFields) ? err.errorFields : [];
+    if (errorFields.length) return null;
+    // ant-design-vue 4 并发校验会以 outOfDate 拒绝（errorFields 为空），此时 values 仍然有效。
+    if (err && err.values && typeof err.values === "object") return err.values;
+    return form.getFieldsValue();
+  }
+}
+async function onSubmit(event) {
   event.preventDefault();
-  __state.form.validateFields(function (entryValue?: DynamicValue) {
-    if (!entryValue) {
-      componentInstance.logging = true;
-      var fieldValue = componentInstance,
-        getFieldValueValue = componentInstance.form.getFieldValue("name"),
-        resolvedValue = computedValue(componentInstance.form.getFieldValue("password")),
-        getFieldValueValue2 = componentInstance.form.getFieldValue("autologin");
-      getFieldValueValue2 && (localStorage.setItem("autologin", getFieldValueValue2), localStorage.setItem("User", getFieldValueValue), localStorage.setItem("Password", resolvedValue));
-      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance.afterLogin).catch(function () {
-        fieldValue.logging = false;
-        __message.error(fieldValue.$t("loginPage.serverError"), 3);
-      });
-    }
-  });
+  if (logging.value) return;
+  const componentInstance = __state;
+  const values = await validateLoginForm();
+  if (!values) return;
+  const getFieldValueValue = values.name !== undefined ? values.name : componentInstance.form.getFieldValue("name");
+  const resolvedValue = String(
+    (values.password !== undefined ? values.password : componentInstance.form.getFieldValue("password")) || ""
+  );
+  componentInstance.logging = true;
+  try {
+    const response = await userAuthApi.login(getFieldValueValue, resolvedValue);
+    componentInstance.afterLogin(response);
+  } catch {
+    componentInstance.logging = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+  }
+}
+function resolvePostLoginRedirect(): string {
+  const raw = __route.query ? __route.query.redirect : "";
+  const target = Array.isArray(raw) ? raw[0] : raw;
+  const text = String(target || "").trim();
+  if (!text || !text.startsWith("/") || text.startsWith("//")) return "";
+  const path = text.split("?")[0];
+  if (path === "/login" || path === "/license" || path === "/auth") return "";
+  return text;
 }
 function hasBackendMenu(optionValue) {
   if (!Array.isArray(optionValue)) return false;
@@ -198,46 +222,55 @@ function afterLogin(response) {
   __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
-    var dataValue2 = dataValue.data,
-      userValue = dataValue2.user,
-      rolesValue = dataValue2.roles,
-      permissionsValue = dataValue2.permissions,
-      endpointMap = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
-      hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
-    if (__state.setUser(userValue), __state.setRoles(rolesValue), __state.setPermissions(permissionsValue || []), __state.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
-      token: dataValue.data.token,
-      expireAt: dataValue.data.expireAt
-    }), "Admin" === endpointMap) return request.clearAuthTokens(request.authModes.AUTH1), __state.$router.push("/project"), void __message.success(__state.$t("loginPage.logonSuccess"), 3);
-    "Admin" !== endpointMap && userValue.ProjectUUID && request.setAuthToken({
-      token: userValue.ProjectUUID
-    }, request.authModes.AUTH1);
-    hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? __state.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == endpointMap ? __state.$router.push("/dashboard") : __state.$router.push("/project");
+    var dataValue2 = dataValue.data || {};
+    var userValue: DynamicValue = dataValue2.user || {};
+    var permissionsValue: DynamicValue = dataValue2.permissions || [];
+    var menuValue: DynamicValue = dataValue2.Menu || dataValue2.menu || userValue.Menu || [];
+    __state.setUser(userValue);
+    __state.setRoles([userValue.role || userValue.Role || (userValue.admin ? "Admin" : "User")]);
+    __state.setPermissions(permissionsValue || []);
+    __state.setRoutesConfig(menuValue);
+    menuStorage.saveMenuStorage(menuValue);
+    request.markSessionActive(true);
+    request.clearAuthTokens(request.authModes.AUTH1);
+    if (userValue.ProjectUUID) request.setAuthToken({ token: userValue.ProjectUUID }, request.authModes.AUTH1);
+    if (userValue.mustChangePassword || userValue.must_change_password || dataValue2.mustChangePassword) {
+      __message.warning("管理员已重置密码，请先修改密码", 3);
+      __state.$router.push({ path: "/Setting/Account", query: { tab: "security" } });
+      return;
+    }
+    var hasBackendMenuValue: DynamicValue = __state.hasBackendMenu(menuValue);
+    const redirectTarget = resolvePostLoginRedirect();
+    if (redirectTarget) __state.$router.push(redirectTarget);
+    else if (userValue.admin) __state.$router.push("/project");
+    else if (hasBackendMenuValue) __state.$router.push(__state.getFirstMenuPath(menuValue));
+    else if (userValue.ProjectUUID) __state.$router.push("/UserDisplayList/" + userValue.Uuid);
+    else __state.$router.push("/project");
     __message.success(__state.$t("loginPage.logonSuccess"), 3);
-  } else __message.error(__state.$t("loginPage.logonFailed"), 3);
+  } else {
+    __message.error(__state.$t("loginPage.logonFailed"), 3);
+  }
 }
 function GetSystemCas() {
   var componentInstance = __state;
-  systemApi.getSystemParams().then(function (response) {
-    var params: DynamicValue = response && response.data && response.data.list ? response.data.list : {};
+  // 登录页需在未登录状态下加载 OEM 品牌配置：使用公开只读的 /GetAuthLicenseInfo（GET）。
+  // 原 /GetSystemParams 为 POST 且未授权/未登录时会被鉴权拦截，且 GET 空请求会命中旧版固定模板不含 OEM 字段。
+  LicenseApi.getAuthLicenseInfo().then(function (response) {
+    var info: DynamicValue = response && response.data && response.data.list ? response.data.list : {};
     var settingStore: DynamicValue = componentInstance.$store.state.setting;
-    if (params.ProtectedID) settingStore.ProtectedID = String(params.ProtectedID);
-    if (params.IsOEM !== undefined) settingStore.IsOEM = Boolean(params.IsOEM);
-    if (params.IsLicense !== undefined) settingStore.IsLicense = Boolean(params.IsLicense);
-    if (params.systemName) settingStore.systemName = String(params.systemName);
-    if (params.SystemLogo) settingStore.SystemLogo = String(params.SystemLogo);
-    if (params.systemLoginBg) settingStore.systemLoginBg = String(params.systemLoginBg);
-    if (params.systemBg) settingStore.systemBg = String(params.systemBg);
-    if (params.copyright) settingStore.copyright = String(params.copyright);
-    if (request.hasAuthToken() && null != response.data.list.UserData) {
-      var userDataValue = response.data.list.UserData,
-        userValue = userDataValue.user,
-        rolesValue = userDataValue.roles,
-        permissionsValue = userDataValue.permissions;
-      if (componentInstance.setUser(userValue), componentInstance.setRoles(rolesValue), componentInstance.setPermissions(permissionsValue || []), componentInstance.setRoutesConfig(userValue.Menu), menuStorage.saveMenuStorage(userValue.Menu), "Admin" == rolesValue[0].id) return request.clearAuthTokens(request.authModes.AUTH1), void componentInstance.$router.push("/project");
-      "Admin" != rolesValue[0].id && userValue.ProjectUUID && request.setAuthToken({
-        token: userValue.ProjectUUID
-      }, request.authModes.AUTH1);
-    }
+    if (info.ProtectedID) settingStore.ProtectedID = String(info.ProtectedID);
+    if (info.IsOEM !== undefined) settingStore.IsOEM = Boolean(info.IsOEM);
+    if (info.IsLicense !== undefined) settingStore.IsLicense = Boolean(info.IsLicense);
+    const systemNameValue = info.SystemName || info.systemName;
+    if (systemNameValue) settingStore.systemName = String(systemNameValue);
+    if (info.SystemLogo) settingStore.SystemLogo = String(info.SystemLogo);
+    const systemLoginBgValue = info.SystemLoginBg || info.systemLoginBg;
+    if (systemLoginBgValue) settingStore.systemLoginBg = String(systemLoginBgValue);
+    const systemBgValue = info.SystemBg || info.systemBg;
+    if (systemBgValue) settingStore.systemBg = String(systemBgValue);
+    if (info.copyright) settingStore.copyright = String(info.copyright);
+    if (info.SystemCompany) settingStore.SystemCompany = String(info.SystemCompany);
+    if (info.SystemUrl) settingStore.SystemUrl = String(info.SystemUrl);
   }).catch(function (rowValue?: DynamicValue) {});
 }
 const __state: Record<string, DynamicValue> = { get $route() { return __route; }, get $router() { return __router; }, get $store() { return __vuex.store; }, get $refs() { return __refs; }, get $t() { return __t; }, get $te() { return __te; }, get $tc() { return __t; }, get $i18n() { return __i18nProxy; }, get $EventBus() { return __eventBus; }, get $emit() { return __emitDecl; }, get $form() { return { createForm: () => __createLegacyForm() }; }, 
@@ -277,10 +310,7 @@ __onMounted(function () {
 (() => {
   __state.isMobile && __state.$router.push("/loginPhone");
   __state.GetSystemCas();
-  var cachedValue = localStorage.getItem("autologin"),
-    cachedValue2 = localStorage.getItem("User"),
-    cachedValue3 = localStorage.getItem("Password");
-  cachedValue && cachedValue2 && cachedValue3 && __state.autoLogin(cachedValue2, cachedValue3);
+  // 严格安全模式：不再从本地存储读取或自动提交任何缓存的账号与密码。
 })();
 defineExpose(__state);</script>
 <style src="@/styles/views/auth/Login.css"></style>

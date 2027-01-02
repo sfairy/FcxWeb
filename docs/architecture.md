@@ -7,19 +7,19 @@ flowchart LR
   subgraph Repo[FcxWeb Monorepo]
     subgraph Main[FcxWeb 主项目]
       FE["FcxWeb/frontend<br/>Vue 3 + Vite 8"] -->|HTTP| BE["FcxWeb/backend<br/>Go 1.27.5 + Beego v2"]
-      BE --> Gate["license 门禁中间件"]
+      BE --> Gate["license 门禁 / 统一鉴权过滤器"]
       Gate --> Lic["内部 license 状态管理"]
-      Lic --> Shared["packages/license<br/>SM4-CBC / AES-ECB / 机器码"]
-      BE --> Data["data/<br/>SQLite · auth/active.dat · auth/license.lic"]
+      Lic --> Shared["packages/license<br/>Ed25519 签名信封 / SM4-CBC / AES-ECB / 机器码"]
+      BE --> Data["data/<br/>SQLite · sessions · audits · auth/active.dat"]
       BE --> Static["frontend 构建产物<br/>views/static/assets + integrity"]
     end
     subgraph Store[FcxWeb-Store 授权商店]
       SFE["FcxWeb-Store/frontend<br/>Vue 3 + Ant Design Vue 4"] -->|HTTP| SBE["FcxWeb-Store/backend<br/>Go + Beego v2 + GORM/SQLite"]
-      SBE --> SDB["SQLite<br/>users · system_auth_codes · company_licenses"]
+      SBE --> SDB["SQLite<br/>users · user_sessions · audit_logs · store_settings · system_auth_codes · company_licenses"]
       SBE --> Shared
     end
   end
-  FE -->|"登录/授权码/OEM"| SBE
+  FE -->|"用户后台 /store/v1/* 与管理员后台 /store-admin/v1/*"| SBE
   BE -->|"GET /static/company/license.lic<br/>FCXWEB_LICENSE_SERVER_URL"| SBE
 ```
 
@@ -50,7 +50,7 @@ flowchart LR
 
 - `src/api/client.ts` 是唯一 axios 实例出口。
 - `src/api/services/LicenseApi.ts` 封装授权接口与类型：
-  - `AUTH_STORE_URL`：默认 `http://auth.ismctl.cn:5566`，可由 `VITE_STORE_URL` 覆盖；
+  - `AUTH_STORE_URL`：读取 `VITE_STORE_URL`，默认空字符串（不内置第三方明文地址，未配置时隐藏外部商店入口）；
   - `getPhysicalIDCheck`、`getAuthLicenseInfo`、`writePhysicalID`、`uploadAuthFile`。
 - 授权相关页面：
   - `views/auth/LoginPage.vue`（`/license`）：挂载时展示真实机器码，支持提交授权码激活、上传 `.lic` 与跳转 FcxWeb-Store 获取授权码；
@@ -64,11 +64,13 @@ flowchart LR
 - `cmd/fcxwebserver/main.go` → `internal/app.Main()`：配置检查/热加载、授权状态初始化、可选 OEM 在线同步、ORM 与 Beego 装配、后台任务/媒体服务、debugServer（`:6060`）与主 HTTP 服务（`:8081`）。
 - `internal/app`：生命周期、静态目录解析、SPA 兜底。
 - `internal/routers`：
-  - 545 条业务路由（`routes_table.go`）与命名空间注册；
+  - 546 条业务路由（`routes_table.go`）与命名空间注册；
   - `license_gate.go` 授权门禁过滤器；
-  - 授权白名单 `/GetPhysicalIDCheck`、`/WitePhysicalID`、`/GetAuthLicenseInfo`、`/AuthUpload`、`/checkLicense`、`/saveLicense`、`/login` 等。
+  - 授权白名单 `/GetPhysicalIDCheck`、`/WritePhysicalID`、`/GetAuthLicenseInfo`、`/AuthUpload`、`/checkLicense`、`/saveLicense`、`/login` 等；旧拼写 `/WitePhysicalID` 返回 410；
+  - `api_permission.go` 统一公开/登录/管理员策略 + 精确路由操作映射 + 项目隔离 + 敏感表屏蔽 + 设备证书绑定，未知路由/动作默认拒绝；
+  - `middleware/jwt.go` HS256 JWT + `user_sessions` 服务端会话校验 + HttpOnly Cookie + XSRF/Origin；启动 `ValidateSigningKey()` 校验强 `JWT_KEY`。
 - `internal/controllers`：HTTP 适配；`dispatch/handlers/license.go` 承载授权动作，`auth_license.go` 承载 `/checkLicense`、`/saveLicense`。
-- `internal/license`：`manager.go` 加载并缓存 `data/auth/active.dat` 与 `data/auth/license.lic`，实现 `State()` / `Refresh()` / 在线 OEM 同步；核心编解码与状态计算统一委托 `packages/license`。
+- `internal/license`：`manager.go` 加载并缓存 `data/auth/active.dat` 与 `static/company/license.lic`，实现 `State()` / `Refresh()` / 在线 OEM 同步；核心编解码与状态计算统一委托 `packages/license`。
 - `internal/service`、`internal/repository`、`internal/models`：业务编排与数据访问分层。
 - `internal/protocol`、`internal/task`、`internal/reporting`、`internal/native`、`internal/security` 等保持原有业务能力。
 
@@ -90,38 +92,39 @@ FcxWeb-Store/backend/
     ├── app/            # 启动装配与路由注册
     ├── config/         # 环境变量配置（STORE_*）
     ├── controllers/    # 登录/注册/授权码/OEM/页面与健康检查
-    ├── middleware/     # JWT 签发解析与 token 提取
-    ├── models/         # User / SystemAuthCode / CompanyLicense
-    ├── repository/     # SQLite + GORM 访问层
-    └── service/        # 业务逻辑与种子初始化
+    ├── middleware/     # HttpOnly Cookie 会话、requireUser/requireAdmin、CSRF/Origin 防护
+    ├── models/         # User / UserSession / AuditLog / StoreSetting / SystemAuthCode / CompanyLicense
+    ├── repository/     # SQLite + GORM 访问层与自动迁移
+    └── service/        # 业务逻辑、Ed25519 签名、多租户隔离与审计
 ```
 
-- 数据表：`users`（含 `CodeCount`、`LicenseCount`）、`system_auth_codes`、`company_licenses`。
-- 首启空库种子管理员 `sfairy / fcx6041246`，默认欢迎码 `fcxweb`，并生成默认 OEM 配置。
-- 生成授权码复用 `packages/license.EncryptActiveCode`，与主项目协议完全一致。
-- 提供全部演示站兼容接口 + 健康检查 `/healthz` + SPA 静态托管。
+- 数据表：`users`（含 `is_admin`、`is_active`、`must_change_password`、`failed_login_count`、`locked_until`）、`user_sessions`、`audit_logs`、`store_settings`、`system_auth_codes`、`company_licenses`（`user_uuid` 唯一）。
+- 新库无默认管理员/欢迎码；首次部署通过 `/setup` + `STORE_SETUP_TOKEN` 创建首个管理员，注册默认关闭并由管理员后台设置。
+- 接口分为用户后台 `/store/v1/*` 与管理员后台 `/store-admin/v1/*`（`requireAdmin` 要求 `is_admin` 且 `is_admin_session`）；旧扁平接口返回 410 Gone；`license.lic` 固定存放在 `static/company/license.lic` 并通过 `/static/company/license.lic` 提供下载。
+- 授权码使用 `packages/license.EncryptActiveCode`（SM4-CBC Hex，不签名），`license.lic` 使用 `EncryptOEMLicense`（AES-128-ECB，不签名），与主项目读取协议一致；主项目兼容读取历史 `FCXLSIG1.*` 签名信封。
+- 提供健康检查 `/healthz`、`/setup` 初始化与 SPA 静态托管。
 
 ### 前端
 
 ```text
 FcxWeb-Store/frontend/src/
-├── api/{client.ts,store.ts,types.ts}
-├── components/StoreLayout.vue
-├── router/index.ts        # /login /register /AuthCode /Profile + token 守卫
-├── stores/auth.ts
-├── utils/{storage.ts,clipboard.ts}
-├── views/{Login,Register,AuthCode,Profile}.vue
+├── api/{client.ts,store.ts,admin.ts,types.ts}
+├── modules/
+│   ├── storefront/        # 用户后台：/user/authentication/:mode、/user/dashboard/index、/user/oem、/user/profile
+│   ├── admin/             # 管理员后台：/admin/:page?/:tab?（概览/账号/授权码/OEM/审计/设置）
+│   └── setup/             # 首次初始化 /setup
 └── styles/main.css
 ```
 
 ## 共享授权协议包（`packages/license`）
 
-- `active.go`：`ActiveLicense`、SM4-CBC Hex 授权码编解码、时间解析。
+- `signing.go`：Ed25519 签名信封 `FCXLSIG1.<kind>.<key_id>.<payload_b64>.<sig_b64>`、密钥 ID、PEM 私钥/公钥加载与验签。
+- `active.go`：`ActiveLicense`、授权码编解码（`EncryptActiveCode` / `DecryptActiveBytesLegacy` / 兼容读取 `DecryptActiveCodeCompat`）、历史签名信封函数与时间解析。
 - `crypto.go`：PKCS#7、SM4-CBC、AES-128-ECB、MD5Upper/ShortMachineCode。
 - `machine.go`：稳定机器标识读取/持久化与机器码派生。
-- `oem.go`：`OEMLicense` JSON 字段与 AES-128-ECB Base64 编解码/校验。
+- `oem.go`：`OEMLicense` JSON 字段、AES-ECB 编解码（`EncryptOEMLicense` / `DecryptOEMLicenseBytesLegacy`）、兼容读取（`DecryptOEMLicenseBytesCompat`，同时支持无签名与签名信封）与校验。
 - `state.go`：`State` 结构、`Evaluate` 语义与剩余时间计算。
-- `license_test.go`：真实样本、往返、状态分支、OEM 往返与机器码确定性测试。
+- `license_test.go`：授权码/OEM 兼容读取（无签名与历史签名信封、篡改拒绝）、密钥持久化、状态分支与机器码确定性测试。
 
 ## 构建、静态托管与完整性校验
 
@@ -144,7 +147,7 @@ FcxWeb-Store/frontend/src/
   - `app`：Debian bookworm-slim 运行镜像，装配后端 + 前端，暴露 8081/6060/8083，卷 `/app/data`，健康检查 `127.0.0.1:6060/debug/healthz`；
   - `store`：运行镜像装配商店后端 + 前端，暴露 5566，卷 `/data`，健康检查 `/healthz`。
 - `docker-compose.yml`：`fcxweb-store` + `fcxweb`（固定 hostname、只读宿主 machine-id/DMI、固定子网、资源与日志上限、健康检查）。
-- `docker-compose.app.yml`：客户机仅 `fcxweb`，默认商店地址 `http://auth.ismctl.cn:5566`，可覆盖。
+- `docker-compose.app.yml`：客户机仅 `fcxweb`，商店地址由 `FCXWEB_STORE_URL` / `FCXWEB_LICENSE_SERVER_URL` 显式配置（无第三方默认地址），并需提供强 `JWT_KEY` 与 `FCXWEB_DEBUG_TOKEN`。
 
 ## 对齐后的前端/后端约定
 

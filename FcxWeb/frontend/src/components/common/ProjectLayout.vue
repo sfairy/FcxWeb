@@ -30,7 +30,7 @@ import { createIterator } from "@/utils/common/collection";
 import { mergeRecords } from "@/utils/common/collection";
 import * as i18nMessageUtils from "@/utils/modules/I18nMessageUtils";
 import ProjectHeader from "./ProjectHeader.vue";
-import * as pageFooter from "@/utils/modules/PageFooter";
+import PageFooter from "@/utils/modules/PageFooter";
 import i18nModule from "@/locales";
 import type { DynamicValue } from "@/types/dynamic";
 import { getLocale as __getLocale } from "@/locales";

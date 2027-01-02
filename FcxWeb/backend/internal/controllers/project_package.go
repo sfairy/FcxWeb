@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/models"
+	"fcxweb/backend/internal/utils/passwordutil"
 )
 
 // projectPackageRow 项目包中单表数据行
@@ -215,8 +216,14 @@ func importProjectPackageGlobalUsers(queryRows []map[string]interface{}, warning
 			addProjectPackageWarning(warnings, "全局用户 %s 已存在，跳过", username)
 			continue
 		}
+		rawPassword := fmt.Sprint(usersRow["password"])
+		hash, err := passwordutil.HashPassword(rawPassword)
+		if err != nil {
+			addProjectPackageWarning(warnings, "用户 %s 口令不符合策略，已跳过", username)
+			continue
+		}
 		user := models.User{
-			Username: username, Password: fmt.Sprint(usersRow["password"]),
+			Username: username, Password: hash, CredentialVersion: 2,
 			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: service.RandString(16),
 		}
 		if err := service.CreateUser(&user); err != nil {
@@ -241,8 +248,14 @@ func importProjectPackageProjectUsers(projectUuid string, queryRows []map[string
 			addProjectPackageWarning(warnings, "项目用户 %s 已存在，跳过", username)
 			continue
 		}
+		rawPassword := fmt.Sprint(usersRow["password"])
+		hash, err := passwordutil.HashPassword(rawPassword)
+		if err != nil {
+			// 强制重置为随机不可猜测凭据，避免导入明文/弱口令。
+			hash, _ = passwordutil.HashPassword(service.RandString(24) + "A1")
+		}
 		projectUser := models.ProjectUser{
-			Username: username, Password: fmt.Sprint(usersRow["password"]),
+			Username: username, Password: hash,
 			Name: fmt.Sprint(usersRow["name"]), Role: "user", Uuid: service.RandString(16),
 			ProjectUuid: projectUuid,
 		}

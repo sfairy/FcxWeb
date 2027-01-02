@@ -56,8 +56,13 @@ func LookupParam(mapping map[string]interface{}, lookupKey string) (interface{},
 
 // SanitizeUser 去掉用户记录中的口令字段
 func SanitizeUser(databaseRow map[string]interface{}) map[string]interface{} {
-	delete(databaseRow, "password")
-	delete(databaseRow, "Password")
+	for key := range databaseRow {
+		lower := strings.ToLower(key)
+		switch lower {
+		case "password", "token_hash", "access_token", "device_cert_fingerprint", "device_cert_serial", "device_cert_expires_at", "secret", "auth_secret_key":
+			delete(databaseRow, key)
+		}
+	}
 	return databaseRow
 }
 

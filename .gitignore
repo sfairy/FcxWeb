@@ -21,6 +21,11 @@ FcxWeb-Store/frontend/.vite/
 # 后端运行期产物
 FcxWeb/backend/logs/
 FcxWeb/backend/data/sessionon/
+# 授权运行期文件：由授权码激活/同步自动生成，不入库
+FcxWeb/backend/data/auth/active.dat
+FcxWeb/backend/data/auth/machine-id
+# 开发期前端静态目录中的 OEM 授权文件（由后端保存/同步后自动生成）
+FcxWeb/frontend/public/static/company/license.lic
 FcxWeb/backend/data/db/fcxweb.db
 FcxWeb/backend/data/historyData.db
 /FcxWeb/backend/vendorBin/*

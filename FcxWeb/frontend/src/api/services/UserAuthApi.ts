@@ -50,6 +50,10 @@ function userUnlock(payloadData?: DynamicValue) {
   return request.request(ROUTES.USERUNLOCK, request.httpMethods.POST, payloadData);
 }
 export { userUnlock };
+function adminResetPassword(payloadData?: DynamicValue) {
+  return request.request(ROUTES.ADMINRESETPASSWORD, request.httpMethods.POST, payloadData);
+}
+export { adminResetPassword };
 function login(Username?: DynamicValue, password?: DynamicValue, appid?: DynamicValue) {
   return request.request(ROUTES.LOGIN, request.httpMethods.POST, {
     Username,
@@ -58,16 +62,12 @@ function login(Username?: DynamicValue, password?: DynamicValue, appid?: Dynamic
   });
 }
 export { login };
-function logout() {
-  localStorage.removeItem("admin.routes");
-  localStorage.removeItem("admin.permissions");
-  localStorage.removeItem("admin.roles");
-  localStorage.removeItem("admin.user");
-  localStorage.removeItem("phoneUser");
-  localStorage.removeItem("phonePassword");
-  localStorage.removeItem("autologin");
-  localStorage.removeItem("User");
-  localStorage.removeItem("Password");
+async function logout() {
+  try {
+    await request.request("/logout", request.httpMethods.POST);
+  } catch {
+    // 即使网络异常也清理本地运行期会话
+  }
   request.clearAuthTokens();
 }
 export { logout };
@@ -85,5 +85,6 @@ export default {
   getAccessTokenList,
   createAccessToken,
   delAccessToken,
-  userUnlock
+  userUnlock,
+  adminResetPassword
 };

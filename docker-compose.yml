@@ -28,13 +28,15 @@ services:
       STORE_HOST: 0.0.0.0
       STORE_PORT: "5566"
       STORE_FRONTEND_DIR: /app/dist
-      # 首启种子管理员与欢迎码（生产请通过环境变量覆盖默认密码/欢迎码）。
-      STORE_ADMIN_USERNAME: ${STORE_ADMIN_USERNAME:-sfairy}
-      STORE_ADMIN_PASSWORD: ${STORE_ADMIN_PASSWORD:-fcx6041246}
-      STORE_ADMIN_EMAIL: ${STORE_ADMIN_EMAIL:-sfairy@fcxweb.local}
-      STORE_WELCOME_CODE: ${STORE_WELCOME_CODE:-fcxweb}
-      STORE_JWT_SECRET: ${STORE_JWT_SECRET:-fcxweb-store-jwt-secret-change-in-production}
-      STORE_TOKEN_TTL_HOURS: ${STORE_TOKEN_TTL_HOURS:-168}
+      # 首次部署无默认管理员：通过 /setup 创建首个管理员；未设置 STORE_SETUP_TOKEN 时启动日志打印一次性随机令牌。
+      STORE_SETUP_TOKEN: ${STORE_SETUP_TOKEN:-}
+      STORE_ADMIN_USERNAME: ${STORE_ADMIN_USERNAME:-}
+      STORE_COOKIE_SECURE: ${STORE_COOKIE_SECURE:-auto}
+      STORE_SESSION_TTL_HOURS: ${STORE_SESSION_TTL_HOURS:-168}
+      STORE_ALLOWED_ORIGINS: ${STORE_ALLOWED_ORIGINS:-}
+      # 可选：生产环境注入独立 Ed25519 签名私钥（PEM 文本或文件路径），留空使用与主项目内嵌公钥配对的默认密钥。
+      FCXWEB_LICENSE_PRIVATE_KEY: ${FCXWEB_LICENSE_PRIVATE_KEY:-}
+      FCXWEB_LICENSE_KEY_PATH: ${FCXWEB_LICENSE_KEY_PATH:-}
     volumes:
       - fcxweb-store-data:/data
     networks:
@@ -88,8 +90,12 @@ services:
       FCXWEB_STORE_URL: ${FCXWEB_STORE_URL:-http://127.0.0.1:5566}
       # 机器码覆盖项：留空则由下方 /host 挂载（/host/etc/machine-id 等）派生。
       FCXWEB_MACHINE_ID: ${FCXWEB_MACHINE_ID:-}
+      # 必须显式设置强随机 JWT 签名密钥（至少 16 位，不得使用仓库默认值）。
+      JWT_KEY: ${JWT_KEY:?请设置 JWT_KEY（至少 16 位随机字符串）}
+      # 可选调试令牌；未设置时 /debug/license 关闭（仅本机 127.0.0.1:6060 可访问健康检查）。
+      FCXWEB_DEBUG_TOKEN: ${FCXWEB_DEBUG_TOKEN:-}
     volumes:
-      # SQLite、会话、证书、模板、备份与授权文件（active.dat/license.lic）
+      # SQLite、会话、证书、模板、备份与授权码文件（active.dat）
       - fcxweb-data:/app/data
       # 宿主机器身份只读挂载，保证容器重建后机器码不变。
       # macOS / Docker Desktop 无 /etc/machine-id 时可设置 FCXWEB_MACHINE_ID 固定身份。
@@ -127,4 +133,4 @@ networks:
 
 volumes:
   fcxweb-store-data:   # 商店：SQLite 库、用户、授权码与 OEM license 配置
-  fcxweb-data:         # 主应用数据（SQLite、授权文件 active.dat/license.lic 等）
+  fcxweb-data:         # 主应用数据（SQLite、授权码文件 active.dat 等）

@@ -561,7 +561,7 @@ export function useSystemSystemParamsLogic(__emitDecl?: Value) {
     cert: "conf/192.168.199.120.crt",
     key: "conf/192.168.199.120.key",
     username: "fcxwebopcua",
-    password: "fcxweb123456"
+    password: ""
   };
   wrapperCol.value = {
     span: 10

@@ -74,9 +74,27 @@ export function createPiniaCompat() {
           get(_t?: DynamicValue, k?: DynamicValue) {
             if (typeof k !== "string") return undefined;
             return resolveStateValue(rawNs as StoreKey, k);
+          },
+          // 兼容旧代码直接给 $store.state.<ns>.<field> 赋值的写法：转发到真实的 Pinia store，
+          // 否则默认严格模式下的 set 会落到临时 target 上被静默丢弃。
+          set(_t?: DynamicValue, k?: DynamicValue, v?: DynamicValue) {
+            if (typeof k !== "string") return false;
+            const store: DynamicValue = getStore(rawNs as StoreKey);
+            if (!store) return false;
+            store[k] = v;
+            return true;
           }
         }
       );
+    },
+    set(_target?: DynamicValue, prop?: DynamicValue, value?: DynamicValue) {
+      if (typeof prop !== "string") return false;
+      const [rawNs, key] = prop.includes("/") ? prop.split("/") : [prop, undefined];
+      if (!key) return false;
+      const store: DynamicValue = getStore(rawNs as StoreKey);
+      if (!store) return false;
+      store[key] = value;
+      return true;
     },
     ownKeys() {
       return ["setting", "user", "account", "project", "permission"];

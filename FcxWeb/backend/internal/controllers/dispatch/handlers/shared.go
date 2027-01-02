@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -13,6 +14,7 @@ import (
 	"time"
 
 	dispatch "fcxweb/backend/internal/controllers/dispatch"
+	"fcxweb/backend/internal/middleware"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
 	"fcxweb/backend/internal/service"
@@ -25,6 +27,64 @@ func tableColumns(db *service.DispatchDB, table string) map[string]string {
 		return map[string]string{}
 	}
 	return service.TableColumns(table)
+}
+
+var protectedGenericTables = map[string]bool{
+	"user": true, "project_user": true, "roles_list": true,
+	"user_api_access_token": true, "user_sessions": true, "auth_audit_logs": true,
+	"sqlite_sequence": true, "system_params": true, "system_config": true,
+}
+
+// isProtectedTable 认证/敏感表禁止通过通用 CRUD 直接读写。
+func isProtectedTable(table string) bool {
+	return protectedGenericTables[strings.ToLower(strings.TrimSpace(table))]
+}
+
+func rejectProtectedTable(currentActionRequest *dispatch.Request, table string) bool {
+	if isProtectedTable(table) {
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "msg": "该数据表禁止通过通用接口访问"})
+		return true
+	}
+	return false
+}
+
+// currentClaims 返回鉴权声明（请求上下文已由统一过滤器挂载）。
+func currentClaims(currentActionRequest *dispatch.Request) *middleware.MyClaims {
+	return currentActionRequest.Claims()
+}
+
+// canAccessProjectRow 非管理员必须携带当前项目且记录属于当前项目；管理员跨项目放行。
+func canAccessProjectRow(currentActionRequest *dispatch.Request, row map[string]interface{}, table string) bool {
+	cl := currentClaims(currentActionRequest)
+	if cl == nil {
+		return false
+	}
+	if cl.Admin {
+		return true
+	}
+	cols := tableColumns(currentActionRequest.DB(), table)
+	if _, has := cols["project_uuid"]; !has {
+		return true
+	}
+	req := strings.TrimSpace(currentActionRequest.ProjectUUID())
+	if req == "" {
+		return false
+	}
+	if cl.ProjectUUID != "" && cl.ProjectUUID != req {
+		return false
+	}
+	rowProject := fmt.Sprint(row["project_uuid"])
+	return rowProject == req
+}
+
+func sanitizeOutputRow(row map[string]interface{}) map[string]interface{} {
+	for k := range row {
+		switch strings.ToLower(k) {
+		case "password", "token_hash", "access_token", "device_cert_fingerprint", "device_cert_serial", "device_cert_expires_at", "secret", "auth_secret_key":
+			delete(row, k)
+		}
+	}
+	return row
 }
 
 func hasColumn(db *service.DispatchDB, table, col string) bool {
@@ -41,6 +101,9 @@ func boolOf(rawFieldValue interface{}, _ bool) bool {
 
 // listTable 通用分页列表：自动处理 project_uuid、搜索、排序与软删除。
 func listTable(currentActionRequest *dispatch.Request, table string, extra map[string]interface{}) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	db := currentActionRequest.DB()
 	if db == nil {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
@@ -56,8 +119,16 @@ func listTable(currentActionRequest *dispatch.Request, table string, extra map[s
 		tableValue = tableValue.Filter("deleted_at IS NULL")
 	}
 	if _, ok := cols["project_uuid"]; ok {
-		if currentTableValue := currentActionRequest.ProjectUUID(); currentTableValue != "" {
-			tableValue = tableValue.Filter("project_uuid = ?", currentTableValue)
+		cl := currentClaims(currentActionRequest)
+		reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+		if cl != nil && !cl.Admin {
+			if reqProject == "" || (cl.ProjectUUID != "" && cl.ProjectUUID != reqProject) {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "msg": "缺少有效项目上下文"})
+				return
+			}
+			tableValue = tableValue.Filter("project_uuid = ?", reqProject)
+		} else if reqProject != "" {
+			tableValue = tableValue.Filter("project_uuid = ?", reqProject)
 		}
 	}
 	for tableKey, previousTableValue := range extra {
@@ -106,6 +177,9 @@ func listTable(currentActionRequest *dispatch.Request, table string, extra map[s
 		dispatch.RespondErr(currentActionRequest.Controller, "查询失败: "+err.Error())
 		return
 	}
+	for i := range tableRows {
+		tableRows[i] = sanitizeOutputRow(tableRows[i])
+	}
 	dispatch.RespondJSON(currentActionRequest.Controller, 200, map[string]interface{}{
 		"code": 1000, "msg": "ok", "total": total,
 		"data": map[string]interface{}{
@@ -143,10 +217,12 @@ func sanitizeRow(currentActionRequest *dispatch.Request, table string, raw map[s
 			}
 		}
 		if actual, ok := cols["project_uuid"]; ok {
-			if previousText, _ := out[actual].(string); strings.TrimSpace(previousText) == "" {
-				if currentSanitizeValue := currentActionRequest.ProjectUUID(); currentSanitizeValue != "" {
-					out[actual] = currentSanitizeValue
-				}
+			cl := currentClaims(currentActionRequest)
+			reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+			if cl != nil && !cl.Admin {
+				out[actual] = reqProject
+			} else if previousText, _ := out[actual].(string); strings.TrimSpace(previousText) == "" && reqProject != "" {
+				out[actual] = reqProject
 			}
 		}
 		if actual, ok := cols["owner_uuid"]; ok {
@@ -188,6 +264,14 @@ func queryRow(currentActionRequest *dispatch.Request, table string) (*dispatch.R
 	if _, ok := cols["deleted_at"]; ok {
 		queryBuilder = queryBuilder.Filter("deleted_at IS NULL")
 	}
+	cl := currentClaims(currentActionRequest)
+	if _, hasProject := cols["project_uuid"]; hasProject && cl != nil && !cl.Admin {
+		reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+		if reqProject == "" || (cl.ProjectUUID != "" && cl.ProjectUUID != reqProject) {
+			return currentActionRequest, nil, false
+		}
+		queryBuilder = queryBuilder.Filter("project_uuid = ?", reqProject)
+	}
 	databaseRow := map[string]interface{}{}
 	switch {
 	case cols["uuid"] != "":
@@ -216,15 +300,21 @@ func queryRow(currentActionRequest *dispatch.Request, table string) (*dispatch.R
 }
 
 func getTable(currentActionRequest *dispatch.Request, table string) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	_, tableRow, operationOK := queryRow(currentActionRequest, table)
 	if !operationOK {
 		dispatch.RespondErr(currentActionRequest.Controller, "记录不存在")
 		return
 	}
-	dispatch.RespondOK(currentActionRequest.Controller, tableRow)
+	dispatch.RespondOK(currentActionRequest.Controller, sanitizeOutputRow(tableRow))
 }
 
 func createTable(currentActionRequest *dispatch.Request, table string) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	if currentActionRequest.DB() == nil {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
 		return
@@ -238,6 +328,9 @@ func createTable(currentActionRequest *dispatch.Request, table string) {
 }
 
 func updateTable(currentActionRequest *dispatch.Request, table string) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	if currentActionRequest.DB() == nil {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
 		return
@@ -266,10 +359,13 @@ func updateTable(currentActionRequest *dispatch.Request, table string) {
 		return
 	}
 	_, updated, _ := queryRow(currentActionRequest, table)
-	dispatch.RespondOK(currentActionRequest.Controller, updated)
+	dispatch.RespondOK(currentActionRequest.Controller, sanitizeOutputRow(updated))
 }
 
 func deleteTable(currentActionRequest *dispatch.Request, table string) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	db := currentActionRequest.DB()
 	if db == nil {
 		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
@@ -304,8 +400,17 @@ func deleteTable(currentActionRequest *dispatch.Request, table string) {
 		}
 	}
 	affected := int64(0)
+	cl := currentClaims(currentActionRequest)
 	for _, recordID := range rawIDs {
 		currentTableValue := db.From(table)
+		if _, hasProject := cols["project_uuid"]; hasProject && cl != nil && !cl.Admin {
+			reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+			if reqProject == "" || (cl.ProjectUUID != "" && cl.ProjectUUID != reqProject) {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "msg": "无权操作其他项目数据"})
+				return
+			}
+			currentTableValue = currentTableValue.Filter("project_uuid = ?", reqProject)
+		}
 		if keyCol == "id" {
 			number, _ := strconv.ParseInt(recordID, 10, 64)
 			currentTableValue = currentTableValue.Filter("id = ?", number)
@@ -325,6 +430,9 @@ func deleteTable(currentActionRequest *dispatch.Request, table string) {
 
 // replaceOrCreateByUUID 在表中按 uuid 新建或更新一条记录。
 func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string, uuidCols ...string) map[string]interface{} {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return nil
+	}
 	db := currentActionRequest.DB()
 	uuidRow := sanitizeRow(currentActionRequest, table, currentActionRequest.Params, false)
 	uuidCol := "uuid"
@@ -336,13 +444,17 @@ func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string,
 		uuidRow[uuidCol] = uuidKey
 		var existing map[string]interface{}
 		if err := db.From(table).Filter(uuidCol+" = ?", uuidKey).One(&existing).Error; err == nil {
+			if !canAccessProjectRow(currentActionRequest, existing, table) {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "msg": "无权修改其他项目数据"})
+				return nil
+			}
 			if hasColumn(db, table, "updated_at") {
 				uuidRow["updated_at"] = time.Now()
 			}
 			_ = db.From(table).Filter(uuidCol+" = ?", uuidKey).Modify(uuidRow).Error
 			var out map[string]interface{}
 			_ = db.From(table).Filter(uuidCol+" = ?", uuidKey).One(&out).Error
-			dispatch.RespondOK(currentActionRequest.Controller, out)
+			dispatch.RespondOK(currentActionRequest.Controller, sanitizeOutputRow(out))
 			return out
 		}
 	}
@@ -369,6 +481,9 @@ func replaceOrCreateByUUID(currentActionRequest *dispatch.Request, table string,
 }
 
 func deleteByUUID(currentActionRequest *dispatch.Request, table, col string) {
+	if rejectProtectedTable(currentActionRequest, table) {
+		return
+	}
 	recordID := currentActionRequest.Str(col, "uuid", "id")
 	db := currentActionRequest.DB()
 	if recordID == "" {
@@ -376,6 +491,17 @@ func deleteByUUID(currentActionRequest *dispatch.Request, table, col string) {
 		return
 	}
 	uuidValue := db.From(table).Filter(col+" = ?", recordID)
+	if hasColumn(db, table, "project_uuid") {
+		cl := currentClaims(currentActionRequest)
+		if cl != nil && !cl.Admin {
+			reqProject := strings.TrimSpace(currentActionRequest.ProjectUUID())
+			if reqProject == "" || (cl.ProjectUUID != "" && cl.ProjectUUID != reqProject) {
+				dispatch.RespondJSON(currentActionRequest.Controller, http.StatusForbidden, map[string]interface{}{"status": 403, "msg": "无权删除其他项目数据"})
+				return
+			}
+			uuidValue = uuidValue.Filter("project_uuid = ?", reqProject)
+		}
+	}
 	if hasColumn(db, table, "deleted_at") {
 		tx := uuidValue.Change("deleted_at", time.Now())
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"deleted": tx.RowsAffected})

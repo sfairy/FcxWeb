@@ -19,12 +19,11 @@ import { message as __message, confirm as __confirm, notification as __notificat
 import { eventBus as __eventBus } from "@/utils/event-bus";
 import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
-import * as pageFooter from "@/utils/modules/PageFooter";
+import PageFooter from "@/utils/modules/PageFooter";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "CommonLayout" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue { const parts = pathValue.split("."); let cur = obj; for (const part of parts) { if (cur == null) return undefined; cur = cur[part]; } return cur; }
-const PageFooter = pageFooter.PageFooter;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();

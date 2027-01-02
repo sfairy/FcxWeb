@@ -2,6 +2,14 @@
 
 > 说明：本文档前半部分记录 Vue 2 → 3、TS 4.9 → 7.1.2、Vite/Bun 与 Go 1.27 的历史迁移，其中 `frontend/`、`backend/`、`dist/frontend`、`dist/backend` 等路径已在 2027-01-01 的 Monorepo 重组中迁移到 `FcxWeb/frontend`、`FcxWeb/backend`、`dist/FcxWeb/...` 与 `dist/FcxWeb-Store/...`。最新目录、授权链路与 Store 契约请以本节及 `README.md`、`docs/architecture.md`、`docs/license.md` 为准。
 
+## 2027-01-02：授权与登录机制全面加固
+
+- **授权协议（默认不签名、兼容历史签名）**：Store 生成的授权码为 SM4-CBC Hex，`license.lic` 为 AES-128-ECB 加密 OEM 内容；FcxWeb 通过 `DecryptActiveCodeCompat` / `DecryptOEMLicenseBytesCompat` 同时兼容无签名内容与历史 `FCXLSIG1.active/oem.*` Ed25519 签名信封（签名信封仍验签并拒绝篡改）。旧拼写 `/WitePhysicalID` 下线（410），正式路径 `/WritePhysicalID`，授权写接口收紧为管理员。
+- **会话与口令**：FcxWeb 采用 HS256 JWT + `user_sessions` 服务端会话 + HttpOnly Cookie（响应体不再返回 token），注销/改密/禁用删除/角色变更即时吊销；移除默认 `jwtkey=4ti7ng2y0u` 与 `mysqlpwd=Crazy1234567`，启动校验 `JWT_KEY`。口令哈希升级为真实 scrypt v2（`$scrypt$ln=15,r=8,p=1$...`），修复伪 scrypt/格式解析缺陷，支持旧 MD5/bcrypt/明文/坏哈希识别与登录在线迁移；新增密码策略、失败锁定、管理员重置密码（`/AdminResetPassword`）与强制改密（`must_change_password` 前后端门禁）。
+- **RBAC 与隔离**：`api_permission.go` 重写为单一公开/登录/管理员策略、逐路由操作映射、未知默认拒绝；角色 CRUD/菜单/操作/设备权限持久化并实时生效；项目上下文统一解析且 fail-closed，通用 CRUD 按项目隔离；屏蔽认证/敏感表（`user`/`project_user`/`roles_list`/`user_api_access_token`）通用 CRUD 与任意 SQL/`PRAGMA`，响应脱敏密码/令牌/设备证书；管理/用户 API 令牌仅存哈希、归属校验；设备证书绑定改为 mTLS 强校验；XSRF/Origin 防护收紧，调试服务默认仅 127.0.0.1 且 `/debug/license` 需 `FCXWEB_DEBUG_TOKEN`；系统配置密钥脱敏/只写不读且仅管理员可写；前端移除 MD5 密码提交与本地凭据/令牌存储，清理第三方明文商店默认地址。
+- **Store 双后台与多租户隔离**：Store 后端拆分为用户后台 `/store/v1/*`（`requireUser`）与管理员后台 `/store-admin/v1/*`（`requireAdmin` 要求 `is_admin && is_admin_session`），新增服务端 Cookie 会话（随机令牌仅存 SHA-256）、CSRF/Origin 校验、首次初始化 `/setup`（`STORE_SETUP_TOKEN`，无默认管理员/欢迎码）、注册默认关闭与 `store_settings`、账号管理（自锁/最后管理员保护）、审计日志与管理员跨用户 OEM/授权码管理。每用户独立 OEM 配置与授权码；`license.lic` 固定写入 `${STORE_DATA_DIR}/static/company/license.lic` 并提供 `/static/company/license.lic`，旧扁平接口返回 410/下线。Store 前端拆分为用户后台、管理员后台与初始化模块；`must_change_password` 强制改密与路由守卫对齐。
+- **验证**：新增/更新 `packages/license`、FcxWeb 认证/RBAC/项目隔离与 Store 服务测试；`scripts/verify.sh` 改为临时目录 + 强密钥 + `/setup` → Cookie/CSRF → 双后台 → 授权码/`.lic` 端到端冒烟；`scripts/dev.mjs` 自动生成/持久化开发 `JWT_KEY` 与随机 Store 管理员口令。
+
 ## 2027-01-01：Monorepo 重组、主项目授权重构与 FcxWeb-Store 新建
 
 ### 1. 工作区与目录迁移
@@ -14,7 +22,7 @@
   - `dist/FcxWeb/frontend/`、`dist/FcxWeb/backend/<platform>/`
   - `dist/FcxWeb-Store/frontend/`、`dist/FcxWeb-Store/backend/<platform>/`
   - 清理旧 `dist/frontend`、`dist/backend`。
-- Vite 输出路径更新为 `../../../dist/FcxWeb/frontend` 与 `../../../dist/FcxWeb-Store/frontend`；开发端口分别为 8080 / 5567，代理分别指向 8081 / 5566。
+- Vite 输出路径更新为 `../../../dist/FcxWeb/frontend` 与 `../../../dist/FcxWeb-Store/frontend`；开发端口分别为 8082 / 5567，代理分别指向 8081 / 5566。
 
 ### 2. 共享授权协议包 `packages/license`
 
@@ -27,7 +35,7 @@
 
 ### 3. 主项目授权体系接入
 
-- 重写 `FcxWeb/backend/internal/license/manager.go`：加载/缓存 `data/auth/active.dat` 与 `data/auth/license.lic`，文件变化自动刷新；支持 `FCXWEB_DATA_DIR` 与 `FCXWEB_LICENSE_SERVER_URL` 在线同步 OEM 授权。
+- 重写 `FcxWeb/backend/internal/license/manager.go`：加载/缓存 `data/auth/active.dat` 与唯一的 `static/company/license.lic`，文件变化自动刷新；支持 `FCXWEB_DATA_DIR` 与 `FCXWEB_LICENSE_SERVER_URL` 在线同步 OEM 授权。
 - 新增 `dispatch/handlers/license.go` 完整实现 `/GetPhysicalIDCheck`、`/WitePhysicalID`、`/GetAuthLicenseInfo`、`/AuthUpload`；`auth_license.go` 实现 `/checkLicense`、`/saveLicense`。
 - 业务控制器 `GetSystemParams` / `GetSystemParamsList` 改为动态读取授权状态；新增授权门禁中间件 `routers/license_gate.go`（未授权仅放行登录/授权/静态/SPA/健康检查）。
 - 前端新增 `src/api/services/LicenseApi.ts` 与 `views/auth/` 授权页改造；`router/index.ts` 增加授权守卫；`Login.vue`、`DashboardLogic.ts`、`SystemAuth.vue` 展示真实机器码/剩余时间/OEM 信息，支持 multipart 上传 `.lic`。
@@ -146,7 +154,7 @@
 ## 已知限制
 
 - **无 vue-tsc SFC 级类型检查**：TS 7.1.2 与 Volar 不兼容，`tsc --noEmit` 仅覆盖 `.ts/.d.ts`；`.vue` 由 Vite 编译验证，模板类型错误依赖构建发现。
-- **Vite 开发代理限制**：默认仅代理 `/static`、`/login`、`/routes` 到 `127.0.0.1:8081`；页面 API 使用相对路径，完整接口联调需使用 `dist/backend` 托管或另配代理规则。Vite dev 适合前端页面/静态资源开发。
+- **Vite 开发代理**：`vite.config.ts` 已改为全量分流代理（Vite 模块 / `public` 静态文件 / SPA 导航交给 Vite，其余 API 与 WebSocket 全部转发到 127.0.0.1:8081 / 5566），可通过 `bun run dev` 一条命令同时启动两个项目的开发模式；Vite dev 不再受接口白名单限制。
 - **动态路由菜单与历史兼容桥接**：166/174 个 SFC 仍通过 `__vm` 兼容代理、148 个 SFC 含 `componentInstance*`、171 个文件仍引用 `$refs`；`src/utils/common/async-state.ts` 是 742 行 vendored regenerator 运行时（`@ts-nocheck`），72 个 SFC 仍走 `getAsyncRuntime/runAsync` 状态机。新功能必须直接使用 Pinia store 与 Composition API，历史代码需在后续迭代逐页重写。
 - **ECharts 实例响应式**：Chart 实例需使用 `shallowRef` 或 `markRaw` 保存，避免 Vue 3 深层代理导致内部状态异常。
 - **原生运行时资产**：`vendorBin`、`yolomodels` 依赖本地只读 `原项目/` 素材，通过 `scripts/sync_native_assets.sh` 同步；仓库不提交这些二进制资产。

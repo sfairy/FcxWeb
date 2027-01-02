@@ -83,8 +83,9 @@ import { setProperty as __setProperty, deleteProperty as __deleteProperty } from
 defineOptions({ name: "VideoManager" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue = interopDefault(easyPlayer);
-const LivePlayer = computedValue.EasyPlayer;
+const computedValue: DynamicValue = interopDefault(easyPlayer);
+// 兼容 ESM 命名导出与默认导出：interopDefault 在默认导出存在时会直接返回组件本身。
+const LivePlayer: DynamicValue = easyPlayer.EasyPlayer || computedValue?.EasyPlayer || computedValue || easyPlayer.LivePlayer;
 const systemVideoModel = IndexComponent;
 const __route = __useRoute();
 const __router = __useRouter();

@@ -4,11 +4,12 @@ package controllers
 import (
 	"encoding/json"
 	"fcxweb/backend/internal/service"
+	"net"
+	"net/http"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/middleware"
 	"fcxweb/backend/internal/models"
 
@@ -31,106 +32,193 @@ func (UserController *UserController) GetAccessTokenList() {
 	dispatchControllerAction(&UserController.Controller, "User", "GetAccessTokenList")
 }
 
-func (UserController *UserController) GetUserInfo() {
-	dispatchControllerAction(&UserController.Controller, "User", "GetUserInfo")
-}
-
-// Login 用户登录：校验用户名口令 → 签发 JWT（middleware.SetToken）。
-// 请求体 {"username":"...","password":"..."}；成功返回 {code:0,token,user}。
+// Login 用户登录：校验用户名口令 → 创建服务端会话 → 写 HttpOnly Cookie 并按角色返回过滤菜单/权限。
 func (UserController *UserController) Login() {
-	// 原 ELF 登录体结构（运行时类型描述符 0x3517a40）：
-	// { Username string `json:"Username"`; Password string `json:"password"`; Appid string `json:"appid"` }
-	var loginParams struct {
-		Username string `json:"Username"`
-		Password string `json:"password"`
-		Appid    string `json:"appid"`
-	}
-	var lower struct {
-		Username string `json:"username"`
-		Password string `json:"password"`
-	}
-	if err := json.Unmarshal(UserController.Ctx.Input.RequestBody, &loginParams); err != nil {
-		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "请求参数解析失败"}
+	var body map[string]interface{}
+	if err := json.Unmarshal(UserController.Ctx.Input.RequestBody, &body); err != nil {
+		UserController.Ctx.Output.SetStatus(400)
+		UserController.Data["json"] = map[string]interface{}{"code": 400, "msg": "请求参数解析失败"}
 		UserController.ServeJSON()
 		return
 	}
-	if loginParams.Username == "" || loginParams.Password == "" {
-		_ = json.Unmarshal(UserController.Ctx.Input.RequestBody, &lower)
-		if loginParams.Username == "" {
-			loginParams.Username = lower.Username
-		}
-		if loginParams.Password == "" {
-			loginParams.Password = lower.Password
-		}
-	}
-	loginValue, err := service.CheckPassword(strings.TrimSpace(loginParams.Username), loginParams.Password)
+	username := firstString(body, "Username", "username", "userName")
+	password := firstString(body, "password", "Password", "pwd")
+	ip := clientIP(UserController.Ctx.Request)
+	result, err := service.Login(username, password, ip, UserController.Ctx.Request.UserAgent())
 	if err != nil {
-		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "用户名或密码错误"}
+		service.WriteAuthAudit("", "auth.login.failure", "", "username="+strings.ToLower(strings.TrimSpace(username)), ip)
+		UserController.Ctx.Output.SetStatus(401)
+		UserController.Data["json"] = map[string]interface{}{"code": 401, "msg": "用户名或密码错误"}
 		UserController.ServeJSON()
 		return
 	}
-	admin := strings.EqualFold(loginValue.Role, "Admin") || strings.EqualFold(loginValue.Role, "admin")
-	token, err := middleware.SetToken(loginValue.Username, loginValue.Uuid, loginValue.Role, "", admin)
-	if err != nil {
-		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "令牌签发失败"}
-		UserController.ServeJSON()
-		return
-	}
-	menu := loginMenuCatalog(readMenuCatalog())
-	ops := []string{"add", "edit", "delete", "view"}
+	middleware.SetSessionCookie(UserController.Ctx, result.Token, time.Until(result.ExpiresAt))
+	middleware.RotateXSRFCookie(UserController.Ctx)
+	menuNodes, operations, devicePerms := buildUserAuthz(result.Admin, result.Role)
 	userObj := map[string]interface{}{
-		"Username":    loginValue.Username,
-		"name":        loginValue.Name,
-		"Job":         loginValue.Job,
-		"avatar":      loginValue.Avatar,
-		"Role":        loginValue.Role,
-		"admin":       admin,
-		"adminUuid":   loginValue.Uuid,
-		"uuid":        loginValue.Uuid,
-		"Uuid":        loginValue.Uuid,
-		"ProjectUUID": "",
-		"Menu":        menu,
+		"Username":             result.User.Username,
+		"name":                 result.User.Name,
+		"Job":                  result.User.Job,
+		"avatar":               result.User.Avatar,
+		"Role":                 result.User.Role,
+		"role":                 result.User.Role,
+		"admin":                result.Admin,
+		"uuid":                 result.User.Uuid,
+		"Uuid":                 result.User.Uuid,
+		"mustChangePassword":   result.User.MustChangePassword,
+		"must_change_password": result.User.MustChangePassword,
+		"credential_version":   result.User.CredentialVersion,
 	}
 	UserController.Data["json"] = map[string]interface{}{
 		"code": 1000,
 		"msg":  "ok",
 		"data": map[string]interface{}{
-			"token":             token,
-			"user":              userObj,
-			"expireAt":          time.Now().Add(time.Duration(config.AppInt("tokenexpirestime", 720)) * time.Minute).Unix(),
-			"permissions":       []map[string]interface{}{{"id": "*", "operation": ops}},
-			"roles":             []map[string]interface{}{{"id": loginValue.Role, "operation": ops}},
-			"devicePermissions": nil,
-			"Menu":              menu,
+			"user":               userObj,
+			"info":               userObj,
+			"expireAt":           result.ExpiresAt.Unix(),
+			"permissions":        operations,
+			"roles":              operations,
+			"devicePermissions":  devicePerms,
+			"Menu":               menuNodes,
+			"menu":               menuNodes,
+			"mustChangePassword": result.User.MustChangePassword,
 		},
 	}
 	UserController.ServeJSON()
 }
 
-// Routes 当前用户可访问菜单：全局目录按角色菜单权限过滤（免登录白名单接口，
-// 未携带令牌时回退全局目录）。
+// Logout 注销当前会话：吊销 user_sessions、清 Cookie 并轮换 XSRF。
+func (UserController *UserController) Logout() {
+	claims := middleware.Authenticate(UserController.Ctx)
+	if claims != nil {
+		_ = service.Logout(claims, clientIP(UserController.Ctx.Request))
+	}
+	middleware.ClearSessionCookie(UserController.Ctx)
+	middleware.RotateXSRFCookie(UserController.Ctx)
+	UserController.Data["json"] = map[string]interface{}{"code": 200, "msg": "已退出登录"}
+	UserController.ServeJSON()
+}
+
+// Routes 当前用户可访问菜单：按角色 menu_permission 实时过滤，不再返回硬编码字符串。
 func (UserController *UserController) Routes() {
+	claims := middleware.Authenticate(UserController.Ctx)
+	if claims == nil {
+		rejectAuth(UserController)
+		return
+	}
 	catalog := readMenuCatalog()
-	if token := middleware.JwtToken(UserController.Ctx); token != "" {
-		if claims, err := middleware.ParseToken(token); err == nil && claims.Role != "" && claims.Role != "admin" {
-			var role models.RolesList
-			if foundRole, err := service.FindRoleByName(claims.Role); err == nil && foundRole != nil {
-				role = *foundRole
-				allowed := make(map[string]bool)
-				for _, routesValue := range maintenanceJSONList(role.MenuPermission) {
-					allowed[routesValue] = true
-				}
-				catalog = filterRoleMenu(catalog, allowed)
+	if !claims.Admin {
+		role, _ := service.FindRoleByName(claims.Role)
+		allowed := map[string]bool{}
+		if role != nil {
+			for _, k := range maintenanceJSONList(role.MenuPermission) {
+				allowed[k] = true
+			}
+		}
+		catalog = filterRoleMenu(catalog, allowed)
+	}
+	UserController.Data["json"] = map[string]interface{}{
+		"code": 1,
+		"msg":  "ok",
+		"data": loginMenuCatalog(catalog),
+		"menu": loginMenuCatalog(catalog),
+	}
+	UserController.ServeJSON()
+}
+
+// GetUserInfo 返回当前用户资料与过滤后的菜单/操作/设备权限（Cookie 会话探针）。
+func (UserController *UserController) GetUserInfo() {
+	claims := middleware.Authenticate(UserController.Ctx)
+	if claims == nil {
+		rejectAuth(UserController)
+		return
+	}
+	user, err := service.RefreshClaimsUser(claims)
+	if err != nil {
+		rejectAuth(UserController)
+		return
+	}
+	role, _ := service.FindRoleByName(user.Role)
+	admin := claims.Admin
+	menuNodes, operations, devicePerms := buildUserAuthz(admin, role)
+	userObj := map[string]interface{}{
+		"ID": user.ID, "Username": user.Username, "username": user.Username,
+		"name": user.Name, "avatar": user.Avatar, "phone": user.Phone, "email": user.Email,
+		"job": user.Job, "role": user.Role, "Role": user.Role, "profile": user.Profile,
+		"uuid": user.Uuid, "Uuid": user.Uuid, "admin": admin,
+		"device_bind_enabled": user.DeviceBindEnabled,
+		"mustChangePassword":  user.MustChangePassword, "must_change_password": user.MustChangePassword,
+	}
+	UserController.Data["json"] = map[string]interface{}{
+		"code": 200, "msg": "ok", "info": userObj, "user": userObj,
+		"Menu": menuNodes, "menu": menuNodes,
+		"permissions": operations, "devicePermissions": devicePerms,
+	}
+	UserController.ServeJSON()
+}
+
+func rejectAuth(c *UserController) {
+	c.Ctx.Output.SetStatus(401)
+	c.Data["json"] = map[string]interface{}{"code": 401, "msg": "未登录或会话已失效"}
+	c.ServeJSON()
+}
+
+func firstString(body map[string]interface{}, keys ...string) string {
+	for _, k := range keys {
+		if v, ok := body[k]; ok {
+			if s, ok := v.(string); ok {
+				return s
 			}
 		}
 	}
-	_ = catalog
-	// 原程序 /routes 返回 code=1 + 固定 dashboard 菜单字符串（与运行期前端配置保持一致）
-	UserController.Data["json"] = map[string]interface{}{
-		"code": 1,
-		"data": "[{router: 'root',children: [{router: 'dashboard',children: ['workplace', 'analysis'],}]}]",
+	return ""
+}
+
+func clientIP(r *http.Request) string {
+	if r == nil {
+		return ""
 	}
-	UserController.ServeJSON()
+	if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
+		return strings.TrimSpace(strings.Split(xff, ",")[0])
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err == nil {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+// buildUserAuthz 按数据库角色实时构建菜单/操作/设备权限；管理员返回全量。
+func buildUserAuthz(admin bool, role *models.RolesList) ([]map[string]interface{}, []map[string]interface{}, []string) {
+	catalog := readMenuCatalog()
+	ops := []map[string]interface{}{}
+	devicePerms := []string{}
+	if admin {
+		all := []string{"view", "add", "edit", "delete", "export", "import", "execute"}
+		ops = append(ops, map[string]interface{}{"id": "*", "operation": all})
+		return loginMenuCatalog(catalog), ops, devicePerms
+	}
+	if role == nil {
+		return []map[string]interface{}{}, ops, devicePerms
+	}
+	allowed := map[string]bool{}
+	for _, k := range maintenanceJSONList(role.MenuPermission) {
+		allowed[k] = true
+	}
+	catalog = filterRoleMenu(catalog, allowed)
+	devicePerms = maintenanceJSONList(role.DevicePermission)
+	var mapping map[string][]string
+	if json.Unmarshal([]byte(strings.TrimSpace(role.Permission)), &mapping) == nil {
+		for ctrl, actions := range mapping {
+			ops = append(ops, map[string]interface{}{"id": ctrl, "operation": actions})
+		}
+	} else {
+		raw := maintenanceJSONList(role.Permission)
+		if len(raw) > 0 {
+			ops = append(ops, map[string]interface{}{"id": role.RoleId, "operation": raw})
+		}
+	}
+	return loginMenuCatalog(catalog), ops, devicePerms
 }
 
 func (UserController *UserController) SetUserInfo() {
@@ -139,6 +227,10 @@ func (UserController *UserController) SetUserInfo() {
 
 func (UserController *UserController) SetUserPassword() {
 	dispatchControllerAction(&UserController.Controller, "User", "SetUserPassword")
+}
+
+func (UserController *UserController) AdminResetPassword() {
+	dispatchControllerAction(&UserController.Controller, "User", "AdminResetPassword")
 }
 
 func (UserController *UserController) SystemDisplayUserList() {

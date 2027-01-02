@@ -1,6 +1,9 @@
-// 密码强度校验策略（还原 webpack 模块 df9b）：至少 6 位且同时包含字母与数字。
+// 密码强度校验策略：与服务端 ValidatePasswordPolicy 保持一致（8-64 位、字母+数字、无首尾空白）。
 import type { DynamicValue } from "@/types/dynamic";
 export function isValidStrongPassword(fieldValue?: DynamicValue) {
-  return "string" == typeof fieldValue && fieldValue.length >= 6 && /[A-Za-z]/.test(fieldValue) && /\d/.test(fieldValue);
+  if (typeof fieldValue !== "string") return false;
+  if (fieldValue.length < 8 || fieldValue.length > 64) return false;
+  if (fieldValue !== fieldValue.trim()) return false;
+  return /[A-Za-z]/.test(fieldValue) && /\d/.test(fieldValue) && !/\s/.test(fieldValue);
 }
 export default isValidStrongPassword;

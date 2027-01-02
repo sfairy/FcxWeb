@@ -2,7 +2,7 @@
   <div class="view-system-auth">
     <a-card :bordered="false" :title="$t('SystemUpgrade.about')">
       <div class="auth-header">
-        <a-avatar :size="64" :src="systemLogo || undefined">
+        <a-avatar :size="64" :src="systemLogo || undefined" :style="systemLogo ? 'background-color:transparent;border-radius:0;overflow:visible' : ''">
           <template v-if="!systemLogo">{{ (systemName || 'F').slice(0, 1) }}</template>
         </a-avatar>
         <div class="auth-header-info">
@@ -84,7 +84,7 @@
             </a-button>
           </a-upload>
           <a-button @click="loadLicenseInfo">刷新授权状态</a-button>
-          <a :href="storeUrl" class="store-link" rel="noopener noreferrer" target="_blank">
+          <a v-if="storeUrl" :href="storeUrl" class="store-link" rel="noopener noreferrer" target="_blank">
             前往 FcxWeb-Store 获取授权码 / 管理 OEM 授权
           </a>
         </div>

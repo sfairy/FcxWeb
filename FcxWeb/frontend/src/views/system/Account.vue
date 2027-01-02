@@ -84,10 +84,10 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from "vue";
-import md5 from "js-md5";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { message } from "@/utils/feedback";
 import { useAccountStore } from "@/stores/account";
+import { usePermissionStore } from "@/stores/permission";
 import { useI18nLocale } from "@/composables/useI18nLocale";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as request from "@/api/services/ViewApi";
@@ -97,8 +97,10 @@ import type { DynamicValue } from "@/types/dynamic";
 
 defineOptions({ name: "AccountSettings" });
 
+const route = useRoute();
 const router = useRouter();
 const account = useAccountStore();
+const permission = usePermissionStore();
 const { t } = useI18nLocale();
 const emit = defineEmits<{ UploadAvatarFinish: [path: string] }>();
 
@@ -215,13 +217,24 @@ function savePassword() {
   securityFormRef.value?.validateFields?.().then(() => {
     savingPassword.value = true;
     const payload = {
-      oldPassword: md5(String(securityForm.OldPassword || "")),
-      newPassword: md5(String(securityForm.ConfirmPassword || ""))
+      oldPassword: String(securityForm.OldPassword || ""),
+      newPassword: String(securityForm.NewPassword || "")
     };
     userAuthApi.setUserPassword(payload).then((response: DynamicValue) => {
-      if (response?.data?.code == 200) message.success(t("account.settings.security.PasswordUpdateSuccess"));
-      else message.error(t("account.settings.security.PasswordUpdateFailed"));
-    }).catch(() => message.error(t("account.settings.security.PasswordUpdateFailed")))
+      if (response?.data?.code == 200) {
+        message.success(t("account.settings.security.PasswordUpdateSuccess"));
+        request.clearAuthTokens(request.authModes.BEARER);
+        account.clear();
+        permission.setMenus([]);
+        securityForm.OldPassword = "";
+        securityForm.NewPassword = "";
+        securityForm.ConfirmPassword = "";
+        router.replace("/login");
+      } else {
+        const msg = response?.data?.msg || t("account.settings.security.PasswordUpdateFailed");
+        message.error(msg);
+      }
+    }).catch((error: DynamicValue) => message.error(error?.response?.data?.msg || t("account.settings.security.PasswordUpdateFailed")))
       .finally(() => { savingPassword.value = false; });
   }).catch(() => undefined);
 }
@@ -256,6 +269,7 @@ function uploadAvatar(blob: Blob, fileName: string) {
 
 onMounted(() => {
   updateMenu();
+  if (route.query.tab === "security") openKeys.value = "security";
   loadUserInfo();
 });
 

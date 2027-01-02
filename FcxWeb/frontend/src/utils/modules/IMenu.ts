@@ -56,7 +56,7 @@ export const IMenu: DynamicValue = defineComponent({
     collapsed: { type: Boolean, default: false }
   },
   emits: ["select", "menuSelect"],
-  setup(props?: DynamicValue, { emit }: DynamicValue = { emit: () => undefined }) {
+  setup(props: DynamicValue, { emit }: DynamicValue) {
     const items: DynamicValue = computed(() => (props.options && props.options.length ? props.options : props.menuData) || []);
     function onMenuEvent(detail: DynamicValue) {
       emit("select", detail);

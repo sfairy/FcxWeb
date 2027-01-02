@@ -59,13 +59,11 @@ import { mergeRecords } from "@/utils/common/collection";
 import CommonLayoutComponent from "@/components/common/CommonLayout.vue";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as request from "@/api/services/ViewApi";
-import md5 from "js-md5";
 import * as menuStorage from "@/utils/modules/MenuStorage";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "Login" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = md5;
 const CommonLayout = CommonLayoutComponent;
 const __route = __useRoute();
 const __router = __useRouter();
@@ -98,25 +96,34 @@ function autoLogin(itemValue, fieldValue) {
     __message.error(componentInstance.$t("loginPage.serverError"), 3);
   });
 }
-function onSubmit(event) {
-  var componentInstance = __state;
+async function validateLoginForm(): Promise<DynamicValue | null> {
+  try {
+    return await form.validateFields();
+  } catch (err) {
+    const errorFields = err && Array.isArray(err.errorFields) ? err.errorFields : [];
+    if (errorFields.length) return null;
+    if (err && err.values && typeof err.values === "object") return err.values;
+    return form.getFieldsValue();
+  }
+}
+async function onSubmit(event) {
   event.preventDefault();
-  __state.form.validateFields(function (entryValue?: DynamicValue) {
-    if (!entryValue) {
-      componentInstance.logging = true;
-      var fieldValue = componentInstance,
-        getFieldValueValue = componentInstance.form.getFieldValue("name"),
-        resolvedValue = computedValue(componentInstance.form.getFieldValue("password"));
-      localStorage.setItem("phoneUser", getFieldValueValue);
-      localStorage.setItem("phonePassword", resolvedValue);
-      userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance.afterLogin).catch(function () {
-        fieldValue.logging = false;
-        localStorage.removeItem("phoneUser");
-        localStorage.removeItem("phonePassword");
-        __message.error(fieldValue.$t("loginPage.serverError"), 3);
-      });
-    }
-  });
+  if (logging.value) return;
+  const componentInstance = __state;
+  const values = await validateLoginForm();
+  if (!values) return;
+  const getFieldValueValue = values.name !== undefined ? values.name : componentInstance.form.getFieldValue("name");
+  const resolvedValue = String(
+    (values.password !== undefined ? values.password : componentInstance.form.getFieldValue("password")) || ""
+  );
+  componentInstance.logging = true;
+  try {
+    const response = await userAuthApi.login(getFieldValueValue, resolvedValue);
+    componentInstance.afterLogin(response);
+  } catch {
+    componentInstance.logging = false;
+    __message.error(componentInstance.$t("loginPage.serverError"), 3);
+  }
 }
 function hasBackendMenu(optionValue) {
   if (!Array.isArray(optionValue)) return false;
@@ -155,26 +162,29 @@ function afterLogin(response) {
   __state.logging = false;
   var dataValue = response.data;
   if (dataValue.code == 1000) {
-    var dataValue2 = dataValue.data,
-      userValue = dataValue2.user,
-      rolesValue = dataValue2.roles,
-      permissionsValue = dataValue2.permissions,
-      hasBackendMenuValue = __state.hasBackendMenu(userValue.Menu);
+    var dataValue2 = dataValue.data || {};
+    var userValue: DynamicValue = dataValue2.user || {};
+    var permissionsValue: DynamicValue = dataValue2.permissions || [];
+    var menuValue: DynamicValue = dataValue2.Menu || dataValue2.menu || userValue.Menu || [];
     __state.setUser(userValue);
-    __state.setRoles(rolesValue);
+    __state.setRoles([userValue.role || userValue.Role || (userValue.admin ? "Admin" : "User")]);
     __state.setPermissions(permissionsValue || []);
-    __state.setRoutesConfig(userValue.Menu);
-    menuStorage.saveMenuStorage(userValue.Menu);
-    request.setAuthToken({
-      token: dataValue.data.token,
-      expireAt: dataValue.data.expireAt
-    });
-    userValue.ProjectUUID ? (request.setAuthToken({
-      token: userValue.ProjectUUID
-    }, request.authModes.AUTH1), hasBackendMenuValue ? __state.$router.push(__state.getFirstMenuPath(userValue.Menu)) : __state.$router.push("/UserDisplayList/" + userValue.Uuid), __message.success(__state.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), __message.error(__state.$t("loginPage.userLoginTips"), 3));
+    __state.setRoutesConfig(menuValue);
+    menuStorage.saveMenuStorage(menuValue);
+    request.markSessionActive(true);
+    request.clearAuthTokens(request.authModes.AUTH1);
+    if (userValue.ProjectUUID) request.setAuthToken({ token: userValue.ProjectUUID }, request.authModes.AUTH1);
+    if (userValue.mustChangePassword || userValue.must_change_password || dataValue2.mustChangePassword) {
+      __message.warning("管理员已重置密码，请先修改密码", 3);
+      __state.$router.push({ path: "/Setting/Account", query: { tab: "security" } });
+      return;
+    }
+    var hasBackendMenuValue: DynamicValue = __state.hasBackendMenu(menuValue);
+    if (hasBackendMenuValue) __state.$router.push(__state.getFirstMenuPath(menuValue));
+    else if (userValue.ProjectUUID) __state.$router.push("/UserDisplayList/" + userValue.Uuid);
+    else __state.$router.push("/project");
+    __message.success(__state.$t("loginPage.logonSuccess"), 3);
   } else {
-    localStorage.removeItem("phoneUser");
-    localStorage.removeItem("phonePassword");
     __message.error(__state.$t("loginPage.logonFailed"), 3);
   }
 }
@@ -206,11 +216,7 @@ const __refs = new Proxy({}, { get(_target, key) {if (typeof key !== "string") r
 logging.value = false;
 error.value = "";
 (() => {
-  if (__state.isMobile) {
-    var cachedValue = localStorage.getItem("phoneUser"),
-      cachedValue2 = localStorage.getItem("phonePassword");
-    cachedValue && cachedValue2 && __state.autoLogin(cachedValue, cachedValue2);
-  } else __state.$router.push("/login");
+  if (!__state.isMobile) __state.$router.push("/login");
 })();
 defineExpose(__state);</script>
 <style src="@/styles/views/auth/LoginPhone.css"></style>

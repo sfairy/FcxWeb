@@ -217,6 +217,7 @@ var originalRoutes = []routeEntry{
 	{Path: "/SystemUserList", Controller: "User", Mapping: "*:SystemUserList"},
 	{Path: "/SystemUserDeviceBinding", Controller: "User", Mapping: "*:SystemUserDeviceBinding"},
 	{Path: "/UserUnlock", Controller: "User", Mapping: "*:UserUnlock"},
+	{Path: "/AdminResetPassword", Controller: "User", Mapping: "*:AdminResetPassword"},
 	{Path: "/SystemRolesList", Controller: "FcxWebSystem", Mapping: "*:RolesList"},
 	{Path: "/SystemRoleAdd", Controller: "FcxWebSystem", Mapping: "*:RoleAdd"},
 	{Path: "/SystemRoleEdit", Controller: "FcxWebSystem", Mapping: "*:RoleEdit"},

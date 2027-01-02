@@ -32,7 +32,7 @@
                     <a-form-item :label="$t('NetWork.SystemNetwork.IP')">
                       <a-button class="editable-add-btn" v-auth:role="'add'" @click="handleAdd">
                         {{ $t('NetWork.SystemNetwork.Add') }}</a-button>
-                        <a-table :columns="columns" :data-source="IPList" :pagination="false" :rowKey="function(value,index){return index;}" bordered="">
+                        <a-table :columns="columns" :data-source="IPList" :pagination="false" :row-key="getIPRowKey" bordered="">
                           <template #headerCell="{ column }"><span>{{ column.title || $t(column.slotName) }}</span></template>
                             <template #IP="slotScope, slotData">
                               <a-input class="u-margin-neg5px-0" v-model:value="slotData.IP">
@@ -99,6 +99,18 @@ const openKeys = __ref(undefined);
 const isMobile = __ref(undefined);
 const selectIndex = __ref(undefined);
 const IPList = __ref(undefined);
+var ipRowKeySeq = 0;
+function ensureIPRowKey(record) {
+  if (record && typeof record === "object" && !record.__rowKey) {
+    ipRowKeySeq += 1;
+    // 不可枚举，避免随表单数据一起提交给后端
+    Object.defineProperty(record, "__rowKey", { value: "ip-" + ipRowKeySeq, enumerable: false, configurable: true });
+  }
+  return record && record.__rowKey;
+}
+function getIPRowKey(record) {
+  return ensureIPRowKey(record) || "";
+}
 function validateIP(fieldValue) {
   return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(fieldValue);
 }
@@ -136,10 +148,12 @@ function DelList(fieldValue) {
   __state.IPList.splice(fieldValue, 1);
 }
 function handleAdd() {
-  __state.IPList.push({
+  var newRow = {
     IP: "192.168.1.2",
     Mask: "255.255.255.0"
-  });
+  };
+  ensureIPRowKey(newRow);
+  __state.IPList.push(newRow);
 }
 function onOpenChange(entryValue, dataValue) {
   __state.openKeys = entryValue;
@@ -163,6 +177,7 @@ function GetSystemNetwork() {
         var numericValue3Value = response.data.list[numericValue];
         null == numericValue3Value.IPv4 && (numericValue3Value.IPv4 = []);
         null == numericValue3Value.IPv6 && (numericValue3Value.IPv6 = []);
+        for (var ipIndex = 0; ipIndex < numericValue3Value.IPv4.length; ipIndex++) ensureIPRowKey(numericValue3Value.IPv4[ipIndex]);
         componentInstance.NetList.push(numericValue3Value);
       }
       componentInstance.onOpenChange(componentInstance.NetList[0].Name, 0);

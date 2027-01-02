@@ -153,6 +153,9 @@ func handleCustomReport(currentActionRequest *dispatch.Request) {
 	case "DataSourceDel", "DataSourceDelete":
 		deleteByUUID(currentActionRequest, "custom_report_data_source", "uuid")
 	case "DataSourceTest":
+		if !guardAdminOnly(currentActionRequest) {
+			return
+		}
 		uuid := currentActionRequest.Str("uuid", "data_source_uuid")
 		var ds map[string]interface{}
 		if uuid != "" {
@@ -184,17 +187,26 @@ func handleCustomReport(currentActionRequest *dispatch.Request) {
 	case "DataSourceTables":
 		dispatch.RespondList(currentActionRequest.Controller, []string{"devices", "devices_history_data_list", "devices_alarm_list", "device_real_data"}, 4)
 	case "DataSourceColumns":
+		if !guardAdminOnly(currentActionRequest) {
+			return
+		}
 		reportName := currentActionRequest.Str("table", "table_name", "name")
+		if err := validateTableIdentifier(reportName); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
+			return
+		}
 		var previousReportRows []map[string]interface{}
-		_ = db.RawQuery("PRAGMA table_info(" + reportName + ")").Read(&previousReportRows).Error
+		_ = db.RawQuery("PRAGMA table_info(\"" + reportName + "\")").Read(&previousReportRows).Error
 		dispatch.RespondList(currentActionRequest.Controller, previousReportRows, int64(len(previousReportRows)))
 	case "DataSourceValues", "DataSourceValueList":
 		dispatch.RespondList(currentActionRequest.Controller, []string{}, 0)
 	case "DataSourceSQLPreview", "SQLPreview":
+		if !guardAdminOnly(currentActionRequest) {
+			return
+		}
 		sqlText := strings.TrimSpace(currentActionRequest.Str("sql", "query", "sql_script"))
-		up := strings.ToUpper(sqlText)
-		if sqlText == "" || !(strings.HasPrefix(up, "SELECT") || strings.HasPrefix(up, "WITH")) {
-			dispatch.RespondErr(currentActionRequest.Controller, "仅允许执行 SELECT 查询")
+		if err := validateReadOnlySQL(sqlText); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}
 		var nextReportRows []map[string]interface{}

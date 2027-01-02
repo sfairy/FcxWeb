@@ -59,6 +59,10 @@ func InitDB(path string) (*gorm.DB, error) {
 			sqlDB.SetConnMaxLifetime(time.Hour)
 		}
 		DB = db
+		if err := EnsureAuthSchema(db); err != nil {
+			initErr = err
+			return
+		}
 		if dbValue, xerr := OpenXorm(path); xerr == nil {
 			XORM = dbValue
 		}

@@ -84,13 +84,11 @@ import { createLegacyForm as __createLegacyForm } from "@/composables/useForm";
 import { mergeRecords } from "@/utils/common/collection";
 import * as userAuthApi from "@/api/services/UserAuthApi";
 import * as systemApi from "@/api/services/SystemApi";
-import md5 from "js-md5";
 import * as passwordPolicy from "@/utils/modules/PasswordPolicy";
 import type { DynamicValue } from "@/types/dynamic";
 defineOptions({ name: "UserAdd" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = md5;
 const __route = __useRoute();
 const __router = __useRouter();
 const { t: __t, te: __te, locale: __locale } = __useI18nLocale();
@@ -120,7 +118,7 @@ function AddUser() {
     if (!fieldValue) {
       var usernameRecord: Record<string, DynamicValue> = {
         Username: componentInstance.EditForm.getFieldValue("UserName"),
-        password: computedValue(componentInstance.EditForm.getFieldValue("NewPassword")),
+        password: String(componentInstance.EditForm.getFieldValue("NewPassword") || ""),
         name: componentInstance.EditForm.getFieldValue("name"),
         phone: componentInstance.EditForm.getFieldValue("phone"),
         email: componentInstance.EditForm.getFieldValue("email"),

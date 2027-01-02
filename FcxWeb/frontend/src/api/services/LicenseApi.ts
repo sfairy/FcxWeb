@@ -1,9 +1,10 @@
 import type { AxiosResponse } from "axios";
 import * as request from "@/api/client";
 import * as ROUTES from "@/constants/Routes";
+import type { DynamicValue } from "@/types/dynamic";
 
 export const AUTH_STORE_URL: string =
-  ((import.meta.env.VITE_STORE_URL as string | undefined) || "http://auth.ismctl.cn:5566").replace(/\/+$/, "");
+  String(import.meta.env.VITE_STORE_URL || "").trim().replace(/\/+$/, "");
 
 export interface AuthLicenseInfo {
   AuthRemainingTimeDays: number;
@@ -100,8 +101,11 @@ export async function fetchLicenseStatus(force = false): Promise<boolean> {
     return licenseCache.licensed;
   }
   try {
-    const response = await getAuthLicenseInfo();
-    const licensed = Boolean(response.data?.list?.IsLicense);
+    // 路由守卫只需要授权布尔值：/checkLicense 仅返回 {"islicense":bool}，
+    // 避免每次导航都传输包含 OEM 内嵌图片的完整 /GetAuthLicenseInfo 载荷。
+    const response = await checkLicense();
+    const data: DynamicValue = response.data;
+    const licensed = Boolean(data?.islicense ?? data?.list?.IsLicense);
     licenseCache = { licensed, expiresAt: now + CACHE_TTL_MS };
     return licensed;
   } catch {

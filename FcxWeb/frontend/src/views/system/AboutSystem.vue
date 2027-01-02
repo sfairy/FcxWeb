@@ -6,7 +6,7 @@
       <a-list-item-meta :description="currentVersionDes">
         <template #title><a >
           {{ systemName }}</a></template>
-          <template #avatar><a-avatar :src="systemLogo" >
+          <template #avatar><a-avatar :src="systemLogo" :style="systemLogo ? 'background-color:transparent;border-radius:0;overflow:visible' : ''" >
           </a-avatar></template>
         </a-list-item-meta>
       </a-list-item>

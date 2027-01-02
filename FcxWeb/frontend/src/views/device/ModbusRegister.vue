@@ -388,7 +388,7 @@
                                                                                                                       </a-spin>
                                                                                                                     </a-card>
                                                                                                                   </template>
-                                                                                                                  <a-modal size="large" :bodyStyle="{width:'800px',height:'210px'}" :title="isEditTrue?$t('dataModel.modbusModel.EditRegisterGroup'):$t('dataModel.modbusModel.RegisterGroup')" on-ok="handleOk" v-model:open="RegisterVisible">
+                                                                                                                  <a-modal size="large" :bodyStyle="{width:'800px',height:'210px'}" :title="isEditTrue?$t('dataModel.modbusModel.EditRegisterGroup'):$t('dataModel.modbusModel.RegisterGroup')" v-model:open="RegisterVisible">
                                                                                                                     <template #footer>
                                                                                                                       <div>
                                                                                                                         <a-button type="primary" key="submit" @click="addRegisterGroup">

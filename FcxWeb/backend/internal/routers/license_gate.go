@@ -22,6 +22,12 @@ func licenseGate(ctx *bctx.Context) {
 		strings.HasPrefix(path, "/whepstream/") || strings.HasPrefix(path, "/webrtcstream/") {
 		return
 	}
+	if path == "/WitePhysicalID" {
+		return
+	}
+	if isPublicRoute(path, method) {
+		return
+	}
 	if license.State().Licensed {
 		return
 	}
@@ -33,7 +39,7 @@ func licenseGate(ctx *bctx.Context) {
 	if strings.EqualFold(method, http.MethodGet) && !IsAPIRoute(path, method) && path != "/healthz" {
 		return
 	}
-	if isLicenseExemptAPI(path) {
+	if isLicenseReadRoute(path, method) || isActivationWriteRoute(path, method) {
 		return
 	}
 	ctx.Output.SetStatus(http.StatusForbidden)
@@ -45,29 +51,7 @@ func licenseGate(ctx *bctx.Context) {
 	}, false, false)
 }
 
-// isLicenseExemptAPI 未授权时仍需可访问的接口白名单。
+// isLicenseExemptAPI 查询路径是否属于未授权豁免集合（兼容旧测试；实际判定带 HTTP 方法）。
 func isLicenseExemptAPI(path string) bool {
-	for _, item := range []string{
-		"/login",
-		"/User/Login",
-		"/GetPhysicalIDCheck",
-		"/WitePhysicalID",
-		"/GetAuthLicenseInfo",
-		"/AuthUpload",
-		"/checkLicense",
-		"/saveLicense",
-		"/GetSystemParams",
-		"/GetSystemParamsList",
-		"/GetSystemDeviceInfo",
-		"/GetSystemNetworkInfo",
-		"/GetCustomPel",
-		"/DisplayLoginPage",
-		"/health",
-		"/healthz",
-	} {
-		if path == item {
-			return true
-		}
-	}
-	return false
+	return isLicenseReadRoute(path, http.MethodGet) || isActivationWriteRoute(path, http.MethodPost)
 }

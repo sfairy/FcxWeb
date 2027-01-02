@@ -17,7 +17,7 @@
                   <img class="digital-twin-cover" :src="''==slotScope.DisplayImage?'/static/images/brand/app-cover-default.svg':slotScope.DisplayImage"/>
                   <template #action>
                     <div class="digital-twin-upload-mask" @click="updateImageIndex(slotData)">
-                      <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
+                      <a-upload :progress="{ type: 'line' }" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
                         <a-row>
                           <span class="digital-twin-upload-icon">
                             <AppIcon name="upload">

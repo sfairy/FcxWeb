@@ -1,65 +1,25 @@
-import { createRouter, createWebHistory } from "vue-router";
-import type { RouteRecordRaw } from "vue-router";
-import { readToken } from "@/utils/storage";
-
-const routes: RouteRecordRaw[] = [
-  {
-    path: "/login",
-    name: "Login",
-    component: () => import("@/views/Login.vue"),
-    meta: { public: true, title: "登录" }
-  },
-  {
-    path: "/register",
-    name: "Register",
-    component: () => import("@/views/Register.vue"),
-    meta: { public: true, title: "注册" }
-  },
-  {
-    path: "/",
-    component: () => import("@/components/StoreLayout.vue"),
-    meta: { requiresAuth: true },
-    children: [
-      { path: "", redirect: "/AuthCode" },
-      {
-        path: "AuthCode",
-        name: "AuthCode",
-        component: () => import("@/views/AuthCode.vue"),
-        meta: { requiresAuth: true, title: "授权码管理" }
-      },
-      {
-        path: "Profile",
-        name: "Profile",
-        component: () => import("@/views/Profile.vue"),
-        meta: { requiresAuth: true, title: "个人中心" }
-      }
-    ]
-  },
-  {
-    path: "/:pathMatch(.*)*",
-    redirect: "/AuthCode"
-  }
-];
+import { createRouter, createWebHistory } from 'vue-router'
+import { storefrontRoutes, installStoreSessionHooks } from '../modules/storefront/router'
+import { adminRoutes, installAdminSessionHooks } from '../modules/admin/router'
+import { setupRoutes, installSetupGuards } from '../modules/setup/router'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
-});
+  routes: [
+    ...setupRoutes,
+    ...storefrontRoutes,
+    ...adminRoutes,
+    { path: '/:pathMatch(.*)*', redirect: '/user/dashboard/index' },
+  ],
+})
 
-router.beforeEach((to, _from, next) => {
-  const title = typeof to.meta.title === "string" ? to.meta.title : "";
-  document.title = title ? `${title} | FcxWeb-Store 授权商店` : "FcxWeb-Store 授权商店";
-  const token = readToken();
-  if (to.meta.requiresAuth && !token) {
-    return next({
-      path: "/login",
-      query: to.fullPath && to.fullPath !== "/" ? { redirect: to.fullPath } : undefined
-    });
-  }
-  if (to.meta.public && token) {
-    return next("/AuthCode");
-  }
-  next();
-});
+installSetupGuards(router)
+installStoreSessionHooks(router)
+installAdminSessionHooks(router)
 
-export default router;
+router.afterEach((to) => {
+  const title = typeof to.meta.title === 'string' ? to.meta.title : ''
+  document.title = title ? `${title} | FcxWeb-Store 授权商店` : 'FcxWeb-Store 授权商店'
+})
+
+export default router

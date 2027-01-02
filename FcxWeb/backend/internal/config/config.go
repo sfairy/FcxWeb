@@ -194,7 +194,7 @@ func AppData() AppConfData {
 			SessionName:                 AppString("sessionname", "FcxWebSession"),
 			Graceful:                    AppBool("graceful", true),
 			TokenExpireStime:            AppInt("tokenexpirestime", 720),
-			JwtKey:                      AppString("jwtkey", "fcxwebjwt"),
+			JwtKey:                      AppString("jwtkey", ""),
 			RecoverPanic:                AppBool("recoverpanic", true),
 			MaxMemory:                   int64(AppInt("maxmemory", 209715200)),
 			EnableMqttBreoken:           AppBool("enablemqttbreoken", false),

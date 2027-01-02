@@ -143,7 +143,8 @@ COPY dist/FcxWeb/backend/linux-amd64 /app
 # 前端构建产物独立装配，与后端同进程托管
 COPY dist/FcxWeb/frontend /app/frontend
 
-# 运行期数据目录必须可写：SQLite、会话、证书缓存与授权文件 active.dat/license.lic
+# 运行期数据目录必须可写：SQLite、会话、证书缓存与授权码文件 active.dat
+# （OEM 授权 license.lic 位于 /app/static/company/license.lic）
 RUN mkdir -p /app/data/auth \
  && chown -R fcxweb:fcxweb /app/data \
  && chmod +x /app/fcxwebserver 2>/dev/null || true

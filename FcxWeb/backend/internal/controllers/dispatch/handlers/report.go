@@ -263,6 +263,9 @@ func handleSQLReportTemplete(currentActionRequest *dispatch.Request) {
 	case "Get", "GetSQLReportTemplete":
 		getTable(currentActionRequest, "sql_report_templete")
 	case "Run", "Execute", "Query":
+		if !guardAdminOnly(currentActionRequest) {
+			return
+		}
 		sqlText := strings.TrimSpace(currentActionRequest.Str("sql_script", "sql", "content"))
 		if sqlText == "" {
 			uuid := currentActionRequest.Str("uuid")
@@ -270,9 +273,8 @@ func handleSQLReportTemplete(currentActionRequest *dispatch.Request) {
 			_ = currentActionRequest.DB().From("sql_report_templete").Filter("uuid = ?", uuid).One(&tpl).Error
 			sqlText = strings.TrimSpace(fmt.Sprint(tpl["sql_script"]))
 		}
-		up := strings.ToUpper(sqlText)
-		if sqlText == "" || !(strings.HasPrefix(up, "SELECT") || strings.HasPrefix(up, "WITH") || strings.HasPrefix(up, "PRAGMA")) {
-			dispatch.RespondErr(currentActionRequest.Controller, "仅允许执行 SELECT 查询")
+		if err := validateReadOnlySQL(sqlText); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}
 		var templeteRows []map[string]interface{}

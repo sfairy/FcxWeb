@@ -3,6 +3,7 @@
 package license
 
 import (
+	"crypto/ed25519"
 	"errors"
 	"fmt"
 	"io"
@@ -15,6 +16,58 @@ import (
 
 	shared "fcxweb/license"
 )
+
+// embeddedLicensePublicKeyPEM 是内置的 Ed25519 授权验签公钥（与授权商店默认开发密钥配对）。
+// 生产环境可通过 FCXWEB_LICENSE_PUBLIC_KEY / FCXWEB_LICENSE_PUBLIC_KEY_PATH 追加或替换受信公钥。
+const embeddedLicensePublicKeyPEM = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA+c7uUKGJarhpKks8b8M6BBbwoElR+31G8gxWCg4FyOA=
+-----END PUBLIC KEY-----`
+
+var (
+	publicKeysMu    sync.Mutex
+	cachedKeys      map[string]ed25519.PublicKey
+	cachedKeysStamp string
+)
+
+// TrustedPublicKeys 返回当前受信任的授权签名公钥集合。
+// 默认包含内嵌公钥，并支持通过环境变量追加（PEM 内容或路径）以支持密钥轮换。
+func TrustedPublicKeys() (map[string]ed25519.PublicKey, error) {
+	pemTexts := []string{embeddedLicensePublicKeyPEM}
+	if text := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_PUBLIC_KEY")); text != "" {
+		pemTexts = append(pemTexts, text)
+	}
+	if text := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_PUBLIC_KEYS")); text != "" {
+		pemTexts = append(pemTexts, text)
+	}
+	paths := []string{}
+	for _, envName := range []string{"FCXWEB_LICENSE_PUBLIC_KEY_PATH", "FCXWEB_LICENSE_PUBLIC_KEYS_PATH"} {
+		for _, item := range strings.Split(os.Getenv(envName), ",") {
+			if trimmed := strings.TrimSpace(item); trimmed != "" {
+				paths = append(paths, trimmed)
+			}
+		}
+	}
+	stamp := fmt.Sprintf("%v|%v", pemTexts, paths)
+	publicKeysMu.Lock()
+	defer publicKeysMu.Unlock()
+	if cachedKeys != nil && cachedKeysStamp == stamp {
+		return cachedKeys, nil
+	}
+	keys, err := shared.KeysFromPEM(pemTexts...)
+	if err != nil {
+		return nil, err
+	}
+	fileKeys, err := shared.LoadPublicKeys(paths...)
+	if err != nil {
+		return nil, err
+	}
+	for keyID, key := range fileKeys {
+		keys[keyID] = key
+	}
+	cachedKeys = keys
+	cachedKeysStamp = stamp
+	return keys, nil
+}
 
 // DataDir 返回 FcxWeb 运行期数据目录（默认 data，可用 FCXWEB_DATA_DIR 覆盖）。
 func DataDir() string {
@@ -30,8 +83,21 @@ func AuthDir() string { return filepath.Join(DataDir(), "auth") }
 // ActiveFile 返回 active.dat 路径。
 func ActiveFile() string { return filepath.Join(AuthDir(), "active.dat") }
 
-// OEMFile 返回 OEM license.lic 路径。
-func OEMFile() string { return filepath.Join(AuthDir(), "license.lic") }
+// OEMFile 返回唯一的 OEM license.lic 路径：主项目静态目录 static/company/license.lic。
+// 候选顺序与静态资源目录一致：FCXWEB_STATIC_DIR > 部署布局（后端工作目录下 static/）>
+// 开发布局（../frontend/public/static/）> dist 布局；优先返回已存在目录下的路径。
+func OEMFile() string {
+	paths := oemStaticLicensePaths()
+	for _, path := range paths {
+		if info, err := os.Stat(filepath.Dir(path)); err == nil && info.IsDir() {
+			return path
+		}
+	}
+	if len(paths) > 0 {
+		return paths[0]
+	}
+	return filepath.Join("static", "company", "license.lic")
+}
 
 // MachineCode 返回当前机器的授权机器码（16 位大写）。
 func MachineCode() string { return shared.GetPhysicalID() }
@@ -44,6 +110,22 @@ type cacheState struct {
 	oemSize         int64
 	initialized     bool
 	lastActiveError string
+}
+
+// oemStaticLicensePaths 返回主项目静态目录中 OEM license.lic 的候选路径：
+// 部署布局（后端工作目录下的 static/company）与开发布局（FcxWeb/backend 下的
+// ../frontend/public/static/company）都兼容。
+func oemStaticLicensePaths() []string {
+	paths := make([]string, 0, 4)
+	if dir := strings.TrimSpace(os.Getenv("FCXWEB_STATIC_DIR")); dir != "" {
+		paths = append(paths, filepath.Join(dir, "company", "license.lic"))
+	}
+	return append(paths,
+		filepath.Join("static", "company", "license.lic"),
+		filepath.Join("..", "frontend", "public", "static", "company", "license.lic"),
+		filepath.Join("frontend", "public", "static", "company", "license.lic"),
+		filepath.Join("..", "dist", "frontend", "static", "company", "license.lic"),
+	)
 }
 
 var (
@@ -103,7 +185,7 @@ func refreshLocked(force bool) {
 		if err != nil {
 			cache.lastActiveError = err.Error()
 			state = shared.Evaluate(nil, machineCode, time.Now())
-		} else if parsed, err := shared.DecryptActiveBytes(data); err != nil {
+		} else if parsed, err := decryptActiveBytes(data); err != nil {
 			cache.lastActiveError = err.Error()
 			state = shared.Evaluate(nil, machineCode, time.Now())
 			state.Message = "授权文件无效: " + err.Error()
@@ -118,18 +200,11 @@ func refreshLocked(force bool) {
 	}
 
 	var oem *shared.OEMLicense
-	// 优先 data/auth/license.lic，兼容 static/company/license.lic 只读放置。
-	for _, path := range []string{oemPath, filepath.Join("static", "company", "license.lic")} {
-		data, err := os.ReadFile(path)
-		if err != nil {
-			continue
+	// 唯一 OEM 授权文件：主项目静态目录 static/company/license.lic。
+	if data, err := os.ReadFile(oemPath); err == nil {
+		if parsed, err := decryptOEMBytes(data); err == nil && parsed.Validate() == nil {
+			oem = &parsed
 		}
-		parsed, err := shared.DecryptOEMLicenseBytes(data)
-		if err != nil || parsed.Validate() != nil {
-			continue
-		}
-		oem = &parsed
-		break
 	}
 	state.OEM = oem
 	state.IsOEM = oem != nil
@@ -174,7 +249,7 @@ func WriteActiveCode(code string) (int, error) {
 	if code == "" {
 		return -1, errors.New("授权码不能为空")
 	}
-	active, err := shared.DecryptActiveCode(code)
+	active, err := decryptActiveCode(code)
 	if err != nil {
 		return -1, fmt.Errorf("授权码无效: %w", err)
 	}
@@ -185,7 +260,8 @@ func WriteActiveCode(code string) (int, error) {
 	if err := os.MkdirAll(AuthDir(), 0o755); err != nil {
 		return -5, err
 	}
-	normalized := strings.ToLower(strings.TrimSpace(code))
+	// 保留原始授权码内容（兼容无签名 Hex 与旧签名信封），仅去除首尾空白。
+	normalized := strings.TrimSpace(code)
 	if err := os.WriteFile(ActiveFile(), []byte(normalized), 0o644); err != nil {
 		return -5, err
 	}
@@ -193,44 +269,46 @@ func WriteActiveCode(code string) (int, error) {
 	return 0, nil
 }
 
-// SaveOEMLicense 解密、校验并保存 OEM license.lic。
+// SaveOEMLicense 解密、校验并保存 OEM license.lic（兼容无签名旧格式与签名信封）。
 // 返回码：0 成功；-2 文件解密/格式错误；-3 写入失败。
 func SaveOEMLicense(data []byte) (shared.OEMLicense, int, error) {
-	oem, err := shared.DecryptOEMLicenseBytes(data)
+	oem, err := decryptOEMBytes(data)
 	if err != nil {
 		return oem, -2, err
 	}
 	if err := oem.Validate(); err != nil {
 		return oem, -2, err
 	}
-	if err := os.MkdirAll(AuthDir(), 0o755); err != nil {
+	// 保留上传/拉取到的原文（签名信封或无签名加密文本），避免破坏格式。
+	canonical := strings.TrimSpace(string(data))
+	oemPath := OEMFile()
+	if err := os.MkdirAll(filepath.Dir(oemPath), 0o755); err != nil {
 		return oem, -3, err
 	}
-	canonical, err := shared.EncryptOEMLicense(oem)
-	if err != nil {
-		return oem, -2, err
-	}
-	if err := os.WriteFile(OEMFile(), []byte(canonical), 0o644); err != nil {
+	if err := os.WriteFile(oemPath, []byte(canonical), 0o644); err != nil {
 		return oem, -3, err
-	}
-	// 同步一份到 static/company/license.lic（若目录存在），保持静态访问一致。
-	staticDir := filepath.Join("static", "company")
-	if info, err := os.Stat(staticDir); err == nil && info.IsDir() {
-		_ = os.WriteFile(filepath.Join(staticDir, "license.lic"), []byte(canonical), 0o644)
 	}
 	Refresh()
 	return oem, 0, nil
 }
 
-// SyncRemoteOEM 从授权商店拉取 /static/company/license.lic 并缓存到本地。
+// SyncRemoteOEM 从授权商店拉取 /static/company/license.lic 并写入主项目静态目录。
 // 失败时保持本地已有授权，不影响离线运行。
 func SyncRemoteOEM(baseURL string) error {
-	baseURL = strings.TrimRight(strings.TrimSpace(baseURL), "/")
-	if baseURL == "" {
-		return nil
+	targetURL := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_URL"))
+	if targetURL == "" {
+		baseURL = strings.TrimRight(strings.TrimSpace(baseURL), "/")
+		if baseURL == "" {
+			return nil
+		}
+		if strings.HasSuffix(baseURL, "/license.lic") {
+			targetURL = baseURL
+		} else {
+			targetURL = baseURL + "/static/company/license.lic"
+		}
 	}
 	client := &http.Client{Timeout: 8 * time.Second}
-	req, err := http.NewRequest(http.MethodGet, baseURL+"/static/company/license.lic", nil)
+	req, err := http.NewRequest(http.MethodGet, targetURL, nil)
 	if err != nil {
 		return err
 	}
@@ -245,6 +323,11 @@ func SyncRemoteOEM(baseURL string) error {
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
 	if err != nil {
 		return err
+	}
+	// 内容未变化时不重复写盘与刷新缓存，避免周期性同步造成无谓的文件抖动。
+	canonical := strings.TrimSpace(string(data))
+	if existing, readErr := os.ReadFile(OEMFile()); readErr == nil && strings.TrimSpace(string(existing)) == canonical {
+		return nil
 	}
 	if _, code, err := SaveOEMLicense(data); err != nil {
 		return fmt.Errorf("远端 license.lic 无效(%d): %w", code, err)
@@ -294,12 +377,12 @@ type LicenseInfo struct {
 	Message     string
 }
 
-// CheckLicense 兼容旧调用：按当前机器码校验授权串。
+// CheckLicense 兼容旧调用：按当前机器码校验签名授权串。
 func CheckLicense(licenseStr string) LicenseInfo {
 	info := LicenseInfo{MachineCode: MachineCode()}
-	active, err := shared.DecryptActiveCode(licenseStr)
+	active, err := decryptActiveCode(licenseStr)
 	if err != nil {
-		info.Message = "授权文件解密失败: " + err.Error()
+		info.Message = "授权文件校验失败: " + err.Error()
 		return info
 	}
 	state := shared.Evaluate(&active, info.MachineCode, time.Now())
@@ -320,3 +403,27 @@ func GetPhysicalID() string { return MachineCode() }
 
 // Expired 返回当前是否未授权或已过期。
 func Expired() bool { return !State().Licensed }
+
+func decryptActiveBytes(data []byte) (shared.ActiveLicense, error) {
+	keys, err := TrustedPublicKeys()
+	if err != nil {
+		return shared.ActiveLicense{}, err
+	}
+	return shared.DecryptActiveBytesCompat(data, keys)
+}
+
+func decryptActiveCode(code string) (shared.ActiveLicense, error) {
+	keys, err := TrustedPublicKeys()
+	if err != nil {
+		return shared.ActiveLicense{}, err
+	}
+	return shared.DecryptActiveCodeCompat(strings.TrimSpace(code), keys)
+}
+
+func decryptOEMBytes(data []byte) (shared.OEMLicense, error) {
+	keys, err := TrustedPublicKeys()
+	if err != nil {
+		return shared.OEMLicense{}, err
+	}
+	return shared.DecryptOEMLicenseBytesCompat(data, keys)
+}

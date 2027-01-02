@@ -28,12 +28,16 @@ services:
       FCXWEB_STATIC_DIR: /app/frontend/static
       FCXWEB_ASSETS_DIR: /app/frontend/assets
       FCXWEB_FRONTEND_INDEX: /app/frontend/index.html
-      # 授权商店地址（容器出站拉取 OEM license.lic），默认已部署的商店，可按需覆盖为新域名。
-      FCXWEB_LICENSE_SERVER_URL: ${FCXWEB_LICENSE_SERVER_URL:-http://auth.ismctl.cn:5566}
+      # 授权商店地址（容器出站拉取 /static/company/license.lic）。
+      FCXWEB_LICENSE_SERVER_URL: ${FCXWEB_LICENSE_SERVER_URL:-}
       # 浏览器商店入口，供激活页跳转申请授权码。
-      FCXWEB_STORE_URL: ${FCXWEB_STORE_URL:-http://auth.ismctl.cn:5566}
+      FCXWEB_STORE_URL: ${FCXWEB_STORE_URL:-}
       # 机器码覆盖项：留空则由下方 /host 挂载（/host/etc/machine-id 等）派生。
       FCXWEB_MACHINE_ID: ${FCXWEB_MACHINE_ID:-}
+      # 必须显式设置强随机 JWT 签名密钥（至少 16 位，不得使用仓库默认值）。
+      JWT_KEY: ${JWT_KEY:?请设置 JWT_KEY（至少 16 位随机字符串）}
+      # 可选调试令牌；未设置时 /debug/license 关闭（仅本机 127.0.0.1:6060 可访问健康检查）。
+      FCXWEB_DEBUG_TOKEN: ${FCXWEB_DEBUG_TOKEN:-}
     volumes:
       - fcxweb-data:/app/data
       # 授权指纹来源：宿主 machine-id / DMI 只读挂载，容器重建后机器码不变。
@@ -61,7 +65,7 @@ services:
       start_period: ${FCXWEB_APP_HEALTH_START_PERIOD:-90s}
 
 volumes:
-  fcxweb-data:         # 主应用数据（SQLite、授权文件 active.dat/license.lic 等）
+  fcxweb-data:         # 主应用数据（SQLite、授权码文件 active.dat 等）
 
 networks:
   default:

@@ -10,3 +10,4 @@ export const SETUSERPASSWORD: DynamicValue = "/SetUserPassword";
 export const SYSTEMAUTHINFO: DynamicValue = "/GetAuthLicenseInfo";
 export const UPLOADUSERAVATAR: DynamicValue = "/uploadUserAvatar";
 export const USERUNLOCK: DynamicValue = "/UserUnlock";
+export const ADMINRESETPASSWORD: DynamicValue = "/AdminResetPassword";

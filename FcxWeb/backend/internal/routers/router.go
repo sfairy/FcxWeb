@@ -19,6 +19,7 @@ import (
 
 	"fcxweb/backend/internal/controllers"
 	"fcxweb/backend/internal/license"
+	"fcxweb/backend/internal/service"
 )
 
 // autoControllers 全部控制器实例（init 按此清单挂载到 /v1 前缀）。
@@ -82,6 +83,7 @@ var autoControllers = []web.ControllerInterface{
 // init / init.0 —— 包级路由装配：权限过滤链 + XSRF 过滤器 + /v1 控制器自动路由。
 // 顺序与符号语义一致：先 InsertFilterChain（XSRF → 权限），再挂载控制器。
 func init() {
+	service.InvalidateRoleCacheHook = InvalidateRoleCacheFor
 	// 授权门禁：未授权/过期时拦截业务 API，仅放行授权、登录与静态资源。
 	web.InsertFilter("/*", web.BeforeRouter, licenseGate)
 	// API 权限过滤（原程序会话/权限校验先于 XSRF 与路由方法匹配）
@@ -110,6 +112,17 @@ func init() {
 	// 扩展路由：演示前端 GB28281List 页面调用（legacy 545 条原始路由之外新增契约）。
 	if videoController, ok := ctrlMap["Video"]; ok {
 		web.Router("/GetMonibucaVideoList", videoController, "*:GetMonibucaVideoList")
+	}
+
+	// 授权激活：修正拼写后的正式路径（旧 /WitePhysicalID 返回 410 迁移提示）。
+	if systemController, ok := ctrlMap["FcxWebSystem"]; ok {
+		web.Router("/WritePhysicalID", systemController, "*:WitePhysicalID")
+	}
+
+	// 注销：POST /logout（Cookie 会话 + XSRF）
+	if userController, ok := ctrlMap["User"]; ok {
+		web.Router("/logout", userController, "post:Logout")
+		web.Router("/User/Logout", userController, "post:Logout")
 	}
 
 	// /health 健康检查

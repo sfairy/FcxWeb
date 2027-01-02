@@ -2,6 +2,7 @@ package license
 
 import (
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"os"
@@ -9,6 +10,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 )
 
 const (
@@ -36,12 +38,24 @@ func persistMachineID(id string) string {
 			return existing
 		}
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err == nil {
-		if err := os.WriteFile(path, []byte(id+"\n"), 0o644); err == nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err == nil {
+		_ = os.Chmod(filepath.Dir(path), 0o700)
+		if err := os.WriteFile(path, []byte(id+"\n"), 0o600); err == nil {
+			_ = os.Chmod(path, 0o600)
 			return id
 		}
 	}
 	return id
+}
+
+// randomMachineID 在无法读取/派生任何系统标识时生成随机持久化标识，
+// 避免回退为可预测的固定机器码。
+func randomMachineID() string {
+	buf := make([]byte, 32)
+	if _, err := rand.Read(buf); err == nil {
+		return hex.EncodeToString(buf)
+	}
+	return ""
 }
 
 // MachineID 读取稳定的机器标识，优先级：
@@ -77,7 +91,10 @@ func MachineID() string {
 	if host, err := os.Hostname(); err == nil && strings.TrimSpace(host) != "" {
 		return persistMachineID(strings.TrimSpace(host))
 	}
-	return "unknown-machine"
+	if randomID := randomMachineID(); randomID != "" {
+		return persistMachineID(randomID)
+	}
+	return ProtectedID(DefaultAppID, time.Now().String())
 }
 
 // ProtectedID 还原 denisbrodbeck/machineid.ProtectedID 语义：HMAC-SHA256(id, appID)。

@@ -101,23 +101,7 @@ func handleFcxWebSystem(currentActionRequest *dispatch.Request) {
 		wd, _ := os.Getwd()
 		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"hostname": host, "workingDir": wd, "goVersion": runtimeVersion(), "numCPU": numCPU(), "pid": os.Getpid()})
 	case strings.Contains(text, "analysis"):
-		var events int64
-		db.From("runtime_log_event").Filter("deleted_at IS NULL").Total(&events)
-		if currentActionRequest.ProjectUUID() == "" {
-			// 原契约：缺少项目 ID 时返回 code=-1 + 全字段 list + msg
-			dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
-				"code": -1,
-				"list": map[string]interface{}{
-					"DeviceCount": 0, "DeviceOffCount": 0, "AppCount": 0, "longitude": "", "latitude": "",
-					"AlarmCount": 0, "VideoCount": 0, "DataCount": 0, "MemCount": events, "CpuCount": 0,
-					"HostInfo": nil, "MemInfo": nil, "CpuInfo": nil, "DiskInfo": nil, "BootTime": nil,
-					"Goroutine": nil, "NetWork": nil, "TimeZone": "",
-				},
-				"msg": "缺少项目ID",
-			})
-			return
-		}
-		_ = events
+		// 运行环境信息属于主机级数据，不依赖项目上下文；未选择项目时也应返回真实系统信息。
 		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{
 			"code": 0,
 			"list": native.CollectSystemAnalysis(),
@@ -316,64 +300,407 @@ func handleSystemDataModelUpdate(currentActionRequest *dispatch.Request) {
 }
 
 func handleSystemRoles(currentActionRequest *dispatch.Request) {
-	db := currentActionRequest.DB()
-	text := strings.ToLower(currentActionRequest.Action)
-	userName := currentActionRequest.Str("userName", "username", "user_name")
-	if userName == "" {
-		if cl := currentActionRequest.Claims(); cl != nil {
-			userName = cl.Username
-		}
+	db := models.EnsureDB()
+	if db == nil {
+		dispatch.RespondErr(currentActionRequest.Controller, "数据库未初始化")
+		return
 	}
+	action := strings.ToLower(currentActionRequest.Action)
+	roleKey := strings.TrimSpace(currentActionRequest.Str("role_id", "roleId", "RoleId", "uuid", "id", "ID", "role_uuid"))
+	roleName := strings.TrimSpace(currentActionRequest.Str("role_name", "roleName", "RoleName"))
+
+	findRole := func() (*models.RolesList, error) {
+		var role models.RolesList
+		q := db.Model(&models.RolesList{})
+		if roleKey != "" {
+			q = q.Where("LOWER(role_id) = LOWER(?) OR CAST(id AS TEXT) = ?", roleKey, roleKey)
+		} else if roleName != "" {
+			q = q.Where("LOWER(role_name) = LOWER(?) OR LOWER(role_id) = LOWER(?)", roleName, roleName)
+		} else {
+			return nil, fmt.Errorf("缺少角色标识")
+		}
+		if err := q.First(&role).Error; err != nil {
+			return nil, err
+		}
+		return &role, nil
+	}
+
+	normalizeList := func(v interface{}) []string {
+		out := []string{}
+		add := func(s string) {
+			s = strings.TrimSpace(s)
+			if s != "" {
+				out = append(out, s)
+			}
+		}
+		switch t := v.(type) {
+		case nil:
+		case []interface{}:
+			for _, item := range t {
+				add(fmt.Sprint(item))
+			}
+		case []string:
+			out = append(out, t...)
+		case string:
+			raw := strings.TrimSpace(t)
+			if raw == "" {
+				return out
+			}
+			if strings.HasPrefix(raw, "[") {
+				var arr []interface{}
+				if json.Unmarshal([]byte(raw), &arr) == nil {
+					for _, item := range arr {
+						add(fmt.Sprint(item))
+					}
+					return out
+				}
+			}
+			for _, part := range strings.Split(raw, ",") {
+				add(part)
+			}
+		default:
+			add(fmt.Sprint(t))
+		}
+		return out
+	}
+
+	menuKeysFromCatalog := func() map[string]bool {
+		keys := map[string]bool{}
+		var walk func(v interface{})
+		walk = func(v interface{}) {
+			switch t := v.(type) {
+			case map[string]interface{}:
+				if k, ok := t["key"].(string); ok && k != "" {
+					keys[k] = true
+				}
+				if r, ok := t["router"].(string); ok && r != "" {
+					keys[r] = true
+				}
+				for _, child := range t {
+					walk(child)
+				}
+			case []interface{}:
+				for _, child := range t {
+					walk(child)
+				}
+			}
+		}
+		rawCatalog, _ := json.Marshal(ReadMenuCatalog())
+		var catalogDoc interface{}
+		if json.Unmarshal(rawCatalog, &catalogDoc) == nil {
+			walk(catalogDoc)
+		}
+		return keys
+	}
+
+	allowedOps := map[string]bool{"view": true, "add": true, "edit": true, "delete": true, "export": true, "import": true, "execute": true}
+	normalizeOps := func(v interface{}) []string {
+		out := []string{}
+		seen := map[string]bool{}
+		for _, raw := range normalizeList(v) {
+			op := strings.ToLower(strings.TrimSpace(raw))
+			switch op {
+			case "list", "get", "query", "read", "select":
+				op = "view"
+			case "create", "insert":
+				op = "add"
+			case "update", "modify", "save", "set":
+				op = "edit"
+			case "del", "remove":
+				op = "delete"
+			}
+			if allowedOps[op] && !seen[op] {
+				seen[op] = true
+				out = append(out, op)
+			}
+		}
+		return out
+	}
+
+	parseOperationPermissions := func(raw interface{}) map[string][]string {
+		out := map[string][]string{}
+		add := func(ctrl string, v interface{}) {
+			ctrl = strings.ToLower(strings.TrimSpace(ctrl))
+			ops := normalizeOps(v)
+			if ctrl != "" && ctrl != "*" && len(ops) > 0 {
+				out[ctrl] = ops
+			}
+		}
+		switch t := raw.(type) {
+		case map[string]interface{}:
+			for ctrl, v := range t {
+				add(ctrl, v)
+			}
+		case string:
+			rawText := strings.TrimSpace(t)
+			if strings.HasPrefix(rawText, "{") {
+				var m map[string]interface{}
+				if json.Unmarshal([]byte(rawText), &m) == nil {
+					for ctrl, v := range m {
+						add(ctrl, v)
+					}
+				}
+			} else if rawText != "" {
+				// 旧逗号格式仅作为全局基础操作集合，展开到 role_id 对应控制器之外的保留键不被中间件接受。
+				// 这里保存为 JSON 空映射以避免通配放行。
+			}
+		}
+		return out
+	}
+
+	actionPayload := func() (pp string, menu string, device string, hasP, hasM, hasD bool) {
+		// 兼容大小写/下划线别名
+		get := func(keys ...string) (interface{}, bool) {
+			for _, k := range keys {
+				if v, ok := currentActionRequest.Val(k); ok {
+					return v, true
+				}
+			}
+			return nil, false
+		}
+		var opRaw interface{}
+		if v, ok := get("operation_permissions", "operationPermissions", "OperationPermissions", "permission", "Permission", "permissions_map"); ok {
+			opRaw = v
+			hasP = true
+		}
+		if v, ok := get("menu_permission", "menuPermission", "MenuPermission", "permissions", "Permissions", "menus"); ok {
+			menuList := normalizeList(v)
+			// permissions 可能是菜单键数组，也可能是 operation map；若为 map 则交给 opRaw
+			if _, isMap := v.(map[string]interface{}); isMap {
+				if !hasP {
+					opRaw = v
+					hasP = true
+				}
+			} else {
+				validMenu := menuKeysFromCatalog()
+				kept := []string{}
+				for _, k := range menuList {
+					if len(validMenu) == 0 || validMenu[k] {
+						kept = append(kept, k)
+					} else {
+						dispatch.RespondErr(currentActionRequest.Controller, "非法菜单权限: "+k)
+						return "", "", "", false, false, false
+					}
+				}
+				b, _ := json.Marshal(kept)
+				menu = string(b)
+				hasM = true
+			}
+		}
+		if hasP {
+			mapping := parseOperationPermissions(opRaw)
+			b, _ := json.Marshal(mapping)
+			pp = string(b)
+		}
+		if v, ok := get("device_permission", "devicePermissions", "devicePermission", "DevicePermissions", "device_permissions", "devices"); ok {
+			b, _ := json.Marshal(normalizeList(v))
+			device = string(b)
+			hasD = true
+		}
+		return
+	}
+
 	switch {
-	case strings.Contains(text, "permission") || strings.Contains(text, "menu"):
-		roleKey := currentActionRequest.Str("role_uuid", "role_id", "uuid", "roleId")
-		roleName := currentActionRequest.Str("role_name", "roleName")
-		var rolesRow map[string]interface{}
-		_ = db.From("roles_list").Filter("uuid = ? OR role_id = ? OR role_name = ?", roleKey, roleKey, roleName).One(&rolesRow).Error
-		if strings.Contains(text, "update") || strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "edit") {
-			updates := map[string]interface{}{}
-			if rolesValue := currentActionRequest.Str("permission"); rolesValue != "" {
-				updates["permission"] = rolesValue
-			}
-			if currentRolesValue, ok := currentActionRequest.Val("menu_permission", "menuPermission", "menus"); ok {
-				payload, _ := json.Marshal(currentRolesValue)
-				updates["menu_permission"] = string(payload)
-			}
-			if previousRolesValue, ok := currentActionRequest.Val("device_permission", "devicePermission", "devices"); ok {
-				currentPayload, _ := json.Marshal(previousRolesValue)
-				updates["device_permission"] = string(currentPayload)
-			}
-			if len(updates) > 0 && roleKey != "" {
-				_ = db.From("roles_list").Filter("uuid = ? OR role_id = ?", roleKey, roleKey).Modify(updates).Error
-			}
-			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": true, "updates": updates, "role": rolesRow, "menus": ReadMenuCatalog()})
+	case strings.Contains(action, "list"):
+		var roles []models.RolesList
+		db.Where("LOWER(role_id) <> ?", "admin").Order("id ASC").Find(&roles)
+		list := make([]map[string]interface{}, 0, len(roles))
+		for i := range roles {
+			r := roles[i]
+			list = append(list, map[string]interface{}{
+				"ID": r.ID, "id": r.ID, "CreatedAt": r.CreatedAt, "UpdatedAt": r.UpdatedAt,
+				"RoleName": r.RoleName, "role_name": r.RoleName,
+				"RoleId": r.RoleId, "role_id": r.RoleId,
+				"Permission": r.Permission, "permission": r.Permission,
+				"Description": r.Description, "description": r.Description,
+				"MenuPermission": r.MenuPermission, "menu_permission": r.MenuPermission,
+				"DevicePermission": r.DevicePermission, "device_permission": r.DevicePermission,
+			})
+		}
+		// 原契约：{"code":0,"list":[...]}
+		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": 0, "list": list})
+		return
+	case strings.Contains(action, "add") || strings.Contains(action, "create"):
+		roleID := roleKey
+		if roleID == "" {
+			roleID = currentActionRequest.Str("RoleId", "role_name", "roleName")
+		}
+		if roleName == "" {
+			roleName = currentActionRequest.Str("RoleName", "name", "Name", roleID)
+		}
+		if roleID == "" || len(roleID) > 100 || len(roleName) > 100 {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色标识和名称不能为空")
 			return
 		}
-		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"role": rolesRow, "menus": ReadMenuCatalog()})
-	case strings.Contains(text, "list"):
-		rolesRows := make([]map[string]interface{}, 0)
-		nextRolesValue := db.From("roles_list")
-		if hasColumn(db, "roles_list", "deleted_at") {
-			nextRolesValue = nextRolesValue.Filter("deleted_at IS NULL")
+		if strings.EqualFold(roleID, "admin") || strings.EqualFold(roleName, "admin") || strings.EqualFold(roleName, "管理员") {
+			dispatch.RespondErr(currentActionRequest.Controller, "禁止创建内置管理员角色")
+			return
 		}
-		if hasColumn(db, "roles_list", "role_id") {
-			nextRolesValue = nextRolesValue.Filter("LOWER(role_id) <> ?", "admin")
+		var count int64
+		db.Model(&models.RolesList{}).Where("LOWER(role_id) = LOWER(?) OR LOWER(role_name) = LOWER(?)", roleID, roleName).Count(&count)
+		if count > 0 {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色标识或名称已存在")
+			return
 		}
-		_ = nextRolesValue.Sort("id ASC").All(&rolesRows).Error
-		// 原契约：{"code":0,"list":[...]}
-		dispatch.RespondJSON(currentActionRequest.Controller, http.StatusOK, map[string]interface{}{"code": 0, "list": rolesRows})
-	case strings.Contains(text, "get"):
-		getTable(currentActionRequest, "roles_list")
-	case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "save"):
-		replaceOrCreateByUUID(currentActionRequest, "roles_list", "uuid")
-	case strings.Contains(text, "edit") || strings.Contains(text, "update"):
-		replaceOrCreateByUUID(currentActionRequest, "roles_list", "uuid")
-	case strings.Contains(text, "del") || strings.Contains(text, "remove"):
-		deleteByUUID(currentActionRequest, "roles_list", "uuid")
+		perm, menu, device, _, _, _ := actionPayload()
+		now := time.Now()
+		role := models.RolesList{
+			RoleId: roleID, RoleName: roleName,
+			Description: currentActionRequest.Str("description", "Description"),
+			Permission:  perm, MenuPermission: menu, DevicePermission: device,
+			CreatedAt: now, UpdatedAt: now,
+		}
+		if perm == "" {
+			role.Permission = "{}"
+		}
+		if role.MenuPermission == "" {
+			role.MenuPermission = "[]"
+		}
+		if role.DevicePermission == "" {
+			role.DevicePermission = "[]"
+		}
+		if err := db.Create(&role).Error; err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "新增角色失败")
+			return
+		}
+		service.WriteAuthAudit(currentActionRequest.UserUUID(), "role.create", role.RoleId, "", "")
+		dispatch.RespondOK(currentActionRequest.Controller, role)
+		return
+	case strings.Contains(action, "del") || strings.Contains(action, "remove"):
+		role, err := findRole()
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
+			return
+		}
+		if strings.EqualFold(role.RoleId, "admin") || strings.EqualFold(role.RoleName, "admin") || strings.EqualFold(role.RoleName, "管理员") {
+			dispatch.RespondErr(currentActionRequest.Controller, "禁止删除内置管理员角色")
+			return
+		}
+		var bound int64
+		db.Model(&models.User{}).Where("LOWER(role) = LOWER(?) OR LOWER(role) = LOWER(?)", role.RoleId, role.RoleName).Count(&bound)
+		if bound > 0 {
+			dispatch.RespondErr(currentActionRequest.Controller, "仍有用户绑定该角色，禁止删除")
+			return
+		}
+		now := time.Now()
+		db.Model(&models.RolesList{}).Where("id = ?", role.ID).Updates(map[string]interface{}{"deleted_at": &now})
+		service.InvalidateRoleCacheHook(role.RoleId)
+		service.WriteAuthAudit(currentActionRequest.UserUUID(), "role.delete", role.RoleId, "", "")
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"deleted": 1})
+		return
+	case strings.Contains(action, "permission") || strings.Contains(action, "menu"):
+		role, err := findRole()
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
+			return
+		}
+		if strings.Contains(action, "update") || strings.Contains(action, "save") || strings.Contains(action, "set") || strings.Contains(action, "edit") {
+			if strings.EqualFold(role.RoleId, "admin") {
+				dispatch.RespondErr(currentActionRequest.Controller, "禁止修改内置管理员角色权限")
+				return
+			}
+			updates := map[string]interface{}{"updated_at": time.Now()}
+			if strings.Contains(action, "devicepermission") {
+				if v, ok := currentActionRequest.Val("device_permission", "devicePermissions", "devicePermission", "DevicePermissions", "devices"); ok {
+					b, _ := json.Marshal(normalizeList(v))
+					updates["device_permission"] = string(b)
+				}
+			} else {
+				perm, menu, device, hasP, hasM, hasD := actionPayload()
+				if !hasP && !hasM && !hasD {
+					dispatch.RespondErr(currentActionRequest.Controller, "无有效权限数据")
+					return
+				}
+				if hasP {
+					updates["permission"] = perm
+				}
+				if hasM {
+					updates["menu_permission"] = menu
+				}
+				if hasD {
+					updates["device_permission"] = device
+				}
+			}
+			if err := db.Model(&models.RolesList{}).Where("id = ?", role.ID).Updates(updates).Error; err != nil {
+				dispatch.RespondErr(currentActionRequest.Controller, "权限保存失败")
+				return
+			}
+			service.InvalidateRoleCacheHook(role.RoleId)
+			// 角色权限变更后吊销绑定该角色的用户会话，登录/下一次请求重新加载权限。
+			var users []models.User
+			db.Where("LOWER(role) = LOWER(?) OR LOWER(role) = LOWER(?)", role.RoleId, role.RoleName).Find(&users)
+			for _, u := range users {
+				_ = service.RevokeUserSessions(u.Uuid, "role_permission_changed", "")
+			}
+			service.WriteAuthAudit(currentActionRequest.UserUUID(), "role.permissions.update", role.RoleId, "", "")
+			var fresh models.RolesList
+			db.Where("id = ?", role.ID).First(&fresh)
+			dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{"updated": true, "role": fresh})
+			return
+		}
+		var opMap map[string][]string
+		_ = json.Unmarshal([]byte(role.Permission), &opMap)
+		var menuKeys []string
+		_ = json.Unmarshal([]byte(role.MenuPermission), &menuKeys)
+		var devices []string
+		_ = json.Unmarshal([]byte(role.DevicePermission), &devices)
+		dispatch.RespondOK(currentActionRequest.Controller, map[string]interface{}{
+			"role": role, "role_id": role.RoleId,
+			"permissions": menuKeys, "menu_permission": menuKeys,
+			"operation": opMap, "operationPermissions": opMap, "operation_permissions": opMap,
+			"devicePermissions": devices, "device_permission": devices,
+		})
+		return
+	case strings.Contains(action, "edit") || strings.Contains(action, "update"):
+		role, err := findRole()
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
+			return
+		}
+		if strings.EqualFold(role.RoleId, "admin") && roleName != "" && !strings.EqualFold(roleName, "admin") && !strings.EqualFold(roleName, "管理员") {
+			dispatch.RespondErr(currentActionRequest.Controller, "禁止修改内置管理员角色")
+			return
+		}
+		updates := map[string]interface{}{"updated_at": time.Now()}
+		if roleName != "" {
+			if !strings.EqualFold(role.RoleId, "admin") {
+				updates["role_name"] = roleName
+			}
+		}
+		if desc := currentActionRequest.Str("description", "Description"); desc != "" {
+			updates["description"] = desc
+		}
+		perm, menu, device, hasP, hasM, hasD := actionPayload()
+		if hasP {
+			updates["permission"] = perm
+		}
+		if hasM {
+			updates["menu_permission"] = menu
+		}
+		if hasD {
+			updates["device_permission"] = device
+		}
+		if err := db.Model(&models.RolesList{}).Where("id = ?", role.ID).Updates(updates).Error; err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "更新角色失败")
+			return
+		}
+		service.InvalidateRoleCacheHook(role.RoleId)
+		service.WriteAuthAudit(currentActionRequest.UserUUID(), "role.update", role.RoleId, "", "")
+		var fresh models.RolesList
+		db.Where("id = ?", role.ID).First(&fresh)
+		dispatch.RespondOK(currentActionRequest.Controller, fresh)
+		return
+	case strings.Contains(action, "get"):
+		role, err := findRole()
+		if err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, "角色不存在")
+			return
+		}
+		dispatch.RespondOK(currentActionRequest.Controller, role)
+		return
 	default:
-		listTable(currentActionRequest, "roles_list", nil)
+		dispatch.RespondErr(currentActionRequest.Controller, "不支持的角色操作")
 	}
-	_ = userName
 }
 
 func handleSystemAI(currentActionRequest *dispatch.Request) {

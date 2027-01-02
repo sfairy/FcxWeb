@@ -38,16 +38,33 @@ interface TokenPayloadObject {
 
 type TokenPayload = string | TokenPayloadObject;
 
-const COOKIE_AUTH: DynamicValue = "Authorization";
-const COOKIE_PROJECT: DynamicValue = "ProjectUuid";
-const COOKIE_SHARE: DynamicValue = "ShareAppToken";
-const MODES: Record<string, string> = {
-  [authModes.BEARER]: COOKIE_AUTH,
-  [authModes.AUTH1]: COOKIE_PROJECT,
-  [authModes.AUTH2]: "",
-  [authModes.AUTH3]: COOKIE_SHARE
-};
-const AUTH_HEADER_LOWER: DynamicValue = "authorization";
+const PROJECT_KEY: DynamicValue = "fcxweb-project";
+
+/**
+ * 严格安全模式：会话令牌只保存在 HttpOnly Cookie 中，JS 不持久化任何密码或访问令牌。
+ * 这里仅保留运行期内存标记（用于当前页面生命周期内判断是否已建立会话），
+ * 刷新页面后由路由守卫通过 HttpOnly Cookie 探针恢复会话。
+ */
+let memorySession = false;
+let memoryProject = "";
+const LEGACY_LOCAL_KEYS: DynamicValue[] = [
+  "fcxweb-token",
+  "fcxweb-user",
+  "fcxweb-menu",
+  "fcxweb-roles",
+  "fcxweb-permissions",
+  "expireAt",
+  "admin.routes",
+  "admin.permissions",
+  "admin.roles",
+  "admin.user",
+  "phoneUser",
+  "phonePassword",
+  "autologin",
+  "User",
+  "Password",
+  "LoginFrom"
+];
 
 function readCookie(name: string): string {
   if (typeof document === "undefined") return "";
@@ -64,63 +81,6 @@ function readCookie(name: string): string {
     }
   }
   return "";
-}
-
-function writeCookie(name: string, value: unknown, expireAt?: Date | number | string): void {
-  if (typeof document === "undefined") return;
-  let expires: DynamicValue = "";
-  let date: Date | null = null;
-  if (expireAt instanceof Date) date = expireAt;
-  else if (typeof expireAt === "number" && Number.isFinite(expireAt)) {
-    date = new Date(expireAt < 1e12 ? Date.now() + expireAt * 1000 : expireAt);
-  } else if (typeof expireAt === "string" && expireAt) {
-    const parsed: DynamicValue = Date.parse(expireAt);
-    if (Number.isFinite(parsed)) date = new Date(parsed);
-  }
-  if (date) {
-    expires = "; expires=" + date.toUTCString();
-  } else if (typeof expireAt === "number" && Number.isFinite(expireAt)) {
-    const expiryDate: DynamicValue = new Date();
-    expiryDate.setTime(expiryDate.getTime() + expireAt * 86400000);
-    expires = "; expires=" + expiryDate.toUTCString();
-  }
-  document.cookie =
-    name +
-    "=" +
-    encodeURIComponent(value == null ? "" : String(value)) +
-    expires +
-    "; path=/; SameSite=Lax";
-}
-
-function removeCookie(name: string): void {
-  if (typeof document === "undefined") return;
-  document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
-}
-
-function sessionGet(name: string): string {
-  try {
-    return (typeof sessionStorage !== "undefined" && sessionStorage.getItem(name)) || "";
-  } catch {
-    return "";
-  }
-}
-
-function sessionSet(name: string, value: unknown): void {
-  try {
-    if (typeof sessionStorage !== "undefined") {
-      sessionStorage.setItem(name, value == null ? "" : String(value));
-    }
-  } catch {
-    // ignore storage errors
-  }
-}
-
-function sessionRemove(name: string): void {
-  try {
-    if (typeof sessionStorage !== "undefined") sessionStorage.removeItem(name);
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function localGet(name: string): string {
@@ -147,59 +107,64 @@ function localRemove(name: string): void {
   }
 }
 
-function resolveMode(mode?: string): AuthMode {
-  return mode && MODES[mode] !== undefined ? (mode as AuthMode) : authModes.BEARER;
+function getStoredProject(): string {
+  return memoryProject || localGet(PROJECT_KEY);
 }
 
 export function setAuthToken(payload?: TokenPayload, mode?: string): string | undefined {
-  const resolvedMode: DynamicValue = resolveMode(mode);
+  const resolvedMode: DynamicValue = mode || authModes.BEARER;
   const payloadData: TokenPayloadObject =
     payload && typeof payload === "object" ? payload : { token: payload };
   const token: DynamicValue = payloadData.token != null ? payloadData.token : (payload as unknown as string | undefined);
-  const cookieName: DynamicValue = MODES[resolvedMode];
-  if (cookieName) {
-    writeCookie(cookieName, token, payloadData.expireAt);
-    sessionSet(cookieName, token);
-  }
   if (resolvedMode === authModes.BEARER) {
-    localSet("fcxweb-token", token);
-    if (payloadData.expireAt !== undefined) localSet("expireAt", payloadData.expireAt);
-  } else if (resolvedMode === authModes.AUTH1) {
-    localSet("fcxweb-project", token);
+    memorySession = Boolean(token);
+    return token || undefined;
+  }
+  if (resolvedMode === authModes.AUTH1) {
+    memoryProject = token ? String(token) : "";
+    if (memoryProject) localSet(PROJECT_KEY, memoryProject);
+    else localRemove(PROJECT_KEY);
+    return memoryProject;
   }
   return token;
 }
 
+export function markSessionActive(active: boolean): void {
+  memorySession = Boolean(active);
+}
+
 export function clearAuthTokens(mode?: string): void {
-  const resolvedMode: DynamicValue = resolveMode(mode);
+  const resolvedMode: DynamicValue = mode || authModes.BEARER;
   if (resolvedMode === authModes.BEARER) {
-    [COOKIE_AUTH, COOKIE_PROJECT, COOKIE_SHARE].forEach((name?: DynamicValue) => {
-      removeCookie(name);
-      sessionRemove(name);
-    });
-    localRemove("fcxweb-token");
-    localRemove("expireAt");
-    localRemove("fcxweb-project");
+    memorySession = false;
+    memoryProject = "";
+    LEGACY_LOCAL_KEYS.forEach((key: string) => localRemove(key));
+    localRemove(PROJECT_KEY);
+    try {
+      if (typeof sessionStorage !== "undefined") {
+        ["Authorization", "ProjectUuid", "ShareAppToken", "fcxweb-token", "fcxweb-project"].forEach((key) =>
+          sessionStorage.removeItem(key)
+        );
+      }
+    } catch {
+      // ignore storage errors
+    }
   } else if (resolvedMode === authModes.AUTH1) {
-    removeCookie(COOKIE_PROJECT);
-    sessionRemove(COOKIE_PROJECT);
-    localRemove("fcxweb-project");
-  } else if (resolvedMode === authModes.AUTH3) {
-    removeCookie(COOKIE_SHARE);
-    sessionRemove(COOKIE_SHARE);
+    memoryProject = "";
+    localRemove(PROJECT_KEY);
   }
 }
 
 export function getAuthToken(mode?: string): string {
-  const resolvedMode: DynamicValue = resolveMode(mode);
+  const resolvedMode: DynamicValue = mode || authModes.BEARER;
   if (resolvedMode === authModes.BEARER) {
-    return readCookie(COOKIE_AUTH) || sessionGet(COOKIE_AUTH) || localGet("fcxweb-token") || "";
+    return memorySession ? "cookie-session" : "";
   }
   if (resolvedMode === authModes.AUTH1) {
-    return readCookie(COOKIE_PROJECT) || sessionGet(COOKIE_PROJECT) || localGet("fcxweb-project") || "";
+    return getStoredProject();
   }
   if (resolvedMode === authModes.AUTH3) {
-    return readCookie(COOKIE_SHARE) || sessionGet(COOKIE_SHARE) || "";
+    return readCookie("ShareAppToken") || "";
   }
   return "";
 }
@@ -208,7 +173,7 @@ export function hasAuthToken(mode?: string): boolean {
   return !!getAuthToken(mode);
 }
 
-/** 唯一的 Axios 实例：鉴权、XSRF、项目上下文与 401/403 处理均在此统一挂载。 */
+/** 唯一的 Axios 实例：Cookie 会话、XSRF、项目上下文与 401/403 处理均在此统一挂载。 */
 export const httpClient: AxiosInstance = axios.create({
   baseURL: "",
   timeout: 60000,
@@ -217,11 +182,9 @@ export const httpClient: AxiosInstance = axios.create({
 
 httpClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const headers: DynamicValue = config.headers as Record<string, unknown>;
-  const token: DynamicValue = getAuthToken(authModes.BEARER);
-  if (token && headers[AUTH_HEADER_LOWER] === undefined) headers.authorization = token;
   const xsrf: DynamicValue = readCookie("XSRF-TOKEN");
   if (xsrf && headers["X-XSRF-TOKEN"] === undefined) headers["X-XSRF-TOKEN"] = xsrf;
-  const projectUuid: DynamicValue = getAuthToken(authModes.AUTH1);
+  const projectUuid: DynamicValue = getStoredProject();
   if (projectUuid && headers.ProjectUuid === undefined) headers.ProjectUuid = projectUuid;
   const method: DynamicValue = String(config.method || "get").toLowerCase();
   if (["get", "delete", "head", "options"].includes(method) && projectUuid) {
@@ -235,17 +198,19 @@ httpClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 
 httpClient.interceptors.response.use(
   (response?: DynamicValue) => response,
-  (error: AxiosError<{ msg?: string; message?: string }>) => {
+  (error: AxiosError<{ msg?: string; message?: string; code?: number; isLicense?: boolean }>) => {
     const status: DynamicValue = error.response?.status;
     if (status === 401 || status === 403) {
-      clearAuthTokens(authModes.BEARER);
-      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
-        window.location.href = "/login";
+      const payload: DynamicValue = error.response?.data as Record<string, unknown> | undefined;
+      const licenseBlocked = status === 403 && (Number(payload?.code) === 4030 || payload?.isLicense === false);
+      if (status === 401 || licenseBlocked) {
+        clearAuthTokens(authModes.BEARER);
+        if (typeof window !== "undefined") {
+          const target: DynamicValue = licenseBlocked ? "/license" : "/login";
+          if (window.location.pathname !== target) window.location.href = target;
+        }
       }
-    }
-    if (status && status >= 400 && typeof error.response?.data === "object") {
-      const messageText: DynamicValue = error.response?.data?.msg || error.response?.data?.message;
-      if (messageText === undefined) return Promise.reject(error);
+      // 普通 403（RBAC 拒绝）不注销会话，交由调用方提示无权限。
     }
     return Promise.reject(error);
   }
@@ -266,9 +231,7 @@ export function registerInterceptors(interceptors?: RequestInterceptors, option?
   });
   res.forEach((entry?: DynamicValue) => {
     const onFulfilled: DynamicValue =
-      typeof entry.onFulfilled === "function"
-        ? entry.onFulfilled
-        : (value: unknown) => value;
+      typeof entry.onFulfilled === "function" ? entry.onFulfilled : (value: unknown) => value;
     const onRejected: DynamicValue =
       typeof entry.onRejected === "function" ? entry.onRejected : (err: unknown) => Promise.reject(err);
     httpClient.interceptors.response.use(
@@ -304,22 +267,16 @@ export function request<T = DynamicValue>(
   return httpClient.request<T>(opts) as Promise<AxiosResponse<T>>;
 }
 
-/** 兼容旧 `@/api/services/Request` 默认导出的配置对象调用形态。 */
 export function requestByConfig<T = DynamicValue>(config?: RequestOptions): Promise<AxiosResponse<T>> {
   const cfg: DynamicValue = config || {};
   const method: DynamicValue = String(cfg.method || "post").toLowerCase();
   const isQuery: DynamicValue = ["get", "delete", "head", "options"].includes(method);
-  return request<T>(
-    cfg.url,
-    method,
-    isQuery ? (cfg as Record<string, unknown>).data : cfg.data,
-    {
-      params: cfg.params as Record<string, unknown> | undefined,
-      headers: cfg.headers,
-      responseType: cfg.responseType,
-      timeout: cfg.timeout
-    }
-  );
+  return request<T>(cfg.url, method, isQuery ? (cfg as Record<string, unknown>).data : cfg.data, {
+    params: cfg.params as Record<string, unknown> | undefined,
+    headers: cfg.headers,
+    responseType: cfg.responseType,
+    timeout: cfg.timeout
+  });
 }
 
 export default httpClient;

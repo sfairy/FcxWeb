@@ -80,6 +80,13 @@ func (currentActionRequest *Request) ProjectUUID() string {
 	if uuidValue := currentActionRequest.Str("project_uuid", "projectUuid", "ProjectUUID", "projectid", "project_id"); uuidValue != "" {
 		return uuidValue
 	}
+	if currentActionRequest.Controller != nil && currentActionRequest.Controller.Ctx != nil && currentActionRequest.Controller.Ctx.Request != nil {
+		for _, header := range []string{"ProjectUuid", "Project-Uuid", "X-Project-Uuid", "ProjectUUID"} {
+			if uuidValue := strings.TrimSpace(currentActionRequest.Controller.Ctx.Request.Header.Get(header)); uuidValue != "" {
+				return uuidValue
+			}
+		}
+	}
 	if cl := currentActionRequest.Claims(); cl != nil && cl.ProjectUUID != "" {
 		return cl.ProjectUUID
 	}

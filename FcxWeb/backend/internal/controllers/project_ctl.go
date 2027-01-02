@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"fcxweb/backend/internal/middleware"
+	"fcxweb/backend/internal/models"
 )
 
 // collectProjectAssetPaths 收集项目资产路径：扫描项目静态目录下的引用文件清单
@@ -89,15 +90,34 @@ func writeProjectZipPackage(files map[string][]byte) ([]byte, error) {
 	return writeBuffer.Bytes(), nil
 }
 
-// requestProjectAllowed 判断请求者对项目的访问权：管理员放行，否则须匹配项目 uuid
+// requestProjectAllowed 判断请求者对项目的访问权（fail-closed）：管理员放行；
+// 非管理员必须提供项目 uuid、令牌项目一致且是项目创建者/成员。
 func requestProjectAllowed(claims *middleware.MyClaims, projectUuid string) bool {
-	if claims == nil {
+	if claims == nil || strings.TrimSpace(projectUuid) == "" {
 		return false
 	}
 	if claims.Admin {
 		return true
 	}
-	return projectUuid == "" || claims.ProjectUUID == projectUuid
+	if claims.ProjectUUID != "" && claims.ProjectUUID != projectUuid {
+		return false
+	}
+	db := models.EnsureDB()
+	if db == nil {
+		return false
+	}
+	var project models.ProjectLists
+	if err := db.Where("uuid = ?", projectUuid).First(&project).Error; err != nil {
+		return false
+	}
+	if strings.EqualFold(project.CreatorUuid, claims.UUID) {
+		return true
+	}
+	var count int64
+	db.Model(&models.ProjectUser{}).
+		Where("project_uuid = ? AND (LOWER(uuid) = LOWER(?) OR LOWER(admin_uuid) = LOWER(?) OR LOWER(username) = LOWER(?))", projectUuid, claims.UUID, claims.UUID, claims.Username).
+		Count(&count)
+	return count > 0
 }
 
 // safeZipName 校验 zip 条目名安全（拒绝绝对路径与 .. 逃逸）

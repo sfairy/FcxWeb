@@ -103,3 +103,9 @@ export function projectMenuSave(payloadData?: DynamicValue) {
     data: payloadData
   });
 }
+export function userLogout() {
+  return request({
+    url: "/logout",
+    method: "post"
+  });
+}

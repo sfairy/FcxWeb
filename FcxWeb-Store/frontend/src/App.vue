@@ -1,24 +1,24 @@
 <template>
-  <router-view />
+  <a-config-provider :theme="storeTheme">
+    <router-view />
+  </a-config-provider>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
-import { useAuthStore } from "@/stores/auth";
-import { getUserInfo } from "@/api/store";
-import { readToken } from "@/utils/storage";
+import type { ThemeConfig } from 'ant-design-vue/es/config-provider/context'
+import { useStoreSessionStore } from '@/modules/storefront/model/session'
 
-const authStore = useAuthStore();
+const storeTheme: ThemeConfig = {
+  token: {
+    colorPrimary: '#2563eb',
+    colorInfo: '#2563eb',
+    colorError: '#dc2626',
+    borderRadius: 10,
+    fontFamily:
+      "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+  },
+}
 
-onMounted(async () => {
-  if (!readToken()) return;
-  try {
-    const response = await getUserInfo();
-    if (response.code === 0 && response.data?.user) {
-      authStore.setUser(response.data.user);
-    }
-  } catch {
-    // 未登录或网络异常由路由守卫与拦截器处理
-  }
-});
+// 确保未登录时拦截器清理本地会话状态（不在本地存储密码/token）。
+useStoreSessionStore()
 </script>

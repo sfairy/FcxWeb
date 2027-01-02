@@ -116,6 +116,9 @@ func routeMethodStatus(path, method string) int {
 	if path == "/" || path == "/health" {
 		return routeMatched
 	}
+	if path == "/WritePhysicalID" {
+		return routeMatched
+	}
 	found := false
 	for _, route := range originalRoutes {
 		if !routePathMatch(route.Path, path) {

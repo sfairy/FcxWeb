@@ -77,6 +77,10 @@
                                                   解绑</a-button>
                                                 </a-popconfirm>
                                               </template>
+                                              <a-button type="link" size="small" icon="key" @click="resetPassword(slotData)">
+                                                重置密码</a-button>
+                                              <a-button v-if="slotData.locked_until || slotData.failed_login_count" type="link" size="small" icon="unlock" @click="unlockUser(slotData)">
+                                                解除锁定</a-button>
                                               <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="UserDel(slotData)">
                                                 <template #icon><AppIcon class="u-color-red" name="question-circle-o" >
                                                 </AppIcon></template>
@@ -130,7 +134,10 @@ function SystemUserList() {
   componentInstance.UserList = [];
   __state.messageShowLoad = true;
   userAuthApi.systemUserList().then(function (response?: DynamicValue) {
-    response.data.code == 0 && (componentInstance.UserList = response.data.List);
+    var payload: DynamicValue = response?.data || {};
+    var data: DynamicValue = payload.data || {};
+    var list: DynamicValue = payload.List || payload.list || data.items || data.list || data.rows || (Array.isArray(data) ? data : []);
+    componentInstance.UserList = Array.isArray(list) ? list : [];
   }).finally(function () {
     componentInstance.resetLoading();
   });
@@ -147,6 +154,40 @@ function UserDel(recordItem) {
   componentInstance.messageShowLoad = true;
   userAuthApi.systemUserDel(entityRecord).then(function (response) {
     response.data.code == 200 && componentInstance.SystemUserList();
+  }).finally(function () {
+    componentInstance.resetLoading();
+  });
+}
+function resetPassword(recordItem) {
+  var newPassword = window.prompt("为 " + (recordItem.username || recordItem.Username || recordItem.name) + " 设置新密码（8-64 位，包含字母与数字）");
+  if (!newPassword) return;
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
+  userAuthApi.adminResetPassword({ uuid: recordItem.uuid, newPassword: newPassword }).then(function (response) {
+    if (response?.data?.code == 200) {
+      __message.success("密码已重置，该用户全部会话已失效，下次登录需改密");
+      componentInstance.SystemUserList();
+    } else {
+      __message.error(response?.data?.msg || "重置失败");
+    }
+  }).catch(function (error) {
+    __message.error(error?.response?.data?.msg || "重置失败");
+  }).finally(function () {
+    componentInstance.resetLoading();
+  });
+}
+function unlockUser(recordItem) {
+  var componentInstance = __state;
+  componentInstance.messageShowLoad = true;
+  userAuthApi.userUnlock({ uuid: recordItem.uuid }).then(function (response) {
+    if (response?.data?.code == 200) {
+      __message.success("已解除登录锁定");
+      componentInstance.SystemUserList();
+    } else {
+      __message.error(response?.data?.msg || "操作失败");
+    }
+  }).catch(function (error) {
+    __message.error(error?.response?.data?.msg || "操作失败");
   }).finally(function () {
     componentInstance.resetLoading();
   });
@@ -221,6 +262,8 @@ const __state: Record<string, DynamicValue> = { get $route() { return __route; }
   SystemUserList: SystemUserList,
   UserAdd: UserAdd,
   UserDel: UserDel,
+  resetPassword: resetPassword,
+  unlockUser: unlockUser,
   bindDevice: bindDevice,
   confirmBindDevice: confirmBindDevice,
   unbindDevice: unbindDevice,

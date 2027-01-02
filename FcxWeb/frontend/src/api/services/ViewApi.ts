@@ -8,5 +8,6 @@ export {
   registerInterceptors,
   clearAuthTokens,
   request,
-  setAuthToken
+  setAuthToken,
+  markSessionActive
 } from "@/api/client";

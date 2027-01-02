@@ -183,7 +183,7 @@
         </section>
       </div>
     </a-spin>
-    <div class="wm-container" aria-hidden="true">
+    <div v-if="!IsLicense" class="wm-container" aria-hidden="true">
       <div class="wm-text">www.fcxweb.com</div>
       <div class="wm-text">{{ $t("previewWatermark.trial") }}</div>
     </div>
@@ -199,6 +199,7 @@ const __emitDecl = defineEmits([]);
 const {
   OptLoading,
   SystemInfo,
+  IsLicense,
   lastUpdatedLabel,
   metricsList,
   systemVersion,

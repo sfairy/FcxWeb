@@ -41,19 +41,19 @@ function createDefaultSystemInfo(): Value {
     DiskInfo: { total: 40, free: 20, used: 10, usedPercent: 0 },
     MemInfo: { available: 0, free: 0, goUsed: 0, total: 0, used: 0, usedPercent: 0 },
     HostInfo: {
-      hostname: "DESKTOP-VDQD76M",
+      hostname: "",
       uptime: 0,
-      bootTime: 0,
+      bootTime: "",
       procs: 0,
-      os: "windows",
-      platform: "Microsoft Windows 10 Pro",
-      platformFamily: "Standalone Workstation",
-      platformVersion: "10.0.19045.3693 Build 19045.3693",
-      kernelVersion: "10.0.19045.3693 Build 19045.3693",
-      kernelArch: "x86_64",
+      os: "",
+      platform: "",
+      platformFamily: "",
+      platformVersion: "",
+      kernelVersion: "",
+      kernelArch: "",
       virtualizationSystem: "",
       virtualizationRole: "",
-      hostId: "f60ccb2f-a5cd-4bd6-856a-3f0723fb27a7"
+      hostId: ""
     },
     NetWork: { Receive: 0, Sent: 0 },
     TimeZone: "Asia/Shanghai",
@@ -92,7 +92,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
   const memHistoryLabels: DynamicValue = ref<string[]>([]);
   const memHistoryValues: DynamicValue = ref<number[]>([]);
   const SystemInfo: DynamicValue = ref(createDefaultSystemInfo());
-  const IsLicense: DynamicValue = ref(false);
+  const IsLicense: DynamicValue = ref(Boolean(settingStore.IsLicense));
   const lastUpdatedLabel: DynamicValue = ref("--");
 
   const systemVersion: DynamicValue = computed(() => settingStore.systemVersion || "");
@@ -183,7 +183,7 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
         backgroundStyle: { color: "#eef1f3" },
         data: [0],
         coordinateSystem: "polar",
-        itemStyle: { normal: { color: "#13c2c2" } }
+        itemStyle: { color: "#13c2c2" }
       }
     ]
   };
@@ -350,7 +350,11 @@ export function useOpsDashboardLogic(__emitDecl?: Value) {
         next.NetWork.Receive = (num(next.NetWork.Receive) / 1048576).toFixed(0);
         next.NetWork.Sent = (num(next.NetWork.Sent) / 1048576).toFixed(0);
         next.HostInfo.uptime = (parseInt(String(next.HostInfo.uptime || 0), 10) / 3600).toFixed(0);
-        next.HostInfo.bootTime = raw.BootTime ?? next.HostInfo.bootTime ?? 0;
+        const rawBootTime: DynamicValue = Number(raw.BootTime ?? next.HostInfo.bootTime ?? 0);
+        next.HostInfo.bootTime =
+          rawBootTime > 0
+            ? dateUtils.formatDateTime(rawBootTime > 1e12 ? rawBootTime : rawBootTime * 1000, "YYYY-MM-DD HH:mm:ss")
+            : "--";
 
         SystemInfo.value = next;
         updateCpuChart(next.CpuInfo.UsedPercent[0]);

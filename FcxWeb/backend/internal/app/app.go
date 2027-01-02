@@ -18,6 +18,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -32,6 +33,7 @@ import (
 	"fcxweb/backend/internal/config"
 	"fcxweb/backend/internal/license"
 	"fcxweb/backend/internal/lifecycle"
+	"fcxweb/backend/internal/middleware"
 	"fcxweb/backend/internal/models"
 	"fcxweb/backend/internal/native"
 	"fcxweb/backend/internal/security/devicecert"
@@ -117,7 +119,7 @@ func configureDeviceCertificateTLS() *tls.Config {
 	}
 	return &tls.Config{
 		Certificates: []tls.Certificate{cert},
-		ClientAuth:   tls.VerifyClientCertIfGiven,
+		ClientAuth:   tls.RequireAndVerifyClientCert,
 		MinVersion:   tls.VersionTLS12,
 	}
 }
@@ -125,10 +127,15 @@ func configureDeviceCertificateTLS() *tls.Config {
 // debugServer 调试服务器：监听独立端口（FCXWEB_DEBUG_PORT，默认 6060），
 // 提供健康检查与运行态探针。
 func debugServer() {
-	port := os.Getenv("FCXWEB_DEBUG_PORT")
+	port := strings.TrimSpace(os.Getenv("FCXWEB_DEBUG_PORT"))
 	if port == "" {
 		port = "6060"
 	}
+	host := strings.TrimSpace(os.Getenv("FCXWEB_DEBUG_HOST"))
+	if host == "" {
+		host = "127.0.0.1"
+	}
+	debugToken := strings.TrimSpace(os.Getenv("FCXWEB_DEBUG_TOKEN"))
 	mux := http.NewServeMux()
 	mux.HandleFunc("/debug/healthz", func(writer http.ResponseWriter, request *http.Request) {
 		lic := license.State()
@@ -136,15 +143,45 @@ func debugServer() {
 			lifecycle.Active(), compileDateTime, lic.Licensed, lic.IsLicense, lic.IsOEM, lic.IsAuthLimit, lic.IsAuthTimeLimit, lic.MachineCode, lic.Message)
 	})
 	mux.HandleFunc("/debug/license", func(writer http.ResponseWriter, request *http.Request) {
+		// 敏感运行态信息默认关闭；仅在显式配置调试令牌并正确携带时返回。
+		if debugToken == "" || !constantTimeEqual(requestDebugToken(request), debugToken) {
+			http.NotFound(writer, request)
+			return
+		}
 		writer.Header().Set("Content-Type", "application/json; charset=utf-8")
 		_ = json.NewEncoder(writer).Encode(license.AuthLicenseInfoView())
 	})
-	srv := &http.Server{Addr: ":" + port, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	srv := &http.Server{Addr: net.JoinHostPort(host, port), Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Printf("[debugServer] %v", err)
 		}
 	}()
+}
+
+func requestDebugToken(request *http.Request) string {
+	if request == nil {
+		return ""
+	}
+	if token := strings.TrimSpace(request.Header.Get("X-Debug-Token")); token != "" {
+		return token
+	}
+	authz := strings.TrimSpace(request.Header.Get("Authorization"))
+	if strings.HasPrefix(strings.ToLower(authz), "bearer ") {
+		return strings.TrimSpace(authz[7:])
+	}
+	return ""
+}
+
+func constantTimeEqual(a, b string) bool {
+	if len(a) != len(b) || a == "" {
+		return false
+	}
+	diff := 0
+	for i := 0; i < len(a); i++ {
+		diff |= int(a[i]) ^ int(b[i])
+	}
+	return diff == 0
 }
 
 // setupBeego 按 conf/app.conf 装配 beego 运行环境：端口/优雅停机/gzip/
@@ -270,6 +307,10 @@ func Main() {
 	if mainValue := os.Getenv("FCXWEB_CONF_DIR"); mainValue != "" {
 		config.SetConfDir(mainValue)
 	}
+	// 安全启动校验：未配置强 JWT 密钥（或仍为仓库默认值）时拒绝启动。
+	if err := middleware.ValidateSigningKey(); err != nil {
+		log.Fatalf("[security] %v", err)
+	}
 	// 配置健康检查与 fsnotify 热加载
 	if mainResult := config.CheckConfig("."); !mainResult.OK {
 		log.Printf("[config] 检查发现问题: %v", mainResult.Errors)
@@ -294,17 +335,31 @@ func Main() {
 		log.Printf("[license] 系统未授权或授权已过期，已启授权门禁（机器码=%s）", license.MachineCode())
 	} else {
 		state := license.State()
-		log.Printf("[license] 授权有效（机器码=%s，剩余=%d天%d小时%d分钟）",
-			state.MachineCode, state.RemainingDays, state.RemainingHours, state.RemainingMinutes)
+		if state.IsAuthLimit {
+			log.Printf("[license] 授权有效（机器码=%s，剩余=%d天%d小时%d分钟）",
+				state.MachineCode, state.RemainingDays, state.RemainingHours, state.RemainingMinutes)
+		} else {
+			log.Printf("[license] 授权有效（机器码=%s，不限期）", state.MachineCode)
+		}
 	}
 	// 可选：从 FcxWeb-Store 拉取公司 OEM 授权文件（离线失败不影响本地授权）。
+	// 启动后立即同步，并按固定间隔轮询，商店保存 OEM 配置后主项目无需重启即可生效。
 	if storeURL := strings.TrimSpace(os.Getenv("FCXWEB_LICENSE_SERVER_URL")); storeURL != "" {
 		go func() {
-			if err := license.SyncRemoteOEM(storeURL); err != nil {
-				log.Printf("[license] 在线同步 OEM 授权失败，使用本地缓存: %v", err)
-				return
+			const oemSyncInterval = 15 * time.Second
+			lastState := ""
+			for {
+				if err := license.SyncRemoteOEM(storeURL); err != nil {
+					if msg := err.Error(); msg != lastState {
+						log.Printf("[license] 在线同步 OEM 授权失败，使用本地缓存: %v", err)
+						lastState = msg
+					}
+				} else if lastState != "ok" {
+					log.Printf("[license] 已同步 OEM 授权: %s", storeURL)
+					lastState = "ok"
+				}
+				time.Sleep(oemSyncInterval)
 			}
-			log.Printf("[license] 已同步 OEM 授权: %s", storeURL)
 		}()
 	}
 

@@ -1,62 +1,95 @@
-import client from "@/api/client";
-import type {
-  AddAuthCodePayload,
-  ApiResponse,
-  AuthCodeListResponse,
-  AuthCodeMutationResponse,
-  CompanyLicenseResponse,
-  EditAuthCodePayload,
-  LoginResponse,
-  OemLicense,
-  RegisterPayload,
-  UploadCompanyLicenseResponse,
-  UserInfoResponse
-} from "@/api/types";
+import { api } from '../core/http'
 
-export const LICENSE_FILE_URL = "/static/company/license.lic";
-
-export function login(name: string, password: string): Promise<LoginResponse> {
-  return client.post<LoginResponse>("/login", { name, password }).then((response) => response.data);
+export interface StoreUser {
+  uuid: string
+  name: string
+  email: string
+  isAdmin: boolean
+  isActive: boolean
+  isAdminSession: boolean
+  licenseCount?: number
+  created_at?: string
+  mustChangePassword?: boolean
 }
 
-export function register(payload: RegisterPayload): Promise<ApiResponse> {
-  return client.post<ApiResponse>("/register", payload).then((response) => response.data);
+export interface AuthCodeRecord {
+  id: number
+  userUuid?: string
+  code: string
+  project: string
+  isAuthLimit: number
+  authorizationDays: number
+  authCode: string
+  createTime?: string
+  updateTime?: string
 }
 
-export function getUserInfo(): Promise<UserInfoResponse> {
-  return client.get<UserInfoResponse>("/GetUserInfo").then((response) => response.data);
+export interface CompanyLicense {
+  authSecretContent: string
+  authSecretKey: string
+  authCode: string
+  systemName: string
+  systemCompany: string
+  systemAPPName: string
+  systemLogo: string
+  systemLoginBg: string
+  systemBg: string
+  systemUrl: string
+  systemDynamicUrl: string
+  copyright: string
 }
 
-export function getSystemAuthCodes(): Promise<AuthCodeListResponse> {
-  return client.post<AuthCodeListResponse>("/GetSystemAuthCode", {}).then((response) => response.data);
+export function emptyCompanyLicense(): CompanyLicense {
+  return {
+    authSecretContent: '',
+    authSecretKey: '',
+    authCode: '',
+    systemName: '',
+    systemCompany: '',
+    systemAPPName: '',
+    systemLogo: '',
+    systemLoginBg: '',
+    systemBg: '',
+    systemUrl: '',
+    systemDynamicUrl: '',
+    copyright: '',
+  }
 }
 
-export function addSystemAuthCode(payload: AddAuthCodePayload): Promise<AuthCodeMutationResponse> {
-  return client.post<AuthCodeMutationResponse>("/AddSystemAuthCode", payload).then((response) => response.data);
+export interface LicensePayload {
+  oem: CompanyLicense
+  licenseUrl: string
 }
 
-export function editSystemAuthCode(payload: EditAuthCodePayload): Promise<AuthCodeMutationResponse> {
-  return client.post<AuthCodeMutationResponse>("/EditSystemAuthCode", payload).then((response) => response.data);
+export interface SetupStatus {
+  initialized: boolean
+  setupTokenRequired: boolean
 }
 
-export function deleteSystemAuthCode(id: number): Promise<ApiResponse> {
-  return client.post<ApiResponse>("/DeleteSystemAuthCode", { Id: id }).then((response) => response.data);
-}
-
-export function getCompanyLicense(): Promise<CompanyLicenseResponse> {
-  return client.get<CompanyLicenseResponse>("/GetCompanyLicense").then((response) => response.data);
-}
-
-export function saveCompanyLicense(payload: OemLicense): Promise<CompanyLicenseResponse> {
-  return client.post<CompanyLicenseResponse>("/SaveCompanyLicense", payload).then((response) => response.data);
-}
-
-export function uploadCompanyLicense(file: File): Promise<UploadCompanyLicenseResponse> {
-  const formData = new FormData();
-  formData.append("file", file);
-  return client
-    .post<UploadCompanyLicenseResponse>("/UploadCompanyLicense", formData, {
-      headers: { "Content-Type": "multipart/form-data" }
-    })
-    .then((response) => response.data);
+export const storeApi = {
+  setupStatus: () => api.get<SetupStatus>('/setup/status'),
+  setupAdmin: (payload: { setupToken: string; username: string; email: string; password: string }) =>
+    api.post<{ user: StoreUser }>('/setup/admin', payload),
+  login: (name: string, password: string) => api.post<{ user: StoreUser }>('/auth/login', { name, password }),
+  register: (payload: { username: string; email: string; password: string; welcomeCode: string }) =>
+    api.post<{ user: StoreUser }>('/auth/register', payload),
+  logout: () => api.post<{ loggedOut: boolean }>('/auth/logout'),
+  me: () => api.get<{ user: StoreUser }>('/auth/me'),
+  csrf: () => api.get<{ csrfToken: string }>('/auth/csrf'),
+  changePassword: (oldPassword: string, newPassword: string) =>
+    api.post<{ user: StoreUser }>('/auth/change-password', { oldPassword, newPassword }),
+  updateProfile: (payload: { name?: string; email?: string }) => api.patch<{ user: StoreUser }>('/auth/profile', payload),
+  listAuthCodes: () => api.get<{ items: AuthCodeRecord[]; total: number }>('/auth-codes'),
+  createAuthCode: (payload: { machineCode: string; project: string; isAuthLimit: number; authorizationDays: number }) =>
+    api.post<{ authCode: AuthCodeRecord }>('/auth-codes', payload),
+  updateAuthCode: (id: number, payload: Partial<AuthCodeRecord>) =>
+    api.patch<{ authCode: AuthCodeRecord }>(`/auth-codes/${id}`, payload),
+  deleteAuthCode: (id: number) => api.delete<{ deleted: boolean }>(`/auth-codes/${id}`),
+  getLicense: () => api.get<LicensePayload>('/company-license'),
+  saveLicense: (oem: CompanyLicense) => api.put<LicensePayload>('/company-license', oem),
+  uploadLicense: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return api.post<LicensePayload & { uploaded?: CompanyLicense }>('/company-license/upload', form)
+  },
 }

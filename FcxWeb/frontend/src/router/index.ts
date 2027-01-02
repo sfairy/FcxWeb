@@ -2,6 +2,10 @@ import { createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 import menuTitlesJson from "@/config/MenuTitles.json";
 import { fetchLicenseStatus } from "@/api/services/LicenseApi";
+import { getUserInfo } from "@/api/User";
+import * as request from "@/api/client";
+import { useAccountStore } from "@/stores/account";
+import { usePermissionStore } from "@/stores/permission";
 import { routes as baseRoutes } from "./routes";
 import type { DynamicValue } from "@/types/dynamic";
 
@@ -23,6 +27,12 @@ const router: DynamicValue = createRouter({
 const LICENSE_PATHS = ["/license", "/auth"];
 const ALWAYS_PUBLIC_PATHS = ["/404"];
 
+function sessionPayload(record: DynamicValue): DynamicValue | null {
+  if (!record) return null;
+  if (record.code === 200 || record.code === 1 || record.info || record.user) return record;
+  return null;
+}
+
 router.beforeEach(async (to?: DynamicValue, _from?: DynamicValue, next?: DynamicValue) => {
   const meta: DynamicValue = to.meta || {};
   const entityName: DynamicValue = (meta.name as string) || (to.name as string);
@@ -33,7 +43,19 @@ router.beforeEach(async (to?: DynamicValue, _from?: DynamicValue, next?: Dynamic
 
   const licensed = await fetchLicenseStatus();
   if (LICENSE_PATHS.includes(path)) {
-    if (licensed) return next("/login");
+    if (licensed) {
+      const rawRedirect: DynamicValue = to.query && to.query.redirect;
+      const redirectTarget: DynamicValue = Array.isArray(rawRedirect) ? rawRedirect[0] : rawRedirect;
+      const redirectText: string = String(redirectTarget || "").trim();
+      if (
+        redirectText.startsWith("/") &&
+        !redirectText.startsWith("//") &&
+        !LICENSE_PATHS.includes(redirectText.split("?")[0])
+      ) {
+        return next(redirectText);
+      }
+      return next("/login");
+    }
     return next();
   }
   if (!licensed) {
@@ -41,14 +63,44 @@ router.beforeEach(async (to?: DynamicValue, _from?: DynamicValue, next?: Dynamic
     return next({ path: "/license", query: path && path !== "/" ? { redirect: to.fullPath } : undefined });
   }
   if (meta.public) return next();
-  const token: DynamicValue = localStorage.getItem("fcxweb-token");
-  if (!token && path !== "/login") {
+
+  // 严格安全模式：会话由 HttpOnly Cookie 承载，刷新页面后通过探针接口恢复内存会话。
+  if (!request.hasAuthToken(request.authModes.BEARER)) {
+    try {
+      const response: DynamicValue = await getUserInfo();
+      const payload: DynamicValue = sessionPayload(response?.data);
+      if (payload) {
+        request.markSessionActive(true);
+        const info: DynamicValue = payload.info || payload.user || {};
+        const account = useAccountStore();
+        account.setUser(info);
+        account.setRoles([info.role || info.Role || (info.admin ? "Admin" : "User")]);
+        account.setPermissions(payload.permissions || []);
+        const menus: DynamicValue = payload.Menu || payload.menu || info.Menu || [];
+        account.setRoutesConfig(menus);
+        const permission = usePermissionStore();
+        if (Array.isArray(menus) && menus.length) {
+          permission.loadMenus(menus);
+        }
+      }
+    } catch {
+      request.markSessionActive(false);
+    }
+  }
+  if (!request.hasAuthToken(request.authModes.BEARER) && path !== "/login") {
     return next({
       path: "/login",
       query: {
         redirect: to.fullPath
       }
     });
+  }
+  if (request.hasAuthToken(request.authModes.BEARER) && path !== "/login" && path !== "/Setting/Account") {
+    const accountState = useAccountStore();
+    const current: DynamicValue = accountState.user || {};
+    if (current.mustChangePassword || current.must_change_password) {
+      return next({ path: "/Setting/Account", query: { tab: "security" } });
+    }
   }
   next();
 });

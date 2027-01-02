@@ -122,18 +122,7 @@ export const usePermissionStore: DynamicValue = defineStore("permission", {
         });
         return Promise.resolve(menus);
       }
-      const stored: DynamicValue = localStorage.getItem("fcxweb-menu");
-      if (stored) {
-        try {
-          const parsed: DynamicValue = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length) {
-            this.setMenus(normalizeMenu(parsed, variant));
-            return Promise.resolve(parsed);
-          }
-        } catch {
-          // ignore invalid cache
-        }
-      }
+      // 严格安全模式：不再从本地缓存加载菜单，始终以后端角色过滤结果或内置目录为准。
       return this.loadVariant(variant);
     },
     setVariantAndLoad(variant?: string) {

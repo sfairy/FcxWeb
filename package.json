@@ -13,6 +13,8 @@
     "build": "bash scripts/build.sh",
     "build:frontend": "bun run --cwd FcxWeb/frontend build && bun run --cwd FcxWeb-Store/frontend build",
     "build:backend": "bash scripts/build.sh --skip-frontend",
+    "dev": "bun scripts/dev.mjs",
+    "dev:backend": "bun scripts/dev.mjs --backend-only",
     "dev:app": "bun run --cwd FcxWeb/frontend dev",
     "dev:store": "bun run --cwd FcxWeb-Store/frontend dev",
     "type-check": "bun run --cwd FcxWeb/frontend type-check && bun run --cwd FcxWeb-Store/frontend type-check",

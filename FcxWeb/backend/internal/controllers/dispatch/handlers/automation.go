@@ -155,10 +155,12 @@ func handleSystemData(currentActionRequest *dispatch.Request) {
 		table = "system_data_templete"
 	}
 	if currentActionRequest.Action == "ExecSQLQuery" {
+		if !guardAdminOnly(currentActionRequest) {
+			return
+		}
 		sqlText := strings.TrimSpace(currentActionRequest.Str("sql", "sql_script", "query", "sqlQuery"))
-		up := strings.ToUpper(sqlText)
-		if sqlText == "" || !(strings.HasPrefix(up, "SELECT") || strings.HasPrefix(up, "WITH")) {
-			dispatch.RespondErr(currentActionRequest.Controller, "仅允许执行 SELECT 查询")
+		if err := validateReadOnlySQL(sqlText); err != nil {
+			dispatch.RespondErr(currentActionRequest.Controller, err.Error())
 			return
 		}
 		var systemRows []map[string]interface{}

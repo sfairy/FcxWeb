@@ -32,6 +32,16 @@ export const useProjectStore: DynamicValue = defineStore("project", {
     },
     switchProject(uuid: string) {
       this.setUuid(uuid);
+    },
+    clear() {
+      this.list = [];
+      this.uuid = "";
+      try {
+        localStorage.removeItem("fcxweb-projects");
+        localStorage.removeItem("fcxweb-project");
+      } catch {
+        // ignore storage errors
+      }
     }
   }
 });

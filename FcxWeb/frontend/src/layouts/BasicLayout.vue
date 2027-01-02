@@ -8,9 +8,11 @@
         @open-setting="settingOpen = true"
       />
       <a-layout-content class="fcxweb-content">
-        <transition :name="transitionName" mode="out-in">
-          <router-view :key="route.path" />
-        </transition>
+        <router-view v-slot="{ Component }">
+          <transition :name="transitionName" mode="out-in">
+            <component :is="Component" :key="route.path" />
+          </transition>
+        </router-view>
         <FooterBar />
       </a-layout-content>
     </a-layout>

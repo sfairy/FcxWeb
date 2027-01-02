@@ -1,14 +1,14 @@
-// Package routers —— API 权限检查。
-// 逆向还原依据：legacy/analysis/symbols.json（apiPermission/checkRoleAPIPermission/
-// checkUserProjectAccess/configBoolSafe(.func1)/findCustomAPI/getAPIPermission/
-// hasAPIOperationPermission/hasAnyOperation/hasOperation/routeOperationFor/
-// rejectDeviceCertificate/rejectNoRight/map.init.0）。
-// 权限模型：roles_list.permission（JSON：controller → 允许的操作数组），
-// project_user.role 引用角色；超级管理员（user 表 /admin）放行全部。
+// Package routers —— 统一鉴权策略与 RBAC 检查（严格安全模式）。
+// 路由分为 public / authenticated / admin 三类；控制器+动作显式映射到规范操作，
+// 未知路由或未知动作默认拒绝；项目上下文缺失或成员不匹配 fail-closed。
 package routers
 
 import (
+	"bytes"
+	"crypto/sha256"
+	"crypto/x509"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"os"
@@ -19,12 +19,12 @@ import (
 	bctx "github.com/beego/beego/v2/server/web/context"
 
 	"fcxweb/backend/internal/config"
+	"fcxweb/backend/internal/license"
 	"fcxweb/backend/internal/middleware"
 )
 
 func getEnv(text string) string { return os.Getenv(text) }
 
-// db 懒加载的只读连接（fcxweb.db）。
 var (
 	dbOnce sync.Once
 	dbConn *sql.DB
@@ -45,10 +45,9 @@ func getDB() *sql.DB {
 	return dbConn
 }
 
-// rolePermission 角色权限：controller → 操作列表（"*" 表示全部）。
+// rolePermission 角色权限：controller → 操作列表。
 type rolePermission map[string][]string
 
-// roleCache 角色权限缓存（role_id → 权限），5 分钟过期。
 type roleCacheEntry struct {
 	perm     rolePermission
 	storedAt time.Time
@@ -60,57 +59,79 @@ var (
 	roleTTL   = 5 * time.Minute
 )
 
-// apiPermission beego InsertFilter 过滤器：对 /v1/ 之外的受保护 API 做角色+项目校验。
-// 白名单（登录/静态资源/健康检查）直接放行。
+// InvalidateRoleCache 清空角色权限缓存（角色变更/删除后立即生效）。
+func InvalidateRoleCache() {
+	roleMu.Lock()
+	roleCache = map[string]roleCacheEntry{}
+	roleMu.Unlock()
+}
+
+// InvalidateRoleCacheFor 清空指定角色权限缓存。
+func InvalidateRoleCacheFor(role string) {
+	roleMu.Lock()
+	delete(roleCache, strings.ToLower(strings.TrimSpace(role)))
+	roleMu.Unlock()
+}
+
+// apiPermission 统一鉴权过滤器。
 func apiPermission(ctx *bctx.Context) {
 	path := ctx.Input.URI()
-	// 根路径供 SPA 入口使用，不做鉴权。
+	method := ctx.Input.Method()
 	if path == "/" {
 		return
 	}
-	// 路径命中路由但 HTTP 方法不匹配：原程序直接由路由层返回 404，
-	// 不进入会话重定向（例如 GET POST-only 的 /CustomReport/DataSource）。
-	if routeMethodStatus(path, ctx.Input.Method()) != routeMatched {
+	if routeMethodStatus(path, method) != routeMatched {
 		return
 	}
-	// WebSocket 升级路由（/ws/livestream/）由原程序的升级器直接把关，且不受会话
-	// 白名单豁免：未认证请求走 302 重定向，已认证但缺少握手头返回 400。
-	claims := claimsOf(ctx)
-	if isWebSocketUpgradeRoute(path) {
-		if claims == nil {
-			rejectUnauthenticated(ctx)
-			return
-		}
-		if requireWebSocketUpgrade(ctx) {
-			return
-		}
+	if path == "/WitePhysicalID" {
+		ctx.Output.SetStatus(http.StatusGone)
+		_ = ctx.Output.JSON(map[string]interface{}{"code": 410, "msg": "接口拼写错误已下线，请使用 /WritePhysicalID"}, false, false)
 		return
 	}
-	if claims == nil {
-		// 免会话路径（导入/上传/报表/系统参数等）在无 token 时也直达处理器
-		if isPublicAPI(path) || isAnonymousAPI(path) {
-			return
-		}
-		// 其余请求原程序按 HTML 应用惯例 302 重定向到 SPA 入口
-		rejectUnauthenticated(ctx)
+	claims := middleware.Authenticate(ctx)
+	if isPublicRoute(path, method) {
 		return
 	}
-	// 白名单：登录与公共接口
 	if isPublicAPI(path) {
 		return
 	}
-	// 超级管理员放行（角色大小写不敏感）
-	if claims.Admin || strings.EqualFold(claims.Role, "admin") {
+	if claims == nil {
+		rejectUnauthenticated(ctx)
 		return
 	}
-	// 项目访问校验：用户必须属于目标项目
-	if !checkUserProjectAccess(ctx, claims) {
-		rejectNoRight(ctx, "无权访问该项目")
+	if !claims.IsAPIToken && claims.MustChangePassword && !mustChangeAllowedRoute(path, method) {
+		rejectNoRight(ctx, "首次登录或管理员重置密码后必须先修改密码")
 		return
 	}
-	// 控制器操作级校验
-	controller, action := controllerAndAction(path)
+	if claims.IsAPIToken {
+		if !isAPITokenAllowedRoute(path, method) {
+			rejectNoRight(ctx, "API 令牌无权访问该接口")
+			return
+		}
+		if !apiTokenHasScope(claims.TokenScopes) {
+			rejectNoRight(ctx, "API 令牌作用域不足")
+			return
+		}
+		return
+	}
+	controller, action := resolveRoute(path, method)
 	if controller == "" {
+		rejectNoRight(ctx, "未定义的路由策略")
+		return
+	}
+	if !claims.Admin && !checkDeviceCertificateBinding(ctx, claims) {
+		rejectDeviceCertificate(ctx)
+		return
+	}
+	if claims.Admin {
+		return
+	}
+	if isAdminOnlyRoute(controller, action, path) {
+		rejectNoRight(ctx, "需要管理员权限")
+		return
+	}
+	if !checkUserProjectAccess(ctx, claims, controller, action) {
+		rejectNoRight(ctx, "无权访问该项目或缺少项目上下文")
 		return
 	}
 	perm := getAPIPermission(claims.Role)
@@ -118,24 +139,44 @@ func apiPermission(ctx *bctx.Context) {
 		rejectNoRight(ctx, "无该操作权限")
 		return
 	}
-	// 设备证书请求附加校验
-	if strings.Contains(path, "devicecert") && !configBoolSafe("device_cert_required", true) {
-		return
-	}
 }
 
-// claimsOf 从请求解析 JWT 声明：优先 beego 上下文挂载，其次 authorization/token 头，
-// 最后 access_token 查询参数。解析失败或无令牌返回 nil。
-func claimsOf(ctx *bctx.Context) *middleware.MyClaims {
-	if claimsValue := middleware.GetClaims(ctx.Request); claimsValue != nil {
-		return claimsValue
+// resolveRoute 根据请求路径与方法在路由表中解析真实 Controller 与动作名。
+func resolveRoute(path, method string) (string, string) {
+	if path == "/WritePhysicalID" {
+		return "FcxWebSystem", "WitePhysicalID"
 	}
-	if tok := middleware.JwtToken(ctx); tok != "" {
-		if parsed, err := middleware.ParseToken(tok); err == nil {
-			return parsed
+	if path == "/GetMonibucaVideoList" {
+		return "Video", "GetMonibucaVideoList"
+	}
+	for _, route := range originalRoutes {
+		if !routePathMatch(route.Path, path) {
+			continue
+		}
+		for _, entry := range strings.Split(route.Mapping, ";") {
+			entry = strings.TrimSpace(entry)
+			colon := strings.IndexByte(entry, ':')
+			if colon < 0 {
+				continue
+			}
+			spec := strings.ToLower(strings.TrimSpace(entry[:colon]))
+			matched := false
+			for _, m := range strings.Split(spec, ",") {
+				m = strings.TrimSpace(m)
+				if m == "*" {
+					if strings.EqualFold(method, http.MethodGet) || strings.EqualFold(method, http.MethodPost) {
+						matched = true
+					}
+				} else if strings.EqualFold(m, method) {
+					matched = true
+				}
+			}
+			if matched {
+				return route.Controller, strings.TrimSpace(entry[colon+1:])
+			}
 		}
 	}
-	return nil
+	return "", ""
 }
 
 // checkRoleAPIPermission 校验角色对 controller/action 是否有权。
@@ -144,28 +185,117 @@ func checkRoleAPIPermission(role, controller, action string) bool {
 	return hasAPIOperationPermission(perm, controller, action, "")
 }
 
-// checkUserProjectAccess 校验用户与项目归属：token 中 project_uuid 须与请求项目一致
-// （请求项目取自 query/project_uuid 或路径参数）。
-func checkUserProjectAccess(ctx *bctx.Context, claims *middleware.MyClaims) bool {
-	reqProject := strings.TrimSpace(ctx.Input.Query("project_uuid"))
-	if reqProject == "" {
-		reqProject = strings.TrimSpace(ctx.Input.Query("projectUuid"))
+// requestProjectUUID 统一解析项目上下文：Header ProjectUuid / Query / Body JSON。
+func requestProjectUUID(ctx *bctx.Context) string {
+	if ctx == nil || ctx.Request == nil {
+		return ""
 	}
-	if reqProject == "" {
-		// 请求未携带项目标识时默认放行（由控制器自行过滤）
+	for _, header := range []string{"ProjectUuid", "Project-Uuid", "X-Project-Uuid", "ProjectUUID"} {
+		if v := strings.TrimSpace(ctx.Request.Header.Get(header)); v != "" {
+			return v
+		}
+	}
+	for _, key := range []string{"project_uuid", "projectUuid", "ProjectUuid", "ProjectUUID", "project_id", "projectid"} {
+		if v := strings.TrimSpace(ctx.Input.Query(key)); v != "" {
+			return v
+		}
+	}
+	body := ctx.Input.RequestBody
+	if len(bytes.TrimSpace(body)) > 0 {
+		var doc map[string]interface{}
+		if json.Unmarshal(body, &doc) == nil {
+			for _, key := range []string{"project_uuid", "projectUuid", "ProjectUuid", "ProjectUUID", "project_id", "projectid"} {
+				if v, ok := doc[key].(string); ok && strings.TrimSpace(v) != "" {
+					return strings.TrimSpace(v)
+				}
+			}
+		}
+	}
+	_ = ctx.Request.ParseForm()
+	for _, key := range []string{"project_uuid", "projectUuid", "ProjectUuid", "ProjectUUID", "project_id", "projectid"} {
+		if v := strings.TrimSpace(ctx.Request.FormValue(key)); v != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+// mustChangeAllowedRoute 强制改密状态下仅放行读取本人信息、改密和注销接口。
+func mustChangeAllowedRoute(path, method string) bool {
+	path = strings.TrimRight(path, "/")
+	switch path {
+	case "/GetUserInfo", "/User/GetUserInfo":
 		return true
+	case "/SetUserPassword", "/User/SetUserPassword":
+		return strings.EqualFold(method, http.MethodPost)
+	case "/logout", "/User/Logout":
+		return strings.EqualFold(method, http.MethodPost)
 	}
-	if claims.ProjectUUID == "" || claims.ProjectUUID == reqProject {
+	return false
+}
+
+// projectIndependentRoute 判定路由是否不要求项目上下文（用户自身/全局菜单等）。
+func projectIndependentRoute(controller, action string) bool {
+	ctrl := strings.ToLower(strings.TrimSpace(controller))
+	act := strings.ToLower(strings.TrimSpace(action))
+	switch {
+	case ctrl == "main":
 		return true
-	}
-	// 管理员账号跨项目
-	if claims.Admin {
+	case ctrl == "user":
+		switch act {
+		case "getuserinfo", "setuserinfo", "setuserpassword", "uploadavatar",
+			"getaccesstokenlist", "createaccesstoken", "delaccesstoken", "routes", "adminresetpassword":
+			return true
+		}
+	case ctrl == "project":
+		switch act {
+		case "list", "get", "add", "edit", "del", "projectlist", "getproject", "getprojectinfo", "projectinfo":
+			return true
+		}
+	case ctrl == "fcxwebjournal":
+		return true
+	case ctrl == "authlicense":
 		return true
 	}
 	return false
 }
 
-// configBoolSafe 读取布尔配置（环境变量覆盖优先），解析失败返回默认值。
+// checkUserProjectAccess 校验项目归属（fail-closed）。
+func checkUserProjectAccess(ctx *bctx.Context, claims *middleware.MyClaims, controller, action string) bool {
+	if claims == nil {
+		return false
+	}
+	if claims.Admin {
+		return true
+	}
+	if projectIndependentRoute(controller, action) {
+		return true
+	}
+	reqProject := requestProjectUUID(ctx)
+	if reqProject == "" {
+		return false
+	}
+	if claims.ProjectUUID != "" && claims.ProjectUUID != reqProject {
+		return false
+	}
+	db := getDB()
+	if db == nil {
+		return false
+	}
+	var projectCount int
+	if err := db.QueryRow(`SELECT COUNT(1) FROM project_lists WHERE uuid = ? AND deleted_at IS NULL`, reqProject).Scan(&projectCount); err != nil || projectCount == 0 {
+		return false
+	}
+	var ownerCount int
+	_ = db.QueryRow(`SELECT COUNT(1) FROM project_lists WHERE uuid = ? AND deleted_at IS NULL AND LOWER(creator_uuid) = LOWER(?)`, reqProject, claims.UUID).Scan(&ownerCount)
+	if ownerCount > 0 {
+		return true
+	}
+	var memberCount int
+	err := db.QueryRow(`SELECT COUNT(1) FROM project_user WHERE project_uuid = ? AND deleted_at IS NULL AND (LOWER(uuid) = LOWER(?) OR LOWER(admin_uuid) = LOWER(?) OR LOWER(username) = LOWER(?))`, reqProject, claims.UUID, claims.UUID, claims.Username).Scan(&memberCount)
+	return err == nil && memberCount > 0
+}
+
 func configBoolSafe(lookupKey string, def bool) bool {
 	text := strings.TrimSpace(getEnv(lookupKey))
 	if text == "" {
@@ -181,8 +311,6 @@ func configBoolSafe(lookupKey string, def bool) bool {
 	}
 }
 
-// findCustomAPI 在自定义 API 映射表中查找路径对应的控制器/操作。
-// customAPIs 由 map.init.0 初始化（路径片段 → 控制器名）。
 func findCustomAPI(path string) (controller, action string) {
 	segs := strings.Split(strings.Trim(path, "/"), "/")
 	for i := len(segs) - 1; i >= 0; i-- {
@@ -193,7 +321,6 @@ func findCustomAPI(path string) (controller, action string) {
 	return "", ""
 }
 
-// actionFromSegments 从剩余路径段推断操作名。
 func actionFromSegments(segs []string, from int) string {
 	if from >= len(segs) {
 		return ""
@@ -201,7 +328,6 @@ func actionFromSegments(segs []string, from int) string {
 	return segs[from]
 }
 
-// getAPIPermission 读取角色权限（带缓存）。role 为空返回空权限。
 func getAPIPermission(role string) rolePermission {
 	role = strings.TrimSpace(role)
 	if role == "" {
@@ -221,10 +347,6 @@ func getAPIPermission(role string) rolePermission {
 	return perm
 }
 
-// loadRolePermission 从 roles_list 表加载权限。
-// roles_list.permission 实际存两种格式：
-//   - 逗号分隔操作串：add,edit,delete,view / view（原库默认数据），映射为通配控制器 "*"；
-//   - JSON 对象：{"Controller":["add","view"]}（旧兼容）。
 func loadRolePermission(role string) rolePermission {
 	db := getDB()
 	if db == nil {
@@ -238,7 +360,6 @@ func loadRolePermission(role string) rolePermission {
 	return parseRolePermission(permission)
 }
 
-// parseRolePermission 解析 roles_list.permission 的文本格式。
 func parseRolePermission(raw string) rolePermission {
 	raw = strings.TrimSpace(raw)
 	out := rolePermission{}
@@ -249,19 +370,14 @@ func parseRolePermission(raw string) rolePermission {
 		var mapping map[string][]string
 		if json.Unmarshal([]byte(raw), &mapping) == nil {
 			for ctrl, ops := range mapping {
-				out[ctrl] = normalizeOperations(ops)
+				out[strings.ToLower(strings.TrimSpace(ctrl))] = normalizeOperations(ops)
 			}
-			return out
 		}
-	}
-	ops := normalizeOperations(strings.Split(raw, ","))
-	if len(ops) > 0 {
-		out["*"] = ops
+		return out
 	}
 	return out
 }
 
-// normalizeOperations 归一化操作别名（add/edit/delete/view），去空去重。
 func normalizeOperations(ops []string) []string {
 	seen := map[string]bool{}
 	out := make([]string, 0, len(ops))
@@ -279,6 +395,9 @@ func normalizeOperations(ops []string) []string {
 		case "update", "modify", "edit", "save", "set":
 			op = "edit"
 		}
+		if op == "*" {
+			continue
+		}
 		if !seen[op] {
 			seen[op] = true
 			out = append(out, op)
@@ -287,37 +406,24 @@ func normalizeOperations(ops []string) []string {
 	return out
 }
 
-// hasAPIOperationPermission 综合判定：通配 → 控制器白名单 → 动作/路径推断操作。
-// 非管理员角色必须命中显式权限；未配置控制器默认拒绝。
 func hasAPIOperationPermission(perm rolePermission, controller, action, path string) bool {
 	controller = strings.ToLower(strings.TrimSpace(controller))
-	ops, ok := perm[controller]
-	if !ok {
-		// 权限表未覆盖的控制器：尝试自定义 API 表
-		if permissionValue, currentPermissionValue := findCustomAPI(path); permissionValue != "" {
-			if cops, found := perm[strings.ToLower(permissionValue)]; found {
-				ops, ok = cops, true
-				controller, action = permissionValue, currentPermissionValue
-			}
-		}
-	}
-	if !ok {
-		// 兼容逗号分隔权限串（挂载在通配控制器 "*" 下）
-		if wild, found := perm["*"]; found {
-			ops, ok = wild, true
-		}
-	}
-	if !ok {
-		return false
-	}
+	action = strings.ToLower(strings.TrimSpace(action))
 	op := routeOperationFor(controller, action, path)
 	if op == "" {
-		op = "view"
+		return false
 	}
-	return hasAnyOperation(ops, op)
+	if ops, ok := perm[controller]; ok && hasAnyOperation(ops, op) {
+		return true
+	}
+	if permissionValue, _ := findCustomAPI(path); permissionValue != "" {
+		if cops, found := perm[strings.ToLower(permissionValue)]; found && hasAnyOperation(cops, op) {
+			return true
+		}
+	}
+	return false
 }
 
-// hasAnyOperation 操作列表是否包含 action / 别名 / 通配符。
 func hasAnyOperation(ops []string, action string) bool {
 	want := normalizeOperations([]string{action})
 	if len(want) == 0 {
@@ -325,9 +431,6 @@ func hasAnyOperation(ops []string, action string) bool {
 	}
 	target := want[0]
 	for _, op := range ops {
-		if op == "*" {
-			return true
-		}
 		norm := normalizeOperations([]string{op})
 		if len(norm) > 0 && norm[0] == target {
 			return true
@@ -336,15 +439,13 @@ func hasAnyOperation(ops []string, action string) bool {
 	return false
 }
 
-// hasOperation 单操作判定。
 func hasOperation(ops []string, action string) bool { return hasAnyOperation(ops, action) }
 
-// routeOperationFor 从显式路由操作表读取操作类型；不再使用子串推断。
-// 有请求路径时按 controller|action 优先，其次回退动作级显式映射。
+// routeOperationFor 从显式路由操作表读取规范操作；未知动作返回空（调用方拒绝）。
 func routeOperationFor(controller, action, path string) string {
 	action = strings.ToLower(strings.TrimSpace(action))
 	controller = strings.ToLower(strings.TrimSpace(controller))
-	if routePath := strings.TrimSpace(path); routePath != "" && controller != "" && action != "" {
+	if controller != "" && action != "" {
 		if op, ok := routeControllerActionOperations[controller+"|"+action]; ok {
 			return op
 		}
@@ -352,26 +453,125 @@ func routeOperationFor(controller, action, path string) string {
 	if op, ok := routeActionOperations[action]; ok {
 		return op
 	}
-	return "view"
+	return ""
 }
 
-// rejectUnauthenticated 未认证请求的响应：原程序（HTML 应用）对全部无有效 token
-// 的请求统一 302 重定向到 SPA 入口（Location: /，响应体 "<a href=\"/\">Found</a>."），
-// 与 Accept / X-Requested-With 无关。
+// checkDeviceCertificateBinding 对启用设备绑定的账号强制校验客户端证书指纹/序列号/有效期。
+// 未配置客户端证书或证书与绑定信息不一致时 fail-closed 拒绝；未启用绑定的账号直接放行。
+func checkDeviceCertificateBinding(ctx *bctx.Context, claims *middleware.MyClaims) bool {
+	if ctx == nil || ctx.Request == nil || claims == nil {
+		return false
+	}
+	db := getDB()
+	if db == nil {
+		return false
+	}
+	var cert *x509.Certificate
+	if ctx.Request.TLS != nil && len(ctx.Request.TLS.PeerCertificates) > 0 {
+		cert = ctx.Request.TLS.PeerCertificates[0]
+	}
+	if !verifyDeviceBindingRow(db, claims.UUID, "", cert) {
+		return false
+	}
+	projectUUID := requestProjectUUID(ctx)
+	if projectUUID == "" {
+		return true
+	}
+	return verifyProjectUserDeviceBinding(db, projectUUID, claims, cert)
+}
+
+func verifyDeviceBindingRow(db *sql.DB, uuid, projectUUID string, cert *x509.Certificate) bool {
+	if strings.TrimSpace(uuid) == "" {
+		return true
+	}
+	var enabled sql.NullInt64
+	var fingerprint, serial sql.NullString
+	var expired sql.NullInt64
+	var err error
+	if projectUUID != "" {
+		err = db.QueryRow(`SELECT COALESCE(device_bind_enabled,0), COALESCE(device_cert_fingerprint,''), COALESCE(device_cert_serial,''),
+			CASE WHEN device_cert_expires_at IS NOT NULL AND TRIM(CAST(device_cert_expires_at AS TEXT)) <> '' AND datetime(device_cert_expires_at) <= datetime('now') THEN 1 ELSE 0 END
+			FROM project_user WHERE project_uuid = ? AND LOWER(uuid) = LOWER(?) AND deleted_at IS NULL LIMIT 1`, projectUUID, uuid).
+			Scan(&enabled, &fingerprint, &serial, &expired)
+	} else {
+		err = db.QueryRow(`SELECT COALESCE(device_bind_enabled,0), COALESCE(device_cert_fingerprint,''), COALESCE(device_cert_serial,''),
+			CASE WHEN device_cert_expires_at IS NOT NULL AND TRIM(CAST(device_cert_expires_at AS TEXT)) <> '' AND datetime(device_cert_expires_at) <= datetime('now') THEN 1 ELSE 0 END
+			FROM user WHERE LOWER(uuid) = LOWER(?) AND deleted_at IS NULL LIMIT 1`, uuid).
+			Scan(&enabled, &fingerprint, &serial, &expired)
+	}
+	if err != nil || !enabled.Valid || enabled.Int64 == 0 {
+		return true
+	}
+	if expired.Valid && expired.Int64 != 0 {
+		return false
+	}
+	return matchBoundCertificate(cert, fingerprint.String, serial.String)
+}
+
+func verifyProjectUserDeviceBinding(db *sql.DB, projectUUID string, claims *middleware.MyClaims, cert *x509.Certificate) bool {
+	var enabled sql.NullInt64
+	var fingerprint, serial sql.NullString
+	var expired sql.NullInt64
+	err := db.QueryRow(`SELECT COALESCE(device_bind_enabled,0), COALESCE(device_cert_fingerprint,''), COALESCE(device_cert_serial,''),
+		CASE WHEN device_cert_expires_at IS NOT NULL AND TRIM(CAST(device_cert_expires_at AS TEXT)) <> '' AND datetime(device_cert_expires_at) <= datetime('now') THEN 1 ELSE 0 END
+		FROM project_user WHERE project_uuid = ? AND deleted_at IS NULL AND (LOWER(uuid) = LOWER(?) OR LOWER(admin_uuid) = LOWER(?) OR LOWER(username) = LOWER(?)) LIMIT 1`,
+		projectUUID, claims.UUID, claims.UUID, claims.Username).
+		Scan(&enabled, &fingerprint, &serial, &expired)
+	if err != nil || !enabled.Valid || enabled.Int64 == 0 {
+		return true
+	}
+	if expired.Valid && expired.Int64 != 0 {
+		return false
+	}
+	return matchBoundCertificate(cert, fingerprint.String, serial.String)
+}
+
+func normalizeCertFingerprint(value string) string {
+	value = strings.ToLower(strings.TrimSpace(value))
+	replacer := strings.NewReplacer(":", "", " ", "", "-", "")
+	return replacer.Replace(value)
+}
+
+func matchBoundCertificate(cert *x509.Certificate, storedFingerprint, storedSerial string) bool {
+	if cert == nil {
+		return false
+	}
+	now := time.Now()
+	if now.Before(cert.NotBefore) || now.After(cert.NotAfter) {
+		return false
+	}
+	expectedFP := normalizeCertFingerprint(storedFingerprint)
+	if expectedFP == "" {
+		return false
+	}
+	sum := sha256.Sum256(cert.Raw)
+	if hex.EncodeToString(sum[:]) != expectedFP {
+		return false
+	}
+	serial := strings.TrimSpace(storedSerial)
+	if serial != "" {
+		normalizedStored := strings.ToUpper(strings.TrimLeft(strings.TrimSpace(serial), "0"))
+		hexSerial := strings.ToUpper(cert.SerialNumber.Text(16))
+		decimalSerial := cert.SerialNumber.String()
+		if normalizedStored != hexSerial && normalizedStored != decimalSerial && !strings.EqualFold(serial, hexSerial) && !strings.EqualFold(serial, decimalSerial) {
+			return false
+		}
+	}
+	return true
+}
+
 func rejectUnauthenticated(ctx *bctx.Context) {
-	ctx.Redirect(http.StatusFound, "/")
+	ctx.Output.SetStatus(http.StatusUnauthorized)
+	_ = ctx.Output.JSON(map[string]interface{}{"status": 401, "code": 401, "msg": "未登录或会话已失效"}, false, false)
 }
 
-// rejectDeviceCertificate 设备证书校验失败拒绝（403）。
 func rejectDeviceCertificate(ctx *bctx.Context) {
 	ctx.Output.SetStatus(http.StatusForbidden)
 	_ = ctx.Output.JSON(map[string]interface{}{"status": 403, "msg": "设备证书校验失败"}, false, false)
 }
 
-// wsUpgradeRoutes WebSocket 升级路由前缀（Video WSLivestream）。
 var wsUpgradeRoutes = []string{"/ws/livestream/"}
 
-// isWebSocketUpgradeRoute 判定路径是否为 WebSocket 升级路由。
 func isWebSocketUpgradeRoute(uri string) bool {
 	path := uri
 	if i := strings.IndexByte(path, '?'); i >= 0 {
@@ -385,10 +585,6 @@ func isWebSocketUpgradeRoute(uri string) bool {
 	return false
 }
 
-// requireWebSocketUpgrade 对 WebSocket 升级路由做升级前置校验：请求缺少
-// Connection: Upgrade 或 Upgrade: websocket 头时，原程序的 websocket 升级器
-// 直接拒绝并返回 400 "not websocket protocol"。返回 true 表示已处理（或本就是
-// 升级路由），调用方不再继续。
 func requireWebSocketUpgrade(ctx *bctx.Context) bool {
 	if !isWebSocketUpgradeRoute(ctx.Input.URI()) || ctx.ResponseWriter.Started {
 		return false
@@ -400,15 +596,12 @@ func requireWebSocketUpgrade(ctx *bctx.Context) bool {
 	return true
 }
 
-// writeNotWebSocketProtocol 写出原程序 WebSocket 升级器拒绝非 WS 请求的响应：
-// 400 + 纯文本 "not websocket protocol"，不带 Content-Type。
 func writeNotWebSocketProtocol(ctx *bctx.Context) {
 	ctx.ResponseWriter.Header()["Content-Type"] = nil
 	ctx.ResponseWriter.WriteHeader(http.StatusBadRequest)
 	_, _ = ctx.ResponseWriter.Write([]byte("not websocket protocol"))
 }
 
-// isWebSocketUpgrade 判定请求是否为合法的 WebSocket 握手请求。
 func isWebSocketUpgrade(request *http.Request) bool {
 	if request == nil {
 		return false
@@ -424,166 +617,155 @@ func isWebSocketUpgrade(request *http.Request) bool {
 	return false
 }
 
-// rejectNoRight 无权限拒绝（403）。
 func rejectNoRight(ctx *bctx.Context, messageText string) {
 	if messageText == "" {
 		messageText = "无权限访问"
 	}
 	ctx.Output.SetStatus(http.StatusForbidden)
-	_ = ctx.Output.JSON(map[string]interface{}{"status": 403, "msg": messageText}, false, false)
+	_ = ctx.Output.JSON(map[string]interface{}{"status": 403, "code": 403, "msg": messageText}, false, false)
 }
 
-// isPublicAPI 白名单路径：以 '/' 结尾的条目按前缀匹配，其余按精确路径匹配
-// （避免 /live 误放行 /livestream，/codec 误放行 /codecXxx）。
+// isPublicAPI 静态/SPA 资源及非 API GET 页面放行判定。
 func isPublicAPI(path string) bool {
-	for _, apiValue := range publicAPIs {
-		if strings.HasSuffix(apiValue, "/") {
-			if strings.HasPrefix(path, apiValue) {
-				return true
-			}
-			continue
-		}
-		if path == apiValue {
+	if path == "/" || path == "/favicon.ico" || path == "/health" || path == "/healthz" {
+		return true
+	}
+	for _, prefix := range []string{"/static/", "/assets/"} {
+		if strings.HasPrefix(path, prefix) {
 			return true
 		}
 	}
 	return false
 }
 
-// publicAPIs 免鉴权路径（登录、健康检查、静态资源由静态过滤器处理）。
-var publicAPIs = []string{
-	"/login",
-	"/User/Login",
-	"/live",
-	"/ready",
-	"/redundancy/health",
-	"/redundancy/status",
-	"/ws/",
-	"/whepstream/",
-	"/webrtcstream/",
-	"/gb28181/",
-	"/PlayVideo/",
-	"/codec/",
-	"/static/",
-	"/favicon.ico",
-	"/health",
-	"/metrics",
+// isLicenseReadRoute 未授权与已授权都允许匿名读取的机器码/授权状态/登录品牌信息接口。
+func isLicenseReadRoute(path, method string) bool {
+	isGet := strings.EqualFold(method, http.MethodGet)
+	isPost := strings.EqualFold(method, http.MethodPost)
+	if !isGet && !isPost {
+		return false
+	}
+	switch path {
+	case "/GetPhysicalIDCheck", "/GetLicense", "/GetAuthLicenseInfo", "/checkLicense":
+		return true
+	case "/GetSystemParams", "/GetSystemParamsList", "/GetSystemDeviceInfo",
+		"/GetSystemNetworkInfo", "/GetCustomPel", "/DisplayLoginPage":
+		return isGet
+	}
+	return false
 }
 
-// anonAPIs 无有效会话时仍直接放行的路径（原程序会话过滤器白名单，无 token 实测同样
-// 直达处理器而非 302）。上传/导入类入口原程序不做会话校验；报表类仅精确到已实测
-// 免会话的具体路由（同前缀的其余路由仍需会话）。
-var anonAPIs = []string{
-	"/snmpmodelimport",
-	"/getRealDataByUuid",
-	"/setData",
-	"/getDisplayModelLayerDataByToken",
-	"/DisplayLoginPage",
-	"/SnapToJpg",
-	"/GetSnapTree",
-	"/GetRecordVideoTree",
-	"/checkLicense",
-	"/saveLicense",
-	"/GetSystemNetworkInfo",
-	"/GetCustomPel",
-	"/GetSystemDeviceInfo",
-	"/GetSystemParams",
-	"/GetSystemParamsList",
-	"/GetPhysicalIDCheck",
-	"/WitePhysicalID",
-	"/GetAuthLicenseInfo",
-	"/api/v1/PushDeviceData",
-	"/LocalUpgrade",
-	"/AuthUpload",
-	"/BackupUpload",
-	"/DiyUpload",
-	"/systemImageUpload",
-	"/TestChartData",
-	"/GetSystemWebData",
+// isActivationWriteRoute 首次激活写接口：未授权时可匿名提交，已授权后必须管理员。
+func isActivationWriteRoute(path, method string) bool {
+	if !strings.EqualFold(method, http.MethodPost) {
+		return false
+	}
+	switch path {
+	case "/AuthUpload", "/WritePhysicalID", "/saveLicense":
+		return true
+	}
+	return false
 }
 
-// anonAPIsAnyMethod 免会话但与 HTTP 方法无关的路径（原程序这些入口对任意方法均放行，
-// 方法不匹配时由路由层返回 404 而非 302）。
-var anonAPIsAnyMethod = []string{
-	"/SSEPushData",
+// isPublicRoute 公开 API 精确白名单（方法 + 授权状态联合判定）。
+func isPublicRoute(path, method string) bool {
+	switch path {
+	case "/live", "/ready", "/health", "/healthz", "/metrics":
+		return true
+	case "/login", "/User/Login":
+		return strings.EqualFold(method, http.MethodPost)
+	}
+	if isLicenseReadRoute(path, method) {
+		return true
+	}
+	if isActivationWriteRoute(path, method) && !license.State().Licensed {
+		return true
+	}
+	return false
 }
 
-// isAnonymousAPI 判定路径在当前方法下是否属于免会话白名单。
-func isAnonymousAPI(path string) bool {
-	for _, apiValue := range anonAPIs {
-		if strings.HasPrefix(path, apiValue) {
+func isAdminOnlyRoute(controller, action, path string) bool {
+	ctrl := strings.ToLower(strings.TrimSpace(controller))
+	act := strings.ToLower(strings.TrimSpace(action))
+	switch ctrl {
+	case "systemparams", "dbopt", "plugin", "fcxwebsystem", "authlicense":
+		return true
+	case "user":
+		switch act {
+		case "getuserinfo", "setuserinfo", "setuserpassword", "uploadavatar", "getaccesstokenlist", "createaccesstoken", "delaccesstoken", "routes":
+			return false
+		}
+		return true
+	case "customreport":
+		switch act {
+		case "datasourcesqlpreview", "testdatasource":
 			return true
 		}
-	}
-	for _, currentApiValue := range anonAPIsAnyMethod {
-		if strings.HasPrefix(path, currentApiValue) {
+	case "sqlreporttemplete":
+		switch act {
+		case "run", "execute", "query", "sqlcreateandview":
+			return true
+		}
+	case "systemdatainterface":
+		if act == "execsqlquery" {
+			return true
+		}
+	case "redundancy":
+		if act != "health" && act != "status" && act != "live" && act != "ready" {
+			return true
+		}
+	case "project":
+		if act == "exportproject" || act == "importproject" {
 			return true
 		}
 	}
 	return false
 }
 
-// customAPIs 自定义路径片段 → 控制器映射（map.init.0 初始化）。
-var customAPIs map[string]string
-
-func init() {
-	customAPIs = map[string]string{
-		"alarm":               "alarm",
-		"alarmnotice":         "alarmnotice",
-		"license":             "authlicense",
-		"bacnet":              "bacnet",
-		"cjt188":              "cjt188devicemodel",
-		"comli":               "comli",
-		"customdata":          "customdata",
-		"customreport":        "customreport",
-		"dlt645":              "dlt645devicemodel",
-		"datarecipe":          "datarecipe",
-		"dbopt":               "dbopt",
-		"devicelibrary":       "devicelibrary",
-		"restful":             "devicerestful",
-		"displaymodel":        "displaymodel",
-		"ethernetip":          "ethernetip",
-		"fins":                "fins",
-		"flow":                "flow",
-		"hj212":               "hj212",
-		"iec104":              "iec104model",
-		"iec61850":            "iec61850",
-		"journal":             "fcxwebjournal",
-		"network":             "fcxwebnetwork",
-		"script":              "fcxwebscript",
-		"system":              "fcxwebsystem",
-		"maintenance":         "maintenance",
-		"memdb":               "memdb",
-		"modbus":              "modbusdevicemodel",
-		"mqtt":                "mqtt",
-		"opcuaserver":         "opcue",
-		"plugin":              "plugin",
-		"project":             "project",
-		"redundancy":          "redundancy",
-		"report":              "report",
-		"reporttemplete":      "reporttemplete",
-		"sl651":               "sl651",
-		"sqlreport":           "sqlreporttemplete",
-		"sse":                 "sse",
-		"s7":                  "sims7",
-		"snmp":                "snmpdevicemodel",
-		"staticdata":          "staticdata",
-		"systemdatainterface": "systemdatainterface",
-		"systemdatatemplete":  "systemdatatemplete",
-		"systemimage":         "systemimage",
-		"systemparams":        "systemparams",
-		"taskplan":            "taskplan",
-		"user":                "user",
-		"video":               "video",
-		"virtualdevice":       "virtualdevice",
-		"webcomponent":        "webcomponent",
+func isAPITokenAllowedRoute(path, method string) bool {
+	path = strings.SplitN(path, "?", 2)[0]
+	switch path {
+	case "/api/v1/PushDeviceData", "/setData", "/SSEPushData", "/getRealDataByUuid":
+		return true
 	}
+	return false
 }
 
-// controllerAndAction 从路径 /v1/<controller>/<action> 提取控制器与操作。
+func apiTokenHasScope(scopes string) bool {
+	for _, scope := range strings.Split(scopes, ",") {
+		switch strings.ToLower(strings.TrimSpace(scope)) {
+		case "device:push", "write", "*", "device:*", "data:write":
+			return true
+		}
+	}
+	return false
+}
+
+var publicAPIs = []string{"/", "/favicon.ico", "/health", "/healthz", "/static/", "/assets/", "/live", "/ready"}
+
+func isAnonymousAPI(path string) bool { return false }
+
+var customAPIs = map[string]string{
+	"alarm": "alarm", "alarmnotice": "alarmnotice", "license": "authlicense",
+	"bacnet": "bacnet", "cjt188": "cjt188devicemodel", "comli": "comli",
+	"customdata": "customdata", "customreport": "customreport", "dlt645": "dlt645devicemodel",
+	"datarecipe": "datarecipe", "dbopt": "dbopt", "devicelibrary": "devicelibrary",
+	"restful": "devicerestful", "displaymodel": "displaymodel", "ethernetip": "ethernetip",
+	"fins": "fins", "flow": "flow", "hj212": "hj212", "iec104": "iec104model",
+	"iec61850": "iec61850", "journal": "fcxwebjournal", "network": "fcxwebnetwork",
+	"script": "fcxwebscript", "system": "fcxwebsystem", "maintenance": "maintenance",
+	"memdb": "memdb", "modbus": "modbusdevicemodel", "mqtt": "mqtt",
+	"opcuaserver": "opcue", "plugin": "plugin", "project": "project",
+	"redundancy": "redundancy", "report": "report", "reporttemplete": "reporttemplete",
+	"sl651": "sl651", "sqlreport": "sqlreporttemplete", "sse": "sse",
+	"s7": "sims7", "snmp": "snmpdevicemodel", "staticdata": "staticdata",
+	"systemdatainterface": "systemdatainterface", "systemdatatemplete": "systemdatatemplete",
+	"systemimage": "systemimage", "systemparams": "systemparams", "taskplan": "taskplan",
+	"user": "user", "video": "video", "virtualdevice": "virtualdevice", "webcomponent": "webcomponent",
+}
+
 func controllerAndAction(path string) (string, string) {
 	segs := strings.Split(strings.Trim(path, "/"), "/")
-	// 兼容 /v1/xxx/yyy 与 /xxx/yyy
 	if len(segs) >= 2 && segs[0] == "v1" {
 		segs = segs[1:]
 	}

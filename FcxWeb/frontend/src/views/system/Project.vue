@@ -195,14 +195,12 @@ import { runTask } from "@/utils/common/task-runtime";
 import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
 import * as request from "@/api/services/ViewApi";
 import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
-import md5 from "js-md5";
 import * as projectApi from "@/api/services/ProjectApi";
 import type { DynamicValue } from "@/types/dynamic";
 import * as dateUtils from "@/utils/date";
 defineOptions({ name: "Project" });
 const __emitDecl = defineEmits([]);
 function __getPath(obj: DynamicValue, pathValue: string): DynamicValue {const parts = pathValue.split(".");let cur = obj;for (const part of parts) {if (cur == null) return undefined;cur = cur[part];}return cur;}
-const computedValue: DynamicValue = md5;
 var textPayload = "updatable";
 const ProjectLayout = ProjectLayoutComponent;
 const Mtextarea = TextareaWithCountComponent;
@@ -312,7 +310,7 @@ function ExportProject() {
       var componentInstance = __state,
         uuidRecord: Record<string, DynamicValue> = {
           uuid: exportProjectItemValue.uuid,
-          password: computedValue(__state.exportOptions.password),
+          password: String(__state.exportOptions.password || ""),
           includeHistory: __state.exportOptions.includeHistory,
           includeAlarms: __state.exportOptions.includeAlarms,
           includeJournals: __state.exportOptions.includeJournals
