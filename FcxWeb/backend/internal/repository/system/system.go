@@ -37,15 +37,13 @@ func CreateUser(user *models.User) error {
 	return ensureDB().Create(user).Error
 }
 
-// FindUserDevicePermission 查询用户在设备维度的权限（基于 user.role 关联 roles_list.role_name）
+// FindUserDevicePermission 查询用户在设备维度的权限（按 user.role 关联 roles_list 的 role_id 或 role_name）
 func FindUserDevicePermission(uuid string) (*models.RolesList, error) {
 	var user models.User
 	if err := ensureDB().Where("uuid = ?", uuid).First(&user).Error; err != nil {
 		return nil, err
 	}
-	var rolesList models.RolesList
-	err := ensureDB().Where("role_name = ?", user.Role).First(&rolesList).Error
-	return &rolesList, err
+	return FindRoleByName(user.Role)
 }
 
 // GetUserInfoByUuid 按 uuid 查询用户

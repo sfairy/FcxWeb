@@ -334,11 +334,13 @@ func SaveProjectMenuConfig(cfg models.ProjectMenuConfig, updateUser string) erro
 	return db.Save(&cfg).Error
 }
 
-// LoadRoleByName 按角色名加载角色（roles_list）。
+// LoadRoleByName 按角色标识加载角色（roles_list，兼容 role_id 与 role_name）。
 func LoadRoleByName(roleName string) (models.RolesList, error) {
-	var role models.RolesList
-	err := models.EnsureDB().Where("role_name = ?", roleName).First(&role).Error
-	return role, err
+	role, err := FindRoleByName(roleName)
+	if err != nil {
+		return models.RolesList{}, err
+	}
+	return *role, nil
 }
 
 // LoadUsersByUuids 批量查询 uuid -> 用户姓名（全局用户表，缺失回退 username）。
